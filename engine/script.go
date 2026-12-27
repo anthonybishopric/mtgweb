@@ -36,7 +36,12 @@ func parseParams(s string) Params {
 }
 
 // Ability is one node of an effect chain. Sub is the next node.
+//
+// Abilities, triggers, statics and replacement effects all know the definition
+// they were written on. A permanent can have ones that came from another card,
+// and their amounts and sub-abilities are still looked up where they were written.
 type Ability struct {
+	Def   *CardDef
 	Key   string // how a saved game finds this ability again, see CardDef.Ability
 	API   string
 	Kind  string // SP (spell), AB (activated), DB (sub-ability or trigger body)
@@ -44,16 +49,31 @@ type Ability struct {
 	Cost  Cost
 	Sub   *Ability
 	Modes []*Ability // the choices of a Charm
-	bad   string     // why it could not be parsed
 }
 
 type Trigger struct {
+	Def  *CardDef
+	Key  string
 	Mode string
 	P    Params
 	Exec string // key of the ability it runs
 }
 
-type Static struct{ P Params }
+type Static struct {
+	Def  *CardDef
+	Key  string
+	Mode string
+	P    Params
+}
+
+// Repl is a replacement or prevention effect.
+type Repl struct {
+	Def   *CardDef
+	Key   string
+	Event string
+	P     Params
+	Body  *Ability
+}
 
 // Cost is what must be paid to cast or activate something.
 type Cost struct {
@@ -63,7 +83,7 @@ type Cost struct {
 }
 
 type CostPart struct {
-	Kind   string // Sac, Discard, PayLife, SubCounter, AddCounter, ExileFromGrave, tapXType, Return
+	Kind   string
 	N      string
 	Filter string
 }
@@ -94,7 +114,7 @@ func parseCost(s string) (Cost, error) {
 				part.Filter = f[1]
 			}
 			switch k {
-			case "Sac", "Discard", "PayLife", "SubCounter", "ExileFromGrave", "tapXType", "Return":
+			case "Sac", "Discard", "PayLife", "SubCounter", "AddCounter", "ExileFromGrave", "ExileFromHand", "Exile", "tapXType", "Return":
 				c.Parts = append(c.Parts, part)
 			default:
 				return c, fmt.Errorf("cost %s", k)
@@ -110,29 +130,44 @@ func parseCost(s string) (Cost, error) {
 	return c, nil
 }
 
-// CardDef is a card as printed.
+// CardDef is a card, or one face of a card, as printed.
 type CardDef struct {
+	Key      string // its name in the DB
 	Name     string
 	Cost     ManaCost
 	CostStr  string
 	Types    []string
 	P, T     string
+	Loyalty  string
 	Colors   uint8
 	Keywords []string
 	Spell    *Ability // what an instant or sorcery does
 	Abils    []*Ability
 	Triggers []*Trigger
 	Statics  []*Static
-	Replace  []Params
+	Replace  []*Repl
 	SVars    map[string]string
 	Oracle   string
 	Raw      string
 	Token    bool
 
+	AltMode string   // how the two faces relate, such as DoubleFaced or Adventure
+	Alt     *CardDef // the other face
+	Back    bool     // this is the second face
+
 	typeSet map[string]bool
 	base    Chars // characteristics before anything changes them
 	subs    map[string]*Ability
+	trigs   map[string]*Trigger
+	stats   map[string]*Static
+	repls   map[string]*Repl
+	always  bool // has a state trigger
 	problem []string
+}
+
+func newDef(raw string) *CardDef {
+	return &CardDef{SVars: map[string]string{}, subs: map[string]*Ability{}, trigs: map[string]*Trigger{}, stats: map[string]*Static{},
+		repls: map[string]*Repl{}, typeSet: map[string]bool{}, Raw: raw}
 }
 
 func (d *CardDef) Is(t string) bool { return d.typeSet[t] }
@@ -140,10 +175,56 @@ func (d *CardDef) IsPermanent() bool {
 	return !d.Is("Instant") && !d.Is("Sorcery")
 }
 
-// Ability finds an ability by the key a stack item stores.
+// These find an ability by the key a saved game stores.
 func (d *CardDef) Ability(key string) *Ability { return d.subs[key] }
+func (d *CardDef) trigger(key string) *Trigger { return d.trigs[key] }
+func (d *CardDef) static(key string) *Static   { return d.stats[key] }
+func (d *CardDef) repl(key string) *Repl       { return d.repls[key] }
 
 func (d *CardDef) bad(f string, a ...any) { d.problem = append(d.problem, fmt.Sprintf(f, a...)) }
+
+// svar finds a named line that another line refers to.
+func (d *CardDef) svar(name string) string {
+	v, ok := d.SVars[name]
+	if !ok {
+		d.bad("missing svar")
+	}
+	return v
+}
+
+func names(s string) []string {
+	f := strings.FieldsFunc(s, func(r rune) bool { return r == ',' || r == '&' })
+	for i := range f {
+		f[i] = strings.TrimSpace(f[i])
+	}
+	return f
+}
+
+// follow parses the lines that an ability's parameters name, as its spec says.
+func (d *CardDef) follow(sp spec, p Params, depth int) {
+	for k, v := range p {
+		kind := sp.kind(k)
+		switch kind {
+		case "sub", "subs", "trigs", "stats", "repls":
+		default:
+			continue
+		}
+		for _, n := range names(v) {
+			body := d.svar(n)
+			switch {
+			case body == "":
+			case kind == "trigs":
+				d.parseTrigger("V:"+n, body, depth+1)
+			case kind == "stats":
+				d.parseStatic("V:"+n, body, depth+1)
+			case kind == "repls":
+				d.parseRepl("V:"+n, body, depth+1)
+			default:
+				d.parseAbility("V:"+n, body, depth+1)
+			}
+		}
+	}
+}
 
 // parseAbility parses an ability line and everything it leads to.
 func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
@@ -151,14 +232,14 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 		return a
 	}
 	p := parseParams(line)
-	a := &Ability{Key: key, P: p}
+	a := &Ability{Def: d, Key: key, P: p}
 	d.subs[key] = a
 	for _, k := range []string{"SP", "AB", "DB"} {
 		if p.has(k) {
 			a.Kind, a.API = k, p[k]
 		}
 	}
-	if a.API == "" || depth > 12 {
+	if a.API == "" || depth > 24 {
 		d.bad("unparsed ability")
 		return a
 	}
@@ -169,43 +250,98 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 		}
 		a.Cost = c
 	}
+	d.follow(effects[a.API].spec, p, depth)
 	if s := p["SubAbility"]; s != "" {
-		if v, ok := d.SVars[s]; ok {
-			a.Sub = d.parseAbility("V:"+s, v, depth+1)
-		} else {
-			d.bad("missing svar")
-		}
-	}
-	if s := p["Execute"]; s != "" { // the body of a delayed trigger
-		if v, ok := d.SVars[s]; ok {
-			d.parseAbility("V:"+s, v, depth+1)
-		} else {
-			d.bad("missing svar")
-		}
+		a.Sub = d.subs["V:"+s]
 	}
 	if a.API == "Charm" {
-		for _, s := range strings.Split(p["Choices"], ",") {
-			if v, ok := d.SVars[strings.TrimSpace(s)]; ok {
-				a.Modes = append(a.Modes, d.parseAbility("V:"+strings.TrimSpace(s), v, depth+1))
+		for _, s := range names(p["Choices"]) {
+			if m := d.subs["V:"+s]; m != nil {
+				a.Modes = append(a.Modes, m)
 			}
 		}
+	}
+	if a.API == "DelayedTrigger" { // its parameters are those of the trigger it sets up
+		d.trigs[key] = &Trigger{Def: d, Key: key, Mode: p["Mode"], P: p, Exec: "V:" + p["Execute"]}
 	}
 	return a
 }
 
+func (d *CardDef) parseTrigger(key, line string, depth int) *Trigger {
+	if t, ok := d.trigs[key]; ok {
+		return t
+	}
+	p := parseParams(line)
+	t := &Trigger{Def: d, Key: key, Mode: p["Mode"], P: p}
+	d.trigs[key] = t
+	d.follow(triggerModes[t.Mode].spec, p, depth)
+	if ex := p["Execute"]; ex != "" {
+		t.Exec = "V:" + ex
+	} else {
+		d.bad("trigger without body")
+	}
+	return t
+}
+
+func (d *CardDef) parseStatic(key, line string, depth int) *Static {
+	if s, ok := d.stats[key]; ok {
+		return s
+	}
+	p := parseParams(line)
+	s := &Static{Def: d, Key: key, Mode: p["Mode"], P: p}
+	d.stats[key] = s
+	d.follow(staticModes[s.Mode], p, depth)
+	return s
+}
+
+func (d *CardDef) parseRepl(key, line string, depth int) *Repl {
+	if r, ok := d.repls[key]; ok {
+		return r
+	}
+	p := parseParams(line)
+	r := &Repl{Def: d, Key: key, Event: p["Event"], P: p}
+	d.repls[key] = r
+	d.follow(replaceEvents[r.Event].spec, p, depth)
+	if s := p["ReplaceWith"]; s != "" {
+		r.Body = d.subs["V:"+s]
+	}
+	return r
+}
+
+// lines are a card's ability lines, before they are parsed.
+type lines struct{ abil, trig, stat, repl []string }
+
 // ParseCard reads one card script. Features it cannot parse are recorded and
 // reported by Validate rather than ignored.
 func ParseCard(src string) (*CardDef, error) {
-	d := &CardDef{SVars: map[string]string{}, subs: map[string]*Ability{}, typeSet: map[string]bool{}, Raw: src}
-	var abil, trig, stat []string
+	front, back, two := strings.Cut(src, "\nALTERNATE")
+	d, err := parseFace(front)
+	if err != nil {
+		return nil, err
+	}
+	d.Raw = src
+	if strings.Contains(src, "\nSPECIALIZE") {
+		d.bad("specialize")
+	}
+	if two {
+		b, err := parseFace(strings.TrimSpace(back))
+		if err != nil {
+			return nil, err
+		}
+		d.Alt, b.Alt, b.Back, b.AltMode = b, d, true, d.AltMode
+		if b.Colors == 0 && d.AltMode == "Flip" {
+			b.Colors, b.base.Colors = d.Colors, d.Colors
+		}
+	}
+	return d, nil
+}
+
+func parseFace(src string) (*CardDef, error) {
+	d := newDef(src)
+	var l lines
 	for _, line := range strings.Split(src, "\n") {
-		line = strings.TrimRight(line, "\r ")
-		k, v, ok := strings.Cut(line, ":")
+		k, v, ok := strings.Cut(strings.TrimRight(line, "\r "), ":")
 		if !ok {
-			if strings.HasPrefix(line, "ALTERNATE") || strings.HasPrefix(line, "SPECIALIZE") {
-				d.bad("multiple faces")
-				break
-			}
 			continue
 		}
 		switch k {
@@ -221,20 +357,24 @@ func ParseCard(src string) (*CardDef, error) {
 			d.Types = strings.Fields(v)
 		case "PT":
 			d.P, d.T, _ = strings.Cut(v, "/")
+		case "Loyalty":
+			d.Loyalty = v
 		case "Colors":
 			for _, c := range strings.Split(v, ",") {
 				d.Colors |= colorNames[strings.ToLower(strings.TrimSpace(c))]
 			}
+		case "AlternateMode":
+			d.AltMode = v
 		case "K":
 			d.Keywords = append(d.Keywords, v)
 		case "A":
-			abil = append(abil, v)
+			l.abil = append(l.abil, v)
 		case "T":
-			trig = append(trig, v)
+			l.trig = append(l.trig, v)
 		case "S":
-			stat = append(stat, v)
+			l.stat = append(l.stat, v)
 		case "R":
-			d.Replace = append(d.Replace, parseParams(v))
+			l.repl = append(l.repl, v)
 		case "SVar":
 			n, body, _ := strings.Cut(v, ":")
 			d.SVars[n] = body
@@ -249,15 +389,22 @@ func ParseCard(src string) (*CardDef, error) {
 		return nil, fmt.Errorf("script has no name")
 	}
 	d.Colors |= d.Cost.Colors()
+	if !strings.Contains(src, "\nManaCost:") && !strings.HasPrefix(src, "ManaCost:") {
+		d.Cost.None = true
+	}
 	for _, t := range d.Types {
 		d.typeSet[t] = true
 	}
-	a2, t2, s2 := d.expandKeywords()
-	abil, trig, stat = append(abil, a2...), append(trig, t2...), append(stat, s2...)
-	d.addBasicLandMana(&abil)
+	d.finish(l)
+	return d, nil
+}
 
-	for i, l := range abil {
-		a := d.parseAbility("A"+strconv.Itoa(i), l, 0)
+// finish parses the ability lines together with those that keywords stand for.
+func (d *CardDef) finish(l lines) {
+	d.expandKeywords(&l)
+	d.addBasicLandMana(&l.abil)
+	for i, x := range l.abil {
+		a := d.parseAbility("A"+strconv.Itoa(i), x, 0)
 		if a.Kind == "SP" {
 			if d.Spell != nil {
 				d.bad("two spell abilities")
@@ -274,31 +421,18 @@ func ParseCard(src string) (*CardDef, error) {
 		}
 		d.Spell = d.parseAbility("Aura", l, 0)
 	}
-	for _, l := range trig {
-		p := parseParams(l)
-		t := &Trigger{Mode: p["Mode"], P: p}
-		if ex := p["Execute"]; ex != "" {
-			t.Exec = "V:" + ex
-			if v, ok := d.SVars[ex]; ok {
-				d.parseAbility(t.Exec, v, 0)
-			} else {
-				d.bad("missing trigger body")
-			}
-		} else {
-			d.bad("trigger without body")
-		}
+	for i, x := range l.trig {
+		t := d.parseTrigger("T"+strconv.Itoa(i), x, 0)
 		d.Triggers = append(d.Triggers, t)
+		d.always = d.always || t.Mode == "Always"
 	}
-	for _, l := range stat {
-		d.Statics = append(d.Statics, &Static{P: parseParams(l)})
+	for i, x := range l.stat {
+		d.Statics = append(d.Statics, d.parseStatic("S"+strconv.Itoa(i), x, 0))
 	}
-	for _, r := range d.Replace {
-		if v, ok := d.SVars[r["ReplaceWith"]]; ok {
-			d.parseAbility("V:"+r["ReplaceWith"], v, 0)
-		}
+	for i, x := range l.repl {
+		d.Replace = append(d.Replace, d.parseRepl("R"+strconv.Itoa(i), x, 0))
 	}
 	d.base = d.baseChars()
-	return d, nil
 }
 
 func (d *CardDef) addBasicLandMana(abil *[]string) {
@@ -315,14 +449,42 @@ type DB struct {
 	Cards map[string]*CardDef
 }
 
-func NewDB() *DB { return &DB{Cards: map[string]*CardDef{"rules": rulesCard()}} }
+func NewDB() *DB { return &DB{Cards: map[string]*CardDef{}} }
 
-// rulesCard holds abilities that belong to the rules rather than to a card.
-func rulesCard() *CardDef {
-	d := &CardDef{Name: "Rules", SVars: map[string]string{}, subs: map[string]*Ability{}, typeSet: map[string]bool{}}
-	for _, k := range []string{"M1M1", "P1P1"} {
-		d.parseAbility("V:Return"+k, "DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | WithCountersType$ "+k, 0)
+// builtin makes the definitions that belong to the rules rather than to a card.
+// "kw:" and a keyword gives the abilities that keyword stands for, so that a
+// permanent can be granted it; "rules" holds the rest.
+func builtin(key string) *CardDef {
+	var d *CardDef
+	if k, ok := strings.CutPrefix(key, "kw:"); ok {
+		d = newDef("")
+		d.Name = k
+		if t, ok := strings.CutPrefix(k, "Basic "); ok {
+			d.typeSet[t] = true
+		} else {
+			d.Keywords = []string{k}
+		}
+		d.finish(lines{})
+	} else if key == "rules" {
+		d = newDef("")
+		d.Name = "Rules"
+		for _, k := range []string{"M1M1", "P1P1"} {
+			d.parseAbility("V:Return"+k, "DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | WithCountersType$ "+k, 0)
+		}
+		for k, body := range map[string]string{"Sacrifice": "SacrificeAll", "Exile": "ChangeZone | Origin$ Battlefield | Destination$ Exile",
+			"Destroy": "Destroy", "Hand": "ChangeZone | Origin$ Battlefield | Destination$ Hand"} {
+			d.SVars["Do"+k] = "DB$ " + body + " | Defined$ DelayTriggerRemembered"
+			d.parseTrigger("V:End"+k, "Mode$ Phase | Phase$ End of Turn | Execute$ Do"+k, 0)
+			d.parseTrigger("V:End"+k+"Combat", "Mode$ Phase | Phase$ EndCombat | Execute$ Do"+k, 0)
+		}
+		d.SVars["DoExileDying"] = "DB$ ChangeZone | Defined$ ReplacedCard | Destination$ Exile"
+		d.parseRepl("V:ExileDying", "Event$ Moved | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DoExileDying", 0)
+		d.parseRepl("V:Fog", "Event$ DamageDone | Prevent$ True | IsCombat$ True", 0)
+		d.parseStatic("V:MustBlock", "Mode$ MustBlock | ValidCreature$ Card.IsRemembered", 0)
+	} else {
+		return nil
 	}
+	d.Key, d.base.Def = key, key
 	return d
 }
 
@@ -333,26 +495,45 @@ func (db *DB) Add(key string, d *CardDef) {
 	db.mu.Lock()
 	defer db.mu.Unlock()
 	d.Token = strings.HasPrefix(key, "token:")
+	d.Key, d.base.Def = key, key
 	db.Cards[key] = d
+	if b := d.Alt; b != nil {
+		b.Key, b.base.Def, b.Token = key+"//2", key+"//2", d.Token
+		db.Cards[b.Key] = b
+	}
 }
 
 func (db *DB) Get(key string) *CardDef {
 	db.mu.RLock()
-	defer db.mu.RUnlock()
-	if d := db.Cards[key]; d != nil {
+	d := db.Cards[key]
+	db.mu.RUnlock()
+	if d != nil {
 		return d
 	}
-	return unknownCard
+	if d = builtin(key); d == nil {
+		return unknownCard
+	}
+	db.mu.Lock()
+	defer db.mu.Unlock()
+	if old := db.Cards[key]; old != nil {
+		return old
+	}
+	db.Cards[key] = d
+	return d
 }
 
 // unknownCard stands in for a card its viewer is not allowed to see.
 var unknownCard = func() *CardDef {
-	d := &CardDef{Name: "", SVars: map[string]string{}, subs: map[string]*Ability{}, typeSet: map[string]bool{}, Cost: ManaCost{None: true}}
+	d := newDef("")
+	d.Cost.None = true
 	return d
 }()
 
 // tokensOf lists the token scripts a card can make.
 func (d *CardDef) tokensOf() (out []string) {
+	if d.Alt != nil && !d.Back {
+		out = d.Alt.tokensOf()
+	}
 	for _, a := range d.subs {
 		if s := a.P["TokenScript"]; s != "" {
 			for _, t := range strings.Split(s, ",") {
@@ -368,7 +549,7 @@ func (d *CardDef) tokensOf() (out []string) {
 func (db *DB) Closure(keys []string) map[string]string {
 	out := map[string]string{}
 	for len(keys) > 0 {
-		k := keys[0]
+		k := strings.TrimSuffix(keys[0], "//2") // one script holds both faces
 		keys = keys[1:]
 		d := db.Get(k)
 		if _, seen := out[k]; seen || d == unknownCard {

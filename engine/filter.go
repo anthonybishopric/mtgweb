@@ -14,6 +14,7 @@ import (
 type Filter struct {
 	alts    []cardAlt
 	players []playerAlt
+	uses    []string // names of amounts it needs
 	err     error
 }
 
@@ -62,31 +63,61 @@ func compileFilter(s string) *Filter {
 		base, props, _ := strings.Cut(strings.TrimSpace(alt), ".")
 		switch base {
 		case "Any":
-			f.alts = append(f.alts, cardAlt{typeTest("Creature")})
+			f.alts = append(f.alts, cardAlt{typeTest("Creature")}, cardAlt{typeTest("Planeswalker")})
 			f.players = append(f.players, func(*Game, int, *rctx) bool { return true })
 			continue
-		case "You":
-			f.players = append(f.players, func(_ *Game, p int, rc *rctx) bool { return p == rc.you })
-			continue
-		case "Opponent":
-			f.players = append(f.players, func(_ *Game, p int, rc *rctx) bool { return p != rc.you })
-			continue
-		case "Player":
-			switch props {
-			case "":
-				f.players = append(f.players, func(*Game, int, *rctx) bool { return true })
-			case "You":
-				f.players = append(f.players, func(_ *Game, p int, rc *rctx) bool { return p == rc.you })
-			case "Opponent", "Other":
-				f.players = append(f.players, func(_ *Game, p int, rc *rctx) bool { return p != rc.you })
-			default:
-				f.err = fmt.Errorf("player filter %s", props)
+		case "You", "Opponent", "Player":
+			alts := []playerAlt{map[string]playerAlt{
+				"You":      func(_ *Game, p int, rc *rctx) bool { return p == rc.you },
+				"Opponent": func(_ *Game, p int, rc *rctx) bool { return p != rc.you },
+				"Player":   func(*Game, int, *rctx) bool { return true },
+			}[base]}
+			if props != "" {
+				for _, p := range strings.Split(props, "+") {
+					t := f.playerProp(p)
+					if t == nil {
+						f.err = fmt.Errorf("player property %s", p)
+						break
+					}
+					alts = append(alts, t)
+				}
 			}
+			f.players = append(f.players, func(g *Game, p int, rc *rctx) bool {
+				for _, a := range alts {
+					if !a(g, p, rc) {
+						return false
+					}
+				}
+				return true
+			})
 			continue
 		}
 		var a cardAlt
 		switch {
 		case base == "Card" || base == "Spell":
+		case base == "Remembered" || base == "Targeted":
+			// "Remembered.sameName" compares with those cards rather than choosing among them.
+			for _, p := range strings.Split(props, "+") {
+				switch p {
+				case "sameName":
+					a = append(a, func(g *Game, id int, rc *rctx) bool {
+						return slices.ContainsFunc(g.defined(rc, base), func(r Ref) bool { return r.K == "c" && g.name(r.I) == g.name(id) })
+					})
+				case "Attached":
+					a = append(a, func(g *Game, id int, rc *rctx) bool {
+						at := g.S.Cards[id].Att
+						return at != nil && slices.ContainsFunc(g.defined(rc, base), func(r Ref) bool { return r.K == at.K && r.I == at.I })
+					})
+				default:
+					t, err := f.compileProp(p)
+					if err != nil {
+						f.err = err
+						continue
+					}
+					a = append(a, t)
+				}
+			}
+			props = ""
 		case base == "Permanent":
 			a = append(a, func(g *Game, id int, rc *rctx) bool {
 				c := g.look(id, rc)
@@ -99,7 +130,7 @@ func compileFilter(s string) *Filter {
 		}
 		if props != "" {
 			for _, p := range strings.Split(props, "+") {
-				t, err := compileProp(p)
+				t, err := f.compileProp(p)
 				if err != nil {
 					f.err = err
 					continue
@@ -132,9 +163,55 @@ func (g *Game) lookCtrl(id int, rc *rctx) int {
 	return g.S.Cards[id].Ctrl
 }
 
-func compileProp(p string) (func(*Game, int, *rctx) bool, error) {
+// playerProp compiles a condition on a player.
+func (f *Filter) playerProp(p string) playerAlt {
+	switch p {
+	case "You":
+		return func(_ *Game, p int, rc *rctx) bool { return p == rc.you }
+	case "Opponent", "Other":
+		return func(_ *Game, p int, rc *rctx) bool { return p != rc.you }
+	case "Active":
+		return func(g *Game, p int, _ *rctx) bool { return p == g.S.Active }
+	case "NonActive":
+		return func(g *Game, p int, _ *rctx) bool { return p != g.S.Active }
+	case "Chosen":
+		return func(g *Game, p int, rc *rctx) bool { return g.notes(rc.src).Player == p+1 }
+	case "IsRemembered":
+		return func(g *Game, p int, rc *rctx) bool { return slices.Contains(g.defined(rc, "Remembered"), PlayerRef(p)) }
+	case "targetedBy":
+		return func(g *Game, p int, rc *rctx) bool { return slices.Contains(targets(rc, rc.part, "p"), PlayerRef(p)) }
+	case "EnchantedBy":
+		return func(g *Game, p int, rc *rctx) bool {
+			a := g.attachedTo(rc.src)
+			return a != nil && *a == PlayerRef(p)
+		}
+	}
+	if op, ok := strings.CutPrefix(p, "life"); ok && len(op) > 2 {
+		f.use(op[2:])
+		return func(g *Game, p int, rc *rctx) bool { return compare(g, rc, g.S.Players[p].Life, op) }
+	}
+	return nil
+}
+
+func (f *Filter) use(s string) {
+	if _, err := strconv.Atoi(s); err != nil {
+		f.uses = append(f.uses, s)
+	}
+}
+
+func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	card := func(f func(g *Game, c *Card, rc *rctx) bool) (func(*Game, int, *rctx) bool, error) {
 		return func(g *Game, id int, rc *rctx) bool { return f(g, &g.S.Cards[id], rc) }, nil
+	}
+	in := func(who string) (func(*Game, int, *rctx) bool, error) {
+		return func(g *Game, id int, rc *rctx) bool {
+			z := g.S.Cards[id].Z
+			return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool {
+				// What a lasting effect is about stops being that when it moves; what
+				// a resolving ability remembers may just have been moved by it.
+				return r.K == "c" && r.I == id && (r.Z == z || rc.own == nil)
+			})
+		}, nil
 	}
 	switch p {
 	case "YouCtrl", "YouControl":
@@ -145,7 +222,7 @@ func compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.Owner == rc.you })
 	case "OppOwn", "YouDontOwn":
 		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.Owner != rc.you })
-	case "Self":
+	case "Self", "StrictlySelf", "EffectSource":
 		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.ID == rc.src.I })
 	case "Other", "StrictlyOther":
 		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.ID != rc.src.I })
@@ -154,12 +231,10 @@ func compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	case "untapped":
 		return card(func(_ *Game, c *Card, _ *rctx) bool { return !c.Tapped })
 	case "token":
-		return card(func(_ *Game, c *Card, _ *rctx) bool { return strings.HasPrefix(c.Def, "token:") })
-	case "nonToken", "!token":
-		return card(func(_ *Game, c *Card, _ *rctx) bool { return !strings.HasPrefix(c.Def, "token:") })
+		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Token })
 	case "attacking":
 		return func(g *Game, id int, _ *rctx) bool { return g.attackIndex(id) >= 0 }, nil
-	case "nonattacking", "!attacking", "notattacking":
+	case "nonattacking", "notattacking":
 		return func(g *Game, id int, _ *rctx) bool { return g.attackIndex(id) < 0 }, nil
 	case "blocking":
 		return func(g *Game, id int, _ *rctx) bool { return g.blocking(id) >= 0 }, nil
@@ -172,22 +247,73 @@ func compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		}, nil
 	case "EnchantedBy", "EquippedBy", "AttachedBy":
 		return func(g *Game, id int, rc *rctx) bool {
-			src := &g.S.Cards[rc.src.I]
-			a := src.Att
-			if src.Z != rc.src.Z && src.Last != nil {
-				a = src.Last.Att
-			}
+			a := g.attachedTo(rc.src)
 			return a != nil && a.K == "c" && a.I == id
 		}, nil
 	case "IsRemembered":
-		return card(func(_ *Game, c *Card, rc *rctx) bool {
-			return rc.it != nil && slices.ContainsFunc(rc.it.Mem, func(r Ref) bool { return r.K == "c" && r.I == c.ID })
-		})
+		return in("Remembered")
+	case "IsImprinted":
+		return in("Imprinted")
+	case "ChosenCard", "ChosenCardStrict":
+		return in("ChosenCard")
+	case "ExiledWithSource":
+		return in("ExiledWith")
+	case "targetedBy":
+		return in("Targeted")
+	case "Attached":
+		return func(g *Game, id int, rc *rctx) bool {
+			at := g.S.Cards[id].Att
+			return at != nil && at.K == "c" && at.I == rc.src.I
+		}, nil
+	case "ChosenType":
+		return func(g *Game, id int, rc *rctx) bool {
+			t := g.notes(rc.src).Type
+			return t != "" && g.look(id, rc).Is(t)
+		}, nil
+	case "ChosenColor":
+		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Colors&g.notes(rc.src).Color != 0 }, nil
+	case "NamedCard":
+		return func(g *Game, id int, rc *rctx) bool { return g.name(id) == g.notes(rc.src).Name }, nil
+	case "HasCounters":
+		return card(func(_ *Game, c *Card, _ *rctx) bool { return len(c.Counters) > 0 })
+	case "attackedThisTurn":
+		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidAttack != 0 })
+	case "blockedThisTurn":
+		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidBlock != 0 })
+	case "wasDealtDamageThisTurn":
+		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&WasDamaged != 0 })
+	case "attackingYou":
+		return func(g *Game, id int, rc *rctx) bool {
+			i := g.attackIndex(id)
+			return i >= 0 && g.S.Attacks[i].Target == PlayerRef(rc.you)
+		}, nil
+	case "blockingSource", "blockedBySource":
+		return func(g *Game, id int, rc *rctx) bool {
+			a, b := rc.src.I, id
+			if p == "blockedBySource" {
+				a, b = b, a
+			}
+			i := g.attackIndex(a)
+			return i >= 0 && i == g.blocking(b)
+		}, nil
+	case "sameName":
+		return func(g *Game, id int, rc *rctx) bool { return g.name(id) == g.name(rc.src.I) }, nil
+	case "RememberedPlayerCtrl", "TargetedPlayerCtrl", "TargetedPlayerOwn", "RememberedPlayerOwn":
+		who := map[bool]string{true: "RememberedPlayer", false: "TargetedPlayer"}[p[0] == 'R']
+		return func(g *Game, id int, rc *rctx) bool {
+			x := g.lookCtrl(id, rc)
+			if strings.HasSuffix(p, "Own") {
+				x = g.S.Cards[id].Owner
+			}
+			return slices.Contains(g.defined(rc, who), PlayerRef(x))
+		}, nil
+	case "DefenderCtrl":
+		return func(g *Game, id int, rc *rctx) bool { return g.lookCtrl(id, rc) != g.S.Active }, nil
 	case "enchanted", "equipped":
 		want := map[string]string{"enchanted": "Aura", "equipped": "Equipment"}[p]
 		return func(g *Game, id int, _ *rctx) bool {
 			for _, x := range g.S.Field {
-				if a := g.S.Cards[x].Att; a != nil && a.K == "c" && a.I == id && g.DB.Get(g.S.Cards[x].Def).Is(want) {
+				if a := g.S.Cards[x].Att; a != nil && a.K == "c" && a.I == id && g.Chars(x).Is(want) {
 					return true
 				}
 			}
@@ -214,7 +340,7 @@ func compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 			return c.Is("Artifact") || c.Is("Legendary") || c.Is("Saga")
 		}, nil
 	case "ThisTurnEntered":
-		return card(func(g *Game, c *Card, _ *rctx) bool { return c.Sick })
+		return card(func(g *Game, c *Card, _ *rctx) bool { return c.Since == g.S.Turn })
 	case "TopLibrary":
 		return card(func(g *Game, c *Card, _ *rctx) bool {
 			l := g.S.Players[c.Owner].Library
@@ -223,23 +349,47 @@ func compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	case "kicked":
 		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Kicked })
 	}
-	if k, ok := strings.CutPrefix(p, "without"); ok {
-		if b, ok := parseKW(k); ok {
-			return func(g *Game, id int, rc *rctx) bool { return !g.look(id, rc).Has(b) }, nil
+	for _, w := range []string{"without", "with", "hasKeyword"} {
+		k, ok := strings.CutPrefix(p, w)
+		if !ok {
+			continue
 		}
-	} else if k, ok := strings.CutPrefix(p, "with"); ok {
 		if b, ok := parseKW(k); ok {
-			return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Has(b) }, nil
+			return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Has(b) == (w != "without") }, nil
+		}
+		if isTextKeyword(k) || knownKeyword(k) {
+			return func(g *Game, id int, rc *rctx) bool { return g.hasKeyword(g.look(id, rc), k) == (w != "without") }, nil
 		}
 	}
+	for _, w := range []string{"ControlledBy ", "OwnedBy "} {
+		if n, ok := strings.CutPrefix(p, w); ok {
+			who, err := definedFunc(n)
+			if err != nil {
+				return nil, err
+			}
+			return func(g *Game, id int, rc *rctx) bool {
+				x := ternary(w == "OwnedBy ", g.S.Cards[id].Owner, g.lookCtrl(id, rc))
+				return slices.ContainsFunc(who(g, rc), func(r Ref) bool {
+					return r == PlayerRef(x) || r.K == "c" && g.ctrlLast(r) == x // "that player or that planeswalker's controller"
+				})
+			}, nil
+		}
+	}
+	if z, ok := strings.CutPrefix(p, "inZone"); ok && zoneNames[z] != NoZone {
+		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == zoneNames[z] })
+	}
+	if z, ok := strings.CutPrefix(p, "ThisTurnEnteredFrom_"); ok && zoneNames[z] != NoZone {
+		return card(func(g *Game, c *Card, _ *rctx) bool { return c.Since == g.S.Turn && c.From == zoneNames[z] })
+	}
 	if n, ok := strings.CutPrefix(p, "named"); ok {
-		return func(g *Game, id int, _ *rctx) bool { return g.DB.Get(g.S.Cards[id].Def).Name == n }, nil
+		return func(g *Game, id int, _ *rctx) bool { return g.name(id) == n }, nil
 	}
 	if r, ok := strings.CutPrefix(p, "counters_"); ok {
 		op, kind, _ := strings.Cut(r, "_")
-		if len(op) < 3 || amountErr(nil, op[2:]) != nil {
+		if len(op) < 3 {
 			return nil, fmt.Errorf("property %s", p)
 		}
+		f.use(op[2:])
 		return func(g *Game, id int, rc *rctx) bool {
 			c := &g.S.Cards[id]
 			n := c.Counters[kind]
@@ -259,6 +409,7 @@ func compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		default:
 			continue
 		}
+		f.use(r[2:])
 		return func(g *Game, id int, rc *rctx) bool {
 			c, n := g.look(id, rc), 0
 			switch m {
@@ -272,19 +423,20 @@ func compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 			return compare(g, rc, n, r)
 		}, nil
 	}
-	neg := false
-	q := p
 	for _, pre := range []string{"non", "!"} {
-		if r, ok := strings.CutPrefix(q, pre); ok {
-			neg, q = true, r
-			break
+		if r, ok := strings.CutPrefix(p, pre); ok {
+			t, err := f.compileProp(r)
+			if err != nil {
+				return nil, fmt.Errorf("property %s", p)
+			}
+			return func(g *Game, id int, rc *rctx) bool { return !t(g, id, rc) }, nil
 		}
 	}
-	if b, ok := colorNames[strings.ToLower(q)]; ok {
-		return func(g *Game, id int, rc *rctx) bool { return (g.look(id, rc).Colors&b != 0) != neg }, nil
+	if b, ok := colorNames[strings.ToLower(p)]; ok {
+		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Colors&b != 0 }, nil
 	}
-	if notCreatureTypes[q] || knownSubtypes[q] {
-		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Is(q) != neg }, nil
+	if notCreatureTypes[p] || knownSubtypes[p] {
+		return typeTest(p), nil
 	}
 	return nil, fmt.Errorf("property %s", p)
 }
@@ -305,22 +457,18 @@ func RegisterSubtypes(types []string) {
 // CMC is a card's mana value; on the stack it counts X.
 func (g *Game) CMC(id int) int {
 	c := &g.S.Cards[id]
-	d := g.DB.Get(c.Def)
+	d := g.def(id)
+	if c.As == "" && c.Side == 1 && d.AltMode == "DoubleFaced" {
+		d = d.Alt // a transformed permanent has its front's mana value
+	}
 	n := d.Cost.CMC()
+	if d.AltMode == "Split" && c.Zone != StackZone && c.As == "" {
+		n += d.Alt.Cost.CMC()
+	}
 	if c.Zone == StackZone {
 		n += d.Cost.X * c.X
 	}
 	return n
-}
-
-func (g *Game) countValid(rc *rctx, f string, z Zone) (n int) {
-	fl := getFilter(f)
-	for _, id := range g.zoneCards(z) {
-		if fl.card(g, id, rc) {
-			n++
-		}
-	}
-	return
 }
 
 // zoneCards lists every card in a zone, both players' together.
@@ -349,321 +497,10 @@ func (g *Game) zoneCards(z Zone) []int {
 	return nil
 }
 
-// rctx is the context an expression is read in: who "you" is, what the source
-// is, and, while something resolves, which stack item and which of its parts.
-type rctx struct {
-	src  Ref
-	you  int
-	it   *Item
-	part int
-	last bool // read the last known characteristics of cards that have left
-}
-
-// amount evaluates a number in a script: a literal, "X", or the name of an SVar
-// that holds a Count$ expression. amountErr accepts exactly what this handles.
-func (g *Game) amount(rc *rctx, s string) int {
-	neg := false
-	if strings.HasPrefix(s, "+") {
-		s = s[1:]
-	} else if strings.HasPrefix(s, "-") {
-		s, neg = s[1:], true
-	}
-	n := 0
-	if v, err := strconv.Atoi(s); err == nil {
-		n = v
-	} else {
-		d := g.DB.Get(g.S.Cards[rc.src.I].Def)
-		if rc.it != nil {
-			d = g.DB.Get(rc.it.Def)
-		}
-		if e, ok := d.SVars[s]; ok {
-			n = g.eval(rc, e)
-		} else {
-			n = g.eval(rc, s)
-		}
-	}
-	if neg {
-		return -n
-	}
-	return n
-}
-
-func mathOps(e string) (string, []string) {
-	f := strings.Split(e, "/")
-	return f[0], f[1:]
-}
-
-func (g *Game) eval(rc *rctx, e string) int {
-	e, ops := mathOps(e)
-	n := g.evalBase(rc, e)
-	for _, op := range ops {
-		k, a, _ := strings.Cut(op, ".")
-		v := 0
-		if a != "" {
-			v = g.amount(rc, a)
-		}
-		switch k {
-		case "Plus":
-			n += v
-		case "Minus":
-			n -= v
-		case "NMinus":
-			n = v - n
-		case "Times":
-			n *= v
-		case "Twice":
-			n *= 2
-		case "Thrice":
-			n *= 3
-		case "HalfUp":
-			n = (n + 1) / 2
-		case "HalfDown":
-			n /= 2
-		case "Negative":
-			n = -n
-		case "LimitMax":
-			n = min(n, v)
-		case "LimitMin":
-			n = max(n, v)
-		}
-	}
-	return n
-}
-
-func (g *Game) cardNumber(r Ref, what string) int {
-	c := g.charsLast(r)
-	switch what {
-	case "CardPower":
-		return c.P
-	case "CardToughness":
-		return c.T
-	case "CardManaCost":
-		return g.CMC(r.I)
-	case "Amount":
-		return 1
-	}
-	if k, ok := strings.CutPrefix(what, "CardCounters."); ok {
-		card := &g.S.Cards[r.I]
-		if card.Z != r.Z && card.Last != nil {
-			return card.Last.Counters[k]
-		}
-		return card.Counters[k]
-	}
-	return 0
-}
-
-func (g *Game) evalBase(rc *rctx, e string) int {
-	s := g.S
-	kind, arg, _ := strings.Cut(e, "$")
-	switch kind {
-	case "Number":
-		n, _ := strconv.Atoi(arg)
-		return n
-	case "SVar":
-		return g.amount(rc, arg)
-	case "TriggerCount":
-		if rc.it != nil && rc.it.Trig != nil {
-			return rc.it.Trig.N
-		}
-		return 0
-	case "Targeted", "ParentTargeted", "TriggeredCard", "Sacrificed", "Remembered", "Discarded", "Enchanted", "Equipped":
-		if kind == "ParentTargeted" {
-			kind = "Targeted"
-		}
-		rs := g.defined(rc, kind)
-		if kind == "Sacrificed" || kind == "Discarded" {
-			rs = nil
-			if rc.it != nil {
-				rs = rc.it.Paid
-			}
-		}
-		n := 0
-		for _, r := range rs {
-			if r.K == "c" {
-				n += g.cardNumber(r, arg)
-			}
-		}
-		return n
-	case "Count":
-	default:
-		return 0
-	}
-	me, opp := &s.Players[rc.you], &s.Players[1-rc.you]
-	switch arg {
-	case "xPaid":
-		if rc.it != nil && rc.it.Kind != "trigger" {
-			return rc.it.X
-		}
-		return s.Cards[rc.src.I].X
-	case "YourLifeTotal":
-		return me.Life
-	case "OppGreatestLifeTotal":
-		return opp.Life
-	case "InYourHand":
-		return len(me.Hand)
-	case "InOppHand":
-		return len(opp.Hand)
-	case "InYourGraveyard":
-		return len(me.Grave)
-	case "InYourLibrary":
-		return len(me.Library)
-	case "LifeYouGainedThisTurn":
-		return me.Gained
-	case "LifeOppsLostThisTurn":
-		return opp.Lost
-	case "YouDrewThisTurn":
-		return me.Drawn
-	case "AttackersDeclared":
-		if s.Active == rc.you {
-			return len(s.Attacks)
-		}
-		return 0
-	case "Domain":
-		n := 0
-		for _, t := range []string{"Plains", "Island", "Swamp", "Mountain", "Forest"} {
-			if g.countValid(rc, "Land.YouCtrl+"+t, Battlefield) > 0 {
-				n++
-			}
-		}
-		return n
-	}
-	if strings.HasPrefix(arg, "Card") {
-		return g.cardNumber(rc.src, arg)
-	}
-	if r, ok := strings.CutPrefix(arg, "Kicked."); ok {
-		a, b, _ := strings.Cut(r, ".")
-		if s.Cards[rc.src.I].Kicked || rc.it != nil && rc.it.Kicked {
-			return g.amount(rc, a)
-		}
-		return g.amount(rc, b)
-	}
-	if n, a, b, op, ok := countCompare(arg); ok {
-		if compare(g, rc, g.amount(rc, n), op) {
-			return g.amount(rc, a)
-		}
-		return g.amount(rc, b)
-	}
-	if k, f, ok := strings.Cut(arg, " "); ok {
-		if z, ok := countZone(k); ok {
-			return g.countValid(rc, f, z)
-		}
-	}
-	return 0
-}
-
-// countCompare splits "Compare Y GE3.4.2": if Y is at least 3 then 4, else 2.
-func countCompare(arg string) (n, yes, no, op string, ok bool) {
-	r, ok := strings.CutPrefix(arg, "Compare ")
-	if !ok {
-		return
-	}
-	n, r, _ = strings.Cut(r, " ")
-	f := strings.Split(r, ".")
-	if len(f) != 3 || len(f[0]) < 3 {
-		return n, "", "", "", false
-	}
-	return n, f[1], f[2], f[0], true
-}
-
-func countZone(k string) (Zone, bool) {
-	z, ok := strings.CutPrefix(k, "Valid")
-	if !ok {
-		return NoZone, false
-	}
-	if z == "" {
-		return Battlefield, true
-	}
-	zn, ok := zoneNames[z]
-	return zn, ok
-}
-
-// amountErr reports why an amount cannot be evaluated. d is nil where no SVar may be used.
-func amountErr(d *CardDef, s string) error {
-	s = strings.TrimLeft(s, "+-")
-	if _, err := strconv.Atoi(s); err == nil {
-		return nil
-	}
-	if d == nil {
-		// Filters are compiled without a card, so an SVar's name is trusted here
-		// and the card's own SVars are checked by Validate.
-		if s == "X" || s == "Y" || s == "Z" {
-			return nil
-		}
-		return fmt.Errorf("amount %s", s)
-	}
-	e, ok := d.SVars[s]
-	if !ok {
-		e = s
-	}
-	base, ops := mathOps(e)
-	for _, op := range ops {
-		k, a, _ := strings.Cut(op, ".")
-		switch k {
-		case "Plus", "Minus", "NMinus", "Times", "LimitMax", "LimitMin":
-			if a == s {
-				return fmt.Errorf("amount loop")
-			}
-			if err := amountErr(d, a); err != nil {
-				return err
-			}
-		case "Twice", "Thrice", "HalfUp", "HalfDown", "Negative":
-		default:
-			return fmt.Errorf("math %s", k)
-		}
-	}
-	kind, arg, _ := strings.Cut(base, "$")
-	cardNum := func(a string) bool {
-		return a == "CardPower" || a == "CardToughness" || a == "CardManaCost" || strings.HasPrefix(a, "CardCounters.") && a != "CardCounters.ALL"
-	}
-	switch kind {
-	case "Number":
-		return nil
-	case "SVar":
-		return amountErr(d, arg)
-	case "TriggerCount":
-		if arg == "DamageAmount" || arg == "LifeAmount" || arg == "Amount" {
-			return nil
-		}
-	case "Targeted", "ParentTargeted", "TriggeredCard", "Sacrificed", "Remembered", "Discarded", "Enchanted", "Equipped":
-		if arg == "Amount" || cardNum(arg) {
-			return nil
-		}
-	case "Count":
-		switch arg {
-		case "xPaid", "YourLifeTotal", "OppGreatestLifeTotal", "InYourHand", "InOppHand", "InYourGraveyard", "InYourLibrary",
-			"LifeYouGainedThisTurn", "LifeOppsLostThisTurn", "YouDrewThisTurn", "AttackersDeclared", "Domain":
-			return nil
-		}
-		if cardNum(arg) {
-			return nil
-		}
-		if r, ok := strings.CutPrefix(arg, "Kicked."); ok {
-			a, b, _ := strings.Cut(r, ".")
-			if err := amountErr(d, a); err != nil {
-				return err
-			}
-			return amountErr(d, b)
-		}
-		if n, a, b, op, ok := countCompare(arg); ok {
-			for _, x := range []string{n, a, b, op[2:]} {
-				if x == s {
-					return fmt.Errorf("amount loop")
-				}
-				if err := amountErr(d, x); err != nil {
-					return err
-				}
-			}
-			return nil
-		}
-		if k, f, ok := strings.Cut(arg, " "); ok {
-			if _, ok := countZone(k); ok {
-				return getFilter(f).err
-			}
-		}
-	}
-	return fmt.Errorf("amount %s", strings.SplitN(base, " ", 2)[0])
-}
-
 // ForgetFilters drops compiled filters. A browser learns cards as it goes, and a
 // filter that named a creature type nobody had yet would otherwise stay invalid.
-func ForgetFilters() { filterCache.Clear() }
+func ForgetFilters() {
+	filterCache.Clear()
+	numberCache.Clear()
+	whoCache.Clear()
+}

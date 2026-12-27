@@ -1,0 +1,452 @@
+package engine
+
+import (
+	"fmt"
+	"slices"
+	"strconv"
+	"strings"
+)
+
+// Every script feature is declared once, next to the code that runs it: an
+// effect, trigger mode, static ability or replacement event lists the
+// parameters it understands, each with its kind. Validate has no knowledge of
+// its own; it checks a card's lines against these declarations.
+//
+// A kind says how a value is read:
+//
+//	num      an amount            valid    a filter for cards or players
+//	who      a Defined$ name      zone     one or more zones
+//	kw       keywords             counter  a counter type
+//	token    token scripts        types    card types to add
+//	colors   colours              dur      how long it lasts
+//	flag     True or False        cmp      a comparison such as GE3
+//	sub(s)   effect lines         trigs, stats, repls  lines of those sorts
+//	cost     a cost               text     words for people, or hints for Forge's AI
+//	a|b|c    exactly one of these words
+type spec map[string]string
+
+func parseSpec(s ...string) spec {
+	sp := spec{}
+	for _, f := range strings.Fields(strings.Join(s, " ")) {
+		n, k, ok := strings.Cut(f, ":")
+		if !ok {
+			k = "flag"
+		}
+		for _, x := range strings.Split(n, ",") {
+			sp[x] = k
+		}
+	}
+	return sp
+}
+
+func (s spec) kind(p string) string {
+	if k, ok := s[p]; ok {
+		return k
+	}
+	return commonParams[p]
+}
+
+// commonParams are understood by abilities of every sort. The code that reads
+// them is runParts, presentOK, conditionOK and buildParts.
+var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub Defined:who ValidTgts:valid TargetMin,TargetMax:num TargetUnique,ThisDefinedAndTgts:tgt
+	SorcerySpeed,PlayerTurn,OpponentTurn ActivationZone:azone ActivationLimit:num Planeswalker,Ultimate:text
+	IsPresent,IsPresent2:valid PresentCompare,PresentCompare2:cmp PresentZone:zone PresentDefined:who CheckSVar:num SVarCompare:cmp
+	ConditionPresent:valid ConditionDefined:who ConditionCompare,ConditionSVarCompare:cmp ConditionZone:zone ConditionCheckSVar:num Condition:cond
+	Cycling Optional:optional OptionalDecider:who UnlessCost:cost UnlessPayer:who UnlessSwitched RememberTargets IsCurse
+	SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
+	SelectPrompt,AIPhyrexianPayment,AIPreference,AIActivateLast,AIMaxTgtsCount,UnlessAI,SacMessage,AIValid,ValidDescription,ShowCurrentCard:text
+	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,ActivationPhases:text`)
+
+// Validate lists every reason the engine cannot play a card faithfully. An empty
+// result means that every line of its script is declared and implemented.
+func (db *DB) Validate(d *CardDef) []string {
+	c := &checker{db: db}
+	c.face(d)
+	if d.Alt != nil {
+		switch d.AltMode {
+		case "DoubleFaced", "Modal", "Split", "Adventure", "Omen", "Flip":
+		default:
+			c.bad("faces %s", d.AltMode)
+		}
+		c.face(d.Alt)
+	} else if d.AltMode != "" {
+		c.bad("faces %s", d.AltMode)
+	}
+	return c.why
+}
+
+type checker struct {
+	db  *DB
+	d   *CardDef
+	why []string
+}
+
+func (c *checker) bad(f string, a ...any) {
+	if s := fmt.Sprintf(f, a...); !slices.Contains(c.why, s) {
+		c.why = append(c.why, s)
+	}
+}
+
+func (c *checker) face(d *CardDef) {
+	c.d = d
+	c.why = append(c.why, d.problem...)
+	for _, t := range []string{"Battle", "Class", "Room", "Dungeon", "Plane", "Phenomenon", "Scheme", "Vanguard", "Conspiracy", "Case", "Attraction", "Contraption", "Fortification", "Siege"} {
+		if d.Is(t) {
+			c.bad("type %s", t)
+		}
+	}
+	for _, a := range d.subs {
+		e, ok := effects[a.API]
+		if !ok {
+			c.bad("effect %s", a.API)
+			continue
+		}
+		c.params(a.API, e.spec, a.P)
+		c.cost(a.Cost)
+		if a.API == "Mana" {
+			c.mana(a)
+		}
+		if a.API == "DelayedTrigger" {
+			c.trigger(d.trigs[a.Key], true)
+		}
+	}
+	for k, t := range d.trigs {
+		if d.subs[k] == nil || d.subs[k].API != "DelayedTrigger" {
+			c.trigger(t, false)
+		}
+	}
+	for _, s := range d.stats {
+		sp, ok := staticModes[s.Mode]
+		if !ok {
+			c.bad("static %s", s.Mode)
+			continue
+		}
+		c.params(s.Mode+" static", sp, s.P)
+		if z := s.P["AffectedZone"]; z != "" && z != "Battlefield" && s.Mode == "Continuous" {
+			for p := range s.P {
+				if strings.HasPrefix(p, "Add") || strings.HasPrefix(p, "Set") || strings.HasPrefix(p, "Remove") {
+					c.bad("static %s in %s", p, z)
+				}
+			}
+		}
+		if s.Mode == "Continuous" && !s.P.has("Affected") && !s.P.has("AffectedDefined") && !s.P.is("CharacteristicDefining") {
+			c.bad("static affects nothing")
+		}
+	}
+	for _, r := range d.repls {
+		m, ok := replaceEvents[r.Event]
+		if !ok {
+			c.bad("replacement %s", r.Event)
+			continue
+		}
+		c.params(r.Event+" replacement", m.spec, r.P)
+		if r.Body == nil && !r.P.is("Prevent") && r.P["Layer"] != "CantHappen" && !r.P.is("Skip") {
+			c.bad("replacement without body")
+		}
+		if z := r.P["ActiveZones"]; z != "" && !strings.Contains(z, "Battlefield") && z != "Command" && !strings.Contains(r.P["ValidCard"], "Self") {
+			c.bad("replacement from %s", z)
+		}
+	}
+	for _, k := range d.Keywords {
+		n, arg, _ := strings.Cut(k, ":")
+		first, _, _ := strings.Cut(arg, ":")
+		switch n {
+		case "Enchant":
+			c.value("valid", first)
+		case "Kicker", "Flashback":
+			if n == "Kicker" && strings.Contains(arg, ":") {
+				c.bad("two kickers")
+			}
+			c.value("cost", first)
+		}
+	}
+	if d.Loyalty != "" {
+		c.value("num", d.Loyalty)
+	}
+	if (d.Is("Instant") || d.Is("Sorcery")) && d.Spell == nil {
+		c.bad("spell without effect")
+	}
+	if d.Is("Aura") && d.enchants() == "" {
+		c.bad("aura without enchant")
+	}
+	if d.Is("Creature") && !d.Token && d.P == "" {
+		c.bad("no power")
+	}
+}
+
+func (c *checker) params(what string, sp spec, p Params) {
+	for k, v := range p {
+		kind := sp.kind(k)
+		if kind == "" {
+			c.bad("%s param %s", what, k)
+			continue
+		}
+		c.value(kind, v)
+	}
+}
+
+func (c *checker) trigger(t *Trigger, delayed bool) {
+	m, ok := triggerModes[t.Mode]
+	if !ok {
+		c.bad("trigger %s", t.Mode)
+		return
+	}
+	for k, v := range t.P {
+		kind := m.spec.kind(k)
+		if kind == "" && delayed {
+			kind = effects["DelayedTrigger"].spec.kind(k)
+		}
+		if kind == "" {
+			c.bad("%s trigger param %s", t.Mode, k)
+			continue
+		}
+		c.value(kind, v)
+	}
+	for _, z := range strings.Split(t.P["TriggerZones"], ",") {
+		// Only the battlefield, graveyards and the card that something happens to are looked at.
+		if z != "" && z != "Battlefield" && z != "Graveyard" && !strings.Contains(t.P["ValidCard"], "Self") {
+			c.bad("trigger from %s", z)
+		}
+	}
+}
+
+// value checks one parameter against its kind.
+func (c *checker) value(kind, v string) {
+	if k, ok := eventKinds[kind]; ok {
+		kind = k
+	}
+	switch kind {
+	case "text", "sub", "subs", "trigs", "stats", "repls":
+	case "flag":
+		if v != "True" && v != "False" {
+			c.bad("flag %s", v)
+		}
+	case "num":
+		if err := amountErr(c.d, v); err != nil {
+			c.bad("%v", err)
+		}
+	case "numall":
+		if v != "All" {
+			c.value("num", v)
+		}
+	case "cmp":
+		if len(v) < 3 {
+			c.bad("comparison %s", v)
+		} else {
+			c.value("num", v[2:])
+		}
+	case "valid":
+		f := getFilter(strings.ReplaceAll(v, ";", ","))
+		if f.err != nil {
+			c.bad("%v", f.err)
+		}
+		for _, n := range f.uses {
+			if err := amountErr(c.d, n); err != nil {
+				c.bad("%v", err)
+			}
+		}
+	case "sacvalid":
+		if v != "Self" {
+			c.value("valid", v)
+		}
+	case "each":
+		for _, f := range eachTypes(v) {
+			c.value("valid", f)
+		}
+	case "who":
+		if _, err := definedFunc(v); err != nil {
+			c.bad("%v", err)
+		}
+	case "zone":
+		for _, z := range strings.Split(v, ",") {
+			if _, ok := zoneNames[z]; !ok && z != "Any" && z != "All" && z != "Command" {
+				c.bad("zone %s", z)
+			}
+		}
+	case "ezone":
+		for _, z := range strings.Split(v, ",") {
+			if z != "Battlefield" && z != "All" && z != "Command" && z != "Stack" && z != "Graveyard" {
+				c.bad("static in %s", z)
+			}
+		}
+	case "counterall":
+		if v != "All" {
+			c.value("counter", v)
+		}
+	case "lose":
+		for _, w := range strings.Split(v, ",") {
+			switch w {
+			case "EOT", "LeavesPlay", "LoseControl", "Untap", "EndOfCombat", "UntilTheEndOfYourNextTurn":
+			default:
+				c.bad("control until %s", w)
+			}
+		}
+	case "gains":
+		if v != "Choice" && v != "ChosenColor" && v != "AnyColor" {
+			c.value("colors", v)
+		}
+	case "never":
+		c.bad("restriction %s", strings.SplitN(v, ".", 2)[0])
+	case "unlimited":
+		if v != "Unlimited" {
+			c.value("num", v)
+		}
+	case "azone":
+		if v != "Battlefield" && v != "Hand" && v != "Graveyard" {
+			c.bad("ability in %s", v)
+		}
+	case "kw":
+		for _, k := range splitKW(v) {
+			if !c.db.knowsKeyword(k) {
+				c.bad("grants %s", strings.SplitN(k, ":", 2)[0])
+			}
+		}
+	case "kwbits":
+		for _, k := range splitKW(v) {
+			if _, ok := parseKW(k); !ok {
+				c.bad("removes %s", k)
+			}
+		}
+	case "counter":
+		if !knowsCounter(v) {
+			c.bad("counter %s", v)
+		}
+	case "token":
+		for _, t := range strings.Split(v, ",") {
+			if c.db.Get(TokenKey(strings.TrimSpace(t))) == unknownCard {
+				c.bad("token")
+			}
+		}
+	case "types":
+		if strings.Contains(v, "Chosen") || strings.Contains(v, "AllCreature") || strings.Contains(v, "All") {
+			c.bad("chosen type")
+		}
+	case "colors":
+		if v == "Colorless" || v == "All" || v == "ChosenColor" {
+			return
+		}
+		for _, x := range names(v) {
+			if colorNames[strings.ToLower(x)] == 0 {
+				c.bad("colour %s", x)
+			}
+		}
+	case "dur":
+		if _, ok := durations[v]; !ok {
+			c.bad("duration %s", v)
+		}
+	case "cond":
+		if conditions[v] == nil {
+			c.bad("condition %s", v)
+		}
+	case "phase":
+		for _, n := range strings.Split(v, ",") {
+			if !slices.ContainsFunc([]Phase{Upkeep, Draw, Main1, Main2, BeginCombat, EndCombat, End}, func(p Phase) bool { return phaseIs(n, p) }) {
+				c.bad("phase %s", n)
+			}
+		}
+	case "optional":
+		if v != "True" && v != "You" {
+			c.value("who", v)
+		}
+	case "tgt":
+		if v != "True" && v != "Self" {
+			c.bad("target rule %s", v)
+		}
+	case "cost":
+		if v == "X" || v == "Y" {
+			c.value("num", v)
+			return
+		}
+		k, err := parseCost(v)
+		if err != nil {
+			c.bad("unless %v", err)
+		}
+		c.cost(k)
+	case "libpos":
+		if v != "0" && v != "-1" {
+			c.bad("library position")
+		}
+	case "produced":
+	default:
+		if !slices.Contains(strings.Split(kind, "|"), v) {
+			c.bad("value %s", v)
+		}
+	}
+}
+
+func (c *checker) cost(k Cost) {
+	for _, p := range k.Parts {
+		if p.N == "X" && c.d.payX() {
+			// chosen as it is paid
+		} else {
+			c.value("num", p.N)
+		}
+		switch p.Kind {
+		case "PayLife":
+		case "SubCounter", "AddCounter":
+			if !knowsCounter(p.Filter) {
+				c.bad("cost counters")
+			}
+		default:
+			if p.Filter != "CARDNAME" && p.Filter != "NICKNAME" && !(p.Kind == "Discard" && (p.Filter == "Random" || p.Filter == "Hand")) {
+				if p.Filter == "OriginalHost" {
+					c.bad("cost %s", p.Filter)
+				} else {
+					c.value("valid", p.Filter)
+				}
+			}
+		}
+	}
+}
+
+func (c *checker) mana(a *Ability) {
+	u, ok := parseProduced(a.P["Produced"])
+	if !ok {
+		c.bad("mana %s", strings.SplitN(a.P["Produced"], " ", 2)[0])
+	}
+	if a.Kind != "AB" {
+		return
+	}
+	if a.Cost.Mana.CMC()+a.Cost.Mana.X > 0 || !a.Cost.Tap && len(a.Cost.Parts) == 0 {
+		c.bad("mana ability cost")
+	}
+	for _, p := range a.Cost.Parts {
+		if !(p.Kind == "Sac" && p.Filter == "CARDNAME" || p.Kind == "PayLife" && p.N == "1" || p.Kind == "SubCounter" && p.N == "1") {
+			c.bad("mana ability cost")
+		}
+	}
+	if a.P["ActivationZone"] != "" || len(u) == 0 {
+		c.bad("mana ability zone")
+	}
+}
+
+func knowsCounter(k string) bool {
+	switch k {
+	case "", "ANY", "ALL", "SHIELD", "FINALITY", "FLYING", "FIRST STRIKE", "DEATHTOUCH", "LIFELINK", "TRAMPLE", "VIGILANCE", "REACH", "MENACE", "HASTE", "HEXPROOF",
+		"INDESTRUCTIBLE", "DOUBLE STRIKE", "EXALTED", "DEFENSE", "ENERGY", "EXPERIENCE", "POISON", "RAD", "TICKET":
+		return false // these have rules of their own that are not implemented
+	}
+	return k == strings.ToUpper(k) && !strings.ContainsAny(k, " ,&")
+}
+
+// payX reports whether X in this card's costs is a number the player chooses.
+func (d *CardDef) payX() bool {
+	x, ok := d.SVars["X"]
+	return !ok || x == "Count$xPaid"
+}
+
+func (c Cost) withX(x int) Cost {
+	c.Mana.Generic += x * c.Mana.X
+	c.Mana.X = 0
+	c.Parts = slices.Clone(c.Parts)
+	for i := range c.Parts {
+		if c.Parts[i].N == "X" {
+			c.Parts[i].N = strconv.Itoa(x)
+		}
+	}
+	return c
+}
+
+func (c Cost) hasX(d *CardDef) bool {
+	return c.Mana.X > 0 || d.payX() && slices.ContainsFunc(c.Parts, func(p CostPart) bool { return p.N == "X" })
+}

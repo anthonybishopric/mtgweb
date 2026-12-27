@@ -23,7 +23,7 @@ func board(t *testing.T, a, b side) *Game {
 					t.Fatalf("no card %q", n)
 				}
 				id := len(s.Cards)
-				s.Cards = append(s.Cards, Card{ID: id, Def: n, Owner: p, Ctrl: p, Zone: z})
+				s.Cards = append(s.Cards, Card{ID: id, Def: n, Owner: p, Ctrl: p, Base: p, Zone: z})
 				ids = append(ids, id)
 			}
 			return

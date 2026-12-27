@@ -78,6 +78,38 @@ type Card struct {
 	X        int            `json:"x,omitempty"`
 	Used     map[string]int `json:"used,omitempty"` // activations this turn, by ability
 	Last     *Last          `json:"last,omitempty"`
+
+	Token bool   `json:"tok,omitempty"`  // stops existing outside the battlefield and stack
+	Side  int    `json:"side,omitempty"` // 1 while its other face is up
+	As    string `json:"as,omitempty"`   // the definition it is a copy of
+	Base  int    `json:"base,omitempty"` // who controls it when no effect says otherwise
+	Notes *Notes `json:"notes,omitempty"`
+	From  Zone   `json:"from,omitempty"`  // where it was before
+	Since int    `json:"since,omitempty"` // the turn it came to its zone
+	Did   uint8  `json:"did,omitempty"`   // what happened to it this turn
+	Adv   bool   `json:"adv,omitempty"`   // on an adventure: castable from exile
+	Down  int    `json:"down,omitempty"`  // face down, except to this player plus one
+}
+
+// What a card did, or had done to it, this turn.
+const (
+	DidAttack uint8 = 1 << iota
+	DidBlock
+	WasDamaged
+)
+
+// Notes is what a card's own abilities have recorded on it. Notes are shared
+// between copies of a State, so change them only through Game.note.
+type Notes struct {
+	Mem    []Ref  `json:"mem,omitempty"`  // Forge's "Remembered"
+	With   []Ref  `json:"with,omitempty"` // cards it exiled
+	Imp    []Ref  `json:"imp,omitempty"`  // imprinted
+	Cards  []Ref  `json:"cards,omitempty"`
+	Player int    `json:"p,omitempty"` // the chosen player, plus one
+	Color  uint8  `json:"col,omitempty"`
+	Type   string `json:"type,omitempty"`
+	Name   string `json:"name,omitempty"`
+	N      int    `json:"n,omitempty"`
 }
 
 // Last is what a permanent looked like as it left the battlefield.
@@ -88,6 +120,7 @@ type Last struct {
 	Tapped   bool           `json:"tap,omitempty"`
 	Att      *Ref           `json:"att,omitempty"`
 	Z        int            `json:"z"`
+	Notes    *Notes         `json:"notes,omitempty"`
 }
 
 type Player struct {
@@ -108,12 +141,15 @@ type Player struct {
 	Lost      int    `json:"lost,omitempty"`   // life this turn
 	Spells    int    `json:"spells,omitempty"` // cast this turn
 	Conceded  bool   `json:"conceded,omitempty"`
+	Turns     int    `json:"turns,omitempty"` // turns taken, this one included
+	Extra     int    `json:"extra,omitempty"` // extra turns to come
 }
 
 // Part is one node of a stack item's effect chain with the targets chosen for it.
 type Part struct {
 	Key     string `json:"key"`
 	Targets []Ref  `json:"tg,omitempty"`
+	Div     []int  `json:"div,omitempty"` // how much each target gets, when divided
 }
 
 // Item is a spell or ability on the stack.
@@ -129,60 +165,90 @@ type Item struct {
 	Flash  bool   `json:"fb,omitempty"` // cast with flashback
 	Trig   *Event `json:"trig,omitempty"`
 	Exec   string `json:"exec,omitempty"` // for delayed triggers, the ability to run
-	TKey   int    `json:"tkey,omitempty"` // which trigger of the card, plus one
+	TKey   string `json:"tkey,omitempty"` // which trigger of Def this is
 	Paid   []Ref  `json:"paid,omitempty"` // cards sacrificed or discarded as a cost
-	Mem    []Ref  `json:"mem,omitempty"`  // Forge's "Remembered"
+	Own    []Ref  `json:"own,omitempty"`  // what a delayed trigger or lasting effect was set up with
+	Eff    int    `json:"eff,omitempty"`  // the lasting effect it belongs to, rather than its source card
 	Text   string `json:"text,omitempty"`
+
+	rep *Event // the event being replaced, while a replacement effect runs
 }
 
 // Effect is a continuous effect that a resolved spell or ability made.
 type Effect struct {
-	Ref   Ref      `json:"ref"`
-	P     int      `json:"p,omitempty"`
-	T     int      `json:"t,omitempty"`
-	Set   bool     `json:"set,omitempty"` // P and T replace the base values
-	KW    KW       `json:"kw,omitempty"`
-	Text  []string `json:"text,omitempty"` // protection and landwalk
-	Types []string `json:"types,omitempty"`
-	Color uint8    `json:"color,omitempty"`
-	Steal bool     `json:"steal,omitempty"` // Prev regains control when it ends
-	Prev  int      `json:"prev,omitempty"`
-	Regen bool     `json:"regen,omitempty"` // a regeneration shield
-	Until string   `json:"until"`           // "eot", "next" (By's next turn) or "perm"
-	By    int      `json:"by"`
-	TS    int      `json:"ts"`
+	Ref    Ref      `json:"ref"`
+	P      int      `json:"p,omitempty"`
+	T      int      `json:"t,omitempty"`
+	Set    bool     `json:"set,omitempty"` // P and T replace the base values
+	KW     KW       `json:"kw,omitempty"`
+	Text   []string `json:"text,omitempty"` // protection and landwalk
+	Types  []string `json:"types,omitempty"`
+	Color  uint8    `json:"color,omitempty"`
+	Paint  bool     `json:"paint,omitempty"`  // Color replaces the old colours, even with none
+	Ctl    int      `json:"ctl,omitempty"`    // the player who controls it, plus one
+	Regen  bool     `json:"regen,omitempty"`  // a regeneration shield
+	Shield int      `json:"shield,omitempty"` // damage still to be prevented; Ref may be a player
+	Lose   bool     `json:"lose,omitempty"`   // loses all abilities
+	LoseKW KW       `json:"losekw,omitempty"`
+	Drop   bool     `json:"drop,omitempty"`   // loses its creature types
+	NoCard bool     `json:"nocard,omitempty"` // loses its card types
+	NonLeg bool     `json:"nonleg,omitempty"` // is not legendary
+	Copy   bool     `json:"copy,omitempty"`   // part of a copy effect, so it applies before anything else
+	Grants []Grant  `json:"grants,omitempty"`
+	While  *Ref     `json:"while,omitempty"` // it ends when this permanent leaves
+	Held   string   `json:"held,omitempty"`  // more ways for it to end: Untap or LoseControl of While
+	Back   Zone     `json:"back,omitempty"`  // where Ref returns to when it ends
+	Was    *string  `json:"was,omitempty"`   // what Ref was a copy of before
+	Until  string   `json:"until"`           // "eot", "eoc" (end of combat), "next" (By's next turn) or "perm"
+	By     int      `json:"by"`
+	TS     int      `json:"ts"`
 }
 
 type Attack struct {
 	Card     Ref   `json:"card"`
+	Target   Ref   `json:"at"` // the player or planeswalker under attack
 	Blockers []Ref `json:"blk,omitempty"`
 	Blocked  bool  `json:"blocked,omitempty"`
 }
 
-// Delayed is a triggered ability that a resolved effect set up for later.
-type Delayed struct {
-	Phase string `json:"phase"`
-	Turn  int    `json:"turn"` // the first turn it can happen on
-	Of    int    `json:"of"`   // only on this player's turn, or -1
-	Item  Item   `json:"item"`
+// Lasting is a set of abilities that a resolved spell or ability left behind
+// without a card to carry them: emblems, "until end of turn" rules, and delayed
+// triggers. The keys name abilities of Item.Def.
+type Lasting struct {
+	ID    int      `json:"id"`
+	Item  Item     `json:"item"` // the context its abilities are read in
+	Stats []string `json:"s,omitempty"`
+	Trigs []string `json:"t,omitempty"`
+	Repls []string `json:"r,omitempty"`
+	Once  bool     `json:"once,omitempty"` // gone after it triggers
+	Turn  int      `json:"turn,omitempty"` // the first turn it works on
+	Until string   `json:"until"`
+	While *Ref     `json:"while,omitempty"`
+	Name  string   `json:"name,omitempty"` // for an emblem
+	TS    int      `json:"ts"`
 }
 
 // Event is something that happened. Triggers match on it, and the page animates it.
 type Event struct {
-	Seq    int    `json:"seq"`
-	Mode   string `json:"m"`
-	Card   *Ref   `json:"c,omitempty"`
-	Source *Ref   `json:"src,omitempty"`
-	Target *Ref   `json:"tg,omitempty"`
-	Item   int    `json:"item,omitempty"`
-	Player int    `json:"p"`
-	N      int    `json:"n,omitempty"`
-	From   Zone   `json:"from,omitempty"`
-	To     Zone   `json:"to,omitempty"`
-	Combat bool   `json:"cb,omitempty"`
-	Phase  Phase  `json:"ph,omitempty"`
-	Alone  bool   `json:"alone,omitempty"`
-	Text   string `json:"text,omitempty"`
+	Seq    int      `json:"seq"`
+	Mode   string   `json:"m"`
+	Card   *Ref     `json:"c,omitempty"`
+	Source *Ref     `json:"src,omitempty"`
+	Target *Ref     `json:"tg,omitempty"`
+	Item   int      `json:"item,omitempty"`
+	Player int      `json:"p"`
+	N      int      `json:"n,omitempty"`
+	From   Zone     `json:"from,omitempty"`
+	To     Zone     `json:"to,omitempty"`
+	Combat bool     `json:"cb,omitempty"`
+	Phase  Phase    `json:"ph,omitempty"`
+	Alone  bool     `json:"alone,omitempty"`
+	Cards  []Ref    `json:"cs,omitempty"`
+	Defs   []string `json:"defs,omitempty"` // cards shown, by definition
+	Only   int      `json:"only,omitempty"` // seen only by this player, plus one
+	Text   string   `json:"text,omitempty"`
+
+	upd bool // a replacement effect changed it, and it still happens
 }
 
 type State struct {
@@ -199,7 +265,7 @@ type State struct {
 	Stack    []Item    `json:"stack"`
 	Waiting  []Item    `json:"waiting,omitempty"` // triggers not yet on the stack
 	Effects  []Effect  `json:"fx,omitempty"`
-	Later    []Delayed `json:"later,omitempty"`
+	Lasting  []Lasting `json:"lasting,omitempty"`
 	Attacks  []Attack  `json:"attacks,omitempty"`
 	FirstHit []int     `json:"firsthit,omitempty"` // dealt first-strike damage this combat
 	Events   []Event   `json:"events,omitempty"`
@@ -219,8 +285,8 @@ func cp[T any](s []T) []T {
 }
 
 // Clone copies the state so that neither copy sees the other's changes.
-// Slices inside items, effects and attacks are replaced and never written in
-// place, except blockers, which are copied.
+// Slices inside items, effects and attacks, and notes, are replaced and never
+// written in place, except blockers, which are copied.
 func (s *State) Clone() *State {
 	n := *s
 	for i := range n.Players {
@@ -238,7 +304,7 @@ func (s *State) Clone() *State {
 		}
 	}
 	n.Field, n.Stack, n.Waiting, n.Effects = cp(s.Field), cp(s.Stack), cp(s.Waiting), cp(s.Effects)
-	n.Later = cp(s.Later)
+	n.Lasting = cp(s.Lasting)
 	n.Attacks, n.FirstHit, n.Events = cp(s.Attacks), cp(s.FirstHit), cp(s.Events)
 	for i := range n.Attacks {
 		n.Attacks[i].Blockers = cp(n.Attacks[i].Blockers)

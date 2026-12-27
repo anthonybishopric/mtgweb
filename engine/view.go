@@ -25,6 +25,7 @@ type Now struct {
 	Types []string `json:"types,omitempty"`
 	KW    []string `json:"kw,omitempty"`
 	Sick  bool     `json:"sick,omitempty"`
+	Color uint8    `json:"col,omitempty"`
 }
 
 // redact blanks every card that p may not see. The cards offered in p's own
@@ -47,8 +48,17 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 			}
 		}
 	}
+	for q := range n.Players {
+		if l := n.Players[q].Library; len(l) > 0 && g.topShown(q)&(1<<p) != 0 {
+			show[l[len(l)-1]] = true
+		}
+	}
+	n.Events = slices.DeleteFunc(n.Events, func(e Event) bool { return e.Only != 0 && e.Only != p+1 })
 	for i := range n.Cards {
 		c := &n.Cards[i]
+		if c.Down != 0 && c.Down != p+1 && !show[i] {
+			c.Def, c.Last, c.As, c.Side = "", nil, "", 0
+		}
 		if c.Zone == Library && !show[i] || c.Zone == Hand && c.Owner != p && !show[i] {
 			c.Def, c.Last = "", nil
 		}
@@ -74,16 +84,42 @@ func (g *Game) ViewFor(p int, known map[string]bool) *View {
 	}
 	for _, id := range g.S.Field {
 		c := g.Chars(id)
-		v.Now[id] = Now{P: c.P, T: c.T, Types: c.Types, KW: append(c.KW.Names(), c.Text...),
+		v.Now[id] = Now{P: c.P, T: c.T, Color: c.Colors, Types: c.Types, KW: append(c.KW.Names(), c.Text...),
 			Sick: g.S.Cards[id].Sick && c.Is("Creature") && !c.Has(Haste)}
 	}
 	var keys []string
+	need := func(k string) {
+		if k != "" && !known[k] {
+			keys = append(keys, k)
+		}
+	}
 	for _, s := range []*State{v.State, v.Base} {
-		if s != nil {
-			for i := range s.Cards {
-				if d := s.Cards[i].Def; d != "" && !known[d] {
-					keys = append(keys, d)
-				}
+		if s == nil {
+			continue
+		}
+		for i := range s.Cards {
+			need(s.Cards[i].Def)
+			need(s.Cards[i].As)
+			if l := s.Cards[i].Last; l != nil {
+				need(l.Chars.Def)
+			}
+		}
+		for _, l := range [][]Item{s.Stack, s.Waiting} {
+			for _, it := range l {
+				need(it.Def)
+			}
+		}
+		for _, l := range s.Lasting {
+			need(l.Item.Def)
+		}
+		for _, e := range s.Effects {
+			for _, x := range e.Grants {
+				need(x.Def)
+			}
+		}
+		for _, e := range s.Events {
+			for _, d := range e.Defs {
+				need(d)
 			}
 		}
 	}
@@ -131,13 +167,14 @@ type Face struct {
 	Types  string   `json:"types"`
 	PT     string   `json:"pt,omitempty"`
 	Text   string   `json:"text"`
+	Loy    string   `json:"loy,omitempty"`
 	Colors uint8    `json:"colors"`
 	CMC    int      `json:"cmc"`
 	KW     []string `json:"kw,omitempty"`
 }
 
 func (d *CardDef) Face() Face {
-	f := Face{Name: d.Name, Cost: d.CostStr, Types: strings.Join(d.Types, " "), Text: strings.ReplaceAll(d.Oracle, "CARDNAME", d.Name), Colors: d.Colors, CMC: d.Cost.CMC()}
+	f := Face{Name: d.Name, Cost: d.CostStr, Types: strings.Join(d.Types, " "), Text: strings.ReplaceAll(d.Oracle, "CARDNAME", d.Name), Colors: d.Colors, CMC: d.Cost.CMC(), Loy: d.Loyalty}
 	if d.P != "" {
 		f.PT = d.P + "/" + d.T
 	}

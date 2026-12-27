@@ -1,0 +1,407 @@
+package engine
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+	"sync"
+)
+
+// who finds the cards and players that a Defined$ name stands for.
+type who func(g *Game, rc *rctx) []Ref
+
+var whoCache sync.Map
+
+type whoResult struct {
+	f   who
+	err error
+}
+
+func definedFunc(name string) (who, error) {
+	if r, ok := whoCache.Load(name); ok {
+		return r.(whoResult).f, r.(whoResult).err
+	}
+	f := compileDefined(name)
+	r := whoResult{f: f}
+	if f == nil {
+		r.err = fmt.Errorf("defined %s", strings.SplitN(name, " ", 2)[0])
+	}
+	whoCache.Store(name, r)
+	return r.f, r.err
+}
+
+func (g *Game) defined(rc *rctx, name string) []Ref {
+	if f, _ := definedFunc(name); f != nil {
+		return f(g, rc)
+	}
+	return nil
+}
+
+func one(r *Ref) []Ref {
+	if r == nil {
+		return nil
+	}
+	return []Ref{*r}
+}
+
+func compileDefined(name string) who {
+	if strings.Contains(name, " & ") {
+		var all []who
+		for _, n := range strings.Split(name, " & ") {
+			f := compileDefined(n)
+			if f == nil {
+				return nil
+			}
+			all = append(all, f)
+		}
+		return func(g *Game, rc *rctx) (out []Ref) {
+			for _, f := range all {
+				for _, r := range f(g, rc) {
+					if !slices.Contains(out, r) {
+						out = append(out, r)
+					}
+				}
+			}
+			return
+		}
+	}
+	if k, f, ok := strings.Cut(name, " "); ok {
+		z, ok := strings.CutPrefix(k, "Valid")
+		zone := Battlefield
+		if z != "" {
+			zone = zoneNames[z]
+		}
+		if !ok || zone == NoZone || getFilter(f).err != nil {
+			return nil
+		}
+		return func(g *Game, rc *rctx) (out []Ref) {
+			for _, id := range g.matching(rc, f, zone) {
+				out = append(out, g.ref(id))
+			}
+			return
+		}
+	}
+	if f := definedNames[name]; f != nil {
+		return f
+	}
+	// The same thing as it last was: references already remember that.
+	for _, s := range []string{"LKICopy", "LKI"} {
+		if n, ok := strings.CutSuffix(name, s); ok {
+			return compileDefined(n)
+		}
+	}
+	if base, props, ok := strings.Cut(name, "."); ok {
+		if base == "Player" || base == "Opponent" {
+			fl := getFilter(name)
+			if fl.err != nil || len(fl.players) == 0 {
+				return nil
+			}
+			return func(g *Game, rc *rctx) (out []Ref) {
+				for _, p := range []int{g.S.Active, 1 - g.S.Active} {
+					if fl.player(g, p, rc) {
+						out = append(out, PlayerRef(p))
+					}
+				}
+				return
+			}
+		}
+		f, fl := compileDefined(base), getFilter("Card."+props)
+		if f == nil || fl.err != nil {
+			return nil
+		}
+		return func(g *Game, rc *rctx) (out []Ref) {
+			for _, r := range f(g, rc) {
+				if r.K == "c" && g.refMatches(fl, r, rc) {
+					out = append(out, r)
+				}
+			}
+			return
+		}
+	}
+	for _, s := range []string{"Controller", "Owner"} {
+		if n, ok := strings.CutSuffix(name, s); ok && n != "" {
+			if f := compileDefined(n); f != nil {
+				return func(g *Game, rc *rctx) []Ref { return g.playersOf(rc, f(g, rc), s == "Owner") }
+			}
+		}
+	}
+	return nil
+}
+
+// refMatches applies a filter to a card as the reference knew it.
+func (g *Game) refMatches(fl *Filter, r Ref, rc *rctx) bool {
+	x := *rc
+	x.last = g.lastOf(r) != nil
+	return fl.card(g, r.I, &x)
+}
+
+// playersOf turns cards and spells into their controllers or owners.
+func (g *Game) playersOf(rc *rctx, rs []Ref, owner bool) (out []Ref) {
+	for _, r := range rs {
+		p := r.I
+		switch r.K {
+		case "c":
+			if owner {
+				p = g.S.Cards[r.I].Owner
+			} else {
+				p = g.ctrlLast(r)
+			}
+		case "s":
+			p = 1 - rc.you // it may have left the stack already
+			for _, it := range g.S.Stack {
+				if it.ID == r.I {
+					p = it.Ctrl
+				}
+			}
+		}
+		if x := PlayerRef(p); !slices.Contains(out, x) {
+			out = append(out, x)
+		}
+	}
+	return
+}
+
+// targets finds the targets of this part of a spell, or of the nearest one before it that has any.
+func targets(rc *rctx, from int, only string) []Ref {
+	if rc.it == nil {
+		return nil
+	}
+	for i := min(from, len(rc.it.Parts)-1); i >= 0; i-- {
+		var out []Ref
+		for _, r := range rc.it.Parts[i].Targets {
+			if only == "" || r.K == only {
+				out = append(out, r)
+			}
+		}
+		if len(out) > 0 {
+			return out
+		}
+	}
+	return nil
+}
+
+var definedNames map[string]who
+
+func init() {
+	trig := func(f func(e *Event) *Ref) who {
+		return func(_ *Game, rc *rctx) []Ref {
+			if rc.it == nil || rc.it.Trig == nil {
+				return nil
+			}
+			return one(f(rc.it.Trig))
+		}
+	}
+	rep := func(f func(e *Event) *Ref) who {
+		return func(_ *Game, rc *rctx) []Ref {
+			if rc.it == nil || rc.it.rep == nil {
+				return nil
+			}
+			return one(f(rc.it.rep))
+		}
+	}
+	note := func(f func(n *Notes) []Ref) who {
+		return func(g *Game, rc *rctx) []Ref { return f(g.notes(rc.src)) }
+	}
+	tgt := func(only string) who {
+		return func(_ *Game, rc *rctx) []Ref { return targets(rc, rc.part, only) }
+	}
+	player := func(e *Event) *Ref { return refp(PlayerRef(e.Player)) }
+	// What a card remembers lasts from one of its abilities to the next.
+	remembered := func(g *Game, rc *rctx) []Ref {
+		if rc.it != nil && rc.it.Eff != 0 {
+			return rc.it.Own
+		}
+		if rc.own != nil {
+			return rc.own
+		}
+		if m := g.notes(rc.src).Mem; len(m) > 0 {
+			return m
+		}
+		if rc.it != nil {
+			return rc.it.Own
+		}
+		return nil
+	}
+	only := func(f who, k string) who {
+		return func(g *Game, rc *rctx) (out []Ref) {
+			for _, r := range f(g, rc) {
+				if r.K == k {
+					out = append(out, r)
+				}
+			}
+			return
+		}
+	}
+	attached := func(g *Game, rc *rctx) []Ref { return one(g.attachedTo(rc.src)) }
+	definedNames = map[string]who{
+		"You":                  func(_ *Game, rc *rctx) []Ref { return []Ref{PlayerRef(rc.you)} },
+		"Opponent":             func(_ *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - rc.you)} },
+		"Player":               func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(g.S.Active), PlayerRef(1 - g.S.Active)} },
+		"Self":                 func(_ *Game, rc *rctx) []Ref { return []Ref{rc.src} },
+		"Targeted":             tgt(""),
+		"TargetedPlayer":       tgt("p"),
+		"TargetedCard":         tgt("c"),
+		"ParentTarget":         func(_ *Game, rc *rctx) []Ref { return targets(rc, rc.part-1, "") },
+		"TargetedOrController": func(g *Game, rc *rctx) []Ref { return g.playersOf(rc, targets(rc, rc.part, ""), false) },
+		"TargetedAndYou": func(_ *Game, rc *rctx) []Ref {
+			return append(slices.Clone(targets(rc, rc.part, "")), PlayerRef(rc.you))
+		},
+		"TriggeredCard": trig(func(e *Event) *Ref { return e.Card }),
+		"TriggeredAttacker": trig(func(e *Event) *Ref {
+			if e.Mode == "Blocks" {
+				return e.Target
+			}
+			return e.Card
+		}),
+		"TriggeredBlocker": trig(func(e *Event) *Ref {
+			if e.Mode == "AttackerBlockedByCreature" {
+				return e.Target
+			}
+			return e.Card
+		}),
+		"TriggeredSource":          trig(func(e *Event) *Ref { return e.Source }),
+		"TriggeredTarget":          trig(func(e *Event) *Ref { return e.Target }),
+		"TriggeredPlayer":          trig(player),
+		"TriggeredDefendingPlayer": func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - g.S.Active)} },
+		"TriggeredDefender":        trig(func(e *Event) *Ref { return e.Target }),
+		"TriggeredSpellAbility":    trig(func(e *Event) *Ref { return &Ref{K: "s", I: e.Item} }),
+		"Enchanted":                attached,
+		"Equipped":                 attached,
+		"Remembered":               remembered,
+		"RememberedCard":           only(remembered, "c"),
+		"RememberedPlayer":         only(remembered, "p"),
+		"DelayTriggerRemembered": func(_ *Game, rc *rctx) []Ref {
+			if rc.it != nil {
+				return rc.it.Own
+			}
+			return rc.own
+		},
+		"Imprinted":  note(func(n *Notes) []Ref { return n.Imp }),
+		"ExiledWith": note(func(n *Notes) []Ref { return n.With }),
+		"ChosenCard": note(func(n *Notes) []Ref { return n.Cards }),
+		"ChosenPlayer": note(func(n *Notes) []Ref {
+			if n.Player == 0 {
+				return nil
+			}
+			return []Ref{PlayerRef(n.Player - 1)}
+		}),
+		"Sacrificed": func(_ *Game, rc *rctx) []Ref {
+			if rc.it != nil {
+				return rc.it.Paid
+			}
+			return nil
+		},
+		"TopOfLibrary": func(g *Game, rc *rctx) []Ref {
+			if l := g.S.Players[rc.you].Library; len(l) > 0 {
+				return []Ref{g.ref(l[len(l)-1])}
+			}
+			return nil
+		},
+		"ReplacedCard":   rep(func(e *Event) *Ref { return e.Card }),
+		"ReplacedSource": rep(func(e *Event) *Ref { return e.Source }),
+		"ReplacedTarget": rep(func(e *Event) *Ref { return e.Target }),
+		"ReplacedPlayer": rep(player),
+	}
+	for alias, n := range map[string]string{"Player.You": "You", "Player.Opponent": "Opponent", "Player.Other": "Opponent", "OpponentYouCtrl": "Opponent", "Each": "Player",
+		"CardSource": "Self", "CorrectedSelf": "Self", "OriginalHost": "Self", "Parent": "Targeted", "ThisTargetedCard": "Targeted", "ThisTargetedPlayer": "TargetedPlayer",
+		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
+		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility"} {
+		definedNames[alias] = definedNames[n]
+	}
+}
+
+// attachedTo is what a card is attached to, or was when it left.
+func (g *Game) attachedTo(r Ref) *Ref {
+	if l := g.lastOf(r); l != nil {
+		return l.Att
+	}
+	return g.S.Cards[r.I].Att
+}
+
+// lastOf is what a card was like when it left the battlefield, if r refers to it as it was there.
+func (g *Game) lastOf(r Ref) *Last {
+	if r.K != "c" {
+		return nil
+	}
+	if c := &g.S.Cards[r.I]; c.Z != r.Z && c.Last != nil && c.Last.Z == r.Z {
+		return c.Last
+	}
+	return nil
+}
+
+var noNotes = &Notes{}
+
+// notes reads what has been recorded on a card.
+func (g *Game) notes(r Ref) *Notes {
+	if r.K != "c" {
+		return noNotes
+	}
+	n := g.S.Cards[r.I].Notes
+	if l := g.lastOf(r); l != nil {
+		n = l.Notes
+	}
+	if n == nil {
+		return noNotes
+	}
+	return n
+}
+
+// note returns a card's notes to be changed. A card that has left keeps its last ones.
+func (g *Game) note(r Ref) *Notes {
+	n := *g.notes(r)
+	c := &g.S.Cards[r.I]
+	if l := g.lastOf(r); l != nil {
+		x := *l
+		x.Notes = &n
+		c.Last = &x
+	} else {
+		c.Notes = &n
+	}
+	return &n
+}
+
+// subjects is what an effect applies to: its targets if it has any of its own,
+// otherwise what Defined$ names, otherwise the default.
+func (g *Game) subjects(rc *rctx, a *Ability, def string) []Ref {
+	if a.P.has("ValidTgts") {
+		t := rc.it.Parts[rc.part].Targets
+		if d := a.P["ThisDefinedAndTgts"]; d != "" {
+			t = append(slices.Clone(g.defined(rc, d)), t...)
+		}
+		return t
+	}
+	return g.defined(rc, a.P.or("Defined", def))
+}
+
+func (g *Game) players(rc *rctx, a *Ability, def string) (out []int) {
+	rs := g.subjects(rc, a, def)
+	if d, ok := a.P["DefinedPlayer"]; ok {
+		rs = g.defined(rc, d)
+	}
+	for _, r := range rs {
+		if r.K == "p" {
+			out = append(out, r.I)
+		}
+	}
+	return
+}
+
+// permanents keeps the subjects that are still the same objects on the battlefield.
+func (g *Game) permanents(rc *rctx, a *Ability, def string) (out []int) {
+	for _, r := range g.subjects(rc, a, def) {
+		if r.K == "c" && g.onField(r) {
+			out = append(out, r.I)
+		}
+	}
+	return
+}
+
+func (g *Game) matching(rc *rctx, f string, z Zone) (out []int) {
+	fl := getFilter(f)
+	for _, id := range g.zoneCards(z) {
+		if fl.card(g, id, rc) {
+			out = append(out, id)
+		}
+	}
+	return
+}

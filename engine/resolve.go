@@ -1,0 +1,334 @@
+package engine
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+)
+
+// This file runs the stack: it resolves spells and abilities, and walks their
+// chains of effects.
+
+func (g *Game) conditionOK(rc *rctx, p Params) bool {
+	if f, ok := p["ConditionPresent"]; ok {
+		n := 0
+		if d, ok := p["ConditionDefined"]; ok {
+			for _, r := range g.defined(rc, d) {
+				if r.K == "c" && g.refMatches(getFilter(f), r, rc) || r.K == "p" && getFilter(f).player(g, r.I, rc) {
+					n++
+				}
+			}
+		} else {
+			for _, z := range strings.Split(p.or("ConditionZone", "Battlefield"), ",") {
+				n += g.countValid(rc, f, zoneNames[z])
+			}
+		}
+		if !compare(g, rc, n, p.or("ConditionCompare", "GE1")) {
+			return false
+		}
+	}
+	if v, ok := p["ConditionCheckSVar"]; ok && !compare(g, rc, g.amount(rc, v), p.or("ConditionSVarCompare", "GE1")) {
+		return false
+	}
+	if c, ok := p["Condition"]; ok && !conditions[c](g, rc) {
+		return false
+	}
+	return true
+}
+
+func (g *Game) resolveTop() {
+	s := g.S
+	it := s.Stack[len(s.Stack)-1]
+	s.Stack = s.Stack[:len(s.Stack)-1]
+	d := g.DB.Get(it.Def)
+
+	// Drop targets that have become illegal; if there were targets and none is
+	// left, the whole thing does nothing.
+	had, have := false, false
+	it.Parts = slices.Clone(it.Parts)
+	for i := range it.Parts {
+		p := &it.Parts[i]
+		if len(p.Targets) == 0 {
+			continue
+		}
+		had = true
+		legal := g.legalTargets(&rctx{src: it.Src, you: it.Ctrl, it: &it, part: i}, d.Ability(p.Key))
+		var ts []Ref
+		var div []int
+		for k, r := range p.Targets {
+			if slices.Contains(legal, r) {
+				ts = append(ts, r)
+				if k < len(p.Div) {
+					div = append(div, p.Div[k])
+				}
+			}
+		}
+		p.Targets, p.Div = ts, div
+		have = have || len(ts) > 0
+	}
+	fizzled := had && !have
+	g.event(Event{Mode: ternary(fizzled, "Fizzle", "Resolve"), Card: &it.Src, Player: it.Ctrl, Item: it.ID, Text: it.Text})
+
+	if it.Kind == "spell" {
+		g.resolveSpell(&it, d, fizzled)
+		return
+	}
+	if fizzled {
+		return
+	}
+	if it.TKey != "" {
+		t := d.trigger(it.TKey)
+		rc := &rctx{src: it.Src, you: it.Ctrl, it: &it}
+		// An "if" condition is checked again as the trigger resolves.
+		if t.Def.Ability(it.TKey) == nil && !t.P.is("NoResolvingCheck") && !g.presentOK(rc, t.P) {
+			return
+		}
+		if w, ok := t.P["OptionalDecider"]; ok {
+			for _, r := range g.defined(rc, w) {
+				if r.K == "p" && !g.yes(r.I, "may", strings.ReplaceAll(t.P.or("TriggerDescription", d.Name+": use it?"), "CARDNAME", d.Name), it.Src, false) {
+					return
+				}
+			}
+		}
+	}
+	if len(it.Parts) > 0 && it.Kind == "trigger" {
+		if a := d.Ability(it.Parts[0].Key); a.Kind == "AB" && a.P.has("Cost") && a.P["Cost"] != "0" {
+			if !g.offerCost(it.Ctrl, it.Src.I, a.P["Cost"], d.Name+": pay "+costText(a.P["Cost"])+"?") {
+				return
+			}
+		}
+	}
+	g.runParts(&it, 0)
+}
+
+func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
+	id := it.Src.I
+	c := &g.S.Cards[id]
+	if d.IsPermanent() && !fizzled {
+		o := enterOpts{side: c.Side, as: c.As}
+		if len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 && d.Is("Aura") {
+			o.att = &it.Parts[0].Targets[0]
+		}
+		g.enter(id, it.Ctrl, o)
+		return
+	}
+	if !fizzled && !d.IsPermanent() {
+		g.runParts(it, 0)
+	}
+	c = &g.S.Cards[id]
+	if c.Zone != StackZone || c.Z != it.Src.Z {
+		return
+	}
+	switch {
+	case it.Flash:
+		g.put(id, Exile, false)
+	case d.Back && d.AltMode == "Adventure" && !fizzled && !c.Token:
+		g.put(id, Exile, false)
+		g.S.Cards[id].Adv = true
+	case d.Back && d.AltMode == "Omen" && !fizzled && !c.Token:
+		g.put(id, Library, false)
+		g.shuffle(c.Owner)
+	default:
+		g.put(id, Graveyard, false)
+	}
+}
+
+// runParts runs an item's effects from the given one on.
+func (g *Game) runParts(it *Item, from int) {
+	for i := from; i < len(it.Parts); i++ {
+		a := g.DB.Get(it.Def).Ability(it.Parts[i].Key)
+		rc := &rctx{src: it.Src, you: it.Ctrl, it: it, part: i}
+		if a.P.has("ValidTgts") && len(it.Parts[i].Targets) == 0 && !a.P.has("ThisDefinedAndTgts") || !g.conditionOK(rc, a.P) {
+			continue
+		}
+		e := effects[a.API]
+		if (a.P.has("Optional") || a.P.has("OptionalDecider")) && e.spec["Optional"] == "" {
+			ok := true
+			w := a.P.or("OptionalDecider", a.P["Optional"])
+			for _, r := range g.defined(rc, ternary(w == "True", "You", w)) {
+				ok = ok && (r.K != "p" || g.yes(r.I, "may", g.name(it.Src.I)+": "+optionText(g, rc, a)+"?", it.Src, false))
+			}
+			if !ok {
+				continue
+			}
+		}
+		if u, ok := a.P["UnlessCost"]; ok {
+			paid := false
+			for _, r := range g.defined(rc, a.P.or("UnlessPayer", ternary(a.API == "Counter", "TargetedController", "You"))) {
+				if r.K != "p" || paid {
+					continue
+				}
+				if _, isVar := g.rcDef(rc).SVars[u]; isVar || u == "X" {
+					u = fmt.Sprint(g.amount(rc, u))
+				}
+				paid = g.offerCost(r.I, it.Src.I, u, g.name(it.Src.I)+": pay "+costText(u)+"?")
+			}
+			if paid != a.P.is("UnlessSwitched") {
+				continue
+			}
+		}
+		if a.P.is("RememberTargets") {
+			g.remember(rc, it.Parts[i].Targets...)
+		}
+		if e.run != nil {
+			e.run(g, rc, a)
+		}
+		g.touch()
+		g.flush()
+	}
+}
+
+// optionText describes an effect for a question about whether to use it.
+func optionText(g *Game, rc *rctx, a *Ability) string {
+	if s := a.P["SpellDescription"]; s != "" {
+		return strings.TrimSuffix(strings.ReplaceAll(s, "CARDNAME", g.name(rc.src.I)), ".")
+	}
+	return strings.ToLower(a.API)
+}
+
+// runSub runs another chain in the middle of an effect, as part of the same
+// item, so that it sees the same targets and memory. Targets that such a chain
+// asks for itself are chosen now.
+func (g *Game) runSub(rc *rctx, key string) {
+	a := g.rcDef(rc).Ability(key)
+	if a == nil {
+		return
+	}
+	it := *rc.it
+	it.Parts = slices.Clone(rc.it.Parts[:rc.part+1])
+	from := len(it.Parts)
+	if !g.tryParts(&it, a) {
+		return
+	}
+	g.runParts(&it, from)
+	rc.it.Own = it.Own
+}
+
+// tryParts is buildParts for something that is simply dropped when it has no legal target.
+func (g *Game) tryParts(it *Item, a *Ability) (ok bool) {
+	defer func() {
+		if r := recover(); r != nil {
+			if u, isUndo := r.(undo); isUndo && u.err == ErrIllegal {
+				ok = false
+				return
+			}
+			panic(r)
+		}
+	}()
+	g.buildParts(it, a, false)
+	return true
+}
+
+// memo changes what the running ability's source remembers.
+func (g *Game) memo(rc *rctx, f func([]Ref) []Ref) {
+	if n := rc.it.Eff; n != 0 {
+		rc.it.Own = f(slices.Clone(rc.it.Own))
+		for i := range g.S.Lasting {
+			if g.S.Lasting[i].ID == n {
+				g.S.Lasting[i].Item.Own = rc.it.Own
+			}
+		}
+		return
+	}
+	n := g.note(rc.src)
+	n.Mem = f(slices.Clone(n.Mem))
+}
+
+func (g *Game) remember(rc *rctx, rs ...Ref) {
+	if len(rs) > 0 {
+		g.memo(rc, func(m []Ref) []Ref { return append(m, rs...) })
+	}
+}
+
+// laterItem makes the stack item for a delayed or reflexive trigger.
+func (g *Game) laterItem(rc *rctx, a *Ability) Item {
+	it := Item{Kind: "trigger", Def: a.Def.Key, Src: rc.src, Ctrl: rc.you, Text: g.name(rc.src.I) + " trigger",
+		Trig: rc.it.Trig, X: rc.it.X, Kicked: rc.it.Kicked, Paid: rc.it.Paid}
+	if d, ok := a.P["RememberObjects"]; ok {
+		it.Own = slices.Clone(g.defined(rc, d))
+	}
+	return it
+}
+
+// last adds a lasting effect to the game.
+func (g *Game) last(l Lasting) {
+	g.S.Clock++
+	g.S.NextItem++
+	l.TS, l.ID = g.S.Clock, g.S.NextItem
+	if l.Item.Eff != 0 {
+		l.Item.Eff = l.ID
+	}
+	g.S.Lasting = append(g.S.Lasting, l)
+	g.touch()
+}
+
+// atEnd sets up "sacrifice it at the beginning of the next end step" and the like.
+func (g *Game) atEnd(rc *rctx, what string, rs []Ref) {
+	if what == "" || len(rs) == 0 {
+		return
+	}
+	g.last(Lasting{Item: Item{Kind: "trigger", Def: "rules", Src: rc.src, Ctrl: rc.you, Own: rs, Text: g.name(rc.src.I) + " trigger"},
+		Trigs: []string{"V:End" + what}, Once: true, Turn: g.S.Turn, Until: "perm"})
+}
+
+// addEffect starts a continuous effect with the duration its ability gives.
+func (g *Game) addEffect(e Effect, rc *rctx, a *Ability) {
+	e.By = rc.you
+	g.S.Clock++
+	e.TS = g.S.Clock
+	switch d := durations[a.P["Duration"]]; d {
+	case "host", "eothost", "hostctl":
+		if !g.onField(rc.src) {
+			return // the source left before this resolved
+		}
+		src := rc.src
+		e.While, e.Until = &src, ternary(d == "eothost", "eot", "perm")
+		if d == "hostctl" {
+			e.Held = "LoseControl"
+		}
+	default:
+		e.Until = d
+	}
+	g.S.Effects = append(g.S.Effects, e)
+	g.touch()
+}
+
+// reveal shows cards to both players, or to one.
+func (g *Game) reveal(p int, ids []int, only int) {
+	if len(ids) == 0 {
+		return
+	}
+	e := Event{Mode: "Reveal", Player: p, Only: only, N: len(ids)}
+	for _, id := range ids {
+		e.Cards = append(e.Cards, g.ref(id))
+		e.Defs = append(e.Defs, g.defKey(id))
+	}
+	g.event(e)
+}
+
+func (g *Game) refs(ids []int) (out []Ref) {
+	for _, id := range ids {
+		out = append(out, g.ref(id))
+	}
+	return
+}
+
+func (g *Game) chooseRef(d Decision, rs []Ref) (out []Ref) {
+	d.Kind = "choose"
+	for i := range rs {
+		d.Options = append(d.Options, Option{Label: g.refName(rs[i]), Ref: refp(rs[i])})
+	}
+	for _, i := range g.ask(d).Picks {
+		out = append(out, rs[i])
+	}
+	return
+}
+
+// chooseN asks for one of some labels and returns its index.
+func (g *Game) chooseN(p int, why, prompt string, src Ref, labels []string) int {
+	var opts []Option
+	for i, l := range labels {
+		opts = append(opts, Option{Label: l, N: i})
+	}
+	return g.ask(Decision{Player: p, Kind: "choose", Why: why, Prompt: prompt, Options: opts, Min: 1, Max: 1, Source: &src}).Picks[0]
+}

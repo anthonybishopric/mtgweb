@@ -1,0 +1,655 @@
+package engine
+
+import (
+	"fmt"
+	"slices"
+	"strconv"
+	"strings"
+	"sync"
+)
+
+// rctx is the context an expression is read in: who "you" is, what the source
+// is, and, while something resolves, which stack item and which of its parts.
+type rctx struct {
+	src  Ref
+	you  int
+	it   *Item
+	part int
+	last bool     // read the last known characteristics of cards that have left
+	def  *CardDef // where the text being read was written
+	own  []Ref    // what a lasting effect was set up with
+}
+
+// def is the definition whose SVars rc's text refers to.
+func (g *Game) rcDef(rc *rctx) *CardDef {
+	if rc.def != nil {
+		return rc.def
+	}
+	if rc.it != nil {
+		return g.DB.Get(rc.it.Def)
+	}
+	return g.def(rc.src.I)
+}
+
+// number is a compiled amount expression, such as "Count$Valid Creature.YouCtrl/Twice".
+type number struct {
+	f    func(g *Game, rc *rctx) int
+	uses []string // names of other amounts it needs
+	err  error
+}
+
+var numberCache sync.Map
+
+func getNumber(e string) *number {
+	if n, ok := numberCache.Load(e); ok {
+		return n.(*number)
+	}
+	n := compileNumber(e)
+	numberCache.Store(e, n)
+	return n
+}
+
+// amount evaluates a number in a script: a literal, "X", or the name of an SVar
+// that holds an expression.
+func (g *Game) amount(rc *rctx, s string) int {
+	neg := false
+	if strings.HasPrefix(s, "+") {
+		s = s[1:]
+	} else if strings.HasPrefix(s, "-") {
+		s, neg = s[1:], true
+	}
+	n, err := strconv.Atoi(s)
+	if err != nil {
+		if e, ok := g.rcDef(rc).SVars[s]; ok {
+			s = e
+		} else if s == "X" {
+			s = "Count$xPaid"
+		}
+		if n, err = strconv.Atoi(s); err != nil {
+			n = 0
+			if x := getNumber(s); x.f != nil {
+				n = x.f(g, rc)
+			}
+		}
+	}
+	if neg {
+		return -n
+	}
+	return n
+}
+
+// amountErr reports why an amount in a card's script cannot be evaluated.
+func amountErr(d *CardDef, s string) error { return amountCheck(d, s, 0) }
+
+func amountCheck(d *CardDef, s string, depth int) error {
+	s = strings.TrimLeft(s, "+-")
+	if depth > 8 {
+		return fmt.Errorf("amount loop")
+	}
+	if e, ok := d.SVars[s]; ok {
+		s = e
+	} else if s == "X" {
+		return nil
+	}
+	if _, err := strconv.Atoi(s); err == nil {
+		return nil
+	}
+	n := getNumber(s)
+	if n.err != nil {
+		return n.err
+	}
+	for _, u := range n.uses {
+		if err := amountCheck(d, u, depth+1); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func badNumber(e string) *number {
+	return &number{err: fmt.Errorf("amount %s", strings.SplitN(e, " ", 2)[0])}
+}
+
+// need records that an expression refers to another amount.
+func (n *number) need(names ...string) {
+	for _, s := range names {
+		if _, err := strconv.Atoi(strings.TrimLeft(s, "+-")); err != nil {
+			n.uses = append(n.uses, s)
+		}
+	}
+}
+
+func compileNumber(e string) *number {
+	base, rest, _ := strings.Cut(e, "/")
+	// Filters may not contain a slash, so everything after the first is arithmetic.
+	n := compileBase(base)
+	if n.err != nil || rest == "" {
+		return n
+	}
+	for _, op := range strings.Split(rest, "/") {
+		k, a, _ := strings.Cut(op, ".")
+		var f func(n, v int) int
+		switch k {
+		case "Plus":
+			f = func(n, v int) int { return n + v }
+		case "Minus":
+			f = func(n, v int) int { return n - v }
+		case "NMinus":
+			f = func(n, v int) int { return v - n }
+		case "Times":
+			f = func(n, v int) int { return n * v }
+		case "Twice":
+			f = func(n, _ int) int { return n * 2 }
+		case "Thrice":
+			f = func(n, _ int) int { return n * 3 }
+		case "HalfUp":
+			f = func(n, _ int) int { return (n + 1) / 2 }
+		case "HalfDown":
+			f = func(n, _ int) int { return n / 2 }
+		case "Negative":
+			f = func(n, _ int) int { return -n }
+		case "Abs":
+			f = func(n, _ int) int { return max(n, -n) }
+		case "LimitMax":
+			f = func(n, v int) int { return min(n, v) }
+		case "LimitMin":
+			f = func(n, v int) int { return max(n, v) }
+		default:
+			return badNumber("math " + k)
+		}
+		if a != "" {
+			n.need(a)
+		}
+		prev := n.f
+		n.f = func(g *Game, rc *rctx) int {
+			v := 0
+			if a != "" {
+				v = g.amount(rc, a)
+			}
+			return f(prev(g, rc), v)
+		}
+	}
+	return n
+}
+
+// refNumber compiles something counted about one card or player.
+func refNumber(what string) func(g *Game, r Ref) int {
+	card := func(f func(g *Game, r Ref, c *Chars) int) func(*Game, Ref) int {
+		return func(g *Game, r Ref) int {
+			if r.K != "c" {
+				return 0
+			}
+			return f(g, r, g.charsLast(r))
+		}
+	}
+	player := func(f func(p *Player) int) func(*Game, Ref) int {
+		return func(g *Game, r Ref) int {
+			if r.K != "p" {
+				return 0
+			}
+			return f(&g.S.Players[r.I])
+		}
+	}
+	switch what {
+	case "Amount":
+		return func(*Game, Ref) int { return 1 }
+	case "CardPower":
+		return card(func(_ *Game, _ Ref, c *Chars) int { return c.P })
+	case "CardToughness":
+		return card(func(_ *Game, _ Ref, c *Chars) int { return c.T })
+	case "CardSumPT":
+		return card(func(_ *Game, _ Ref, c *Chars) int { return c.P + c.T })
+	case "CardManaCost":
+		return card(func(g *Game, r Ref, _ *Chars) int { return g.CMC(r.I) })
+	case "CardNumColors":
+		return card(func(_ *Game, _ Ref, c *Chars) int {
+			n := 0
+			for b := uint8(1); b <= Green; b <<= 1 {
+				if c.Colors&b != 0 {
+					n++
+				}
+			}
+			return n
+		})
+	case "LifeTotal":
+		return player(func(p *Player) int { return p.Life })
+	case "CardsInHand":
+		return player(func(p *Player) int { return len(p.Hand) })
+	case "CardsInGraveyard":
+		return player(func(p *Player) int { return len(p.Grave) })
+	case "CardsInLibrary":
+		return player(func(p *Player) int { return len(p.Library) })
+	case "Counters.Poison":
+		return player(func(p *Player) int { return p.Poison })
+	case "LifeLostThisTurn":
+		return player(func(p *Player) int { return p.Lost })
+	case "LifeGainedThisTurn":
+		return player(func(p *Player) int { return p.Gained })
+	case "CardsDrawn":
+		return player(func(p *Player) int { return p.Drawn })
+	}
+	if k, ok := strings.CutPrefix(what, "CardCounters."); ok {
+		return func(g *Game, r Ref) int {
+			if r.K != "c" {
+				return 0
+			}
+			c := g.S.Cards[r.I].Counters
+			if l := g.lastOf(r); l != nil {
+				c = l.Counters
+			}
+			if k == "ALL" {
+				n := 0
+				for _, x := range c {
+					n += x
+				}
+				return n
+			}
+			return c[k]
+		}
+	}
+	return nil
+}
+
+// sums combine a number over several cards.
+func overRefs(what string) func(g *Game, rs []Ref) int {
+	for _, pre := range []string{"Greatest", "Highest", "Lowest", "Least"} {
+		k, ok := strings.CutPrefix(what, pre)
+		if !ok {
+			continue
+		}
+		f := refNumber(k)
+		if f == nil {
+			return nil
+		}
+		low := pre == "Lowest" || pre == "Least"
+		return func(g *Game, rs []Ref) int {
+			best := 0
+			for i, r := range rs {
+				if v := f(g, r); i == 0 || (v < best) == low && v != best {
+					best = v
+				}
+			}
+			return best
+		}
+	}
+	distinct := func(f func(g *Game, r Ref) []string) func(*Game, []Ref) int {
+		return func(g *Game, rs []Ref) int {
+			m := map[string]bool{}
+			for _, r := range rs {
+				if r.K == "c" {
+					for _, s := range f(g, r) {
+						m[s] = true
+					}
+				}
+			}
+			return len(m)
+		}
+	}
+	switch what {
+	case "DifferentCardNames":
+		return distinct(func(g *Game, r Ref) []string { return []string{g.name(r.I)} })
+	case "DifferentCardPower":
+		return distinct(func(g *Game, r Ref) []string { return []string{strconv.Itoa(g.charsLast(r).P)} })
+	case "DifferentCardManaCost":
+		return distinct(func(g *Game, r Ref) []string { return []string{strconv.Itoa(g.CMC(r.I))} })
+	case "Colors":
+		return distinct(func(g *Game, r Ref) (out []string) {
+			for i, l := range manaLetters[:5] {
+				if g.charsLast(r).Colors&(1<<i) != 0 {
+					out = append(out, string(l))
+				}
+			}
+			return
+		})
+	case "CardTypes":
+		return distinct(func(g *Game, r Ref) (out []string) {
+			for _, t := range []string{"Artifact", "Battle", "Creature", "Enchantment", "Instant", "Land", "Planeswalker", "Sorcery", "Kindred"} {
+				if g.charsLast(r).Is(t) {
+					out = append(out, t)
+				}
+			}
+			return
+		})
+	}
+	if f := refNumber(what); f != nil {
+		return func(g *Game, rs []Ref) int {
+			n := 0
+			for _, r := range rs {
+				n += f(g, r)
+			}
+			return n
+		}
+	}
+	return nil
+}
+
+func compileBase(e string) *number {
+	kind, arg, _ := strings.Cut(e, "$")
+	n := &number{}
+	switch kind {
+	case "Number":
+		v, err := strconv.Atoi(arg)
+		if err != nil {
+			return badNumber(e)
+		}
+		n.f = func(*Game, *rctx) int { return v }
+		return n
+	case "SVar":
+		n.need(arg)
+		n.f = func(g *Game, rc *rctx) int { return g.amount(rc, arg) }
+		return n
+	case "TriggerCount":
+		if arg != "DamageAmount" && arg != "LifeAmount" && arg != "Amount" {
+			return badNumber(e)
+		}
+		n.f = func(_ *Game, rc *rctx) int {
+			if rc.it != nil && rc.it.Trig != nil {
+				return rc.it.Trig.N
+			}
+			return 0
+		}
+		return n
+	case "ReplaceCount":
+		n.f = func(_ *Game, rc *rctx) int {
+			if rc.it != nil && rc.it.rep != nil {
+				return rc.it.rep.N
+			}
+			return 0
+		}
+		return n
+	case "PlayerCountPlayers", "PlayerCountOpponents", "PlayerCountPropertyYou", "PlayerCountRemembered", "PlayerCountRegisteredOpponents":
+		who := map[string]string{"PlayerCountPlayers": "Player", "PlayerCountPropertyYou": "You", "PlayerCountRemembered": "Remembered"}[kind]
+		if who == "" {
+			who = "Opponent"
+		}
+		for _, pre := range []string{"Highest", "Lowest", ""} {
+			if f, ok := strings.CutPrefix(arg, pre+"Valid "); ok { // each player's own count of something
+				fl := getFilter(f)
+				n.err = fl.err
+				n.uses = fl.uses
+				n.f = func(g *Game, rc *rctx) int {
+					best := 0
+					for i, r := range g.defined(rc, who) {
+						x := *rc
+						x.you = r.I
+						v := g.countValid(&x, f, Battlefield)
+						if i == 0 || pre == "Highest" && v > best || pre == "Lowest" && v < best {
+							best = v
+						} else if pre == "" {
+							best += v
+						}
+					}
+					return best
+				}
+				return n
+			}
+		}
+		f := overRefs(arg)
+		if f == nil {
+			return badNumber(kind + "$" + arg)
+		}
+		n.f = func(g *Game, rc *rctx) int { return f(g, g.defined(rc, who)) }
+		return n
+	case "Count":
+		return compileCount(arg)
+	case "":
+		return badNumber(e)
+	}
+	// Otherwise the first word names cards or players: Remembered$CardPower.
+	if kind == "ParentTargeted" {
+		kind = "ParentTarget"
+	}
+	who, err := definedFunc(kind)
+	f := overRefs(arg)
+	if err != nil || f == nil {
+		return badNumber(e)
+	}
+	n.f = func(g *Game, rc *rctx) int { return f(g, who(g, rc)) }
+	return n
+}
+
+func compileCount(arg string) *number {
+	n := &number{}
+	set := func(f func(g *Game, rc *rctx, me, opp *Player) int) *number {
+		n.f = func(g *Game, rc *rctx) int { return f(g, rc, &g.S.Players[rc.you], &g.S.Players[1-rc.you]) }
+		return n
+	}
+	choice := func(test func(g *Game, rc *rctx) bool, r string) *number { // "Kicked.4.2"
+		a, b, ok := strings.Cut(r, ".")
+		if !ok {
+			return badNumber("Count$" + arg)
+		}
+		n.need(a, b)
+		n.f = func(g *Game, rc *rctx) int { return g.amount(rc, ternary(test(g, rc), a, b)) }
+		return n
+	}
+	switch arg {
+	case "xPaid":
+		return set(func(g *Game, rc *rctx, _, _ *Player) int {
+			if rc.it != nil && (rc.it.Kind != "trigger" || rc.it.X > 0) {
+				return rc.it.X
+			}
+			return g.S.Cards[rc.src.I].X
+		})
+	case "YourLifeTotal":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Life })
+	case "OppGreatestLifeTotal":
+		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return opp.Life })
+	case "InYourHand", "CardsInYourHand":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return len(me.Hand) })
+	case "InOppHand":
+		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return len(opp.Hand) })
+	case "InYourGraveyard":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return len(me.Grave) })
+	case "InYourLibrary":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return len(me.Library) })
+	case "LifeYouGainedThisTurn":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Gained })
+	case "LifeYouLostThisTurn":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Lost })
+	case "LifeOppsLostThisTurn":
+		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return opp.Lost })
+	case "YouDrewThisTurn":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Drawn })
+	case "YourTurns":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Turns })
+	case "AttackersDeclared":
+		return set(func(g *Game, rc *rctx, _, _ *Player) int {
+			n := 0
+			for i := range g.S.Cards {
+				if c := &g.S.Cards[i]; c.Did&DidAttack != 0 && g.S.Active == rc.you {
+					n++
+				}
+			}
+			return n
+		})
+	case "RememberedSize":
+		return set(func(g *Game, rc *rctx, _, _ *Player) int { return len(g.defined(rc, "Remembered")) })
+	case "ChosenNumber", "RememberedNumber":
+		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.notes(rc.src).N })
+	case "Domain":
+		return set(func(g *Game, rc *rctx, _, _ *Player) int {
+			n := 0
+			for _, t := range basicTypes {
+				if g.countValid(rc, "Land.YouCtrl+"+t, Battlefield) > 0 {
+					n++
+				}
+			}
+			return n
+		})
+	}
+	if strings.HasPrefix(arg, "Card") {
+		if f := refNumber(arg); f != nil {
+			return set(func(g *Game, rc *rctx, _, _ *Player) int { return f(g, rc.src) })
+		}
+	}
+	if c, ok := strings.CutPrefix(arg, "Devotion."); ok {
+		b := colorNames[strings.ToLower(c)]
+		if b == 0 {
+			return badNumber("Count$" + arg)
+		}
+		return set(func(g *Game, rc *rctx, _, _ *Player) int {
+			n := 0
+			for _, id := range g.S.Field {
+				if g.S.Cards[id].Ctrl == rc.you {
+					for _, p := range g.def(id).Cost.Pips {
+						if p&b != 0 {
+							n++
+						}
+					}
+				}
+			}
+			return n
+		})
+	}
+	if r, ok := strings.CutPrefix(arg, "Kicked."); ok {
+		return choice(func(g *Game, rc *rctx) bool { return g.S.Cards[rc.src.I].Kicked || rc.it != nil && rc.it.Kicked }, r)
+	}
+	for name, c := range map[string]string{"Morbid.": "Morbid", "Metalcraft.": "Metalcraft", "Threshold.": "Threshold", "Hellbent.": "Hellbent", "Delirium.": "Delirium", "Raid.": "Raid"} {
+		if r, ok := strings.CutPrefix(arg, name); ok {
+			return choice(func(g *Game, rc *rctx) bool { return conditions[c](g, rc) }, r)
+		}
+	}
+	if r, ok := strings.CutPrefix(arg, "Compare "); ok { // "Compare Y GE3.4.2": if Y is at least 3 then 4, else 2
+		x, r, _ := strings.Cut(r, " ")
+		f := strings.SplitN(r, ".", 2)
+		if len(f) != 2 || len(f[0]) < 3 {
+			return badNumber("Count$" + arg)
+		}
+		n.need(x, f[0][2:])
+		return choice(func(g *Game, rc *rctx) bool { return compare(g, rc, g.amount(rc, x), f[0]) }, f[1])
+	}
+	for _, k := range []string{"ThisTurnCast_", "ThisTurnEntered_"} {
+		r, ok := strings.CutPrefix(arg, k)
+		if !ok {
+			continue
+		}
+		to, from := StackZone, NoZone
+		if k == "ThisTurnEntered_" {
+			var z string
+			z, r, _ = strings.Cut(r, "_")
+			if to = zoneNames[z]; to != Battlefield && to != Graveyard {
+				return badNumber("Count$" + arg)
+			}
+			if x, ok := strings.CutPrefix(r, "from_"); ok {
+				z, r, _ = strings.Cut(x, "_")
+				from = zoneNames[z]
+			}
+		} else {
+			return badNumber("Count$" + arg)
+		}
+		fl := getFilter(r)
+		n.err, n.uses = fl.err, fl.uses
+		return set(func(g *Game, rc *rctx, _, _ *Player) int {
+			n := 0
+			x := *rc
+			x.last = from == Battlefield
+			for _, id := range g.zoneCards(to) {
+				if c := &g.S.Cards[id]; c.Since == g.S.Turn && (from == NoZone || c.From == from) && fl.card(g, id, &x) {
+					n++
+				}
+			}
+			return n
+		})
+	}
+	// "Valid Creature.YouCtrl" and "ValidGraveyard Card.YouOwn$GreatestCardPower"
+	if k, f, ok := strings.Cut(arg, " "); ok {
+		var zs []Zone
+		z, isValid := strings.CutPrefix(k, "Valid")
+		if z == "" {
+			zs = []Zone{Battlefield}
+		} else {
+			for _, x := range strings.Split(z, ",") {
+				if zoneNames[x] == NoZone {
+					isValid = false
+				}
+				zs = append(zs, zoneNames[x])
+			}
+		}
+		if isValid {
+			f, over, has := strings.Cut(f, "$")
+			if !has {
+				over = "Amount"
+			}
+			sum, fl := overRefs(over), getFilter(f)
+			if sum == nil {
+				return badNumber("Count$Valid$" + over)
+			}
+			n.err, n.uses = fl.err, fl.uses
+			return set(func(g *Game, rc *rctx, _, _ *Player) int {
+				var rs []Ref
+				for _, z := range zs {
+					for _, id := range g.zoneCards(z) {
+						if fl.card(g, id, rc) {
+							rs = append(rs, g.ref(id))
+						}
+					}
+				}
+				return sum(g, rs)
+			})
+		}
+	}
+	return badNumber("Count$" + arg)
+}
+
+// compare tests n against a Forge comparison such as "GE3" or "LTX".
+func compare(g *Game, rc *rctx, n int, op string) bool {
+	if len(op) < 3 {
+		return false
+	}
+	m := g.amount(rc, op[2:])
+	switch op[:2] {
+	case "GE":
+		return n >= m
+	case "LE":
+		return n <= m
+	case "EQ":
+		return n == m
+	case "GT":
+		return n > m
+	case "LT":
+		return n < m
+	case "NE":
+		return n != m
+	}
+	return false
+}
+
+func (g *Game) countValid(rc *rctx, f string, z Zone) (n int) {
+	fl := getFilter(f)
+	for _, id := range g.zoneCards(z) {
+		if fl.card(g, id, rc) {
+			n++
+		}
+	}
+	return
+}
+
+// conditions are named states of the game that abilities check.
+var conditions map[string]func(g *Game, rc *rctx) bool
+
+func init() {
+	conditions = map[string]func(g *Game, rc *rctx) bool{
+		"PlayerTurn":    func(g *Game, rc *rctx) bool { return g.S.Active == rc.you },
+		"NotPlayerTurn": func(g *Game, rc *rctx) bool { return g.S.Active != rc.you },
+		"Kicked":        func(g *Game, rc *rctx) bool { return rc.it != nil && rc.it.Kicked || g.S.Cards[rc.src.I].Kicked },
+		"Threshold":     func(g *Game, rc *rctx) bool { return len(g.S.Players[rc.you].Grave) >= 7 },
+		"Hellbent":      func(g *Game, rc *rctx) bool { return len(g.S.Players[rc.you].Hand) == 0 },
+		"Metalcraft":    func(g *Game, rc *rctx) bool { return g.countValid(rc, "Artifact.YouCtrl", Battlefield) >= 3 },
+		"Delirium": func(g *Game, rc *rctx) bool {
+			return getNumber("Count$ValidGraveyard Card.YouOwn$CardTypes").f(g, rc) >= 4
+		},
+		"Morbid": func(g *Game, rc *rctx) bool {
+			return slices.ContainsFunc(g.S.Cards, func(c Card) bool {
+				return c.Last != nil && c.From == Battlefield && c.Since == g.S.Turn && (c.Zone == Graveyard || c.Zone == NoZone) && c.Last.Chars.Is("Creature")
+			})
+		},
+		"Raid": func(g *Game, rc *rctx) bool {
+			return g.S.Active == rc.you && slices.ContainsFunc(g.S.Cards, func(c Card) bool { return c.Did&DidAttack != 0 })
+		},
+	}
+}
+
+// durations maps Forge's Duration$ words to Until values. "host" lasts while the source stays.
+var durations = map[string]string{"": "eot", "EOT": "eot", "Permanent": "perm", "UntilYourNextTurn": "next", "UntilEndOfCombat": "eoc", "UntilHostLeavesPlay": "host",
+	"UntilEndOfTurn": "eot", "EndOfTurn": "eot", "AsLongAsInPlay": "host", "UntilHostLeavesPlayOrEOT": "eothost", "AsLongAsControl": "hostctl", "UntilTheEndOfYourNextTurn": "nextend"}
