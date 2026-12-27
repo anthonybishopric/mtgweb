@@ -1,0 +1,363 @@
+package adventure
+
+import (
+	"errors"
+	"fmt"
+	"hash/fnv"
+	"math"
+	"math/rand/v2"
+	"slices"
+	"time"
+)
+
+// Cards is what the adventure needs to know about cards.
+type Cards interface {
+	Rarity(name string) string   // C, U, R, M, or L for a basic land
+	Pool(colors string) []string // cards of those colours, for shops and rewards
+}
+
+// Save is one player's adventure.
+type Save struct {
+	Seed   uint64         `json:"seed"`
+	Hero   string         `json:"hero"`
+	X      float64        `json:"x"`
+	Y      float64        `json:"y"`
+	Life   int            `json:"life"`
+	Max    int            `json:"max"`
+	Gold   int            `json:"gold"`
+	Cards  map[string]int `json:"cards"` // everything owned, the deck included
+	Deck   []string       `json:"deck"`
+	Roam   []Roamer       `json:"roam"`
+	NextID int            `json:"next"`
+	Beaten []string       `json:"beaten"` // bosses
+	Wins   int            `json:"wins"`
+	Losses int            `json:"losses"`
+	Bought map[string]int `json:"bought,omitempty"` // shop slots already taken
+	Moved  time.Time      `json:"moved"`
+	Duel   *Duel          `json:"duel,omitempty"`
+	Reward *Reward        `json:"reward,omitempty"` // of the last duel, until it is seen
+}
+
+// Roamer is an enemy walking the map.
+type Roamer struct {
+	ID    int     `json:"id"`
+	Enemy string  `json:"enemy"`
+	Name  string  `json:"name"`
+	Sheet string  `json:"sheet"`
+	X     float64 `json:"x"`
+	Y     float64 `json:"y"`
+	Speed float64 `json:"speed"`
+	Life  int     `json:"life"`
+	Fly   bool    `json:"fly,omitempty"`
+}
+
+type Duel struct {
+	Game  string `json:"game"`
+	Enemy string `json:"enemy"`
+	Roam  int    `json:"roam"` // -1 for a boss
+}
+
+type Reward struct {
+	Won   bool     `json:"won"`
+	Enemy string   `json:"enemy"`
+	Gold  int      `json:"gold"`
+	Cards []string `json:"cards,omitempty"`
+	Boss  bool     `json:"boss,omitempty"`
+}
+
+const (
+	Speed   = 80.0 // units a second
+	minDeck = 40
+	roamers = 14
+	sight   = 24.0 // how close a duel or a town must be, in units
+	maxCopy = 4
+)
+
+func New(d *Data, seed uint64, starter, hero string) (*Save, error) {
+	deck, ok := d.Starters[starter]
+	if !ok {
+		return nil, errors.New("no such starter deck")
+	}
+	if !slices.Contains(d.Heroes, hero) {
+		return nil, errors.New("no such hero")
+	}
+	w := Generate(d, seed)
+	s := &Save{Seed: seed, Hero: hero, X: w.StartX, Y: w.StartY, Life: 20, Max: 20, Gold: 100, Cards: map[string]int{}, Deck: slices.Clone(deck), Moved: time.Now()}
+	for _, c := range deck {
+		s.Cards[c]++
+	}
+	s.populate(d, w, rand.New(rand.NewPCG(seed, 2)))
+	return s, nil
+}
+
+// Move walks the player towards x, y. The browser moves the hero itself and
+// reports where it got to; this holds it to the walking speed and dry land.
+func (s *Save) Move(d *Data, w *World, x, y float64, now time.Time) {
+	if s.Duel != nil || math.IsNaN(x) || math.IsNaN(y) {
+		return
+	}
+	dt := min(max(now.Sub(s.Moved).Seconds(), 0)+.35, 6)
+	s.Moved = now
+	dist := math.Hypot(x-s.X, y-s.Y)
+	if reach := Speed * 1.3 * dt; dist > reach {
+		x, y = s.X+(x-s.X)*reach/dist, s.Y+(y-s.Y)*reach/dist
+	}
+	if w.Walkable(x, y) {
+		s.X, s.Y = x, y
+	}
+	s.populate(d, w, rand.New(rand.NewPCG(rand.Uint64(), 3)))
+}
+
+// populate keeps enemies around the player. They get harder away from the start.
+func (s *Save) populate(d *Data, w *World, r *rand.Rand) {
+	const near, far = 9 * Tile, 26 * Tile
+	s.Roam = slices.DeleteFunc(s.Roam, func(e Roamer) bool { return math.Hypot(e.X-s.X, e.Y-s.Y) > far*1.4 })
+	for try := 0; len(s.Roam) < roamers && try < 200; try++ {
+		a, dist := r.Float64()*2*math.Pi, near+r.Float64()*(far-near)
+		x, y := s.X+math.Cos(a)*dist, s.Y+math.Sin(a)*dist
+		b := w.At(int(x)/Tile, int(y)/Tile)
+		if b == ocean || !w.Walkable(x, y) {
+			continue
+		}
+		names := d.Biomes[b-1].Enemies
+		n := names[r.IntN(len(names))]
+		e := d.Enemies[n]
+		// Difficulty is roughly 0.1 to 1 in Forge's data, and life says how tough it is.
+		from := math.Hypot(x-w.StartX, y-w.StartY) / (Size * Tile / 2)
+		if r.Float64() > e.Rate || float64(e.Life) > 12+from*30+float64(s.Wins)/2 {
+			continue
+		}
+		s.NextID++
+		s.Roam = append(s.Roam, Roamer{ID: s.NextID, Enemy: n, Name: e.Name, Sheet: e.Sprite, X: x, Y: y, Speed: min(max(e.Speed, 18), 45), Life: e.Life, Fly: e.Flying})
+	}
+}
+
+// Challenge picks who the player is fighting: a roaming enemy, or with roam -1
+// the boss of the castle they are standing at.
+func (s *Save) Challenge(d *Data, w *World, roam int, x, y float64) (name string, e Enemy, err error) {
+	if s.Duel != nil {
+		return "", e, errors.New("you are already in a duel")
+	}
+	if len(s.Deck) < minDeck {
+		return "", e, fmt.Errorf("your deck needs at least %d cards", minDeck)
+	}
+	if roam >= 0 {
+		i := slices.IndexFunc(s.Roam, func(r Roamer) bool { return r.ID == roam })
+		if i < 0 {
+			return "", e, errors.New("that enemy is gone")
+		}
+		name = s.Roam[i].Enemy
+		return name, d.Enemies[name], nil
+	}
+	p := s.here(w)
+	if p == nil || p.Boss == "" {
+		return "", e, errors.New("there is no castle here")
+	}
+	if slices.Contains(s.Beaten, p.Boss) {
+		return "", e, errors.New("this castle has been cleared")
+	}
+	return p.Boss, d.Enemies[p.Boss], nil
+}
+
+func (s *Save) here(w *World) *Place {
+	for i := range w.Places {
+		p := &w.Places[i]
+		if math.Hypot((float64(p.X)+.5)*Tile-s.X, (float64(p.Y)+.5)*Tile-s.Y) < sight*1.5 {
+			return p
+		}
+	}
+	return nil
+}
+
+// Town returns the town the player is in.
+func (s *Save) Town(w *World) (*Place, error) {
+	if p := s.here(w); p != nil && p.Kind != "castle" {
+		return p, nil
+	}
+	return nil, errors.New("you are not in a town")
+}
+
+// Finish settles a duel.
+func (s *Save) Finish(d *Data, w *World, cards Cards, won bool, life int) {
+	if s.Duel == nil {
+		return
+	}
+	du := *s.Duel
+	e := d.Enemies[du.Enemy]
+	s.Duel = nil
+	s.Roam = slices.DeleteFunc(s.Roam, func(r Roamer) bool { return r.ID == du.Roam })
+	r := &Reward{Won: won, Enemy: e.Name, Boss: du.Roam < 0}
+	s.Reward = r
+	s.Moved = time.Now()
+	if !won {
+		s.Losses++
+		r.Gold = -s.Gold / 5
+		s.Gold += r.Gold
+		s.Life = s.Max
+		// Wake up in the nearest town.
+		best := math.Inf(1)
+		x, y := w.StartX, w.StartY
+		for _, p := range w.Places {
+			px, py := (float64(p.X)+.5)*Tile, (float64(p.Y)+1.5)*Tile
+			if h := math.Hypot(px-s.X, py-s.Y); p.Kind != "castle" && h < best && w.Walkable(px, py) {
+				best, x, y = h, px, py
+			}
+		}
+		s.X, s.Y, s.Roam = x, y, nil
+		s.populate(d, w, rand.New(rand.NewPCG(rand.Uint64(), 4)))
+		return
+	}
+	s.Wins++
+	s.Life = min(max(life, 1), s.Max)
+	r.Gold = max(e.Gold, 10) + rand.IntN(max(e.GoldMore, 10)+1)
+	n := 2
+	if r.Boss {
+		s.Beaten = append(s.Beaten, du.Enemy)
+		s.Max += 5
+		s.Life = s.Max
+		r.Gold += 500
+		n = 5
+	}
+	s.Gold += r.Gold
+	var spoils []string
+	for _, c := range e.Deck {
+		if cards.Rarity(c) != "L" && !slices.Contains(spoils, c) {
+			spoils = append(spoils, c)
+		}
+	}
+	for range n {
+		if len(spoils) > 0 {
+			r.Cards = append(r.Cards, pick(cards, spoils, rand.IntN))
+		}
+	}
+	if pool := cards.Pool(e.Colors); len(pool) > 0 {
+		r.Cards = append(r.Cards, pick(cards, pool, rand.IntN))
+	}
+	for _, c := range r.Cards {
+		s.Cards[c]++
+	}
+}
+
+// pick chooses a card, commons most often.
+func pick(cards Cards, from []string, intn func(int) int) string {
+	c := from[intn(len(from))]
+	for range 12 {
+		if intn(100) < map[string]int{"C": 100, "U": 45, "R": 14, "M": 5}[cards.Rarity(c)] {
+			break
+		}
+		c = from[intn(len(from))]
+	}
+	return c
+}
+
+func Price(rarity string) int {
+	return map[string]int{"L": 1, "C": 12, "U": 40, "R": 140, "M": 320}[rarity]
+}
+
+type Ware struct {
+	Card  string `json:"card"`
+	Price int    `json:"price"`
+	Sold  bool   `json:"sold,omitempty"`
+}
+
+// Shop is what a town sells. The stock changes after every few wins.
+func (s *Save) Shop(d *Data, cards Cards, p *Place) (out []Ware) {
+	h := fnv.New64a()
+	fmt.Fprint(h, s.Seed, p.ID, s.Wins/3)
+	r := rand.New(rand.NewPCG(h.Sum64(), 5))
+	pool := cards.Pool([]string{"C", "W", "U", "B", "R", "G"}[p.Biome])
+	n := 8
+	if p.Kind == "capital" {
+		n = 14
+	}
+	for i := range n {
+		c := pick(cards, pool, r.IntN)
+		out = append(out, Ware{Card: c, Price: Price(cards.Rarity(c)), Sold: s.Bought[s.slot(p, i)] > 0})
+	}
+	return
+}
+
+func (s *Save) slot(p *Place, i int) string { return fmt.Sprintf("%d/%d/%d", p.ID, s.Wins/3, i) }
+
+func (s *Save) Buy(d *Data, cards Cards, p *Place, i int) error {
+	stock := s.Shop(d, cards, p)
+	if i < 0 || i >= len(stock) || stock[i].Sold {
+		return errors.New("that is not for sale")
+	}
+	if s.Gold < stock[i].Price {
+		return errors.New("you cannot afford that")
+	}
+	s.Gold -= stock[i].Price
+	if s.Bought == nil {
+		s.Bought = map[string]int{}
+	}
+	s.Bought[s.slot(p, i)] = 1
+	s.Cards[stock[i].Card]++
+	return nil
+}
+
+// Sell sells a card that is not in the deck.
+func (s *Save) Sell(cards Cards, name string) error {
+	used := 0
+	for _, c := range s.Deck {
+		if c == name {
+			used++
+		}
+	}
+	if s.Cards[name] <= used {
+		return errors.New("you have no spare copy of that")
+	}
+	if s.Cards[name]--; s.Cards[name] == 0 {
+		delete(s.Cards, name)
+	}
+	s.Gold += Price(cards.Rarity(name)) / 3
+	return nil
+}
+
+const InnPrice = 15
+
+func (s *Save) Rest() error {
+	if s.Life >= s.Max {
+		return errors.New("you are already well rested")
+	}
+	if s.Gold < InnPrice {
+		return errors.New("you cannot afford a room")
+	}
+	s.Gold -= InnPrice
+	s.Life = s.Max
+	return nil
+}
+
+// SetDeck checks and stores a deck. Basic lands are free.
+func (s *Save) SetDeck(cards Cards, deck []string) error {
+	if len(deck) < minDeck || len(deck) > 250 {
+		return fmt.Errorf("a deck needs at least %d cards", minDeck)
+	}
+	n := map[string]int{}
+	for _, c := range deck {
+		n[c]++
+	}
+	for c, k := range n {
+		if cards.Rarity(c) == "L" {
+			continue
+		}
+		if k > s.Cards[c] {
+			return fmt.Errorf("you do not own %d of %s", k, c)
+		}
+		// Forge's starters may hold more copies of a card that allows it.
+		if k > maxCopy && k > count(s.Deck, c) {
+			return fmt.Errorf("a deck can have only %d of %s", maxCopy, c)
+		}
+	}
+	s.Deck = slices.Sorted(slices.Values(deck))
+	return nil
+}
+
+func count(l []string, c string) (n int) {
+	for _, x := range l {
+		if x == c {
+			n++
+		}
+	}
+	return
+}

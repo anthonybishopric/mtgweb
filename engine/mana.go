@@ -1,0 +1,241 @@
+package engine
+
+import (
+	"math/bits"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+// Colour bits. Colourless mana has its own bit because {C} costs need it.
+const (
+	White uint8 = 1 << iota
+	Blue
+	Black
+	Red
+	Green
+	Colorless
+	AnyColor = White | Blue | Black | Red | Green
+)
+
+const manaLetters = "WUBRGC"
+
+var colorNames = map[string]uint8{"white": White, "blue": Blue, "black": Black, "red": Red, "green": Green}
+
+// ManaCost is a parsed cost. Each pip is the set of colours that can pay it,
+// so a hybrid symbol is simply a pip with two bits set.
+type ManaCost struct {
+	Generic int
+	Pips    []uint8
+	X       int
+	None    bool // the card has no mana cost and cannot be cast for it
+}
+
+func (m ManaCost) CMC() int { return m.Generic + len(m.Pips) }
+
+func (m ManaCost) Colors() (c uint8) {
+	for _, p := range m.Pips {
+		c |= p &^ Colorless
+	}
+	return
+}
+
+func (m ManaCost) add(o ManaCost) ManaCost {
+	return ManaCost{Generic: m.Generic + o.Generic, X: m.X + o.X, Pips: append(append([]uint8{}, m.Pips...), o.Pips...)}
+}
+
+// parseManaSymbol parses one symbol of a Forge cost string into m.
+func parseManaSymbol(s string, m *ManaCost) bool {
+	if n, err := strconv.Atoi(s); err == nil {
+		m.Generic += n
+		return true
+	}
+	if s == "X" {
+		m.X++
+		return true
+	}
+	if len(s) == 0 || len(s) > 2 {
+		return false
+	}
+	var pip uint8
+	for i := range s {
+		k := strings.IndexByte(manaLetters, s[i])
+		if k < 0 {
+			return false
+		}
+		pip |= 1 << k
+	}
+	m.Pips = append(m.Pips, pip)
+	return true
+}
+
+func ParseManaCost(s string) (ManaCost, bool) {
+	var m ManaCost
+	if s = strings.TrimSpace(s); s == "" || s == "no cost" {
+		m.None = true
+		return m, true
+	}
+	for _, t := range strings.Fields(s) {
+		if !parseManaSymbol(t, &m) {
+			return m, false
+		}
+	}
+	return m, true
+}
+
+// parseProduced returns the units of mana an ability makes, each as the set of
+// colours that unit may be.
+func parseProduced(s string) ([]uint8, bool) {
+	if s == "Any" || s == "Combo Any" {
+		return []uint8{AnyColor}, true
+	}
+	combo := strings.HasPrefix(s, "Combo ")
+	var out []uint8
+	for _, t := range strings.Fields(strings.TrimPrefix(s, "Combo ")) {
+		k := strings.Index(manaLetters, t)
+		if k < 0 || len(t) != 1 {
+			return nil, false
+		}
+		out = append(out, 1<<k)
+	}
+	if combo && len(out) > 0 {
+		var m uint8
+		for _, u := range out {
+			m |= u
+		}
+		out = []uint8{m}
+	}
+	return out, len(out) > 0
+}
+
+type manaSource struct {
+	card  int
+	abil  *Ability
+	units []uint8
+	rank  int // lower is spent first
+}
+
+func (s manaSource) flex() int {
+	n := 0
+	for _, u := range s.units {
+		n += bits.OnesCount8(u)
+	}
+	return n
+}
+
+// solveMana picks which sources to spend on a cost. It returns the indexes used
+// and the pool that is left over. Coloured pips are matched by backtracking;
+// generic mana then takes the least flexible sources that remain.
+func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left [6]int, ok bool) {
+	total := 0
+	for _, n := range pool {
+		total += n
+	}
+	for _, s := range srcs {
+		total += len(s.units)
+	}
+	if total < cost.CMC() {
+		return nil, pool, false
+	}
+	order := make([]int, len(srcs))
+	for i := range order {
+		order[i] = i
+	}
+	sort.SliceStable(order, func(a, b int) bool {
+		x, y := srcs[order[a]], srcs[order[b]]
+		if x.rank != y.rank {
+			return x.rank < y.rank
+		}
+		return x.flex() < y.flex()
+	})
+	pips := append([]uint8{}, cost.Pips...)
+	sort.Slice(pips, func(a, b int) bool { return bits.OnesCount8(pips[a]) < bits.OnesCount8(pips[b]) })
+
+	spent := make([]bool, len(srcs))
+	// A card whose abilities are listed separately can still be tapped only once.
+	busy := func(k int) bool {
+		for j := range srcs {
+			if spent[j] && srcs[j].card == srcs[k].card {
+				return true
+			}
+		}
+		return false
+	}
+	loose := []uint8{} // unspent units of tapped sources and of the pool
+	for c, n := range pool {
+		for ; n > 0; n-- {
+			loose = append(loose, 1<<c)
+		}
+	}
+	budget := 4000
+	var dfs func(i int) bool
+	dfs = func(i int) bool {
+		if budget--; budget < 0 {
+			return false
+		}
+		if i == len(pips) {
+			need := cost.Generic - len(loose)
+			for _, k := range order {
+				if need <= 0 {
+					break
+				}
+				if !busy(k) {
+					spent[k] = true
+					loose = append(loose, srcs[k].units...)
+					need -= len(srcs[k].units)
+				}
+			}
+			return need <= 0
+		}
+		for j, u := range loose {
+			if u&pips[i] != 0 {
+				rest := append(append([]uint8{}, loose[:j]...), loose[j+1:]...)
+				save := loose
+				loose = rest
+				if dfs(i + 1) {
+					return true
+				}
+				loose = save
+				break
+			}
+		}
+		tried := map[string]bool{}
+		for _, k := range order {
+			sig := string(srcs[k].units) + string(rune(srcs[k].rank))
+			if busy(k) || tried[sig] {
+				continue
+			}
+			for j, u := range srcs[k].units {
+				if u&pips[i] == 0 {
+					continue
+				}
+				tried[sig] = true
+				save := loose
+				spent[k] = true
+				loose = append(append(append([]uint8{}, loose...), srcs[k].units[:j]...), srcs[k].units[j+1:]...)
+				if dfs(i + 1) {
+					return true
+				}
+				spent[k] = false
+				loose = save
+				break
+			}
+		}
+		return false
+	}
+	if !dfs(0) {
+		return nil, pool, false
+	}
+	// Generic mana is paid from the loose units, least flexible first.
+	sort.SliceStable(loose, func(a, b int) bool { return bits.OnesCount8(loose[a]) < bits.OnesCount8(loose[b]) })
+	left = [6]int{}
+	for _, u := range loose[cost.Generic:] {
+		left[bits.TrailingZeros8(u)]++
+	}
+	for k, s := range spent {
+		if s {
+			used = append(used, k)
+		}
+	}
+	return used, left, true
+}

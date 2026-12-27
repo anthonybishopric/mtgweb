@@ -1,0 +1,303 @@
+// The overworld: a canvas that scrolls over the generated map. The browser moves
+// the hero and the enemies; the server is told where the hero got to and decides
+// which enemies exist, what a duel is against, and what it pays.
+import { h, api, guard, toast, dialog, calm } from './util.js';
+
+let sheets = null; // Forge's sprites, if they have been imported
+async function loadArt() {
+  if (sheets) return sheets;
+  sheets = {};
+  try {
+    const res = await fetch('/forge-art/atlas.json');
+    if (res.ok) sheets = await res.json();
+  } catch { /* the map is drawn with plain shapes instead */ }
+  return sheets;
+}
+function image(sheet) {
+  const s = sheets[sheet];
+  if (!s) return null;
+  if (!s.image) { s.image = new Image(); s.image.src = '/forge-art/' + s.img; }
+  return s.image.complete && s.image.naturalWidth ? s.image : null;
+}
+
+const TOWNS = ['WasteTown', 'PlainsTown', 'IslandTown', 'SwampTown', 'MountainTown', 'ForestTown'];
+const CAPITALS = ['WasteTown', 'PlainsCapital', 'IslandCapital', 'SwampCapital', 'MountainCapital', 'ForestCapital'];
+const TREES = ['WasteTree', 'PlainsTree', 'IslandTree', 'SwampTree', 'MountainTree', 'WoodTree'];
+const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
+
+/** Mixes tile coordinates into a repeatable number, so scenery needs no storage. */
+const mix = (x, y, s) => { let n = Math.imul(x * 73856093 ^ y * 19349663 ^ s * 83492791, 0x5bd1e995); n ^= n >>> 15; return (Math.imul(n, 0x27d4eb2d) >>> 0) / 4294967296; };
+
+export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
+  await loadArt();
+  const world = await api('adventure');
+  const T = world.tile, N = world.size;
+  const tiles = Uint8Array.from(atob(world.map), c => c.charCodeAt(0));
+  let save = world.save;
+  const hero = { x: save.x, y: save.y, dir: 'Down', moving: false };
+  let roam = new Map();
+  let goal = null, busy = false, stopped = false, near = null;
+  const held = new Set();
+
+  const canvas = h('canvas.world', { tabIndex: 0, 'aria-label': 'World map. Move with the arrow keys or by clicking.' });
+  const mini = h('canvas.mini', { width: N, height: N, 'aria-hidden': 'true' });
+  const life = h('b'), gold = h('b'), wins = h('b');
+  const enter = h('button.main.enter', { type: 'button', hidden: true, onclick: () => visit() });
+  root.replaceChildren(h('div.over', null, canvas,
+    h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Wins ', wins),
+      h('button', { type: 'button', onclick: () => leave(onDeck) }, 'Deck'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu')),
+    mini, enter));
+  const c = canvas.getContext('2d');
+  const at = (x, y) => x < 0 || y < 0 || x >= N || y >= N ? 0 : tiles[y * N + x];
+  const walk = (x, y) => at(Math.floor(x / T), Math.floor(y / T)) !== 0;
+
+  // The land never changes, so it is painted once in blocks as they come into view.
+  const BLOCK = 16, blocks = new Map();
+  function block(bx, by) {
+    const k = by * 1000 + bx;
+    let b = blocks.get(k);
+    if (b && b.done) return b;
+    b = b || Object.assign(document.createElement('canvas'), { width: BLOCK * T, height: BLOCK * T });
+    const g = b.getContext('2d');
+    const terrain = image('terrain'), decor = image('decor');
+    b.done = !sheets.terrain || !!(terrain && decor);
+    for (let y = by * BLOCK; y < (by + 1) * BLOCK; y++) {
+      for (let x = bx * BLOCK; x < (bx + 1) * BLOCK; x++) paint(g, terrain, decor, x, y, (x - bx * BLOCK) * T, (y - by * BLOCK) * T);
+    }
+    blocks.set(k, b);
+    return b;
+  }
+
+  /** Draws one autotile: each quarter picks an edge, corner or middle by its neighbours. */
+  function auto(g, img, f, same, px, py) {
+    const [sx, sy] = f, q = T / 2;
+    for (const [qx, qy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+      const dx = qx ? 1 : -1, dy = qy ? 1 : -1;
+      const hz = same(dx, 0), vt = same(0, dy);
+      let cx, cy; // a cell of the 3 by 4 sheet
+      if (hz && vt) { if (same(dx, dy)) { cx = 1; cy = 2; } else { cx = 2; cy = 0; } }
+      else { cx = hz ? 1 : qx * 2; cy = vt ? 2 : 1 + qy * 2; }
+      g.drawImage(img, sx + cx * T + qx * q, sy + cy * T + qy * q, q, q, px + qx * q, py + qy * q, q, q);
+    }
+  }
+
+  function paint(g, terrain, decor, x, y, px, py) {
+    const t = at(x, y);
+    if (!terrain) {
+      g.fillStyle = t ? '#' + world.biomes[t - 1].color : '#0054a2';
+      g.fillRect(px, py, T, T);
+      if (t) { g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff10' : '#00000014'; g.fillRect(px, py, T, T); }
+      return;
+    }
+    const F = sheets.terrain.f;
+    auto(g, terrain, F.Base[0], () => true, px, py);
+    if (!t) return;
+    // Lands overlap in a fixed order, so that each border is drawn once and by one of them.
+    const under = Math.min(...[-1, 0, 1].flatMap(dy => [-1, 0, 1].map(dx => at(x + dx, y + dy) || 99)));
+    if (under < t) auto(g, terrain, F[world.biomes[under - 1].tileset][0], (dx, dy) => at(x + dx, y + dy) !== 0, px, py);
+    auto(g, terrain, F[world.biomes[t - 1].tileset][0], (dx, dy) => { const n = at(x + dx, y + dy); return n >= t; }, px, py);
+    const inside = [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => at(x + dx, y + dy) === t);
+    if (!inside || !decor) return;
+    const r = mix(x, y, 7), patch = mix(x >> 3, y >> 3, 3);
+    let name = null;
+    if (r < 0.03 + patch * 0.16) name = TREES[t - 1];
+    else if (r > 0.95) { const l = world.biomes[t - 1].decor; name = l[Math.floor(mix(x, y, 9) * l.length)]; }
+    const fr = name && sheets.decor.f[name];
+    if (fr) { const [sx, sy, sw, sh] = fr[Math.floor(mix(x, y, 11) * fr.length)]; g.drawImage(decor, sx, sy, sw, sh, px + (T - sw) / 2, py + T - sh, sw, sh); }
+  }
+
+  function sprite(sheet, anim, x, y, time, opts = {}) {
+    const img = image(sheet), f = sheets[sheet]?.f;
+    const fr = f && (f[anim] || f[anim.replace(/^(Walk|Idle).*/, '$1')] || f.Idle || Object.values(f)[0]);
+    if (!img || !fr) {
+      c.fillStyle = opts.color || '#f2b632';
+      c.beginPath(); c.arc(x, y - 5, 6, 0, 7); c.fill();
+      return;
+    }
+    const [sx, sy, w, ht] = fr[Math.floor(time / 160) % fr.length];
+    c.save();
+    c.translate(Math.round(x), Math.round(y));
+    if (opts.flip) c.scale(-1, 1);
+    c.drawImage(img, sx, sy, w, ht, -w / 2, -ht + 3, w, ht);
+    c.restore();
+  }
+
+  const spot = p => [(p.x + 0.5) * T, (p.y + 0.5) * T];
+
+  function draw(time) {
+    const dpr = devicePixelRatio || 1;
+    const w = canvas.clientWidth, ht = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(ht * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(ht * dpr); }
+    const zoom = Math.max(2, Math.round(Math.min(w, ht) / 280)) * dpr;
+    const vw = canvas.width / zoom, vh = canvas.height / zoom;
+    const cam = { x: Math.round((hero.x - vw / 2) * zoom) / zoom, y: Math.round((hero.y - vh / 2) * zoom) / zoom };
+    c.imageSmoothingEnabled = false;
+    c.setTransform(zoom, 0, 0, zoom, 0, 0);
+    c.fillStyle = '#0054a2';
+    c.fillRect(0, 0, vw, vh);
+    c.translate(-cam.x, -cam.y);
+    const S = BLOCK * T;
+    for (let by = Math.floor(cam.y / S); by <= Math.floor((cam.y + vh) / S); by++) {
+      for (let bx = Math.floor(cam.x / S); bx <= Math.floor((cam.x + vw) / S); bx++) {
+        if (bx >= -1 && by >= -1 && bx <= N / BLOCK && by <= N / BLOCK) c.drawImage(block(bx, by), bx * S, by * S);
+      }
+    }
+    if (goal) { c.strokeStyle = '#ffffffb0'; c.lineWidth = 1; c.beginPath(); c.arc(goal.x, goal.y, 3 + Math.sin(time / 120), 0, 7); c.stroke(); }
+    const things = world.places.map(p => { const [x, y] = spot(p); return { y, f: () => place(p, x, y) }; });
+    for (const r of roam.values()) things.push({ y: r.y, f: () => sprite(r.sheet, r.moving ? 'Walk' : 'Idle', r.x, r.y, time + r.id * 77, { flip: r.left, color: '#e4572e' }) });
+    things.push({ y: hero.y, f: () => sprite(save.hero, (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y, time) });
+    things.sort((a, b) => a.y - b.y).forEach(t => t.f());
+    // A mark over enemies that have seen the hero.
+    c.font = 'bold 9px ui-monospace, monospace'; c.textAlign = 'center';
+    for (const r of roam.values()) if (r.chase) { c.fillStyle = '#16242b'; c.fillRect(r.x - 3, r.y - 27, 6, 10); c.fillStyle = '#ffd75e'; c.fillText('!', r.x, r.y - 19); }
+    map(time);
+  }
+
+  function place(p, x, y) {
+    const img = image('buildings');
+    const name = p.kind === 'castle' ? 'Castle' : (p.kind === 'capital' ? CAPITALS : TOWNS)[p.biome];
+    const fr = sheets.buildings?.f[name];
+    const cleared = p.boss && save.beaten?.includes(p.boss);
+    if (img && fr) { const [sx, sy, w, ht] = fr[p.id % fr.length]; c.globalAlpha = cleared ? 0.45 : 1; c.drawImage(img, sx, sy, w, ht, x - w / 2, y - ht + 12, w, ht); c.globalAlpha = 1; }
+    else { c.fillStyle = p.kind === 'castle' ? '#7a1f3d' : '#f3e3bd'; c.fillRect(x - 12, y - 16, 24, 20); }
+    c.font = '6px system-ui, sans-serif'; c.textAlign = 'center';
+    const w = c.measureText(p.name).width + 6;
+    c.fillStyle = '#16242bd0'; c.fillRect(x - w / 2, y + 13, w, 9);
+    c.fillStyle = '#e9efe6'; c.fillText(p.name, x, y + 20);
+  }
+
+  const m = mini.getContext('2d');
+  let land = null;
+  function map(time) {
+    if (!land) {
+      land = m.createImageData(N, N);
+      tiles.forEach((t, i) => { const v = parseInt(t ? world.biomes[t - 1].color : '16405f', 16); land.data.set([v >> 16, v >> 8 & 255, v & 255, 255], i * 4); });
+    }
+    m.putImageData(land, 0, 0);
+    for (const p of world.places) { m.fillStyle = p.kind === 'castle' ? '#ff3b6b' : '#ffffff'; const s = p.kind === 'town' ? 3 : 5; m.fillRect(p.x - 1, p.y - 1, s, s); }
+    if (Math.floor(time / 300) % 3) { m.fillStyle = '#ffd75e'; m.fillRect(hero.x / T - 3, hero.y / T - 3, 6, 6); }
+  }
+
+  /** Moves something, sliding along the shore when the way is blocked. */
+  function step(o, dx, dy, fly) {
+    const ok = (x, y) => fly ? at(Math.floor(x / T), Math.floor(y / T)) !== undefined : walk(x, y);
+    if (ok(o.x + dx, o.y + dy)) { o.x += dx; o.y += dy; return true; }
+    if (dx && ok(o.x + dx, o.y)) { o.x += dx; return true; }
+    if (dy && ok(o.x, o.y + dy)) { o.y += dy; return true; }
+    return false;
+  }
+
+  function update(dt, time) {
+    let dx = 0, dy = 0;
+    if (held.has('left')) dx--; if (held.has('right')) dx++; if (held.has('up')) dy--; if (held.has('down')) dy++;
+    if (dx || dy) goal = null;
+    else if (goal) { dx = goal.x - hero.x; dy = goal.y - hero.y; if (Math.hypot(dx, dy) < 2) { goal = null; dx = dy = 0; } }
+    const d = Math.hypot(dx, dy);
+    hero.moving = d > 0;
+    if (d) {
+      const v = world.speed * dt;
+      if (!step(hero, dx / d * v, dy / d * v)) goal = null;
+      hero.dir = DIRS[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8];
+    }
+    for (const r of roam.values()) {
+      const ex = hero.x - r.x, ey = hero.y - r.y, e = Math.hypot(ex, ey);
+      r.chase = e < 6.5 * T && time > r.awake;
+      if (time > r.turn) { const a = Math.random() * 7; r.turn = time + 900 + Math.random() * 2200; r.vx = Math.random() < 0.4 ? 0 : Math.cos(a); r.vy = r.vx ? Math.sin(a) : 0; }
+      const [vx, vy, v] = r.chase ? [ex / e, ey / e, r.speed * 1.25] : [r.vx, r.vy, r.speed * 0.5];
+      r.moving = !!(vx || vy) && step(r, vx * v * dt, vy * v * dt, r.fly);
+      if (vx) r.left = vx < 0;
+      if (e < 11 && time > r.awake && !busy) { fight(r.id, r); return; }
+    }
+    const p = world.places.find(p => { const [x, y] = spot(p); return Math.hypot(x - hero.x, y - hero.y) < 30; }) || null;
+    if (p !== near) {
+      near = p;
+      enter.hidden = !p || !!(p.boss && save.beaten?.includes(p.boss));
+      if (p) enter.textContent = p.boss ? `Challenge ${p.boss} (E)` : `Enter ${p.name} (E)`;
+    }
+  }
+
+  function take(s) {
+    save = s;
+    life.textContent = `${s.life}/${s.max}`; gold.textContent = s.gold; wins.textContent = s.wins;
+    const now = performance.now(), old = roam;
+    roam = new Map();
+    for (const r of s.roam || []) roam.set(r.id, old.get(r.id) || { ...r, turn: 0, awake: now + 1500, vx: 0, vy: 0 });
+  }
+
+  const report = guard(async () => { if (!busy && !stopped) take((await api('adventure/move', { x: hero.x, y: hero.y })).save); });
+
+  const fight = guard(async (id, foe) => {
+    busy = true;
+    try {
+      const { out } = await api('adventure/duel', { roam: id, x: hero.x, y: hero.y });
+      if (!calm()) await canvas.animate({ filter: ['none', 'brightness(2.5)', 'none', 'brightness(2.5)', 'brightness(0)'], scale: [1, 1, 1.05, 1.1, 1.6] }, { duration: 650 }).finished;
+      leave(() => onDuel(out.game));
+    } catch (e) {
+      if (foe) roam.delete(foe.id);
+      throw e;
+    } finally { busy = false; }
+  });
+
+  const visit = guard(async () => {
+    if (!near || busy || enter.hidden) return;
+    busy = true;
+    try {
+      const s = (await api('adventure/move', { x: hero.x, y: hero.y })).save;
+      if (!near.boss) { const p = near; leave(() => onTown(p)); return; }
+      take(s);
+      const p = near;
+      const d = dialog(h('h2', null, p.name), h('p', null, `${p.boss} rules this land. Win here and the castle is cleared for good, with the best rewards in the region. Expect a much harder fight than anything on the road.`),
+        h('div.buttons', null, h('button.main', { type: 'button', onclick: () => { d.close(); fight(-1); } }, 'Challenge'), h('button.quiet', { type: 'button', onclick: () => d.close() }, 'Not yet')));
+    } finally { busy = false; }
+  });
+
+  const KEY = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down' };
+  const down = e => {
+    if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey) return;
+    const k = KEY[e.key] || KEY[e.key.toLowerCase()];
+    if (k) { held.add(k); e.preventDefault(); } else if (e.key.toLowerCase() === 'e') visit();
+  };
+  const up = e => held.delete(KEY[e.key] || KEY[e.key.toLowerCase()]);
+  const blur = () => held.clear();
+  const point = e => {
+    const r = canvas.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    const zoom = Math.max(2, Math.round(Math.min(r.width, r.height) / 280));
+    goal = { x: hero.x + (e.clientX - r.left - r.width / 2) / zoom, y: hero.y + (e.clientY - r.top - r.height / 2) / zoom };
+  };
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); point(e); });
+  canvas.addEventListener('pointermove', e => { if (e.buttons) point(e); });
+  addEventListener('keydown', down); addEventListener('keyup', up); addEventListener('blur', blur);
+
+  let last = performance.now(), sent = last;
+  function frame(time) {
+    if (stopped) return;
+    const dt = Math.min((time - last) / 1000, 0.1);
+    last = time;
+    if (!busy && !document.querySelector('dialog[open]')) {
+      update(dt, time);
+      if (time - sent > 1000) { sent = time; report(); }
+    }
+    draw(time);
+    requestAnimationFrame(frame);
+  }
+  function stop() {
+    stopped = true;
+    removeEventListener('keydown', down); removeEventListener('keyup', up); removeEventListener('blur', blur);
+  }
+  function leave(then) { if (stopped) return; stop(); then(); }
+
+  take(save);
+  requestAnimationFrame(frame);
+  if (save.reward) reward(save.reward);
+
+  async function reward(r) {
+    const { fetchFaces, cardButton } = await import('./cards.js');
+    await fetchFaces(r.cards || []);
+    const d = dialog(h('h2', null, r.won ? `You beat ${r.enemy}` : `${r.enemy} won`),
+      h('p', null, r.won ? `You take ${r.gold} gold${r.cards ? ' and these cards' : ''}.${r.boss ? ' Your life total grows by 5.' : ''}` : `You lose ${-r.gold} gold and wake up in town, rested.`),
+      h('div.grid', null, ...(r.cards || []).map(n => cardButton(n))),
+      h('div.buttons', null, h('button.main', { type: 'button', onclick: () => d.close() }, 'Continue')));
+    api('adventure/seen', {}).catch(() => {});
+  }
+  return stop;
+}

@@ -1,0 +1,379 @@
+package ai
+
+import (
+	"slices"
+	"strings"
+	"time"
+
+	"github.com/anthonybishopric/mtgweb/engine"
+)
+
+// Player makes the decisions for one seat. It remembers the rest of a move it
+// has worked out, so a spell's targets follow the plan it was cast for.
+type Player struct {
+	Seat   int
+	Budget time.Duration // how long to think about one decision
+	plan   []engine.Answer
+}
+
+// Decide answers the current decision of g. simulate says whether g's state can
+// be played forward (see engine.View.Open).
+func (a *Player) Decide(g *engine.Game, simulate bool) engine.Answer {
+	d := g.D
+	if len(a.plan) > 0 {
+		next := a.plan[0]
+		a.plan = a.plan[1:]
+		if len(g.Answers()) > 0 && d.Check(next) == nil {
+			return next
+		}
+		a.plan = nil
+	}
+	if !simulate || d.Kind == "mulligan" {
+		return instinct(g, d)
+	}
+	deadline := time.Now().Add(a.Budget)
+	if a.Budget == 0 {
+		deadline = time.Now().Add(1500 * time.Millisecond)
+	}
+	switch d.Kind {
+	case "attack":
+		ids := optionCards(d)
+		tries := []engine.Answer{}
+		for lvl := 0; lvl <= 5; lvl++ {
+			tries = append(tries, attackAnswer(d, chooseAttackers(g, a.Seat, ids, lvl)))
+		}
+		for _, id := range ids {
+			tries = append(tries, attackAnswer(d, []int{id}))
+		}
+		return a.best(g, tries, deadline)
+	case "block":
+		tries := []engine.Answer{{}}
+		for _, caution := range []int{0, 6, 100, -100} {
+			tries = append(tries, engine.Answer{Pairs: chooseBlocks(g, d, caution)})
+		}
+		return a.best(g, tries, deadline)
+	}
+	ans, plan := a.search(g, deadline)
+	a.plan = plan
+	return ans
+}
+
+func optionCards(d *engine.Decision) (out []int) {
+	for _, o := range d.Options {
+		out = append(out, o.Ref.I)
+	}
+	return
+}
+
+func attackAnswer(d *engine.Decision, ids []int) engine.Answer {
+	var a engine.Answer
+	for i, o := range d.Options {
+		if slices.Contains(ids, o.Ref.I) {
+			a.Picks = append(a.Picks, i)
+		}
+	}
+	return a
+}
+
+func (a *Player) best(g *engine.Game, tries []engine.Answer, deadline time.Time) engine.Answer {
+	best, top := tries[0], -1<<60
+	for i, t := range tries {
+		if i > 0 && time.Now().After(deadline) {
+			break
+		}
+		if v, _, ok := a.play(g, []engine.Answer{t}); ok && v > top {
+			best, top = t, v
+		}
+	}
+	return best
+}
+
+// asked is a decision that came up while playing a line forward, and the answer
+// that instinct gave it.
+type asked struct {
+	d   engine.Decision
+	ans engine.Answer
+}
+
+// play answers the current decision and the ones after it in the same step with
+// line, falls back to instinct, and scores where that leads: the end of the
+// opponent's next turn, with neither side casting anything more.
+func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []asked, ok bool) {
+	f := g.Fork()
+	n, first := 0, true
+	f.Agent = func(d *engine.Decision) engine.Answer {
+		if first {
+			n++
+			if n <= len(line) {
+				if d.Check(line[n-1]) == nil {
+					return line[n-1]
+				}
+				return engine.Answer{Cancel: true}
+			}
+			ans := instinct(f, d)
+			if d.Player == a.Seat {
+				more = append(more, asked{*d, ans})
+			}
+			return ans
+		}
+		return instinct(f, d)
+	}
+	if !f.StepSim() {
+		return 0, nil, false
+	}
+	first = false
+	f.ClearAnswers()
+	f.Skip = true
+	end := f.S.Turn + 1
+	if f.S.Active != a.Seat {
+		end = f.S.Turn
+	}
+	for i := 0; i < 600 && !f.S.Over && f.S.Turn <= end; i++ {
+		if !f.StepSim() {
+			return 0, more, false
+		}
+	}
+	return score(f, a.Seat), more, true
+}
+
+// search tries every option of a decision and, for spells, the choices that
+// follow: modes, targets, X and optional costs.
+func (a *Player) search(g *engine.Game, deadline time.Time) (engine.Answer, []engine.Answer) {
+	d := g.D
+	best, top := []engine.Answer{instinct(g, d)}, -1<<60
+	sims := 0
+	var try func(line []engine.Answer, bonus, depth int)
+	try = func(line []engine.Answer, bonus, depth int) {
+		if sims++; sims > 1 && (sims > 400 || time.Now().After(deadline)) {
+			return
+		}
+		v, more, ok := a.play(g, line)
+		if !ok {
+			return
+		}
+		if v += bonus; v > top {
+			top = v
+			best = slices.Clone(line)
+			for _, m := range more {
+				best = append(best, m.ans)
+			}
+		}
+		if depth == 0 || len(more) == 0 {
+			return
+		}
+		for _, alt := range alternatives(g, &more[0].d) {
+			if !same(alt, more[0].ans) {
+				try(append(slices.Clone(line), alt), bonus, depth-1)
+			}
+		}
+	}
+	if d.Kind == "priority" {
+		// Playing a land first is almost always right, and it frees the search
+		// to consider everything the land allows.
+		if i := bestLand(g, d); i >= 0 {
+			return engine.Answer{Picks: []int{i}}, nil
+		}
+		order := make([]int, len(d.Options))
+		for i := range order {
+			order[i] = i
+		}
+		// Pass first, as the baseline; then the most expensive spells.
+		slices.SortStableFunc(order[1:], func(x, y int) int { return optionCMC(g, d.Options[y]) - optionCMC(g, d.Options[x]) })
+		seen := map[string]bool{}
+		for _, i := range order {
+			o := d.Options[i]
+			if o.Act == "cast" { // two copies of a card are one option
+				k := o.Label
+				if seen[k] {
+					continue
+				}
+				seen[k] = true
+			}
+			bonus := 0
+			if o.Act == "ability" {
+				bonus = -12 // so that an ability that does nothing is not repeated forever
+			}
+			try([]engine.Answer{{Picks: []int{i}}}, bonus, 3)
+		}
+	} else {
+		for _, alt := range alternatives(g, d) {
+			try([]engine.Answer{alt}, 0, 2)
+		}
+	}
+	return best[0], best[1:]
+}
+
+func same(a, b engine.Answer) bool { return slices.Equal(a.Picks, b.Picks) }
+
+func optionCMC(g *engine.Game, o engine.Option) int {
+	if o.Act != "cast" || o.Ref == nil {
+		return 0
+	}
+	return g.CMC(o.Ref.I)
+}
+
+// alternatives lists the answers worth trying for a decision, instinct's first.
+func alternatives(g *engine.Game, d *engine.Decision) []engine.Answer {
+	out := []engine.Answer{instinct(g, d)}
+	if d.Max != 1 {
+		if d.Min == 0 {
+			out = append(out, engine.Answer{})
+		}
+		return out
+	}
+	if d.Min == 0 {
+		out = append(out, engine.Answer{})
+	}
+	idx := ranked(g, d)
+	if d.Why == "x" {
+		idx = []int{len(d.Options) - 1, len(d.Options) / 2, 1, 2, 3}
+	}
+	for _, i := range idx[:min(len(idx), 7)] {
+		if x := (engine.Answer{Picks: []int{i}}); d.Check(x) == nil && !same(x, out[0]) {
+			out = append(out, x)
+		}
+	}
+	return out
+}
+
+func bestLand(g *engine.Game, d *engine.Decision) int {
+	best, top := -1, -1
+	have := uint8(0)
+	s := g.S
+	for _, id := range s.Field {
+		if s.Cards[id].Ctrl == d.Player {
+			have |= g.DB.Get(s.Cards[id].Def).ManaColors()
+		}
+	}
+	want := uint8(0)
+	for _, id := range s.Players[d.Player].Hand {
+		want |= g.DB.Get(s.Cards[id].Def).Colors
+	}
+	for i, o := range d.Options {
+		if o.Act != "land" {
+			continue
+		}
+		c := g.DB.Get(s.Cards[o.Ref.I].Def).ManaColors()
+		v := 1
+		for b := uint8(1); b < 32; b <<= 1 {
+			if c&want&b != 0 {
+				v++
+				if have&b == 0 {
+					v += 4
+				}
+			}
+		}
+		if v > top {
+			best, top = i, v
+		}
+	}
+	return best
+}
+
+// ranked orders a decision's options from best to worst for the player choosing.
+func ranked(g *engine.Game, d *engine.Decision) []int {
+	val := make([]int, len(d.Options))
+	idx := make([]int, len(d.Options))
+	for i, o := range d.Options {
+		idx[i] = i
+		if o.Ref == nil {
+			val[i] = -i
+			continue
+		}
+		switch o.Ref.K {
+		case "p":
+			val[i] = 60
+			if (o.Ref.I == d.Player) == d.Harm {
+				val[i] = -200
+			}
+		case "s":
+			val[i] = 100
+			for _, it := range g.S.Stack {
+				if it.ID == o.Ref.I && it.Ctrl == d.Player {
+					val[i] = -100
+				}
+			}
+		default:
+			id := o.Ref.I
+			c := &g.S.Cards[id]
+			if c.Zone == engine.Battlefield {
+				val[i] = permanentValue(g, id)
+			} else {
+				val[i] = cardValue(g, id, d.Player)
+			}
+			if d.Why == "target" && c.Zone == engine.Battlefield {
+				if (c.Ctrl == d.Player) == d.Harm {
+					val[i] = -val[i]
+				}
+			} else if d.Harm {
+				val[i] = -val[i] // give up the least
+			}
+		}
+	}
+	slices.SortStableFunc(idx, func(a, b int) int { return val[b] - val[a] })
+	return idx
+}
+
+// instinct answers without looking ahead. Simulations use it for both sides.
+func instinct(g *engine.Game, d *engine.Decision) engine.Answer {
+	s := g.S
+	switch d.Kind {
+	case "mulligan":
+		lands := 0
+		h := s.Players[d.Player].Hand
+		for _, id := range h {
+			if g.DB.Get(s.Cards[id].Def).Is("Land") {
+				lands++
+			}
+		}
+		if s.Players[d.Player].Mulligans < 2 && (lands < 2 || lands > 5) {
+			return engine.Answer{Picks: []int{1}}
+		}
+		return engine.Answer{Picks: []int{0}}
+	case "priority":
+		return engine.Answer{Picks: []int{0}}
+	case "attack":
+		return attackAnswer(d, chooseAttackers(g, d.Player, optionCards(d), 3))
+	case "block":
+		return engine.Answer{Pairs: chooseBlocks(g, d, 0)}
+	}
+	n := d.Min
+	idx := ranked(g, d)
+	switch d.Why {
+	case "x":
+		return engine.Answer{Picks: []int{len(d.Options) - 1}}
+	case "scry", "surveil":
+		var a engine.Answer
+		for i, o := range d.Options {
+			if cardValue(g, o.Ref.I, d.Player) < 60 {
+				a.Picks = append(a.Picks, i)
+			}
+		}
+		return a
+	case "search":
+		n = d.Max
+	case "target", "proliferate":
+		// Optional targets are taken while they are on the right side.
+		for n < d.Max && n < len(idx) {
+			r := d.Options[idx[n]].Ref
+			mine := r.K == "p" && r.I == d.Player || r.K == "c" && s.Cards[r.I].Ctrl == d.Player
+			if mine == d.Harm {
+				break
+			}
+			n++
+		}
+	case "mode":
+		n = d.Min
+	}
+	n = min(max(n, d.Min), d.Max, len(idx))
+	return engine.Answer{Picks: slices.Clone(idx[:n])}
+}
+
+// Describe names a decision for logs.
+func Describe(d *engine.Decision, a engine.Answer) string {
+	var l []string
+	for _, i := range a.Picks {
+		l = append(l, d.Options[i].Label)
+	}
+	return d.Kind + " " + d.Why + ": " + strings.Join(l, ", ")
+}

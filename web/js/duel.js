@@ -1,0 +1,565 @@
+// The duel: draws the views the server sends, animates between them, and turns
+// clicks into answers. All rules live on the server; this only offers what the
+// current decision lists.
+import { h, toast, wait, calm, dialog, setting, setSetting } from './util.js';
+import { learn, face, drawCard, previewOn, hidePreview, cardButton } from './cards.js';
+
+const Z = { NONE: 0, LIBRARY: 1, HAND: 2, FIELD: 3, GRAVE: 4, EXILE: 5, STACK: 6 };
+const PHASES = [['Upkeep', [0, 1]], ['Draw', [2]], ['Main 1', [3]], ['Attack', [4, 5]], ['Block', [6]], ['Damage', [7, 8, 9]], ['Main 2', [10]], ['End', [11, 12]]];
+const COUNTERS = { P1P1: '+1/+1', M1M1: '−1/−1' };
+
+export function duel(root, gameId, { onLeave }) {
+  let ws, worker, closed = false, retry = 500;
+  let view = null, me = 0;        // the last view drawn
+  let decision = null;            // what this person has to answer now
+  let picked = [], pairs = [], blocker = null;
+  let lastSeq = -1;
+  let yieldTurn = -1;             // pass everything until this turn is over
+  const els = new Map();          // card id -> element, kept across redraws
+  const queue = [];
+  let drawing = false;
+
+  const $ = {};
+  const side = (who) => {
+    const s = {};
+    s.life = h('b.life');
+    s.name = h('span.who');
+    s.counts = h('span.counts');
+    s.bar = h('button.player.' + who, { type: 'button', onclick: () => clickPlayer(who === 'me' ? me : 1 - me) }, s.life, h('span', null, s.name, s.counts));
+    s.lands = h('div.row.lands');
+    s.creatures = h('div.row.creatures');
+    s.grave = h('button.pile', { type: 'button', title: 'Graveyard', onclick: () => showPile(who === 'me' ? me : 1 - me) });
+    s.library = h('div.pile.lib', { title: 'Library' });
+    return s;
+  };
+  $.me = side('me'); $.opp = side('opp');
+  $.hand = h('div.hand'); $.oppHand = h('div.hand.opp');
+  $.stack = h('div.stack');
+  $.phases = h('ol.phases', null, PHASES.map(([n]) => h('li', null, n)));
+  $.prompt = h('p.prompt'); $.buttons = h('div.buttons');
+  $.log = h('ol.log');
+  $.lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  $.lines.setAttribute('class', 'lines');
+  $.table = h('section.table', null,
+    h('div.edge', null, $.opp.bar, $.oppHand, h('div.piles', null, $.opp.library, $.opp.grave)),
+    $.opp.lands, $.opp.creatures, h('div.middle', null, $.phases), $.me.creatures, $.me.lands,
+    h('div.edge', null, $.me.bar, $.hand, h('div.piles', null, $.me.library, $.me.grave)), $.lines);
+  const full = h('input', { type: 'checkbox', onchange: () => send({ t: 'full', seat: me, on: full.checked }) });
+  const artBox = h('input', { type: 'checkbox', checked: setting('art', true), onchange: () => { setSetting('art', artBox.checked); els.forEach(e => { e.def = null; }); if (view) layout(view); } });
+  root.replaceChildren(h('div.duel', null, $.table, h('aside', null,
+    h('div.ask', null, $.prompt, $.buttons), h('h3', null, 'Stack'), $.stack, h('h3', null, 'Log'), $.log,
+    h('div.opts', null, h('label', { title: 'Offer priority in every step, not only where it usually matters' }, full, 'Stop at every step'), h('label', null, artBox, 'Card art'),
+      h('button.quiet', { type: 'button', onclick: () => { if (view?.state.over) onLeave(); else if (confirm('Concede this duel?')) send({ t: 'concede', seat: me }); } }, 'Concede')))));
+
+  // ---- talking to the server
+
+  function connect() {
+    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/game/${gameId}`);
+    ws.onmessage = e => {
+      retry = 500;
+      const m = JSON.parse(e.data);
+      if (m.t === 'error') { toast(m.error); return; }
+      if (m.ai) { think(m.view); return; }
+      queue.push(m.view);
+      drain();
+    };
+    ws.onclose = () => {
+      if (closed) return;
+      $.prompt.textContent = 'Reconnecting…';
+      $.buttons.replaceChildren();
+      setTimeout(connect, retry);
+      retry = Math.min(retry * 2, 8000);
+      worker?.terminate(); // the server will describe every card again
+      worker = null;
+    };
+  }
+  const send = m => { if (ws.readyState === 1) ws.send(JSON.stringify(m)); };
+
+  function think(v) {
+    if (!worker) {
+      worker = new Worker('/js/ai-worker.js');
+      worker.onmessage = ({ data }) => {
+        if (data.error) { toast(data.error); console.error(data.error); if (data.fatal) return; }
+        // If the AI fails, passing or choosing nothing keeps the game going.
+        send({ t: 'answer', seat: 1 - me, seq: data.seq, answer: data.answer || { picks: [0] } });
+      };
+    }
+    worker.postMessage({ view: v, budget: 1200 });
+  }
+
+  function answer(a) {
+    if (!decision) return;
+    const d = decision;
+    decision = null; picked = []; pairs = []; blocker = null;
+    hidePreview();
+    ask();
+    send({ t: 'answer', seat: me, seq: d.seq, answer: a });
+  }
+
+  // ---- showing views, one at a time
+
+  async function drain() {
+    if (drawing) return;
+    drawing = true;
+    while (queue.length && !closed) {
+      const v = queue.shift();
+      try { await show(v); } catch (e) { console.error(e); }
+    }
+    drawing = false;
+  }
+
+  async function show(v) {
+    learn(v.defs);
+    me = v.you;
+    decision = null;
+    const first = !view;
+    const events = (v.state.events || []).filter(e => e.seq > lastSeq);
+    if (events.length) lastSeq = events.at(-1).seq;
+    if (!first) await play(events.filter(e => e.m !== 'Phase'), v);
+    layout(v);
+    for (const e of first ? events.slice(-12) : events) log(e, v);
+    if (!first && !calm()) await wait(queue.length ? 60 : 160);
+    if (v.state.over) { finish(v); return; }
+    decision = v.decision || null;
+    picked = []; pairs = []; blocker = null;
+    if (decision && autoAnswer(v)) return;
+    ask();
+  }
+
+  function autoAnswer(v) {
+    if (yieldTurn !== v.state.turn) { yieldTurn = -1; return false; }
+    if (decision.kind === 'priority' && !v.state.stack?.length) { answer({ picks: [0] }); return true; }
+    if (decision.kind === 'attack') { answer({}); return true; }
+    return false;
+  }
+
+  // ---- layout, with cards sliding from where they were
+
+  function el(id) {
+    let e = els.get(id);
+    if (!e) {
+      e = h('button', { type: 'button', onclick: () => clickCard(id) });
+      e.dataset.id = id;
+      e.def = null; // not drawn yet; '' is a hidden card
+      previewOn(e, () => face(view?.state.cards[id]?.def), () => describe(id));
+      els.set(id, e);
+    }
+    return e;
+  }
+
+  function describe(id) {
+    const now = view?.now[id];
+    if (!now) return '';
+    const c = view.state.cards[id];
+    const cnt = Object.entries(c.cnt || {}).map(([k, n]) => `${n} ${COUNTERS[k] || k.toLowerCase()} counter${n > 1 ? 's' : ''}`);
+    const creature = now.types?.includes('Creature');
+    return [creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
+  }
+
+  function layout(v) {
+    const before = new Map();
+    for (const [id, e] of els) if (e.isConnected) before.set(id, e.getBoundingClientRect());
+    const s = v.state;
+    const old = view?.state;
+    view = v;
+
+    const attached = new Map(); // host -> what is attached to it
+    for (const id of s.field) {
+      const a = s.cards[id].att;
+      if (a?.k === 'c' && s.cards[a.i]?.zone === Z.FIELD) attached.set(a.i, [...(attached.get(a.i) || []), id]);
+    }
+    const rows = { [me]: $.me, [1 - me]: $.opp };
+    for (const p of [0, 1]) {
+      const r = rows[p], pl = s.players[p];
+      const creatures = [], lands = [];
+      for (const id of s.field) {
+        const c = s.cards[id];
+        if (c.att?.k === 'c' && s.cards[c.att.i]?.zone === Z.FIELD) continue;
+        const holder = attached.get(id);
+        if (c.ctl !== p) continue;
+        const node = holder ? h('div.group', null, ...holder.map(el), el(id)) : el(id);
+        (v.now[id]?.types?.includes('Creature') ? creatures : lands).push(node);
+      }
+      lands.sort((a, b) => (rank(a) - rank(b)));
+      r.creatures.replaceChildren(...creatures);
+      r.lands.replaceChildren(...lands);
+      if (r.life.textContent !== '' && +r.life.textContent !== pl.life && !calm()) r.life.animate({ scale: [1.6, 1] }, { duration: 350, easing: 'ease-out' });
+      r.life.textContent = pl.life;
+      r.name.textContent = pl.name;
+      r.counts.textContent = `${pl.hand.length} in hand` + (pl.poison ? ` · ${pl.poison} poison` : '');
+      r.bar.classList.toggle('active', s.active === p);
+      r.library.replaceChildren(h('span', null, String(pl.lib.length)));
+      const top = pl.grave.at(-1);
+      r.grave.replaceChildren(...(top != null ? [el(top)] : []), h('span', null, String(pl.grave.length)));
+    }
+    $.hand.replaceChildren(...s.players[me].hand.map(el));
+    $.oppHand.replaceChildren(...s.players[1 - me].hand.map(el));
+    const casting = s.cards.filter(c => c.zone === Z.STACK && !(s.stack || []).some(i => i.src.i === c.id));
+    $.stack.replaceChildren(
+      ...casting.map(c => h('div.item', null, el(c.id), h('span', null, 'Casting…'))),
+      ...(s.stack || []).toReversed().map(i => {
+        const spell = i.kind === 'spell';
+        const node = spell ? el(i.src.i) : h('span.dot');
+        const tg = (i.parts || []).flatMap(p => p.tg || []).map(refName).join(', ');
+        const item = h('button.item', { type: 'button', onclick: () => clickStack(i.id) }, node, h('span', null, i.text || 'Ability', tg ? h('small', null, '→ ' + tg) : null));
+        item.dataset.stack = i.id;
+        return item;
+      }));
+
+    for (const [id, e] of els) if (!e.isConnected && s.cards[id]?.zone !== Z.LIBRARY) els.delete(id);
+    for (const [id, e] of els) {
+      const c = s.cards[id];
+      if (!c || !e.isConnected) continue;
+      if (e.def !== (c.def || '')) {
+        const flip = e.def === '' && c.def;
+        drawCard(e, face(c.def));
+        e.def = c.def || '';
+        if (flip && !calm()) e.animate({ rotate: ['y 90deg', 'y 0deg'] }, { duration: 260, easing: 'ease-out' });
+      }
+      dress(id, e, c, v);
+    }
+
+    // First-Last-Invert-Play: each card starts where it was and slides to where it is.
+    if (old && !calm()) {
+      for (const [id, e] of els) {
+        if (!e.isConnected) continue;
+        const to = e.getBoundingClientRect();
+        let from = before.get(id);
+        if (!from) {
+          const c = s.cards[id];
+          const src = old.cards[id] ? rows[c.own].library : null;
+          if (!src) { e.animate({ scale: [0.3, 1], opacity: [0, 1] }, { duration: 260, easing: 'ease-out' }); continue; }
+          from = src.getBoundingClientRect();
+        }
+        const dx = from.left - to.left, dy = from.top - to.top;
+        if (Math.abs(dx) + Math.abs(dy) < 2 || !to.width) continue;
+        const far = Math.hypot(dx, dy);
+        e.animate({ translate: [`${dx}px ${dy}px`, '0 0'], scale: [Math.min(from.width / to.width, 3) || 1, 1], zIndex: [5, 5] },
+          { duration: Math.min(220 + far * 0.35, 520), easing: 'cubic-bezier(.2,.8,.25,1)' });
+      }
+    }
+    $.phases.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', PHASES[i][1].includes(s.phase)));
+    $.phases.classList.toggle('mine', s.active === me);
+    drawLines();
+  }
+
+  const rank = n => { const e = n.dataset?.id != null ? n : n.lastElementChild; const f = face(view.state.cards[e.dataset.id].def); return f?.types.includes('Land') ? 0 : 1; };
+
+  function dress(id, e, c, v) {
+    const now = v.now[id];
+    e.classList.toggle('tapped', !!c.tap);
+    e.classList.toggle('sick', !!now?.sick && c.zone === Z.FIELD);
+    const atk = (v.state.attacks || []).some(a => a.card.i === id);
+    e.classList.toggle('attacking', atk);
+    e.classList.toggle('mine', c.ctl === me);
+    e.setAttribute('aria-label', face(c.def)?.name || 'Hidden card');
+    e.querySelector('.badges')?.remove();
+    if (!now || c.zone !== Z.FIELD) return;
+    const pt = e.querySelector('.pt');
+    if (now.types?.includes('Creature')) {
+      const p = pt || e.appendChild(h('span.pt'));
+      p.textContent = `${now.p}/${now.t - (c.dmg || 0)}`;
+      const base = (face(c.def)?.pt || '').split('/').map(Number);
+      p.classList.toggle('hurt', !!c.dmg);
+      p.classList.toggle('up', now.p > base[0] || now.t > base[1]);
+    } else pt?.remove();
+    const b = Object.entries(c.cnt || {}).map(([k, n]) => h('i', null, `${COUNTERS[k] || k.toLowerCase()}${n > 1 ? ' ×' + n : ''}`));
+    if (b.length) e.append(h('span.badges', null, ...b));
+  }
+
+  // ---- events: what happened between two views
+
+  const center = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  function whereIs(ref) {
+    if (ref?.k === 'p') return (ref.i === me ? $.me : $.opp).bar;
+    if (ref?.k === 'c') { const e = els.get(ref.i); return e?.isConnected ? e : null; }
+    return null;
+  }
+
+  async function play(events, v) {
+    if (calm()) return;
+    let budget = 3200; // however much happened, do not keep the player waiting
+    const pause = async ms => { if (budget > 0) { budget -= ms; await wait(ms); } };
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (e.m === 'Turn') {
+        banner(e.p === me ? 'Your turn' : v.state.players[e.p].name + "'s turn");
+        await pause(500);
+      } else if (e.m === 'SpellCast' && e.p !== me) {
+        await announce(v.state.cards[e.c.i]?.def, pause);
+      } else if (e.m === 'Attacks') {
+        const a = whereIs(e.c);
+        a?.animate({ translate: ['0 0', `0 ${e.p === me ? -14 : 14}px`] }, { duration: 160, fill: 'forwards', composite: 'add' }).finished.then(x => { setTimeout(() => x.cancel(), 500); });
+        await pause(90);
+      } else if (e.m === 'DamageDone') {
+        // Damage dealt at the same moment is shown at the same moment.
+        const all = [e];
+        while (events[i + 1] && ['DamageDone', 'LifeLost', 'LifeGained'].includes(events[i + 1].m) && (events[i + 1].m !== 'DamageDone' || events[i + 1].cb === e.cb)) {
+          i++;
+          if (events[i].m === 'DamageDone') all.push(events[i]);
+        }
+        for (const d of all) hit(d);
+        await pause(430);
+      } else if (e.m === 'LifeGained') {
+        float((e.p === me ? $.me : $.opp).bar, '+' + e.n, 'gain');
+        await pause(150);
+      } else if (e.m === 'LifeLost' && events[i + 1]?.m !== 'DamageDone') {
+        float((e.p === me ? $.me : $.opp).bar, '−' + e.n, 'loss');
+        await pause(150);
+      } else if (e.m === 'Countered') {
+        toast(`${e.text} was countered`);
+      } else if (e.m === 'Regenerated') {
+        whereIs(e.c)?.animate({ filter: ['none', 'hue-rotate(90deg) brightness(1.8)', 'none'] }, 400);
+      }
+    }
+  }
+
+  function hit(d) {
+    const from = whereIs(d.src), to = whereIs(d.tg);
+    if (!to) return;
+    const b = center(to.getBoundingClientRect());
+    if (from && d.cb) {
+      const a = center(from.getBoundingClientRect());
+      from.animate({ translate: ['0 0', `${(b.x - a.x) * 0.55}px ${(b.y - a.y) * 0.55}px`, '0 0'], zIndex: [6, 6, 6], offset: [0, 0.4, 1] }, { duration: 400, easing: 'cubic-bezier(.5,0,.3,1)' });
+    } else if (from) {
+      const a = center(from.getBoundingClientRect());
+      const bolt = h('div.bolt');
+      bolt.style.left = a.x + 'px'; bolt.style.top = a.y + 'px';
+      document.body.append(bolt);
+      bolt.animate({ translate: ['0 0', `${b.x - a.x}px ${b.y - a.y}px`] }, { duration: 260, easing: 'ease-in' }).finished.finally(() => bolt.remove());
+    }
+    const delay = d.cb ? 150 : 240;
+    to.animate({ translate: ['0 0', '-5px 0', '5px 0', '-3px 0', '0 0'], filter: ['none', 'brightness(2.2) saturate(0)', 'none'] }, { duration: 240, delay });
+    setTimeout(() => float(to, '−' + d.n, 'loss'), delay);
+  }
+
+  function float(at, text, cls) {
+    const c = center(at.getBoundingClientRect());
+    const f = h('div.float.' + cls, null, text);
+    f.style.left = c.x + 'px'; f.style.top = c.y + 'px';
+    document.body.append(f);
+    f.animate({ translate: ['-50% -50%', '-50% -190%'], opacity: [1, 1, 0], scale: [0.7, 1.15, 1] }, { duration: 850, easing: 'ease-out' }).finished.finally(() => f.remove());
+  }
+
+  function banner(text) {
+    const b = h('div.banner', null, text);
+    $.table.append(b);
+    b.animate({ opacity: [0, 1, 1, 0], translate: ['-40px 0', '0 0', '0 0', '40px 0'], offset: [0, 0.2, 0.75, 1] }, { duration: 950 }).finished.finally(() => b.remove());
+  }
+
+  async function announce(def, pause) {
+    const f = face(def);
+    if (!f) return;
+    const c = h('div');
+    drawCard(c, f);
+    c.classList.add('announce');
+    $.table.append(c);
+    c.animate({ opacity: [0, 1], scale: [0.6, 1], translate: ['0 -120px', '0 0'] }, { duration: 200, easing: 'ease-out' });
+    await pause(620);
+    c.animate({ opacity: [1, 0], scale: [1, 0.8] }, { duration: 140, fill: 'forwards' }).finished.finally(() => c.remove());
+  }
+
+  function log(e, v) {
+    const n = r => r ? refNameIn(r, v) : '';
+    const who = v.state.players[e.p]?.name;
+    const text = {
+      Turn: () => `Turn ${e.n}: ${who}`, SpellCast: () => `${who} casts ${n(e.c)}`, LandPlayed: () => `${who} plays ${n(e.c)}`,
+      Ability: () => `${who} uses ${n(e.c)}`, Trigger: () => e.text, Attacks: () => `${n(e.c)} attacks`, Blocks: () => `${n(e.c)} blocks ${n(e.tg)}`,
+      DamageDone: () => `${n(e.src)} deals ${e.n} to ${n(e.tg)}`, LifeGained: () => `${who} gains ${e.n} life`, Discarded: () => `${who} discards ${n(e.c)}`,
+      Sacrificed: () => `${who} sacrifices ${n(e.c)}`, Countered: () => `${e.text} is countered`, Fizzle: () => `${e.text} has no legal target`, GameOver: () => e.text,
+      Regenerated: () => `${n(e.c)} regenerates`,
+      ChangesZone: () => e.from === Z.FIELD && e.to === Z.GRAVE ? `${n(e.c)} goes to the graveyard` : null,
+    }[e.m]?.();
+    if (!text) return;
+    $.log.append(h(e.m === 'Turn' ? 'li.turn' : 'li', null, text));
+    while ($.log.children.length > 150) $.log.firstChild.remove();
+    $.log.scrollTop = $.log.scrollHeight;
+  }
+
+  function refNameIn(r, v) {
+    if (r.k === 'p') return v.state.players[r.i].name;
+    if (r.k === 's') return v.state.stack?.find(i => i.id === r.i)?.text || 'a spell';
+    return face(v.state.cards[r.i]?.def)?.name || 'a card';
+  }
+  const refName = r => refNameIn(r, view);
+
+  // ---- asking
+
+  const button = (text, f, cls = '') => h('button' + cls, { type: 'button', onclick: f }, text);
+
+  function ask() {
+    const d = decision;
+    els.forEach(e => e.classList.remove('can', 'picked', 'harm'));
+    [$.me.bar, $.opp.bar].forEach(e => e.classList.remove('can', 'picked'));
+    document.querySelectorAll('.stack .can').forEach(e => e.classList.remove('can', 'picked'));
+    $.buttons.replaceChildren();
+    drawLines();
+    if (!d) {
+      if (view && !view.state.over) $.prompt.textContent = view.waiting === me ? '' : `${view.state.players[1 - me].name} is thinking…`;
+      return;
+    }
+    $.prompt.textContent = d.prompt;
+    if (d.kind === 'mulligan') {
+      $.buttons.append(button('Keep', () => answer({ picks: [0] }), '.main'), button('Mulligan', () => answer({ picks: [1] })));
+      return;
+    }
+    if (d.kind === 'block') {
+      const drawn = pairs.length;
+      d.options.forEach(o => mark(o.ref, pairs.some(p => p[0] === o.ref.i) || blocker === o.ref.i));
+      if (blocker != null) d.options.find(o => o.ref.i === blocker).can.forEach(i => els.get(i)?.classList.add('can', 'harm'));
+      $.prompt.textContent = blocker != null ? 'Click the attacker to block' : 'Click a creature, then the attacker it should block';
+      $.buttons.append(button(drawn ? `Block with ${drawn}` : 'No blocks', () => answer({ pairs }), '.main'));
+      return;
+    }
+    if (d.kind === 'priority') {
+      d.options.forEach(o => o.ref && mark(o.ref));
+      const s = view.state;
+      const responding = s.stack?.length;
+      const next = responding ? 'Let it resolve' : s.active !== me ? 'Pass' : s.phase === 3 ? 'To combat' : s.phase === 10 ? 'End turn' : 'Continue';
+      $.buttons.append(button(next, () => answer({ picks: [0] }), '.main'));
+      if (s.active === me && !responding && s.phase < 10) $.buttons.append(button('End turn', () => { yieldTurn = s.turn; answer({ picks: [0] }); }));
+      return;
+    }
+    // attack, and every kind of "choose"
+    const onTable = d.options.every(o => o.ref && (o.ref.k !== 'c' ? true : els.get(o.ref.i)?.isConnected && view.state.cards[o.ref.i].zone !== Z.GRAVE && view.state.cards[o.ref.i].def));
+    if (onTable && d.options.length) {
+      d.options.forEach((o, i) => mark(o.ref, picked.includes(i) || d.kind === 'attack' && o.n === 1, d.harm && d.why === 'target'));
+      if (d.kind === 'attack') {
+        const n = d.options.filter((o, i) => picked.includes(i) || o.n === 1).length;
+        $.buttons.append(button(n ? `Attack with ${n}` : 'No attack', () => answer({ picks: picked }), '.main'));
+        if (n < d.options.length) $.buttons.append(button('Select all', () => { picked = d.options.map((_, i) => i); ask(); }));
+      } else if (d.min !== 1 || d.max !== 1) {
+        const ok = picked.length >= d.min;
+        const b = button(picked.length ? `Confirm ${picked.length}` : d.min ? `Choose ${d.min}` : 'Choose none', () => answer({ picks: picked }), '.main');
+        b.disabled = !ok;
+        $.buttons.append(b);
+      }
+    } else if (d.options.some(o => o.ref?.k === 'c')) {
+      $.buttons.append(button('Choose cards…', picker, '.main'));
+      picker();
+    } else {
+      d.options.forEach((o, i) => $.buttons.append(button(o.label, () => pick(i), picked.includes(i) ? '.main' : '')));
+      if (d.max > 1) $.buttons.append(button('Confirm', () => answer({ picks: picked }), '.main'));
+    }
+    if (d.cancel) $.buttons.append(button('Take back', () => answer({ cancel: true }), '.quiet'));
+  }
+
+  function mark(ref, on, harm) {
+    const e = ref.k === 'c' ? els.get(ref.i) : ref.k === 'p' ? whereIs(ref) : $.stack.querySelector(`[data-stack="${ref.i}"]`);
+    e?.classList.add('can');
+    e?.classList.toggle('picked', !!on);
+    e?.classList.toggle('harm', !!harm);
+  }
+
+  function pick(i) {
+    const d = decision;
+    if (d.kind !== 'attack' && d.min === 1 && d.max === 1) { answer({ picks: [i] }); return; }
+    if (picked.includes(i)) picked = picked.filter(x => x !== i);
+    else if (picked.length < d.max) picked = [...picked, i];
+    ask();
+  }
+
+  // Cards that are not on the table, such as when searching a library.
+  let open = null;
+  function picker() {
+    open?.close();
+    const d = decision;
+    const sel = new Set();
+    const go = button('Choose none', () => { open.close(); answer({ picks: [...sel] }); }, '.main');
+    const update = () => { go.textContent = sel.size ? `Choose ${sel.size}` : d.min ? `Choose ${d.min}` : 'Choose none'; go.disabled = sel.size < d.min; };
+    const cards = d.options.map((o, i) => {
+      const def = view.state.cards[o.ref.i]?.def;
+      const b = cardButton(def, { onclick: () => {
+        if (sel.has(i)) sel.delete(i); else { if (sel.size >= d.max) { if (d.max !== 1) return; sel.clear(); cards.forEach(c => c.classList.remove('picked')); } sel.add(i); }
+        b.classList.toggle('picked', sel.has(i));
+        update();
+      } });
+      return b;
+    });
+    update();
+    open = dialog(h('h2', null, d.prompt), h('div.grid', null, ...cards), h('div.buttons', null, go, d.cancel ? button('Take back', () => { open.close(); answer({ cancel: true }); }, '.quiet') : null));
+  }
+
+  function showPile(p) {
+    const pl = view.state.players[p];
+    const list = (t, ids) => ids.length ? [h('h3', null, t), h('div.grid', null, ...ids.toReversed().map(id => cardButton(view.state.cards[id].def, { onclick: () => {
+      if (decision?.kind === 'priority' && decision.options.some(o => o.ref?.i === id)) { d.close(); clickCard(id); }
+    } })))] : [];
+    const d = dialog(h('h2', null, pl.name), ...(pl.grave.length + pl.exile.length ? [...list('Graveyard', pl.grave), ...list('Exile', pl.exile)] : [h('p', null, 'Nothing here yet.')]),
+      h('div.buttons', null, button('Close', () => d.close(), '.main')));
+  }
+
+  function clickCard(id) {
+    const d = decision;
+    const c = view?.state.cards[id];
+    if (!c) return;
+    if (d?.kind === 'block') {
+      if (d.options.some(o => o.ref.i === id)) {
+        if (pairs.some(p => p[0] === id)) pairs = pairs.filter(p => p[0] !== id);
+        else blocker = blocker === id ? null : id;
+      } else if (blocker != null && d.options.find(o => o.ref.i === blocker).can.includes(id)) {
+        pairs = [...pairs, [blocker, id]];
+        blocker = null;
+      }
+      ask();
+      return;
+    }
+    const opts = (d?.options || []).map((o, i) => [o, i]).filter(([o]) => o.ref?.k === 'c' && o.ref.i === id);
+    if (!opts.length) {
+      if (c.zone === Z.GRAVE) showPile(c.own);
+      return;
+    }
+    if (opts.length === 1) { pick(opts[0][1]); return; }
+    const m = dialog(h('h2', null, face(c.def).name), h('div.buttons.tall', null, ...opts.map(([o, i]) => button(o.label, () => { m.close(); pick(i); })), button('Never mind', () => m.close(), '.quiet')));
+  }
+  function clickPlayer(p) {
+    const i = decision?.options.findIndex(o => o.ref?.k === 'p' && o.ref.i === p) ?? -1;
+    if (i >= 0) pick(i);
+  }
+  function clickStack(id) {
+    const i = decision?.options.findIndex(o => o.ref?.k === 's' && o.ref.i === id) ?? -1;
+    if (i >= 0) pick(i);
+  }
+
+  function drawLines() {
+    if (!view) return;
+    const box = $.table.getBoundingClientRect();
+    const all = [...pairs, ...(view.state.attacks || []).flatMap(a => (a.blk || []).map(b => [b.i, a.card.i]))];
+    $.lines.replaceChildren(...all.map(([b, a]) => {
+      const x = els.get(b), y = els.get(a);
+      if (!x?.isConnected || !y?.isConnected) return null;
+      const p = center(x.getBoundingClientRect()), q = center(y.getBoundingClientRect());
+      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      for (const [k, n] of Object.entries({ x1: p.x - box.left, y1: p.y - box.top, x2: q.x - box.left, y2: q.y - box.top })) l.setAttribute(k, n);
+      return l;
+    }).filter(Boolean));
+  }
+
+  let ended = false;
+  function finish(v) {
+    $.prompt.textContent = 'The duel is over';
+    $.buttons.replaceChildren(button('Leave', onLeave, '.main'));
+    if (ended) return;
+    ended = true;
+    const won = v.state.winner === me;
+    const d = dialog(h('h2', null, v.state.winner < 0 ? 'A draw' : won ? 'Victory' : 'Defeat'), h('p', null, (v.state.events || []).findLast(e => e.m === 'GameOver')?.text || ''),
+      h('div.buttons', null, button('Continue', () => { d.close(); onLeave(); }, '.main'), button('Look at the table', () => d.close(), '.quiet')));
+  }
+
+  const keys = e => {
+    if (e.target.closest('dialog, input, textarea') || document.querySelector('dialog[open]')) return;
+    if (e.key === ' ' && !e.repeat) {
+      e.preventDefault(); // or the focused card would be clicked as well
+      $.buttons.querySelector('.main:not(:disabled)')?.click();
+    } else if (e.key === 'Escape' && decision?.cancel) answer({ cancel: true });
+  };
+  addEventListener('keydown', keys);
+  addEventListener('resize', drawLines);
+  connect();
+  return () => {
+    closed = true;
+    removeEventListener('keydown', keys);
+    removeEventListener('resize', drawLines);
+    ws.close(); worker?.terminate(); open?.close(); hidePreview();
+  };
+}

@@ -1,0 +1,170 @@
+package engine
+
+import (
+	"slices"
+	"strings"
+)
+
+// View is the game as one player may see it. It is what the server sends, to a
+// person's page and to the AI alike, so neither can look at hidden cards.
+type View struct {
+	You      int               `json:"you"`
+	State    *State            `json:"state"`
+	Base     *State            `json:"base,omitempty"` // the start of the step, if State is part-way through it
+	Ans      []Answer          `json:"ans,omitempty"`
+	Decision *Decision         `json:"decision,omitempty"`
+	Waiting  int               `json:"waiting"` // whose decision it is, -1 if the game is over
+	Now      map[int]Now       `json:"now"`     // permanents as they are after continuous effects
+	Defs     map[string]string `json:"defs,omitempty"`
+}
+
+// Now is what the page needs to draw a permanent.
+type Now struct {
+	P     int      `json:"p"`
+	T     int      `json:"t"`
+	Types []string `json:"types,omitempty"`
+	KW    []string `json:"kw,omitempty"`
+	Sick  bool     `json:"sick,omitempty"`
+}
+
+// redact blanks every card that p may not see. The cards offered in p's own
+// decision are shown, such as the ones p is searching a library for.
+func (g *Game) redact(s *State, p int, d *Decision) *State {
+	n := s.Clone()
+	n.Rng = 0
+	// The page iterates over these, so an empty list must not become null.
+	for _, l := range []*[]int{&n.Field, &n.Players[0].Library, &n.Players[0].Hand, &n.Players[0].Grave, &n.Players[0].Exile,
+		&n.Players[1].Library, &n.Players[1].Hand, &n.Players[1].Grave, &n.Players[1].Exile} {
+		if *l == nil {
+			*l = []int{}
+		}
+	}
+	show := map[int]bool{}
+	if d != nil && d.Player == p {
+		for _, o := range d.Options {
+			if o.Ref != nil && o.Ref.K == "c" {
+				show[o.Ref.I] = true
+			}
+		}
+	}
+	for i := range n.Cards {
+		c := &n.Cards[i]
+		if c.Zone == Library && !show[i] || c.Zone == Hand && c.Owner != p && !show[i] {
+			c.Def, c.Last = "", nil
+		}
+	}
+	return n
+}
+
+// ViewFor describes the game to player p. known is the set of card definitions
+// their browser already has; it is updated with the ones sent.
+func (g *Game) ViewFor(p int, known map[string]bool) *View {
+	v := &View{You: p, State: g.redact(g.S, p, g.D), Waiting: -1, Now: map[int]Now{}}
+	if g.D != nil {
+		v.Waiting = g.D.Player
+		if g.D.Player == p {
+			v.Decision = g.D
+			// To simulate, the AI replays the step up to this question. That is only
+			// possible, and only safe to send, if every choice so far was its own.
+			mine := !slices.ContainsFunc(g.ans, func(a Answer) bool { return a.By != p })
+			if mine && (len(g.ans) > 0 || g.D.Kind != "priority") {
+				v.Base, v.Ans = g.redact(g.base, p, g.D), g.ans
+			}
+		}
+	}
+	for _, id := range g.S.Field {
+		c := g.Chars(id)
+		v.Now[id] = Now{P: c.P, T: c.T, Types: c.Types, KW: append(c.KW.Names(), c.Text...),
+			Sick: g.S.Cards[id].Sick && c.Is("Creature") && !c.Has(Haste)}
+	}
+	var keys []string
+	for _, s := range []*State{v.State, v.Base} {
+		if s != nil {
+			for i := range s.Cards {
+				if d := s.Cards[i].Def; d != "" && !known[d] {
+					keys = append(keys, d)
+				}
+			}
+		}
+	}
+	v.Defs = g.DB.Closure(keys)
+	for k := range v.Defs {
+		if known[k] {
+			delete(v.Defs, k)
+		} else if known != nil {
+			known[k] = true
+		}
+	}
+	return v
+}
+
+// Open rebuilds a game from a view so it can be simulated. It reports false if
+// the current decision cannot be reproduced, because it depended on something
+// hidden; the view's decision is then still set as g.D.
+func (v *View) Open(db *DB) (*Game, bool) {
+	base := v.Base
+	if base == nil {
+		base = v.State
+	}
+	g := &Game{DB: db, S: base.Clone(), base: base, ans: slices.Clone(v.Ans)}
+	ok := func() (ok bool) {
+		defer func() {
+			if recover() != nil {
+				ok = false
+			}
+		}()
+		g.advance()
+		return g.D != nil && v.Decision != nil && g.D.Kind == v.Decision.Kind && g.D.Why == v.Decision.Why &&
+			g.D.Player == v.Decision.Player && len(g.D.Options) == len(v.Decision.Options) && len(g.ans) == len(v.Ans)
+	}()
+	g.D = v.Decision
+	if !ok {
+		g.S, g.base = v.State.Clone(), v.State
+	}
+	return g, ok
+}
+
+// Card details for a page that has only a script to go on.
+type Face struct {
+	Name   string   `json:"name"`
+	Cost   string   `json:"cost"`
+	Types  string   `json:"types"`
+	PT     string   `json:"pt,omitempty"`
+	Text   string   `json:"text"`
+	Colors uint8    `json:"colors"`
+	CMC    int      `json:"cmc"`
+	KW     []string `json:"kw,omitempty"`
+}
+
+func (d *CardDef) Face() Face {
+	f := Face{Name: d.Name, Cost: d.CostStr, Types: strings.Join(d.Types, " "), Text: strings.ReplaceAll(d.Oracle, "CARDNAME", d.Name), Colors: d.Colors, CMC: d.Cost.CMC()}
+	if d.P != "" {
+		f.PT = d.P + "/" + d.T
+	}
+	if f.Cost == "no cost" {
+		f.Cost = ""
+	}
+	return f
+}
+
+// Answers is how many choices have been made in the current step.
+func (g *Game) Answers() []Answer { return g.ans }
+
+// ClearAnswers forgets the current step's answers, once a simulation has finished that step.
+func (g *Game) ClearAnswers() { g.ans = nil }
+
+// ManaColors is every colour the card's mana abilities can make.
+func (d *CardDef) ManaColors() (c uint8) {
+	for _, a := range d.Abils {
+		if a.API == "Mana" {
+			u, _ := parseProduced(a.P["Produced"])
+			for _, m := range u {
+				c |= m
+			}
+		}
+	}
+	return
+}
+
+// ZoneCards lists both players' cards in a zone.
+func (g *Game) ZoneCards(z Zone) []int { return g.zoneCards(z) }

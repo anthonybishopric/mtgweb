@@ -1,0 +1,262 @@
+package server
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/cookiejar"
+	"net/http/httptest"
+	"path/filepath"
+	"strings"
+	"testing"
+	"testing/fstest"
+	"time"
+
+	"github.com/coder/websocket"
+
+	"github.com/anthonybishopric/mtgweb/adventure"
+	"github.com/anthonybishopric/mtgweb/ai"
+	"github.com/anthonybishopric/mtgweb/data"
+	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/store"
+)
+
+type browser struct {
+	t    *testing.T
+	http *http.Client
+	url  *string
+}
+
+func (b *browser) do(method, path string, in, out any) int {
+	b.t.Helper()
+	body, _ := json.Marshal(in)
+	r, _ := http.NewRequest(method, *b.url+path, bytes.NewReader(body))
+	r.Header.Set("Content-Type", "application/json")
+	res, err := b.http.Do(r)
+	if err != nil {
+		b.t.Fatal(err)
+	}
+	defer res.Body.Close()
+	raw, _ := io.ReadAll(res.Body)
+	if out != nil && res.StatusCode == 200 {
+		if err := json.Unmarshal(raw, out); err != nil {
+			b.t.Fatalf("%s: %v: %s", path, err, raw)
+		}
+	}
+	return res.StatusCode
+}
+
+func (b *browser) must(method, path string, in, out any) {
+	b.t.Helper()
+	if c := b.do(method, path, in, out); c != 200 {
+		b.t.Fatalf("%s %s: status %d", method, path, c)
+	}
+}
+
+func (b *browser) dial(game string) (*websocket.Conn, error) {
+	ws, _, err := websocket.Dial(context.Background(), "ws"+strings.TrimPrefix(*b.url, "http")+"/ws/game/"+game, &websocket.DialOptions{HTTPClient: b.http})
+	if err == nil {
+		ws.SetReadLimit(1 << 22)
+	}
+	return ws, err
+}
+
+type host struct {
+	t   *testing.T
+	db  string
+	st  *store.Store
+	ts  *httptest.Server
+	url string
+}
+
+func (h *host) start() {
+	st, err := store.Open(h.db)
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	s, err := New(Options{Store: st, Pages: fstest.MapFS{"index.html": {Data: []byte("hi")}}})
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	h.st, h.ts = st, httptest.NewServer(s.Handler())
+	h.url = h.ts.URL
+}
+
+func (h *host) stop() { h.ts.CloseClientConnections(); h.ts.Close(); h.st.Close() }
+
+func (h *host) browser(name string) *browser {
+	jar, _ := cookiejar.New(nil)
+	b := &browser{h.t, &http.Client{Jar: jar}, &h.url}
+	b.must("POST", "/api/session", map[string]string{"name": name}, nil)
+	return b
+}
+
+type client struct {
+	b    *browser
+	ws   *websocket.Conn
+	db   *engine.DB
+	ais  map[int]*ai.Player
+	last map[int]*engine.View
+}
+
+// next reads one message and, if it asks for a decision, answers it.
+func (c *client) next() (over bool, err error) {
+	ctx, done := context.WithTimeout(context.Background(), 10*time.Second)
+	defer done()
+	_, raw, err := c.ws.Read(ctx)
+	if err != nil {
+		return false, err
+	}
+	var m toBrowser
+	if err := json.Unmarshal(raw, &m); err != nil {
+		return false, err
+	}
+	if m.T != "view" {
+		return false, nil
+	}
+	c.last[m.Seat] = m.View
+	if m.View.State.Over {
+		return true, nil
+	}
+	if d := m.View.Decision; d != nil {
+		p := c.ais[m.Seat]
+		if p == nil {
+			p = &ai.Player{Seat: m.Seat, Budget: 40 * time.Millisecond}
+			c.ais[m.Seat] = p
+		}
+		g, ok := m.View.Open(c.db)
+		b, _ := json.Marshal(fromBrowser{T: "answer", Seat: m.Seat, Seq: d.Seq, Answer: p.Decide(g, ok)})
+		return false, c.ws.Write(ctx, websocket.MessageText, b)
+	}
+	return false, nil
+}
+
+func newHost(t *testing.T) *host {
+	h := &host{t: t, db: filepath.Join(t.TempDir(), "test.db")}
+	h.start()
+	t.Cleanup(func() { h.stop() })
+	return h
+}
+
+func TestDuelSurvivesRestart(t *testing.T) {
+	h := newHost(t)
+	b := h.browser("Ann")
+	b.must("POST", "/api/adventure/new", map[string]string{"starter": "Green", "hero": "human_m"}, nil)
+	var adv struct{ Save adventure.Save }
+	b.must("GET", "/api/adventure", nil, &adv)
+	if len(adv.Save.Roam) == 0 {
+		t.Fatal("no enemies on the map")
+	}
+	var duel struct{ Out struct{ Game string } }
+	b.must("POST", "/api/adventure/duel", map[string]any{"roam": adv.Save.Roam[0].ID, "x": adv.Save.X, "y": adv.Save.Y}, &duel)
+
+	other := h.browser("Eve")
+	if _, err := other.dial(duel.Out.Game); err == nil {
+		t.Fatal("a stranger could open the game")
+	}
+
+	c := &client{b: b, db: data.Load().DB, ais: map[int]*ai.Player{}, last: map[int]*engine.View{}}
+	var err error
+	if c.ws, err = b.dial(duel.Out.Game); err != nil {
+		t.Fatal(err)
+	}
+	over, restarts := false, 0
+	for n := 1; !over; n++ {
+		if n > 5000 {
+			t.Fatal("the duel does not end")
+		}
+		if n%60 == 0 {
+			turn := c.last[0].State.Turn
+			h.stop()
+			h.start()
+			restarts++
+			if c.ws, err = b.dial(duel.Out.Game); err != nil {
+				t.Fatal(err)
+			}
+			if over, err = c.next(); err != nil {
+				t.Fatal(err)
+			}
+			if got := c.last[0].State.Turn; got < turn {
+				t.Fatalf("the restart lost turns: %d, was %d", got, turn)
+			}
+			continue
+		}
+		if over, err = c.next(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, x := range c.last[0].State.Cards {
+		if x.Zone == engine.Library && x.Def != "" {
+			t.Fatal("the library is visible")
+		}
+	}
+	b.must("GET", "/api/adventure", nil, &adv)
+	if r := adv.Save.Reward; r == nil || r.Won != (c.last[0].State.Winner == 0) {
+		t.Fatalf("reward %+v does not match the winner %d", r, c.last[0].State.Winner)
+	}
+	t.Logf("won: %v, %d restarts, reward %+v", adv.Save.Reward.Won, restarts, *adv.Save.Reward)
+}
+
+func TestTwoPeople(t *testing.T) {
+	h := newHost(t)
+	a, b := h.browser("Ann"), h.browser("Bob")
+	var inv struct{ Code string }
+	a.must("POST", "/api/lobby", map[string]string{"deck": "Red"}, &inv)
+	var g struct{ Game string }
+	b.must("POST", "/api/lobby/join", map[string]string{"code": inv.Code, "deck": "Blue"}, &g)
+	db := data.Load().DB
+	done := make(chan *client, 2)
+	for _, x := range []*browser{a, b} {
+		c := &client{b: x, db: db, ais: map[int]*ai.Player{}, last: map[int]*engine.View{}}
+		var err error
+		if c.ws, err = x.dial(g.Game); err != nil {
+			t.Fatal(err)
+		}
+		go func() {
+			defer func() { done <- c }()
+			for {
+				if over, err := c.next(); over || err != nil {
+					return
+				}
+			}
+		}()
+	}
+	for range 2 {
+		c := <-done
+		if len(c.last) != 1 {
+			t.Fatalf("a browser saw %d seats", len(c.last))
+		}
+		for _, v := range c.last {
+			if !v.State.Over {
+				t.Fatal("the game did not finish")
+			}
+		}
+	}
+}
+
+func TestCheating(t *testing.T) {
+	h := newHost(t)
+	b := h.browser("Mal")
+	if c := (&browser{t, &http.Client{}, &h.url}).do("GET", "/api/me", nil, nil); c != 401 {
+		t.Errorf("no session: %d", c)
+	}
+	b.must("POST", "/api/adventure/new", map[string]string{"starter": "Red", "hero": "human_f"}, nil)
+	var before, after struct{ Save adventure.Save }
+	b.must("GET", "/api/adventure", nil, &before)
+	b.must("POST", "/api/adventure/move", map[string]float64{"x": 5000, "y": 5000}, &after)
+	if dx := after.Save.X - before.Save.X; dx > 300 {
+		t.Errorf("teleported %f units", dx)
+	}
+	deck := append([]string{"Serra Angel"}, before.Save.Deck...)
+	if c := b.do("POST", "/api/adventure/deck", map[string]any{"deck": deck}, nil); c != 422 {
+		t.Errorf("playing an unowned card: %d", c)
+	}
+	if c := b.do("POST", "/api/adventure/duel", map[string]any{"roam": -1}, nil); c != 422 {
+		t.Errorf("fighting a boss from afar: %d", c)
+	}
+	if c := b.do("POST", "/api/adventure/town", map[string]any{"do": "rest"}, nil); c != 422 {
+		t.Errorf("resting in the wild: %d", c)
+	}
+}

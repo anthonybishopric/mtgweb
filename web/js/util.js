@@ -1,0 +1,58 @@
+// Small helpers shared by every screen.
+
+/** Builds an element: h('div.card', {onclick}, child, 'text'). */
+export function h(spec, props, ...kids) {
+  const [tag, ...cls] = spec.split('.');
+  const el = document.createElement(tag || 'div');
+  if (cls.length) el.className = cls.join(' ');
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'style') el.style.cssText = v;
+    else if (k in el && k !== 'list') el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  el.append(...kids.flat().filter(k => k != null && k !== false));
+  return el;
+}
+
+export async function api(path, body) {
+  const res = await fetch('/api/' + path, body === undefined ? {} : {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const out = await res.json().catch(() => ({ error: 'the server sent something unreadable' }));
+  if (!res.ok) throw Object.assign(new Error(out.error || 'the request failed'), { status: res.status });
+  return out;
+}
+
+let toastTimer;
+export function toast(text) {
+  const t = document.getElementById('toast');
+  t.textContent = text[0].toUpperCase() + text.slice(1);
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 3500);
+}
+
+/** Runs an async handler and shows its error instead of losing it. */
+export const guard = f => async (...a) => {
+  try { return await f(...a); } catch (e) { console.error(e); toast(e.message); }
+};
+
+export function setting(key, fallback) {
+  try { return JSON.parse(localStorage.getItem('mtgweb.' + key)) ?? fallback; } catch { return fallback; }
+}
+export function setSetting(key, value) {
+  try { localStorage.setItem('mtgweb.' + key, JSON.stringify(value)); } catch { /* private window */ }
+}
+
+export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const wait = ms => new Promise(r => setTimeout(r, calm() ? 0 : ms));
+
+/** A dialog that closes with Escape or its own buttons. */
+export function dialog(...kids) {
+  const d = h('dialog', { onclose: () => d.remove() }, ...kids);
+  document.body.append(d);
+  d.showModal();
+  return d;
+}

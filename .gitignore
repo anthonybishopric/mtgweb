@@ -1,0 +1,11 @@
+/bin/
+*.db
+*.db-shm
+*.db-wal
+
+# Built by `make wasm`
+/web/ai.wasm
+/web/wasm_exec.js
+
+# Built by `make import`. The artists' licences are their own; see NOTICE.md.
+/web/forge-art/

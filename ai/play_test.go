@@ -1,0 +1,119 @@
+package ai
+
+import (
+	"bytes"
+	"encoding/json"
+	"math/rand"
+	"os"
+	"strconv"
+	"testing"
+	"time"
+
+	"github.com/anthonybishopric/mtgweb/data"
+	"github.com/anthonybishopric/mtgweb/engine"
+)
+
+var basics = []string{"Plains", "Island", "Swamp", "Mountain", "Forest"}
+
+// randomDeck is two colours of random playable cards.
+func randomDeck(r *rand.Rand) (deck []string) {
+	c := data.Load()
+	a, b := r.Intn(5), r.Intn(5)
+	ok := uint8(1<<a | 1<<b)
+	for len(deck) < 24 {
+		n := c.Names[r.Intn(len(c.Names))]
+		d := c.DB.Get(n)
+		if d.Is("Land") || d.Colors&^ok != 0 || d.Cost.CMC() > 6 {
+			continue
+		}
+		deck = append(deck, n)
+	}
+	for i := range 17 {
+		deck = append(deck, basics[[]int{a, b}[i%2]])
+	}
+	return
+}
+
+func check(t *testing.T, g *engine.Game) {
+	t.Helper()
+	n := map[int]int{}
+	for z := engine.Library; z <= engine.StackZone; z++ {
+		for _, id := range g.ZoneCards(z) {
+			n[id]++
+			if g.S.Cards[id].Zone != z {
+				t.Fatalf("card %d is listed in zone %d but says %d", id, z, g.S.Cards[id].Zone)
+			}
+		}
+	}
+	for i := range g.S.Cards {
+		if c := &g.S.Cards[i]; c.Zone != engine.NoZone && n[i] != 1 {
+			t.Fatalf("card %d (%s) in zone %d is listed %d times", i, c.Def, c.Zone, n[i])
+		}
+	}
+}
+
+// TestSelfPlay plays whole games between two AIs that see only what a browser
+// is sent, saving and reloading along the way.
+func TestSelfPlay(t *testing.T) {
+	games := 12
+	if s := os.Getenv("GAMES"); s != "" {
+		games, _ = strconv.Atoi(s)
+	}
+	db := data.Load().DB
+	for seed := range games {
+		t.Run(strconv.Itoa(seed), func(t *testing.T) {
+			t.Parallel()
+			r := rand.New(rand.NewSource(int64(seed)))
+			g := engine.NewGame(db, uint64(seed), [2]engine.Seat{{Name: "A", Deck: randomDeck(r)}, {Name: "B", Deck: randomDeck(r)}})
+			ais := [2]*Player{{Seat: 0, Budget: 60 * time.Millisecond}, {Seat: 1, Budget: 60 * time.Millisecond}}
+			blind := 0
+			moves := 0
+			for ; g.D != nil && moves < 3000; moves++ {
+				if g.AtStep() && g.D.Kind == "priority" {
+					check(t, g)
+				}
+				p := g.D.Player
+				b, err := json.Marshal(g.ViewFor(p, nil))
+				if err != nil {
+					t.Fatal(err)
+				}
+				var v engine.View
+				if err := json.Unmarshal(b, &v); err != nil {
+					t.Fatal(err)
+				}
+				sim, ok := v.Open(db)
+				if !ok {
+					blind++
+				}
+				a := ais[p].Decide(sim, ok)
+				if err := g.Submit(p, a); err != nil {
+					t.Logf("turn %d: %s: %v", g.S.Turn, Describe(v.Decision, a), err)
+					if g.D.Kind == "priority" {
+						g.Submit(p, engine.Answer{Picks: []int{0}})
+					} else if g.D.Kind == "block" {
+						g.Submit(p, engine.Answer{})
+					} else {
+						t.Fatalf("stuck on %+v", g.D)
+					}
+				}
+				if r.Intn(10) == 0 {
+					s1, _ := g.Save()
+					h, err := engine.Load(db, s1)
+					if err != nil {
+						t.Fatal(err)
+					}
+					x, _ := json.Marshal(g.S)
+					y, _ := json.Marshal(h.S)
+					if !bytes.Equal(x, y) {
+						t.Fatalf("reloading changed the game\n%s\n%s", x, y)
+					}
+					g = h
+				}
+			}
+			if !g.S.Over {
+				t.Fatalf("game not over after %d moves, turn %d", moves, g.S.Turn)
+			}
+			t.Logf("winner %d (%s) on turn %d after %d decisions, %d without simulation", g.S.Winner, g.S.Events[len(g.S.Events)-1].Text, g.S.Turn, moves, blind)
+		})
+	}
+}
