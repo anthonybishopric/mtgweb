@@ -966,38 +966,59 @@ func init() {
 			show(p, g.refs(can))
 		}
 	})
-	api("TwoPiles", "DefinedCards:who Separator,Chooser:who ChosenPile,UnchosenPile:sub", func(g *Game, rc *rctx, a *Ability) {
-		all := slices.Clone(g.defined(rc, a.P["DefinedCards"]))
-		who := func(p, def string) int {
-			for _, r := range g.defined(rc, a.P.or(p, def)) {
+	api("TwoPiles", "DefinedCards:who Zone:zone ValidCards:valid Separator,Chooser:who ChosenPile,UnchosenPile:sub", func(g *Game, rc *rctx, a *Ability) {
+		who := func(p string, def int) int {
+			for _, r := range g.defined(rc, a.P[p]) {
 				if r.K == "p" {
 					return r.I
 				}
 			}
-			return rc.you
+			return def
 		}
-		one := g.chooseRef(Decision{Player: who("Separator", "You"), Why: "pile", Prompt: "Choose the cards for the first pile", Max: len(all)}, all)
-		two := slices.DeleteFunc(slices.Clone(all), func(r Ref) bool { return slices.Contains(one, r) })
-		label := func(rs []Ref) string {
-			var n []string
-			for _, r := range rs {
-				n = append(n, g.name(r.I))
+		// Whose cards they are also chooses, unless it says otherwise.
+		for _, p := range g.players(rc, a, "You") {
+			all := slices.Clone(g.defined(rc, a.P["DefinedCards"]))
+			if !a.P.has("DefinedCards") {
+				for _, id := range g.matching(rc, a.P.or("ValidCards", "Card"), zoneNames[a.P["Zone"]]) {
+					if c := &g.S.Cards[id]; ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p {
+						all = append(all, g.ref(id))
+					}
+				}
+				if len(all) == 0 {
+					continue
+				}
 			}
-			return "Pile: " + strings.Join(append(n, ""), ", ")
-		}
-		if g.chooseN(who("Chooser", a.P.or("Defined", "You")), "pick pile", "Choose a pile", rc.src, []string{label(one), label(two)}) == 1 {
-			one, two = two, one
-		}
-		for _, x := range []struct {
-			key string
-			rs  []Ref
-		}{{"ChosenPile", one}, {"UnchosenPile", two}} {
-			if k := a.P[x.key]; k != "" {
-				g.memo(rc, func([]Ref) []Ref { return x.rs })
-				g.runSub(rc, "V:"+k)
+			one := g.chooseRef(Decision{Player: who("Separator", rc.you), Why: "pile", Prompt: "Choose the cards for the first pile", Max: len(all), Source: &rc.src}, all)
+			two := slices.DeleteFunc(slices.Clone(all), func(r Ref) bool { return slices.Contains(one, r) })
+			d := Decision{Player: who("Chooser", p), Kind: "choose", Why: "pick pile", Prompt: "Choose a pile", Min: 1, Max: 1, Source: &rc.src}
+			if x := g.rcDef(rc).Ability("V:" + a.P["ChosenPile"]); x != nil && slices.Contains([]string{"Destroy", "DestroyAll", "Sacrifice", "SacrificeAll"}, x.API) {
+				d.Harm = true
+				d.Prompt = "Choose the pile to lose"
 			}
+			for _, rs := range [][]Ref{one, two} {
+				var n []string
+				o := Option{Can: []int{}}
+				for _, r := range rs {
+					n = append(n, g.name(r.I))
+					o.Can = append(o.Can, r.I)
+				}
+				o.Label = "Pile: " + ternary(len(n) == 0, "nothing", strings.Join(n, ", "))
+				d.Options = append(d.Options, o)
+			}
+			if g.ask(d).Picks[0] == 1 {
+				one, two = two, one
+			}
+			for _, x := range []struct {
+				key string
+				rs  []Ref
+			}{{"ChosenPile", one}, {"UnchosenPile", two}} {
+				if k := a.P[x.key]; k != "" {
+					g.memo(rc, func([]Ref) []Ref { return x.rs })
+					g.runSub(rc, "V:"+k)
+				}
+			}
+			g.memo(rc, func([]Ref) []Ref { return nil })
 		}
-		g.memo(rc, func([]Ref) []Ref { return nil })
 	})
 	api("Sacrifice", "ChangeNum:text SacValid:sacvalid Amount:num RememberSacrificed Optional:optional Exploit", func(g *Game, rc *rctx, a *Ability) {
 		give := func(id int) {

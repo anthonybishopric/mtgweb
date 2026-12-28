@@ -20,7 +20,7 @@ type Option struct {
 	Side  int    `json:"side,omitempty"` // which face is played
 	How   string `json:"how,omitempty"`  // the alternative cost it is cast for
 	N     int    `json:"n,omitempty"`
-	Can   []int  `json:"can,omitempty"` // for blocks: the attackers this creature can block
+	Can   []int  `json:"can,omitempty"` // for blocks: the attackers this creature can block; for a pile: its cards
 }
 
 // Decision is a choice the game is waiting for.

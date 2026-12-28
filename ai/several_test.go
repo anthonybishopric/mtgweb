@@ -123,3 +123,13 @@ func TestHeldValue(t *testing.T) {
 		t.Errorf("a land is worth %d, Serra Angel %d", land, angel)
 	}
 }
+
+// Two piles are made about even, and the lesser one is lost.
+func TestPiles(t *testing.T) {
+	g := table(slices.Repeat([]string{"Swamp"}, 4), []string{"Serra Angel", "Grizzly Bears", "Hill Giant", "Memnite"}, []string{"Do or Die"}, nil)
+	did := finish(t, g)
+	left := names(g, g.S.Players[1].Grave)
+	if n := len(left); n == 0 || n == 4 || slices.Contains(left, "Serra Angel") {
+		t.Errorf("Bob lost %q: %q", left, did)
+	}
+}

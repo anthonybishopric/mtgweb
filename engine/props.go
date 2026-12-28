@@ -83,6 +83,12 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			c := g.look(id, rc)
 			return ternary(p == "powerGTtoughness", c.P > c.T, c.P < c.T)
 		}
+	case "ManaCost0", "ManaCost1": // that very cost: neither {X} nor {W}, nor none at all
+		n := int(p[len(p)-1] - '0')
+		return func(g *Game, id int, _ *rctx) bool {
+			c := g.def(id).Cost
+			return !c.None && c.Generic == n && c.X == 0 && len(c.Pips)+len(c.Two) == 0
+		}
 	case "cmcChosenEvenOdd":
 		return func(g *Game, id int, rc *rctx) bool {
 			return g.CMC(id)%2 == ternary(g.notes(rc.src).Name == "Odd", 1, 0)

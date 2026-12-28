@@ -115,7 +115,7 @@ type several struct {
 }
 
 func choosesSeveral(g *engine.Game, d *engine.Decision) *several {
-	if d.Kind != "choose" || d.Max < 2 || d.Why == "order" {
+	if d.Kind != "choose" || d.Max < 2 || d.Why == "order" || d.Why == "pile" {
 		return nil
 	}
 	return &several{d: d, idx: ranked(g, d)}
@@ -232,7 +232,7 @@ func (a *Player) picks(g *engine.Game, d *engine.Decision) int {
 // several things that could well be worth having.
 func declined(d *engine.Decision, a engine.Answer) bool {
 	switch d.Why {
-	case "target", "scry", "surveil", "order":
+	case "target", "scry", "surveil", "order", "pile":
 		return false
 	}
 	return d.Kind == "choose" && d.Max > 1 && d.Min < d.Max && len(a.Picks) == d.Min
@@ -529,6 +529,23 @@ func ranked(g *engine.Game, d *engine.Decision) []int {
 	return idx
 }
 
+func refWorth(g *engine.Game, id int) int {
+	c := &g.S.Cards[id]
+	if c.Zone == engine.Battlefield {
+		return permanentValue(g, id)
+	}
+	return cardValue(g, id, c.Owner)
+}
+
+func byWorth(g *engine.Game, d *engine.Decision) []int {
+	idx := make([]int, len(d.Options))
+	for i := range idx {
+		idx[i] = i
+	}
+	slices.SortStableFunc(idx, func(a, b int) int { return refWorth(g, d.Options[b].Ref.I) - refWorth(g, d.Options[a].Ref.I) })
+	return idx
+}
+
 // instinct answers without looking ahead. Simulations use it for both sides.
 func instinct(g *engine.Game, d *engine.Decision) engine.Answer {
 	s := g.S
@@ -555,6 +572,29 @@ func instinct(g *engine.Game, d *engine.Decision) engine.Answer {
 	n := d.Min
 	idx := ranked(g, d)
 	switch d.Why {
+	case "pile": // two that are worth the same, as the other player gets to choose
+		var a engine.Answer
+		one, two := 0, 0
+		for _, i := range byWorth(g, d) {
+			if v := refWorth(g, d.Options[i].Ref.I); one <= two {
+				a.Picks = append(a.Picks, i)
+				one += v
+			} else {
+				two += v
+			}
+		}
+		return a
+	case "pick pile":
+		var v [2]int
+		for i := range d.Options[:2] {
+			for _, id := range d.Options[i].Can {
+				v[i] += refWorth(g, id)
+			}
+		}
+		if v[1] > v[0] != d.Harm && v[0] != v[1] {
+			return engine.Answer{Picks: []int{1}}
+		}
+		return engine.Answer{Picks: []int{0}}
 	case "x", "number":
 		return engine.Answer{Picks: []int{len(d.Options) - 1}}
 	case "commander to hand": // from there it costs no more than before
