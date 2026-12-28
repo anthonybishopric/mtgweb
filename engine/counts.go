@@ -109,6 +109,12 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return opp.Poison })
 	case "TotalCommanderCastFromCommandZone", "Mutates":
 		return flat(func(*Game, *rctx) int { return 0 })
+	case "YouDescendedThisTurn":
+		return flat(func(g *Game, rc *rctx) int {
+			return g.past("ChangesZone", func(e *Event) bool {
+				return e.To == Graveyard && e.Player == rc.you && !e.Alone && g.DB.Get(g.S.Cards[e.Card.I].Def).IsPermanent()
+			})
+		})
 	case "Devoured":
 		return flat(func(g *Game, rc *rctx) int { return g.notes(rc.src).Vars["devoured"] })
 	case "ClassLevel":
@@ -165,12 +171,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 			if t == "Snow" {
 				return c.Snow
 			}
-			for _, s := range c.Srcs {
-				if slices.Contains(strings.Fields(s), t) {
-					n++
-				}
-			}
-			return
+			return c.from(t)
 		})
 	case strings.HasPrefix(arg, "YourCounters"):
 		k := arg[12:]
@@ -394,6 +395,9 @@ func (c *Cast) spent(color string) int {
 	if c == nil {
 		return 0
 	}
+	if color == "Colorless" {
+		return c.Each[5]
+	}
 	b := colorNames[strings.ToLower(color)]
 	for i := range c.Each {
 		if b == 1<<i {
@@ -401,6 +405,16 @@ func (c *Cast) spent(color string) int {
 		}
 	}
 	return 0
+}
+
+// from is how much of the mana came from sources of a type.
+func (c *Cast) from(t string) (n int) {
+	for _, s := range c.Srcs {
+		if slices.Contains(strings.Fields(s), t) {
+			n++
+		}
+	}
+	return
 }
 
 func (g *Game) devotion(p int, col uint8, z Zone) (n int) {
@@ -505,7 +519,7 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 			return min(1, g.past("Attacks", func(e *Event) bool { return e.Player == p && *e.Target == PlayerRef(1-p) }))
 		})
 	case "TimesKicked", "CastTotalManaSpent", "Converge":
-		if f != "" {
+		if f != "" && k != "CastTotalManaSpent" {
 			return nil
 		}
 		return func(g *Game, rc *rctx, r Ref) int {
@@ -524,6 +538,9 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 				return c.kicks()
 			case "Converge":
 				return colorCount(c.Colors)
+			}
+			if f != "" {
+				return c.from(f)
 			}
 			return c.Mana
 		}

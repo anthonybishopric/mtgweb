@@ -56,7 +56,7 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 	SorcerySpeed,PlayerTurn,OpponentTurn ActivationZone:azone ActivationLimit:num Planeswalker,Ultimate:text
 	IsPresent,IsPresent2:valid PresentCompare,PresentCompare2:cmp PresentZone:zone PresentDefined:who CheckSVar:num SVarCompare:cmp
 	ConditionPresent:valid ConditionDefined:who ConditionCompare,ConditionSVarCompare:cmp ConditionZone:zone ConditionCheckSVar:num Condition:cond
-	Cycling Optional:optional OptionalDecider:who UnlessCost:cost UnlessPayer:who UnlessSwitched UnlessTimes:num RememberTargets IsCurse
+	Cycling Optional:optional OptionalDecider:optional UnlessCost:cost UnlessPayer:who UnlessSwitched UnlessTimes:num RememberTargets IsCurse
 	Activator:valid ActivationPhases:phases GameActivationLimit:num Activation:cond Special,AsCast,Exhaust,Boast,Crew,Saddle,Station,Ninjutsu,Equip ReduceCost:num ModeCost:cost
 	RoomName,NextRoom,Pawprint,SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
 	SelectPrompt,AIPhyrexianPayment,AIPreference,AIActivateLast,AIMaxTgtsCount,UnlessAI,SacMessage,AIValid,ValidDescription,ShowCurrentCard:text
@@ -74,12 +74,12 @@ func (db *DB) Validate(d *CardDef) []string {
 	c.face(d)
 	if d.Alt != nil {
 		switch d.AltMode {
-		case "DoubleFaced", "Modal", "Split", "Adventure", "Omen", "Flip", "Prepare":
+		case "DoubleFaced", "Modal", "Split", "Adventure", "Omen", "Flip", "Prepare", "Meld":
 		default:
 			c.bad("faces %s", d.AltMode)
 		}
 		c.face(d.Alt)
-	} else if d.AltMode != "" {
+	} else if d.AltMode != "" && d.AltMode != "Meld" { // half of a pair is a card like any other
 		c.bad("faces %s", d.AltMode)
 	}
 	return c.why
@@ -199,6 +199,9 @@ func (c *checker) params(what string, sp spec, p Params) {
 			continue
 		}
 		c.at = what + " " + k
+		if kind == "kw" && p.has("SharedKeywordsZone") {
+			v = strings.Join(slices.DeleteFunc(splitKW(v), func(k string) bool { return k == "Landwalk" || k == "Protection" }), " & ")
+		}
 		c.value(kind, v)
 	}
 }
@@ -359,6 +362,10 @@ func (c *checker) value(kind, v string) {
 				c.bad("grants %s", strings.SplitN(k, ":", 2)[0])
 			}
 		}
+	case "kwlist": // to choose from
+		for _, k := range names(v) {
+			c.value("kw", k)
+		}
 	case "kwbits":
 		for _, k := range splitKW(v) {
 			if _, ok := parseKW(k); !ok {
@@ -502,7 +509,8 @@ func knowsCounter(k string) bool {
 	switch k {
 	case "", "ANY", "ALL", "TICKET":
 		return false
-	case "First Strike", "Double Strike":
+	}
+	if counterWords[k] != "" {
 		return true
 	}
 	if _, ok := kwNames[k]; ok {

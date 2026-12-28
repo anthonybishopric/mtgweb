@@ -27,6 +27,7 @@ type Cast struct {
 	Storm  int      `json:"storm,omitempty"`  // spells cast this turn by everyone, this one included
 	Srcs   []string `json:"srcs,omitempty"`   // the types of what made each mana spent
 	Snow   int      `json:"snow,omitempty"`
+	Fed    *Ref     `json:"fed,omitempty"` // the creature sacrificed for emerge
 	Each   [6]int   `json:"each"` // how much of each colour was spent
 }
 
@@ -749,6 +750,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 			Min: lo, Max: 1, Cancel: cancel, Harm: true, Source: &it.Src}, ids) {
 			cut = worth(x)
 			if lo == 1 {
+				info.Fed = refp(g.ref(x))
 				g.sacrifice(x)
 			} else {
 				g.tap(x)

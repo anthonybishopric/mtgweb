@@ -13,7 +13,7 @@ type cardTest = func(g *Game, id int, rc *rctx) bool
 
 // marks are the properties that are a designation on the card.
 var marks = map[string]string{"IsRenowned": "renowned", "IsMonstrous": "monstrous", "IsSolved": "solved", "IsSuspected": "suspected", "IsPrepared": "prepared",
-	"IsPlotted": "plotted", "IsForetold": "foretold", "IsHarnessed": "harnessed", "IsRingBearer": "ringbearer", "IsRingbearer": "ringbearer", "tributed": "tributed"}
+	"IsPlotted": "plotted", "IsForetold": "foretold", "IsHarnessed": "harnessed", "IsRingBearer": "ringbearer", "IsRingbearer": "ringbearer", "tributed": "tributed", "harnessed": "harnessed"}
 
 func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) bool) (func(*Game, int, *rctx) bool, error),
 	castProp func(func(c *Cast) bool) (func(*Game, int, *rctx) bool, error), in func(string) (func(*Game, int, *rctx) bool, error)) cardTest {
@@ -27,7 +27,33 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			return c.marked(m)
 		})
 	}
+	if z, ok := strings.CutPrefix(p, "inRealZone "); ok && zoneNames[z] != NoZone {
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == zoneNames[z] })
+	}
+	if who, ok := strings.CutPrefix(p, "attacking "); ok {
+		if _, err := definedFunc(who); err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			i := g.attackIndex(id)
+			return i >= 0 && slices.Contains(g.defined(rc, who), g.S.Attacks[i].Target)
+		}
+	}
+	if m, ok := strings.CutPrefix(p, "ChosenMode"); ok {
+		return func(g *Game, _ int, rc *rctx) bool { return g.notes(rc.src).Vars["mode:"+m] > 0 }
+	}
 	switch p {
+	case "powerGTbasePower":
+		return func(g *Game, id int, rc *rctx) bool { c := g.look(id, rc); return c.P > c.BP }
+	case "cmcM20", "cmcM21": // even or odd
+		return func(g *Game, id int, _ *rctx) bool { return g.CMC(id)%2 == int(p[5]-'0') }
+	case "Worthy":
+		return func(g *Game, id int, rc *rctx) bool {
+			c := g.look(id, rc)
+			return c.Is("Legendary") && !c.Is("Villain") && c.Colors&(White|Red) != 0
+		}
+	case "CanBeSacrificedBy":
+		return func(g *Game, id int, _ *rctx) bool { return !g.restricted("CantSacrifice", id) }
 	case "IsCommander", "stickered", "BorderColorSilver", "CanBeCommander":
 		return func(*Game, int, *rctx) bool { return false }
 	case "notTributed":
@@ -429,7 +455,7 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 	switch p {
 	case "Active":
 		return func(g *Game, p int, _ *rctx) bool { return p == g.S.Active }
-	case "EnchantedController", "TriggeredDefendingPlayer", "TriggeredPlayer", "TargetedController", "TriggeredAttackingPlayer", "TriggeredCardController", "TriggeredActivator", "Targeted", "Imprinted", "TargetedPlayer":
+	case "EnchantedController", "TriggeredDefendingPlayer", "TriggeredPlayer", "TargetedController", "TriggeredAttackingPlayer", "TriggeredCardController", "TriggeredActivator", "Targeted", "Imprinted", "TargetedPlayer", "TriggeredTarget":
 		return func(g *Game, x int, rc *rctx) bool { return slices.Contains(g.defined(rc, p), PlayerRef(x)) }
 	case "descended":
 		return happened("ChangesZone", func(e *Event, p int) bool { return e.To == Graveyard && e.Player == p && !e.Alone })
@@ -634,10 +660,15 @@ func actProp(p string) (actTest, []string) {
 	if op, ok := strings.CutPrefix(p, "numTargets "); ok && len(op) > 2 {
 		return func(g *Game, x *act, rc *rctx) bool { return compare(g, rc, targets(x), op) }, used(op[2:])
 	}
-	if how := map[string]string{"Flashback": "Flashback", "Escape": "Escape", "Dash": "Dash", "Evoke": "Evoke", "Warp": "Warp", "Emerge": "Emerge", "Foretold": "Foretell", "BeamMeUp": "Beam me up", "Bestow": "Bestow", "Sneak": "Sneak", "Madness": "Madness"}[p]; how != "" {
+	if how := map[string]string{"Flashback": "Flashback", "Escape": "Escape", "Dash": "Dash", "Evoke": "Evoke", "Warp": "Warp", "Emerge": "Emerge", "Foretold": "Foretell", "BeamMeUp": "Beam me up", "Bestow": "Bestow", "Sneak": "Sneak", "Madness": "Madness", "Blitz": "Blitz"}[p]; how != "" {
 		return func(_ *Game, x *act, _ *rctx) bool { return x.it != nil && x.it.Cast != nil && x.it.Cast.How == how }, nil
 	}
-	if strings.HasPrefix(p, "ManaFrom") || strings.HasPrefix(p, "IsRemembered") {
+	if t, ok := strings.CutPrefix(p, "ManaFrom"); ok { // mana that such a permanent made was spent on it
+		return func(_ *Game, x *act, _ *rctx) bool {
+			return x.it != nil && x.it.Cast != nil && slices.ContainsFunc(x.it.Cast.Srcs, func(s string) bool { return slices.Contains(strings.Fields(s), t) })
+		}, nil
+	}
+	if strings.HasPrefix(p, "IsRemembered") {
 		return nil, nil
 	}
 	for _, base := range []string{"Card.", ""} { // otherwise it says what the card is

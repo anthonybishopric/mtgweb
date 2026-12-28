@@ -112,6 +112,19 @@ func compileDefined(name string) who {
 			}
 		}
 		f, fl := compileDefined(base), getFilter("Card."+props)
+		if fl.err != nil && f != nil { // it may describe a player
+			if fl = getFilter("Player." + props); fl.err != nil {
+				return nil
+			}
+			return func(g *Game, rc *rctx) (out []Ref) {
+				for _, r := range f(g, rc) {
+					if r.K == "p" && fl.player(g, r.I, rc) {
+						out = append(out, r)
+					}
+				}
+				return
+			}
+		}
 		if f == nil || fl.err != nil {
 			return nil
 		}
@@ -366,6 +379,7 @@ func init() {
 			}
 			return nil
 		}, "TriggeredTargets": trigAll(func(e *Event) []Ref { return e.Cards }),
+		"Emerged":                    cast(func(c *Cast) []Ref { return one(c.Fed) }),
 		"Convoked":                   cast(func(c *Cast) []Ref { return c.Helped }),
 		"TriggerRemembered":          definedNames["DelayTriggerRemembered"],
 		"AttachedTo":                 attached,

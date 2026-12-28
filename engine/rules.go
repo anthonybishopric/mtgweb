@@ -763,6 +763,13 @@ func (g *Game) shuffle(p int) {
 		j := g.S.rand(i + 1)
 		a, b := &g.S.Cards[l[i]], &g.S.Cards[l[j]]
 		a.Def, b.Def = b.Def, a.Def
+		for k := range g.S.Effects {
+			if e := &g.S.Effects[k]; e.Until == "ever" && e.Ref == g.ref(l[i]) {
+				e.Ref = g.ref(l[j])
+			} else if e.Until == "ever" && e.Ref == g.ref(l[j]) {
+				e.Ref = g.ref(l[i])
+			}
+		}
 	}
 	if g.S.Setup == 0 {
 		g.trigger(Event{Mode: "Shuffled", Player: p})
@@ -811,6 +818,11 @@ func (g *Game) lift(id int) (from Zone) {
 		s.Stack = slices.DeleteFunc(slices.Clone(s.Stack), func(it Item) bool { return it.Kind == "spell" && it.Src.I == id })
 	}
 	c.Z++
+	for i := range s.Effects { // what is perpetual goes along
+		if e := &s.Effects[i]; e.Until == "ever" && e.Ref.K == "c" && e.Ref.I == id {
+			e.Ref.Z = c.Z
+		}
+	}
 	c.Tapped, c.Sick, c.Dmg, c.DT, c.Counters, c.Att, c.Used, c.Notes, c.Did = false, false, 0, false, nil, nil, nil, nil, 0
 	c.As, c.Side, c.Mark, c.Down, c.From, c.Since, c.Pair, c.Hit, c.Back = "", 0, "", 0, from, s.Turn, nil, 0, 0
 	if from != StackZone {
@@ -1620,7 +1632,8 @@ func (g *Game) stateBased() bool {
 			return false
 		}
 		return !g.onField(*e.While) || strings.Contains(e.Held, "Untap") && !s.Cards[e.While.I].Tapped ||
-			strings.Contains(e.Held, "LoseControl") && s.Cards[e.While.I].Ctrl != e.By
+			strings.Contains(e.Held, "LoseControl") && s.Cards[e.While.I].Ctrl != e.By ||
+			e.Held == "Unattached" && (s.Cards[e.While.I].Att == nil || *s.Cards[e.While.I].Att != e.Ref)
 	}) {
 		return true
 	}

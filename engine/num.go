@@ -130,6 +130,7 @@ func compileNumber(e string) *number {
 	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Amount"); ok {
 		e = "Count$DungeonsCompleted" + r
 	}
+	e = strings.TrimPrefix(e, "CastSA>") // the spell that became this permanent, whose Cast the permanent keeps
 	if e == "Chosen" { // as in "cmcEQChosen"
 		e = "Count$ChosenNumber"
 	}
@@ -223,6 +224,17 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		return func(*Game, *rctx, Ref) int { return 1 }
 	case "CardPower":
 		return card(func(_ *Game, _ Ref, c *Chars) int { return c.P })
+	case "CardBasePower":
+		return card(func(_ *Game, _ Ref, c *Chars) int { return c.BP })
+	case "CardNumNotedTypes":
+		return func(g *Game, _ *rctx, r Ref) (n int) {
+			for k := range g.notes(r).Vars {
+				if strings.HasPrefix(k, "noted:") {
+					n++
+				}
+			}
+			return
+		}
 	case "CardToughness":
 		return card(func(_ *Game, _ Ref, c *Chars) int { return c.T })
 	case "CardSumPT":
@@ -324,6 +336,10 @@ func overRefs(what string) func(g *Game, rc *rctx, rs []Ref) int {
 			for _, r := range rs {
 				if r = g.asCard(r); r.K == "c" && g.refMatches(fl, r, rc) || r.K == "p" && fl.player(g, r.I, rc) {
 					n++
+				} else if r.K == "p" && len(fl.players) == 0 { // what that player has of it
+					x := *rc
+					x.you = r.I
+					n += g.countValid(&x, f, Battlefield)
 				}
 			}
 			return
@@ -393,6 +409,13 @@ func overRefs(what string) func(g *Game, rc *rctx, rs []Ref) int {
 func compileBase(e string) *number {
 	kind, arg, _ := strings.Cut(e, "$")
 	n := &number{}
+	players, among := strings.CutPrefix(kind, "PlayerCountDefined")
+	if among {
+		if _, err := definedFunc(players); err != nil {
+			return badNumber(kind)
+		}
+		kind = "PlayerCountPlayers"
+	}
 	switch kind {
 	case "Number":
 		v, err := strconv.Atoi(arg)
@@ -424,9 +447,14 @@ func compileBase(e string) *number {
 			return 0
 		}
 		return n
+	case "PlayerCountHasLost": // the game is over by then
+		n.f = func(*Game, *rctx) int { return 0 }
+		return n
 	case "PlayerCountPlayers", "PlayerCountOpponents", "PlayerCountPropertyYou", "PlayerCountRemembered", "PlayerCountRegisteredOpponents", "PlayerCountOther":
 		who := map[string]string{"PlayerCountPlayers": "Player", "PlayerCountPropertyYou": "You", "PlayerCountRemembered": "Remembered"}[kind]
-		if who == "" {
+		if among {
+			who = players
+		} else if who == "" {
 			who = "Opponent"
 		}
 		for _, pre := range []string{"Highest", "Lowest", ""} {
@@ -706,6 +734,8 @@ func init() {
 		"PlayerTurn":    func(g *Game, rc *rctx) bool { return g.S.Active == rc.you },
 		"NotPlayerTurn": func(g *Game, rc *rctx) bool { return g.S.Active != rc.you },
 		"Kicked":        func(g *Game, rc *rctx) bool { return g.castOf(rc).kicks() > 0 },
+		"Emerged":       castHow("Emerge"),
+		"Madness":       castHow("Madness"),
 		"Threshold":     func(g *Game, rc *rctx) bool { return len(g.S.Players[rc.you].Grave) >= 7 },
 		"Hellbent":      func(g *Game, rc *rctx) bool { return len(g.S.Players[rc.you].Hand) == 0 },
 		"Metalcraft":    func(g *Game, rc *rctx) bool { return g.countValid(rc, "Artifact.YouCtrl", Battlefield) >= 3 },
@@ -760,6 +790,10 @@ func init() {
 }
 
 // durations maps Forge's Duration$ words to Until values. "host" lasts while the source stays.
-var durations = map[string]string{"": "eot", "EOT": "eot", "Permanent": "perm", "UntilYourNextTurn": "next", "UntilEndOfCombat": "eoc", "UntilHostLeavesPlay": "host",
+func castHow(how string) func(g *Game, rc *rctx) bool {
+	return func(g *Game, rc *rctx) bool { c := g.castOf(rc); return c != nil && c.How == how }
+}
+
+var durations = map[string]string{"": "eot", "Perpetual": "ever", "UntilUnattached": "unattached", "EOT": "eot", "Permanent": "perm", "UntilYourNextTurn": "next", "UntilEndOfCombat": "eoc", "UntilHostLeavesPlay": "host",
 	"UntilEndOfTurn": "eot", "EndOfTurn": "eot", "AsLongAsInPlay": "host", "UntilHostLeavesPlayOrEOT": "eothost", "AsLongAsControl": "hostctl", "UntilTheEndOfYourNextTurn": "nextend",
 	"UntilUntaps": "hosttap", "UntilYourNextEndStep": "nextstep", "UntilYourNextUpkeep": "nextup", "UntilLoseControlOfHost": "hostctl"}

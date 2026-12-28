@@ -384,7 +384,7 @@ func init() {
 			g.untap(id)
 		}
 	})
-	api("Pump", "NumAtt,NumDef:numtimes KW:kw Duration:dur AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand|SacrificeCombat|ExileCombat RememberPumped KWChoice:kw ImprintCards:who CanBlockAmount:num CanBlockAny ReplaceDyingDefined:who DefinedKW:text", func(g *Game, rc *rctx, a *Ability) {
+	api("Pump", "NumAtt,NumDef:numtimes KW:kw Duration:dur AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand|SacrificeCombat|ExileCombat RememberPumped KWChoice:kwlist ImprintCards:who CanBlockAmount:num CanBlockAny ReplaceDyingDefined:who DefinedKW:text", func(g *Game, rc *rctx, a *Ability) {
 		g.exileDying(rc, a)
 		ids := g.permanents(rc, a, "Self")
 		if v, ok := a.P["ImprintCards"]; ok {

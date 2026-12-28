@@ -20,6 +20,7 @@ type Grant struct {
 type Chars struct {
 	P      int      `json:"p"`
 	T      int      `json:"t"`
+	BP     int      `json:"bp,omitempty"` // power before counters and what adds to it
 	Types  []string `json:"types,omitempty"`
 	Colors uint8    `json:"col,omitempty"`
 	KW     KW       `json:"kw,omitempty"`
@@ -88,6 +89,7 @@ func (d *CardDef) baseChars() Chars {
 	c := Chars{Types: d.Types, Colors: d.Colors, Def: d.Key}
 	c.P, _ = strconv.Atoi(d.P)
 	c.T, _ = strconv.Atoi(d.T)
+	c.BP = c.P
 	for _, k := range d.Keywords {
 		if b, ok := parseKW(k); ok {
 			c.KW |= b
@@ -323,6 +325,12 @@ func (g *Game) recompute() {
 		}
 	}
 	for _, id := range s.Field {
+		g.ch[id].BP = g.ch[id].P
+	}
+	for id := range g.off {
+		g.ch[id].BP = g.ch[id].P
+	}
+	for _, id := range s.Field {
 		for k, n := range s.Cards[id].Counters {
 			if p, t, ok := sizeCounter(k); ok {
 				g.ch[id].P += p * n
@@ -556,7 +564,14 @@ func (g *Game) changeAbilities(x *change) {
 	if !has {
 		return
 	}
-	kw, text, extra := splitKeywords(g.fillKeyword(&x.l.rc, p["AddKeyword"]+" & "+p["AddHiddenKeyword"]))
+	add := g.fillKeyword(&x.l.rc, p["AddKeyword"]+" & "+p["AddHiddenKeyword"])
+	if z, ok := p["SharedKeywordsZone"]; ok {
+		if !g.staticOn(&x.l.rc, p) {
+			return
+		}
+		add = g.sharedKeywords(&x.l.rc, add, z, p["SharedRestrictions"])
+	}
+	kw, text, extra := splitKeywords(add)
 	lose, _, _ := splitKeywords(p["RemoveKeyword"] + " & " + p["CantHaveKeyword"])
 	if p.is("Goad") {
 		kw |= Goaded
@@ -649,6 +664,40 @@ func splitKeywords(s string) (k KW, text []string, extra []Grant) {
 		}
 	}
 	return
+}
+
+// sharedKeywords keeps those keywords of a list that some card in one of the
+// zones has too. "Landwalk" and "Protection" stand for every kind of them.
+func (g *Game) sharedKeywords(rc *rctx, list, zones, f string) string {
+	var in []*Chars
+	for _, z := range strings.Split(zones, ",") {
+		if zoneNames[z] != NoZone {
+			for _, id := range g.matching(rc, f, zoneNames[z]) {
+				in = append(in, g.look(id, rc))
+			}
+		}
+	}
+	return g.keywordsAmong(in, list)
+}
+
+func (g *Game) keywordsAmong(in []*Chars, list string) string {
+	var out []string
+	for _, k := range splitKW(list) {
+		b, isBit := parseKW(k)
+		for _, c := range in {
+			if k == "Landwalk" || k == "Protection" {
+				for _, t := range c.Text {
+					if strings.HasPrefix(t, k) {
+						out = append(out, t)
+					}
+				}
+			} else if isBit && c.Has(b) || !isBit && g.hasKeyword(c, k) {
+				out = append(out, k)
+				break
+			}
+		}
+	}
+	return strings.Join(out, " & ")
 }
 
 // knowsKeyword reports whether a permanent can be granted a keyword.

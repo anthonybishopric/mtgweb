@@ -222,7 +222,7 @@ func (g *Game) runParts(it *Item, from int) {
 			continue
 		}
 		e := effects[a.API]
-		if (a.P.has("Optional") || a.P.has("OptionalDecider")) && e.spec["Optional"] == "" {
+		if a.P.has("OptionalDecider") || a.P.has("Optional") && e.spec["Optional"] == "" {
 			ok := true
 			w := a.P.or("OptionalDecider", a.P["Optional"])
 			for _, r := range g.defined(rc, ternary(w == "True", "You", w)) {
@@ -393,6 +393,11 @@ func (g *Game) addEffect(e Effect, rc *rctx, a *Ability) {
 		if d == "hostctl" {
 			e.Held = "LoseControl"
 		}
+	case "unattached":
+		if a := g.attachedTo(rc.src); a == nil || *a != e.Ref {
+			return
+		}
+		e.While, e.Held, e.Until = refp(rc.src), "Unattached", "perm"
 	default:
 		e.Until = d
 	}

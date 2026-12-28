@@ -432,7 +432,7 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	if p == "ExiledWithEffectSource" {
 		return f.compileProp("ExiledWithSource")
 	}
-	for _, m := range []string{"cmc", "power", "toughness"} {
+	for _, m := range []string{"cmc", "power", "toughness", "basePower"} {
 		r, ok := strings.CutPrefix(p, m)
 		if !ok || len(r) < 3 {
 			continue
@@ -450,6 +450,8 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 				n = g.CMC(id)
 			case "power":
 				n = c.P
+			case "basePower":
+				n = c.BP
 			case "toughness":
 				n = c.T
 			}
