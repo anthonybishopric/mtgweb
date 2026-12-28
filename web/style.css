@@ -56,6 +56,7 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .card .art { overflow: hidden; background: color-mix(in oklab, var(--c), #000 35%); min-height: 0; }
 .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card .type { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 32%; }
+.rar { display: inline-block; background: var(--deep); padding: 0 .4em; margin-right: .35em; border-radius: 3px; font-weight: 700; } .rar-C { color: #e8ecec; } .rar-U { color: #a9cbdc; } .rar-R { color: #f0c95a; } .rar-M { color: #ff8a4c; } .rar-S { color: #cf9df0; }
 .card .pt { position: absolute; right: 1px; bottom: 1px; background: var(--deep); color: var(--text); padding: 0 4px; font: 700 calc(var(--card) * .155)/1.4 ui-monospace, monospace; border-radius: 3px; }
 .card .pt.up { color: var(--good); } .card .pt.hurt { color: var(--harm); }
 .card.back, .pile.lib { background: repeating-linear-gradient(45deg, #4d3a5e 0 5px, #5b466f 5px 10px); border: 3px solid #37284a; }
@@ -69,9 +70,13 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .grid { display: flex; flex-wrap: wrap; gap: .8rem; --card: 116px; } .grid:empty { display: none; }
 .ware { display: grid; justify-items: center; gap: .3rem; }
 
-#preview { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; z-index: 50; pointer-events: none; width: 250px; }
+#preview { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; z-index: 50; pointer-events: none; width: max-content; max-width: calc(100vw - 16px); }
+.photos { --w: min(300px, 62vh); display: grid; gap: 8px; } .sides { display: flex; align-items: center; gap: 8px; }
+.photo { flex: none; width: var(--w); aspect-ratio: 672 / 936; border-radius: calc(var(--w) * .048); overflow: hidden; box-shadow: 0 0 0 2px var(--deep), 0 8px 24px #000a; position: relative; } .photo img { width: 100%; height: 100%; display: block; }
+.photo.sideways { width: min(400px, calc(100vw - 16px)); aspect-ratio: 936 / 672; } .photo.sideways img { position: absolute; left: 50%; top: 50%; width: calc(100% * 672 / 936); height: auto; translate: -50% -50%; rotate: 90deg; }
+.under { width: 0; min-width: 100%; box-sizing: border-box; background: var(--deep); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font-size: 13px; line-height: 1.35; display: grid; gap: 5px; } .under p { margin: 4px 0 0; }
 .card, .cards button { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } .card img { pointer-events: none; }
-.big { background: var(--c); color: #181410; padding: 8px; border-radius: 9px; box-shadow: 0 0 0 3px var(--deep); position: relative; font-size: 13.5px; line-height: 1.35; display: grid; gap: 5px; }
+.big { width: 250px; background: var(--c); color: #181410; padding: 8px; border-radius: 9px; box-shadow: 0 0 0 3px var(--deep); position: relative; font-size: 13.5px; line-height: 1.35; display: grid; gap: 5px; }
 .big .top { display: flex; justify-content: space-between; gap: 6px; font-size: 15px; } .big .art { height: 130px; background: color-mix(in oklab, var(--c), #000 35%); } .big .art:empty { height: 24px; }
 .big .type { font-weight: 600; } .big .rules { background: #fff8; padding: 7px; display: grid; gap: 5px; min-height: 50px; padding-bottom: 14px; } .big .now { border-top: 1px solid #0004; padding-top: 4px; font-weight: 600; }
 .big .pt { position: absolute; right: 6px; bottom: 4px; background: var(--deep); color: var(--text); padding: 1px 8px; font: 700 17px ui-monospace, monospace; border-radius: 4px; }

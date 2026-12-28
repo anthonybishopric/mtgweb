@@ -12,10 +12,11 @@ import (
 type Card struct {
 	Name   string `json:"name"`
 	Cost   int    `json:"cost"`
-	Colors uint8  `json:"colors"`         // of its cost, or of the mana a land makes
-	Pips   []int  `json:"pips,omitempty"` // the coloured symbols of its cost, each a set of colours that pay for it
-	Kind   string `json:"kind"`           // creature, walker, spell, land or basic
-	Score  int    `json:"score"`          // how early to pick it, 0 to 100
+	Colors uint8  `json:"colors"`           // of its cost, or of the mana a land makes
+	Pips   []int  `json:"pips,omitempty"`   // the coloured symbols of its cost, each a set of colours that pay for it
+	Kind   string `json:"kind"`             // creature, walker, spell, land or basic
+	Score  int    `json:"score"`            // how early to pick it, 0 to 100
+	Rarity string `json:"rarity,omitempty"` // in its set: C, U, R, M, S or L; none in a cube
 	// The rest is for finding cards that go together; see Forge's DeckHints.
 	Types    string `json:"types"`
 	Keywords string `json:"kw,omitempty"`

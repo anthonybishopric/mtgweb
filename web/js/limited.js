@@ -98,7 +98,7 @@ export function limited(screen, go) {
     const go1 = btn(n > 1 ? `Choose ${n} cards` : 'Choose a card', take, '.main');
     go1.disabled = true;
     // With one card to take, a double click takes it.
-    const cards = e.pack.map((p, i) => cardButton(p.n, { ondblclick: () => { if (n === 1) { pick(i); take(); } }, onclick: () => pick(i) }));
+    const cards = e.pack.map((p, i) => cardButton(p.n, { ondblclick: () => { if (n === 1) { pick(i); take(); } }, onclick: () => pick(i) }, e.cards[p.s + '|' + p.n].rarity));
     const pick = i => {
       if (n === 1) sel = [i];
       else if (sel.includes(i)) sel = sel.filter(x => x !== i);

@@ -4,6 +4,16 @@ import { h, api, setting } from './util.js';
 const HIDDEN = { name: 'Face-down creature', cost: '', types: 'Creature', pt: '2/2', text: 'Nobody but its controller knows what this is.', colors: 0, token: true };
 const faces = new Map([['facedown', HIDDEN], ['facedown ward', { ...HIDDEN, text: HIDDEN.text + '\nWard {2}' }]]); // by definition key
 
+/** Makes two faces the sides of one card. */
+function join(front, back) {
+  front.other = back;
+  back.other = front;
+  back.art = front.art;
+  back.flips = /DoubleFaced|Modal/.test(front.mode || ''); // it has a picture of its own
+  front.sideways = front.types.includes('Battle') || front.mode === 'Split' && !/^Aftermath/.test(back.text);
+  back.sideways = front.mode === 'Split' && front.sideways;
+}
+
 /** Reads what a card looks like from its script. */
 export function learn(defs) {
   for (const [key, src] of Object.entries(defs || {})) {
@@ -29,10 +39,7 @@ export function learn(defs) {
     });
     faces.set(key, sides[0]);
     if (sides[1]?.name) {
-      sides[0].other = sides[1];
-      sides[1].other = sides[0];
-      sides[1].art = sides[0].art;
-      sides[1].flips = /DoubleFaced|Modal/.test(sides[0].mode || '');
+      join(sides[0], sides[1]);
       faces.set(key + '//2', sides[1]);
     }
   }
@@ -57,7 +64,10 @@ export async function fetchFaces(names) {
   const need = [...new Set(names)].filter(n => !faces.get(n)?.rarity);
   for (let i = 0; i < need.length; i += 300) {
     const got = await api('faces', { names: need.slice(i, i + 300) });
-    for (const [n, f] of Object.entries(got)) faces.set(n, f);
+    for (const [n, f] of Object.entries(got)) {
+      if (f.other) join(f, f.other);
+      faces.set(n, f);
+    }
   }
 }
 
@@ -86,12 +96,34 @@ export const costPips = cost => h('span.cost', null, ...cost.split(' ').filter(B
 export const symbols = text => text.split(/(\{[^}]+\})/).filter(Boolean).map(t => t[0] === '{' ? pip(t.slice(1, -1)) : t);
 export const rules = text => text.split('\n').map(p => h('p', null, ...symbols(p)));
 
+const picture = (f, size) => `https://cards.scryfall.io/${size}/${f.flips ? 'back' : 'front'}/${f.art[0]}/${f.art[1]}/${f.art}.jpg`;
+
 /** Art comes from Scryfall straight to the browser, unless it is switched off. */
 export function art(f) {
   if (!f?.art || !setting('art', true)) return null;
   const img = h('img', { alt: '', loading: 'lazy', decoding: 'async', draggable: false, onerror: () => img.remove() });
-  img.src = `https://cards.scryfall.io/art_crop/${f.flips ? 'back' : 'front'}/${f.art[0]}/${f.art[1]}/${f.art}.jpg`;
+  img.src = picture(f, 'art_crop');
   return img;
+}
+
+/**
+ * The printed card, and its other side if that has a picture of its own and there
+ * is room. Calls ready once it can be shown, which is at once if the browser has it.
+ */
+function photo(f, extra, ready) {
+  if (!f.art || !setting('art', true)) return;
+  const two = f.other && (f.flips || f.other.flips);
+  const both = two && innerWidth >= 700;
+  const imgs = (both ? [f, f.other] : [f]).map(x => {
+    const img = h('img', { alt: x.name, draggable: false });
+    img.src = picture(x, 'large');
+    return h('div.photo' + (x.sideways ? '.sideways' : ''), null, img);
+  });
+  const other = two && !both && h('div', null, h('b', null, f.other.name, ' ', costPips(f.other.cost)), ' ', f.other.types, ...rules(f.other.text || ''));
+  const all = h('div.photos', null, h('div.sides', null, ...imgs), ...(extra || other ? [h('div.under', null, extra && h('b', null, extra), other || null)] : []));
+  const waiting = imgs.map(p => p.firstChild).filter(i => !i.complete);
+  if (!waiting.length) ready(all);
+  else Promise.all(waiting.map(i => new Promise((yes, no) => { i.onload = yes; i.onerror = no; }))).then(() => ready(all), () => {}); // without it the drawn card stays
 }
 
 /** Fills an element with a small card. */
@@ -106,10 +138,15 @@ export function drawCard(el, f) {
   );
 }
 
-export function cardButton(name, props) {
+const RARITY = { C: 'Common', U: 'Uncommon', R: 'Rare', M: 'Mythic rare', S: 'Special' };
+
+/** rarity is a letter, for where it matters: the picture may be from another set. */
+export function cardButton(name, props, rarity) {
   const el = h('button', { type: 'button', ...props });
   drawCard(el, face(name));
-  previewOn(el, () => face(name));
+  const word = RARITY[rarity];
+  if (word) el.querySelector('.type').prepend(h('span.rar.rar-' + rarity, { title: word }, rarity));
+  previewOn(el, () => face(name), () => word);
   return el;
 }
 
@@ -134,7 +171,8 @@ addEventListener('contextmenu', e => { if (press) e.preventDefault(); }); // And
 
 /**
  * Shows a large readable card beside whatever the pointer or focus is on, or
- * while a finger rests on it.
+ * while a finger rests on it: the printed card, or until that has loaded, and with
+ * card art switched off, one drawn here.
  */
 export function previewOn(el, getFace, getExtra) {
   const box = document.getElementById('preview');
@@ -156,23 +194,27 @@ export function previewOn(el, getFace, getExtra) {
     box.hidden = false;
     box.hidePopover?.(); // shown again, it is above any dialog
     box.showPopover?.();
+    place(touch);
+    photo(f, extra, all => { if (box.firstChild === card) { box.replaceChildren(all); place(touch); } });
+    return true;
+  };
+  const place = touch => {
     const r = el.getBoundingClientRect();
     const w = box.offsetWidth, ht = box.offsetHeight;
     if (touch) { // clear of the finger, on the side with more room
       const above = r.top > innerHeight - r.bottom;
       box.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
       box.style.top = Math.max(8, above ? r.top - ht - 16 : Math.min(r.bottom + 16, innerHeight - ht - 8)) + 'px';
-      return true;
+      return;
     }
     const right = r.right + 12 + w < innerWidth;
     box.style.left = Math.max(8, right ? r.right + 12 : r.left - w - 12) + 'px';
     if (el.closest('.hand')) { // above, so that the rest of the hand stays readable
       box.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8) + 'px';
       box.style.top = Math.max(8, r.top - ht - 22) + 'px';
-      return true;
+      return;
     }
-    box.style.top = Math.min(Math.max(8, r.top + r.height / 2 - ht / 2), innerHeight - ht - 8) + 'px';
-    return true;
+    box.style.top = Math.max(8, Math.min(r.top + r.height / 2 - ht / 2, innerHeight - ht - 8)) + 'px';
   };
   el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(); });
   el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hidePreview(); });

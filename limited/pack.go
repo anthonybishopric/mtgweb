@@ -55,6 +55,16 @@ func (s *Set) Open(r *rand.Rand) (pack []string) {
 	return
 }
 
+// RarityOf is the letter for how rare a card of the set is, or "".
+func (s *Set) RarityOf(name string) string {
+	for r, l := range s.Cards {
+		if slices.Contains(l, name) {
+			return r
+		}
+	}
+	return ""
+}
+
 // ScoreOf finds how early a card of the set is picked, or -1.
 func (s *Set) ScoreOf(name string) int {
 	for r, l := range s.Score {

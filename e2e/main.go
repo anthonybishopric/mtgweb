@@ -6,15 +6,19 @@
 //	make e2e ARGS=adventure     an adventure's first duel
 //	make e2e ARGS=commander     a draft of the Commander cube, then one game
 //	make e2e ARGS="-phone commander"
+//	make e2e ARGS=people        a game against somebody who does not show up
 package main
 
 import (
 	"context"
+	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"net/http"
+	"net/http/cookiejar"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -151,6 +155,7 @@ func hold(what, name string) {
 	const shown = `!document.querySelector('#preview').hidden&&document.querySelector('#preview').getBoundingClientRect().height>0`
 	touch(input.TouchStart, &input.TouchPoint{X: x, Y: y})
 	wait(shown)
+	wait(`document.querySelector('#preview .photo')`) // the printed card has loaded
 	shot(name)
 	touch(input.TouchEnd)
 	wait("!(" + shown + ")")
@@ -246,6 +251,42 @@ func adventure() {
 	shot("after")
 }
 
+// people starts a game with somebody who never connects, and looks at some cards.
+func people(addr string) {
+	jar, _ := cookiejar.New(nil)
+	other := &http.Client{Jar: jar}
+	post := func(path, body string) string {
+		r, err := other.Post("http://"+addr+path, "application/json", strings.NewReader(body))
+		if err != nil {
+			fail("%v", err)
+		}
+		defer r.Body.Close()
+		b, _ := io.ReadAll(r.Body)
+		if r.StatusCode != 200 {
+			fail("%s: %s", path, b)
+		}
+		return string(b)
+	}
+	post("/api/session", `{"name":"Absent"}`)
+	var inv struct{ Code string }
+	json.Unmarshal([]byte(post("/api/lobby", `{"deck":"Red"}`)), &inv)
+	js(`(async()=>{const u=await import('/js/util.js'),d=await import('/js/duel.js');const g=await u.api('lobby/join',{code:'` + inv.Code + `',deck:'Blue'});d.duel(document.querySelector('#app'),g.game,{onLeave(){}})})()`)
+	wait(`document.querySelector('.prompt')?.textContent`)
+	if js(`!!document.querySelector('.ask .main')`) == "true" { // this one decides first
+		js(`document.querySelector('.ask .main').click()`)
+	}
+	wait(`/not connected. You can claim the win in 10 minutes/.test(document.querySelector('.prompt').textContent)`)
+	shot("absent")
+	for i, n := range []string{"Serra Angel", "Delver of Secrets", "Fuss", "Invasion of Zendikar", "Cut", "Bonecrusher Giant"} {
+		js(`(async()=>{const c=await import('/js/cards.js'),u=await import('/js/util.js');await c.fetchFaces(["` + n + `"]);window.test?.close();window.test=u.dialog(c.cardButton("` + n + `",{},"R"))})()`)
+		wait(`document.querySelector('dialog .card b')?.textContent==="` + n + `"`)
+		js(`document.querySelector('dialog .card').dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}))`)
+		wait(`document.querySelector('#preview .photo img')?.complete`)
+		shot(fmt.Sprint("card-", i))
+	}
+	js(`window.test.close()`)
+}
+
 func main() {
 	flag.Parse()
 	os.MkdirAll(*out, 0o755)
@@ -321,6 +362,8 @@ func main() {
 		adventure()
 	case "commander":
 		commander()
+	case "people":
+		people(addr)
 	default:
 		limited()
 	}

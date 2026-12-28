@@ -52,13 +52,14 @@ func (s *Server) limitedCard(set, name string) *limited.Card {
 	if c, ok := s.scored.Load(k); ok {
 		return c.(*limited.Card)
 	}
-	score := -1
+	score, rarity := -1, ""
 	if x := s.sets[set]; x != nil {
-		score = x.ScoreOf(name)
+		score, rarity = x.ScoreOf(name), x.RarityOf(name)
 	} else if x := s.cubes[set]; x != nil {
 		score = x.ScoreOf(name)
 	}
 	c := limited.CardOf(s.cards.DB.Get(name), score)
+	c.Rarity = rarity
 	s.scored.Store(k, &c)
 	return &c
 }
