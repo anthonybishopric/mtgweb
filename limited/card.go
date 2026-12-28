@@ -16,6 +16,7 @@ type Card struct {
 	Pips   []int  `json:"pips,omitempty"`   // the coloured symbols of its cost, each a set of colours that pay for it
 	Kind   string `json:"kind"`             // creature, walker, spell, land or basic
 	Score  int    `json:"score"`            // how early to pick it, 0 to 100
+	Guess  bool   `json:"guess,omitempty"`  // the score is estimated, for want of a ranking
 	Rarity string `json:"rarity,omitempty"` // in its set: C, U, R, M, S or L; none in a cube
 	// The rest is for finding cards that go together; see Forge's DeckHints.
 	Types    string `json:"types"`
@@ -75,7 +76,7 @@ func CardOf(d *engine.CardDef, score int) Card {
 		}
 	}
 	if score < 0 {
-		c.Score = estimate(d, c)
+		c.Score, c.Guess = estimate(d, c), true
 	}
 	return c
 }

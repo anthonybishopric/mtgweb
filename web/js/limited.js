@@ -158,16 +158,28 @@ export function limited(screen, go) {
       ranks.slice(0, 3).forEach((r, i) => cards[r.card].append(h('span.tip', { title: 'What the computer would take' }, ['1st', '2nd', '3rd'][i])));
     };
     const advice = h('input', { type: 'checkbox', checked: setting('advice', false), onchange: guard(() => { setSetting('advice', advice.checked); return advise(); }) });
+    // What Forge shows over its cards: how early one is picked, whatever has been drafted.
+    const rate = () => cards.forEach((el, i) => {
+      el.querySelector('.rating')?.remove();
+      const c = e.cards[e.pack[i].s + '|' + e.pack[i].n];
+      if (!setting('ratings', false) || c.kind === 'basic') return;
+      const n = Math.max(0, Math.min(99, c.score));
+      const grade = n >= 90 ? 'S' : n >= 80 ? 'A' : n >= 60 ? 'B' : n >= 25 ? 'C' : 'D';
+      el.append(h('span.rating.g-' + grade, { title: `Rated ${n} of 99${c.guess ? ', which is an estimate' : ''}` }, h('b', null, grade), (c.guess ? '~' : '') + n));
+    });
+    const ratings = h('input', { type: 'checkbox', checked: setting('ratings', false), onchange: () => { setSetting('ratings', ratings.checked); rate(); } });
     const mine = count(e.pool.map(p => p.n));
     const names = Object.keys(mine).sort((a, b) => (face(a).cmc - face(b).cmc) || a.localeCompare(b));
     const info = Object.fromEntries(e.pool.map(p => [p.n, e.cards[p.s + '|' + p.n]]));
     const leads = e.format.leads ? names.filter(n => info[n].leads) : [];
     screen(h('div.sheet.wide.draft', null,
       h('header.bar', null, h('h1', null, title(e)), h('p', null, `Pack ${e.round} of ${e.sets.length}, pick ${(first - e.pack.length) / e.format.take + 1} of ${Math.ceil(first / e.format.take)}`),
-        h('div.buttons', null, h('label', null, advice, ' Show what the computer would take'), go1, btn('Leave for now', () => lobby(e.kind), '.quiet'))),
+        h('div.buttons', null, h('label', null, advice, ' Show what the computer would take'),
+          h('label', { title: 'How early each card is usually picked, from 0 to 99, not counting what you have drafted' }, ratings, ' Show card ratings'), go1, btn('Leave for now', () => lobby(e.kind), '.quiet'))),
       h('div.cols', null, h('section.pack', null, h('div.grid', null, ...cards)),
         h('section.pool', null, h('h2', null, `Your ${e.pool.length} cards`), curve(mine),
           ...groups(mine, leads)))));
+    rate();
     guard(advise)();
   }
 

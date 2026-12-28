@@ -181,7 +181,8 @@ func draft(menu string, n int) {
 	click("Open the first pack")
 	wait(`document.querySelector('.draft .grid .card')`)
 	js(`document.querySelector('.draft input[type=checkbox]').click()`)
-	wait(`document.querySelector('.tip')`)
+	js(`document.querySelectorAll('.draft input[type=checkbox]')[1].click()`)
+	wait(`document.querySelector('.tip')&&document.querySelector('.rating')`)
 	shot("pack")
 	if *phone {
 		hold(`document.querySelector('.draft .grid .card')`, "hold-draft")

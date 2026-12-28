@@ -3,6 +3,7 @@ package limited_test
 import (
 	"encoding/json"
 	"math/rand/v2"
+	"slices"
 	"testing"
 
 	"github.com/anthonybishopric/mtgweb/data"
@@ -128,5 +129,43 @@ func TestMatches(t *testing.T) {
 	won, lost := e.Record()
 	if e.Stage != "over" || won != 2 || lost != 1 || len(seen) != 3 {
 		t.Errorf("%s, won %d, lost %d, opponents %v", e.Stage, won, lost, seen)
+	}
+}
+
+// What the AI advises depends on what has been drafted, not only on the ratings.
+func TestRankKnowsPool(t *testing.T) {
+	look := cards()
+	sets := data.Sets()
+	s := sets[slices.IndexFunc(sets, func(s *Set) bool { return s.Code == "TRK" })]
+	of := func(l []Picked) (out []*Card) {
+		for _, p := range l {
+			out = append(out, look(p.Set, p.Name))
+		}
+		return
+	}
+	r := rand.New(rand.NewPCG(5, 6))
+	var differ, picks [3]int
+	for range 40 {
+		e, err := NewEvent("draft", "Ann", []*Set{s, s, s}, r, look)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for e.Stage == "draft" {
+			pack, round := of(e.Packs[0]), e.Round-1
+			k := Pick(pack, of(e.Seats[0].Pool))
+			if len(pack) > 3 {
+				picks[round]++
+				if k != Pick(pack, nil) {
+					differ[round]++
+				}
+			}
+			if err := e.Pick([]int{k}, look); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	t.Logf("by pack, %v of %v picks are not what an empty pool would get", differ, picks)
+	if differ[2]*4 < picks[2] || differ[2] <= differ[0] {
+		t.Errorf("the pool hardly matters: %v of %v", differ, picks)
 	}
 }
