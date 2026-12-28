@@ -4,7 +4,7 @@ services:
   - type: web
     name: mtgweb
     runtime: go
-    plan: free # sleeps when nobody plays, and takes a moment to wake; games are kept
+    plan: 0.5c-512mb # paid; the free plan works too, but sleeps when nobody plays
     buildCommand: ./build.sh
     startCommand: ./bin/mtgweb
     healthCheckPath: /healthz

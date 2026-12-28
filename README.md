@@ -34,9 +34,10 @@ included (see `NOTICE.md`):
 
 1. In Render, choose **New > Blueprint** and pick this repository. Leave the two
    Google values empty if you do not have them yet.
-2. The web service is on the free plan, which sleeps when idle. The database is
-   on the smallest **paid** plan, because Render deletes free ones after a while.
-   Change either `plan` in `render.yaml` first if you prefer.
+2. The web service and the database are both on small **paid** plans. A free web
+   service works, but sleeps when idle; a free database is deleted after a while.
+   Change either `plan` in `render.yaml` first if you prefer. Render follows that
+   file, so a plan changed only in its dashboard may be changed back.
 
 Run one instance only: the games being played live in its memory (and are saved
 after every move, so a restart or deploy loses nothing).
