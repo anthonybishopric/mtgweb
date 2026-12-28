@@ -101,6 +101,58 @@ func (a *Player) best(g *engine.Game, tries []engine.Answer, deadline time.Time)
 type asked struct {
 	ans  engine.Answer
 	alts []engine.Answer // the other answers worth trying, for the first of them
+	some *several        // that one, if it takes several picks
+}
+
+// several is a choice of more than one thing, such as "discard any number of
+// cards". There are far too many combinations to try each.
+type several struct {
+	d    *engine.Decision
+	idx  []int // the options, best first
+	line []engine.Answer
+	from engine.Answer // where to start
+	v    int           // and what that led to
+}
+
+func choosesSeveral(g *engine.Game, d *engine.Decision) *several {
+	if d.Kind != "choose" || d.Max < 2 || d.Why == "order" {
+		return nil
+	}
+	return &several{d: d, idx: ranked(g, d)}
+}
+
+// climb looks for better picks one at a time: it adds an option, or takes one
+// away, and keeps that if it leads to more, until nothing does.
+func (c *several) climb(weigh func([]engine.Answer) (int, bool)) {
+	picks, top := slices.Clone(c.from.Picks), c.v
+	for better := true; better; {
+		better = false
+		for _, i := range c.idx {
+			var next []int
+			if at := slices.Index(picks, i); at >= 0 {
+				next = slices.Delete(slices.Clone(picks), at, at+1)
+			} else {
+				next = slices.Clone(picks)
+				if len(next) == c.d.Max { // in the place of the worst
+					for k := len(c.idx) - 1; k >= 0; k-- {
+						if at := slices.Index(next, c.idx[k]); at >= 0 {
+							next = slices.Delete(next, at, at+1)
+							break
+						}
+					}
+				}
+				next = append(next, i)
+			}
+			a := engine.Answer{Picks: next}
+			if c.d.Check(a) != nil {
+				continue
+			}
+			v, ok := weigh(append(slices.Clone(c.line), a))
+			if ok && v > top {
+				picks, top, better = next, v, true
+			}
+		}
+	}
 }
 
 // play answers the current decision and the ones after it in the same step with
@@ -123,6 +175,7 @@ func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []a
 				q := asked{ans: ans}
 				if len(more) == 0 {
 					q.alts = alternatives(f, d)
+					q.some = choosesSeveral(f, d)
 				}
 				more = append(more, q)
 			}
@@ -161,14 +214,15 @@ func (a *Player) search(g *engine.Game, deadline time.Time) (engine.Answer, []en
 	d := g.D
 	best, top := []engine.Answer{instinct(g, d)}, -1<<60
 	sims := 0
-	var try func(line []engine.Answer, bonus, depth int)
-	try = func(line []engine.Answer, bonus, depth int) {
-		if sims++; sims > 1 && (sims > 400 || time.Now().After(deadline)) {
-			return
+	late := func() bool { return sims > 0 && (sims >= 400 || time.Now().After(deadline)) }
+	weigh := func(line []engine.Answer, bonus int) (int, []asked, bool) {
+		if late() {
+			return 0, nil, false
 		}
+		sims++
 		v, more, ok := a.play(g, line)
 		if !ok {
-			return
+			return 0, nil, false
 		}
 		if v += bonus; v > top {
 			top = v
@@ -177,8 +231,23 @@ func (a *Player) search(g *engine.Game, deadline time.Time) (engine.Answer, []en
 				best = append(best, m.ans)
 			}
 		}
-		if depth == 0 || len(more) == 0 {
+		return v, more, true
+	}
+	// Choices of several things wait until everything else has had its turn.
+	type later struct {
+		*several
+		bonus int
+	}
+	var climbs []later
+	var try func(line []engine.Answer, bonus, depth int)
+	try = func(line []engine.Answer, bonus, depth int) {
+		v, more, ok := weigh(line, bonus)
+		if !ok || depth == 0 || len(more) == 0 {
 			return
+		}
+		if c := more[0].some; c != nil {
+			c.line, c.from, c.v = line, more[0].ans, v
+			climbs = append(climbs, later{c, bonus})
 		}
 		for _, alt := range more[0].alts {
 			if !same(alt, more[0].ans) {
@@ -221,6 +290,23 @@ func (a *Player) search(g *engine.Game, deadline time.Time) (engine.Answer, []en
 		for _, alt := range alternatives(g, d) {
 			try([]engine.Answer{alt}, 0, 2)
 		}
+		if c := choosesSeveral(g, d); c != nil {
+			c.from = instinct(g, d)
+			if v, _, ok := weigh([]engine.Answer{c.from}, 0); ok {
+				c.v = v
+				climbs = append(climbs, later{c, 0})
+			}
+		}
+	}
+	slices.SortStableFunc(climbs, func(x, y later) int { return y.v - x.v })
+	for _, c := range climbs {
+		if late() {
+			break
+		}
+		c.climb(func(line []engine.Answer) (int, bool) {
+			v, _, ok := weigh(line, c.bonus)
+			return v, ok
+		})
 	}
 	return best[0], best[1:]
 }
