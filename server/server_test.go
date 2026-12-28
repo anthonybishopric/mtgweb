@@ -67,6 +67,7 @@ type host struct {
 	t      *testing.T
 	db     string
 	st     *store.Store
+	s      *Server
 	ts     *httptest.Server
 	url    string
 	google Google
@@ -81,7 +82,7 @@ func (h *host) start() {
 	if err != nil {
 		h.t.Fatal(err)
 	}
-	h.st, h.ts = st, httptest.NewServer(s.Handler())
+	h.s, h.st, h.ts = s, st, httptest.NewServer(s.Handler())
 	h.url = h.ts.URL
 }
 
@@ -234,6 +235,91 @@ func TestTwoPeople(t *testing.T) {
 				t.Fatal("the game did not finish")
 			}
 		}
+	}
+}
+
+// Somebody who waits for a person who left can claim the win, but not too early,
+// and not from somebody who is there.
+func TestClaim(t *testing.T) {
+	h := newHost(t)
+	who := []*browser{h.browser("Ann"), h.browser("Bob")}
+	var inv struct{ Code string }
+	who[0].must("POST", "/api/lobby", map[string]string{"deck": "Red"}, &inv)
+	var g struct{ Game string }
+	who[1].must("POST", "/api/lobby/join", map[string]string{"code": inv.Code, "deck": "Blue"}, &g)
+	rm, err := h.s.room(g.Game)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rm.mu.Lock()
+	gone := rm.g.D.Player // the game waits for this one
+	rm.mu.Unlock()
+	me := 1 - gone
+	ctx, done := context.WithTimeout(context.Background(), 20*time.Second)
+	defer done()
+	dial := func(seat int) *websocket.Conn {
+		ws, err := who[seat].dial(g.Game)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return ws
+	}
+	next := func(ws *websocket.Conn, kind string) (m toBrowser) {
+		t.Helper()
+		for m.T != kind {
+			_, b, err := ws.Read(ctx)
+			if err != nil {
+				t.Fatalf("waiting for %q: %v", kind, err)
+			}
+			m = toBrowser{}
+			if err := json.Unmarshal(b, &m); err != nil {
+				t.Fatal(err)
+			}
+		}
+		return m
+	}
+	claim := func(ws *websocket.Conn, seat int) {
+		b, _ := json.Marshal(fromBrowser{T: "claim", Seat: seat})
+		if err := ws.Write(ctx, websocket.MessageText, b); err != nil {
+			t.Fatal(err)
+		}
+	}
+	late := func() { // as if a long time had passed
+		rm.mu.Lock()
+		defer rm.mu.Unlock()
+		rm.asked = rm.asked.Add(-time.Hour)
+		for i := range rm.left {
+			rm.left[i] = rm.left[i].Add(-time.Hour)
+		}
+	}
+
+	ws := dial(me)
+	defer ws.CloseNow()
+	if m := next(ws, "away"); m.Left == nil || *m.Left <= 0 || *m.Left > grace.Milliseconds() {
+		t.Fatalf("waiting for somebody who never came: %v", m.Left)
+	}
+	claim(ws, me)
+	next(ws, "error")
+	next(ws, "away")
+
+	late()
+	other := dial(gone)
+	defer other.CloseNow()
+	if m := next(ws, "away"); m.Left != nil {
+		t.Error("somebody who came back still counts as gone")
+	}
+	claim(ws, me)
+	next(ws, "error")
+	next(ws, "away")
+	other.CloseNow()
+	if m := next(ws, "away"); m.Left == nil || *m.Left <= 0 {
+		t.Error("the time did not start again when they left")
+	}
+
+	late()
+	claim(ws, me)
+	if v := next(ws, "view").View; !v.State.Over || v.State.Winner != me {
+		t.Errorf("over: %v, winner %d", v.State.Over, v.State.Winner)
 	}
 }
 

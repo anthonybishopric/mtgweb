@@ -60,18 +60,25 @@ func main() {
 	h := &http.Server{Addr: *addr, Handler: s.Handler(), ReadHeaderTimeout: 10 * time.Second}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	// At the start as well as daily, because a server that sleeps when nobody plays
+	// may never run for a day.
+	const day = 24 * time.Hour
+	tidy := func() {
+		if err := errors.Join(st.Forget(), st.Prune(30*day, 90*day)); err != nil {
+			log.Printf("error: tidying the database: %v", err)
+		}
+	}
+	go tidy()
 	done := make(chan struct{})
 	go func() {
 		defer close(done)
-		minute, day := time.NewTicker(time.Minute), time.NewTicker(24*time.Hour)
+		minute, daily := time.NewTicker(time.Minute), time.NewTicker(day)
 		for {
 			select {
 			case <-minute.C:
 				s.Sweep(10 * time.Minute)
-			case <-day.C:
-				if err := errors.Join(st.Forget(), st.Prune(30*24*time.Hour)); err != nil {
-					log.Printf("error: tidying the database: %v", err)
-				}
+			case <-daily.C:
+				tidy()
 			case <-ctx.Done():
 				c, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 				defer cancel()

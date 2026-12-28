@@ -50,7 +50,9 @@ type room struct {
 	rev   int // of the game in the store
 	conns map[*conn]bool
 	used  time.Time
-	gone  bool // dropped from memory; look it up again
+	left  [2]time.Time // when the person in a seat was last seen, if they are not here
+	asked time.Time    // when the decision that the game waits for came up
+	gone  bool         // dropped from memory; look it up again
 }
 
 type conn struct {
@@ -85,7 +87,8 @@ func (s *Server) room(id string) (*room, error) {
 	if err != nil {
 		return nil, err
 	}
-	r = &room{id: id, rev: rev, conns: map[*conn]bool{}, used: time.Now()}
+	now := time.Now()
+	r = &room{id: id, rev: rev, conns: map[*conn]bool{}, used: now, left: [2]time.Time{now, now}, asked: now}
 	if err := json.Unmarshal(mb, &r.meta); err != nil {
 		return nil, err
 	}
@@ -105,7 +108,7 @@ func (s *Server) room(id string) (*room, error) {
 }
 
 type fromBrowser struct {
-	T      string        `json:"t"` // answer, full, concede
+	T      string        `json:"t"` // answer, full, concede, claim
 	Seat   int           `json:"seat"`
 	Seq    int           `json:"seq"`
 	Answer engine.Answer `json:"answer"`
@@ -113,11 +116,12 @@ type fromBrowser struct {
 }
 
 type toBrowser struct {
-	T     string       `json:"t"` // view, error, or gone if the game cannot be played on
+	T     string       `json:"t"` // view, error, away, or gone if the game cannot be played on
 	Seat  int          `json:"seat"`
 	AI    bool         `json:"ai,omitempty"`
 	View  *engine.View `json:"view,omitempty"`
 	Error string       `json:"error,omitempty"`
+	Left  *int64       `json:"left,omitempty"` // with away: milliseconds until the win can be claimed
 }
 
 var errGone = errors.New("this game no longer exists")
@@ -162,11 +166,18 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	rm.conns[c] = true
 	s.settle(rm) // in case the server stopped before it could
 	rm.show(c)
+	rm.tellAway()
 	rm.mu.Unlock()
 	defer func() {
 		rm.mu.Lock()
 		delete(rm.conns, c)
 		rm.used = time.Now()
+		for seat, id := range rm.meta.Player {
+			if id == p.ID && !rm.here(seat) {
+				rm.left[seat] = rm.used
+			}
+		}
+		rm.tellAway()
 		rm.mu.Unlock()
 	}()
 
@@ -229,6 +240,53 @@ func (rm *room) show(c *conn) {
 	}
 }
 
+// grace is how long somebody may be gone before the other player can claim the win.
+const grace = 10 * time.Minute
+
+// here reports whether the person in a seat is connected.
+func (rm *room) here(seat int) bool {
+	for c := range rm.conns {
+		if c.player == rm.meta.Player[seat] {
+			return true
+		}
+	}
+	return false
+}
+
+// claim is how long a seat has to wait before it can claim the win. It cannot at
+// all unless the game waits for another person who is not here. The time counts
+// from when both became true, and starts again if the server does.
+func (rm *room) claim(seat int) (time.Duration, bool) {
+	if rm.meta.AI >= 0 || rm.g.S.Over || rm.g.D == nil || rm.g.D.Player == seat || rm.here(1-seat) {
+		return 0, false
+	}
+	since := rm.left[1-seat]
+	if rm.asked.After(since) {
+		since = rm.asked
+	}
+	return max(0, grace-time.Since(since)), true
+}
+
+// tellAway tells everybody whether they wait for somebody who is not here.
+func (rm *room) tellAway() {
+	if rm.meta.AI >= 0 {
+		return
+	}
+	for c := range rm.conns {
+		for seat, p := range rm.meta.Player {
+			if p != c.player {
+				continue
+			}
+			m := toBrowser{T: "away", Seat: seat}
+			if d, ok := rm.claim(seat); ok {
+				ms := d.Milliseconds()
+				m.Left = &ms
+			}
+			c.push(m)
+		}
+	}
+}
+
 func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 	rm.mu.Lock()
 	defer rm.mu.Unlock()
@@ -247,10 +305,18 @@ func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 			rm.show(c)
 			return
 		}
+		rm.asked = rm.used
 	case "full":
 		rm.g.SetFull(m.Seat, m.On)
 	case "concede":
 		rm.g.Concede(m.Seat)
+	case "claim":
+		if d, ok := rm.claim(m.Seat); !ok || d > 0 {
+			c.push(toBrowser{T: "error", Seat: m.Seat, Error: "you cannot claim the win now"})
+			rm.tellAway()
+			return
+		}
+		rm.g.Abandon(1 - m.Seat)
 	default:
 		return
 	}
@@ -269,6 +335,7 @@ func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 	for x := range rm.conns {
 		rm.show(x)
 	}
+	rm.tellAway()
 }
 
 // drop forgets a locked room and disconnects its browsers.

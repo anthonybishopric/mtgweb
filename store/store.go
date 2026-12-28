@@ -326,14 +326,17 @@ func (s *Store) OpenGames(player string) (ids []string, err error) {
 	return ids, rows.Err()
 }
 
-// Prune deletes finished games that nobody has touched for a while.
-func (s *Store) Prune(age time.Duration) error {
-	old := time.Now().UTC().Add(-age)
+// Prune deletes the games that nobody has touched for a while: finished ones
+// after one time, and unfinished ones after another.
+func (s *Store) Prune(over, open time.Duration) error {
+	const which = `(over = 1 AND updated < ? OR over = 0 AND updated < ?)`
+	now := time.Now().UTC()
+	a, b := now.Add(-over), now.Add(-open)
 	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
-		if err := exec(`DELETE FROM seats WHERE game IN (SELECT id FROM games WHERE over = 1 AND updated < ?)`, old); err != nil {
+		if err := exec(`DELETE FROM seats WHERE game IN (SELECT id FROM games WHERE `+which+`)`, a, b); err != nil {
 			return err
 		}
-		return exec(`DELETE FROM games WHERE over = 1 AND updated < ?`, old)
+		return exec(`DELETE FROM games WHERE `+which, a, b)
 	})
 }
 

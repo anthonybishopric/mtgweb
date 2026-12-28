@@ -375,13 +375,18 @@ func (g *Game) finish(winner int, why string) {
 	g.event(Event{Mode: "GameOver", Player: winner, Text: why})
 }
 
-func (g *Game) Concede(p int) {
+func (g *Game) Concede(p int) { g.quit(p, "conceded") }
+
+// Abandon ends the game for a player who does not come back.
+func (g *Game) Abandon(p int) { g.quit(p, "left the game") }
+
+func (g *Game) quit(p int, how string) {
 	if g.S.Over {
 		return
 	}
 	g.S = g.base.Clone()
 	g.S.Players[p].Conceded = true
-	g.finish(1-p, g.S.Players[p].Name+" conceded")
+	g.finish(1-p, g.S.Players[p].Name+" "+how)
 	g.base, g.ans, g.D = g.S, nil, nil
 }
 

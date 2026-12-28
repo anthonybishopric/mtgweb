@@ -41,6 +41,10 @@ included (see `NOTICE.md`):
 Run one instance only: the games being played live in its memory (and are saved
 after every move, so a restart or deploy loses nothing).
 
+Finished games are deleted after 30 days, and unfinished ones after 90 days
+without a move. If the game waits for a person who has not been connected for 10
+minutes, the other player can claim the win.
+
 ### Google sign-in
 
 1. In the [Google Cloud console](https://console.cloud.google.com/auth/clients),
@@ -103,7 +107,7 @@ Companions are not supported. To add another cube, or bring one up to date:
 
 ## Limits
 
-- **31,049 of 34,450 cards (90%) are playable**, and on average 93% of
+- **31,051 of 34,450 cards (90%) are playable**, and on average 93% of
   each booster set (all of Star Trek, the latest). The importer drops any card that uses a
   feature the engine lacks, rather than let it misbehave; boosters leave those
   cards out. To see why cards of a set are missing:
@@ -126,6 +130,6 @@ Companions are not supported. To add another cube, or bring one up to date:
 ## Test
 
     make test
-    make e2e                               # a draft in Chrome; ARGS=commander for a cube, or adventure
+    make e2e                               # a draft in Chrome; ARGS=commander for a cube, adventure, or people
     GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set, or SET=commander
     TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite

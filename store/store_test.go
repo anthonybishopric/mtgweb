@@ -88,12 +88,16 @@ func TestStore(t *testing.T) {
 		if len(games) != 1 || games[0] != "g" {
 			t.Errorf("open games are %v", games)
 		}
-		ok(t, s.Prune(-time.Hour))
+		ok(t, s.Prune(-time.Hour, time.Hour))
 		if _, _, _, err := s.Game("h"); !errors.Is(err, ErrNotFound) {
 			t.Errorf("a finished game was kept: %v", err)
 		}
 		if _, _, _, err := s.Game("g"); err != nil {
 			t.Errorf("an open game was lost: %v", err)
+		}
+		ok(t, s.Prune(-time.Hour, -time.Hour))
+		if _, _, _, err := s.Game("g"); !errors.Is(err, ErrNotFound) {
+			t.Errorf("an abandoned game was kept: %v", err)
 		}
 
 		ok(t, s.AddEvent("e", "a", []byte("x")))

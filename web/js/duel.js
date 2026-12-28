@@ -17,6 +17,7 @@ export function duel(root, gameId, { onLeave }) {
   let picked = [], pairs = [], blocker = null;
   let lastSeq = -1;
   let yieldTurn = -1;             // pass everything until this turn is over
+  let claimAt = null, claimTimer; // when the win can be claimed from somebody who left
   const els = new Map();          // card id -> element, kept across redraws
   const queue = [];
   let drawing = false;
@@ -63,12 +64,14 @@ export function duel(root, gameId, { onLeave }) {
       const m = JSON.parse(e.data);
       if (m.t === 'error') { toast(m.error); return; }
       if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
+      if (m.t === 'away') { away(m.left); return; }
       if (m.ai) { think(m.view); return; }
       queue.push(m.view);
       drain();
     };
     ws.onclose = () => {
       if (closed) return;
+      away(null);
       $.prompt.textContent = 'Reconnecting…';
       $.buttons.replaceChildren();
       setTimeout(connect, retry);
@@ -78,6 +81,13 @@ export function duel(root, gameId, { onLeave }) {
     };
   }
   const send = m => { if (ws.readyState === 1) ws.send(JSON.stringify(m)); };
+
+  function away(left) {
+    clearTimeout(claimTimer);
+    claimAt = left == null ? null : performance.now() + left;
+    if (!decision && view && !view.state.over) ask();
+    if (left > 0) claimTimer = setTimeout(() => away(claimAt - performance.now()), Math.min(left, 15000));
+  }
 
   function think(v) {
     if (!worker) {
@@ -418,7 +428,11 @@ export function duel(root, gameId, { onLeave }) {
     $.buttons.replaceChildren();
     drawLines();
     if (!d) {
-      if (view && !view.state.over) $.prompt.textContent = view.waiting === me ? '' : `${view.state.players[1 - me].name} is thinking…`;
+      if (view && !view.state.over && claimAt != null && view.waiting !== me) {
+        const min = Math.ceil((claimAt - performance.now()) / 60000), who = view.state.players[1 - me].name;
+        $.prompt.textContent = min > 0 ? `${who} is not connected. You can claim the win in ${min} minute${min > 1 ? 's' : ''}.` : `${who} has not come back. You can keep waiting, or claim the win.`;
+        if (min <= 0) $.buttons.append(button('Claim the win', () => send({ t: 'claim', seat: me })));
+      } else if (view && !view.state.over) $.prompt.textContent = view.waiting === me ? '' : `${view.state.players[1 - me].name} is thinking…`;
       return;
     }
     $.prompt.replaceChildren(...symbols(d.prompt));
@@ -619,6 +633,7 @@ export function duel(root, gameId, { onLeave }) {
   connect();
   return () => {
     closed = true;
+    clearTimeout(claimTimer);
     removeEventListener('keydown', keys);
     removeEventListener('resize', drawLines);
     ws.close(); worker?.terminate(); open?.close(); hidePreview();
