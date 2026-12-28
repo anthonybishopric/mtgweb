@@ -367,3 +367,27 @@ func TestFault(t *testing.T) {
 		t.Errorf("the game did not go on: %+v", g.D)
 	}
 }
+
+// Some filters are about the target, not about the card that has them.
+func TestReferredFilter(t *testing.T) {
+	g := board(t, side{field: many(4, "Tundra"), hand: []string{"Detention Sphere"}}, side{field: []string{"Grizzly Bears", "Grizzly Bears", "Hill Giant"}})
+	do(t, g, "Detention Sphere")
+	for i := 0; i < 20 && g.D != nil && (len(g.S.Stack) > 0 || g.D.Kind != "priority"); i++ {
+		a := Answer{Picks: []int{0}}
+		for k, o := range g.D.Options {
+			if g.D.Kind == "target" && strings.Contains(o.Label, "Grizzly") {
+				a.Picks = []int{k}
+			}
+		}
+		if err := g.Submit(g.D.Player, a); err != nil {
+			t.Fatal(err)
+		}
+	}
+	find(t, g, "Detention Sphere")
+	find(t, g, "Hill Giant")
+	for _, id := range g.S.Field {
+		if g.Def(id).Name == "Grizzly Bears" {
+			t.Error("a Grizzly Bears was not exiled")
+		}
+	}
+}

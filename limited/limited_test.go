@@ -1,0 +1,129 @@
+package limited_test
+
+import (
+	"encoding/json"
+	"math/rand/v2"
+	"testing"
+
+	"github.com/anthonybishopric/mtgweb/data"
+	. "github.com/anthonybishopric/mtgweb/limited"
+)
+
+func cards() Cards {
+	sets := map[string]*Set{}
+	for _, s := range data.Sets() {
+		sets[s.Code] = s
+	}
+	made := map[Picked]*Card{}
+	return func(set, name string) *Card {
+		k := Picked{Name: name, Set: set}
+		if made[k] == nil {
+			c := CardOf(data.Load().DB.Get(name), sets[set].ScoreOf(name))
+			made[k] = &c
+		}
+		return made[k]
+	}
+}
+
+// Every set can be drafted, and what comes out are decks somebody could play.
+func TestDraftEverySet(t *testing.T) {
+	look := cards()
+	twoColors, decks := 0, 0
+	for _, s := range data.Sets() {
+		if !s.Draftable() {
+			t.Logf("%s (%s) is not offered", s.Code, s.Name)
+			continue
+		}
+		t.Run(s.Code, func(t *testing.T) {
+			r := rand.New(rand.NewPCG(1, 2))
+			e, err := NewEvent("draft", "Ann", []*Set{s, s, s}, r, look)
+			if err != nil {
+				t.Fatal(err)
+			}
+			first := len(e.Packs[0])
+			if first < 8 {
+				t.Errorf("a pack has only %d cards", first)
+			}
+			for n := 0; e.Stage == "draft"; n++ {
+				b, _ := json.Marshal(e) // as it is between requests
+				e = &Event{}
+				if err := json.Unmarshal(b, e); err != nil {
+					t.Fatal(err)
+				}
+				if err := e.Pick(0, look); err != nil || n > 100 {
+					t.Fatal(n, err)
+				}
+			}
+			if e.Stage != "build" || len(e.Seats[0].Pool) != 3*first {
+				t.Fatalf("stage %s with %d cards", e.Stage, len(e.Seats[0].Pool))
+			}
+			for _, s := range e.Seats[1:] {
+				lands, bodies := 0, 0
+				var spells []*Card
+				for _, n := range s.Deck {
+					switch c := look(e.Sets[0], n); c.Kind {
+					case "land", "basic":
+						lands++
+					default:
+						spells = append(spells, c)
+						if c.Kind == "creature" {
+							bodies++
+						}
+					}
+				}
+				decks++
+				if len(Colors(spells)) <= 2 {
+					twoColors++
+				}
+				if len(s.Deck) != 40 || lands < 15 || lands > 24 || bodies < 5 {
+					t.Errorf("%s has %d cards, %d lands, %d creatures: %v", s.Name, len(s.Deck), lands, bodies, s.Deck)
+				}
+			}
+		})
+	}
+	if twoColors*10 < decks*8 {
+		t.Errorf("only %d of %d decks have two colours", twoColors, decks)
+	}
+	t.Logf("%d of %d decks have two colours", twoColors, decks)
+}
+
+func TestMatches(t *testing.T) {
+	look := cards()
+	s := data.Sets()[0]
+	e, err := NewEvent("sealed", "Ann", []*Set{s, s, s, s, s, s}, rand.New(rand.NewPCG(3, 4)), look)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if e.Stage != "build" {
+		t.Fatal(e.Stage)
+	}
+	var pool []*Card
+	for _, p := range e.Seats[0].Pool {
+		pool = append(pool, look(p.Set, p.Name))
+	}
+	if err := e.SetDeck([]string{"Plains"}); err == nil {
+		t.Error("a deck of one card was accepted")
+	}
+	if err := e.SetDeck(append(Build(pool), "Black Lotus")); err == nil {
+		t.Error("a card from nowhere was accepted")
+	}
+	if err := e.SetDeck(Build(pool)); err != nil {
+		t.Fatal(err)
+	}
+	seen := map[int]bool{}
+	for i, w := range []int{0, 1, 0, -1, 1, 1, 0, 0} {
+		m, err := e.Next()
+		if err != nil {
+			t.Fatal(i, err)
+		}
+		m.Game = "g"
+		seen[m.Seat] = true
+		if e.Result("other", 0) || !e.Result("g", w) || e.Result("g", w) {
+			t.Fatal("a result was counted wrongly")
+		}
+	}
+	won, lost := e.Record()
+	if e.Stage != "over" || won != 2 || lost != 1 || len(seen) != 3 {
+		t.Errorf("%s, won %d, lost %d, opponents %v", e.Stage, won, lost, seen)
+	}
+}

@@ -33,12 +33,13 @@ func main() {
 	sets := flag.Bool("sets", false, "list how much of each set is playable")
 	flag.StringVar(&whyNot, "why", "", "say why each missing card of this set is missing")
 	world := flag.Bool("world", true, "import the adventure as well")
+	scryfall := flag.String("scryfall", "", "Scryfall's oracle cards file (.jsonl.gz), to find card pictures; without it the known ones are kept")
 	flag.Parse()
 	if *forge == "" {
 		log.Fatal("-forge is required")
 	}
 	res := filepath.Join(*forge, "forge-gui", "res")
-	names, why := importCards(res, *out, *top)
+	names, why := importCards(res, *out, readPictures(*scryfall), *top)
 	importSets(res, *out, names, why, *top, *sets)
 	if *world {
 		importWorld(res, *out, names)
@@ -95,12 +96,12 @@ func rarities(dir string) map[string]string {
 }
 
 // Lines that only help Forge's own AI, deck builder or display.
-var noise = regexp.MustCompile(`(?m)^(#.*|(AI|DeckHints|DeckHas|DeckNeeds|SVar:(PlayMain1|RemAIDeck|RemRandomDeck|AIEvaluationModifier|BuffedBy|HasAttackEffect|HasCombatEffect|NonStackingAttachEffect|AntiBuffedBy)):.*)\n?`)
+var noise = regexp.MustCompile(`(?m)^(#.*|(AI:RemoveDeck:NonCommander|SVar:(PlayMain1|RemAIDeck|RemRandomDeck|AIEvaluationModifier|BuffedBy|HasAttackEffect|HasCombatEffect|NonStackingAttachEffect|AntiBuffedBy)):.*)\n?`)
 
 // whyNot is the set whose missing cards are explained.
 var whyNot string
 
-func importCards(res, out string, top int) (map[string]bool, map[string][]string) {
+func importCards(res, out string, art pictures, top int) (map[string]bool, map[string][]string) {
 	db := engine.NewDB()
 	parse := func(src string) *engine.CardDef {
 		d, err := engine.ParseCard(strings.TrimSpace(noise.ReplaceAllString(strings.ReplaceAll(src, "\r", ""), "")))
@@ -149,7 +150,7 @@ func importCards(res, out string, top int) (map[string]bool, map[string][]string
 	var buf bytes.Buffer
 	for _, n := range sortedKeys(db.Cards) {
 		if t, ok := strings.CutPrefix(n, "token:"); ok {
-			fmt.Fprintf(&buf, "#token %s\n%s\n", t, db.Cards[n].Raw)
+			fmt.Fprintf(&buf, "#token %s\n%s%s\n", t, art.line(tokenPicture(db.Cards[n].Name)), db.Cards[n].Raw)
 		}
 	}
 	for _, n := range sortedKeys(cards) {
@@ -169,7 +170,7 @@ func importCards(res, out string, top int) (map[string]bool, map[string][]string
 			continue
 		}
 		names[d.Name] = true
-		fmt.Fprintf(&buf, "#card %s\n%s\n", rar[d.Name], d.Raw)
+		fmt.Fprintf(&buf, "#card %s\n%s%s\n", rar[d.Name], art.line(d.Name), d.Raw)
 	}
 	fmt.Printf("cards: %d of %d playable (%.1f%%), tokens: %d of %d\n", len(names), len(cards), 100*float64(len(names))/float64(len(cards)), len(db.Cards)-1, len(tokens))
 	keys := sortedKeys(only)

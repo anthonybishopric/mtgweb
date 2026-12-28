@@ -6,12 +6,14 @@ import (
 	"bytes"
 	"compress/gzip"
 	_ "embed"
+	"encoding/json"
 	"fmt"
 	"io"
 	"strings"
 	"sync"
 
 	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/limited"
 )
 
 //go:embed cards.txt.gz
@@ -19,6 +21,17 @@ var cards []byte
 
 //go:embed world.json
 var World []byte
+
+//go:embed sets.json
+var sets []byte
+
+// Sets are the editions that came in booster packs, the latest first.
+var Sets = sync.OnceValue(func() (out []*limited.Set) {
+	if err := json.Unmarshal(sets, &out); err != nil {
+		panic(err)
+	}
+	return
+})
 
 type Cards struct {
 	DB     *engine.DB

@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -57,7 +58,38 @@ func (f *Filter) player(g *Game, p int, rc *rctx) bool {
 	return false
 }
 
+// referred matches filters such as "Targeted.Self,Targeted.sameName", which are
+// about another card: all of one is judged as that card would, so that "Self" is
+// the target, and "Other" anything else.
+var referred = regexp.MustCompile(`^(Targeted|Remembered|Triggered)(Card|Object|Attacker|Blocker)?(\.|$)`)
+
+func compileReferred(s, who string) *Filter {
+	rest := regexp.MustCompile(`(^|,)`+who+`\b`).ReplaceAllString(s, "${1}Card")
+	if s == who {
+		rest = "Card.Self"
+	}
+	in := compileFilter(rest)
+	f := &Filter{uses: in.uses, err: in.err}
+	if who == "Triggered" {
+		who = "TriggeredCard"
+	}
+	if _, err := definedFunc(who); err != nil {
+		f.err = err
+	}
+	f.alts = []cardAlt{{func(g *Game, id int, rc *rctx) bool {
+		return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool {
+			as := *rc
+			as.def, as.src = g.rcDef(rc), r
+			return r.K == "c" && in.card(g, id, &as)
+		})
+	}}}
+	return f
+}
+
 func compileFilter(s string) *Filter {
+	if m := referred.FindStringSubmatch(s); m != nil {
+		return compileReferred(s, m[1]+m[2])
+	}
 	f := &Filter{}
 	for _, alt := range strings.Split(s, ",") {
 		base, props, _ := strings.Cut(strings.TrimSpace(alt), ".")
@@ -95,29 +127,6 @@ func compileFilter(s string) *Filter {
 		var a cardAlt
 		switch {
 		case base == "Card" || base == "Spell":
-		case base == "Remembered" || base == "Targeted":
-			// "Remembered.sameName" compares with those cards rather than choosing among them.
-			for _, p := range strings.Split(props, "+") {
-				switch p {
-				case "sameName":
-					a = append(a, func(g *Game, id int, rc *rctx) bool {
-						return slices.ContainsFunc(g.defined(rc, base), func(r Ref) bool { return r.K == "c" && g.name(r.I) == g.name(id) })
-					})
-				case "Attached":
-					a = append(a, func(g *Game, id int, rc *rctx) bool {
-						at := g.S.Cards[id].Att
-						return at != nil && slices.ContainsFunc(g.defined(rc, base), func(r Ref) bool { return r.K == at.K && r.I == at.I })
-					})
-				default:
-					t, err := f.compileProp(p)
-					if err != nil {
-						f.err = err
-						continue
-					}
-					a = append(a, t)
-				}
-			}
-			props = ""
 		case base == "Permanent":
 			a = append(a, func(g *Game, id int, rc *rctx) bool {
 				c := g.look(id, rc)

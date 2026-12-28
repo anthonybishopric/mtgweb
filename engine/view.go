@@ -115,6 +115,9 @@ func (g *Game) ViewFor(p int, known map[string]bool) *View {
 		for _, l := range s.Lasting {
 			need(l.Item.Def)
 		}
+		for p := range s.Players {
+			need(s.Players[p].Dungeon)
+		}
 		for _, e := range s.Effects {
 			for _, x := range e.Grants {
 				need(x.Def)
@@ -174,10 +177,14 @@ type Face struct {
 	Colors uint8    `json:"colors"`
 	CMC    int      `json:"cmc"`
 	KW     []string `json:"kw,omitempty"`
+	Art    string   `json:"art,omitempty"` // which picture of Scryfall's shows it
 }
 
 func (d *CardDef) Face() Face {
 	f := Face{Name: d.Name, Cost: d.CostStr, Types: strings.Join(d.Types, " "), Text: strings.ReplaceAll(d.Oracle, "CARDNAME", d.Name), Colors: d.Colors, CMC: d.Cost.CMC(), Loy: d.Loyalty}
+	if a, ok := strings.CutPrefix(d.Raw, "Art:"); ok {
+		f.Art, _, _ = strings.Cut(a, "\n")
+	}
 	if d.P != "" {
 		f.PT = d.P + "/" + d.T
 	}

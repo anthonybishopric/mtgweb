@@ -20,6 +20,7 @@ var slot = regexp.MustCompile(`^\s*(\d+) (.+)$`)
 // importSets reads every edition that was sold in booster packs. Only the set's
 // own sheet is used: bonus sheets and alternative art are not separate cards here.
 func importSets(res, out string, playable map[string]bool, why map[string][]string, top int, report bool) {
+	ranks := readRanks(filepath.Join(res, "draft", "rankings"))
 	files, _ := filepath.Glob(filepath.Join(res, "editions", "*.txt"))
 	var sets []*limited.Set
 	block := map[string]int{}
@@ -110,6 +111,20 @@ func importSets(res, out string, playable map[string]bool, why map[string][]stri
 			}
 		}
 		s.Playable = 100 * have / total
+		if rank := ranks[s.Code]; rank != nil {
+			s.Score = map[string][]int{}
+			for r, names := range s.Cards {
+				for _, n := range names {
+					score, ok := rank[n]
+					if !ok {
+						score = -1
+					}
+					if r != "L" {
+						s.Score[r] = append(s.Score[r], score)
+					}
+				}
+			}
+		}
 		if s.Code == whyNot {
 			for _, n := range s.Missing {
 				fmt.Printf("%s %s: %s\n", s.Code, n, strings.Join(why[n], "; "))
@@ -144,6 +159,44 @@ func importSets(res, out string, playable map[string]bool, why map[string][]stri
 	for _, k := range keys[:min(top, len(keys))] {
 		fmt.Printf("%4d %s\n", block[k], k)
 	}
+}
+
+// readRanks reads Forge's draft rankings, by set and card, as scores from 0 to
+// 100 for the best card of the set.
+func readRanks(dir string) map[string]map[string]int {
+	out := map[string]map[string]int{}
+	files, _ := filepath.Glob(filepath.Join(dir, "*.rnk"))
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			log.Fatal(err)
+		}
+		rank, last := map[string]map[string]int{}, map[string]int{}
+		for _, l := range strings.Split(string(b), "\n") {
+			p := strings.Split(strings.TrimSpace(l), "|") // #1|Razormane Masticore|R|10E
+			if len(p) < 4 || !strings.HasPrefix(p[0], "#") {
+				continue
+			}
+			n, err := strconv.Atoi(p[0][1:])
+			if err != nil {
+				continue
+			}
+			if rank[p[3]] == nil {
+				rank[p[3]] = map[string]int{}
+			}
+			rank[p[3]][p[1]] = n
+			last[p[3]] = max(last[p[3]], n)
+		}
+		for set, m := range rank {
+			if out[set] == nil {
+				out[set] = map[string]int{}
+			}
+			for n, r := range m {
+				out[set][n] = 100 - 100*r/last[set]
+			}
+		}
+	}
+	return out
 }
 
 // cardName is the name a card has in the database: that of its first face.

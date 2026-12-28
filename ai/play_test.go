@@ -57,6 +57,9 @@ func check(t *testing.T, g *engine.Game) {
 // where lists the engine functions a panic passed through.
 func where() (out string) {
 	lines := strings.Split(string(debug.Stack()), "\n")
+	if os.Getenv("STACK") != "" {
+		return string(debug.Stack())
+	}
 	for i := 0; i+1 < len(lines); i++ {
 		if _, f, ok := strings.Cut(lines[i], "/engine."); ok && strings.Count(out, "\n") < 9 {
 			_, at, _ := strings.Cut(lines[i+1], "/engine/")
@@ -108,6 +111,9 @@ func TestSelfPlay(t *testing.T) {
 					blind++
 				}
 				a := ais[p].Decide(sim, ok)
+				if moves > 2950 && testing.Verbose() {
+					t.Logf("turn %d, %d: %s: %s", g.S.Turn, p, v.Decision.Prompt, Describe(v.Decision, a))
+				}
 				if err := g.Submit(p, a); err != nil {
 					t.Logf("turn %d: %s: %v", g.S.Turn, Describe(v.Decision, a), err)
 					if g.D.Kind == "priority" {

@@ -9,8 +9,9 @@ type Set struct {
 	Name     string              `json:"name"`
 	Date     string              `json:"date"`
 	Pack     Slots               `json:"pack"`
-	Cards    map[string][]string `json:"cards"`    // playable cards by rarity: C, U, R, M, S and L for basics
-	Playable int                 `json:"playable"` // percentage of the set's cards the engine can play
+	Cards    map[string][]string `json:"cards"`           // playable cards by rarity: C, U, R, M, S and L for basics
+	Score    map[string][]int    `json:"score,omitempty"` // how early to pick them, 0 to 100, in the order of Cards; -1 if unknown
+	Playable int                 `json:"playable"`        // percentage of the set's cards the engine can play
 	Missing  []string            `json:"missing,omitempty"`
 }
 
@@ -21,4 +22,10 @@ type Slots struct {
 	R int `json:"r"`
 	W int `json:"w,omitempty"`
 	L int `json:"l,omitempty"`
+}
+
+// Draftable reports whether packs of the set are large and varied enough to
+// make decks from: the first sets came in packs of eight, for one.
+func (s *Set) Draftable() bool {
+	return s.Pack.C+s.Pack.U+s.Pack.R+s.Pack.W >= 10 && len(s.Cards["C"])+len(s.Cards["U"]) >= 60
 }

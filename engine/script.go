@@ -431,7 +431,7 @@ func parseFace(src string) (*CardDef, error) {
 			d.SVars[n] = body
 		case "Oracle":
 			d.Oracle = strings.ReplaceAll(v, "\\n", "\n")
-		case "AI", "DeckHints", "DeckHas", "DeckNeeds", "Text", "HandLifeModifier", "SetColorID", "Variant":
+		case "Art", "AI", "DeckHints", "DeckHas", "DeckNeeds", "Text", "HandLifeModifier", "SetColorID", "Variant":
 		case "DeckRule":
 		default:
 			d.bad("line %s", k)

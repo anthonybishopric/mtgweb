@@ -91,8 +91,8 @@ func (a *Player) best(g *engine.Game, tries []engine.Answer, deadline time.Time)
 // asked is a decision that came up while playing a line forward, and the answer
 // that instinct gave it.
 type asked struct {
-	d   engine.Decision
-	ans engine.Answer
+	ans  engine.Answer
+	alts []engine.Answer // the other answers worth trying, for the first of them
 }
 
 // play answers the current decision and the ones after it in the same step with
@@ -112,7 +112,11 @@ func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []a
 			}
 			ans := instinct(f, d)
 			if d.Player == a.Seat {
-				more = append(more, asked{*d, ans})
+				q := asked{ans: ans}
+				if len(more) == 0 {
+					q.alts = alternatives(f, d)
+				}
+				more = append(more, q)
 			}
 			return ans
 		}
@@ -161,7 +165,7 @@ func (a *Player) search(g *engine.Game, deadline time.Time) (engine.Answer, []en
 		if depth == 0 || len(more) == 0 {
 			return
 		}
-		for _, alt := range alternatives(g, &more[0].d) {
+		for _, alt := range more[0].alts {
 			if !same(alt, more[0].ans) {
 				try(append(slices.Clone(line), alt), bonus, depth-1)
 			}
