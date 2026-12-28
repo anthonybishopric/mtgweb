@@ -113,12 +113,34 @@ export function cardButton(name, props) {
   return el;
 }
 
-/** Shows a large readable card beside whatever the pointer or focus is on. */
+const HOLD = 350; // milliseconds of touching a card before it is shown large
+let press = null; // the touch that may become a long press, or has
+
+// One set of listeners for every card: the one that was touched may be redrawn
+// or gone by the time the finger lifts.
+const endPress = () => {
+  if (!press) return;
+  clearTimeout(press.timer);
+  if (press.shown) hidePreview();
+  press.over = true;
+};
+addEventListener('pointerup', endPress);
+addEventListener('pointercancel', endPress); // such as when the page scrolls instead
+addEventListener('pointermove', e => { if (press && !press.over && !press.shown && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) endPress(); });
+addEventListener('pointerdown', () => { press = null; }, true);
+// Letting go of a card that was only being read does not click it.
+addEventListener('click', e => { if (press?.shown && e.detail) { e.preventDefault(); e.stopImmediatePropagation(); press = null; } }, true);
+addEventListener('contextmenu', e => { if (press) e.preventDefault(); }); // Android's long press
+
+/**
+ * Shows a large readable card beside whatever the pointer or focus is on, or
+ * while a finger rests on it.
+ */
 export function previewOn(el, getFace, getExtra) {
   const box = document.getElementById('preview');
-  const show = () => {
+  const show = touch => {
     const f = getFace();
-    if (!f) return;
+    if (!f) return false;
     const extra = getExtra?.();
     const card = h('div');
     card.className = 'big ' + frameColor(f);
@@ -132,21 +154,38 @@ export function previewOn(el, getFace, getExtra) {
     ].filter(Boolean));
     box.replaceChildren(card);
     box.hidden = false;
+    box.hidePopover?.(); // shown again, it is above any dialog
+    box.showPopover?.();
     const r = el.getBoundingClientRect();
     const w = box.offsetWidth, ht = box.offsetHeight;
+    if (touch) { // clear of the finger, on the side with more room
+      const above = r.top > innerHeight - r.bottom;
+      box.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
+      box.style.top = Math.max(8, above ? r.top - ht - 16 : Math.min(r.bottom + 16, innerHeight - ht - 8)) + 'px';
+      return true;
+    }
     const right = r.right + 12 + w < innerWidth;
     box.style.left = Math.max(8, right ? r.right + 12 : r.left - w - 12) + 'px';
     if (el.closest('.hand')) { // above, so that the rest of the hand stays readable
       box.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8) + 'px';
       box.style.top = Math.max(8, r.top - ht - 22) + 'px';
-      return;
+      return true;
     }
     box.style.top = Math.min(Math.max(8, r.top + r.height / 2 - ht / 2), innerHeight - ht - 8) + 'px';
+    return true;
   };
-  const hide = () => { box.hidden = true; };
   el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(); });
-  el.addEventListener('pointerleave', hide);
+  el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hidePreview(); });
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    const p = press = { x: e.clientX, y: e.clientY };
+    p.timer = setTimeout(() => { if (press === p && el.isConnected) p.shown = show(true); }, HOLD);
+  });
   el.addEventListener('focus', () => { if (el.matches(':focus-visible')) show(); });
-  el.addEventListener('blur', hide);
+  el.addEventListener('blur', hidePreview);
 }
-export const hidePreview = () => { document.getElementById('preview').hidden = true; };
+export function hidePreview() {
+  const box = document.getElementById('preview');
+  box.hidden = true;
+  box.hidePopover?.();
+}

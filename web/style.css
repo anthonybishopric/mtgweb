@@ -69,7 +69,8 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .grid { display: flex; flex-wrap: wrap; gap: .8rem; --card: 116px; } .grid:empty { display: none; }
 .ware { display: grid; justify-items: center; gap: .3rem; }
 
-#preview { position: fixed; z-index: 50; pointer-events: none; width: 250px; }
+#preview { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; z-index: 50; pointer-events: none; width: 250px; }
+.card, .cards button { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } .card img { pointer-events: none; }
 .big { background: var(--c); color: #181410; padding: 8px; border-radius: 9px; box-shadow: 0 0 0 3px var(--deep); position: relative; font-size: 13.5px; line-height: 1.35; display: grid; gap: 5px; }
 .big .top { display: flex; justify-content: space-between; gap: 6px; font-size: 15px; } .big .art { height: 130px; background: color-mix(in oklab, var(--c), #000 35%); } .big .art:empty { height: 24px; }
 .big .type { font-weight: 600; } .big .rules { background: #fff8; padding: 7px; display: grid; gap: 5px; min-height: 50px; padding-bottom: 14px; } .big .now { border-top: 1px solid #0004; padding-top: 4px; font-weight: 600; }

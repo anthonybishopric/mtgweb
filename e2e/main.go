@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/chromedp/cdproto/emulation"
+	"github.com/chromedp/cdproto/input"
 	"github.com/chromedp/cdproto/page"
 	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
@@ -134,6 +135,35 @@ func duel(name string) {
 	fail("the duel does not end")
 }
 
+// hold rests a finger on something: it must show the card large, and letting go
+// must not click it.
+func hold(what, name string) {
+	var x, y float64
+	at := `(()=>{const r=` + what + `.getBoundingClientRect();return %s})()`
+	fmt.Sscan(js(fmt.Sprintf(at, "r.left+r.width/2")), &x)
+	fmt.Sscan(js(fmt.Sprintf(at, "r.top+r.height/2")), &y)
+	touch := func(t input.TouchType, at ...*input.TouchPoint) {
+		if err := chromedp.Run(ctx, input.DispatchTouchEvent(t, at)); err != nil {
+			fail("%v", err)
+		}
+	}
+	js(`window.clicks=0;window.onclick=()=>{window.clicks++}`)
+	const shown = `!document.querySelector('#preview').hidden&&document.querySelector('#preview').getBoundingClientRect().height>0`
+	touch(input.TouchStart, &input.TouchPoint{X: x, Y: y})
+	wait(shown)
+	shot(name)
+	touch(input.TouchEnd)
+	wait("!(" + shown + ")")
+	time.Sleep(400 * time.Millisecond)
+	if n := js(`window.clicks+document.querySelectorAll('.card.picked').length`); n != "0" {
+		fail("holding a card clicked it")
+	}
+	touch(input.TouchStart, &input.TouchPoint{X: x, Y: y}) // a tap still does
+	touch(input.TouchEnd)
+	wait(`window.clicks===1`)
+	fmt.Println("held a card:", name)
+}
+
 // draft goes through a draft until there is a match to play. n is how many cards
 // it takes at a time.
 func draft(menu string, n int) {
@@ -145,6 +175,10 @@ func draft(menu string, n int) {
 	js(`document.querySelector('.draft input[type=checkbox]').click()`)
 	wait(`document.querySelector('.tip')`)
 	shot("pack")
+	if *phone {
+		hold(`document.querySelector('.draft .grid .card')`, "hold-draft")
+		js(`document.querySelector('.draft .grid .card.picked')?.click()`)
+	}
 	picks := 0
 	for ; js("!!document.querySelector('.draft')") == "true"; picks++ {
 		wait(`document.querySelector('.tip')||!document.querySelector('.draft')`)
@@ -168,6 +202,15 @@ func draft(menu string, n int) {
 func commander() {
 	draft("Commander cube draft", 2)
 	wait(`document.querySelector('.zone .card')`)
+	if *phone {
+		time.Sleep(time.Second)
+		hold(`document.querySelector('.hand:not(.opp) .card')`, "hold-hand")
+		hold(`document.querySelector('.edge:first-child .zone .card')`, "hold-commander")
+		// Above a dialog, too.
+		js(`(async()=>{const u=await import('/js/util.js'),c=await import('/js/cards.js');window.test=u.dialog(c.cardButton('Command Tower',{}))})()`)
+		hold(`document.querySelector('dialog .card')`, "hold-dialog")
+		js(`window.test.close()`)
+	}
 	duel("commander")
 	wait(`document.querySelector('.matches')`)
 	shot("event")
@@ -264,7 +307,7 @@ func main() {
 	if *phone {
 		wide, high = 390, 844
 	}
-	if err := chromedp.Run(ctx, emulation.SetDeviceMetricsOverride(wide, high, 1, *phone), chromedp.Navigate("http://"+addr+"/")); err != nil {
+	if err := chromedp.Run(ctx, emulation.SetDeviceMetricsOverride(wide, high, 1, *phone), emulation.SetTouchEmulationEnabled(*phone), chromedp.Navigate("http://"+addr+"/")); err != nil {
 		fail("%v", err)
 	}
 	wait(`document.querySelector('#name')`)
