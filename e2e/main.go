@@ -142,6 +142,57 @@ func duel(name string) {
 	fail("the duel does not end")
 }
 
+// at waits for an address and something on its screen.
+func at(path, what string) {
+	wait("location.pathname.startsWith(" + fmt.Sprintf("%q", path) + ")&&" + what)
+}
+
+func reload() {
+	js(`window.old=true`)
+	chromedp.Run(ctx, chromedp.Reload())
+	wait(`!window.old&&document.querySelector('#app').children.length`)
+}
+
+// addresses goes to and fro with the browser's own buttons, from the first pack of a draft.
+func addresses() {
+	const pack = `document.querySelectorAll('.draft .grid .card').length`
+	n := js(pack)
+	at("/event/", pack+"==="+n)
+	reload()
+	at("/event/", pack+"==="+n)
+	js(`history.back()`)
+	wait(`document.querySelector('.set')&&!location.pathname.startsWith('/event')`)
+	js(`history.back()`)
+	wait(`location.pathname==='/'&&document.querySelector('.home .menu')`)
+	js(`history.forward()`)
+	wait(`document.querySelector('.set')`)
+	js(`history.forward()`)
+	at("/event/", pack+"==="+n)
+	wait(`document.querySelector('.tip')`)
+	js(`history.pushState({n:history.state.n+1,from:location.pathname},'','/event/nothing')`)
+	js(`history.replaceState(null,'','/nowhere')`)
+	reload()
+	wait(`location.pathname==='/'&&document.querySelector('.home .menu')`)
+	js(`history.back()`)
+	at("/event/", pack+"==="+n)
+	wait(`document.querySelector('.tip')`)
+	fmt.Println("went to and fro")
+}
+
+// midgame leaves a duel with the browser's button and comes back to it, and then
+// refreshes the page.
+func midgame() {
+	at("/game/", `document.querySelector('.ask .buttons button')`)
+	game := js(`location.pathname`)
+	js(`history.back()`)
+	at("/event/", `document.querySelector('.matches')`)
+	js(`history.forward()`)
+	at(game, `document.querySelector('.ask .buttons button')`)
+	reload()
+	at(game, `document.querySelector('.ask .buttons button')`)
+	fmt.Println("left a duel and came back")
+}
+
 // hold rests a finger on something: it must show the card large, and letting go
 // must not click it.
 func hold(what, name string) {
@@ -184,6 +235,7 @@ func draft(menu string, n int) {
 	js(`document.querySelectorAll('.draft input[type=checkbox]')[1].click()`)
 	wait(`document.querySelector('.tip')&&document.querySelector('.rating')`)
 	shot("pack")
+	addresses()
 	if *phone {
 		hold(`document.querySelector('.draft .grid .card')`, "hold-draft")
 		js(`document.querySelector('.draft .grid .card.picked')?.click()`)
@@ -205,7 +257,16 @@ func draft(menu string, n int) {
 	click("Play this deck")
 	wait(`[...document.querySelectorAll('button')].some(b=>b.textContent==='Play match 1')`)
 	shot("ready")
+	// A deck that was changed is not lost without a question.
+	click("Change your deck")
+	at("/event/", `location.pathname.endsWith('/deck')&&document.querySelector('.decks .cards button')`)
+	js(`window.asked=0;window.confirm=()=>{window.asked++;return window.asked>1};document.querySelector('.decks .cards button').click();history.back()`)
+	wait(`window.asked===1&&location.pathname.endsWith('/deck')&&document.querySelector('.decks')`)
+	time.Sleep(300 * time.Millisecond)
+	js(`history.back()`)
+	wait(`window.asked===2&&!document.querySelector('.decks')`)
 	click("Play match 1")
+	midgame()
 }
 
 func commander() {
@@ -216,7 +277,7 @@ func commander() {
 		hold(`document.querySelector('.hand:not(.opp) .card')`, "hold-hand")
 		hold(`document.querySelector('.edge:first-child .zone .card')`, "hold-commander")
 		// Above a dialog, too.
-		js(`(async()=>{const u=await import('/js/util.js'),c=await import('/js/cards.js');window.test=u.dialog(c.cardButton('Command Tower',{}))})()`)
+		js(`(async()=>{const u=await import('/js/util.js'),c=await import('/js/cards.js');await c.fetchFaces(['Command Tower']);window.test=u.dialog(c.cardButton('Command Tower',{}))})()`)
 		hold(`document.querySelector('dialog .card')`, "hold-dialog")
 		js(`window.test.close()`)
 	}
@@ -266,12 +327,10 @@ func past() {
 	// Another game with this deck, against somebody from the table.
 	js(`document.querySelector('details:has(.rivals)').open=true;document.querySelector('.rivals li:nth-child(4) button').click()`)
 	wait(`document.querySelector('.ask .buttons button')`)
-	chromedp.Run(ctx, chromedp.Reload())
-	click("Past decks")
-	wait(`document.querySelector('.past button')`)
-	js(`document.querySelector('.past button').click()`)
-	wait(`document.querySelector('.rivals')`)
-	js(`document.querySelector('details:has(.rivals)').open=true`)
+	reload()
+	at("/game/", `document.querySelector('.ask .buttons button')`)
+	js(`history.back()`)
+	at("/deck/", `document.querySelector('details[open] .rivals')`)
 	shot("rivals")
 	click("Return to the game")
 	wait(`document.querySelector('.ask .buttons button')`)
@@ -300,12 +359,22 @@ func adventure() {
 	time.Sleep(1500 * time.Millisecond)
 	shot("map")
 	js(`fetch('/api/adventure').then(r=>r.json()).then(a=>fetch('/api/adventure/duel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roam:a.save.roam[0].id,x:a.save.x,y:a.save.y})})).then(()=>1)`)
-	chromedp.Run(ctx, chromedp.Reload())
-	click("Return to your duel")
+	reload()
+	at("/game/", `document.querySelector('.prompt')`)
 	duel("duel")
 	wait(`document.querySelector('.world')`)
 	time.Sleep(time.Second)
+	at("/adventure", `history.length<9`)
 	shot("after")
+	js(`document.querySelector('dialog')?.close()`)
+	click("Deck")
+	at("/adventure/deck", `document.querySelector('.decks')`)
+	reload()
+	at("/adventure/deck", `document.querySelector('.decks')`)
+	click("Close without saving")
+	at("/adventure", `document.querySelector('.world')`)
+	click("Menu")
+	at("/", `document.querySelector('.home .menu')`)
 }
 
 // people starts a game with somebody who never connects, and looks at some cards.

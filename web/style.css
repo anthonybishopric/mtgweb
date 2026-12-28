@@ -9,7 +9,7 @@
   font: 15px/1.45 system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; }
-html, body, #app { height: 100%; }
+html, body, #app { height: 100%; } .whole { display: contents; }
 body { background: var(--ink); color: var(--text); overflow: hidden; }
 [hidden] { display: none !important; }
 h1, h2, h3, .banner, .who, .stat b, .life { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-weight: 700; letter-spacing: -.02em; }

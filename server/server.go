@@ -175,6 +175,10 @@ func (s *Server) handlePage(w http.ResponseWriter, r *http.Request) {
 		name = "index.html"
 	}
 	b, err := fs.ReadFile(s.pages, name)
+	if top, _, _ := strings.Cut(name, "/"); err != nil && path.Ext(name) == "" && top != "api" && top != "auth" && top != "ws" {
+		name = "index.html" // the page knows which screen the address stands for
+		b, err = fs.ReadFile(s.pages, name)
+	}
 	if err != nil {
 		http.NotFound(w, r)
 		return

@@ -89,13 +89,15 @@ export async function deckEditor({ title, owned, deck: names, save, back, tools,
     right.replaceChildren(...(query ? [] : lands.map(n => line(n, '∞', () => add(n)))), ...free.sort((a, b) => byCost(a[0], b[0])).map(([n, k]) => line(n, k, () => add(n), command ? star(n) : extra?.(n, more))));
   }
   draw();
-  return h('div.sheet.wide.decks', null,
+  const page = h('div.sheet.wide.decks', null,
     h('header.bar', null, h('h1', null, title), h('div.buttons', null, ...(tools?.(more) || []),
       btn(saveText, async () => {
         if (sum(deck) < want || exact && sum(deck) > want) { toast(`A deck needs ${exact ? 'exactly' : 'at least'} ${want} cards`); return; }
         if (command && !leads.length) { toast('Choose a commander'); return; }
         await store(); await back(true);
       }, '.main'),
-      btn('Close without saving', () => { if (!dirty || confirm('Discard your changes?')) return back(false); }, '.quiet'))),
+      btn('Close without saving', () => { if (!dirty || confirm('Discard your changes?')) { dirty = false; return back(false); } }, '.quiet'))),
     h('div.cols', null, h('section', null, command && chief, h('h2', null, 'In your deck, ', size), bars, left), h('section', null, spare, search, right)));
+  page.unsaved = () => dirty; // see router.js
+  return page;
 }

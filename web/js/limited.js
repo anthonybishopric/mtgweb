@@ -2,6 +2,7 @@
 import { h, api, btn, guard, toast, setting, setSetting } from './util.js';
 import { fetchFaces, face, cardButton, pip } from './cards.js';
 import { deckEditor, line, curve, count } from './decks.js';
+import { go, leave, back, rename, here } from './router.js';
 
 // The drafting AI runs in a worker, in this browser. It is the same code that
 // picks for the other seats on the server.
@@ -24,19 +25,21 @@ const known = (e, l) => l.map(p => e.cards[p.s + '|' + p.n]);
 
 const STAGE = { draft: e => `picking, ${e.picks} cards so far`, build: () => 'building a deck', play: e => `${e.won} won, ${e.lost} lost`, over: e => `finished, ${e.won} won and ${e.lost} lost` };
 const KINDS = { draft: ['Booster draft', 'Three packs, eight at the table'], sealed: ['Sealed', 'Six packs, all yours'], commander: ['Commander cube', 'Draft a cube two cards at a time, then play with a commander and 40 life'] };
+// The lobby one came from, or the one for this kind of event.
+const toLobby = e => leave(KINDS[here().from?.slice(1)] ? here().from : '/' + e.kind);
 const leadNames = l => (l || []).map(x => x.name).join(' and ');
 
-/** screen shows elements; go holds the ways out: home() and duel(id, back). */
-export function limited(screen, go) {
+/** The screens for drafts, drawn on a page of the router. */
+export function limited({ screen, title: setTitle }) {
   /** The decks drafted so far, and how they did. */
-  async function history(back = () => go.home()) {
+  async function history() {
     const all = await api('decks');
     const sum = f => all.reduce((n, d) => n + f(d), 0);
     const total = [0, 1, 2].map(i => sum(d => d.games[i]));
-    screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Past decks'), btn('Back', back, '.quiet')),
+    screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Past decks'), btn('Back', () => back('/'), '.quiet')),
       all.length ? h('p', null, `${all.length} deck${all.length > 1 ? 's' : ''}. Matches: `, h('b', null, `${sum(d => d.won)} won, ${sum(d => d.lost)} lost`), '. Games: ', h('b', null, `${total[0]} won, ${total[1]} lost, ${total[2]} drawn`), '.')
         : h('p.muted', null, 'Decks appear here once you have drafted and built one.'),
-      h('ul.past', null, ...all.map(d => h('li', null, h('button', { type: 'button', onclick: guard(async () => deckView(await api('event/' + d.id), () => history(back))) },
+      h('ul.past', null, ...all.map(d => h('li', null, h('button', { type: 'button', onclick: guard(() => go('/deck/' + d.id)) },
         h('span.what', null, h('b', null, leadNames(d.leads) || d.sets.join(', ')),
           h('small', null, [d.leads?.length && d.sets.join(', '), d.kind === 'sealed' ? 'Sealed' : 'Draft', new Date(d.date).toLocaleDateString(undefined, { dateStyle: 'medium' }), !d.over && 'still playing'].filter(Boolean).join(' · '))),
         h('span.cost', { title: 'Colors' }, ...[...d.colors].filter(c => 'WUBRG'.includes(c)).map(pip)),
@@ -44,19 +47,22 @@ export function limited(screen, go) {
   }
 
   /** A deck that was played, to look at. */
-  async function deckView(e, back) {
+  async function deck(id) {
+    const e = await api('event/' + id);
+    if (!e.deck?.length) throw new Error('there is no deck in that event yet');
+    setTitle(leadNames(e.leads?.[0]) || title(e));
     await fetchFaces([...e.deck, ...e.pool.map(p => p.n)]);
-    const deck = count(e.deck), rest = count(e.pool.map(p => p.n));
+    const main = count(e.deck), rest = count(e.pool.map(p => p.n));
     const leads = (e.leads?.[0] || []).map(l => l.name);
     for (const n of [...e.deck, ...leads]) if (rest[n] && !--rest[n]) delete rest[n];
-    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, leadNames(e.leads?.[0]) || title(e)), btn('Back', back, '.quiet')),
+    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, leadNames(e.leads?.[0]) || title(e)), btn('Back', () => back('/decks'), '.quiet')),
       h('p', null, leads.length ? title(e) + '. ' : '', e.format.games > 1 ? `Matches: ${e.won} won, ${e.lost} lost. ` : '', `Games: ${e.games[0]} won, ${e.games[1]} lost, ${e.games[2]} drawn.`),
-      e.stage === 'play' && h('div.buttons', null, btn('Continue this event', () => overview(e), '.main')),
+      e.stage === 'play' && h('div.buttons', null, btn('Continue this event', () => go('/event/' + id), '.main')),
       e.matches.length ? h('ol.matches', null, ...matchRows(e)) : null,
-      rivals(e, x => deckView(x, back)),
+      rivals(e),
       h('div.cols.deck', null,
-        h('section', null, h('h2', null, `Deck, ${e.deck.length} cards`), curve(deck),
-          ...(leads.length ? [h('h3', null, 'Commander'), h('ul.cards', null, ...leads.map(n => line(n, 1)))] : []), ...groups(deck)),
+        h('section', null, h('h2', null, `Deck, ${e.deck.length} cards`), curve(main),
+          ...(leads.length ? [h('h3', null, 'Commander'), h('ul.cards', null, ...leads.map(n => line(n, 1)))] : []), ...groups(main)),
         h('section', null, h('h2', null, `Not played, ${Object.values(rest).reduce((a, b) => a + b, 0)} cards`), ...groups(rest)))));
   }
 
@@ -64,15 +70,15 @@ export function limited(screen, go) {
   const matchRows = e => e.matches.map((m, i) => h('li', null, h('b', null, `Match ${i + 1}: ${e.seats[m.seat]}`, leadNames(e.leads?.[m.seat]) && h('small', null, ' with ' + leadNames(e.leads[m.seat]))),
     h('span', null, (need(m) > 1 ? `${m.wins[0]} to ${m.wins[1]}, ` : '') + (m.drawn ? `${m.drawn} drawn, ` : '') + (m.wins[0] >= need(m) ? 'won' : m.wins[1] >= need(m) ? 'lost' : m.game ? 'a game is waiting' : 'not over'))));
 
-  /** Everybody else at the table, to play as often as one likes. again shows the screen this is on. */
-  function rivals(e, again) {
+  /** Everybody else at the table, to play as often as one likes. */
+  function rivals(e) {
     if (!e.built || !e.deck?.length) return null;
     const row = (name, seat) => {
       const r = e.rivals.find(x => x.seat === seat) || { games: [0, 0, 0] };
       const lead = leadNames(e.leads?.[seat]), colors = [...(e.colors?.[seat] || '')].filter(c => 'WUBRG'.includes(c));
       const play = async () => {
         const x = await api(`event/${e.id}/rival`, { seat });
-        go.duel(x.out.game, async () => { e = await api('event/' + e.id); again(e); });
+        await go('/game/' + x.out.game, { back: location.pathname });
       };
       return h('li', null, h('span', null, h('b', null, name), ' ', ...colors.map(pip), lead && h('small', null, ' with ' + lead)),
         h('span.vs', null, r.games.some(Boolean) && h('span', { title: 'Games won, lost and drawn' }, r.games.join('–')),
@@ -80,7 +86,7 @@ export function limited(screen, go) {
     };
     const all = h('ol.rivals', null, ...e.seats.slice(1).map((n, i) => row(n, i + 1)));
     const note = h('p.muted', null, 'Play this deck against anyone you drafted with, as often as you like. These games are counted here and not in the event.');
-    return e.stage === 'over' ? h('section', null, h('h2', null, 'Play the table'), note, all) : h('details', null, h('summary', null, 'Practice against the table'), note, all);
+    return e.stage === 'over' ? h('section', null, h('h2', null, 'Play the table'), note, all) : h('details', { open: e.rivals.length > 0 }, h('summary', null, 'Practice against the table'), note, all);
   }
 
   /** Cards by sort, each with its heading. leads are listed first, on their own. */
@@ -120,25 +126,34 @@ export function limited(screen, go) {
       h('li', null, 'Two commanders can lead together if each has one color or none, or if a card says so, such as a Doctor’s companion.'),
       h('li', null, 'Everybody also gets Command Tower, Commander’s Sphere and The Prismatic Piper.')),
     ...cubes.map(c => h('p.muted', null, h('a', { href: c.from, target: '_blank', rel: 'noopener' }, `See the ${c.name} on CubeCobra`))));
-    const pickKind = k => { kind = k; packs(); boosters.hidden = k === 'commander'; cubeList.hidden = !boosters.hidden; };
+    const pickKind = k => { kind = k; rename('/' + k); packs(); boosters.hidden = k === 'commander'; cubeList.hidden = !boosters.hidden; };
     const kinds = h('div.buttons', { role: 'radiogroup', 'aria-label': 'Kind of event' }, ...Object.entries(KINDS).map(([k, [n, t]]) =>
       h('label.starter', null, h('input', { type: 'radio', name: 'kind', value: k, checked: k === kind, onchange: () => pickKind(k) }), h('b', null, n), h('span', null, t))));
     draw();
     pickKind(kind);
-    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Limited'), h('div.buttons', null, btn('Past decks', () => history(() => lobby(kind))), btn('Back', go.home, '.quiet'))),
-      events.length ? h('section', null, h('h2', null, 'Your events'), h('div.menu', null, ...events.map(e => btn(`${e.sets.map(c => by[c]?.name || c).join(', ')} ${e.kind === 'commander' ? 'draft' : e.kind}: ${STAGE[e.stage](e)}`, () => open(e.id))))) : null,
+    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Limited'), h('div.buttons', null, btn('Past decks', () => go('/decks')), btn('Back', () => leave('/'), '.quiet'))),
+      events.length ? h('section', null, h('h2', null, 'Your events'), h('div.menu', null, ...events.map(e => btn(`${e.sets.map(c => by[c]?.name || c).join(', ')} ${e.kind === 'commander' ? 'draft' : e.kind}: ${STAGE[e.stage](e)}`, () => go('/event/' + e.id))))) : null,
       h('h2', null, 'New event'), kinds, boosters, cubeList,
       h('div.buttons', null, btn('Open the first pack', async () => {
-        if (kind === 'commander') { await show(await api('events', { kind, sets: [cube] })); return; }
+        if (kind === 'commander') { await go('/event/' + (await api('events', { kind, sets: [cube] })).id); return; }
         const codes = [chosen, ...Array.from({ length: kind === 'draft' ? 2 : 5 }, (_, i) => mixed[i] || chosen)];
-        await show(await api('events', { kind, sets: codes }));
+        await go('/event/' + (await api('events', { kind, sets: codes })).id);
       }, '.main'))));
     list.querySelector(':checked')?.scrollIntoView({ block: 'nearest' });
   }
 
   const open = async id => show(await api('event/' + id));
 
+  /** Changing the deck of an event that has begun. */
+  async function edit(id) {
+    const e = await api('event/' + id);
+    if (e.stage === 'draft' || e.stage === 'build' || !e.built) { await go('/event/' + id, { replace: true }); return; }
+    await fetchFaces(e.pool.map(p => p.n));
+    await build(e);
+  }
+
   async function show(e) {
+    setTitle(title(e));
     await fetchFaces([...(e.pack || []), ...e.pool].map(p => p.n));
     if (e.stage === 'draft') draft(e);
     else if (e.stage === 'build') await build(e);
@@ -195,7 +210,7 @@ export function limited(screen, go) {
     screen(h('div.sheet.wide.draft', null,
       h('header.bar', null, h('h1', null, title(e)), h('p', null, `Pack ${e.round} of ${e.sets.length}, pick ${(first - e.pack.length) / e.format.take + 1} of ${Math.ceil(first / e.format.take)}`),
         h('div.buttons', null, h('label', null, advice, ' Show what the computer would take'),
-          h('label', { title: 'How early each card is usually picked, from 0 to 99, not counting what you have drafted' }, ratings, ' Show card ratings'), go1, btn('Leave for now', () => lobby(e.kind), '.quiet'))),
+          h('label', { title: 'How early each card is usually picked, from 0 to 99, not counting what you have drafted' }, ratings, ' Show card ratings'), go1, btn('Leave for now', () => toLobby(e), '.quiet'))),
       h('div.cols', null, h('section.pack', null, h('div.grid', null, ...cards)),
         h('section.pool', null, h('h2', null, `Your ${e.pool.length} cards`), curve(mine),
           ...groups(mine, leads)))));
@@ -204,6 +219,7 @@ export function limited(screen, go) {
   }
 
   async function build(e) {
+    const first = e.stage === 'build';
     const best = () => think(e.format.leads ? 'build commander' : 'build', { pool: known(e, e.pool) });
     const { deck, leads } = e.deck?.length ? { deck: e.deck, leads: e.leads?.[0] } : await best().catch(() => ({ deck: [] }));
     screen(await deckEditor({
@@ -211,7 +227,7 @@ export function limited(screen, go) {
       command: e.format.leads && { leads: leads || [], cards: Object.fromEntries(known(e, e.pool).map(c => [c.name, c])) }, saveText: 'Play this deck',
       tools: ed => [btn('Build it for me', async () => { const b = await best(); ed.set(b.deck, b.leads); toast('The computer built a deck from your cards'); })],
       save: async (deck, leads) => { e = (await api(`event/${e.id}/deck`, { deck, leads })).event; },
-      back: saved => saved || e.stage !== 'build' ? overview(e) : lobby(e.kind),
+      back: saved => !first ? leave('/event/' + e.id) : saved ? overview(e) : toLobby(e),
     }));
   }
 
@@ -221,7 +237,7 @@ export function limited(screen, go) {
     const fresh = !now || Math.max(...now.wins) >= need(now);
     const play = async () => {
       const r = await api(`event/${e.id}/play`, {});
-      go.duel(r.out.game, () => open(e.id));
+      await go('/game/' + r.out.game, { back: '/event/' + e.id });
     };
     screen(h('div.sheet', null, h('h1', null, title(e)),
       h('p', null, e.stage === 'over' ? `The event is over: ${e.won} won, ${e.lost} lost.` : e.format.games > 1 ? `${e.rounds} matches, each the best of three games.` : `${e.rounds} matches of one game each.`),
@@ -229,12 +245,12 @@ export function limited(screen, go) {
       rows.length ? h('ol.matches', null, ...rows) : null,
       h('div.buttons', null,
         e.stage === 'play' && btn(now?.game ? 'Return to the game' : fresh ? `Play match ${e.matches.length + 1}` : 'Next game', play, '.main'),
-        (e.stage === 'play' ? !now?.game : e.built) && btn('Change your deck', () => build(e)),
-        e.deck?.length && btn('See your deck', () => deckView(e, () => overview(e))),
-        btn('Back', () => lobby(e.kind), e.stage === 'over' ? '.main' : ''),
+        (e.stage === 'play' ? !now?.game : e.built) && btn('Change your deck', () => go(`/event/${e.id}/deck`)),
+        e.deck?.length && btn('See your deck', () => go('/deck/' + e.id)),
+        btn('Back', () => toLobby(e), e.stage === 'over' ? '.main' : ''),
         e.stage === 'play' && btn('Drop out', async () => { if (confirm('Leave this event for good?')) await show((await api(`event/${e.id}/drop`, {})).event); }, '.quiet')),
-      rivals(e, overview)));
+      rivals(e)));
   }
 
-  return { lobby, open, history };
+  return { lobby, open, history, deck, edit };
 }

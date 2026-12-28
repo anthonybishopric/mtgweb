@@ -1,27 +1,16 @@
-// Screens and the way between them.
+// The screens, and the addresses they are at.
 import { h, api, btn, guard, toast, dialog } from './util.js';
-import { fetchFaces, face, cardButton, hidePreview } from './cards.js';
+import { fetchFaces, face, cardButton } from './cards.js';
 import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
 import { duel } from './duel.js';
 import { overworld } from './map.js';
+import { start, render, go, leave, here } from './router.js';
 
-const app = document.getElementById('app');
-let cleanup = null;
-
-/** Leaves the current screen and shows another. */
-function screen(...kids) {
-  cleanup?.();
-  cleanup = null;
-  hidePreview();
-  app.replaceChildren(...kids);
-}
 let config = {};
-const drafts = limited(screen, { home: () => home(), duel: (id, back) => toDuel(id, back) });
 
-const home = guard(async () => {
-  let me;
-  try { me = await api('me'); } catch (e) { if (e.status === 401) { signIn(); return; } throw e; }
+async function home({ screen }) {
+  const me = await api('me');
   let adv = null;
   if (me.adventure) adv = (await api('adventure')).save;
   screen(h('div.sheet.home', null,
@@ -30,24 +19,24 @@ const home = guard(async () => {
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
     adv && h('p.muted', null, `${adv.wins} wins, ${adv.gold} gold, ${(adv.beaten || []).length} of 5 castles cleared`),
     h('div.menu', null,
-      btn('Draft and sealed', () => drafts.lobby(), '.main'),
-      btn('Commander cube draft', () => drafts.lobby('commander')),
-      btn('Past decks', () => drafts.history()),
-      adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => adv.duel ? toDuel(adv.duel.game, toMap) : toMap()),
-      btn(adv ? 'Start a new adventure' : 'Start an adventure', () => { if (!adv || confirm('This replaces your current adventure. Continue?')) return newAdventure(); }),
-      btn('Play against a friend', () => lobby(!!adv)),
-      ...(me.games || []).filter(g => g !== adv?.duel?.game).slice(0, 5).map(g => btn('Rejoin game ' + g.slice(0, 4), () => toDuel(g, home)))),
+      btn('Draft and sealed', () => go('/draft'), '.main'),
+      btn('Commander cube draft', () => go('/commander')),
+      btn('Past decks', () => go('/decks')),
+      adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => go('/adventure')),
+      btn(adv ? 'Start a new adventure' : 'Start an adventure', () => go('/adventure/new')),
+      btn('Play against a friend', () => go('/friend')),
+      ...(me.games || []).filter(g => g !== adv?.duel?.game).slice(0, 5).map(g => btn('Rejoin game ' + g.slice(0, 4), () => go('/game/' + g)))),
     h('div.buttons', null, btn('Change name', () => rename(me.name), '.quiet'), btn(me.guest ? 'Leave this guest' : `Sign out (${me.email})`, async () => {
       if (me.guest && !confirm('Nobody can get back to a guest who leaves. Leave anyway?')) return;
       await api('signout', {});
-      await home();
+      await render();
     }, '.quiet')),
   ));
-});
+}
 
-function signIn() {
+function signIn({ screen }) {
   const name = h('input', { id: 'name', maxLength: 24, required: true, autocomplete: 'nickname' });
-  screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await home(); }) },
+  screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await render(); }) },
     h('h1', null, 'Mtgweb'),
     h('p', null, 'Draft any set or a Commander cube, or walk a world of five colours and build a deck from what you win.'),
     config.google ? h('a.button.main', { href: '/auth/google' }, 'Continue with Google') : null,
@@ -60,7 +49,7 @@ function signIn() {
 
 function rename(now, title = 'Change your name') {
   const name = h('input', { id: 'name', maxLength: 24, required: true, value: now, autocomplete: 'nickname' });
-  const d = dialog(h('form', { onsubmit: guard(async e => { e.preventDefault(); await api('name', { name: name.value }); d.close(); await home(); }) },
+  const d = dialog(h('form', { onsubmit: guard(async e => { e.preventDefault(); await api('name', { name: name.value }); d.close(); await render(); }) },
     h('h2', null, title), h('label', { htmlFor: 'name' }, 'What should we call you?'), name, h('div.buttons', null, h('button.main', { type: 'submit' }, 'Save'))));
   name.select();
 }
@@ -78,8 +67,8 @@ function starterPicker(decks, onpick) {
   return h('div.starters', null, ...cards);
 }
 
-async function newAdventure() {
-  const { decks, heroes } = await api('starters');
+async function newAdventure({ screen }) {
+  const [{ decks, heroes }, me] = await Promise.all([api('starters'), api('me')]);
   let starter, hero = heroes.find(x => x === 'human_f') || heroes[0];
   const sel = h('select', { id: 'hero', onchange: () => { hero = sel.value; } }, ...heroes.map(x => {
     const [race, sex] = x.split('_');
@@ -87,22 +76,30 @@ async function newAdventure() {
   }));
   const picker = starterPicker(decks, c => { starter = c; });
   screen(h('div.sheet', null, h('h1', null, 'New adventure'), h('h2', null, 'Starting deck'), picker, h('label', { htmlFor: 'hero' }, 'Your hero'), sel,
-    h('div.buttons', null, btn('Set out', async () => { await api('adventure/new', { starter, hero }); await toMap(); }, '.main'), btn('Back', home, '.quiet'))));
+    h('div.buttons', null, btn('Set out', async () => {
+      if (me.adventure && !confirm('This replaces your current adventure. Continue?')) return;
+      await api('adventure/new', { starter, hero });
+      await go('/adventure', { replace: true });
+    }, '.main'), btn('Back', () => leave('/'), '.quiet'))));
 }
 
-async function toMap() {
-  screen(h('p.loading', null, 'Unfolding the map…'));
-  cleanup = await overworld(app, { onDuel: id => toDuel(id, toMap), onTown: guard(town), onDeck: guard(() => deckScreen(toMap)), onMenu: home });
+async function map({ screen, onLeave }) {
+  const box = h('div.whole', null, h('p.loading', null, 'Unfolding the map…'));
+  screen(box);
+  const { save } = await api('adventure');
+  if (save.duel) { await go('/game/' + save.duel.game, { replace: true, back: '/adventure' }); return; } // it has to be finished first
+  onLeave(await overworld(box, { onDuel: id => go('/game/' + id, { back: '/adventure' }), onTown: () => go('/adventure/town'), onDeck: () => go('/adventure/deck'), onMenu: () => leave('/') }));
 }
 
-function toDuel(id, back) {
-  screen();
-  cleanup = duel(app, id, { onLeave: guard(back) });
+function game({ screen, onLeave }, id) {
+  const box = h('div.whole');
+  screen(box);
+  onLeave(duel(box, id, { onLeave: guard(() => leave(here().back || '/')) }));
 }
 
-async function lobby(hasDeck) {
-  const { decks } = await api('starters');
-  const names = [...(hasDeck ? [['adventure', 'Your adventure deck']] : []), ...Object.keys(decks).map(c => [c, c + ' starter'])];
+async function friend({ screen, onLeave }) {
+  const [{ decks }, me] = await Promise.all([api('starters'), api('me')]);
+  const names = [...(me.adventure ? [['adventure', 'Your adventure deck']] : []), ...Object.keys(decks).map(c => [c, c + ' starter'])];
   const deck = h('select', { id: 'deck' }, ...names.map(([v, t]) => h('option', { value: v }, t)));
   const code = h('input.code', { id: 'code', maxLength: 6, autocomplete: 'off', placeholder: 'ABC123' });
   const made = h('p');
@@ -117,28 +114,29 @@ async function lobby(hasDeck) {
       timer = setInterval(async () => {
         try {
           const { game } = await api('lobby/' + r.code);
-          if (game && game !== 'starting') toDuel(game, home);
+          if (game && game !== 'starting') { clearInterval(timer); go('/game/' + game); }
         } catch (e) { clearInterval(timer); made.textContent = e.message; }
       }, 1500);
     }), made,
     h('h2', null, 'Join'), h('label', { htmlFor: 'code' }, 'Your friend’s code'), h('div.buttons', null, code,
-      btn('Join', async () => { const { game } = await api('lobby/join', { code: code.value, deck: deck.value }); toDuel(game, home); }, '.main')),
-    h('div.buttons', null, btn('Back', home, '.quiet'))));
-  cleanup = () => clearInterval(timer);
+      btn('Join', async () => { const { game } = await api('lobby/join', { code: code.value, deck: deck.value }); await go('/game/' + game); }, '.main')),
+    h('div.buttons', null, btn('Back', () => leave('/'), '.quiet'))));
+  onLeave(() => clearInterval(timer));
 }
 
 // ---- towns
 
-async function town(place) {
+async function town({ screen, title }) {
   const act = async body => draw(await api('adventure/town', body));
   async function draw({ save, out }) {
     await fetchFaces(out.shop.map(w => w.card));
+    title(out.place.name);
     screen(h('div.sheet.wide', null,
       h('header.bar', null, h('h1', null, out.place.name), h('span', null, `${save.gold} gold · ${save.life}/${save.max} life`)),
       h('div.buttons', null,
-        btn('Leave', toMap, '.main'),
+        btn('Leave', () => leave('/adventure'), '.main'),
         save.life < save.max && btn('Rest at the inn, 15 gold', () => act({ do: 'rest' })),
-        btn('Deck and collection', () => deckScreen(() => town(place), true))),
+        btn('Deck and collection', () => go('/adventure/town/deck'))),
       h('h2', null, 'For sale'),
       h('div.grid.shop', null, ...out.shop.map((w, i) => {
         const b = cardButton(w.card, { disabled: w.sold || w.price > save.gold, onclick: guard(async () => { await act({ do: 'buy', slot: i }); toast(`Bought ${w.card}`); }) });
@@ -153,10 +151,10 @@ async function town(place) {
 
 const PRICE = { L: 0, C: 4, U: 13, R: 46, M: 106 };
 
-async function deckScreen(back, selling) {
+async function deckScreen({ screen }, up, selling) {
   let { save } = await api('adventure');
   screen(await deckEditor({
-    title: 'Deck', owned: save.cards, deck: save.deck, back,
+    title: 'Deck', owned: save.cards, deck: save.deck, back: () => leave(up),
     save: async deck => { save = (await api('adventure/deck', { deck })).save; },
     extra: selling && ((n, ed) => btn(`Sell ${PRICE[face(n).rarity]}`, async () => {
       await ed.store();
@@ -169,8 +167,22 @@ async function deckScreen(back, selling) {
 guard(async () => {
   config = await api('config');
   const q = new URLSearchParams(location.search);
-  history.replaceState(null, '', '/');
-  await home();
+  const drafts = f => (page, ...a) => limited(page)[f](...a);
+  await start([
+    { path: /^\/$/, show: home },
+    { path: /^\/(draft|sealed|commander)$/, show: drafts('lobby'), title: 'New draft' },
+    { path: /^\/decks$/, show: drafts('history'), title: 'Past decks' },
+    { path: /^\/deck\/([\w-]+)$/, show: drafts('deck'), title: 'Deck', up: '/decks' },
+    { path: /^\/event\/([\w-]+)$/, show: drafts('open'), title: 'Draft' },
+    { path: /^\/event\/([\w-]+)\/deck$/, show: drafts('edit'), title: 'Your deck' },
+    { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },
+    { path: /^\/friend$/, show: friend, title: 'Play against a friend' },
+    { path: /^\/adventure$/, show: map, title: 'Adventure' },
+    { path: /^\/adventure\/new$/, show: newAdventure, title: 'New adventure' },
+    { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
+    { path: /^\/adventure\/town$/, show: town, title: 'Town', up: '/adventure' },
+    { path: /^\/adventure\/town\/deck$/, show: page => deckScreen(page, '/adventure/town', true), title: 'Deck', up: '/adventure' },
+  ], signIn);
   if (q.has('welcome')) rename((await api('me')).name, 'Welcome');
   if (q.get('signin') === 'failed') toast('Signing in with Google did not work. Please try again.');
 })();

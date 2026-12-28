@@ -359,3 +359,13 @@ func TestGameGone(t *testing.T) {
 		t.Errorf("got %s, %v", b, err)
 	}
 }
+
+// Every screen has an address, which gives the page; what is missing is still missing.
+func TestAddresses(t *testing.T) {
+	b := newHost(t).browser("Ann")
+	for path, want := range map[string]int{"/": 200, "/decks": 200, "/event/ab-_1/deck": 200, "/adventure": 200, "/js/none.js": 404, "/api/none": 404, "/auth/none": 404} {
+		if c := b.do("GET", path, nil, nil); c != want {
+			t.Errorf("%s: status %d, not %d", path, c, want)
+		}
+	}
+}
