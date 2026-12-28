@@ -3,7 +3,7 @@
 // current decision lists.
 import { h, toast, wait, calm, dialog, setting, setSetting } from './util.js';
 import { lines } from './log.js';
-import { learn, face, defOf, symbols, drawCard, previewOn, hidePreview, cardButton } from './cards.js';
+import { learn, face, defOf, symbols, pip, drawCard, previewOn, hidePreview, cardButton } from './cards.js';
 
 const Z = { NONE: 0, LIBRARY: 1, HAND: 2, FIELD: 3, GRAVE: 4, EXILE: 5, STACK: 6, COMMAND: 9 };
 const PHASES = [['Upkeep', [0, 1]], ['Draw', [2]], ['Main 1', [3]], ['Attack', [4, 5]], ['Block', [6]], ['Damage', [7, 8, 9]], ['Main 2', [10]], ['End', [11, 12]]];
@@ -32,7 +32,8 @@ export function duel(root, gameId, { onLeave }) {
     s.name = h('span.who');
     s.counts = h('span.counts');
     s.brief = h('span.brief'); // instead of the piles, where there is no room for them
-    s.bar = h('button.player.' + who, { type: 'button', onclick: () => clickPlayer(who === 'me' ? me : 1 - me) }, s.life, h('span', null, s.name, s.counts, s.brief));
+    s.mana = h('span.floating', { title: 'Mana not spent yet. Most of it is lost when the step ends.' });
+    s.bar = h('button.player.' + who, { type: 'button', onclick: () => clickPlayer(who === 'me' ? me : 1 - me) }, s.life, h('span', null, s.name, s.counts, s.brief), s.mana);
     s.lands = h('div.row.lands');
     s.creatures = h('div.row.creatures');
     s.grave = h('button.pile', { type: 'button', title: 'Graveyard', onclick: () => showPile(who === 'me' ? me : 1 - me) });
@@ -270,6 +271,9 @@ export function duel(root, gameId, { onLeave }) {
         s.monarch === p + 1 && 'monarch', s.holder === p + 1 && 'initiative', ...Object.entries(pl.marks || {}).filter(([k, n]) => n && MARKS[k]).map(([k, n]) => MARKS[k] + (n > 1 || k === 'speed' ? ' ' + n : '')),
         pl.dungeon && face(pl.dungeon)?.name].filter(Boolean).join(' · ');
       r.bar.title = r.counts.textContent;
+      const pool = [...'WUBRGC'].map((c, i) => [c, pl.pool?.[i] || 0]).filter(([, n]) => n);
+      r.mana.hidden = !pool.length;
+      r.mana.replaceChildren(h('b', null, 'Mana'), ...pool.map(([c, n]) => h('span', null, ...(n > (pool.length > 1 ? 2 : 4) ? [`${n}×`, pip(c)] : Array.from({ length: n }, () => pip(c))))));
       const hurt = Math.max(0, ...(s.commanders || []).map(m => m.dmg[p]));
       r.brief.replaceChildren(...[`Grave ${pl.grave.length}`, `Library ${pl.lib.length}`, pl.poison && `Poison ${pl.poison}`, hurt && `Cmdr ${hurt}/21`].filter(Boolean).map(t => h('span', null, t)));
       r.bar.classList.toggle('active', s.active === p);
@@ -476,7 +480,7 @@ export function duel(root, gameId, { onLeave }) {
 
   function ask() {
     const d = decision;
-    els.forEach(e => e.classList.remove('can', 'picked', 'harm'));
+    els.forEach(e => e.classList.remove('can', 'picked', 'harm', 'tap'));
     [$.me.bar, $.opp.bar].forEach(e => e.classList.remove('can', 'picked'));
     document.querySelectorAll('.stack .can').forEach(e => e.classList.remove('can', 'picked'));
     $.buttons.replaceChildren();
@@ -503,12 +507,13 @@ export function duel(root, gameId, { onLeave }) {
       return;
     }
     if (d.kind === 'priority') {
-      d.options.forEach(o => o.ref && mark(o.ref));
+      const byHand = o => o.how === 'tap' || o.how === 'use' || o.act === 'untap'; // tapping for mana, which paying does by itself
+      d.options.forEach(o => o.ref && (byHand(o) ? els.get(o.ref.i)?.classList.add('tap') : mark(o.ref)));
       const s = view.state;
       // What can be played from somewhere that is not in sight.
       d.options.forEach((o, i) => {
         const c = o.ref?.k === 'c' && s.cards[o.ref.i];
-        if (c && !shown(o.ref.i)) $.buttons.append(button(`${o.label}${WHERE[c.zone] ? ' (from ' + WHERE[c.zone] + ')' : ''}`, () => answer({ picks: [i] })));
+        if (c && !byHand(o) && !shown(o.ref.i)) $.buttons.append(button(`${o.label}${WHERE[c.zone] ? ' (from ' + WHERE[c.zone] + ')' : ''}`, () => answer({ picks: [i] })));
       });
       const responding = s.stack?.length;
       const next = responding ? 'Let it resolve' : s.active !== me ? 'Pass' : s.phase === 3 ? 'To combat' : s.phase === 10 ? 'End turn' : 'Continue';
@@ -639,7 +644,7 @@ export function duel(root, gameId, { onLeave }) {
       if (c.zone === Z.GRAVE) showPile(c.own);
       return;
     }
-    if (opts.length === 1) { pick(opts[0][1]); return; }
+    if (opts.length === 1 && opts[0][0].how !== 'use') { pick(opts[0][1]); return; }
     const m = dialog(h('h2', null, face(defOf(c)).name), h('div.buttons.tall', null, ...opts.map(([o, i]) => button(o.label, () => { m.close(); pick(i); })), button('Never mind', () => m.close(), '.quiet')));
   }
   function clickPlayer(p) {

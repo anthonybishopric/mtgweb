@@ -588,6 +588,77 @@ func (g *Game) tapForMana(p, id int, a *Ability) {
 	g.runParts(it, 0)
 }
 
+// taps are the mana abilities that paying would use by itself, for a player who
+// wants to use them first, and the ones that can still be taken back. Mana that
+// is only for some things is left to the payer, as the pool does not know of that.
+func (g *Game) taps(p int) (out []Option) {
+	for _, t := range g.S.Taps {
+		if t.Player == p && t.Undo {
+			out = append(out, Option{Label: "Untap " + g.name(t.Card.I), Act: "untap", Ref: refp(t.Card), Key: t.Key})
+		}
+	}
+	for _, id := range g.S.Field {
+		if g.S.Cards[id].Ctrl != p {
+			continue
+		}
+		var seen []string
+		for _, a := range g.Abils(g.Chars(id)) {
+			if !automatic(a) || a.Cost.Mana.CMC() > 0 || a.P.has("RestrictValid") || a.P.has("TriggersWhenSpent") || !g.canActivate(p, id, a, false) {
+				continue
+			}
+			k := g.abilityKey(id, a)
+			if slices.Contains(seen, k) || !g.canPay(p, id, a.Cost, &spend{id: id, d: g.def(id), a: a}) {
+				continue
+			}
+			seen = append(seen, k)
+			how, text := "use", g.abilityText(id, a) // it costs or does something else as well
+			if len(a.Cost.Parts) == 0 && a.Sub == nil {
+				how = "tap"
+				if units := g.makes(&rctx{src: g.ref(id), you: p, def: a.Def}, a); len(units) > 0 && len(units) < 5 {
+					text = "Add "
+					for _, u := range units {
+						var l []string
+						for i, c := range "WUBRGC" {
+							if u&(1<<i) != 0 {
+								l = append(l, "{"+string(c)+"}")
+							}
+						}
+						text += strings.Join(l, "/")
+					}
+				}
+			}
+			out = append(out, Option{Label: g.name(id) + ": " + text, Act: "mana", Ref: refp(g.ref(id)), Key: k, How: how})
+		}
+	}
+	return
+}
+
+func (g *Game) tapByHand(p int, o Option) {
+	pl := &g.S.Players[p]
+	had, kept, life, waiting := pl.Pool, pl.Keep, pl.Life, len(g.S.Waiting)
+	g.tapForMana(p, o.Ref.I, g.AbilityOf(o.Ref.I, o.Key))
+	t := Tap{Player: p, Card: *o.Ref, Key: o.Key, Mana: pl.Pool}
+	for i, n := range had {
+		t.Mana[i] -= n
+	}
+	t.Undo = o.How == "tap" && pl.Keep == kept && pl.Life == life && len(g.S.Waiting) == waiting && g.ref(o.Ref.I) == *o.Ref
+	g.S.Taps = append(g.S.Taps, t)
+}
+
+// untapByHand takes back tapping a card for mana, as if it had not happened.
+func (g *Game) untapByHand(p int, o Option) {
+	i := slices.IndexFunc(g.S.Taps, func(t Tap) bool { return t.Undo && t.Player == p && t.Card == *o.Ref })
+	t := g.S.Taps[i]
+	g.S.Taps = slices.Delete(g.S.Taps, i, i+1)
+	for c, n := range t.Mana {
+		g.S.Players[p].Pool[c] -= n
+	}
+	c := &g.S.Cards[t.Card.I]
+	c.Tapped = false
+	c.Used[t.Key]--
+	g.touch()
+}
+
 // addUnits puts mana in a pool, asking for the colour of any that could be several.
 func (g *Game) addUnits(p int, src Ref, units []uint8) {
 	for _, m := range units {

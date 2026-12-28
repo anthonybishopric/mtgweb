@@ -116,7 +116,9 @@ const move = `(()=>{
 func duel(name string) {
 	wait(`document.querySelector('.prompt')`)
 	last, still := "", 0
+	tapped := false
 	for i := 0; i < 1500; i++ {
+		tapped = tapped || byHand()
 		r := js(move)
 		if r != last {
 			fmt.Println(" ", r)
@@ -130,17 +132,68 @@ func duel(name string) {
 		if i == 20 || i == 80 {
 			shot(fmt.Sprintf("%s-%d", name, i))
 		}
+		if i == 60 && js(`!document.querySelector('dialog')`) == "true" {
+			floating(name)
+		}
 		if i == 80 && *phone {
 			menu(name)
 		}
 		if strings.HasPrefix(r, "OVER") {
 			fmt.Println(js(`"LOG "+[...document.querySelectorAll('.log li')].map(x=>x.textContent).join(' | ')`))
 			shot(name + "-over")
+			if !tapped {
+				fail("no land was tapped by hand")
+			}
 			click("Continue")
 			return
 		}
 	}
 	fail("the duel does not end")
+}
+
+// byHand taps a basic land for mana and takes it back, if it is the time for it.
+func byHand() bool {
+	const land = `[...document.querySelectorAll('.lands')].at(-1).querySelectorAll('.card.tap:not(.can)')`
+	const lands = `[...` + land + `].filter(c=>/^(Plains|Island|Swamp|Mountain|Forest)/.test(c.textContent.trim()))`
+	const pips = `document.querySelectorAll('.edge:not(:first-child) .floating:not([hidden]) .pip').length`
+	id := js(`!document.querySelector('dialog')&&/^Your main/.test(document.querySelector('.prompt').textContent)&&!` + pips + `&&` + lands + `.find(c=>!c.classList.contains('tapped'))?.dataset.id||''`)
+	if id == "" || id == "false" {
+		return false
+	}
+	card := `document.querySelector('.card[data-id="` + id + `"]')`
+	js(card + `.click()`)
+	wait(pips + `===1&&` + card + `.matches('.tapped.tap')`)
+	shot("by-hand")
+	js(card + `.click()`)
+	wait(pips + `===0&&` + card + `.matches('.tap:not(.tapped)')`)
+	fmt.Println("tapped a land by hand, and took it back")
+	return true
+}
+
+// floating looks at mana that is not spent yet. It takes a card such as Dark
+// Ritual to have any, so the page is told of some that is not there.
+func floating(name string) {
+	const pools = `[...document.querySelectorAll('.floating:not([hidden])')]`
+	js(`(()=>{const p=JSON.parse;window.unfloat=()=>{JSON.parse=p};JSON.parse=(...a)=>{const r=p(...a);if(r?.view?.state&&!r.ai)r.view.state.players.forEach((x,i)=>{x.pool=i?[0,1,0,0,0,7]:[0,0,3,0,1,0]});return r}})()`)
+	for range 100 { // the next thing that happens shows it
+		if js(pools+`.length===2`) == "true" {
+			break
+		}
+		js(move)
+		time.Sleep(200 * time.Millisecond)
+	}
+	wait(pools + `.length===2`)
+	time.Sleep(2 * time.Second) // for "Your turn" to go by
+	if got := js(pools + `.map(x=>x.textContent).join(' ')`); got != "ManaU7×C Mana3×BG" {
+		fail("floating mana reads %q", got)
+	}
+	if js(pools+`.every(x=>{const r=x.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.left>=0&&r.right<=innerWidth&&x.contains(e)&&![...document.querySelectorAll('.row .card')].some(c=>{const q=c.getBoundingClientRect();return q.left<r.right-2&&q.right>r.left+2&&q.top<r.bottom-2&&q.bottom>r.top+2})})`) != "true" {
+		shot("stuck")
+		fail("the floating mana is out of sight or over a card")
+	}
+	shot(name + "-floating")
+	js(`window.unfloat()`)
+	fmt.Println("saw floating mana")
 }
 
 // at waits for an address and something on its screen.
@@ -203,7 +256,7 @@ func midgame() {
 	for range 2 { // eight seconds go by before the page gives up
 		time.Sleep(5 * time.Second)
 	}
-	wait(fmt.Sprintf(`sockets.length>n&&document.querySelector('.ask .buttons button')&&%s!==%q`, asked, before))
+	wait(fmt.Sprintf(`sockets.length>n&&document.querySelector('.ask .buttons button, .hand .card.can')&&%s!==%q`, asked, before))
 	fmt.Println("a click outlived its connection:", before, ">", js(asked))
 }
 

@@ -377,7 +377,7 @@ func (a *Player) search(g *engine.Game, deadline time.Time) (engine.Answer, []en
 		seen := map[string]bool{}
 		for _, i := range order {
 			o := d.Options[i]
-			if o.Act == "mana" { // spells pay for themselves
+			if o.Act == "mana" || o.Act == "untap" { // spells pay for themselves
 				continue
 			}
 			if o.Act == "cast" { // two copies of a card are one option

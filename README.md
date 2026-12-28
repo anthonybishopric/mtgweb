@@ -122,7 +122,7 @@ Companions are not supported. To add another cube, or bring one up to date:
 - Outside Commander games, cards that ask for your commander's color identity use
   the colors of your whole deck.
 - Games are for two players, and a player can have at most 250 tokens.
-- Mana payment and the order of simultaneous triggers are mostly automatic.
+- Mana is paid for you, unless you click lands first; that mana is spent before the rest. Mana that is only for some things, and snow mana, is left to the automatic payment. The order of simultaneous triggers is mostly automatic.
 - **The AI can be tampered with.** It runs on the player's machine, so a
   determined player can read its hand or make it play badly. The server only
   guarantees that its moves are legal. Do not rank results against it.

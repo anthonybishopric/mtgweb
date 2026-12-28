@@ -624,7 +624,7 @@ func (g *Game) nextPhase() {
 			}
 		}
 	}
-	s.Began = false
+	s.Began, s.Taps = false, nil
 	g.touch()
 	was := s.Phase
 	defer func() {
@@ -750,12 +750,21 @@ func (g *Game) priority(p int) {
 		return
 	}
 	acts := g.Actions(p)
-	if !s.Players[p].Full && !slices.ContainsFunc(acts, func(o Option) bool { return o.Act != "mana" || o.N == 1 }) {
+	floats := s.Players[p].Pool != [6]int{} && slices.ContainsFunc(s.Taps, func(t Tap) bool { return t.Player == p })
+	if !s.Players[p].Full && !floats && !slices.ContainsFunc(acts, func(o Option) bool { return o.Act != "mana" || o.N == 1 }) {
 		pass()
 		return
 	}
 	opts := append([]Option{{Label: "Pass", Act: "pass"}}, acts...)
+	if g.Agent == nil { // last, as the computer's games go without them
+		opts = append(opts, g.taps(p)...)
+	}
 	o := opts[g.ask(Decision{Player: p, Kind: "priority", Prompt: g.priorityPrompt(p), Options: opts, Min: 1, Max: 1}).Picks[0]]
+	if o.How != "tap" && o.Act != "untap" {
+		for i := range s.Taps {
+			s.Taps[i].Undo = false
+		}
+	}
 	switch o.Act {
 	case "pass":
 		pass()
@@ -779,7 +788,13 @@ func (g *Game) priority(p int) {
 	case "ability":
 		g.activate(p, o.Ref.I, o.Key)
 	case "mana":
-		g.tapForMana(p, o.Ref.I, g.AbilityOf(o.Ref.I, o.Key))
+		if o.How != "" {
+			g.tapByHand(p, o)
+		} else {
+			g.tapForMana(p, o.Ref.I, g.AbilityOf(o.Ref.I, o.Key))
+		}
+	case "untap":
+		g.untapByHand(p, o)
 	case "prepared": // it casts a copy of the spell
 		s.Cards[o.Ref.I].mark("prepared", false)
 		g.cast(p, g.newToken(g.side(o.Ref.I, 1).Key, p, Exile), way{}, true)

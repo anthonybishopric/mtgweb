@@ -269,6 +269,15 @@ type Attack struct {
 	Blocked  bool  `json:"blocked,omitempty"`
 }
 
+// Tap is a mana ability a player used by hand rather than to pay for something.
+type Tap struct {
+	Player int    `json:"p"`
+	Card   Ref    `json:"card"`
+	Key    string `json:"key"`
+	Mana   [6]int `json:"mana"`
+	Undo   bool   `json:"undo,omitempty"` // nothing has happened since that it could matter to
+}
+
 // Lasting is a set of abilities that a resolved spell or ability left behind
 // without a card to carry them: emblems, "until end of turn" rules, and delayed
 // triggers. The keys name abilities of Item.Def.
@@ -331,6 +340,7 @@ type State struct {
 	Attacks  []Attack  `json:"attacks,omitempty"`
 	FirstHit []int     `json:"firsthit,omitempty"` // dealt first-strike damage this combat
 	Events   []Event   `json:"events,omitempty"`
+	Taps     []Tap     `json:"taps,omitempty"` // for mana, by hand, in this step
 	Seq      int       `json:"seq"`
 	NextItem int       `json:"next"`
 	Clock    int       `json:"clock"`
@@ -387,7 +397,7 @@ func (s *State) Clone() *State {
 		}
 	}
 	n.Field, n.Stack, n.Waiting, n.Effects = cp(s.Field), cp(s.Stack), cp(s.Waiting), cp(s.Effects)
-	n.Lasting, n.Commanders = cp(s.Lasting), cp(s.Commanders)
+	n.Lasting, n.Commanders, n.Taps = cp(s.Lasting), cp(s.Commanders), cp(s.Taps)
 	n.Attacks, n.FirstHit, n.Events = cp(s.Attacks), cp(s.FirstHit), cp(s.Events)
 	for i := range n.Attacks {
 		n.Attacks[i].Blockers = cp(n.Attacks[i].Blockers)
