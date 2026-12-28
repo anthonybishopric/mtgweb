@@ -1,0 +1,261 @@
+// Command e2e plays the game in a real browser, the way a simple person would:
+// it takes what the computer advises, plays what glows, attacks with everything
+// and blocks nothing. It fails on any error on the page.
+//
+//	make e2e                    a draft, then two games of its first match
+//	make e2e ARGS=adventure     an adventure's first duel
+package main
+
+import (
+	"context"
+	"flag"
+	"fmt"
+	"log"
+	"net"
+	"net/http"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/chromedp/cdproto/emulation"
+	"github.com/chromedp/cdproto/page"
+	"github.com/chromedp/cdproto/runtime"
+	"github.com/chromedp/chromedp"
+)
+
+var (
+	ctx    context.Context
+	out    = flag.String("out", filepath.Join(os.TempDir(), "mtgweb-e2e"), "folder for screenshots")
+	chrome = flag.String("chrome", "", "browser to run, if it is not found by itself")
+	db     = flag.String("db", "", "database to use, such as a postgres:// address; a new file if empty")
+	faults int
+)
+
+// stops are run before leaving, however that happens: a server left behind would
+// be the one that the next run tests.
+var stops []func()
+
+func leave(code int) {
+	for _, f := range stops {
+		f()
+	}
+	os.Exit(code)
+}
+
+func fail(format string, a ...any) {
+	log.Printf(format, a...)
+	leave(1)
+}
+
+func js(s string) string {
+	var v any
+	if err := chromedp.Run(ctx, chromedp.Evaluate(s, &v, func(p *runtime.EvaluateParams) *runtime.EvaluateParams { return p.WithAwaitPromise(true) })); err != nil {
+		fail("%v\n%s", err, s)
+	}
+	return fmt.Sprint(v)
+}
+
+func shot(n string) {
+	var b []byte
+	if err := chromedp.Run(ctx, chromedp.ActionFunc(func(c context.Context) (err error) { b, err = page.CaptureScreenshot().Do(c); return })); err != nil {
+		fail("%v", err)
+	}
+	os.WriteFile(filepath.Join(*out, n+".png"), b, 0o644)
+}
+
+// wait gives the page up to ten seconds to make an expression true.
+func wait(cond string) {
+	for range 100 {
+		if js("!!("+cond+")") == "true" {
+			return
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+	shot("stuck")
+	fail("this never happened: %s\nthe page says: %.600s", cond, js("document.body.innerText"))
+}
+
+const button = `[...document.querySelectorAll('button')].find(b=>b.offsetParent&&!b.disabled&&b.textContent.includes(%q))`
+
+func click(text string) {
+	b := fmt.Sprintf(button, text)
+	wait(b)
+	js("(" + b + ").click()")
+}
+
+// move is one action of the simple person in a duel.
+const move = `(()=>{
+	const dl=document.querySelector('dialog[open]');
+	if(dl&&[...dl.querySelectorAll('h2')].some(x=>/^(Victory|Defeat|A draw)$/.test(x.textContent)))return 'OVER '+dl.textContent;
+	const p=document.querySelector('.prompt').textContent;
+	if(dl){const c=dl.querySelector('.grid .card:not(.picked)');if(c&&(dl.querySelector('.main').disabled||!dl.querySelector('.picked'))){c.click();}
+		dl.querySelector('.buttons button:not(:disabled)').click();return 'dialog '+p}
+	const b=[...document.querySelectorAll('.ask button:not(:disabled)')];
+	if(!b.length&&!document.querySelector('.can'))return 'wait '+p;
+	const all=b.find(x=>x.textContent==='Select all'); if(all){all.click();document.querySelector('.ask .main').click();return 'attack'}
+	if(/^Your main/.test(p)){const c=[...document.querySelectorAll('.hand:not(.opp) .card.can')].find(c=>!window.tried?.includes(c.dataset.id+p)); if(c){(window.tried??=[]).push(c.dataset.id+p);c.click();return 'play '+c.getAttribute('aria-label')}}
+	const m=document.querySelector('.ask .main:not(:disabled)');
+	if(m){m.click();return p+' > '+m.textContent}
+	const t=document.querySelector('.can.harm:not(.mine):not(.picked)')||document.querySelector('.can.mine:not(.picked)')||document.querySelector('.player.can')||document.querySelector('.can:not(.picked)');
+	if(t){t.click();return p+' > picked'}
+	b[0]?.click();return p+' > '+b[0]?.textContent;
+})()`
+
+// duel plays a game to its end.
+func duel(name string) {
+	wait(`document.querySelector('.prompt')`)
+	last, still := "", 0
+	for i := 0; i < 1500; i++ {
+		r := js(move)
+		if r != last {
+			fmt.Println(" ", r)
+			still = 0
+		} else if still++; still > 60 {
+			shot("stuck")
+			fail("stuck at %q", r)
+		}
+		last = r
+		time.Sleep(200 * time.Millisecond)
+		if i == 20 || i == 80 {
+			shot(fmt.Sprintf("%s-%d", name, i))
+		}
+		if strings.HasPrefix(r, "OVER") {
+			shot(name + "-over")
+			click("Continue")
+			return
+		}
+	}
+	fail("the duel does not end")
+}
+
+func draft() {
+	click("Draft and sealed")
+	wait(`document.querySelector('.set')`)
+	shot("sets")
+	click("Open the first pack")
+	wait(`document.querySelector('.draft .grid .card')`)
+	js(`document.querySelector('.draft input[type=checkbox]').click()`)
+	wait(`document.querySelector('.tip')`)
+	shot("pack")
+	picks := 0
+	for ; js("!!document.querySelector('.draft')") == "true"; picks++ {
+		wait(`document.querySelector('.tip')||!document.querySelector('.draft')`)
+		if picks == 20 {
+			shot("pick-20")
+		}
+		js(`window.had=document.querySelector('.pool h2')?.textContent;document.querySelector('.tip')?.parentElement.click();document.querySelector('.draft .bar .main')?.click()`)
+		wait(`document.querySelector('.pool h2')?.textContent!==window.had`)
+	}
+	fmt.Println("picked", picks, "cards")
+	wait(`document.querySelector('.decks')`)
+	click("Build it for me")
+	time.Sleep(500 * time.Millisecond)
+	shot("deck")
+	click("Play this deck")
+	click("Play match 1")
+	duel("game-1")
+	wait(`document.querySelector('.matches')`)
+	shot("event")
+	js(`window.tried=[]`)
+	click("Next game")
+	duel("game-2")
+	wait(`document.querySelector('.matches')`)
+	fmt.Println(js(`document.querySelector('.matches').innerText`))
+}
+
+func adventure() {
+	click("Start an adventure")
+	wait(`document.querySelector('input[value=Green]')`)
+	js(`document.querySelector('input[value=Green]').click()`)
+	click("Set out")
+	wait(`document.querySelector('.world')`)
+	time.Sleep(1500 * time.Millisecond)
+	shot("map")
+	js(`fetch('/api/adventure').then(r=>r.json()).then(a=>fetch('/api/adventure/duel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roam:a.save.roam[0].id,x:a.save.x,y:a.save.y})})).then(()=>1)`)
+	chromedp.Run(ctx, chromedp.Reload())
+	click("Return to your duel")
+	duel("duel")
+	wait(`document.querySelector('.world')`)
+	time.Sleep(time.Second)
+	shot("after")
+}
+
+func main() {
+	flag.Parse()
+	os.MkdirAll(*out, 0o755)
+	const addr = "localhost:8097"
+	if c, err := net.Dial("tcp", addr); err == nil {
+		c.Close()
+		fail("something is already listening on %s", addr)
+	}
+	tmp, err := os.MkdirTemp("", "mtgweb-e2e")
+	if err != nil {
+		fail("%v", err)
+	}
+	stops = append(stops, func() { os.RemoveAll(tmp) })
+	where := *db
+	if where == "" {
+		where = filepath.Join(tmp, "e2e.db")
+	}
+	srv := exec.Command("bin/mtgweb", "-addr", addr, "-db", where, "-web", "web")
+	srv.Stdout, srv.Stderr = os.Stderr, os.Stderr
+	if err := srv.Start(); err != nil {
+		fail("%v", err)
+	}
+	stops = append(stops, func() { srv.Process.Kill() })
+	up := false
+	for i := 0; i < 100 && !up; i++ {
+		time.Sleep(100 * time.Millisecond)
+		if r, err := http.Get("http://" + addr + "/healthz"); err == nil {
+			r.Body.Close()
+			up = r.StatusCode == 200
+		}
+	}
+	if !up {
+		fail("the server did not start")
+	}
+
+	opts := chromedp.DefaultExecAllocatorOptions[:]
+	if *chrome != "" {
+		opts = append(opts, chromedp.ExecPath(*chrome))
+	}
+	a, stop := chromedp.NewExecAllocator(context.Background(), opts...)
+	stops = append(stops, stop)
+	ctx, stop = chromedp.NewContext(a, chromedp.WithErrorf(func(string, ...any) {}))
+	stops = append(stops, stop)
+	chromedp.ListenTarget(ctx, func(e any) {
+		switch e := e.(type) {
+		case *runtime.EventConsoleAPICalled:
+			if e.Type == "error" {
+				faults++
+				for _, x := range e.Args {
+					fmt.Println("ERROR", string(x.Value), x.Description)
+				}
+			}
+		case *runtime.EventExceptionThrown:
+			faults++
+			fmt.Println("ERROR", e.ExceptionDetails.Error())
+		}
+	})
+	if err := chromedp.Run(ctx, emulation.SetDeviceMetricsOverride(1360, 820, 1, false), chromedp.Navigate("http://"+addr+"/")); err != nil {
+		fail("%v", err)
+	}
+	wait(`document.querySelector('#name')`)
+	shot("welcome")
+	js(`document.querySelector('#name').value='Tester'`)
+	click("Begin")
+	wait(`document.querySelector('.menu')`)
+	shot("home")
+	if flag.Arg(0) == "adventure" {
+		adventure()
+	} else {
+		draft()
+	}
+	fmt.Println("screenshots are in", *out)
+	if faults > 0 {
+		fail("%d errors on the page", faults)
+	}
+	leave(0)
+}

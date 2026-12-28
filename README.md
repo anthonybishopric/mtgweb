@@ -1,8 +1,9 @@
 # mtgweb
 
-A browser version of [Forge](https://github.com/Card-Forge/forge)'s adventure and
-duels, with a Go server that keeps every game. Walk the overworld, duel what you
-meet, build a deck from what you win, or play a friend with a code.
+Magic in the browser, with a Go server that keeps every game. Draft any booster
+set against seven computer players, walk an overworld and duel what you meet, or
+play a friend with a code. It is a port of parts of
+[Forge](https://github.com/Card-Forge/forge).
 
 ## Run it
 
@@ -16,50 +17,89 @@ included (see `NOTICE.md`):
     git clone --depth 1 https://github.com/Card-Forge/forge ../forge
     make import FORGE=../forge && make run
 
-Server flags: `-addr`, `-db` (the SQLite file), `-secure` (cookies over HTTPS
-only), and `-web web` (serve page files from disk while editing them).
+| Flag | Environment | |
+| --- | --- | --- |
+| `-addr` | `PORT` | Where to listen; `localhost:8080` by default |
+| `-db` | `DATABASE_URL` | A `postgres://` URL, or a SQLite file; `mtgweb.db` by default |
+| `-url` | `PUBLIC_URL`, `RENDER_EXTERNAL_URL` | The address browsers use. Needed for Google sign-in; `https` makes cookies secure |
+| | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Turns on Google sign-in |
+| `-web` | | Serve page files from this folder, while editing them |
+
+## Host it on Render
+
+`render.yaml` describes the server and its Postgres database.
+
+1. In Render, choose **New > Blueprint** and pick this repository. Leave the two
+   Google values empty if you do not have them yet.
+2. The web service is on the free plan, which sleeps when idle. The database is
+   on the smallest **paid** plan, because Render deletes free ones after a while.
+   Change either `plan` in `render.yaml` first if you prefer.
+
+Run one instance only: the games being played live in its memory (and are saved
+after every move, so a restart or deploy loses nothing).
+
+### Google sign-in
+
+1. In the [Google Cloud console](https://console.cloud.google.com/auth/clients),
+   create an OAuth client of type **Web application**.
+2. Add the redirect URI `https://YOUR-ADDRESS/auth/google/callback`. For a local
+   server, that is `http://localhost:8080/auth/google/callback` with
+   `-url http://localhost:8080`.
+3. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
+A guest who signs up keeps their games, drafts and adventure.
 
 ## How it works
 
     browser                                  server
-    page (web/js)      -- answers -->        rules engine  -->  SQLite
+    page (web/js)      -- answers -->        rules engine  -->  Postgres or SQLite
                        <-- your view --
     AI worker (wasm)   -- answers -->
                        <-- AI's view --
 
 - The **server** owns every game. It asks a player for a decision, checks the
   answer against the rules, saves, and sends each seat a view with hidden cards
-  removed. Games survive a restart.
+  removed.
 - The **computer opponent** runs in a Web Worker in the player's browser. It gets
   its seat's view and answers over the same socket as a person, so the server
   spends no time thinking.
 - The **rules engine** is one Go package, compiled natively for the server and to
   WebAssembly for the AI, which plays moves out on it before choosing.
+- The **drafting AI** is also one package used on both sides: on the server it
+  picks for the other seats, in the browser it advises you.
 
 | Path | What it is |
 | --- | --- |
 | `engine/` | Rules, card script parser, redacted views. Standard library only |
 | `ai/` | The computer opponent |
+| `limited/` | Boosters, drafts, sealed, the drafting and deck building AI |
 | `adventure/` | World generation, travel, shops, rewards |
-| `store/`, `server/` | SQLite, HTTP and websockets |
+| `store/`, `server/` | Database, sign-in, HTTP and websockets |
 | `web/` | The page: plain ES modules, canvas and Web Animations |
 | `cmd/forge-import` | Turns a Forge checkout into `data/` and `web/forge-art/` |
+| `e2e/` | Plays the game in a real browser |
 
 ## Limits
 
-- **13,831 of Forge's 34,261 cards (40%) are playable.** The importer drops any
-  card that uses a feature the engine lacks, rather than let it misbehave.
-  Missing: planeswalkers, sagas, vehicles, double-faced and split cards, copy
-  effects, and mana abilities with a mana cost, among others.
-- Adventure decks replace unsupported cards with similar ones.
-- Mana payment, combat damage assignment and trigger order are automatic.
+- **30,332 of Forge's 34,240 cards (89%) are playable**, and on average 92% of
+  each booster set, up to Star Trek. The importer drops any card that uses a
+  feature the engine lacks, rather than let it misbehave; boosters leave those
+  cards out. To see why cards of a set are missing:
+  `go run ./cmd/forge-import -forge ../forge -why TRK`
+- Playable means that every feature a card uses is implemented, not that every
+  card has been tested. If one crashes the rules, the server logs it and the game
+  goes on without that effect.
+- Games are for two players.
+- Mana payment and the order of simultaneous triggers are mostly automatic.
 - **The AI can be tampered with.** It runs on the player's machine, so a
   determined player can read its hand or make it play badly. The server only
   guarantees that its moves are legal. Do not rank results against it.
-- An account is a browser cookie. There is no password or recovery.
-- Forge's dungeons, quests, items and drafts are not ported.
+- A guest is a browser cookie, and cannot be recovered.
+- Forge's dungeons, quests and items are not ported.
 
 ## Test
 
     make test
+    make e2e                               # a draft in Chrome; ARGS=adventure for a duel
     GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks
+    TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite

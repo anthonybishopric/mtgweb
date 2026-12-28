@@ -1,0 +1,30 @@
+# Render Blueprint: the server and a Postgres database for the games.
+# In Render, choose New > Blueprint and this repository. See README.md.
+services:
+  - type: web
+    name: mtgweb
+    runtime: go
+    plan: free # sleeps when nobody plays, and takes a moment to wake; games are kept
+    buildCommand: ./build.sh
+    startCommand: ./bin/mtgweb
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mtgweb-db
+          property: connectionString
+      - key: GOMEMLIMIT
+        value: 400MiB # of the plan's 512 MB
+      # Render asks for these when the Blueprint is created. Without them everybody
+      # plays as a guest.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+
+databases:
+  - name: mtgweb-db
+    plan: 0.1c-256mb # paid: a free database is deleted after its trial
+    databaseName: mtgweb
+    postgresMajorVersion: "18"
+    ipAllowList: [] # only reachable from inside Render

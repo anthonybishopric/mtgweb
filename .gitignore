@@ -3,7 +3,7 @@
 *.db-shm
 *.db-wal
 
-# Built by `make wasm`
+# Built by `build.sh`
 /web/ai.wasm
 /web/wasm_exec.js
 
