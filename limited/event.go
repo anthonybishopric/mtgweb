@@ -30,10 +30,11 @@ type Seat struct {
 
 // Match is played against one of the other seats.
 type Match struct {
-	Seat int    `json:"seat"`
-	Need int    `json:"need"`           // how many games win it
-	Wins [2]int `json:"wins"`           // the person's, then the opponent's
-	Game string `json:"game,omitempty"` // being played now
+	Seat  int    `json:"seat"`
+	Need  int    `json:"need"`            // how many games win it
+	Wins  [2]int `json:"wins"`            // the person's, then the opponent's
+	Drawn int    `json:"drawn,omitempty"` // games that nobody won, which are played again
+	Game  string `json:"game,omitempty"`  // being played now
 }
 
 // Over reports whether somebody has won.
@@ -308,6 +309,8 @@ func (e *Event) Result(game string, winner int) bool {
 	m.Game = ""
 	if winner >= 0 {
 		m.Wins[winner]++
+	} else {
+		m.Drawn++
 	}
 	if m.Over() && len(e.Matches) >= e.Rounds {
 		e.Stage = "over"
@@ -317,6 +320,16 @@ func (e *Event) Result(game string, winner int) bool {
 
 // Drop ends the event early.
 func (e *Event) Drop() { e.Stage, e.Packs, e.Waiting = "over", nil, nil }
+
+// Games counts the games won, lost and drawn, in matches that are not over too.
+func (e *Event) Games() (n [3]int) {
+	for _, m := range e.Matches {
+		n[0] += m.Wins[0]
+		n[1] += m.Wins[1]
+		n[2] += m.Drawn
+	}
+	return
+}
 
 // Record counts the matches won and lost.
 func (e *Event) Record() (won, lost int) {

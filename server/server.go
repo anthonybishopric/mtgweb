@@ -133,6 +133,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/adventure/seen", s.adventure(func(a *acting, _ json.RawMessage) (any, error) { a.save.Reward = nil; return nil, nil }))
 	m.HandleFunc("GET /api/sets", s.user(s.handleSets))
 	m.HandleFunc("GET /api/cubes", s.user(s.handleCubes))
+	m.HandleFunc("GET /api/decks", s.user(s.handleDecks))
 	m.HandleFunc("GET /api/events", s.user(s.handleEvents))
 	m.HandleFunc("POST /api/events", s.user(s.handleNewEvent))
 	m.HandleFunc("GET /api/event/{id}", s.user(s.handleEvent))

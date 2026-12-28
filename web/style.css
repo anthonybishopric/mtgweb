@@ -144,6 +144,9 @@ a { color: var(--act); } a.button { display: block; text-align: center; text-dec
 .packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .6rem; padding: .6rem 0; } summary { cursor: pointer; color: var(--dim); }
 .draft { height: 100%; grid-template-rows: auto 1fr; } .draft .cols { grid-template-columns: 1fr 20rem; } .draft section { overflow: auto; padding: 6px; } .draft .grid { --card: clamp(104px, 11.5vw, 158px); gap: 12px; } .draft .card { cursor: pointer; } .draft .cards { overflow: visible; flex: none; } .draft h2 { margin: 0; }
 .tip { position: absolute; left: 50%; bottom: -6px; translate: -50% 0; background: var(--act); color: var(--act-ink); padding: 0 7px; font-weight: 700; }
+.sheet.mid { max-width: 46rem; } .past { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.past button { width: 100%; display: grid; grid-template-columns: 1fr auto 6.5rem; gap: 1rem; align-items: center; text-align: left; } .past small { display: block; color: var(--dim); font-weight: 400; } .past .what { min-width: 0; } .past .score { text-align: right; font-variant-numeric: tabular-nums; }
+.cols.deck { align-items: start; } .cols.deck .cards { max-height: none; overflow: visible; }
 .matches { padding: 0; list-style: none; display: grid; gap: 4px; } .matches li { display: flex; justify-content: space-between; background: var(--panel); padding: .6rem .8rem; }
 
 @media (max-width: 760px) {
@@ -151,6 +154,7 @@ a { color: var(--act); } a.button { display: block; text-align: center; text-dec
   body { overflow: auto; }
   .duel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; } .duel aside { grid-template-rows: auto; border-left: 0; padding: 8px; } .duel aside > :not(.ask, .stack) { display: none; } .stack:empty { display: none; } .ask { min-height: 5.4rem; gap: 5px; }
   .edge { grid-template-columns: auto 1fr auto; gap: 6px; padding: 4px; } .edge:not(:first-child) .zone .card { --card: 48px; } .pile { display: none; } .player { flex-direction: column; padding: 4px 8px; gap: 0; } .who { max-width: 70px; } .counts { display: none; } .phases li { padding: 2px 5px; font-size: .65rem; }
+  .past button { grid-template-columns: 1fr auto auto; gap: .7rem; }
   .cols { grid-template-columns: 1fr; } .decks { height: auto; } .cards { max-height: 60vh; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

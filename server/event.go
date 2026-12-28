@@ -5,6 +5,7 @@ import (
 	"math/rand/v2"
 	"net/http"
 	"slices"
+	"time"
 
 	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
@@ -84,19 +85,18 @@ type eventView struct {
 	Rounds  int                      `json:"rounds"`
 	Won     int                      `json:"won"`
 	Lost    int                      `json:"lost"`
+	Games   [3]int                   `json:"games"`            // won, lost and drawn
 	Colors  []string                 `json:"colors,omitempty"` // of everybody's deck, once it is over
 }
 
 func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 	v := &eventView{ID: id, Kind: e.Kind, Stage: e.Stage, Round: e.Round, Pool: e.Seats[0].Pool, Deck: e.Seats[0].Deck,
-		Cards: map[string]*limited.Card{}, Matches: e.Matches, Rounds: e.Rounds, Format: e.Format(), Given: e.Given}
+		Cards: map[string]*limited.Card{}, Matches: e.Matches, Rounds: e.Rounds, Format: e.Format(), Given: e.Given, Games: e.Games()}
 	v.Won, v.Lost = e.Record()
 	for _, c := range e.Sets {
-		x := setInfo{Code: c, Name: c}
+		x := setInfo{Code: c, Name: s.setName(c)}
 		if y := s.sets[c]; y != nil {
-			x.Name, x.Date = y.Name, y.Date
-		} else if y := s.cubes[c]; y != nil {
-			x.Name = y.Name
+			x.Date = y.Date
 		}
 		v.Sets = append(v.Sets, x)
 	}
@@ -175,6 +175,60 @@ func (s *Server) handleEvents(w http.ResponseWriter, r *http.Request, p *store.P
 		out = append(out, l)
 	}
 	reply(w, out, err)
+}
+
+// deckLine is a deck that somebody drafted, and how it did.
+type deckLine struct {
+	ID     string        `json:"id"`
+	Kind   string        `json:"kind"`
+	Sets   []string      `json:"sets"` // their names
+	Over   bool          `json:"over"`
+	Date   time.Time     `json:"date"` // when it was last played
+	Colors string        `json:"colors"`
+	Leads  []engine.Lead `json:"leads,omitempty"`
+	Won    int           `json:"won"` // matches
+	Lost   int           `json:"lost"`
+	Games  [3]int        `json:"games"` // won, lost and drawn
+}
+
+// handleDecks lists the decks a player has drafted, the latest first.
+func (s *Server) handleDecks(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	all, err := s.store.Events(p.ID, 1000)
+	out := []deckLine{}
+	for _, x := range all {
+		e := limited.Event{}
+		if err = json.Unmarshal(x.Data, &e); err != nil {
+			break
+		}
+		me := e.Seats[0]
+		if len(me.Deck) == 0 {
+			continue
+		}
+		var cards []*limited.Card
+		for _, n := range me.Deck {
+			cards = append(cards, s.limitedCard("", n))
+		}
+		l := deckLine{ID: x.ID, Kind: e.Kind, Over: e.Stage == "over", Date: x.Updated, Colors: limited.Colors(cards), Leads: me.Leads, Games: e.Games()}
+		l.Won, l.Lost = e.Record()
+		for _, c := range e.Sets {
+			if n := s.setName(c); !slices.Contains(l.Sets, n) {
+				l.Sets = append(l.Sets, n)
+			}
+		}
+		out = append(out, l)
+	}
+	slices.SortStableFunc(out, func(a, b deckLine) int { return b.Date.Compare(a.Date) })
+	reply(w, out, err)
+}
+
+// setName is the name of a set or a cube.
+func (s *Server) setName(code string) string {
+	if x := s.sets[code]; x != nil {
+		return x.Name
+	} else if x := s.cubes[code]; x != nil {
+		return x.Name
+	}
+	return code
 }
 
 func (s *Server) handleNewEvent(w http.ResponseWriter, r *http.Request, p *store.Player) {

@@ -122,6 +122,9 @@ func TestMatches(t *testing.T) {
 			t.Fatal("a result was counted wrongly")
 		}
 	}
+	if n := e.Games(); n != [3]int{4, 3, 1} {
+		t.Errorf("games are counted as %v", n)
+	}
 	won, lost := e.Record()
 	if e.Stage != "over" || won != 2 || lost != 1 || len(seen) != 3 {
 		t.Errorf("%s, won %d, lost %d, opponents %v", e.Stage, won, lost, seen)

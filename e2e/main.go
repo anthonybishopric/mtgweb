@@ -220,6 +220,19 @@ func commander() {
 	wait(`document.querySelector('.matches')`)
 	shot("event")
 	fmt.Println(js(`document.querySelector('.matches').innerText`))
+	past()
+}
+
+// past looks at the deck that was just played, from the list of all.
+func past() {
+	click("Back")
+	click("Past decks")
+	wait(`document.querySelector('.past button')`)
+	shot("past")
+	fmt.Println(js(`document.querySelector('.past').innerText`))
+	js(`document.querySelector('.past button').click()`)
+	wait(`document.querySelector('.cols.deck .cards button')`)
+	shot("past-deck")
 }
 
 func limited() {
@@ -232,6 +245,7 @@ func limited() {
 	duel("game-2")
 	wait(`document.querySelector('.matches')`)
 	fmt.Println(js(`document.querySelector('.matches').innerText`))
+	past()
 }
 
 func adventure() {

@@ -32,6 +32,7 @@ const home = guard(async () => {
     h('div.menu', null,
       btn('Draft and sealed', () => drafts.lobby(), '.main'),
       btn('Commander cube draft', () => drafts.lobby('commander')),
+      btn('Past decks', () => drafts.history()),
       adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => adv.duel ? toDuel(adv.duel.game, toMap) : toMap()),
       btn(adv ? 'Start a new adventure' : 'Start an adventure', () => { if (!adv || confirm('This replaces your current adventure. Continue?')) return newAdventure(); }),
       btn('Play against a friend', () => lobby(!!adv)),

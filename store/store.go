@@ -346,6 +346,7 @@ type Event struct {
 	ID, Player string
 	Data       []byte
 	Over       bool
+	Updated    time.Time
 }
 
 func (s *Store) AddEvent(id, player string, data []byte) error {
@@ -373,7 +374,7 @@ func (s *Store) Event(id string) (*Event, error) {
 
 // Events lists a player's events, the latest first.
 func (s *Store) Events(player string, limit int) (out []Event, err error) {
-	rows, err := s.db.Query(s.q(`SELECT id, player, data, over FROM events WHERE player = ? ORDER BY over, updated DESC LIMIT ?`), player, limit)
+	rows, err := s.db.Query(s.q(`SELECT id, player, data, over, updated FROM events WHERE player = ? ORDER BY over, updated DESC LIMIT ?`), player, limit)
 	if err != nil {
 		return nil, err
 	}
@@ -381,7 +382,7 @@ func (s *Store) Events(player string, limit int) (out []Event, err error) {
 	for rows.Next() {
 		var e Event
 		n := 0
-		if err := rows.Scan(&e.ID, &e.Player, &e.Data, &n); err != nil {
+		if err := rows.Scan(&e.ID, &e.Player, &e.Data, &n, &e.Updated); err != nil {
 			return nil, err
 		}
 		e.Over = n != 0

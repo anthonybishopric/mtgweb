@@ -104,7 +104,7 @@ func TestStore(t *testing.T) {
 		ok(t, s.SaveEvent("e", []byte("y"), true))
 		es, err := s.Events("a", 5)
 		ok(t, err)
-		if len(es) != 1 || string(es[0].Data) != "y" || !es[0].Over {
+		if len(es) != 1 || string(es[0].Data) != "y" || !es[0].Over || time.Since(es[0].Updated).Abs() > 24*time.Hour {
 			t.Errorf("events are %+v", es)
 		}
 		ok(t, s.EndSession("hash"))

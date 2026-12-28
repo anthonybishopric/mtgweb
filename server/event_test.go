@@ -3,6 +3,7 @@ package server
 import (
 	"encoding/json"
 	"testing"
+	"time"
 
 	"github.com/coder/websocket"
 
@@ -98,6 +99,18 @@ func TestEvent(t *testing.T) {
 	b.must("GET", "/api/events", nil, &all)
 	if len(all) != 1 || all[0].Stage != "over" {
 		t.Errorf("events are %+v", all)
+	}
+	var decks []deckLine
+	b.must("GET", "/api/decks", nil, &decks)
+	if len(decks) != 1 || !decks[0].Over || decks[0].Won != e.Won || decks[0].Lost != e.Lost || decks[0].Colors == "" || time.Since(decks[0].Date).Abs() > time.Hour {
+		t.Fatalf("decks are %+v", decks)
+	}
+	if n := decks[0].Games; n != e.Games || n[0]+n[1]+n[2] != games {
+		t.Errorf("%d games are counted as %v", games, n)
+	}
+	h.browser("Eve").must("GET", "/api/decks", nil, &decks)
+	if len(decks) != 0 {
+		t.Errorf("a stranger has %+v", decks)
 	}
 }
 
