@@ -106,7 +106,9 @@ func CanPair(a, b *Card) bool {
 		return !alone(b)
 	case b.Leads == 2:
 		return !alone(a)
-	case a.Partner != "" && a.Partner != "*" && (a.Partner == b.Name || a.Partner == b.Partner):
+	case a.Partner == engine.TheDoctor && b.Doctor, b.Partner == engine.TheDoctor && a.Doctor:
+		return true
+	case a.Partner != "" && a.Partner != "*" && a.Partner != engine.TheDoctor && (a.Partner == b.Name || a.Partner == b.Partner):
 		return true
 	}
 	return !alone(a) && !alone(b)

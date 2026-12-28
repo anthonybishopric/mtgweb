@@ -93,7 +93,8 @@ A cube is drafted the way the
   The Prismatic Piper.
 - Decks are 60 cards beside the commander. Any card may go in, but basic lands
   have to be of the commander's color identity. Two commanders can lead together
-  if each has one color or none.
+  if each has one color or none, or if a card says so: partners, and a Doctor's
+  companion with the Doctor.
 - Games start at 40 life, with a command zone, commander tax, and a loss at 21
   combat damage from one commander. Matches are one game, for two players.
 

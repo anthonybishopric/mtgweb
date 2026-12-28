@@ -149,9 +149,13 @@ func (d *CardDef) CanLead() int {
 }
 
 // Partner is "*" for a card that can lead together with any other that says so,
-// the name of the only card it partners with, or "".
+// TheDoctor for a Doctor's companion, the name of the only card it partners
+// with, or "".
 func (d *CardDef) Partner() string {
 	for _, k := range d.Keywords {
+		if k == "Doctor's companion" {
+			return TheDoctor
+		}
 		if n, a, ok := strings.Cut(k, ":"); n == "Partner" && !ok {
 			return "*"
 		} else if n == "Partner" || n == "Partner with" {
@@ -160,6 +164,15 @@ func (d *CardDef) Partner() string {
 		}
 	}
 	return ""
+}
+
+// TheDoctor is who a Doctor's companion can lead with.
+const TheDoctor = "the Doctor"
+
+// IsTheDoctor reports whether a card is a Time Lord Doctor and no other type of
+// creature, which is what a Doctor's companion asks for.
+func (d *CardDef) IsTheDoctor() bool {
+	return strings.Join(d.Types, " ") == "Legendary Creature Time Lord Doctor"
 }
 
 // ChoosesColor reports whether a card's colour is chosen before the game if it

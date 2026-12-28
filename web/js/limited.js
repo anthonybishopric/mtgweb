@@ -52,7 +52,7 @@ export function limited(screen, go) {
       h('input', { type: 'radio', name: 'cube', value: c.code, checked: c.code === cube, onchange: () => { cube = c.code; } }), h('b', null, c.name), h('span', null, `${c.size} cards`)))),
     h('ul.muted', null, h('li', null, 'Three packs of 20 cards, each with at least two commanders. You take two cards at a time.'),
       h('li', null, 'Your deck is 60 cards and your commander. Any card may go in, but basic lands have to be of your commander’s colors.'),
-      h('li', null, 'Two commanders can lead together if each has one color or none.'),
+      h('li', null, 'Two commanders can lead together if each has one color or none, or if a card says so, such as a Doctor’s companion.'),
       h('li', null, 'Everybody also gets Command Tower, Commander’s Sphere and The Prismatic Piper.')),
     ...cubes.map(c => h('p.muted', null, h('a', { href: c.from, target: '_blank', rel: 'noopener' }, `See the ${c.name} on CubeCobra`))));
     const pickKind = k => { kind = k; packs(); boosters.hidden = k === 'commander'; cubeList.hidden = !boosters.hidden; };

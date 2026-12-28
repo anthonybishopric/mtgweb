@@ -133,6 +133,11 @@ func TestLeads(t *testing.T) {
 		{lead("Peri Brown", "Coram, the Undertaker"), -1},
 		{lead("Emrakul, the Promised End", "Peri Brown"), 1},
 		{lead("Peri Brown", "Peri Brown"), -1},
+		{lead("Dan Lewis", "The Fifteenth Doctor"), 10},
+		{lead("The Fifteenth Doctor", "Peri Brown"), 11},
+		{lead("The Fifteenth Doctor", "Rat King, Verminister"), -1}, // no companion
+		{lead("Bill Potts", "Ace, Fearless Rebel"), 24},             // companions of one color each
+		{lead("Clara Oswald", "Dr. Leonard McCoy"), -1},             // a doctor, but not the Doctor
 		{lead("Haunted One"), -1},
 		{lead("Haunted One", "Peri Brown"), 5},
 		{lead("Haunted One", "Coram, the Undertaker"), -1},

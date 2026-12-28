@@ -54,7 +54,8 @@ export async function deckEditor({ title, owned, deck: names, save, back, tools,
   const identity = () => leads.reduce((c, l) => c | known(l.name).identity | (l.color || 0), 0);
   const bits = c => [1, 2, 4, 8, 16].filter(b => c & b).length;
   const free = c => c.partner === '*' || bits(c.identity || 0) < 2;
-  const pair = (a, b) => a.leads + b.leads < 4 && (a.leads === 2 ? free(b) : b.leads === 2 ? free(a) : a.partner && (a.partner === b.name || a.partner === b.partner) || free(a) && free(b));
+  const DOCTOR = 'the Doctor'; // what a Doctor's companion has for a partner
+  const pair = (a, b) => a.leads + b.leads < 4 && (a.leads === 2 ? free(b) : b.leads === 2 ? free(a) : a.partner === DOCTOR && b.doctor || b.partner === DOCTOR && a.doctor || a.partner && a.partner !== DOCTOR && (a.partner === b.name || a.partner === b.partner) || free(a) && free(b));
   const lead = n => { // beside the one there is, if they can be partners; otherwise in its place
     const with_ = leads.length === 1 && pair(known(leads[0].name), known(n)) ? leads : [];
     leads = [...with_, { name: n, color: known(n).chooses ? 1 : 0 }];
