@@ -6,6 +6,7 @@ import (
 	"math/rand"
 	"os"
 	"runtime/debug"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -27,10 +28,15 @@ func randomDeck(r *rand.Rand) (deck []string) {
 	if code := os.Getenv("SET"); code != "" {
 		names, colors, most = nil, r.Perm(5)[:3], 9
 		if b, err := os.ReadFile(code); err == nil {
-			for _, n := range strings.Split(strings.TrimSpace(string(b)), "\n") {
-				if d := c.DB.Get(n); d == nil {
+			for _, n := range strings.Split(string(b), "\n") {
+				n, _, _ = strings.Cut(strings.TrimSpace(n), " // ")
+				if n == "" || n[0] == '#' {
+					continue
+				}
+				if !slices.Contains(c.Names, n) {
 					panic("no card " + n)
-				} else if d.Is("Land") {
+				}
+				if c.DB.Get(n).Is("Land") {
 					lands = append(lands, n)
 				} else {
 					names = append(names, n)
