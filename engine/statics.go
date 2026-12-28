@@ -14,26 +14,60 @@ func init() {
 	for m, p := range map[string]string{
 		"Continuous": `Affected:valid AffectedDefined:who AddPower,AddToughness,SetPower,SetToughness:num AddKeyword:kw RemoveKeyword:kwbits
 			AddType:types AddColor,SetColor:colors RemoveCreatureTypes,RemoveCardTypes,RemoveLandTypes,RemoveAllAbilities,CharacteristicDefining
-			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:You
+			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:who AddHiddenKeyword:kw CantHaveKeyword:kwbits RemoveType:types
+			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner RaiseCost:cost MayPlayDontGrantZonePermissions
 			SetMaxHandSize:unlimited RaiseMaxHandSize:num AdjustLandPlays:unlimited MayPlay MayPlayWithoutManaCost MayLookAt:Player|You|True
 			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text`,
-		"CantAttack":                           "ValidCard:valid Target:valid",
+		"CantAttack":                           "ValidCard:valid Target:valid UnlessDefender:playerprop",
 		"CantBlock":                            "ValidCard:valid",
 		"CantAttack,CantBlock":                 "ValidCard:valid",
-		"CantAttack,CantBlock,CantBeActivated": "ValidCard:valid ValidSA:Activated|Activated.!ManaAbility",
-		"MustAttack":                           "ValidCreature:valid",
+		"CantAttack,CantBlock,CantBeActivated": "ValidCard:valid ValidSA:sa",
+		"CantAttack,CantBlock,CantTransform":   "ValidCard:valid",
+		"CantBlock,CantCrew":                   "ValidCard:valid",
+		"CantAttack,CantBlock,CantCrew":        "ValidCard:valid",
+		"CantCrew":                             "ValidCard:valid",
+		"CantTransform":                        "ValidCard:valid ExceptCause:text",
+		"MustAttack":                           "ValidCreature:valid MustAttack:who",
+		"AlternativeCost":                      "ValidCard:valid ValidPlayer,Activator:valid ValidSA:sa Cost:cost",
+		"OptionalCost":                         "ValidCard:valid ValidPlayer,Activator:valid ValidSA:spellsa Cost:cost ReduceColor:colors",
+		"Panharmonicon":                        "ValidMode:text ValidCard,ValidCause,ValidTarget,ValidSource,ValidPlayer,ValidActivator:valid Origin,Destination,ValidZone:zone CombatDamage",
+		"DisableTriggers":                      "ValidMode:text ValidCard,ValidCause,ValidTarget,ValidSource:valid Origin,Destination:zone",
+		"OptionalAttackCost":                   "ValidCard:valid Cost:cost Trigger:sub",
+		"CantAttackUnless":                     "ValidCard:valid Target:valid Cost:cost",
+		"CantBlockUnless":                      "ValidCard,Attacker:valid Cost:cost",
+		"AssignNoCombatDamage":                 "ValidCard:valid",
+		"AssignCombatDamageAsUnblocked":        "ValidCard:valid Optional",
+		"UntapOtherPlayer":                     "ValidCard:valid",
+		"ManaConvert":                          "ValidPlayer,ValidCard:valid ValidSA:sa ManaConversion:AnyType->AnyColor|AnyType->AnyType|AnyColor->AnyColor",
+		"TapPowerValue":                        "ValidCard:valid ValidSA:sa Value:num",
+		"IgnoreLandWalk":                       "ValidAttacker,ValidBlocker:valid ValidKeyword:text",
+		"CantDraw":                             "ValidPlayer:valid DrawLimit:num",
+		"CantAttach":                           "ValidCard,Target:valid",
+		"UnspentMana":                          "ValidPlayer:valid ManaType:colors",
+		"AttackRestrict":                       "MaxAttackers:num ValidDefender:valid",
+		"BlockRestrict":                        "MaxBlockers:num",
+		"NumLoyaltyAct":                        "ValidCard:valid Twice Additional:num",
+		"CantBeCopied":                         "ValidCard:valid",
+		"CantPayLife":                          "ValidPlayer:valid",
+		"CantLoseLife":                         "ValidPlayer:valid",
+		"CantLose":                             "ValidPlayer:valid",
+		"ActivateAbilityAsIfHaste":             "ValidCard:valid",
+		"IgnoreHexproof":                       "Activator,ValidEntity:valid",
+		"NoCleanupDamage":                      "ValidCard:valid",
+		"BlockTapped":                          "ValidCard:valid",
+		"CantExile":                            "ValidCard:valid",
 		"MustBlock":                            "ValidCreature:valid",
 		"CantBlockBy":                          "ValidAttacker,ValidBlocker:valid",
 		"MinMaxBlocker":                        "ValidCard:valid Min,Max:num",
 		"CanAttackDefender":                    "ValidCard:valid",
 		"CombatDamageToughness":                "ValidCard:valid",
-		"CantBeActivated":                      "ValidCard,Activator:valid ValidSA:Activated|Activated.!ManaAbility",
-		"CantTarget":                           "ValidTarget,ValidSource,Activator:valid",
-		"CantBeCast":                           "ValidCard,Caster:valid Origin:zone NumLimitEachTurn:num OnlySorcerySpeed",
-		"CastWithFlash":                        "ValidCard,Caster:valid ValidSA:Spell|Spell.Self",
+		"CantBeActivated":                      "ValidCard,Activator:valid ValidSA:sa Phases:phases",
+		"CantTarget":                           "ValidTarget,ValidSource,Activator:valid ValidSA:sa",
+		"CantBeCast":                           "ValidCard,Caster:valid Origin:zone NumLimitEachTurn:num OnlySorcerySpeed Phases:phases cmcGT:num",
+		"CastWithFlash":                        "ValidCard,Caster:valid ValidSA:sa",
 		"CantPlayLand":                         "ValidCard,Player:valid",
-		"ReduceCost":                           "ValidCard:valid Type:Spell Activator:valid Amount:num",
-		"RaiseCost":                            "ValidCard:valid Type:Spell Activator:valid Amount:num",
+		"ReduceCost":                           costShift,
+		"RaiseCost":                            costShift + " Cost:cost",
 		"CantGainLife":                         "ValidPlayer:valid",
 		"CantRegenerate":                       "ValidCard:valid",
 		"CantPreventDamage":                    "ValidSource:valid IsCombat",
@@ -44,6 +78,8 @@ func init() {
 		staticModes[m] = parseSpec(p + common)
 	}
 }
+
+const costShift = "ValidCard:valid Type:Spell|Ability Activator:valid Amount:num ValidSpell:sa ValidTarget:valid Relative,OnlyFirstSpell,IgnoreGeneric MinMana:num Color:pips Phases:phases"
 
 // about reports whether the card or player named by a static's parameter is
 // what it applies to. A parameter that is missing applies to everything.
@@ -92,7 +128,7 @@ func (g *Game) anyStaticOn(mode string, p, id int, d *CardDef, test func(l *live
 func (g *Game) restricted(mode string, id int) bool {
 	return g.anyStatic(mode, func(l *live) bool {
 		return (l.P.has("ValidCard") || l.P.has("ValidCreature") || l.src == id) &&
-			g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidCreature", g.ref(id)) && !l.P.has("Target")
+			g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidCreature", g.ref(id)) && !l.P.has("Target") && !l.P.has("UnlessDefender")
 	})
 }
 

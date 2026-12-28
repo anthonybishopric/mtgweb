@@ -11,7 +11,11 @@
 // code runs on the server and, as WebAssembly, in the browser.
 package engine
 
-import "maps"
+import (
+	"maps"
+	"slices"
+	"strings"
+)
 
 type Zone uint8
 
@@ -23,11 +27,13 @@ const (
 	Graveyard
 	Exile
 	StackZone
+	Phased    // on the battlefield, but treated as though it does not exist
+	Sideboard // outside the game
 )
 
-var zoneNames = map[string]Zone{"Library": Library, "Hand": Hand, "Battlefield": Battlefield, "Graveyard": Graveyard, "Exile": Exile, "Stack": StackZone}
+var zoneNames = map[string]Zone{"Library": Library, "Hand": Hand, "Battlefield": Battlefield, "Graveyard": Graveyard, "Exile": Exile, "Stack": StackZone, "Sideboard": Sideboard}
 
-func (z Zone) hidden() bool { return z == Library || z == Hand }
+func (z Zone) hidden() bool { return z == Library || z == Hand || z == Sideboard }
 
 type Phase uint8
 
@@ -87,8 +93,22 @@ type Card struct {
 	From  Zone   `json:"from,omitempty"`  // where it was before
 	Since int    `json:"since,omitempty"` // the turn it came to its zone
 	Did   uint16 `json:"did,omitempty"`   // what happened to it this turn
-	Mark  string `json:"mark,omitempty"`  // in exile: adventure, foretold or plotted; on the battlefield: monstrous, renowned and so on
+	Mark  string `json:"mark,omitempty"`  // words such as foretold, plotted, monstrous or prepared; see marked
 	Down  int    `json:"down,omitempty"`  // face down, except to this player plus one
+	Hit   int    `json:"hit,omitempty"`   // the last turn it attacked on
+	Pair  *Ref   `json:"pair,omitempty"`  // the creature it is soulbonded with
+	Back  int    `json:"back,omitempty"`  // while phased out: whose untap step returns it, plus one
+}
+
+// marked reports whether a card has been given a designation.
+func (c *Card) marked(w string) bool { return slices.Contains(strings.Fields(c.Mark), w) }
+
+func (c *Card) mark(w string, on bool) {
+	l := slices.DeleteFunc(strings.Fields(c.Mark), func(x string) bool { return x == w })
+	if on {
+		l = append(l, w)
+	}
+	c.Mark = strings.Join(l, " ")
 }
 
 // What a card did, or had done to it, this turn.
@@ -107,15 +127,16 @@ const (
 // Notes is what a card's own abilities have recorded on it. Notes are shared
 // between copies of a State, so change them only through Game.note.
 type Notes struct {
-	Mem    []Ref  `json:"mem,omitempty"`  // Forge's "Remembered"
-	With   []Ref  `json:"with,omitempty"` // cards it exiled
-	Imp    []Ref  `json:"imp,omitempty"`  // imprinted
-	Cards  []Ref  `json:"cards,omitempty"`
-	Player int    `json:"p,omitempty"` // the chosen player, plus one
-	Color  uint8  `json:"col,omitempty"`
-	Type   string `json:"type,omitempty"`
-	Name   string `json:"name,omitempty"`
-	N      int    `json:"n,omitempty"`
+	Mem    []Ref          `json:"mem,omitempty"`  // Forge's "Remembered"
+	With   []Ref          `json:"with,omitempty"` // cards it exiled
+	Imp    []Ref          `json:"imp,omitempty"`  // imprinted
+	Cards  []Ref          `json:"cards,omitempty"`
+	Player int            `json:"p,omitempty"` // the chosen player, plus one
+	Color  uint8          `json:"col,omitempty"`
+	Type   string         `json:"type,omitempty"`
+	Name   string         `json:"name,omitempty"`
+	N      int            `json:"n,omitempty"`
+	Vars   map[string]int `json:"vars,omitempty"` // amounts its abilities have stored; replaced, never written in place
 }
 
 // Last is what a permanent looked like as it left the battlefield.
@@ -135,6 +156,7 @@ type Last struct {
 type Player struct {
 	Name      string         `json:"name"`
 	Life      int            `json:"life"`
+	Start     int            `json:"start,omitempty"` // starting life
 	Poison    int            `json:"poison,omitempty"`
 	Counters  map[string]int `json:"cnt,omitempty"`  // energy and the like; replaced, never written in place
 	Cast      []Ref          `json:"cast,omitempty"` // spells cast this turn
@@ -142,7 +164,15 @@ type Player struct {
 	Hand      []int          `json:"hand"`
 	Grave     []int          `json:"grave"`
 	Exile     []int          `json:"exile"`
+	Side      []int          `json:"side,omitempty"`      // the cards this player owns outside the game
+	Marks     map[string]int `json:"marks,omitempty"`     // ring, speed, blessing and the like; replaced, never written in place
+	Now       int            `json:"now,omitempty"`       // the turn number of this player's latest turn
+	Prev      int            `json:"prev,omitempty"`      // and of the one before
+	Skip      int            `json:"skip,omitempty"`      // turns to miss
+	SpellsWas int            `json:"spellsWas,omitempty"` // spells cast in the turn before this one
+	LostWas   int            `json:"lostWas,omitempty"`   // life lost in the turn before this one
 	Pool      [6]int         `json:"pool"`
+	Keep      [6]int         `json:"keep"` // how much of it lasts until the turn ends
 	LandsLeft int            `json:"lands"`
 	Mulligans int            `json:"mull,omitempty"`
 	Full      bool           `json:"full,omitempty"` // stop at every priority
@@ -154,6 +184,9 @@ type Player struct {
 	Conceded  bool           `json:"conceded,omitempty"`
 	Turns     int            `json:"turns,omitempty"` // turns taken, this one included
 	Extra     int            `json:"extra,omitempty"` // extra turns to come
+	Spent     int            `json:"spent,omitempty"` // mana spent this turn
+	Dungeon   string         `json:"dungeon,omitempty"`
+	Room      string         `json:"room,omitempty"`
 }
 
 // Part is one node of a stack item's effect chain with the targets chosen for it.
@@ -204,6 +237,7 @@ type Effect struct {
 	LoseKW KW       `json:"losekw,omitempty"`
 	Drop   bool     `json:"drop,omitempty"`   // loses its creature types
 	NoCard bool     `json:"nocard,omitempty"` // loses its card types
+	NoLand bool     `json:"noland,omitempty"` // loses its land types
 	NonLeg bool     `json:"nonleg,omitempty"` // is not legendary
 	Copy   bool     `json:"copy,omitempty"`   // part of a copy effect, so it applies before anything else
 	Grants []Grant  `json:"grants,omitempty"`
@@ -214,6 +248,8 @@ type Effect struct {
 	Until  string   `json:"until"`           // "eot", "eoc" (end of combat), "next" (By's next turn) or "perm"
 	By     int      `json:"by"`
 	TS     int      `json:"ts"`
+	Blk    *Ref     `json:"blk,omitempty"`    // Ref must block this if it can
+	Blocks int      `json:"blocks,omitempty"` // how many more creatures it can block
 }
 
 type Attack struct {
@@ -237,6 +273,7 @@ type Lasting struct {
 	Until string   `json:"until"`
 	While *Ref     `json:"while,omitempty"`
 	Name  string   `json:"name,omitempty"` // for an emblem
+	Need  string   `json:"need,omitempty"` // it ends when Item.Own has none of these counters
 	TS    int      `json:"ts"`
 }
 
@@ -287,6 +324,23 @@ type State struct {
 	Rng      uint64    `json:"rng,omitempty"`
 	Over     bool      `json:"over"`
 	Winner   int       `json:"winner"` // -1 for a draw or while playing
+
+	Past    []Event `json:"past,omitempty"`    // what has happened this turn, for "if ... this turn"
+	Monarch int     `json:"monarch,omitempty"` // the player who is, plus one
+	Holder  int     `json:"holder,omitempty"`  // the player with the initiative, plus one
+	Title   [2]Ref  `json:"title"`             // the cards that made those
+	Day     string  `json:"day,omitempty"`     // "day" or "night" once it matters
+	Combats int     `json:"combats,omitempty"` // combat phases begun this turn
+	More    []Extra `json:"more,omitempty"`    // phases that have been added to this turn
+	Queue   []Phase `json:"queue,omitempty"`   // where the turn goes on, if not to the next phase in order
+	First   int     `json:"first,omitempty"`   // who took the first turn
+}
+
+// Extra is phases added to a turn: they happen once After ends. BeginCombat
+// stands for the whole combat phase.
+type Extra struct {
+	After Phase   `json:"after"`
+	Then  []Phase `json:"then"`
 }
 
 func cp[T any](s []T) []T {
@@ -303,8 +357,9 @@ func (s *State) Clone() *State {
 	n := *s
 	for i := range n.Players {
 		p := &n.Players[i]
-		p.Library, p.Hand, p.Grave, p.Exile = cp(p.Library), cp(p.Hand), cp(p.Grave), cp(p.Exile)
+		p.Library, p.Hand, p.Grave, p.Exile, p.Side = cp(p.Library), cp(p.Hand), cp(p.Grave), cp(p.Exile), cp(p.Side)
 	}
+	n.Past, n.More = cp(s.Past), cp(s.More)
 	n.Cards = cp(s.Cards)
 	for i := range n.Cards {
 		c := &n.Cards[i]

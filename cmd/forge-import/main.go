@@ -31,6 +31,7 @@ func main() {
 	out := flag.String("out", ".", "path to this repository")
 	top := flag.Int("top", 40, "how many missing features to list")
 	sets := flag.Bool("sets", false, "list how much of each set is playable")
+	flag.StringVar(&whyNot, "why", "", "say why each missing card of this set is missing")
 	world := flag.Bool("world", true, "import the adventure as well")
 	flag.Parse()
 	if *forge == "" {
@@ -95,6 +96,9 @@ func rarities(dir string) map[string]string {
 
 // Lines that only help Forge's own AI, deck builder or display.
 var noise = regexp.MustCompile(`(?m)^(#.*|(AI|DeckHints|DeckHas|DeckNeeds|SVar:(PlayMain1|RemAIDeck|RemRandomDeck|AIEvaluationModifier|BuffedBy|HasAttackEffect|HasCombatEffect|NonStackingAttachEffect|AntiBuffedBy)):.*)\n?`)
+
+// whyNot is the set whose missing cards are explained.
+var whyNot string
 
 func importCards(res, out string, top int) (map[string]bool, map[string][]string) {
 	db := engine.NewDB()

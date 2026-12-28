@@ -1,0 +1,567 @@
+package engine
+
+import (
+	"slices"
+	"strconv"
+	"strings"
+)
+
+// This file counts things that only some mechanics care about, above all what
+// has happened so far this turn.
+
+// kept are the events that are remembered until the turn ends.
+var kept = map[string]bool{}
+
+func init() {
+	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget CounterAdded
+		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime DiscardedAll Crewed RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
+		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast`) {
+		kept[m] = true
+	}
+}
+
+// past counts the events of a kind this turn that pass a test.
+func (g *Game) past(mode string, test func(e *Event) bool) (n int) {
+	for i := range g.S.Past {
+		if e := &g.S.Past[i]; e.Mode == mode && test(e) {
+			n++
+		}
+	}
+	return
+}
+
+// pastSum adds up their amounts instead.
+func (g *Game) pastSum(mode string, test func(e *Event) bool) (n int) {
+	g.past(mode, func(e *Event) bool {
+		if test(e) {
+			n += e.N
+		}
+		return false
+	})
+	return
+}
+
+// refFits tests a card or player from a past event against a filter.
+func (g *Game) refFits(f string, r *Ref, rc *rctx) bool {
+	if r == nil {
+		return false
+	}
+	if r.K == "p" {
+		return getFilter(f).player(g, r.I, rc)
+	}
+	return r.K == "c" && g.refMatches(getFilter(f), *r, rc)
+}
+
+func (g *Game) playerCounter(p int, kind string) int {
+	if strings.EqualFold(kind, "Poison") {
+		return g.S.Players[p].Poison
+	}
+	return g.S.Players[p].Counters[strings.ToUpper(kind)]
+}
+
+// cards wraps a count over cards that match a filter.
+func (n *number) filter(f string) *Filter {
+	fl := getFilter(f)
+	if fl.err != nil {
+		n.err = fl.err
+	}
+	n.uses = append(n.uses, fl.uses...)
+	return fl
+}
+
+func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp *Player) int) *number, choice func(func(g *Game, rc *rctx) bool, string) *number) *number {
+	flat := func(f func(g *Game, rc *rctx) int) *number {
+		return set(func(g *Game, rc *rctx, _, _ *Player) int { return f(g, rc) })
+	}
+	cast := func(f func(c *Cast) int) *number {
+		return flat(func(g *Game, rc *rctx) int {
+			if c := g.castOf(rc); c != nil {
+				return f(c)
+			}
+			return 0
+		})
+	}
+	switch arg {
+	case "TimesKicked":
+		return cast((*Cast).kicks)
+	case "Converge":
+		return cast(func(c *Cast) int { return colorCount(c.Colors) })
+	case "CastTotalManaSpent":
+		return cast(func(c *Cast) int { return c.Mana })
+	case "PhyrexianLife":
+		return cast(func(c *Cast) int { return c.Life })
+	case "StormCount":
+		return cast(func(c *Cast) int { return max(0, c.Storm-1) })
+	case "ResolvedThisTurn":
+		return flat(func(g *Game, rc *rctx) int {
+			if rc.it == nil {
+				return 0
+			}
+			return g.S.Cards[rc.src.I].Used["R"+rc.it.TKey+partKey(rc.it)]
+		})
+	case "Party":
+		return flat((*Game).party)
+	case "YourStartingLife":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return max(me.Start, 20) })
+	case "YourSpeed":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Marks["speed"] })
+	case "TotalOppPoisonCounters":
+		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return opp.Poison })
+	case "TotalCommanderCastFromCommandZone", "Mutates":
+		return flat(func(*Game, *rctx) int { return 0 })
+	case "Devoured":
+		return flat(func(g *Game, rc *rctx) int { return g.notes(rc.src).Vars["devoured"] })
+	case "ClassLevel":
+		return flat(func(g *Game, rc *rctx) int { return 1 + g.notes(rc.src).Vars["class"] })
+	case "LowerPT":
+		return flat(func(g *Game, rc *rctx) int { c := g.charsLast(rc.src); return min(c.P, c.T) })
+	case "TopOfLibraryCMC":
+		return set(func(g *Game, _ *rctx, me, _ *Player) int {
+			if len(me.Library) == 0 {
+				return 0
+			}
+			return g.CMC(me.Library[len(me.Library)-1])
+		})
+	case "MostCardName":
+		return flat(func(g *Game, rc *rctx) int {
+			return most(g, rc, "Permanent", func(id int) []string { return []string{g.name(id)} })
+		})
+	case "MostProminentCreatureType":
+		return flat(func(g *Game, rc *rctx) int {
+			return most(g, rc, "Creature.YouCtrl", func(id int) []string { return creatureWords(g.Chars(id)) })
+		})
+	case "CreaturesAttackedThisTurn":
+		return flat(func(g *Game, _ *rctx) int { return g.past("Attacks", func(*Event) bool { return true }) })
+	case "YouScryThisTurn":
+		return flat(func(g *Game, rc *rctx) int { return g.past("Scry", func(e *Event) bool { return e.Player == rc.you }) })
+	case "YouFaceDilemmaThisTurn":
+		return flat(func(g *Game, rc *rctx) int {
+			return g.past("FacesDilemma", func(e *Event) bool { return e.Player == rc.you })
+		})
+	case "OppDamageThisTurn", "MaxOppDamageThisTurn":
+		return flat(func(g *Game, rc *rctx) int { return g.hurt(1 - rc.you) })
+	case "TotalDamageDoneByThisTurn":
+		return flat(func(g *Game, rc *rctx) int {
+			return g.pastSum("DamageDone", func(e *Event) bool { return e.Source.I == rc.src.I })
+		})
+	case "EnchantedControllerCreatures":
+		return flat(func(g *Game, rc *rctx) int { return g.countValid(rc, "Creature.EnchantedControllerCtrl", Battlefield) })
+	case "Devotion.Chosen":
+		return flat(func(g *Game, rc *rctx) int { return g.devotion(rc.you, g.notes(rc.src).Color, Battlefield) })
+	case "Landfall":
+		return nil
+	}
+	switch {
+	case strings.HasPrefix(arg, "Chroma."):
+		return flat(func(g *Game, rc *rctx) int {
+			return g.devotion(rc.you, colorNames[strings.ToLower(arg[7:])], Battlefield)
+		})
+	case strings.HasPrefix(arg, "Bloodthirst "):
+		n.need(arg[12:])
+		return flat(func(g *Game, rc *rctx) int { return ternary(g.hurt(1-rc.you) > 0, g.amount(rc, arg[12:]), 0) })
+	case strings.HasPrefix(arg, "CastTotalManaSpent "):
+		t := arg[19:]
+		return cast(func(c *Cast) (n int) {
+			if t == "Snow" {
+				return c.Snow
+			}
+			for _, s := range c.Srcs {
+				if slices.Contains(strings.Fields(s), t) {
+					n++
+				}
+			}
+			return
+		})
+	case strings.HasPrefix(arg, "YourCounters"):
+		k := arg[12:]
+		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.playerCounter(rc.you, k) })
+	case arg == "RememberedNumber":
+		return flat(func(g *Game, rc *rctx) int { return g.notes(rc.src).Vars["RememberedNumber"] })
+	case strings.HasPrefix(arg, "NotedNumber"):
+		return flat(func(g *Game, rc *rctx) int { return g.notes(rc.src).Vars["NotedNumber"] })
+	case strings.HasPrefix(arg, "MostProminentCreatureType "):
+		n.filter(arg[26:])
+		return flat(func(g *Game, rc *rctx) int {
+			return most(g, rc, arg[26:], func(id int) []string { return creatureWords(g.Chars(id)) })
+		})
+	case strings.HasPrefix(arg, "CreaturesAttackedThisTurn "):
+		n.filter(arg[26:])
+		return flat(func(g *Game, rc *rctx) int {
+			return g.past("Attacks", func(e *Event) bool { return g.refFits(arg[26:], e.Card, rc) })
+		})
+	case strings.HasPrefix(arg, "Presence_"):
+		t, rest, _ := strings.Cut(arg[9:], ".")
+		return choice(func(g *Game, rc *rctx) bool {
+			return g.countValid(rc, t+".YouCtrl", Battlefield) > 0 || g.castOf(rc).times("Presence") > 0
+		}, rest)
+	case strings.HasPrefix(arg, "AltCost."):
+		return choice(func(g *Game, rc *rctx) bool { c := g.castOf(rc); return c != nil && strings.HasPrefix(c.How, "alt:") }, arg[8:])
+	case strings.HasPrefix(arg, "Random."):
+		f := strings.Split(arg, ".")
+		if len(f) != 3 {
+			return nil
+		}
+		n.need(f[1], f[2])
+		return flat(func(g *Game, rc *rctx) int {
+			lo, hi := g.amount(rc, f[1]), g.amount(rc, f[2])
+			return lo + g.S.rand(max(1, hi-lo+1))
+		})
+	case strings.HasPrefix(arg, "Adamant"): // "Adamant.Red.2.0" or "Adamant_2.Red.2.0"
+		k, rest, _ := strings.Cut(arg, ".")
+		col, rest, _ := strings.Cut(rest, ".")
+		want := 3
+		if _, x, ok := strings.Cut(k, "_"); ok {
+			want, _ = strconv.Atoi(x)
+		}
+		return choice(func(g *Game, rc *rctx) bool { return g.castOf(rc).spent(col) >= want }, rest)
+	case strings.HasPrefix(arg, "wasCastFrom"):
+		k, rest, _ := strings.Cut(arg, ".")
+		t := getFilter("Card." + k)
+		if t.err != nil {
+			return nil
+		}
+		return choice(func(g *Game, rc *rctx) bool { return g.refMatches(t, rc.src, rc) }, rest)
+	case strings.HasPrefix(arg, "IfCastInOwnMainPhase."):
+		return choice(func(g *Game, rc *rctx) bool {
+			return g.S.Active == rc.you && (g.S.Phase == Main1 || g.S.Phase == Main2) && g.castOf(rc) != nil
+		}, arg[21:])
+	case strings.HasPrefix(arg, "ThisTurnCast_"), strings.HasPrefix(arg, "LastTurnCast_"):
+		fl := n.filter(arg[13:])
+		if arg[0] == 'L' {
+			return nil
+		}
+		return flat(func(g *Game, rc *rctx) (k int) {
+			for p := range g.S.Players {
+				for _, r := range g.S.Players[p].Cast {
+					// Whoever cast it controlled it then, wherever it is now.
+					c := &g.S.Cards[r.I]
+					was := c.Ctrl
+					c.Ctrl = p
+					if fl.card(g, r.I, rc) {
+						k++
+					}
+					c.Ctrl = was
+				}
+			}
+			return
+		})
+	case strings.HasPrefix(arg, "LeftGraveyardThisTurn "), strings.HasPrefix(arg, "LeftBattlefieldThisTurn "):
+		k, f, _ := strings.Cut(arg, " ")
+		z := ternary(strings.HasPrefix(k, "LeftG"), Graveyard, Battlefield)
+		n.filter(f)
+		return flat(func(g *Game, rc *rctx) int {
+			return g.past("ChangesZone", func(e *Event) bool { return e.From == z && g.leftFits(f, e, rc) })
+		})
+	case arg == "LeftGraveyardThisTurn":
+		return flat(func(g *Game, rc *rctx) int {
+			return g.past("ChangesZone", func(e *Event) bool { return e.From == Graveyard && e.Player == rc.you })
+		})
+	case strings.HasPrefix(arg, "NumDamageThisTurn "): // how many sources matching one filter hurt something matching the other
+		f := strings.Split(arg[18:], " ")
+		if len(f) != 2 {
+			return nil
+		}
+		n.filter(strings.ReplaceAll(f[0], "Emblem.YouCtrl", "Card.YouCtrl"))
+		n.filter(f[1])
+		return flat(func(g *Game, rc *rctx) int {
+			seen := map[Ref]bool{}
+			g.past("DamageDone", func(e *Event) bool {
+				if g.refFits(f[0], e.Source, rc) && g.refFits(f[1], e.Target, rc) {
+					seen[*e.Source] = true
+				}
+				return false
+			})
+			return len(seen)
+		})
+	case strings.HasPrefix(arg, "CountersAddedThisTurn "): // kind, who put them, on what
+		f := strings.SplitN(arg[22:], " ", 3)
+		if len(f) != 3 {
+			return nil
+		}
+		n.filter(f[1])
+		n.filter(f[2])
+		return flat(func(g *Game, rc *rctx) int {
+			return g.pastSum("CounterAdded", func(e *Event) bool {
+				return (f[0] == "Any" || f[0] == e.Text) && getFilter(f[1]).player(g, e.Source.I, rc) && g.refFits(f[2], e.Card, rc)
+			})
+		})
+	case strings.HasPrefix(arg, "LastStateBattlefieldWithFallback "), strings.HasPrefix(arg, "LastStateGraveyardWithFallback "):
+		k, f, _ := strings.Cut(arg, " ")
+		z := ternary(strings.Contains(k, "Grave"), Graveyard, Battlefield)
+		n.filter(f)
+		return flat(func(g *Game, rc *rctx) int {
+			k := g.countValid(rc, f, z)
+			if z == Battlefield && rc.it != nil && rc.it.Trig != nil && rc.it.Trig.From == z { // things that left together count
+				seq := rc.it.Trig.Seq
+				k += g.past("ChangesZone", func(e *Event) bool { return e.From == z && e.Seq >= seq-1 && e.Seq <= seq+1 && g.leftFits(f, e, rc) })
+			}
+			return k
+		})
+	case strings.HasPrefix(arg, "Valid$CreatureType"):
+		return nil
+	case strings.HasPrefix(arg, "ValidAll "), strings.HasPrefix(arg, "ValidCommand "):
+		_, f, _ := strings.Cut(arg, " ")
+		n.filter(f)
+		if arg[5] == 'C' {
+			return flat(func(*Game, *rctx) int { return 0 })
+		}
+		return flat(func(g *Game, rc *rctx) (k int) {
+			for _, z := range []Zone{Battlefield, Hand, Graveyard, Exile, Library, StackZone} {
+				k += g.countValid(rc, f, z)
+			}
+			return
+		})
+	}
+	return nil
+}
+
+func partKey(it *Item) string {
+	if len(it.Parts) > 0 {
+		return it.Parts[0].Key
+	}
+	return ""
+}
+
+// leftFits tests a card that has left a zone as it was there.
+func (g *Game) leftFits(f string, e *Event, rc *rctx) bool {
+	c := &g.S.Cards[e.Card.I]
+	if e.From != Battlefield || c.Last == nil {
+		return getFilter(f).card(g, e.Card.I, rc)
+	}
+	x := *rc
+	x.last = true
+	return getFilter(f).card(g, e.Card.I, &x)
+}
+
+// hurt is how much damage a player has been dealt this turn.
+func (g *Game) hurt(p int) int {
+	return g.pastSum("DamageDone", func(e *Event) bool { return *e.Target == PlayerRef(p) })
+}
+
+func colorCount(c uint8) (n int) {
+	for b := uint8(1); b <= Green; b <<= 1 {
+		if c&b != 0 {
+			n++
+		}
+	}
+	return
+}
+
+// spent is how much mana of a colour was spent to cast something.
+func (c *Cast) spent(color string) int {
+	if c == nil {
+		return 0
+	}
+	b := colorNames[strings.ToLower(color)]
+	for i := range c.Each {
+		if b == 1<<i {
+			return c.Each[i]
+		}
+	}
+	return 0
+}
+
+func (g *Game) devotion(p int, col uint8, z Zone) (n int) {
+	for _, id := range g.zoneCards(z) {
+		if g.S.Cards[id].Ctrl == p {
+			for _, x := range g.def(id).Cost.Pips {
+				if x&col != 0 {
+					n++
+				}
+			}
+		}
+	}
+	return
+}
+
+// most is the size of the largest group of matching permanents that share a word.
+func most(g *Game, rc *rctx, f string, words func(id int) []string) (best int) {
+	m := map[string]int{}
+	for _, id := range g.matching(rc, f, Battlefield) {
+		for _, w := range words(id) {
+			m[w]++
+			best = max(best, m[w])
+		}
+	}
+	return
+}
+
+// party is how many of Cleric, Rogue, Warrior and Wizard a player's creatures
+// can stand for, one each.
+func (g *Game) party(rc *rctx) int {
+	var can [][]int
+	for _, id := range g.matching(rc, "Creature.YouCtrl", Battlefield) {
+		var l []int
+		for i, t := range []string{"Cleric", "Rogue", "Warrior", "Wizard"} {
+			if g.Chars(id).Is(t) {
+				l = append(l, i)
+			}
+		}
+		can = append(can, l)
+	}
+	taken := [4]int{-1, -1, -1, -1}
+	var place func(i int, seen *[4]bool) bool
+	place = func(i int, seen *[4]bool) bool {
+		for _, r := range can[i] {
+			if !seen[r] {
+				seen[r] = true
+				if taken[r] < 0 || place(taken[r], seen) {
+					taken[r] = i
+					return true
+				}
+			}
+		}
+		return false
+	}
+	n := 0
+	for i := range can {
+		if place(i, &[4]bool{}) {
+			n++
+		}
+	}
+	return n
+}
+
+// moreRefNumber compiles rarer things counted about one card or player.
+func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
+	player := func(f func(g *Game, rc *rctx, p int) int) func(*Game, *rctx, Ref) int {
+		return func(g *Game, rc *rctx, r Ref) int {
+			if r.K != "p" {
+				return 0
+			}
+			return f(g, rc, r.I)
+		}
+	}
+	mine := func(mode, f string) func(*Game, *rctx, Ref) int {
+		if f != "" && getFilter(f).err != nil {
+			return nil
+		}
+		return player(func(g *Game, rc *rctx, p int) int {
+			return g.past(mode, func(e *Event) bool { return e.Player == p && (f == "" || g.refFits(f, e.Card, rc)) })
+		})
+	}
+	k, f, _ := strings.Cut(what, " ")
+	switch k {
+	case "SacrificedThisTurn":
+		return mine("Sacrificed", f)
+	case "CardsDiscardedThisTurn":
+		return mine("Discarded", f)
+	case "LandsPlayed":
+		return mine("LandPlayed", "")
+	case "AttackersDeclared":
+		return mine("Attacks", f)
+	case "DamageThisTurn":
+		return player(func(g *Game, _ *rctx, p int) int { return g.hurt(p) })
+	case "LifeLostLastTurn":
+		return player(func(g *Game, _ *rctx, p int) int { return g.S.Players[p].LostWas })
+	case "CreaturesInPlay":
+		return player(func(g *Game, _ *rctx, p int) int { return g.countValid(&rctx{you: p}, "Creature.YouCtrl", Battlefield) })
+	case "DomainPlayer":
+		return player(func(g *Game, rc *rctx, p int) int { x := *rc; x.you = p; return getNumber("Count$Domain").f(g, &x) })
+	case "OpponentsAttackedThisTurn", "OpponentsAttackedThisCombat":
+		return player(func(g *Game, _ *rctx, p int) int {
+			return min(1, g.past("Attacks", func(e *Event) bool { return e.Player == p && *e.Target == PlayerRef(1-p) }))
+		})
+	case "TimesKicked", "CastTotalManaSpent", "Converge":
+		if f != "" {
+			return nil
+		}
+		return func(g *Game, rc *rctx, r Ref) int {
+			if r = g.asCard(r); r.K != "c" {
+				return 0
+			}
+			c := g.S.Cards[r.I].Cast
+			if l := g.lastOf(r); l != nil {
+				c = l.Cast
+			}
+			if c == nil {
+				return 0
+			}
+			switch k {
+			case "TimesKicked":
+				return c.kicks()
+			case "Converge":
+				return colorCount(c.Colors)
+			}
+			return c.Mana
+		}
+	case "CardNumTypes":
+		return func(g *Game, rc *rctx, r Ref) int { return overRefs("CardTypes")(g, rc, []Ref{g.asCard(r)}) }
+	}
+	if c, ok := strings.CutPrefix(what, "Counters."); ok {
+		return player(func(g *Game, _ *rctx, p int) int { return g.playerCounter(p, c) })
+	}
+	if c, ok := strings.CutPrefix(what, "HasProperty"); ok {
+		fl := getFilter("Player." + c)
+		if fl.err != nil || len(fl.uses) > 0 {
+			return nil
+		}
+		return player(func(g *Game, rc *rctx, p int) int { return ternary(fl.player(g, p, rc), 1, 0) })
+	}
+	if z, ok := strings.CutPrefix(k, "Valid"); ok && f != "" { // cards a player has somewhere
+		zs := []Zone{Battlefield}
+		if z != "" {
+			zs = nil
+			for _, n := range strings.Split(z, ",") {
+				if zoneNames[n] == NoZone {
+					return nil
+				}
+				zs = append(zs, zoneNames[n])
+			}
+		}
+		if getFilter(f).err != nil {
+			return nil
+		}
+		return player(func(g *Game, rc *rctx, p int) (n int) {
+			for _, z := range zs {
+				for _, id := range g.matching(rc, f, z) {
+					if c := &g.S.Cards[id]; ternary(z == Battlefield, c.Ctrl, c.Owner) == p {
+						n++
+					}
+				}
+			}
+			return
+		})
+	}
+	return nil
+}
+
+// mark gives a player a lasting distinction.
+func (g *Game) markPlayer(p int, what string, n int) {
+	m := map[string]int{}
+	for k, v := range g.S.Players[p].Marks {
+		m[k] = v
+	}
+	m[what] = n
+	g.S.Players[p].Marks = m
+	g.touch()
+	g.event(Event{Mode: "Mark", Player: p, Text: what, N: n})
+}
+
+// setVar stores an amount on a card for its other abilities.
+func (g *Game) setVar(r Ref, name string, n int) {
+	if r.K != "c" {
+		return
+	}
+	x := g.note(r)
+	m := map[string]int{}
+	for k, v := range x.Vars {
+		m[k] = v
+	}
+	m[name] = n
+	x.Vars = m
+}
+
+// isIn reports whether a card is one of those a name stands for.
+func (g *Game) isIn(rc *rctx, id int, who string) bool {
+	return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool { r = g.asCard(r); return r.K == "c" && r.I == id })
+}
+
+func creatureWords(c *Chars) (out []string) {
+	for _, t := range c.Types {
+		if creatureType(t) {
+			out = append(out, t)
+		}
+	}
+	return
+}

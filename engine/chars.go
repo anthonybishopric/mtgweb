@@ -197,17 +197,25 @@ func (g *Game) recompute() {
 		c := &s.Cards[id]
 		d := g.def(id)
 		g.ch[id] = d.base
+		if c.Mark != "" || d.Is("Room") {
+			g.applyMarks(id)
+		}
 		for _, x := range d.Statics {
+			if g.ch[id].NoAbil {
+				break
+			}
 			if zoneIn(x.P.or("EffectZone", "Battlefield"), Battlefield) {
 				g.live = append(g.live, live{x, rctx{src: g.ref(id), you: c.Ctrl, def: x.Def}, c.TS, id})
 			}
 		}
 	}
 	for p := range s.Players {
-		for _, id := range s.Players[p].Grave {
-			for _, x := range g.def(id).Statics {
-				if x.P["EffectZone"] == "Graveyard" {
-					g.live = append(g.live, live{x, rctx{src: g.ref(id), you: p, def: x.Def}, 0, id})
+		for _, in := range [][]int{s.Players[p].Grave, s.Players[p].Exile, s.Players[p].Hand} {
+			for _, id := range in {
+				for _, x := range g.def(id).Statics {
+					if z := x.P["EffectZone"]; z != "" && z != "All" && zoneIn(z, s.Cards[id].Zone) {
+						g.live = append(g.live, live{x, rctx{src: g.ref(id), you: p, def: x.Def}, 0, id})
+					}
 				}
 			}
 		}
@@ -248,6 +256,15 @@ func (g *Game) recompute() {
 	}
 	for i := range cs {
 		g.changeAbilities(&cs[i])
+	}
+	for _, id := range s.Field { // counters that stand for keywords
+		for k, n := range s.Cards[id].Counters {
+			if w := counterWords[k]; n > 0 && w != "" {
+				kw, _, more := splitKeywords(w)
+				g.ch[id].KW |= kw
+				g.ch[id].Extra = append(slices.Clip(g.ch[id].Extra), more...)
+			}
+		}
 	}
 	// Static abilities that were just granted or lost.
 	for _, id := range s.Field {
@@ -298,9 +315,11 @@ func (g *Game) recompute() {
 		}
 	}
 	for _, id := range s.Field {
-		if n := s.Cards[id].Counters; n != nil {
-			g.ch[id].P += n["P1P1"] - n["M1M1"]
-			g.ch[id].T += n["P1P1"] - n["M1M1"]
+		for k, n := range s.Cards[id].Counters {
+			if p, t, ok := sizeCounter(k); ok {
+				g.ch[id].P += p * n
+				g.ch[id].T += t * n
+			}
 		}
 	}
 	for i := range cs {
@@ -318,6 +337,42 @@ func (g *Game) recompute() {
 				g.alter(id).P += dp
 				g.alter(id).T += dt
 			}
+		}
+	}
+	for _, id := range s.Field {
+		if c := &g.ch[id]; c.Has(Swapped) {
+			c.P, c.T = c.T, c.P
+		}
+	}
+}
+
+// sizeCounter reads counters such as P1P1, M1M1 or P0P2.
+func sizeCounter(k string) (p, t int, ok bool) {
+	if len(k) != 4 || k[1] < '0' || k[1] > '9' || k[3] < '0' || k[3] > '9' || k[0] != 'P' && k[0] != 'M' || k[2] != 'P' && k[2] != 'M' {
+		return
+	}
+	p, t = int(k[1]-'0'), int(k[3]-'0')
+	return ternary(k[0] == 'M', -p, p), ternary(k[2] == 'M', -t, t), true
+}
+
+// applyMarks gives a permanent what comes with its designations.
+func (g *Game) applyMarks(id int) {
+	c, ch := &g.S.Cards[id], &g.ch[id]
+	if c.marked("suspected") {
+		ch.KW |= Menace | CantBlock
+	}
+	if n := g.S.Players[c.Ctrl].Marks["ring"]; c.marked("ringbearer") && n > 0 {
+		ch.Types = union(ch.Types, []string{"Legendary"})
+		for i := 1; i <= n; i++ {
+			ch.Extra = append(slices.Clip(ch.Extra), Grant{K: "K", Def: "kw:Ring " + strconv.Itoa(i)})
+		}
+	}
+	if ch.Is("Room") {
+		a, b := c.marked("door1"), c.marked("door2")
+		if a && b {
+			ch.Extra = append(slices.Clip(ch.Extra), Grant{K: "K", Def: g.door(id, 2-c.Side).Key})
+		} else if !a && !b && c.Down == 0 {
+			ch.NoAbil = true
 		}
 	}
 }
@@ -344,8 +399,15 @@ func (g *Game) affected(x *change) []int {
 		}
 	}
 	switch p["AffectedDefined"] {
-	case "Self":
-		in = []int{x.l.src}
+	case "Self", "EffectSource":
+		in = []int{rc.src.I}
+	case "AttachedBy", "AttachedBy Self", "Remembered", "Targeted", "Valid Card.IsRemembered", "PairedWith", "TriggeredCard":
+		in = nil
+		for _, r := range g.defined(rc, p["AffectedDefined"]) {
+			if r.K == "c" && g.S.Cards[r.I].Z == r.Z {
+				in = append(in, r.I)
+			}
+		}
 	case "Enchanted", "Equipped":
 		in = nil
 		if a := g.attachedTo(rc.src); a != nil && a.K == "c" && g.S.Cards[a.I].Zone == Battlefield {
@@ -410,16 +472,16 @@ func (g *Game) changeTypes(x *change) {
 		}
 	}
 	if e := x.e; e != nil {
-		if e.Drop || e.NoCard || e.NonLeg || len(e.Types) > 0 || e.Color != 0 || e.Paint {
-			apply(g.alter(e.Ref.I), e.Drop, e.NoCard, false, e.NonLeg, e.Types, e.Color, e.Paint)
+		if e.Drop || e.NoLand || e.NoCard || e.NonLeg || len(e.Types) > 0 || e.Color != 0 || e.Paint {
+			apply(g.alter(e.Ref.I), e.Drop, e.NoCard, e.NoLand, e.NonLeg, e.Types, e.Color, e.Paint)
 		}
 		return
 	}
 	p := x.l.P
-	if !p.has("AddType") && !p.has("AddColor") && !p.has("SetColor") && !p.has("RemoveCreatureTypes") && !p.has("RemoveLandTypes") && !p.has("RemoveCardTypes") {
+	if !p.has("AddType") && !p.has("AddColor") && !p.has("SetColor") && !p.has("RemoveCreatureTypes") && !p.has("RemoveLandTypes") && !p.has("RemoveCardTypes") && !p.has("RemoveType") {
 		return
 	}
-	add := names(p["AddType"])
+	add := g.typeNames(&x.l.rc, p["AddType"])
 	col, paint := parseColors(p["AddColor"]), false
 	if v, ok := p["SetColor"]; ok {
 		col, paint = parseColors(v), true
@@ -427,9 +489,33 @@ func (g *Game) changeTypes(x *change) {
 			col = g.notes(x.l.rc.src).Color
 		}
 	}
+	gone := names(p["RemoveType"])
 	for _, id := range g.affected(x) {
-		apply(g.alter(id), p.is("RemoveCreatureTypes"), p.is("RemoveCardTypes"), p.is("RemoveLandTypes"), false, add, col, paint)
+		c := g.alter(id)
+		if gone != nil {
+			c.Types = slices.DeleteFunc(slices.Clone(c.Types), func(t string) bool { return slices.Contains(gone, t) })
+		}
+		apply(c, p.is("RemoveCreatureTypes"), p.is("RemoveCardTypes"), p.is("RemoveLandTypes"), false, add, col, paint)
 	}
+}
+
+// typeNames reads a list of types to add, some of which stand for others.
+func (g *Game) typeNames(rc *rctx, s string) (out []string) {
+	for _, t := range names(s) {
+		switch t {
+		case "ChosenType":
+			if n := g.notes(rc.src).Type; n != "" {
+				out = append(out, n)
+			}
+		case "AllBasicLandType":
+			out = append(out, basicTypes...)
+		case "AllNonBasicLandType":
+			out = append(out, "Cave", "Desert", "Gate", "Lair", "Locus", "Mine", "Power-Plant", "Sphere", "Tower", "Town", "Urza's")
+		default:
+			out = append(out, t)
+		}
+	}
+	return
 }
 
 func (g *Game) changeAbilities(x *change) {
@@ -452,18 +538,50 @@ func (g *Game) changeAbilities(x *change) {
 	}
 	p := x.l.P
 	has := false
-	for _, k := range []string{"AddKeyword", "RemoveKeyword", "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect", "RemoveAllAbilities"} {
+	for _, k := range []string{"AddKeyword", "RemoveKeyword", "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect", "RemoveAllAbilities", "AddHiddenKeyword", "CantHaveKeyword", "Goad", "AddAllCreatureTypes"} {
 		has = has || p.has(k)
 	}
 	if !has {
 		return
 	}
-	kw, text, extra := splitKeywords(p["AddKeyword"])
-	lose, _, _ := splitKeywords(p["RemoveKeyword"])
+	kw, text, extra := splitKeywords(g.fillKeyword(&x.l.rc, p["AddKeyword"]+" & "+p["AddHiddenKeyword"]))
+	lose, _, _ := splitKeywords(p["RemoveKeyword"] + " & " + p["CantHaveKeyword"])
+	if p.is("Goad") {
+		kw |= Goaded
+	}
+	if p.is("AddAllCreatureTypes") {
+		kw |= Changeling
+	}
 	extra = append(extra, grants(x.l.Def, p, "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect")...)
 	for _, id := range g.affected(x) {
 		apply(g.alter(id), p.is("RemoveAllAbilities"), lose, kw, text, extra)
 	}
+}
+
+// counter is how many counters of a kind a permanent has, or last had.
+func (g *Game) counter(r Ref, k string) int {
+	if r.K != "c" {
+		return 0
+	}
+	if l := g.lastOf(r); l != nil {
+		return l.Counters[k]
+	}
+	return g.S.Cards[r.I].Counters[k]
+}
+
+// fillKeyword puts what was chosen into a keyword such as "Protection:Card.ChosenColor".
+func (g *Game) fillKeyword(rc *rctx, s string) string {
+	if !strings.Contains(s, "hosen") {
+		return s
+	}
+	n := g.notes(rc.src)
+	col := "none"
+	for k, v := range colorNames {
+		if v == n.Color && len(k) > 1 {
+			col = k
+		}
+	}
+	return strings.NewReplacer("Card.ChosenColor", "Card."+strings.ToUpper(col[:1])+col[1:], "ChosenColor", strings.ToUpper(col[:1])+col[1:], "chosenColor", col, "Card.ChosenType", "Card."+n.Type, "ChosenType", n.Type, "ChosenName", "named"+n.Name).Replace(s)
 }
 
 // grants lists the abilities that four parameters name: activated, triggered,
@@ -544,6 +662,21 @@ func (g *Game) presentOK(rc *rctx, p Params) bool {
 	if p.is("PlayerTurn") && g.S.Active != rc.you || p.is("OpponentTurn") && g.S.Active == rc.you {
 		return false
 	}
+	if c, ok := p["If"]; ok && !conditions[c](g, rc) {
+		return false
+	}
+	if n, ok := p["Station"]; ok && n != "True" && g.counter(rc.src, "CHARGE") < g.amount(rc, n) {
+		return false
+	}
+	if v, ok := p["CheckSecondSVar"]; ok && !compare(g, rc, g.amount(rc, v), p.or("SecondSVarCompare", "GE1")) {
+		return false
+	}
+	if v, ok := p["DayTime"]; ok && v != map[string]string{"": "Neither", "day": "Day", "night": "Night"}[g.S.Day] {
+		return false
+	}
+	if w, ok := p["CheckDefinedPlayer"]; ok && len(g.defined(rc, w)) == 0 {
+		return false
+	}
 	for _, n := range []string{"", "2"} {
 		f, ok := p["IsPresent"+n]
 		if !ok {
@@ -557,8 +690,18 @@ func (g *Game) presentOK(rc *rctx, p Params) bool {
 				}
 			}
 		} else {
+			who := g.defined(rc, p["PresentPlayer"])
 			for _, z := range strings.Split(p.or("PresentZone", "Battlefield"), ",") {
-				k += g.countValid(rc, f, zoneNames[z])
+				if who == nil {
+					k += g.countValid(rc, f, zoneNames[z])
+					continue
+				}
+				for _, id := range g.matching(rc, f, zoneNames[z]) {
+					c := &g.S.Cards[id]
+					if slices.Contains(who, PlayerRef(ternary(c.Zone == Battlefield, c.Ctrl, c.Owner))) {
+						k++
+					}
+				}
 			}
 		}
 		if !compare(g, rc, k, p.or("PresentCompare"+n, "GE1")) {
@@ -593,8 +736,11 @@ func (g *Game) control() {
 		l := &g.live[i]
 		if l.Mode == "Continuous" && l.P["GainControl"] != "" {
 			x := change{l: l}
-			for _, id := range g.affected(&x) {
-				set(id, l.rc.you, l.ts)
+			ids := g.affected(&x)
+			for _, r := range g.defined(&l.rc, l.P["GainControl"]) {
+				for _, id := range ids {
+					set(id, r.I, l.ts)
+				}
 			}
 		}
 	}
@@ -608,6 +754,7 @@ func (g *Game) control() {
 			c.Ctrl, c.Sick = p, true
 			g.leaveCombat(id)
 			g.touch()
+			g.trigger(Event{Mode: "ChangesController", Card: refp(g.ref(id)), Player: 1 - p})
 		}
 	}
 }

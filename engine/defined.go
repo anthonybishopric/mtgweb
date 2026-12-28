@@ -65,6 +65,9 @@ func compileDefined(name string) who {
 			return
 		}
 	}
+	if f := definedNames[name]; f != nil {
+		return f
+	}
 	if k, f, ok := strings.Cut(name, " "); ok {
 		z, ok := strings.CutPrefix(k, "Valid")
 		zone := Battlefield
@@ -91,7 +94,7 @@ func compileDefined(name string) who {
 		}
 	}
 	if base, props, ok := strings.Cut(name, "."); ok {
-		if base == "Player" || base == "Opponent" {
+		if base == "Player" || base == "Opponent" || base == "You" {
 			fl := getFilter(name)
 			if fl.err != nil || len(fl.players) == 0 {
 				return nil
@@ -111,11 +114,24 @@ func compileDefined(name string) who {
 		}
 		return func(g *Game, rc *rctx) (out []Ref) {
 			for _, r := range f(g, rc) {
-				if r.K == "c" && g.refMatches(fl, r, rc) {
+				if r = g.asCard(r); r.K == "c" && g.refMatches(fl, r, rc) {
 					out = append(out, r)
 				}
 			}
 			return
+		}
+	}
+	if n, ok := strings.CutPrefix(name, "Non"); ok { // the players who are not that one
+		if f := compileDefined(n); f != nil {
+			return func(g *Game, rc *rctx) (out []Ref) {
+				not := f(g, rc)
+				for _, p := range []int{g.S.Active, 1 - g.S.Active} {
+					if !slices.Contains(not, PlayerRef(p)) {
+						out = append(out, PlayerRef(p))
+					}
+				}
+				return
+			}
 		}
 	}
 	for _, s := range []string{"Controller", "Owner"} {
@@ -189,6 +205,14 @@ func init() {
 				return nil
 			}
 			return one(f(rc.it.Trig))
+		}
+	}
+	trigAll := func(f func(e *Event) []Ref) who {
+		return func(_ *Game, rc *rctx) []Ref {
+			if rc.it == nil || rc.it.Trig == nil {
+				return nil
+			}
+			return f(rc.it.Trig)
 		}
 	}
 	rep := func(f func(e *Event) *Ref) who {
@@ -302,12 +326,59 @@ func init() {
 		"ReplacedTarget": rep(func(e *Event) *Ref { return e.Target }),
 		"ReplacedPlayer": rep(player),
 	}
+	cast := func(f func(c *Cast) []Ref) who {
+		return func(g *Game, rc *rctx) []Ref {
+			if c := g.castOf(rc); c != nil {
+				return f(c)
+			}
+			return nil
+		}
+	}
+	more := map[string]who{
+		"AttachedBy Self":            attached,
+		"TriggeredTargets":           trigAll(func(e *Event) []Ref { return e.Cards }),
+		"Convoked":                   cast(func(c *Cast) []Ref { return c.Helped }),
+		"TriggerRemembered":          definedNames["DelayTriggerRemembered"],
+		"AttachedTo":                 attached,
+		"DefendingPlayer":            func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - g.S.Active)} },
+		"TriggeredDefender.Opponent": func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - rc.you)} },
+		"TriggeredSpellAbilityTargets": func(g *Game, rc *rctx) (out []Ref) {
+			if rc.it != nil && rc.it.Trig != nil {
+				if it := g.item(Ref{K: "s", I: rc.it.Trig.Item}); it != nil {
+					for _, p := range it.Parts {
+						out = append(out, p.Targets...)
+					}
+				}
+			}
+			return
+		},
+		"TargetedPlayerOrController": definedNames["TargetedOrController"],
+	}
+	for n, f := range more {
+		definedNames[n] = f
+	}
 	for alias, n := range map[string]string{"Player.You": "You", "Player.Opponent": "Opponent", "Player.Other": "Opponent", "OpponentYouCtrl": "Opponent", "Each": "Player",
 		"CardSource": "Self", "CorrectedSelf": "Self", "OriginalHost": "Self", "Parent": "Targeted", "ThisTargetedCard": "Targeted", "ThisTargetedPlayer": "TargetedPlayer",
 		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
-		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility"} {
+		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
+		"EffectSource": "Self", "DirectRemembered": "Remembered", "Exiled": "Sacrificed", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",
+		"TriggeredSources": "TriggeredTargets", "TriggeredAttackers": "TriggeredTargets", "TriggeredCards": "TriggeredTargets", "TriggerObjectsAttackers": "TriggeredTargets", "TriggerObjectsCards": "TriggeredTargets", "TriggeredCrew": "TriggeredTargets",
+		"SourceController": "You", "ThisTargetedController": "TargetedController", "ParentTargetedController": "ParentTargetController", "SpellTargeted": "Targeted", "TriggeredSourceSA": "TriggeredSpellAbility", "TriggeredExploited": "TriggeredCard", "TriggeredObject": "TriggeredCard", "TriggeredVoter": "TriggeredPlayer", "CardOwner": "SelfOwner", "ChosenCards": "ChosenCard", "TriggeredScryer": "TriggeredPlayer", "ReplacedCards": "ReplacedCard"} {
+		if definedNames[n] == nil {
+			definedNames[n] = compileDefined(n)
+		}
 		definedNames[alias] = definedNames[n]
 	}
+}
+
+// asCard turns a spell or ability on the stack into the card it came from.
+func (g *Game) asCard(r Ref) Ref {
+	if r.K == "s" {
+		if it := g.item(r); it != nil {
+			return it.Src
+		}
+	}
+	return r
 }
 
 // attachedTo is what a card is attached to, or was when it left.

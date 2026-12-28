@@ -99,6 +99,11 @@ func importSets(res, out string, playable map[string]bool, why map[string][]stri
 			}
 		}
 		s.Playable = 100 * have / total
+		if s.Code == whyNot {
+			for _, n := range s.Missing {
+				fmt.Printf("%s %s: %s\n", s.Code, n, strings.Join(why[n], "; "))
+			}
+		}
 		sets = append(sets, s)
 	}
 	slices.SortFunc(sets, func(a, b *limited.Set) int { return strings.Compare(b.Date+b.Code, a.Date+a.Code) })

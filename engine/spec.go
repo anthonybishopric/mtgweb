@@ -46,6 +46,10 @@ func (s spec) kind(p string) string {
 	return commonParams[p]
 }
 
+// turnConds are conditions that scripts also write as a flag, "Threshold$ True".
+// They are read into If$, which presentOK tests.
+var turnConds = map[string]bool{"Threshold": true, "Hellbent": true, "Metalcraft": true, "Delirium": true, "Revolt": true, "Blessing": true, "Morbid": true, "Raid": true}
+
 // commonParams are understood by abilities of every sort. The code that reads
 // them is runParts, presentOK, conditionOK and buildParts.
 var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub Defined:who ValidTgts:valid TargetMin,TargetMax:num TargetUnique,ThisDefinedAndTgts:tgt
@@ -56,7 +60,12 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 	Activator:valid ActivationPhases:phases GameActivationLimit:num Activation:cond Special,AsCast,Exhaust,Boast,Crew,Saddle,Station,Ninjutsu,Equip ReduceCost:num ModeCost:cost
 	SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
 	SelectPrompt,AIPhyrexianPayment,AIPreference,AIActivateLast,AIMaxTgtsCount,UnlessAI,SacMessage,AIValid,ValidDescription,ShowCurrentCard:text
-	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,CostDesc:text`)
+	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,CostDesc,ETB,IfDesc,Notify,AILifeThreshold,AIMinTgts,AIXMax,AITgtsStrict,AITgtOwnCards,ValidCardsDesc:text
+	ChangeNumDesc,PrimaryPrompt,OptionQuestion,VoteMessage,InstantSpeed,AdditionalDesc,DefinedDesc,ChoiceTitle,SorcerySpeedDesc:text
+	If:cond PresentPlayer:who ResolvedLimit:num CheckDefinedPlayer:who UnlessResolveSubs:WhenPaid|WhenNotPaid TgtZone:zone PowerUp
+	ConditionPlayerTurn,ConditionOpponentTurn,ConditionFirstCombat,ActivationFirstCombat,ActivationAfterBlockers,Forecast ConditionPhases:phases ConditionManaSpent,ConditionManaNotSpent:pips
+	ConditionNotPresent:valid TargetsWithDefinedController:who TargetsForEachPlayer,TargetsWithSameController,TargetsWithDifferentControllers,TargetsWithDifferentNames,TargetsWithDifferentCMC
+	TargetsWithSameCreatureType,TargetsWithSameCardType MaxTotalTargetCMC,MaxTotalTargetPower:num TargetValidTargeting:valid Announce:X TargetsAtRandom TargetingPlayer:who ForgetOtherTargets CheckSecondSVar:num SecondSVarCompare:cmp DayTime:Neither|Day|Night|Not TargetType:sa Craft`)
 
 // Validate lists every reason the engine cannot play a card faithfully. An empty
 // result means that every line of its script is declared and implemented.
@@ -65,7 +74,7 @@ func (db *DB) Validate(d *CardDef) []string {
 	c.face(d)
 	if d.Alt != nil {
 		switch d.AltMode {
-		case "DoubleFaced", "Modal", "Split", "Adventure", "Omen", "Flip":
+		case "DoubleFaced", "Modal", "Split", "Adventure", "Omen", "Flip", "Prepare":
 		default:
 			c.bad("faces %s", d.AltMode)
 		}
@@ -79,6 +88,7 @@ func (db *DB) Validate(d *CardDef) []string {
 type checker struct {
 	db  *DB
 	d   *CardDef
+	at  string // the parameter being looked at
 	why []string
 }
 
@@ -91,7 +101,7 @@ func (c *checker) bad(f string, a ...any) {
 func (c *checker) face(d *CardDef) {
 	c.d = d
 	c.why = append(c.why, d.problem...)
-	for _, t := range []string{"Battle", "Class", "Room", "Dungeon", "Plane", "Phenomenon", "Scheme", "Vanguard", "Conspiracy", "Case", "Attraction", "Contraption", "Fortification", "Siege"} {
+	for _, t := range []string{"Plane", "Phenomenon", "Scheme", "Vanguard", "Conspiracy", "Attraction", "Contraption"} {
 		if d.Is(t) {
 			c.bad("type %s", t)
 		}
@@ -106,6 +116,9 @@ func (c *checker) face(d *CardDef) {
 			c.params(a.API, e.spec, a.P)
 		}
 		c.cost(a.Cost)
+		if a.P.has("Announce") && !a.Cost.hasX(d) && d.Cost.X == 0 {
+			c.bad("announces X")
+		}
 		if a.API == "Mana" {
 			c.mana(a)
 		}
@@ -139,9 +152,7 @@ func (c *checker) face(d *CardDef) {
 		if r.Body == nil && !r.P.is("Prevent") && r.P["Layer"] != "CantHappen" && !r.P.is("Skip") {
 			c.bad("replacement without body")
 		}
-		if z := r.P["ActiveZones"]; z != "" && !strings.Contains(z, "Battlefield") && z != "Command" && !strings.Contains(r.P["ValidCard"], "Self") {
-			c.bad("replacement from %s", z)
-		}
+
 	}
 	for _, k := range d.Keywords {
 		n, arg, _ := strings.Cut(k, ":")
@@ -187,6 +198,7 @@ func (c *checker) params(what string, sp spec, p Params) {
 			c.bad("%s param %s", what, k)
 			continue
 		}
+		c.at = what + " " + k
 		c.value(kind, v)
 	}
 }
@@ -206,13 +218,8 @@ func (c *checker) trigger(t *Trigger, delayed bool) {
 			c.bad("%s trigger param %s", t.Mode, k)
 			continue
 		}
+		c.at = t.Mode + " trigger " + k
 		c.value(kind, v)
-	}
-	for _, z := range strings.Split(t.P["TriggerZones"], ",") {
-		// Only the battlefield, graveyards and the card that something happens to are looked at.
-		if z != "" && z != "Battlefield" && z != "Graveyard" && !strings.Contains(t.P["ValidCard"], "Self") {
-			c.bad("trigger from %s", z)
-		}
 	}
 }
 
@@ -222,10 +229,10 @@ func (c *checker) value(kind, v string) {
 		kind = k
 	}
 	switch kind {
-	case "text", "sub", "subs", "trigs", "stats", "repls":
+	case "text", "sub", "subs", "trigs", "stats", "repls", "ranges":
 	case "flag":
 		if v != "True" && v != "False" {
-			c.bad("flag %s", v)
+			c.bad("%s flag %s", c.at, v)
 		}
 	case "num":
 		if err := amountErr(c.d, v); err != nil {
@@ -234,6 +241,18 @@ func (c *checker) value(kind, v string) {
 	case "numall":
 		if v != "All" {
 			c.value("num", v)
+		}
+	case "numany":
+		if v != "All" && v != "Any" {
+			c.value("num", v)
+		}
+	case "numtimes":
+		if t := strings.TrimPrefix(v, "+"); t != "Double" && t != "Triple" {
+			c.value("num", v)
+		}
+	case "counterany":
+		if v != "Any" && v != "All" {
+			c.value("counter", v)
 		}
 	case "cmp":
 		if len(v) < 3 {
@@ -245,6 +264,25 @@ func (c *checker) value(kind, v string) {
 		f := getFilter(strings.ReplaceAll(v, ";", ","))
 		if f.err != nil {
 			c.bad("%v", f.err)
+		}
+		for _, n := range f.uses {
+			if err := amountErr(c.d, n); err != nil {
+				c.bad("%v", err)
+			}
+		}
+	case "2":
+		if v != "2" {
+			c.bad("phase count")
+		}
+	case "sa", "spellsa":
+		f := getAct(v)
+		if !f.ok {
+			c.bad("ability kind %s", strings.SplitN(v, " ", 2)[0])
+		}
+		for _, w := range strings.Split(v, ",") {
+			if kind == "spellsa" && !strings.HasPrefix(w, "Spell") {
+				c.bad("ability kind %s", v)
+			}
 		}
 		for _, n := range f.uses {
 			if err := amountErr(c.d, n); err != nil {
@@ -271,7 +309,7 @@ func (c *checker) value(kind, v string) {
 		}
 	case "ezone":
 		for _, z := range strings.Split(v, ",") {
-			if z != "Battlefield" && z != "All" && z != "Command" && z != "Stack" && z != "Graveyard" {
+			if _, ok := zoneNames[z]; !ok && z != "All" && z != "Command" {
 				c.bad("static in %s", z)
 			}
 		}
@@ -282,13 +320,13 @@ func (c *checker) value(kind, v string) {
 	case "lose":
 		for _, w := range strings.Split(v, ",") {
 			switch w {
-			case "EOT", "LeavesPlay", "LoseControl", "Untap", "EndOfCombat", "UntilTheEndOfYourNextTurn":
+			case "EOT", "LeavesPlay", "LoseControl", "Untap", "EndOfCombat", "UntilTheEndOfYourNextTurn", "UntilYourNextTurn":
 			default:
 				c.bad("control until %s", w)
 			}
 		}
 	case "gains":
-		if v != "Choice" && v != "ChosenColor" && v != "AnyColor" {
+		if v != "Choice" && v != "ChosenColor" && v != "AnyColor" && v != "TargetedCardColor" {
 			c.value("colors", v)
 		}
 	case "never":
@@ -298,8 +336,10 @@ func (c *checker) value(kind, v string) {
 			c.value("num", v)
 		}
 	case "azone":
-		if v != "Battlefield" && v != "Hand" && v != "Graveyard" && v != "Exile" {
-			c.bad("ability in %s", v)
+		for _, z := range strings.Split(v, ",") {
+			if z != "Battlefield" && z != "Hand" && z != "Graveyard" && z != "Exile" && z != "Command" {
+				c.bad("ability in %s", z)
+			}
 		}
 	case "kw":
 		for _, k := range splitKW(v) {
@@ -314,9 +354,18 @@ func (c *checker) value(kind, v string) {
 			}
 		}
 	case "counter":
-		if !knowsCounter(v) {
-			c.bad("counter %s", v)
+		for _, k := range strings.Split(v, ",") {
+			if !knowsCounter(k) {
+				c.bad("counter %s", k)
+			}
 		}
+	case "pips":
+		if _, ok := ParseManaCost(v); !ok {
+			c.bad("mana %s", v)
+		}
+	case "playerprop":
+		c.value("valid", "Player."+v)
+
 	case "token":
 		for _, t := range strings.Split(v, ",") {
 			if c.db.Get(TokenKey(strings.TrimSpace(t))) == unknownCard {
@@ -324,8 +373,10 @@ func (c *checker) value(kind, v string) {
 			}
 		}
 	case "types":
-		if strings.Contains(v, "Chosen") || strings.Contains(v, "AllCreature") || strings.Contains(v, "All") {
-			c.bad("chosen type")
+		for _, t := range names(v) {
+			if (strings.Contains(t, "Chosen") || strings.HasPrefix(t, "All")) && t != "ChosenType" && t != "AllBasicLandType" && t != "AllNonBasicLandType" {
+				c.bad("chosen type")
+			}
 		}
 	case "colors":
 		if v == "Colorless" || v == "All" || v == "ChosenColor" {
@@ -385,13 +436,13 @@ func (c *checker) value(kind, v string) {
 		}
 		c.cost(k)
 	case "libpos":
-		if v != "0" && v != "-1" {
-			c.bad("library position")
+		if v != "-1" {
+			c.value("num", v)
 		}
 	case "produced":
 	default:
 		if !slices.Contains(strings.Split(kind, "|"), v) {
-			c.bad("value %s", v)
+			c.bad("%s value %s", c.at, v)
 		}
 	}
 }
@@ -427,7 +478,7 @@ func (c *checker) cost(k Cost) {
 }
 
 func (c *checker) mana(a *Ability) {
-	if v := a.P["Produced"]; v != "Chosen" && v != "Combo Chosen" {
+	if v := a.P["Produced"]; !strings.Contains(v, "Chosen") {
 		if _, ok := parseProduced(v); !ok {
 			c.bad("mana %s", strings.SplitN(v, " ", 2)[0])
 		}
@@ -436,12 +487,19 @@ func (c *checker) mana(a *Ability) {
 
 func knowsCounter(k string) bool {
 	switch k {
-	case "", "ANY", "ALL", "SHIELD", "FINALITY", "FLYING", "FIRST STRIKE", "DEATHTOUCH", "LIFELINK", "TRAMPLE", "VIGILANCE", "REACH", "MENACE", "HASTE", "HEXPROOF",
-		"INDESTRUCTIBLE", "DOUBLE STRIKE", "EXALTED", "DEFENSE", "ENERGY", "EXPERIENCE", "POISON", "RAD", "TICKET":
-		return false // these have rules of their own that are not implemented
+	case "", "ANY", "ALL", "TICKET":
+		return false
+	case "First Strike", "Double Strike":
+		return true
+	}
+	if _, ok := kwNames[k]; ok {
+		return true // a keyword counter
 	}
 	return k == strings.ToUpper(k) && !strings.ContainsAny(k, " ,&")
 }
+
+// onPlayers are the counters that players get, rather than permanents.
+var onPlayers = map[string]bool{"ENERGY": true, "EXPERIENCE": true, "POISON": true, "RAD": true}
 
 // payX reports whether X in this card's costs is a number the player chooses.
 func (d *CardDef) payX() bool {

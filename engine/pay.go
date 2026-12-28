@@ -89,8 +89,14 @@ func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
 		if c := g.reflected(rc, a); c != 0 {
 			u = []uint8{c}
 		}
-	} else if v := a.P["Produced"]; v == "Chosen" || v == "Combo Chosen" {
-		if c := g.notes(rc.src).Color; c != 0 {
+	} else if v := a.P["Produced"]; strings.Contains(v, "Chosen") {
+		c := g.notes(rc.src).Color
+		for _, w := range strings.Fields(v) {
+			if w != "Combo" && w != "Chosen" {
+				c |= colorNames[strings.ToLower(w)]
+			}
+		}
+		if c != 0 {
 			u = []uint8{c}
 		}
 	} else {
@@ -206,7 +212,8 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			}
 			units := g.makes(rc, a)
 			if a.Cost.Tap {
-				units = append(units, g.bonus(p, id, units)...)
+				units = g.produced(p, id, a, units)
+				units = append(slices.Clip(units), g.bonus(p, id, units)...)
 			}
 			if len(units) == 0 || len(a.Cost.Parts) > 0 && !g.canPayParts(p, id, a.Cost) {
 				continue
@@ -435,6 +442,10 @@ type receipt struct {
 	colors uint8 // which colours
 	life   int   // Phyrexian symbols paid with life
 	from   []Ref // what made it
+	helped []Ref // creatures tapped for convoke
+	snow   int
+	srcs   []string
+	each   [6]int
 }
 
 func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
@@ -471,13 +482,30 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		if i >= r.n {
 			break
 		}
-		if x := u & AnyColor &^ r.colors; x != 0 {
-			r.colors |= x & -x
-		} else if u&AnyColor != 0 && r.colors == 0 {
-			r.colors |= u & -u
+		if u&snowMana != 0 {
+			r.snow++
+		}
+		x := u & AnyColor &^ r.colors
+		if x == 0 {
+			x = u &^ snowMana
+		}
+		x &= -x
+		r.colors |= x & AnyColor
+		for i := range r.each {
+			if x == 1<<i {
+				r.each[i]++
+			}
 		}
 	}
 	for _, k := range plan.use {
+		if srcs[k].via == "" {
+			for range srcs[k].units {
+				r.srcs = append(r.srcs, strings.Join(g.Chars(srcs[k].card).Types, " "))
+			}
+		}
+		if srcs[k].via == "tap" {
+			r.helped = append(r.helped, g.ref(srcs[k].card))
+		}
 		g.useMana(p, srcs[k])
 	}
 	if f.life > 0 {
@@ -531,6 +559,11 @@ func (g *Game) tapForMana(p, id int, a *Ability) {
 	it.Paid = g.pay(p, id, cost, true, &spend{id: id, a: a, d: g.def(id)})
 	if cost.Tap {
 		units := g.makes(&rctx{src: it.Src, you: p, it: it, def: a.Def}, a)
+		if now := g.produced(p, id, a, units); !slices.Equal(now, units) {
+			units = now
+			g.addUnits(p, it.Src, units)
+			it.Parts = it.Parts[1:]
+		}
 		g.addUnits(p, it.Src, g.bonus(p, id, units))
 		g.tapped(p, id, units)
 	}
@@ -648,7 +681,7 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 			case "Sac":
 				mine = mine && !g.restricted("CantSacrifice", id)
 			case "tapXType", "Crew":
-				mine = mine && !c.Tapped && !(tapping && id == src)
+				mine = mine && !c.Tapped && !(tapping && id == src) && !(part.Kind == "Crew" && (id == src || g.restricted("CantCrew", id)))
 			case "untapYType":
 				mine = mine && c.Tapped
 			}
@@ -682,9 +715,22 @@ func (g *Game) anyCounters(p, src int, part CostPart) (ids []int, total int) {
 
 func (g *Game) powerOf(ids []int) (n int) {
 	for _, id := range ids {
-		n += max(0, g.Chars(id).P)
+		n += max(0, g.crewPower(id))
 	}
 	return
+}
+
+// crewPower is a creature's power for crewing, saddling and stationing.
+func (g *Game) crewPower(id int) int {
+	n := g.Chars(id).P
+	g.eachStatic("TapPowerValue", func(l *live) {
+		if (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) {
+			rc := l.rc
+			rc.src = g.ref(id)
+			n = g.amount(&rc, l.P.or("Value", "0"))
+		}
+	})
+	return n
 }
 
 func (g *Game) cmcOf(ids []int) (n int) {
@@ -756,7 +802,7 @@ func (g *Game) canPay(p, src int, c Cost, sp *spend) bool {
 	if !g.canPayParts(p, src, c) {
 		return false
 	}
-	return c.free() || len(g.affordable(p, g.withWater(c), g.manaSources(p, ternary(c.Tap, src, -1), sp))) > 0
+	return c.free() || len(g.affordable(p, g.convert(p, g.withWater(c), sp), g.manaSources(p, ternary(c.Tap, src, -1), sp))) > 0
 }
 
 // withWater is a cost's mana, waterbending included.
@@ -771,7 +817,7 @@ func (g *Game) withWater(c Cost) ManaCost {
 }
 
 func (g *Game) payFor(p, src int, c Cost, cancel bool, sp *spend) (r receipt) {
-	if m := g.withWater(c); m.CMC() > 0 {
+	if m := g.convert(p, g.withWater(c), sp); m.CMC() > 0 {
 		return g.payMana(p, m, ternary(c.Tap, src, -1), sp)
 	}
 	return
@@ -838,7 +884,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 				paid = append(paid, g.ref(id))
 			}
 		case "Crew":
-			tally(n, "tap creatures with total power "+strconv.Itoa(n), g.costCandidates(p, src, part, c.Tap), func(id int) int { return g.Chars(id).P }, g.tap)
+			tally(n, "tap creatures with total power "+strconv.Itoa(n), g.costCandidates(p, src, part, c.Tap), g.crewPower, g.tap)
 		case "CollectEvidence":
 			tally(n, "exile cards with total mana value "+strconv.Itoa(n), pl.Grave, g.CMC, func(id int) { g.put(id, Exile, false) })
 		case "Waterbend":
@@ -934,10 +980,12 @@ func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool) int {
 	var opts []Option
 	for x := 0; x <= 60; x++ {
 		c := cost.withX(x)
-		if !g.canPayParts(p, src.I, c) || !c.free() && len(g.affordable(p, g.withWater(c), srcs)) == 0 {
+		if !g.canPayParts(p, src.I, c) || !c.free() && len(g.affordable(p, g.convert(p, g.withWater(c), sp), srcs)) == 0 {
 			break
 		}
-		opts = append(opts, Option{Label: fmt.Sprint(x), N: x})
+		if x >= cost.Least {
+			opts = append(opts, Option{Label: fmt.Sprint(x), N: x})
+		}
 		if x > 0 && cost.Mana.X == 0 && !slices.ContainsFunc(cost.Parts, func(c CostPart) bool { return c.N == "X" }) {
 			break
 		}

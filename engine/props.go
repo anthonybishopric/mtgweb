@@ -1,0 +1,621 @@
+package engine
+
+import (
+	"slices"
+	"strconv"
+	"strings"
+)
+
+// This file holds the rarer properties that filters ask about, and the tests
+// for spells and abilities, which Forge writes as "Activated.Equip+YouCtrl".
+
+type cardTest = func(g *Game, id int, rc *rctx) bool
+
+// marks are the properties that are a designation on the card.
+var marks = map[string]string{"IsRenowned": "renowned", "IsMonstrous": "monstrous", "IsSolved": "solved", "IsSuspected": "suspected", "IsPrepared": "prepared",
+	"IsPlotted": "plotted", "IsForetold": "foretold", "IsHarnessed": "harnessed", "IsRingBearer": "ringbearer", "IsRingbearer": "ringbearer", "tributed": "tributed"}
+
+func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) bool) (func(*Game, int, *rctx) bool, error),
+	castProp func(func(c *Cast) bool) (func(*Game, int, *rctx) bool, error), in func(string) (func(*Game, int, *rctx) bool, error)) cardTest {
+	cd := func(x func(g *Game, c *Card, rc *rctx) bool) cardTest { t, _ := card(x); return t }
+	cs := func(x func(c *Cast) bool) cardTest { t, _ := castProp(x); return t }
+	if m := marks[p]; m != "" {
+		return cd(func(_ *Game, c *Card, rc *rctx) bool {
+			if rc.last && c.Last != nil {
+				return slices.Contains(strings.Fields(c.Last.Mark), m)
+			}
+			return c.marked(m)
+		})
+	}
+	switch p {
+	case "IsCommander", "stickered", "BorderColorSilver", "CanBeCommander":
+		return func(*Game, int, *rctx) bool { return false }
+	case "notTributed":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return !c.marked("tributed") })
+	case "IsSaddled":
+		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Has(Saddled) }
+	case "IsGoaded":
+		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Has(Goaded) }
+	case "modified":
+		return func(g *Game, id int, _ *rctx) bool {
+			c := &g.S.Cards[id]
+			return len(c.Counters) > 0 || slices.ContainsFunc(g.S.Field, func(x int) bool {
+				a := g.S.Cards[x].Att
+				return a != nil && a.K == "c" && a.I == id && (g.Chars(x).Is("Equipment") || g.Chars(x).Is("Aura") && g.S.Cards[x].Ctrl == c.Ctrl)
+			})
+		}
+	case "wasCast":
+		return cs(func(c *Cast) bool { return c.From != NoZone })
+	case "wasCastByYou":
+		return func(g *Game, id int, rc *rctx) bool {
+			c := g.lookCast(id, rc)
+			return c != nil && c.From != NoZone && c.By == rc.you
+		}
+	case "newThisUpkeep":
+		return cd(func(g *Game, c *Card, _ *rctx) bool { return c.Since >= g.S.Players[c.Ctrl].Prev })
+	case "suspended":
+		return cd(func(g *Game, c *Card, _ *rctx) bool {
+			_, ok := g.kwArg(c.ID, g.def(c.ID), "Suspend")
+			return ok && c.Zone == Exile && c.Counters["TIME"] > 0
+		})
+	case "Paired":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Pair != nil })
+	case "PairedWith":
+		return cd(func(g *Game, c *Card, rc *rctx) bool { return c.Pair != nil && c.Pair.I == rc.src.I })
+	case "sick":
+		return func(g *Game, id int, rc *rctx) bool { return g.S.Cards[id].Sick && !g.Chars(id).Has(Haste) }
+	case "firstTurnControlled":
+		return cd(func(g *Game, c *Card, _ *rctx) bool { return c.Since == g.S.Turn })
+	case "IsTriggerRemembered":
+		t, _ := in("DelayTriggerRemembered")
+		return t
+	case "ChosenCtrl", "EnchantedPlayerCtrl", "EnchantedControllerCtrl", "ActivePlayerCtrl", "TargetedControllerCtrl":
+		who := map[string]string{"ChosenCtrl": "ChosenPlayer", "EnchantedPlayerCtrl": "Enchanted", "EnchantedControllerCtrl": "EnchantedController", "TargetedControllerCtrl": "TargetedController"}[p]
+		return func(g *Game, id int, rc *rctx) bool {
+			x := PlayerRef(g.lookCtrl(id, rc))
+			return who == "" && x.I == g.S.Active || who != "" && slices.Contains(g.defined(rc, who), x)
+		}
+	case "blockingTriggeredAttacker":
+		return func(g *Game, id int, rc *rctx) bool {
+			i := g.blocking(id)
+			return i >= 0 && slices.Contains(g.defined(rc, "TriggeredAttacker"), g.S.Attacks[i].Card)
+		}
+	case "blockedThisCombat":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidBlock != 0 })
+	case "hasXCost":
+		return func(g *Game, id int, _ *rctx) bool { return g.def(id).Cost.X > 0 }
+	case "escaped", "prowled", "sneaked", "foretold", "disturbed", "flashbacked", "evoked", "dashed":
+		how := map[string]string{"escaped": "Escape", "prowled": "Prowl", "sneaked": "Sneak", "foretold": "Foretell", "disturbed": "Disturb", "flashbacked": "Flashback", "evoked": "Evoke", "dashed": "Dash"}[p]
+		return cs(func(c *Cast) bool { return c.How == how })
+	case "bargained", "Teamwork":
+		return cs(func(c *Cast) bool { return c.times(ternary(p == "Teamwork", "Teamwork", "Bargain")) > 0 })
+	case "greatestPower", "leastPower", "greatestToughness", "leastToughness", "greatestCMC":
+		return extreme(p, "Creature", nil)
+	case "faceDown", "faceUp":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return (c.Down != 0) == (p == "faceDown") })
+	case "inRealZoneBattlefield":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == Battlefield })
+	case "hasABasicLandType":
+		return func(g *Game, id int, rc *rctx) bool { return slices.ContainsFunc(basicTypes, g.look(id, rc).Is) }
+	case "Outlaw":
+		return nil
+	case "hasNonManaActivatedAbility":
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc(g.Abils(g.look(id, rc)), func(a *Ability) bool { return !isMana(a) })
+		}
+	case "canProduceMana":
+		return func(g *Game, id int, rc *rctx) bool { return slices.ContainsFunc(g.Abils(g.look(id, rc)), isMana) }
+	case "dealtDamageThisTurn", "dealtDamagetoAny", "dealtDamageToAny":
+		return func(g *Game, id int, _ *rctx) bool {
+			return g.past("DamageDone", func(e *Event) bool { return e.Source.I == id }) > 0
+		}
+	case "dealtDamageToYouThisTurn", "dealtDamageToOppThisTurn", "dealtCombatDamageToYouThisTurn", "dealtDamagetoYouThisTurn", "dealtCombatDamageToOppThisTurn":
+		return func(g *Game, id int, rc *rctx) bool {
+			who := ternary(strings.Contains(p, "Opp"), 1-rc.you, rc.you)
+			return g.past("DamageDone", func(e *Event) bool {
+				return e.Source.I == id && *e.Target == PlayerRef(who) && (e.Combat || !strings.Contains(p, "Combat"))
+			}) > 0
+		}
+	case "attackedLastTurn":
+		return cd(func(g *Game, c *Card, _ *rctx) bool { return c.Hit != 0 && c.Hit == g.S.Players[c.Ctrl].Prev })
+	case "attackingAlone":
+		return func(g *Game, id int, _ *rctx) bool { return len(g.S.Attacks) == 1 && g.S.Attacks[0].Card.I == id }
+	case "notAttackingAlone":
+		return func(g *Game, id int, _ *rctx) bool { return len(g.S.Attacks) > 1 && g.attackIndex(id) >= 0 }
+	case "NotDefinedTargeted":
+		return func(g *Game, id int, rc *rctx) bool { return !g.isIn(rc, id, "Targeted") }
+	case "TopGraveyard", "TopGraveyardCreature":
+		return cd(func(g *Game, c *Card, rc *rctx) bool {
+			l := g.S.Players[c.Owner].Grave
+			for i := len(l) - 1; i >= 0; i-- {
+				if p == "TopGraveyard" || g.def(l[i]).Is("Creature") {
+					return l[i] == c.ID
+				}
+			}
+			return false
+		})
+	case "BottomLibrary":
+		return cd(func(g *Game, c *Card, _ *rctx) bool {
+			l := g.S.Players[c.Owner].Library
+			return len(l) > 0 && l[0] == c.ID
+		})
+	case "CanEnchantSource":
+		return func(g *Game, id int, rc *rctx) bool {
+			f := g.def(id).enchants()
+			return f != "" && rc.src.K == "c" && g.onField(rc.src) && getFilter(f).card(g, rc.src.I, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner}) && !g.protected(rc.src.I, g.ref(id), false)
+		}
+	case "CanEnchantEquippedBy", "CanEnchantRemembered", "CanEnchantTargeted":
+		return nil
+	case "CrewedThisTurn":
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.past("Crewed", func(e *Event) bool {
+				return e.Card.I == rc.src.I && slices.ContainsFunc(e.Cards, func(r Ref) bool { return r.I == id })
+			}) > 0
+		}
+	case "DiscardedThisTurn":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&WasDiscarded != 0 })
+	case "DoubleFaced", "AdventureCard", "SplitCard", "FlipCard":
+		return func(g *Game, id int, _ *rctx) bool {
+			m := g.DB.Get(g.S.Cards[id].Def).AltMode
+			switch p {
+			case "DoubleFaced":
+				return m == "DoubleFaced" || m == "Modal"
+			case "AdventureCard":
+				return m == "Adventure"
+			}
+			return m == strings.TrimSuffix(p, "Card")
+		}
+	case "Transformed":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Side == 1 })
+	case "IsNotChosenType":
+		return func(g *Game, id int, rc *rctx) bool { return !g.look(id, rc).Is(g.notes(rc.src).Type) }
+	case "ExiledWithSourceLKI":
+		return cd(func(g *Game, c *Card, rc *rctx) bool {
+			n := g.notes(rc.src)
+			return slices.ContainsFunc(n.With, func(r Ref) bool { return r.I == c.ID })
+		})
+	case "tokenCreated":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Token })
+	case "Damaged":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Dmg > 0 })
+	case "CastSaSource":
+		return cd(func(_ *Game, c *Card, rc *rctx) bool { return c.ID == rc.src.I })
+	case "NotDefinedOriginalHost":
+		return cd(func(_ *Game, c *Card, rc *rctx) bool { return c.ID != rc.src.I })
+	case "TargetedBy":
+		return nil
+	case "activeController":
+		return func(g *Game, id int, rc *rctx) bool { return g.lookCtrl(id, rc) == g.S.Active }
+	}
+	if k, ok := strings.CutPrefix(p, "CastSa "); ok {
+		if !getAct(k).ok {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			c := g.lookCast(id, rc)
+			return c != nil && g.actOK(k, act{id: id, d: g.def(id), kind: "Spell", by: c.By, it: &Item{Kind: "spell", Src: g.ref(id), Cast: c, Def: g.defKey(id)}}, rc)
+		}
+	}
+	if c, ok := strings.CutSuffix(p, "Source"); ok && colorNames[strings.ToLower(c)] != 0 {
+		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Colors&colorNames[strings.ToLower(c)] != 0 }
+	}
+	if r, ok := strings.CutPrefix(p, "wasCastFrom"); ok {
+		r, you := strings.CutSuffix(r, "ByYou")
+		r = strings.TrimPrefix(strings.TrimPrefix(r, "Their"), "Your")
+		own := strings.HasPrefix(p, "wasCastFromYour")
+		z := zoneNames[r]
+		if z == NoZone {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			c := g.lookCast(id, rc)
+			return c != nil && c.From == z && (!you && !own || c.By == rc.you) && (!own || g.S.Cards[id].Owner == rc.you)
+		}
+	}
+	for _, w := range []string{"DamagedBy", "sharesCreatureTypeWith", "sharesNameWith", "sharesColorWith", "SharesColorWith", "sharesCardTypeWith", "sharesCMCWith", "sharesPermanentTypeWith", "AttachedTo", "EnchantedBy", "EquippedBy", "sharesOwnerWith", "sharesControllerWith"} {
+		who, ok := strings.CutPrefix(p, w)
+		if !ok || who != "" && who[0] != ' ' {
+			continue
+		}
+		if who = strings.TrimSpace(who); who == "" {
+			who = "Self"
+		}
+		switch who {
+		case "YourGraveyard":
+			who = "ValidGraveyard Card.YouOwn"
+		case "OtherYourBattlefield":
+			who = "Valid Permanent.YouCtrl+Other"
+		case "AnotherThatYouControl":
+			who = "Valid Permanent.YouCtrl"
+		}
+		if w == "AttachedTo" || w == "EnchantedBy" || w == "EquippedBy" {
+			fl := getFilter(who)
+			if _, err := definedFunc(who); err == nil && fl.err != nil || who == "Targeted" || who == "Remembered" {
+				if w != "AttachedTo" {
+					return nil
+				}
+				return func(g *Game, id int, rc *rctx) bool {
+					a := g.attachedTo(ternary(rc.last && g.S.Cards[id].Last != nil, Ref{K: "c", I: id, Z: g.S.Cards[id].Z - 1}, g.ref(id)))
+					return a != nil && slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool { return r.K == a.K && r.I == a.I })
+				}
+			}
+			if fl.err != nil {
+				return nil
+			}
+			f.uses = append(f.uses, fl.uses...)
+			if w == "AttachedTo" {
+				return func(g *Game, id int, rc *rctx) bool {
+					a := g.S.Cards[id].Att
+					if l := g.S.Cards[id].Last; rc.last && l != nil {
+						a = l.Att
+					}
+					return a != nil && (a.K == "c" && fl.card(g, a.I, rc) || a.K == "p" && fl.player(g, a.I, rc))
+				}
+			}
+			return func(g *Game, id int, rc *rctx) bool {
+				return slices.ContainsFunc(g.S.Field, func(x int) bool {
+					a := g.S.Cards[x].Att
+					return a != nil && a.K == "c" && a.I == id && fl.card(g, x, rc)
+				})
+			}
+		}
+		if _, err := definedFunc(who); err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			for _, r := range g.defined(rc, who) {
+				if r = g.asCard(r); r.K != "c" {
+					continue
+				}
+				a, b := g.look(id, rc), g.charsLast(r)
+				share := func(ok func(t string) bool) bool {
+					return slices.ContainsFunc(a.Types, func(t string) bool { return ok(t) && b.Is(t) })
+				}
+				switch w {
+				case "DamagedBy":
+					if g.past("DamageDone", func(e *Event) bool { return e.Source.I == r.I && e.Target.K == "c" && e.Target.I == id }) > 0 {
+						return true
+					}
+				case "sharesCreatureTypeWith":
+					if share(creatureType) || a.Has(Changeling) && slices.ContainsFunc(b.Types, creatureType) || a.Has(Changeling) && b.Has(Changeling) || b.Has(Changeling) && slices.ContainsFunc(a.Types, creatureType) {
+						return true
+					}
+				case "sharesNameWith":
+					if g.name(id) == g.name(r.I) {
+						return true
+					}
+				case "sharesColorWith", "SharesColorWith":
+					if a.Colors&b.Colors != 0 {
+						return true
+					}
+				case "sharesCardTypeWith", "sharesPermanentTypeWith":
+					if share(func(t string) bool { return slices.Contains(cardTypes, t) }) {
+						return true
+					}
+				case "sharesCMCWith":
+					if g.CMC(id) == g.CMC(r.I) {
+						return true
+					}
+				case "sharesOwnerWith":
+					if g.S.Cards[id].Owner == g.S.Cards[r.I].Owner {
+						return true
+					}
+				case "sharesControllerWith":
+					if g.lookCtrl(id, rc) == g.ctrlLast(r) {
+						return true
+					}
+				}
+			}
+			return false
+		}
+	}
+	if k, who, ok := strings.Cut(p, "ControlledBy"); ok && (strings.HasPrefix(k, "greatest") || strings.HasPrefix(k, "least")) {
+		who = map[string]string{"You": "You", "Opponent": "Opponent", "Remembered": "Remembered", "Targeted": "Targeted"}[who]
+		if who == "" {
+			return nil
+		}
+		return extreme(k, "Creature", func(g *Game, rc *rctx, id int) bool {
+			return slices.ContainsFunc(g.playersOf(rc, g.defined(rc, who), false), func(r Ref) bool { return r.I == g.S.Cards[id].Ctrl })
+		})
+	}
+	if strings.HasPrefix(p, "Triggered") || p == "ReplacedCard" {
+		if t, err := in(p); err == nil {
+			if _, err := definedFunc(p); err == nil {
+				return t
+			}
+		}
+	}
+	return nil
+}
+
+var cardTypes = []string{"Artifact", "Battle", "Creature", "Enchantment", "Instant", "Land", "Planeswalker", "Sorcery", "Kindred"}
+
+// extreme tests for the greatest or least of something among creatures.
+func extreme(p, f string, among func(g *Game, rc *rctx, id int) bool) cardTest {
+	val := func(g *Game, id int) int {
+		switch {
+		case strings.HasSuffix(p, "Power"):
+			return g.Chars(id).P
+		case strings.HasSuffix(p, "Toughness"):
+			return g.Chars(id).T
+		}
+		return g.CMC(id)
+	}
+	sign := ternary(strings.HasPrefix(p, "least"), -1, 1)
+	return func(g *Game, id int, rc *rctx) bool {
+		if g.S.Cards[id].Zone != Battlefield || among != nil && !among(g, rc, id) {
+			return false
+		}
+		v := sign * val(g, id)
+		for _, x := range g.matching(rc, f, Battlefield) {
+			if (among == nil || among(g, rc, x)) && sign*val(g, x) > v {
+				return false
+			}
+		}
+		return true
+	}
+}
+
+// lookCast is how a card was cast, as the thing being resolved should see it.
+func (g *Game) lookCast(id int, rc *rctx) *Cast {
+	if l := g.S.Cards[id].Last; rc.last && l != nil {
+		return l.Cast
+	}
+	return g.S.Cards[id].Cast
+}
+
+func (f *Filter) morePlayerProp(p string) playerAlt {
+	if r, ok := strings.CutPrefix(p, "!"); ok {
+		if t := f.playerProp(r); t != nil {
+			return func(g *Game, p int, rc *rctx) bool { return !t(g, p, rc) }
+		}
+		return nil
+	}
+	happened := func(mode string, test func(e *Event, p int) bool) playerAlt {
+		return func(g *Game, p int, _ *rctx) bool { return g.past(mode, func(e *Event) bool { return test(e, p) }) > 0 }
+	}
+	switch p {
+	case "Active":
+		return func(g *Game, p int, _ *rctx) bool { return p == g.S.Active }
+	case "EnchantedController", "TriggeredDefendingPlayer", "TriggeredPlayer", "TargetedController", "TriggeredAttackingPlayer", "TriggeredCardController", "TriggeredActivator", "Targeted", "Imprinted", "TargetedPlayer":
+		return func(g *Game, x int, rc *rctx) bool { return slices.Contains(g.defined(rc, p), PlayerRef(x)) }
+	case "descended":
+		return happened("ChangesZone", func(e *Event, p int) bool { return e.To == Graveyard && e.Player == p && !e.Alone })
+	case "withMostLife":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Life >= g.S.Players[1-p].Life }
+	case "withLeastLife":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Life <= g.S.Players[1-p].Life }
+	case "withMostCardsInHand":
+		return func(g *Game, p int, _ *rctx) bool { return len(g.S.Players[p].Hand) >= len(g.S.Players[1-p].Hand) }
+	case "isMonarch":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Monarch == p+1 }
+	case "hasInitiative":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Holder == p+1 }
+	case "hasBlessing", "HasBlessing":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Marks["blessing"] > 0 }
+	case "IsPoisoned", "isPoisoned":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Poison > 0 }
+	case "IsCorrupted", "isCorrupted":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Poison >= 3 }
+	case "BeenAttackedThisCombat", "BeenAttackedThisTurn":
+		return happened("Attacks", func(e *Event, p int) bool { return *e.Target == PlayerRef(p) })
+	case "attackedYouThisTurn", "attackedThisTurn", "attackedYouOrPlaneswalkerThisTurn":
+		return happened("Attacks", func(e *Event, p int) bool { return e.Player == p })
+	case "LostLifeThisTurn", "lostLifeThisTurn":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Lost > 0 }
+	case "wasDealtDamageThisTurn", "wasDealtCombatDamageThisTurn", "wasDealtDamageBySourceThisTurn":
+		return func(g *Game, x int, rc *rctx) bool {
+			return g.past("DamageDone", func(e *Event) bool {
+				return *e.Target == PlayerRef(x) && (e.Combat || !strings.Contains(p, "Combat")) && (!strings.Contains(p, "BySource") || e.Source.I == rc.src.I)
+			}) > 0
+		}
+	case "CompletedDungeon", "hasCompletedDungeon":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Marks["dungeons"] > 0 }
+	case "IsRingBearer":
+		return nil
+	}
+	if r, ok := strings.CutPrefix(p, "HasCardsIn"); ok { // HasCardsInHand_Card_LE1
+		w := strings.Split(r, "_")
+		if len(w) != 3 || zoneNames[w[0]] == NoZone || len(w[2]) < 3 {
+			return nil
+		}
+		f.use(w[2][2:])
+		if getFilter(w[1]).err != nil {
+			return nil
+		}
+		return func(g *Game, p int, rc *rctx) bool {
+			n := 0
+			for _, id := range g.matching(rc, w[1], zoneNames[w[0]]) {
+				if c := &g.S.Cards[id]; ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p {
+					n++
+				}
+			}
+			return compare(g, rc, n, w[2])
+		}
+	}
+	if r, ok := strings.CutPrefix(p, "controls"); ok { // controlsIsland, controlsCreature.powerGE4_GE2
+		w, op, ok := strings.Cut(r, "_")
+		if !ok {
+			op = "GE1"
+		}
+		fl := getFilter(strings.ReplaceAll(w, "&", "+"))
+		if fl.err != nil || len(op) < 3 {
+			return nil
+		}
+		f.uses = append(f.uses, fl.uses...)
+		f.use(op[2:])
+		return func(g *Game, p int, rc *rctx) bool {
+			n := 0
+			for _, id := range g.S.Field {
+				if g.S.Cards[id].Ctrl == p && fl.card(g, id, rc) {
+					n++
+				}
+			}
+			return compare(g, rc, n, op)
+		}
+	}
+	return nil
+}
+
+// ---- spells and abilities
+
+// act is a spell being cast, an ability being activated, or something on the stack.
+type act struct {
+	id   int
+	d    *CardDef
+	a    *Ability // nil for a spell
+	kind string   // Spell, Activated or Triggered
+	it   *Item    // once it exists
+	by   int
+}
+
+// asAct describes something on the stack.
+func (g *Game) asAct(it *Item) act {
+	x := act{id: it.Src.I, d: g.DB.Get(it.Def), it: it, by: it.Ctrl, kind: map[string]string{"spell": "Spell", "ability": "Activated", "trigger": "Triggered"}[it.Kind]}
+	if it.Kind != "spell" && len(it.Parts) > 0 {
+		x.a = x.d.Ability(it.Parts[0].Key)
+	}
+	return x
+}
+
+type actTest func(g *Game, x *act, rc *rctx) bool
+
+// sorts are the kinds of ability that a parameter on them marks.
+var sorts = map[string]string{"Loyalty": "Planeswalker", "Equip": "Equip", "Cycling": "Cycling", "Crew": "Crew", "Exhaust": "Exhaust", "Boast": "Boast", "Ninjutsu": "Ninjutsu",
+	"PowerUp": "PowerUp", "Station": "Station", "Saddle": "Saddle", "Outlast": "Outlast", "Reconfigure": "Reconfigure", "LevelUp": "LevelUp", "Forecast": "Forecast"}
+
+func compileAct(s string) ([]actTest, []string, bool) {
+	var alts []actTest
+	var uses []string
+	for _, w := range strings.Split(s, ",") {
+		kind, props, _ := strings.Cut(strings.TrimSpace(w), ".")
+		switch kind {
+		case "Spell", "Activated", "Triggered", "SpellAbility":
+		default:
+			return nil, nil, false
+		}
+		var all []actTest
+		if props != "" {
+			for _, p := range strings.Split(props, "+") {
+				t, use := actProp(p)
+				if t == nil {
+					return nil, nil, false
+				}
+				all, uses = append(all, t), append(uses, use...)
+			}
+		}
+		alts = append(alts, func(g *Game, x *act, rc *rctx) bool {
+			if kind != "SpellAbility" && kind != x.kind {
+				return false
+			}
+			for _, t := range all {
+				if !t(g, x, rc) {
+					return false
+				}
+			}
+			return true
+		})
+	}
+	return alts, uses, true
+}
+
+func actProp(p string) (actTest, []string) {
+	if r, ok := strings.CutPrefix(p, "!"); ok {
+		if t, u := actProp(r); t != nil {
+			return func(g *Game, x *act, rc *rctx) bool { return !t(g, x, rc) }, u
+		}
+	}
+	if k := sorts[p]; k != "" {
+		return func(_ *Game, x *act, _ *rctx) bool { return x.a != nil && x.a.P.is(k) }, nil
+	}
+	targets := func(x *act) (n int) {
+		if x.it != nil {
+			for _, q := range x.it.Parts {
+				n += len(q.Targets)
+			}
+		}
+		return
+	}
+	switch p {
+	case "ManaAbility":
+		return func(_ *Game, x *act, _ *rctx) bool { return x.a != nil && isMana(x.a) }, nil
+	case "singleTarget":
+		return func(_ *Game, x *act, _ *rctx) bool { return targets(x) == 1 }, nil
+	case "hasTapCost":
+		return func(_ *Game, x *act, _ *rctx) bool { return x.a != nil && x.a.Cost.Tap }, nil
+	case "YouCtrl":
+		return func(_ *Game, x *act, rc *rctx) bool { return x.by == rc.you }, nil
+	case "OppCtrl":
+		return func(_ *Game, x *act, rc *rctx) bool { return x.by != rc.you }, nil
+	case "Kicked":
+		return func(_ *Game, x *act, _ *rctx) bool { return x.it != nil && x.it.Cast.kicks() > 0 }, nil
+	case "Foretelling", "Unearth", "Bargain", "hasXCost", "MayPlaySource":
+		if p == "Bargain" {
+			return func(_ *Game, x *act, _ *rctx) bool { return x.it != nil && x.it.Cast.times("Bargain") > 0 }, nil
+		} else if p == "hasXCost" {
+			return func(_ *Game, x *act, _ *rctx) bool {
+				return x.a == nil && x.d.Cost.X > 0 || x.a != nil && x.a.Cost.Mana.X > 0
+			}, nil
+		} else if p == "MayPlaySource" {
+			return func(_ *Game, x *act, rc *rctx) bool {
+				return x.it != nil && x.it.Cast != nil && x.it.Cast.Via == rc.src.I+1
+			}, nil
+		}
+		return nil, nil
+	}
+	if op, ok := strings.CutPrefix(p, "ManaSpent "); ok && len(op) > 2 {
+		return func(g *Game, x *act, rc *rctx) bool {
+			if x.it == nil {
+				return false
+			}
+			n := x.it.Mana
+			if x.it.Cast != nil && x.kind == "Spell" {
+				n = x.it.Cast.Mana
+			}
+			return compare(g, rc, n, op)
+		}, used(op[2:])
+	}
+	if op, ok := strings.CutPrefix(p, "numTargets "); ok && len(op) > 2 {
+		return func(g *Game, x *act, rc *rctx) bool { return compare(g, rc, targets(x), op) }, used(op[2:])
+	}
+	if how := map[string]string{"Flashback": "Flashback", "Escape": "Escape", "Dash": "Dash", "Evoke": "Evoke", "Warp": "Warp", "Emerge": "Emerge", "Foretold": "Foretell", "Madness": "Madness"}[p]; how != "" {
+		return func(_ *Game, x *act, _ *rctx) bool { return x.it != nil && x.it.Cast != nil && x.it.Cast.How == how }, nil
+	}
+	if strings.HasPrefix(p, "ManaFrom") || strings.HasPrefix(p, "IsRemembered") {
+		return nil, nil
+	}
+	for _, base := range []string{"Card.", ""} { // otherwise it says what the card is
+		if fl := getFilter(base + p); fl.err == nil {
+			return func(g *Game, x *act, rc *rctx) bool { return fl.card(g, x.id, rc) }, fl.uses
+		}
+	}
+	return nil, nil
+}
+
+func used(s string) []string {
+	if _, err := strconv.Atoi(s); err == nil {
+		return nil
+	}
+	return []string{s}
+}
+
+type actFilter struct {
+	alts []actTest
+	uses []string
+	ok   bool
+}
+
+func getAct(s string) actFilter {
+	if f, ok := actCache.Load(s); ok {
+		return f.(actFilter)
+	}
+	var f actFilter
+	f.alts, f.uses, f.ok = compileAct(s)
+	actCache.Store(s, f)
+	return f
+}
+
+// actOK tests a spell or ability against something like "Activated.Equip,Spell.Instant".
+func (g *Game) actOK(s string, x act, rc *rctx) bool {
+	return slices.ContainsFunc(getAct(s).alts, func(t actTest) bool { return t(g, &x, rc) })
+}

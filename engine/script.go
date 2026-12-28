@@ -30,7 +30,10 @@ func parseParams(s string) Params {
 		if !ok {
 			continue
 		}
-		p[strings.TrimSpace(k)] = strings.TrimSpace(v)
+		if k, v = strings.TrimSpace(k), strings.TrimSpace(v); turnConds[k] && v == "True" {
+			k, v = "If", k
+		}
+		p[k] = v
 	}
 	return p
 }
@@ -80,6 +83,8 @@ type Cost struct {
 	Mana  ManaCost
 	Tap   bool
 	Untap bool
+	Must  bool // it is not optional even where costs usually are
+	Least int  // the least that X may be
 	Parts []CostPart
 }
 
@@ -130,6 +135,10 @@ func parseCost(s string) (Cost, error) {
 			c.Tap = true
 		} else if tok == "Q" {
 			c.Untap = true
+		} else if tok == "Mandatory" {
+			c.Must = true
+		} else if n, ok := strings.CutPrefix(tok, "XMin"); ok {
+			c.Least, _ = strconv.Atoi(n)
 		} else if tok == "Forage" {
 			c.Parts = append(c.Parts, CostPart{Kind: tok, N: "1"})
 		} else if !parseManaSymbol(tok, &c.Mana) {
@@ -148,6 +157,7 @@ type CardDef struct {
 	Types    []string
 	P, T     string
 	Loyalty  string
+	Defense  string
 	Colors   uint8
 	Keywords []string
 	Spell    *Ability // what an instant or sorcery does
@@ -170,13 +180,15 @@ type CardDef struct {
 	trigs   map[string]*Trigger
 	stats   map[string]*Static
 	repls   map[string]*Repl
-	always  bool // has a state trigger
+	always  bool            // has a state trigger
+	from    map[Zone]bool   // zones other than the battlefield that its triggers work from
+	vars    map[string]bool // amounts its abilities store as they resolve
 	problem []string
 }
 
 func newDef(raw string) *CardDef {
 	return &CardDef{SVars: map[string]string{}, subs: map[string]*Ability{}, trigs: map[string]*Trigger{}, stats: map[string]*Static{},
-		repls: map[string]*Repl{}, typeSet: map[string]bool{}, Raw: raw}
+		repls: map[string]*Repl{}, typeSet: map[string]bool{}, from: map[Zone]bool{}, vars: map[string]bool{"VoteNum": true}, Raw: raw}
 }
 
 func (d *CardDef) Is(t string) bool { return d.typeSet[t] }
@@ -215,6 +227,13 @@ func (d *CardDef) follow(sp spec, p Params, depth int) {
 		kind := sp.kind(k)
 		switch kind {
 		case "sub", "subs", "trigs", "stats", "repls":
+		case "ranges": // "1-9:Low,10-20:High"
+			for _, r := range strings.Split(v, ",") {
+				if _, n, _ := strings.Cut(r, ":"); n != "" && d.svar(n) != "" {
+					d.parseAbility("V:"+n, d.SVars[n], depth+1)
+				}
+			}
+			continue
 		default:
 			continue
 		}
@@ -258,6 +277,14 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 			d.bad("%v", err)
 		}
 		a.Cost = c
+	}
+	if f := shorthand[a.API]; f != nil {
+		f(d, p)
+	}
+	for _, k := range []string{"SVar", "ResultSVar", "ChosenSVar", "OtherSVar"} {
+		if v := p[k]; v != "" {
+			d.vars[v] = true
+		}
 	}
 	d.follow(effects[a.API].spec, p, depth)
 	if s := p["SubAbility"]; s != "" {
@@ -371,6 +398,8 @@ func parseFace(src string) (*CardDef, error) {
 			d.P, d.T, _ = strings.Cut(v, "/")
 		case "Loyalty":
 			d.Loyalty = v
+		case "Defense":
+			d.Defense = v
 		case "Colors":
 			for _, c := range strings.Split(v, ",") {
 				d.Colors |= colorNames[strings.ToLower(strings.TrimSpace(c))]
@@ -437,6 +466,11 @@ func (d *CardDef) finish(l lines) {
 		t := d.parseTrigger("T"+strconv.Itoa(i), x, 0)
 		d.Triggers = append(d.Triggers, t)
 		d.always = d.always || t.Mode == "Always"
+		for _, z := range strings.Split(t.P["TriggerZones"], ",") {
+			if z := zoneNames[z]; z != Battlefield && z != NoZone {
+				d.from[z] = true
+			}
+		}
 	}
 	for i, x := range l.stat {
 		d.Statics = append(d.Statics, d.parseStatic("S"+strconv.Itoa(i), x, 0))
@@ -503,6 +537,18 @@ func builtin(key string) *CardDef {
 		d.parseAbility("V:Bestow", "SP$ Attach | ValidTgts$ Creature", 0)
 		d.SVars["DoFlashSac"] = "DB$ SacrificeAll | Defined$ Self"
 		d.parseTrigger("V:FlashSac", "Mode$ Phase | Phase$ Cleanup | Execute$ DoFlashSac", 0)
+		d.SVars["Draw"] = "DB$ Draw"
+		d.parseAbility("V:Monarch", "DB$ Draw", 0)
+		d.parseAbility("V:Siege", "DB$ Play | Defined$ Self | CastHow$ Transformed | Optional$ True", 0)
+		d.SVars["DoParadigm"] = "DB$ Play | Defined$ DelayTriggerRemembered | CopyCard$ True | WithoutManaCost$ True | Optional$ True"
+		d.parseTrigger("V:Paradigm", "Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | Execute$ DoParadigm", 0)
+		d.parseStatic("V:Airbent", "Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayAltManaCost$ 2", 0)
+		d.SVars["DoEarth"] = "DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard,Exile | Destination$ Battlefield | Tapped$ True | GainControl$ True"
+		d.parseTrigger("V:EarthDies", "Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | Execute$ DoEarth", 0)
+		d.parseTrigger("V:EarthExiled", "Mode$ ChangesZone | Origin$ Battlefield | Destination$ Exile | ValidCard$ Card.IsRemembered | Execute$ DoEarth", 0)
+		for _, n := range []string{"Untap", "Upkeep", "Draw", "Main1", "Main2", "BeginCombat", "Main"} {
+			d.parseRepl("V:Skip"+n, "Event$ BeginPhase | Phase$ "+n+" | ValidPlayer$ You | Skip$ True", 0)
+		}
 		d.parseStatic("V:MustBlock", "Mode$ MustBlock | ValidCreature$ Card.IsRemembered", 0)
 	} else {
 		return nil
@@ -558,6 +604,9 @@ func (d *CardDef) tokensOf() (out []string) {
 		out = d.Alt.tokensOf()
 	}
 	for _, a := range d.subs {
+		for _, t := range implicit[a.API] {
+			out = append(out, TokenKey(t))
+		}
 		if s := a.P["TokenScript"]; s != "" {
 			for _, t := range strings.Split(s, ",") {
 				out = append(out, TokenKey(strings.TrimSpace(t)))
@@ -580,6 +629,21 @@ func (db *DB) Closure(keys []string) map[string]string {
 		}
 		out[k] = d.Raw
 		keys = append(keys, d.tokensOf()...)
+		for _, f := range []*CardDef{d, d.Alt} { // and those of keywords it grants
+			if f == nil {
+				continue
+			}
+			for _, x := range f.stats {
+				for _, w := range splitKW(x.P["AddKeyword"]) {
+					keys = append(keys, db.Get("kw:"+w).tokensOf()...)
+				}
+			}
+			for _, x := range f.subs {
+				for _, w := range splitKW(x.P["KW"] + " & " + x.P["Keywords"] + " & " + x.P["AddKeywords"] + " & " + x.P["PumpKeywords"]) {
+					keys = append(keys, db.Get("kw:"+w).tokensOf()...)
+				}
+			}
+		}
 	}
 	return out
 }

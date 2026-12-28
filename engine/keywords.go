@@ -47,6 +47,16 @@ const (
 	Uncounterable
 	SkipUntap // stays tapped through its controller's next untap step
 	NotAlone  // can't attack or block alone
+	Goaded
+	Saddled
+	Detained // its activated abilities can't be activated
+	LureOne  // must be blocked if able
+	LureAll  // everything able to block it does
+	MayStay  // its controller may leave it tapped
+	Phasing
+	LoneAttack
+	LoneBlock
+	Swapped // power and toughness are switched
 )
 
 var kwNames = map[string]KW{
@@ -65,6 +75,9 @@ var kwNames = map[string]KW{
 	"This card doesn't untap during your next untap step.":       SkipUntap,
 	"Persist": Persist, "Undying": Undying, "CARDNAME can't be countered.": Uncounterable,
 	"This spell can't be countered.": Uncounterable, "CARDNAME can't attack or block alone.": NotAlone,
+	"CARDNAME can't attack alone.": LoneAttack, "CARDNAME can't block alone.": LoneBlock,
+	"Goaded": Goaded, "Saddled": Saddled, "Phasing": Phasing, "CARDNAME must be blocked if able.": LureOne, "All creatures able to block CARDNAME do so.": LureAll,
+	"You may choose not to untap CARDNAME during your untap step.": MayStay, "CARDNAME's power and toughness are switched": Swapped,
 }
 
 // parseKW turns a keyword's text into a set bit, or reports that it must be kept as text.
@@ -81,6 +94,9 @@ func (k KW) Names() (out []string) {
 		if k&kwNames[n] != 0 {
 			out = append(out, n)
 		}
+	}
+	if k&Goaded != 0 {
+		out = append(out, "Goaded")
 	}
 	if k&CantAttack != 0 {
 		out = append(out, "Can't attack")

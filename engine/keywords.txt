@@ -334,17 +334,11 @@ SVar:@Theirs:DB$ Bond | ValidCards$ Creature.TriggeredCard+!Paired
 # Morph
 # Megamorph
 # Disguise
-# Phasing
 # Read ahead
 # Compleated
 K:etbCounter:LOYALTY:Count$PhyrexianLife/Times.-2
 # MayFlashSac
-# CARDNAME must be blocked if able.
-# All creatures able to block CARDNAME do so.
-# You may choose not to untap CARDNAME during your untap step.
 # A deck can have any number of cards named CARDNAME.
-# CARDNAME can't attack alone.
-# CARDNAME can't block alone.
 # Prevent all combat damage that would be dealt to and dealt by CARDNAME.
 R:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidTarget$ Card.Self | ActiveZones$ Battlefield
 R:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield
@@ -359,3 +353,21 @@ R:Event$ DamageDone | Prevent$ True | ValidSource$ Card.Self | ActiveZones$ Batt
 R:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield
 # Prevent all combat damage that would be dealt to CARDNAME.
 R:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidTarget$ Card.Self | ActiveZones$ Battlefield
+
+# Ring 1
+S:Mode$ CantBlockBy | ValidAttacker$ Card.Self | ValidBlocker$ Creature.powerGT@X
+SVar:@X:Count$CardPower
+
+# Ring 2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ @Loot | TriggerDescription$ The Ring: draw a card, then discard a card
+SVar:@Loot:DB$ Draw | SubAbility$ @Drop
+SVar:@Drop:DB$ Discard
+
+# Ring 3
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | Execute$ @Wait | TriggerDescription$ The Ring: sacrifice the blocker at end of combat
+SVar:@Wait:DB$ DelayedTrigger | Mode$ Phase | Phase$ EndCombat | ThisTurn$ True | RememberObjects$ TriggeredBlocker | Execute$ @Sac
+SVar:@Sac:DB$ SacrificeAll | Defined$ DelayTriggerRemembered
+
+# Ring 4
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ @Lose | TriggerDescription$ The Ring: your opponent loses 3 life
+SVar:@Lose:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 3

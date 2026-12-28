@@ -3,6 +3,8 @@ package engine
 import (
 	"fmt"
 	"slices"
+	"strconv"
+	"strings"
 )
 
 func (g *Game) attackIndex(id int) int {
@@ -19,7 +21,7 @@ func (g *Game) blocking(id int) int {
 // CanAttack reports whether a creature may attack at all.
 func (g *Game) CanAttack(id int) bool {
 	c, ch := &g.S.Cards[id], g.Chars(id)
-	if !ch.Is("Creature") || c.Tapped || c.Sick && !ch.Has(Haste) || ch.Has(CantAttack) || ch.Has(Defender) && !g.restricted("CanAttackDefender", id) || g.restricted("CantAttack", id) {
+	if !ch.Is("Creature") || ch.Is("Battle") || c.Tapped || c.Sick && !ch.Has(Haste) || ch.Has(CantAttack) || ch.Has(Defender) && !g.restricted("CanAttackDefender", id) || g.restricted("CantAttack", id) {
 		return false
 	}
 	return len(g.attackTargets(id)) > 0
@@ -30,13 +32,17 @@ func (g *Game) attackTargets(id int) (out []Ref) {
 	p := 1 - g.S.Cards[id].Ctrl
 	all := []Ref{PlayerRef(p)}
 	for _, x := range g.S.Field {
-		if g.S.Cards[x].Ctrl == p && g.Chars(x).Is("Planeswalker") {
+		// A Siege is protected by its controller's opponent, so its own controller attacks it.
+		if g.S.Cards[x].Ctrl == p && g.Chars(x).Is("Planeswalker") || g.S.Cards[x].Ctrl != p && g.Chars(x).Is("Siege") {
 			all = append(all, g.ref(x))
 		}
 	}
 	for _, r := range all {
 		if !g.anyStatic("CantAttack", func(l *live) bool {
-			return l.P.has("Target") && g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Target", r)
+			if v, ok := l.P["UnlessDefender"]; ok && getFilter("Player."+v).player(g, p, &l.rc) || !ok && !l.P.has("Target") {
+				return false
+			}
+			return (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Target", r)
 		}) {
 			out = append(out, r)
 		}
@@ -47,7 +53,7 @@ func (g *Game) attackTargets(id int) (out []Ref) {
 // CanBlock tests one blocker against one attacker, leaving out menace.
 func (g *Game) CanBlock(blk, atk int) bool {
 	b, a := g.Chars(blk), g.Chars(atk)
-	if !b.Is("Creature") || g.S.Cards[blk].Tapped || b.Has(CantBlock) || a.Has(Unblockable) || g.restricted("CantBlock", blk) {
+	if !b.Is("Creature") || b.Is("Battle") || g.S.Cards[blk].Tapped && !g.restricted("BlockTapped", blk) || b.Has(CantBlock) || a.Has(Unblockable) || g.restricted("CantBlock", blk) {
 		return false
 	}
 	if a.Has(Flying) && !b.Has(Flying|Reach) || a.Has(Shadow) != b.Has(Shadow) || a.Has(Horsemanship) && !b.Has(Horsemanship) ||
@@ -59,7 +65,9 @@ func (g *Game) CanBlock(blk, atk int) bool {
 	}
 	def := g.S.Cards[blk].Ctrl
 	for _, t := range a.Text {
-		if land, ok := landwalk(t); ok {
+		if land, ok := landwalk(t); ok && !g.anyStatic("IgnoreLandWalk", func(l *live) bool {
+			return g.about(l, "ValidAttacker", g.ref(atk)) && g.about(l, "ValidBlocker", g.ref(blk)) && (!l.P.has("ValidKeyword") || strings.HasPrefix(t, l.P["ValidKeyword"]))
+		}) {
 			for _, id := range g.S.Field {
 				if g.S.Cards[id].Ctrl == def && getFilter(land).card(g, id, &rctx{src: g.ref(atk), you: g.S.Cards[atk].Ctrl}) {
 					return false
@@ -95,6 +103,41 @@ func (g *Game) blockLimits(atk int) (lo, hi int) {
 	return
 }
 
+// blockCount is how many attackers a creature may block at once.
+func (g *Game) blockCount(id int) int {
+	n := 1
+	g.eachStatic("Continuous", func(l *live) {
+		if !l.P.has("CanBlockAmount") && !l.P.has("CanBlockAny") {
+			return
+		}
+		x := change{l: l}
+		if slices.Contains(g.affected(&x), id) {
+			n += ternary(l.P.has("CanBlockAny"), 1000, g.amount(&l.rc, l.P.or("CanBlockAmount", "0")))
+		}
+	})
+	for _, e := range g.S.Effects {
+		if e.Ref == g.ref(id) {
+			n += e.Blocks
+		}
+	}
+	return n
+}
+
+// toll offers what a player must pay for one of their creatures to attack or block.
+func (g *Game) toll(mode string, p, id int, at Ref) bool {
+	ok := true
+	g.eachStatic(mode, func(l *live) {
+		if ok && (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Target", at) && g.about(l, "Attacker", at) {
+			cost := l.P["Cost"]
+			if _, isVar := g.rcDef(&l.rc).SVars[cost]; isVar {
+				cost = strconv.Itoa(g.amount(&l.rc, cost))
+			}
+			ok = g.offerCost(p, id, cost, g.name(id)+": pay "+costText(cost)+ternary(mode == "CantAttackUnless", " to attack?", " to block?"))
+		}
+	})
+	return ok
+}
+
 func (g *Game) declareAttackers() {
 	s := g.S
 	p := s.Active
@@ -103,7 +146,10 @@ func (g *Game) declareAttackers() {
 	for _, id := range s.Field {
 		if s.Cards[id].Ctrl == p && g.CanAttack(id) {
 			ids = append(ids, id)
-			forced[id] = g.Chars(id).Has(MustAttack) || g.restricted("MustAttack", id)
+			forced[id] = g.Chars(id).Has(MustAttack|Goaded) || g.restricted("MustAttack", id)
+			if forced[id] && g.anyStatic("CantAttackUnless", func(l *live) bool { return (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) }) {
+				forced[id] = false // nobody has to pay
+			}
 		}
 	}
 	if len(ids) == 0 {
@@ -123,22 +169,47 @@ func (g *Game) declareAttackers() {
 			going = append(going, id)
 		}
 	}
-	if len(going) == 1 && g.Chars(going[0]).Has(NotAlone) {
+	if len(going) == 1 && g.Chars(going[0]).Has(NotAlone|LoneAttack) {
 		going = nil
 	}
+	g.eachStatic("AttackRestrict", func(l *live) {
+		if n := g.amount(&l.rc, l.P["MaxAttackers"]); g.about(l, "ValidDefender", PlayerRef(1-p)) && len(going) > n {
+			going = going[:max(0, n)]
+		}
+	})
+	extra := map[int][]*live{}
 	for _, id := range going {
 		at := g.attackTargets(id)
 		to := at[0]
 		if len(at) > 1 {
 			to = g.chooseRef(Decision{Player: p, Why: "defender", Prompt: g.name(id) + " attacks", Min: 1, Max: 1, Harm: true, Source: refp(g.ref(id))}, at)[0]
 		}
+		if !g.toll("CantAttackUnless", p, id, to) || s.Cards[id].Zone != Battlefield {
+			continue
+		}
 		s.Attacks = append(s.Attacks, Attack{Card: g.ref(id), Target: to})
 		s.Cards[id].Did |= DidAttack
+		s.Cards[id].Hit = s.Turn
+		g.eachStatic("OptionalAttackCost", func(l *live) {
+			if (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) {
+				extra[id] = append(extra[id], l)
+			}
+		})
 	}
 	g.touch()
 	for _, a := range slices.Clone(s.Attacks) {
 		if !g.Chars(a.Card.I).Has(Vigilance) {
 			g.tap(a.Card.I)
+		}
+	}
+	for _, a := range slices.Clone(s.Attacks) {
+		for _, l := range extra[a.Card.I] {
+			it := Item{Kind: "trigger", Def: l.Def.Key, Src: a.Card, Ctrl: p, Exec: "V:" + l.P["Trigger"], Text: g.name(a.Card.I) + " trigger",
+				Trig: &Event{Mode: "Attacks", Card: refp(a.Card), Target: refp(a.Target), Player: p}}
+			if ok, paid := g.offer(p, a.Card.I, l.P["Cost"], g.name(a.Card.I)+": "+costText(l.P["Cost"])+" as it attacks?"); ok && l.P.has("Trigger") {
+				it.Paid = paid
+				s.Waiting = append(s.Waiting, it)
+			}
 		}
 	}
 	all := Event{Mode: "AttackersDeclared", Player: p, N: len(s.Attacks)}
@@ -148,7 +219,34 @@ func (g *Game) declareAttackers() {
 	}
 	if len(all.Cards) > 0 {
 		g.fire(all)
+		for _, a := range s.Attacks { // once for each player or planeswalker under attack
+			one := Event{Mode: "AttackersDeclaredOneTarget", Player: p, Target: refp(a.Target), Seq: s.Seq}
+			first := true
+			for _, b := range s.Attacks {
+				if b.Target == a.Target {
+					first = first && (len(one.Cards) > 0 || b.Card == a.Card)
+					one.Cards = append(one.Cards, b.Card)
+				}
+			}
+			if first {
+				one.N = len(one.Cards)
+				g.trigger(one)
+			}
+		}
 	}
+}
+
+// mustBlock lists the attackers a creature has to block if it can.
+func (g *Game) mustBlock(id int, can []int) (out []int) {
+	for _, atk := range can {
+		if g.Chars(atk).Has(LureAll) || slices.ContainsFunc(g.S.Effects, func(e Effect) bool { return e.Blk != nil && e.Ref == g.ref(id) && *e.Blk == g.ref(atk) }) {
+			out = append(out, atk)
+		}
+	}
+	if len(out) == 0 && g.restricted("MustBlock", id) {
+		return can
+	}
+	return
 }
 
 func (g *Game) declareBlockers() {
@@ -173,25 +271,55 @@ func (g *Game) declareBlockers() {
 			}
 		}
 		if len(can) > 0 {
-			d.Options = append(d.Options, Option{Label: g.name(id), Ref: refp(g.ref(id)), Can: can})
+			d.Options = append(d.Options, Option{Label: g.name(id), Ref: refp(g.ref(id)), Can: can, N: g.blockCount(id)})
 		}
 	}
+	most := 1000
+	g.eachStatic("BlockRestrict", func(l *live) { most = min(most, g.amount(&l.rc, l.P["MaxBlockers"])) })
 	if len(d.Options) > 0 {
 		d.Max = len(d.Options)
 		busy := map[int]bool{}
 		for _, pr := range g.ask(d).Pairs {
 			i := g.attackIndex(pr[1])
+			if i < 0 || !busy[pr[0]] && len(busy) >= most || !g.toll("CantBlockUnless", p, pr[0], s.Attacks[i].Card) || !g.onField(g.ref(pr[0])) {
+				continue
+			}
 			s.Attacks[i].Blockers = append(s.Attacks[i].Blockers, g.ref(pr[0]))
 			busy[pr[0]] = true
 		}
-		for _, o := range d.Options { // creatures that must block, and were not told what
-			if busy[o.Ref.I] || !g.restricted("MustBlock", o.Ref.I) {
+		// Creatures that must block. One that blocks something else is moved.
+		for _, o := range d.Options {
+			must := g.mustBlock(o.Ref.I, o.Can)
+			at := g.blocking(o.Ref.I)
+			if len(must) == 0 || at >= 0 && slices.Contains(must, s.Attacks[at].Card.I) || at < 0 && len(busy) >= most {
 				continue
 			}
-			for _, atk := range o.Can {
+			for _, atk := range must {
 				i := g.attackIndex(atk)
 				if lo, hi := g.blockLimits(atk); len(s.Attacks[i].Blockers)+1 >= lo && len(s.Attacks[i].Blockers) < hi {
+					if at >= 0 && o.N < 2 {
+						if lo, _ := g.blockLimits(s.Attacks[at].Card.I); lo > 1 {
+							break // it would leave an illegal block behind
+						}
+						s.Attacks[at].Blockers = slices.DeleteFunc(s.Attacks[at].Blockers, func(r Ref) bool { return r == *o.Ref })
+					}
 					s.Attacks[i].Blockers = append(s.Attacks[i].Blockers, *o.Ref)
+					busy[o.Ref.I] = true
+					break
+				}
+			}
+		}
+		for i := range s.Attacks { // attackers that must be blocked by something
+			a := &s.Attacks[i]
+			if !g.Chars(a.Card.I).Has(LureOne) || len(a.Blockers) > 0 || len(busy) >= most {
+				continue
+			}
+			if lo, _ := g.blockLimits(a.Card.I); lo > 1 {
+				continue
+			}
+			for _, o := range d.Options {
+				if !busy[o.Ref.I] && slices.Contains(o.Can, a.Card.I) {
+					a.Blockers = append(a.Blockers, *o.Ref)
 					busy[o.Ref.I] = true
 					break
 				}
@@ -199,7 +327,7 @@ func (g *Game) declareBlockers() {
 		}
 		if len(busy) == 1 {
 			for i := range s.Attacks {
-				s.Attacks[i].Blockers = slices.DeleteFunc(s.Attacks[i].Blockers, func(r Ref) bool { return g.Chars(r.I).Has(NotAlone) })
+				s.Attacks[i].Blockers = slices.DeleteFunc(s.Attacks[i].Blockers, func(r Ref) bool { return g.Chars(r.I).Has(NotAlone | LoneBlock) })
 			}
 		}
 	}
@@ -248,14 +376,14 @@ func (g *Game) combatDamage(first bool) {
 		if !g.onField(a.Card) {
 			continue
 		}
-		if deals(a.Card) && g.hits(a.Card.I) > 0 {
+		if deals(a.Card) && g.hits(a.Card.I) > 0 && !g.restricted("AssignNoCombatDamage", a.Card.I) {
 			hits = append(hits, g.assign(a)...)
 			if first {
 				s.FirstHit = append(s.FirstHit, a.Card.I)
 			}
 		}
 		for _, b := range a.Blockers {
-			if g.onField(b) && deals(b) {
+			if g.onField(b) && deals(b) && !g.restricted("AssignNoCombatDamage", b.I) {
 				hits = append(hits, hit{b, a.Card, g.hits(b.I)})
 				if first {
 					s.FirstHit = append(s.FirstHit, b.I)
@@ -281,6 +409,15 @@ func (g *Game) assign(a Attack) (hits []hit) {
 	left := g.hits(a.Card.I)
 	player := a.Target
 	if !a.Blocked {
+		return []hit{{a.Card, player, left}}
+	}
+	asUnblocked, ask := false, false
+	g.eachStatic("AssignCombatDamageAsUnblocked", func(l *live) {
+		if (l.P.has("ValidCard") || l.src == a.Card.I) && g.about(l, "ValidCard", a.Card) {
+			asUnblocked, ask = true, l.P.is("Optional")
+		}
+	})
+	if asUnblocked && (!ask || g.yes(g.S.Cards[a.Card.I].Ctrl, "may", g.name(a.Card.I)+": deal its damage as though it weren't blocked?", a.Card, false)) {
 		return []hit{{a.Card, player, left}}
 	}
 	type tgt struct {

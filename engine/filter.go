@@ -21,7 +21,7 @@ type Filter struct {
 type cardAlt []func(g *Game, id int, rc *rctx) bool
 type playerAlt func(g *Game, p int, rc *rctx) bool
 
-var filterCache sync.Map
+var filterCache, actCache sync.Map
 
 func getFilter(s string) *Filter {
 	if f, ok := filterCache.Load(s); ok {
@@ -186,6 +186,9 @@ func (f *Filter) playerProp(p string) playerAlt {
 			return a != nil && *a == PlayerRef(p)
 		}
 	}
+	if t := f.morePlayerProp(p); t != nil {
+		return t
+	}
 	if op, ok := strings.CutPrefix(p, "life"); ok && len(op) > 2 {
 		f.use(op[2:])
 		return func(g *Game, p int, rc *rctx) bool { return compare(g, rc, g.S.Players[p].Life, op) }
@@ -215,6 +218,9 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	in := func(who string) (func(*Game, int, *rctx) bool, error) {
 		return func(g *Game, id int, rc *rctx) bool {
 			z := g.S.Cards[id].Z
+			if l := g.S.Cards[id].Last; rc.last && l != nil {
+				z = l.Z
+			}
 			return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool {
 				// What a lasting effect is about stops being that when it moves; what
 				// a resolving ability remembers may just have been moved by it.
@@ -223,7 +229,7 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		}, nil
 	}
 	switch p {
-	case "YouCtrl", "YouControl":
+	case "YouCtrl", "YouControl", "YourTeamCtrl":
 		return func(g *Game, id int, rc *rctx) bool { return g.lookCtrl(id, rc) == rc.you }, nil
 	case "OppCtrl", "YouDontCtrl":
 		return func(g *Game, id int, rc *rctx) bool { return g.lookCtrl(id, rc) != rc.you }, nil
@@ -357,6 +363,9 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		})
 	case "kicked":
 		return castProp(func(c *Cast) bool { return c.kicks() > 0 })
+	}
+	if t := f.moreProp(p, card, castProp, in); t != nil {
+		return t, nil
 	}
 	if n, ok := strings.CutPrefix(p, "cast_"); ok {
 		return castProp(func(c *Cast) bool { return c.How == n })
@@ -497,6 +506,8 @@ func (g *Game) zoneCards(z Zone) []int {
 		return slices.Concat(a.Grave, b.Grave)
 	case Exile:
 		return slices.Concat(a.Exile, b.Exile)
+	case Sideboard:
+		return slices.Concat(a.Side, b.Side)
 	case StackZone:
 		var out []int
 		for _, it := range g.S.Stack {
@@ -515,4 +526,5 @@ func ForgetFilters() {
 	filterCache.Clear()
 	numberCache.Clear()
 	whoCache.Clear()
+	actCache.Clear()
 }

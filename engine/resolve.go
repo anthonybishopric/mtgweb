@@ -10,6 +10,46 @@ import (
 // chains of effects.
 
 func (g *Game) conditionOK(rc *rctx, p Params) bool {
+	if p.is("ConditionPlayerTurn") && g.S.Active != rc.you || p.is("ConditionOpponentTurn") && g.S.Active == rc.you || p.is("ConditionFirstCombat") && g.S.Combats > 1 {
+		return false
+	}
+	if v, ok := p["ConditionPhases"]; ok && !g.inPhases(v) {
+		return false
+	}
+	if v, ok := p["ResolvedLimit"]; ok && rc.it != nil && g.S.Cards[rc.src.I].Used["R"+rc.it.TKey+partKey(rc.it)] > g.amount(rc, v) {
+		return false
+	}
+	if f, ok := p["ConditionNotPresent"]; ok && g.countValid(rc, f, Battlefield) > 0 {
+		return false
+	}
+	for _, k := range []string{"ConditionManaSpent", "ConditionManaNotSpent"} {
+		if v, ok := p[k]; ok {
+			m, _ := ParseManaCost(v)
+			c, enough := g.castOf(rc), true
+			need := map[uint8]int{}
+			for _, pip := range m.Pips {
+				need[pip&^phyrexian]++
+			}
+			for pip, n := range need {
+				have := 0
+				for i := range 6 {
+					if c != nil && pip&(1<<i) != 0 {
+						have += c.Each[i]
+					}
+				}
+				if pip&snowMana != 0 && c != nil {
+					have = c.Snow
+				}
+				enough = enough && have >= n
+			}
+			if enough == (k == "ConditionManaNotSpent") {
+				return false
+			}
+		}
+	}
+	if c, ok := p["If"]; ok && !conditions[c](g, rc) {
+		return false
+	}
 	if f, ok := p["ConditionPresent"]; ok {
 		n := 0
 		if d, ok := p["ConditionDefined"]; ok {
@@ -19,8 +59,13 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 				}
 			}
 		} else {
+			who := g.defined(rc, p["PresentPlayer"])
 			for _, z := range strings.Split(p.or("ConditionZone", "Battlefield"), ",") {
-				n += g.countValid(rc, f, zoneNames[z])
+				for _, id := range g.matching(rc, f, zoneNames[z]) {
+					if c := &g.S.Cards[id]; who == nil || slices.Contains(who, PlayerRef(ternary(c.Zone == Battlefield, c.Ctrl, c.Owner))) {
+						n++
+					}
+				}
 			}
 		}
 		if !compare(g, rc, n, p.or("ConditionCompare", "GE1")) {
@@ -76,6 +121,10 @@ func (g *Game) resolveTop() {
 	if fizzled {
 		return
 	}
+	if len(it.Parts) > 0 { // how often this ability has resolved, for those that care
+		c := &g.S.Cards[it.Src.I]
+		c.Used = bump(c.Used, "R"+it.TKey+it.Parts[0].Key)
+	}
 	if it.TKey != "" {
 		t := d.trigger(it.TKey)
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: &it}
@@ -93,8 +142,12 @@ func (g *Game) resolveTop() {
 	}
 	if len(it.Parts) > 0 && it.Kind == "trigger" {
 		if a := d.Ability(it.Parts[0].Key); a.Kind == "AB" && a.P.has("Cost") && a.P["Cost"] != "0" {
-			if !g.offerCost(it.Ctrl, it.Src.I, a.P["Cost"], d.Name+": pay "+costText(a.P["Cost"])+"?") {
+			ok, paid := g.offer(it.Ctrl, it.Src.I, a.P["Cost"], d.Name+": pay "+costText(a.P["Cost"])+"?")
+			if !ok {
 				return
+			}
+			if len(paid) > 0 {
+				it.Paid = paid
 			}
 		}
 	}
@@ -106,7 +159,7 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 	c := &g.S.Cards[id]
 	bestowed := it.Cast != nil && it.Cast.How == "Bestow"
 	if d.IsPermanent() && (!fizzled || bestowed) {
-		o := enterOpts{side: c.Side, as: c.As, down: c.Down}
+		o := enterOpts{side: c.Side, as: c.As, down: c.Down, tapped: it.Cast != nil && it.Cast.How == "Sneak"}
 		if len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 && (d.Is("Aura") || bestowed) {
 			o.att = &it.Parts[0].Targets[0]
 		}
@@ -135,6 +188,11 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 	case d.Back && d.AltMode == "Adventure" && !fizzled && !c.Token:
 		g.put(id, Exile, false)
 		g.S.Cards[id].Mark = "adventure"
+	case !fizzled && !c.Token && slices.Contains(d.Keywords, "Paradigm"):
+		g.put(id, Exile, false)
+		g.last(Lasting{Item: Item{Kind: "trigger", Def: "rules", Src: g.ref(id), Ctrl: it.Ctrl, Own: []Ref{g.ref(id)}, Text: d.Name + " trigger"}, Trigs: []string{"V:Paradigm"}, Turn: g.S.Turn + 1, Until: "perm"})
+	case it.Cast != nil && strings.HasPrefix(it.Cast.How, "Suspend") && c.Token:
+		g.put(id, Exile, false)
 	case d.Back && d.AltMode == "Omen" && !fizzled && !c.Token:
 		g.put(id, Library, false)
 		g.shuffle(c.Owner)
@@ -148,6 +206,7 @@ func (g *Game) runParts(it *Item, from int) {
 	for i := from; i < len(it.Parts); i++ {
 		a := g.DB.Get(it.Def).Ability(it.Parts[i].Key)
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: it, part: i}
+		g.actor = it.Ctrl
 		if a.P.has("ValidTgts") && len(it.Parts[i].Targets) == 0 && !a.P.has("ThisDefinedAndTgts") || !g.conditionOK(rc, a.P) {
 			continue
 		}
@@ -163,19 +222,46 @@ func (g *Game) runParts(it *Item, from int) {
 			}
 		}
 		if u, ok := a.P["UnlessCost"]; ok {
-			paid := false
-			for _, r := range g.defined(rc, a.P.or("UnlessPayer", ternary(a.API == "Counter", "TargetedController", "You"))) {
-				if r.K != "p" || paid {
-					continue
-				}
-				if _, isVar := g.rcDef(rc).SVars[u]; isVar || u == "X" {
-					u = fmt.Sprint(g.amount(rc, u))
-				}
-				paid = g.offerCost(r.I, it.Src.I, u, g.name(it.Src.I)+": pay "+costText(u)+"?")
+			times, paid := 1, 0
+			if t, ok := a.P["UnlessTimes"]; ok {
+				times = g.amount(rc, t)
 			}
-			if paid != a.P.is("UnlessSwitched") {
+			for _, r := range g.defined(rc, a.P.or("UnlessPayer", ternary(a.API == "Counter", "TargetedController", "You"))) {
+				for r.K == "p" && paid < times {
+					if _, isVar := g.rcDef(rc).SVars[u]; isVar || u == "X" {
+						u = fmt.Sprint(g.amount(rc, u))
+					}
+					ok, gave := g.offer(r.I, it.Src.I, u, g.name(it.Src.I)+": pay "+costText(u)+"?")
+					if !ok {
+						break
+					}
+					if paid++; len(gave) > 0 {
+						it.Paid = gave
+					}
+				}
+			}
+			ok := paid > 0
+			if ok != a.P.is("UnlessSwitched") {
+				if w := a.P["UnlessResolveSubs"]; w == "WhenPaid" && !ok || w == "WhenNotPaid" && ok {
+					return // the rest of the chain depends on it
+				}
 				continue
 			}
+			if w := a.P["UnlessResolveSubs"]; w == "WhenPaid" && !ok || w == "WhenNotPaid" && ok {
+				if e.run != nil {
+					e.run(g, rc, a)
+				}
+				return
+			}
+			if times > 1 { // once for each time it was not paid, or was
+				n := ternary(a.P.is("UnlessSwitched"), paid, times)
+				for range max(0, n-1) {
+					e.run(g, rc, a)
+				}
+			}
+		}
+		if a.P.is("ForgetOtherTargets") {
+			g.memo(rc, func([]Ref) []Ref { return nil })
 		}
 		if a.P.is("RememberTargets") {
 			g.remember(rc, it.Parts[i].Targets...)
