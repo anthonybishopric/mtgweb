@@ -908,7 +908,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			g.damage(g.ref(src), PlayerRef(p), n, false)
 		case "Mill", "ExileFromTop":
 			for _, id := range g.top(p, n) {
-				g.put(id, ternary(part.Kind == "Mill", Graveyard, Exile), false)
+				g.putFor(id, ternary(part.Kind == "Mill", Graveyard, Exile), false, ternary(part.Kind == "Mill", "mill", ""))
 				paid = append(paid, g.ref(id))
 			}
 		case "Crew":

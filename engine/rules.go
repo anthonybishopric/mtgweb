@@ -801,7 +801,7 @@ func (g *Game) shuffle(p int) {
 		}
 	}
 	if g.S.Setup == 0 {
-		g.trigger(Event{Mode: "Shuffled", Player: p})
+		g.fire(Event{Mode: "Shuffled", Player: p})
 	}
 }
 
@@ -872,6 +872,7 @@ func (g *Game) lift(id int) (from Zone) {
 // put moves a card to any zone but the battlefield.
 func (g *Game) put(id int, to Zone, bottom bool) { g.putFor(id, to, bottom, "") }
 
+// putFor moves a card for a reason that matters: discard or mill.
 func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	s := g.S
 	c := &s.Cards[id]
@@ -917,7 +918,7 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	if to != StackZone {
 		c.X, c.Cast = 0, nil
 	}
-	e := Event{Mode: "ChangesZone", Card: refp(g.ref(id)), Player: c.Owner, From: from, To: to, Alone: c.Token}
+	e := Event{Mode: "ChangesZone", Card: refp(g.ref(id)), Player: c.Owner, From: from, To: to, Alone: c.Token, Text: why}
 	if from == Battlefield {
 		e.Item = c.Last.Ctrl
 	}

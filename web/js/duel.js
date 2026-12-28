@@ -2,6 +2,7 @@
 // clicks into answers. All rules live on the server; this only offers what the
 // current decision lists.
 import { h, toast, wait, calm, dialog, setting, setSetting } from './util.js';
+import { lines } from './log.js';
 import { learn, face, defOf, symbols, drawCard, previewOn, hidePreview, cardButton } from './cards.js';
 
 const Z = { NONE: 0, LIBRARY: 1, HAND: 2, FIELD: 3, GRAVE: 4, EXILE: 5, STACK: 6, COMMAND: 9 };
@@ -157,7 +158,7 @@ export function duel(root, gameId, { onLeave }) {
     if (events.length) lastSeq = events.at(-1).seq;
     if (!first) await play(events.filter(e => e.m !== 'Phase'), v);
     layout(v);
-    for (const e of first ? events.slice(-12) : events) log(e, v);
+    log(events, v);
     if (!first && !calm()) await wait(queue.length ? 60 : 160);
     if (v.state.over) { finish(v); return; }
     decision = v.decision || null;
@@ -420,21 +421,9 @@ export function duel(root, gameId, { onLeave }) {
     c.animate({ opacity: [1, 0], scale: [1, 0.8] }, { duration: 140, fill: 'forwards' }).finished.finally(() => c.remove());
   }
 
-  function log(e, v) {
-    const n = r => r ? refNameIn(r, v) : '';
-    const who = v.state.players[e.p]?.name;
-    const text = {
-      Turn: () => `Turn ${e.n}: ${who}`, SpellCast: () => `${who} casts ${n(e.c)}`, LandPlayed: () => `${who} plays ${n(e.c)}`,
-      Ability: () => `${who} uses ${n(e.c)}`, Trigger: () => e.text, Attacks: () => `${n(e.c)} attacks`, Blocks: () => `${n(e.c)} blocks ${n(e.tg)}`,
-      DamageDone: () => `${n(e.src)} deals ${e.n} to ${n(e.tg)}`, LifeGained: () => `${who} gains ${e.n} life`, Discarded: () => `${who} discards ${n(e.c)}`,
-      Sacrificed: () => `${who} sacrifices ${n(e.c)}`, Countered: () => `${e.text} is countered`, Fizzle: () => `${e.text} has no legal target`, GameOver: () => e.text,
-      Regenerated: () => `${n(e.c)} regenerates`, Reveal: () => `${who} shows ${(e.defs || []).map(d => face(d)?.name).join(', ')}`,
-      RoomEntered: () => `${who} enters ${e.text}`, DungeonCompleted: () => `${who} completes a dungeon`,
-      ChangesZone: () => e.from === Z.FIELD && e.to === Z.GRAVE ? `${n(e.c)} goes to the graveyard` : null,
-    }[e.m]?.();
-    if (!text) return;
-    $.log.append(h(e.m === 'Turn' ? 'li.turn' : 'li', null, text));
-    while ($.log.children.length > 150) $.log.firstChild.remove();
+  function log(events, v) {
+    $.log.append(...lines(events, v).map(({ text, turn }) => h(turn ? 'li.turn' : 'li', null, text)));
+    while ($.log.children.length > 200) $.log.firstChild.remove();
     $.log.scrollTop = $.log.scrollHeight;
   }
 

@@ -870,7 +870,7 @@ func init() {
 			for k := e.N; k > 0 && len(g.S.Players[p].Library) > 0; k-- {
 				l := g.S.Players[p].Library
 				id := l[len(l)-1]
-				g.put(id, zoneNames[a.P.or("Destination", "Graveyard")], false)
+				g.putFor(id, zoneNames[a.P.or("Destination", "Graveyard")], false, "mill")
 				if a.P.is("RememberMilled") {
 					g.remember(rc, g.ref(id))
 				}

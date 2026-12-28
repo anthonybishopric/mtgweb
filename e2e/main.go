@@ -134,6 +134,7 @@ func duel(name string) {
 			menu(name)
 		}
 		if strings.HasPrefix(r, "OVER") {
+			fmt.Println(js(`"LOG "+[...document.querySelectorAll('.log li')].map(x=>x.textContent).join(' | ')`))
 			shot(name + "-over")
 			click("Continue")
 			return
@@ -377,6 +378,43 @@ func adventure() {
 	at("/", `document.querySelector('.home .menu')`)
 }
 
+// wording checks what the log says of cards that move, and what it keeps quiet.
+func wording() {
+	got := js(`(async()=>{const c=await import('/js/cards.js'),{lines}=await import('/js/log.js');
+		const names=['Forest','Swamp','Shock','Opt'];await c.fetchFaces(names);
+		const v={you:0,state:{players:[{name:'Ann'},{name:'Bob'}],cards:[...names.map(def=>({def})),{def:''}]}};
+		let seq=0;const e=(m,p,i,from,to,x)=>({m,p,seq:++seq,from,to,...(i==null?{}:{c:{k:'c',i}}),...x}),z=(...a)=>e('ChangesZone',...a);
+		const say=(...l)=>lines(l,v).map(x=>x.text).join('; ');
+		return [
+			say(z(1,0,1,4,{text:'mill'}),z(1,1,1,4,{text:'mill'}),z(1,2,1,4,{text:'mill'})),
+			say(z(1,2,1,4),e('Surveil',1,null,0,0,{n:1})), say(e('Surveil',1,null,0,0,{n:2})),
+			say(z(0,4,1,1),e('Scry',0,null,0,0,{n:2})),
+			say(z(1,3,1,2),e('Drawn',1,3),z(1,2,1,2),e('Drawn',1,2)), say(z(0,3,1,2),e('Drawn',0,3)),
+			say(z(1,2,2,4,{text:'discard'}),e('Discarded',1,2)), say(z(1,3,1,2),e('Shuffled',1)),
+			say(z(1,0,1,3),e('Shuffled',1)), say(z(0,2,4,2)), say(z(0,2,4,5),z(0,3,4,5)), say(z(1,4,1,5)),
+			say(z(0,2,3,4),e('Sacrificed',0,2)), say(z(0,2,3,4)), say(z(1,2,4,1),z(1,3,1,4,{text:'mill'}),z(1,3,4,1)),
+		].join('\n')})()`)
+	want := `Bob mills Forest, Swamp and Shock
+Bob surveils 1, putting Shock into the graveyard
+Bob surveils 2
+Ann scries 2, putting 1 on the bottom
+Bob draws 2 cards
+Ann draws Opt
+Bob discards Shock
+a card goes from Bob’s library to hand; Bob shuffles
+Forest goes from Bob’s library to the battlefield; Bob shuffles
+Shock goes from Ann’s graveyard to hand
+Shock and Opt go from Ann’s graveyard to exile
+a card goes from Bob’s library to exile
+Ann sacrifices Shock
+Shock goes to the graveyard
+a card goes from Bob’s graveyard to the library; Bob mills a card; a card goes from Bob’s graveyard to the library`
+	if got != want {
+		fail("the log says:\n%s", got)
+	}
+	fmt.Println("the log reads well")
+}
+
 // people starts a game with somebody who never connects, and looks at some cards.
 func people(addr string) {
 	jar, _ := cookiejar.New(nil)
@@ -411,6 +449,7 @@ func people(addr string) {
 		shot(fmt.Sprint("card-", i))
 	}
 	js(`window.test.close()`)
+	wording()
 }
 
 func main() {
