@@ -29,9 +29,10 @@ const (
 	StackZone
 	Phased    // on the battlefield, but treated as though it does not exist
 	Sideboard // outside the game
+	CommandZone
 )
 
-var zoneNames = map[string]Zone{"Library": Library, "Hand": Hand, "Battlefield": Battlefield, "Graveyard": Graveyard, "Exile": Exile, "Stack": StackZone, "Sideboard": Sideboard}
+var zoneNames = map[string]Zone{"Library": Library, "Hand": Hand, "Battlefield": Battlefield, "Graveyard": Graveyard, "Exile": Exile, "Stack": StackZone, "Sideboard": Sideboard, "Command": CommandZone}
 
 func (z Zone) hidden() bool { return z == Library || z == Hand || z == Sideboard }
 
@@ -165,6 +166,7 @@ type Player struct {
 	Hand      []int          `json:"hand"`
 	Grave     []int          `json:"grave"`
 	Exile     []int          `json:"exile"`
+	Command   []int          `json:"command,omitempty"`   // the cards in the command zone
 	Side      []int          `json:"side,omitempty"`      // the cards this player owns outside the game
 	Marks     map[string]int `json:"marks,omitempty"`     // ring, speed, blessing and the like; replaced, never written in place
 	Now       int            `json:"now,omitempty"`       // the turn number of this player's latest turn
@@ -346,6 +348,8 @@ type State struct {
 	More    []Extra `json:"more,omitempty"`    // phases that have been added to this turn
 	Queue   []Phase `json:"queue,omitempty"`   // where the turn goes on, if not to the next phase in order
 	First   int     `json:"first,omitempty"`   // who took the first turn
+
+	Commanders []Commander `json:"commanders,omitempty"`
 }
 
 // Extra is phases added to a turn: they happen once After ends. BeginCombat
@@ -369,7 +373,7 @@ func (s *State) Clone() *State {
 	n := *s
 	for i := range n.Players {
 		p := &n.Players[i]
-		p.Library, p.Hand, p.Grave, p.Exile, p.Side = cp(p.Library), cp(p.Hand), cp(p.Grave), cp(p.Exile), cp(p.Side)
+		p.Library, p.Hand, p.Grave, p.Exile, p.Side, p.Command = cp(p.Library), cp(p.Hand), cp(p.Grave), cp(p.Exile), cp(p.Side), cp(p.Command)
 	}
 	n.Past, n.More = cp(s.Past), cp(s.More)
 	n.Cards = cp(s.Cards)
@@ -383,7 +387,7 @@ func (s *State) Clone() *State {
 		}
 	}
 	n.Field, n.Stack, n.Waiting, n.Effects = cp(s.Field), cp(s.Stack), cp(s.Waiting), cp(s.Effects)
-	n.Lasting = cp(s.Lasting)
+	n.Lasting, n.Commanders = cp(s.Lasting), cp(s.Commanders)
 	n.Attacks, n.FirstHit, n.Events = cp(s.Attacks), cp(s.FirstHit), cp(s.Events)
 	for i := range n.Attacks {
 		n.Attacks[i].Blockers = cp(n.Attacks[i].Blockers)

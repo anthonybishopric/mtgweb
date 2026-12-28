@@ -360,6 +360,8 @@ func instinct(g *engine.Game, d *engine.Decision) engine.Answer {
 	switch d.Why {
 	case "x", "number":
 		return engine.Answer{Picks: []int{len(d.Options) - 1}}
+	case "commander to hand": // from there it costs no more than before
+		return engine.Answer{Picks: []int{1}}
 	case "defender":
 		// Planeswalkers first, while there is one the attacker can take down.
 		p := 0

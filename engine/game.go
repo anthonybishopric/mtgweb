@@ -94,6 +94,8 @@ type Seat struct {
 	Name string
 	Deck []string
 	Life int
+	// Leads are the commanders, which are not in the deck.
+	Leads []Lead
 }
 
 func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
@@ -110,6 +112,7 @@ func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
 			s.Players[p].Library = append(s.Players[p].Library, id)
 		}
 		s.Players[p].Identity = identity(db, seat.Deck)
+		g.lead(p, seat.Leads)
 		g.shuffle(p)
 		g.draw(p, 7)
 	}
@@ -759,6 +762,12 @@ func (g *Game) priority(p int) {
 				s.Cards[m.src].Used = bump(s.Cards[m.src].Used, m.key)
 			}
 		}
+		if n := g.tax(o.Ref.I); n > 0 {
+			g.pay(p, o.Ref.I, Cost{Mana: ManaCost{Generic: n}}, true, &spend{id: o.Ref.I, d: g.def(o.Ref.I), a: &Ability{P: Params{}}})
+		}
+		if m := g.commander(o.Ref.I); m != nil && s.Cards[o.Ref.I].Zone == CommandZone {
+			m.Casts++
+		}
 		g.playLand(p, o.Ref.I, o.Side)
 	case "cast":
 		g.cast(p, o.Ref.I, way{Side: o.Side, How: o.How, Exile: altCosts[o.How].exile}, true)
@@ -827,7 +836,7 @@ func (g *Game) Actions(p int) (out []Option) {
 			if d.Is("Land") {
 				if o.Act = "land"; !lands || w.How == "free" || hasAlt(w.How) || g.anyStatic("CantPlayLand", func(l *live) bool {
 					return g.about(l, "Player", PlayerRef(p)) && g.about(l, "ValidCard", g.ref(id))
-				}) {
+				}) || g.tax(id) > 0 && !g.canPay(p, id, Cost{Mana: ManaCost{Generic: g.tax(id)}}, &spend{id: id, d: d, a: &Ability{P: Params{}}}) {
 					continue
 				}
 			} else {
@@ -843,10 +852,13 @@ func (g *Game) Actions(p int) (out []Option) {
 					o.Label += " (" + l + ")"
 				}
 			}
+			if n := g.tax(id); n > 0 {
+				o.Label += fmt.Sprintf(" ({%d} more)", n)
+			}
 			out = append(out, o)
 		}
 	}
-	for _, id := range pl.Hand {
+	for _, id := range slices.Concat(pl.Hand, pl.Command) {
 		play(id)
 	}
 	for q := range s.Players {
@@ -919,6 +931,9 @@ func (g *Game) Actions(p int) (out []Option) {
 	}
 	for _, id := range pl.Exile {
 		abils(id, Exile)
+	}
+	for _, id := range pl.Command {
+		abils(id, CommandZone)
 	}
 	return
 }

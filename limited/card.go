@@ -23,6 +23,12 @@ type Card struct {
 	Hints    []Hint `json:"hints,omitempty"` // what it is better with
 	Needs    []Hint `json:"needs,omitempty"` // what it is bad without
 	Avoid    int    `json:"avoid,omitempty"` // 1: only with cards it needs or hints at; 2: the AI cannot play it
+	Any      bool   `json:"any,omitempty"`   // makes mana of the commander's colours
+	// And this is for decks with a commander.
+	Identity uint8  `json:"identity,omitempty"`
+	Leads    int    `json:"leads,omitempty"`   // see engine.CardDef.CanLead
+	Partner  string `json:"partner,omitempty"` // see engine.CardDef.Partner
+	Chooses  bool   `json:"chooses,omitempty"` // its colour is chosen before the game
 }
 
 // Hint names a sort of card: "Type", "Keyword", "Color", "Name" or "Ability",
@@ -34,7 +40,8 @@ type Hint struct {
 
 // CardOf reads a card's script. A score below 0 is estimated.
 func CardOf(d *engine.CardDef, score int) Card {
-	c := Card{Name: d.Name, Cost: d.Cost.CMC(), Colors: d.Cost.Colors(), Kind: "spell", Score: score, Types: strings.Join(d.Types, " "), Keywords: strings.Join(d.Keywords, "|")}
+	c := Card{Name: d.Name, Cost: d.Cost.CMC(), Colors: d.Cost.Colors(), Kind: "spell", Score: score, Types: strings.Join(d.Types, " "), Keywords: strings.Join(d.Keywords, "|"),
+		Any: strings.Contains(d.Raw, "Combo ColorIdentity"), Identity: d.Identity(), Leads: d.CanLead(), Partner: d.Partner(), Chooses: d.ChoosesColor()}
 	for _, p := range d.Cost.Pips {
 		c.Pips = append(c.Pips, int(p&engine.AnyColor))
 	}

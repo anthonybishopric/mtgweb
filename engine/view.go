@@ -63,7 +63,12 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 			}
 		}
 		if c.Zone == Library && !show[i] || (c.Zone == Hand || c.Zone == Sideboard) && c.Owner != p && !show[i] && !(c.Zone == Hand && n.Ruled == p+1 && c.Owner == n.Active) {
-			c.Def, c.Last = "", nil
+			c.Def, c.Last, c.Notes = "", nil, nil
+			for j := range n.Commanders { // or it would give away where one is
+				if n.Commanders[j].ID == i {
+					n.Commanders[j].ID = -1
+				}
+			}
 		}
 	}
 	return n

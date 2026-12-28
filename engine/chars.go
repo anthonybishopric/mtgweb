@@ -217,10 +217,10 @@ func (g *Game) recompute() {
 		}
 	}
 	for p := range s.Players {
-		for _, in := range [][]int{s.Players[p].Grave, s.Players[p].Exile, s.Players[p].Hand} {
+		for _, in := range [][]int{s.Players[p].Grave, s.Players[p].Exile, s.Players[p].Hand, s.Players[p].Command} {
 			for _, id := range in {
 				for _, x := range g.def(id).Statics {
-					if z := x.P["EffectZone"]; z != "" && z != "All" && zoneIn(z, s.Cards[id].Zone) {
+					if z := x.P["EffectZone"]; z != "" && z != "All" && zoneIn(z, s.Cards[id].Zone) || z == "" && x.P.is("CharacteristicDefining") && x.P.has("SetColor") {
 						g.live = append(g.live, live{x, rctx{src: g.ref(id), you: p, def: x.Def}, 0, id})
 					}
 				}
@@ -443,7 +443,7 @@ func (g *Game) affected(x *change) []int {
 			in = []int{a.I}
 		}
 	default:
-		if !p.has("Affected") && p.is("CharacteristicDefining") {
+		if p.or("Affected", "Card.Self") == "Card.Self" && p.is("CharacteristicDefining") {
 			in = []int{x.l.src}
 		}
 	}

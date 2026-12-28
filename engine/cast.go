@@ -238,10 +238,10 @@ func (g *Game) ways(p, id int) (out []way) {
 		}
 	}
 	mine := c.Owner == p
-	normal := c.Zone == Hand && mine
+	normal := (c.Zone == Hand || c.Zone == CommandZone) && mine
 	if normal {
 		sides("")
-		if _, ok := d.kwArg("Fuse"); ok && d.Alt != nil {
+		if _, ok := d.kwArg("Fuse"); ok && d.Alt != nil && c.Zone == Hand {
 			out = append(out, way{How: "Fuse"})
 		}
 	}
@@ -370,6 +370,7 @@ func (g *Game) castCost(p, id int, w way) (Cost, bool) {
 	if err != nil || c.Mana.None {
 		return c, false
 	}
+	c.Mana.Generic += g.tax(id)
 	if d.Spell != nil { // a spell ability's own Cost$ lists additional costs together with the mana cost
 		c.Parts = append(slices.Clip(c.Parts), d.Spell.Cost.Parts...)
 	}
@@ -857,6 +858,9 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	info.Paid, info.Mana, info.Colors, info.Life, info.Snow, info.Each, info.Helped, info.Srcs = paid, r.n, r.colors, r.life, r.snow, r.each, r.helped, r.srcs
 	info.Storm = s.Players[0].Spells + s.Players[1].Spells + 1
 	g.S.Cards[id].Cast = info
+	if m := g.commander(id); m != nil && info.From == CommandZone {
+		m.Casts++
+	}
 	g.push(it)
 	s.Players[p].Spells++
 	s.Players[p].Casts++

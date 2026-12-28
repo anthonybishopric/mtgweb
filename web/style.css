@@ -79,7 +79,7 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 
 /* duel */
 .duel { height: 100%; display: grid; grid-template-columns: 1fr 250px; }
-.table { position: relative; display: grid; grid-template-rows: auto 1fr 1.2fr auto 1.2fr 1fr auto; min-width: 0; min-height: 0; background: #1d3b38; overflow: hidden; }
+.table { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr 1.2fr auto 1.2fr 1fr auto; min-width: 0; min-height: 0; background: #1d3b38; overflow: hidden; }
 .row { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 0; padding: 4px 10px; flex-wrap: nowrap; }
 .row .card { height: min(100%, calc(var(--card) * 1.28)); width: auto; min-width: 0; flex: 0 1 auto; }
 .row .card.tapped { rotate: 12deg; filter: brightness(.72); }
@@ -93,10 +93,13 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .hand:not(.opp) .card:is(:hover, :focus-visible) { translate: 0 -14px; z-index: 3; }
 .hand.opp { --card: clamp(30px, 3.4vw, 48px); align-items: center; }
 .player { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--panel); padding: 6px 10px; min-width: 0; }
-.player .life { font-size: 1.9rem; line-height: 1; min-width: 2ch; text-align: center; } .player > span { display: grid; min-width: 0; } .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85rem; } .counts { color: var(--dim); font-size: .75rem; }
+.player .life { flex: none; font-size: 1.9rem; line-height: 1; min-width: 2ch; text-align: center; } .player > span { display: grid; min-width: 0; } .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85rem; } .counts { color: var(--dim); font-size: .75rem; }
 .player.active { box-shadow: inset 5px 0 var(--act); } .player.can { outline: 3px solid var(--harm); } .player.picked { outline-width: 5px; }
 .piles { display: flex; gap: 8px; } .pile { position: relative; width: 44px; height: 56px; padding: 0; background: #0004; border: 2px dashed var(--line); box-shadow: none; } .pile .card { --card: 40px; font-size: 0; pointer-events: none; } .pile .card .pt { display: none; }
 .pile > span { position: absolute; right: -4px; bottom: -4px; background: var(--deep); border: 1px solid var(--line); padding: 0 5px; font-size: .75rem; }
+.zone { display: flex; gap: 4px; align-items: center; padding: 3px; border: 2px solid var(--act); } .zone[hidden] { display: none; } .zone .card { --card: 42px; width: var(--card); font-size: 0; } .zone .card .pt { display: none; } .zone .badges { font-size: .7rem; }
+.edge:not(:first-child) .zone .card { --card: clamp(56px, 6vw, 84px); font-size: .5rem; }
+.card.leader { outline: 2px solid var(--act); outline-offset: -2px; }
 .middle { display: flex; justify-content: center; border-block: 2px solid #0003; }
 .phases { display: flex; list-style: none; padding: 0; font-size: .75rem; color: #9fbab3; } .phases li { padding: 2px 10px; } .phases li.on { background: var(--harm); color: #210; font-weight: 700; } .phases.mine li.on { background: var(--act); }
 .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; } .lines line { stroke: var(--act); stroke-width: 4; stroke-dasharray: 8 5; }
@@ -130,6 +133,8 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 a { color: var(--act); } a.button { display: block; text-align: center; text-decoration: none; padding: .7rem .9rem; background: var(--act); color: var(--act-ink); font-weight: 650; box-shadow: inset 0 -3px #0004; }
 .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 4px; max-height: 38vh; overflow: auto; background: var(--deep); padding: 6px; }
 .set { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: center; background: var(--panel); padding: .4rem .6rem; cursor: pointer; } .set span { color: var(--dim); font-size: .8rem; } .set:has(:checked) { outline: 2px solid var(--act); outline-offset: -2px; } .set input { accent-color: var(--act); }
+.from { display: grid; gap: .8rem; } .from[hidden] { display: none; } .from ul { padding-left: 1.2rem; display: grid; gap: .2rem; }
+.command { display: grid; gap: .4rem; margin-bottom: .8rem; } .command .cards { overflow: visible; } .star { padding: .2rem .5rem; color: var(--act); background: var(--panel); box-shadow: none; }
 .packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .6rem; padding: .6rem 0; } summary { cursor: pointer; color: var(--dim); }
 .draft { height: 100%; grid-template-rows: auto 1fr; } .draft .cols { grid-template-columns: 1fr 20rem; } .draft section { overflow: auto; padding: 6px; } .draft .grid { --card: clamp(104px, 11.5vw, 158px); gap: 12px; } .draft .card { cursor: pointer; } .draft .cards { overflow: visible; flex: none; } .draft h2 { margin: 0; }
 .tip { position: absolute; left: 50%; bottom: -6px; translate: -50% 0; background: var(--act); color: var(--act-ink); padding: 0 7px; font-weight: 700; }
@@ -138,8 +143,8 @@ a { color: var(--act); } a.button { display: block; text-align: center; text-dec
 @media (max-width: 760px) {
   .draft { height: auto; } .draft .cols { grid-template-columns: 1fr; }
   body { overflow: auto; }
-  .duel { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } .duel aside { grid-template-rows: auto; border-left: 0; padding: 8px; } .duel aside > :not(.ask, .stack) { display: none; } .stack:empty { display: none; } .ask { min-height: 5.4rem; gap: 5px; }
-  .edge { grid-template-columns: auto 1fr; padding: 4px; } .piles { display: none; } .player { flex-direction: column; padding: 4px 8px; gap: 0; } .who { max-width: 70px; } .counts { display: none; } .phases li { padding: 2px 5px; font-size: .65rem; }
+  .duel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; } .duel aside { grid-template-rows: auto; border-left: 0; padding: 8px; } .duel aside > :not(.ask, .stack) { display: none; } .stack:empty { display: none; } .ask { min-height: 5.4rem; gap: 5px; }
+  .edge { grid-template-columns: auto 1fr auto; gap: 6px; padding: 4px; } .edge:not(:first-child) .zone .card { --card: 48px; } .pile { display: none; } .player { flex-direction: column; padding: 4px 8px; gap: 0; } .who { max-width: 70px; } .counts { display: none; } .phases li { padding: 2px 5px; font-size: .65rem; }
   .cols { grid-template-columns: 1fr; } .decks { height: auto; } .cards { max-height: 60vh; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -489,6 +489,11 @@ func (g *Game) trigger(e Event) {
 				check(g.ref(id), false, "Exile")
 			}
 		}
+		for _, id := range s.Players[p].Command {
+			if g.def(id).from[CommandZone] {
+				check(g.ref(id), false, "Command")
+			}
+		}
 	}
 	for _, l := range slices.Clone(s.Lasting) {
 		if s.Turn < l.Turn {
@@ -833,6 +838,8 @@ func (g *Game) lift(id int) (from Zone) {
 		o.Exile = remove(o.Exile, id)
 	case Sideboard:
 		o.Side = remove(o.Side, id)
+	case CommandZone:
+		o.Command = remove(o.Command, id)
 	case Battlefield:
 		c.Last = &Last{Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark}
 		s.Field = remove(s.Field, id)
@@ -857,6 +864,7 @@ func (g *Game) lift(id int) (from Zone) {
 	if from != StackZone {
 		c.X, c.Cast = 0, nil
 	}
+	g.recolor(id)
 	g.touch()
 	return
 }
@@ -880,6 +888,11 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 			return
 		}
 		c = &s.Cards[id] // a replacement may have made tokens
+		if (to == Hand || to == Library) && g.commander(id) != nil && c.Zone != CommandZone && c.Zone != to {
+			if g.toCommand(id, ternary(to == Hand, "commander to hand", "commander"), "instead of your "+ternary(to == Hand, "hand", "library")) {
+				to = CommandZone
+			}
+		}
 	}
 	from := g.lift(id)
 	c.Ctrl = c.Owner
@@ -898,6 +911,8 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 		o.Grave = append(o.Grave, id)
 	case Exile:
 		o.Exile = append(o.Exile, id)
+	case CommandZone:
+		o.Command = append(o.Command, id)
 	}
 	if to != StackZone {
 		c.X, c.Cast = 0, nil
@@ -1455,6 +1470,9 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		if t := g.toxic(&sc); combat && t > 0 && sc.Is("Creature") {
 			g.playerCounters(to.I, "POISON", t)
 		}
+		if m := g.commander(src.I); combat && src.K == "c" && m != nil {
+			m.Dmg[to.I] += n
+		}
 		if combat && sc.Is("Creature") && src.K == "c" {
 			g.S.Cards[src.I].Did |= DidHit
 			for _, x := range []struct {
@@ -1654,6 +1672,10 @@ func (g *Game) stateBased() bool {
 			lose[p] = pl.Name + " was poisoned"
 		case pl.DrewEmpty:
 			lose[p] = pl.Name + " has no cards left to draw"
+		default:
+			if n := g.felled(p); n != "" {
+				lose[p] = pl.Name + " was dealt 21 combat damage by " + n
+			}
 		}
 		if lose[p] != "" && g.anyStatic("CantLose", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) }) {
 			lose[p] = ""
@@ -1689,7 +1711,7 @@ func (g *Game) stateBased() bool {
 	})
 	g.distinctions()
 	var die, gone []int
-	did := false
+	did := g.recall()
 	legends := map[string]int{}
 	for _, id := range slices.Clone(s.Field) {
 		c := &s.Cards[id]

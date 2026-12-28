@@ -1,5 +1,5 @@
 // Package data embeds the card scripts and adventure data that cmd/forge-import
-// takes from Forge.
+// takes from Forge, and the cubes that cmd/cube-import takes from CubeCobra.
 package data
 
 import (
@@ -28,6 +28,17 @@ var sets []byte
 // Sets are the editions that came in booster packs, the latest first.
 var Sets = sync.OnceValue(func() (out []*limited.Set) {
 	if err := json.Unmarshal(sets, &out); err != nil {
+		panic(err)
+	}
+	return
+})
+
+//go:embed cubes.json
+var cubes []byte
+
+// Cubes are the lists of cards that can be drafted; see cmd/cube-import.
+var Cubes = sync.OnceValue(func() (out []*limited.Cube) {
+	if err := json.Unmarshal(cubes, &out); err != nil {
 		panic(err)
 	}
 	return

@@ -93,17 +93,19 @@ type Ranked struct {
 
 // Rank sorts the cards of a pack from the best pick to the worst.
 func Rank(pack, pool []*Card) (out []Ranked) {
-	colors := colorsOf(pool)
 	// How much a card of another colour loses: next to nothing for the first
 	// picks, and all hope of being played in the last pack.
-	loss := min(50, float64(len(pool)*len(pool))/8)
+	return rank(pack, pool, colorsOf(pool), min(50, float64(len(pool)*len(pool))/8))
+}
+
+func rank(pack, pool []*Card, colors uint8, loss float64) (out []Ranked) {
 	for i, c := range pack {
 		v := value(c, pool)
 		switch c.Kind {
 		case "basic":
 			v = -100
 		case "land":
-			if !c.fits(colors) {
+			if !c.Any && !c.fits(colors) {
 				v -= loss
 			}
 		default:
@@ -133,24 +135,29 @@ func Rank(pack, pool []*Card) (out []Ranked) {
 // Pick chooses a card from a pack.
 func Pick(pack, pool []*Card) int { return Rank(pack, pool)[0].Card }
 
-// curve is how many creatures of each cost a deck wants at most; the last is
-// for everything dearer.
-var curve = [7]int{0, 2, 6, 7, 4, 3, 2}
+const DeckSize = 40
 
-const (
-	DeckSize = 40
-	spells   = 22
-	bodies   = 16
-)
+// shape is what a deck is made of.
+type shape struct {
+	size, spells, bodies int
+	lands                int    // with spells of the usual cost
+	special              int    // how many of the lands are not basic, at most
+	curve                [7]int // how many creatures of each cost it wants at most; the last is for everything dearer
+	splash               bool   // whether it can have basic lands of another colour
+}
+
+var limitedShape = shape{size: DeckSize, spells: 22, bodies: 16, lands: 18, special: 4, curve: [7]int{0, 2, 6, 7, 4, 3, 2}, splash: true}
 
 var Basics = [5]string{"Plains", "Island", "Swamp", "Mountain", "Forest"}
 
 // Build makes a 40-card deck from a pool, basic lands included.
-func Build(pool []*Card) (deck []string) {
-	colors := colorsOf(pool)
+func Build(pool []*Card) []string { return build(pool, nil, colorsOf(pool), limitedShape) }
+
+// build makes a deck of some colours. It goes with cards that are not in it, such as commanders.
+func build(pool, with []*Card, colors uint8, f shape) (deck []string) {
 	left := slices.Clone(pool)
 	var in []*Card
-	rank := func(cards []*Card, with []*Card) []*Card {
+	sorted := func(cards []*Card, with []*Card) []*Card {
 		val := map[*Card]float64{}
 		for _, c := range cards {
 			val[c] = value(c, with)
@@ -161,7 +168,7 @@ func Build(pool []*Card) (deck []string) {
 	}
 	// add moves up to n of the wanted cards into the deck, the best first.
 	add := func(n int, want func(*Card) bool) {
-		for _, c := range rank(left, append(slices.Clone(in), left...)) {
+		for _, c := range sorted(left, slices.Concat(with, in, left)) {
 			if n > 0 && want(c) {
 				in = append(in, c)
 				left = slices.DeleteFunc(left, func(x *Card) bool { return x == c })
@@ -172,20 +179,20 @@ func Build(pool []*Card) (deck []string) {
 	spell := func(c *Card) bool { return c.Kind != "basic" && c.Kind != "land" && c.fits(colors) }
 	good := func(c *Card) bool { return spell(c) && c.Avoid != 2 && !lonely(c, pool) }
 
-	add(spells, func(c *Card) bool { return good(c) && c.Kind == "walker" })
+	add(f.spells, func(c *Card) bool { return good(c) && c.Kind == "walker" })
 	have := [7]int{}
-	add(bodies, func(c *Card) bool {
+	add(f.bodies, func(c *Card) bool {
 		k := max(1, min(c.Cost, 6))
-		if !good(c) || c.Kind != "creature" || have[k] >= curve[k] {
+		if !good(c) || c.Kind != "creature" || have[k] >= f.curve[k] {
 			return false
 		}
 		have[k]++
 		return true
 	})
-	add(spells-len(in), func(c *Card) bool { return good(c) && c.Kind == "spell" })
-	add(spells-len(in), good)
-	lands := 18
-	if cost := 0; len(in) >= spells {
+	add(f.spells-len(in), func(c *Card) bool { return good(c) && c.Kind == "spell" })
+	add(f.spells-len(in), good)
+	lands := f.lands
+	if cost := 0; len(in) >= f.spells {
 		for _, c := range in {
 			cost += c.Cost
 		}
@@ -194,8 +201,8 @@ func Build(pool []*Card) (deck []string) {
 			lands--
 		}
 	}
-	add(spells-len(in), spell)
-	if len(in) < spells { // a splash: the third colour that adds the most
+	add(f.spells-len(in), spell)
+	if len(in) < f.spells && f.splash { // a splash: the third colour that adds the most
 		var third uint8
 		top := 0.0
 		for m := uint8(1); m < 32; m <<= 1 {
@@ -213,10 +220,10 @@ func Build(pool []*Card) (deck []string) {
 			}
 		}
 		colors |= third
-		add(spells-len(in), spell)
+		add(f.spells-len(in), spell)
 	}
 	need := [5]int{}
-	for _, c := range in {
+	for _, c := range slices.Concat(with, in) {
 		for _, p := range c.Pips {
 			for i := range need {
 				if uint8(p)&colors&(1<<i) != 0 {
@@ -225,12 +232,17 @@ func Build(pool []*Card) (deck []string) {
 			}
 		}
 	}
-	lands = max(lands, DeckSize-len(in))
-	add(min(4, lands), func(c *Card) bool { return c.Kind == "land" && c.Avoid != 2 && c.Colors != 0 && c.fits(colors) })
+	lands = max(lands, f.size-len(in))
+	add(min(f.special, lands), func(c *Card) bool {
+		return c.Kind == "land" && c.Avoid != 2 && (c.Any || c.Colors != 0 && c.fits(colors))
+	})
 	for _, c := range in {
 		deck = append(deck, c.Name)
 	}
-	return append(deck, Mana(need, DeckSize-len(deck))...)
+	if colors == 0 {
+		return append(deck, slices.Repeat([]string{Colorless}, f.size-len(deck))...)
+	}
+	return append(deck, Mana(need, f.size-len(deck))...)
 }
 
 // lonely reports whether the cards that c depends on are not there.

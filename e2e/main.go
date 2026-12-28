@@ -4,6 +4,8 @@
 //
 //	make e2e                    a draft, then two games of its first match
 //	make e2e ARGS=adventure     an adventure's first duel
+//	make e2e ARGS=commander     a draft of the Commander cube, then one game
+//	make e2e ARGS="-phone commander"
 package main
 
 import (
@@ -30,6 +32,7 @@ var (
 	out    = flag.String("out", filepath.Join(os.TempDir(), "mtgweb-e2e"), "folder for screenshots")
 	chrome = flag.String("chrome", "", "browser to run, if it is not found by itself")
 	db     = flag.String("db", "", "database to use, such as a postgres:// address; a new file if empty")
+	phone  = flag.Bool("phone", false, "use a screen the size of a phone's")
 	faults int
 )
 
@@ -95,9 +98,10 @@ const move = `(()=>{
 	const b=[...document.querySelectorAll('.ask button:not(:disabled)')];
 	if(!b.length&&!document.querySelector('.can'))return 'wait '+p;
 	const all=b.find(x=>x.textContent==='Select all'); if(all){all.click();document.querySelector('.ask .main').click();return 'attack'}
-	if(/^Your main/.test(p)){const c=[...document.querySelectorAll('.hand:not(.opp) .card.can')].find(c=>!window.tried?.includes(c.dataset.id+p)); if(c){(window.tried??=[]).push(c.dataset.id+p);c.click();return 'play '+c.getAttribute('aria-label')}}
-	const m=document.querySelector('.ask .main:not(:disabled)');
-	if(m){m.click();return p+' > '+m.textContent}
+	if(/^Your main/.test(p)){const c=[...document.querySelectorAll('.zone .card.can'),...document.querySelectorAll('.hand:not(.opp) .card.can')].find(c=>!window.tried?.includes(c.dataset.id+p)); if(c){(window.tried??=[]).push(c.dataset.id+p);const z=c.closest('.zone');c.click();return (z?'command ':'play ')+c.getAttribute('aria-label')}}
+	const m=[...document.querySelectorAll('.ask .main')].at(-1); // what is chosen looks like it too, but comes before
+	const more=m?.disabled&&b.find(x=>!x.matches('.main,.quiet')); if(more){more.click();return p+' > '+more.textContent}
+	if(m&&!m.disabled){m.click();return p+' > '+m.textContent}
 	const t=document.querySelector('.can.harm:not(.mine):not(.picked)')||document.querySelector('.can.mine:not(.picked)')||document.querySelector('.player.can')||document.querySelector('.can:not(.picked)');
 	if(t){t.click();return p+' > picked'}
 	b[0]?.click();return p+' > '+b[0]?.textContent;
@@ -130,8 +134,10 @@ func duel(name string) {
 	fail("the duel does not end")
 }
 
-func draft() {
-	click("Draft and sealed")
+// draft goes through a draft until there is a match to play. n is how many cards
+// it takes at a time.
+func draft(menu string, n int) {
+	click(menu)
 	wait(`document.querySelector('.set')`)
 	shot("sets")
 	click("Open the first pack")
@@ -145,7 +151,7 @@ func draft() {
 		if picks == 20 {
 			shot("pick-20")
 		}
-		js(`window.had=document.querySelector('.pool h2')?.textContent;document.querySelector('.tip')?.parentElement.click();document.querySelector('.draft .bar .main')?.click()`)
+		js(fmt.Sprintf(`window.had=document.querySelector('.pool h2')?.textContent;[...document.querySelectorAll('.tip')].slice(0,%d).forEach(t=>t.parentElement.click());document.querySelector('.draft .bar .main')?.click()`, n))
 		wait(`document.querySelector('.pool h2')?.textContent!==window.had`)
 	}
 	fmt.Println("picked", picks, "cards")
@@ -154,7 +160,22 @@ func draft() {
 	time.Sleep(500 * time.Millisecond)
 	shot("deck")
 	click("Play this deck")
+	wait(`[...document.querySelectorAll('button')].some(b=>b.textContent==='Play match 1')`)
+	shot("ready")
 	click("Play match 1")
+}
+
+func commander() {
+	draft("Commander cube draft", 2)
+	wait(`document.querySelector('.zone .card')`)
+	duel("commander")
+	wait(`document.querySelector('.matches')`)
+	shot("event")
+	fmt.Println(js(`document.querySelector('.matches').innerText`))
+}
+
+func limited() {
+	draft("Draft and sealed", 1)
 	duel("game-1")
 	wait(`document.querySelector('.matches')`)
 	shot("event")
@@ -239,7 +260,11 @@ func main() {
 			fmt.Println("ERROR", e.ExceptionDetails.Error())
 		}
 	})
-	if err := chromedp.Run(ctx, emulation.SetDeviceMetricsOverride(1360, 820, 1, false), chromedp.Navigate("http://"+addr+"/")); err != nil {
+	wide, high := int64(1360), int64(820)
+	if *phone {
+		wide, high = 390, 844
+	}
+	if err := chromedp.Run(ctx, emulation.SetDeviceMetricsOverride(wide, high, 1, *phone), chromedp.Navigate("http://"+addr+"/")); err != nil {
 		fail("%v", err)
 	}
 	wait(`document.querySelector('#name')`)
@@ -248,10 +273,13 @@ func main() {
 	click("Begin")
 	wait(`document.querySelector('.menu')`)
 	shot("home")
-	if flag.Arg(0) == "adventure" {
+	switch flag.Arg(0) {
+	case "adventure":
 		adventure()
-	} else {
-		draft()
+	case "commander":
+		commander()
+	default:
+		limited()
 	}
 	fmt.Println("screenshots are in", *out)
 	if faults > 0 {

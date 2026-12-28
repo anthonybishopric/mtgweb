@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"math/rand"
+	randv2 "math/rand/v2"
 	"os"
 	"runtime/debug"
 	"slices"
@@ -14,11 +15,13 @@ import (
 
 	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/limited"
 )
 
 var basics = []string{"Plains", "Island", "Swamp", "Mountain", "Forest"}
 
-// randomDeck is two colours of random playable cards. With SET=TRK in the
+// randomDeck is two colours of random playable cards. With SET=commander, games are
+// Commander with decks drafted from the cube. With SET=TRK in the
 // environment it is three colours of that set's cards, the dearest ones too; with a path
 // there, of the cards named in that file, one to a line, and with some of its lands.
 func randomDeck(r *rand.Rand) (deck []string) {
@@ -27,6 +30,9 @@ func randomDeck(r *rand.Rand) (deck []string) {
 	names, colors, most := c.Names, r.Perm(5)[:2], 6
 	if code := os.Getenv("SET"); code != "" {
 		names, colors, most = nil, r.Perm(5)[:3], 9
+		if code == "commander" { // see drafted
+			return
+		}
 		if b, err := os.ReadFile(code); err == nil {
 			for _, n := range strings.Split(string(b), "\n") {
 				n, _, _ = strings.Cut(strings.TrimSpace(n), " // ")
@@ -75,7 +81,7 @@ func randomDeck(r *rand.Rand) (deck []string) {
 func check(t *testing.T, g *engine.Game) {
 	t.Helper()
 	n := map[int]int{}
-	for z := engine.Library; z <= engine.Phased; z++ {
+	for z := engine.Library; z <= engine.CommandZone; z++ {
 		for _, id := range g.ZoneCards(z) {
 			n[id]++
 			if g.S.Cards[id].Zone != z {
@@ -107,6 +113,31 @@ func where() (out string) {
 	return
 }
 
+// drafted is two decks that the computer drafted from the first cube.
+func drafted(t *testing.T, seed uint64) (out [2]engine.Seat) {
+	c := data.Cubes()[0]
+	made := map[string]*limited.Card{}
+	look := func(_, n string) *limited.Card {
+		if made[n] == nil {
+			x := limited.CardOf(data.Load().DB.Get(n), c.ScoreOf(n))
+			made[n] = &x
+		}
+		return made[n]
+	}
+	e, err := limited.NewCube("A", c, randv2.New(randv2.NewPCG(seed, 9)))
+	for err == nil && e.Stage == "draft" {
+		err = e.Pick([]int{0, 1}, look)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range out {
+		s := e.Seats[1+(int(seed)+i)%7]
+		out[i] = engine.Seat{Name: string(rune('A' + i)), Deck: s.Deck, Leads: s.Leads, Life: 40}
+	}
+	return
+}
+
 // TestSelfPlay plays whole games between two AIs that see only what a browser
 // is sent, saving and reloading along the way.
 func TestSelfPlay(t *testing.T) {
@@ -125,7 +156,11 @@ func TestSelfPlay(t *testing.T) {
 				}
 			}()
 			r := rand.New(rand.NewSource(int64(seed)))
-			g := engine.NewGame(db, uint64(seed), [2]engine.Seat{{Name: "A", Deck: randomDeck(r)}, {Name: "B", Deck: randomDeck(r)}})
+			seats := [2]engine.Seat{{Name: "A", Deck: randomDeck(r)}, {Name: "B", Deck: randomDeck(r)}}
+			if os.Getenv("SET") == "commander" {
+				seats = drafted(t, uint64(seed))
+			}
+			g := engine.NewGame(db, uint64(seed), seats)
 			ais := [2]*Player{{Seat: 0, Budget: 60 * time.Millisecond}, {Seat: 1, Budget: 60 * time.Millisecond}}
 			blind := 0
 			moves := 0

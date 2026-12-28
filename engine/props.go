@@ -54,7 +54,11 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 	case "CanBeSacrificedBy":
 		return func(g *Game, id int, _ *rctx) bool { return !g.restricted("CantSacrifice", id) }
-	case "IsCommander", "stickered", "BorderColorSilver", "CanBeCommander":
+	case "IsCommander":
+		return func(g *Game, id int, _ *rctx) bool { return g.commander(id) != nil }
+	case "CanBeCommander":
+		return func(g *Game, id int, _ *rctx) bool { return g.def(id).CanLead() == 1 }
+	case "stickered", "BorderColorSilver":
 		return func(*Game, int, *rctx) bool { return false }
 	case "notTributed":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return !c.marked("tributed") })

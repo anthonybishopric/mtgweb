@@ -107,7 +107,16 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Marks["speed"] })
 	case "TotalOppPoisonCounters":
 		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return opp.Poison })
-	case "TotalCommanderCastFromCommandZone", "Mutates":
+	case "TotalCommanderCastFromCommandZone":
+		return flat(func(g *Game, rc *rctx) (k int) {
+			for _, m := range g.S.Commanders {
+				if m.ID >= 0 && g.S.Cards[m.ID].Owner == rc.you {
+					k += m.Casts
+				}
+			}
+			return
+		})
+	case "Mutates":
 		return flat(func(*Game, *rctx) int { return 0 })
 	case "YouDescendedThisTurn":
 		return flat(func(g *Game, rc *rctx) int {
@@ -346,7 +355,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 		_, f, _ := strings.Cut(arg, " ")
 		n.filter(f)
 		if arg[5] == 'C' {
-			return flat(func(*Game, *rctx) int { return 0 })
+			return flat(func(g *Game, rc *rctx) int { return g.countValid(rc, f, CommandZone) })
 		}
 		return flat(func(g *Game, rc *rctx) (k int) {
 			for _, z := range []Zone{Battlefield, Hand, Graveyard, Exile, Library, StackZone} {

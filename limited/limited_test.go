@@ -50,7 +50,7 @@ func TestDraftEverySet(t *testing.T) {
 				if err := json.Unmarshal(b, e); err != nil {
 					t.Fatal(err)
 				}
-				if err := e.Pick(0, look); err != nil || n > 100 {
+				if err := e.Pick([]int{0}, look); err != nil || n > 100 {
 					t.Fatal(n, err)
 				}
 			}
@@ -101,13 +101,13 @@ func TestMatches(t *testing.T) {
 	for _, p := range e.Seats[0].Pool {
 		pool = append(pool, look(p.Set, p.Name))
 	}
-	if err := e.SetDeck([]string{"Plains"}); err == nil {
+	if err := e.SetDeck([]string{"Plains"}, nil, look); err == nil {
 		t.Error("a deck of one card was accepted")
 	}
-	if err := e.SetDeck(append(Build(pool), "Black Lotus")); err == nil {
+	if err := e.SetDeck(append(Build(pool), "Black Lotus"), nil, look); err == nil {
 		t.Error("a card from nowhere was accepted")
 	}
-	if err := e.SetDeck(Build(pool)); err != nil {
+	if err := e.SetDeck(Build(pool), nil, look); err != nil {
 		t.Fatal(err)
 	}
 	seen := map[int]bool{}

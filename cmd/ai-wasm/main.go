@@ -56,7 +56,8 @@ func main() {
 		return string(a)
 	}))
 	// aiDraft(op, json) gives the drafting AI's opinion: "rank" sorts the cards of
-	// a pack for a pool, "build" makes a deck of a pool.
+	// a pack for a pool, "build" makes a deck of a pool, and with "commander" after
+	// them they do so for decks that have one.
 	js.Global().Set("aiDraft", js.FuncOf(func(_ js.Value, args []js.Value) (out any) {
 		defer func() {
 			if r := recover(); r != nil {
@@ -68,10 +69,15 @@ func main() {
 			return map[string]any{"error": err.Error()}
 		}
 		var a any
-		if args[0].String() == "rank" {
+		switch args[0].String() {
+		case "rank":
 			a = limited.Rank(in.Pack, in.Pool)
-		} else {
-			a = limited.Build(in.Pool)
+		case "build":
+			a = limited.CommanderDeck{Deck: limited.Build(in.Pool)}
+		case "rank commander":
+			a = limited.RankCommander(in.Pack, in.Pool)
+		case "build commander":
+			a = limited.BuildCommander(in.Pool)
 		}
 		b, _ := json.Marshal(a)
 		return string(b)

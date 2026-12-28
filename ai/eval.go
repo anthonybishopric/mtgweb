@@ -176,6 +176,14 @@ func score(g *engine.Game, p int) int {
 	v := title(s.Monarch) + title(s.Holder) + lifeValue(s.Players[p].Life) - lifeValue(s.Players[1-p].Life)
 	v += (s.Players[1-p].Poison - s.Players[p].Poison) * 40
 	v += 75*len(s.Players[p].Hand) - 75*len(s.Players[1-p].Hand)
+	for _, m := range s.Commanders { // one that can be cast again is like a card in hand, but for the tax
+		if m.ID < 0 {
+			continue
+		}
+		if c := &s.Cards[m.ID]; c.Zone == engine.CommandZone {
+			v += (75 - 10*min(m.Casts, 5)) * (1 - 2*(c.Owner^p))
+		}
+	}
 	lands := [2]int{}
 	for _, id := range s.Field {
 		c := s.Cards[id].Ctrl

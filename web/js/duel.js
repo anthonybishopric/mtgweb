@@ -4,11 +4,11 @@
 import { h, toast, wait, calm, dialog, setting, setSetting } from './util.js';
 import { learn, face, defOf, symbols, drawCard, previewOn, hidePreview, cardButton } from './cards.js';
 
-const Z = { NONE: 0, LIBRARY: 1, HAND: 2, FIELD: 3, GRAVE: 4, EXILE: 5, STACK: 6 };
+const Z = { NONE: 0, LIBRARY: 1, HAND: 2, FIELD: 3, GRAVE: 4, EXILE: 5, STACK: 6, COMMAND: 9 };
 const PHASES = [['Upkeep', [0, 1]], ['Draw', [2]], ['Main 1', [3]], ['Attack', [4, 5]], ['Block', [6]], ['Damage', [7, 8, 9]], ['Main 2', [10]], ['End', [11, 12]]];
 const COUNTERS = { P1P1: '+1/+1', M1M1: '−1/−1' };
 const MARKS = { ring: 'Ring', speed: 'speed', blessing: 'city’s blessing', dungeons: 'dungeons done' };
-const WHERE = { 1: 'library', 2: 'hand', 4: 'graveyard', 5: 'exile' };
+const WHERE = { 1: 'library', 2: 'hand', 4: 'graveyard', 5: 'exile', 9: 'command zone' };
 
 export function duel(root, gameId, { onLeave }) {
   let ws, worker, closed = false, retry = 500;
@@ -32,6 +32,7 @@ export function duel(root, gameId, { onLeave }) {
     s.creatures = h('div.row.creatures');
     s.grave = h('button.pile', { type: 'button', title: 'Graveyard', onclick: () => showPile(who === 'me' ? me : 1 - me) });
     s.library = h('div.pile.lib', { title: 'Library' });
+    s.command = h('div.zone', { title: 'Command zone' });
     return s;
   };
   $.me = side('me'); $.opp = side('opp');
@@ -43,9 +44,9 @@ export function duel(root, gameId, { onLeave }) {
   $.lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   $.lines.setAttribute('class', 'lines');
   $.table = h('section.table', null,
-    h('div.edge', null, $.opp.bar, $.oppHand, h('div.piles', null, $.opp.library, $.opp.grave)),
+    h('div.edge', null, $.opp.bar, $.oppHand, h('div.piles', null, $.opp.command, $.opp.library, $.opp.grave)),
     $.opp.lands, $.opp.creatures, h('div.middle', null, $.phases), $.me.creatures, $.me.lands,
-    h('div.edge', null, $.me.bar, $.hand, h('div.piles', null, $.me.library, $.me.grave)), $.lines);
+    h('div.edge', null, $.me.bar, $.hand, h('div.piles', null, $.me.command, $.me.library, $.me.grave)), $.lines);
   const full = h('input', { type: 'checkbox', onchange: () => send({ t: 'full', seat: me, on: full.checked }) });
   const artBox = h('input', { type: 'checkbox', checked: setting('art', true), onchange: () => { setSetting('art', artBox.checked); els.forEach(e => { e.def = null; }); if (view) layout(view); } });
   root.replaceChildren(h('div.duel', null, $.table, h('aside', null,
@@ -152,11 +153,13 @@ export function duel(root, gameId, { onLeave }) {
 
   function describe(id) {
     const now = view?.now[id];
-    if (!now) return '';
-    const c = view.state.cards[id];
+    const c = view?.state.cards[id];
+    const lead = view?.state.commanders?.find(m => m.c === id);
+    const led = !lead ? [] : [lead.casts && c.zone === Z.COMMAND ? `costs ${2 * lead.casts} more to cast from here` : '', ...lead.dmg.map((n, p) => n && `${n} combat damage to ${view.state.players[p].name} as a commander`)].filter(Boolean);
+    if (!now) return led.join(', ');
     const cnt = Object.entries(c.cnt || {}).map(([k, n]) => `${n} ${COUNTERS[k] || k.toLowerCase()} counter${n > 1 ? 's' : ''}`);
     const creature = now.types?.includes('Creature');
-    return [creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, ...(c.mark || '').split(' ').filter(m => m && !m.startsWith('door')), now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
+    return [creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, ...led, ...(c.mark || '').split(' ').filter(m => m && !m.startsWith('door')), now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
   }
 
   function layout(v) {
@@ -190,11 +193,14 @@ export function duel(root, gameId, { onLeave }) {
       r.life.textContent = pl.life;
       r.name.textContent = pl.name;
       r.counts.textContent = [`${pl.hand.length} in hand`, pl.poison && `${pl.poison} poison`, ...Object.entries(pl.cnt || {}).map(([k, n]) => n && `${n} ${k.toLowerCase()}`),
+        ...(s.commanders || []).map(m => m.dmg[p] && `${m.dmg[p]} of 21 from ${face(s.cards[m.c]?.def)?.name || 'a commander'}`),
         s.monarch === p + 1 && 'monarch', s.holder === p + 1 && 'initiative', ...Object.entries(pl.marks || {}).filter(([k, n]) => n && MARKS[k]).map(([k, n]) => MARKS[k] + (n > 1 || k === 'speed' ? ' ' + n : '')),
         pl.dungeon && face(pl.dungeon)?.name].filter(Boolean).join(' · ');
       r.bar.title = r.counts.textContent;
       r.bar.classList.toggle('active', s.active === p);
       r.library.replaceChildren(h('span', null, String(pl.lib.length)));
+      r.command.replaceChildren(...(pl.command || []).map(el));
+      r.command.hidden = !pl.command?.length;
       const top = pl.grave.at(-1);
       r.grave.replaceChildren(...(top != null ? [el(top)] : []), h('span', null, String(pl.grave.length)));
     }
@@ -261,8 +267,11 @@ export function duel(root, gameId, { onLeave }) {
     const atk = (v.state.attacks || []).some(a => a.card.i === id);
     e.classList.toggle('attacking', atk);
     e.classList.toggle('mine', c.ctl === me);
+    const lead = (v.state.commanders || []).find(m => m.c === id);
+    e.classList.toggle('leader', !!lead);
     e.setAttribute('aria-label', face(defOf(c))?.name || 'Hidden card');
     e.querySelector('.badges')?.remove();
+    if (lead?.casts && c.zone === Z.COMMAND) e.append(h('span.badges', null, h('i', null, `+${2 * lead.casts}`)));
     if (!now || c.zone !== Z.FIELD) return;
     const pt = e.querySelector('.pt');
     if (now.types?.includes('Creature')) {

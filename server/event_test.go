@@ -38,7 +38,7 @@ func TestEvent(t *testing.T) {
 		Out   struct{ Game string }
 	}
 	for e.Stage == "draft" {
-		pick := map[string]int{"card": limited.Pick(cards(e.Pack), cards(e.Pool)), "have": len(e.Pool)}
+		pick := map[string]any{"cards": []int{limited.Pick(cards(e.Pack), cards(e.Pool))}, "have": len(e.Pool)}
 		r.Event = eventView{}
 		b.must("POST", "/api/event/"+e.ID+"/pick", pick, &r)
 		was := len(e.Pool)
@@ -98,5 +98,75 @@ func TestEvent(t *testing.T) {
 	b.must("GET", "/api/events", nil, &all)
 	if len(all) != 1 || all[0].Stage != "over" {
 		t.Errorf("events are %+v", all)
+	}
+}
+
+// A person drafts a cube, chooses a commander, and starts a Commander game.
+func TestCommanderEvent(t *testing.T) {
+	h := newHost(t)
+	b := h.browser("Ann")
+	var cubes []cubeInfo
+	b.must("GET", "/api/cubes", nil, &cubes)
+	if len(cubes) == 0 {
+		t.Fatal("no cubes")
+	}
+	if c := b.do("POST", "/api/events", map[string]any{"kind": "commander", "sets": []string{"nothing"}}, nil); c != 422 {
+		t.Errorf("a cube that is not there: %d", c)
+	}
+	var e eventView
+	b.must("POST", "/api/events", map[string]any{"kind": "commander", "sets": []string{cubes[0].Code}}, &e)
+	cards := func(l []limited.Picked) (out []*limited.Card) {
+		for _, p := range l {
+			out = append(out, e.Cards[p.Set+"|"+p.Name])
+		}
+		return
+	}
+	type result struct {
+		Event eventView
+		Out   struct{ Game string }
+	}
+	if e.Given != 3 || len(e.Pool) != 3 || len(e.Pack) != 20 {
+		t.Fatalf("began with %d cards and a pack of %d", len(e.Pool), len(e.Pack))
+	}
+	for e.Stage == "draft" {
+		best := limited.RankCommander(cards(e.Pack), cards(e.Pool))
+		var r result
+		b.must("POST", "/api/event/"+e.ID+"/pick", map[string]any{"cards": []int{best[0].Card, best[1].Card}, "have": len(e.Pool)}, &r)
+		e = r.Event
+	}
+	d := limited.BuildCommander(cards(e.Pool))
+	if c := b.do("POST", "/api/event/"+e.ID+"/deck", map[string]any{"deck": d.Deck}, nil); c != 422 {
+		t.Errorf("a deck without a commander: %d", c)
+	}
+	var r result
+	b.must("POST", "/api/event/"+e.ID+"/deck", d, &r)
+	for i, l := range r.Event.Leads {
+		if (i == 0) != (len(l) > 0) {
+			t.Errorf("seat %d shows its commanders as %v", i, l)
+		}
+	}
+	b.must("POST", "/api/event/"+e.ID+"/play", map[string]any{}, &r)
+	c := &client{b: b, db: data.Load().DB, ais: map[int]*ai.Player{}, last: map[int]*engine.View{}}
+	var err error
+	if c.ws, err = b.dial(r.Out.Game); err != nil {
+		t.Fatal(err)
+	}
+	defer c.ws.CloseNow()
+	for over := false; !over; {
+		if over, err = c.next(); err != nil {
+			t.Fatal(err)
+		}
+		if v := c.last[0]; v != nil && v.State.Turn == 1 {
+			for p, x := range v.State.Players {
+				if x.Start != 40 || len(v.State.Commanders) < 2 {
+					t.Fatalf("player %d began with %d life, and there are %d commanders", p, x.Start, len(v.State.Commanders))
+				}
+			}
+		}
+	}
+	e = eventView{}
+	b.must("GET", "/api/event/"+r.Event.ID, nil, &e)
+	if e.Won+e.Lost != 1 { // one game decides it
+		t.Errorf("after a game, %d matches were won and %d lost", e.Won, e.Lost)
 	}
 }

@@ -30,7 +30,23 @@ func (s *Server) handleSets(w http.ResponseWriter, r *http.Request, p *store.Pla
 	reply(w, out, nil)
 }
 
-// limitedCard is what the AI knows about a card of a set.
+// cubeInfo is a cube as the page lists it.
+type cubeInfo struct {
+	Code string `json:"code"`
+	Name string `json:"name"`
+	From string `json:"from"`
+	Size int    `json:"size"`
+}
+
+func (s *Server) handleCubes(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	out := []cubeInfo{}
+	for _, x := range data.Cubes() {
+		out = append(out, cubeInfo{x.Code, x.Name, x.From, len(x.Cards)})
+	}
+	reply(w, out, nil)
+}
+
+// limitedCard is what the AI knows about a card of a set or cube.
 func (s *Server) limitedCard(set, name string) *limited.Card {
 	k := limited.Picked{Name: name, Set: set}
 	if c, ok := s.scored.Load(k); ok {
@@ -38,6 +54,8 @@ func (s *Server) limitedCard(set, name string) *limited.Card {
 	}
 	score := -1
 	if x := s.sets[set]; x != nil {
+		score = x.ScoreOf(name)
+	} else if x := s.cubes[set]; x != nil {
 		score = x.ScoreOf(name)
 	}
 	c := limited.CardOf(s.cards.DB.Get(name), score)
@@ -58,6 +76,9 @@ type eventView struct {
 	Deck    []string                 `json:"deck,omitempty"`
 	Cards   map[string]*limited.Card `json:"cards"` // by set, "|" and name, for the drafting AI
 	Seats   []string                 `json:"seats"`
+	Format  limited.Format           `json:"format"`
+	Given   int                      `json:"given"`           // cards of the pool that were not picked
+	Leads   [][]engine.Lead          `json:"leads,omitempty"` // the commanders of each seat, once they are known
 	Matches []limited.Match          `json:"matches"`
 	Rounds  int                      `json:"rounds"`
 	Won     int                      `json:"won"`
@@ -67,12 +88,14 @@ type eventView struct {
 
 func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 	v := &eventView{ID: id, Kind: e.Kind, Stage: e.Stage, Round: e.Round, Pool: e.Seats[0].Pool, Deck: e.Seats[0].Deck,
-		Cards: map[string]*limited.Card{}, Matches: e.Matches, Rounds: e.Rounds}
+		Cards: map[string]*limited.Card{}, Matches: e.Matches, Rounds: e.Rounds, Format: e.Format(), Given: e.Given}
 	v.Won, v.Lost = e.Record()
 	for _, c := range e.Sets {
 		x := setInfo{Code: c, Name: c}
 		if y := s.sets[c]; y != nil {
 			x.Name, x.Date = y.Name, y.Date
+		} else if y := s.cubes[c]; y != nil {
+			x.Name = y.Name
 		}
 		v.Sets = append(v.Sets, x)
 	}
@@ -88,8 +111,15 @@ func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 	for _, p := range slices.Concat(v.Pack, v.Pool) {
 		v.Cards[p.Set+"|"+p.Name] = s.limitedCard(p.Set, p.Name)
 	}
-	for _, x := range e.Seats {
+	for i, x := range e.Seats {
 		v.Seats = append(v.Seats, x.Name)
+		if v.Format.Leads {
+			var l []engine.Lead
+			if i == 0 || e.Stage == "over" || slices.ContainsFunc(e.Matches, func(m limited.Match) bool { return m.Seat == i }) {
+				l = x.Leads
+			}
+			v.Leads = append(v.Leads, l)
+		}
 		if e.Stage == "over" {
 			var l []*limited.Card
 			for _, n := range x.Deck {
@@ -155,6 +185,16 @@ func (s *Server) handleNewEvent(w http.ResponseWriter, r *http.Request, p *store
 		reply(w, nil, err)
 		return
 	}
+	deal := rand.New(rand.NewPCG(newSeed(), newSeed()))
+	if in.Kind == limited.Commander {
+		if len(in.Sets) != 1 || s.cubes[in.Sets[0]] == nil {
+			reply(w, nil, fail("there is no such cube"))
+			return
+		}
+		e, err := limited.NewCube(p.Name, s.cubes[in.Sets[0]], deal)
+		s.addEvent(w, p, e, err)
+		return
+	}
 	var sets []*limited.Set
 	for _, c := range in.Sets {
 		x := s.sets[c]
@@ -164,7 +204,11 @@ func (s *Server) handleNewEvent(w http.ResponseWriter, r *http.Request, p *store
 		}
 		sets = append(sets, x)
 	}
-	e, err := limited.NewEvent(in.Kind, p.Name, sets, rand.New(rand.NewPCG(newSeed(), newSeed())), s.limitedCard)
+	e, err := limited.NewEvent(in.Kind, p.Name, sets, deal, s.limitedCard)
+	s.addEvent(w, p, e, err)
+}
+
+func (s *Server) addEvent(w http.ResponseWriter, p *store.Player, e *limited.Event, err error) {
 	if err != nil {
 		reply(w, nil, userError{err})
 		return
@@ -214,28 +258,34 @@ func (s *Server) event(f func(p *store.Player, id string, e *limited.Event, in j
 	})
 }
 
-// doPick takes a card. The page says how many it has already, so that a click
+// doPick takes cards. The page says how many it has already, so that a click
 // that arrives twice does not pick twice.
 func (s *Server) doPick(_ *store.Player, _ string, e *limited.Event, in json.RawMessage) (any, error) {
-	var m struct{ Card, Have int }
+	var m struct {
+		Cards []int
+		Have  int
+	}
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
 	}
 	if m.Have != len(e.Seats[0].Pool) {
 		return nil, nil
 	}
-	if err := e.Pick(m.Card, s.limitedCard); err != nil {
+	if err := e.Pick(m.Cards, s.limitedCard); err != nil {
 		return nil, userError{err}
 	}
 	return nil, nil
 }
 
 func (s *Server) doEventDeck(_ *store.Player, _ string, e *limited.Event, in json.RawMessage) (any, error) {
-	var m struct{ Deck []string }
+	var m struct {
+		Deck  []string
+		Leads []engine.Lead
+	}
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
 	}
-	if err := e.SetDeck(m.Deck); err != nil {
+	if err := e.SetDeck(m.Deck, m.Leads, s.limitedCard); err != nil {
 		return nil, userError{err}
 	}
 	return nil, nil
@@ -248,9 +298,9 @@ func (s *Server) doPlay(p *store.Player, id string, e *limited.Event, _ json.Raw
 		return nil, userError{err}
 	}
 	if m.Game == "" || !s.playable(m.Game) {
-		other := e.Seats[m.Seat]
+		me, other, life := e.Seats[0], e.Seats[m.Seat], e.Format().Life
 		if m.Game, err = s.newGame(meta{Player: [2]string{p.ID, p.ID}, AI: 1, For: "event", Ref: id},
-			[2]engine.Seat{{Name: p.Name, Deck: e.Seats[0].Deck}, {Name: other.Name, Deck: other.Deck}}); err != nil {
+			[2]engine.Seat{{Name: p.Name, Deck: me.Deck, Leads: me.Leads, Life: life}, {Name: other.Name, Deck: other.Deck, Leads: other.Leads, Life: life}}); err != nil {
 			return nil, err
 		}
 	}

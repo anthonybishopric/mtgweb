@@ -39,6 +39,7 @@ type Server struct {
 	pages fs.FS
 
 	sets   map[string]*limited.Set
+	cubes  map[string]*limited.Cube
 	scored sync.Map // limited.Picked to *limited.Card
 
 	mu     sync.Mutex
@@ -69,6 +70,10 @@ func New(o Options) (*Server, error) {
 	s.sets = map[string]*limited.Set{}
 	for _, x := range data.Sets() {
 		s.sets[x.Code] = x
+	}
+	s.cubes = map[string]*limited.Cube{}
+	for _, x := range data.Cubes() {
+		s.cubes[x.Code] = x
 	}
 	for _, n := range s.cards.Names {
 		d := s.cards.DB.Get(n)
@@ -127,6 +132,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/adventure/deck", s.adventure(s.doDeck))
 	m.HandleFunc("POST /api/adventure/seen", s.adventure(func(a *acting, _ json.RawMessage) (any, error) { a.save.Reward = nil; return nil, nil }))
 	m.HandleFunc("GET /api/sets", s.user(s.handleSets))
+	m.HandleFunc("GET /api/cubes", s.user(s.handleCubes))
 	m.HandleFunc("GET /api/events", s.user(s.handleEvents))
 	m.HandleFunc("POST /api/events", s.user(s.handleNewEvent))
 	m.HandleFunc("GET /api/event/{id}", s.user(s.handleEvent))

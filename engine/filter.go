@@ -520,6 +520,8 @@ func (g *Game) zoneCards(z Zone) []int {
 		return slices.Concat(a.Grave, b.Grave)
 	case Exile:
 		return slices.Concat(a.Exile, b.Exile)
+	case CommandZone:
+		return slices.Concat(a.Command, b.Command)
 	case Sideboard:
 		return slices.Concat(a.Side, b.Side)
 	case Phased:

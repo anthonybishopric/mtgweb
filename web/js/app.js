@@ -30,7 +30,8 @@ const home = guard(async () => {
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
     adv && h('p.muted', null, `${adv.wins} wins, ${adv.gold} gold, ${(adv.beaten || []).length} of 5 castles cleared`),
     h('div.menu', null,
-      btn('Draft and sealed', drafts.lobby, '.main'),
+      btn('Draft and sealed', () => drafts.lobby(), '.main'),
+      btn('Commander cube draft', () => drafts.lobby('commander')),
       adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => adv.duel ? toDuel(adv.duel.game, toMap) : toMap()),
       btn(adv ? 'Start a new adventure' : 'Start an adventure', () => { if (!adv || confirm('This replaces your current adventure. Continue?')) return newAdventure(); }),
       btn('Play against a friend', () => lobby(!!adv)),
@@ -47,7 +48,7 @@ function signIn() {
   const name = h('input', { id: 'name', maxLength: 24, required: true, autocomplete: 'nickname' });
   screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await home(); }) },
     h('h1', null, 'Mtgweb'),
-    h('p', null, 'Draft any set, or walk a world of five colours and build a deck from what you win.'),
+    h('p', null, 'Draft any set or a Commander cube, or walk a world of five colours and build a deck from what you win.'),
     config.google ? h('a.button.main', { href: '/auth/google' }, 'Continue with Google') : null,
     config.google ? h('p.muted', null, 'Or play as a guest, and sign up later without losing anything.') : null,
     h('label', { htmlFor: 'name' }, 'What should we call you?'), name,

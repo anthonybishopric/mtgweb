@@ -1,7 +1,7 @@
 # mtgweb
 
 Magic in the browser, with a Go server that keeps every game. Draft any booster
-set against seven computer players, walk an overworld and duel what you meet, or
+set or a Commander cube against seven computer players, walk an overworld and duel what you meet, or
 play a friend with a code. It is a port of parts of
 [Forge](https://github.com/Card-Forge/forge).
 
@@ -10,6 +10,9 @@ play a friend with a code. It is a port of parts of
 Needs Go 1.26 or later. There is no JavaScript build step.
 
     make run        # then open http://localhost:8080
+
+To play from a phone on the same network, listen on every address with
+`./bin/mtgweb -addr :8080` and open `http://YOUR-COMPUTER:8080` there.
 
 The map uses plain shapes until you import Forge's sprites, which are not
 included (see `NOTICE.md`):
@@ -76,8 +79,26 @@ A guest who signs up keeps their games, drafts and adventure.
 | `adventure/` | World generation, travel, shops, rewards |
 | `store/`, `server/` | Database, sign-in, HTTP and websockets |
 | `web/` | The page: plain ES modules, canvas and Web Animations |
+| `cmd/cube-import` | Adds a cube from CubeCobra to `data/cubes.json` |
 | `cmd/forge-import` | Turns a Forge checkout into `data/` and `web/forge-art/` |
 | `e2e/` | Plays the game in a real browser |
+
+## Commander cubes
+
+A cube is drafted the way the
+[Sunset Commander Cube](https://cubecobra.com/cube/list/SunsetEDH) asks for:
+
+- Eight seats, three packs of 20 cards with at least two commanders in each, and
+  two picks at a time. Everybody also gets Command Tower, Commander's Sphere and
+  The Prismatic Piper.
+- Decks are 60 cards beside the commander. Any card may go in, but basic lands
+  have to be of the commander's color identity. Two commanders can lead together
+  if each has one color or none.
+- Games start at 40 life, with a command zone, commander tax, and a loss at 21
+  combat damage from one commander. Matches are one game, for two players.
+
+Companions are not supported. To add another cube, or bring one up to date:
+`go run ./cmd/cube-import SunsetEDH`, with its name on CubeCobra.
 
 ## Limits
 
@@ -91,8 +112,8 @@ A guest who signs up keeps their games, drafts and adventure.
   goes on without that effect.
 - A few cards that Forge does not script have scripts here, in
   `cmd/forge-import/extra`.
-- There are no commanders. Cards that ask for your commander's color identity
-  use the colors of your whole deck.
+- Outside Commander games, cards that ask for your commander's color identity use
+  the colors of your whole deck.
 - Games are for two players, and a player can have at most 250 tokens.
 - Mana payment and the order of simultaneous triggers are mostly automatic.
 - **The AI can be tampered with.** It runs on the player's machine, so a
@@ -104,6 +125,6 @@ A guest who signs up keeps their games, drafts and adventure.
 ## Test
 
     make test
-    make e2e                               # a draft in Chrome; ARGS=adventure for a duel
-    GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set
+    make e2e                               # a draft in Chrome; ARGS=commander for a cube, or adventure
+    GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set, or SET=commander
     TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite
