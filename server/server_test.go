@@ -348,6 +348,53 @@ func TestCheating(t *testing.T) {
 	}
 }
 
+// A connection outlives somebody who thinks for longer than a message may take.
+func TestThinking(t *testing.T) {
+	was := [2]time.Duration{pingEvery, patience}
+	defer func() { pingEvery, patience = was[0], was[1] }()
+	pingEvery, patience = 300*time.Millisecond, 100*time.Millisecond
+	h := newHost(t)
+	defer h.ts.CloseClientConnections()
+	ann, bob := h.browser("Ann"), h.browser("Bob")
+	var inv struct{ Code string }
+	ann.must("POST", "/api/lobby", map[string]string{"deck": "Red"}, &inv)
+	var g struct{ Game string }
+	bob.must("POST", "/api/lobby/join", map[string]string{"code": inv.Code, "deck": "Blue"}, &g)
+	ws, err := ann.dial(g.Game)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ws.CloseNow()
+	got := make(chan string, 20)
+	go func() {
+		defer close(got)
+		for {
+			_, b, err := ws.Read(context.Background())
+			if err != nil {
+				return
+			}
+			var m toBrowser
+			json.Unmarshal(b, &m)
+			got <- m.T
+		}
+	}()
+	for _, idle := range []time.Duration{0, 200 * time.Millisecond, time.Second} { // before a ping, and after some
+		time.Sleep(idle)
+		if err := ws.Write(context.Background(), websocket.MessageText, []byte(`{"t":"here"}`)); err != nil {
+			t.Fatal(idle, err)
+		}
+		for m := range got {
+			if m == "here" {
+				idle = -1
+				break
+			}
+		}
+		if idle >= 0 {
+			t.Fatalf("the connection broke after %v", idle)
+		}
+	}
+}
+
 // A page that asks for a game that was deleted is told so, or it would ask for ever.
 func TestGameGone(t *testing.T) {
 	ws, err := newHost(t).browser("Ann").dial("nothing")

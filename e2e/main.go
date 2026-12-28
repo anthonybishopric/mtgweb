@@ -192,6 +192,19 @@ func midgame() {
 	reload()
 	at(game, `document.querySelector('.ask .buttons button')`)
 	fmt.Println("left a duel and came back")
+
+	// The connection dies without a sign, as when a phone changes networks. What
+	// is clicked then still counts, once.
+	time.Sleep(time.Second)
+	const asked = `document.querySelector('.prompt').textContent`
+	wait(`document.querySelector('.ask .buttons button')`)
+	before := js(asked)
+	js(`window.n=sockets.length;(s=>{s.send=()=>{};s.onmessage=null})(sockets.at(-1));document.querySelector('.ask .buttons button').click()`)
+	for range 2 { // eight seconds go by before the page gives up
+		time.Sleep(5 * time.Second)
+	}
+	wait(fmt.Sprintf(`sockets.length>n&&document.querySelector('.ask .buttons button')&&%s!==%q`, asked, before))
+	fmt.Println("a click outlived its connection:", before, ">", js(asked))
 }
 
 // hold rests a finger on something: it must show the card large, and letting go
@@ -513,7 +526,10 @@ func main() {
 	if *phone {
 		wide, high = 390, 844
 	}
-	if err := chromedp.Run(ctx, emulation.SetDeviceMetricsOverride(wide, high, 1, *phone), emulation.SetTouchEmulationEnabled(*phone), chromedp.Navigate("http://"+addr+"/")); err != nil {
+	if err := chromedp.Run(ctx, emulation.SetDeviceMetricsOverride(wide, high, 1, *phone), emulation.SetTouchEmulationEnabled(*phone), chromedp.ActionFunc(func(c context.Context) error {
+		_, err := page.AddScriptToEvaluateOnNewDocument(`window.sockets=[];window.WebSocket=class extends WebSocket{constructor(...a){super(...a);sockets.push(this)}}`).Do(c)
+		return err
+	}), chromedp.Navigate("http://"+addr+"/")); err != nil {
 		fail("%v", err)
 	}
 	wait(`document.querySelector('#name')`)

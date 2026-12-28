@@ -1,5 +1,5 @@
 FORGE ?= ../forge
-.PHONY: all run test import e2e
+.PHONY: all run test import e2e soak
 
 all:
 	./build.sh
@@ -22,3 +22,9 @@ import:
 e2e: all
 	cd e2e && go build -o ../bin/e2e .
 	./bin/e2e $(ARGS)
+
+# Play against a running server and tell of slow answers and broken connections:
+# make soak URL=https://mtgweb.example.com ARGS="-think 1s,20s,40s -for 10m"
+URL ?= http://localhost:8080
+soak:
+	go run ./cmd/soak -url "$(URL)" $(ARGS)

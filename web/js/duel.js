@@ -54,7 +54,7 @@ export function duel(root, gameId, { onLeave }) {
     h('div.edge', null, $.me.bar, $.hand, h('div.piles', null, $.me.command, $.me.library, $.me.grave)), $.lines);
   const full = h('input', { type: 'checkbox', onchange: () => send({ t: 'full', seat: me, on: full.checked }) });
   const artBox = h('input', { type: 'checkbox', checked: setting('art', true), onchange: () => { setSetting('art', artBox.checked); els.forEach(e => { e.def = null; }); if (view) layout(view); } });
-  const concede = () => { if (view?.state.over) onLeave(); else if (confirm('Concede this duel?')) { menu?.close(); send({ t: 'concede', seat: me }); } };
+  const concede = () => { if (view?.state.over) onLeave(); else if (confirm('Concede this duel?')) { menu?.close(); insist({ t: 'concede', seat: me }); } };
   $.opts = h('div.opts', null, h('label', { title: 'Offer priority in every step, not only where it usually matters' }, full, 'Stop at every step'), h('label', null, artBox, 'Card art'),
     h('button.quiet', { type: 'button', onclick: concede }, 'Concede'));
   root.replaceChildren(h('div.duel', null, $.table, h('aside', null,
@@ -84,11 +84,21 @@ export function duel(root, gameId, { onLeave }) {
 
   // ---- talking to the server
 
+  // The person's last answer, until the server shows what came of it. If the
+  // connection breaks before that, it is given again on the next one.
+  let pending = null;
+  let deaf = null, again = null; // timers: until a silent connection is given up, and until the next try
+
   function connect() {
+    clearTimeout(again);
+    again = null;
     ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/game/${gameId}`);
     ws.onmessage = e => {
       retry = 500;
+      clearTimeout(deaf);
+      deaf = null;
       const m = JSON.parse(e.data);
+      if (m.t === 'here') return;
       if (m.t === 'error') { toast(m.error); return; }
       if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
       if (m.t === 'away') { away(m.left); return; }
@@ -96,18 +106,41 @@ export function duel(root, gameId, { onLeave }) {
       queue.push(m.view);
       drain();
     };
-    ws.onclose = () => {
-      if (closed) return;
-      away(null);
-      $.prompt.textContent = 'Reconnecting…';
-      $.buttons.replaceChildren();
-      setTimeout(connect, retry);
-      retry = Math.min(retry * 2, 8000);
-      worker?.terminate(); // the server will describe every card again
-      worker = null;
-    };
+    ws.onclose = lost;
   }
-  const send = m => { if (ws.readyState === 1) ws.send(JSON.stringify(m)); };
+
+  function lost() {
+    if (closed) return;
+    ws.onclose = ws.onmessage = null;
+    ws.close(); // which can take long to notice that nobody is there
+    clearTimeout(deaf);
+    deaf = null;
+    away(null);
+    $.prompt.textContent = 'Reconnecting…';
+    $.buttons.replaceChildren();
+    again = setTimeout(connect, retry);
+    retry = Math.min(retry * 2, 8000);
+    worker?.terminate(); // the server will describe every card again
+    worker = null;
+  }
+
+  /** Sends a message and expects to hear something back. It reports whether there was a connection. */
+  function send(m) {
+    if (ws.readyState !== 1) return false;
+    ws.send(JSON.stringify(m));
+    deaf ??= setTimeout(lost, 8000);
+    return true;
+  }
+  function insist(m) { pending = { m, on: send(m) ? ws : null }; }
+
+  // Looks after the connection while somebody thinks, and as soon as they return to the page.
+  const check = () => {
+    if (closed || document.hidden) return;
+    if (again) connect(); else send({ t: 'here' });
+  };
+  const pulse = setInterval(check, 20000);
+  document.addEventListener('visibilitychange', check);
+  addEventListener('online', check);
 
   function away(left) {
     clearTimeout(claimTimer);
@@ -134,7 +167,7 @@ export function duel(root, gameId, { onLeave }) {
     decision = null; picked = []; pairs = []; blocker = null;
     hidePreview();
     ask();
-    send({ t: 'answer', seat: me, seq: d.seq, answer: a });
+    insist({ t: 'answer', seat: me, seq: d.seq, answer: a });
   }
 
   // ---- showing views, one at a time
@@ -161,6 +194,9 @@ export function duel(root, gameId, { onLeave }) {
     log(events, v);
     if (!first && !calm()) await wait(queue.length ? 60 : 160);
     if (v.state.over) { finish(v); return; }
+    const { m, on } = pending || {};
+    if (m && on !== ws && (m.t === 'concede' || v.decision?.seq === m.seq)) { insist(m); return; } // it did not arrive
+    pending = null;
     decision = v.decision || null;
     picked = []; pairs = []; blocker = null;
     if (decision && autoAnswer(v)) return;
@@ -653,6 +689,11 @@ export function duel(root, gameId, { onLeave }) {
   return () => {
     closed = true;
     clearTimeout(claimTimer);
+    clearTimeout(deaf);
+    clearTimeout(again);
+    clearInterval(pulse);
+    document.removeEventListener('visibilitychange', check);
+    removeEventListener('online', check);
     removeEventListener('keydown', keys);
     removeEventListener('resize', drawLines);
     ws.close(); worker?.terminate(); open?.close(); menu?.close(); hidePreview();

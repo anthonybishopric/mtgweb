@@ -286,7 +286,10 @@ func (s *Store) SaveGame(id string, rev int, state []byte, over bool) error {
 	if over {
 		n = 1
 	}
-	res, err := s.db.Exec(s.q(`UPDATE games SET state = ?, over = ?, rev = rev + 1, updated = CURRENT_TIMESTAMP WHERE id = ? AND rev = ?`), state, n, id, rev)
+	// Somebody waits for this, so a database that does not answer is an error.
+	ctx, done := context.WithTimeout(context.Background(), 10*time.Second)
+	defer done()
+	res, err := s.db.ExecContext(ctx, s.q(`UPDATE games SET state = ?, over = ?, rev = rev + 1, updated = CURRENT_TIMESTAMP WHERE id = ? AND rev = ?`), state, n, id, rev)
 	if err != nil {
 		return err
 	}

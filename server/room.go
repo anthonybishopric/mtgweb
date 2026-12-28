@@ -108,7 +108,7 @@ func (s *Server) room(id string) (*room, error) {
 }
 
 type fromBrowser struct {
-	T      string        `json:"t"` // answer, full, concede, claim
+	T      string        `json:"t"` // answer, full, concede, claim, here
 	Seat   int           `json:"seat"`
 	Seq    int           `json:"seq"`
 	Answer engine.Answer `json:"answer"`
@@ -116,13 +116,16 @@ type fromBrowser struct {
 }
 
 type toBrowser struct {
-	T     string       `json:"t"` // view, error, away, or gone if the game cannot be played on
+	T     string       `json:"t"` // view, error, away, here, or gone if the game cannot be played on
 	Seat  int          `json:"seat"`
 	AI    bool         `json:"ai,omitempty"`
 	View  *engine.View `json:"view,omitempty"`
 	Error string       `json:"error,omitempty"`
 	Left  *int64       `json:"left,omitempty"` // with away: milliseconds until the win can be claimed
 }
+
+// A browser is pinged every so often, and has some time to take each message.
+var pingEvery, patience = 30 * time.Second, 15 * time.Second
 
 var errGone = errors.New("this game no longer exists")
 
@@ -182,21 +185,25 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	}()
 
 	go func() {
-		ping := time.NewTicker(30 * time.Second)
+		ping := time.NewTicker(pingEvery)
 		defer ping.Stop()
 		defer cancel()
 		for {
+			// The time starts when there is something to say, not before.
+			say := func(f func(context.Context) error) error {
+				wc, done := context.WithTimeout(ctx, patience)
+				defer done()
+				return f(wc)
+			}
 			var err error
-			wc, done := context.WithTimeout(ctx, 15*time.Second)
 			select {
 			case b := <-c.send:
-				err = ws.Write(wc, websocket.MessageText, b)
+				err = say(func(wc context.Context) error { return ws.Write(wc, websocket.MessageText, b) })
 			case <-ping.C:
-				err = ws.Ping(wc)
+				err = say(ws.Ping)
 			case <-ctx.Done():
-				err = ctx.Err()
+				return
 			}
-			done()
 			if err != nil {
 				return
 			}
@@ -210,6 +217,10 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 		var m fromBrowser
 		if json.Unmarshal(b, &m) != nil || m.Seat < 0 || m.Seat > 1 {
 			return
+		}
+		if m.T == "here" { // it wants to know whether the connection still works
+			c.push(toBrowser{T: "here"})
+			continue
 		}
 		s.handleMove(rm, c, m)
 	}
