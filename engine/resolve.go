@@ -97,6 +97,9 @@ func (g *Game) resolveTop() {
 			continue
 		}
 		had = true
+		if d.Ability(p.Key) == nil {
+			panic(fmt.Sprintf("no %s in %s for %+v", p.Key, it.Def, it))
+		}
 		legal := g.legalTargets(&rctx{src: it.Src, you: it.Ctrl, it: &it, part: i}, d.Ability(p.Key))
 		var ts []Ref
 		var div []int
@@ -152,6 +155,7 @@ func (g *Game) resolveTop() {
 		}
 	}
 	g.runParts(&it, 0)
+	g.now = nil
 }
 
 func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
@@ -164,9 +168,15 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 			o.att = &it.Parts[0].Targets[0]
 		}
 		g.enter(id, it.Ctrl, o)
+		if it.Cast.times("Gift") > 0 {
+			g.give(it, d)
+		}
 		return
 	}
 	if !fizzled && !d.IsPermanent() {
+		if it.Cast.times("Gift") > 0 {
+			g.give(it, d)
+		}
 		if it.Cast != nil && it.Cast.How == "Overload" { // every "target" becomes "each"
 			for i := range it.Parts {
 				if f, ok := d.Ability(it.Parts[i].Key).P["ValidTgts"]; ok {
@@ -206,7 +216,7 @@ func (g *Game) runParts(it *Item, from int) {
 	for i := from; i < len(it.Parts); i++ {
 		a := g.DB.Get(it.Def).Ability(it.Parts[i].Key)
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: it, part: i}
-		g.actor = it.Ctrl
+		g.actor, g.now = it.Ctrl, it
 		if a.P.has("ValidTgts") && len(it.Parts[i].Targets) == 0 && !a.P.has("ThisDefinedAndTgts") || !g.conditionOK(rc, a.P) {
 			continue
 		}
@@ -427,4 +437,14 @@ func (g *Game) chooseN(p int, why, prompt string, src Ref, labels []string) int 
 		opts = append(opts, Option{Label: l, N: i})
 	}
 	return g.ask(Decision{Player: p, Kind: "choose", Why: why, Prompt: prompt, Options: opts, Min: 1, Max: 1, Source: &src}).Picks[0]
+}
+
+// give hands over the gift that was promised as a spell was cast.
+func (g *Game) give(it *Item, d *CardDef) {
+	if a := d.Ability("V:GiftAbility"); a != nil {
+		x := *it
+		x.Parts = flatten(a)
+		g.runParts(&x, 0)
+		g.trigger(Event{Mode: "GiveGift", Player: it.Ctrl, Card: &it.Src})
+	}
 }

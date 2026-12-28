@@ -44,6 +44,29 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 				return a != nil && a.K == "c" && a.I == id && (g.Chars(x).Is("Equipment") || g.Chars(x).Is("Aura") && g.S.Cards[x].Ctrl == c.Ctrl)
 			})
 		}
+	case "PromisedGift":
+		return cs(func(c *Cast) bool { return c.times("Gift") > 0 })
+	case "FullyUnlocked":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.marked("door1") && c.marked("door2") })
+	case "powerLTtoughness", "powerGTtoughness", "toughnessGTpower":
+		return func(g *Game, id int, rc *rctx) bool {
+			c := g.look(id, rc)
+			return ternary(p == "powerGTtoughness", c.P > c.T, c.P < c.T)
+		}
+	case "cmcChosenEvenOdd":
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.CMC(id)%2 == ternary(g.notes(rc.src).Name == "Odd", 1, 0)
+		}
+	case "NoAbilities":
+		return func(g *Game, id int, rc *rctx) bool {
+			c := g.look(id, rc)
+			return c.NoAbil || c.KW == 0 && len(c.Extra) == 0 && len(g.Abils(c)) == 0 && len(g.triggers(c)) == 0
+		}
+	case "blockedByRemembered":
+		return func(g *Game, id int, rc *rctx) bool {
+			i := g.attackIndex(id)
+			return i >= 0 && slices.ContainsFunc(g.defined(rc, "Remembered"), func(r Ref) bool { return r.K == "c" && g.blocking(r.I) == i })
+		}
 	case "wasCast":
 		return cs(func(c *Cast) bool { return c.From != NoZone })
 	case "wasCastByYou":
@@ -149,6 +172,12 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "CrewedThisTurn":
 		return func(g *Game, id int, rc *rctx) bool {
 			return g.past("Crewed", func(e *Event) bool {
+				return e.Card.I == rc.src.I && slices.ContainsFunc(e.Cards, func(r Ref) bool { return r.I == id })
+			}) > 0
+		}
+	case "SaddledThisTurn":
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.past("Saddled", func(e *Event) bool {
 				return e.Card.I == rc.src.I && slices.ContainsFunc(e.Cards, func(r Ref) bool { return r.I == id })
 			}) > 0
 		}
@@ -309,6 +338,10 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			return false
 		}
 	}
+	if r, ok := strings.CutPrefix(p, "totalPT_"); ok && len(r) > 2 {
+		f.use(r[2:])
+		return func(g *Game, id int, rc *rctx) bool { c := g.look(id, rc); return compare(g, rc, c.P+c.T, r) }
+	}
 	if k, who, ok := strings.Cut(p, "ControlledBy"); ok && (strings.HasPrefix(k, "greatest") || strings.HasPrefix(k, "least")) {
 		who = map[string]string{"You": "You", "Opponent": "Opponent", "Remembered": "Remembered", "Targeted": "Targeted"}[who]
 		if who == "" {
@@ -370,6 +403,12 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 			return func(g *Game, p int, rc *rctx) bool { return !t(g, p, rc) }
 		}
 		return nil
+	}
+	if who, ok := strings.CutPrefix(p, "OpponentOf "); ok {
+		if _, err := definedFunc(who); err != nil {
+			return nil
+		}
+		return func(g *Game, p int, rc *rctx) bool { return slices.Contains(g.defined(rc, who), PlayerRef(1-p)) }
 	}
 	happened := func(mode string, test func(e *Event, p int) bool) playerAlt {
 		return func(g *Game, p int, _ *rctx) bool { return g.past(mode, func(e *Event) bool { return test(e, p) }) > 0 }
@@ -481,7 +520,7 @@ func (g *Game) asAct(it *Item) act {
 type actTest func(g *Game, x *act, rc *rctx) bool
 
 // sorts are the kinds of ability that a parameter on them marks.
-var sorts = map[string]string{"Loyalty": "Planeswalker", "Equip": "Equip", "Cycling": "Cycling", "Crew": "Crew", "Exhaust": "Exhaust", "Boast": "Boast", "Ninjutsu": "Ninjutsu",
+var sorts = map[string]string{"Loyalty": "Planeswalker", "Equip": "Equip", "Cycling": "Cycling", "Crew": "Crew", "Exhaust": "Exhaust", "Adapt": "Adapt", "Boast": "Boast", "Ninjutsu": "Ninjutsu",
 	"PowerUp": "PowerUp", "Station": "Station", "Saddle": "Saddle", "Outlast": "Outlast", "Reconfigure": "Reconfigure", "LevelUp": "LevelUp", "Forecast": "Forecast"}
 
 func compileAct(s string) ([]actTest, []string, bool) {
@@ -490,7 +529,7 @@ func compileAct(s string) ([]actTest, []string, bool) {
 	for _, w := range strings.Split(s, ",") {
 		kind, props, _ := strings.Cut(strings.TrimSpace(w), ".")
 		switch kind {
-		case "Spell", "Activated", "Triggered", "SpellAbility":
+		case "Spell", "Activated", "Triggered", "SpellAbility", "Instant", "Sorcery":
 		default:
 			return nil, nil, false
 		}
@@ -505,7 +544,11 @@ func compileAct(s string) ([]actTest, []string, bool) {
 			}
 		}
 		alts = append(alts, func(g *Game, x *act, rc *rctx) bool {
-			if kind != "SpellAbility" && kind != x.kind {
+			if kind == "Instant" || kind == "Sorcery" {
+				if x.kind != "Spell" || !x.d.Is(kind) {
+					return false
+				}
+			} else if kind != "SpellAbility" && kind != x.kind {
 				return false
 			}
 			for _, t := range all {
@@ -578,7 +621,7 @@ func actProp(p string) (actTest, []string) {
 	if op, ok := strings.CutPrefix(p, "numTargets "); ok && len(op) > 2 {
 		return func(g *Game, x *act, rc *rctx) bool { return compare(g, rc, targets(x), op) }, used(op[2:])
 	}
-	if how := map[string]string{"Flashback": "Flashback", "Escape": "Escape", "Dash": "Dash", "Evoke": "Evoke", "Warp": "Warp", "Emerge": "Emerge", "Foretold": "Foretell", "Madness": "Madness"}[p]; how != "" {
+	if how := map[string]string{"Flashback": "Flashback", "Escape": "Escape", "Dash": "Dash", "Evoke": "Evoke", "Warp": "Warp", "Emerge": "Emerge", "Foretold": "Foretell", "BeamMeUp": "Beam me up", "Bestow": "Bestow", "Sneak": "Sneak", "Madness": "Madness"}[p]; how != "" {
 		return func(_ *Game, x *act, _ *rctx) bool { return x.it != nil && x.it.Cast != nil && x.it.Cast.How == how }, nil
 	}
 	if strings.HasPrefix(p, "ManaFrom") || strings.HasPrefix(p, "IsRemembered") {

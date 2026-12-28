@@ -14,7 +14,8 @@ import (
 	"github.com/anthonybishopric/mtgweb/limited"
 )
 
-var slot = regexp.MustCompile(`(\d+) ([A-Za-z]+)`)
+// slot is one part of a booster, such as "3 Uncommon:!dfc" or `1 fromSheet("BRO lands")`.
+var slot = regexp.MustCompile(`^\s*(\d+) (.+)$`)
 
 // importSets reads every edition that was sold in booster packs. Only the set's
 // own sheet is used: bonus sheets and alternative art are not separate cards here.
@@ -54,7 +55,7 @@ func importSets(res, out string, playable map[string]bool, why map[string][]stri
 			if section != "cards" || m == nil {
 				continue
 			}
-			n := strings.TrimSpace(m[2])
+			n := cardName(m[2])
 			if slices.Contains(s.Cards[m[1]], n) {
 				continue
 			}
@@ -83,17 +84,27 @@ func importSets(res, out string, playable map[string]bool, why map[string][]stri
 			}
 			continue
 		}
-		for _, m := range slot.FindAllStringSubmatch(booster, -1) {
+		for _, piece := range strings.Split(booster, ",") {
+			m := slot.FindStringSubmatch(piece)
+			if m == nil {
+				continue
+			}
 			k, _ := strconv.Atoi(m[1])
-			switch n := strings.ToLower(m[2]); {
-			case strings.HasPrefix(n, "uncommon"):
+			n, sheet := strings.ToLower(m[2]), false
+			if !strings.HasPrefix(n, "fromsheet") {
+				n, _, _ = strings.Cut(n, ":")
+			} else {
+				sheet = true
+			}
+			switch {
+			case !sheet && strings.HasPrefix(n, "uncommon"):
 				s.Pack.U += k
-			case strings.HasPrefix(n, "raremythic"), strings.HasPrefix(n, "rare"), strings.HasPrefix(n, "mythic"):
+			case !sheet && (strings.HasPrefix(n, "rare") || strings.HasPrefix(n, "mythic")):
 				s.Pack.R += k
-			case strings.Contains(n, "wildcard"):
-				s.Pack.W += k
 			case strings.Contains(n, "land"):
 				s.Pack.L += k
+			case sheet, strings.Contains(n, "wildcard"), n == "dfc", n == "any", n == "foil":
+				s.Pack.W += k
 			default:
 				s.Pack.C += k
 			}
@@ -133,4 +144,10 @@ func importSets(res, out string, playable map[string]bool, why map[string][]stri
 	for _, k := range keys[:min(top, len(keys))] {
 		fmt.Printf("%4d %s\n", block[k], k)
 	}
+}
+
+// cardName is the name a card has in the database: that of its first face.
+func cardName(s string) string {
+	n, _, _ := strings.Cut(strings.TrimSpace(s), " // ")
+	return n
 }

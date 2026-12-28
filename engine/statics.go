@@ -15,9 +15,10 @@ func init() {
 		"Continuous": `Affected:valid AffectedDefined:who AddPower,AddToughness,SetPower,SetToughness:num AddKeyword:kw RemoveKeyword:kwbits
 			AddType:types AddColor,SetColor:colors RemoveCreatureTypes,RemoveCardTypes,RemoveLandTypes,RemoveAllAbilities,CharacteristicDefining
 			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:who AddHiddenKeyword:kw CantHaveKeyword:kwbits RemoveType:types
-			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner RaiseCost:cost MayPlayDontGrantZonePermissions
+			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone RaiseCost:cost MayPlayDontGrantZonePermissions
 			SetMaxHandSize:unlimited RaiseMaxHandSize:num AdjustLandPlays:unlimited MayPlay MayPlayWithoutManaCost MayLookAt:Player|You|True
 			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text`,
+		"CantChangeLife":                       "ValidPlayer:valid",
 		"CantAttack":                           "ValidCard:valid Target:valid UnlessDefender:playerprop",
 		"CantBlock":                            "ValidCard:valid",
 		"CantAttack,CantBlock":                 "ValidCard:valid",

@@ -238,6 +238,8 @@ type Effect struct {
 	Drop   bool     `json:"drop,omitempty"`   // loses its creature types
 	NoCard bool     `json:"nocard,omitempty"` // loses its card types
 	NoLand bool     `json:"noland,omitempty"` // loses its land types
+	Name   string   `json:"name,omitempty"`   // a copy with another name
+	Gone   []string `json:"gone,omitempty"`   // types it loses
 	NonLeg bool     `json:"nonleg,omitempty"` // is not legendary
 	Copy   bool     `json:"copy,omitempty"`   // part of a copy effect, so it applies before anything else
 	Grants []Grant  `json:"grants,omitempty"`
@@ -297,7 +299,8 @@ type Event struct {
 	Only   int      `json:"only,omitempty"` // seen only by this player, plus one
 	Text   string   `json:"text,omitempty"`
 
-	upd bool // a replacement effect changed it, and it still happens
+	tokens []string // a replacement effect adds these tokens to those made
+	upd    bool     // a replacement effect changed it, and it still happens
 }
 
 type State struct {

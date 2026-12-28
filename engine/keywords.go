@@ -249,6 +249,13 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 		}
 		return ""
 	}
+	switch name {
+	case "MayEffectFromOpeningHand":
+		l.also = append(l.also, args[0])
+	case "Bestow":
+		d.SVars["Bestow"] = "SP$ Attach | ValidTgts$ Creature"
+		l.also = append(l.also, "Bestow")
+	}
 	if _, ok := readOnCast[name]; ok && name != "Awaken" && name != "Replicate" {
 		if _, more := keywordLines[name]; !more {
 			return
@@ -306,6 +313,12 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 	}
 	switch name {
 	case "Enchant": // read directly by the casting code
+	case "Assist", "DeckLimit", "CARDNAME can be your commander.", "You can't enter this dungeon unless you \"venture into Undercity.\"":
+		// Nothing to do: the other player would not help, and the rest is about decks.
+	case "Dungeon":
+		l.also = append(l.also, strings.Split(arg, ",")...)
+	case "Sunburst":
+		d.expandKeyword(l, "etbCounter:"+ternary(slices.Contains(d.Types, "Creature"), "P1P1", "CHARGE")+":Count$Converge", nth+"s")
 	case "TypeCycling":
 		if len(args) < 2 {
 			d.bad("keyword %s", name)

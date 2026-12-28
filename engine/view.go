@@ -57,9 +57,12 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 	for i := range n.Cards {
 		c := &n.Cards[i]
 		if c.Down != 0 && c.Down != p+1 && !show[i] {
-			c.Def, c.Last, c.As, c.Side = "", nil, "", 0
+			c.Def, c.Last, c.Side = "", nil, 0
+			if !strings.HasPrefix(c.As, "facedown") {
+				c.As = ""
+			}
 		}
-		if c.Zone == Library && !show[i] || c.Zone == Hand && c.Owner != p && !show[i] {
+		if c.Zone == Library && !show[i] || (c.Zone == Hand || c.Zone == Sideboard) && c.Owner != p && !show[i] {
 			c.Def, c.Last = "", nil
 		}
 	}

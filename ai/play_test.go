@@ -5,7 +5,9 @@ import (
 	"encoding/json"
 	"math/rand"
 	"os"
+	"runtime/debug"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -37,7 +39,7 @@ func randomDeck(r *rand.Rand) (deck []string) {
 func check(t *testing.T, g *engine.Game) {
 	t.Helper()
 	n := map[int]int{}
-	for z := engine.Library; z <= engine.StackZone; z++ {
+	for z := engine.Library; z <= engine.Phased; z++ {
 		for _, id := range g.ZoneCards(z) {
 			n[id]++
 			if g.S.Cards[id].Zone != z {
@@ -52,6 +54,20 @@ func check(t *testing.T, g *engine.Game) {
 	}
 }
 
+// where lists the engine functions a panic passed through.
+func where() (out string) {
+	lines := strings.Split(string(debug.Stack()), "\n")
+	for i := 0; i+1 < len(lines); i++ {
+		if _, f, ok := strings.Cut(lines[i], "/engine."); ok && strings.Count(out, "\n") < 9 {
+			_, at, _ := strings.Cut(lines[i+1], "/engine/")
+			at, _, _ = strings.Cut(at, " ")
+			f, _, _ = strings.Cut(f, "(0x")
+			out += "  " + f + " " + at + "\n"
+		}
+	}
+	return
+}
+
 // TestSelfPlay plays whole games between two AIs that see only what a browser
 // is sent, saving and reloading along the way.
 func TestSelfPlay(t *testing.T) {
@@ -59,10 +75,16 @@ func TestSelfPlay(t *testing.T) {
 	if s := os.Getenv("GAMES"); s != "" {
 		games, _ = strconv.Atoi(s)
 	}
+	from, _ := strconv.Atoi(os.Getenv("FROM"))
 	db := data.Load().DB
-	for seed := range games {
+	for seed := from; seed < from+games; seed++ {
 		t.Run(strconv.Itoa(seed), func(t *testing.T) {
 			t.Parallel()
+			defer func() { // one broken card should not hide the others
+				if e := recover(); e != nil {
+					t.Errorf("panic: %v\n%s", e, where())
+				}
+			}()
 			r := rand.New(rand.NewSource(int64(seed)))
 			g := engine.NewGame(db, uint64(seed), [2]engine.Seat{{Name: "A", Deck: randomDeck(r)}, {Name: "B", Deck: randomDeck(r)}})
 			ais := [2]*Player{{Seat: 0, Budget: 60 * time.Millisecond}, {Seat: 1, Budget: 60 * time.Millisecond}}

@@ -219,7 +219,7 @@ func TestAuraAndFlying(t *testing.T) {
 
 func TestEquipment(t *testing.T) {
 	g := board(t, side{field: []string{"Bonesplitter", "Grizzly Bears", "Forest"}}, side{})
-	do(t, g, "Bonesplitter: Equip", "Grizzly Bears")
+	do(t, g, "Bonesplitter: Equip {1}", "Grizzly Bears")
 	want(t, "power", g.Chars(find(t, g, "Grizzly Bears")).P, 4)
 }
 
@@ -261,5 +261,19 @@ func TestViewHidesCards(t *testing.T) {
 	}
 	if g.ViewFor(1, nil).Decision != nil {
 		t.Error("Bob can see Ann's decision")
+	}
+}
+
+func TestCostText(t *testing.T) {
+	g := board(t, side{field: []string{"Plains", "Plains", "Seal of Fire", "Yahenni, Undying Partisan", "Grizzly Bears", "Merfolk Looter"}}, side{})
+	have := map[string]bool{}
+	for _, o := range g.D.Options {
+		have[o.Label] = true
+	}
+	for _, l := range []string{"Seal of Fire: Sacrifice this: It deals 2 damage to any target.", "Yahenni, Undying Partisan: Sacrifice another creature: Yahenni, Undying Partisan gains indestructible until end of turn.",
+		"Merfolk Looter: {T}: Draw a card, then discard a card."} {
+		if !have[l] {
+			t.Errorf("no %q among %v", l, have)
+		}
 	}
 }

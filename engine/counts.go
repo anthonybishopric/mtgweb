@@ -14,7 +14,7 @@ var kept = map[string]bool{}
 
 func init() {
 	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget CounterAdded
-		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime DiscardedAll Crewed RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
+		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
 		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast`) {
 		kept[m] = true
 	}
@@ -194,6 +194,48 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 		return choice(func(g *Game, rc *rctx) bool {
 			return g.countValid(rc, t+".YouCtrl", Battlefield) > 0 || g.castOf(rc).times("Presence") > 0
 		}, rest)
+	case strings.HasPrefix(arg, "PromisedGift."), strings.HasPrefix(arg, "OptionalGenericCostPaid."):
+		k, rest, _ := strings.Cut(arg, ".")
+		k = map[string]string{"PromisedGift": "Gift"}[k]
+		return choice(func(g *Game, rc *rctx) bool { return g.castOf(rc).times(ternary(k == "", "Optional", k)) > 0 }, rest)
+	case strings.HasPrefix(arg, "ValidSelf "):
+		t := n.filter(arg[10:])
+		return flat(func(g *Game, rc *rctx) int { return ternary(g.refMatches(t, rc.src, rc), 1, 0) })
+	case arg == "YouSurveilThisTurn":
+		return flat(func(g *Game, rc *rctx) int {
+			return g.past("Surveil", func(e *Event) bool { return e.Player == rc.you })
+		})
+	case arg == "DungeonsCompleted":
+		return flat(func(g *Game, rc *rctx) int { return g.S.Players[rc.you].Marks["dungeons"] })
+	case arg == "ImprintedSize":
+		return flat(func(g *Game, rc *rctx) int { return len(g.notes(rc.src).Imp) })
+	case arg == "UnlockedDoors":
+		return flat(func(g *Game, rc *rctx) (k int) {
+			for _, id := range g.S.Field {
+				if c := &g.S.Cards[id]; c.Ctrl == rc.you {
+					k += ternary(c.marked("door1"), 1, 0) + ternary(c.marked("door2"), 1, 0)
+				}
+			}
+			return
+		})
+	case strings.HasPrefix(arg, "IsPrime "):
+		n.need(arg[8:])
+		return flat(func(g *Game, rc *rctx) int {
+			v := g.amount(rc, arg[8:])
+			for d := 2; d*d <= v; d++ {
+				if v%d == 0 {
+					return 0
+				}
+			}
+			return ternary(v > 1, 1, 0)
+		})
+	case arg == "TriggerRememberAmount":
+		return flat(func(g *Game, rc *rctx) int {
+			if rc.it != nil {
+				return rc.it.X
+			}
+			return 0
+		})
 	case strings.HasPrefix(arg, "AltCost."):
 		return choice(func(g *Game, rc *rctx) bool { c := g.castOf(rc); return c != nil && strings.HasPrefix(c.How, "alt:") }, arg[8:])
 	case strings.HasPrefix(arg, "Random."):

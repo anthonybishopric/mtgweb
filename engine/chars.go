@@ -472,6 +472,10 @@ func (g *Game) changeTypes(x *change) {
 		}
 	}
 	if e := x.e; e != nil {
+		if e.Gone != nil {
+			c := g.alter(e.Ref.I)
+			c.Types = slices.DeleteFunc(slices.Clone(c.Types), func(t string) bool { return slices.Contains(e.Gone, t) })
+		}
 		if e.Drop || e.NoLand || e.NoCard || e.NonLeg || len(e.Types) > 0 || e.Color != 0 || e.Paint {
 			apply(g.alter(e.Ref.I), e.Drop, e.NoCard, e.NoLand, e.NonLeg, e.Types, e.Color, e.Paint)
 		}
@@ -538,7 +542,7 @@ func (g *Game) changeAbilities(x *change) {
 	}
 	p := x.l.P
 	has := false
-	for _, k := range []string{"AddKeyword", "RemoveKeyword", "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect", "RemoveAllAbilities", "AddHiddenKeyword", "CantHaveKeyword", "Goad", "AddAllCreatureTypes"} {
+	for _, k := range []string{"AddKeyword", "RemoveKeyword", "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect", "RemoveAllAbilities", "AddHiddenKeyword", "CantHaveKeyword", "GainsAbilitiesOf", "GainsTriggerAbsOf", "Goad", "AddAllCreatureTypes"} {
 		has = has || p.has(k)
 	}
 	if !has {
@@ -553,6 +557,25 @@ func (g *Game) changeAbilities(x *change) {
 		kw |= Changeling
 	}
 	extra = append(extra, grants(x.l.Def, p, "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect")...)
+	for _, k := range []string{"GainsAbilitiesOf", "GainsTriggerAbsOf"} {
+		if f, ok := p[k]; ok {
+			for _, z := range names(p.or("GainsAbilitiesOfZones", "Battlefield")) {
+				for _, id := range g.matching(&x.l.rc, f, zoneNames[z]) {
+					d := g.def(id)
+					for _, a := range d.Abils {
+						if k == "GainsAbilitiesOf" {
+							extra = append(extra, Grant{K: "A", Def: d.Key, Key: a.Key})
+						}
+					}
+					for _, t := range d.Triggers {
+						if k == "GainsTriggerAbsOf" {
+							extra = append(extra, Grant{K: "T", Def: d.Key, Key: t.Key})
+						}
+					}
+				}
+			}
+		}
+	}
 	for _, id := range g.affected(x) {
 		apply(g.alter(id), p.is("RemoveAllAbilities"), lose, kw, text, extra)
 	}

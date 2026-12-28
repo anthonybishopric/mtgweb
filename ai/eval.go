@@ -10,9 +10,8 @@ import "github.com/anthonybishopric/mtgweb/engine"
 // creatureValue is a port of Forge's CreatureEvaluator, for the keywords the
 // engine implements.
 func creatureValue(g *engine.Game, id int) int {
-	c := &g.S.Cards[id]
 	ch := g.Chars(id)
-	d := g.DB.Get(c.Def)
+	d := g.Def(id)
 	p, t := max(0, ch.P), ch.T
 	v := 80
 	if !d.Token {
@@ -94,10 +93,12 @@ func creatureValue(g *engine.Game, id int) int {
 // permanentValue is what a permanent is worth to its controller.
 func permanentValue(g *engine.Game, id int) int {
 	ch := g.Chars(id)
-	d := g.DB.Get(g.S.Cards[id].Def)
+	d := g.Def(id)
 	switch {
 	case ch.Is("Creature"):
 		return creatureValue(g, id)
+	case ch.Is("Planeswalker"):
+		return 60 + 25*g.S.Cards[id].Counters["LOYALTY"] + 5*d.Cost.CMC()
 	case ch.Is("Land"):
 		return 70 + 10*max(0, len(d.Abils)-1)
 	case d.Token:
@@ -112,7 +113,7 @@ func permanentValue(g *engine.Game, id int) int {
 
 // cardValue is what a card is worth in hand.
 func cardValue(g *engine.Game, id, p int) int {
-	d := g.DB.Get(g.S.Cards[id].Def)
+	d := g.Def(id)
 	lands := 0
 	for _, x := range g.S.Field {
 		if g.S.Cards[x].Ctrl == p && g.Chars(x).Is("Land") {
@@ -164,7 +165,15 @@ func score(g *engine.Game, p int) int {
 		}
 		return 0
 	}
-	v := lifeValue(s.Players[p].Life) - lifeValue(s.Players[1-p].Life)
+	title := func(who int) int {
+		if who == p+1 {
+			return 60
+		} else if who != 0 {
+			return -60
+		}
+		return 0
+	}
+	v := title(s.Monarch) + title(s.Holder) + lifeValue(s.Players[p].Life) - lifeValue(s.Players[1-p].Life)
 	v += (s.Players[1-p].Poison - s.Players[p].Poison) * 40
 	v += 75*len(s.Players[p].Hand) - 75*len(s.Players[1-p].Hand)
 	lands := [2]int{}

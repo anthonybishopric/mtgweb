@@ -58,7 +58,7 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 	ConditionPresent:valid ConditionDefined:who ConditionCompare,ConditionSVarCompare:cmp ConditionZone:zone ConditionCheckSVar:num Condition:cond
 	Cycling Optional:optional OptionalDecider:who UnlessCost:cost UnlessPayer:who UnlessSwitched UnlessTimes:num RememberTargets IsCurse
 	Activator:valid ActivationPhases:phases GameActivationLimit:num Activation:cond Special,AsCast,Exhaust,Boast,Crew,Saddle,Station,Ninjutsu,Equip ReduceCost:num ModeCost:cost
-	SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
+	RoomName,NextRoom,Pawprint,SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
 	SelectPrompt,AIPhyrexianPayment,AIPreference,AIActivateLast,AIMaxTgtsCount,UnlessAI,SacMessage,AIValid,ValidDescription,ShowCurrentCard:text
 	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,CostDesc,ETB,IfDesc,Notify,AILifeThreshold,AIMinTgts,AIXMax,AITgtsStrict,AITgtOwnCards,ValidCardsDesc:text
 	ChangeNumDesc,PrimaryPrompt,OptionQuestion,VoteMessage,InstantSpeed,AdditionalDesc,DefinedDesc,ChoiceTitle,SorcerySpeedDesc:text
@@ -242,6 +242,14 @@ func (c *checker) value(kind, v string) {
 		if v != "All" {
 			c.value("num", v)
 		}
+	case "whoflag":
+		if v != "True" {
+			c.value("who", v)
+		}
+	case "tokenchosen":
+		if v != "Chosen" {
+			c.value("token", v)
+		}
 	case "numany":
 		if v != "All" && v != "Any" {
 			c.value("num", v)
@@ -374,7 +382,7 @@ func (c *checker) value(kind, v string) {
 		}
 	case "types":
 		for _, t := range names(v) {
-			if (strings.Contains(t, "Chosen") || strings.HasPrefix(t, "All")) && t != "ChosenType" && t != "AllBasicLandType" && t != "AllNonBasicLandType" {
+			if (strings.Contains(t, "Chosen") || strings.HasPrefix(t, "All") && t != "Ally") && t != "ChosenType" && t != "AllBasicLandType" && t != "AllNonBasicLandType" {
 				c.bad("chosen type")
 			}
 		}
@@ -413,7 +421,7 @@ func (c *checker) value(kind, v string) {
 		}
 	case "phase":
 		for _, n := range strings.Split(v, ",") {
-			if !slices.ContainsFunc([]Phase{Upkeep, Draw, Main1, Main2, BeginCombat, Attackers, Blockers, EndCombat, End, Cleanup}, func(p Phase) bool { return phaseIs(n, p) }) {
+			if !slices.ContainsFunc([]Phase{Untap, Upkeep, Draw, Main1, Main2, BeginCombat, Attackers, Blockers, EndCombat, End, Cleanup}, func(p Phase) bool { return phaseIs(n, p) }) {
 				c.bad("phase %s", n)
 			}
 		}
@@ -426,6 +434,7 @@ func (c *checker) value(kind, v string) {
 			c.bad("target rule %s", v)
 		}
 	case "cost":
+		v = strings.ReplaceAll(v, "ConvertedManaCost", "1")
 		if v == "X" || v == "Y" {
 			c.value("num", v)
 			return

@@ -127,6 +127,9 @@ func (n *number) need(names ...string) {
 }
 
 func compileNumber(e string) *number {
+	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Amount"); ok {
+		e = "Count$DungeonsCompleted" + r
+	}
 	base, rest, _ := strings.Cut(e, "/")
 	// Filters may not contain a slash, so everything after the first is arithmetic.
 	n := compileBase(base)
@@ -153,6 +156,20 @@ func compileNumber(e string) *number {
 			f = func(n, _ int) int { return (n + 1) / 2 }
 		case "HalfDown":
 			f = func(n, _ int) int { return n / 2 }
+		case "Pow":
+			f = func(n, v int) int {
+				k := 1
+				for ; v > 0 && k < 1<<20; v-- {
+					k *= n
+				}
+				return k
+			}
+		case "Mod":
+			f = func(n, v int) int { return n % max(1, v) }
+		case "DivideEvenlyDown":
+			f = func(n, v int) int { return n / max(1, v) }
+		case "DivideEvenlyUp":
+			f = func(n, v int) int { return (n + max(1, v) - 1) / max(1, v) }
 		case "Negative":
 			f = func(n, _ int) int { return -n }
 		case "Abs":
@@ -658,6 +675,7 @@ var conditions map[string]func(g *Game, rc *rctx) bool
 
 func init() {
 	conditions = map[string]func(g *Game, rc *rctx) bool{
+		"Solved":        func(g *Game, rc *rctx) bool { return g.S.Cards[rc.src.I].marked("solved") },
 		"PlayerTurn":    func(g *Game, rc *rctx) bool { return g.S.Active == rc.you },
 		"NotPlayerTurn": func(g *Game, rc *rctx) bool { return g.S.Active != rc.you },
 		"Kicked":        func(g *Game, rc *rctx) bool { return g.castOf(rc).kicks() > 0 },

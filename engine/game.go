@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"runtime/debug"
 	"slices"
 	"strconv"
 	"strings"
@@ -81,6 +82,8 @@ type Game struct {
 	leaving []Ref           // permanents leaving at the same time, which see each other go
 	once    map[string]bool // triggers already set off by this batch of events
 	actor   int             // who is putting counters on things
+	busy    map[string]bool // the replacement effects being applied
+	now     *Item           // what is resolving
 	excess  map[Ref]int     // damage beyond what was lethal, while an effect wants to know
 }
 
@@ -118,7 +121,7 @@ func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
 }
 
 // Version changes whenever a saved game would no longer mean the same thing.
-const Version = 3
+const Version = 4
 
 var ErrVersion = errors.New("this game was saved by an older version and cannot be resumed")
 
@@ -168,8 +171,8 @@ func (g *Game) ask(d Decision) Answer {
 		}
 		return a
 	}
-	d.Max = min(d.Max, len(d.Options))
-	d.Min = min(d.Min, d.Max)
+	d.Max = max(0, min(d.Max, len(d.Options)))
+	d.Min = max(0, min(d.Min, d.Max))
 	d.Seq = g.S.Seq*64 + g.pos
 	if g.pos < len(g.ans) {
 		a := g.ans[g.pos]
@@ -245,6 +248,7 @@ func (g *Game) Submit(player int, a Answer) error {
 // again if some of its questions have been answered.
 func (g *Game) advance() (err error) {
 	first := len(g.ans) > 0
+	faults := 0
 	g.D = nil
 	for n := 0; !g.S.Over; n++ {
 		if n > 20000 {
@@ -261,10 +265,18 @@ func (g *Game) advance() (err error) {
 		if e != nil {
 			err = e
 			g.S, g.ans = g.base.Clone(), nil
+			if e == errFault {
+				if faults++; g.stepAround(faults) {
+					first = false
+					continue
+				}
+			}
 			first = true // run it again from the start, now with no answers
 			g.pos = 0
-			if stop, _ = g.guard(); stop {
+			if stop, e = g.guard(); stop {
 				return err
+			} else if e == errFault {
+				g.finish(-1, "The rules engine failed")
 			}
 			first = false
 		}
@@ -274,6 +286,34 @@ func (g *Game) advance() (err error) {
 	}
 	g.base, g.ans = g.S, nil
 	return err
+}
+
+var errFault = errors.New("that card does not work here")
+
+// stepAround gets past a step that crashed, so that one broken card does not
+// end the game: what was resolving is dropped. It reports false if the step was
+// a player's own action, which can simply be taken back.
+func (g *Game) stepAround(faults int) bool {
+	s := g.S
+	switch {
+	case faults > 5:
+		g.finish(-1, "The rules engine failed")
+	case len(s.Waiting) > 0:
+		s.Waiting = nil
+	case s.Passes >= 2 && len(s.Stack) > 0:
+		it := s.Stack[len(s.Stack)-1]
+		s.Stack = s.Stack[:len(s.Stack)-1]
+		s.Passes, s.Priority = 0, s.Active
+		g.event(Event{Mode: "Fizzle", Card: &it.Src, Player: it.Ctrl, Item: it.ID, Text: it.Text})
+		if it.Kind == "spell" {
+			c := &s.Cards[it.Src.I]
+			c.Zone = Graveyard
+			s.Players[c.Owner].Grave = append(slices.Clone(s.Players[c.Owner].Grave), c.ID)
+		}
+	default:
+		return false
+	}
+	return true
 }
 
 // guard runs one step, reporting whether it stopped to ask something.
@@ -286,7 +326,11 @@ func (g *Game) guard() (stopped bool, err error) {
 		case undo:
 			err = r.err
 		default:
-			panic(r)
+			if g.DB.Fault == nil {
+				panic(r)
+			}
+			g.DB.Fault(r, debug.Stack())
+			err = errFault
 		}
 	}()
 	g.touch()
@@ -330,6 +374,7 @@ func (g *Game) SetFull(p int, on bool) {
 // step does one indivisible piece of the game.
 func (g *Game) step() {
 	s := g.S
+	g.now, g.busy = nil, nil
 	if s.Setup > 0 {
 		g.openingHand()
 		return
@@ -641,7 +686,14 @@ func (g *Game) onField(r Ref) bool {
 
 func (g *Game) ref(id int) Ref { return Ref{K: "c", I: id, Z: g.S.Cards[id].Z} }
 
-func (g *Game) name(id int) string { return g.def(id).Name }
+func (g *Game) name(id int) string {
+	for _, e := range g.S.Effects {
+		if e.Name != "" && e.Ref == g.ref(id) {
+			return e.Name
+		}
+	}
+	return g.def(id).Name
+}
 
 // wantsStop decides whether to offer priority. Unless a player asked to stop
 // everywhere, the game only stops where people usually act: their own main
@@ -793,16 +845,12 @@ func (g *Game) Actions(p int) (out []Option) {
 			if !g.canPay(p, id, cost, &spend{id: id, d: g.def(id), a: a}) || !g.targetable(p, id, a, true) {
 				continue
 			}
-			l := a.P["SpellDescription"]
-			if l == "" {
-				l = a.API
-			}
 			k := g.abilityKey(id, a)
 			if slices.Contains(seen, k) {
 				continue // the same ability, had twice over
 			}
 			seen = append(seen, k)
-			out = append(out, Option{Label: g.name(id) + ": " + strings.ReplaceAll(l, "CARDNAME", g.name(id)), Act: ternary(isMana(a), "mana", "ability"), Ref: refp(g.ref(id)), Key: k})
+			out = append(out, Option{Label: g.name(id) + ": " + g.abilityText(id, a), Act: ternary(isMana(a), "mana", "ability"), Ref: refp(g.ref(id)), Key: k})
 		}
 	}
 	for _, id := range s.Field {
@@ -1092,7 +1140,7 @@ func (g *Game) activate(p, id int, key string) {
 					s.Cards[x.I].Did |= DidCrew
 				}
 			}
-			g.fire(Event{Mode: map[string]string{"Cycling": "Cycled", "Crew": "Crewed", "Saddle": "Saddled"}[k] + ternary(k == "Cycling" || k == "Crew" || k == "Saddle", "", k),
+			g.fire(Event{Mode: map[string]string{"Cycling": "Cycled", "Crew": "Crewed", "Saddle": "Saddled", "Station": "Stationed"}[k] + ternary(k == "Cycling" || k == "Crew" || k == "Saddle" || k == "Station", "", k),
 				Card: refp(g.ref(id)), Player: p, Cards: it.Paid, Item: n})
 		}
 	}
@@ -1189,6 +1237,27 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		}
 		if len(modes) < lo {
 			panic(undo{ErrIllegal})
+		}
+		if v, ok := a.P["Pawprint"]; ok { // each mode has a price, and there is so much to spend
+			for left := g.amount(&rctx{src: it.Src, you: it.Ctrl, it: it}, v); left > 0; {
+				var can []*Ability
+				var labels []Option
+				for i, m := range modes {
+					if n, _ := strconv.Atoi(m.P["Pawprint"]); n <= left {
+						o := opts[i]
+						o.Label = strings.Repeat("🐾", n) + " " + o.Label
+						can, labels = append(can, m), append(labels, o)
+					}
+				}
+				i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: fmt.Sprintf("%s: choose modes (%d left)", g.name(it.Src.I), left), Options: labels, Max: 1, Cancel: cancel && left == 5, Source: &it.Src}).Picks
+				if len(i) == 0 || len(can) == 0 {
+					break
+				}
+				n, _ := strconv.Atoi(can[i[0]].P["Pawprint"])
+				left -= max(1, n)
+				g.buildParts(it, can[i[0]], cancel)
+			}
+			return
 		}
 		if a.P.is("CanRepeatModes") {
 			for n := 0; n < hi; n++ {

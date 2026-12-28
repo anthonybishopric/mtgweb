@@ -122,7 +122,9 @@ func parseCost(s string) (Cost, error) {
 			if (k == "RemoveAnyCounter" || strings.HasPrefix(k, "PutCardToLib")) && len(f) > 2 {
 				part.Filter += "/" + f[2] // the last field is what it is removed from
 			}
-			if k == "Exert" || k == "Unattach" {
+			if part.N == "OriginalHost" {
+				part.N, part.Filter = "1", "OriginalHost"
+			} else if k == "Exert" || k == "Unattach" {
 				part.Filter = "CARDNAME"
 			}
 			if _, ok := costKinds[k]; !ok {
@@ -278,11 +280,19 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 		}
 		a.Cost = c
 	}
+	for _, k := range []string{"CounterType", "CounterType2"} {
+		if v := p[k]; v == "Experience" || v == "Stun" || v == "Shield" || v == "Energy" {
+			p[k] = strings.ToUpper(v)
+		}
+	}
 	if f := shorthand[a.API]; f != nil {
 		f(d, p)
 	}
-	for _, k := range []string{"SVar", "ResultSVar", "ChosenSVar", "OtherSVar"} {
+	for _, k := range []string{"SVar", "ResultSVar", "ChosenSVar", "OtherSVar", "ExcessSVar"} {
 		if v := p[k]; v != "" {
+			if _, ok := d.SVars[v]; !ok {
+				d.SVars[v] = "Number$0"
+			}
 			d.vars[v] = true
 		}
 	}
@@ -422,6 +432,7 @@ func parseFace(src string) (*CardDef, error) {
 		case "Oracle":
 			d.Oracle = strings.ReplaceAll(v, "\\n", "\n")
 		case "AI", "DeckHints", "DeckHas", "DeckNeeds", "Text", "HandLifeModifier", "SetColorID", "Variant":
+		case "DeckRule":
 		default:
 			d.bad("line %s", k)
 		}
@@ -498,6 +509,8 @@ func (d *CardDef) addBasicLandMana(abil *[]string) {
 type DB struct {
 	mu    sync.RWMutex
 	Cards map[string]*CardDef
+	// Fault, if set, is told of crashes in the rules, and the game steps around them.
+	Fault func(err any, stack []byte)
 }
 
 func NewDB() *DB { return &DB{Cards: map[string]*CardDef{}} }
@@ -529,12 +542,13 @@ func builtin(key string) *CardDef {
 			"Destroy": "Destroy", "Hand": "ChangeZone | Origin$ Battlefield | Destination$ Hand"} {
 			d.SVars["Do"+k] = "DB$ " + body + " | Defined$ DelayTriggerRemembered"
 			d.parseTrigger("V:End"+k, "Mode$ Phase | Phase$ End of Turn | Execute$ Do"+k, 0)
+			d.parseTrigger("V:EndYour"+k, "Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | Execute$ Do"+k, 0)
+			d.parseTrigger("V:EndYour"+k+"Upkeep", "Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ Do"+k, 0)
 			d.parseTrigger("V:End"+k+"Combat", "Mode$ Phase | Phase$ EndCombat | Execute$ Do"+k, 0)
 		}
 		d.SVars["DoExileDying"] = "DB$ ChangeZone | Defined$ ReplacedCard | Destination$ Exile"
 		d.parseRepl("V:ExileDying", "Event$ Moved | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DoExileDying", 0)
 		d.parseRepl("V:Fog", "Event$ DamageDone | Prevent$ True | IsCombat$ True", 0)
-		d.parseAbility("V:Bestow", "SP$ Attach | ValidTgts$ Creature", 0)
 		d.SVars["DoFlashSac"] = "DB$ SacrificeAll | Defined$ Self"
 		d.parseTrigger("V:FlashSac", "Mode$ Phase | Phase$ Cleanup | Execute$ DoFlashSac", 0)
 		d.SVars["Draw"] = "DB$ Draw"
@@ -616,6 +630,9 @@ func (d *CardDef) tokensOf() (out []string) {
 	return
 }
 
+// Has reports whether a card is in the database.
+func (db *DB) Has(key string) bool { return db.Cards[key] != nil }
+
 // Closure returns the scripts of the named cards and of every token they lead
 // to, which is all a browser needs to run the engine on a game.
 func (db *DB) Closure(keys []string) map[string]string {
@@ -639,6 +656,9 @@ func (db *DB) Closure(keys []string) map[string]string {
 				}
 			}
 			for _, x := range f.subs {
+				if n := x.P["DefinedName"]; n != "" {
+					keys = append(keys, n)
+				}
 				for _, w := range splitKW(x.P["KW"] + " & " + x.P["Keywords"] + " & " + x.P["AddKeywords"] + " & " + x.P["PumpKeywords"]) {
 					keys = append(keys, db.Get("kw:"+w).tokensOf()...)
 				}

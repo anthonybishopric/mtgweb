@@ -17,15 +17,19 @@ var shorthand = map[string]func(d *CardDef, p Params){
 		p["ValidTgts"], p["TgtPrompt"] = "Land.YouCtrl", "Choose a land you control"
 	},
 	"PutCounter": func(d *CardDef, p Params) {
+		if p.has("EachFromSource") || p.has("EachExistingCounter") {
+			delete(p, "CounterType")
+		}
 		if n, ok := p["Support"]; ok {
 			delete(p, "Support")
 			p["ValidTgts"] = ternary(d.IsPermanent(), "Creature.Other", "Creature")
 			p["TargetMin"], p["TargetMax"], p["CounterType"], p["CounterNum"] = "0", n, "P1P1", "1"
 		}
-		if _, ok := p["EachExistingCounter"]; !ok && p["CounterType"] == "" && p["CounterTypes"] == "" && !p.has("Bolster") && !p.has("Monstrosity") {
+		if !p.has("EachExistingCounter") && p["CounterType"] == "" && p["CounterTypes"] == "" && !p.has("EachFromSource") && !p.has("Bolster") && !p.has("Monstrosity") {
 			p["CounterType"] = "P1P1"
 		}
 	},
+	"ChooseType": func(_ *CardDef, p Params) { p["Type"] = strings.ReplaceAll(p["Type"], " ", "_") },
 	"StoreSVar": func(d *CardDef, p Params) {
 		x := p["Expression"]
 		switch p["Type"] {
@@ -64,7 +68,12 @@ func title(s string) string { return strings.ToUpper(s[:1]) + s[1:] }
 func init() {
 	api("RollDice", "Sides,Amount:num ResultSubAbilities:ranges ResultSVar,ChosenSVar,OtherSVar:text Modifier:num", (*Game).rollDice)
 	api("Vote", "Choices:subs StoreVoteNum VoteTiedAbility:sub RememberVotedObjects:never", (*Game).vote)
-	api("VillainousChoice", "Choices:subs", func(g *Game, rc *rctx, a *Ability) { effects["GenericChoice"].run(g, rc, a) })
+	api("VillainousChoice", "Choices:subs", func(g *Game, rc *rctx, a *Ability) {
+		for _, p := range g.players(rc, a, "You") {
+			g.trigger(Event{Mode: "FacesDilemma", Player: p})
+		}
+		effects["GenericChoice"].run(g, rc, a)
+	})
 	api("Discover", "Num:num Cascade RememberDiscovered", (*Game).discover)
 	api("NameCard", "ValidCards:valid ChooseFromList,SelectPrompt:text", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
@@ -258,8 +267,12 @@ func init() {
 	}
 	api("Manifest", down, faceDown(false))
 	api("Cloak", down, faceDown(true))
-	api("ManifestDread", "RememberManifested Amount:num", func(g *Game, rc *rctx, a *Ability) {
-		for _, p := range g.players(rc, a, "You") {
+	api("ManifestDread", "DefinedPlayer:who RememberManifested Amount:num", func(g *Game, rc *rctx, a *Ability) {
+		for _, r := range g.defined(rc, a.P.or("DefinedPlayer", a.P.or("Defined", "You"))) {
+			if r.K != "p" {
+				continue
+			}
+			p := r.I
 			for range g.amount(rc, a.P.or("Amount", "1")) {
 				top := g.top(p, 2)
 				if len(top) == 0 {
@@ -619,7 +632,11 @@ func (g *Game) rollDice(rc *rctx, a *Ability) {
 	for _, p := range g.players(rc, a, "You") {
 		sum := 0
 		var rolls []int
-		for range min(n, 40) {
+		e := Event{Mode: "RollDice", Player: p, N: n}
+		if !g.replace(&e) {
+			continue
+		}
+		for range min(e.N, 40) {
 			r := g.S.rand(max(1, sides)) + 1 + mod
 			rolls = append(rolls, r)
 			sum += r
@@ -723,8 +740,9 @@ func (g *Game) discover(rc *rctx, a *Ability) {
 				g.remember(rc, g.ref(found))
 			}
 			w := way{How: "free"}
-			if g.castableNow(p, found, w) && g.yes(p, "play", "Cast "+g.name(found)+" without paying its mana cost?", g.ref(found), false) {
-				g.cast(p, found, w, false)
+			if g.castableNow(p, found, w) && g.yes(p, "play", "Cast "+g.name(found)+" without paying its mana cost?", g.ref(found), false) &&
+				g.attempt(func() { g.cast(p, found, w, false) }) {
+				// It is on the stack.
 			} else if cascade {
 				out = append(out, found)
 			} else {
@@ -909,4 +927,104 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 	if a.P.is("RememberRemoved") || a.P.is("RememberAmount") {
 		g.setVar(rc.src, "RememberedNumber", total)
 	}
+}
+
+// exileDying exiles what dies of the damage an effect is about to deal.
+func (g *Game) exileDying(rc *rctx, a *Ability) {
+	if d, ok := a.P["ReplaceDyingDefined"]; ok {
+		if rs := g.defined(rc, d); len(rs) > 0 {
+			g.last(Lasting{Item: Item{Def: "rules", Src: rc.src, Ctrl: rc.you, Own: slices.Clone(rs), Eff: 1}, Repls: []string{"V:ExileDying"}, Until: "eot"})
+		}
+	}
+}
+
+// replaceToken changes which tokens an effect is making, or how many.
+func (g *Game) replaceToken(rc *rctx, a *Ability) {
+	e := rc.it.rep
+	if e == nil {
+		return
+	}
+	e.upd = true
+	var defs []string
+	for _, t := range names(a.P["TokenScript"]) {
+		if t != "Chosen" {
+			defs = append(defs, TokenKey(t))
+		} else if ids := g.matching(rc, a.P.or("ValidChoices", "Creature"), Battlefield); len(ids) > 0 {
+			for _, id := range g.chooseCards(rc.you, ids, 1, 1, "copy", g.name(rc.src.I)+": make copies of", false) {
+				def, _ := g.copiedFrom(g.ref(id))
+				defs = append(defs, def)
+			}
+		}
+	}
+	switch a.P["Type"] {
+	case "AddToken":
+		for range g.amount(rc, a.P.or("Amount", "1")) {
+			e.tokens = append(e.tokens, defs...)
+		}
+	case "ReplaceToken":
+		if len(defs) > 0 {
+			e.Text = defs[0]
+			for _, d := range defs[1:] { // it makes several kinds, that many of each
+				for range min(e.N, 60) {
+					e.tokens = append(e.tokens, d)
+				}
+			}
+		}
+	default:
+		switch a.P.or("Amount", "Twice") {
+		case "Twice":
+			e.N *= 2
+		case "Thrice":
+			e.N *= 3
+		case "HalfDown":
+			e.N /= 2
+		case "HalfUp":
+			e.N = (e.N + 1) / 2
+		}
+	}
+}
+
+// setState turns permanents over, or face up or down.
+func (g *Game) setState(rc *rctx, a *Ability) {
+	ids := g.permanents(rc, a, "Self")
+	if f, ok := a.P["Choices"]; ok {
+		can := g.matching(rc, f, Battlefield)
+		ids = g.chooseCards(rc.you, can, min(1, len(can)), 1, "card", a.P.or("ChoiceTitle", g.name(rc.src.I)+": choose a permanent"), false)
+	}
+	for _, id := range ids {
+		if !g.optional(rc, a, rc.you) {
+			continue
+		}
+		done := false
+		switch c := &g.S.Cards[id]; a.P["Mode"] {
+		case "TurnFaceUp":
+			done = g.faceUp(id)
+		case "TurnFaceDown":
+			if done = c.Down == 0 && !c.Token && g.DB.Get(c.Def).Alt == nil; done {
+				c.Down, c.As = c.Ctrl+1, "facedown"
+				g.touch()
+			}
+		default:
+			done = g.transform(id)
+		}
+		if done && a.P.is("RememberChanged") {
+			g.remember(rc, g.ref(id))
+		}
+	}
+}
+
+// detach takes an attachment off whatever it is on.
+func (g *Game) detach(id int) {
+	c := &g.S.Cards[id]
+	if c.Att == nil {
+		return
+	}
+	was := *c.Att
+	c.Att = nil
+	g.touch()
+	g.fire(Event{Mode: "Unattached", Card: refp(g.ref(id)), Source: refp(g.ref(id)), Target: &was, Player: c.Ctrl})
+}
+
+func (g *Game) cantAttach(o, to Ref) bool {
+	return g.anyStatic("CantAttach", func(l *live) bool { return g.about(l, "ValidCard", o) && g.about(l, "Target", to) })
 }

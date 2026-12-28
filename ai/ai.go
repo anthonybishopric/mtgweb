@@ -182,6 +182,9 @@ func (a *Player) search(g *engine.Game, deadline time.Time) (engine.Answer, []en
 		seen := map[string]bool{}
 		for _, i := range order {
 			o := d.Options[i]
+			if o.Act == "mana" { // spells pay for themselves
+				continue
+			}
 			if o.Act == "cast" { // two copies of a card are one option
 				k := o.Label
 				if seen[k] {
@@ -242,18 +245,18 @@ func bestLand(g *engine.Game, d *engine.Decision) int {
 	s := g.S
 	for _, id := range s.Field {
 		if s.Cards[id].Ctrl == d.Player {
-			have |= g.DB.Get(s.Cards[id].Def).ManaColors()
+			have |= g.Def(id).ManaColors()
 		}
 	}
 	want := uint8(0)
 	for _, id := range s.Players[d.Player].Hand {
-		want |= g.DB.Get(s.Cards[id].Def).Colors
+		want |= g.Def(id).Colors
 	}
 	for i, o := range d.Options {
 		if o.Act != "land" {
 			continue
 		}
-		c := g.DB.Get(s.Cards[o.Ref.I].Def).ManaColors()
+		c := g.Def(o.Ref.I).ManaColors()
 		v := 1
 		for b := uint8(1); b < 32; b <<= 1 {
 			if c&want&b != 0 {
@@ -322,7 +325,7 @@ func instinct(g *engine.Game, d *engine.Decision) engine.Answer {
 		lands := 0
 		h := s.Players[d.Player].Hand
 		for _, id := range h {
-			if g.DB.Get(s.Cards[id].Def).Is("Land") {
+			if g.Def(id).Is("Land") {
 				lands++
 			}
 		}
@@ -340,8 +343,37 @@ func instinct(g *engine.Game, d *engine.Decision) engine.Answer {
 	n := d.Min
 	idx := ranked(g, d)
 	switch d.Why {
-	case "x":
+	case "x", "number":
 		return engine.Answer{Picks: []int{len(d.Options) - 1}}
+	case "defender":
+		// Planeswalkers first, while there is one the attacker can take down.
+		p := 0
+		if d.Source != nil {
+			p = g.Chars(d.Source.I).P
+		}
+		best, top := 0, 0
+		for i, o := range d.Options {
+			if o.Ref != nil && o.Ref.K == "c" {
+				if n := s.Cards[o.Ref.I].Counters["LOYALTY"]; n > 0 && n <= p && permanentValue(g, o.Ref.I) > top {
+					best, top = i, permanentValue(g, o.Ref.I)
+				}
+			}
+		}
+		return engine.Answer{Picks: []int{best}}
+	case "divide":
+		// Just enough for each creature that is meant to die.
+		if d.Harm && len(d.Options) > 0 && d.Options[0].Ref != nil && d.Options[0].Ref.K == "c" {
+			id := d.Options[0].Ref.I
+			left := g.Chars(id).T - s.Cards[id].Dmg
+			return engine.Answer{Picks: []int{min(max(left, 1), len(d.Options)) - 1}}
+		}
+		return engine.Answer{Picks: []int{(len(d.Options) - 1) / 2}}
+	case "order":
+		var a engine.Answer
+		for i := range d.Min {
+			a.Picks = append(a.Picks, i)
+		}
+		return a
 	case "scry", "surveil":
 		var a engine.Answer
 		for i, o := range d.Options {
@@ -350,8 +382,10 @@ func instinct(g *engine.Game, d *engine.Decision) engine.Answer {
 			}
 		}
 		return a
-	case "search":
-		n = d.Max
+	case "search", "play", "take", "reveal", "copy", "untap", "uncounter", "counter":
+		if !d.Harm {
+			n = d.Max
+		}
 	case "target", "proliferate":
 		// Optional targets are taken while they are on the right side.
 		for n < d.Max && n < len(idx) {

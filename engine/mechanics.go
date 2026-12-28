@@ -66,11 +66,11 @@ func (g *Game) venture(p int, src Ref, into string) {
 	pl := &g.S.Players[p]
 	var next []string
 	d := g.DB.Get(pl.Dungeon)
-	if pl.Dungeon != "" {
+	if pl.Dungeon != "" && d.Ability("V:"+pl.Room) != nil {
 		next = names(d.Ability("V:" + pl.Room).P["NextRoom"])
 	}
 	if len(next) == 0 {
-		names := dungeons
+		names := slices.DeleteFunc(slices.Clone(dungeons), func(n string) bool { return !g.DB.Has(TokenKey(n)) })
 		if into != "" {
 			names = []string{into}
 		}

@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -26,7 +27,7 @@ func (g *Game) event(e Event) Event {
 var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "colors", "last": "flag", "amt": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
-	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "discard": "text", "notto": "zone", "phasecount": "2", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num",
+	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num",
 }
 
 type eventSpec struct{ spec spec }
@@ -41,10 +42,10 @@ func init() {
 	const counters = "ValidCard:card CounterType:ctype ValidSource,ValidPlayer:source CounterAmount:amt NewCounterAmount:reach "
 	const common = " Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
 	for m, p := range map[string]string{
-		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom",
+		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ManaSpent:spent ManaNotSpent:unspent",
 		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards",
 		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount DelayedTriggerDefinedPlayer:onebig",
-		"Attacks":                    "ValidCard:card Alone:alone Attacked:target",
+		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat",
 		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked",
 		"AttackersDeclaredOneTarget": "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:target",
 		"Blocks":                     "ValidCard:card ValidBlocked:target",
@@ -61,11 +62,11 @@ func init() {
 		"BecomesTarget":              "ValidTarget:target ValidSource:source",
 		"LifeGained":                 "ValidPlayer:player",
 		"LifeLost":                   "ValidPlayer:player",
-		"Drawn":                      "ValidCard:card ValidPlayer:player Number:nth",
+		"Drawn":                      "ValidCard:card ValidPlayer:player Number:nth FirstCardInDrawStep:firstdraw ForReveal:text",
 		"Sacrificed":                 "ValidCard:lki ValidPlayer:player",
-		"Discarded":                  "ValidCard:card ValidPlayer:player",
+		"Discarded":                  "ValidCard:card ValidPlayer:player ValidCause:by",
 		"Cycled":                     "ValidCard:card ValidPlayer:player",
-		"LandPlayed":                 "ValidCard:card",
+		"LandPlayed":                 "ValidCard:card Origin:from",
 		"Taps":                       "ValidCard:card",
 		"Untaps":                     "ValidCard:card",
 		"CounterAdded":               counters + "ValidCard:card CounterType:ctype Reaches:reach Chapter:text Ahead:text",
@@ -79,7 +80,7 @@ func init() {
 		"TapsForMana":                "ValidCard:card Activator:player Produced:madecolor",
 		"Exerted":                    "ValidCard:card",
 		"PlayerCounter":              "ValidPlayer:player CounterType:ctype",
-		"TurnFaceUp":                 "ValidCard:card",
+		"TurnFaceUp":                 "ValidCard:card ValidPlayer:player ValidCause:text",
 		"Crewed":                     "ValidVehicle:card ValidCrew:cards",
 		"Saddled":                    "ValidSaddled:card ValidCrew:cards",
 		"CounterRemoved":             "ValidCard:card CounterType:ctype LastOne:last",
@@ -106,7 +107,7 @@ func init() {
 		"Shuffled":                   "ValidPlayer:player",
 		"BecomeMonarch":              "ValidPlayer:player",
 		"TakesInitiative":            "ValidPlayer:player",
-		"Destroyed":                  "ValidCard:lki",
+		"Destroyed":                  "ValidCard:lki ValidCause:by",
 		"CounterRemovedOnce":         "ValidCard:card CounterType:ctype",
 		"TokenCreated":               "ValidPlayer:player ValidToken:card",
 		"TokenCreatedOnce":           "ValidPlayer:player ValidToken:cards",
@@ -126,6 +127,7 @@ func init() {
 		"RoomEntered":                "ValidPlayer:player ValidRoom:text",
 		"PhaseIn":                    "ValidCard:card",
 		"PhaseOut":                   "ValidCard:card",
+		"CounterPlayerAddedAll":      "ValidObject:object ValidSource:source CounterType:ctype",
 		"BecomesPlotted":             "ValidCard:card ValidPlayer:player",
 		"Foretell":                   "ValidPlayer:player",
 		"CaseSolved":                 "ValidCard:card ValidPlayer:player",
@@ -138,7 +140,6 @@ func init() {
 		"Forage":                     "ValidPlayer:player",
 		"GiveGift":                   "ValidPlayer:player",
 		"SpeedUp":                    "ValidPlayer:player",
-		"PayCumulativeUpkeep":        "ValidCard:card",
 		"Championed":                 "ValidSource:source ValidCard:card",
 		"BecomesSaddled":             "ValidSaddled:card ValidCrew:cards",
 		"Stationed":                  "ValidCard:card ValidCrew:cards",
@@ -150,15 +151,14 @@ func init() {
 	}
 	const how = " ReplaceWith:sub ReplacementResult:Updated|Replaced Layer:CantHappen|Copy|Control|Other ActiveZones:zone Prevent PreventionEffect AlwaysReplace EffectOnly:text Skip ExecuteMode:text "
 	for m, p := range map[string]string{
-		"Moved":         "ValidCard:card ValidLKI:card Origin:from Destination:to Cause:discard Discard:word ExcludeDestination:notto",
-		"DamageDone":    "ValidSource:source ValidTarget:target IsCombat:combat DamageAmount:amt",
+		"Moved":         "ValidCard:card ValidLKI:card Origin:from Destination:to Cause:discard Discard:word ExcludeDestination:notto ValidCause,Fizzle:text Adamant:adamant",
+		"DamageDone":    "ValidSource:source ValidTarget:target IsCombat:combat DamageAmount:amt DamageTarget:text",
 		"LifeReduced":   "ValidPlayer:player Result:leaves IsDamage:combat",
 		"GainLife":      "ValidPlayer:player",
-		"Draw":          "ValidPlayer:player",
-		"AddCounter":    "ValidCard:card ValidCounterType:ctype",
+		"Draw":          "ValidPlayer:player NotFirstCardInDrawStep:notfirst",
+		"AddCounter":    "ValidCard:card ValidCounterType:ctype ValidSource:actor ValidObject:object ValidCause:text",
 		"CreateToken":   "ValidPlayer:player ValidToken:card",
 		"ProduceMana":   "ValidCard:card ValidActivator,ValidPlayer:player ValidAbility:act",
-		"LoseMana":      "ValidPlayer:player",
 		"BeginTurn":     "ValidPlayer:player",
 		"TurnFaceUp":    "ValidCard:card",
 		"Destroy":       "ValidCard:card",
@@ -168,12 +168,11 @@ func init() {
 		"Proliferate":   "ValidPlayer:player",
 		"Explore":       "ValidExplorer,ValidCard:card",
 		"RemoveCounter": "ValidCard:card ValidCounterType:ctype",
-		"PayLife":       "ValidPlayer:player",
 		"Learn":         "ValidPlayer:player",
 		"RollDice":      "ValidPlayer:player",
 		"Untap":         "ValidCard:card ValidStepTurnToController:You",
 		"Counter":       "ValidCard:card ValidSA:Spell",
-		"GameLoss":      "ValidPlayer:player",
+		"GameLoss":      "ValidPlayer:player ValidLoseReason:word",
 		"GameWin":       "ValidPlayer:player",
 		"BeginPhase":    "ValidPlayer:player Phase:phase",
 	} {
@@ -219,6 +218,28 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = g.itemTargets(e.Item, v, rc)
 		case "player":
 			ok = getFilter(v).player(g, e.Player, rc)
+		case "firstcombat":
+			ok = g.S.Combats <= 1
+		case "spent", "unspent":
+			ok = g.conditionOK(rc, Params{ternary(sp[k] == "spent", "ConditionManaSpent", "ConditionManaNotSpent"): v})
+		case "by":
+			ok = g.now != nil && g.actOK(v, g.asAct(g.now), rc)
+		case "notfirst", "firstdraw": // the turn's ordinary draw
+			first := g.S.Phase == Draw && g.S.Active == e.Player && g.S.Players[e.Player].Drawn == ternary(e.Mode == "Drawn", 1, 0)
+			ok = first == (sp[k] == "firstdraw")
+		case "adamant":
+			ok = false
+			for i := range 5 {
+				if parseColors(v)&(1<<i) != 0 {
+					ok = g.castOf(rc) != nil && g.castOf(rc).Each[i] >= 3
+				}
+			}
+		case "actor":
+			ok = getFilter(v).player(g, g.actor, rc)
+		case "object":
+			ok = ref(v, ternary(e.Card != nil, e.Card, refp(PlayerRef(e.Player))), false)
+		case "first": // it has not attacked before this turn
+			ok = v != "True" || g.past("Attacks", func(x *Event) bool { return *x.Card == *e.Card && x.Seq < e.Seq }) == 0
 		case "from":
 			ok = zoneIn(v, e.From)
 		case "to":
@@ -671,7 +692,10 @@ func replKey(r *Repl, rc rctx) string { return r.Def.Key + "/" + r.Key + "/" + s
 // When several apply, they do so in the order they arrived; players are not
 // asked to order them.
 func (g *Game) replace(e *Event) bool {
-	used := map[string]bool{}
+	used := maps.Clone(g.busy) // what a replacement effect makes happen is still the same event to it
+	if used == nil {
+		used = map[string]bool{}
+	}
 	for {
 		rs := g.replacements(e, used)
 		if len(rs) == 0 {
@@ -701,7 +725,14 @@ func (g *Game) replace(e *Event) bool {
 			}
 			it.Def, it.Src, it.Ctrl, it.Parts, it.rep = r.Def.Key, r.rc.src, r.rc.you, flatten(r.Body), e
 			e.upd = false
+			was := g.busy
+			g.busy = maps.Clone(was)
+			if g.busy == nil {
+				g.busy = map[string]bool{}
+			}
+			g.busy[replKey(r.Repl, r.rc)] = true
 			g.runParts(&it, 0)
+			g.busy = was
 			if !e.upd && r.P["ReplacementResult"] != "Updated" {
 				return false
 			}
@@ -776,6 +807,9 @@ func (g *Game) lift(id int) (from Zone) {
 		s.Field = remove(s.Field, id)
 		g.leaveCombat(id)
 	}
+	if from == StackZone { // a spell taken off the stack in any way is gone from it
+		s.Stack = slices.DeleteFunc(slices.Clone(s.Stack), func(it Item) bool { return it.Kind == "spell" && it.Src.I == id })
+	}
 	c.Z++
 	c.Tapped, c.Sick, c.Dmg, c.DT, c.Counters, c.Att, c.Used, c.Notes, c.Did = false, false, 0, false, nil, nil, nil, nil, 0
 	c.As, c.Side, c.Mark, c.Down, c.From, c.Since, c.Pair, c.Hit, c.Back = "", 0, "", 0, from, s.Turn, nil, 0, 0
@@ -801,9 +835,10 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 			return
 		}
 		if to = e.To; to == Battlefield {
-			g.enter(id, c.Owner, enterOpts{})
+			g.enter(id, s.Cards[id].Owner, enterOpts{})
 			return
 		}
+		c = &s.Cards[id] // a replacement may have made tokens
 	}
 	from := g.lift(id)
 	c.Ctrl = c.Owner
@@ -831,6 +866,7 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 		e.Item = c.Last.Ctrl
 	}
 	g.fire(e)
+	c = &s.Cards[id]
 	if to == Exile {
 		e.Mode = "Exiled"
 		g.trigger(e)
@@ -987,9 +1023,118 @@ func sortedKeys[V any](m map[string]V) []string {
 	return k
 }
 
+// costVerbs say what the parts of a cost are: $n is how many and $x is of what.
+var costVerbs = map[string]string{
+	"Sac": "sacrifice $n $x", "SubCounter": "remove $n $x counter", "Discard": "discard $n $x", "AddCounter": "put $n $x counter on it",
+	"PayLife": "pay $n life", "tapXType": "tap $n $x", "ExileFromGrave": "exile $n $x from your graveyard", "PayEnergy": "pay $n energy",
+	"Return": "return $n $x to hand", "Exile": "exile $n $x", "Reveal": "reveal $n $x", "Draw": "draw $n card", "RemoveAnyCounter": "remove $n counter",
+	"ExileFromHand": "exile $n $x from your hand", "Exert": "exert it", "Waterbend": "waterbend $n", "Blight": "blight $n", "DamageYou": "take $n damage",
+	"ExileAnyGrave": "exile $n $x from a graveyard", "CollectEvidence": "collect evidence $n", "Unattach": "unattach it", "Mill": "mill $n card",
+	"ExileFromTop": "exile the top $n card of your library", "untapYType": "untap $n $x", "Behold": "behold $n $x", "BeholdExile": "behold $n $x and exile it",
+	"GainLife": "an opponent gains $n life", "Forage": "forage",
+}
+
+// costText puts a cost into words, with mana symbols in braces.
 func costText(s string) string {
-	s = strings.ReplaceAll(strings.ReplaceAll(s, "PayLife<", "life <"), "<", " ")
-	return strings.ReplaceAll(s, ">", "")
+	var out []string
+	mana := ""
+	for _, p := range costParts(s) {
+		name, rest, called := strings.Cut(strings.TrimSuffix(p, ">"), "<")
+		f := strings.SplitN(rest, "/", 3)
+		verb := costVerbs[name]
+		switch {
+		case p == "T" || p == "Q":
+			mana += "{" + p + "}"
+		case p == "Untap":
+			mana += "{Q}"
+		case verb == "" && !called:
+			mana += "{" + p + "}"
+		case verb == "":
+			out = append(out, strings.ToLower(name)+" "+rest)
+		default:
+			n, x := f[0], ""
+			if len(f) > 1 {
+				x, _, _ = strings.Cut(f[1], ".")
+				x = strings.ReplaceAll(strings.ReplaceAll(x, ";", " or "), "P1P1", "+1/+1")
+				if x = strings.ReplaceAll(x, "M1M1", "-1/-1"); name == "SubCounter" || name == "AddCounter" || name == "Sac" || name == "Discard" {
+					x = strings.ToLower(x)
+				}
+				if x == "cardname" || x == "CARDNAME" || x == "nickname" || x == "NICKNAME" {
+					n, x = "", "this"
+				} else if len(f) > 2 && name != "SubCounter" && name != "AddCounter" {
+					x = f[2]
+				}
+			}
+			if strings.HasPrefix(n, "Any") {
+				n = "any number of"
+			}
+			t := strings.ReplaceAll(strings.ReplaceAll(verb, "$n", n), "$x", x)
+			if _, err := strconv.Atoi(n); err == nil && n != "1" || strings.HasPrefix(n, "any") {
+				t = strings.ReplaceAll(strings.ReplaceAll(t, " counter", " counters"), " card", " cards")
+			} else if n == "1" && !strings.Contains(verb, "life") && !strings.Contains(verb, "damage") {
+				t = strings.Replace(t, " 1 ", ternary(x != "" && strings.ContainsRune("aeiouAEIOU", rune(x[0])), " an ", " a "), 1)
+			}
+			out = append(out, strings.Replace(strings.Join(strings.Fields(t), " "), " an another ", " another ", 1))
+		}
+	}
+	if mana != "" {
+		out = append([]string{mana}, out...)
+	}
+	return strings.Join(out, ", ")
+}
+
+func capital(s string) string {
+	if s == "" || s[0] < 'a' || s[0] > 'z' {
+		return s
+	}
+	return strings.ToUpper(s[:1]) + s[1:]
+}
+
+// costParts splits a cost at the spaces outside of <>.
+func costParts(s string) (out []string) {
+	depth, from := 0, 0
+	for i, r := range s + " " {
+		switch {
+		case r == '<':
+			depth++
+		case r == '>':
+			depth--
+		case r == ' ' && depth == 0:
+			if i > from {
+				out = append(out, s[from:i])
+			}
+			from = i + 1
+		}
+	}
+	return
+}
+
+// abilityText is how an ability is offered: its cost, then what it does.
+func (g *Game) abilityText(id int, a *Ability) string {
+	l := a.P["SpellDescription"]
+	if l == "" {
+		l = a.API
+	}
+	cost := ""
+	if a.P.is("Planeswalker") {
+		for _, p := range costParts(a.P["Cost"]) {
+			if n, ok := strings.CutPrefix(p, "AddCounter<"); ok {
+				n, _, _ = strings.Cut(n, "/")
+				cost = "[" + ternary(n == "0", "", "+") + n + "] "
+			} else if n, ok := strings.CutPrefix(p, "SubCounter<"); ok {
+				n, _, _ = strings.Cut(n, "/")
+				cost = "[−" + n + "] "
+			}
+		}
+	} else if cost = costText(a.P["Cost"]); strings.Count(l, " ") < 2 { // a keyword, such as Equip
+		if cost, _, _ = strings.Cut(cost, ", "); strings.HasPrefix(cost, "{") && !strings.ContainsAny(l, "0123456789") {
+			return l + " " + cost
+		}
+		return l
+	} else if cost != "" {
+		cost = capital(cost) + ": "
+	}
+	return cost + strings.ReplaceAll(l, "CARDNAME", g.name(id))
 }
 
 // offerCost asks a player to pay an optional cost and pays it.
@@ -1023,15 +1168,32 @@ func (g *Game) newToken(def string, ctrl int, z Zone) int {
 
 // makeTokens creates n tokens at once, and returns them.
 func (g *Game) makeTokens(def string, n, ctrl int, o enterOpts) (ids []int) {
-	e := Event{Mode: "CreateToken", Player: ctrl, N: min(n, 60)}
-	if n <= 0 || !g.replace(&e) {
+	if n <= 0 {
 		return nil
 	}
-	for range min(e.N, 120) {
-		id := g.newToken(def, ctrl, NoZone)
-		g.enter(id, ctrl, o)
-		ids = append(ids, id)
-		g.trigger(Event{Mode: "TokenCreated", Player: ctrl, Card: refp(g.ref(id))})
+	// The first of them exists already, for replacement effects to look at.
+	id := g.newToken(def, ctrl, NoZone)
+	e := Event{Mode: "CreateToken", Player: ctrl, N: min(n, 60), Card: refp(g.ref(id)), Text: def}
+	if !g.replace(&e) {
+		return nil
+	}
+	make := func(def string, n int, o enterOpts) {
+		for range n {
+			if id < 0 || g.S.Cards[id].Def != def {
+				id = g.newToken(def, ctrl, NoZone)
+			}
+			g.enter(id, ctrl, o)
+			ids = append(ids, id)
+			g.trigger(Event{Mode: "TokenCreated", Player: ctrl, Card: refp(g.ref(id))})
+			id = -1
+		}
+	}
+	if e.Text != def {
+		o.fx = nil
+	}
+	make(e.Text, min(e.N, 120), o)
+	for _, t := range e.tokens {
+		make(t, 1, enterOpts{})
 	}
 	g.trigger(Event{Mode: "TokenCreatedOnce", Player: ctrl, N: len(ids), Cards: g.refs(ids)})
 	return
@@ -1135,14 +1297,18 @@ func (g *Game) addCounters(id int, kind string, n int) {
 		}
 	}
 	if n > 0 {
-		for _, m := range []string{"CounterAdded", "CounterAddedOnce"} {
+		for _, m := range []string{"CounterAdded", "CounterAddedOnce", "CounterPlayerAddedAll"} {
 			g.trigger(Event{Mode: m, Card: refp(g.ref(id)), N: n, Text: kind, Player: c.Ctrl, Seq: g.S.Seq, Source: refp(PlayerRef(g.actor))})
 		}
 	}
 }
 
+func (g *Game) lifeLocked(p int) bool {
+	return g.anyStatic("CantChangeLife", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) })
+}
+
 func (g *Game) gainLife(p, n int) {
-	if n <= 0 || g.anyStatic("CantGainLife", func(l *live) bool { return getFilter(l.P.or("ValidPlayer", "Player")).player(g, p, &l.rc) }) {
+	if n <= 0 || g.lifeLocked(p) || g.anyStatic("CantGainLife", func(l *live) bool { return getFilter(l.P.or("ValidPlayer", "Player")).player(g, p, &l.rc) }) {
 		return
 	}
 	e := Event{Mode: "GainLife", Player: p, N: n}
@@ -1158,7 +1324,7 @@ func (g *Game) gainLife(p, n int) {
 func (g *Game) loseLife(p, n int) { g.reduceLife(p, n, false) }
 
 func (g *Game) reduceLife(p, n int, damage bool) {
-	if n <= 0 {
+	if n <= 0 || g.lifeLocked(p) || g.anyStatic("CantLoseLife", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) }) {
 		return
 	}
 	e := Event{Mode: "LifeReduced", Player: p, N: n, Combat: damage} // Combat here means "by damage"
@@ -1186,30 +1352,29 @@ func (g *Game) setLife(p, n int) {
 }
 
 // damage deals damage from a source to a permanent or player.
-func (g *Game) damage(src, to Ref, n int, combat bool) {
+func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 	if n <= 0 || to.K == "c" && !g.onField(to) {
-		return
+		return 0
 	}
 	sc := *g.charsLast(src)
 	if to.K == "c" && g.protected(to.I, src, false) {
-		return
+		return 0
 	}
 	e := Event{Mode: "DamageDone", Card: &src, Source: &src, Target: &to, N: n, Combat: combat, Player: g.ctrlLast(src)}
 	if !g.replace(&e) {
-		return
+		return 0
 	}
 	n = e.N
 	if !g.unpreventable(&e) {
 		n = g.shield(to, n)
 		if n > 0 && to.K == "c" && g.S.Cards[to.I].Counters["SHIELD"] > 0 {
 			g.addCounters(to.I, "SHIELD", -1)
-			return
+			return 0
 		}
 	}
 	if n <= 0 {
-		return
+		return 0
 	}
-	excess := 0
 	if to.K == "p" {
 		if sc.Has(Infect) {
 			g.playerCounters(to.I, "POISON", n)
@@ -1266,6 +1431,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) {
 	if v, ok := g.excess[to]; ok || g.excess != nil {
 		g.excess[to] = v + excess
 	}
+	return
 }
 
 func (g *Game) unpreventable(e *Event) bool {
@@ -1398,7 +1564,9 @@ func (g *Game) endEffects(over func(e *Effect) bool) (any bool) {
 }
 
 // loses reports whether a player who should lose the game does.
-func (g *Game) loses(p int) bool { return g.replace(&Event{Mode: "GameLoss", Player: p}) }
+func (g *Game) loses(p int, why string) bool {
+	return g.replace(&Event{Mode: "GameLoss", Player: p, Text: why})
+}
 
 // stateBased applies state-based actions once and reports whether any did anything.
 func (g *Game) stateBased() bool {
@@ -1418,7 +1586,7 @@ func (g *Game) stateBased() bool {
 		if lose[p] != "" && g.anyStatic("CantLose", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) }) {
 			lose[p] = ""
 		}
-		if lose[p] != "" && !g.loses(p) {
+		if lose[p] != "" && !g.loses(p, ternary(s.Players[p].Life <= 0, "LifeReachedZero", "")) {
 			lose[p] = ""
 		}
 		pl.DrewEmpty = false
@@ -1507,9 +1675,8 @@ func (g *Game) stateBased() bool {
 			if !ok && aura {
 				gone = append(gone, id)
 			} else if !ok {
-				c.Att = nil
+				g.detach(id)
 				did = true
-				g.touch()
 			}
 		}
 		if ch.Is("Legendary") && !g.restricted("IgnoreLegendRule", id) {

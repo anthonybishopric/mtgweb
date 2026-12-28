@@ -95,6 +95,7 @@ func init() {
 	}
 	altCosts = map[string]altCost{
 		"Flashback":  {from: Graveyard, exile: true},
+		"Beam me up": {from: Graveyard, exile: true},
 		"Harmonize":  {from: Graveyard, exile: true},
 		"Jump-start": {from: Graveyard, exile: true, plus: "Discard<1/Card>"},
 		"Retrace":    {from: Graveyard, plus: "Discard<1/Land>"},
@@ -177,14 +178,14 @@ func (g *Game) permissions(p, id int) (out []permission) {
 			!g.about(l, "Affected", g.ref(id)) || !g.staticOn(&l.rc, l.P) {
 			return false
 		}
-		if w, ok := l.P["MayPlayPlayer"]; ok && !slices.Contains(g.defined(&l.rc, map[string]string{"CardOwner": "Self"}[w]), g.ref(l.src)) && c.Owner != p {
+		if l.P.has("MayPlayPlayer") && c.Owner != p {
 			return false
 		}
 		m := permission{key: "may" + l.Def.Key + "|" + l.Key, src: l.rc.src.I, any: l.P.is("MayPlayIgnoreColor") || l.P.is("MayPlayIgnoreType")}
 		if l.rc.it != nil {
 			m.key += strconv.Itoa(l.rc.it.Eff)
 		}
-		if n, ok := l.P["MayPlayLimit"]; ok && g.S.Cards[m.src].Used[m.key] >= g.amount(&l.rc, n) {
+		if n, ok := l.P["MayPlayLimit"]; ok && m.src >= 0 && g.S.Cards[m.src].Used[m.key] >= g.amount(&l.rc, n) {
 			return false
 		}
 		if l.P.is("MayPlayWithoutManaCost") {
@@ -639,7 +640,7 @@ func (g *Game) optCosts(p, id int, d *CardDef) (out []optCost) {
 var readOnCast = map[string]string{ // to the kinds of their arguments
 	"Kicker": "cost,cost", "Multikicker": "cost", "Buyback": "cost", "Entwine": "cost", "Bargain": "", "Strive": "cost", "Escalate": "cost", "Spree": "", "Tiered": "",
 	"AlternateAdditionalCost": "cost,cost,cost,cost", "MayFlashCost": "cost", "Convoke": "", "Improvise": "", "Delve": "", "Affinity": "valid,text", "Undaunted": "", "Teamwork": "num", "MayEffectFromOpeningHand": "text,text",
-	"Flashback": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Emerge": "cost",
+	"Flashback": "cost", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Emerge": "cost",
 	"Spectacle": "cost", "Surge": "cost", "Prowl": "cost", "Freerunning": "cost", "Web-slinging": "cost", "More Than Meets the Eye": "cost", "Bestow": "cost", "Sneak": "cost", "Prototype": "cost,text,text",
 }
 
@@ -663,16 +664,15 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 			panic(undo{ErrIllegal})
 		}
 	}
+	raise := "" // what a permission to play it costs on top
 	if n, ok := strings.CutPrefix(w.How, "may:"); ok {
 		i, _ := strconv.Atoi(n)
 		m := g.permissions(p, id)[i]
-		s.Cards[m.src].Used = bump(s.Cards[m.src].Used, m.key)
-		info.Via = m.src + 1
-	}
-	raise := "" // what a permission to play it costs on top
-	if info.Via > 0 {
-		i, _ := strconv.Atoi(w.How[4:])
-		raise = g.permissions(p, id)[i].raise
+		raise = m.raise
+		if m.src >= 0 {
+			s.Cards[m.src].Used = bump(s.Cards[m.src].Used, m.key)
+			info.Via = m.src + 1
+		}
 	}
 	alts := g.alternates(p, id, d)
 	sp := &spend{id: id, d: d, w: w}
@@ -766,7 +766,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	case w.How == "Overload":
 		it.Parts = flatten(d.Spell)
 	case w.How == "Bestow":
-		g.buildParts(&it, g.DB.Get("rules").Ability("V:Bestow"), cancel)
+		g.buildParts(&it, d.Ability("V:Bestow"), cancel)
 		it.Def = d.Key
 	case d.Spell != nil:
 		g.buildParts(&it, d.Spell, cancel)

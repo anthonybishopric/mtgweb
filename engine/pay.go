@@ -624,7 +624,7 @@ func init() {
 		}},
 		"BeholdExile":        {"cards", []Zone{Battlefield, Hand}, "Exile", exile},
 		"Exert":              {"cards", []Zone{Battlefield}, "Exert", func(g *Game, p, _ int, r Ref) { g.exert(p, r.I) }},
-		"Unattach":           {"cards", []Zone{Battlefield}, "Unattach", func(g *Game, _, _ int, r Ref) { g.S.Cards[r.I].Att = nil; g.touch() }},
+		"Unattach":           {"cards", []Zone{Battlefield}, "Unattach", func(g *Game, _, _ int, r Ref) { g.detach(r.I) }},
 		"PayLife":            {kind: "num"},
 		"PayEnergy":          {kind: "num"},
 		"SubCounter":         {kind: "counter"},
@@ -665,6 +665,14 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 	}
 	if part.Kind == "Crew" {
 		k.zone = []Zone{Battlefield}
+	}
+	if part.Filter == "OriginalHost" { // the Equipment that gave the ability
+		for _, id := range g.S.Field {
+			if a := g.S.Cards[id].Att; a != nil && *a == g.ref(src) && g.S.Cards[id].Ctrl == p && slices.ContainsFunc(g.def(id).Statics, func(s *Static) bool { return s.P.has("AddAbility") || s.P.has("AddTrigger") }) {
+				out = append(out, id)
+			}
+		}
+		return
 	}
 	fl := getFilter(strings.ReplaceAll(part.Filter, ";", ","))
 	rc := &rctx{src: g.ref(src), you: p}
@@ -887,6 +895,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			tally(n, "tap creatures with total power "+strconv.Itoa(n), g.costCandidates(p, src, part, c.Tap), g.crewPower, g.tap)
 		case "CollectEvidence":
 			tally(n, "exile cards with total mana value "+strconv.Itoa(n), pl.Grave, g.CMC, func(id int) { g.put(id, Exile, false) })
+			g.trigger(Event{Mode: "CollectEvidence", Player: p})
 		case "Waterbend":
 		case "Blight":
 			for _, id := range pick("counter", fmt.Sprintf("put %d -1/-1 counters on a creature you control", n), 1, 1, true, g.matching(rc, "Creature.YouCtrl", Battlefield)) {
@@ -902,6 +911,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			} else {
 				g.putAll(pick("exile", "exile three cards from your graveyard", 3, 3, true, pl.Grave), Exile, false)
 			}
+			g.trigger(Event{Mode: "Forage", Player: p})
 		case "RemoveAnyCounter":
 			for ; n > 0; n-- {
 				ids, _ := g.anyCounters(p, src, part)

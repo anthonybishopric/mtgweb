@@ -84,7 +84,7 @@ func rarities(dir string) map[string]string {
 		}
 		for _, l := range strings.Split(string(b), "\n") {
 			if m := editionLine.FindStringSubmatch(l); m != nil {
-				n := strings.TrimSpace(m[2])
+				n := cardName(m[2])
 				if old, ok := out[n]; !ok || strings.Index(rank, m[1]) < strings.Index(rank, old) {
 					out[n] = m[1]
 				}
@@ -121,9 +121,25 @@ func importCards(res, out string, top int) (map[string]bool, map[string][]string
 			cards[n] = d
 		}
 	}
-	for _, n := range sortedKeys(tokens) {
-		if tokens[n].Token = true; len(db.Validate(tokens[n])) == 0 {
-			db.Add(engine.TokenKey(n), tokens[n])
+	// Some tokens make others, so keep going until no more become playable.
+	for again := true; again; {
+		again = false
+		for _, n := range sortedKeys(tokens) {
+			if db.Has(engine.TokenKey(n)) {
+				continue
+			}
+			tokens[n].Token = true
+			if r := db.Validate(tokens[n]); len(r) == 0 {
+				db.Add(engine.TokenKey(n), tokens[n])
+				again = true
+			}
+		}
+	}
+	if whyNot == "tokens" {
+		for _, n := range sortedKeys(tokens) {
+			if !db.Has(engine.TokenKey(n)) {
+				fmt.Printf("tokens %s: %s\n", n, strings.Join(db.Validate(tokens[n]), "; "))
+			}
 		}
 	}
 	rar := rarities(filepath.Join(res, "editions"))

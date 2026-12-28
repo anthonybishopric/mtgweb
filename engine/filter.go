@@ -420,6 +420,9 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 			return compare(g, rc, n, op)
 		}, nil
 	}
+	if p == "ExiledWithEffectSource" {
+		return f.compileProp("ExiledWithSource")
+	}
 	for _, m := range []string{"cmc", "power", "toughness"} {
 		r, ok := strings.CutPrefix(p, m)
 		if !ok || len(r) < 3 {
@@ -508,6 +511,14 @@ func (g *Game) zoneCards(z Zone) []int {
 		return slices.Concat(a.Exile, b.Exile)
 	case Sideboard:
 		return slices.Concat(a.Side, b.Side)
+	case Phased:
+		var out []int
+		for i := range g.S.Cards {
+			if g.S.Cards[i].Zone == Phased {
+				out = append(out, i)
+			}
+		}
+		return out
 	case StackZone:
 		var out []int
 		for _, it := range g.S.Stack {
