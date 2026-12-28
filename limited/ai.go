@@ -95,10 +95,50 @@ type Ranked struct {
 func Rank(pack, pool []*Card) (out []Ranked) {
 	// How much a card of another colour loses: next to nothing for the first
 	// picks, and all hope of being played in the last pack.
-	return rank(pack, pool, colorsOf(pool), min(50, float64(len(pool)*len(pool))/8))
+	return rank(pack, pool, colorsOf(pool), min(50, float64(len(pool)*len(pool))/8), limitedShape)
 }
 
-func rank(pack, pool []*Card, colors uint8, loss float64) (out []Ranked) {
+// balance is what a deck of some colours, being drafted, gains from a card that
+// fills a gap in it, or loses from one more of what it has enough of. It counts for
+// little in the first picks, when there is hardly a deck, and in full in the last.
+// Decks drafted this way won as often as those without it, no more: it is there
+// for people who follow the advice and wonder about their creatures and curve.
+func balance(pool []*Card, colors uint8, f shape) func(*Card) float64 {
+	bodies, dear, have := 0, 0, [7]int{}
+	for _, c := range pool {
+		if c.Kind == "land" || c.Kind == "basic" || c.Avoid == 2 || !c.fits(colors) {
+			continue
+		}
+		if c.Cost >= 5 {
+			dear++
+		}
+		if c.Kind == "creature" {
+			bodies++
+			have[max(1, min(c.Cost, 6))]++
+		}
+	}
+	done := min(1, float64(len(pool))/float64(f.picks))
+	return func(c *Card) (v float64) {
+		if c.Kind == "land" || c.Kind == "basic" || !c.fits(colors) {
+			return 0
+		}
+		if c.Cost >= 5 { // of any kind, or the hand is stuck
+			v -= 5 * float64(max(0, dear+1-f.curve[5]-f.curve[6]))
+		}
+		if c.Kind == "creature" {
+			// As many as there should be by now, all told and of this cost.
+			k := max(1, min(c.Cost, 6))
+			v += 2 * max(0, float64(f.bodies)*done-float64(bodies))
+			v += 3 * max(0, float64(f.curve[k])*done-float64(have[k]))
+			v -= 5 * float64(max(0, have[k]+1-f.curve[k]))
+			v -= 3 * float64(max(0, bodies+1-f.bodies))
+		}
+		return done * max(-20, min(v, 15))
+	}
+}
+
+func rank(pack, pool []*Card, colors uint8, loss float64, f shape) (out []Ranked) {
+	fill := balance(pool, colors, f)
 	for i, c := range pack {
 		v := value(c, pool)
 		switch c.Kind {
@@ -119,7 +159,7 @@ func rank(pack, pool []*Card, colors uint8, loss float64) (out []Ranked) {
 				}
 			}
 		}
-		out = append(out, Ranked{i, v})
+		out = append(out, Ranked{i, v + fill(c)})
 	}
 	slices.SortStableFunc(out, func(a, b Ranked) int {
 		if a.Value > b.Value {
@@ -140,13 +180,14 @@ const DeckSize = 40
 // shape is what a deck is made of.
 type shape struct {
 	size, spells, bodies int
+	picks                int    // how many cards are drafted for it
 	lands                int    // with spells of the usual cost
 	special              int    // how many of the lands are not basic, at most
 	curve                [7]int // how many creatures of each cost it wants at most; the last is for everything dearer
 	splash               bool   // whether it can have basic lands of another colour
 }
 
-var limitedShape = shape{size: DeckSize, spells: 22, bodies: 16, lands: 18, special: 4, curve: [7]int{0, 2, 6, 7, 4, 3, 2}, splash: true}
+var limitedShape = shape{size: DeckSize, picks: 42, spells: 22, bodies: 16, lands: 18, special: 4, curve: [7]int{0, 2, 6, 7, 4, 3, 2}, splash: true}
 
 var Basics = [5]string{"Plains", "Island", "Swamp", "Mountain", "Forest"}
 

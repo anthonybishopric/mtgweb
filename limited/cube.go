@@ -142,7 +142,7 @@ func CheckLeads(leads []engine.Lead, card func(string) *Card) (colors uint8, err
 	return colors, nil
 }
 
-var commanderShape = shape{size: 60, spells: 35, bodies: 24, lands: 25, special: 12, curve: [7]int{0, 4, 9, 9, 6, 5, 5}}
+var commanderShape = shape{size: 60, picks: 60, spells: 35, bodies: 24, lands: 25, special: 12, curve: [7]int{0, 4, 9, 9, 6, 5, 5}}
 
 // breadth is how well a deck of so many colours works, from none to five.
 var breadth = [6]float64{.7, .85, 1, .97, .85, .75}
@@ -214,7 +214,7 @@ func choose(pool []*Card) (best []engine.Lead, colors uint8) {
 // RankCommander is Rank for a draft of decks with commanders.
 func RankCommander(pack, pool []*Card) []Ranked {
 	_, colors := choose(pool)
-	return rank(pack, pool, colors, min(50, float64(len(pool)*len(pool))/30))
+	return rank(pack, pool, colors, min(50, float64(len(pool)*len(pool))/30), commanderShape)
 }
 
 // CommanderDeck is a deck and what leads it.

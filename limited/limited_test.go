@@ -169,3 +169,30 @@ func TestRankKnowsPool(t *testing.T) {
 		t.Errorf("the pool hardly matters: %v of %v", differ, picks)
 	}
 }
+
+// Of cards that are as good as each other, the advice is the one the deck lacks.
+func TestRankFillsGaps(t *testing.T) {
+	red := func(kind string, cost, n int) (out []*Card) {
+		for range n {
+			out = append(out, &Card{Name: kind, Kind: kind, Cost: cost, Colors: 8, Pips: []int{8}, Score: 50})
+		}
+		return
+	}
+	pack := slices.Concat(red("spell", 2, 1), red("creature", 2, 1), red("creature", 6, 1))
+	for _, x := range []struct {
+		name string
+		pool []*Card
+		want int
+	}{
+		{"no creatures", red("spell", 2, 30), 1},
+		{"nothing but creatures", slices.Concat(red("creature", 2, 12), red("creature", 3, 12), red("creature", 4, 6)), 0},
+		{"too many dear cards", slices.Concat(red("creature", 6, 10), red("spell", 3, 20)), 1},
+	} {
+		if got := Pick(pack, x.pool); got != x.want {
+			t.Errorf("%s: took card %d of the pack, not %d", x.name, got, x.want)
+		}
+	}
+	if r := Rank(pack, nil); r[0].Value != r[1].Value {
+		t.Errorf("the first pick depends on a deck that is not there: %v", r)
+	}
+}
