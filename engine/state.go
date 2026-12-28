@@ -81,6 +81,7 @@ type Card struct {
 	Att      *Ref           `json:"att,omitempty"`  // what this is attached to
 	TS       int            `json:"ts,omitempty"`   // timestamp for continuous effects
 	Cast     *Cast          `json:"cast,omitempty"` // how it was cast, if it was
+	Was      *Cast          `json:"was,omitempty"`  // the same, for a card that was a spell until it got where it is
 	X        int            `json:"x,omitempty"`
 	Used     map[string]int `json:"used,omitempty"` // activations this turn, by ability
 	Last     *Last          `json:"last,omitempty"`
@@ -168,6 +169,7 @@ type Player struct {
 	Marks     map[string]int `json:"marks,omitempty"`     // ring, speed, blessing and the like; replaced, never written in place
 	Now       int            `json:"now,omitempty"`       // the turn number of this player's latest turn
 	Prev      int            `json:"prev,omitempty"`      // and of the one before
+	Ruler     int            `json:"ruler,omitempty"`     // who will control this player's next turn, plus one
 	Skip      int            `json:"skip,omitempty"`      // turns to miss
 	SpellsWas int            `json:"spellsWas,omitempty"` // spells cast in the turn before this one
 	LostWas   int            `json:"lostWas,omitempty"`   // life lost in the turn before this one
@@ -242,6 +244,7 @@ type Effect struct {
 	NoLand bool     `json:"noland,omitempty"` // loses its land types
 	Name   string   `json:"name,omitempty"`   // a copy with another name
 	Gone   []string `json:"gone,omitempty"`   // types it loses
+	NoTrig string   `json:"notrig,omitempty"` // a triggered ability it does not have, as its definition and key
 	NonLeg bool     `json:"nonleg,omitempty"` // is not legendary
 	Copy   bool     `json:"copy,omitempty"`   // part of a copy effect, so it applies before anything else
 	Grants []Grant  `json:"grants,omitempty"`
@@ -332,6 +335,7 @@ type State struct {
 
 	Past    []Event `json:"past,omitempty"`    // what has happened this turn, for "if ... this turn"
 	Monarch int     `json:"monarch,omitempty"` // the player who is, plus one
+	Ruled   int     `json:"ruled,omitempty"`   // the player who makes the active player's decisions, plus one
 	Holder  int     `json:"holder,omitempty"`  // the player with the initiative, plus one
 	Title   [2]Ref  `json:"title"`             // the cards that made those
 	Day     string  `json:"day,omitempty"`     // "day" or "night" once it matters

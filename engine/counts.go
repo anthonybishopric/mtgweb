@@ -529,6 +529,8 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 			c := g.S.Cards[r.I].Cast
 			if l := g.lastOf(r); l != nil {
 				c = l.Cast
+			} else if c == nil {
+				c = g.S.Cards[r.I].Was
 			}
 			if c == nil {
 				return 0

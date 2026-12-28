@@ -25,7 +25,7 @@ var shorthand = map[string]func(d *CardDef, p Params){
 			p["ValidTgts"] = ternary(d.IsPermanent(), "Creature.Other", "Creature")
 			p["TargetMin"], p["TargetMax"], p["CounterType"], p["CounterNum"] = "0", n, "P1P1", "1"
 		}
-		if !p.has("EachExistingCounter") && p["CounterType"] == "" && p["CounterTypes"] == "" && !p.has("EachFromSource") && !p.has("Bolster") && !p.has("Monstrosity") {
+		if !p.has("EachExistingCounter") && p["CounterType"] == "" && p["CounterTypes"] == "" && !p.has("SharedKeywords") && !p.has("EachFromSource") && !p.has("Bolster") && !p.has("Monstrosity") {
 			p["CounterType"] = "P1P1"
 		}
 	},
@@ -75,7 +75,11 @@ func init() {
 		effects["GenericChoice"].run(g, rc, a)
 	})
 	api("Discover", "Num:num Cascade RememberDiscovered", (*Game).discover)
-	api("NameCard", "ValidCards:valid ChooseFromList,SelectPrompt:text", func(g *Game, rc *rctx, a *Ability) {
+	api("NameCard", "ValidCards:valid ChooseFromList,SelectPrompt:text AtRandom", func(g *Game, rc *rctx, a *Ability) {
+		if a.P.is("AtRandom") {
+			g.note(rc.src).Name = g.anyCard(rc, a.P.or("ValidCards", "Card"))
+			return
+		}
 		for _, p := range g.players(rc, a, "You") {
 			opts := names(a.P["ChooseFromList"])
 			if opts == nil {

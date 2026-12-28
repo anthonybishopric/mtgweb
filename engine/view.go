@@ -62,7 +62,7 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 				c.As = ""
 			}
 		}
-		if c.Zone == Library && !show[i] || (c.Zone == Hand || c.Zone == Sideboard) && c.Owner != p && !show[i] {
+		if c.Zone == Library && !show[i] || (c.Zone == Hand || c.Zone == Sideboard) && c.Owner != p && !show[i] && !(c.Zone == Hand && n.Ruled == p+1 && c.Owner == n.Active) {
 			c.Def, c.Last = "", nil
 		}
 	}

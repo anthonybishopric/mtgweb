@@ -28,7 +28,7 @@ type Cast struct {
 	Srcs   []string `json:"srcs,omitempty"`   // the types of what made each mana spent
 	Snow   int      `json:"snow,omitempty"`
 	Fed    *Ref     `json:"fed,omitempty"` // the creature sacrificed for emerge
-	Each   [6]int   `json:"each"` // how much of each colour was spent
+	Each   [6]int   `json:"each"`          // how much of each colour was spent
 }
 
 func (c *Cast) times(opt string) (n int) {
@@ -131,6 +131,7 @@ func init() {
 			return len(g.matching(&rctx{you: p, src: g.ref(id)}, "Creature.YouCtrl+tapped", Battlefield)) > 0
 		}},
 		"Sneak":                   {when: unblocked, fast: true},
+		"Offering":                {fast: true}, // its mana cost, less that of what is sacrificed
 		"More Than Meets the Eye": {side: 1},
 		"Morph":                   {down: "facedown", label: "face down"},
 		"Megamorph":               {down: "facedown", label: "face down"},
@@ -175,6 +176,9 @@ type permission struct {
 func (g *Game) permissions(p, id int) (out []permission) {
 	c := &g.S.Cards[id]
 	g.anyStatic("Continuous", func(l *live) bool {
+		if v := l.P["ValidSA"]; v != "" && v != "Spell" {
+			return false // see mayCastFor
+		}
 		if !l.P.is("MayPlay") || l.rc.you != p && !l.P.has("MayPlayPlayer") || !zoneIn(l.P.or("AffectedZone", "Battlefield"), c.Zone) ||
 			!g.about(l, "Affected", g.ref(id)) || !g.staticOn(&l.rc, l.P) {
 			return false
@@ -207,6 +211,15 @@ func (g *Game) permissions(p, id int) (out []permission) {
 	return
 }
 
+// mayCastFor reports whether an effect lets a card be cast from where it is, but
+// only for the cost of one keyword.
+func (g *Game) mayCastFor(p, id int, how string) bool {
+	return g.anyStatic("Continuous", func(l *live) bool {
+		return l.P.is("MayPlay") && slices.Contains(strings.Split(l.P["ValidSA"], ","), "Spell."+how) && l.rc.you == p &&
+			zoneIn(l.P.or("AffectedZone", "Battlefield"), g.S.Cards[id].Zone) && g.about(l, "Affected", g.ref(id))
+	})
+}
+
 // ways lists how a player could play a card from where it is, without looking
 // at mana or timing.
 func (g *Game) ways(p, id int) (out []way) {
@@ -228,6 +241,9 @@ func (g *Game) ways(p, id int) (out []way) {
 	normal := c.Zone == Hand && mine
 	if normal {
 		sides("")
+		if _, ok := d.kwArg("Fuse"); ok && d.Alt != nil {
+			out = append(out, way{How: "Fuse"})
+		}
 	}
 	for i, m := range g.permissions(p, id) {
 		if m.cost == "" && !m.any && m.raise == "" {
@@ -252,7 +268,7 @@ func (g *Game) ways(p, id int) (out []way) {
 	face := func(side int, d *CardDef) {
 		for _, k := range altNames(g, id, d) {
 			a := altCosts[k]
-			if a.from != NoZone && (a.from != c.Zone || !mine) || a.from == NoZone && !normal || a.when != nil && !a.when(g, p, id) {
+			if a.from != NoZone && (a.from != c.Zone || !mine) || a.from == NoZone && !normal && !g.mayCastFor(p, id, k) || a.when != nil && !a.when(g, p, id) {
 				continue
 			}
 			s := max(side, a.side)
@@ -300,6 +316,9 @@ func (g *Game) face(id int, w way) *CardDef {
 	if a := altCosts[w.How]; a.down != "" {
 		return g.DB.Get(a.down)
 	}
+	if w.How == "Fuse" {
+		return g.DB.Get(g.defKey(id) + fused)
+	}
 	return g.side(id, w.Side)
 }
 
@@ -309,7 +328,7 @@ func (g *Game) castCost(p, id int, w way) (Cost, bool) {
 	c := Cost{Mana: d.Cost}
 	var err error
 	switch a, isAlt := altCosts[w.How]; {
-	case w.How == "":
+	case w.How == "", w.How == "Offering":
 	case w.How == "free" || a.plus == "free":
 		c.Mana = ManaCost{}
 	case a.down != "":
@@ -479,16 +498,52 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 	return c
 }
 
-// helper is the creature that Emerge sacrifices, or that Harmonize taps, to
-// make a spell cheaper.
-func (g *Game) helpers(p, id int, how string) (ids []int, worth func(id int) int) {
+// less takes what w pays for off a cost. Its colours pay for the same colours,
+// and whatever they do not find goes towards the generic part.
+func (m ManaCost) less(w ManaCost) ManaCost {
+	n := w.Generic
+	m.Pips = slices.Clone(m.Pips)
+	for _, p := range w.Pips {
+		if i := slices.Index(m.Pips, p); i >= 0 {
+			m.Pips = slices.Delete(m.Pips, i, i+1)
+		} else {
+			n++
+		}
+	}
+	m.Generic = max(0, m.Generic-n)
+	return m
+}
+
+// helpers are the permanents that Emerge or Offering can sacrifice, or that
+// Harmonize can tap, to make a spell cheaper, and worth is by how much.
+func (g *Game) helpers(p, id int, how string) (ids []int, worth func(id int) ManaCost) {
 	switch how {
 	case "Emerge":
-		return g.sacrificeable(g.matching(&rctx{you: p, src: g.ref(id)}, "Creature.YouCtrl", Battlefield), p), g.CMC
+		return g.sacrificeable(g.matching(&rctx{you: p, src: g.ref(id)}, "Creature.YouCtrl", Battlefield), p), func(id int) ManaCost { return ManaCost{Generic: g.CMC(id)} }
 	case "Harmonize":
-		return g.matching(&rctx{you: p, src: g.ref(id)}, "Creature.YouCtrl+untapped", Battlefield), func(id int) int { return max(0, g.Chars(id).P) }
+		return g.matching(&rctx{you: p, src: g.ref(id)}, "Creature.YouCtrl+untapped", Battlefield), func(id int) ManaCost { return ManaCost{Generic: max(0, g.Chars(id).P)} }
+	case "Offering":
+		f, _ := g.kwArg(id, g.def(id), how)
+		return g.sacrificeable(g.matching(&rctx{you: p, src: g.ref(id)}, f+".YouCtrl", Battlefield), p), func(id int) ManaCost { return g.def(id).Cost }
 	}
 	return nil, nil
+}
+
+// offerings are the permanents whose sacrifice makes a cost payable.
+func (g *Game) offerings(p, id int, ids []int, worth func(int) ManaCost, c Cost, sp *spend) (out []int) {
+	for _, x := range ids {
+		y := c
+		y.Mana = c.Mana.less(worth(x))
+		was := g.S.Cards[x].Tapped
+		g.S.Cards[x].Tapped = true // it will not be there to make mana
+		g.touch()
+		if g.canPay(p, id, y, sp) {
+			out = append(out, x)
+		}
+		g.S.Cards[x].Tapped = was
+		g.touch()
+	}
+	return
 }
 
 // fast reports whether a card could be cast at a time when only instants can.
@@ -555,14 +610,21 @@ func (g *Game) castableNow(p, id int, w way) bool {
 	}
 	c = g.adjust(p, id, d, nil, c, nil)
 	if ids, worth := g.helpers(p, id, w.How); worth != nil {
-		if w.How == "Emerge" && len(ids) == 0 {
+		if w.How != "Harmonize" && len(ids) == 0 {
 			return false
 		}
-		best := 0
-		for _, x := range ids {
-			best = max(best, worth(x))
+		if w.How == "Offering" { // which is best depends on what mana there is
+			if ids = g.offerings(p, id, ids, worth, c, &spend{id: id, d: d, w: w}); len(ids) == 0 {
+				return false
+			}
 		}
-		c.Mana.Generic = max(0, c.Mana.Generic-best)
+		best := ManaCost{}
+		for _, x := range ids {
+			if m := worth(x); m.CMC() > best.CMC() || w.How == "Offering" {
+				best = m
+			}
+		}
+		c.Mana = c.Mana.less(best)
 	}
 	if !g.canPay(p, id, c, &spend{id: id, d: d, w: w}) {
 		return false
@@ -641,7 +703,7 @@ func (g *Game) optCosts(p, id int, d *CardDef) (out []optCost) {
 
 // readOnCast are the keywords that this file reads, which need no abilities of their own.
 var readOnCast = map[string]string{ // to the kinds of their arguments
-	"Kicker": "cost,cost", "Multikicker": "cost", "Buyback": "cost", "Entwine": "cost", "Bargain": "", "Strive": "cost", "Escalate": "cost", "Spree": "", "Tiered": "",
+	"Kicker": "cost,cost", "Multikicker": "cost", "Buyback": "cost", "Entwine": "cost", "Bargain": "", "Strive": "cost", "Escalate": "cost", "Fuse": "", "Offering": "valid", "Spree": "", "Tiered": "",
 	"AlternateAdditionalCost": "cost,cost,cost,cost", "MayFlashCost": "cost", "Convoke": "", "Improvise": "", "Delve": "", "Affinity": "valid,text", "Undaunted": "", "Teamwork": "num", "MayEffectFromOpeningHand": "text,text",
 	"Flashback": "cost", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Emerge": "cost",
 	"Spectacle": "cost", "Surge": "cost", "Prowl": "cost", "Freerunning": "cost", "Web-slinging": "cost", "More Than Meets the Eye": "cost", "Bestow": "cost", "Sneak": "cost", "Prototype": "cost,text,text",
@@ -685,6 +747,9 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	g.put(id, StackZone, false)
 	c := &s.Cards[id]
 	c.Ctrl, c.Side, c.As, c.Cast = p, w.Side, as, info
+	if w.How == "Fuse" {
+		c.As = d.Key
+	}
 	if down != "" {
 		c.As, c.Down, c.Side = down, p+1, 0
 	}
@@ -743,10 +808,13 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 			}
 		}
 	}
-	cut := 0
+	var cut ManaCost
 	if ids, worth := g.helpers(p, id, w.How); len(ids) > 0 {
-		lo := ternary(w.How == "Emerge", 1, 0)
-		for _, x := range g.chooseFrom(Decision{Player: p, Why: ternary(lo == 1, "sacrifice", "crew"), Prompt: d.Name + ": " + ternary(lo == 1, "sacrifice a creature", "tap a creature to pay less"),
+		lo := ternary(w.How == "Harmonize", 0, 1)
+		if w.How == "Offering" {
+			ids = g.offerings(p, id, ids, worth, g.adjust(p, id, d, nil, cost, nil), sp)
+		}
+		for _, x := range g.chooseFrom(Decision{Player: p, Why: ternary(lo == 1, "sacrifice", "crew"), Prompt: d.Name + ": " + ternary(lo == 1, "sacrifice something to pay less", "tap a creature to pay less"),
 			Min: lo, Max: 1, Cancel: cancel, Harm: true, Source: &it.Src}, ids) {
 			cut = worth(x)
 			if lo == 1 {
@@ -759,7 +827,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	}
 	if cost.hasX(d) {
 		total := g.adjust(p, id, d, nil, cost, nil)
-		total.Mana.Generic = max(0, total.Mana.Generic-cut)
+		total.Mana = total.Mana.less(cut)
 		it.X = g.chooseX(p, it.Src, total, sp, cancel)
 		cost = cost.withX(it.X)
 		c.X = it.X
@@ -782,7 +850,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		cost = cost.plus(x)
 	}
 	cost = g.adjust(p, id, d, nil, cost, &it)
-	cost.Mana.Generic = max(0, cost.Mana.Generic-cut)
+	cost.Mana = cost.Mana.less(cut)
 	paid, r := g.payAll(p, id, cost, cancel, sp)
 	it.Paid = paid
 	info.Paid, info.Mana, info.Colors, info.Life, info.Snow, info.Each, info.Helped, info.Srcs = paid, r.n, r.colors, r.life, r.snow, r.each, r.helped, r.srcs
@@ -794,6 +862,9 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	s.Players[p].Cast = append(slices.Clip(s.Players[p].Cast), g.ref(id))
 	n := s.Stack[len(s.Stack)-1].ID
 	g.fire(Event{Mode: "SpellCast", Card: &it.Src, Player: p, From: info.From, Item: n})
+	for _, t := range r.then {
+		g.pull(t.Def.trigger(t.Key), rctx{src: t.src, you: p, def: t.Def}, Event{Mode: "SpellCast", Card: &it.Src, Player: p, From: info.From, Item: n}, nil)
+	}
 	g.trigger(Event{Mode: "SpellCastOrCopy", Card: &it.Src, Player: p, From: info.From, Item: n})
 	g.trigger(Event{Mode: "SpellAbilityCast", Card: &it.Src, Player: p, From: info.From, Item: n, Seq: s.Seq})
 	g.targeted(s.Stack[len(s.Stack)-1])

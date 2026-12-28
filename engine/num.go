@@ -131,7 +131,7 @@ func compileNumber(e string) *number {
 		e = "Count$DungeonsCompleted" + r
 	}
 	e = strings.TrimPrefix(e, "CastSA>") // the spell that became this permanent, whose Cast the permanent keeps
-	if e == "Chosen" { // as in "cmcEQChosen"
+	if e == "Chosen" {                   // as in "cmcEQChosen"
 		e = "Count$ChosenNumber"
 	}
 	base, rest, _ := strings.Cut(e, "/")

@@ -243,6 +243,9 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 	const enters = "Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | "
 	name, arg, _ := strings.Cut(k, ":")
 	args := strings.Split(arg, ":")
+	if name == "Equip" { // what the ability is called is only for show
+		args = slices.DeleteFunc(args, func(a string) bool { return strings.HasPrefix(a, "Flavor ") })
+	}
 	at := func(i int) string {
 		if i < len(args) {
 			return args[i]

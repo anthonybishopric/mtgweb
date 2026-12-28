@@ -24,12 +24,13 @@ type spend struct {
 
 // restrictions are the words, besides Spell and Activated filters, that limit
 // what mana can be spent on.
-var restrictions = map[string]func(g *Game, sp *spend) bool{
-	"CantCastNonArtifactSpells": func(g *Game, sp *spend) bool { return sp.a != nil || sp.d.Is("Artifact") },
-	"CantCastSpellFromHand":     func(g *Game, sp *spend) bool { return sp.a != nil || g.S.Cards[sp.id].Zone != Hand },
-	"CostContainsX": func(g *Game, sp *spend) bool {
+var restrictions = map[string]func(g *Game, sp *spend, p int) bool{
+	"CantCastNonArtifactSpells": func(g *Game, sp *spend, p int) bool { return sp.a != nil || sp.d.Is("Artifact") },
+	"CantCastSpellFromHand":     func(g *Game, sp *spend, p int) bool { return sp.a != nil || g.S.Cards[sp.id].Zone != Hand },
+	"CostContainsX": func(g *Game, sp *spend, p int) bool {
 		return sp.a == nil && sp.d.Cost.X > 0 || sp.a != nil && sp.a.Cost.Mana.X > 0
 	},
+	"OnlySecondSpell": func(g *Game, sp *spend, p int) bool { return sp.a == nil && g.S.Players[p].Spells == 1 },
 }
 
 func (g *Game) maySpend(restrict string, sp *spend, rc *rctx) bool {
@@ -43,7 +44,7 @@ func (g *Game) maySpend(restrict string, sp *spend, rc *rctx) bool {
 		k, props, has := strings.Cut(w, ".")
 		switch {
 		case k != "Spell" && k != "Activated":
-			if f := restrictions[w]; f != nil && f(g, sp) {
+			if f := restrictions[w]; f != nil && f(g, sp, rc.you) {
 				return true
 			}
 		case (k == "Spell") != (sp.a == nil):
@@ -238,7 +239,7 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			need := a.Cost.Mana
 			// Free abilities that make as much mana as each other are one source
 			// with more colours. Others are alternatives that solveMana picks between.
-			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(a.Cost.Parts) == 0 && len(out[n].units) == len(units) {
+			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(a.Cost.Parts) == 0 && len(out[n].units) == len(units) && !a.P.has("TriggersWhenSpent") && !out[n].abil.P.has("TriggersWhenSpent") {
 				for i := range units {
 					out[n].units[i] |= units[i]
 				}
@@ -446,6 +447,14 @@ type receipt struct {
 	snow   int
 	srcs   []string
 	each   [6]int
+	then   []spentTrigger
+}
+
+// spentTrigger is a trigger that comes with mana, for when it is spent on a spell.
+type spentTrigger struct {
+	Key string
+	Def *CardDef
+	src Ref
 }
 
 func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
@@ -505,6 +514,11 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		}
 		if srcs[k].via == "tap" {
 			r.helped = append(r.helped, g.ref(srcs[k].card))
+		}
+		if a := srcs[k].abil; a != nil && a.P.has("TriggersWhenSpent") {
+			for _, n := range names(a.P["TriggersWhenSpent"]) {
+				r.then = append(r.then, spentTrigger{"V:" + n, a.Def, g.ref(srcs[k].card)})
+			}
 		}
 		g.useMana(p, srcs[k])
 	}

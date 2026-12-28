@@ -79,6 +79,10 @@ func (db *DB) Validate(d *CardDef) []string {
 			c.bad("faces %s", d.AltMode)
 		}
 		c.face(d.Alt)
+		if f := d.fuse(); f != nil {
+			f.Key = d.Key + fused
+			c.face(f)
+		}
 	} else if d.AltMode != "" && d.AltMode != "Meld" { // half of a pair is a card like any other
 		c.bad("faces %s", d.AltMode)
 	}
@@ -201,6 +205,9 @@ func (c *checker) params(what string, sp spec, p Params) {
 		c.at = what + " " + k
 		if kind == "kw" && p.has("SharedKeywordsZone") {
 			v = strings.Join(slices.DeleteFunc(splitKW(v), func(k string) bool { return k == "Landwalk" || k == "Protection" }), " & ")
+		}
+		if what == "Pump" && kind == "kw" { // filled in when it is granted
+			v = strings.ReplaceAll(v, "CardManaCost", "1")
 		}
 		c.value(kind, v)
 	}

@@ -171,6 +171,9 @@ func (g *Game) ask(d Decision) Answer {
 		}
 		return a
 	}
+	if g.S.Ruled != 0 && d.Player == g.S.Active {
+		d.Player = g.S.Ruled - 1
+	}
 	d.Max = max(0, min(d.Max, len(d.Options)))
 	d.Min = max(0, min(d.Min, d.Max))
 	d.Seq = g.S.Seq*64 + g.pos
@@ -652,6 +655,8 @@ func (g *Game) nextPhase() {
 				break
 			}
 		}
+		me := &s.Players[s.Active]
+		s.Ruled, me.Ruler = me.Ruler, 0
 		return
 	}
 	s.Phase++
@@ -735,6 +740,12 @@ func (g *Game) priority(p int) {
 		pass()
 		return
 	case "land":
+		if n, ok := strings.CutPrefix(o.How, "may:"); ok {
+			i, _ := strconv.Atoi(n)
+			if m := g.permissions(p, o.Ref.I)[i]; m.src >= 0 {
+				s.Cards[m.src].Used = bump(s.Cards[m.src].Used, m.key)
+			}
+		}
 		g.playLand(p, o.Ref.I, o.Side)
 	case "cast":
 		g.cast(p, o.Ref.I, way{Side: o.Side, How: o.How, Exile: altCosts[o.How].exile}, true)

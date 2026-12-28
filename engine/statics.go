@@ -17,7 +17,8 @@ func init() {
 			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:who AddHiddenKeyword:kw CantHaveKeyword:kwbits RemoveType:types
 			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone RaiseCost:cost MayPlayDontGrantZonePermissions
 			SetMaxHandSize:unlimited RaiseMaxHandSize:num AdjustLandPlays:unlimited MayPlay MayPlayWithoutManaCost MayLookAt:Player|You|True
-			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text Phases:phases`,
+			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text Phases:phases
+			SharedKeywordsZone:zone SharedRestrictions:valid ValidSA:sa LethalDamageByPower LockInText MayPlayText:text`,
 		"CantChangeLife":                       "ValidPlayer:valid",
 		"CantAttack":                           "ValidCard:valid Target:valid UnlessDefender:playerprop",
 		"CantBlock":                            "ValidCard:valid",

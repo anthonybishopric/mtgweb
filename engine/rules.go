@@ -27,7 +27,7 @@ func (g *Game) event(e Event) Event {
 var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "colors", "last": "flag", "amt": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
-	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num",
+	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
 }
 
 type eventSpec struct{ spec spec }
@@ -42,9 +42,9 @@ func init() {
 	const counters = "ValidCard:card CounterType:ctype ValidSource,ValidPlayer:source CounterAmount:amt NewCounterAmount:reach "
 	const common = " Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
 	for m, p := range map[string]string{
-		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ManaSpent:spent ManaNotSpent:unspent",
-		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards",
-		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount DelayedTriggerDefinedPlayer:onebig",
+		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ManaSpent:spent ManaNotSpent:unspent Phase:nowphase",
+		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by",
+		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount DelayedTriggerDefinedPlayer:onebig Revolt:None",
 		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat",
 		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked",
 		"AttackersDeclaredOneTarget": "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:target",
@@ -145,6 +145,8 @@ func init() {
 		"Stationed":                  "ValidCard:card ValidCrew:cards",
 		"ExcessDamage":               "ValidSource:source ValidTarget:target CombatDamage:combat",
 		"Fight":                      "ValidCard:card",
+		"FightOnce":                  "ValidCard:cards",
+		"AttackerBlockedOnce":        "ValidCard:cards",
 		"ExcessDamageAll":            "ValidTarget:cards CombatDamage:combat",
 	} {
 		triggerModes[m] = eventSpec{parseSpec(p + common)}
@@ -169,6 +171,8 @@ func init() {
 		"Explore":       "ValidExplorer,ValidCard:card",
 		"RemoveCounter": "ValidCard:card ValidCounterType:ctype",
 		"Learn":         "ValidPlayer:player",
+		"DrawCards":     "ValidPlayer:player",
+		"Attached":      "ValidCard:card ValidTarget:target",
 		"RollDice":      "ValidPlayer:player",
 		"Untap":         "ValidCard:card ValidStepTurnToController:You",
 		"Counter":       "ValidCard:card ValidSA:Spell",
@@ -280,7 +284,15 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			n := g.amount(rc, v)
 			ok = e.N >= n && e.N-e.Item < n
 		case "onebig":
-			ok = slices.Contains(g.defined(rc, v), PlayerRef(e.Player))
+			who := g.defined(rc, v)
+			if len(who) == 0 { // a player the delayed trigger was told to remember
+				who = rc.own
+			}
+			ok = slices.Contains(who, PlayerRef(e.Player))
+		case "nowphase":
+			ok = slices.ContainsFunc(strings.Split(v, ","), func(n string) bool { return phaseIs(n, g.S.Phase) })
+		case "None": // no permanent has left the battlefield this turn
+			ok = g.past("ChangesZone", func(x *Event) bool { return x.From == Battlefield }) == 0
 		case "phasecount":
 			ok = e.Phase == Main2
 		case "word":
@@ -514,6 +526,13 @@ func (g *Game) pull(t *Trigger, rc rctx, e Event, l *Lasting) bool {
 			return false
 		}
 		c.Used = bump(c.Used, "T"+t.Exec)
+	}
+	if n, ok := t.P["GameActivationLimit"]; ok && l == nil {
+		c := &g.S.Cards[rc.src.I]
+		if c.Used["once:T"+t.Exec] >= g.amount(&rc, n) {
+			return false
+		}
+		c.Used = bump(c.Used, "once:T"+t.Exec)
 	}
 	it := Item{Kind: "trigger", Src: rc.src}
 	if l != nil {
@@ -824,6 +843,11 @@ func (g *Game) lift(id int) (from Zone) {
 		}
 	}
 	c.Tapped, c.Sick, c.Dmg, c.DT, c.Counters, c.Att, c.Used, c.Notes, c.Did = false, false, 0, false, nil, nil, nil, nil, 0
+	if from != StackZone {
+		c.Was = nil
+	} else {
+		c.Was = c.Cast
+	}
 	c.As, c.Side, c.Mark, c.Down, c.From, c.Since, c.Pair, c.Hit, c.Back = "", 0, "", 0, from, s.Turn, nil, 0, 0
 	if from != StackZone {
 		c.X, c.Cast = 0, nil
@@ -1223,7 +1247,21 @@ func (g *Game) makeTokens(def string, n, ctrl int, o enterOpts) (ids []int) {
 	return
 }
 
+// lethal is how much more damage would destroy a creature.
+func (g *Game) lethal(id int) int {
+	ch, n := g.Chars(id), 0
+	if n = ch.T; g.anyStatic("Continuous", func(l *live) bool {
+		return l.P.is("LethalDamageByPower") && g.about(l, "Affected", g.ref(id))
+	}) {
+		n = max(1, ch.P)
+	}
+	return n - g.S.Cards[id].Dmg
+}
+
 func (g *Game) draw(p, n int) {
+	if n > 0 && !g.replace(&Event{Mode: "DrawCards", Player: p, N: n}) {
+		return
+	}
 	pl := &g.S.Players[p]
 	for ; n > 0; n-- {
 		if g.anyStatic("CantDraw", func(l *live) bool {
@@ -1425,7 +1463,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		ch := g.Chars(to.I)
 		walker, creature := ch.Is("Planeswalker"), ch.Is("Creature")
 		if creature {
-			excess = max(0, n-max(0, ternary(sc.Has(Deathtouch), 1, ch.T-c.Dmg)))
+			excess = max(0, n-max(0, ternary(sc.Has(Deathtouch), 1, g.lethal(to.I))))
 		}
 		if walker {
 			g.addCounters(to.I, "LOYALTY", -n)
@@ -1681,7 +1719,7 @@ func (g *Game) stateBased() bool {
 				gone = append(gone, id)
 				continue
 			}
-			if c.Dmg >= ch.T || c.DT && c.Dmg > 0 {
+			if c.Dmg > 0 && (g.lethal(id) <= 0 || c.DT) {
 				if !ch.Has(Indestructible) {
 					die = append(die, id)
 				}

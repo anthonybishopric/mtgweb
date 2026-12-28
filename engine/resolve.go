@@ -136,7 +136,7 @@ func (g *Game) resolveTop() {
 			return
 		}
 		if w, ok := t.P["OptionalDecider"]; ok {
-			for _, r := range g.defined(rc, w) {
+			for _, r := range g.defined(rc, ternary(w == "True", "You", w)) {
 				if r.K == "p" && !g.yes(r.I, "may", strings.ReplaceAll(t.P.or("TriggerDescription", d.Name+": use it?"), "CARDNAME", d.Name), it.Src, false) {
 					return
 				}

@@ -352,6 +352,15 @@ func (g *Game) declareBlockers() {
 		}
 		g.fire(Event{Mode: ternary(a.Blocked, "AttackerBlocked", "AttackerUnblocked"), Card: refp(a.Card), Player: s.Active, N: len(a.Blockers), Cards: a.Blockers})
 	}
+	var met []Ref
+	for _, a := range s.Attacks {
+		if a.Blocked {
+			met = append(met, a.Card)
+		}
+	}
+	if len(met) > 0 {
+		g.trigger(Event{Mode: "AttackerBlockedOnce", Player: s.Active, Cards: met})
+	}
 }
 
 type hit struct {
@@ -427,7 +436,7 @@ func (g *Game) assign(a Attack) (hits []hit) {
 	var ts []tgt
 	for _, b := range a.Blockers {
 		if g.onField(b) {
-			need := max(0, g.Chars(b.I).T-g.S.Cards[b.I].Dmg)
+			need := max(0, g.lethal(b.I))
 			if ac.Has(Deathtouch) {
 				need = min(need, 1)
 			}

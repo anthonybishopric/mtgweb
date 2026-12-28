@@ -544,6 +544,7 @@ func builtin(key string) *CardDef {
 			d.parseTrigger("V:End"+k, "Mode$ Phase | Phase$ End of Turn | Execute$ Do"+k, 0)
 			d.parseTrigger("V:EndYour"+k, "Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | Execute$ Do"+k, 0)
 			d.parseTrigger("V:EndYour"+k+"Upkeep", "Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ Do"+k, 0)
+			d.parseTrigger("V:End"+k+"Upkeep", "Mode$ Phase | Phase$ Upkeep | Execute$ Do"+k, 0)
 			d.parseTrigger("V:End"+k+"Combat", "Mode$ Phase | Phase$ EndCombat | Execute$ Do"+k, 0)
 		}
 		d.SVars["DoExileDying"] = "DB$ ChangeZone | Defined$ ReplacedCard | Destination$ Exile"
@@ -583,6 +584,10 @@ func (db *DB) Add(key string, d *CardDef) {
 	if b := d.Alt; b != nil {
 		b.Key, b.base.Def, b.Token = key+"//2", key+"//2", d.Token
 		db.Cards[b.Key] = b
+	}
+	if f := d.fuse(); f != nil {
+		f.Key, f.base.Def = key+fused, key+fused
+		db.Cards[f.Key] = f
 	}
 }
 
@@ -638,14 +643,14 @@ func (db *DB) Has(key string) bool { return db.Cards[key] != nil }
 func (db *DB) Closure(keys []string) map[string]string {
 	out := map[string]string{}
 	for len(keys) > 0 {
-		k := strings.TrimSuffix(keys[0], "//2") // one script holds both faces
+		k := scriptKey(keys[0])
 		keys = keys[1:]
 		d := db.Get(k)
 		if _, seen := out[k]; seen || d == unknownCard {
 			continue
 		}
 		out[k] = d.Raw
-		keys = append(keys, d.tokensOf()...)
+		keys = append(append(keys, d.tokensOf()...), d.Conjures()...)
 		for _, f := range []*CardDef{d, d.Alt} { // and those of keywords it grants
 			if f == nil {
 				continue
@@ -656,9 +661,6 @@ func (db *DB) Closure(keys []string) map[string]string {
 				}
 			}
 			for _, x := range f.subs {
-				if n := x.P["DefinedName"]; n != "" {
-					keys = append(keys, n)
-				}
 				for _, w := range splitKW(x.P["KW"] + " & " + x.P["Keywords"] + " & " + x.P["AddKeywords"] + " & " + x.P["PumpKeywords"]) {
 					keys = append(keys, db.Get("kw:"+w).tokensOf()...)
 				}

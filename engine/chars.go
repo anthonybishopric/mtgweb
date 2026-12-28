@@ -28,6 +28,7 @@ type Chars struct {
 	Def    string   `json:"def,omitempty"`
 	Extra  []Grant  `json:"extra,omitempty"`
 	NoAbil bool     `json:"noabil,omitempty"`
+	Lost   string   `json:"lost,omitempty"` // a triggered ability that a copy lacks
 }
 
 func (c *Chars) Is(t string) bool {
@@ -63,7 +64,11 @@ func (g *Game) Abils(c *Chars) []*Ability {
 	return collect(g, c, "A", func(d *CardDef) []*Ability { return d.Abils }, (*CardDef).Ability)
 }
 func (g *Game) triggers(c *Chars) []*Trigger {
-	return collect(g, c, "T", func(d *CardDef) []*Trigger { return d.Triggers }, (*CardDef).trigger)
+	ts := collect(g, c, "T", func(d *CardDef) []*Trigger { return d.Triggers }, (*CardDef).trigger)
+	if c.Lost != "" {
+		ts = slices.DeleteFunc(slices.Clone(ts), func(t *Trigger) bool { return t.Def.Key+"|"+t.Key == c.Lost })
+	}
+	return ts
 }
 func (g *Game) statics(c *Chars) []*Static {
 	return collect(g, c, "S", func(d *CardDef) []*Static { return d.Statics }, (*CardDef).static)
@@ -553,7 +558,11 @@ func (g *Game) changeAbilities(x *change) {
 		}
 	}
 	if e := x.e; e != nil {
-		apply(g.alter(e.Ref.I), e.Lose, e.LoseKW, e.KW, e.Text, e.Grants)
+		c := g.alter(e.Ref.I)
+		apply(c, e.Lose, e.LoseKW, e.KW, e.Text, e.Grants)
+		if e.NoTrig != "" {
+			c.Lost = e.NoTrig
+		}
 		return
 	}
 	p := x.l.P
