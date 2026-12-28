@@ -94,3 +94,32 @@ func TestRankle(t *testing.T) {
 		t.Errorf("an attack with Rankle is worth %d, with Wind Drake %d", r, w)
 	}
 }
+
+// Whoever may choose from the other player's hand takes the best card, and
+// thinks that worth a card even before seeing the hand.
+func TestTakesTheBest(t *testing.T) {
+	swamps := slices.Repeat([]string{"Swamp"}, 5)
+	for _, c := range []struct {
+		spell string
+		held  []string
+		lost  string
+	}{
+		{"Coercion", []string{"Plains", "Shock", "Serra Angel", "Grizzly Bears"}, "Serra Angel"},
+		{"Duress", []string{"Shock", "Wrath of God", "Serra Angel"}, "Wrath of God"},
+	} {
+		g := table(swamps, swamps, []string{c.spell}, c.held)
+		did := finish(t, g)
+		if got := names(g, g.S.Players[1].Grave); !slices.Equal(got, []string{c.lost}) {
+			t.Errorf("%s took %q: %q", c.spell, got, did)
+		}
+	}
+}
+
+// A land too many is worth less than a spell, and an unseen card lies between.
+func TestHeldValue(t *testing.T) {
+	g := table(slices.Repeat([]string{"Plains"}, 7), nil, []string{"Plains", "Serra Angel"}, nil)
+	h := g.S.Players[0].Hand
+	if land, angel := heldValue(g, h[0]), heldValue(g, h[1]); land >= unseen || angel <= unseen {
+		t.Errorf("a land is worth %d, Serra Angel %d", land, angel)
+	}
+}

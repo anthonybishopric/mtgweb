@@ -161,7 +161,9 @@ func (c *several) climb(weigh func([]engine.Answer) (int, bool)) {
 func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []asked, ok bool) {
 	f := g.Fork()
 	n, first := 0, true
+	luck := 0
 	f.Agent = func(d *engine.Decision) engine.Answer {
+		luck += a.picks(f, d)
 		if first {
 			n++
 			if n <= len(line) {
@@ -206,7 +208,24 @@ func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []a
 			return 0, more, false
 		}
 	}
-	return score(f, a.Seat), more, true
+	return score(f, a.Seat) + luck, more, true
+}
+
+// picks is what it adds to choose the card that the other player loses from a
+// hand not seen yet, where all cards still look alike.
+func (a *Player) picks(g *engine.Game, d *engine.Decision) int {
+	if d.Player != a.Seat || d.Max < 1 || d.Why != "take" && d.Why != "search" {
+		return 0
+	}
+	for _, o := range d.Options {
+		if o.Ref == nil || o.Ref.K != "c" {
+			return 0
+		}
+		if c := &g.S.Cards[o.Ref.I]; c.Zone != engine.Hand || c.Owner == a.Seat || c.Def != "" {
+			return 0
+		}
+	}
+	return pickOf(len(d.Options))
 }
 
 // declined says whether instinct takes as little as it may of a choice of
@@ -231,7 +250,7 @@ func stepWisely(f *engine.Game, guesses *int) bool {
 	var hard *several
 	usual := f.Agent
 	f.Agent = func(d *engine.Decision) engine.Answer {
-		ans := instinct(f, d)
+		ans := usual(d)
 		if hard == nil {
 			if declined(d, ans) {
 				hard = &several{d: d, idx: ranked(f, d), from: ans}
@@ -495,14 +514,14 @@ func ranked(g *engine.Game, d *engine.Decision) []int {
 			if c.Zone == engine.Battlefield {
 				val[i] = permanentValue(g, id)
 			} else {
-				val[i] = cardValue(g, id, d.Player)
+				val[i] = cardValue(g, id, c.Owner)
 			}
 			if d.Why == "target" && c.Zone == engine.Battlefield {
 				if (c.Ctrl == d.Player) == d.Harm {
 					val[i] = -val[i]
 				}
-			} else if d.Harm {
-				val[i] = -val[i] // give up the least
+			} else if d.Harm && (c.Owner == d.Player || c.Zone != engine.Hand) {
+				val[i] = -val[i] // give up the least, but take the most
 			}
 		}
 	}

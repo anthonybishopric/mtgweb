@@ -133,6 +133,45 @@ func cardValue(g *engine.Game, id, p int) int {
 	return v
 }
 
+// unseen is what a card in a hand is worth when nothing is known about it.
+const unseen = 75
+
+// heldValue is what a card in hand adds to a position. An ordinary card is worth
+// as much as an unseen one, or a player would look better off for being known.
+func heldValue(g *engine.Game, id int) int {
+	c := &g.S.Cards[id]
+	if c.Def == "" {
+		return unseen
+	}
+	d := g.Def(id)
+	lands := 0
+	for _, x := range g.S.Field {
+		if g.S.Cards[x].Ctrl == c.Owner && g.Chars(x).Is("Land") {
+			lands++
+		}
+	}
+	if d.Is("Land") {
+		switch {
+		case lands < 4:
+			return 90
+		case lands < 6:
+			return 60
+		}
+		return 35
+	}
+	v := 45 + 10*min(d.Cost.CMC(), 7)
+	if d.Cost.CMC() > lands+3 {
+		v -= 20
+	}
+	return v
+}
+
+// pickOf is how much better than an unseen card the best of n of them is likely
+// to be, for a player who may look at a hand and choose.
+func pickOf(n int) int {
+	return []int{0, 0, 14, 21, 26, 29, 32}[min(n, 6)]
+}
+
 func lifeValue(l int) int {
 	if l <= 0 {
 		return -100000
@@ -175,7 +214,12 @@ func score(g *engine.Game, p int) int {
 	}
 	v := title(s.Monarch) + title(s.Holder) + lifeValue(s.Players[p].Life) - lifeValue(s.Players[1-p].Life)
 	v += (s.Players[1-p].Poison - s.Players[p].Poison) * 40
-	v += 75*len(s.Players[p].Hand) - 75*len(s.Players[1-p].Hand)
+	for _, id := range s.Players[p].Hand {
+		v += heldValue(g, id)
+	}
+	for _, id := range s.Players[1-p].Hand {
+		v -= heldValue(g, id)
+	}
 	for _, m := range s.Commanders { // one that can be cast again is like a card in hand, but for the tax
 		if m.ID < 0 {
 			continue
