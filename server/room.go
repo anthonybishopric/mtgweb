@@ -120,11 +120,16 @@ type toBrowser struct {
 	Error string       `json:"error,omitempty"`
 }
 
+var errGone = errors.New("this game no longer exists")
+
 func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	rm, err := s.room(r.PathValue("id"))
-	if errors.Is(err, engine.ErrVersion) {
+	if errors.Is(err, store.ErrNotFound) {
+		err = errGone
+	}
+	if errors.Is(err, engine.ErrVersion) || errors.Is(err, errGone) { // trying again will not help
+		b, _ := json.Marshal(toBrowser{T: "gone", Error: err.Error()})
 		if ws, err := websocket.Accept(w, r, nil); err == nil {
-			b, _ := json.Marshal(toBrowser{T: "gone", Error: engine.ErrVersion.Error()})
 			ws.Write(r.Context(), websocket.MessageText, b)
 			ws.Close(websocket.StatusNormalClosure, "")
 		}

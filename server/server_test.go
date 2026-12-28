@@ -261,3 +261,15 @@ func TestCheating(t *testing.T) {
 		t.Errorf("resting in the wild: %d", c)
 	}
 }
+
+// A page that asks for a game that was deleted is told so, or it would ask for ever.
+func TestGameGone(t *testing.T) {
+	ws, err := newHost(t).browser("Ann").dial("nothing")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ws.CloseNow()
+	if _, b, err := ws.Read(context.Background()); err != nil || !strings.Contains(string(b), `"gone"`) {
+		t.Errorf("got %s, %v", b, err)
+	}
+}
