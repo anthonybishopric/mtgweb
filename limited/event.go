@@ -48,6 +48,13 @@ func (m *Match) won(p int) bool {
 	return m.Wins[p] >= need
 }
 
+// Rival is another seat, played outside the matches as often as the person likes.
+type Rival struct {
+	Seat  int    `json:"seat"`
+	Games [3]int `json:"games"`          // won, lost and drawn
+	Game  string `json:"game,omitempty"` // being played now
+}
+
 // Commander is the kind of event that a cube is drafted for.
 const Commander = "commander"
 
@@ -84,6 +91,7 @@ type Event struct {
 	Rounds  int          `json:"rounds"`            // how many matches there are
 	Order   []int        `json:"order,omitempty"`   // the opponents to come
 	Given   int          `json:"given,omitempty"`   // how many cards everybody began with
+	Rivals  []Rival      `json:"rivals,omitempty"`  // those met outside the matches
 }
 
 var (
@@ -233,10 +241,14 @@ func (e *Event) build(cards Cards) {
 	}
 }
 
+// Built reports whether the computer players have decks, which they do from the
+// end of the draft on. A person who leaves before that has nobody to play.
+func (e *Event) Built() bool { return len(e.Seats) > 1 && len(e.Seats[1].Deck) > 0 }
+
 // SetDeck stores the person's deck and its commanders, which may change between
-// games.
+// games, and after the event for those against rivals.
 func (e *Event) SetDeck(deck []string, leads []engine.Lead, cards Cards) error {
-	if e.Stage != "build" && e.Stage != "play" {
+	if e.Stage != "build" && e.Stage != "play" && !(e.Stage == "over" && e.Built()) {
 		return errStage
 	}
 	f := e.Format()
@@ -296,9 +308,36 @@ func (e *Event) Next() (*Match, error) {
 	return &e.Matches[len(e.Matches)-1], nil
 }
 
+// Rival is the record against another seat outside the matches. Such games can be
+// played from when the person has a deck, and after the event is over.
+func (e *Event) Rival(seat int) (*Rival, error) {
+	if !e.Built() || len(e.Seats[0].Deck) == 0 {
+		return nil, errors.New("build a deck first")
+	}
+	if seat < 1 || seat >= len(e.Seats) {
+		return nil, errors.New("nobody sits there")
+	}
+	i := slices.IndexFunc(e.Rivals, func(r Rival) bool { return r.Seat == seat })
+	if i < 0 {
+		i = len(e.Rivals)
+		e.Rivals = append(e.Rivals, Rival{Seat: seat})
+	}
+	return &e.Rivals[i], nil
+}
+
 // Result records who won a game: 0 for the person, 1 for the opponent, -1 for a
-// draw, which is played again. It reports false if the game is not the current one.
+// draw, which a match plays again. It reports false if the game is not a current one.
 func (e *Event) Result(game string, winner int) bool {
+	if game == "" {
+		return false
+	}
+	for i := range e.Rivals {
+		if r := &e.Rivals[i]; r.Game == game {
+			r.Game = ""
+			r.Games[(winner+3)%3]++
+			return true
+		}
+	}
 	if len(e.Matches) == 0 {
 		return false
 	}

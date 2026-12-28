@@ -148,7 +148,7 @@ a { color: var(--act); } a.button { display: block; text-align: center; text-dec
 .sheet.mid { max-width: 46rem; } .past { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .past button { width: 100%; display: grid; grid-template-columns: 1fr auto 6.5rem; gap: 1rem; align-items: center; text-align: left; } .past small { display: block; color: var(--dim); font-weight: 400; } .past .what { min-width: 0; } .past .score { text-align: right; font-variant-numeric: tabular-nums; }
 .cols.deck { align-items: start; } .cols.deck .cards { max-height: none; overflow: visible; }
-.matches { padding: 0; list-style: none; display: grid; gap: 4px; } .matches li { display: flex; justify-content: space-between; background: var(--panel); padding: .6rem .8rem; }
+.matches, .rivals { padding: 0; list-style: none; display: grid; gap: 4px; } .matches li, .rivals li { display: flex; justify-content: space-between; background: var(--panel); padding: .6rem .8rem; } .rivals li { align-items: center; gap: .8rem; } .rivals small { color: var(--dim); } .vs { display: flex; align-items: center; gap: .8rem; flex: none; font-variant-numeric: tabular-nums; }
 
 .brief, .more { display: none; }
 .menu-duel { width: 34rem; } .menu-duel .log { max-height: 26vh; background: var(--ink); padding: 8px; } .menu-duel .bar { margin: 0; } .menu-duel h3, .menu-duel p { margin: 0; } .menu-duel .opts { gap: 10px; font-size: 1rem; }

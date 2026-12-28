@@ -91,17 +91,41 @@ func chooseAttackers(g *engine.Game, p int, ids []int, aggression int) (out []in
 			out = append(out, a)
 		}
 	}
-	// Enough for the win even if every untapped blocker stops one attacker.
-	free, dmg := len(blockers), 0
+	if aggression > 0 && overwhelming(g, p, ids, len(blockers)) {
+		return ids
+	}
+	return
+}
+
+// overwhelming reports whether an attack with everything is enough for the win
+// even if every untapped blocker stops one attacker.
+func overwhelming(g *engine.Game, p int, ids []int, blockers int) bool {
+	dmg := 0
 	byPower := slices.Clone(ids)
 	slices.SortFunc(byPower, func(x, y int) int { return g.Chars(y).P - g.Chars(x).P })
 	for i, a := range byPower {
-		if i >= free {
+		if i >= blockers {
 			dmg += max(0, g.Chars(a).P)
 		}
 	}
-	if aggression > 0 && dmg >= g.S.Players[1-p].Life {
-		return ids
+	return dmg >= g.S.Players[1-p].Life
+}
+
+// attacks lists the attacks worth playing forward, in the order to do so: on a
+// crowded table or a slow phone there may be no time for more than the first two.
+// Those are to stay at home and what a sensible player would do, which is to
+// attack with everything if that wins.
+func attacks(g *engine.Game, p int, ids []int) (out [][]int) {
+	add := func(try []int) {
+		if !slices.ContainsFunc(out, func(x []int) bool { return slices.Equal(x, try) }) {
+			out = append(out, try)
+		}
+	}
+	for _, aggression := range []int{0, 3, 5, 4, 2, 1} {
+		add(chooseAttackers(g, p, ids, aggression))
+	}
+	for _, id := range ids {
+		add([]int{id})
 	}
 	return
 }

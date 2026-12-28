@@ -1,7 +1,9 @@
 package ai
 
 import (
+	"errors"
 	"math/rand"
+	"os"
 	"testing"
 	"time"
 
@@ -47,5 +49,32 @@ func TestSearchBeatsInstinct(t *testing.T) {
 	t.Logf("won %d of %d", wins, n)
 	if wins < n*6/10 {
 		t.Errorf("the search won only %d of %d games", wins, n)
+	}
+}
+
+// A player with a hundred creatures against two blockers attacks, even with no
+// time to think about it.
+func TestStandoff(t *testing.T) {
+	b, err := os.ReadFile("testdata/standoff.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g, err := engine.Load(data.Load().DB, b)
+	if errors.Is(err, engine.ErrVersion) {
+		t.Skip("the game was saved by an older version")
+	} else if err != nil {
+		t.Fatal(err)
+	}
+	ais := [2]*Player{{Seat: 0, Budget: time.Millisecond}, {Seat: 1, Budget: time.Millisecond}}
+	turn := g.S.Turn
+	for i := 0; g.D != nil && i < 200 && g.S.Turn < turn+4; i++ {
+		p := g.D.Player
+		sim, ok := g.ViewFor(p, nil).Open(data.Load().DB)
+		if g.Submit(p, ais[p].Decide(sim, ok)) != nil {
+			g.Submit(p, engine.Answer{Picks: []int{0}})
+		}
+	}
+	if !g.S.Over || g.S.Winner != 0 {
+		t.Errorf("the game goes on in turn %d", g.S.Turn)
 	}
 }

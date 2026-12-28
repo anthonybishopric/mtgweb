@@ -130,6 +130,45 @@ func TestMatches(t *testing.T) {
 	if e.Stage != "over" || won != 2 || lost != 1 || len(seen) != 3 {
 		t.Errorf("%s, won %d, lost %d, opponents %v", e.Stage, won, lost, seen)
 	}
+
+	// The table can still be played, with another deck even, and the event stays as it was.
+	if err := e.SetDeck(append(Build(pool), "Forest"), nil, look); err != nil {
+		t.Error(err)
+	}
+	for _, seat := range []int{0, 8, -1} {
+		if _, err := e.Rival(seat); err == nil {
+			t.Errorf("seat %d can be played", seat)
+		}
+	}
+	for _, x := range [][2]int{{5, 0}, {5, 1}, {2, 0}, {5, -1}, {5, 0}} {
+		r, err := e.Rival(x[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		r.Game = "r"
+		if !e.Result("r", x[1]) || e.Result("r", x[1]) || e.Result("", x[1]) {
+			t.Fatal("a result was counted wrongly")
+		}
+	}
+	if len(e.Rivals) != 2 || e.Rivals[0].Games != [3]int{2, 1, 1} || e.Rivals[1].Games != [3]int{1, 0, 0} {
+		t.Errorf("rivals are %+v", e.Rivals)
+	}
+	if w, l := e.Record(); e.Stage != "over" || w != won || l != lost || e.Games() != [3]int{4, 3, 1} {
+		t.Errorf("the event became %s, %d to %d", e.Stage, w, l)
+	}
+}
+
+// Whoever leaves in the middle of the draft has nobody to play.
+func TestDropped(t *testing.T) {
+	s := data.Sets()[0]
+	e, err := NewEvent("draft", "Ann", []*Set{s, s, s}, rand.New(rand.NewPCG(3, 4)), cards())
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.Drop()
+	if _, err := e.Rival(1); err == nil || e.SetDeck(slices.Repeat([]string{"Plains"}, 40), nil, cards()) == nil {
+		t.Error("there is a game after all")
+	}
 }
 
 // What the AI advises depends on what has been drafted, not only on the ratings.

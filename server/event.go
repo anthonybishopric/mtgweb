@@ -87,11 +87,14 @@ type eventView struct {
 	Lost    int                      `json:"lost"`
 	Games   [3]int                   `json:"games"`            // won, lost and drawn
 	Colors  []string                 `json:"colors,omitempty"` // of everybody's deck, once it is over
+	Built   bool                     `json:"built"`            // the others have decks to play against
+	Rivals  []limited.Rival          `json:"rivals"`           // those met outside the matches
 }
 
 func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 	v := &eventView{ID: id, Kind: e.Kind, Stage: e.Stage, Round: e.Round, Pool: e.Seats[0].Pool, Deck: e.Seats[0].Deck,
-		Cards: map[string]*limited.Card{}, Matches: e.Matches, Rounds: e.Rounds, Format: e.Format(), Given: e.Given, Games: e.Games()}
+		Cards: map[string]*limited.Card{}, Matches: e.Matches, Rounds: e.Rounds, Format: e.Format(), Given: e.Given, Games: e.Games(),
+		Built: e.Built(), Rivals: e.Rivals}
 	v.Won, v.Lost = e.Record()
 	for _, c := range e.Sets {
 		x := setInfo{Code: c, Name: s.setName(c)}
@@ -109,6 +112,9 @@ func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 	if v.Matches == nil {
 		v.Matches = []limited.Match{}
 	}
+	if v.Rivals == nil {
+		v.Rivals = []limited.Rival{}
+	}
 	for _, p := range slices.Concat(v.Pack, v.Pool) {
 		v.Cards[p.Set+"|"+p.Name] = s.limitedCard(p.Set, p.Name)
 	}
@@ -116,7 +122,8 @@ func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 		v.Seats = append(v.Seats, x.Name)
 		if v.Format.Leads {
 			var l []engine.Lead
-			if i == 0 || e.Stage == "over" || slices.ContainsFunc(e.Matches, func(m limited.Match) bool { return m.Seat == i }) {
+			if i == 0 || e.Stage == "over" || slices.ContainsFunc(e.Matches, func(m limited.Match) bool { return m.Seat == i }) ||
+				slices.ContainsFunc(e.Rivals, func(r limited.Rival) bool { return r.Seat == i }) {
 				l = x.Leads
 			}
 			v.Leads = append(v.Leads, l)
@@ -352,14 +359,35 @@ func (s *Server) doPlay(p *store.Player, id string, e *limited.Event, _ json.Raw
 	if err != nil {
 		return nil, userError{err}
 	}
-	if m.Game == "" || !s.playable(m.Game) {
-		me, other, life := e.Seats[0], e.Seats[m.Seat], e.Format().Life
-		if m.Game, err = s.newGame(meta{Player: [2]string{p.ID, p.ID}, AI: 1, For: "event", Ref: id},
-			[2]engine.Seat{{Name: p.Name, Deck: me.Deck, Leads: me.Leads, Life: life}, {Name: other.Name, Deck: other.Deck, Leads: other.Leads, Life: life}}); err != nil {
+	return s.eventGame(p, id, e, m.Seat, &m.Game)
+}
+
+// doRival starts a game against one of the others that does not count towards
+// the event, or returns the one being played.
+func (s *Server) doRival(p *store.Player, id string, e *limited.Event, in json.RawMessage) (any, error) {
+	var m struct{ Seat int }
+	if json.Unmarshal(in, &m) != nil {
+		return nil, fail("bad request")
+	}
+	r, err := e.Rival(m.Seat)
+	if err != nil {
+		return nil, userError{err}
+	}
+	return s.eventGame(p, id, e, r.Seat, &r.Game)
+}
+
+// eventGame makes sure that game is one against a seat that can be played.
+func (s *Server) eventGame(p *store.Player, id string, e *limited.Event, seat int, game *string) (any, error) {
+	if *game == "" || !s.playable(*game) {
+		me, other, life := e.Seats[0], e.Seats[seat], e.Format().Life
+		g, err := s.newGame(meta{Player: [2]string{p.ID, p.ID}, AI: 1, For: "event", Ref: id},
+			[2]engine.Seat{{Name: p.Name, Deck: me.Deck, Leads: me.Leads, Life: life}, {Name: other.Name, Deck: other.Deck, Leads: other.Leads, Life: life}})
+		if err != nil {
 			return nil, err
 		}
+		*game = g
 	}
-	return map[string]string{"game": m.Game}, nil
+	return map[string]string{"game": *game}, nil
 }
 
 func (s *Server) doDrop(_ *store.Player, _ string, e *limited.Event, _ json.RawMessage) (any, error) {
@@ -367,7 +395,7 @@ func (s *Server) doDrop(_ *store.Player, _ string, e *limited.Event, _ json.RawM
 	return nil, nil
 }
 
-// settleMatch counts a finished game towards its match.
+// settleMatch counts a finished game towards its match, or against its rival.
 func (s *Server) settleMatch(rm *room) error {
 	id := rm.meta.Player[0]
 	defer s.lockUser(id)()

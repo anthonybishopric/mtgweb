@@ -44,13 +44,9 @@ func (a *Player) Decide(g *engine.Game, simulate bool) engine.Answer {
 	}
 	switch d.Kind {
 	case "attack":
-		ids := optionCards(d)
 		tries := []engine.Answer{}
-		for lvl := 0; lvl <= 5; lvl++ {
-			tries = append(tries, attackAnswer(d, chooseAttackers(g, a.Seat, ids, lvl)))
-		}
-		for _, id := range ids {
-			tries = append(tries, attackAnswer(d, []int{id}))
+		for _, ids := range attacks(g, a.Seat, optionCards(d)) {
+			tries = append(tries, attackAnswer(d, ids))
 		}
 		return a.best(g, tries, deadline)
 	case "block":
@@ -82,14 +78,19 @@ func attackAnswer(d *engine.Decision, ids []int) engine.Answer {
 	return a
 }
 
+// best plays each answer forward and returns the one that leads to the most. It
+// compares two at least, however long that takes: the first may be to do nothing.
 func (a *Player) best(g *engine.Game, tries []engine.Answer, deadline time.Time) engine.Answer {
 	best, top := tries[0], -1<<60
 	for i, t := range tries {
-		if i > 0 && time.Now().After(deadline) {
+		if i > 1 && time.Now().After(deadline) {
 			break
 		}
 		if v, _, ok := a.play(g, []engine.Answer{t}); ok && v > top {
 			best, top = t, v
+			if v >= 1000000-g.S.Turn*100 { // it wins this turn
+				break
+			}
 		}
 	}
 	return best
@@ -141,7 +142,10 @@ func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []a
 	}
 	start := time.Now()
 	for i := 0; i < 600 && !f.S.Over && f.S.Turn <= end; i++ {
-		if i%8 == 7 && time.Since(start) > 2*a.Budget { // a crowded table: judge what there is so far
+		// On a crowded table, judge what there is so far, but not an attack before
+		// it has done its damage.
+		fought := g.D.Kind != "attack" || f.S.Turn > g.S.Turn || f.S.Phase >= engine.Main2
+		if i%8 == 7 && fought && time.Since(start) > 2*a.Budget {
 			break
 		}
 		if !f.StepSim() {

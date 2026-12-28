@@ -263,6 +263,19 @@ func past() {
 	js(`document.querySelector('.past button').click()`)
 	wait(`document.querySelector('.cols.deck .cards button')`)
 	shot("past-deck")
+	// Another game with this deck, against somebody from the table.
+	js(`document.querySelector('details:has(.rivals)').open=true;document.querySelector('.rivals li:nth-child(4) button').click()`)
+	wait(`document.querySelector('.ask .buttons button')`)
+	chromedp.Run(ctx, chromedp.Reload())
+	click("Past decks")
+	wait(`document.querySelector('.past button')`)
+	js(`document.querySelector('.past button').click()`)
+	wait(`document.querySelector('.rivals')`)
+	js(`document.querySelector('details:has(.rivals)').open=true`)
+	shot("rivals")
+	click("Return to the game")
+	wait(`document.querySelector('.ask .buttons button')`)
+	fmt.Println("played the table")
 }
 
 func limited() {

@@ -53,6 +53,7 @@ export function limited(screen, go) {
       h('p', null, leads.length ? title(e) + '. ' : '', e.format.games > 1 ? `Matches: ${e.won} won, ${e.lost} lost. ` : '', `Games: ${e.games[0]} won, ${e.games[1]} lost, ${e.games[2]} drawn.`),
       e.stage === 'play' && h('div.buttons', null, btn('Continue this event', () => overview(e), '.main')),
       e.matches.length ? h('ol.matches', null, ...matchRows(e)) : null,
+      rivals(e, x => deckView(x, back)),
       h('div.cols.deck', null,
         h('section', null, h('h2', null, `Deck, ${e.deck.length} cards`), curve(deck),
           ...(leads.length ? [h('h3', null, 'Commander'), h('ul.cards', null, ...leads.map(n => line(n, 1)))] : []), ...groups(deck)),
@@ -62,6 +63,25 @@ export function limited(screen, go) {
   const need = m => m.need || 2;
   const matchRows = e => e.matches.map((m, i) => h('li', null, h('b', null, `Match ${i + 1}: ${e.seats[m.seat]}`, leadNames(e.leads?.[m.seat]) && h('small', null, ' with ' + leadNames(e.leads[m.seat]))),
     h('span', null, (need(m) > 1 ? `${m.wins[0]} to ${m.wins[1]}, ` : '') + (m.drawn ? `${m.drawn} drawn, ` : '') + (m.wins[0] >= need(m) ? 'won' : m.wins[1] >= need(m) ? 'lost' : m.game ? 'a game is waiting' : 'not over'))));
+
+  /** Everybody else at the table, to play as often as one likes. again shows the screen this is on. */
+  function rivals(e, again) {
+    if (!e.built || !e.deck?.length) return null;
+    const row = (name, seat) => {
+      const r = e.rivals.find(x => x.seat === seat) || { games: [0, 0, 0] };
+      const lead = leadNames(e.leads?.[seat]), colors = [...(e.colors?.[seat] || '')].filter(c => 'WUBRG'.includes(c));
+      const play = async () => {
+        const x = await api(`event/${e.id}/rival`, { seat });
+        go.duel(x.out.game, async () => { e = await api('event/' + e.id); again(e); });
+      };
+      return h('li', null, h('span', null, h('b', null, name), ' ', ...colors.map(pip), lead && h('small', null, ' with ' + lead)),
+        h('span.vs', null, r.games.some(Boolean) && h('span', { title: 'Games won, lost and drawn' }, r.games.join('–')),
+          btn(r.game ? 'Return to the game' : r.games.some(Boolean) ? 'Play again' : 'Play', play)));
+    };
+    const all = h('ol.rivals', null, ...e.seats.slice(1).map((n, i) => row(n, i + 1)));
+    const note = h('p.muted', null, 'Play this deck against anyone you drafted with, as often as you like. These games are counted here and not in the event.');
+    return e.stage === 'over' ? h('section', null, h('h2', null, 'Play the table'), note, all) : h('details', null, h('summary', null, 'Practice against the table'), note, all);
+  }
 
   /** Cards by sort, each with its heading. leads are listed first, on their own. */
   function groups(cards, leads = []) {
@@ -207,13 +227,13 @@ export function limited(screen, go) {
       h('p', null, e.stage === 'over' ? `The event is over: ${e.won} won, ${e.lost} lost.` : e.format.games > 1 ? `${e.rounds} matches, each the best of three games.` : `${e.rounds} matches of one game each.`),
       leadNames(e.leads?.[0]) && h('p', null, 'Your commander: ', h('b', null, leadNames(e.leads[0]))),
       rows.length ? h('ol.matches', null, ...rows) : null,
-      e.colors ? h('p.muted', null, 'At the table: ' + e.seats.map((s, i) => `${s} (${e.colors[i] || 'no deck'})`).join(', ')) : null,
       h('div.buttons', null,
         e.stage === 'play' && btn(now?.game ? 'Return to the game' : fresh ? `Play match ${e.matches.length + 1}` : 'Next game', play, '.main'),
-        e.stage === 'play' && !now?.game && btn('Change your deck', () => build(e)),
+        (e.stage === 'play' ? !now?.game : e.built) && btn('Change your deck', () => build(e)),
         e.deck?.length && btn('See your deck', () => deckView(e, () => overview(e))),
         btn('Back', () => lobby(e.kind), e.stage === 'over' ? '.main' : ''),
-        e.stage === 'play' && btn('Drop out', async () => { if (confirm('Leave this event for good?')) await show((await api(`event/${e.id}/drop`, {})).event); }, '.quiet'))));
+        e.stage === 'play' && btn('Drop out', async () => { if (confirm('Leave this event for good?')) await show((await api(`event/${e.id}/drop`, {})).event); }, '.quiet')),
+      rivals(e, overview)));
   }
 
   return { lobby, open, history };

@@ -140,6 +140,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/event/{id}/pick", s.event(s.doPick))
 	m.HandleFunc("POST /api/event/{id}/deck", s.event(s.doEventDeck))
 	m.HandleFunc("POST /api/event/{id}/play", s.event(s.doPlay))
+	m.HandleFunc("POST /api/event/{id}/rival", s.event(s.doRival))
 	m.HandleFunc("POST /api/event/{id}/drop", s.event(s.doDrop))
 	m.HandleFunc("POST /api/lobby", s.user(s.handleInvite))
 	m.HandleFunc("POST /api/lobby/join", s.user(s.handleJoin))

@@ -95,6 +95,37 @@ func TestEvent(t *testing.T) {
 	if len(e.Matches) != 3 || e.Won+e.Lost != 3 {
 		t.Errorf("%d games gave %+v", games, e.Matches)
 	}
+	// A game against one of the others counts there and nowhere else.
+	won, lost, played := e.Won, e.Lost, e.Games
+	if c := b.do("POST", "/api/event/"+e.ID+"/rival", map[string]any{"seat": 0}, nil); c != 422 {
+		t.Errorf("a game against oneself: %d", c)
+	}
+	b.must("POST", "/api/event/"+e.ID+"/rival", map[string]any{"seat": 6}, &r)
+	rival := r.Out.Game
+	b.must("POST", "/api/event/"+e.ID+"/rival", map[string]any{"seat": 6}, &r)
+	if r.Out.Game != rival || rival == "" {
+		t.Fatal("a second game was started")
+	}
+	ws, err := b.dial(rival)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := &client{b: b, db: data.Load().DB, ais: map[int]*ai.Player{}, last: map[int]*engine.View{}, ws: ws}
+	giveUp, _ := json.Marshal(fromBrowser{T: "concede", Seat: 0})
+	if err := ws.Write(t.Context(), websocket.MessageText, giveUp); err != nil {
+		t.Fatal(err)
+	}
+	for v := c.last[0]; v == nil || !v.State.Over; v = c.last[0] {
+		if _, err := c.next(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	ws.CloseNow()
+	e = eventView{}
+	b.must("GET", "/api/event/"+r.Event.ID, nil, &e)
+	if len(e.Rivals) != 1 || e.Rivals[0] != (limited.Rival{Seat: 6, Games: [3]int{0, 1, 0}}) || e.Won != won || e.Lost != lost || e.Games != played || e.Stage != "over" {
+		t.Errorf("after a game with a rival: %+v, %s", e.Rivals, e.Stage)
+	}
 	var all []struct{ Stage string }
 	b.must("GET", "/api/events", nil, &all)
 	if len(all) != 1 || all[0].Stage != "over" {
