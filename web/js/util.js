@@ -39,6 +39,9 @@ export const guard = f => async (...a) => {
   try { return await f(...a); } catch (e) { console.error(e); toast(e.message); }
 };
 
+/** A button whose handler may be async. */
+export const btn = (text, onclick, cls = '') => h('button' + cls, { type: 'button', onclick: guard(onclick) }, text);
+
 export function setting(key, fallback) {
   try { return JSON.parse(localStorage.getItem('mtgweb.' + key)) ?? fallback; } catch { return fallback; }
 }

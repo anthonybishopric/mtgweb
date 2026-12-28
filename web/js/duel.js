@@ -2,11 +2,13 @@
 // clicks into answers. All rules live on the server; this only offers what the
 // current decision lists.
 import { h, toast, wait, calm, dialog, setting, setSetting } from './util.js';
-import { learn, face, drawCard, previewOn, hidePreview, cardButton } from './cards.js';
+import { learn, face, defOf, symbols, drawCard, previewOn, hidePreview, cardButton } from './cards.js';
 
 const Z = { NONE: 0, LIBRARY: 1, HAND: 2, FIELD: 3, GRAVE: 4, EXILE: 5, STACK: 6 };
 const PHASES = [['Upkeep', [0, 1]], ['Draw', [2]], ['Main 1', [3]], ['Attack', [4, 5]], ['Block', [6]], ['Damage', [7, 8, 9]], ['Main 2', [10]], ['End', [11, 12]]];
 const COUNTERS = { P1P1: '+1/+1', M1M1: '−1/−1' };
+const MARKS = { ring: 'Ring', speed: 'speed', blessing: 'city’s blessing', dungeons: 'dungeons done' };
+const WHERE = { 1: 'library', 2: 'hand', 4: 'graveyard', 5: 'exile' };
 
 export function duel(root, gameId, { onLeave }) {
   let ws, worker, closed = false, retry = 500;
@@ -59,6 +61,7 @@ export function duel(root, gameId, { onLeave }) {
       retry = 500;
       const m = JSON.parse(e.data);
       if (m.t === 'error') { toast(m.error); return; }
+      if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
       if (m.ai) { think(m.view); return; }
       queue.push(m.view);
       drain();
@@ -141,7 +144,7 @@ export function duel(root, gameId, { onLeave }) {
       e = h('button', { type: 'button', onclick: () => clickCard(id) });
       e.dataset.id = id;
       e.def = null; // not drawn yet; '' is a hidden card
-      previewOn(e, () => face(view?.state.cards[id]?.def), () => describe(id));
+      previewOn(e, () => face(defOf(view?.state.cards[id])), () => describe(id));
       els.set(id, e);
     }
     return e;
@@ -153,7 +156,7 @@ export function duel(root, gameId, { onLeave }) {
     const c = view.state.cards[id];
     const cnt = Object.entries(c.cnt || {}).map(([k, n]) => `${n} ${COUNTERS[k] || k.toLowerCase()} counter${n > 1 ? 's' : ''}`);
     const creature = now.types?.includes('Creature');
-    return [creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
+    return [creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, ...(c.mark || '').split(' ').filter(m => m && !m.startsWith('door')), now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
   }
 
   function layout(v) {
@@ -186,7 +189,10 @@ export function duel(root, gameId, { onLeave }) {
       if (r.life.textContent !== '' && +r.life.textContent !== pl.life && !calm()) r.life.animate({ scale: [1.6, 1] }, { duration: 350, easing: 'ease-out' });
       r.life.textContent = pl.life;
       r.name.textContent = pl.name;
-      r.counts.textContent = `${pl.hand.length} in hand` + (pl.poison ? ` · ${pl.poison} poison` : '');
+      r.counts.textContent = [`${pl.hand.length} in hand`, pl.poison && `${pl.poison} poison`, ...Object.entries(pl.cnt || {}).map(([k, n]) => n && `${n} ${k.toLowerCase()}`),
+        s.monarch === p + 1 && 'monarch', s.holder === p + 1 && 'initiative', ...Object.entries(pl.marks || {}).filter(([k, n]) => n && MARKS[k]).map(([k, n]) => MARKS[k] + (n > 1 || k === 'speed' ? ' ' + n : '')),
+        pl.dungeon && face(pl.dungeon)?.name].filter(Boolean).join(' · ');
+      r.bar.title = r.counts.textContent;
       r.bar.classList.toggle('active', s.active === p);
       r.library.replaceChildren(h('span', null, String(pl.lib.length)));
       const top = pl.grave.at(-1);
@@ -210,10 +216,11 @@ export function duel(root, gameId, { onLeave }) {
     for (const [id, e] of els) {
       const c = s.cards[id];
       if (!c || !e.isConnected) continue;
-      if (e.def !== (c.def || '')) {
-        const flip = e.def === '' && c.def;
-        drawCard(e, face(c.def));
-        e.def = c.def || '';
+      const def = defOf(c);
+      if (e.def !== def) {
+        const flip = e.def != null && def;
+        drawCard(e, face(def));
+        e.def = def;
         if (flip && !calm()) e.animate({ rotate: ['y 90deg', 'y 0deg'] }, { duration: 260, easing: 'ease-out' });
       }
       dress(id, e, c, v);
@@ -240,10 +247,12 @@ export function duel(root, gameId, { onLeave }) {
     }
     $.phases.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', PHASES[i][1].includes(s.phase)));
     $.phases.classList.toggle('mine', s.active === me);
+    $.table.classList.toggle('night', s.day === 'night');
+    $.table.classList.toggle('day', s.day === 'day');
     drawLines();
   }
 
-  const rank = n => { const e = n.dataset?.id != null ? n : n.lastElementChild; const f = face(view.state.cards[e.dataset.id].def); return f?.types.includes('Land') ? 0 : 1; };
+  const rank = n => { const e = n.dataset?.id != null ? n : n.lastElementChild; const f = face(defOf(view.state.cards[e.dataset.id])); return f?.types.includes('Land') ? 0 : 1; };
 
   function dress(id, e, c, v) {
     const now = v.now[id];
@@ -252,18 +261,20 @@ export function duel(root, gameId, { onLeave }) {
     const atk = (v.state.attacks || []).some(a => a.card.i === id);
     e.classList.toggle('attacking', atk);
     e.classList.toggle('mine', c.ctl === me);
-    e.setAttribute('aria-label', face(c.def)?.name || 'Hidden card');
+    e.setAttribute('aria-label', face(defOf(c))?.name || 'Hidden card');
     e.querySelector('.badges')?.remove();
     if (!now || c.zone !== Z.FIELD) return;
     const pt = e.querySelector('.pt');
     if (now.types?.includes('Creature')) {
       const p = pt || e.appendChild(h('span.pt'));
       p.textContent = `${now.p}/${now.t - (c.dmg || 0)}`;
-      const base = (face(c.def)?.pt || '').split('/').map(Number);
+      const base = (face(defOf(c))?.pt || '').split('/').map(Number);
       p.classList.toggle('hurt', !!c.dmg);
       p.classList.toggle('up', now.p > base[0] || now.t > base[1]);
+    } else if (c.cnt?.LOYALTY || c.cnt?.DEFENSE) {
+      (pt || e.appendChild(h('span.pt'))).textContent = c.cnt.LOYALTY || c.cnt.DEFENSE;
     } else pt?.remove();
-    const b = Object.entries(c.cnt || {}).map(([k, n]) => h('i', null, `${COUNTERS[k] || k.toLowerCase()}${n > 1 ? ' ×' + n : ''}`));
+    const b = Object.entries(c.cnt || {}).filter(([k]) => k !== 'LOYALTY' && k !== 'DEFENSE').map(([k, n]) => h('i', null, `${COUNTERS[k] || k.toLowerCase()}${n > 1 ? ' ×' + n : ''}`));
     if (b.length) e.append(h('span.badges', null, ...b));
   }
 
@@ -286,7 +297,7 @@ export function duel(root, gameId, { onLeave }) {
         banner(e.p === me ? 'Your turn' : v.state.players[e.p].name + "'s turn");
         await pause(500);
       } else if (e.m === 'SpellCast' && e.p !== me) {
-        await announce(v.state.cards[e.c.i]?.def, pause);
+        await announce(defOf(v.state.cards[e.c.i]), pause);
       } else if (e.m === 'Attacks') {
         const a = whereIs(e.c);
         a?.animate({ translate: ['0 0', `0 ${e.p === me ? -14 : 14}px`] }, { duration: 160, fill: 'forwards', composite: 'add' }).finished.then(x => { setTimeout(() => x.cancel(), 500); });
@@ -306,6 +317,8 @@ export function duel(root, gameId, { onLeave }) {
       } else if (e.m === 'LifeLost' && events[i + 1]?.m !== 'DamageDone') {
         float((e.p === me ? $.me : $.opp).bar, '−' + e.n, 'loss');
         await pause(150);
+      } else if (e.m === 'Reveal' && e.p !== me) {
+        for (const def of (e.defs || []).slice(0, 4)) await announce(def, pause);
       } else if (e.m === 'Countered') {
         toast(`${e.text} was countered`);
       } else if (e.m === 'Regenerated') {
@@ -367,7 +380,8 @@ export function duel(root, gameId, { onLeave }) {
       Ability: () => `${who} uses ${n(e.c)}`, Trigger: () => e.text, Attacks: () => `${n(e.c)} attacks`, Blocks: () => `${n(e.c)} blocks ${n(e.tg)}`,
       DamageDone: () => `${n(e.src)} deals ${e.n} to ${n(e.tg)}`, LifeGained: () => `${who} gains ${e.n} life`, Discarded: () => `${who} discards ${n(e.c)}`,
       Sacrificed: () => `${who} sacrifices ${n(e.c)}`, Countered: () => `${e.text} is countered`, Fizzle: () => `${e.text} has no legal target`, GameOver: () => e.text,
-      Regenerated: () => `${n(e.c)} regenerates`,
+      Regenerated: () => `${n(e.c)} regenerates`, Reveal: () => `${who} shows ${(e.defs || []).map(d => face(d)?.name).join(', ')}`,
+      RoomEntered: () => `${who} enters ${e.text}`, DungeonCompleted: () => `${who} completes a dungeon`,
       ChangesZone: () => e.from === Z.FIELD && e.to === Z.GRAVE ? `${n(e.c)} goes to the graveyard` : null,
     }[e.m]?.();
     if (!text) return;
@@ -379,13 +393,13 @@ export function duel(root, gameId, { onLeave }) {
   function refNameIn(r, v) {
     if (r.k === 'p') return v.state.players[r.i].name;
     if (r.k === 's') return v.state.stack?.find(i => i.id === r.i)?.text || 'a spell';
-    return face(v.state.cards[r.i]?.def)?.name || 'a card';
+    return face(defOf(v.state.cards[r.i]))?.name || 'a card';
   }
   const refName = r => refNameIn(r, view);
 
   // ---- asking
 
-  const button = (text, f, cls = '') => h('button' + cls, { type: 'button', onclick: f }, text);
+  const button = (text, f, cls = '') => h('button' + cls, { type: 'button', onclick: f }, ...symbols(text));
 
   function ask() {
     const d = decision;
@@ -398,7 +412,7 @@ export function duel(root, gameId, { onLeave }) {
       if (view && !view.state.over) $.prompt.textContent = view.waiting === me ? '' : `${view.state.players[1 - me].name} is thinking…`;
       return;
     }
-    $.prompt.textContent = d.prompt;
+    $.prompt.replaceChildren(...symbols(d.prompt));
     if (d.kind === 'mulligan') {
       $.buttons.append(button('Keep', () => answer({ picks: [0] }), '.main'), button('Mulligan', () => answer({ picks: [1] })));
       return;
@@ -414,6 +428,11 @@ export function duel(root, gameId, { onLeave }) {
     if (d.kind === 'priority') {
       d.options.forEach(o => o.ref && mark(o.ref));
       const s = view.state;
+      // What can be played from somewhere that is not in sight.
+      d.options.forEach((o, i) => {
+        const c = o.ref?.k === 'c' && s.cards[o.ref.i];
+        if (c && !shown(o.ref.i)) $.buttons.append(button(`${o.label}${WHERE[c.zone] ? ' (from ' + WHERE[c.zone] + ')' : ''}`, () => answer({ picks: [i] })));
+      });
       const responding = s.stack?.length;
       const next = responding ? 'Let it resolve' : s.active !== me ? 'Pass' : s.phase === 3 ? 'To combat' : s.phase === 10 ? 'End turn' : 'Continue';
       $.buttons.append(button(next, () => answer({ picks: [0] }), '.main'));
@@ -421,8 +440,14 @@ export function duel(root, gameId, { onLeave }) {
       return;
     }
     // attack, and every kind of "choose"
-    const onTable = d.options.every(o => o.ref && (o.ref.k !== 'c' ? true : els.get(o.ref.i)?.isConnected && view.state.cards[o.ref.i].zone !== Z.GRAVE && view.state.cards[o.ref.i].def));
-    if (onTable && d.options.length) {
+    const same = new Set(d.options.map(o => o.ref && o.ref.k + o.ref.i)).size < d.options.length; // such as how much of the damage one target gets
+    const onTable = !same && d.options.every(o => o.ref && (o.ref.k !== 'c' || shown(o.ref.i)));
+    if (d.why === 'order') {
+      d.options.forEach((o, i) => $.buttons.append(button((picked.includes(i) ? picked.indexOf(i) + 1 + '. ' : '') + o.label, () => pick(i), picked.includes(i) ? '.main' : '')));
+      const b = button('Done', () => answer({ picks: picked }), '.main');
+      b.disabled = picked.length < d.min;
+      $.buttons.append(b);
+    } else if (onTable && d.options.length) {
       d.options.forEach((o, i) => mark(o.ref, picked.includes(i) || d.kind === 'attack' && o.n === 1, d.harm && d.why === 'target'));
       if (d.kind === 'attack') {
         const n = d.options.filter((o, i) => picked.includes(i) || o.n === 1).length;
@@ -434,14 +459,41 @@ export function duel(root, gameId, { onLeave }) {
         b.disabled = !ok;
         $.buttons.append(b);
       }
-    } else if (d.options.some(o => o.ref?.k === 'c')) {
+    } else if (!same && d.options.every(o => o.ref?.k === 'c')) {
       $.buttons.append(button('Choose cards…', picker, '.main'));
       picker();
+    } else if (d.options.length > 24 && d.max === 1) {
+      longList(d);
     } else {
       d.options.forEach((o, i) => $.buttons.append(button(o.label, () => pick(i), picked.includes(i) ? '.main' : '')));
-      if (d.max > 1) $.buttons.append(button('Confirm', () => answer({ picks: picked }), '.main'));
+      if (d.max > 1 || d.min === 0) {
+        const b = button(picked.length ? 'Confirm' : 'None', () => answer({ picks: picked }), '.main');
+        b.disabled = picked.length < d.min;
+        $.buttons.append(b);
+      }
     }
     if (d.cancel) $.buttons.append(button('Take back', () => answer({ cancel: true }), '.quiet'));
+  }
+
+  /** Whether a card can be clicked where it is. */
+  const shown = id => {
+    const c = view.state.cards[id];
+    return els.get(id)?.isConnected && c.zone !== Z.GRAVE && !!defOf(c);
+  };
+
+  /** A choice among many names or numbers, narrowed down by typing. */
+  function longList(d) {
+    const box = h('input', { type: 'search', placeholder: 'Type to search', 'aria-label': d.prompt });
+    const list = h('div.buttons.tall.long');
+    const draw = () => {
+      const q = box.value.toLowerCase();
+      const hits = d.options.map((o, i) => [o.label, i]).filter(([l]) => l.toLowerCase().includes(q));
+      hits.sort((a, b) => b[0].toLowerCase().startsWith(q) - a[0].toLowerCase().startsWith(q));
+      list.replaceChildren(...hits.slice(0, 40).map(([l, i]) => button(l, () => answer({ picks: [i] }))));
+    };
+    box.oninput = draw;
+    draw();
+    $.buttons.append(box, list);
   }
 
   function mark(ref, on, harm) {
@@ -468,8 +520,7 @@ export function duel(root, gameId, { onLeave }) {
     const go = button('Choose none', () => { open.close(); answer({ picks: [...sel] }); }, '.main');
     const update = () => { go.textContent = sel.size ? `Choose ${sel.size}` : d.min ? `Choose ${d.min}` : 'Choose none'; go.disabled = sel.size < d.min; };
     const cards = d.options.map((o, i) => {
-      const def = view.state.cards[o.ref.i]?.def;
-      const b = cardButton(def, { onclick: () => {
+      const b = cardButton(defOf(view.state.cards[o.ref.i]), { onclick: () => {
         if (sel.has(i)) sel.delete(i); else { if (sel.size >= d.max) { if (d.max !== 1) return; sel.clear(); cards.forEach(c => c.classList.remove('picked')); } sel.add(i); }
         b.classList.toggle('picked', sel.has(i));
         update();
@@ -482,7 +533,7 @@ export function duel(root, gameId, { onLeave }) {
 
   function showPile(p) {
     const pl = view.state.players[p];
-    const list = (t, ids) => ids.length ? [h('h3', null, t), h('div.grid', null, ...ids.toReversed().map(id => cardButton(view.state.cards[id].def, { onclick: () => {
+    const list = (t, ids) => ids.length ? [h('h3', null, t), h('div.grid', null, ...ids.toReversed().map(id => cardButton(defOf(view.state.cards[id]), { onclick: () => {
       if (decision?.kind === 'priority' && decision.options.some(o => o.ref?.i === id)) { d.close(); clickCard(id); }
     } })))] : [];
     const d = dialog(h('h2', null, pl.name), ...(pl.grave.length + pl.exile.length ? [...list('Graveyard', pl.grave), ...list('Exile', pl.exile)] : [h('p', null, 'Nothing here yet.')]),
@@ -495,9 +546,10 @@ export function duel(root, gameId, { onLeave }) {
     if (!c) return;
     if (d?.kind === 'block') {
       if (d.options.some(o => o.ref.i === id)) {
-        if (pairs.some(p => p[0] === id)) pairs = pairs.filter(p => p[0] !== id);
+        const o = d.options.find(o => o.ref.i === id), n = pairs.filter(p => p[0] === id).length;
+        if (n >= Math.min(o.n || 1, o.can.length)) pairs = pairs.filter(p => p[0] !== id);
         else blocker = blocker === id ? null : id;
-      } else if (blocker != null && d.options.find(o => o.ref.i === blocker).can.includes(id)) {
+      } else if (blocker != null && d.options.find(o => o.ref.i === blocker).can.includes(id) && !pairs.some(p => p[0] === blocker && p[1] === id)) {
         pairs = [...pairs, [blocker, id]];
         blocker = null;
       }
@@ -510,7 +562,7 @@ export function duel(root, gameId, { onLeave }) {
       return;
     }
     if (opts.length === 1) { pick(opts[0][1]); return; }
-    const m = dialog(h('h2', null, face(c.def).name), h('div.buttons.tall', null, ...opts.map(([o, i]) => button(o.label, () => { m.close(); pick(i); })), button('Never mind', () => m.close(), '.quiet')));
+    const m = dialog(h('h2', null, face(defOf(c)).name), h('div.buttons.tall', null, ...opts.map(([o, i]) => button(o.label, () => { m.close(); pick(i); })), button('Never mind', () => m.close(), '.quiet')));
   }
   function clickPlayer(p) {
     const i = decision?.options.findIndex(o => o.ref?.k === 'p' && o.ref.i === p) ?? -1;

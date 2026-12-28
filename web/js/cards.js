@@ -1,28 +1,45 @@
 // Card faces: reading them from scripts, and drawing them.
 import { h, api, setting } from './util.js';
 
-const faces = new Map(); // by definition key
+const HIDDEN = { name: 'Face-down creature', cost: '', types: 'Creature', pt: '2/2', text: 'Nobody but its controller knows what this is.', colors: 0, token: true };
+const faces = new Map([['facedown', HIDDEN], ['facedown ward', { ...HIDDEN, text: HIDDEN.text + '\nWard {2}' }]]); // by definition key
 
 /** Reads what a card looks like from its script. */
 export function learn(defs) {
   for (const [key, src] of Object.entries(defs || {})) {
-    const f = { name: '', cost: '', types: '', pt: '', text: '', colors: 0, token: key.startsWith('token:') };
-    for (const line of src.split('\n')) {
-      const i = line.indexOf(':');
-      const v = line.slice(i + 1);
-      switch (line.slice(0, i)) {
-        case 'Name': f.name = v; break;
-        case 'ManaCost': f.cost = v === 'no cost' ? '' : v; break;
-        case 'Types': f.types = v; break;
-        case 'PT': f.pt = v; break;
-        case 'Oracle': f.text = v.replaceAll('\\n', '\n'); break;
-        case 'Colors': f.named = v; break;
+    const sides = src.split(/^ALTERNATE$/m).map((text, side) => {
+      const f = { name: '', cost: '', types: '', pt: '', text: '', colors: 0, token: key.startsWith('token:'), back: side > 0 };
+      for (const line of text.split('\n')) {
+        const i = line.indexOf(':');
+        const v = line.slice(i + 1);
+        switch (line.slice(0, i)) {
+          case 'Name': f.name = v; break;
+          case 'Art': f.art = v; break;
+          case 'ManaCost': f.cost = v === 'no cost' ? '' : v; break;
+          case 'Types': f.types = v; break;
+          case 'PT': f.pt = v; break;
+          case 'Loyalty': case 'Defense': f.loy = v; break;
+          case 'Oracle': f.text = v.replaceAll('\\n', '\n'); break;
+          case 'Colors': f.named = v; break;
+          case 'AlternateMode': f.mode = v; break;
+        }
       }
+      f.colors = colorsOf(f);
+      return f;
+    });
+    faces.set(key, sides[0]);
+    if (sides[1]?.name) {
+      sides[0].other = sides[1];
+      sides[1].other = sides[0];
+      sides[1].art = sides[0].art;
+      sides[1].flips = /DoubleFaced|Modal/.test(sides[0].mode || '');
+      faces.set(key + '//2', sides[1]);
     }
-    f.colors = colorsOf(f);
-    faces.set(key, f);
   }
 }
+
+/** The definition a card in a game has now: another card's, or its other side. */
+export const defOf = c => c?.as || (c?.def ? c.def + (c.side === 1 ? '//2' : '') : '');
 
 const LETTERS = 'WUBRG';
 function colorsOf(f) {
@@ -65,16 +82,15 @@ export function pip(sym) {
 
 export const costPips = cost => h('span.cost', null, ...cost.split(' ').filter(Boolean).map(pip));
 
-/** Rules text with {G} and {T} drawn as symbols. */
-export function rules(text) {
-  return text.split('\n').map(p => h('p', null, ...p.split(/(\{[^}]+\})/).filter(Boolean).map(t => t[0] === '{' ? pip(t.slice(1, -1)) : t)));
-}
+/** Text with {G} and {T} drawn as symbols. */
+export const symbols = text => text.split(/(\{[^}]+\})/).filter(Boolean).map(t => t[0] === '{' ? pip(t.slice(1, -1)) : t);
+export const rules = text => text.split('\n').map(p => h('p', null, ...symbols(p)));
 
 /** Art comes from Scryfall straight to the browser, unless it is switched off. */
 export function art(f) {
-  if (!f || f.token || !setting('art', true)) return null;
+  if (!f?.art || !setting('art', true)) return null;
   const img = h('img', { alt: '', loading: 'lazy', decoding: 'async', draggable: false, onerror: () => img.remove() });
-  img.src = 'https://api.scryfall.com/cards/named?format=image&version=art_crop&exact=' + encodeURIComponent(f.name);
+  img.src = `https://cards.scryfall.io/art_crop/${f.flips ? 'back' : 'front'}/${f.art[0]}/${f.art[1]}/${f.art}.jpg`;
   return img;
 }
 
@@ -86,7 +102,7 @@ export function drawCard(el, f) {
     h('span.top', null, h('b', null, f.name), costPips(f.cost)),
     h('span.art', null, art(f)),
     h('span.type', null, f.types.replace(/^(Basic|Legendary) /, '')),
-    ...(f.pt ? [h('span.pt', null, f.pt)] : []),
+    ...(f.pt || f.loy ? [h('span.pt', null, f.pt || f.loy)] : []),
   );
 }
 
@@ -106,13 +122,14 @@ export function previewOn(el, getFace, getExtra) {
     const extra = getExtra?.();
     const card = h('div');
     card.className = 'big ' + frameColor(f);
-    card.append(
+    card.append(...[
       h('div.top', null, h('b', null, f.name), costPips(f.cost)),
       h('div.art', null, art(f)),
       h('div.type', null, f.types),
       h('div.rules', null, ...rules(f.text || ''), extra ? h('p.now', null, extra) : null),
-      ...(f.pt ? [h('div.pt', null, f.pt)] : []),
-    );
+      f.other ? h('div.other', null, h('b', null, f.other.name, ' ', costPips(f.other.cost)), h('small', null, f.other.types + (f.other.pt ? ' ' + f.other.pt : '')), ...rules(f.other.text || '')) : null,
+      ...(f.pt || f.loy ? [h('div.pt', null, f.pt || f.loy)] : []),
+    ].filter(Boolean));
     box.replaceChildren(card);
     box.hidden = false;
     const r = el.getBoundingClientRect();

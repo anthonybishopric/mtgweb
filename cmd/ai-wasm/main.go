@@ -1,7 +1,8 @@
 //go:build js && wasm
 
 // Command ai-wasm is the computer opponent, compiled for a Web Worker. It
-// exports one function: aiDecide(viewJSON, budgetMs) returns the answer as JSON.
+// exports aiDecide(viewJSON, budgetMs), which returns an answer as JSON, and
+// aiDraft, which advises on drafting.
 package main
 
 import (
@@ -11,6 +12,7 @@ import (
 
 	"github.com/anthonybishopric/mtgweb/ai"
 	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/limited"
 )
 
 func main() {
@@ -19,7 +21,7 @@ func main() {
 	js.Global().Set("aiDecide", js.FuncOf(func(_ js.Value, args []js.Value) (out any) {
 		defer func() {
 			if r := recover(); r != nil {
-				out = js.ValueOf(map[string]any{"error": js.ValueOf("the AI failed").String()})
+				out = map[string]any{"error": "the AI failed"}
 			}
 		}()
 		var v engine.View
@@ -52,6 +54,27 @@ func main() {
 			return map[string]any{"error": err.Error()}
 		}
 		return string(a)
+	}))
+	// aiDraft(op, json) gives the drafting AI's opinion: "rank" sorts the cards of
+	// a pack for a pool, "build" makes a deck of a pool.
+	js.Global().Set("aiDraft", js.FuncOf(func(_ js.Value, args []js.Value) (out any) {
+		defer func() {
+			if r := recover(); r != nil {
+				out = map[string]any{"error": "the AI failed"}
+			}
+		}()
+		var in struct{ Pack, Pool []*limited.Card }
+		if err := json.Unmarshal([]byte(args[1].String()), &in); err != nil {
+			return map[string]any{"error": err.Error()}
+		}
+		var a any
+		if args[0].String() == "rank" {
+			a = limited.Rank(in.Pack, in.Pool)
+		} else {
+			a = limited.Build(in.Pool)
+		}
+		b, _ := json.Marshal(a)
+		return string(b)
 	}))
 	js.Global().Call("aiReady")
 	select {}

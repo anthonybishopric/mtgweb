@@ -4,7 +4,12 @@ importScripts('/wasm_exec.js');
 let ready = false;
 const queue = [];
 
-function decide({ view, budget }) {
+function decide({ op, id, data, view, budget }) {
+  if (op) {
+    const out = aiDraft(op, JSON.stringify(data));
+    postMessage(typeof out === 'string' ? { id, result: JSON.parse(out) } : { id, error: out.error });
+    return;
+  }
   const out = aiDecide(JSON.stringify(view), budget);
   if (typeof out === 'string') postMessage({ seq: view.decision.seq, answer: JSON.parse(out) });
   else postMessage({ seq: view.decision.seq, error: out.error });

@@ -1,6 +1,8 @@
 // Screens and the way between them.
-import { h, api, guard, toast } from './util.js';
-import { fetchFaces, face, cardButton, costPips, hidePreview, previewOn } from './cards.js';
+import { h, api, btn, guard, toast, dialog } from './util.js';
+import { fetchFaces, face, cardButton, hidePreview } from './cards.js';
+import { deckEditor } from './decks.js';
+import { limited } from './limited.js';
 import { duel } from './duel.js';
 import { overworld } from './map.js';
 
@@ -14,7 +16,8 @@ function screen(...kids) {
   hidePreview();
   app.replaceChildren(...kids);
 }
-const btn = (text, onclick, cls = '') => h('button' + cls, { type: 'button', onclick: guard(onclick) }, text);
+let config = {};
+const drafts = limited(screen, { home: () => home(), duel: (id, back) => toDuel(id, back) });
 
 const home = guard(async () => {
   let me;
@@ -24,12 +27,19 @@ const home = guard(async () => {
   screen(h('div.sheet.home', null,
     h('h1', null, 'Mtgweb'),
     h('p', null, `Welcome back, ${me.name}.`),
+    me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
     adv && h('p.muted', null, `${adv.wins} wins, ${adv.gold} gold, ${(adv.beaten || []).length} of 5 castles cleared`),
     h('div.menu', null,
-      adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => adv.duel ? toDuel(adv.duel.game, toMap) : toMap(), '.main'),
-      btn(adv ? 'Start a new adventure' : 'Start an adventure', () => { if (!adv || confirm('This replaces your current adventure. Continue?')) return newAdventure(); }, adv ? '' : '.main'),
+      btn('Draft and sealed', drafts.lobby, '.main'),
+      adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => adv.duel ? toDuel(adv.duel.game, toMap) : toMap()),
+      btn(adv ? 'Start a new adventure' : 'Start an adventure', () => { if (!adv || confirm('This replaces your current adventure. Continue?')) return newAdventure(); }),
       btn('Play against a friend', () => lobby(!!adv)),
       ...(me.games || []).filter(g => g !== adv?.duel?.game).slice(0, 5).map(g => btn('Rejoin game ' + g.slice(0, 4), () => toDuel(g, home)))),
+    h('div.buttons', null, btn('Change name', () => rename(me.name), '.quiet'), btn(me.guest ? 'Leave this guest' : `Sign out (${me.email})`, async () => {
+      if (me.guest && !confirm('Nobody can get back to a guest who leaves. Leave anyway?')) return;
+      await api('signout', {});
+      await home();
+    }, '.quiet')),
   ));
 });
 
@@ -37,11 +47,20 @@ function signIn() {
   const name = h('input', { id: 'name', maxLength: 24, required: true, autocomplete: 'nickname' });
   screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await home(); }) },
     h('h1', null, 'Mtgweb'),
-    h('p', null, 'Walk a world of five colours, duel what you meet, and build a deck from what you win.'),
+    h('p', null, 'Draft any set, or walk a world of five colours and build a deck from what you win.'),
+    config.google ? h('a.button.main', { href: '/auth/google' }, 'Continue with Google') : null,
+    config.google ? h('p.muted', null, 'Or play as a guest, and sign up later without losing anything.') : null,
     h('label', { htmlFor: 'name' }, 'What should we call you?'), name,
-    h('button.main', { type: 'submit' }, 'Begin'),
-    h('p.muted', null, 'Your progress is kept with this browser. There is no password.')));
-  name.focus();
+    h('button' + (config.google ? '' : '.main'), { type: 'submit' }, config.google ? 'Play as a guest' : 'Begin'),
+    config.google ? null : h('p.muted', null, 'Your progress is kept with this browser. There is no password.')));
+  if (!config.google) name.focus();
+}
+
+function rename(now, title = 'Change your name') {
+  const name = h('input', { id: 'name', maxLength: 24, required: true, value: now, autocomplete: 'nickname' });
+  const d = dialog(h('form', { onsubmit: guard(async e => { e.preventDefault(); await api('name', { name: name.value }); d.close(); await home(); }) },
+    h('h2', null, title), h('label', { htmlFor: 'name' }, 'What should we call you?'), name, h('div.buttons', null, h('button.main', { type: 'submit' }, 'Save'))));
+  name.select();
 }
 
 const COLORS = { White: 'w', Blue: 'u', Black: 'b', Red: 'r', Green: 'g' };
@@ -131,54 +150,25 @@ async function town(place) {
 // ---- decks
 
 const PRICE = { L: 0, C: 4, U: 13, R: 46, M: 106 };
-const BASICS = ['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'];
 
 async function deckScreen(back, selling) {
   let { save } = await api('adventure');
-  let deck = count(save.deck);
-  await fetchFaces([...Object.keys(save.cards), ...save.deck, ...BASICS]);
-  let query = '', dirty = false;
-  const search = h('input', { type: 'search', placeholder: 'Name, type or rules text', 'aria-label': 'Search your collection', oninput: () => { query = search.value.toLowerCase(); draw(); } });
-  const left = h('ul.cards'), right = h('ul.cards'), size = h('b'), curve = h('div.curve'), spare = h('h2');
-  const byCost = (a, b) => (face(a).cmc - face(b).cmc) || a.localeCompare(b);
-  const line = (name, n, onclick, extra) => {
-    const f = face(name);
-    const b = h('button', { type: 'button', onclick }, h('span.n', null, String(n)), h('span.nm', null, name), f.pt ? h('small', null, f.pt) : null, costPips(f.cost));
-    b.classList.add('r-' + (f.rarity || 'C'));
-    previewOn(b, () => f);
-    return h('li', null, b, extra);
-  };
-  function draw() {
-    const total = sum(deck);
-    size.textContent = total + ' cards';
-    size.className = total < 40 ? 'dear' : '';
-    const lands = Object.entries(deck).filter(([n]) => face(n).types.includes('Land'));
-    const costs = [0, 0, 0, 0, 0, 0, 0];
-    for (const [n, k] of Object.entries(deck)) if (!face(n).types.includes('Land')) costs[Math.min(6, face(n).cmc)] += k;
-    const top = Math.max(...costs, 1);
-    curve.replaceChildren(...costs.map((n, i) => h('span', { title: `${n} cards of cost ${i}${i === 6 ? ' or more' : ''}` }, h('i', { style: `height:${n / top * 44}px` }), `${i}${i === 6 ? '+' : ''}`)), h('span.lands', null, `${lands.reduce((a, [, k]) => a + k, 0)} lands`));
-    left.replaceChildren(...Object.keys(deck).sort(byCost).map(n => line(n, deck[n], () => { if (!--deck[n]) delete deck[n]; dirty = true; hidePreview(); draw(); })));
-    const free = Object.keys(save.cards).map(n => [n, save.cards[n] - (deck[n] || 0)])
-      .filter(([n, k]) => k > 0 && !BASICS.includes(n) && (!query || (n + face(n).types + face(n).text).toLowerCase().includes(query)));
-    spare.textContent = `Collection (${free.reduce((a, [, k]) => a + k, 0)} spare)`;
-    right.replaceChildren(...(query ? [] : BASICS.map(n => line(n, '∞', () => add(n)))), ...free.sort((a, b) => byCost(a[0], b[0])).map(([n, k]) => line(n, k, () => add(n),
-      selling && btn(`Sell ${PRICE[face(n).rarity]}`, async () => {
-        if (dirty) await store();
-        save = (await api('adventure/town', { do: 'sell', card: n })).save;
-        draw();
-      }, '.sell'))));
-  }
-  function add(n) { deck[n] = (deck[n] || 0) + 1; dirty = true; hidePreview(); draw(); }
-  async function store() {
-    save = (await api('adventure/deck', { deck: Object.entries(deck).flatMap(([n, k]) => Array(k).fill(n)) })).save;
-    dirty = false;
-  }
-  screen(h('div.sheet.wide.decks', null,
-    h('header.bar', null, h('h1', null, 'Deck'), h('div.buttons', null, btn('Save and close', async () => { await store(); await back(); }, '.main'), btn('Close without saving', () => { if (!dirty || confirm('Discard your changes?')) return back(); }, '.quiet'))),
-    h('div.cols', null, h('section', null, h('h2', null, 'In your deck, ', size), curve, left), h('section', null, spare, search, right))));
-  draw();
+  screen(await deckEditor({
+    title: 'Deck', owned: save.cards, deck: save.deck, back,
+    save: async deck => { save = (await api('adventure/deck', { deck })).save; },
+    extra: selling && ((n, ed) => btn(`Sell ${PRICE[face(n).rarity]}`, async () => {
+      await ed.store();
+      save = (await api('adventure/town', { do: 'sell', card: n })).save;
+      ed.own(save.cards);
+    }, '.sell')),
+  }));
 }
-const count = l => l.reduce((m, c) => { m[c] = (m[c] || 0) + 1; return m; }, {});
-const sum = m => Object.values(m).reduce((a, b) => a + b, 0);
 
-home();
+guard(async () => {
+  config = await api('config');
+  const q = new URLSearchParams(location.search);
+  history.replaceState(null, '', '/');
+  await home();
+  if (q.has('welcome')) rename((await api('me')).name, 'Welcome');
+  if (q.get('signin') === 'failed') toast('Signing in with Google did not work. Please try again.');
+})();
