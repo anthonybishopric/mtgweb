@@ -2198,12 +2198,17 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 	}()
 
 	hidden := a.P.is("Hidden") || from != "Battlefield" && !a.P.has("Defined")
-	if a.P.has("ValidTgts") || a.P.has("Defined") && !a.P.has("ChangeType") || !hidden && !a.P.has("ChangeType") {
+	// With a ChangeType, cards are looked for, and a target is the player to whom they belong.
+	if !a.P.has("ChangeType") && (a.P.has("ValidTgts") || a.P.has("Defined") || !hidden) {
 		if !g.optional(rc, a, rc.you) {
 			return
 		}
 		var ids []int
-		for _, r := range g.subjects(rc, a, "Self") {
+		what := g.subjects(rc, a, "Self")
+		if a.P.is("Hidden") && a.P.has("Defined") { // the target only has a say in it
+			what = g.defined(rc, a.P["Defined"])
+		}
+		for _, r := range what {
 			if r.K == "s" { // a spell put somewhere without countering it
 				if i := slices.IndexFunc(s.Stack, func(it Item) bool { return it.ID == r.I && it.Kind == "spell" }); i >= 0 {
 					r = s.Stack[i].Src
@@ -2235,11 +2240,18 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		return
 	}
 	for _, p := range g.players(rc, a, "You") {
+		aimed := a.P.has("ValidTgts")
 		who := p
+		if aimed && !a.P.has("DefinedPlayer") {
+			who = rc.you
+		}
 		for _, r := range g.defined(rc, a.P["Chooser"]) {
 			if r.K == "p" {
 				who = r.I
 			}
+		}
+		if aimed && who != p && zoneIn(from, Hand) {
+			g.reveal(p, s.Players[p].Hand, 0)
 		}
 		var picked []int
 		n := g.amount(rc, a.P.or("ChangeNum", "1"))
@@ -2259,7 +2271,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			}
 			n := min(n, len(ids))
 			lo := n
-			if zoneIn(from, Library) && !a.P.is("Mandatory") || a.P.has("Optional") || a.P.is("AnyNumber") || a.P.is("Hidden") && !a.P.is("Mandatory") {
+			if zoneIn(from, Library) && !a.P.is("Mandatory") || a.P.has("Optional") || a.P.is("AnyNumber") || (aimed || a.P.is("Hidden")) && !a.P.is("Mandatory") {
 				lo = 0
 			}
 			if a.P.is("AtRandom") {
