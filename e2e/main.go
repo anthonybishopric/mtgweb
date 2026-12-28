@@ -100,7 +100,7 @@ const move = `(()=>{
 	const p=document.querySelector('.prompt').textContent;
 	if(dl){const c=dl.querySelector('.grid .card:not(.picked)');if(c&&(dl.querySelector('.main').disabled||!dl.querySelector('.picked'))){c.click();}
 		dl.querySelector('.buttons button:not(:disabled)').click();return 'dialog '+p}
-	const b=[...document.querySelectorAll('.ask button:not(:disabled)')];
+	const b=[...document.querySelectorAll('.ask .buttons button:not(:disabled)')];
 	if(!b.length&&!document.querySelector('.can'))return 'wait '+p;
 	const all=b.find(x=>x.textContent==='Select all'); if(all){all.click();document.querySelector('.ask .main').click();return 'attack'}
 	if(/^Your main/.test(p)){const c=[...document.querySelectorAll('.zone .card.can'),...document.querySelectorAll('.hand:not(.opp) .card.can')].find(c=>!window.tried?.includes(c.dataset.id+p)); if(c){(window.tried??=[]).push(c.dataset.id+p);const z=c.closest('.zone');c.click();return (z?'command ':'play ')+c.getAttribute('aria-label')}}
@@ -129,6 +129,9 @@ func duel(name string) {
 		time.Sleep(200 * time.Millisecond)
 		if i == 20 || i == 80 {
 			shot(fmt.Sprintf("%s-%d", name, i))
+		}
+		if i == 80 && *phone {
+			menu(name)
 		}
 		if strings.HasPrefix(r, "OVER") {
 			shot(name + "-over")
@@ -220,7 +223,33 @@ func commander() {
 	wait(`document.querySelector('.matches')`)
 	shot("event")
 	fmt.Println(js(`document.querySelector('.matches').innerText`))
+	if *phone { // where giving up is in the menu
+		click("Play match 2")
+		wait(`document.querySelector('.ask .buttons button')`)
+		js(`window.confirm=()=>true;document.querySelector('.more').click()`)
+		wait(`document.querySelector('.menu-duel .opts')`)
+		click("Concede")
+		wait(`[...document.querySelectorAll('dialog h2')].some(x=>x.textContent==='Defeat')&&!document.querySelector('.menu-duel')&&document.querySelector('aside .opts')`)
+		click("Continue")
+		wait(`document.querySelectorAll('.matches li').length===2`)
+	}
 	past()
+}
+
+// menu looks at what a phone has no room for, in the middle of a game.
+func menu(name string) {
+	if js(`!!document.querySelector('dialog')`) == "true" {
+		return
+	}
+	js(`document.querySelector('.more').click()`)
+	wait(`document.querySelector('.menu-duel .log li')`)
+	shot(name + "-menu")
+	js(`document.querySelectorAll('.sides2 button')[1].click()`)
+	wait(`document.querySelectorAll('dialog').length===2`)
+	shot(name + "-grave")
+	js(`document.querySelectorAll('dialog')[1].close();document.querySelector('.menu-duel').close()`)
+	wait(`!document.querySelector('dialog')&&document.querySelector('aside .log li')`)
+	fmt.Println("looked at the menu")
 }
 
 // past looks at the deck that was just played, from the list of all.

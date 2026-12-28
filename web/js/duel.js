@@ -8,6 +8,7 @@ const Z = { NONE: 0, LIBRARY: 1, HAND: 2, FIELD: 3, GRAVE: 4, EXILE: 5, STACK: 6
 const PHASES = [['Upkeep', [0, 1]], ['Draw', [2]], ['Main 1', [3]], ['Attack', [4, 5]], ['Block', [6]], ['Damage', [7, 8, 9]], ['Main 2', [10]], ['End', [11, 12]]];
 const COUNTERS = { P1P1: '+1/+1', M1M1: '−1/−1' };
 const MARKS = { ring: 'Ring', speed: 'speed', blessing: 'city’s blessing', dungeons: 'dungeons done' };
+const SORTS = [['Creature', 'creatures'], ['Instant', 'instants'], ['Sorcery', 'sorceries'], ['Artifact', 'artifacts'], ['Enchantment', 'enchantments'], ['Planeswalker', 'planeswalkers'], ['Battle', 'battles'], ['Land', 'lands']];
 const WHERE = { 1: 'library', 2: 'hand', 4: 'graveyard', 5: 'exile', 9: 'command zone' };
 
 export function duel(root, gameId, { onLeave }) {
@@ -17,6 +18,7 @@ export function duel(root, gameId, { onLeave }) {
   let picked = [], pairs = [], blocker = null;
   let lastSeq = -1;
   let yieldTurn = -1;             // pass everything until this turn is over
+  let menu = null;                // the open menu, on a phone
   let claimAt = null, claimTimer; // when the win can be claimed from somebody who left
   const els = new Map();          // card id -> element, kept across redraws
   const queue = [];
@@ -28,7 +30,8 @@ export function duel(root, gameId, { onLeave }) {
     s.life = h('b.life');
     s.name = h('span.who');
     s.counts = h('span.counts');
-    s.bar = h('button.player.' + who, { type: 'button', onclick: () => clickPlayer(who === 'me' ? me : 1 - me) }, s.life, h('span', null, s.name, s.counts));
+    s.brief = h('span.brief'); // instead of the piles, where there is no room for them
+    s.bar = h('button.player.' + who, { type: 'button', onclick: () => clickPlayer(who === 'me' ? me : 1 - me) }, s.life, h('span', null, s.name, s.counts, s.brief));
     s.lands = h('div.row.lands');
     s.creatures = h('div.row.creatures');
     s.grave = h('button.pile', { type: 'button', title: 'Graveyard', onclick: () => showPile(who === 'me' ? me : 1 - me) });
@@ -50,10 +53,33 @@ export function duel(root, gameId, { onLeave }) {
     h('div.edge', null, $.me.bar, $.hand, h('div.piles', null, $.me.command, $.me.library, $.me.grave)), $.lines);
   const full = h('input', { type: 'checkbox', onchange: () => send({ t: 'full', seat: me, on: full.checked }) });
   const artBox = h('input', { type: 'checkbox', checked: setting('art', true), onchange: () => { setSetting('art', artBox.checked); els.forEach(e => { e.def = null; }); if (view) layout(view); } });
+  const concede = () => { if (view?.state.over) onLeave(); else if (confirm('Concede this duel?')) { menu?.close(); send({ t: 'concede', seat: me }); } };
+  $.opts = h('div.opts', null, h('label', { title: 'Offer priority in every step, not only where it usually matters' }, full, 'Stop at every step'), h('label', null, artBox, 'Card art'),
+    h('button.quiet', { type: 'button', onclick: concede }, 'Concede'));
   root.replaceChildren(h('div.duel', null, $.table, h('aside', null,
-    h('div.ask', null, $.prompt, $.buttons), h('h3', null, 'Stack'), $.stack, h('h3', null, 'Log'), $.log,
-    h('div.opts', null, h('label', { title: 'Offer priority in every step, not only where it usually matters' }, full, 'Stop at every step'), h('label', null, artBox, 'Card art'),
-      h('button.quiet', { type: 'button', onclick: () => { if (view?.state.over) onLeave(); else if (confirm('Concede this duel?')) send({ t: 'concede', seat: me }); } }, 'Concede')))));
+    h('div.ask', null, $.prompt, h('button.more', { type: 'button', ariaLabel: 'Menu', onclick: openMenu }, '☰'), $.buttons), h('h3', null, 'Stack'), $.stack, h('h3', null, 'Log'), $.log, $.opts)));
+
+  // On a phone, a menu holds what is beside the table elsewhere.
+  function openMenu() {
+    if (!view || menu) return;
+    // The log and the options are the same elements, so they are only lent.
+    const lent = [$.log, $.opts].map(e => { const mark = document.createComment(''); e.replaceWith(mark); return () => mark.replaceWith(e); });
+    $.sides = h('div.sides2');
+    menu = dialog(h('header.bar', null, h('h2', null, 'Menu'), button('Close', () => menu.close(), '.main')), $.sides, h('h3', null, 'Log'), $.log, $.opts);
+    menu.classList.add('menu-duel');
+    menu.addEventListener('close', () => { menu = null; lent.forEach(f => f()); });
+    drawMenu();
+    $.log.scrollTop = $.log.scrollHeight;
+  }
+
+  function drawMenu() {
+    if (!menu) return;
+    $.sides.replaceChildren(...[1 - me, me].map(p => {
+      const pl = view.state.players[p], r = p === me ? $.me : $.opp;
+      return h('section', null, h('h3', null, `${pl.name}, ${pl.life} life`), h('p.muted', null, r.counts.textContent + ` · ${pl.lib.length} in library`),
+        button(`Graveyard ${pl.grave.length} · Exile ${pl.exile.length}`, () => showPile(p)));
+    }));
+  }
 
   // ---- talking to the server
 
@@ -207,6 +233,8 @@ export function duel(root, gameId, { onLeave }) {
         s.monarch === p + 1 && 'monarch', s.holder === p + 1 && 'initiative', ...Object.entries(pl.marks || {}).filter(([k, n]) => n && MARKS[k]).map(([k, n]) => MARKS[k] + (n > 1 || k === 'speed' ? ' ' + n : '')),
         pl.dungeon && face(pl.dungeon)?.name].filter(Boolean).join(' · ');
       r.bar.title = r.counts.textContent;
+      const hurt = Math.max(0, ...(s.commanders || []).map(m => m.dmg[p]));
+      r.brief.replaceChildren(...[`Grave ${pl.grave.length}`, `Library ${pl.lib.length}`, pl.poison && `Poison ${pl.poison}`, hurt && `Cmdr ${hurt}/21`].filter(Boolean).map(t => h('span', null, t)));
       r.bar.classList.toggle('active', s.active === p);
       r.library.replaceChildren(h('span', null, String(pl.lib.length)));
       r.command.replaceChildren(...(pl.command || []).map(el));
@@ -263,6 +291,7 @@ export function duel(root, gameId, { onLeave }) {
     }
     $.phases.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', PHASES[i][1].includes(s.phase)));
     $.phases.classList.toggle('mine', s.active === me);
+    drawMenu();
     $.table.classList.toggle('night', s.day === 'night');
     $.table.classList.toggle('day', s.day === 'day');
     drawLines();
@@ -556,8 +585,9 @@ export function duel(root, gameId, { onLeave }) {
 
   function showPile(p) {
     const pl = view.state.players[p];
-    const list = (t, ids) => ids.length ? [h('h3', null, t), h('div.grid', null, ...ids.toReversed().map(id => cardButton(defOf(view.state.cards[id]), { onclick: () => {
-      if (decision?.kind === 'priority' && decision.options.some(o => o.ref?.i === id)) { d.close(); clickCard(id); }
+    const sorts = ids => SORTS.map(([t, many]) => [t, many, ids.filter(id => face(defOf(view.state.cards[id]))?.types.split(' ').includes(t)).length]).filter(x => x[2]).map(([t, many, n]) => `${n} ${n > 1 ? many : t.toLowerCase()}`).join(', ');
+    const list = (t, ids) => ids.length ? [h('h3', null, `${t}, ${ids.length} card${ids.length > 1 ? 's' : ''}`), h('p.muted', null, sorts(ids)), h('div.grid', null, ...ids.toReversed().map(id => cardButton(defOf(view.state.cards[id]), { onclick: () => {
+      if (decision?.kind === 'priority' && decision.options.some(o => o.ref?.i === id)) { d.close(); menu?.close(); clickCard(id); }
     } })))] : [];
     const d = dialog(h('h2', null, pl.name), ...(pl.grave.length + pl.exile.length ? [...list('Graveyard', pl.grave), ...list('Exile', pl.exile)] : [h('p', null, 'Nothing here yet.')]),
       h('div.buttons', null, button('Close', () => d.close(), '.main')));
@@ -636,6 +666,6 @@ export function duel(root, gameId, { onLeave }) {
     clearTimeout(claimTimer);
     removeEventListener('keydown', keys);
     removeEventListener('resize', drawLines);
-    ws.close(); worker?.terminate(); open?.close(); hidePreview();
+    ws.close(); worker?.terminate(); open?.close(); menu?.close(); hidePreview();
   };
 }
