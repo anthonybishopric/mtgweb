@@ -840,6 +840,8 @@ func (g *Game) pay(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref) {
 func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r receipt) {
 	rc := &rctx{src: g.ref(src), you: p}
 	name := g.name(src)
+	defer func(was int) { g.actor = was }(g.actor)
+	g.actor = p
 	r = g.payFor(p, src, c, cancel, sp)
 	if c.Tap {
 		g.tap(src)

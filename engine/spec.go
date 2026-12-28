@@ -258,6 +258,10 @@ func (c *checker) value(kind, v string) {
 		if t := strings.TrimPrefix(v, "+"); t != "Double" && t != "Triple" {
 			c.value("num", v)
 		}
+	case "counterhere":
+		if v != "ExistingCounter" {
+			c.value("counter", v)
+		}
 	case "counterany":
 		if v != "Any" && v != "All" {
 			c.value("counter", v)

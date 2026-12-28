@@ -182,9 +182,11 @@ type Player struct {
 	Lost      int            `json:"lost,omitempty"`   // life this turn
 	Spells    int            `json:"spells,omitempty"` // cast this turn
 	Conceded  bool           `json:"conceded,omitempty"`
-	Turns     int            `json:"turns,omitempty"` // turns taken, this one included
-	Extra     int            `json:"extra,omitempty"` // extra turns to come
-	Spent     int            `json:"spent,omitempty"` // mana spent this turn
+	Turns     int            `json:"turns,omitempty"`  // turns taken, this one included
+	Extra     int            `json:"extra,omitempty"`  // extra turns to come
+	Extras    int            `json:"extras,omitempty"` // extra turns begun, this one included
+	Casts     int            `json:"casts,omitempty"`  // spells cast this game
+	Spent     int            `json:"spent,omitempty"`  // mana spent this turn
 	Dungeon   string         `json:"dungeon,omitempty"`
 	Room      string         `json:"room,omitempty"`
 }

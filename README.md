@@ -81,15 +81,15 @@ A guest who signs up keeps their games, drafts and adventure.
 
 ## Limits
 
-- **30,332 of Forge's 34,240 cards (89%) are playable**, and on average 92% of
-  each booster set, up to Star Trek. The importer drops any card that uses a
+- **30,364 of Forge's 34,240 cards (89%) are playable**, and on average 92% of
+  each booster set (all of Star Trek, the latest). The importer drops any card that uses a
   feature the engine lacks, rather than let it misbehave; boosters leave those
   cards out. To see why cards of a set are missing:
-  `go run ./cmd/forge-import -forge ../forge -why TRK`
+  `go run ./cmd/forge-import -forge ../forge -why BLB`
 - Playable means that every feature a card uses is implemented, not that every
   card has been tested. If one crashes the rules, the server logs it and the game
   goes on without that effect.
-- Games are for two players.
+- Games are for two players, and a player can have at most 250 tokens.
 - Mana payment and the order of simultaneous triggers are mostly automatic.
 - **The AI can be tampered with.** It runs on the player's machine, so a
   determined player can read its hand or make it play badly. The server only
@@ -101,5 +101,5 @@ A guest who signs up keeps their games, drafts and adventure.
 
     make test
     make e2e                               # a draft in Chrome; ARGS=adventure for a duel
-    GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks
+    GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set
     TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite

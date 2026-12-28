@@ -1028,3 +1028,51 @@ func (g *Game) detach(id int) {
 func (g *Game) cantAttach(o, to Ref) bool {
 	return g.anyStatic("CantAttach", func(l *live) bool { return g.about(l, "ValidCard", o) && g.about(l, "Target", to) })
 }
+
+// moreCounters puts more counters of a kind that is already there on permanents and players.
+func (g *Game) moreCounters(rc *rctx, a *Ability, n int) {
+	for _, r := range g.subjects(rc, a, "Self") {
+		var kinds []string
+		put := func(k string) { g.addCounters(r.I, k, n) }
+		if r.K == "p" {
+			pl := &g.S.Players[r.I]
+			if kinds = sortedKeys(pl.Counters); pl.Poison > 0 {
+				kinds = append(kinds, "POISON")
+			}
+			put = func(k string) { g.playerCounters(r.I, k, n) }
+		} else if g.onField(r) {
+			kinds = sortedKeys(g.S.Cards[r.I].Counters)
+		}
+		if len(kinds) == 0 {
+			continue
+		}
+		if a.P.is("EachExistingCounter") {
+			for _, k := range kinds {
+				put(k)
+			}
+			continue
+		}
+		put(kinds[g.chooseN(rc.you, "which counter", g.name(rc.src.I)+": put another counter of which kind?", rc.src, kinds)])
+	}
+}
+
+// assimilate puts cards under a player's control as Borg artifact creatures
+// with a +1/+1 counter.
+func (g *Game) assimilate(rc *rctx, a *Ability) {
+	borg := Effect{Types: []string{"Artifact", "Creature", "Borg"}, Drop: true, Until: "perm", By: rc.you}
+	for _, r := range g.subjects(rc, a, "Self") {
+		if r.K != "c" || g.S.Cards[r.I].Z != r.Z {
+			continue
+		}
+		switch g.S.Cards[r.I].Zone {
+		case Battlefield:
+			forever := a.cloneWith("Duration", "Permanent")
+			borg.Ref = r
+			g.addEffect(borg, rc, forever)
+			g.addEffect(Effect{Ref: r, Ctl: rc.you + 1}, rc, forever)
+			g.addCounters(r.I, "P1P1", 1)
+		case Graveyard, Exile, Hand, Library:
+			g.enter(r.I, rc.you, enterOpts{counters: map[string]int{"P1P1": 1}, fx: []Effect{borg}})
+		}
+	}
+}

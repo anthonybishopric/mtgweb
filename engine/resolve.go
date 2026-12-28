@@ -213,6 +213,7 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 
 // runParts runs an item's effects from the given one on.
 func (g *Game) runParts(it *Item, from int) {
+	defer func(was int) { g.actor = was }(g.actor)
 	for i := from; i < len(it.Parts); i++ {
 		a := g.DB.Get(it.Def).Ability(it.Parts[i].Key)
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: it, part: i}

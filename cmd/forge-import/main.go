@@ -31,7 +31,7 @@ func main() {
 	out := flag.String("out", ".", "path to this repository")
 	top := flag.Int("top", 40, "how many missing features to list")
 	sets := flag.Bool("sets", false, "list how much of each set is playable")
-	flag.StringVar(&whyNot, "why", "", "say why each missing card of this set is missing")
+	flag.StringVar(&whyNot, "why", "", "say why each missing card of this set, or of this file of names, is missing")
 	world := flag.Bool("world", true, "import the adventure as well")
 	scryfall := flag.String("scryfall", "", "Scryfall's oracle cards file (.jsonl.gz), to find card pictures; without it the known ones are kept")
 	flag.Parse()
@@ -39,7 +39,17 @@ func main() {
 		log.Fatal("-forge is required")
 	}
 	res := filepath.Join(*forge, "forge-gui", "res")
+	list, _ := os.ReadFile(whyNot)
 	names, why := importCards(res, *out, readPictures(*scryfall), *top)
+	for _, l := range strings.Split(string(list), "\n") {
+		if n := cardName(l); n != "" && n[0] != '#' && !names[n] {
+			r := strings.Join(why[n], "; ")
+			if r == "" {
+				r = "not in Forge"
+			}
+			fmt.Printf("missing %s: %s\n", n, r)
+		}
+	}
 	importSets(res, *out, names, why, *top, *sets)
 	if *world {
 		importWorld(res, *out, names)

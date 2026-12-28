@@ -130,6 +130,9 @@ func compileNumber(e string) *number {
 	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Amount"); ok {
 		e = "Count$DungeonsCompleted" + r
 	}
+	if e == "Chosen" { // as in "cmcEQChosen"
+		e = "Count$ChosenNumber"
+	}
 	base, rest, _ := strings.Cut(e, "/")
 	// Filters may not contain a slash, so everything after the first is arithmetic.
 	n := compileBase(base)
@@ -351,9 +354,23 @@ func overRefs(what string) func(g *Game, rc *rctx, rs []Ref) int {
 			}
 			return
 		})
+	case "SharesCardTypes": // the most cards that have one type in common
+		return func(g *Game, _ *rctx, rs []Ref) int {
+			most := 1
+			for _, t := range cardTypes {
+				n := 0
+				for _, r := range rs {
+					if r.K == "c" && g.charsLast(r).Is(t) {
+						n++
+					}
+				}
+				most = max(most, n)
+			}
+			return most
+		}
 	case "CardTypes":
 		return distinct(func(g *Game, r Ref) (out []string) {
-			for _, t := range []string{"Artifact", "Battle", "Creature", "Enchantment", "Instant", "Land", "Planeswalker", "Sorcery", "Kindred"} {
+			for _, t := range cardTypes {
 				if g.charsLast(r).Is(t) {
 					out = append(out, t)
 				}
@@ -454,7 +471,13 @@ func compileBase(e string) *number {
 	if err != nil || f == nil {
 		return badNumber(e)
 	}
-	n.f = func(g *Game, rc *rctx) int { return f(g, rc, who(g, rc)) }
+	n.f = func(g *Game, rc *rctx) int {
+		rs := who(g, rc)
+		if kind == "ExiledWith" { // cards that have left exile no longer count
+			rs = slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return g.S.Cards[r.I].Zone != Exile || g.S.Cards[r.I].Z != r.Z })
+		}
+		return f(g, rc, rs)
+	}
 	return n
 }
 
@@ -501,6 +524,10 @@ func compileCount(arg string) *number {
 		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return opp.Lost })
 	case "YouDrewThisTurn":
 		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Drawn })
+	case "YourExtraTurns":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Extras })
+	case "YouCastThisGame":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Casts })
 	case "YourTurns":
 		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Turns })
 	case "AttackersDeclared":

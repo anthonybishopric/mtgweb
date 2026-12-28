@@ -17,21 +17,35 @@ import (
 
 var basics = []string{"Plains", "Island", "Swamp", "Mountain", "Forest"}
 
-// randomDeck is two colours of random playable cards.
+// randomDeck is two colours of random playable cards. With SET=TRK in the
+// environment it is three colours of that set's cards, the dearest ones too.
 func randomDeck(r *rand.Rand) (deck []string) {
 	c := data.Load()
-	a, b := r.Intn(5), r.Intn(5)
-	ok := uint8(1<<a | 1<<b)
+	names, colors, most := c.Names, r.Perm(5)[:2], 6
+	if code := os.Getenv("SET"); code != "" {
+		names, colors, most = nil, r.Perm(5)[:3], 9
+		for _, s := range data.Sets() {
+			for _, k := range []string{"C", "U", "R", "M"} {
+				if s.Code == code {
+					names = append(names, s.Cards[k]...)
+				}
+			}
+		}
+	}
+	ok := uint8(0)
+	for _, k := range colors {
+		ok |= 1 << k
+	}
 	for len(deck) < 24 {
-		n := c.Names[r.Intn(len(c.Names))]
+		n := names[r.Intn(len(names))]
 		d := c.DB.Get(n)
-		if d.Is("Land") || d.Colors&^ok != 0 || d.Cost.CMC() > 6 {
+		if d.Is("Land") || d.Colors&^ok != 0 || d.Cost.CMC() > most {
 			continue
 		}
 		deck = append(deck, n)
 	}
 	for i := range 17 {
-		deck = append(deck, basics[[]int{a, b}[i%2]])
+		deck = append(deck, basics[colors[i%len(colors)]])
 	}
 	return
 }
@@ -93,7 +107,7 @@ func TestSelfPlay(t *testing.T) {
 			ais := [2]*Player{{Seat: 0, Budget: 60 * time.Millisecond}, {Seat: 1, Budget: 60 * time.Millisecond}}
 			blind := 0
 			moves := 0
-			for ; g.D != nil && moves < 3000; moves++ {
+			for ; g.D != nil && moves < 12000; moves++ {
 				if g.AtStep() && g.D.Kind == "priority" {
 					check(t, g)
 				}

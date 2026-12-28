@@ -79,6 +79,11 @@ func (g *Game) copyChanges(rc *rctx, a *Ability) (e Effect) {
 	return
 }
 
+// changes reports whether a copy effect makes the copy any different.
+func (e *Effect) changes() bool {
+	return e.KW != 0 || len(e.Text)+len(e.Types)+len(e.Grants) > 0 || e.NonLeg || e.Name != "" || e.Drop || e.Paint || e.Color != 0 || e.Set
+}
+
 // copiedFrom is what a copy of r is: its definition, and the changes that r's own copy effect made.
 func (g *Game) copiedFrom(r Ref) (def string, fx []Effect) {
 	def = g.charsLast(r).Def
@@ -456,7 +461,7 @@ func init() {
 	api("AnimateAll", animate+"ValidCards:valid", func(g *Game, rc *rctx, a *Ability) {
 		g.animate(rc, a, g.matching(rc, a.P["ValidCards"], Battlefield))
 	})
-	api("PutCounter", `CounterType:counter CounterNum:num ETB:text DividedAsYouChoose:num Choices:valid ChoiceTitle:text ChoiceAmount:num Adapt,Bolster,Monstrosity:num EachFromSource:who EachExistingCounter MinChoiceAmount:num RememberAmount
+	api("PutCounter", `CounterType:counterhere CounterNum:num ETB:text DividedAsYouChoose:num Choices:valid ChoiceTitle:text ChoiceAmount:num Adapt,Bolster,Monstrosity:num EachFromSource:who EachExistingCounter MinChoiceAmount:num RememberAmount
 		RememberPut RememberCards MarkAs:text Evolve Training Mentor CounterTypes:counter UpTo`, func(g *Game, rc *rctx, a *Ability) {
 		if k := a.P["CounterType"]; onPlayers[k] {
 			for _, p := range g.players(rc, a, "You") {
@@ -465,6 +470,10 @@ func init() {
 			return
 		}
 		n := g.amount(rc, a.P.or("CounterNum", "1"))
+		if a.P["CounterType"] == "ExistingCounter" {
+			g.moreCounters(rc, a, n)
+			return
+		}
 		ids := g.permanents(rc, a, "Self")
 		if f, ok := a.P["Choices"]; ok {
 			can := g.matching(rc, f, Battlefield)
@@ -669,7 +678,10 @@ func init() {
 			if !g.DB.Get(def).IsPermanent() {
 				continue
 			}
-			o := enterOpts{tapped: a.P.is("TokenTapped") || a.P.is("TokenAttacking"), attacked: a.P.is("TokenAttacking"), fx: append(fx, g.copyChanges(rc, a.cloneWith("PumpKeywords", "")))}
+			o := enterOpts{tapped: a.P.is("TokenTapped") || a.P.is("TokenAttacking"), attacked: a.P.is("TokenAttacking"), fx: fx}
+			if e := g.copyChanges(rc, a.cloneWith("PumpKeywords", "")); e.changes() {
+				o.fx = append(o.fx, e) // copies of copies would pile up empty ones
+			}
 			for _, p := range g.defined(rc, a.P.or("Controller", "You")) {
 				if p.K == "p" {
 					made = append(made, g.makeTokens(def, n, p.I, o)...)
@@ -678,7 +690,7 @@ func init() {
 		}
 		g.madeTokens(rc, a, made)
 	})
-	api("Clone", copyParams+"Choices:valid ChoiceZone:zone CloneTarget:who Duration:dur Optional:optional GainThisAbility IntoPlayTapped", func(g *Game, rc *rctx, a *Ability) {
+	api("Clone", copyParams+"Choices:valid ChoiceZone:zone CloneTarget:who Duration:dur Optional:optional GainThisAbility IntoPlayTapped RememberCloneOrigin", func(g *Game, rc *rctx, a *Ability) {
 		var from Ref
 		if f, ok := a.P["Choices"]; ok {
 			var can []int
@@ -701,6 +713,9 @@ func init() {
 		}
 		if !g.optional(rc, a, rc.you) {
 			return
+		}
+		if a.P.is("RememberCloneOrigin") {
+			g.remember(rc, from)
 		}
 		for _, r := range g.defined(rc, a.P.or("CloneTarget", "Self")) {
 			if r.K == "c" && r.I == rc.src.I && rc.it.rep != nil {
@@ -1143,7 +1158,7 @@ func init() {
 		UseAllOriginZones LibraryPosition:libpos Duration:dur`, (*Game).changeZoneAll)
 	api("Dig", `DigNum:num ChangeNum:numany ChangeValid:valid DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
 		RememberChanged ForceRevealToController SkipReorder Optional:optional ExileFaceDown Imprint RememberRevealed Choser:who WithMayLook PromptToSkipOptionalAbility:text
-		OptionalAbilityPrompt:text NoLooking ForgetOtherRemembered Attacking WithCounters:counter WithCountersAmount:num DestZone2Optional:text`, (*Game).dig)
+		OptionalAbilityPrompt:text NoLooking ForgetOtherRemembered Attacking WithCounters:counter WithCountersAmount:num DestZone2Optional:text ForceReveal,DefinedExiler:who`, (*Game).dig)
 	api("DigUntil", `Valid:valid ValidDescription:text Amount:num FoundDestination,RevealedDestination:zone FoundLibraryPosition,RevealedLibraryPosition:libpos RememberFound
 		RememberRevealed RevealRandomOrder Shuffle Tapped GainControl ImprintFound NoMoveRevealed OptionalFoundMove NoPutDesc:text MinTotalCMC:num ImprintRevealed`, (*Game).digUntil)
 	api("Play", `Valid:valid ValidZone:zone ValidSA:valid WithoutManaCost Optional:optional Amount:numall CopyCard RememberPlayed ForgetPlayed ForgetRemembered ReplaceGraveyard:Exile
@@ -1406,6 +1421,7 @@ func init() {
 		}
 	})
 	api("SetState", "Mode:Transform|Flip|TurnFaceUp|TurnFaceDown RememberChanged Optional:optional Choices:valid ChoiceTitle:text", (*Game).setState)
+	api("Assimilate", "", (*Game).assimilate)
 	const newValue = "VarName:DamageAmount|LifeGained|Amount|Num|Number|TokenNum|CounterNum VarValue:num VarType:Amount"
 	api("ReplaceEffect", newValue, func(g *Game, rc *rctx, a *Ability) {
 		if e := rc.it.rep; e != nil {
@@ -1417,7 +1433,7 @@ func init() {
 			e.N, e.upd = max(0, e.N-g.amount(rc, a.P["Amount"])), true
 		}
 	})
-	api("ReplaceCounter", "Amount:num ValidCounterType:counter ChooseCounter:text", func(g *Game, rc *rctx, a *Ability) {
+	api("ReplaceCounter", "Amount:num ValidCounterType:counter ValidSource,ChooseCounter:text", func(g *Game, rc *rctx, a *Ability) {
 		if e := rc.it.rep; e != nil {
 			e.upd = true
 			if t := a.P["ValidCounterType"]; t == "" || t == e.Text {
@@ -1924,6 +1940,9 @@ func (g *Game) moved(rc *rctx, a *Ability, r Ref, from Zone) {
 		n.With = append(slices.Clone(n.With), r)
 		if a.P.is("ExileFaceDown") {
 			c.Down = rc.you + 1
+			for _, x := range g.defined(rc, a.P["DefinedExiler"]) {
+				c.Down = x.I + 1
+			}
 		}
 	}
 	if d := durations[a.P["Duration"]]; a.P.has("Duration") && d != "perm" {
@@ -2199,7 +2218,16 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 }
 
 func (g *Game) dig(rc *rctx, a *Ability) {
-	for _, p := range g.players(rc, a, "You") {
+	whose := g.players(rc, a, "You")
+	if d, ok := a.P["Defined"]; ok { // even if it targets someone else
+		whose = nil
+		for _, r := range g.defined(rc, d) {
+			if r.K == "p" {
+				whose = append(whose, r.I)
+			}
+		}
+	}
+	for _, p := range whose {
 		top := g.top(p, g.amount(rc, a.P["DigNum"]))
 		if len(top) == 0 {
 			continue
@@ -2208,8 +2236,14 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 		for _, r := range g.defined(rc, a.P["Choser"]) {
 			who = r.I
 		}
-		if a.P.is("Reveal") {
+		if v, ok := a.P["ForceReveal"]; ok {
+			for _, r := range g.defined(rc, v) {
+				g.reveal(p, top, r.I+1)
+			}
+		} else if a.P.is("Reveal") {
 			g.reveal(p, top, 0)
+		} else if a.P["ChangeNum"] == "All" && a.P.is("ForceRevealToController") {
+			g.reveal(p, top, rc.you+1)
 		} else if a.P["ChangeNum"] != "All" && !a.P.is("NoLooking") {
 			g.reveal(p, top, who+1)
 		}

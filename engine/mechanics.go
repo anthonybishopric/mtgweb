@@ -162,8 +162,14 @@ func (g *Game) phaseOut(ids []int) {
 }
 
 func (g *Game) phaseIn(p int) {
+	var ids []int // what is phased out when this begins says what may return
 	for id := range g.S.Cards {
-		if c := &g.S.Cards[id]; c.Zone == Phased && c.Back == p+1 {
+		if c := &g.S.Cards[id]; c.Zone == Phased && c.Back == p+1 && !g.anyStatic("CantPhaseIn", func(l *live) bool { return g.about(l, "ValidCard", g.ref(id)) }) {
+			ids = append(ids, id)
+		}
+	}
+	for _, id := range ids {
+		if c := &g.S.Cards[id]; c.Zone == Phased {
 			c.Zone, c.Back = Battlefield, 0
 			g.S.Field = append(g.S.Field, id)
 			g.touch()

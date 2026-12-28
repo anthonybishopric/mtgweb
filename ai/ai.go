@@ -16,10 +16,17 @@ type Player struct {
 	plan   []engine.Answer
 }
 
+// deep is a stack so tall, usually of one trigger many times over, that thinking
+// about each item would take minutes. The AI lets them resolve.
+const deep = 15
+
 // Decide answers the current decision of g. simulate says whether g's state can
 // be played forward (see engine.View.Open).
 func (a *Player) Decide(g *engine.Game, simulate bool) engine.Answer {
 	d := g.D
+	if d.Kind == "priority" && len(g.S.Stack) > deep {
+		return engine.Answer{Picks: []int{0}}
+	}
 	if len(a.plan) > 0 {
 		next := a.plan[0]
 		a.plan = a.plan[1:]
@@ -132,7 +139,11 @@ func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []a
 	if f.S.Active != a.Seat {
 		end = f.S.Turn
 	}
+	start := time.Now()
 	for i := 0; i < 600 && !f.S.Over && f.S.Turn <= end; i++ {
+		if i%8 == 7 && time.Since(start) > 2*a.Budget { // a crowded table: judge what there is so far
+			break
+		}
 		if !f.StepSim() {
 			return 0, more, false
 		}

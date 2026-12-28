@@ -357,6 +357,8 @@ func (g *Game) castCost(p, id int, w way) (Cost, bool) {
 		c.Parts = append(slices.Clip(c.Parts), CostPart{"Return", "1", "Creature.tapped"})
 	} else if w.How == "Sneak" {
 		c.Parts = append(slices.Clip(c.Parts), CostPart{"Return", "1", "Creature.attacking+unblocked"})
+	} else if w.How == "Beam me up" {
+		c.Parts = append(slices.Clip(c.Parts), CostPart{"Return", "1", "Creature.canBeBeamedUp"})
 	}
 	return c, true
 }
@@ -786,6 +788,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	g.S.Cards[id].Cast = info
 	g.push(it)
 	s.Players[p].Spells++
+	s.Players[p].Casts++
 	s.Players[p].Cast = append(slices.Clip(s.Players[p].Cast), g.ref(id))
 	n := s.Stack[len(s.Stack)-1].ID
 	g.fire(Event{Mode: "SpellCast", Card: &it.Src, Player: p, From: info.From, Item: n})

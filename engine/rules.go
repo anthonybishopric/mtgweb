@@ -923,6 +923,8 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 	if d := g.def(id); !d.IsPermanent() && o.side == 0 && o.as == "" {
 		return // an instant or sorcery card stays where it is
 	}
+	defer func(was int) { g.actor = was }(g.actor)
+	g.actor = ctrl // who puts the counters on it that it enters with
 	from := g.lift(id)
 	c.Side, c.As, c.Down, c.Mark = o.side, o.as, o.down, o.mark
 	if s.Day == "night" && o.side == 0 && o.as == "" && o.down == 0 {
@@ -1167,6 +1169,10 @@ func (g *Game) newToken(def string, ctrl int, z Zone) int {
 }
 
 // makeTokens creates n tokens at once, and returns them.
+// maxTokens is how many tokens a player can have. The rules know no limit, but
+// tokens that copy themselves every turn would soon stop any computer.
+const maxTokens = 250
+
 func (g *Game) makeTokens(def string, n, ctrl int, o enterOpts) (ids []int) {
 	if n <= 0 {
 		return nil
@@ -1177,8 +1183,14 @@ func (g *Game) makeTokens(def string, n, ctrl int, o enterOpts) (ids []int) {
 	if !g.replace(&e) {
 		return nil
 	}
+	have := 0
+	for _, x := range g.S.Field {
+		if c := &g.S.Cards[x]; c.Token && c.Ctrl == ctrl {
+			have++
+		}
+	}
 	make := func(def string, n int, o enterOpts) {
-		for range n {
+		for range min(n, maxTokens-have-len(ids)) {
 			if id < 0 || g.S.Cards[id].Def != def {
 				id = g.newToken(def, ctrl, NoZone)
 			}
@@ -1410,6 +1422,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 			g.addCounters(to.I, "DEFENSE", -n)
 		}
 		if creature && sc.Has(Infect|Wither) {
+			g.actor = g.ctrlLast(src)
 			g.addCounters(to.I, "M1M1", n)
 		} else if creature {
 			c.Dmg += n

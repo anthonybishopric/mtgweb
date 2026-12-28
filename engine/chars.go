@@ -267,6 +267,7 @@ func (g *Game) recompute() {
 		}
 	}
 	// Static abilities that were just granted or lost.
+	var fresh []change
 	for _, id := range s.Field {
 		c := &g.ch[id]
 		if c.NoAbil {
@@ -285,10 +286,17 @@ func (g *Game) recompute() {
 			l := live{x, rctx{src: g.ref(id), you: s.Cards[id].Ctrl, def: x.Def}, s.Cards[id].TS, id}
 			g.live = append(g.live, l)
 			if x.Mode == "Continuous" {
-				cs = append(cs, change{ts: l.ts, l: &l})
+				fresh = append(fresh, change{ts: l.ts, l: &l})
 			}
 		}
 	}
+	for i := range fresh { // they may give types and keywords too
+		g.changeTypes(&fresh[i])
+	}
+	for i := range fresh {
+		g.changeAbilities(&fresh[i])
+	}
+	cs = append(cs, fresh...)
 	order()
 	for _, cda := range []bool{true, false} {
 		for i := range cs {
@@ -669,6 +677,9 @@ func union(a, b []string) []string {
 // staticOn tests the "as long as" conditions of a static ability.
 func (g *Game) staticOn(rc *rctx, p Params) bool {
 	if c, ok := p["Condition"]; ok && !conditions[c](g, rc) {
+		return false
+	}
+	if v, ok := p["Phases"]; ok && !g.inPhases(v) {
 		return false
 	}
 	if f, ok := p["TopCardOfLibraryIs"]; ok {

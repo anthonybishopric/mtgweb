@@ -116,6 +116,19 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return extreme(p, "Creature", nil)
 	case "faceDown", "faceUp":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return (c.Down != 0) == (p == "faceDown") })
+	case "phasedOutPermanent":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == Phased })
+	case "canBeBeamedUp": // to cast the source
+		return func(g *Game, id int, rc *rctx) bool {
+			return !g.anyStatic("CantBeBeamedUp", func(l *live) bool {
+				if l.P.has("ValidSA") { // only by what gives the spell this ability
+					if _, printed := g.def(rc.src.I).kwArg("Beam me up"); printed {
+						return false
+					}
+				}
+				return g.about(l, "ValidCard", g.ref(id))
+			})
+		}
 	case "inRealZoneBattlefield":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == Battlefield })
 	case "hasABasicLandType":

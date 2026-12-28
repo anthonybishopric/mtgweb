@@ -632,11 +632,11 @@ func (g *Game) nextPhase() {
 		s.Phase = Untap
 		s.Turn++
 		for range 50 {
-			next := 1 - s.Active
+			next, extra := 1-s.Active, false
 			for _, p := range []int{s.Active, 1 - s.Active} {
 				if s.Players[p].Extra > 0 {
 					s.Players[p].Extra--
-					next = p
+					next, extra = p, true
 					break
 				}
 			}
@@ -646,6 +646,9 @@ func (g *Game) nextPhase() {
 				continue
 			}
 			if g.replace(&Event{Mode: "BeginTurn", Player: next}) {
+				if extra {
+					s.Players[next].Extras++
+				}
 				break
 			}
 		}
