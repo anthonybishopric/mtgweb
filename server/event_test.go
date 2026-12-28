@@ -1,0 +1,102 @@
+package server
+
+import (
+	"encoding/json"
+	"testing"
+
+	"github.com/coder/websocket"
+
+	"github.com/anthonybishopric/mtgweb/ai"
+	"github.com/anthonybishopric/mtgweb/data"
+	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/limited"
+)
+
+// A person drafts the latest set with the AI's advice, builds the deck it
+// suggests, and plays every match.
+func TestEvent(t *testing.T) {
+	h := newHost(t)
+	b := h.browser("Ann")
+	var sets []setInfo
+	b.must("GET", "/api/sets", nil, &sets)
+	if len(sets) < 150 {
+		t.Fatalf("only %d sets", len(sets))
+	}
+	var e eventView
+	b.must("POST", "/api/events", map[string]any{"kind": "draft", "sets": []string{sets[0].Code, sets[0].Code, sets[1].Code}}, &e)
+	cards := func(l []limited.Picked) (out []*limited.Card) {
+		for _, p := range l {
+			if e.Cards[p.Set+"|"+p.Name] == nil {
+				t.Fatalf("nothing is said about %v", p)
+			}
+			out = append(out, e.Cards[p.Set+"|"+p.Name])
+		}
+		return
+	}
+	var r struct {
+		Event eventView
+		Out   struct{ Game string }
+	}
+	for e.Stage == "draft" {
+		pick := map[string]int{"card": limited.Pick(cards(e.Pack), cards(e.Pool)), "have": len(e.Pool)}
+		r.Event = eventView{}
+		b.must("POST", "/api/event/"+e.ID+"/pick", pick, &r)
+		was := len(e.Pool)
+		e = r.Event
+		r.Event = eventView{}
+		b.must("POST", "/api/event/"+e.ID+"/pick", pick, &r) // the same click again
+		if len(e.Pool) != was+1 || len(r.Event.Pool) != len(e.Pool) {
+			t.Fatalf("had %d cards, then %d, then %d", was, len(e.Pool), len(r.Event.Pool))
+		}
+	}
+	if c := h.browser("Eve").do("GET", "/api/event/"+e.ID, nil, nil); c != 422 {
+		t.Errorf("a stranger sees the event: %d", c)
+	}
+	deck := limited.Build(cards(e.Pool))
+	b.must("POST", "/api/event/"+e.ID+"/deck", map[string]any{"deck": deck}, &r)
+	games := 0
+	for e = r.Event; e.Stage != "over"; games++ {
+		if games > 12 {
+			t.Fatal("the event does not end")
+		}
+		b.must("POST", "/api/event/"+e.ID+"/play", map[string]any{}, &r)
+		game := r.Out.Game
+		b.must("POST", "/api/event/"+e.ID+"/play", map[string]any{}, &r)
+		if r.Out.Game != game {
+			t.Fatal("a second game was started")
+		}
+		c := &client{b: b, db: data.Load().DB, ais: map[int]*ai.Player{}, last: map[int]*engine.View{}}
+		var err error
+		if c.ws, err = b.dial(game); err != nil {
+			t.Fatal(err)
+		}
+		if games == 0 { // one game is played out, the others are given up
+			for over := false; !over; {
+				if over, err = c.next(); err != nil {
+					t.Fatal(err)
+				}
+			}
+		} else {
+			m, _ := json.Marshal(fromBrowser{T: "concede", Seat: 0})
+			if err := c.ws.Write(t.Context(), websocket.MessageText, m); err != nil {
+				t.Fatal(err)
+			}
+			for v := c.last[0]; v == nil || !v.State.Over; v = c.last[0] {
+				if _, err := c.next(); err != nil {
+					t.Fatal(err)
+				}
+			}
+		}
+		c.ws.CloseNow()
+		e = eventView{}
+		b.must("GET", "/api/event/"+r.Event.ID, nil, &e)
+	}
+	if len(e.Matches) != 3 || e.Won+e.Lost != 3 {
+		t.Errorf("%d games gave %+v", games, e.Matches)
+	}
+	var all []struct{ Stage string }
+	b.must("GET", "/api/events", nil, &all)
+	if len(all) != 1 || all[0].Stage != "over" {
+		t.Errorf("events are %+v", all)
+	}
+}

@@ -1,4 +1,8 @@
 // Command server runs the game.
+//
+// What differs from one place to another can be set in the environment, which is
+// how it is hosted: PORT, DATABASE_URL, PUBLIC_URL (or RENDER_EXTERNAL_URL),
+// GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.
 package main
 
 import (
@@ -18,44 +22,68 @@ import (
 	"github.com/anthonybishopric/mtgweb/web"
 )
 
+// env is the first of some variables that is set, or a fallback.
+func env(fallback string, names ...string) string {
+	for _, n := range names {
+		if v := os.Getenv(n); v != "" {
+			return v
+		}
+	}
+	return fallback
+}
+
 func main() {
-	addr := flag.String("addr", "localhost:8080", "address to listen on")
-	db := flag.String("db", "mtgweb.db", "database file")
+	at := "localhost:8080"
+	if p := os.Getenv("PORT"); p != "" {
+		at = ":" + p
+	}
+	addr := flag.String("addr", at, "address to listen on")
+	db := flag.String("db", env("mtgweb.db", "DATABASE_URL"), "database: a postgres:// URL or a SQLite file")
+	url := flag.String("url", env("", "PUBLIC_URL", "RENDER_EXTERNAL_URL"), "address that browsers use, such as https://example.com")
 	dir := flag.String("web", "", "serve the page from this folder instead of the built-in copy")
-	secure := flag.Bool("secure", false, "mark cookies as HTTPS-only (set this behind a TLS proxy)")
 	flag.Parse()
 
 	st, err := store.Open(*db)
 	if err != nil {
-		log.Fatal(err)
+		log.Fatalf("opening the database: %v", err)
 	}
 	defer st.Close()
 	var pages fs.FS = web.Files
 	if *dir != "" {
 		pages = os.DirFS(*dir)
 	}
-	s, err := server.New(server.Options{Store: st, Pages: pages, Secure: *secure})
+	s, err := server.New(server.Options{Store: st, Pages: pages, URL: *url,
+		Google: server.Google{ID: os.Getenv("GOOGLE_CLIENT_ID"), Secret: os.Getenv("GOOGLE_CLIENT_SECRET")}})
 	if err != nil {
 		log.Fatal(err)
 	}
 	h := &http.Server{Addr: *addr, Handler: s.Handler(), ReadHeaderTimeout: 10 * time.Second}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	done := make(chan struct{})
 	go func() {
+		defer close(done)
+		minute, day := time.NewTicker(time.Minute), time.NewTicker(24*time.Hour)
 		for {
 			select {
-			case <-time.After(time.Minute):
+			case <-minute.C:
 				s.Sweep(10 * time.Minute)
+			case <-day.C:
+				if err := errors.Join(st.Forget(), st.Prune(30*24*time.Hour)); err != nil {
+					log.Printf("error: tidying the database: %v", err)
+				}
 			case <-ctx.Done():
-				c, done := context.WithTimeout(context.Background(), 5*time.Second)
-				defer done()
-				h.Shutdown(c)
+				c, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+				defer cancel()
+				h.Shutdown(c) // takes no new connections and waits for requests
+				s.Close()     // then lets go of the games being played
 				return
 			}
 		}
 	}()
-	log.Printf("listening on http://%s", *addr)
+	log.Printf("listening on %s", *addr)
 	if err := h.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		log.Fatal(err)
 	}
+	<-done
 }

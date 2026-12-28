@@ -1,105 +1,308 @@
-// Package store keeps players and games in SQLite.
+// Package store keeps players and what they play in a database: Postgres where
+// the server is hosted, a SQLite file everywhere else.
 package store
 
 import (
+	"context"
 	"database/sql"
 	"errors"
+	"fmt"
+	"strconv"
+	"strings"
+	"time"
 
+	_ "github.com/jackc/pgx/v5/stdlib"
 	_ "modernc.org/sqlite"
 )
 
-type Store struct{ db *sql.DB }
+type Store struct {
+	db *sql.DB
+	pg bool
+}
 
 var ErrNotFound = errors.New("not found")
 
-const schema = `
-CREATE TABLE IF NOT EXISTS players (
-	id        TEXT PRIMARY KEY,
-	token     TEXT NOT NULL UNIQUE, -- SHA-256 of the session cookie
-	name      TEXT NOT NULL,
-	adventure BLOB,
-	created   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-CREATE TABLE IF NOT EXISTS games (
-	id      TEXT PRIMARY KEY,
-	meta    BLOB NOT NULL, -- seats and purpose
-	state   BLOB NOT NULL, -- engine.Saved
-	over    INTEGER NOT NULL DEFAULT 0,
-	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-CREATE TABLE IF NOT EXISTS seats (
-	game   TEXT NOT NULL REFERENCES games(id),
-	player TEXT NOT NULL REFERENCES players(id),
-	PRIMARY KEY (game, player)
-);
-CREATE INDEX IF NOT EXISTS seats_player ON seats(player);`
-
-func Open(path string) (*Store, error) {
-	db, err := sql.Open("sqlite", path+"?_pragma=journal_mode(WAL)&_pragma=synchronous(NORMAL)&_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)")
-	if err != nil {
+// Open connects to a database: a postgres:// URL, or the path of a SQLite file.
+func Open(where string) (*Store, error) {
+	s := &Store{pg: strings.HasPrefix(where, "postgres://") || strings.HasPrefix(where, "postgresql://")}
+	var err error
+	if s.pg {
+		if s.db, err = sql.Open("pgx", where); err != nil {
+			return nil, err
+		}
+		s.db.SetMaxOpenConns(10) // small hosted databases allow few connections
+		s.db.SetMaxIdleConns(4)
+		s.db.SetConnMaxIdleTime(5 * time.Minute)
+	} else {
+		if s.db, err = sql.Open("sqlite", where+"?_pragma=journal_mode(WAL)&_pragma=synchronous(NORMAL)&_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)"); err != nil {
+			return nil, err
+		}
+		s.db.SetMaxOpenConns(1) // SQLite has one writer; queueing here beats retrying
+	}
+	if err := s.migrate(); err != nil {
+		s.db.Close()
 		return nil, err
 	}
-	db.SetMaxOpenConns(1) // SQLite has one writer; queueing here beats retrying
-	if _, err := db.Exec(schema); err != nil {
-		db.Close()
-		return nil, err
-	}
-	return &Store{db}, nil
+	return s, nil
 }
 
 func (s *Store) Close() error { return s.db.Close() }
 
-type Player struct {
-	ID, Name  string
-	Adventure []byte
+// Ping reports whether the database answers.
+func (s *Store) Ping(ctx context.Context) error { return s.db.PingContext(ctx) }
+
+// q turns ? placeholders into the $1, $2 that Postgres wants.
+func (s *Store) q(query string) string {
+	if !s.pg {
+		return query
+	}
+	var b strings.Builder
+	n := 0
+	for _, r := range query {
+		if r == '?' {
+			n++
+			b.WriteString("$" + strconv.Itoa(n))
+		} else {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
 }
 
-func (s *Store) AddPlayer(id, tokenHash, name string) error {
-	_, err := s.db.Exec(`INSERT INTO players (id, token, name) VALUES (?, ?, ?)`, id, tokenHash, name)
+func (s *Store) exec(query string, args ...any) error {
+	_, err := s.db.Exec(s.q(query), args...)
 	return err
 }
 
-func (s *Store) player(where, arg string) (*Player, error) {
+// tx runs f in a transaction.
+func (s *Store) tx(f func(exec func(query string, args ...any) error, row func(query string, args ...any) *sql.Row) error) error {
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	err = f(func(query string, args ...any) error {
+		_, err := tx.Exec(s.q(query), args...)
+		return err
+	}, func(query string, args ...any) *sql.Row { return tx.QueryRow(s.q(query), args...) })
+	if err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+func (s *Store) migrate() error {
+	ctx, done := context.WithTimeout(context.Background(), time.Minute)
+	defer done()
+	c, err := s.db.Conn(ctx)
+	if err != nil {
+		return err
+	}
+	defer c.Close()
+	if s.pg {
+		// Two servers may start at once, as in a rolling deploy.
+		if _, err := c.ExecContext(ctx, `SELECT pg_advisory_lock(7277)`); err != nil {
+			return err
+		}
+		defer c.ExecContext(context.Background(), `SELECT pg_advisory_unlock(7277)`)
+	} else {
+		// A migration may rebuild a table that others refer to.
+		if _, err := c.ExecContext(ctx, `PRAGMA foreign_keys = 0`); err != nil {
+			return err
+		}
+		defer c.ExecContext(context.Background(), `PRAGMA foreign_keys = 1`)
+	}
+	if _, err := c.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY)`); err != nil {
+		return err
+	}
+	var at int
+	if err := c.QueryRowContext(ctx, `SELECT COALESCE(MAX(version), 0) FROM migrations`).Scan(&at); err != nil {
+		return err
+	}
+	old := 0
+	if !s.pg {
+		if err := c.QueryRowContext(ctx, `SELECT COUNT(*) FROM pragma_table_info('players') WHERE name = 'token'`).Scan(&old); err != nil {
+			return err
+		}
+	}
+	for ; at < len(migrations); at++ {
+		tx, err := c.BeginTx(ctx, nil)
+		if err != nil {
+			return err
+		}
+		text := migrations[at]
+		if s.pg {
+			text = strings.ReplaceAll(strings.ReplaceAll(text, " BLOB", " BYTEA"), " TIMESTAMP", " TIMESTAMPTZ")
+		}
+		steps := strings.Split(text, ";\n")
+		if at == 0 && old > 0 {
+			steps = append(steps, legacy...)
+		}
+		for _, x := range steps {
+			if x = strings.TrimSpace(x); x == "" {
+				continue
+			}
+			if _, err := tx.ExecContext(ctx, x); err != nil {
+				tx.Rollback()
+				return fmt.Errorf("migration %d: %w", at+1, err)
+			}
+		}
+		if _, err := tx.ExecContext(ctx, s.q(`INSERT INTO migrations (version) VALUES (?)`), at+1); err != nil {
+			tx.Rollback()
+			return err
+		}
+		if err := tx.Commit(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// ---- players
+
+type Player struct {
+	ID, Name  string
+	Email     string // from the identity they signed up with, empty for guests
+	Adventure []byte
+}
+
+// Guest reports whether the player has no way to sign in on another device.
+func (p *Player) Guest() bool { return p.Email == "" }
+
+func (s *Store) AddPlayer(id, name string) error {
+	return s.exec(`INSERT INTO players (id, name) VALUES (?, ?)`, id, name)
+}
+
+const playerColumns = `p.id, p.name, COALESCE((SELECT MAX(i.email) FROM identities i WHERE i.player = p.id), ''), p.adventure`
+
+func scanPlayer(r *sql.Row) (*Player, error) {
 	p := &Player{}
-	err := s.db.QueryRow(`SELECT id, name, adventure FROM players WHERE `+where+` = ?`, arg).Scan(&p.ID, &p.Name, &p.Adventure)
+	err := r.Scan(&p.ID, &p.Name, &p.Email, &p.Adventure)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}
 	return p, err
 }
 
-func (s *Store) PlayerByToken(hash string) (*Player, error) { return s.player("token", hash) }
-func (s *Store) Player(id string) (*Player, error)          { return s.player("id", id) }
-
-func (s *Store) SaveAdventure(player string, b []byte) error {
-	_, err := s.db.Exec(`UPDATE players SET adventure = ? WHERE id = ?`, b, player)
-	return err
+func (s *Store) Player(id string) (*Player, error) {
+	return scanPlayer(s.db.QueryRow(s.q(`SELECT `+playerColumns+` FROM players p WHERE p.id = ?`), id))
 }
 
+func (s *Store) Rename(player, name string) error {
+	return s.exec(`UPDATE players SET name = ? WHERE id = ?`, name, player)
+}
+
+func (s *Store) SaveAdventure(player string, b []byte) error {
+	return s.exec(`UPDATE players SET adventure = ? WHERE id = ?`, b, player)
+}
+
+// ---- signing in
+
+// SessionLife is how long a browser stays signed in without coming back.
+const SessionLife = 180 * 24 * time.Hour
+
+// AddSession signs a browser in. Only the hash of its cookie is kept, so the
+// database alone lets nobody in.
+func (s *Store) AddSession(tokenHash, player string) error {
+	return s.exec(`INSERT INTO sessions (token, player, seen) VALUES (?, ?, ?)`, tokenHash, player, time.Now().UTC())
+}
+
+func (s *Store) PlayerByToken(hash string) (*Player, error) {
+	return scanPlayer(s.db.QueryRow(s.q(`SELECT `+playerColumns+` FROM sessions x JOIN players p ON p.id = x.player WHERE x.token = ? AND x.seen > ?`),
+		hash, time.Now().UTC().Add(-SessionLife)))
+}
+
+// Seen notes that a session is in use, at most once a day.
+func (s *Store) Seen(hash string) error {
+	now := time.Now().UTC()
+	return s.exec(`UPDATE sessions SET seen = ? WHERE token = ? AND seen < ?`, now, hash, now.Add(-24*time.Hour))
+}
+
+func (s *Store) EndSession(hash string) error {
+	return s.exec(`DELETE FROM sessions WHERE token = ?`, hash)
+}
+
+// Forget removes sessions that have run out.
+func (s *Store) Forget() error {
+	return s.exec(`DELETE FROM sessions WHERE seen < ?`, time.Now().UTC().Add(-SessionLife))
+}
+
+// Identity is who somebody is according to a sign-in service.
+type Identity struct{ Issuer, Subject, Email string }
+
+// SignIn finds the player an identity belongs to. If it is new, it is given to
+// guest, so that a guest keeps what they have when they sign up; without a guest,
+// a new player is made with the given id and name.
+func (s *Store) SignIn(who Identity, guest, id, name string) (player string, created bool, err error) {
+	err = s.tx(func(exec func(string, ...any) error, row func(string, ...any) *sql.Row) error {
+		find := func() error {
+			return row(`SELECT player FROM identities WHERE issuer = ? AND subject = ?`, who.Issuer, who.Subject).Scan(&player)
+		}
+		if err := find(); err == nil {
+			return exec(`UPDATE identities SET email = ? WHERE issuer = ? AND subject = ?`, who.Email, who.Issuer, who.Subject)
+		} else if !errors.Is(err, sql.ErrNoRows) {
+			return err
+		}
+		var taken int
+		if guest != "" {
+			if err := row(`SELECT COUNT(*) FROM identities WHERE player = ?`, guest).Scan(&taken); err != nil {
+				return err
+			}
+		}
+		if player = guest; guest == "" || taken > 0 {
+			player, created = id, true
+			if err := exec(`INSERT INTO players (id, name) VALUES (?, ?)`, id, name); err != nil {
+				return err
+			}
+		}
+		return exec(`INSERT INTO identities (issuer, subject, player, email) VALUES (?, ?, ?, ?)`, who.Issuer, who.Subject, player, who.Email)
+	})
+	return
+}
+
+// ---- games
+
 func (s *Store) AddGame(id string, meta, state []byte, players []string) error {
-	tx, err := s.db.Begin()
+	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
+		if err := exec(`INSERT INTO games (id, meta, state) VALUES (?, ?, ?)`, id, meta, state); err != nil {
+			return err
+		}
+		for _, p := range players {
+			if err := exec(`INSERT INTO seats (game, player) VALUES (?, ?) ON CONFLICT DO NOTHING`, id, p); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+}
+
+// ErrStale means that somebody else has saved the game since it was read.
+var ErrStale = errors.New("the game has moved on")
+
+// SaveGame replaces revision rev of a game, making it rev+1. While one server
+// takes over from another, both may hold the same game; only one can win.
+func (s *Store) SaveGame(id string, rev int, state []byte, over bool) error {
+	n := 0
+	if over {
+		n = 1
+	}
+	res, err := s.db.Exec(s.q(`UPDATE games SET state = ?, over = ?, rev = rev + 1, updated = CURRENT_TIMESTAMP WHERE id = ? AND rev = ?`), state, n, id, rev)
 	if err != nil {
 		return err
 	}
-	defer tx.Rollback()
-	if _, err := tx.Exec(`INSERT INTO games (id, meta, state) VALUES (?, ?, ?)`, id, meta, state); err != nil {
-		return err
+	if n, err := res.RowsAffected(); err == nil && n == 0 {
+		return ErrStale
 	}
-	for _, p := range players {
-		if _, err := tx.Exec(`INSERT OR IGNORE INTO seats (game, player) VALUES (?, ?)`, id, p); err != nil {
-			return err
-		}
-	}
-	return tx.Commit()
+	return nil
 }
 
-func (s *Store) SaveGame(id string, state []byte, over bool) error {
-	_, err := s.db.Exec(`UPDATE games SET state = ?, over = ?, updated = CURRENT_TIMESTAMP WHERE id = ?`, state, over, id)
-	return err
+// EndGame closes a game that cannot be played on.
+func (s *Store) EndGame(id string) error {
+	return s.exec(`UPDATE games SET over = 1 WHERE id = ?`, id)
 }
 
-func (s *Store) Game(id string) (meta, state []byte, err error) {
-	err = s.db.QueryRow(`SELECT meta, state FROM games WHERE id = ?`, id).Scan(&meta, &state)
+func (s *Store) Game(id string) (meta, state []byte, rev int, err error) {
+	err = s.db.QueryRow(s.q(`SELECT meta, state, rev FROM games WHERE id = ?`), id).Scan(&meta, &state, &rev)
 	if errors.Is(err, sql.ErrNoRows) {
 		err = ErrNotFound
 	}
@@ -108,7 +311,7 @@ func (s *Store) Game(id string) (meta, state []byte, err error) {
 
 // OpenGames lists a player's unfinished games, the latest first.
 func (s *Store) OpenGames(player string) (ids []string, err error) {
-	rows, err := s.db.Query(`SELECT g.id FROM games g JOIN seats s ON s.game = g.id WHERE s.player = ? AND g.over = 0 ORDER BY g.updated DESC LIMIT 20`, player)
+	rows, err := s.db.Query(s.q(`SELECT g.id FROM games g JOIN seats s ON s.game = g.id WHERE s.player = ? AND g.over = 0 ORDER BY g.updated DESC LIMIT 20`), player)
 	if err != nil {
 		return nil, err
 	}
@@ -121,4 +324,65 @@ func (s *Store) OpenGames(player string) (ids []string, err error) {
 		ids = append(ids, id)
 	}
 	return ids, rows.Err()
+}
+
+// Prune deletes finished games that nobody has touched for a while.
+func (s *Store) Prune(age time.Duration) error {
+	old := time.Now().UTC().Add(-age)
+	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
+		if err := exec(`DELETE FROM seats WHERE game IN (SELECT id FROM games WHERE over = 1 AND updated < ?)`, old); err != nil {
+			return err
+		}
+		return exec(`DELETE FROM games WHERE over = 1 AND updated < ?`, old)
+	})
+}
+
+// ---- events: drafts and the matches that follow
+
+type Event struct {
+	ID, Player string
+	Data       []byte
+	Over       bool
+}
+
+func (s *Store) AddEvent(id, player string, data []byte) error {
+	return s.exec(`INSERT INTO events (id, player, data) VALUES (?, ?, ?)`, id, player, data)
+}
+
+func (s *Store) SaveEvent(id string, data []byte, over bool) error {
+	n := 0
+	if over {
+		n = 1
+	}
+	return s.exec(`UPDATE events SET data = ?, over = ?, updated = CURRENT_TIMESTAMP WHERE id = ?`, data, n, id)
+}
+
+func (s *Store) Event(id string) (*Event, error) {
+	e := &Event{ID: id}
+	n := 0
+	err := s.db.QueryRow(s.q(`SELECT player, data, over FROM events WHERE id = ?`), id).Scan(&e.Player, &e.Data, &n)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, ErrNotFound
+	}
+	e.Over = n != 0
+	return e, err
+}
+
+// Events lists a player's events, the latest first.
+func (s *Store) Events(player string, limit int) (out []Event, err error) {
+	rows, err := s.db.Query(s.q(`SELECT id, player, data, over FROM events WHERE player = ? ORDER BY over, updated DESC LIMIT ?`), player, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var e Event
+		n := 0
+		if err := rows.Scan(&e.ID, &e.Player, &e.Data, &n); err != nil {
+			return nil, err
+		}
+		e.Over = n != 0
+		out = append(out, e)
+	}
+	return out, rows.Err()
 }

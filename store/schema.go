@@ -1,0 +1,60 @@
+package store
+
+// migrations are applied in order, each once. Only ever add to the end. They are
+// written for SQLite; migrate translates the types for Postgres.
+var migrations = []string{`
+CREATE TABLE IF NOT EXISTS players (
+	id        TEXT PRIMARY KEY,
+	name      TEXT NOT NULL,
+	adventure BLOB,
+	created   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS games (
+	id      TEXT PRIMARY KEY,
+	meta    BLOB NOT NULL, -- seats and purpose
+	state   BLOB NOT NULL, -- engine.Saved
+	over    INTEGER NOT NULL DEFAULT 0,
+	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS seats (
+	game   TEXT NOT NULL REFERENCES games(id),
+	player TEXT NOT NULL REFERENCES players(id),
+	PRIMARY KEY (game, player)
+);
+CREATE INDEX IF NOT EXISTS seats_player ON seats(player);
+ALTER TABLE games ADD COLUMN rev INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE sessions (
+	token   TEXT PRIMARY KEY, -- SHA-256 of the cookie
+	player  TEXT NOT NULL REFERENCES players(id),
+	created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	seen    TIMESTAMP NOT NULL
+);
+CREATE INDEX sessions_player ON sessions(player);
+CREATE TABLE identities (
+	issuer  TEXT NOT NULL,
+	subject TEXT NOT NULL,
+	player  TEXT NOT NULL REFERENCES players(id),
+	email   TEXT NOT NULL,
+	created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (issuer, subject)
+);
+CREATE INDEX identities_player ON identities(player);
+CREATE TABLE events (
+	id      TEXT PRIMARY KEY,
+	player  TEXT NOT NULL REFERENCES players(id),
+	data    BLOB NOT NULL, -- limited.Event
+	over    INTEGER NOT NULL DEFAULT 0,
+	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX events_player ON events(player);
+`}
+
+// legacy moves the cookies that the first version kept with the players, which
+// only ever ran on SQLite, into the sessions table.
+var legacy = []string{
+	`INSERT INTO sessions (token, player, seen) SELECT token, id, CURRENT_TIMESTAMP FROM players`,
+	`CREATE TABLE players_new (id TEXT PRIMARY KEY, name TEXT NOT NULL, adventure BLOB, created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
+	`INSERT INTO players_new SELECT id, name, adventure, created FROM players`,
+	`DROP TABLE players`,
+	`ALTER TABLE players_new RENAME TO players`,
+}

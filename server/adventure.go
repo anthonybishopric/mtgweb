@@ -2,7 +2,6 @@ package server
 
 import (
 	"encoding/json"
-	"log"
 	"net/http"
 	"time"
 
@@ -56,6 +55,19 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 	if err := json.Unmarshal(p.Adventure, &sv); err != nil {
 		reply(w, nil, err)
 		return
+	}
+	if sv.Duel != nil && !s.playable(sv.Duel.Game) {
+		defer s.lockUser(p.ID)()
+		a, err := s.load(p.ID)
+		if err != nil {
+			reply(w, nil, err)
+			return
+		}
+		a.save.Duel, sv.Duel = nil, nil
+		if err := s.keep(a); err != nil {
+			reply(w, nil, err)
+			return
+		}
 	}
 	wd := s.worldFor(sv.Seed)
 	type biome struct {
@@ -156,7 +168,7 @@ func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 	if err != nil {
 		return nil, userError{err}
 	}
-	id, err := s.newGame(meta{Player: [2]string{a.p.ID, a.p.ID}, AI: 1, Adventure: true},
+	id, err := s.newGame(meta{Player: [2]string{a.p.ID, a.p.ID}, AI: 1, For: "adventure"},
 		[2]engine.Seat{{Name: a.p.Name, Deck: a.save.Deck, Life: a.save.Life}, {Name: e.Name, Deck: e.Deck, Life: e.Life}})
 	if err != nil {
 		return nil, err
@@ -165,22 +177,26 @@ func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 	return map[string]string{"game": id}, nil
 }
 
-// settle pays out a finished duel. It is safe to call more than once.
-func (s *Server) settle(rm *room) {
+// settleDuel pays out a finished duel. It is safe to call more than once.
+func (s *Server) settleDuel(rm *room) error {
 	id := rm.meta.Player[0]
 	defer s.lockUser(id)()
 	a, err := s.load(id)
 	if err != nil {
-		log.Printf("error: settling game %s: %v", rm.id, err)
-		return
+		return err
 	}
 	if a.save.Duel == nil || a.save.Duel.Game != rm.id {
-		return
+		return nil
 	}
 	a.save.Finish(s.world, a.world, cardInfo{s}, rm.g.S.Winner == 0, rm.g.S.Players[0].Life)
-	if err := s.keep(a); err != nil {
-		log.Printf("error: settling game %s: %v", rm.id, err)
-	}
+	return s.keep(a)
+}
+
+// playable reports whether a game can still be loaded: a new version of the
+// rules cannot go on with games of an older one.
+func (s *Server) playable(id string) bool {
+	_, err := s.room(id)
+	return err == nil
 }
 
 func (s *Server) doTown(a *acting, in json.RawMessage) (any, error) {

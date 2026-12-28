@@ -8,6 +8,7 @@ package server
 import (
 	"bytes"
 	"compress/gzip"
+	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/base64"
@@ -22,11 +23,11 @@ import (
 	"strings"
 	"sync"
 	"time"
-	"unicode/utf8"
 
 	"github.com/anthonybishopric/mtgweb/adventure"
 	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/limited"
 	"github.com/anthonybishopric/mtgweb/store"
 )
 
@@ -37,26 +38,37 @@ type Server struct {
 	pools map[string][]string // card names by exact colours
 	pages fs.FS
 
+	sets   map[string]*limited.Set
+	scored sync.Map // limited.Picked to *limited.Card
+
 	mu     sync.Mutex
 	rooms  map[string]*room
 	lobby  map[string]*invite // open invitations by code
 	users  map[string]*sync.Mutex
 	worlds map[uint64]*adventure.World
 	zipped sync.Map
+	google Google
 	secure bool
+	base   string
 }
 
 type Options struct {
 	Store  *store.Store
 	Pages  fs.FS
-	Secure bool // cookies only over HTTPS
+	URL    string // where browsers find the server, such as https://example.com; empty to go by each request
+	Google Google
 }
 
 func New(o Options) (*Server, error) {
-	s := &Server{store: o.Store, pages: o.Pages, secure: o.Secure, cards: data.Load(), world: &adventure.Data{}, pools: map[string][]string{},
+	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), cards: data.Load(), world: &adventure.Data{}, pools: map[string][]string{},
 		rooms: map[string]*room{}, lobby: map[string]*invite{}, users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
 	if err := json.Unmarshal(data.World, s.world); err != nil {
 		return nil, err
+	}
+	s.cards.DB.Fault = func(err any, stack []byte) { log.Printf("error: the rules crashed: %v\n%s", err, stack) }
+	s.sets = map[string]*limited.Set{}
+	for _, x := range data.Sets() {
+		s.sets[x.Code] = x
 	}
 	for _, n := range s.cards.Names {
 		d := s.cards.DB.Get(n)
@@ -97,7 +109,13 @@ func (c cardInfo) Pool(colors string) (out []string) {
 
 func (s *Server) Handler() http.Handler {
 	m := http.NewServeMux()
-	m.HandleFunc("POST /api/session", s.handleSession)
+	m.HandleFunc("GET /healthz", s.handleHealth)
+	m.HandleFunc("GET /api/config", s.handleConfig)
+	m.HandleFunc("POST /api/session", s.handleGuest)
+	m.HandleFunc("POST /api/signout", s.handleSignOut)
+	m.HandleFunc("GET /auth/google", s.handleGoogle)
+	m.HandleFunc("GET /auth/google/callback", s.handleGoogleBack)
+	m.HandleFunc("POST /api/name", s.user(s.handleName))
 	m.HandleFunc("GET /api/me", s.user(s.handleMe))
 	m.HandleFunc("GET /api/starters", s.user(s.handleStarters))
 	m.HandleFunc("POST /api/faces", s.user(s.handleFaces))
@@ -108,6 +126,14 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/adventure/town", s.adventure(s.doTown))
 	m.HandleFunc("POST /api/adventure/deck", s.adventure(s.doDeck))
 	m.HandleFunc("POST /api/adventure/seen", s.adventure(func(a *acting, _ json.RawMessage) (any, error) { a.save.Reward = nil; return nil, nil }))
+	m.HandleFunc("GET /api/sets", s.user(s.handleSets))
+	m.HandleFunc("GET /api/events", s.user(s.handleEvents))
+	m.HandleFunc("POST /api/events", s.user(s.handleNewEvent))
+	m.HandleFunc("GET /api/event/{id}", s.user(s.handleEvent))
+	m.HandleFunc("POST /api/event/{id}/pick", s.event(s.doPick))
+	m.HandleFunc("POST /api/event/{id}/deck", s.event(s.doEventDeck))
+	m.HandleFunc("POST /api/event/{id}/play", s.event(s.doPlay))
+	m.HandleFunc("POST /api/event/{id}/drop", s.event(s.doDrop))
 	m.HandleFunc("POST /api/lobby", s.user(s.handleInvite))
 	m.HandleFunc("POST /api/lobby/join", s.user(s.handleJoin))
 	m.HandleFunc("GET /api/lobby/{code}", s.user(s.handleInviteState))
@@ -119,9 +145,20 @@ func (s *Server) Handler() http.Handler {
 		h.Set("Referrer-Policy", "same-origin")
 		// Card pictures come from Scryfall, and only the AI worker needs WebAssembly.
 		h.Set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; "+
-			"img-src 'self' data: https://api.scryfall.com https://cards.scryfall.io; frame-ancestors 'none'")
+			"img-src 'self' data: https://cards.scryfall.io; frame-ancestors 'none'")
 		m.ServeHTTP(w, r)
 	})
+}
+
+func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
+	ctx, done := context.WithTimeout(r.Context(), 3*time.Second)
+	defer done()
+	if err := s.store.Ping(ctx); err != nil {
+		log.Printf("error: the database does not answer: %v", err)
+		http.Error(w, "database", http.StatusServiceUnavailable)
+		return
+	}
+	w.Write([]byte("ok"))
 }
 
 func (s *Server) handlePage(w http.ResponseWriter, r *http.Request) {
@@ -215,57 +252,6 @@ func newSeed() (n uint64) {
 		n = n<<8 | uint64(x)
 	}
 	return
-}
-
-const cookie = "mtgweb"
-
-func hashToken(t string) string {
-	h := sha256.Sum256([]byte(t))
-	return hex.EncodeToString(h[:])
-}
-
-func (s *Server) handleSession(w http.ResponseWriter, r *http.Request) {
-	var in struct{ Name string }
-	if err := read(w, r, &in); err != nil {
-		reply(w, nil, err)
-		return
-	}
-	in.Name = strings.TrimSpace(in.Name)
-	if n := utf8.RuneCountInString(in.Name); n < 1 || n > 24 {
-		reply(w, nil, fail("choose a name of up to 24 characters"))
-		return
-	}
-	id, token := newID(9), newID(32)
-	if err := s.store.AddPlayer(id, hashToken(token), in.Name); err != nil {
-		reply(w, nil, err)
-		return
-	}
-	http.SetCookie(w, &http.Cookie{Name: cookie, Value: token, Path: "/", HttpOnly: true, Secure: s.secure, SameSite: http.SameSiteLaxMode, MaxAge: 365 * 86400})
-	reply(w, map[string]string{"id": id, "name": in.Name}, nil)
-}
-
-type userHandler func(w http.ResponseWriter, r *http.Request, p *store.Player)
-
-func (s *Server) user(h userHandler) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		c, err := r.Cookie(cookie)
-		var p *store.Player
-		if err == nil {
-			p, err = s.store.PlayerByToken(hashToken(c.Value))
-		}
-		if err != nil {
-			w.Header().Set("Content-Type", "application/json")
-			w.WriteHeader(http.StatusUnauthorized)
-			w.Write([]byte(`{"error":"sign in first"}`))
-			return
-		}
-		h(w, r, p)
-	}
-}
-
-func (s *Server) handleMe(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	games, err := s.store.OpenGames(p.ID)
-	reply(w, map[string]any{"id": p.ID, "name": p.Name, "adventure": p.Adventure != nil, "games": games}, err)
 }
 
 func (s *Server) handleStarters(w http.ResponseWriter, r *http.Request, p *store.Player) {

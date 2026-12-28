@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"log"
 	"net/http"
 	"strings"
@@ -19,9 +20,25 @@ import (
 type meta struct {
 	// Player is who answers for each seat. In a duel against the computer both
 	// seats belong to the same person, whose browser runs the AI for the second.
-	Player    [2]string `json:"player"`
-	AI        int       `json:"ai"` // the seat the computer plays, or -1
-	Adventure bool      `json:"adventure,omitempty"`
+	Player [2]string `json:"player"`
+	AI     int       `json:"ai"`            // the seat the computer plays, or -1
+	For    string    `json:"for,omitempty"` // whom to tell the result, a key of purposes
+	Ref    string    `json:"ref,omitempty"` // which of that purpose's things it belongs to
+}
+
+// purposes are the reasons a game is played for. Each is told the result once the
+// game is over, perhaps more than once if the server stops at the wrong moment.
+var purposes = map[string]func(*Server, *room) error{
+	"adventure": (*Server).settleDuel,
+	"event":     (*Server).settleMatch,
+}
+
+func (s *Server) settle(rm *room) {
+	if f := purposes[rm.meta.For]; f != nil && rm.g.S.Over {
+		if err := f(s, rm); err != nil {
+			log.Printf("error: settling game %s: %v", rm.id, err)
+		}
+	}
 }
 
 // room is a game in memory with the browsers that are looking at it.
@@ -30,6 +47,7 @@ type room struct {
 	mu    sync.Mutex
 	g     *engine.Game
 	meta  meta
+	rev   int // of the game in the store
 	conns map[*conn]bool
 	used  time.Time
 	gone  bool // dropped from memory; look it up again
@@ -58,20 +76,29 @@ func (s *Server) newGame(m meta, seats [2]engine.Seat) (string, error) {
 
 func (s *Server) room(id string) (*room, error) {
 	s.mu.Lock()
-	defer s.mu.Unlock()
-	if r := s.rooms[id]; r != nil {
+	r := s.rooms[id]
+	s.mu.Unlock()
+	if r != nil {
 		return r, nil
 	}
-	mb, b, err := s.store.Game(id)
+	mb, b, rev, err := s.store.Game(id)
 	if err != nil {
 		return nil, err
 	}
-	r := &room{id: id, conns: map[*conn]bool{}, used: time.Now()}
+	r = &room{id: id, rev: rev, conns: map[*conn]bool{}, used: time.Now()}
 	if err := json.Unmarshal(mb, &r.meta); err != nil {
 		return nil, err
 	}
 	if r.g, err = engine.Load(s.cards.DB, b); err != nil {
+		if errors.Is(err, engine.ErrVersion) {
+			s.store.EndGame(id)
+		}
 		return nil, err
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if old := s.rooms[id]; old != nil { // somebody else was quicker
+		return old, nil
 	}
 	s.rooms[id] = r
 	return r, nil
@@ -86,7 +113,7 @@ type fromBrowser struct {
 }
 
 type toBrowser struct {
-	T     string       `json:"t"` // view, error
+	T     string       `json:"t"` // view, error, or gone if the game cannot be played on
 	Seat  int          `json:"seat"`
 	AI    bool         `json:"ai,omitempty"`
 	View  *engine.View `json:"view,omitempty"`
@@ -95,6 +122,14 @@ type toBrowser struct {
 
 func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	rm, err := s.room(r.PathValue("id"))
+	if errors.Is(err, engine.ErrVersion) {
+		if ws, err := websocket.Accept(w, r, nil); err == nil {
+			b, _ := json.Marshal(toBrowser{T: "gone", Error: engine.ErrVersion.Error()})
+			ws.Write(r.Context(), websocket.MessageText, b)
+			ws.Close(websocket.StatusNormalClosure, "")
+		}
+		return
+	}
 	if err != nil || rm.meta.Player[0] != p.ID && rm.meta.Player[1] != p.ID {
 		http.NotFound(w, r)
 		return
@@ -120,9 +155,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 		}
 	}
 	rm.conns[c] = true
-	if rm.g.S.Over && rm.meta.Adventure {
-		s.settle(rm) // in case the server stopped before it could
-	}
+	s.settle(rm) // in case the server stopped before it could
 	rm.show(c)
 	rm.mu.Unlock()
 	defer func() {
@@ -218,16 +251,48 @@ func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 	}
 	b, err := rm.g.Save()
 	if err == nil {
-		err = s.store.SaveGame(rm.id, b, rm.g.S.Over)
+		err = s.store.SaveGame(rm.id, rm.rev, b, rm.g.S.Over)
 	}
 	if err != nil {
+		// What is in the store is what counts: everybody connects again and gets that.
 		log.Printf("error: game %s was not saved: %v", rm.id, err)
+		s.drop(rm)
+		return
 	}
-	if rm.g.S.Over && rm.meta.Adventure {
-		s.settle(rm)
-	}
+	rm.rev++
+	s.settle(rm)
 	for x := range rm.conns {
 		rm.show(x)
+	}
+}
+
+// drop forgets a locked room and disconnects its browsers.
+func (s *Server) drop(rm *room) {
+	rm.gone = true
+	for c := range rm.conns {
+		c.cancel()
+	}
+	go func() { // the lock on all rooms comes before that on one
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if s.rooms[rm.id] == rm {
+			delete(s.rooms, rm.id)
+		}
+	}()
+}
+
+// Close disconnects every browser, so that they turn to the server that takes over.
+func (s *Server) Close() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for id, r := range s.rooms {
+		r.mu.Lock()
+		r.gone = true
+		for c := range r.conns {
+			c.cancel()
+		}
+		r.mu.Unlock()
+		delete(s.rooms, id)
 	}
 }
 

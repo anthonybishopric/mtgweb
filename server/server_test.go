@@ -64,11 +64,12 @@ func (b *browser) dial(game string) (*websocket.Conn, error) {
 }
 
 type host struct {
-	t   *testing.T
-	db  string
-	st  *store.Store
-	ts  *httptest.Server
-	url string
+	t      *testing.T
+	db     string
+	st     *store.Store
+	ts     *httptest.Server
+	url    string
+	google Google
 }
 
 func (h *host) start() {
@@ -76,7 +77,7 @@ func (h *host) start() {
 	if err != nil {
 		h.t.Fatal(err)
 	}
-	s, err := New(Options{Store: st, Pages: fstest.MapFS{"index.html": {Data: []byte("hi")}}})
+	s, err := New(Options{Google: h.google, Store: st, Pages: fstest.MapFS{"index.html": {Data: []byte("hi")}}})
 	if err != nil {
 		h.t.Fatal(err)
 	}

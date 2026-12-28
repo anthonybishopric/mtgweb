@@ -1,0 +1,160 @@
+package store
+
+import (
+	"database/sql"
+	"errors"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+)
+
+// each runs a test on SQLite, and on Postgres too if TEST_DATABASE_URL names a
+// database whose public schema may be wiped.
+func each(t *testing.T, f func(t *testing.T, where string)) {
+	t.Run("sqlite", func(t *testing.T) { f(t, filepath.Join(t.TempDir(), "test.db")) })
+	t.Run("postgres", func(t *testing.T) {
+		url := os.Getenv("TEST_DATABASE_URL")
+		if url == "" {
+			t.Skip("TEST_DATABASE_URL is not set")
+		}
+		db, err := sql.Open("pgx", url)
+		if err == nil {
+			_, err = db.Exec(`DROP SCHEMA public CASCADE; CREATE SCHEMA public`)
+			db.Close()
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		f(t, url)
+	})
+}
+
+func open(t *testing.T, where string) *Store {
+	t.Helper()
+	s, err := Open(where)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { s.Close() })
+	return s
+}
+
+func ok(t *testing.T, err error) {
+	t.Helper()
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestStore(t *testing.T) {
+	each(t, func(t *testing.T, where string) {
+		s := open(t, where)
+		ok(t, s.AddPlayer("a", "Ann"))
+		ok(t, s.AddPlayer("b", "Bob"))
+		ok(t, s.AddSession("hash", "a"))
+		p, err := s.PlayerByToken("hash")
+		ok(t, err)
+		if p.ID != "a" || p.Name != "Ann" || !p.Guest() || p.Adventure != nil {
+			t.Errorf("got %+v", p)
+		}
+		ok(t, s.Seen("hash"))
+		if _, err := s.PlayerByToken("other"); !errors.Is(err, ErrNotFound) {
+			t.Errorf("a wrong cookie gave %v", err)
+		}
+		ok(t, s.SaveAdventure("a", []byte{0, 1, 255}))
+		ok(t, s.AddGame("g", []byte("meta"), []byte("one"), []string{"a", "a"}))
+		ok(t, s.AddGame("h", []byte("meta"), []byte("one"), []string{"a", "b"}))
+		ok(t, s.SaveGame("g", 0, []byte{0, 200}, false))
+		if err := s.SaveGame("g", 0, []byte("late"), false); err != ErrStale {
+			t.Errorf("a stale save gave %v", err)
+		}
+		ok(t, s.SaveGame("h", 0, []byte("two"), true))
+		s.Close()
+
+		s = open(t, where) // everything is still there
+		p, err = s.Player("a")
+		ok(t, err)
+		if string(p.Adventure) != "\x00\x01\xff" {
+			t.Errorf("the adventure is %v", p.Adventure)
+		}
+		_, state, rev, err := s.Game("g")
+		ok(t, err)
+		if string(state) != "\x00\xc8" || rev != 1 {
+			t.Errorf("the state is %v", state)
+		}
+		games, err := s.OpenGames("a")
+		ok(t, err)
+		if len(games) != 1 || games[0] != "g" {
+			t.Errorf("open games are %v", games)
+		}
+		ok(t, s.Prune(-time.Hour))
+		if _, _, _, err := s.Game("h"); !errors.Is(err, ErrNotFound) {
+			t.Errorf("a finished game was kept: %v", err)
+		}
+		if _, _, _, err := s.Game("g"); err != nil {
+			t.Errorf("an open game was lost: %v", err)
+		}
+
+		ok(t, s.AddEvent("e", "a", []byte("x")))
+		ok(t, s.SaveEvent("e", []byte("y"), true))
+		es, err := s.Events("a", 5)
+		ok(t, err)
+		if len(es) != 1 || string(es[0].Data) != "y" || !es[0].Over {
+			t.Errorf("events are %+v", es)
+		}
+		ok(t, s.EndSession("hash"))
+		if _, err := s.PlayerByToken("hash"); !errors.Is(err, ErrNotFound) {
+			t.Errorf("signing out left %v", err)
+		}
+		ok(t, s.Forget())
+	})
+}
+
+func TestSignIn(t *testing.T) {
+	each(t, func(t *testing.T, where string) {
+		s := open(t, where)
+		ok(t, s.AddPlayer("guest", "Ann"))
+		who := Identity{"google", "1", "ann@example.com"}
+		id, made, err := s.SignIn(who, "guest", "new", "Ann")
+		ok(t, err)
+		if id != "guest" || made {
+			t.Errorf("a guest signing up became %q", id)
+		}
+		// Another device, where they play as a different guest.
+		ok(t, s.AddPlayer("guest2", "Ann"))
+		if id, _, err = s.SignIn(who, "guest2", "new", "Ann"); err != nil || id != "guest" {
+			t.Errorf("signing in again gave %q, %v", id, err)
+		}
+		// Somebody else in a browser that is signed in as Ann gets their own player.
+		if id, made, err = s.SignIn(Identity{"google", "2", "bob@example.com"}, "guest", "bob", "Bob"); err != nil || id != "bob" || !made {
+			t.Errorf("Bob is %q, %v", id, err)
+		}
+		p, err := s.Player("guest")
+		ok(t, err)
+		if p.Guest() || p.Email != "ann@example.com" {
+			t.Errorf("got %+v", p)
+		}
+	})
+}
+
+// The first version kept one cookie with each player.
+func TestLegacy(t *testing.T) {
+	where := filepath.Join(t.TempDir(), "old.db")
+	db, err := sql.Open("sqlite", where)
+	ok(t, err)
+	_, err = db.Exec(`CREATE TABLE players (id TEXT PRIMARY KEY, token TEXT NOT NULL UNIQUE, name TEXT NOT NULL, adventure BLOB, created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP);
+		CREATE TABLE games (id TEXT PRIMARY KEY, meta BLOB NOT NULL, state BLOB NOT NULL, over INTEGER NOT NULL DEFAULT 0, updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP);
+		CREATE TABLE seats (game TEXT NOT NULL REFERENCES games(id), player TEXT NOT NULL REFERENCES players(id), PRIMARY KEY (game, player));
+		INSERT INTO players (id, token, name, adventure) VALUES ('a', 'hash', 'Ann', 'save');
+		INSERT INTO games (id, meta, state) VALUES ('g', 'm', 's'); INSERT INTO seats VALUES ('g', 'a')`)
+	ok(t, err)
+	db.Close()
+	s := open(t, where)
+	p, err := s.PlayerByToken("hash")
+	ok(t, err)
+	if p.Name != "Ann" || string(p.Adventure) != "save" {
+		t.Errorf("got %+v", p)
+	}
+	ok(t, s.AddPlayer("b", "Bob"))
+}
