@@ -194,6 +194,7 @@ func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []a
 		end = f.S.Turn
 	}
 	start := time.Now()
+	guesses := 2
 	for i := 0; i < 600 && !f.S.Over && f.S.Turn <= end; i++ {
 		// On a crowded table, judge what there is so far, but not an attack before
 		// it has done its damage.
@@ -201,11 +202,98 @@ func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []a
 		if i%8 == 7 && fought && time.Since(start) > 2*a.Budget {
 			break
 		}
-		if !f.StepSim() {
+		if !stepWisely(f, &guesses) {
 			return 0, more, false
 		}
 	}
 	return score(f, a.Seat), more, true
+}
+
+// declined says whether instinct takes as little as it may of a choice of
+// several things that could well be worth having.
+func declined(d *engine.Decision, a engine.Answer) bool {
+	switch d.Why {
+	case "target", "scry", "surveil", "order":
+		return false
+	}
+	return d.Kind == "choose" && d.Max > 1 && d.Min < d.Max && len(a.Picks) == d.Min
+}
+
+// stepWisely runs one step of a simulation on instinct. For the first few choices
+// that instinct declines, such as the modes of Rankle or what to discard to
+// Indominus Rex, it looks at what each option leads to once the stack is empty.
+func stepWisely(f *engine.Game, guesses *int) bool {
+	if *guesses == 0 || len(f.S.Stack)+len(f.S.Waiting) == 0 {
+		return f.StepSim()
+	}
+	was := f.S.Clone()
+	var line []engine.Answer // what was answered in this step before that choice
+	var hard *several
+	usual := f.Agent
+	f.Agent = func(d *engine.Decision) engine.Answer {
+		ans := instinct(f, d)
+		if hard == nil {
+			if declined(d, ans) {
+				hard = &several{d: d, idx: ranked(f, d), from: ans}
+			} else {
+				line = append(line, ans)
+			}
+		}
+		return ans
+	}
+	ok := f.StepSim()
+	f.Agent = usual
+	if hard == nil {
+		return ok
+	}
+	*guesses--
+	hard.line = line
+	run := func(line []engine.Answer) *engine.Game {
+		h := &engine.Game{DB: f.DB, S: was.Clone(), Skip: true}
+		n := 0
+		h.Agent = func(d *engine.Decision) engine.Answer {
+			if n++; n <= len(line) {
+				if d.Check(line[n-1]) != nil {
+					return engine.Answer{Cancel: true}
+				}
+				return line[n-1]
+			}
+			return instinct(h, d)
+		}
+		if !h.StepSim() {
+			return nil
+		}
+		n = len(line)
+		return h
+	}
+	best, top := []engine.Answer(nil), -1<<60
+	weigh := func(line []engine.Answer) (int, bool) {
+		h := run(line)
+		if h == nil {
+			return 0, false
+		}
+		for i := 0; i < 12 && !h.S.Over && len(h.S.Stack)+len(h.S.Waiting) > 0; i++ {
+			if !h.StepSim() {
+				return 0, false
+			}
+		}
+		v := score(h, hard.d.Player)
+		if v > top {
+			best, top = line, v
+		}
+		return v, true
+	}
+	if v, ok := weigh(append(slices.Clone(line), hard.from)); ok {
+		hard.v = v
+		hard.climb(weigh)
+	}
+	if best != nil {
+		if h := run(best); h != nil {
+			f.S = h.S
+			return true
+		}
+	}
+	return ok
 }
 
 // search tries every option of a decision and, for spells, the choices that

@@ -9,12 +9,10 @@ import (
 	"github.com/anthonybishopric/mtgweb/engine"
 )
 
-// "As Indominus Rex enters, discard any number of creature cards", for the
-// keywords they have. The AI gives up those that are worth it, and no others.
-func TestIndominus(t *testing.T) {
-	db := data.Load().DB
+// table is Ann's main phase on turn 9, with these cards.
+func table(field, theirs, hand, held []string) *engine.Game {
 	s := &engine.State{Turn: 9, Phase: engine.Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1}
-	add := func(p int, z engine.Zone, names ...string) (ids []int) {
+	add := func(p int, z engine.Zone, names []string) (ids []int) {
 		for _, n := range names {
 			id := len(s.Cards)
 			s.Cards = append(s.Cards, engine.Card{ID: id, Def: n, Owner: p, Ctrl: p, Base: p, Zone: z})
@@ -24,27 +22,75 @@ func TestIndominus(t *testing.T) {
 	}
 	for p := range s.Players {
 		s.Players[p] = engine.Player{Name: []string{"Ann", "Bob"}[p], Life: 20}
-		s.Players[p].Library = add(p, engine.Library, slices.Repeat([]string{"Plains"}, 20)...)
+		s.Players[p].Library = add(p, engine.Library, slices.Repeat([]string{"Plains"}, 20))
+		s.Players[p].Hand = add(p, engine.Hand, [][]string{hand, held}[p])
 	}
-	s.Field = append(add(0, engine.Battlefield, "Island", "Island", "Forest", "Forest", "Swamp"), add(1, engine.Battlefield, "Hill Giant", "Plains")...)
-	s.Players[0].Hand = add(0, engine.Hand, "Indominus Rex, Alpha", "Grizzly Bears", "Serra Angel", "Vampire Nighthawk")
-	g := engine.Resume(db, engine.Saved{Base: s})
-	ais := [2]*Player{{Seat: 0, Budget: 5 * time.Second}, {Seat: 1, Budget: 50 * time.Millisecond}}
-	for i := 0; i < 20 && g.D != nil && g.S.Turn == 9; i++ {
+	s.Field = append(add(0, engine.Battlefield, field), add(1, engine.Battlefield, theirs)...)
+	return engine.Resume(data.Load().DB, engine.Saved{Base: s})
+}
+
+// finish lets two AIs play until the turn is over, and returns what Ann answered.
+func finish(t *testing.T, g *engine.Game) (did []string) {
+	t.Helper()
+	for i := 0; i < 60 && g.D != nil && g.S.Turn == 9; i++ {
 		p := g.D.Player
-		sim, ok := g.ViewFor(p, nil).Open(db)
-		a := ais[p].Decide(sim, ok)
-		t.Log(Describe(g.D, a))
+		sim, ok := g.ViewFor(p, nil).Open(g.DB)
+		a := (&Player{Seat: p, Budget: time.Second}).Decide(sim, ok)
+		if p == 0 {
+			did = append(did, Describe(g.D, a))
+		}
 		if err := g.Submit(p, a); err != nil {
 			t.Fatal(err)
 		}
 	}
-	var got []string
-	for _, id := range g.S.Players[0].Grave {
-		got = append(got, g.S.Cards[id].Def)
+	return
+}
+
+func names(g *engine.Game, ids []int) (out []string) {
+	for _, id := range ids {
+		out = append(out, g.S.Cards[id].Def)
 	}
-	slices.Sort(got)
-	if !slices.Equal(got, []string{"Serra Angel", "Vampire Nighthawk"}) {
-		t.Errorf("discarded %q", got)
+	slices.Sort(out)
+	return
+}
+
+// "As Indominus Rex enters, discard any number of creature cards", for the
+// keywords they have. The AI gives up those that are worth it, and no others.
+func TestIndominus(t *testing.T) {
+	g := table([]string{"Island", "Island", "Forest", "Forest", "Swamp"}, []string{"Hill Giant", "Plains"},
+		[]string{"Indominus Rex, Alpha", "Grizzly Bears", "Serra Angel", "Vampire Nighthawk"}, nil)
+	did := finish(t, g)
+	if got := names(g, g.S.Players[0].Grave); !slices.Equal(got, []string{"Serra Angel", "Vampire Nighthawk"}) {
+		t.Errorf("discarded %q: %q", got, did)
+	}
+}
+
+// Rankle's "choose any number" takes the best creature for the worst, but not
+// Rankle, and it counts when the AI decides whether to attack.
+func TestRankle(t *testing.T) {
+	rankle := "Rankle, Master of Pranks"
+	g := table([]string{rankle, "Memnite"}, []string{"Colossal Dreadmaw"}, nil, []string{"Shock", "Serra Angel"})
+	did := finish(t, g)
+	if got := names(g, g.S.Players[0].Grave); !slices.Equal(got, []string{"Memnite"}) || len(g.S.Players[1].Grave) != 2 {
+		t.Errorf("gave up %q for %q: %q", got, names(g, g.S.Players[1].Grave), did)
+	}
+	g = table([]string{rankle}, []string{"Plains"}, nil, nil)
+	did = finish(t, g)
+	if len(g.S.Players[0].Grave) != 0 || g.S.Players[1].Life != 17 {
+		t.Errorf("Rankle alone: %q", did)
+	}
+
+	worth := func(card string) int {
+		g := table([]string{card, "Memnite"}, []string{"Colossal Dreadmaw"}, nil, nil)
+		for g.D.Kind == "priority" {
+			g.Submit(g.D.Player, engine.Answer{Picks: []int{0}})
+		}
+		a := &Player{Budget: time.Second}
+		stay, _, _ := a.play(g, []engine.Answer{{}})
+		hit, _, _ := a.play(g, []engine.Answer{{Picks: []int{0}}})
+		return hit - stay
+	}
+	if r, w := worth(rankle), worth("Wind Drake"); r < w+100 {
+		t.Errorf("an attack with Rankle is worth %d, with Wind Drake %d", r, w)
 	}
 }
