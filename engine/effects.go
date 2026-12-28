@@ -294,7 +294,7 @@ func init() {
 		}
 	})
 	api("Effect", `StaticAbilities:stats ReplacementEffects:repls Triggers:trigs RememberObjects:who Duration:dur ExileOnMoved,ForgetOnMoved,ForgetOnCast:text
-		Name,Image,Stackable,Boon:text EffectOwner:who ImprintCards:who SetChosenNumber:num ForgetCounter:counter Abilities:never`, func(g *Game, rc *rctx, a *Ability) {
+		Name,Image,Stackable,Boon:text EffectOwner:who ImprintCards:who SetChosenNumber:num ForgetCounter:counter Abilities:subs`, func(g *Game, rc *rctx, a *Ability) {
 		if v, ok := a.P["ImprintCards"]; ok {
 			g.note(rc.src).Imp = g.defined(rc, v)
 		}
@@ -315,7 +315,7 @@ func init() {
 				return
 			}
 		}
-		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Name: a.P["Name"], Need: a.P["ForgetCounter"]}
+		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Abils: keys("Abilities"), Name: a.P["Name"], Need: a.P["ForgetCounter"]}
 		switch d := durations[a.P["Duration"]]; d {
 		case "host", "eothost", "hostctl":
 			if !g.onField(rc.src) {
@@ -1868,7 +1868,7 @@ func (g *Game) sacrificeable(ids []int, p int) (out []int) {
 
 func (g *Game) addMana(p int, src Ref, a *Ability, n int) {
 	u, _ := parseProduced(a.P["Produced"])
-	if strings.Contains(a.P["Produced"], "Chosen") {
+	if v := a.P["Produced"]; strings.Contains(v, "Chosen") || v == colorIdentity {
 		u = g.makes(&rctx{src: src, you: p, def: a.Def}, a.cloneWith("Amount", ""))
 	}
 	for ; n > 0; n-- {

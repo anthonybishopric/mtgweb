@@ -703,7 +703,7 @@ func (g *Game) optCosts(p, id int, d *CardDef) (out []optCost) {
 
 // readOnCast are the keywords that this file reads, which need no abilities of their own.
 var readOnCast = map[string]string{ // to the kinds of their arguments
-	"Kicker": "cost,cost", "Multikicker": "cost", "Buyback": "cost", "Entwine": "cost", "Bargain": "", "Strive": "cost", "Escalate": "cost", "Fuse": "", "Offering": "valid", "Spree": "", "Tiered": "",
+	"Kicker": "cost,cost", "Multikicker": "cost", "Buyback": "cost", "Entwine": "cost", "Bargain": "", "Strive": "cost", "Escalate": "cost", "Fuse": "", "Offering": "valid", "Rebound": "", "Spree": "", "Tiered": "",
 	"AlternateAdditionalCost": "cost,cost,cost,cost", "MayFlashCost": "cost", "Convoke": "", "Improvise": "", "Delve": "", "Affinity": "valid,text", "Undaunted": "", "Teamwork": "num", "MayEffectFromOpeningHand": "text,text",
 	"Flashback": "cost", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Emerge": "cost",
 	"Spectacle": "cost", "Surge": "cost", "Prowl": "cost", "Freerunning": "cost", "Web-slinging": "cost", "More Than Meets the Eye": "cost", "Bestow": "cost", "Sneak": "cost", "Prototype": "cost,text,text",

@@ -789,11 +789,11 @@ func init() {
 	}
 }
 
-// durations maps Forge's Duration$ words to Until values. "host" lasts while the source stays.
 func castHow(how string) func(g *Game, rc *rctx) bool {
 	return func(g *Game, rc *rctx) bool { c := g.castOf(rc); return c != nil && c.How == how }
 }
 
+// durations maps Forge's Duration$ words to Until values. "host" lasts while the source stays.
 var durations = map[string]string{"": "eot", "Perpetual": "ever", "UntilUnattached": "unattached", "EOT": "eot", "Permanent": "perm", "UntilYourNextTurn": "next", "UntilEndOfCombat": "eoc", "UntilHostLeavesPlay": "host",
 	"UntilEndOfTurn": "eot", "EndOfTurn": "eot", "AsLongAsInPlay": "host", "UntilHostLeavesPlayOrEOT": "eothost", "AsLongAsControl": "hostctl", "UntilTheEndOfYourNextTurn": "nextend",
 	"UntilUntaps": "hosttap", "UntilYourNextEndStep": "nextstep", "UntilYourNextUpkeep": "nextup", "UntilLoseControlOfHost": "hostctl"}

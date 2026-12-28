@@ -126,6 +126,13 @@ func (c *checker) face(d *CardDef) {
 		if a.API == "Mana" {
 			c.mana(a)
 		}
+		if a.API == "Effect" {
+			for _, n := range names(a.P["Abilities"]) {
+				if x := d.Ability("V:" + n); x == nil || !isMana(x) {
+					c.bad("effect with ability")
+				}
+			}
+		}
 		if a.API == "DelayedTrigger" {
 			c.trigger(d.trigs[a.Key], true)
 		}

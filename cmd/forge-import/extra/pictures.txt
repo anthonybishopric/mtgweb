@@ -1,0 +1,166 @@
+# A picture on Scryfall, a rarity or -, and the card: see extra.go.
+1bb9f52a-8edc-4ca5-bc63-ac6f93874219 - A Most Helpful Weaver
+8e34d252-c96d-4f75-bf56-2a9b1e62c002 - A Trail of Teacups
+8ff57c8b-173e-4a72-a0a0-1ad2d5cc6e5e - Ademi of the Silkchutes
+c2cbebab-ea84-4a38-8d1e-6e7fc7d0655d - Aggressive Symbiosis
+458cd7a1-7437-493b-b7b7-42ef489e77df - Alenni, Brood Recruiter
+b851b3f4-0f88-44ce-bd75-b4cf083967f4 - Alessos and Pras, Acrobats
+42b0bd7b-38a6-465c-badf-ea72989160b9 - Ancestral Carvings
+e03889a9-f481-4704-8953-919292fc4d28 - Angler's Shield
+c3fd31e5-0faa-493f-aa50-08307a0c0139 - Arachnomania
+8680fbe9-b231-4334-bca7-7fff7a7b10f9 - Arala, Hedron Scaler
+7a7c3434-4c66-4ce8-8030-4ab5a0b4cc76 - Archangler's Skyrod
+aa7d8ca7-5db9-4a22-a921-18dd7c56cf2c - Argyr, Tidal Spinner
+9c88ef90-b3d9-4d26-900a-caafdac01597 - Bane-Marked Leonin
+167f2d2e-d5c3-4bf8-83aa-33998e45a69f - Basil, Cabaretti Loudmouth
+5b12f23c-54b2-4b28-8434-c3f509a204d7 - Bayo, Irritable Instructor
+de404b0f-9ba3-4e26-9230-20ce1dbf063b - Belion, the Parched
+a6d9b8d6-1e97-4e9c-b0c4-3b71734134a4 - Borys, the Spider Rider
+7f0210ec-36eb-4138-a6a2-4c5c67bf5ce6 - Brako, Heartless Hunter
+522bc3df-0ec8-466c-9996-c403823cc755 - Cactarantula Saddle
+be92071a-94a7-4094-a5a8-c610f3c18a6f - Caldaia Brawlers
+a4c5097b-204f-4dd1-b2f7-81555c408dd7 - Cam and Farrik, Havoc Duo
+f7717ba8-c225-40ad-bd2e-282d0f43cdaf - Carlo, Suave Schemer
+965ca8a1-e93b-4cac-903a-d7fa675b393c - Carriage of Dreams
+36320a3a-e771-4763-b147-f328724cf36c - Chizak, Apex Arachnosaur
+138dcee4-9163-4f78-ae87-87f9b7c1c6fe - Chosen by Valgavoth
+487c104e-ab0d-4310-973c-a3661d6dabe2 - Cirina Bargainspinner
+b08238f7-9e00-4122-b196-05d623c84f8f - Clandestine Work
+2a404d12-08e2-496d-8ff7-61be03a9ff8f C Command Mine
+c8178185-7816-486e-91db-3715705b4ff6 C Command Power Plant
+d70c0e56-4f97-486a-8345-0cc6c51e3e36 - Confessor's Bindings
+1eb20949-de39-4da8-903b-c5d7cd786342 - Crash, Reckless Endrider
+7feb1493-b73e-4ee3-968e-d69806360952 - Cren of the Spider Brood
+7feb1493-b73e-4ee3-968e-d69806360952 - Cren, Undercity Dreamer
+4ae38e57-014b-487a-bb03-d45f5fbb927e - Crime-Scene Instructor
+9fa40406-82da-45e6-a04f-62393e99128c - Cruel Caracals
+ef974a13-4eea-4c96-adfe-6f42b71563d4 - Damning Caress
+19e761e8-7542-44e9-9c6f-65a806153501 - Darval, Whose Web Protects
+540e334b-5c75-499e-860c-38bd260792d5 - Data Scrubber
+c5af25b9-af79-4cc2-a4d2-126152a873b9 - Deathflame Burst
+566eca5c-fbc3-4ac8-9b20-4c15b0101abd - Demera, Soul of a Spider
+e1332480-4986-421f-9a31-1d597d597c65 - Desecrex, Gift of Servitude
+5eee9160-4f14-4ffc-83e9-ee5931ff6a7f - Detect Intrusion
+fafc21c6-010b-49dd-b11b-a1f691377028 - Diligent Webkeepers
+69a6759f-45c8-434b-a18d-2b92221914dd - Dreadfang, Loathed by Fans
+29a08e0a-4a3f-471b-89bb-7acc7c94285e - Drix Interception
+c6753c36-4aab-4608-b2e2-c7b0519cb0c6 - Druneth, Reviver of the Hive
+2e4d38dc-d670-4c10-906f-988e4102f5f0 - Duskmourn's Claim
+bf8c2233-1d5f-4081-a31e-e4305887a1af - Eccentric Arachnologist
+fcd9da8a-e36f-4ae1-9a5d-b72ad9c27397 - Egrix the Bile Bulwark
+74b2cb69-7f02-4a48-ac5f-bdcced99c59c - Error-9, Viral Node
+cb962bcf-5d63-49b1-a383-068e53bb4db5 - Exclusive Nightclub
+48255f10-ea0e-42a3-bbfb-efa773f0cb08 - Eztli of the Thousand Moons
+81c44f97-df99-4ee3-a38e-163675d1afda - Fateweaver
+5e1bc145-8e4b-484a-bf29-4b46089d9300 - Favored Fighter
+eba92a05-06f1-4978-a92e-925739c20f8c - Fearsome Ridgeline
+a15359e5-3d49-45c1-92fd-406bcc8c3afe - Fire-Brained Scheme
+0229a5a9-eb7f-4eba-8b1e-f2271e312d4a - Fizik, Etherium Mechanic
+da13a060-36ee-41e9-bab1-af8ddcc893b8 - Fleem, Goben's Creation
+9706ab5c-129d-42dd-8413-7d4c96916cc9 - Freestrider Aces
+e64d0478-b42f-4b7d-abac-fd1bce602191 - Full-Throttle Fanatic
+80a99b95-5783-4947-8ce6-3ee1ecfa2525 - Galvanized Workforce
+a6927378-fee5-49c7-a607-c8084d7d077c - Generous Betty Wray
+77e06f44-aa89-4f31-b1e6-10bca9685511 - Giantcraft Helm
+f41cc164-e799-492b-a155-43b218042189 - Gloria, the Great Armorer
+da13a060-36ee-41e9-bab1-af8ddcc893b8 - Goben, Gene-Splice Savant
+a8874e6e-400f-48ff-a9da-6bce557bde78 - Goro Rel, Scourge to Spiders
+2cdb2129-2cb9-49a0-a30b-34a4b2534f41 - Hex of Undeath
+07171df9-8998-4d56-a59c-eb3cb9240f53 - Hide in Mundanity
+ebc534ac-c33b-4059-9d11-82645f8fead1 - Janai and Hoppy, Roofskippers
+b06c51f3-7489-4588-901d-3f7bfb12cfdf R Jeskai Baller
+0f193a36-d452-4503-937c-90fb55a99ab4 - Kavaero, Mind-Bitten
+eb8acf92-22c2-462f-af2d-bc07217e83a9 - Kazuo, Ruthless Rival
+d1ac4300-5589-4a21-af20-87b58ddae09b - Kephon, Rage Incubator
+6361ffac-ad30-4b6a-aea2-c804ad51c773 - King of the Coldblood Curse
+5f5a13ff-8763-4923-a610-8cfd08bc8d2b - Kivni, Orb Weaver
+7e842fe7-b9dc-45fc-a85a-3c32a943fd34 - Knife Trick
+774d48ab-181b-4190-9956-67706bea9b27 - Kraza, the Swarm as One
+1f0b6b31-c3e1-49bb-bc59-ce6414cde878 - Kroble, Envoy of the Bog
+c10d6ea8-f670-41c9-8aa0-66df5fd69f34 - Kumonosu, the Watchful
+5aff08a7-cc92-4792-abbd-c5019700a6ab - Lavaborn Goblins
+d8d0a8fd-57ec-4812-8c40-82380a3eb8d5 - Lavabrink Repels the Magmaloth
+380ab614-e46d-476b-bce9-fd2a8c074906 - Lazlo, Enthusiastic Accuser
+0f6824b0-02d3-4b2a-bf74-61bd38e7e632 - Leyline Weaver
+582e9e16-51a6-4f5a-a060-d7e92b108ed5 - Lively Leap
+78cd4dde-7e2d-4fcd-a207-a80911755f3f - Lost in Littjara
+18091791-5089-483f-9446-c2684c5da03e - Luis, Pompous Pillager
+8a1d595b-23d7-4236-8737-49ea78ff8907 R Maestros' Totally Safe Hideout
+fbf1ea21-2e90-4792-b399-111ff70a9d06 - Makdee and Itla, Skysnarers
+1a2d4e77-f22f-4664-bd97-98840a5e94aa - Margot, On the Case
+d264eb63-e883-413a-ba01-99ed257d086f - Merata, Neuron Hacker
+88590608-5f0e-4c04-9df6-8dd6b03974b8 - Miasmic Mist
+b4f1026e-ea10-401a-bceb-2a7eedcd83b3 - Mothwing Shroud
+7772b146-80ff-4906-84e4-69c704fa6f4c - Neach, Pinnacle Pariah
+a301083a-9130-4384-a355-efe7050871ca - Nia, Fabled Skyclimber
+a301083a-9130-4384-a355-efe7050871ca - Nia, Skysail Storyteller
+079d9bfa-f039-47a9-9b6e-41879028d2da - Nill, Vessel of Valgavoth
+54044eb2-ff97-49e3-a123-b707241e513d - Nu and Sumi, Career Criminals
+f030db6a-aeaf-481f-90b1-d56ca8a3e430 - Obscura Alleylurkers
+85ca58c0-bf3a-49fe-848c-adb1449c29bf - Olx, Mouth to Many Eyes
+cfe529d7-4418-4068-8f9d-6d74a74fd291 - Opulent Valet
+bf2b3695-f5f3-4b17-bde3-90ec0c6b9e5b - Orris, Last of the Web Lords
+62f8dfb3-8591-4946-91a5-f1d936bf3d10 - Outsmart the Amateur
+15782c61-8310-4fc2-846c-5a00fd302d0b - Ozor, Chronicler of Collapse
+feba37ca-7df5-401f-8d16-9ca402ca8df1 - Perfected Pastry
+16f0ef01-aa78-4ea3-b1ae-cc9594196425 - Perilous Lunge
+42b7c039-97c5-4a46-9d0a-43205da77d86 - Phantasmal Vision
+b0c811f8-b456-47b3-9d55-a87590eb4573 - Phenomena Recorder
+3fb8e876-3687-4850-bebc-fbd1b86b15a3 - Pinnacle Research Team
+cc2690bd-390e-4217-a991-340ddc0b487d - Principled Referee
+f1b63b0a-e634-4473-96b3-e8c4b0a207a3 R Processing Plant
+dce39404-b2d5-41e1-84e8-8da3657c278c - Qoneus, Horizon Splicer
+cd68f368-6b6c-4c1e-a971-11e549e029c3 - Quint's Insight
+a3dddd1e-bdad-4c20-9b35-6679f4fcbd53 - Reality Fulcrum
+10e0dff7-8923-4e47-bf28-c6d0af78ce24 - Remarkable Readings
+097475b0-24d2-470c-bc3e-3f2fff3a5ebe - Remorseless Coup
+7d66d31e-91eb-48b5-9388-9f6adfd89e70 - Restless Razorkin
+d62cf4f8-36a2-4d9f-9d52-53ea18a52760 - Rhilex the Accursed
+1392de20-9ed9-4852-ad13-a56c51c8a247 - Rishei, Getaway Accomplice
+32b086a3-1a5a-4765-918e-06a11770079d - Rizna, the Spider-Crowned
+c37e8b36-00bc-4fc0-89e1-dfd8a3188465 - Rouse the Swarm
+9905b88b-4b4d-4a14-8032-7f23d4517d8b - Ruzic, Booed but Victorious
+7148fd5f-e80a-4f2f-9f3d-8b68ff9d2f67 - Sadistic String-Puller
+488f94ef-c9ba-4a96-8abe-99c9a855c5c3 - Sarn of the Silken Throne
+b2996f07-9dbc-444f-aaae-710866da2b4b - Scions of the Ur-Spider
+0ac4c44a-d74b-47f3-91d9-bffc3cc4eaae - Scorvus Ames, Crimelord
+48a433c4-9849-46b5-881d-64c05b87faf8 - Scuttling Spidercoach
+04ab3fa9-13b2-42da-bdf7-1df93e4e3e08 R Second City
+3af61943-e437-4ddf-988f-820e66c79228 - Selesnya Archivist
+6bcdcc73-e854-4e7f-9911-ac9c51965c7b - Skittering Kitten
+aba6def8-b2db-4083-a496-45afc7d803c0 - Skv'x the Augmenter
+bf527252-a828-47c5-8194-4a866e39d90c - Snatch Back
+168b8831-6aab-4545-9ba7-d4f2af9920ff - Spectral Restitching
+df1e0d83-e6ac-4256-b7be-ffd71824c466 - Steelweb Surveyor
+cd043c7b-7c9c-431a-9904-944115fb222f - Stitcher's Wings
+2ec821c3-3e5c-4af8-a6ef-e2e77aa8668c - Surris, Silk-Tech Vanguard
+2ec821c3-3e5c-4af8-a6ef-e2e77aa8668c - Surris, Spidersilk Innovator
+b1c95ee4-b60d-4868-b7e3-204849a8f544 - Tarantusk, Unwisely Awoken
+63aa6c28-5b8a-4ef3-80ff-e62d34538ed0 - Tearle, Entropic Hunger
+296b300a-115a-458e-b526-65a1679053ca - Temple Trap
+add0aa73-232a-4d4f-9e04-4cd2a6ff05bc - Tethex, Gift of Malice
+29f7f242-57fa-4714-84fa-3e65c7101985 - The Clutter Cluster
+6db83692-1c33-4e61-b8ec-dc030bf2c963 - The House Grows Hungry
+70d0edde-c5a5-406f-8933-bdda1abb5c05 - The Infernus
+c9c6c852-cb3f-4f12-9f5b-037704d507d7 R The Magical City, New
+62531cc3-c218-41f0-a3a2-beb42185baaf - The Scouring Stormsoul
+a54f47cd-d897-4da4-be67-aa8eb71bdac5 - The Terminus of Return
+ffca39eb-f611-46b1-9d6b-a5c90c722fb9 - The Watcher on the Road
+13025ff4-7dd5-4fc4-806f-d237a7b3bc32 - Through the Omenpath
+38812303-9c39-4bc3-ab60-5a845f66e5e9 - Treat Trolley
+dc6a2e6c-7096-4466-90ab-828290f098cc - Uharis, the Stormspinner
+12469736-a917-4b6a-973f-bf8380bd3e40 - Vazin, Two-Faced Trickster
+84285f17-dbf3-49f6-a61e-2f779cb3e798 - Verilax the Havenskin
+8c342dfd-8d0e-4c5a-bb4c-a383a4493d00 - Vexed Bots
+42a3589f-f09e-4298-b1ae-7165de65bfb8 - Viggo, End of Ig's Crossing
+42a3589f-f09e-4298-b1ae-7165de65bfb8 - Viggo, Enforcer of Ig's Crossing
+f676c797-b4d5-4a3e-8036-54595539e8e5 - Vinewoven Chariot
+d643a81f-2b6b-430b-9123-3df43072fa5f - Wardens of Silverweb Summit
+1898ea58-a4ef-4ec0-a88a-22ee14b030ac - Wekhdu, Midnight Hunter
+198352f7-dd8d-4dce-b985-3917078bd0f1 - Withar, Cocoon Keeper
+57a37326-f399-4e75-a1b1-c34e2e0a8ae6 - Wonderweave Aerialist
+e92c1e20-8ab9-425c-bd1a-469e4f091b7e - Wrench, Speedway Saboteur
+7d9b096d-8813-44a0-835e-fddb61c576b0 - Xecau, Predation's Shadow
+6512f8c1-96bb-4a33-b20f-dd09f6eec5dc - Yera and Oski, Weaver and Guide
+eb4fc620-2c48-46d9-9046-157285e820a6 - Zan, Tunnelweb Explorer
+83a9e039-f168-40f2-9122-cf6e535e9bb3 - Zora, Spider Fancier

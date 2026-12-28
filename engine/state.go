@@ -170,6 +170,7 @@ type Player struct {
 	Now       int            `json:"now,omitempty"`       // the turn number of this player's latest turn
 	Prev      int            `json:"prev,omitempty"`      // and of the one before
 	Ruler     int            `json:"ruler,omitempty"`     // who will control this player's next turn, plus one
+	Identity  uint8          `json:"identity,omitempty"`  // the colours of "your commander's color identity"
 	Skip      int            `json:"skip,omitempty"`      // turns to miss
 	SpellsWas int            `json:"spellsWas,omitempty"` // spells cast in the turn before this one
 	LostWas   int            `json:"lostWas,omitempty"`   // life lost in the turn before this one
@@ -275,6 +276,7 @@ type Lasting struct {
 	Stats []string `json:"s,omitempty"`
 	Trigs []string `json:"t,omitempty"`
 	Repls []string `json:"r,omitempty"`
+	Abils []string `json:"a,omitempty"`    // mana abilities that Item.Ctrl can use
 	Once  bool     `json:"once,omitempty"` // gone after it triggers
 	Turn  int      `json:"turn,omitempty"` // the first turn it works on
 	Until string   `json:"until"`

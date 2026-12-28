@@ -103,10 +103,15 @@ func ParseManaCost(s string) (ManaCost, bool) {
 	return m, true
 }
 
+const colorIdentity = "Combo ColorIdentity"
+
 // parseProduced returns the units of mana an ability makes, each as the set of
 // colours that unit may be.
 func parseProduced(s string) ([]uint8, bool) {
 	if s == "Any" || s == "Combo Any" {
+		return []uint8{AnyColor}, true
+	}
+	if s == colorIdentity { // see makes, which knows whose
 		return []uint8{AnyColor}, true
 	}
 	combo := strings.HasPrefix(s, "Combo ")

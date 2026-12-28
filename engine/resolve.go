@@ -158,10 +158,23 @@ func (g *Game) resolveTop() {
 	g.now = nil
 }
 
+// rebound exiles a spell as it resolves, to be cast again at its controller's next upkeep.
+func (g *Game) rebound(it *Item, d *CardDef) {
+	g.put(it.Src.I, Exile, false)
+	if r := g.ref(it.Src.I); g.S.Cards[r.I].Zone == Exile {
+		g.last(Lasting{Item: Item{Kind: "trigger", Def: "rules", Src: r, Ctrl: it.Ctrl, Own: []Ref{r}, Text: d.Name + " trigger"}, Trigs: []string{"V:Rebound"}, Once: true, Until: "perm"})
+	}
+}
+
 func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 	id := it.Src.I
 	c := &g.S.Cards[id]
 	bestowed := it.Cast != nil && it.Cast.How == "Bestow"
+	_, rebound := g.kwArg(id, d, "Rebound")
+	if rebound = rebound && !fizzled && it.Cast != nil && it.Cast.From == Hand && !c.Token; rebound && d.IsPermanent() {
+		g.rebound(it, d)
+		return
+	}
 	if d.IsPermanent() && (!fizzled || bestowed) {
 		o := enterOpts{side: c.Side, as: c.As, down: c.Down, tapped: it.Cast != nil && it.Cast.How == "Sneak"}
 		if len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 && (d.Is("Aura") || bestowed) {
@@ -195,6 +208,8 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		g.put(id, Hand, false)
 	case it.Exile:
 		g.put(id, Exile, false)
+	case rebound:
+		g.rebound(it, d)
 	case d.Back && d.AltMode == "Adventure" && !fizzled && !c.Token:
 		g.put(id, Exile, false)
 		g.S.Cards[id].Mark = "adventure"

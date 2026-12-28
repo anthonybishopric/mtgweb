@@ -1,0 +1,14 @@
+Name:Command Power Plant
+ManaCost:no cost
+Types:Land
+A:AB$ Mana | Cost$ T | Produced$ Combo ColorIdentity | Amount$ X | SpellDescription$ Add one mana of any color in your commander's color identity. If you control a Command Tower and a Command Mine, add two mana of any color in your commander's color identity instead.
+S:Mode$ Continuous | Affected$ Card.namedCommand Tower+YouCtrl | AddAbility$ TowerMana | Description$ Command Towers you control have "{T}: If you control a Command Mine and a Command Power Plant, add three mana of any color in your commander's color identity."
+SVar:TowerMana:AB$ Mana | Cost$ T | Produced$ Combo ColorIdentity | Amount$ Y | SpellDescription$ If you control a Command Mine and a Command Power Plant, add three mana of any color in your commander's color identity.
+SVar:X:Count$Compare Tower GE1.Both.1
+SVar:Both:Count$Compare Mine GE1.2.1
+SVar:Y:Count$Compare Plant GE1.All.0
+SVar:All:Count$Compare Mine GE1.3.0
+SVar:Tower:Count$Valid Card.namedCommand Tower+YouCtrl
+SVar:Mine:Count$Valid Card.namedCommand Mine+YouCtrl
+SVar:Plant:Count$Valid Card.namedCommand Power Plant+YouCtrl
+Oracle:{T}: Add one mana of any color in your commander's color identity. If you control a Command Tower and a Command Mine, add two mana of any color in your commander's color identity instead.\nCommand Towers you control have "{T}: If you control a Command Mine and a Command Power Plant, add three mana of any color in your commander's color identity."

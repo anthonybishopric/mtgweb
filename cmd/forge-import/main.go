@@ -16,6 +16,7 @@ import (
 	"fmt"
 	"io/fs"
 	"log"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -122,12 +123,16 @@ func importCards(res, out string, art pictures, top int) (map[string]bool, map[s
 		return d
 	}
 	tokens, cards := map[string]*engine.CardDef{}, map[string]*engine.CardDef{}
-	for n, s := range scripts(filepath.Join(res, "tokenscripts")) {
+	tokenScripts, cardScripts := scripts(filepath.Join(res, "tokenscripts")), scripts(filepath.Join(res, "cardsfolder"))
+	maps.Copy(tokenScripts, extraScripts("tokens"))
+	maps.Copy(cardScripts, extraScripts("cards"))
+	within := expand(cardScripts)
+	for n, s := range tokenScripts {
 		if d := parse(s); d != nil {
 			tokens[n] = d
 		}
 	}
-	for n, s := range scripts(filepath.Join(res, "cardsfolder")) {
+	for n, s := range cardScripts {
 		if d := parse(s); d != nil && !strings.HasPrefix(d.Name, "A-") {
 			cards[n] = d
 		}
@@ -154,20 +159,46 @@ func importCards(res, out string, art pictures, top int) (map[string]bool, map[s
 		}
 	}
 	rar := rarities(filepath.Join(res, "editions"))
+	extraFacts(art, rar)
+	for n, old := range within {
+		if rar[n] == "" {
+			rar[n] = rar[old]
+		}
+		if art[n] == "" {
+			art[n] = art[old]
+		}
+	}
+	count := 0
 	why, only := map[string]int{}, map[string]int{}
 	names := map[string]bool{}
 	reasons := map[string][]string{}
 	var buf bytes.Buffer
 	for _, n := range sortedKeys(db.Cards) {
-		if t, ok := strings.CutPrefix(n, "token:"); ok {
+		if t, ok := strings.CutPrefix(n, "token:"); ok && !strings.HasSuffix(n, "//2") {
+			count++
 			fmt.Fprintf(&buf, "#token %s\n%s%s\n", t, art.line(tokenPicture(db.Cards[n].Name)), db.Cards[n].Raw)
+		}
+	}
+	bad := map[string][]string{}
+	known := map[string]bool{}
+	for n, d := range cards {
+		if bad[n] = db.Validate(d); len(bad[n]) == 0 {
+			known[d.Name] = true
 		}
 	}
 	for _, n := range sortedKeys(cards) {
 		d := cards[n]
-		r := db.Validate(d)
+		r := bad[n]
+		for _, x := range d.Conjures() {
+			if !known[x] {
+				r = append(r, "makes "+x)
+			}
+		}
 		if len(r) == 0 && rar[d.Name] == "" {
 			r = []string{"not in any edition"}
+			if whyNot == "editions" {
+				fmt.Println("no edition:", d.Name)
+			}
 		}
 		for _, x := range r {
 			why[x]++
@@ -182,7 +213,7 @@ func importCards(res, out string, art pictures, top int) (map[string]bool, map[s
 		names[d.Name] = true
 		fmt.Fprintf(&buf, "#card %s\n%s%s\n", rar[d.Name], art.line(d.Name), d.Raw)
 	}
-	fmt.Printf("cards: %d of %d playable (%.1f%%), tokens: %d of %d\n", len(names), len(cards), 100*float64(len(names))/float64(len(cards)), len(db.Cards)-1, len(tokens))
+	fmt.Printf("cards: %d of %d playable (%.1f%%), tokens: %d of %d\n", len(names), len(cards), 100*float64(len(names))/float64(len(cards)), count, len(tokens))
 	keys := sortedKeys(only)
 	sort.SliceStable(keys, func(a, b int) bool { return only[keys[a]] > only[keys[b]] })
 	fmt.Println("cards blocked only by (and in total):")

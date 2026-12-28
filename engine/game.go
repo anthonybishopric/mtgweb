@@ -109,6 +109,7 @@ func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
 			s.Cards = append(s.Cards, Card{ID: id, Def: n, Owner: p, Ctrl: p, Base: p, Zone: Library})
 			s.Players[p].Library = append(s.Players[p].Library, id)
 		}
+		s.Players[p].Identity = identity(db, seat.Deck)
 		g.shuffle(p)
 		g.draw(p, 7)
 	}
@@ -118,6 +119,18 @@ func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
 	s.Priority = s.Active
 	g.advance()
 	return g
+}
+
+// identity is what stands in for a commander's colour identity in a game that
+// is played without commanders: the colours of everything in the deck.
+func identity(db *DB, deck []string) (c uint8) {
+	for _, n := range deck {
+		d := db.Get(n)
+		if c |= d.Colors; d.Alt != nil {
+			c |= d.Alt.Colors
+		}
+	}
+	return
 }
 
 // Version changes whenever a saved game would no longer mean the same thing.
@@ -729,7 +742,7 @@ func (g *Game) priority(p int) {
 		return
 	}
 	acts := g.Actions(p)
-	if !s.Players[p].Full && !slices.ContainsFunc(acts, func(o Option) bool { return o.Act != "mana" }) {
+	if !s.Players[p].Full && !slices.ContainsFunc(acts, func(o Option) bool { return o.Act != "mana" || o.N == 1 }) {
 		pass()
 		return
 	}
@@ -865,6 +878,15 @@ func (g *Game) Actions(p int) (out []Option) {
 			}
 			seen = append(seen, k)
 			out = append(out, Option{Label: g.name(id) + ": " + g.abilityText(id, a), Act: ternary(isMana(a), "mana", "ability"), Ref: refp(g.ref(id)), Key: k})
+		}
+	}
+	for i := range s.Lasting { // mana abilities that a player has for a while
+		l := &s.Lasting[i]
+		for _, k := range l.Abils {
+			a, id := g.DB.Get(l.Item.Def).Ability(k), l.Item.Src.I
+			if l.Item.Ctrl == p && g.canPay(p, id, a.Cost, &spend{id: id, d: a.Def, a: a}) {
+				out = append(out, Option{Label: a.Def.Name + ": " + describe(a.P, a), Act: "mana", Ref: refp(g.ref(id)), Key: a.Def.Key + "|" + k, N: ternary(slow, 1, 0)})
+			}
 		}
 	}
 	for _, id := range s.Field {

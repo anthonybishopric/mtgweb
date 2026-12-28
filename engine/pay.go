@@ -100,6 +100,10 @@ func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
 		if c != 0 {
 			u = []uint8{c}
 		}
+	} else if v == colorIdentity {
+		if c := g.S.Players[rc.you].Identity; c != 0 {
+			u = []uint8{c}
+		}
 	} else {
 		u, _ = parseProduced(v)
 	}

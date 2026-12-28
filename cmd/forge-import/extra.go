@@ -1,0 +1,97 @@
+package main
+
+import (
+	"embed"
+	"io/fs"
+	"path"
+	"strings"
+)
+
+// Forge writes some cards as a change to another card's script, and lacks some
+// altogether. This file fills in both.
+
+// extra holds scripts written for this project: cards/ and tokens/ are like
+// Forge's folders, and pictures.txt has a line "picture rarity name" for cards
+// whose picture or rarity no other file gives.
+//
+//go:embed extra
+var extra embed.FS
+
+func extraScripts(dir string) map[string]string {
+	out := map[string]string{}
+	files, err := fs.ReadDir(extra, "extra/"+dir)
+	if err != nil {
+		panic(err)
+	}
+	for _, f := range files {
+		b, _ := extra.ReadFile(path.Join("extra", dir, f.Name()))
+		out[strings.TrimSuffix(f.Name(), ".txt")] = string(b)
+	}
+	return out
+}
+
+// extraFacts reads pictures.txt into the pictures and rarities, where those are silent.
+func extraFacts(art pictures, rarity map[string]string) {
+	b, _ := extra.ReadFile("extra/pictures.txt")
+	for _, l := range strings.Split(string(b), "\n") {
+		if f := strings.SplitN(l, " ", 3); len(f) == 3 && f[0] != "#" {
+			if f[0] != "-" {
+				art[f[2]] = f[0]
+			}
+			if rarity[f[2]] == "" && f[1] != "-" {
+				rarity[f[2]] = f[1]
+			}
+		}
+	}
+}
+
+func nameIn(script string) string {
+	_, s, ok := strings.Cut("\n"+script, "\nName:")
+	if !ok {
+		return ""
+	}
+	s, _, _ = strings.Cut(s, "\n")
+	return strings.TrimSpace(s)
+}
+
+const flavor = "\nVariant:UniversesWithin:FlavorName:"
+
+// expand writes out cards that borrow a face from another one, and adds the
+// cards that are another one under a different name. of is what each of those is.
+func expand(cards map[string]string) (of map[string]string) {
+	faces := map[string]string{}
+	for k, s := range cards {
+		s = strings.ReplaceAll(s, "\r", "")
+		cards[k] = s
+		for i, f := range strings.Split(s, "\nALTERNATE") {
+			if n := nameIn(f); n != "" && (i == 0 || faces[n] == "") && !strings.Contains(f, "\nCopyFaceFrom:") {
+				faces[n] = strings.TrimSpace(f) + "\n"
+			}
+		}
+	}
+	of = map[string]string{}
+	for _, k := range sortedKeys(cards) {
+		s := cards[k]
+		if before, rest, ok := strings.Cut(s, "\nCopyFaceFrom:"); ok {
+			n, after, _ := strings.Cut(rest, "\n")
+			s = before + "\n" + faces[strings.TrimSpace(n)] + after
+			cards[k] = s
+		}
+		if !strings.Contains(s, flavor) {
+			continue
+		}
+		var out []string
+		for _, f := range strings.Split(s, "\nALTERNATE") {
+			if _, n, ok := strings.Cut(f, flavor); ok {
+				n, _, _ = strings.Cut(n, "\n")
+				old := nameIn(f)
+				if f = strings.ReplaceAll(strings.Replace(f, flavor+n, "", 1), old, strings.TrimSpace(n)); len(out) == 0 {
+					of[strings.TrimSpace(n)] = old
+				}
+			}
+			out = append(out, f)
+		}
+		cards[k+" as within"] = strings.Join(out, "\nALTERNATE")
+	}
+	return
+}

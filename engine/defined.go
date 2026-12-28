@@ -71,6 +71,16 @@ func compileDefined(name string) who {
 	if n, ok := strings.CutPrefix(name, "Spawner>"); ok { // what set off the ability that this one came from
 		return compileDefined(n)
 	}
+	if strings.HasPrefix(name, "Player.") && getFilter(name).err == nil {
+		return func(g *Game, rc *rctx) (out []Ref) {
+			for _, p := range []int{rc.you, 1 - rc.you} {
+				if getFilter(name).player(g, p, rc) {
+					out = append(out, PlayerRef(p))
+				}
+			}
+			return
+		}
+	}
 	if k, f, ok := strings.Cut(name, " "); ok {
 		z, ok := strings.CutPrefix(k, "Valid")
 		zone := Battlefield
