@@ -18,12 +18,25 @@ import (
 var basics = []string{"Plains", "Island", "Swamp", "Mountain", "Forest"}
 
 // randomDeck is two colours of random playable cards. With SET=TRK in the
-// environment it is three colours of that set's cards, the dearest ones too.
+// environment it is three colours of that set's cards, the dearest ones too; with a path
+// there, of the cards named in that file, one to a line, and with some of its lands.
 func randomDeck(r *rand.Rand) (deck []string) {
 	c := data.Load()
+	var lands []string
 	names, colors, most := c.Names, r.Perm(5)[:2], 6
 	if code := os.Getenv("SET"); code != "" {
 		names, colors, most = nil, r.Perm(5)[:3], 9
+		if b, err := os.ReadFile(code); err == nil {
+			for _, n := range strings.Split(strings.TrimSpace(string(b)), "\n") {
+				if d := c.DB.Get(n); d == nil {
+					panic("no card " + n)
+				} else if d.Is("Land") {
+					lands = append(lands, n)
+				} else {
+					names = append(names, n)
+				}
+			}
+		}
 		for _, s := range data.Sets() {
 			for _, k := range []string{"C", "U", "R", "M"} {
 				if s.Code == code {
@@ -46,6 +59,9 @@ func randomDeck(r *rand.Rand) (deck []string) {
 	}
 	for i := range 17 {
 		deck = append(deck, basics[colors[i%len(colors)]])
+	}
+	for i := range min(4, len(lands)) {
+		deck[24+i] = lands[r.Intn(len(lands))]
 	}
 	return
 }

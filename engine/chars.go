@@ -416,6 +416,14 @@ func (g *Game) affected(x *change) []int {
 	if z := p["AffectedZone"]; z != "" && z != "Battlefield" {
 		in = nil
 		for _, z := range strings.Split(z, ",") {
+			if z == "Stack" { // what is being cast is there before it is an item on the stack
+				for i := range g.S.Cards {
+					if g.S.Cards[i].Zone == StackZone {
+						in = append(in, i)
+					}
+				}
+				continue
+			}
 			in = append(in, g.zoneCards(zoneNames[z])...)
 		}
 	}

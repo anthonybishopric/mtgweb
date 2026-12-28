@@ -1165,7 +1165,7 @@ func (g *Game) activate(p, id int, key string) {
 	n := s.Stack[len(s.Stack)-1].ID
 	g.event(Event{Mode: "Ability", Card: &it.Src, Player: p})
 	for _, x := range it.Paid {
-		if a.P.is("Craft") && x.K == "c" {
+		if a.P.is("Craft") && x.K == "c" && x.I != id {
 			g.note(g.ref(id)).With = append(slices.Clone(g.notes(g.ref(id)).With), x)
 		}
 	}

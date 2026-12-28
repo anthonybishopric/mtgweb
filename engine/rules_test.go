@@ -8,7 +8,10 @@ import (
 	. "github.com/anthonybishopric/mtgweb/engine"
 )
 
-type side struct{ field, hand, lib, grave []string }
+type side struct {
+	field, hand, lib, grave []string
+	full                    bool // stop at every priority
+}
 
 // board starts a game in player 0's first main phase with the given cards.
 func board(t *testing.T, a, b side) *Game {
@@ -16,7 +19,7 @@ func board(t *testing.T, a, b side) *Game {
 	db := data.Load().DB
 	s := &State{Turn: 3, Phase: Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1}
 	for p, x := range []side{a, b} {
-		s.Players[p] = Player{Name: []string{"Ann", "Bob"}[p], Life: 20, LandsLeft: 1}
+		s.Players[p] = Player{Name: []string{"Ann", "Bob"}[p], Life: 20, LandsLeft: 1, Full: x.full}
 		add := func(names []string, z Zone) (ids []int) {
 			for _, n := range names {
 				if db.Get(n).Name != n {

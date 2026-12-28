@@ -433,10 +433,13 @@ func compileBase(e string) *number {
 			return badNumber(e)
 		}
 		n.f = func(_ *Game, rc *rctx) int {
-			if rc.it != nil && rc.it.Trig != nil {
-				return rc.it.Trig.N
+			if rc.it == nil || rc.it.Trig == nil {
+				return 0
 			}
-			return 0
+			if e := rc.it.Trig; arg == "Amount" && e.N == 0 {
+				return len(e.Cards)
+			}
+			return rc.it.Trig.N
 		}
 		return n
 	case "ReplaceCount":

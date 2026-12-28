@@ -307,6 +307,7 @@ type Event struct {
 	Text   string   `json:"text,omitempty"`
 
 	tokens []string // a replacement effect adds these tokens to those made
+	cause  *Item    // the spell or ability whose effect did it
 	upd    bool     // a replacement effect changed it, and it still happens
 }
 

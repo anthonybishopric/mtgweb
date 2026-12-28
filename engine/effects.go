@@ -1693,7 +1693,7 @@ func (g *Game) flipCoin(rc *rctx, a *Ability) {
 func (g *Game) destroyed(rc *rctx, a *Ability, ids []int) {
 	rs := g.refs(ids)
 	g.destroy(ids, a.P.is("NoRegen"))
-	if a.P.is("RememberDestroyed") {
+	if a.P.is("RememberDestroyed") || a.P.is("RememberLKI") {
 		for _, r := range rs {
 			if !g.onField(r) {
 				g.remember(rc, r)
@@ -2055,6 +2055,12 @@ func (g *Game) moved(rc *rctx, a *Ability, r Ref, from Zone) {
 	}
 	if a.P.is("RememberChanged") {
 		g.remember(rc, r)
+	} else if a.P.is("RememberLKI") {
+		if from == Battlefield { // as it was there
+			g.remember(rc, Ref{K: "c", I: r.I, Z: r.Z - 1})
+		} else {
+			g.remember(rc, r)
+		}
 	}
 	if a.P.is("Imprint") {
 		g.imprint(rc, r)
@@ -2166,6 +2172,9 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 							ctrl = r.I
 						}
 					}
+				}
+				if o.side == 1 {
+					o.with = g.notes(g.ref(id)).With
 				}
 				g.enter(id, ctrl, o)
 			}

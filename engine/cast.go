@@ -750,6 +750,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	if w.How == "Fuse" {
 		c.As = d.Key
 	}
+	g.touch()
 	if down != "" {
 		c.As, c.Down, c.Side = down, p+1, 0
 	}

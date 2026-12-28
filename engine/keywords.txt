@@ -297,7 +297,7 @@ SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ @X |
 SVar:@X:Remembered$Amount/Times.$1
 SVar:@Clean:DB$ Cleanup | ClearRemembered$ True
 # Craft
-A:AB$ ChangeZone | Cost$ $1 Exile<1/CARDNAME> | SorcerySpeed$ True | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SpellDescription$ Craft
+A:AB$ ChangeZone | Cost$ $1 Exile<1/CARDNAME> | Craft$ True | SorcerySpeed$ True | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SpellDescription$ Craft
 # Recover
 T:Mode$ ChangesZone | ValidCard$ Creature.Other+YouOwn | Origin$ Battlefield | Destination$ Graveyard | TriggerZones$ Graveyard | Execute$ @Back | TriggerDescription$ Recover
 SVar:@Back:DB$ GenericChoice | Choices$ @Pay | FallbackAbility$ @Gone

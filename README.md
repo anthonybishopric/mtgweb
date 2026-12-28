@@ -81,7 +81,7 @@ A guest who signs up keeps their games, drafts and adventure.
 
 ## Limits
 
-- **30,364 of Forge's 34,240 cards (89%) are playable**, and on average 92% of
+- **31,049 of 34,450 cards (90%) are playable**, and on average 93% of
   each booster set (all of Star Trek, the latest). The importer drops any card that uses a
   feature the engine lacks, rather than let it misbehave; boosters leave those
   cards out. To see why cards of a set are missing:
@@ -89,6 +89,10 @@ A guest who signs up keeps their games, drafts and adventure.
 - Playable means that every feature a card uses is implemented, not that every
   card has been tested. If one crashes the rules, the server logs it and the game
   goes on without that effect.
+- A few cards that Forge does not script have scripts here, in
+  `cmd/forge-import/extra`.
+- There are no commanders. Cards that ask for your commander's color identity
+  use the colors of your whole deck.
 - Games are for two players, and a player can have at most 250 tokens.
 - Mana payment and the order of simultaneous triggers are mostly automatic.
 - **The AI can be tampered with.** It runs on the player's machine, so a

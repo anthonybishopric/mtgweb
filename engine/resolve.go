@@ -180,6 +180,11 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		if len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 && (d.Is("Aura") || bestowed) {
 			o.att = &it.Parts[0].Targets[0]
 		}
+		for _, e := range g.Chars(id).Extra { // a keyword that only the spell was given, and whose cost was paid
+			if n, _, _ := strings.Cut(strings.TrimPrefix(e.Def, "kw:"), ":"); e.K == "K" && it.Cast.times(n) > 0 {
+				o.fx = append(o.fx, Effect{Until: "perm", By: it.Ctrl, Grants: []Grant{e}})
+			}
+		}
 		g.enter(id, it.Ctrl, o)
 		if it.Cast.times("Gift") > 0 {
 			g.give(it, d)

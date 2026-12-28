@@ -1023,5 +1023,5 @@ func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool) int {
 	if len(opts) == 0 {
 		panic(undo{ErrIllegal})
 	}
-	return g.ask(Decision{Player: p, Kind: "choose", Why: "x", Prompt: "Choose X", Options: opts, Min: 1, Max: 1, Cancel: cancel, Source: &src}).Picks[0]
+	return opts[g.ask(Decision{Player: p, Kind: "choose", Why: "x", Prompt: "Choose X", Options: opts, Min: 1, Max: 1, Cancel: cancel, Source: &src}).Picks[0]].N
 }

@@ -2,6 +2,7 @@ package engine
 
 import (
 	"math/bits"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -175,6 +176,8 @@ func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left 
 		}
 		return x.flex() < y.flex()
 	})
+	most := slices.Clone(order) // for when a card's smaller ability is not enough
+	sort.SliceStable(most, func(a, b int) bool { return len(srcs[most[a]].units) > len(srcs[most[b]].units) })
 	pips := append([]uint8{}, cost.Pips...)
 	sort.Slice(pips, func(a, b int) bool { return bits.OnesCount8(pips[a]) < bits.OnesCount8(pips[b]) })
 
@@ -201,18 +204,26 @@ func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left 
 			return false
 		}
 		if i == len(pips) {
-			need := cost.Generic - len(loose)
-			for _, k := range order {
+			was, had := slices.Clone(spent), loose
+			for _, in := range [][]int{order, most} {
+				need := cost.Generic - len(loose)
+				for _, k := range in {
+					if need <= 0 {
+						break
+					}
+					if !busy(k) {
+						spent[k] = true
+						loose = append(slices.Clip(loose), srcs[k].units...)
+						need -= len(srcs[k].units)
+					}
+				}
 				if need <= 0 {
-					break
+					return true
 				}
-				if !busy(k) {
-					spent[k] = true
-					loose = append(loose, srcs[k].units...)
-					need -= len(srcs[k].units)
-				}
+				copy(spent, was)
+				loose = had
 			}
-			return need <= 0
+			return false
 		}
 		for j, u := range loose {
 			if u&pips[i] != 0 {

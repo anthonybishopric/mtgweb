@@ -227,7 +227,11 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "spent", "unspent":
 			ok = g.conditionOK(rc, Params{ternary(sp[k] == "spent", "ConditionManaSpent", "ConditionManaNotSpent"): v})
 		case "by":
-			ok = g.now != nil && g.actOK(v, g.asAct(g.now), rc)
+			by := g.now
+			if e.cause != nil {
+				by = e.cause
+			}
+			ok = by != nil && g.actOK(v, g.asAct(by), rc)
 		case "notfirst", "firstdraw": // the turn's ordinary draw
 			first := g.S.Phase == Draw && g.S.Active == e.Player && g.S.Players[e.Player].Drawn == ternary(e.Mode == "Drawn", 1, 0)
 			ok = first == (sp[k] == "firstdraw")
@@ -337,6 +341,7 @@ func zoneIn(list string, z Zone) bool {
 
 // fire records an event that has happened and sets off what triggers on it.
 func (g *Game) fire(e Event) {
+	e.cause = g.now
 	e = g.event(e)
 	if e.Mode == "ChangesZone" || e.Mode == "DamageDone" || e.Mode == "Discarded" {
 		g.batch = append(g.batch, e)
@@ -950,6 +955,7 @@ type enterOpts struct {
 	as       string // it enters as a copy of this definition
 	fx       []Effect
 	mark     string // a designation it enters with
+	with     []Ref  // what was exiled to craft it
 }
 
 // enter puts a card onto the battlefield under a player's control.
@@ -963,6 +969,9 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 	g.actor = ctrl // who puts the counters on it that it enters with
 	from := g.lift(id)
 	c.Side, c.As, c.Down, c.Mark = o.side, o.as, o.down, o.mark
+	if len(o.with) > 0 {
+		c.Notes = &Notes{With: o.with}
+	}
 	if s.Day == "night" && o.side == 0 && o.as == "" && o.down == 0 {
 		if _, ok := g.def(id).kwArg("Daybound"); ok && g.def(id).Alt != nil {
 			c.Side = 1
