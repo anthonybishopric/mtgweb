@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -15,9 +16,8 @@ type Option struct {
 	Act   string `json:"act,omitempty"` // for priority: pass, land, cast, ability
 	Ref   *Ref   `json:"ref,omitempty"`
 	Key   string `json:"key,omitempty"`
-	Flash bool   `json:"fb,omitempty"`
 	Side  int    `json:"side,omitempty"` // which face is played
-	Free  bool   `json:"free,omitempty"` // without paying its mana cost
+	How   string `json:"how,omitempty"`  // the alternative cost it is cast for
 	N     int    `json:"n,omitempty"`
 	Can   []int  `json:"can,omitempty"` // for blocks: the attackers this creature can block
 }
@@ -73,8 +73,9 @@ type Game struct {
 	// Skip makes both players pass whenever they get priority.
 	Skip bool
 
-	ch      []Chars // computed characteristics of permanents, valid while fresh
-	live    []live  // static abilities that are working, likewise
+	ch      []Chars      // computed characteristics of permanents, valid while fresh
+	live    []live       // static abilities that are working, likewise
+	off     map[int]bool // cards off the battlefield whose characteristics are in ch
 	fresh   bool
 	batch   []Event // events of this effect, for triggers that look at them together
 	leaving []Ref   // permanents leaving at the same time, which see each other go
@@ -113,7 +114,7 @@ func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
 }
 
 // Version changes whenever a saved game would no longer mean the same thing.
-const Version = 2
+const Version = 3
 
 var ErrVersion = errors.New("this game was saved by an older version and cannot be resumed")
 
@@ -407,10 +408,14 @@ func (g *Game) beginPhase() {
 		me.Turns++
 		for i := range s.Players {
 			p := &s.Players[i]
-			p.Drawn, p.Gained, p.Lost, p.Spells = 0, 0, 0, 0
+			p.Drawn, p.Gained, p.Lost, p.Spells, p.Cast = 0, 0, 0, 0, nil
 		}
 		for i := range s.Cards {
-			s.Cards[i].Did, s.Cards[i].Used = 0, nil
+			c := &s.Cards[i]
+			c.Did = 0
+			if c.Used != nil {
+				maps.DeleteFunc(c.Used, func(k string, _ int) bool { return !strings.HasPrefix(k, "once:") })
+			}
 		}
 		g.endEffects(func(e *Effect) bool { return e.Until == "next" && e.By == s.Active })
 		s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == "next" && l.Item.Ctrl == s.Active })
@@ -542,7 +547,7 @@ func (g *Game) priority(p int) {
 		return
 	}
 	acts := g.Actions(p)
-	if len(acts) == 0 && !s.Players[p].Full {
+	if !s.Players[p].Full && !slices.ContainsFunc(acts, func(o Option) bool { return o.Act != "mana" }) {
 		pass()
 		return
 	}
@@ -555,9 +560,15 @@ func (g *Game) priority(p int) {
 	case "land":
 		g.playLand(p, o.Ref.I, o.Side)
 	case "cast":
-		g.cast(p, o.Ref.I, way{o.Side, o.Free, o.Flash}, true)
+		g.cast(p, o.Ref.I, way{Side: o.Side, How: o.How, Exile: altCosts[o.How].exile}, true)
 	case "ability":
 		g.activate(p, o.Ref.I, o.Key)
+	case "mana":
+		g.tapForMana(p, o.Ref.I, g.AbilityOf(o.Ref.I, o.Key))
+	case "faceup":
+		c, _ := g.faceUpCost(o.Ref.I)
+		g.pay(p, o.Ref.I, c, true, &spend{id: o.Ref.I, d: g.def(o.Ref.I), a: &Ability{P: Params{}}})
+		g.faceUp(o.Ref.I)
 	}
 	s.Passes, s.Priority = 0, p
 }
@@ -580,13 +591,6 @@ func (g *Game) sorceryTime(p int) bool {
 	return s.Active == p && (s.Phase == Main1 || s.Phase == Main2) && len(s.Stack) == 0
 }
 
-// way is how a card is cast: which face, and what for.
-type way struct {
-	Side  int
-	Free  bool
-	Flash bool // it is exiled afterwards; from a graveyard, this is flashback
-}
-
 func (g *Game) playLand(p, id, side int) {
 	g.S.Players[p].LandsLeft--
 	g.enter(id, p, enterOpts{side: side})
@@ -602,56 +606,6 @@ func (g *Game) side(id, side int) *CardDef {
 	return d
 }
 
-// ways lists how a player could play a card from where it is, without looking
-// at costs or timing.
-func (g *Game) ways(p, id int) (out []way) {
-	c := &g.S.Cards[id]
-	d := g.def(id)
-	sides := func(free bool) {
-		out = append(out, way{Free: free})
-		switch d.AltMode {
-		case "Modal", "Split", "Adventure", "Omen":
-			if d.Alt != nil {
-				out = append(out, way{Side: 1, Free: free})
-			}
-		}
-	}
-	may, free := g.playPermission(p, id)
-	if c.Zone == Hand && c.Owner == p || may {
-		sides(false)
-	} else if c.Zone == Exile && c.Adv && c.Owner == p {
-		out = append(out, way{})
-	}
-	if free && !d.Is("Land") {
-		sides(true)
-	}
-	if c.Zone == Graveyard && c.Owner == p {
-		if _, ok := d.kwArg("Flashback"); ok {
-			out = append(out, way{Flash: true})
-		}
-	}
-	return
-}
-
-// castableNow reports whether a card could be cast now, apart from timing.
-func (g *Game) castableNow(p, id int, w way) bool {
-	d := g.side(id, w.Side)
-	if d.Is("Land") || d.Cost.None && !w.Flash && !w.Free {
-		return false
-	}
-	if g.anyStaticOn("CantBeCast", p, id, d, func(l *live) bool {
-		if n, ok := l.P["NumLimitEachTurn"]; ok && g.S.Players[p].Spells < g.amount(&l.rc, n) {
-			return false
-		}
-		return g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Caster", PlayerRef(p)) && (!l.P.has("Origin") || zoneIn(l.P["Origin"], g.S.Cards[id].Zone)) &&
-			(!l.P.is("OnlySorcerySpeed") || !g.sorceryTime(p))
-	}) {
-		return false
-	}
-	cost, ok := g.spellCost(p, id, w)
-	return ok && g.canPay(p, id, cost, g.manaSources(p, -1)) && (d.Spell == nil || g.targetable(p, id, d.Spell, d.Is("Instant") || d.Is("Sorcery")))
-}
-
 // Actions lists what a player with priority could do now, other than pass.
 func (g *Game) Actions(p int) (out []Option) {
 	s := g.S
@@ -660,24 +614,25 @@ func (g *Game) Actions(p int) (out []Option) {
 	lands := slow && g.landsLeft(p) > 0
 	play := func(id int) {
 		for _, w := range g.ways(p, id) {
-			d := g.side(id, w.Side)
-			o := Option{Label: d.Name, Act: "cast", Ref: refp(g.ref(id)), Flash: w.Flash, Side: w.Side, Free: w.Free}
+			d := g.face(id, w)
+			o := Option{Label: g.side(id, w.Side).Name, Act: "cast", Ref: refp(g.ref(id)), Side: w.Side, How: w.How}
 			if d.Is("Land") {
-				if o.Act = "land"; !lands || w.Free || g.anyStatic("CantPlayLand", func(l *live) bool {
+				if o.Act = "land"; !lands || w.How == "free" || hasAlt(w.How) || g.anyStatic("CantPlayLand", func(l *live) bool {
 					return g.about(l, "Player", PlayerRef(p)) && g.about(l, "ValidCard", g.ref(id))
 				}) {
 					continue
 				}
 			} else {
-				if !slow && !d.Is("Instant") && !d.base.Has(Flash) && !g.anyStaticOn("CastWithFlash", p, id, d, func(l *live) bool {
-					return g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Caster", PlayerRef(p))
-				}) || !g.castableNow(p, id, w) {
+				if !g.castableNow(p, id, w) {
 					continue
 				}
-				if w.Flash {
-					o.Label += " (flashback)"
-				} else if w.Free {
-					o.Label += " (free)"
+				if !slow && !g.fast(p, id, w) {
+					if _, ok := g.flashCost(id, d); !ok || w.How != "" {
+						continue
+					}
+				}
+				if l := g.howLabel(p, id, w); l != "" {
+					o.Label += " (" + l + ")"
 				}
 			}
 			out = append(out, o)
@@ -699,22 +654,37 @@ func (g *Game) Actions(p int) (out []Option) {
 		}
 	}
 	abils := func(id int, z Zone) {
+		var seen []string
 		for _, a := range g.Abils(g.Chars(id)) {
-			if a.API == "Mana" || zoneNames[a.P.or("ActivationZone", "Battlefield")] != z || !g.canActivate(p, id, a, slow) {
+			auto := automatic(a)
+			if auto && a.Cost.Mana.CMC() == 0 || !zoneIn(a.P.or("ActivationZone", "Battlefield"), z) || !g.canActivate(p, id, a, slow) {
 				continue
 			}
-			if !g.canPay(p, id, a.Cost, g.manaSources(p, ternary(a.Cost.Tap, id, -1))) || !g.targetable(p, id, a, true) {
+			cost := g.adjust(p, id, g.def(id), a, a.Cost, nil)
+			if !g.canPay(p, id, cost, &spend{id: id, d: g.def(id), a: a}) || !g.targetable(p, id, a, true) {
 				continue
 			}
 			l := a.P["SpellDescription"]
 			if l == "" {
 				l = a.API
 			}
-			out = append(out, Option{Label: g.name(id) + ": " + strings.ReplaceAll(l, "CARDNAME", g.name(id)), Act: "ability", Ref: refp(g.ref(id)), Key: g.abilityKey(id, a)})
+			k := g.abilityKey(id, a)
+			if slices.Contains(seen, k) {
+				continue // the same ability, had twice over
+			}
+			seen = append(seen, k)
+			out = append(out, Option{Label: g.name(id) + ": " + strings.ReplaceAll(l, "CARDNAME", g.name(id)), Act: ternary(isMana(a), "mana", "ability"), Ref: refp(g.ref(id)), Key: k})
 		}
 	}
 	for _, id := range s.Field {
 		if s.Cards[id].Ctrl == p {
+			abils(id, Battlefield)
+			if s.Cards[id].Down != 0 {
+				if c, ok := g.faceUpCost(id); ok && g.canPay(p, id, c, &spend{id: id, d: g.def(id), a: &Ability{P: Params{}}}) {
+					out = append(out, Option{Label: "Turn " + g.DB.Get(s.Cards[id].Def).Name + " face up", Act: "faceup", Ref: refp(g.ref(id))})
+				}
+			}
+		} else if slices.ContainsFunc(g.def(id).Abils, func(a *Ability) bool { return a.P.has("Activator") }) {
 			abils(id, Battlefield)
 		}
 	}
@@ -724,7 +694,71 @@ func (g *Game) Actions(p int) (out []Option) {
 	for _, id := range pl.Grave {
 		abils(id, Graveyard)
 	}
+	for _, id := range pl.Exile {
+		abils(id, Exile)
+	}
 	return
+}
+
+// howLabel tells the player which way of casting a card an option is.
+func (g *Game) howLabel(p, id int, w way) string {
+	switch {
+	case w.How == "":
+		return ""
+	case altCosts[w.How].label != "":
+		return altCosts[w.How].label
+	case strings.HasPrefix(w.How, "alt:"):
+		def, key, _ := strings.Cut(w.How[4:], "|")
+		return "for " + costText(g.DB.Get(def).static(key).P["Cost"])
+	case strings.HasPrefix(w.How, "may:"):
+		i, _ := strconv.Atoi(w.How[4:])
+		switch c := g.permissions(p, id)[i].cost; c {
+		case "":
+			return ""
+		case "free":
+			return "free"
+		default:
+			return "for " + costText(c)
+		}
+	}
+	return strings.ToLower(w.How)
+}
+
+// faceUpCost is what turning a face-down permanent up costs, if it can be.
+func (g *Game) faceUpCost(id int) (Cost, bool) {
+	c := &g.S.Cards[id]
+	d := g.DB.Get(c.Def)
+	if d == unknownCard {
+		return Cost{}, false
+	}
+	for _, k := range []string{"Morph", "Megamorph", "Disguise"} {
+		if a, ok := d.kwArg(k); ok {
+			x, err := d.costOf(a)
+			return x.withX(0), err == nil
+		}
+	}
+	if c.Mark == "manifested" && d.Is("Creature") && !d.Cost.None {
+		return Cost{Mana: d.Cost}.withX(0), true
+	}
+	return Cost{}, false
+}
+
+// faceUp turns a face-down permanent up.
+func (g *Game) faceUp(id int) bool {
+	c := &g.S.Cards[id]
+	if c.Zone != Battlefield || c.Down == 0 || !g.DB.Get(c.Def).IsPermanent() {
+		return false
+	}
+	_, mega := g.DB.Get(c.Def).kwArg("Megamorph")
+	c.Down, c.As, c.Mark = 0, "", ""
+	g.touch()
+	if mega {
+		g.addCounters(id, "P1P1", 1)
+	}
+	e := Event{Mode: "TurnFaceUp", Card: refp(g.ref(id)), Player: c.Ctrl}
+	g.replace(&e)
+	g.fire(e)
+	return true
 }
 
 // abilityKey names an activated ability of a card. One that came from another
@@ -754,22 +788,66 @@ func ternary[T any](c bool, a, b T) T {
 func (g *Game) canActivate(p, id int, a *Ability, slow bool) bool {
 	c := &g.S.Cards[id]
 	pw := a.P.is("Planeswalker")
-	if (pw || a.P.is("SorcerySpeed")) && !slow || pw && c.Used["loyalty"] > 0 {
+	if (pw || a.P.is("SorcerySpeed")) && !slow {
+		fast := func(l *live) bool {
+			return g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Caster", PlayerRef(p)) && (!l.P.has("ValidSA") || abilityIs(a, l.P["ValidSA"]))
+		}
+		if !g.anyStatic("CastWithFlash", func(l *live) bool { return strings.HasPrefix(l.P["ValidSA"], "Activated") && fast(l) }) {
+			return false
+		}
+	}
+	key := g.abilityKey(id, a)
+	if pw && c.Used["loyalty"] > 0 || a.P.is("Exhaust") && c.Used["once:"+key] > 0 || a.P.is("Boast") && (c.Did&DidAttack == 0 || c.Used[key] > 0) {
 		return false
 	}
-	if a.Cost.Tap && (c.Tapped || c.Sick && g.Chars(id).Is("Creature") && !g.Chars(id).Has(Haste)) {
+	if (a.Cost.Tap && c.Tapped || a.Cost.Untap && !c.Tapped) || (a.Cost.Tap || a.Cost.Untap) && c.Sick && g.Chars(id).Is("Creature") && !g.Chars(id).Has(Haste) {
 		return false
 	}
 	rc := &rctx{src: g.ref(id), you: p, def: a.Def}
-	if n, ok := a.P["ActivationLimit"]; ok && c.Used[g.abilityKey(id, a)] >= g.amount(rc, n) {
+	if w, ok := a.P["Activator"]; ok {
+		if !getFilter(w).player(g, p, rc) {
+			return false
+		}
+	} else if c.Zone == Battlefield && c.Ctrl != p {
+		return false
+	}
+	if n, ok := a.P["ActivationLimit"]; ok && c.Used[key] >= g.amount(rc, n) {
+		return false
+	}
+	if n, ok := a.P["GameActivationLimit"]; ok && c.Used["once:"+key] >= g.amount(rc, n) {
+		return false
+	}
+	if v, ok := a.P["Activation"]; ok && !conditions[v](g, rc) {
+		return false
+	}
+	if v, ok := a.P["ActivationPhases"]; ok && !g.inPhases(v) {
+		return false
+	}
+	if a.P.is("Special") && a.P.is("AsCast") && !g.DB.Get(c.Def).Is("Instant") && !g.Chars(id).Has(Flash) && !slow {
 		return false
 	}
 	if g.anyStatic("CantBeActivated", func(l *live) bool {
-		return g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Activator", PlayerRef(p)) && !(a.API == "Mana" && strings.Contains(l.P["ValidSA"], "!ManaAbility"))
+		return g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Activator", PlayerRef(p)) && !(isMana(a) && strings.Contains(l.P["ValidSA"], "!ManaAbility")) &&
+			(!strings.HasPrefix(l.P["ValidSA"], "Activated.") || strings.Contains(l.P["ValidSA"], "!ManaAbility") || abilityIs(a, l.P["ValidSA"]))
 	}) {
 		return false
 	}
 	return g.presentOK(rc, a.P)
+}
+
+// inPhases tests a list of phases, in which "A->B" is a range.
+func (g *Game) inPhases(list string) bool {
+	ph := g.S.Phase
+	for _, w := range strings.Split(list, ",") {
+		if a, b, ok := strings.Cut(w, "->"); ok {
+			if ph >= phaseNamed[a] && ph <= phaseNamed[b] {
+				return true
+			}
+		} else if ph == phaseNamed[w] {
+			return true
+		}
+	}
+	return false
 }
 
 // targetable reports whether every required target of an ability has a candidate.
@@ -798,254 +876,6 @@ func (g *Game) targetable(p, id int, a *Ability, required bool) bool {
 	return true
 }
 
-// spellCost is the full cost of casting a card, after increases and reductions.
-func (g *Game) spellCost(p, id int, w way) (Cost, bool) {
-	d := g.side(id, w.Side)
-	c := Cost{Mana: d.Cost}
-	if d.Spell != nil {
-		// A spell ability's own Cost$ lists additional costs together with the mana cost.
-		c.Parts = d.Spell.Cost.Parts
-	}
-	if w.Free {
-		c.Mana = ManaCost{}
-	} else if w.Flash {
-		s, _ := d.kwArg("Flashback")
-		fc, err := parseCost(s)
-		if err != nil {
-			return c, false
-		}
-		c = fc
-	}
-	c.Mana.None = false
-	delta := 0
-	for _, mode := range []string{"ReduceCost", "RaiseCost"} {
-		sign := ternary(mode == "ReduceCost", -1, 1)
-		g.anyStaticOn(mode, p, id, d, func(l *live) bool {
-			if g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Activator", PlayerRef(p)) && g.staticOn(&l.rc, l.P) {
-				delta += sign * g.amount(&l.rc, l.P.or("Amount", "1"))
-			}
-			return false
-		})
-	}
-	c.Mana.Generic = max(0, c.Mana.Generic+delta)
-	return c, true
-}
-
-// manaSources lists a player's untapped mana abilities, except those of one card.
-func (g *Game) manaSources(p, except int) (out []manaSource) {
-	for _, id := range g.S.Field {
-		c := &g.S.Cards[id]
-		if c.Ctrl != p || id == except {
-			continue
-		}
-		creature := g.Chars(id).Is("Creature")
-		first := len(out)
-		for _, a := range g.Abils(g.Chars(id)) {
-			if a.API != "Mana" || !g.canActivate(p, id, a, false) {
-				continue
-			}
-			u, _ := parseProduced(a.P["Produced"])
-			var units []uint8
-			for n := g.amount(&rctx{src: g.ref(id), you: p, def: a.Def}, a.P.or("Amount", "1")); n > 0; n-- {
-				units = append(units, u...)
-			}
-			if len(units) == 0 {
-				continue
-			}
-			if len(a.Cost.Parts) > 0 && !g.canPay(p, id, Cost{Parts: a.Cost.Parts}, nil) {
-				continue
-			}
-			rank := 0
-			if len(a.Cost.Parts) > 0 {
-				rank = 9 // sacrificing is a last resort
-			} else if a.Sub != nil {
-				rank = 4 // so is a pain land's damage, less so
-			}
-			if creature {
-				rank += 2
-			}
-			// Free abilities that make as much mana as each other are one source
-			// with more colours. Others are alternatives that solveMana picks between.
-			if n := len(out) - 1; n >= first && out[n].rank == rank && a.Sub == nil && len(a.Cost.Parts) == 0 && len(out[n].units) == len(units) {
-				for i := range units {
-					out[n].units[i] |= units[i]
-				}
-				continue
-			}
-			out = append(out, manaSource{id, a, units, rank})
-		}
-	}
-	return
-}
-
-func (g *Game) canPay(p, src int, c Cost, srcs []manaSource) bool {
-	rc := &rctx{src: g.ref(src), you: p}
-	for _, part := range c.Parts {
-		if part.Kind == "PayLife" {
-			if g.S.Players[p].Life < g.amount(rc, part.N) {
-				return false
-			}
-		} else if part.Kind == "SubCounter" {
-			if n := g.amount(rc, part.N); g.S.Cards[src].Counters[part.Filter] < n {
-				return false
-			}
-		} else if part.Kind == "AddCounter" || part.Kind == "Discard" && part.Filter == "Hand" {
-			continue
-		} else if part.Kind == "Crew" {
-			n := 0
-			for _, x := range g.costCandidates(p, src, part, c.Tap) {
-				n += max(0, g.Chars(x).P)
-			}
-			if n < g.amount(rc, part.N) {
-				return false
-			}
-		} else if part.N == "X" && g.rcDef(rc).payX() {
-			continue // it will be chosen
-		} else if len(g.costCandidates(p, src, part, c.Tap)) < g.amount(rc, part.N) {
-			return false
-		}
-	}
-	_, _, ok := solveMana(c.Mana, g.S.Players[p].Pool, srcs)
-	return ok
-}
-
-// costCandidates lists the cards that could be used for a sacrifice, discard or similar cost.
-func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []int) {
-	pl := &g.S.Players[p]
-	if part.Filter == "CARDNAME" || part.Filter == "NICKNAME" {
-		want := map[string]Zone{"Sac": Battlefield, "Return": Battlefield, "Discard": Hand, "ExileFromGrave": Graveyard, "ExileFromHand": Hand, "Exile": Battlefield}[part.Kind]
-		if g.S.Cards[src].Zone == want {
-			return []int{src}
-		}
-		return nil
-	}
-	var from []int
-	switch part.Kind {
-	case "Sac":
-		from = g.sacrificeable(g.S.Field, p)
-	case "Return", "tapXType", "Exile", "Crew":
-		from = g.S.Field
-	case "Discard", "ExileFromHand":
-		from = pl.Hand
-		if part.Filter == "Random" || part.Filter == "Hand" {
-			return slices.Clone(from)
-		}
-	case "ExileFromGrave":
-		from = pl.Grave
-	}
-	fl := getFilter(strings.ReplaceAll(part.Filter, ";", ","))
-	rc := &rctx{src: g.ref(src), you: p}
-	for _, id := range from {
-		c := &g.S.Cards[id]
-		if c.Ctrl != p || !fl.card(g, id, rc) || (part.Kind == "tapXType" || part.Kind == "Crew") && (c.Tapped || tapping && id == src) {
-			continue
-		}
-		out = append(out, id)
-	}
-	return
-}
-
-// pay pays a cost or undoes the action. It returns the cards given up.
-func (g *Game) pay(p, src int, c Cost, cancel bool) (paid []Ref) {
-	rc := &rctx{src: g.ref(src), you: p}
-	name := g.name(src)
-	if c.Mana.CMC() > 0 {
-		g.payMana(p, c.Mana, ternary(c.Tap, src, -1))
-	}
-	if c.Tap {
-		g.tap(src)
-	}
-	for _, part := range c.Parts {
-		n := g.amount(rc, part.N)
-		switch part.Kind {
-		case "PayLife":
-			g.loseLife(p, n)
-			continue
-		case "SubCounter":
-			g.addCounters(src, part.Filter, -n)
-			continue
-		case "AddCounter":
-			g.addCounters(src, part.Filter, n)
-			continue
-		case "Crew":
-			for sum := 0; sum < n; {
-				id := g.chooseFrom(Decision{Player: p, Why: "crew", Prompt: fmt.Sprintf("%s: tap creatures with total power %d or more (%d so far)", name, n, sum), Min: 1, Max: 1, Cancel: cancel, Source: refp(g.ref(src))},
-					slices.DeleteFunc(g.costCandidates(p, src, part, c.Tap), func(id int) bool { return g.Chars(id).P <= 0 }))[0]
-				sum += g.Chars(id).P
-				g.tap(id)
-			}
-			continue
-		}
-		cand := g.costCandidates(p, src, part, c.Tap)
-		if part.Filter == "Hand" {
-			n = len(cand)
-		} else if part.Filter == "Random" {
-			cand = g.random(cand, n)
-		}
-		if len(cand) < n {
-			panic(undo{ErrIllegal})
-		}
-		if len(cand) == 1 && cand[0] == src || len(cand) > n {
-			verb := map[string]string{"Sac": "Sacrifice", "Discard": "Discard", "Return": "Return", "ExileFromGrave": "Exile", "ExileFromHand": "Exile", "Exile": "Exile", "tapXType": "Tap"}[part.Kind]
-			if len(cand) > n {
-				cand = g.chooseFrom(Decision{Player: p, Why: strings.ToLower(verb), Prompt: fmt.Sprintf("%s: %s %d", name, verb, n), Min: n, Max: n, Cancel: cancel, Harm: true, Source: refp(g.ref(src))}, cand)
-			}
-		}
-		for _, id := range cand {
-			paid = append(paid, g.ref(id))
-			switch part.Kind {
-			case "Sac":
-				g.sacrifice(id)
-			case "Discard":
-				g.discard(id)
-			case "Return":
-				g.put(id, Hand, false)
-			case "ExileFromGrave", "ExileFromHand", "Exile":
-				g.put(id, Exile, false)
-			case "tapXType":
-				g.tap(id)
-			}
-		}
-	}
-	return
-}
-
-func (g *Game) payMana(p int, m ManaCost, except int) {
-	srcs := g.manaSources(p, except)
-	used, left, ok := solveMana(m, g.S.Players[p].Pool, srcs)
-	if !ok {
-		panic(undo{errors.New("you cannot pay for that")})
-	}
-	g.S.Players[p].Pool = left
-	for _, k := range used {
-		g.useMana(p, srcs[k])
-	}
-}
-
-func (g *Game) useMana(p int, src manaSource) {
-	a := src.abil
-	if a.Cost.Tap {
-		g.tap(src.card)
-	}
-	c := &g.S.Cards[src.card]
-	c.Used = bump(c.Used, g.abilityKey(src.card, a))
-	r := g.ref(src.card)
-	for _, part := range a.Cost.Parts {
-		switch part.Kind {
-		case "Sac":
-			g.sacrifice(src.card)
-		case "PayLife":
-			g.loseLife(p, 1)
-		case "SubCounter":
-			g.addCounters(src.card, part.Filter, -1)
-		}
-	}
-	if a.Sub != nil { // a pain land's damage
-		it := &Item{Kind: "ability", Def: a.Def.Key, Src: r, Ctrl: p, Parts: flatten(a.Sub)}
-		g.runParts(it, 0)
-	}
-}
-
 func bump(m map[string]int, k string) map[string]int {
 	if m == nil {
 		m = map[string]int{}
@@ -1061,80 +891,49 @@ func flatten(a *Ability) (out []Part) {
 	return
 }
 
-// cast puts a card on the stack and pays for it. cancel allows the player to
-// take the whole thing back, which only makes sense when nothing else is going on.
-func (g *Game) cast(p, id int, w way, cancel bool) {
-	s := g.S
-	d := g.side(id, w.Side)
-	cost, _ := g.spellCost(p, id, w)
-	it := Item{Kind: "spell", Def: d.Key, Ctrl: p, Flash: w.Flash, Text: d.Name}
-	from := s.Cards[id].Zone
-	as := s.Cards[id].As
-	g.put(id, StackZone, false)
-	s.Cards[id].Ctrl, s.Cards[id].Side, s.Cards[id].As = p, w.Side, as
-	it.Src = g.ref(id)
-	if k, ok := d.kwArg("Kicker"); ok {
-		kc, _ := parseCost(k)
-		both := cost
-		both.Mana = cost.Mana.add(kc.Mana)
-		both.Parts = append(slices.Clone(cost.Parts), kc.Parts...)
-		if g.canPay(p, id, both, g.manaSources(p, -1)) && g.yes(p, "kicker", "Pay the kicker ("+costText(k)+")?", it.Src, cancel) {
-			it.Kicked, cost = true, both
-			s.Cards[id].Kicked = true
-		}
-	}
-	if cost.hasX(d) {
-		it.X = g.chooseX(p, it.Src, cost, cancel)
-		cost = cost.withX(it.X)
-		s.Cards[id].X = it.X
-	}
-	if d.Spell != nil {
-		g.buildParts(&it, d.Spell, cancel)
-	}
-	it.Paid = g.pay(p, id, cost, cancel)
-	g.push(it)
-	s.Players[p].Spells++
-	n := s.Stack[len(s.Stack)-1].ID
-	g.fire(Event{Mode: "SpellCast", Card: &it.Src, Player: p, From: from, Item: n})
-	g.trigger(Event{Mode: "SpellCastOrCopy", Card: &it.Src, Player: p, From: from, Item: n})
-	g.targeted(s.Stack[len(s.Stack)-1])
-}
-
-func (g *Game) chooseX(p int, src Ref, cost Cost, cancel bool) int {
-	srcs := g.manaSources(p, ternary(cost.Tap, src.I, -1))
-	var opts []Option
-	for x := 0; x <= 60; x++ {
-		if !g.canPay(p, src.I, cost.withX(x), srcs) {
-			break
-		}
-		opts = append(opts, Option{Label: fmt.Sprint(x), N: x})
-	}
-	if len(opts) == 0 {
-		panic(undo{ErrIllegal})
-	}
-	return g.ask(Decision{Player: p, Kind: "choose", Why: "x", Prompt: "Choose X", Options: opts, Min: 1, Max: 1, Cancel: cancel, Source: &src}).Picks[0]
-}
-
 func (g *Game) activate(p, id int, key string) {
 	s := g.S
 	a := g.AbilityOf(id, key)
-	it := Item{Kind: "ability", Def: a.Def.Key, Src: g.ref(id), Ctrl: p, Text: g.name(id)}
+	d := g.def(id)
+	it := Item{Kind: "ability", Def: a.Def.Key, Src: g.ref(id), Ctrl: p, Text: g.name(id), Cast: s.Cards[id].Cast}
 	cost := a.Cost
+	sp := &spend{id: id, d: d, a: a}
 	if cost.hasX(a.Def) {
-		it.X = g.chooseX(p, it.Src, cost, true)
+		it.X = g.chooseX(p, it.Src, g.adjust(p, id, d, a, cost, nil), sp, true)
 		cost = cost.withX(it.X)
 	}
 	g.buildParts(&it, a, true)
-	s.Cards[id].Used = bump(s.Cards[id].Used, key)
+	c := &s.Cards[id]
+	c.Used = bump(c.Used, key)
 	if a.P.is("Planeswalker") {
-		s.Cards[id].Used = bump(s.Cards[id].Used, "loyalty")
+		c.Used = bump(c.Used, "loyalty")
 	}
-	it.Paid = g.pay(p, id, cost, true)
+	if a.P.is("Exhaust") || a.P.has("GameActivationLimit") {
+		c.Used = bump(c.Used, "once:"+key)
+	}
+	cost = g.adjust(p, id, d, a, cost, &it)
+	var r receipt
+	it.Paid, r = g.payAll(p, id, cost, true, sp)
+	it.Mana = r.n
+	if a.P.is("Special") { // it does not use the stack
+		g.runParts(&it, 0)
+		return
+	}
 	g.push(it)
+	n := s.Stack[len(s.Stack)-1].ID
 	g.event(Event{Mode: "Ability", Card: &it.Src, Player: p})
-	if a.P.is("Cycling") {
-		g.fire(Event{Mode: "Cycled", Card: refp(g.ref(id)), Player: p})
+	for _, k := range []string{"Cycling", "Crew", "Saddle", "Station", "Boast", "Exhaust", "Ninjutsu", "Equip"} {
+		if a.P.is(k) {
+			for _, x := range it.Paid {
+				if k != "Cycling" && k != "Exhaust" && x.K == "c" && s.Cards[x.I].Zone == Battlefield {
+					s.Cards[x.I].Did |= DidCrew
+				}
+			}
+			g.fire(Event{Mode: map[string]string{"Cycling": "Cycled", "Crew": "Crewed", "Saddle": "Saddled"}[k] + ternary(k == "Cycling" || k == "Crew" || k == "Saddle", "", k),
+				Card: refp(g.ref(id)), Player: p, Cards: it.Paid, Item: n})
+		}
 	}
+	g.trigger(Event{Mode: "AbilityCast", Card: &it.Src, Player: p, Item: n, Text: key})
 	g.targeted(s.Stack[len(s.Stack)-1])
 }
 
@@ -1338,16 +1137,7 @@ func (g *Game) canTarget(id int, rc *rctx) bool {
 	if c.Has(Shroud) || c.Has(Hexproof) && g.S.Cards[id].Ctrl != rc.you {
 		return false
 	}
-	return !protected(c, g.charsLast(rc.src).Colors)
-}
-
-func protected(c *Chars, from uint8) bool {
-	for _, t := range c.Text {
-		if b, ok := protectionFrom(t); ok && b&from != 0 {
-			return true
-		}
-	}
-	return false
+	return !g.protected(id, rc.src, true)
 }
 
 // stackTriggers puts waiting triggers on the stack, the active player's first.

@@ -502,8 +502,11 @@ func compileCount(arg string) *number {
 			return n
 		})
 	}
+	if o, ok := strings.CutPrefix(arg, "OptCost "); ok {
+		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.castOf(rc).times(o) })
+	}
 	if r, ok := strings.CutPrefix(arg, "Kicked."); ok {
-		return choice(func(g *Game, rc *rctx) bool { return g.S.Cards[rc.src.I].Kicked || rc.it != nil && rc.it.Kicked }, r)
+		return choice(func(g *Game, rc *rctx) bool { return g.castOf(rc).kicks() > 0 }, r)
 	}
 	for name, c := range map[string]string{"Morbid.": "Morbid", "Metalcraft.": "Metalcraft", "Threshold.": "Threshold", "Hellbent.": "Hellbent", "Delirium.": "Delirium", "Raid.": "Raid"} {
 		if r, ok := strings.CutPrefix(arg, name); ok {
@@ -632,7 +635,7 @@ func init() {
 	conditions = map[string]func(g *Game, rc *rctx) bool{
 		"PlayerTurn":    func(g *Game, rc *rctx) bool { return g.S.Active == rc.you },
 		"NotPlayerTurn": func(g *Game, rc *rctx) bool { return g.S.Active != rc.you },
-		"Kicked":        func(g *Game, rc *rctx) bool { return rc.it != nil && rc.it.Kicked || g.S.Cards[rc.src.I].Kicked },
+		"Kicked":        func(g *Game, rc *rctx) bool { return g.castOf(rc).kicks() > 0 },
 		"Threshold":     func(g *Game, rc *rctx) bool { return len(g.S.Players[rc.you].Grave) >= 7 },
 		"Hellbent":      func(g *Game, rc *rctx) bool { return len(g.S.Players[rc.you].Hand) == 0 },
 		"Metalcraft":    func(g *Game, rc *rctx) bool { return g.countValid(rc, "Artifact.YouCtrl", Battlefield) >= 3 },

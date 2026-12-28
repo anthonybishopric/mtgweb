@@ -1,0 +1,949 @@
+package engine
+
+import (
+	"errors"
+	"fmt"
+	"math/bits"
+	"slices"
+	"strconv"
+	"strings"
+)
+
+// This file pays costs: the mana part, with everything that can stand in for
+// mana, and the other parts such as sacrifices.
+
+// ---- mana
+
+// spend is what mana is wanted for, since some mana may be spent only on some things.
+type spend struct {
+	id int
+	d  *CardDef // the face being cast
+	a  *Ability // the ability being activated, nil for a spell
+	w  way
+}
+
+// restrictions are the words, besides Spell and Activated filters, that limit
+// what mana can be spent on.
+var restrictions = map[string]func(g *Game, sp *spend) bool{
+	"CantCastNonArtifactSpells": func(g *Game, sp *spend) bool { return sp.a != nil || sp.d.Is("Artifact") },
+	"CantCastSpellFromHand":     func(g *Game, sp *spend) bool { return sp.a != nil || g.S.Cards[sp.id].Zone != Hand },
+	"CostContainsX": func(g *Game, sp *spend) bool {
+		return sp.a == nil && sp.d.Cost.X > 0 || sp.a != nil && sp.a.Cost.Mana.X > 0
+	},
+}
+
+func (g *Game) maySpend(restrict string, sp *spend, rc *rctx) bool {
+	if restrict == "" {
+		return true
+	}
+	if sp == nil {
+		return false
+	}
+	for _, w := range strings.Split(restrict, ",") {
+		k, props, has := strings.Cut(w, ".")
+		switch {
+		case k != "Spell" && k != "Activated":
+			if f := restrictions[w]; f != nil && f(g, sp) {
+				return true
+			}
+		case (k == "Spell") != (sp.a == nil):
+		case !has || getFilter("Card."+props).card(g, sp.id, rc) || getFilter(props).err == nil && getFilter(props).card(g, sp.id, rc):
+			return true
+		}
+	}
+	return false
+}
+
+func isMana(a *Ability) bool {
+	return (a.API == "Mana" || a.API == "ManaReflected") && !a.P.has("ValidTgts") && !a.P.is("Planeswalker")
+}
+
+// automatic reports whether paying for something may use this mana ability by
+// itself. The others cost something a player should decide on, and are offered
+// as actions that add to the mana pool.
+func automatic(a *Ability) bool {
+	if !isMana(a) || a.P.has("ActivationZone") || a.Cost.Mana.X > 0 {
+		return false
+	}
+	for _, p := range a.Cost.Parts {
+		switch p.Kind {
+		case "PayLife", "SubCounter", "PayEnergy", "Mill", "Exert":
+			if p.N == "X" {
+				return false
+			}
+		case "Sac", "Exile":
+			if p.Filter != "CARDNAME" && p.Filter != "NICKNAME" {
+				return false
+			}
+		default:
+			return false
+		}
+	}
+	return a.Cost.Tap || len(a.Cost.Parts) > 0 || a.Cost.Mana.CMC() > 0
+}
+
+// makes is the mana an ability would produce, each unit as the colours it may be.
+func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
+	var u []uint8
+	if a.API == "ManaReflected" {
+		if c := g.reflected(rc, a); c != 0 {
+			u = []uint8{c}
+		}
+	} else if v := a.P["Produced"]; v == "Chosen" || v == "Combo Chosen" {
+		if c := g.notes(rc.src).Color; c != 0 {
+			u = []uint8{c}
+		}
+	} else {
+		u, _ = parseProduced(v)
+	}
+	for n := min(g.amount(rc, a.P.or("Amount", "1")), 40); n > 0; n-- {
+		out = append(out, u...)
+	}
+	return
+}
+
+// reflected is the colours of "any colour that a land you control could produce" and the like.
+func (g *Game) reflected(rc *rctx, a *Ability) (c uint8) {
+	mask := uint8(AnyColor)
+	if a.P["ColorOrType"] == "Type" {
+		mask |= Colorless
+	}
+	if a.P["ReflectProperty"] == "Produced" {
+		if rc.it != nil && rc.it.Trig != nil {
+			return uint8(rc.it.Trig.N) & mask
+		}
+		return 0
+	}
+	var ids []int
+	if d, ok := strings.CutPrefix(a.P["Valid"], "Defined."); ok {
+		for _, r := range g.defined(rc, d) {
+			if r.K == "c" {
+				ids = append(ids, r.I)
+			}
+		}
+	} else {
+		ids = g.matching(rc, a.P["Valid"], Battlefield)
+	}
+	for _, id := range ids {
+		if a.P["ReflectProperty"] == "Is" {
+			if x := g.Chars(id).Colors; x != 0 {
+				c |= x
+			} else {
+				c |= Colorless
+			}
+			continue
+		}
+		for _, b := range g.Abils(g.Chars(id)) {
+			if b.API == "Mana" {
+				for _, u := range g.makes(&rctx{src: g.ref(id), you: g.S.Cards[id].Ctrl, def: b.Def}, b) {
+					c |= u
+				}
+			}
+		}
+	}
+	return c & mask
+}
+
+// bonus is the extra mana that "whenever this land is tapped for mana" abilities add.
+func (g *Game) bonus(p, id int, units []uint8) (out []uint8) {
+	if len(units) == 0 {
+		return nil
+	}
+	e := Event{Mode: "TapsForMana", Card: refp(g.ref(id)), Player: p}
+	for _, u := range units {
+		e.N |= int(u)
+	}
+	look := func(t *Trigger, rc rctx) {
+		if t.Mode == "TapsForMana" && addsMana(t) && g.eventOK(triggerModes[t.Mode].spec, t.P, &rc, &e) && g.presentOK(&rc, t.P) {
+			it := &Item{Trig: &e, Def: t.Def.Key, Src: rc.src, Ctrl: rc.you}
+			rc.it = it
+			out = append(out, g.makes(&rc, t.Def.Ability(t.Exec))...)
+		}
+	}
+	for _, x := range g.S.Field {
+		ch := g.Chars(x)
+		if len(ch.Extra) == 0 && len(g.DB.Get(ch.Def).Triggers) == 0 {
+			continue
+		}
+		for _, t := range g.triggers(ch) {
+			look(t, rctx{src: g.ref(x), you: g.S.Cards[x].Ctrl, def: t.Def})
+		}
+	}
+	for i := range g.S.Lasting {
+		l := &g.S.Lasting[i]
+		for _, k := range l.Trigs {
+			rc := g.lastingCtx(l)
+			look(rc.def.trigger(k), rc)
+		}
+	}
+	return
+}
+
+// addsMana reports whether a trigger is one that bonus has already counted.
+func addsMana(t *Trigger) bool {
+	a := t.Def.Ability(t.Exec)
+	return t.Mode == "TapsForMana" && a != nil && isMana(a)
+}
+
+// manaSources lists what a player could pay mana with, except the card that is
+// itself being tapped for something.
+func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
+	for _, id := range g.S.Field {
+		c := &g.S.Cards[id]
+		if c.Ctrl != p || id == except {
+			continue
+		}
+		ch := g.Chars(id)
+		creature := ch.Is("Creature")
+		first := len(out)
+		for _, a := range g.Abils(ch) {
+			if !automatic(a) || !g.canActivate(p, id, a, false) {
+				continue
+			}
+			rc := &rctx{src: g.ref(id), you: p, def: a.Def}
+			if !g.maySpend(a.P["RestrictValid"], sp, rc) {
+				continue
+			}
+			units := g.makes(rc, a)
+			if a.Cost.Tap {
+				units = append(units, g.bonus(p, id, units)...)
+			}
+			if len(units) == 0 || len(a.Cost.Parts) > 0 && !g.canPayParts(p, id, a.Cost) {
+				continue
+			}
+			if ch.Is("Snow") {
+				for i := range units {
+					units[i] |= snowMana
+				}
+			}
+			rank := 0
+			if slices.ContainsFunc(a.Cost.Parts, func(p CostPart) bool { return p.Kind != "Exert" }) {
+				rank = 9 // giving something up is a last resort
+			} else if a.Sub != nil {
+				rank = 4 // so is a pain land's damage, less so
+			}
+			if creature {
+				rank += 2
+			}
+			if a.P.has("RestrictValid") {
+				rank = -1 // it is no use for much else
+			}
+			need := a.Cost.Mana
+			// Free abilities that make as much mana as each other are one source
+			// with more colours. Others are alternatives that solveMana picks between.
+			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(a.Cost.Parts) == 0 && len(out[n].units) == len(units) {
+				for i := range units {
+					out[n].units[i] |= units[i]
+				}
+				continue
+			}
+			out = append(out, manaSource{card: id, abil: a, units: units, rank: rank, need: need})
+		}
+	}
+	if sp != nil {
+		out = append(out, g.standIns(p, sp, out)...)
+	}
+	return
+}
+
+// standIns are things that pay for mana without being mana: creatures for
+// convoke, artifacts for improvise, and cards in the graveyard for delve.
+func (g *Game) standIns(p int, sp *spend, have []manaSource) (out []manaSource) {
+	add := func(ids []int, how string, rank int, pays func(id int) uint8) {
+		for _, id := range ids {
+			if c := &g.S.Cards[id]; id == sp.id || c.Tapped && c.Zone == Battlefield || c.Zone == Battlefield && c.Ctrl != p {
+				continue
+			}
+			out = append(out, manaSource{card: id, units: []uint8{pays(id)}, rank: rank, via: how})
+		}
+	}
+	rc := &rctx{src: g.ref(sp.id), you: p}
+	water := sp.a != nil && slices.ContainsFunc(sp.a.Cost.Parts, func(c CostPart) bool { return c.Kind == "Waterbend" }) ||
+		sp.a == nil && sp.d.Spell != nil && slices.ContainsFunc(sp.d.Spell.Cost.Parts, func(c CostPart) bool { return c.Kind == "Waterbend" })
+	if sp.a == nil {
+		if _, ok := g.kwArg(sp.id, sp.d, "Convoke"); ok {
+			add(g.matching(rc, "Creature.YouCtrl", Battlefield), "tap", 3, func(id int) uint8 { return g.Chars(id).Colors })
+		}
+		if _, ok := g.kwArg(sp.id, sp.d, "Improvise"); ok {
+			add(g.matching(rc, "Artifact.YouCtrl", Battlefield), "tap", 3, func(int) uint8 { return 0 })
+		}
+		if _, ok := g.kwArg(sp.id, sp.d, "Delve"); ok {
+			add(g.S.Players[p].Grave, "exile", -1, func(int) uint8 { return 0 })
+		}
+	}
+	if water {
+		add(g.matching(rc, "Artifact.YouCtrl,Creature.YouCtrl", Battlefield), "tap", 3, func(int) uint8 { return 0 })
+	}
+	return
+}
+
+// step is one source to use, or one payment for a source that itself costs mana.
+type manaPlan struct {
+	use  []int // indexes of sources, in the order to use them
+	left [6]int
+}
+
+// planMana works out how to pay for m. Sources that cost mana themselves, such
+// as signets, are only tried when the plain ones are not enough.
+func planMana(m ManaCost, pool [6]int, srcs []manaSource) (manaPlan, bool) {
+	var plain, conv []int
+	for i := range srcs {
+		if srcs[i].need.CMC() > 0 {
+			conv = append(conv, i)
+		} else {
+			plain = append(plain, i)
+		}
+	}
+	at := func(idx []int) (l []manaSource) {
+		for _, i := range idx {
+			l = append(l, srcs[i])
+		}
+		return
+	}
+	if used, left, ok := solveMana(m, pool, at(plain)); ok {
+		var p manaPlan
+		p.left = left
+		for _, k := range used {
+			p.use = append(p.use, plain[k])
+		}
+		return p, true
+	}
+	if len(conv) == 0 || len(conv) > 12 {
+		return manaPlan{}, false
+	}
+	for n, i := range conv {
+		// Its mana goes towards the cost, and what is left over must pay for it.
+		c := srcs[i]
+		c.need, c.rank = ManaCost{}, -5
+		first := append([]manaSource{c}, at(plain)...)
+		used, left, ok := solveMana(m, pool, first)
+		if !ok || !slices.Contains(used, 0) {
+			// Perhaps two of them together do it.
+			for _, j := range conv[n+1:] {
+				rest := append(slices.Clone(plain), i, j)
+				two := at(rest)
+				two[len(two)-1].need, two[len(two)-2].need = ManaCost{}, ManaCost{}
+				used, left, ok := solveMana(m, pool, two)
+				if !ok {
+					continue
+				}
+				var after []int
+				p := manaPlan{left: left}
+				for k, x := range rest {
+					if !slices.Contains(used, k) && x != i && x != j {
+						after = append(after, x)
+					}
+				}
+				u2, _, ok := solveMana(srcs[i].need.add(srcs[j].need), [6]int{}, at(after))
+				if !ok {
+					continue
+				}
+				for _, k := range u2 {
+					p.use = append(p.use, after[k])
+				}
+				for _, k := range used {
+					p.use = append(p.use, rest[k])
+				}
+				return p, true
+			}
+			continue
+		}
+		var rest []int
+		p := manaPlan{left: left}
+		for k, x := range plain {
+			if !slices.Contains(used, k+1) && srcs[x].card != srcs[i].card {
+				rest = append(rest, x)
+			}
+		}
+		u2, _, ok := solveMana(srcs[i].need, [6]int{}, at(rest))
+		if !ok {
+			continue
+		}
+		for _, k := range u2 {
+			p.use = append(p.use, rest[k])
+		}
+		p.use = append(p.use, i)
+		for _, k := range used {
+			if k > 0 {
+				p.use = append(p.use, plain[k-1])
+			}
+		}
+		return p, true
+	}
+	return manaPlan{}, false
+}
+
+// form is one way of settling a cost's Phyrexian and two-or-a-colour symbols.
+type form struct {
+	mana ManaCost
+	life int
+}
+
+func (m ManaCost) forms() []form {
+	out := []form{{mana: ManaCost{Generic: m.Generic, X: m.X}}}
+	for _, p := range m.Pips {
+		n := len(out)
+		for i := range n {
+			if p&phyrexian != 0 {
+				l := out[i]
+				l.life += 2
+				out = append(out, l)
+			}
+			out[i].mana.Pips = append(slices.Clip(out[i].mana.Pips), p&^phyrexian)
+		}
+	}
+	for _, p := range m.Two {
+		n := len(out)
+		for i := range n {
+			l := out[i]
+			l.mana.Generic += 2
+			out = append(out, l)
+			out[i].mana.Pips = append(slices.Clip(out[i].mana.Pips), p)
+		}
+	}
+	slices.SortStableFunc(out, func(a, b form) int { return a.life - b.life })
+	return out
+}
+
+func (m ManaCost) simple() bool {
+	return len(m.Two) == 0 && !slices.ContainsFunc(m.Pips, func(p uint8) bool { return p&phyrexian != 0 })
+}
+
+// affordable is the first way of paying m for each amount of life it could take.
+func (g *Game) affordable(p int, m ManaCost, srcs []manaSource) (out []form) {
+	pool := g.S.Players[p].Pool
+	if m.simple() {
+		if _, ok := planMana(m, pool, srcs); ok {
+			return []form{{mana: m}}
+		}
+		return nil
+	}
+	for _, f := range m.forms() {
+		if len(out) > 0 && out[len(out)-1].life == f.life || f.life > g.S.Players[p].Life {
+			continue
+		}
+		if _, ok := planMana(f.mana, pool, srcs); ok {
+			out = append(out, f)
+		}
+	}
+	return
+}
+
+// receipt records what mana was spent on something.
+type receipt struct {
+	n      int   // how much
+	colors uint8 // which colours
+	life   int   // Phyrexian symbols paid with life
+	from   []Ref // what made it
+}
+
+func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
+	srcs := g.manaSources(p, except, sp)
+	fs := g.affordable(p, m, srcs)
+	if len(fs) == 0 {
+		panic(undo{errors.New("you cannot pay for that")})
+	}
+	f := fs[0]
+	if len(fs) > 1 {
+		var opts []string
+		for _, x := range fs {
+			opts = append(opts, ternary(x.life == 0, "Pay with mana", fmt.Sprintf("Pay %d life", x.life)))
+		}
+		f = fs[g.chooseN(p, "phyrexian", "Pay for "+ternary(sp != nil && sp.d != nil, sp.d.Name, "this"), g.ref(sp.id), opts)]
+	}
+	pl := &g.S.Players[p]
+	before := pl.Pool
+	plan, _ := planMana(f.mana, pl.Pool, srcs)
+	pl.Pool = plan.left
+	r.n, r.life = f.mana.CMC(), f.life/2
+	var units []uint8
+	for i, n := range before {
+		if n > plan.left[i] {
+			units = append(units, 1<<i)
+		}
+	}
+	for _, k := range plan.use {
+		units = append(units, srcs[k].units...)
+		r.from = append(r.from, g.ref(srcs[k].card))
+	}
+	slices.SortFunc(units, func(a, b uint8) int { return bits.OnesCount8(a) - bits.OnesCount8(b) })
+	for i, u := range units { // a unit that could be several colours is a new one if it can
+		if i >= r.n {
+			break
+		}
+		if x := u & AnyColor &^ r.colors; x != 0 {
+			r.colors |= x & -x
+		} else if u&AnyColor != 0 && r.colors == 0 {
+			r.colors |= u & -u
+		}
+	}
+	for _, k := range plan.use {
+		g.useMana(p, srcs[k])
+	}
+	if f.life > 0 {
+		g.loseLife(p, f.life)
+	}
+	return
+}
+
+func (g *Game) useMana(p int, src manaSource) {
+	switch src.via {
+	case "tap":
+		g.tap(src.card)
+		return
+	case "exile":
+		g.put(src.card, Exile, false)
+		return
+	}
+	a, r := src.abil, g.ref(src.card)
+	c := &g.S.Cards[src.card]
+	c.Used = bump(c.Used, g.abilityKey(src.card, a))
+	if a.Cost.Tap {
+		g.tap(src.card)
+		g.tapped(p, src.card, src.units)
+	}
+	g.pay(p, src.card, Cost{Parts: a.Cost.Parts}, false, nil)
+	if a.Sub != nil { // a pain land's damage
+		it := &Item{Kind: "ability", Def: a.Def.Key, Src: r, Ctrl: p, Parts: flatten(a.Sub)}
+		g.runParts(it, 0)
+	}
+}
+
+func (g *Game) tapped(p, id int, units []uint8) {
+	e := Event{Mode: "TapsForMana", Card: refp(g.ref(id)), Player: p}
+	for _, u := range units {
+		e.N |= int(u &^ snowMana)
+	}
+	g.trigger(e)
+}
+
+// tapForMana uses a mana ability on its own, putting what it makes in the pool.
+func (g *Game) tapForMana(p, id int, a *Ability) {
+	c := &g.S.Cards[id]
+	c.Used = bump(c.Used, g.abilityKey(id, a))
+	it := &Item{Kind: "ability", Def: a.Def.Key, Src: g.ref(id), Ctrl: p}
+	cost := a.Cost
+	if cost.hasX(a.Def) {
+		it.X = g.chooseX(p, it.Src, cost, &spend{id: id, a: a, d: g.def(id)}, true)
+		cost = cost.withX(it.X)
+	}
+	it.Parts = flatten(a)
+	it.Paid = g.pay(p, id, cost, true, &spend{id: id, a: a, d: g.def(id)})
+	if cost.Tap {
+		units := g.makes(&rctx{src: it.Src, you: p, it: it, def: a.Def}, a)
+		g.addUnits(p, it.Src, g.bonus(p, id, units))
+		g.tapped(p, id, units)
+	}
+	g.runParts(it, 0)
+}
+
+// addUnits puts mana in a pool, asking for the colour of any that could be several.
+func (g *Game) addUnits(p int, src Ref, units []uint8) {
+	for _, m := range units {
+		if m &^= snowMana; m&(m-1) != 0 {
+			m = g.chooseColor(p, src, m)
+		}
+		for i := range 6 {
+			if m&(1<<i) != 0 {
+				g.S.Players[p].Pool[i]++
+			}
+		}
+	}
+}
+
+// ---- everything else
+
+// costKind is one word of Forge's cost language.
+type costKind struct {
+	kind string // how N and the filter are read: cards, counter, or num for just a number
+	zone []Zone // where cards come from
+	verb string
+	do   func(g *Game, p, src int, r Ref)
+}
+
+func (k costKind) cards() bool { return k.kind == "cards" }
+
+var costKinds map[string]costKind
+
+func init() {
+	exile := func(g *Game, _, _ int, r Ref) { g.put(r.I, Exile, false) }
+	costKinds = map[string]costKind{
+		"Sac":              {"cards", []Zone{Battlefield}, "Sacrifice", func(g *Game, _, _ int, r Ref) { g.sacrifice(r.I) }},
+		"Discard":          {"cards", []Zone{Hand}, "Discard", func(g *Game, _, _ int, r Ref) { g.discard(r.I) }},
+		"Return":           {"cards", []Zone{Battlefield}, "Return", func(g *Game, _, _ int, r Ref) { g.put(r.I, Hand, false) }},
+		"ExileFromGrave":   {"cards", []Zone{Graveyard}, "Exile", exile},
+		"ExileAnyGrave":    {"cards", []Zone{Graveyard}, "Exile", exile},
+		"ExileFromHand":    {"cards", []Zone{Hand}, "Exile", exile},
+		"Exile":            {"cards", []Zone{Battlefield}, "Exile", exile},
+		"ExileCtrlOrGrave": {"cards", []Zone{Battlefield, Graveyard}, "Exile", exile},
+		"ExiledMoveToGrave": {"cards", []Zone{Exile}, "Return to its owner's graveyard", func(g *Game, _, _ int, r Ref) {
+			g.put(r.I, Graveyard, false)
+		}},
+		"PutCardToLibFromHand":  {"lib", []Zone{Hand}, "Put on your library", nil},
+		"PutCardToLibFromGrave": {"lib", []Zone{Graveyard}, "Put on your library", nil},
+		"tapXType":              {"cards", []Zone{Battlefield}, "Tap", func(g *Game, _, _ int, r Ref) { g.tap(r.I) }},
+		"untapYType":            {"cards", []Zone{Battlefield}, "Untap", func(g *Game, _, _ int, r Ref) { g.untap(r.I) }},
+		"Reveal":                {"cards", []Zone{Hand}, "Reveal", func(g *Game, p, _ int, r Ref) { g.reveal(p, []int{r.I}, 0) }},
+		"Behold": {"cards", []Zone{Battlefield, Hand}, "Behold", func(g *Game, p, _ int, r Ref) {
+			if g.S.Cards[r.I].Zone == Hand {
+				g.reveal(p, []int{r.I}, 0)
+			}
+		}},
+		"BeholdExile":        {"cards", []Zone{Battlefield, Hand}, "Exile", exile},
+		"Exert":              {"cards", []Zone{Battlefield}, "Exert", func(g *Game, p, _ int, r Ref) { g.exert(p, r.I) }},
+		"Unattach":           {"cards", []Zone{Battlefield}, "Unattach", func(g *Game, _, _ int, r Ref) { g.S.Cards[r.I].Att = nil; g.touch() }},
+		"PayLife":            {kind: "num"},
+		"PayEnergy":          {kind: "num"},
+		"SubCounter":         {kind: "counter"},
+		"AddCounter":         {kind: "counter"},
+		"Draw":               {kind: "num"},
+		"Mill":               {kind: "num"},
+		"GainLife":           {kind: "num"},
+		"DamageYou":          {kind: "num"},
+		"ExileFromTop":       {kind: "num"},
+		"Crew":               {kind: "num"},
+		"Blight":             {kind: "num"},
+		"Waterbend":          {kind: "num"},
+		"CollectEvidence":    {kind: "num"},
+		"RemoveAnyCounter":   {kind: "anycounter"},
+		"Forage":             {kind: "none"},
+		"ChooseCreatureType": {kind: "none"},
+	}
+}
+
+func (g *Game) exert(p, id int) {
+	g.addEffect(Effect{Ref: g.ref(id), KW: SkipUntap}, &rctx{src: g.ref(id), you: p}, &Ability{P: Params{"Duration": "Permanent"}})
+	g.fire(Event{Mode: "Exerted", Card: refp(g.ref(id)), Player: p})
+}
+
+func isSelf(filter string) bool {
+	return filter == "CARDNAME" || filter == "NICKNAME" || filter == "OriginalHost"
+}
+
+// costCandidates lists the cards that could be used for part of a cost.
+func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []int) {
+	k := costKinds[part.Kind]
+	c := &g.S.Cards[src]
+	if isSelf(part.Filter) {
+		if slices.Contains(k.zone, c.Zone) || c.Zone == StackZone && len(k.zone) == 1 && k.zone[0] == Hand {
+			return []int{src}
+		}
+		return nil
+	}
+	if part.Kind == "Crew" {
+		k.zone = []Zone{Battlefield}
+	}
+	fl := getFilter(strings.ReplaceAll(part.Filter, ";", ","))
+	rc := &rctx{src: g.ref(src), you: p}
+	for _, z := range k.zone {
+		for _, id := range g.zoneCards(z) {
+			c := &g.S.Cards[id]
+			mine := c.Owner == p
+			if z == Battlefield {
+				mine = c.Ctrl == p
+			}
+			switch part.Kind {
+			case "ExileAnyGrave", "ExiledMoveToGrave":
+				mine = true
+			case "Sac":
+				mine = mine && !g.restricted("CantSacrifice", id)
+			case "tapXType", "Crew":
+				mine = mine && !c.Tapped && !(tapping && id == src)
+			case "untapYType":
+				mine = mine && c.Tapped
+			}
+			if mine && (part.Filter == "Random" || part.Filter == "Hand" || part.Filter == "" || fl.card(g, id, rc)) {
+				out = append(out, id)
+			}
+		}
+	}
+	return
+}
+
+// anyCounters lists the permanents that counters could be removed from for "remove a counter from ...".
+func (g *Game) anyCounters(p, src int, part CostPart) (ids []int, total int) {
+	kind, f, _ := strings.Cut(part.Filter, "/")
+	for _, id := range g.S.Field {
+		if g.S.Cards[id].Ctrl != p || isSelf(f) && id != src || !isSelf(f) && !getFilter(strings.ReplaceAll(f, ";", ",")).card(g, id, &rctx{src: g.ref(src), you: p}) {
+			continue
+		}
+		n := 0
+		for k, v := range g.S.Cards[id].Counters {
+			if kind == "Any" || kind == k {
+				n += v
+			}
+		}
+		if n > 0 {
+			ids, total = append(ids, id), total+n
+		}
+	}
+	return
+}
+
+func (g *Game) powerOf(ids []int) (n int) {
+	for _, id := range ids {
+		n += max(0, g.Chars(id).P)
+	}
+	return
+}
+
+func (g *Game) cmcOf(ids []int) (n int) {
+	for _, id := range ids {
+		n += g.CMC(id)
+	}
+	return
+}
+
+// canPayParts tests everything in a cost but the mana.
+func (g *Game) canPayParts(p, src int, c Cost) bool {
+	rc := &rctx{src: g.ref(src), you: p}
+	pl := &g.S.Players[p]
+	for _, part := range c.Parts {
+		if part.N == "Any" || part.N == "X" && g.rcDef(rc).payX() {
+			continue // it will be chosen
+		}
+		n := g.amount(rc, part.N)
+		switch part.Kind {
+		case "PayLife":
+			if pl.Life < n || n > 0 && g.anyStatic("CantPayLife", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) }) {
+				return false
+			}
+		case "PayEnergy":
+			if pl.Counters["ENERGY"] < n {
+				return false
+			}
+		case "SubCounter":
+			if g.S.Cards[src].Counters[part.Filter] < n {
+				return false
+			}
+		case "RemoveAnyCounter":
+			if _, total := g.anyCounters(p, src, part); total < n {
+				return false
+			}
+		case "Mill", "ExileFromTop":
+			if len(pl.Library) < n {
+				return false
+			}
+		case "Crew":
+			if g.powerOf(g.costCandidates(p, src, part, c.Tap)) < n {
+				return false
+			}
+		case "CollectEvidence":
+			if g.cmcOf(pl.Grave) < n {
+				return false
+			}
+		case "Blight":
+			if g.countValid(rc, "Creature.YouCtrl", Battlefield) == 0 {
+				return false
+			}
+		case "Forage":
+			if len(pl.Grave) < 3 && len(g.sacrificeable(g.matching(rc, "Food.YouCtrl", Battlefield), p)) == 0 {
+				return false
+			}
+		default:
+			if k := costKinds[part.Kind]; (k.cards() || k.kind == "lib") && part.Filter != "Hand" && len(g.costCandidates(p, src, part, c.Tap)) < n {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+func (c Cost) free() bool { return c.Mana.CMC() == 0 && c.Mana.X == 0 }
+
+// canPay tests a whole cost.
+func (g *Game) canPay(p, src int, c Cost, sp *spend) bool {
+	if !g.canPayParts(p, src, c) {
+		return false
+	}
+	return c.free() || len(g.affordable(p, g.withWater(c), g.manaSources(p, ternary(c.Tap, src, -1), sp))) > 0
+}
+
+// withWater is a cost's mana, waterbending included.
+func (g *Game) withWater(c Cost) ManaCost {
+	m := c.Mana
+	for _, p := range c.Parts {
+		if n, err := strconv.Atoi(p.N); p.Kind == "Waterbend" && err == nil {
+			m.Generic += n
+		}
+	}
+	return m
+}
+
+func (g *Game) payFor(p, src int, c Cost, cancel bool, sp *spend) (r receipt) {
+	if m := g.withWater(c); m.CMC() > 0 {
+		return g.payMana(p, m, ternary(c.Tap, src, -1), sp)
+	}
+	return
+}
+
+// pay pays a cost or undoes the action. It returns the cards given up.
+func (g *Game) pay(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref) {
+	paid, _ = g.payAll(p, src, c, cancel, sp)
+	return
+}
+
+func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r receipt) {
+	rc := &rctx{src: g.ref(src), you: p}
+	name := g.name(src)
+	r = g.payFor(p, src, c, cancel, sp)
+	if c.Tap {
+		g.tap(src)
+	}
+	if c.Untap {
+		g.untap(src)
+	}
+	pl := &g.S.Players[p]
+	pick := func(why, prompt string, lo, hi int, harm bool, ids []int) []int {
+		return g.chooseFrom(Decision{Player: p, Why: why, Prompt: name + ": " + prompt, Min: lo, Max: hi, Cancel: cancel, Harm: harm, Source: refp(g.ref(src))}, ids)
+	}
+	// tally picks cards one at a time until their values add up.
+	tally := func(n int, prompt string, ids []int, val func(id int) int, do func(id int)) {
+		ids = slices.DeleteFunc(slices.Clone(ids), func(id int) bool { return val(id) <= 0 })
+		for sum := 0; sum < n; {
+			if len(ids) == 0 {
+				panic(undo{ErrIllegal})
+			}
+			id := pick("crew", fmt.Sprintf("%s (%d of %d)", prompt, sum, n), 1, 1, true, ids)[0]
+			sum += val(id)
+			ids = slices.DeleteFunc(ids, func(x int) bool { return x == id })
+			paid = append(paid, g.ref(id))
+			do(id)
+		}
+	}
+	for _, part := range c.Parts {
+		n := 0
+		if part.N != "Any" {
+			n = g.amount(rc, part.N)
+		}
+		k := costKinds[part.Kind]
+		switch part.Kind {
+		case "PayLife":
+			g.loseLife(p, n)
+		case "PayEnergy":
+			g.playerCounters(p, "ENERGY", -n)
+		case "SubCounter":
+			g.addCounters(src, part.Filter, -n)
+		case "AddCounter":
+			g.addCounters(src, part.Filter, n)
+		case "Draw":
+			g.draw(p, n)
+		case "GainLife":
+			g.gainLife(1-p, n)
+		case "DamageYou":
+			g.damage(g.ref(src), PlayerRef(p), n, false)
+		case "Mill", "ExileFromTop":
+			for _, id := range g.top(p, n) {
+				g.put(id, ternary(part.Kind == "Mill", Graveyard, Exile), false)
+				paid = append(paid, g.ref(id))
+			}
+		case "Crew":
+			tally(n, "tap creatures with total power "+strconv.Itoa(n), g.costCandidates(p, src, part, c.Tap), func(id int) int { return g.Chars(id).P }, g.tap)
+		case "CollectEvidence":
+			tally(n, "exile cards with total mana value "+strconv.Itoa(n), pl.Grave, g.CMC, func(id int) { g.put(id, Exile, false) })
+		case "Waterbend":
+		case "Blight":
+			for _, id := range pick("counter", fmt.Sprintf("put %d -1/-1 counters on a creature you control", n), 1, 1, true, g.matching(rc, "Creature.YouCtrl", Battlefield)) {
+				g.addCounters(id, "M1M1", n)
+			}
+		case "ChooseCreatureType":
+			opts := g.creatureTypes(p)
+			g.note(rc.src).Type = opts[g.chooseN(p, "type", name+": choose a creature type", rc.src, opts)]
+		case "Forage":
+			food := g.sacrificeable(g.matching(rc, "Food.YouCtrl", Battlefield), p)
+			if len(food) > 0 && (len(pl.Grave) < 3 || g.yes(p, "pay", name+": sacrifice a Food instead of exiling three cards?", rc.src, cancel)) {
+				g.sacrifice(pick("sacrifice", "sacrifice a Food", 1, 1, true, food)[0])
+			} else {
+				g.putAll(pick("exile", "exile three cards from your graveyard", 3, 3, true, pl.Grave), Exile, false)
+			}
+		case "RemoveAnyCounter":
+			for ; n > 0; n-- {
+				ids, _ := g.anyCounters(p, src, part)
+				if len(ids) == 0 {
+					panic(undo{ErrIllegal})
+				}
+				id := pick("uncounter", "remove a counter from", 1, 1, true, ids)[0]
+				want, _, _ := strings.Cut(part.Filter, "/")
+				ks := sortedKeys(g.S.Cards[id].Counters)
+				if want != "Any" {
+					ks = []string{want}
+				}
+				g.addCounters(id, ks[g.chooseN(p, "which counter", name+": remove which counter?", rc.src, ks)], -1)
+			}
+		case "PutCardToLibFromHand", "PutCardToLibFromGrave":
+			pos, f, _ := strings.Cut(part.Filter, "/")
+			for _, id := range pick("bottom", "put on your library", n, n, true, g.costCandidates(p, src, CostPart{part.Kind, part.N, f}, false)) {
+				g.put(id, Library, pos == "-1")
+			}
+		default:
+			cand := g.costCandidates(p, src, part, c.Tap)
+			lo := n
+			if part.N == "Any" {
+				lo, n = 0, len(cand)
+			}
+			if part.Filter == "Hand" {
+				lo, n = len(cand), len(cand)
+			} else if part.Filter == "Random" {
+				cand = g.random(cand, n)
+			}
+			if len(cand) < lo {
+				panic(undo{ErrIllegal})
+			}
+			if len(cand) > lo {
+				cand = pick(strings.ToLower(k.verb), fmt.Sprintf("%s %s", strings.ToLower(k.verb), ternary(lo < n, "any number", strconv.Itoa(n))), lo, n, part.Kind != "Reveal" && part.Kind != "Behold", cand)
+			}
+			for _, r := range g.refs(cand) {
+				paid = append(paid, r)
+				k.do(g, p, src, r)
+			}
+		}
+	}
+	return
+}
+
+// playerCounters gives a player counters, or with a negative number takes them away.
+func (g *Game) playerCounters(p int, kind string, n int) {
+	pl := &g.S.Players[p]
+	if n > 0 {
+		e := Event{Mode: "AddCounter", Player: p, N: n, Text: kind}
+		if !g.replace(&e) || g.anyStatic("CantPutCounter", func(l *live) bool {
+			return l.P.has("ValidPlayer") && g.about(l, "ValidPlayer", PlayerRef(p)) && l.P.or("CounterType", kind) == kind
+		}) {
+			return
+		}
+		n = e.N
+	}
+	if kind == "POISON" {
+		pl.Poison = max(0, pl.Poison+n)
+	} else {
+		m := map[string]int{}
+		for k, v := range pl.Counters {
+			m[k] = v
+		}
+		if m[kind] = max(0, m[kind]+n); m[kind] == 0 {
+			delete(m, kind)
+		}
+		pl.Counters = m
+	}
+	g.touch()
+	g.fire(Event{Mode: "PlayerCounter", Player: p, N: n, Text: kind})
+}
+
+func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool) int {
+	srcs := g.manaSources(p, ternary(cost.Tap, src.I, -1), sp)
+	var opts []Option
+	for x := 0; x <= 60; x++ {
+		c := cost.withX(x)
+		if !g.canPayParts(p, src.I, c) || !c.free() && len(g.affordable(p, g.withWater(c), srcs)) == 0 {
+			break
+		}
+		opts = append(opts, Option{Label: fmt.Sprint(x), N: x})
+		if x > 0 && cost.Mana.X == 0 && !slices.ContainsFunc(cost.Parts, func(c CostPart) bool { return c.N == "X" }) {
+			break
+		}
+	}
+	if len(opts) == 0 {
+		panic(undo{ErrIllegal})
+	}
+	return g.ask(Decision{Player: p, Kind: "choose", Why: "x", Prompt: "Choose X", Options: opts, Min: 1, Max: 1, Cancel: cancel, Source: &src}).Picks[0]
+}

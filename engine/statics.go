@@ -96,22 +96,25 @@ func (g *Game) restricted(mode string, id int) bool {
 	})
 }
 
-// playPermission reports whether a static ability lets p play a card from
-// where it is, and whether for free.
-func (g *Game) playPermission(p, id int) (may, free bool) {
-	g.anyStatic("Continuous", func(l *live) bool {
-		if !l.P.is("MayPlay") || l.rc.you != p || !zoneIn(l.P.or("AffectedZone", "Battlefield"), g.S.Cards[id].Zone) ||
-			!g.about(l, "Affected", g.ref(id)) || !g.staticOn(&l.rc, l.P) {
-			return false
-		}
-		if l.P.is("MayPlayWithoutManaCost") {
-			free = true
-		} else {
-			may = true
+// eachStatic visits every working static ability of a mode.
+func (g *Game) eachStatic(mode string, f func(l *live)) {
+	g.anyStatic(mode, func(l *live) bool {
+		if g.staticOn(&l.rc, l.P) {
+			x := *l // the list may be rebuilt while f runs
+			f(&x)
 		}
 		return false
 	})
-	return
+}
+
+func (g *Game) eachStaticOn(mode string, p, id int, d *CardDef, f func(l *live)) {
+	g.anyStaticOn(mode, p, id, d, func(l *live) bool {
+		if g.staticOn(&l.rc, l.P) {
+			x := *l
+			f(&x)
+		}
+		return false
+	})
 }
 
 func (g *Game) handLimit(p int) int {

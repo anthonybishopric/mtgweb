@@ -79,6 +79,7 @@ type Repl struct {
 type Cost struct {
 	Mana  ManaCost
 	Tap   bool
+	Untap bool
 	Parts []CostPart
 }
 
@@ -113,16 +114,24 @@ func parseCost(s string) (Cost, error) {
 			if len(f) > 1 {
 				part.Filter = f[1]
 			}
-			switch k {
-			case "Sac", "Discard", "PayLife", "SubCounter", "AddCounter", "ExileFromGrave", "ExileFromHand", "Exile", "tapXType", "Return":
-				c.Parts = append(c.Parts, part)
-			default:
+			if (k == "RemoveAnyCounter" || strings.HasPrefix(k, "PutCardToLib")) && len(f) > 2 {
+				part.Filter += "/" + f[2] // the last field is what it is removed from
+			}
+			if k == "Exert" || k == "Unattach" {
+				part.Filter = "CARDNAME"
+			}
+			if _, ok := costKinds[k]; !ok {
 				return c, fmt.Errorf("cost %s", k)
 			}
+			c.Parts = append(c.Parts, part)
 			continue
 		}
 		if tok == "T" {
 			c.Tap = true
+		} else if tok == "Q" {
+			c.Untap = true
+		} else if tok == "Forage" {
+			c.Parts = append(c.Parts, CostPart{Kind: tok, N: "1"})
 		} else if !parseManaSymbol(tok, &c.Mana) {
 			return c, fmt.Errorf("cost symbol %s", tok)
 		}
@@ -309,7 +318,10 @@ func (d *CardDef) parseRepl(key, line string, depth int) *Repl {
 }
 
 // lines are a card's ability lines, before they are parsed.
-type lines struct{ abil, trig, stat, repl []string }
+type lines struct {
+	abil, trig, stat, repl []string
+	also                   []string // SVars that rules code runs by name
+}
 
 // ParseCard reads one card script. Features it cannot parse are recorded and
 // reported by Validate rather than ignored.
@@ -432,6 +444,11 @@ func (d *CardDef) finish(l lines) {
 	for i, x := range l.repl {
 		d.Replace = append(d.Replace, d.parseRepl("R"+strconv.Itoa(i), x, 0))
 	}
+	for _, n := range l.also {
+		if b := d.svar(n); b != "" {
+			d.parseAbility("V:"+n, b, 0)
+		}
+	}
 	d.base = d.baseChars()
 }
 
@@ -465,6 +482,9 @@ func builtin(key string) *CardDef {
 			d.Keywords = []string{k}
 		}
 		d.finish(lines{})
+	} else if key == "facedown" || key == "facedown ward" {
+		d, _ = parseFace("Name:Face-down creature\nManaCost:3\nTypes:Creature\nPT:2/2" + strings.Replace(key[8:], " ward", "\nK:Ward:2", 1))
+		d.Colors, d.base.Colors, d.Cost, d.CostStr = 0, 0, ManaCost{}, "no cost"
 	} else if key == "rules" {
 		d = newDef("")
 		d.Name = "Rules"
@@ -480,6 +500,9 @@ func builtin(key string) *CardDef {
 		d.SVars["DoExileDying"] = "DB$ ChangeZone | Defined$ ReplacedCard | Destination$ Exile"
 		d.parseRepl("V:ExileDying", "Event$ Moved | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DoExileDying", 0)
 		d.parseRepl("V:Fog", "Event$ DamageDone | Prevent$ True | IsCombat$ True", 0)
+		d.parseAbility("V:Bestow", "SP$ Attach | ValidTgts$ Creature", 0)
+		d.SVars["DoFlashSac"] = "DB$ SacrificeAll | Defined$ Self"
+		d.parseTrigger("V:FlashSac", "Mode$ Phase | Phase$ Cleanup | Execute$ DoFlashSac", 0)
 		d.parseStatic("V:MustBlock", "Mode$ MustBlock | ValidCreature$ Card.IsRemembered", 0)
 	} else {
 		return nil

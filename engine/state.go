@@ -72,9 +72,9 @@ type Card struct {
 	Dmg      int            `json:"dmg,omitempty"`
 	DT       bool           `json:"dt,omitempty"` // damaged by deathtouch
 	Counters map[string]int `json:"cnt,omitempty"`
-	Att      *Ref           `json:"att,omitempty"` // what this is attached to
-	TS       int            `json:"ts,omitempty"`  // timestamp for continuous effects
-	Kicked   bool           `json:"kick,omitempty"`
+	Att      *Ref           `json:"att,omitempty"`  // what this is attached to
+	TS       int            `json:"ts,omitempty"`   // timestamp for continuous effects
+	Cast     *Cast          `json:"cast,omitempty"` // how it was cast, if it was
 	X        int            `json:"x,omitempty"`
 	Used     map[string]int `json:"used,omitempty"` // activations this turn, by ability
 	Last     *Last          `json:"last,omitempty"`
@@ -86,16 +86,22 @@ type Card struct {
 	Notes *Notes `json:"notes,omitempty"`
 	From  Zone   `json:"from,omitempty"`  // where it was before
 	Since int    `json:"since,omitempty"` // the turn it came to its zone
-	Did   uint8  `json:"did,omitempty"`   // what happened to it this turn
-	Adv   bool   `json:"adv,omitempty"`   // on an adventure: castable from exile
+	Did   uint16 `json:"did,omitempty"`   // what happened to it this turn
+	Mark  string `json:"mark,omitempty"`  // in exile: adventure, foretold or plotted; on the battlefield: monstrous, renowned and so on
 	Down  int    `json:"down,omitempty"`  // face down, except to this player plus one
 }
 
 // What a card did, or had done to it, this turn.
 const (
-	DidAttack uint8 = 1 << iota
+	DidAttack uint16 = 1 << iota
 	DidBlock
 	WasDamaged
+	DidHit       // dealt combat damage to a player
+	WasDiscarded // it was put where it is by being discarded
+	DidCrew
+	WasHit // dealt noncombat damage
+	DidDamage
+	WasTargeted
 )
 
 // Notes is what a card's own abilities have recorded on it. Notes are shared
@@ -121,28 +127,33 @@ type Last struct {
 	Att      *Ref           `json:"att,omitempty"`
 	Z        int            `json:"z"`
 	Notes    *Notes         `json:"notes,omitempty"`
+	Cast     *Cast          `json:"cast,omitempty"`
+	X        int            `json:"x,omitempty"`
+	Mark     string         `json:"mark,omitempty"`
 }
 
 type Player struct {
-	Name      string `json:"name"`
-	Life      int    `json:"life"`
-	Poison    int    `json:"poison,omitempty"`
-	Library   []int  `json:"lib"` // the last element is the top
-	Hand      []int  `json:"hand"`
-	Grave     []int  `json:"grave"`
-	Exile     []int  `json:"exile"`
-	Pool      [6]int `json:"pool"`
-	LandsLeft int    `json:"lands"`
-	Mulligans int    `json:"mull,omitempty"`
-	Full      bool   `json:"full,omitempty"` // stop at every priority
-	DrewEmpty bool   `json:"empty,omitempty"`
-	Drawn     int    `json:"drawn,omitempty"`  // this turn
-	Gained    int    `json:"gained,omitempty"` // life this turn
-	Lost      int    `json:"lost,omitempty"`   // life this turn
-	Spells    int    `json:"spells,omitempty"` // cast this turn
-	Conceded  bool   `json:"conceded,omitempty"`
-	Turns     int    `json:"turns,omitempty"` // turns taken, this one included
-	Extra     int    `json:"extra,omitempty"` // extra turns to come
+	Name      string         `json:"name"`
+	Life      int            `json:"life"`
+	Poison    int            `json:"poison,omitempty"`
+	Counters  map[string]int `json:"cnt,omitempty"`  // energy and the like; replaced, never written in place
+	Cast      []Ref          `json:"cast,omitempty"` // spells cast this turn
+	Library   []int          `json:"lib"`            // the last element is the top
+	Hand      []int          `json:"hand"`
+	Grave     []int          `json:"grave"`
+	Exile     []int          `json:"exile"`
+	Pool      [6]int         `json:"pool"`
+	LandsLeft int            `json:"lands"`
+	Mulligans int            `json:"mull,omitempty"`
+	Full      bool           `json:"full,omitempty"` // stop at every priority
+	DrewEmpty bool           `json:"empty,omitempty"`
+	Drawn     int            `json:"drawn,omitempty"`  // this turn
+	Gained    int            `json:"gained,omitempty"` // life this turn
+	Lost      int            `json:"lost,omitempty"`   // life this turn
+	Spells    int            `json:"spells,omitempty"` // cast this turn
+	Conceded  bool           `json:"conceded,omitempty"`
+	Turns     int            `json:"turns,omitempty"` // turns taken, this one included
+	Extra     int            `json:"extra,omitempty"` // extra turns to come
 }
 
 // Part is one node of a stack item's effect chain with the targets chosen for it.
@@ -154,22 +165,23 @@ type Part struct {
 
 // Item is a spell or ability on the stack.
 type Item struct {
-	ID     int    `json:"id"`
-	Kind   string `json:"kind"` // "spell", "ability" or "trigger"
-	Def    string `json:"def"`  // the card definition its parts belong to
-	Src    Ref    `json:"src"`
-	Ctrl   int    `json:"ctl"`
-	Parts  []Part `json:"parts,omitempty"`
-	X      int    `json:"x,omitempty"`
-	Kicked bool   `json:"kick,omitempty"`
-	Flash  bool   `json:"fb,omitempty"` // cast with flashback
-	Trig   *Event `json:"trig,omitempty"`
-	Exec   string `json:"exec,omitempty"` // for delayed triggers, the ability to run
-	TKey   string `json:"tkey,omitempty"` // which trigger of Def this is
-	Paid   []Ref  `json:"paid,omitempty"` // cards sacrificed or discarded as a cost
-	Own    []Ref  `json:"own,omitempty"`  // what a delayed trigger or lasting effect was set up with
-	Eff    int    `json:"eff,omitempty"`  // the lasting effect it belongs to, rather than its source card
-	Text   string `json:"text,omitempty"`
+	ID    int    `json:"id"`
+	Kind  string `json:"kind"` // "spell", "ability" or "trigger"
+	Def   string `json:"def"`  // the card definition its parts belong to
+	Src   Ref    `json:"src"`
+	Ctrl  int    `json:"ctl"`
+	Parts []Part `json:"parts,omitempty"`
+	X     int    `json:"x,omitempty"`
+	Cast  *Cast  `json:"cast,omitempty"`
+	Exile bool   `json:"ex,omitempty"` // it is exiled as it leaves the stack
+	Trig  *Event `json:"trig,omitempty"`
+	Exec  string `json:"exec,omitempty"` // for delayed triggers, the ability to run
+	TKey  string `json:"tkey,omitempty"` // which trigger of Def this is
+	Paid  []Ref  `json:"paid,omitempty"` // cards sacrificed or discarded as a cost
+	Mana  int    `json:"mana,omitempty"` // spent on activating it
+	Own   []Ref  `json:"own,omitempty"`  // what a delayed trigger or lasting effect was set up with
+	Eff   int    `json:"eff,omitempty"`  // the lasting effect it belongs to, rather than its source card
+	Text  string `json:"text,omitempty"`
 
 	rep *Event // the event being replaced, while a replacement effect runs
 }

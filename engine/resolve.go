@@ -104,15 +104,23 @@ func (g *Game) resolveTop() {
 func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 	id := it.Src.I
 	c := &g.S.Cards[id]
-	if d.IsPermanent() && !fizzled {
-		o := enterOpts{side: c.Side, as: c.As}
-		if len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 && d.Is("Aura") {
+	bestowed := it.Cast != nil && it.Cast.How == "Bestow"
+	if d.IsPermanent() && (!fizzled || bestowed) {
+		o := enterOpts{side: c.Side, as: c.As, down: c.Down}
+		if len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 && (d.Is("Aura") || bestowed) {
 			o.att = &it.Parts[0].Targets[0]
 		}
 		g.enter(id, it.Ctrl, o)
 		return
 	}
 	if !fizzled && !d.IsPermanent() {
+		if it.Cast != nil && it.Cast.How == "Overload" { // every "target" becomes "each"
+			for i := range it.Parts {
+				if f, ok := d.Ability(it.Parts[i].Key).P["ValidTgts"]; ok {
+					it.Parts[i].Targets = g.refs(g.matching(&rctx{src: it.Src, you: it.Ctrl, it: it}, f, Battlefield))
+				}
+			}
+		}
 		g.runParts(it, 0)
 	}
 	c = &g.S.Cards[id]
@@ -120,11 +128,13 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		return
 	}
 	switch {
-	case it.Flash:
+	case it.Cast.times("Buyback") > 0 && !fizzled:
+		g.put(id, Hand, false)
+	case it.Exile:
 		g.put(id, Exile, false)
 	case d.Back && d.AltMode == "Adventure" && !fizzled && !c.Token:
 		g.put(id, Exile, false)
-		g.S.Cards[id].Adv = true
+		g.S.Cards[id].Mark = "adventure"
 	case d.Back && d.AltMode == "Omen" && !fizzled && !c.Token:
 		g.put(id, Library, false)
 		g.shuffle(c.Owner)
@@ -243,7 +253,7 @@ func (g *Game) remember(rc *rctx, rs ...Ref) {
 // laterItem makes the stack item for a delayed or reflexive trigger.
 func (g *Game) laterItem(rc *rctx, a *Ability) Item {
 	it := Item{Kind: "trigger", Def: a.Def.Key, Src: rc.src, Ctrl: rc.you, Text: g.name(rc.src.I) + " trigger",
-		Trig: rc.it.Trig, X: rc.it.X, Kicked: rc.it.Kicked, Paid: rc.it.Paid}
+		Trig: rc.it.Trig, X: rc.it.X, Cast: g.castOf(rc), Paid: rc.it.Paid}
 	if d, ok := a.P["RememberObjects"]; ok {
 		it.Own = slices.Clone(g.defined(rc, d))
 	}

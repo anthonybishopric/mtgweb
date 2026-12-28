@@ -51,7 +51,7 @@ func (g *Game) CanBlock(blk, atk int) bool {
 		return false
 	}
 	if a.Has(Flying) && !b.Has(Flying|Reach) || a.Has(Shadow) != b.Has(Shadow) || a.Has(Horsemanship) && !b.Has(Horsemanship) ||
-		a.Has(Skulk) && b.P > a.P || protected(a, b.Colors) {
+		a.Has(Skulk) && b.P > a.P || g.protected(atk, g.ref(blk), false) {
 		return false
 	}
 	if a.Has(Fear) && !b.Is("Artifact") && b.Colors&Black == 0 || a.Has(Intimidate) && !b.Is("Artifact") && b.Colors&a.Colors == 0 {
@@ -61,7 +61,7 @@ func (g *Game) CanBlock(blk, atk int) bool {
 	for _, t := range a.Text {
 		if land, ok := landwalk(t); ok {
 			for _, id := range g.S.Field {
-				if g.S.Cards[id].Ctrl == def && g.Chars(id).Is(land) {
+				if g.S.Cards[id].Ctrl == def && getFilter(land).card(g, id, &rctx{src: g.ref(atk), you: g.S.Cards[atk].Ctrl}) {
 					return false
 				}
 			}

@@ -25,7 +25,7 @@ func (g *Game) event(e Event) Event {
 // effect against an event, and the kind of value each holds. eventOK runs them.
 var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
-	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "amt": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
+	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "colors", "last": "flag", "sa": "text", "amt": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
 }
 
 type eventSpec struct{ spec spec }
@@ -63,7 +63,7 @@ func init() {
 		"LandPlayed":                "ValidCard:card",
 		"Taps":                      "ValidCard:card",
 		"Untaps":                    "ValidCard:card",
-		"CounterAdded":              "ValidCard:card CounterType:ctype Reaches:reach",
+		"CounterAdded":              "ValidCard:card CounterType:ctype Reaches:reach Chapter:text Ahead:text",
 		"CounterAddedOnce":          "ValidCard:card CounterType:ctype",
 		"Transformed":               "ValidCard:card",
 		"Scry":                      "ValidPlayer:player",
@@ -71,6 +71,14 @@ func init() {
 		"Always":                    "",
 		"BecomeMonstrous":           "ValidCard:card",
 		"Explores":                  "ValidCard:card",
+		"TapsForMana":               "ValidCard:card Activator:player Produced:madecolor",
+		"Exerted":                   "ValidCard:card",
+		"PlayerCounter":             "ValidPlayer:player CounterType:ctype",
+		"TurnFaceUp":                "ValidCard:card",
+		"Crewed":                    "ValidVehicle:card ValidCrew:cards",
+		"Saddled":                   "ValidSaddled:card ValidCrew:cards",
+		"CounterRemoved":            "ValidCard:card CounterType:ctype LastOne:last",
+		"AbilityCast":               "ValidCard:card ValidActivatingPlayer:player ValidSA:sa",
 	} {
 		triggerModes[m] = eventSpec{parseSpec(p + common)}
 	}
@@ -103,6 +111,9 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		switch r.K {
 		case "p":
 			return fl.player(g, r.I, rc)
+		case "s":
+			it := g.item(*r)
+			return it != nil && fl.card(g, it.Src.I, rc)
 		case "c":
 			x := *rc
 			x.last = last
@@ -149,6 +160,10 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "reach": // the counter number v was one of those just added
 			n, now := g.amount(rc, v), g.S.Cards[e.Card.I].Counters[e.Text]
 			ok = now >= n && now-e.N < n
+		case "madecolor":
+			ok = parseColors(v)&uint8(e.N) != 0
+		case "last":
+			ok = g.S.Cards[e.Card.I].Counters[e.Text] == 0
 		case "phase":
 			ok = slices.ContainsFunc(strings.Split(v, ","), func(n string) bool { return phaseIs(n, e.Phase) })
 		}
@@ -349,24 +364,19 @@ func (g *Game) itemTargets(item int, f string, rc *rctx) bool {
 	return false
 }
 
+// phaseNamed is Forge's names for the phases. Main and Combat are more than one.
+var phaseNamed = map[string]Phase{"Untap": Untap, "Upkeep": Upkeep, "Draw": Draw, "Main1": Main1, "Main2": Main2, "BeginCombat": BeginCombat, "Declare Attackers": Attackers,
+	"Declare Blockers": Blockers, "Combat Damage": Damage, "EndCombat": EndCombat, "End of Turn": End, "End Of Turn": End, "Cleanup": Cleanup}
+
 func phaseIs(name string, ph Phase) bool {
 	switch name {
-	case "Upkeep":
-		return ph == Upkeep
-	case "Draw":
-		return ph == Draw
-	case "Main1":
-		return ph == Main1
-	case "Main2":
-		return ph == Main2
-	case "BeginCombat":
-		return ph == BeginCombat
-	case "EndCombat":
-		return ph == EndCombat
-	case "End of Turn":
-		return ph == End
+	case "Main":
+		return ph == Main1 || ph == Main2
+	case "Combat", "BeginCombat->EndCombat":
+		return ph >= BeginCombat && ph <= EndCombat
 	}
-	return false
+	p, ok := phaseNamed[name]
+	return ok && p == ph
 }
 
 // ---- what is about to happen
@@ -448,7 +458,7 @@ func (g *Game) replace(e *Event) bool {
 		}
 		if r.Body != nil {
 			c := &g.S.Cards[r.rc.src.I]
-			it := Item{Kind: "replace", X: c.X, Kicked: c.Kicked}
+			it := Item{Kind: "replace", X: c.X, Cast: c.Cast}
 			if r.l != nil {
 				it = r.l.Item
 			}
@@ -520,15 +530,15 @@ func (g *Game) lift(id int) (from Zone) {
 	case Exile:
 		o.Exile = remove(o.Exile, id)
 	case Battlefield:
-		c.Last = &Last{Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes}
+		c.Last = &Last{Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark}
 		s.Field = remove(s.Field, id)
 		g.leaveCombat(id)
 	}
 	c.Z++
 	c.Tapped, c.Sick, c.Dmg, c.DT, c.Counters, c.Att, c.Used, c.Notes, c.Did = false, false, 0, false, nil, nil, nil, nil, 0
-	c.As, c.Side, c.Adv, c.Down, c.From, c.Since = "", 0, false, 0, from, s.Turn
+	c.As, c.Side, c.Mark, c.Down, c.From, c.Since = "", 0, "", 0, from, s.Turn
 	if from != StackZone {
-		c.X, c.Kicked = 0, false
+		c.X, c.Cast = 0, nil
 	}
 	g.touch()
 	return
@@ -567,7 +577,7 @@ func (g *Game) put(id int, to Zone, bottom bool) {
 		o.Exile = append(o.Exile, id)
 	}
 	if to != StackZone {
-		c.X, c.Kicked = 0, false
+		c.X, c.Cast = 0, nil
 	}
 	e := Event{Mode: "ChangesZone", Card: refp(g.ref(id)), Player: c.Owner, From: from, To: to}
 	g.fire(e)
@@ -610,6 +620,7 @@ type enterOpts struct {
 	att      *Ref
 	counters map[string]int
 	side     int
+	down     int    // face down, as the player after this one sees
 	as       string // it enters as a copy of this definition
 	fx       []Effect
 }
@@ -622,7 +633,7 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 		return // an instant or sorcery card stays where it is
 	}
 	from := g.lift(id)
-	c.Side, c.As = o.side, o.as
+	c.Side, c.As, c.Down = o.side, o.as, o.down
 	c.Ctrl, c.Base, c.Zone, c.Sick, c.Att = ctrl, ctrl, Battlefield, true, o.att
 	s.Clock++
 	c.TS = s.Clock
@@ -674,7 +685,7 @@ func (g *Game) chooseHost(id int) {
 	rc := &rctx{src: g.ref(id), you: c.Ctrl}
 	var rs []Ref
 	for _, x := range g.S.Field {
-		if x != id && fl.card(g, x, rc) && !protected(g.Chars(x), g.Chars(id).Colors) {
+		if x != id && fl.card(g, x, rc) && !g.protected(x, g.ref(id), false) {
 			rs = append(rs, g.ref(x))
 		}
 	}
@@ -711,10 +722,11 @@ func (g *Game) offerCost(p, src int, cost, prompt string) bool {
 		return false
 	}
 	c = c.withX(g.S.Cards[src].X)
-	if !g.canPay(p, src, c, g.manaSources(p, -1)) || !g.yes(p, "pay", prompt, g.ref(src), false) {
+	sp := &spend{id: src, d: g.def(src), a: &Ability{P: Params{}}}
+	if !g.canPay(p, src, c, sp) || !g.yes(p, "pay", prompt, g.ref(src), false) {
 		return false
 	}
-	g.pay(p, src, c, false)
+	g.pay(p, src, c, false, sp)
 	return true
 }
 
@@ -761,6 +773,7 @@ func (g *Game) draw(p, n int) {
 func (g *Game) discard(id int) {
 	p := g.S.Cards[id].Owner
 	g.put(id, Graveyard, false)
+	g.S.Cards[id].Did |= WasDiscarded
 	g.fire(Event{Mode: "Discarded", Card: refp(g.ref(id)), Player: p})
 }
 
@@ -798,7 +811,7 @@ func (g *Game) untap(id int) {
 
 func (g *Game) addCounters(id int, kind string, n int) {
 	c := &g.S.Cards[id]
-	if c.Zone != Battlefield || n == 0 {
+	if c.Zone != Battlefield && c.Zone != Exile || n == 0 {
 		return
 	}
 	if n > 0 {
@@ -824,6 +837,9 @@ func (g *Game) addCounters(id int, kind string, n int) {
 	c.Counters = m
 	g.touch()
 	g.event(Event{Mode: "Counter", Card: refp(g.ref(id)), N: n, Text: kind, Player: c.Ctrl})
+	if n < 0 {
+		g.trigger(Event{Mode: "CounterRemoved", Card: refp(g.ref(id)), N: -n, Text: kind, Player: c.Ctrl})
+	}
 	if n > 0 {
 		for _, m := range []string{"CounterAdded", "CounterAddedOnce"} {
 			g.trigger(Event{Mode: m, Card: refp(g.ref(id)), N: n, Text: kind, Player: c.Ctrl})
@@ -876,7 +892,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) {
 		return
 	}
 	sc := *g.charsLast(src)
-	if to.K == "c" && protected(g.Chars(to.I), sc.Colors) {
+	if to.K == "c" && g.protected(to.I, src, false) {
 		return
 	}
 	e := Event{Mode: "DamageDone", Card: &src, Source: &src, Target: &to, N: n, Combat: combat, Player: g.ctrlLast(src)}
@@ -1092,7 +1108,7 @@ func (g *Game) stateBased() bool {
 			ok := c.Att != nil && (c.Att.K == "p" || g.onField(*c.Att))
 			if ok && c.Att.K == "c" {
 				host := g.Chars(c.Att.I)
-				ok = !protected(host, ch.Colors) && (aura || host.Is("Creature"))
+				ok = !g.protected(c.Att.I, g.ref(id), false) && (aura || host.Is("Creature"))
 				if aura && ok {
 					ok = getFilter(g.def(id).enchants()).card(g, c.Att.I, &rctx{src: g.ref(id), you: c.Ctrl})
 				}

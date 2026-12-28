@@ -52,10 +52,11 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 	SorcerySpeed,PlayerTurn,OpponentTurn ActivationZone:azone ActivationLimit:num Planeswalker,Ultimate:text
 	IsPresent,IsPresent2:valid PresentCompare,PresentCompare2:cmp PresentZone:zone PresentDefined:who CheckSVar:num SVarCompare:cmp
 	ConditionPresent:valid ConditionDefined:who ConditionCompare,ConditionSVarCompare:cmp ConditionZone:zone ConditionCheckSVar:num Condition:cond
-	Cycling Optional:optional OptionalDecider:who UnlessCost:cost UnlessPayer:who UnlessSwitched RememberTargets IsCurse
+	Cycling Optional:optional OptionalDecider:who UnlessCost:cost UnlessPayer:who UnlessSwitched UnlessTimes:num RememberTargets IsCurse
+	Activator:valid ActivationPhases:phases GameActivationLimit:num Activation:cond Special,AsCast,Exhaust,Boast,Crew,Saddle,Station,Ninjutsu,Equip ReduceCost:num ModeCost:cost
 	SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
 	SelectPrompt,AIPhyrexianPayment,AIPreference,AIActivateLast,AIMaxTgtsCount,UnlessAI,SacMessage,AIValid,ValidDescription,ShowCurrentCard:text
-	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,ActivationPhases:text`)
+	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,CostDesc:text`)
 
 // Validate lists every reason the engine cannot play a card faithfully. An empty
 // result means that every line of its script is declared and implemented.
@@ -101,7 +102,9 @@ func (c *checker) face(d *CardDef) {
 			c.bad("effect %s", a.API)
 			continue
 		}
-		c.params(a.API, e.spec, a.P)
+		if a.API != "DelayedTrigger" { // those are checked as a trigger, below
+			c.params(a.API, e.spec, a.P)
+		}
 		c.cost(a.Cost)
 		if a.API == "Mana" {
 			c.mana(a)
@@ -122,13 +125,6 @@ func (c *checker) face(d *CardDef) {
 			continue
 		}
 		c.params(s.Mode+" static", sp, s.P)
-		if z := s.P["AffectedZone"]; z != "" && z != "Battlefield" && s.Mode == "Continuous" {
-			for p := range s.P {
-				if strings.HasPrefix(p, "Add") || strings.HasPrefix(p, "Set") || strings.HasPrefix(p, "Remove") {
-					c.bad("static %s in %s", p, z)
-				}
-			}
-		}
 		if s.Mode == "Continuous" && !s.P.has("Affected") && !s.P.has("AffectedDefined") && !s.P.is("CharacteristicDefining") {
 			c.bad("static affects nothing")
 		}
@@ -150,14 +146,24 @@ func (c *checker) face(d *CardDef) {
 	for _, k := range d.Keywords {
 		n, arg, _ := strings.Cut(k, ":")
 		first, _, _ := strings.Cut(arg, ":")
-		switch n {
-		case "Enchant":
+		if n == "Enchant" {
 			c.value("valid", first)
-		case "Kicker", "Flashback":
-			if n == "Kicker" && strings.Contains(arg, ":") {
-				c.bad("two kickers")
+		}
+		if kinds := readOnCast[n]; kinds != "" && arg != "" {
+			ks := strings.Split(kinds, ",")
+			for i, x := range strings.Split(arg, ":") {
+				if i >= len(ks) {
+					c.bad("keyword %s form", n)
+				} else if ks[i] == "cost" {
+					if _, err := d.costOf(x); err != nil {
+						c.bad("%v", err)
+					} else {
+						c.value("cost", strings.ReplaceAll(x, "CardManaCost", d.CostStr))
+					}
+				} else {
+					c.value(ks[i], x)
+				}
 			}
-			c.value("cost", first)
 		}
 	}
 	if d.Loyalty != "" {
@@ -292,7 +298,7 @@ func (c *checker) value(kind, v string) {
 			c.value("num", v)
 		}
 	case "azone":
-		if v != "Battlefield" && v != "Hand" && v != "Graveyard" {
+		if v != "Battlefield" && v != "Hand" && v != "Graveyard" && v != "Exile" {
 			c.bad("ability in %s", v)
 		}
 	case "kw":
@@ -338,9 +344,25 @@ func (c *checker) value(kind, v string) {
 		if conditions[v] == nil {
 			c.bad("condition %s", v)
 		}
+	case "phases":
+		for _, n := range strings.FieldsFunc(strings.ReplaceAll(v, "->", ","), func(r rune) bool { return r == ',' }) {
+			if _, ok := phaseNamed[n]; !ok {
+				c.bad("phase %s", n)
+			}
+		}
+	case "restrict":
+		for _, w := range strings.Split(v, ",") {
+			if k, props, has := strings.Cut(w, "."); k != "Spell" && k != "Activated" {
+				if restrictions[w] == nil {
+					c.bad("restriction %s", w)
+				}
+			} else if has && getFilter("Card."+props).err != nil {
+				c.value("valid", props)
+			}
+		}
 	case "phase":
 		for _, n := range strings.Split(v, ",") {
-			if !slices.ContainsFunc([]Phase{Upkeep, Draw, Main1, Main2, BeginCombat, EndCombat, End}, func(p Phase) bool { return phaseIs(n, p) }) {
+			if !slices.ContainsFunc([]Phase{Upkeep, Draw, Main1, Main2, BeginCombat, Attackers, Blockers, EndCombat, End, Cleanup}, func(p Phase) bool { return phaseIs(n, p) }) {
 				c.bad("phase %s", n)
 			}
 		}
@@ -376,47 +398,39 @@ func (c *checker) value(kind, v string) {
 
 func (c *checker) cost(k Cost) {
 	for _, p := range k.Parts {
-		if p.N == "X" && c.d.payX() {
-			// chosen as it is paid
-		} else {
+		if p.N != "Any" && !(p.N == "X" && c.d.payX()) { // chosen as it is paid
 			c.value("num", p.N)
 		}
-		switch p.Kind {
-		case "PayLife":
-		case "SubCounter", "AddCounter":
+		switch k := costKinds[p.Kind]; k.kind {
+		case "cards", "lib":
+			f := p.Filter
+			if k.kind == "lib" {
+				_, f, _ = strings.Cut(f, "/")
+			}
+			if f != "" && !isSelf(f) && f != "Random" && f != "Hand" {
+				c.value("valid", f)
+			}
+		case "counter":
 			if !knowsCounter(p.Filter) {
 				c.bad("cost counters")
 			}
+		case "anycounter":
+			if _, f, _ := strings.Cut(p.Filter, "/"); !isSelf(f) {
+				c.value("valid", f)
+			}
 		default:
-			if p.Filter != "CARDNAME" && p.Filter != "NICKNAME" && !(p.Kind == "Discard" && (p.Filter == "Random" || p.Filter == "Hand")) {
-				if p.Filter == "OriginalHost" {
-					c.bad("cost %s", p.Filter)
-				} else {
-					c.value("valid", p.Filter)
-				}
+			if p.Kind == "Crew" {
+				c.value("valid", p.Filter)
 			}
 		}
 	}
 }
 
 func (c *checker) mana(a *Ability) {
-	u, ok := parseProduced(a.P["Produced"])
-	if !ok {
-		c.bad("mana %s", strings.SplitN(a.P["Produced"], " ", 2)[0])
-	}
-	if a.Kind != "AB" {
-		return
-	}
-	if a.Cost.Mana.CMC()+a.Cost.Mana.X > 0 || !a.Cost.Tap && len(a.Cost.Parts) == 0 {
-		c.bad("mana ability cost")
-	}
-	for _, p := range a.Cost.Parts {
-		if !(p.Kind == "Sac" && p.Filter == "CARDNAME" || p.Kind == "PayLife" && p.N == "1" || p.Kind == "SubCounter" && p.N == "1") {
-			c.bad("mana ability cost")
+	if v := a.P["Produced"]; v != "Chosen" && v != "Combo Chosen" {
+		if _, ok := parseProduced(v); !ok {
+			c.bad("mana %s", strings.SplitN(v, " ", 2)[0])
 		}
-	}
-	if a.P["ActivationZone"] != "" || len(u) == 0 {
-		c.bad("mana ability zone")
 	}
 }
 

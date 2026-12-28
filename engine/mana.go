@@ -16,6 +16,9 @@ const (
 	Green
 	Colorless
 	AnyColor = White | Blue | Black | Red | Green
+
+	snowMana  uint8 = 1 << 6 // in a pip: snow mana is needed; in a unit: it is from a snow source
+	phyrexian uint8 = 1 << 7 // in a pip: 2 life will do instead
 )
 
 const manaLetters = "WUBRGC"
@@ -27,21 +30,22 @@ var colorNames = map[string]uint8{"white": White, "blue": Blue, "black": Black, 
 type ManaCost struct {
 	Generic int
 	Pips    []uint8
+	Two     []uint8 // one of these colours, or two of anything
 	X       int
 	None    bool // the card has no mana cost and cannot be cast for it
 }
 
-func (m ManaCost) CMC() int { return m.Generic + len(m.Pips) }
+func (m ManaCost) CMC() int { return m.Generic + len(m.Pips) + 2*len(m.Two) }
 
 func (m ManaCost) Colors() (c uint8) {
-	for _, p := range m.Pips {
-		c |= p &^ Colorless
+	for _, p := range append(m.Pips[:len(m.Pips):len(m.Pips)], m.Two...) {
+		c |= p & AnyColor
 	}
 	return
 }
 
 func (m ManaCost) add(o ManaCost) ManaCost {
-	return ManaCost{Generic: m.Generic + o.Generic, X: m.X + o.X, Pips: append(append([]uint8{}, m.Pips...), o.Pips...)}
+	return ManaCost{Generic: m.Generic + o.Generic, X: m.X + o.X, Pips: append(append([]uint8{}, m.Pips...), o.Pips...), Two: append(append([]uint8{}, m.Two...), o.Two...)}
 }
 
 // parseManaSymbol parses one symbol of a Forge cost string into m.
@@ -54,18 +58,34 @@ func parseManaSymbol(s string, m *ManaCost) bool {
 		m.X++
 		return true
 	}
-	if len(s) == 0 || len(s) > 2 {
+	if len(s) == 0 || len(s) > 3 {
 		return false
 	}
 	var pip uint8
 	for i := range s {
+		if s[i] == 'S' && len(s) == 1 {
+			pip |= snowMana
+			continue
+		} else if s[i] == 'P' && i > 0 {
+			pip |= phyrexian
+			continue
+		} else if s[i] == '2' && len(s) == 2 {
+			continue
+		}
 		k := strings.IndexByte(manaLetters, s[i])
 		if k < 0 {
 			return false
 		}
 		pip |= 1 << k
 	}
-	m.Pips = append(m.Pips, pip)
+	if pip == 0 {
+		return false
+	}
+	if strings.Contains(s, "2") {
+		m.Two = append(m.Two, pip)
+	} else {
+		m.Pips = append(m.Pips, pip)
+	}
 	return true
 }
 
@@ -112,7 +132,9 @@ type manaSource struct {
 	card  int
 	abil  *Ability
 	units []uint8
-	rank  int // lower is spent first
+	rank  int      // lower is spent first
+	need  ManaCost // what using it costs, for a signet or filter land
+	via   string   // how something that is not a mana ability pays: tap or exile it
 }
 
 func (s manaSource) flex() int {
@@ -201,7 +223,7 @@ func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left 
 		}
 		tried := map[string]bool{}
 		for _, k := range order {
-			sig := string(srcs[k].units) + string(rune(srcs[k].rank))
+			sig := string(srcs[k].units) + string(rune(100+srcs[k].rank))
 			if busy(k) || tried[sig] {
 				continue
 			}
@@ -227,10 +249,12 @@ func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left 
 		return nil, pool, false
 	}
 	// Generic mana is paid from the loose units, least flexible first.
-	sort.SliceStable(loose, func(a, b int) bool { return bits.OnesCount8(loose[a]) < bits.OnesCount8(loose[b]) })
+	sort.SliceStable(loose, func(a, b int) bool { return bits.OnesCount8(loose[a]&^snowMana) < bits.OnesCount8(loose[b]&^snowMana) })
 	left = [6]int{}
 	for _, u := range loose[cost.Generic:] {
-		left[bits.TrailingZeros8(u)]++
+		if u &^= snowMana; u != 0 {
+			left[bits.TrailingZeros8(u)]++
+		}
 	}
 	for k, s := range spent {
 		if s {

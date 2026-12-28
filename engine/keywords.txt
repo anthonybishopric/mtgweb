@@ -1,0 +1,361 @@
+What each keyword stands for, in the script language the cards use.
+
+A block starts with "# Name". $1, $2 ... are the keyword's arguments; {2|x} is
+the second one, or x without it. @Name is an SVar of this occurrence of the
+keyword. "X:Name" parses an SVar that rules code runs by name.
+
+# Ward
+T:Mode$ BecomesTarget | ValidTarget$ Card.Self | ValidSource$ Card.OppCtrl | TriggerZones$ Battlefield | Execute$ @Do | TriggerDescription$ Ward
+SVar:@Do:DB$ Counter | Defined$ TriggeredSpellAbility | UnlessCost$ $1 | UnlessPayer$ TriggeredActivator
+# Prowess
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ @Do | TriggerDescription$ Prowess
+SVar:@Do:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1
+# Exalted
+T:Mode$ Attacks | ValidCard$ Creature.YouCtrl | Alone$ True | TriggerZones$ Battlefield | Execute$ @Do | TriggerDescription$ Exalted
+SVar:@Do:DB$ Pump | Defined$ TriggeredAttacker | NumAtt$ +1 | NumDef$ +1
+# Battle cry
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ @Do | TriggerDescription$ Battle cry
+SVar:@Do:DB$ PumpAll | ValidCards$ Creature.attacking+Other | NumAtt$ +1
+# Annihilator
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ @Do | TriggerDescription$ Annihilator
+SVar:@Do:DB$ Sacrifice | Defined$ TriggeredDefendingPlayer | SacValid$ Permanent | Amount$ $1
+# Afterlife
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ @Do | TriggerDescription$ Afterlife
+SVar:@Do:DB$ Token | TokenAmount$ $1 | TokenScript$ wb_1_1_spirit_flying
+# Flanking
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature.!hasKeywordFlanking | Execute$ @Do | TriggerDescription$ Flanking
+SVar:@Do:DB$ Pump | Defined$ TriggeredBlocker | NumAtt$ -1 | NumDef$ -1
+# Bushido
+T:Mode$ Blocks | ValidCard$ Card.Self | Execute$ @Do | TriggerDescription$ Bushido
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | Execute$ @Do | TriggerDescription$ Bushido
+SVar:@Do:DB$ Pump | Defined$ Self | NumAtt$ +$1 | NumDef$ +$1
+# Rampage
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | Execute$ @Do | TriggerDescription$ Rampage
+SVar:@Do:DB$ Pump | Defined$ Self | NumAtt$ @X | NumDef$ @X
+SVar:@X:TriggerCount$Amount/Minus.1/Times.$1
+# Unearth
+A:AB$ ChangeZone | Cost$ $1 | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | RememberChanged$ True | AtEOT$ Exile | SubAbility$ @Haste | SpellDescription$ Unearth
+SVar:@Haste:DB$ Animate | Defined$ Remembered | Keywords$ Haste | Replacements$ @Gone | Duration$ Permanent | SubAbility$ @Clean
+SVar:@Gone:Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | ReplaceWith$ @Exile
+SVar:@Exile:DB$ ChangeZone | Defined$ ReplacedCard | Destination$ Exile
+SVar:@Clean:DB$ Cleanup | ClearRemembered$ True
+# Equip
+A:AB$ Attach | Cost$ $1 | Equip$ True | ValidTgts$ {2|Creature.YouCtrl} | SorcerySpeed$ True | SpellDescription$ Equip
+# Fortify
+A:AB$ Attach | Cost$ $1 | ValidTgts$ Land.YouCtrl | SorcerySpeed$ True | SpellDescription$ Fortify
+# Reconfigure
+A:AB$ Attach | Cost$ $1 | ValidTgts$ Creature.YouCtrl+Other | SorcerySpeed$ True | SpellDescription$ Reconfigure: attach
+A:AB$ Unattach | Cost$ $1 | Defined$ Self | IsPresent$ Card.Self+AttachedTo Creature | SorcerySpeed$ True | SpellDescription$ Reconfigure: unattach
+S:Mode$ Continuous | Affected$ Card.Self+AttachedTo Creature | RemoveType$ Creature
+# Cycling
+A:AB$ Draw | Cost$ $1 Discard<1/CARDNAME> | ActivationZone$ Hand | Cycling$ True | SpellDescription$ Cycling
+# Crew
+A:AB$ Animate | Cost$ Crew<$1/Creature.Other> | Crew$ True | Defined$ Self | Types$ Creature | {2|SpellDescription$ Crew $1}
+# Saddle
+A:AB$ Pump | Cost$ Crew<$1/Creature.Other> | Saddle$ True | SorcerySpeed$ True | Defined$ Self | KW$ Saddled | SpellDescription$ Saddle $1
+# Station
+A:AB$ PutCounter | Cost$ tapXType<1/Creature.Other> | Station$ True | SorcerySpeed$ True | Defined$ Self | CounterType$ CHARGE | CounterNum$ Sacrificed$CardPower | SpellDescription$ Station
+# Living metal
+S:Mode$ Continuous | Affected$ Card.Self | AddType$ Creature | Condition$ PlayerTurn
+# Suspend
+A:AB$ ChangeZone | Cost$ $2 | ActivationZone$ Hand | Special$ True | AsCast$ True | Defined$ Self | Origin$ Hand | Destination$ Exile | WithCountersType$ TIME | WithCountersAmount$ $1 | SpellDescription$ Suspend
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Exile | IsPresent$ Card.Self+suspended | PresentZone$ Exile | Execute$ @Tick | TriggerDescription$ Suspend: remove a time counter
+SVar:@Tick:DB$ RemoveCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 1
+T:Mode$ CounterRemoved | ValidCard$ Card.Self | CounterType$ TIME | TriggerZones$ Exile | LastOne$ True | Execute$ @Cast | TriggerDescription$ Suspend: cast it
+SVar:@Cast:DB$ Play | Defined$ Self | CastHow$ Suspend | Optional$ True
+S:Mode$ Continuous | Affected$ Card.Self+cast_Suspend | AddKeyword$ Haste
+# Madness
+R:Event$ Moved | ValidCard$ Card.Self | Origin$ Hand | Destination$ Graveyard | Cause$ discard | ReplaceWith$ @Exile | Description$ Madness
+SVar:@Exile:DB$ ChangeZone | Defined$ ReplacedCard | Destination$ Exile
+T:Mode$ Discarded | ValidCard$ Card.Self | TriggerZones$ Exile | Execute$ @Cast | TriggerDescription$ Madness
+SVar:@Cast:DB$ Play | Defined$ Self | CastHow$ Madness | Optional$ True | SubAbility$ @Fall
+SVar:@Fall:DB$ ChangeZone | Defined$ Self | Origin$ Exile | Destination$ Graveyard
+# Miracle
+T:Mode$ Drawn | ValidCard$ Card.Self | Number$ 1 | TriggerZones$ Hand | Execute$ @Cast | TriggerDescription$ Miracle
+SVar:@Cast:DB$ Play | Defined$ Self | CastHow$ Miracle | Optional$ True
+# Foretell
+A:AB$ ChangeZone | Cost$ 2 | ActivationZone$ Hand | Special$ True | PlayerTurn$ True | Defined$ Self | Origin$ Hand | Destination$ Exile | ExileFaceDown$ True | MarkAs$ foretold | SpellDescription$ Foretell
+# Plot
+A:AB$ ChangeZone | Cost$ $1 | ActivationZone$ Hand | Special$ True | SorcerySpeed$ True | Defined$ Self | Origin$ Hand | Destination$ Exile | MarkAs$ plotted | SpellDescription$ Plot
+# Ninjutsu
+A:AB$ ChangeZone | Cost$ $1 Return<1/Creature.attacking+unblocked> | ActivationZone$ Hand | Ninjutsu$ True | Defined$ Self | Origin$ Hand | Destination$ Battlefield | Tapped$ True | Attacking$ True | SpellDescription$ Ninjutsu
+# Sneak
+# Evoke
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self+cast_Evoke | Execute$ @Sac | TriggerDescription$ Evoke
+SVar:@Sac:DB$ Sacrifice
+# Dash
+S:Mode$ Continuous | Affected$ Card.Self+cast_Dash | AddKeyword$ Haste
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | IsPresent$ Card.Self+cast_Dash | Execute$ @Back | TriggerDescription$ Dash
+SVar:@Back:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Hand
+# Blitz
+S:Mode$ Continuous | Affected$ Card.Self+cast_Blitz | AddKeyword$ Haste
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | IsPresent$ Card.Self+cast_Blitz | Execute$ @Sac | TriggerDescription$ Blitz
+SVar:@Sac:DB$ Sacrifice
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self+cast_Blitz | Execute$ @Draw | TriggerDescription$ Blitz
+SVar:@Draw:DB$ Draw
+# Warp
+T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | IsPresent$ Card.Self+cast_Warp | Execute$ @Away | TriggerDescription$ Warp
+SVar:@Away:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | MarkAs$ warped
+# Impending
+R:Event$ Moved | ValidCard$ Card.Self+cast_Impending | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ @In | Description$ Impending
+SVar:@In:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ $1 | ETB$ True
+S:Mode$ Continuous | Affected$ Card.Self+cast_Impending+counters_GE1_TIME | RemoveType$ Creature
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+cast_Impending+counters_GE1_TIME | Execute$ @Tick | TriggerDescription$ Impending
+SVar:@Tick:DB$ RemoveCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 1
+# Awaken
+X:KwAwaken:DB$ PutCounter | ValidTgts$ Land.YouCtrl | TgtPrompt$ Awaken: choose a land you control | CounterType$ P1P1 | CounterNum$ $1 | SubAbility$ KwAwakenLand
+X:KwAwakenLand:DB$ Animate | Defined$ Targeted | Power$ 0 | Toughness$ 0 | Types$ Creature,Elemental | Keywords$ Haste | Duration$ Permanent
+# Replicate
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | CheckSVar$ Count$OptCost Replicate | Execute$ @Copy | TriggerDescription$ Replicate
+SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ Count$OptCost Replicate | MayChooseTarget$ True
+# Casualty
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | CheckSVar$ Count$OptCost Casualty | Execute$ @Copy | TriggerDescription$ Casualty
+SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+# Conspire
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | CheckSVar$ Count$OptCost Conspire | Execute$ @Copy | TriggerDescription$ Conspire
+SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+# Demonstrate
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | OptionalDecider$ You | Execute$ @Copy | TriggerDescription$ Demonstrate: you and your opponent each copy it
+SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True | SubAbility$ @Theirs
+SVar:@Theirs:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Controller$ Player.Opponent | MayChooseTarget$ True
+# Storm
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ @Copy | TriggerDescription$ Storm
+SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ Count$StormCount | MayChooseTarget$ True
+# Cascade
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ @Dig | TriggerDescription$ Cascade
+SVar:@Dig:DB$ Discover | Cascade$ True | Num$ TriggeredCard$CardManaCost
+# Gift
+X:GiftAbility
+# Extort
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ @Drain | TriggerDescription$ Extort
+SVar:@Drain:AB$ LoseLife | Cost$ WB | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ @Gain
+SVar:@Gain:DB$ GainLife | LifeAmount$ 1
+# Evolve
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Creature.YouCtrl+Other+powerGT@P,Creature.YouCtrl+Other+toughnessGT@T | TriggerZones$ Battlefield | Execute$ @Grow | TriggerDescription$ Evolve
+SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | Evolve$ True
+SVar:@P:Count$CardPower
+SVar:@T:Count$CardToughness
+# Exploit
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ @Sac | TriggerDescription$ Exploit
+SVar:@Sac:DB$ Sacrifice | SacValid$ Creature | Optional$ True | Exploit$ True
+# Fabricate
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ @Pick | TriggerDescription$ Fabricate
+SVar:@Pick:DB$ GenericChoice | Choices$ @Grow,@Make
+SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ $1 | SpellDescription$ Put +1/+1 counters on CARDNAME
+SVar:@Make:DB$ Token | TokenScript$ c_1_1_a_servo | TokenAmount$ $1 | SpellDescription$ Create Servo tokens
+# Fading
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ @In
+SVar:@In:DB$ PutCounter | Defined$ Self | CounterType$ FADE | CounterNum$ $1 | ETB$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ @Tick | TriggerDescription$ Fading
+SVar:@Tick:DB$ Branch | BranchConditionSVar$ Count$CardCounters.FADE | TrueSubAbility$ @Take | FalseSubAbility$ @Sac
+SVar:@Take:DB$ RemoveCounter | Defined$ Self | CounterType$ FADE | CounterNum$ 1
+SVar:@Sac:DB$ Sacrifice
+# Vanishing
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ @In
+SVar:@In:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ {1|0} | ETB$ True
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1_TIME | Execute$ @Take | TriggerDescription$ Vanishing
+SVar:@Take:DB$ RemoveCounter | Defined$ Self | CounterType$ TIME | CounterNum$ 1
+T:Mode$ CounterRemoved | ValidCard$ Card.Self | CounterType$ TIME | TriggerZones$ Battlefield | LastOne$ True | Execute$ @Sac | TriggerDescription$ Vanishing
+SVar:@Sac:DB$ Sacrifice
+# Echo
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+newThisUpkeep | Execute$ @Pay | TriggerDescription$ Echo
+SVar:@Pay:DB$ Sacrifice | UnlessCost$ {1|CardManaCost} | UnlessPayer$ You
+# Cumulative upkeep
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ @Age | TriggerDescription$ Cumulative upkeep
+SVar:@Age:DB$ PutCounter | Defined$ Self | CounterType$ AGE | CounterNum$ 1 | SubAbility$ @Pay
+SVar:@Pay:DB$ Sacrifice | UnlessCost$ $1 | UnlessTimes$ Count$CardCounters.AGE | UnlessPayer$ You
+# Modular
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ @Move | TriggerDescription$ Modular
+SVar:@Move:DB$ PutCounter | ValidTgts$ Artifact.Creature | CounterType$ P1P1 | CounterNum$ TriggeredCard$CardCounters.P1P1
+# Graft
+K:etbCounter:P1P1:$1
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Creature.Other | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1_P1P1 | OptionalDecider$ You | Execute$ @Move | TriggerDescription$ Graft
+SVar:@Move:DB$ MoveCounter | Source$ Self | Defined$ TriggeredCard | CounterType$ P1P1 | CounterNum$ 1
+# Bloodthirst
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | CheckSVar$ Count$OppDamageThisTurn | ReplaceWith$ @In
+SVar:@In:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ @X | ETB$ True
+SVar:@X:Count$Bloodthirst $1
+# Renown
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | IsPresent$ Card.Self+!IsRenowned | Execute$ @Grow | TriggerDescription$ Renown
+SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ $1 | MarkAs$ renowned
+# Outlast
+A:AB$ PutCounter | Cost$ $1 T | SorcerySpeed$ True | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Outlast
+# Scavenge
+A:AB$ PutCounter | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ @X | SpellDescription$ Scavenge
+SVar:@X:Count$CardPower
+# Embalm
+A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | SetColor$ White | AddTypes$ Zombie | SpellDescription$ Embalm
+# Eternalize
+A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | SetColor$ Black | AddTypes$ Zombie | SetPower$ 4 | SetToughness$ 4 | SpellDescription$ Eternalize
+# Encore
+A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | PumpKeywords$ Haste & CARDNAME attacks this turn if able. | AtEOT$ Sacrifice | SpellDescription$ Encore
+# Transmute
+A:AB$ ChangeZone | Cost$ $1 Discard<1/CARDNAME> | ActivationZone$ Hand | SorcerySpeed$ True | Origin$ Library | Destination$ Hand | ChangeType$ Card.cmcEQ@X | ChangeNum$ 1 | SpellDescription$ Transmute
+SVar:@X:Count$CardManaCost
+# Reinforce
+A:AB$ PutCounter | Cost$ $2 Discard<1/CARDNAME> | ActivationZone$ Hand | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ $1 | SpellDescription$ Reinforce
+# Level up
+A:AB$ PutCounter | Cost$ $1 | SorcerySpeed$ True | Defined$ Self | CounterType$ LEVEL | CounterNum$ 1 | SpellDescription$ Level up
+# Dredge
+R:Event$ Draw | ActiveZones$ Graveyard | ValidPlayer$ You | Optional$ True | CheckSVar$ Count$InYourLibrary | SVarCompare$ GE$1 | ReplaceWith$ @Mill | Description$ Dredge CARDNAME instead of drawing
+SVar:@Mill:DB$ Mill | NumCards$ $1 | SubAbility$ @Back
+SVar:@Back:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand
+# Soulshift
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ @Back | TriggerDescription$ Soulshift
+SVar:@Back:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Spirit.YouOwn+cmcLE$1
+# Champion
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ @Take | TriggerDescription$ Champion
+SVar:@Take:DB$ ChangeZone | Hidden$ True | Origin$ Battlefield | Destination$ Exile | ChangeType$ @Kinds | Optional$ True | Duration$ UntilHostLeavesPlay | Champion$ True | SubAbility$ @Sac
+SVar:@Sac:DB$ Sacrifice | ConditionCheckSVar$ ExiledWith$Amount | ConditionSVarCompare$ EQ0
+# Tribute
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ @In
+SVar:@In:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ $1 | ETB$ True | MarkAs$ tributed | Optional$ True | OptionalDecider$ Opponent | SpellDescription$ Let CARDNAME enter with +1/+1 counters
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self+notTributed | Execute$ TrigNotTribute | TriggerDescription$ Tribute was not paid
+# Unleash
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | Optional$ True | ReplaceWith$ @In | Description$ Unleash: enter with a +1/+1 counter
+SVar:@In:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ETB$ True
+S:Mode$ CantBlock | ValidCard$ Card.Self+counters_GE1_P1P1
+# Riot
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ @Pick
+SVar:@Pick:DB$ GenericChoice | Choices$ @Grow,@Haste
+SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | ETB$ True | SpellDescription$ Enter with a +1/+1 counter
+SVar:@Haste:DB$ Animate | Defined$ Self | Keywords$ Haste | Duration$ Permanent | SpellDescription$ Enter with haste
+# Mentor
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ @Grow | TriggerDescription$ Mentor
+SVar:@Grow:DB$ PutCounter | ValidTgts$ Creature.attacking+powerLT@X | CounterType$ P1P1 | CounterNum$ 1
+SVar:@X:Count$CardPower
+# Training
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Creature.attacking+Other+powerGT@X | NoResolvingCheck$ True | Execute$ @Grow | TriggerDescription$ Training
+SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | Training$ True
+SVar:@X:Count$CardPower
+# Melee
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ @Do | TriggerDescription$ Melee
+SVar:@Do:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1
+# Dethrone
+T:Mode$ Attacks | ValidCard$ Card.Self | Attacked$ Player.withMostLife | Execute$ @Grow | TriggerDescription$ Dethrone
+SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+# Mobilize
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ @Make | TriggerDescription$ Mobilize
+SVar:@Make:DB$ Token | TokenAmount$ $1 | TokenScript$ r_1_1_warrior | TokenTapped$ True | TokenAttacking$ True | AtEOT$ Sacrifice
+# Firebending
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ @Burn | TriggerDescription$ Firebending
+SVar:@Burn:DB$ Mana | Defined$ You | Produced$ R | Amount$ $1 | CombatMana$ True
+# Ingest
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ @Eat | TriggerDescription$ Ingest
+SVar:@Eat:DB$ Mill | Defined$ TriggeredTarget | NumCards$ 1 | Destination$ Exile
+# Afflict
+T:Mode$ AttackerBlocked | ValidCard$ Card.Self | Execute$ @Lose | TriggerDescription$ Afflict
+SVar:@Lose:DB$ LoseLife | Defined$ TriggeredDefendingPlayer | LifeAmount$ $1
+# Provoke
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ @Taunt | TriggerDescription$ Provoke
+SVar:@Taunt:DB$ MustBlock | ValidTgts$ Creature.DefenderCtrl | Duration$ UntilEndOfCombat | SubAbility$ @Untap
+SVar:@Untap:DB$ Untap | Defined$ Targeted
+# Enlist
+S:Mode$ OptionalAttackCost | ValidCard$ Card.Self | Cost$ tapXType<1/Creature.Other+nonattacking+!sick> | Trigger$ @Do | Description$ Enlist
+SVar:@Do:DB$ Pump | Defined$ Self | NumAtt$ Sacrificed$CardPower
+# Living Weapon
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ @Make | TriggerDescription$ Living weapon
+SVar:@Make:DB$ Token | TokenScript$ b_0_0_phyrexian_germ | RememberTokens$ True | SubAbility$ @On
+SVar:@On:DB$ Attach | Defined$ Remembered | SubAbility$ @Clean
+SVar:@Clean:DB$ Cleanup | ClearRemembered$ True
+# For Mirrodin
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ @Make | TriggerDescription$ For Mirrodin!
+SVar:@Make:DB$ Token | TokenScript$ r_2_2_rebel | RememberTokens$ True | SubAbility$ @On
+SVar:@On:DB$ Attach | Defined$ Remembered | SubAbility$ @Clean
+SVar:@Clean:DB$ Cleanup | ClearRemembered$ True
+# Job select
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ @Make | TriggerDescription$ Job select
+SVar:@Make:DB$ Token | TokenScript$ c_1_1_hero | RememberTokens$ True | SubAbility$ @On
+SVar:@On:DB$ Attach | Defined$ Remembered | SubAbility$ @Clean
+SVar:@Clean:DB$ Cleanup | ClearRemembered$ True
+# Decayed
+S:Mode$ CantBlock | ValidCard$ Card.Self
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ @Do | TriggerDescription$ Decayed
+SVar:@Do:DB$ Pump | Defined$ Self | AtEOT$ SacrificeCombat
+# Ravenous
+K:etbCounter:P1P1:X
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ Count$xPaid | SVarCompare$ GE5 | Execute$ @Draw | TriggerDescription$ Ravenous
+SVar:@Draw:DB$ Draw
+# Offspring
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ Count$OptCost Offspring | Execute$ @Make | TriggerDescription$ Offspring
+SVar:@Make:DB$ CopyPermanent | Defined$ Self | SetPower$ 1 | SetToughness$ 1
+# Squad
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ Count$OptCost Squad | Execute$ @Make | TriggerDescription$ Squad
+SVar:@Make:DB$ CopyPermanent | Defined$ Self | NumCopies$ Count$OptCost Squad
+# Hideaway
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ @Dig | TriggerDescription$ Hideaway
+SVar:@Dig:DB$ Dig | DigNum$ $1 | ChangeNum$ 1 | DestinationZone$ Exile | ExileFaceDown$ True | RememberChanged$ True | RestRandomOrder$ True
+# Devour
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ @Eat
+SVar:@Eat:DB$ Sacrifice | SacValid$ {2|Creature}.Other | Amount$ Count$Valid {2|Creature}.YouCtrl | Optional$ True | RememberSacrificed$ True | SubAbility$ @Grow
+SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ @X | ETB$ True
+SVar:@X:Remembered$Amount/Times.$1
+# Amplify
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ @Show
+SVar:@Show:DB$ Reveal | AnyNumber$ True | RevealValid$ Card.YouOwn+sharesCreatureTypeWith+Other | RememberRevealed$ True | SubAbility$ @Grow
+SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ @X | ETB$ True | SubAbility$ @Clean
+SVar:@X:Remembered$Amount/Times.$1
+SVar:@Clean:DB$ Cleanup | ClearRemembered$ True
+# Craft
+A:AB$ ChangeZone | Cost$ $1 Exile<1/CARDNAME> | SorcerySpeed$ True | Defined$ Self | Origin$ Exile | Destination$ Battlefield | Transformed$ True | SpellDescription$ Craft
+# Recover
+T:Mode$ ChangesZone | ValidCard$ Creature.Other+YouOwn | Origin$ Battlefield | Destination$ Graveyard | TriggerZones$ Graveyard | Execute$ @Back | TriggerDescription$ Recover
+SVar:@Back:DB$ GenericChoice | Choices$ @Pay | FallbackAbility$ @Gone
+SVar:@Pay:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand | UnlessCost$ $1 | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ @Gone
+SVar:@Gone:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile
+# Myriad
+# Increment
+T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ TriggeredCard$CastTotalManaSpent | SVarCompare$ GT@Low | Execute$ @Grow | TriggerDescription$ Increment
+SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+SVar:@Low:Count$LowerPT
+# Paradigm
+# Ascend
+# Storied
+# Start your engines
+# Daybound
+S:Mode$ CantTransform | ValidCard$ Card.Self
+# Nightbound
+S:Mode$ CantTransform | ValidCard$ Card.Self
+# Umbra armor
+# Rebound
+# Toxic
+# Split second
+# Soulbond
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | IsPresent$ Creature.Other+YouCtrl+!Paired | OptionalDecider$ You | Execute$ @Mine | TriggerDescription$ Soulbond
+SVar:@Mine:DB$ Bond | ValidCards$ Creature.Other+YouCtrl+!Paired
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | IsPresent$ Creature.Self+!Paired | OptionalDecider$ You | Execute$ @Theirs | TriggerDescription$ Soulbond
+SVar:@Theirs:DB$ Bond | ValidCards$ Creature.TriggeredCard+!Paired
+# Partner
+# Partner with
+# Friends forever
+# Choose a Background
+# Doctor's companion
+# Companion
+# Morph
+# Megamorph
+# Disguise
+# Phasing
+# Read ahead
+# Compleated
+K:etbCounter:LOYALTY:Count$PhyrexianLife/Times.-2
+# MayFlashSac
+# CARDNAME must be blocked if able.
+# All creatures able to block CARDNAME do so.
+# You may choose not to untap CARDNAME during your untap step.
+# A deck can have any number of cards named CARDNAME.
+# CARDNAME can't attack alone.
+# CARDNAME can't block alone.
+# Prevent all combat damage that would be dealt to and dealt by CARDNAME.
+R:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidTarget$ Card.Self | ActiveZones$ Battlefield
+R:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield
+# Prevent all damage that would be dealt to CARDNAME.
+R:Event$ DamageDone | Prevent$ True | ValidTarget$ Card.Self | ActiveZones$ Battlefield
+# Prevent all damage that would be dealt to and dealt by CARDNAME.
+R:Event$ DamageDone | Prevent$ True | ValidTarget$ Card.Self | ActiveZones$ Battlefield
+R:Event$ DamageDone | Prevent$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield
+# Prevent all damage that would be dealt by CARDNAME.
+R:Event$ DamageDone | Prevent$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield
+# Prevent all combat damage that would be dealt by CARDNAME.
+R:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield
+# Prevent all combat damage that would be dealt to CARDNAME.
+R:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidTarget$ Card.Self | ActiveZones$ Battlefield

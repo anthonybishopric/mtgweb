@@ -124,11 +124,23 @@ func (g *Game) touch() { g.fresh = false }
 
 // Chars returns a card's current characteristics.
 func (g *Game) Chars(id int) *Chars {
-	if g.S.Cards[id].Zone != Battlefield {
-		return &g.def(id).base
-	}
 	if !g.fresh {
 		g.recompute()
+	}
+	if g.S.Cards[id].Zone != Battlefield && !g.off[id] {
+		return &g.def(id).base
+	}
+	return &g.ch[id]
+}
+
+// change gives the characteristics of a card to be altered. Those of a card off
+// the battlefield start being kept the first time anything alters them.
+func (g *Game) alter(id int) *Chars {
+	if g.S.Cards[id].Zone != Battlefield && !g.off[id] {
+		if g.off == nil {
+			g.off = map[int]bool{}
+		}
+		g.off[id], g.ch[id] = true, g.def(id).base
 	}
 	return &g.ch[id]
 }
@@ -180,6 +192,7 @@ func (g *Game) recompute() {
 	}
 	g.fresh = true // so that filters used below read the partial result
 	g.live = g.live[:0]
+	clear(g.off)
 	for _, id := range s.Field {
 		c := &s.Cards[id]
 		d := g.def(id)
@@ -209,14 +222,14 @@ func (g *Game) recompute() {
 	var cs []change
 	for i := range s.Effects {
 		e := &s.Effects[i]
-		if c := &s.Cards[e.Ref.I]; e.Ref.K != "c" || c.Zone != Battlefield || c.Z != e.Ref.Z {
+		if c := &s.Cards[e.Ref.I]; e.Ref.K != "c" || c.Z != e.Ref.Z || c.Zone == NoZone {
 			continue
 		}
 		x := change{ts: e.TS, e: e, hit: []int{e.Ref.I}, ready: true}
 		if e.Copy {
 			g.changeTypes(&x)
 			g.changeAbilities(&x)
-			if c := &g.ch[e.Ref.I]; e.Set {
+			if c := g.alter(e.Ref.I); e.Set {
 				c.P, c.T = e.P, e.T
 			}
 			continue
@@ -265,7 +278,7 @@ func (g *Game) recompute() {
 			x := &cs[i]
 			if x.e != nil {
 				if x.e.Set && !cda {
-					c := &g.ch[x.e.Ref.I]
+					c := g.alter(x.e.Ref.I)
 					c.P, c.T = x.e.P, x.e.T
 				}
 				continue
@@ -276,10 +289,10 @@ func (g *Game) recompute() {
 			}
 			for _, id := range g.affected(x) {
 				if v, ok := p["SetPower"]; ok {
-					g.ch[id].P = g.amount(&x.l.rc, v)
+					g.alter(id).P = g.amount(&x.l.rc, v)
 				}
 				if v, ok := p["SetToughness"]; ok {
-					g.ch[id].T = g.amount(&x.l.rc, v)
+					g.alter(id).T = g.amount(&x.l.rc, v)
 				}
 			}
 		}
@@ -294,7 +307,7 @@ func (g *Game) recompute() {
 		x := &cs[i]
 		if x.e != nil {
 			if !x.e.Set {
-				c := &g.ch[x.e.Ref.I]
+				c := g.alter(x.e.Ref.I)
 				c.P, c.T = c.P+x.e.P, c.T+x.e.T
 			}
 			continue
@@ -302,8 +315,8 @@ func (g *Game) recompute() {
 		if p := x.l.P; p.has("AddPower") || p.has("AddToughness") {
 			dp, dt := g.amount(&x.l.rc, p.or("AddPower", "0")), g.amount(&x.l.rc, p.or("AddToughness", "0"))
 			for _, id := range g.affected(x) {
-				g.ch[id].P += dp
-				g.ch[id].T += dt
+				g.alter(id).P += dp
+				g.alter(id).T += dt
 			}
 		}
 	}
@@ -320,10 +333,16 @@ func (g *Game) affected(x *change) []int {
 	}
 	x.ready = true
 	p, rc := x.l.P, &x.l.rc
-	if z := p["AffectedZone"]; z != "" && !zoneIn(z, Battlefield) || !g.staticOn(rc, p) {
+	if !g.staticOn(rc, p) {
 		return nil
 	}
 	in := g.S.Field
+	if z := p["AffectedZone"]; z != "" && z != "Battlefield" {
+		in = nil
+		for _, z := range strings.Split(z, ",") {
+			in = append(in, g.zoneCards(zoneNames[z])...)
+		}
+	}
 	switch p["AffectedDefined"] {
 	case "Self":
 		in = []int{x.l.src}
@@ -392,7 +411,7 @@ func (g *Game) changeTypes(x *change) {
 	}
 	if e := x.e; e != nil {
 		if e.Drop || e.NoCard || e.NonLeg || len(e.Types) > 0 || e.Color != 0 || e.Paint {
-			apply(&g.ch[e.Ref.I], e.Drop, e.NoCard, false, e.NonLeg, e.Types, e.Color, e.Paint)
+			apply(g.alter(e.Ref.I), e.Drop, e.NoCard, false, e.NonLeg, e.Types, e.Color, e.Paint)
 		}
 		return
 	}
@@ -409,7 +428,7 @@ func (g *Game) changeTypes(x *change) {
 		}
 	}
 	for _, id := range g.affected(x) {
-		apply(&g.ch[id], p.is("RemoveCreatureTypes"), p.is("RemoveCardTypes"), p.is("RemoveLandTypes"), false, add, col, paint)
+		apply(g.alter(id), p.is("RemoveCreatureTypes"), p.is("RemoveCardTypes"), p.is("RemoveLandTypes"), false, add, col, paint)
 	}
 }
 
@@ -428,7 +447,7 @@ func (g *Game) changeAbilities(x *change) {
 		}
 	}
 	if e := x.e; e != nil {
-		apply(&g.ch[e.Ref.I], e.Lose, e.LoseKW, e.KW, e.Text, e.Grants)
+		apply(g.alter(e.Ref.I), e.Lose, e.LoseKW, e.KW, e.Text, e.Grants)
 		return
 	}
 	p := x.l.P
@@ -443,7 +462,7 @@ func (g *Game) changeAbilities(x *change) {
 	lose, _, _ := splitKeywords(p["RemoveKeyword"])
 	extra = append(extra, grants(x.l.Def, p, "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect")...)
 	for _, id := range g.affected(x) {
-		apply(&g.ch[id], p.is("RemoveAllAbilities"), lose, kw, text, extra)
+		apply(g.alter(id), p.is("RemoveAllAbilities"), lose, kw, text, extra)
 	}
 }
 
@@ -489,8 +508,7 @@ func (db *DB) knowsKeyword(k string) bool {
 		return true
 	}
 	n, _, _ := strings.Cut(k, ":")
-	switch n {
-	case "Enchant", "Kicker", "Flashback", "Affinity": // read from the printed card
+	if n == "Enchant" {
 		return false
 	}
 	d := db.Get("kw:" + k)

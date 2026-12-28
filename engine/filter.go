@@ -203,6 +203,15 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	card := func(f func(g *Game, c *Card, rc *rctx) bool) (func(*Game, int, *rctx) bool, error) {
 		return func(g *Game, id int, rc *rctx) bool { return f(g, &g.S.Cards[id], rc) }, nil
 	}
+	castProp := func(f func(c *Cast) bool) (func(*Game, int, *rctx) bool, error) {
+		return func(g *Game, id int, rc *rctx) bool {
+			c := g.S.Cards[id].Cast
+			if l := g.S.Cards[id].Last; rc.last && l != nil {
+				c = l.Cast
+			}
+			return c != nil && f(c)
+		}, nil
+	}
 	in := func(who string) (func(*Game, int, *rctx) bool, error) {
 		return func(g *Game, id int, rc *rctx) bool {
 			z := g.S.Cards[id].Z
@@ -347,7 +356,10 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 			return len(l) > 0 && l[len(l)-1] == c.ID
 		})
 	case "kicked":
-		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Kicked })
+		return castProp(func(c *Cast) bool { return c.kicks() > 0 })
+	}
+	if n, ok := strings.CutPrefix(p, "cast_"); ok {
+		return castProp(func(c *Cast) bool { return c.How == n })
 	}
 	for _, w := range []string{"without", "with", "hasKeyword"} {
 		k, ok := strings.CutPrefix(p, w)

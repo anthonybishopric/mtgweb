@@ -849,7 +849,7 @@ func init() {
 			if it.Kind == "spell" {
 				to, d := Graveyard, a.P["Destination"]
 				switch {
-				case it.Flash || d == "Exile":
+				case it.Exile || d == "Exile":
 					to = Exile
 				case d == "Hand":
 					to = Hand
@@ -981,7 +981,7 @@ func init() {
 			g.leaveCombat(id)
 		}
 	})
-	api("Mana", "Produced:produced Amount:num RestrictValid:never", func(g *Game, rc *rctx, a *Ability) {
+	api("Mana", "Produced:produced Amount:num RestrictValid:restrict CombatMana,AddsNoCounter:text", func(g *Game, rc *rctx, a *Ability) {
 		// Only spells such as Dark Ritual and triggers come here; permanents' mana
 		// abilities are used by the payer without the stack.
 		n := g.amount(rc, a.P.or("Amount", "1"))
@@ -1134,7 +1134,7 @@ func init() {
 					continue
 				}
 				if u, ok := x.P["UnlessCost"]; ok && x.P.is("UnlessSwitched") {
-					if c, err := parseCost(u); err == nil && !g.canPay(p, rc.src.I, c, g.manaSources(p, -1)) {
+					if c, err := parseCost(u); err == nil && !g.canPay(p, rc.src.I, c, nil) {
 						continue
 					}
 				}
@@ -1522,16 +1522,7 @@ func (g *Game) sacrificeable(ids []int, p int) (out []int) {
 func (g *Game) addMana(p int, src Ref, a *Ability, n int) {
 	u, _ := parseProduced(a.P["Produced"])
 	for ; n > 0; n-- {
-		for _, m := range u {
-			if m&(m-1) != 0 {
-				m = g.chooseColor(p, src, m)
-			}
-			for i := range 6 {
-				if m&(1<<i) != 0 {
-					g.S.Players[p].Pool[i]++
-				}
-			}
-		}
+		g.addUnits(p, src, u)
 	}
 }
 
@@ -2000,6 +1991,7 @@ func (g *Game) play(rc *rctx, a *Ability) {
 	if sa == "Spell" {
 		sa = "Card.nonLand"
 	}
+	how := way{How: ternary(a.P.is("WithoutManaCost"), "free", ""), Exile: a.P.has("ReplaceGraveyard")}
 	left := len(can)
 	if v := a.P.or("Amount", "1"); v != "All" {
 		left = g.amount(rc, v)
@@ -2008,7 +2000,7 @@ func (g *Game) play(rc *rctx, a *Ability) {
 		var now []int
 		for _, id := range can {
 			d := g.def(id)
-			w := way{Free: a.P.is("WithoutManaCost"), Flash: a.P.has("ReplaceGraveyard")}
+			w := how
 			if sa != "" && !getFilter(sa).card(g, id, rc) {
 				continue
 			}
@@ -2036,7 +2028,7 @@ func (g *Game) play(rc *rctx, a *Ability) {
 		if g.def(id).Is("Land") {
 			g.playLand(who, id, 0)
 		} else {
-			g.cast(who, id, way{Free: a.P.is("WithoutManaCost"), Flash: a.P.has("ReplaceGraveyard")}, false)
+			g.cast(who, id, how, false)
 		}
 		if a.P.is("RememberPlayed") {
 			g.remember(rc, g.ref(id))
@@ -2066,8 +2058,13 @@ func (g *Game) copyItem(it Item, ctrl int, retarget bool) {
 		old := g.S.Cards[it.Src.I]
 		id := g.newToken(it.Def, ctrl, StackZone)
 		c := &g.S.Cards[id]
-		c.X, c.Kicked = old.X, old.Kicked
-		it.Src, it.Flash = g.ref(id), false
+		c.X, c.Cast = old.X, nil
+		if old.Cast != nil {
+			n := *old.Cast
+			n.By, n.From = ctrl, NoZone // a copy was not cast
+			c.Cast = &n
+		}
+		it.Src, it.Exile, it.Cast = g.ref(id), false, c.Cast
 	}
 	if retarget {
 		g.retarget(&it, ctrl)

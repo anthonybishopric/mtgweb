@@ -30,13 +30,18 @@ func main() {
 	forge := flag.String("forge", "", "path to a Forge checkout")
 	out := flag.String("out", ".", "path to this repository")
 	top := flag.Int("top", 40, "how many missing features to list")
+	sets := flag.Bool("sets", false, "list how much of each set is playable")
+	world := flag.Bool("world", true, "import the adventure as well")
 	flag.Parse()
 	if *forge == "" {
 		log.Fatal("-forge is required")
 	}
 	res := filepath.Join(*forge, "forge-gui", "res")
-	names := importCards(res, *out, *top)
-	importWorld(res, *out, names)
+	names, why := importCards(res, *out, *top)
+	importSets(res, *out, names, why, *top, *sets)
+	if *world {
+		importWorld(res, *out, names)
+	}
 }
 
 func scripts(dir string) (out map[string]string) {
@@ -64,11 +69,11 @@ func sortedKeys[V any](m map[string]V) []string {
 	return k
 }
 
-var editionLine = regexp.MustCompile(`^\S+ ([CURML]) ([^@$]+)`)
+var editionLine = regexp.MustCompile(`^\S+ ([CURMLS]) ([^@$|]+)`)
 
 // rarities reads the lowest rarity each card was printed at.
 func rarities(dir string) map[string]string {
-	rank := "LCURM"
+	rank := "LCURMS"
 	out := map[string]string{}
 	files, _ := filepath.Glob(filepath.Join(dir, "*.txt"))
 	for _, f := range files {
@@ -91,7 +96,7 @@ func rarities(dir string) map[string]string {
 // Lines that only help Forge's own AI, deck builder or display.
 var noise = regexp.MustCompile(`(?m)^(#.*|(AI|DeckHints|DeckHas|DeckNeeds|SVar:(PlayMain1|RemAIDeck|RemRandomDeck|AIEvaluationModifier|BuffedBy|HasAttackEffect|HasCombatEffect|NonStackingAttachEffect|AntiBuffedBy)):.*)\n?`)
 
-func importCards(res, out string, top int) map[string]bool {
+func importCards(res, out string, top int) (map[string]bool, map[string][]string) {
 	db := engine.NewDB()
 	parse := func(src string) *engine.CardDef {
 		d, err := engine.ParseCard(strings.TrimSpace(noise.ReplaceAllString(strings.ReplaceAll(src, "\r", ""), "")))
@@ -120,6 +125,7 @@ func importCards(res, out string, top int) map[string]bool {
 	rar := rarities(filepath.Join(res, "editions"))
 	why, only := map[string]int{}, map[string]int{}
 	names := map[string]bool{}
+	reasons := map[string][]string{}
 	var buf bytes.Buffer
 	for _, n := range sortedKeys(db.Cards) {
 		if t, ok := strings.CutPrefix(n, "token:"); ok {
@@ -139,6 +145,7 @@ func importCards(res, out string, top int) map[string]bool {
 			only[r[0]]++
 		}
 		if len(r) > 0 {
+			reasons[d.Name] = r
 			continue
 		}
 		names[d.Name] = true
@@ -156,7 +163,7 @@ func importCards(res, out string, top int) map[string]bool {
 	w.Write(buf.Bytes())
 	w.Close()
 	write(filepath.Join(out, "data", "cards.txt.gz"), z.Bytes())
-	return names
+	return names, reasons
 }
 
 func write(path string, b []byte) {
