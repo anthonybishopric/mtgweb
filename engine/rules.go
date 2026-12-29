@@ -807,6 +807,9 @@ func (g *Game) shuffle(p int) {
 	// Card contents move between the library's slots, so an id seen before the
 	// shuffle says nothing about where that card is now.
 	l := g.S.Players[p].Library
+	for _, id := range l {
+		g.S.Cards[id].Seen = 0
+	}
 	for i := len(l) - 1; i > 0; i-- {
 		j := g.S.rand(i + 1)
 		a, b := &g.S.Cards[l[i]], &g.S.Cards[l[j]]
@@ -918,6 +921,7 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 			}
 		}
 	}
+	down := c.Down
 	from := g.lift(id)
 	c.Ctrl = c.Owner
 	c.Zone = to
@@ -937,6 +941,9 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 		o.Exile = append(o.Exile, id)
 	case CommandZone:
 		o.Command = append(o.Command, id)
+	}
+	if to == Hand || to == Library {
+		g.follows(id, from, down)
 	}
 	if to != StackZone {
 		c.X, c.Cast = 0, nil
@@ -1352,6 +1359,7 @@ func (g *Game) draw(p, n int) {
 			return
 		}
 		id := pl.Library[len(pl.Library)-1]
+		g.sees(uint8(g.topShown(p)), []int{id})
 		g.put(id, Hand, false)
 		pl.Drawn++
 		g.S.Cards[id].Did |= WasDrawn
@@ -1497,8 +1505,10 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 	sc := *g.charsLast(src)
 	if to.K == "c" && g.protected(to.I, src, false) {
 		return 0
-	} else if _, text := g.playerKeywords(to.I); to.K == "p" && g.playerProtected(to.I, src, text, false) {
-		return 0
+	} else if to.K == "p" {
+		if _, text := g.playerKeywords(to.I); g.playerProtected(to.I, src, text, false) {
+			return 0
+		}
 	}
 	e := Event{Mode: "DamageDone", Card: &src, Source: &src, Target: &to, N: n, Combat: combat, Player: g.ctrlLast(src)}
 	if !g.replace(&e) {

@@ -100,6 +100,7 @@ type Card struct {
 	Hit   int    `json:"hit,omitempty"`   // the last turn it attacked on
 	Pair  *Ref   `json:"pair,omitempty"`  // the creature it is soulbonded with
 	Back  int    `json:"back,omitempty"`  // while phased out: whose untap step returns it, plus one
+	Seen  uint8  `json:"seen,omitempty"`  // in a hand or library: the players who know it, as bits; see known.go
 }
 
 // marked reports whether a card has been given a designation.

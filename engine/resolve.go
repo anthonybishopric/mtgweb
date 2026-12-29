@@ -83,6 +83,7 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 
 func (g *Game) resolveTop() {
 	s := g.S
+	g.asked, g.bared = 0, nil
 	it := s.Stack[len(s.Stack)-1]
 	s.Stack = s.Stack[:len(s.Stack)-1]
 	d := g.DB.Get(it.Def)
@@ -448,6 +449,17 @@ func (g *Game) reveal(p int, ids []int, only int) {
 	for _, id := range ids {
 		e.Cards = append(e.Cards, g.ref(id))
 		e.Defs = append(e.Defs, g.defKey(id))
+	}
+	if only != 0 {
+		g.sees(1<<(only-1), ids)
+	} else {
+		if g.bared == nil {
+			g.bared = map[int]bool{}
+		}
+		for _, id := range ids {
+			g.bared[id] = true
+		}
+		g.sees(3, ids)
 	}
 	g.event(e)
 }

@@ -242,6 +242,8 @@ func (g *Game) manifest(p int, ids []int, cloak bool) (out []Ref) {
 	for _, id := range ids {
 		if c := &g.S.Cards[id]; c.Token {
 			continue
+		} else if c.Zone == Hand {
+			g.slips(c.Owner, id)
 		}
 		g.enter(id, p, enterOpts{down: p + 1, as: ternary(cloak, "facedown ward", "facedown"), mark: "manifested"})
 		if g.S.Cards[id].Zone == Battlefield {

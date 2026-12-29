@@ -28,7 +28,7 @@ type Now struct {
 	Color uint8    `json:"col,omitempty"`
 }
 
-// redact blanks every card that p may not see. The cards offered in p's own
+// redact blanks every card that p may not see and has not seen. The cards offered in p's own
 // decision are shown, such as the ones p is searching a library for.
 func (g *Game) redact(s *State, p int, d *Decision) *State {
 	n := s.Clone()
@@ -56,6 +56,7 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 	n.Events = slices.DeleteFunc(n.Events, func(e Event) bool { return e.Only != 0 && e.Only != p+1 })
 	for i := range n.Cards {
 		c := &n.Cards[i]
+		c.Seen &= 1 << p // what others know is a secret too
 		if c.Down != 0 && c.Down != p+1 && !show[i] {
 			c.Def, c.Last, c.Side = "", nil, 0
 			if !strings.HasPrefix(c.As, "facedown") {
@@ -63,7 +64,11 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 			}
 		}
 		if c.Zone == Library && !show[i] || (c.Zone == Hand || c.Zone == Sideboard) && c.Owner != p && !show[i] && !(c.Zone == Hand && n.Ruled == p+1 && c.Owner == n.Active) {
-			c.Def, c.Last, c.Notes, c.Did = "", nil, nil, c.Did&^WasDrawn
+			c.Last, c.Notes, c.Did = nil, nil, c.Did&^WasDrawn
+			if c.Seen&(1<<p) != 0 {
+				continue // but p remembers it
+			}
+			c.Def = ""
 			for j := range n.Commanders { // or it would give away where one is
 				if n.Commanders[j].ID == i {
 					n.Commanders[j].ID = -1

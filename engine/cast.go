@@ -749,6 +749,10 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	it := Item{Kind: "spell", Def: d.Key, Ctrl: p, Exile: w.Exile, Text: d.Name}
 	as, drawn := s.Cards[id].As, s.Cards[id].Did&WasDrawn
 	down := altCosts[w.How].down
+	if down != "" && s.Cards[id].Zone == Hand {
+		g.asked = p + 1
+		g.slips(p, id)
+	}
 	g.put(id, StackZone, false)
 	c := &s.Cards[id]
 	c.Ctrl, c.Side, c.As, c.Cast, c.Did = p, w.Side, as, info, drawn

@@ -1963,6 +1963,7 @@ func (g *Game) top(p, n int) []int {
 
 // orderTop lets a player arrange cards that are on top of a library.
 func (g *Game) orderTop(chooser, p int, top []int, prompt string) {
+	g.sees(1<<chooser, top)
 	if len(top) < 2 {
 		return
 	}
@@ -2233,6 +2234,9 @@ func (g *Game) moved(rc *rctx, a *Ability, r Ref, from Zone) {
 		n := g.note(rc.src)
 		n.With = append(slices.Clone(n.With), r)
 		if a.P.is("ExileFaceDown") {
+			if from == Hand {
+				g.slips(c.Owner, r.I)
+			}
 			c.Down = rc.you + 1
 			for _, x := range g.defined(rc, a.P["DefinedExiler"]) {
 				c.Down = x.I + 1
@@ -2538,6 +2542,9 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 		}
 	} else {
 		g.putAll(ids, to, a.P["LibraryPosition"] == "-1")
+		if a.P.is("RandomOrder") {
+			g.forget(ids)
+		}
 	}
 	for i, id := range ids {
 		if g.S.Cards[id].Zone == to {
@@ -2635,6 +2642,9 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 			place(rest, z2, pos2)
 			place(picked, a.P.or("DestinationZone", "Hand"), a.P.or("LibraryPosition", "-1"))
 		}
+		if a.P.is("RestRandomOrder") {
+			g.forget(rest)
+		}
 		for _, r := range g.refs(picked) {
 			g.moved(rc, a, r, Library)
 		}
@@ -2678,6 +2688,9 @@ func (g *Game) digUntil(rc *rctx, a *Ability) {
 		}
 		if !a.P.is("NoMoveRevealed") {
 			place(rest, a.P["RevealedDestination"], a.P["RevealedLibraryPosition"])
+			if a.P.is("RevealRandomOrder") {
+				g.forget(rest)
+			}
 		}
 		if a.P.is("Shuffle") {
 			g.shuffle(p)

@@ -170,11 +170,11 @@ func byHand() bool {
 	return true
 }
 
-// floating looks at mana that is not spent yet. It takes a card such as Dark
-// Ritual to have any, so the page is told of some that is not there.
+// floating looks at mana that is not spent yet, and at cards that are only
+// remembered. It takes luck to have either, so the page is told of some.
 func floating(name string) {
 	const pools = `[...document.querySelectorAll('.floating:not([hidden])')]`
-	js(`(()=>{const p=JSON.parse;window.unfloat=()=>{JSON.parse=p};JSON.parse=(...a)=>{const r=p(...a);if(r?.view?.state&&!r.ai)r.view.state.players.forEach((x,i)=>{x.pool=i?[0,1,0,0,0,7]:[0,0,3,0,1,0]});return r}})()`)
+	js(`(()=>{const p=JSON.parse;window.unfloat=()=>{JSON.parse=p};JSON.parse=(...a)=>{const r=p(...a);if(r?.view?.state&&!r.ai)r.view.state.players.forEach((x,i)=>{x.pool=i?[0,1,0,0,0,7]:[0,0,3,0,1,0];const s=r.view.state,me=r.view.you,d=s.cards.find(c=>c.def&&c.own===me)?.def;if(d){s.cards[x.lib.at(-1)].def=d;s.cards[x.lib[0]].def=d;if(i!==me&&x.hand.length)s.cards[x.hand[0]].def=d}});return r}})()`)
 	for range 100 { // the next thing that happens shows it
 		if js(pools+`.length===2`) == "true" {
 			break
@@ -192,6 +192,18 @@ func floating(name string) {
 		fail("the floating mana is out of sight or over a card")
 	}
 	shot(name + "-floating")
+	if js(`!document.querySelector('dialog')`) == "true" {
+		if *phone {
+			js(`document.querySelector('.more').click()`)
+			click("Known in library 2")
+		} else {
+			js(`document.querySelectorAll('.pile.lib')[1].click()`)
+		}
+		wait(`[...document.querySelectorAll('dialog')].at(-1).querySelectorAll('.ware .card').length===2`)
+		shot(name + "-known")
+		js(`[...document.querySelectorAll('dialog')].reverse().forEach(d=>d.close())`)
+		fmt.Println("saw known cards")
+	}
 	js(`window.unfloat()`)
 	fmt.Println("saw floating mana")
 }

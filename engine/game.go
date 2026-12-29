@@ -84,6 +84,8 @@ type Game struct {
 	actor   int             // who is putting counters on things
 	busy    map[string]bool // the replacement effects being applied
 	now     *Item           // what is resolving
+	asked   int             // who made the last choice while it did, plus one
+	bared   map[int]bool    // the cards that it has revealed to both players
 	found   bool            // what is moving was found by searching its owner's library
 	excess  map[Ref]int     // damage beyond what was lethal, while an effect wants to know
 }
@@ -181,15 +183,16 @@ func (g *Game) Fork() *Game {
 
 // ask returns the answer to d, or unwinds the step until there is one.
 func (g *Game) ask(d Decision) Answer {
+	if g.S.Ruled != 0 && d.Player == g.S.Active {
+		d.Player = g.S.Ruled - 1
+	}
+	g.asks(&d)
 	if !d.Cancel && d.Kind == "choose" && d.Why != "order" && (len(d.Options) == 0 || d.Min >= len(d.Options)) {
 		a := Answer{} // nothing to choose
 		for i := range d.Options {
 			a.Picks = append(a.Picks, i)
 		}
 		return a
-	}
-	if g.S.Ruled != 0 && d.Player == g.S.Active {
-		d.Player = g.S.Ruled - 1
 	}
 	d.Max = max(0, min(d.Max, len(d.Options)))
 	d.Min = max(0, min(d.Min, d.Max))

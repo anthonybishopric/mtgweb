@@ -37,7 +37,7 @@ export function duel(root, gameId, { onLeave }) {
     s.lands = h('div.row.lands');
     s.creatures = h('div.row.creatures');
     s.grave = h('button.pile', { type: 'button', title: 'Graveyard', onclick: () => showPile(who === 'me' ? me : 1 - me) });
-    s.library = h('div.pile.lib', { title: 'Library' });
+    s.library = h('button.pile.lib', { type: 'button', title: 'Library', onclick: () => showKnown(who === 'me' ? me : 1 - me) });
     s.command = h('div.zone', { title: 'Command zone' });
     return s;
   };
@@ -79,7 +79,8 @@ export function duel(root, gameId, { onLeave }) {
     $.sides.replaceChildren(...[1 - me, me].map(p => {
       const pl = view.state.players[p], r = p === me ? $.me : $.opp;
       return h('section', null, h('h3', null, `${pl.name}, ${pl.life} life`), h('p.muted', null, r.counts.textContent + ` · ${pl.lib.length} in library`),
-        button(`Graveyard ${pl.grave.length} · Exile ${pl.exile.length}`, () => showPile(p)));
+        button(`Graveyard ${pl.grave.length} · Exile ${pl.exile.length}`, () => showPile(p)),
+        known(p).length ? button(`Known in library ${known(p).length}`, () => showKnown(p)) : null);
     }));
   }
 
@@ -277,7 +278,11 @@ export function duel(root, gameId, { onLeave }) {
       const hurt = Math.max(0, ...(s.commanders || []).map(m => m.dmg[p]));
       r.brief.replaceChildren(...[`Grave ${pl.grave.length}`, `Library ${pl.lib.length}`, pl.poison && `Poison ${pl.poison}`, hurt && `Cmdr ${hurt}/21`].filter(Boolean).map(t => h('span', null, t)));
       r.bar.classList.toggle('active', s.active === p);
-      r.library.replaceChildren(h('span', null, String(pl.lib.length)));
+      const next = defOf(s.cards[pl.lib.at(-1)]); // the top card, if you know it
+      const peek = next && h('div');
+      if (peek) drawCard(peek, face(next));
+      r.library.replaceChildren(...(peek ? [peek] : []), h('span', null, String(pl.lib.length)));
+      r.library.title = peek ? `Library; the top card is ${face(next).name}` : 'Library';
       r.command.replaceChildren(...(pl.command || []).map(el));
       r.command.hidden = !pl.command?.length;
       const top = pl.grave.at(-1);
@@ -611,6 +616,18 @@ export function duel(root, gameId, { onLeave }) {
     });
     update();
     open = dialog(h('h2', null, d.prompt), h('div.grid', null, ...cards), h('div.buttons', null, go, d.cancel ? button('Take back', () => { open.close(); answer({ cancel: true }); }, '.quiet') : null));
+  }
+
+  /** The cards in a library that you have seen and could still keep track of, and how far down they are. */
+  const known = p => view.state.players[p].lib.toReversed().map((id, i) => [id, i + 1]).filter(([id]) => defOf(view.state.cards[id]));
+
+  function showKnown(p) {
+    const l = known(p), n = view.state.players[p].lib.length;
+    if (!l.length) return;
+    const where = i => i === 1 ? 'Top card' : i === n ? 'Bottom card' : i <= n / 2 ? `${i} from the top` : `${n - i + 1} from the bottom`;
+    const d = dialog(h('h2', null, `${view.state.players[p].name}'s library`), h('p.muted', null, 'Cards you have seen, until it is shuffled.'),
+      h('div.grid', null, ...l.map(([id, i]) => h('div.ware', null, cardButton(defOf(view.state.cards[id]), {}), h('small', null, where(i))))),
+      h('div.buttons', null, button('Close', () => d.close(), '.main')));
   }
 
   function showPile(p) {

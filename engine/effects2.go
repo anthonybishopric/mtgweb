@@ -467,6 +467,9 @@ func init() {
 					g.put(id, zoneNames[a.P.or("DestinationZone2", "Library")], true)
 				}
 			}
+			if a.P.is("RestRandomOrder") {
+				g.forget(slices.DeleteFunc(top, func(id int) bool { return slices.Contains(got, id) }))
+			}
 		}
 	})
 	api("StoreSVar", "SVar:text VarIs:num", func(g *Game, rc *rctx, a *Ability) { g.setVar(rc.src, a.P["SVar"], g.amount(rc, a.P["VarIs"])) })
@@ -767,6 +770,7 @@ func (g *Game) discover(rc *rctx, a *Ability) {
 				g.put(id, Library, true)
 			}
 		}
+		g.forget(out)
 		if !cascade {
 			g.trigger(Event{Mode: "Discover", Player: p, N: n})
 		}
