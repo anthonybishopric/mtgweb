@@ -55,9 +55,9 @@ func init() {
 		"AttackerUnblocked":          "ValidCard:card",
 		"AttackerUnblockedOnce":      "ValidAttackingPlayer:player ValidDefenders:unblocked",
 		"DamageDone":                 "ValidSource:source ValidTarget:target CombatDamage:combat DamageAmount:amt",
-		"DamageDoneOnce":             "ValidSource:cards ValidTarget:target CombatDamage:combat DamageAmount:amt",
+		"DamageDoneOnce":             "ValidSource:cards ValidTarget:target CombatDamage:combat DamageAmount:amt ActiveZones:text",
 		"DamageDealtOnce":            "ValidSource:source ValidTarget:cards CombatDamage:combat DamageAmount:amt",
-		"SpellCast":                  "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ActivatorThisTurnCast:spells ValidSA,ValidSAonCard:act IsSingleTarget:single",
+		"SpellCast":                  "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ActivatorThisTurnCast:spells ValidSA,ValidSAonCard:act IsSingleTarget:single OrderDuplicates:text",
 		"SpellCastOrCopy":            "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ValidSA,ValidSAonCard:act IsSingleTarget:single",
 		"SpellAbilityCast":           "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ValidSA:act IsSingleTarget:single",
 		"SpellCopy":                  "ValidCard:card ValidActivatingPlayer:player ValidSA:act",
@@ -68,8 +68,8 @@ func init() {
 		"Sacrificed":                 "ValidCard:lki ValidPlayer:player Origin,Destination:text",
 		"Discarded":                  "ValidCard:card ValidPlayer:player ValidCause:by",
 		"Cycled":                     "ValidCard:card ValidPlayer:player",
-		"LandPlayed":                 "ValidCard:card Origin:from",
-		"Taps":                       "ValidCard:card",
+		"LandPlayed":                 "ValidCard:card Origin:from ValidActivatingPlayer:player",
+		"Taps":                       "ValidCard:card Attacker:combat",
 		"Untaps":                     "ValidCard:card",
 		"CounterAdded":               counters + "ValidCard:card CounterType:ctype Reaches:reach Chapter:text Ahead:text",
 		"CounterAddedOnce":           counters + "ValidCard:card CounterType:ctype",
@@ -78,14 +78,14 @@ func init() {
 		"Surveil":                    "ValidPlayer:player",
 		"Always":                     "",
 		"BecomeMonstrous":            "ValidCard:card",
-		"Explores":                   "ValidCard:card",
+		"Explores":                   "ValidCard:card ValidExplored:cards",
 		"TapsForMana":                "ValidCard:card Activator:player Produced:madecolor",
 		"Exerted":                    "ValidCard:card",
 		"PlayerCounter":              "ValidPlayer:player CounterType:ctype",
 		"TurnFaceUp":                 "ValidCard:card ValidPlayer:player ValidCause:text",
 		"Crewed":                     "ValidVehicle:card ValidCrew:cards",
 		"Saddled":                    "ValidSaddled:card ValidCrew:cards",
-		"CounterRemoved":             "ValidCard:card CounterType:ctype LastOne:last",
+		"CounterRemoved":             "ValidCard:card CounterType:ctype LastOne:last ValidPlayer:object",
 		"AbilityCast":                "ValidCard:card ValidActivatingPlayer:player ValidSA:act TargetsValid:hits",
 		"RolledDie":                  "ValidPlayer:player ValidResult:die Number:nth ValidSides:sides",
 		"RolledDieOnce":              "ValidPlayer:player ValidResult:die",
@@ -93,6 +93,10 @@ func init() {
 		"Exploited":                  "ValidCard:lki ValidSource:source",
 		"DiscardedAll":               "ValidPlayer:player ValidCards,ValidCard:cards",
 		"MilledAll":                  "ValidPlayer:player ValidCards,ValidCard:cards",
+		"MilledOnce":                 "ValidPlayer:player ValidCards,ValidCard:cards",
+		"Milled":                     "ValidPlayer:player ValidCard:card",
+		"LifeLostAll":                "ValidPlayer:player",
+		"DamagePreventedOnce":        "ValidTarget:target",
 		"CommitCrime":                "ValidPlayer:player",
 		"ManaExpend":                 "Player:player Amount:expend",
 		"Attached":                   "ValidSource:source ValidTarget:target",
@@ -104,7 +108,7 @@ func init() {
 		"Proliferate":                "ValidPlayer:player",
 		"ChangesController":          "ValidCard:card ValidOriginalController:player",
 		"TurnBegin":                  "ValidPlayer:player",
-		"BecomesCrewed":              "ValidVehicle:card ValidCrew:cards",
+		"BecomesCrewed":              "ValidVehicle,ValidCard:card ValidCrew:cards",
 		"Clashed":                    "ValidPlayer:player Won:combat",
 		"Shuffled":                   "ValidPlayer:player",
 		"BecomeMonarch":              "ValidPlayer:player",
@@ -421,6 +425,15 @@ func (g *Game) flush() {
 					return x.Mode == e.Mode && x.From == e.From && x.To == e.To && x.Player == e.Player
 				}) {
 					g.trigger(mill)
+					if mill.Text == "mill" {
+						mill.Mode = "MilledOnce"
+						g.trigger(mill)
+						for _, r := range mill.Cards {
+							x := mill
+							x.Mode, x.Card, x.Cards = "Milled", &r, nil
+							g.trigger(x)
+						}
+					}
 				}
 			}
 			group("ChangesZoneAll", func(x Event) bool { return x.From == e.From && x.To == e.To }, func(x Event) *Ref { return x.Card })
@@ -522,6 +535,11 @@ func (g *Game) trigger(e Event) {
 			if g.def(id).from[CommandZone] {
 				check(g.ref(id), false, "Command")
 			}
+		}
+	}
+	for i := range s.Effects { // an ability that a card in exile was given
+		if x := &s.Effects[i]; x.Ref.K == "c" && len(x.Grants) > 0 && s.Cards[x.Ref.I].Zone == Exile && s.Cards[x.Ref.I].Z == x.Ref.Z {
+			check(x.Ref, false, "Exile")
 		}
 	}
 	for _, l := range slices.Clone(s.Lasting) {
@@ -682,6 +700,10 @@ var phaseNamed = map[string]Phase{"Untap": Untap, "Upkeep": Upkeep, "Draw": Draw
 	"Declare Blockers": Blockers, "Combat Damage": Damage, "EndCombat": EndCombat, "End of Turn": End, "End Of Turn": End, "Cleanup": Cleanup}
 
 func phaseIs(name string, ph Phase) bool {
+	if n, ok := strings.CutSuffix(name, "->"); ok { // from then on
+		p, ok := phaseNamed[n]
+		return ok && ph >= p
+	}
 	switch name {
 	case "Main":
 		return ph == Main1 || ph == Main2
@@ -781,7 +803,7 @@ func (g *Game) replace(e *Event) bool {
 			continue
 		}
 		if r.P.is("Prevent") {
-			e.N = 0
+			e.Item, e.N = e.N, 0
 			e.upd = true
 		}
 		if r.Body != nil {
@@ -904,7 +926,11 @@ func (g *Game) lift(id int) (from Zone) {
 			e.Ref.Z = c.Z
 		}
 	}
-	c.Tapped, c.Sick, c.Dmg, c.DT, c.Counters, c.Att, c.Used, c.Notes, c.Did = false, false, 0, false, nil, nil, nil, notes, 0
+	var stay map[string]int
+	if from != Hand && from != Library && slices.ContainsFunc(g.def(id).Statics, func(x *Static) bool { return x.Mode == "CountersRemain" }) && !g.Chars(id).NoAbil {
+		stay = maps.Clone(c.Counters)
+	}
+	c.Tapped, c.Sick, c.Dmg, c.DT, c.Counters, c.Att, c.Used, c.Notes, c.Did = false, false, 0, false, stay, nil, nil, notes, 0
 	if from != StackZone {
 		c.Was = nil
 	} else {
@@ -947,6 +973,9 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	}
 	down := c.Down
 	from := g.lift(id)
+	if to == Hand || to == Library {
+		c.Counters = nil
+	}
 	c.Ctrl = c.Owner
 	c.Zone = to
 	o := &s.Players[c.Owner]
@@ -1018,6 +1047,7 @@ func (g *Game) putAll(ids []int, to Zone, bottom bool) {
 type enterOpts struct {
 	tapped   bool
 	attacked bool // it enters attacking
+	blocks   *Ref // or blocking this
 	att      *Ref
 	counters map[string]int
 	side     int
@@ -1063,7 +1093,10 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 		g.addCounters(id, k, o.counters[k])
 	}
 	e := Event{Mode: "Moved", Card: refp(g.ref(id)), Player: ctrl, From: from, To: Battlefield}
+	came := g.entering
+	g.entering = id + 1
 	ok := g.replace(&e)
+	g.entering = came
 	c = &s.Cards[id] // a replacement may have made tokens, which moves the cards
 	if !g.onField(*e.Card) {
 		return
@@ -1098,6 +1131,13 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 	}
 	if o.attacked && s.Active == ctrl && s.Phase >= Attackers && s.Phase <= EndCombat {
 		s.Attacks = append(s.Attacks, Attack{Card: g.ref(id), Target: PlayerRef(1 - ctrl)})
+	}
+	if o.blocks != nil && s.Phase >= Blockers && s.Phase <= EndCombat {
+		for i := range s.Attacks {
+			if a := &s.Attacks[i]; a.Card == *o.blocks {
+				a.Blockers, a.Blocked = append(slices.Clone(a.Blockers), g.ref(id)), true
+			}
+		}
 	}
 	g.touch()
 	g.fire(Event{Mode: "ChangesZone", Card: refp(g.ref(id)), Player: ctrl, From: from, To: Battlefield})
@@ -1406,14 +1446,17 @@ func (g *Game) sacrifice(id int) {
 	g.leaving = nil
 }
 
-func (g *Game) tap(id int) {
+func (g *Game) tap(id int) { g.tapFor(id, false) }
+
+// tapFor taps a permanent, which may be for attacking.
+func (g *Game) tapFor(id int, attack bool) {
 	c := &g.S.Cards[id]
 	if c.Zone != Battlefield || c.Tapped {
 		return
 	}
 	c.Tapped = true
 	g.touch()
-	g.fire(Event{Mode: "Taps", Card: refp(g.ref(id)), Player: c.Ctrl})
+	g.fire(Event{Mode: "Taps", Card: refp(g.ref(id)), Player: c.Ctrl, Combat: attack})
 }
 
 func (g *Game) untap(id int) {
@@ -1510,6 +1553,7 @@ func (g *Game) reduceLife(p, n int, damage bool) {
 	}
 	g.touch()
 	g.fire(Event{Mode: "LifeLost", Player: p, N: e.N})
+	g.trigger(Event{Mode: "LifeLostAll", Player: p, N: e.N})
 }
 
 // setLife makes a life total a certain number, by gaining or losing the difference.
@@ -1535,12 +1579,19 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		}
 	}
 	e := Event{Mode: "DamageDone", Card: &src, Source: &src, Target: &to, N: n, Combat: combat, Player: g.ctrlLast(src)}
+	prevented := func(k int) {
+		if k > 0 {
+			g.trigger(Event{Mode: "DamagePreventedOnce", Card: &src, Source: &src, Target: &to, N: k, Combat: combat, Player: e.Player})
+		}
+	}
 	if !g.replace(&e) {
+		prevented(e.Item)
 		return 0
 	}
 	n = e.N
 	if !g.unpreventable(&e) {
 		n = g.shield(to, n)
+		prevented(e.N - n)
 		if n > 0 && to.K == "c" && g.S.Cards[to.I].Counters["SHIELD"] > 0 {
 			g.addCounters(to.I, "SHIELD", -1)
 			return 0
@@ -1586,7 +1637,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		if ch.Is("Battle") {
 			g.addCounters(to.I, "DEFENSE", -n)
 		}
-		if creature && sc.Has(Infect|Wither) {
+		if creature && (sc.Has(Infect|Wither) || g.anyStatic("WitherDamage", func(*live) bool { return true })) {
 			g.actor = g.ctrlLast(src)
 			g.addCounters(to.I, "M1M1", n)
 		} else if creature {

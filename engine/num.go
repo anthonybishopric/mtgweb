@@ -329,6 +329,15 @@ func overRefs(what string) func(g *Game, rc *rctx, rs []Ref) int {
 			return len(m)
 		}
 	}
+	if f, of, ok := strings.Cut(strings.TrimPrefix(what, "Valid "), "$"); ok && strings.HasPrefix(what, "Valid ") { // something about those that match
+		fl, over := getFilter(f), overRefs(of)
+		if fl.err != nil || over == nil {
+			return nil
+		}
+		return func(g *Game, rc *rctx, rs []Ref) int {
+			return over(g, rc, slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return r.K != "c" || !g.refMatches(fl, r, rc) }))
+		}
+	}
 	if f, ok := strings.CutPrefix(what, "Valid "); ok { // how many of them match
 		fl := getFilter(f)
 		if fl.err != nil {
@@ -485,8 +494,8 @@ func compileBase(e string) *number {
 	case "PlayerCountHasLost": // the game is over by then
 		n.f = func(*Game, *rctx) int { return 0 }
 		return n
-	case "PlayerCountPlayers", "PlayerCountOpponents", "PlayerCountPropertyYou", "PlayerCountRemembered", "PlayerCountRegisteredOpponents", "PlayerCountOther":
-		who := map[string]string{"PlayerCountPlayers": "Player", "PlayerCountPropertyYou": "You", "PlayerCountRemembered": "Remembered"}[kind]
+	case "PlayerCountPlayers", "PlayerCountOpponents", "PlayerCountPropertyYou", "PlayerCountRemembered", "PlayerCountRegisteredOpponents", "PlayerCountOther", "PlayerCountDefinedRegistered", "PlayerCountDefinedRegistered.Other", "PlayerCount":
+		who := map[string]string{"PlayerCountDefinedRegistered": "Player", "PlayerCount": "Player", "PlayerCountPlayers": "Player", "PlayerCountPropertyYou": "You", "PlayerCountRemembered": "Remembered"}[kind]
 		if among {
 			who = players
 		} else if who == "" {
@@ -686,7 +695,7 @@ func compileCount(arg string) *number {
 		if b == 0 {
 			return badNumber("Count$" + arg)
 		}
-		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.devotion(rc.you, b, Battlefield) })
+		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.devoted(rc.you, b) })
 	}
 	if c, ok := strings.CutPrefix(arg, "DevotionDual."); ok { // a symbol that is both colours counts once
 		x, y, _ := strings.Cut(strings.ToLower(c), ".")
@@ -694,7 +703,7 @@ func compileCount(arg string) *number {
 		if a == 0 || b == 0 {
 			return badNumber("Count$" + arg)
 		}
-		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.devotion(rc.you, a|b, Battlefield) })
+		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.devoted(rc.you, a|b) })
 	}
 	if o, ok := strings.CutPrefix(arg, "OptCost "); ok {
 		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.castOf(rc).times(o) })
@@ -822,6 +831,7 @@ func init() {
 		"Kicked":        func(g *Game, rc *rctx) bool { return g.castOf(rc).kicks() > 0 },
 		"Emerged":       castHow("Emerge"),
 		"Madness":       castHow("Madness"),
+		"Foretold":      castHow("Foretell"),
 		"Threshold":     func(g *Game, rc *rctx) bool { return len(g.S.Players[rc.you].Grave) >= 7 },
 		"Hellbent":      func(g *Game, rc *rctx) bool { return len(g.S.Players[rc.you].Hand) == 0 },
 		"Metalcraft":    func(g *Game, rc *rctx) bool { return g.countValid(rc, "Artifact.YouCtrl", Battlefield) >= 3 },

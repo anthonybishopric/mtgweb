@@ -15,7 +15,7 @@ var kept = map[string]bool{}
 func init() {
 	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget CounterAdded
 		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
-		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks`) {
+		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks TurnFaceUp`) {
 		kept[m] = true
 	}
 }
@@ -170,9 +170,53 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 	case "EnchantedControllerCreatures":
 		return flat(func(g *Game, rc *rctx) int { return g.countValid(rc, "Creature.EnchantedControllerCtrl", Battlefield) })
 	case "Devotion.Chosen":
-		return flat(func(g *Game, rc *rctx) int { return g.devotion(rc.you, g.notes(rc.src).Color, Battlefield) })
+		return flat(func(g *Game, rc *rctx) int { return g.devoted(rc.you, g.notes(rc.src).Color) })
 	case "Landfall":
 		return nil
+	case "BloodthirstAmount":
+		return flat(func(g *Game, rc *rctx) int { return g.hurt(1 - rc.you) })
+	case "SingleMaxDamageThisTurn":
+		return flat(func(g *Game, _ *rctx) (most int) {
+			g.past("DamageDone", func(e *Event) bool { most = max(most, e.N); return false })
+			return
+		})
+	}
+	if f, what, ok := strings.Cut(strings.TrimPrefix(arg, "ValidAll "), "$"); ok && strings.HasPrefix(arg, "ValidAll ") { // something about cards anywhere
+		n.filter(f)
+		of := overRefs(what)
+		if of == nil {
+			return nil
+		}
+		return flat(func(g *Game, rc *rctx) int {
+			var rs []Ref
+			for _, z := range []Zone{Battlefield, Hand, Graveyard, Exile, Library, StackZone, CommandZone} {
+				rs = append(rs, g.refs(g.matching(rc, f, z))...)
+			}
+			return of(g, rc, rs)
+		})
+	}
+	if f, ok := strings.CutPrefix(arg, "DifferentCounterKinds_"); ok {
+		n.filter(f)
+		return flat(func(g *Game, rc *rctx) int {
+			kinds := map[string]bool{}
+			for _, id := range g.matching(rc, f, Battlefield) {
+				for k := range g.S.Cards[id].Counters {
+					kinds[k] = true
+				}
+			}
+			return len(kinds)
+		})
+	}
+	if r, ok := strings.CutPrefix(arg, "Initiative."); ok {
+		return choice(func(g *Game, rc *rctx) bool { return g.S.Holder == rc.you+1 }, r)
+	}
+	if r, ok := strings.CutPrefix(arg, "Foretold."); ok {
+		return choice(castHow("Foretell"), r)
+	}
+	if v, r, ok := strings.Cut(strings.TrimPrefix(arg, "IsPrime "), "."); ok && strings.HasPrefix(arg, "IsPrime ") {
+		is := getNumber("Count$IsPrime " + v)
+		n.need(v)
+		return choice(func(g *Game, rc *rctx) bool { return is.f(g, rc) > 0 }, r)
 	}
 	switch {
 	case strings.HasPrefix(arg, "Chroma."):
@@ -350,7 +394,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 				return (f[0] == "Any" || f[0] == e.Text) && getFilter(f[1]).player(g, e.Source.I, rc) && g.refFits(f[2], e.Card, rc)
 			})
 		})
-	case strings.HasPrefix(arg, "LastStateBattlefieldWithFallback "), strings.HasPrefix(arg, "LastStateGraveyardWithFallback "):
+	case strings.HasPrefix(arg, "LastStateBattlefieldWithFallback "), strings.HasPrefix(arg, "LastStateBattlefield "), strings.HasPrefix(arg, "LastStateGraveyardWithFallback "):
 		k, f, _ := strings.Cut(arg, " ")
 		z := ternary(strings.Contains(k, "Grave"), Graveyard, Battlefield)
 		n.filter(f)
@@ -439,6 +483,13 @@ func (c *Cast) from(t string) (n int) {
 	return
 }
 
+// devoted is a player's devotion to a colour, or to either of two.
+func (g *Game) devoted(p int, col uint8) int {
+	n := g.devotion(p, col, Battlefield)
+	g.eachStatic("Devotion", func(l *live) { n += ternary(g.about(l, "ValidPlayer", PlayerRef(p)), 1, 0) })
+	return n
+}
+
 func (g *Game) devotion(p int, col uint8, z Zone) (n int) {
 	for _, id := range g.zoneCards(z) {
 		if g.S.Cards[id].Ctrl == p {
@@ -522,6 +573,24 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 	}
 	k, f, _ := strings.Cut(what, " ")
 	switch k {
+	case "TotalCommanderCastFromCommandZone":
+		return player(func(g *Game, rc *rctx, p int) int { x := *rc; x.you = p; return getNumber("Count$"+k).f(g, &x) })
+	case "AttachedTo": // how many such things are on it, or were as it left
+		fl := getFilter(f)
+		if f == "" || fl.err != nil {
+			return nil
+		}
+		return func(g *Game, rc *rctx, r Ref) (n int) {
+			for i := range g.S.Cards {
+				c, x := &g.S.Cards[i], *rc
+				on := func(a *Ref) bool { return a != nil && a.K == r.K && a.I == r.I && (a.Z == r.Z || a.Z == r.Z-1) }
+				x.last = c.Last != nil && on(c.Last.Att)
+				if (x.last || c.Zone == Battlefield && on(c.Att)) && fl.card(g, i, &x) {
+					n++
+				}
+			}
+			return
+		}
 	case "SacrificedThisTurn":
 		return mine("Sacrificed", f)
 	case "CardsDiscardedThisTurn":

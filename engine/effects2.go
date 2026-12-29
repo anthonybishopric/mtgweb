@@ -97,8 +97,17 @@ func init() {
 			}
 		}
 	})
-	api("Goad", "Duration:dur RememberGoaded", func(g *Game, rc *rctx, a *Ability) {
+	api("Goad", "NoLonger Duration:dur RememberGoaded", func(g *Game, rc *rctx, a *Ability) {
 		for _, id := range g.permanents(rc, a, "Self") {
+			if a.P.is("NoLonger") {
+				for i := range g.S.Effects {
+					if e := &g.S.Effects[i]; e.Ref == g.ref(id) {
+						e.KW &^= Goaded
+					}
+				}
+				g.touch()
+				continue
+			}
 			g.addEffect(Effect{Ref: g.ref(id), KW: Goaded}, rc, a.cloneWith("Duration", a.P.or("Duration", "UntilYourNextTurn")))
 			if a.P.is("RememberGoaded") {
 				g.remember(rc, g.ref(id))
@@ -168,6 +177,45 @@ func init() {
 			if i := g.attackIndex(id); i >= 0 && !g.S.Attacks[i].Blocked {
 				g.S.Attacks[i].Blocked = true
 				g.fire(Event{Mode: "AttackerBlocked", Card: refp(g.ref(id)), Player: g.S.Active})
+			}
+		}
+	})
+	api("ExchangeLifeVariant", "Mode:Toughness|Power", func(g *Game, rc *rctx, a *Ability) { // a life total for the source's toughness
+		if !g.onField(rc.src) || !g.Chars(rc.src.I).Is("Creature") {
+			return
+		}
+		for _, p := range g.players(rc, a, "You") {
+			c, life := g.Chars(rc.src.I), g.S.Players[p].Life
+			e, n := Effect{Ref: rc.src, Set: true, P: life, T: c.BT}, c.P
+			if a.P["Mode"] == "Toughness" {
+				e.P, e.T, n = c.BP, life, c.T
+			}
+			g.setLife(p, n)
+			g.addEffect(e, rc, a.cloneWith("Duration", "Permanent"))
+		}
+	})
+	api("Balance", "Valid:valid Zone:Hand", func(g *Game, rc *rctx, a *Ability) { // down to as many as whoever has the fewest
+		hand, f := a.P["Zone"] == "Hand", a.P.or("Valid", "Card")
+		var has [2][]int
+		for _, id := range slices.Clone(g.matching(rc, f, ternary(hand, Hand, Battlefield))) {
+			p := ternary(hand, g.S.Cards[id].Owner, g.S.Cards[id].Ctrl)
+			has[p] = append(has[p], id)
+		}
+		n := min(len(has[0]), len(has[1]))
+		for _, p := range []int{g.S.Active, 1 - g.S.Active} {
+			k := len(has[p]) - n
+			if k <= 0 {
+				continue
+			}
+			if hand {
+				for _, id := range g.chooseCards(p, has[p], k, k, "discard", g.name(rc.src.I)+": discard", true) {
+					g.discard(id)
+				}
+				continue
+			}
+			can := g.sacrificeable(has[p], p)
+			for _, id := range g.chooseCards(p, can, min(k, len(can)), k, "sacrifice", g.name(rc.src.I)+": sacrifice", true) {
+				g.sacrifice(id)
 			}
 		}
 	})
@@ -414,11 +462,17 @@ func init() {
 	})
 	api("ProtectionAll", "Gains:gains Choices:gains ValidCards,ValidPlayers:valid Duration:dur", func(g *Game, rc *rctx, a *Ability) {
 		text := g.protections(rc, a)
-		for _, id := range slices.Clone(g.matching(rc, a.P["ValidCards"], Battlefield)) {
+		for _, id := range slices.Clone(g.matching(rc, a.P.or("ValidCards", "Card.!inRealZoneBattlefield"), Battlefield)) {
 			g.addEffect(Effect{Ref: g.ref(id), Text: text}, rc, a)
 		}
+		if f, ok := a.P["ValidPlayers"]; ok {
+			for p := range g.S.Players {
+				if getFilter(f).player(g, p, rc) {
+					g.addEffect(Effect{Ref: PlayerRef(p), Text: text}, rc, a)
+				}
+			}
+		}
 	})
-	effects["ProtectionAll"].spec["ValidPlayers"] = ""
 	api("AddOrRemoveCounter", "CounterType:counter CounterNum:num DefinedPlayer:who EachExistingCounter Optional:optional", func(g *Game, rc *rctx, a *Ability) {
 		p := rc.you
 		for _, r := range g.defined(rc, a.P["DefinedPlayer"]) {
@@ -915,11 +969,11 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 			g.addCounters(id, k, -n)
 		}
 		kinds := []string{kind}
-		if kind == "Any" || a.P.is("AllCounters") {
+		if kind == "Any" || a.P.is("AllCounters") || a.P.is("AllCounterTypes") {
 			kinds = sortedKeys(g.S.Cards[id].Counters)
 		}
 		switch {
-		case num == "All" || a.P.is("AllCounters"):
+		case num == "All" || a.P.is("AllCounters") || a.P.is("AllCounterTypes"):
 			for _, k := range kinds {
 				take(k, 1<<30)
 			}

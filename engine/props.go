@@ -51,6 +51,70 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return func(g *Game, _ int, rc *rctx) bool { return g.notes(rc.src).Vars["mode:"+m] > 0 }
 	}
 	switch p {
+	case "AllColors":
+		return func(g *Game, id int, rc *rctx) bool { return colorCount(g.look(id, rc).Colors) == 5 }
+	case "numTypesGE2":
+		return func(g *Game, id int, rc *rctx) bool {
+			n := 0
+			for _, t := range cardTypes {
+				n += ternary(g.look(id, rc).Is(t), 1, 0)
+			}
+			return n >= 2
+		}
+	case "powerNOTbasePower":
+		return func(g *Game, id int, rc *rctx) bool { c := g.look(id, rc); return c.P != c.BP }
+	case "turnedFaceUpThisTurn":
+		return func(g *Game, id int, _ *rctx) bool {
+			return g.past("TurnFaceUp", func(e *Event) bool { return *e.Card == g.ref(id) }) > 0
+		}
+	case "yardGreatestPower": // among the creature cards in that graveyard
+		return cd(func(g *Game, c *Card, _ *rctx) bool {
+			return c.Zone == Graveyard && !slices.ContainsFunc(g.S.Players[c.Owner].Grave, func(x int) bool {
+				return g.Chars(x).Is("Creature") && g.Chars(x).P > g.Chars(c.ID).P
+			})
+		})
+	case "greatestRememberedCMC":
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.isIn(rc, id, "Remembered") && !slices.ContainsFunc(g.defined(rc, "Remembered"), func(r Ref) bool { return r.K == "c" && g.CMC(r.I) > g.CMC(id) })
+		}
+	case "EnchantedPlayerOwn":
+		return cd(func(g *Game, c *Card, rc *rctx) bool {
+			return slices.Contains(g.defined(rc, "Enchanted"), PlayerRef(c.Owner))
+		})
+	case "EnteredUnder You":
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.past("ChangesZone", func(e *Event) bool { return e.To == Battlefield && *e.Card == g.ref(id) && e.Player == rc.you }) > 0
+		}
+	case "DefendingPlayerCtrl":
+		return func(g *Game, id int, rc *rctx) bool { return g.lookCtrl(id, rc) != g.S.Active }
+	case "OppProtect": // a battle that you attack
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.look(id, rc).Is("Battle") && g.lookCtrl(id, rc) == rc.you
+		}
+	case "activated": // a planeswalker, this turn
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Used["loyalty"] > 0 })
+	case "blockingAlone":
+		return func(g *Game, id int, rc *rctx) bool {
+			i := g.blocking(id)
+			n := 0
+			for _, a := range g.S.Attacks {
+				n += len(a.Blockers)
+			}
+			return i >= 0 && n == 1
+		}
+	case "blockingEquipped":
+		return func(g *Game, id int, rc *rctx) bool {
+			i, a := g.blocking(id), g.attachedTo(rc.src)
+			return i >= 0 && a != nil && g.S.Attacks[i].Card == *a
+		}
+	case "madness":
+		return cs(func(c *Cast) bool { return c.How == "Madness" })
+	case "dealtCombatDamageThisTurn Player":
+		return func(g *Game, id int, _ *rctx) bool {
+			return g.past("DamageDone", func(e *Event) bool { return e.Source.I == id && e.Combat && e.Target.K == "p" }) > 0
+		}
+	case "Time Lord":
+		return typeTest("Lord")
 	case "powerGTbasePower":
 		return func(g *Game, id int, rc *rctx) bool { c := g.look(id, rc); return c.P > c.BP }
 	case "cmcEven", "cmcOdd":
@@ -125,7 +189,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			c := g.look(id, rc)
 			return c.NoAbil || c.KW == 0 && len(c.Extra) == 0 && len(g.Abils(c)) == 0 && len(g.triggers(c)) == 0
 		}
-	case "blockedByRemembered":
+	case "blockedByRemembered", "isBlockedByRemembered":
 		return func(g *Game, id int, rc *rctx) bool {
 			i := g.attackIndex(id)
 			return i >= 0 && slices.ContainsFunc(g.defined(rc, "Remembered"), func(r Ref) bool { return r.K == "c" && g.blocking(r.I) == i })
@@ -191,8 +255,8 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "IsTriggerRemembered":
 		t, _ := in("DelayTriggerRemembered")
 		return t
-	case "ChosenCtrl", "EnchantedPlayerCtrl", "EnchantedControllerCtrl", "ActivePlayerCtrl", "TargetedControllerCtrl":
-		who := map[string]string{"ChosenCtrl": "ChosenPlayer", "EnchantedPlayerCtrl": "Enchanted", "EnchantedControllerCtrl": "EnchantedController", "TargetedControllerCtrl": "TargetedController"}[p]
+	case "ChosenCtrl", "EnchantedPlayerCtrl", "EnchantedPlayerCtr", "EnchantedControllerCtrl", "ActivePlayerCtrl", "TargetedControllerCtrl":
+		who := map[string]string{"ChosenCtrl": "ChosenPlayer", "EnchantedPlayerCtrl": "Enchanted", "EnchantedPlayerCtr": "Enchanted", "EnchantedControllerCtrl": "EnchantedController", "TargetedControllerCtrl": "TargetedController"}[p]
 		return func(g *Game, id int, rc *rctx) bool {
 			x := PlayerRef(g.lookCtrl(id, rc))
 			return who == "" && x.I == g.S.Active || who != "" && slices.Contains(g.defined(rc, who), x)
@@ -238,7 +302,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return func(g *Game, id int, rc *rctx) bool {
 			return slices.ContainsFunc(g.Abils(g.look(id, rc)), func(a *Ability) bool { return !isMana(a) })
 		}
-	case "canProduceMana":
+	case "canProduceMana", "hasManaAbility":
 		return func(g *Game, id int, rc *rctx) bool { return slices.ContainsFunc(g.Abils(g.look(id, rc)), isMana) }
 	case "dealtDamageThisTurn", "dealtDamagetoAny", "dealtDamageToAny":
 		return func(g *Game, id int, _ *rctx) bool {
@@ -279,7 +343,19 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			f := g.def(id).enchants()
 			return f != "" && rc.src.K == "c" && g.onField(rc.src) && getFilter(f).card(g, rc.src.I, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner}) && !g.protected(rc.src.I, g.ref(id), false)
 		}
-	case "CanEnchantEquippedBy", "CanEnchantRemembered", "CanEnchantTargeted":
+	case "CanEnchantEquippedBy": // what the source is attached to; for equipment, whether it could be on it
+		return func(g *Game, id int, rc *rctx) bool {
+			a := g.attachedTo(rc.src)
+			if a == nil || a.K != "c" || !g.onField(*a) || g.protected(a.I, g.ref(id), false) {
+				return false
+			}
+			f := g.def(id).enchants()
+			if g.def(id).Is("Equipment") {
+				f = "Creature"
+			}
+			return f != "" && getFilter(f).card(g, a.I, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner})
+		}
+	case "CanEnchantRemembered", "CanEnchantTargeted":
 		return nil
 	case "CrewedThisTurn":
 		return func(g *Game, id int, rc *rctx) bool {
@@ -353,13 +429,25 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			return c != nil && c.From == z && (!you && !own || c.By == rc.you) && (!own || g.S.Cards[id].Owner == rc.you)
 		}
 	}
+	if what, ok := strings.CutPrefix(p, "AttachedByValid "); ok { // something like that is attached to it
+		fl := getFilter(what)
+		if fl.err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc(g.S.Field, func(x int) bool {
+				a := g.S.Cards[x].Att
+				return a != nil && a.K == "c" && a.I == id && fl.card(g, x, rc)
+			})
+		}
+	}
 	if who, ok := strings.CutPrefix(p, "doesNotShareNameWith "); ok {
 		if t, err := f.compileProp("sharesNameWith " + who); err == nil {
 			return func(g *Game, id int, rc *rctx) bool { return !t(g, id, rc) }
 		}
 		return nil
 	}
-	for _, w := range []string{"DamagedBy", "sharesCreatureTypeWith", "sharesNameWith", "sharesColorWith", "SharesColorWith", "sharesCardTypeWith", "sharesCMCWith", "sharesPermanentTypeWith", "AttachedTo", "EnchantedBy", "EquippedBy", "sharesOwnerWith", "sharesControllerWith"} {
+	for _, w := range []string{"DamagedBy", "sharesCreatureTypeWith", "sharesNameWith", "sharesColorWith", "SharesColorWith", "sharesCardTypeWith", "sharesCMCWith", "SharesCMCWith", "sharesPermanentTypeWith", "AttachedTo", "EnchantedBy", "EquippedBy", "sharesOwnerWith", "sharesControllerWith"} {
 		who, ok := strings.CutPrefix(p, w)
 		if !ok || who != "" && who[0] != ' ' {
 			continue
@@ -444,7 +532,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 					if share(func(t string) bool { return slices.Contains(cardTypes, t) }) {
 						return true
 					}
-				case "sharesCMCWith":
+				case "sharesCMCWith", "SharesCMCWith":
 					if g.CMC(id) == g.CMC(r.I) {
 						return true
 					}
@@ -536,7 +624,41 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 	happened := func(mode string, test func(e *Event, p int) bool) playerAlt {
 		return func(g *Game, p int, _ *rctx) bool { return g.past(mode, func(e *Event) bool { return test(e, p) }) > 0 }
 	}
+	if t, ok := strings.CutPrefix(p, "withMostType"); ok { // nobody controls more of them
+		if !creatureType(t) && !slices.Contains(cardTypes, t) {
+			return nil
+		}
+		return func(g *Game, p int, _ *rctx) bool {
+			n := func(p int) int { return g.countValid(&rctx{you: p}, t+".YouCtrl", Battlefield) }
+			return n(p) >= n(1-p)
+		}
+	}
 	switch p {
+	case "CardOwner":
+		return func(g *Game, p int, rc *rctx) bool { return rc.src.K == "c" && g.S.Cards[rc.src.I].Owner == p }
+	case "attackedBySourceThisTurn":
+		return func(g *Game, p int, rc *rctx) bool {
+			return g.past("Attacks", func(e *Event) bool { return e.Card.I == rc.src.I && *e.Target == PlayerRef(p) }) > 0
+		}
+	case "attackedYouTheirLastTurn":
+		return func(g *Game, p int, _ *rctx) bool {
+			x := &g.S.Players[p]
+			last := ternary(g.S.Active == p, x.Prev, x.Now)
+			return last > 0 && x.Marks["hit"] == last
+		}
+	case "hasMoreLifeThanYou":
+		return func(g *Game, p int, rc *rctx) bool { return g.S.Players[p].Life > g.S.Players[rc.you].Life }
+	case "withMoreCreaturesThanYou", "withMoreCreaturesThanTriggeredPlayer":
+		return func(g *Game, x int, rc *rctx) bool {
+			than := rc.you
+			if strings.HasSuffix(p, "Player") {
+				for _, r := range g.defined(rc, "TriggeredPlayer") {
+					than = r.I
+				}
+			}
+			n := func(p int) int { return g.countValid(&rctx{you: p}, "Creature.YouCtrl", Battlefield) }
+			return n(x) > n(than)
+		}
 	case "Active":
 		return func(g *Game, p int, _ *rctx) bool { return p == g.S.Active }
 	case "EnchantedController", "TriggeredDefendingPlayer", "TriggeredPlayer", "TargetedController", "TriggeredAttackingPlayer", "TriggeredCardController", "TriggeredActivator", "Targeted", "Imprinted", "TargetedPlayer", "TriggeredTarget":

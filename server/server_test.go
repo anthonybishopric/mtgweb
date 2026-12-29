@@ -207,7 +207,7 @@ func TestDuelSurvivesRestart(t *testing.T) {
 		}
 	}
 	for _, x := range c.last[0].State.Cards {
-		if x.Zone == engine.Library && x.Def != "" {
+		if x.Zone == engine.Library && x.Def != "" && x.Seen&1 == 0 { // but what they looked at they know
 			t.Fatal("the library is visible")
 		}
 	}

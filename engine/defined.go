@@ -162,6 +162,13 @@ func compileDefined(name string) who {
 			}
 		}
 	}
+	if n, ok := strings.CutPrefix(name, "Opp"); ok && strings.HasPrefix(n, "Non") {
+		if f := compileDefined(n); f != nil {
+			return func(g *Game, rc *rctx) []Ref {
+				return slices.DeleteFunc(slices.Clone(f(g, rc)), func(r Ref) bool { return r != PlayerRef(1-rc.you) })
+			}
+		}
+	}
 	if n, ok := strings.CutPrefix(name, "Non"); ok { // the players who are not that one
 		if f := compileDefined(n); f != nil {
 			return func(g *Game, rc *rctx) (out []Ref) {
@@ -461,6 +468,19 @@ func init() {
 			}
 			return
 		},
+		"ActivePlayer": func(g *Game, _ *rctx) []Ref { return []Ref{PlayerRef(g.S.Active)} },
+		"TriggeredCardOpponent": func(g *Game, rc *rctx) (out []Ref) {
+			for _, r := range g.playersOf(rc, g.defined(rc, "TriggeredCard"), false) {
+				out = append(out, PlayerRef(1-r.I))
+			}
+			return
+		},
+		"TargetedSource": func(g *Game, rc *rctx) (out []Ref) { // the cards that those spells and abilities come from
+			for _, r := range targets(rc, rc.part, "") {
+				out = append(out, g.asCard(r))
+			}
+			return
+		},
 		"TargetedPlayerOrController": definedNames["TargetedOrController"],
 		"Commander": func(g *Game, rc *rctx) (out []Ref) { // the ones that this player owns
 			for _, m := range g.S.Commanders {
@@ -475,7 +495,7 @@ func init() {
 		definedNames[n] = f
 	}
 	for alias, n := range map[string]string{"Player.You": "You", "Player.Opponent": "Opponent", "Player.Other": "Opponent", "OpponentYouCtrl": "Opponent", "Each": "Player",
-		"CardSource": "Self", "CorrectedSelf": "Self", "Parent": "Targeted", "ThisTargetedPlayer": "TargetedPlayer",
+		"CardSource": "Self", "ExiledCards": "Sacrificed", "NextPlayerToYourRight": "Opponent", "EnchantedPlayer": "Enchanted", "TriggeredOriginalController": "TriggeredPlayer", "ExiledWithSource": "ExiledWith", "CorrectedSelf": "Self", "Parent": "Targeted", "ThisTargetedPlayer": "TargetedPlayer",
 		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
 		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
 		"EffectSource": "Self", "DirectRemembered": "Remembered", "Exiled": "Sacrificed", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",

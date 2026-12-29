@@ -127,6 +127,8 @@ func compileFilter(s string) *Filter {
 		var a cardAlt
 		switch {
 		case base == "Card" || base == "Spell":
+		case base == "Time Lord": // one creature type, whose words are kept apart
+			a = append(a, typeTest("Lord"))
 		case base == "Permanent":
 			a = append(a, func(g *Game, id int, rc *rctx) bool {
 				c := g.look(id, rc)
@@ -233,7 +235,7 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 			return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool {
 				// What a lasting effect is about stops being that when it moves; what
 				// a resolving ability remembers may just have been moved by it.
-				return r.K == "c" && r.I == id && (r.Z == z || rc.own == nil)
+				return r.K == "c" && r.I == id && (r.Z == z || rc.own == nil || g.entering == id+1 && r.Z == z-1)
 			})
 		}, nil
 	}
@@ -432,7 +434,7 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	if p == "ExiledWithEffectSource" {
 		return f.compileProp("ExiledWithSource")
 	}
-	for _, m := range []string{"cmc", "power", "toughness", "basePower"} {
+	for _, m := range []string{"cmc", "power", "toughness", "basePower", "baseToughness"} {
 		r, ok := strings.CutPrefix(p, m)
 		if !ok || len(r) < 3 {
 			continue
@@ -452,6 +454,8 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 				n = c.P
 			case "basePower":
 				n = c.BP
+			case "baseToughness":
+				n = c.BT
 			case "toughness":
 				n = c.T
 			}

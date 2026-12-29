@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -180,6 +181,15 @@ func (g *Game) declareAttackers() {
 	extra := map[int][]*live{}
 	for _, id := range going {
 		at := g.attackTargets(id)
+		g.eachStatic("MustAttack", func(l *live) {
+			if !(l.P.has("ValidCreature") || l.src == id) || !g.about(l, "ValidCreature", g.ref(id)) || !l.P.has("MustAttack") {
+				return
+			}
+			who := g.defined(&l.rc, l.P["MustAttack"])
+			if must := slices.DeleteFunc(slices.Clone(at), func(r Ref) bool { return !slices.Contains(who, r) }); len(must) > 0 {
+				at = must
+			}
+		})
 		to := at[0]
 		if len(at) > 1 {
 			to = g.chooseRef(Decision{Player: p, Why: "defender", Prompt: g.name(id) + " attacks", Min: 1, Max: 1, Harm: true, Source: refp(g.ref(id))}, at)[0]
@@ -189,6 +199,14 @@ func (g *Game) declareAttackers() {
 		}
 		s.Attacks = append(s.Attacks, Attack{Card: g.ref(id), Target: to})
 		s.Cards[id].Did |= DidAttack
+		if to.K == "p" {
+			m := maps.Clone(s.Players[p].Marks)
+			if m == nil {
+				m = map[string]int{}
+			}
+			m["hit"] = s.Turn
+			s.Players[p].Marks = m
+		}
 		s.Cards[id].Hit = s.Turn
 		g.eachStatic("OptionalAttackCost", func(l *live) {
 			if (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) {
@@ -199,7 +217,7 @@ func (g *Game) declareAttackers() {
 	g.touch()
 	for _, a := range slices.Clone(s.Attacks) {
 		if !g.Chars(a.Card.I).Has(Vigilance) {
-			g.tap(a.Card.I)
+			g.tapFor(a.Card.I, true)
 		}
 	}
 	for _, a := range slices.Clone(s.Attacks) {
@@ -275,7 +293,11 @@ func (g *Game) declareBlockers() {
 		}
 	}
 	most := 1000
-	g.eachStatic("BlockRestrict", func(l *live) { most = min(most, g.amount(&l.rc, l.P["MaxBlockers"])) })
+	g.eachStatic("BlockRestrict", func(l *live) {
+		if g.about(l, "ValidDefender", PlayerRef(1-g.S.Active)) {
+			most = min(most, g.amount(&l.rc, l.P["MaxBlockers"]))
+		}
+	})
 	if len(d.Options) > 0 {
 		d.Max = len(d.Options)
 		busy := map[int]bool{}

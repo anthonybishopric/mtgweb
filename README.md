@@ -144,7 +144,7 @@ Companions are not supported. To add another cube, or bring one up to date:
 
 ## Limits
 
-- **31,386 of 34,450 cards (91%) are playable**, and on average 93% of
+- **31,644 of 34,450 cards (92%) are playable**, and on average 93% of
   each booster set (all of Star Trek, the latest). The importer drops any card that uses a
   feature the engine lacks, rather than let it misbehave; boosters leave those
   cards out. To see why cards of a set are missing:

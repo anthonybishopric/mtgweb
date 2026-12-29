@@ -18,7 +18,7 @@ func init() {
 			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost MayPlayDontGrantZonePermissions
 			SetMaxHandSize:unlimited RaiseMaxHandSize:num AdjustLandPlays:unlimited MayPlay MayPlayWithoutManaCost MayLookAt:Player|You|True
 			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text Phases:phases
-			SharedKeywordsZone:zone SharedRestrictions:valid ValidSA:sa LethalDamageByPower LockInText MayPlayText:text`,
+			SharedKeywordsZone:zone SharedRestrictions:valid ValidSA:sa LethalDamageByPower LockInText MayPlayText,Duration:text`,
 		"Activations":                          "ValidCard,ValidPlayer:valid ValidSA:Activated.Boast MinLimit:num PlayerTurn:You",
 		"CantChangeLife":                       "ValidPlayer:valid",
 		"CantAttack":                           "ValidCard:valid Target:valid UnlessDefender:playerprop",
@@ -50,7 +50,12 @@ func init() {
 		"CantAttach":                           "ValidCard,Target:valid",
 		"UnspentMana":                          "ValidPlayer:valid ManaType:colors",
 		"AttackRestrict":                       "MaxAttackers:num ValidDefender:valid",
-		"BlockRestrict":                        "MaxBlockers:num",
+		"BlockRestrict":                        "MaxBlockers:num ValidDefender:valid",
+		"CountersRemain":                       "ValidCard:Card.Self",
+		"Devotion":                             "ValidPlayer:valid",
+		"FlipCoinDoubler":                      "ValidPlayer:valid",
+		"SurveilNum":                           "ValidPlayer:valid Num:num Optional",
+		"WitherDamage":                         "",
 		"NumLoyaltyAct":                        "ValidCard:valid Twice Additional:num",
 		"CantBeCopied":                         "ValidCard:valid",
 		"CantPayLife":                          "ValidPlayer:valid",
@@ -64,7 +69,7 @@ func init() {
 		"MustBlock":                            "ValidCreature:valid",
 		"CantBlockBy":                          "ValidAttacker,ValidBlocker:valid",
 		"MinMaxBlocker":                        "ValidCard:valid Min,Max:num",
-		"CanAttackDefender":                    "ValidCard:valid",
+		"CanAttackDefender":                    "ValidCard,ValidAttacked:valid",
 		"CombatDamageToughness":                "ValidCard:valid",
 		"CantBeActivated":                      "ValidCard,Activator:valid ValidSA:sa Phases:phases",
 		"CantTarget":                           "ValidTarget,ValidSource,Activator:valid ValidSA:sa",
@@ -133,7 +138,7 @@ func (g *Game) anyStaticOn(mode string, p, id int, d *CardDef, test func(l *live
 func (g *Game) restricted(mode string, id int) bool {
 	return g.anyStatic(mode, func(l *live) bool {
 		return (l.P.has("ValidCard") || l.P.has("ValidCreature") || l.src == id) &&
-			g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidCreature", g.ref(id)) && !l.P.has("Target") && !l.P.has("UnlessDefender")
+			g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidCreature", g.ref(id)) && (!l.P.has("ValidAttacked") || g.about(l, "ValidAttacked", PlayerRef(1-g.S.Active))) && !l.P.has("Target") && !l.P.has("UnlessDefender")
 	})
 }
 
@@ -225,6 +230,17 @@ func (g *Game) seeker(p int) (who int, boss bool) {
 }
 
 const cantSearch = "CantSearchLibrary"
+
+// fewSearch has a player search only the top four cards.
+const fewSearch = "LimitSearchLibrary"
+
+// inReach reports whether a player who searches a library gets to see a card in it.
+func (g *Game) inReach(p, id int) bool {
+	l := g.S.Players[g.S.Cards[id].Owner].Library
+	return slices.Index(l, id) >= len(l)-4 || !g.anyStatic("Continuous", func(l *live) bool {
+		return l.P["AddKeyword"] == fewSearch && g.about(l, "Affected", PlayerRef(p))
+	})
+}
 
 // searchless reports whether something keeps a player from searching libraries.
 func (g *Game) searchless(p int) bool {

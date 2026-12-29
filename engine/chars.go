@@ -21,6 +21,7 @@ type Chars struct {
 	P      int      `json:"p"`
 	T      int      `json:"t"`
 	BP     int      `json:"bp,omitempty"` // power before counters and what adds to it
+	BT     int      `json:"bt,omitempty"`
 	Types  []string `json:"types,omitempty"`
 	Colors uint8    `json:"col,omitempty"`
 	KW     KW       `json:"kw,omitempty"`
@@ -109,7 +110,7 @@ func (d *CardDef) baseChars() Chars {
 	c := Chars{Types: d.Types, Colors: d.Colors, Def: d.Key}
 	c.P, _ = strconv.Atoi(d.P)
 	c.T, _ = strconv.Atoi(d.T)
-	c.BP = c.P
+	c.BP, c.BT = c.P, c.T
 	for _, k := range d.Keywords {
 		if b, ok := parseKW(k); ok {
 			c.KW |= b
@@ -165,7 +166,7 @@ func (d *CardDef) awayChars() *Chars {
 		c.Types = union(c.Types, names(s.P["AddType"]))
 		c.P, _ = strconv.Atoi(s.P["SetPower"])
 		c.T, _ = strconv.Atoi(s.P["SetToughness"])
-		c.BP = c.P
+		c.BP, c.BT = c.P, c.T
 		return &c
 	}
 	return nil
@@ -369,10 +370,10 @@ func (g *Game) recompute() {
 		}
 	}
 	for _, id := range s.Field {
-		g.ch[id].BP = g.ch[id].P
+		g.ch[id].BP, g.ch[id].BT = g.ch[id].P, g.ch[id].T
 	}
 	for id := range g.off {
-		g.ch[id].BP = g.ch[id].P
+		g.ch[id].BP, g.ch[id].BT = g.ch[id].P, g.ch[id].T
 	}
 	for _, id := range s.Field {
 		for k, n := range s.Cards[id].Counters {
@@ -778,7 +779,7 @@ func (g *Game) keywordsAmong(in []*Chars, list string) string {
 
 // knowsKeyword reports whether a permanent can be granted a keyword.
 func (db *DB) knowsKeyword(k string) bool {
-	if _, ok := parseKW(k); ok || isTextKeyword(k) || k == cantSearch {
+	if _, ok := parseKW(k); ok || isTextKeyword(k) || k == cantSearch || k == fewSearch || k == "Suspend" {
 		return true
 	}
 	n, _, _ := strings.Cut(k, ":")

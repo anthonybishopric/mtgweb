@@ -74,20 +74,21 @@ type Game struct {
 	// Skip makes both players pass whenever they get priority.
 	Skip bool
 
-	ch      []Chars      // computed characteristics of permanents, valid while fresh
-	live    []live       // static abilities that are working, likewise
-	off     map[int]bool // cards off the battlefield whose characteristics are in ch
-	fresh   bool
-	batch   []Event         // events of this effect, for triggers that look at them together
-	leaving []Ref           // permanents leaving at the same time, which see each other go
-	once    map[string]bool // triggers already set off by this batch of events
-	actor   int             // who is putting counters on things
-	busy    map[string]bool // the replacement effects being applied
-	now     *Item           // what is resolving
-	asked   int             // who made the last choice while it did, plus one
-	bared   map[int]bool    // the cards that it has revealed to both players
-	found   bool            // what is moving was found by searching its owner's library
-	excess  map[Ref]int     // damage beyond what was lethal, while an effect wants to know
+	ch       []Chars      // computed characteristics of permanents, valid while fresh
+	live     []live       // static abilities that are working, likewise
+	off      map[int]bool // cards off the battlefield whose characteristics are in ch
+	fresh    bool
+	batch    []Event         // events of this effect, for triggers that look at them together
+	leaving  []Ref           // permanents leaving at the same time, which see each other go
+	once     map[string]bool // triggers already set off by this batch of events
+	actor    int             // who is putting counters on things
+	busy     map[string]bool // the replacement effects being applied
+	now      *Item           // what is resolving
+	asked    int             // who made the last choice while it did, plus one
+	bared    map[int]bool    // the cards that it has revealed to both players
+	found    bool            // what is moving was found by searching its owner's library
+	entering int             // the card, plus one, that is about to be on the battlefield
+	excess   map[Ref]int     // damage beyond what was lethal, while an effect wants to know
 }
 
 type needAnswer struct{}
@@ -1591,7 +1592,7 @@ func (g *Game) legalTargets(rc *rctx, a *Ability) (out []Ref) {
 		x.def = a.Def
 		rc = &x
 	}
-	if w, ok := a.P["TargetsWithDefinedController"]; ok {
+	if w, ok := a.P["TargetsWithDefinedController"]; ok && (rc.it != nil || !strings.HasPrefix(w, "Parent")) { // before anything is chosen there may be some
 		defer func() {
 			who := g.defined(rc, w)
 			out = slices.DeleteFunc(out, func(r Ref) bool {
