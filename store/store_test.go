@@ -50,8 +50,8 @@ func ok(t *testing.T, err error) {
 func TestStore(t *testing.T) {
 	each(t, func(t *testing.T, where string) {
 		s := open(t, where)
-		ok(t, s.AddPlayer("a", "Ann"))
-		ok(t, s.AddPlayer("b", "Bob"))
+		ok(t, s.AddPlayer("a", "Ann", ""))
+		ok(t, s.AddPlayer("b", "Bob", ""))
 		ok(t, s.AddSession("hash", "a"))
 		p, err := s.PlayerByToken("hash")
 		ok(t, err)
@@ -118,20 +118,20 @@ func TestStore(t *testing.T) {
 func TestSignIn(t *testing.T) {
 	each(t, func(t *testing.T, where string) {
 		s := open(t, where)
-		ok(t, s.AddPlayer("guest", "Ann"))
+		ok(t, s.AddPlayer("guest", "Ann", ""))
 		who := Identity{"google", "1", "ann@example.com"}
-		id, made, err := s.SignIn(who, "guest", "new", "Ann")
+		id, made, err := s.SignIn(who, "guest", "new", "Ann", "")
 		ok(t, err)
 		if id != "guest" || made {
 			t.Errorf("a guest signing up became %q", id)
 		}
 		// Another device, where they play as a different guest.
-		ok(t, s.AddPlayer("guest2", "Ann"))
-		if id, _, err = s.SignIn(who, "guest2", "new", "Ann"); err != nil || id != "guest" {
+		ok(t, s.AddPlayer("guest2", "Ann", ""))
+		if id, _, err = s.SignIn(who, "guest2", "new", "Ann", ""); err != nil || id != "guest" {
 			t.Errorf("signing in again gave %q, %v", id, err)
 		}
 		// Somebody else in a browser that is signed in as Ann gets their own player.
-		if id, made, err = s.SignIn(Identity{"google", "2", "bob@example.com"}, "guest", "bob", "Bob"); err != nil || id != "bob" || !made {
+		if id, made, err = s.SignIn(Identity{"google", "2", "bob@example.com"}, "guest", "bob", "Bob", ""); err != nil || id != "bob" || !made {
 			t.Errorf("Bob is %q, %v", id, err)
 		}
 		p, err := s.Player("guest")
@@ -160,13 +160,13 @@ func TestLegacy(t *testing.T) {
 	if p.Name != "Ann" || string(p.Adventure) != "save" {
 		t.Errorf("got %+v", p)
 	}
-	ok(t, s.AddPlayer("b", "Bob"))
+	ok(t, s.AddPlayer("b", "Bob", ""))
 }
 
 func TestBrews(t *testing.T) {
 	each(t, func(t *testing.T, where string) {
 		s := open(t, where)
-		ok(t, s.AddPlayer("a", "Ann"))
+		ok(t, s.AddPlayer("a", "Ann", ""))
 		ok(t, s.AddBrew("x", "a", []byte("one")))
 		ok(t, s.AddBrew("y", "a", []byte("two")))
 		ok(t, s.SaveBrew("x", []byte("three")))
@@ -183,6 +183,19 @@ func TestBrews(t *testing.T) {
 		ok(t, err)
 		if len(all) != 1 || all[0].ID != "y" || string(all[0].Data) != "two" {
 			t.Errorf("got %+v", all)
+		}
+	})
+}
+
+func TestAvatar(t *testing.T) {
+	each(t, func(t *testing.T, where string) {
+		s := open(t, where)
+		ok(t, s.AddPlayer("a", "Ann", ""))
+		ok(t, s.SetAvatar("a", "dragon-1e2050-2864d2-facd50"))
+		p, err := s.Player("a")
+		ok(t, err)
+		if p.Avatar != "dragon-1e2050-2864d2-facd50" {
+			t.Errorf("got %+v", p)
 		}
 	})
 }

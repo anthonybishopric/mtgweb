@@ -55,6 +55,8 @@ CREATE TABLE brews (
 	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX brews_player ON brews(player);
+`, `
+ALTER TABLE players ADD COLUMN avatar TEXT NOT NULL DEFAULT '';
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

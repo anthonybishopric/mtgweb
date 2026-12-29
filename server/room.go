@@ -117,12 +117,13 @@ type fromBrowser struct {
 }
 
 type toBrowser struct {
-	T     string       `json:"t"` // view, error, away, here, or gone if the game cannot be played on
+	T     string       `json:"t"` // faces, view, error, away, here, or gone if the game cannot be played on
 	Seat  int          `json:"seat"`
 	AI    bool         `json:"ai,omitempty"`
 	View  *engine.View `json:"view,omitempty"`
 	Error string       `json:"error,omitempty"`
-	Left  *int64       `json:"left,omitempty"` // with away: milliseconds until the win can be claimed
+	Faces []string     `json:"faces,omitempty"` // the avatars of both seats; empty for the computer
+	Left  *int64       `json:"left,omitempty"`  // with away: milliseconds until the win can be claimed
 }
 
 // A browser is pinged every so often, and has some time to take each message.
@@ -155,6 +156,14 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	ws.SetReadLimit(64 << 10)
 	ctx, cancel := context.WithCancel(r.Context())
 	defer cancel()
+	faces := make([]string, 2)
+	for i, id := range rm.meta.Player {
+		if i != rm.meta.AI {
+			if x, err := s.store.Player(id); err == nil {
+				faces[i] = x.Avatar
+			}
+		}
+	}
 	c := &conn{player: p.ID, send: make(chan []byte, 32), cancel: cancel, known: [2]map[string]bool{{}, {}}}
 
 	for {
@@ -169,6 +178,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	}
 	rm.conns[c] = true
 	s.settle(rm) // in case the server stopped before it could
+	c.push(toBrowser{T: "faces", Faces: faces})
 	rm.show(c)
 	rm.tellAway()
 	rm.mu.Unlock()

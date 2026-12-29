@@ -108,7 +108,8 @@ type lobby struct {
 }
 
 type lobbySeat struct {
-	player, name string    // empty if nobody sits here
+	player, name string // empty if nobody sits here
+	avatar       string
 	deck         string    // chosen when they said that they are ready, or empty
 	left         time.Time // when they were last seen, if they are not here
 }
@@ -129,9 +130,10 @@ type lobbyView struct {
 }
 
 type seatState struct {
-	Name  string `json:"name"`
-	Here  bool   `json:"here"`
-	Ready bool   `json:"ready"`
+	Name   string `json:"name"`
+	Avatar string `json:"avatar"`
+	Here   bool   `json:"here"`
+	Ready  bool   `json:"ready"`
 }
 
 const codeLetters = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
@@ -171,7 +173,7 @@ func (l *lobby) view(player string) lobbyView {
 	}
 	for i, x := range l.seats {
 		if x.player != "" {
-			v.Seats[i] = &seatState{Name: x.name, Here: l.here(x.player), Ready: l.ready(i)}
+			v.Seats[i] = &seatState{Name: x.name, Avatar: x.avatar, Here: l.here(x.player), Ready: l.ready(i)}
 		}
 	}
 	return v
@@ -192,7 +194,7 @@ func (l *lobby) sit(p *store.Player) bool {
 	if !l.ready(i) {
 		l.seats[i].deck = ""
 	}
-	l.seats[i].name = p.Name
+	l.seats[i].name, l.seats[i].avatar = p.Name, p.Avatar
 	l.changed()
 	return true
 }

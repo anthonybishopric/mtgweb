@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"strings"
 	"testing"
 	"time"
 
@@ -161,5 +162,39 @@ func TestLobby(t *testing.T) {
 	eve.must("POST", at+"/leave", map[string]any{}, nil)
 	if bob.must("POST", at+"/enter", map[string]any{}, &v); v.T != "gone" || len(h.s.lobbies) != 0 {
 		t.Errorf("the empty lobby is still there: %+v", v)
+	}
+}
+
+func TestAvatar(t *testing.T) {
+	h := newHost(t)
+	defer h.ts.CloseClientConnections()
+	ann, bob := h.browser("Ann"), h.browser("Bob")
+	var me struct{ Name, Avatar string }
+	if ann.must("GET", "/api/me", nil, &me); !goodAvatar.MatchString(me.Avatar) || !strings.HasPrefix(me.Avatar, "ooze-") {
+		t.Errorf("a new guest looks like %q", me.Avatar)
+	}
+	const look = "dragon-1e2050-2864d2-facd50"
+	for _, bad := range []string{"", "dragon", "dragon-1e2050-2864d2", "<b>-1e2050-2864d2-facd50", look + "-000000", "dragon-1e2050-2864d2-xxxxxx"} {
+		if c := ann.do("POST", "/api/account", map[string]string{"name": "Ann", "avatar": bad}, nil); c != 422 {
+			t.Errorf("%q is taken for a picture: %d", bad, c)
+		}
+	}
+	ann.must("POST", "/api/account", map[string]string{"name": "Anna", "avatar": look}, nil)
+	if ann.must("GET", "/api/me", nil, &me); me.Name != "Anna" || me.Avatar != look {
+		t.Errorf("got %+v", me)
+	}
+	var v lobbyView
+	ann.must("POST", "/api/lobby", map[string]any{"kind": kindRegular}, &v)
+	if bob.must("POST", "/api/lobby/"+v.Code+"/enter", map[string]any{}, &v); v.Seats[0].Avatar != look || !goodAvatar.MatchString(v.Seats[1].Avatar) {
+		t.Errorf("the lobby shows %+v and %+v", v.Seats[0], v.Seats[1])
+	}
+	ws, err := bob.dial(meet(ann, bob, "Red", "Blue"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, raw, err := ws.Read(t.Context())
+	var m toBrowser
+	if json.Unmarshal(raw, &m); err != nil || m.T != "faces" || len(m.Faces) != 2 || m.Faces[0] != look || !goodAvatar.MatchString(m.Faces[1]) {
+		t.Errorf("the game begins with %s, %v", raw, err)
 	}
 }

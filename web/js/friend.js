@@ -1,6 +1,7 @@
 // Playing against a friend: a lobby that both see, where they choose decks and say they are ready.
 import { h, api, btn, guard, toast, setting, setSetting } from './util.js';
 import { go, leave } from './router.js';
+import { avatar, dress } from './avatar.js';
 
 const leadNames = l => (l || []).map(x => x.name).join(' and ');
 const KINDS = {
@@ -57,6 +58,9 @@ export async function friend({ screen, current, onLeave }, code) {
   const readyBtn = btn('I’m ready', () => say({ ready: { deck: mine().ready ? '' : deck.value } }), '.main');
   const me = h('div.seat', null, h('b'), h('span'), readyBtn), friendReady = h('button', { type: 'button', disabled: true });
   const them = h('div.seat', null, h('b'), h('span'), friendReady);
+  const myFace = avatar(), theirFace = avatar();
+  me.append(myFace);
+  them.append(theirFace);
   const seats = h('div.seats', { role: 'status' }, me, them);
   const playing = h('div.buttons', null, btn('Return to the game', () => enter(now.game), '.main'), h('span.muted', null, 'Your game is still going.'));
   const enter = game => go('/game/' + game, { back: location.pathname });
@@ -78,6 +82,9 @@ export async function friend({ screen, current, onLeave }, code) {
     deck.disabled = ready || !!v.game;
     me.classList.toggle('sure', ready);
     me.children[0].textContent = mine().name + ' (you)';
+    dress(myFace, mine().avatar, mine().name);
+    theirFace.style.visibility = f ? '' : 'hidden';
+    if (f) dress(theirFace, f.avatar, f.name);
     me.children[1].textContent = ready ? f?.ready ? 'Starting…' : f ? `Waiting for ${f.name}` : 'Waiting for your friend' : deck.options.length ? 'Choose a deck, then press ready' : 'You have no deck of this kind';
     readyBtn.textContent = ready ? 'Not ready after all' : 'I’m ready';
     readyBtn.classList.toggle('main', !ready);

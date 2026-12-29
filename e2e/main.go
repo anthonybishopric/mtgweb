@@ -601,6 +601,28 @@ a card goes from Bob’s graveyard to the library; Bob mills a card; a card goes
 	fmt.Println("the log reads well")
 }
 
+// looks makes a picture of oneself.
+func looks() {
+	seen := func(where string) {
+		wait(`(()=>{const i=document.querySelector('` + where + `');return i?.naturalWidth===128&&i.dataset.look.startsWith('dragon-ff00aa-')})()`)
+	}
+	js(`document.querySelector('.hello').click()`)
+	at("/account", `[...document.querySelectorAll('.creature img')].filter(i=>i.naturalWidth===128).length===20`)
+	js(`document.querySelector('.creature[title=Dragon]').click()`)
+	js(`(()=>{const i=document.querySelector('#ink0');i.value='#ff00aa';i.dispatchEvent(new Event('input'))})()`)
+	seen(".portrait > img")
+	shot("account")
+	if js(`[...document.querySelectorAll('.account *')].some(e=>e.getBoundingClientRect().right>innerWidth)`) == "true" {
+		fail("the account page is too wide")
+	}
+	click("Save")
+	wait(`document.querySelector('#toast.on')&&document.querySelector('.account .main').disabled`)
+	click("Back")
+	at("/", `document.querySelector('.home')`)
+	seen(".hello img")
+	shot("home-avatar")
+}
+
 // friendly meets somebody in a lobby, twice: in its own, and by their link.
 func friendly(post func(path, body string) string) {
 	seat := func(n int, has string) {
@@ -624,6 +646,7 @@ func friendly(post func(path, body string) string) {
 	js(`(()=>{const d=document.querySelector('#deck');d.value='precon:Draconic Destruction';d.dispatchEvent(new Event('change'))})()`)
 	click("I’m ready")
 	seat(0, "Waiting for Absent")
+	wait(`[...document.querySelectorAll('.seat img')].every(i=>i.naturalWidth===128)`)
 	shot("lobby")
 	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
 		fail("the lobby is too wide")
@@ -634,6 +657,7 @@ func friendly(post func(path, body string) string) {
 	seat(1, "Ready, but away")
 	click("I’m ready")
 	at("/game/", `document.querySelectorAll('.zone .card').length===2&&[...document.querySelectorAll('.life')].every(x=>x.textContent==='40')`)
+	wait(`document.querySelector('.player.me img').dataset.look.startsWith('dragon-ff00aa')&&document.querySelector('.player.me img').naturalWidth===128`)
 	shot("friend-game")
 	js(`history.back()`)
 	at("/friend/", `document.querySelector('.lobby .buttons:not([hidden]) button.main')&&/still going/.test(document.body.innerText)`)
@@ -679,6 +703,7 @@ func people(addr string) {
 		return string(b)
 	}
 	post("/api/session", `{"name":"Absent"}`)
+	looks()
 	friendly(post)
 	var l struct{ Code string }
 	json.Unmarshal([]byte(post("/api/lobby", `{"kind":"regular"}`)), &l)

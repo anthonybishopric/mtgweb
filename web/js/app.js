@@ -5,6 +5,8 @@ import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
 import { brews } from './brews.js';
 import { friend, newLobby } from './friend.js';
+import { account } from './account.js';
+import { avatar } from './avatar.js';
 import { duel } from './duel.js';
 import { overworld } from './map.js';
 import { start, render, go, leave, here } from './router.js';
@@ -17,7 +19,7 @@ async function home({ screen }) {
   if (me.adventure) adv = (await api('adventure')).save;
   screen(h('div.sheet.home', null,
     h('h1', null, 'Mtgweb'),
-    h('p', null, `Welcome back, ${me.name}.`),
+    h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
     adv && h('p.muted', null, `${adv.wins} wins, ${adv.gold} gold, ${(adv.beaten || []).length} of 5 castles cleared`),
     h('div.menu', null,
@@ -29,11 +31,6 @@ async function home({ screen }) {
       btn(adv ? 'Start a new adventure' : 'Start an adventure', () => go('/adventure/new')),
       btn('Play against a friend', () => go('/friend')),
       ...(me.games || []).filter(g => g !== adv?.duel?.game).slice(0, 5).map(g => btn('Rejoin game ' + g.slice(0, 4), () => go('/game/' + g)))),
-    h('div.buttons', null, btn('Change name', () => rename(me.name), '.quiet'), btn(me.guest ? 'Leave this guest' : `Sign out (${me.email})`, async () => {
-      if (me.guest && !confirm('Nobody can get back to a guest who leaves. Leave anyway?')) return;
-      await api('signout', {});
-      await render();
-    }, '.quiet')),
   ));
 }
 
@@ -166,6 +163,7 @@ guard(async () => {
     { path: /^\/constructed\/([\w-]+)$/, show: built('open'), title: 'Deck', up: '/constructed' },
     { path: /^\/constructed\/([\w-]+)\/edit$/, show: built('edit'), title: 'Edit deck', up: '/constructed' },
     { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },
+    { path: /^\/account$/, show: page => account(page, config), title: 'Your account' },
     { path: /^\/friend$/, show: newLobby, title: 'Play against a friend' },
     { path: /^\/friend\/(\w+)$/, show: friend, title: 'Play against a friend' },
     { path: /^\/adventure$/, show: map, title: 'Adventure' },

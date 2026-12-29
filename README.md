@@ -106,6 +106,14 @@ Scryfall. A similar popular card stands in for each card of a precon that is not
 
     go run ./cmd/commander-import -forge /path/to/forge -scryfall oracle-cards.jsonl.gz
 
+## Avatars
+
+People choose one of 20 creatures and three colors on `/account`. `cmd/avatars` draws the creatures as PNGs with
+a palette of three colors, which the page replaces. New
+people start with a random one, and the computer has one that goes with its name.
+
+    go run ./cmd/avatars       # after changing a drawing
+
 ## Commander cubes
 
 A cube is drafted the way the

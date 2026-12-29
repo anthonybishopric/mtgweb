@@ -164,20 +164,21 @@ type Player struct {
 	ID, Name  string
 	Email     string // from the identity they signed up with, empty for guests
 	Adventure []byte
+	Avatar    string // such as dragon-1e2050-2864d2-facd50, or empty
 }
 
 // Guest reports whether the player has no way to sign in on another device.
 func (p *Player) Guest() bool { return p.Email == "" }
 
-func (s *Store) AddPlayer(id, name string) error {
-	return s.exec(`INSERT INTO players (id, name) VALUES (?, ?)`, id, name)
+func (s *Store) AddPlayer(id, name, avatar string) error {
+	return s.exec(`INSERT INTO players (id, name, avatar) VALUES (?, ?, ?)`, id, name, avatar)
 }
 
-const playerColumns = `p.id, p.name, COALESCE((SELECT MAX(i.email) FROM identities i WHERE i.player = p.id), ''), p.adventure`
+const playerColumns = `p.id, p.name, COALESCE((SELECT MAX(i.email) FROM identities i WHERE i.player = p.id), ''), p.adventure, p.avatar`
 
 func scanPlayer(r *sql.Row) (*Player, error) {
 	p := &Player{}
-	err := r.Scan(&p.ID, &p.Name, &p.Email, &p.Adventure)
+	err := r.Scan(&p.ID, &p.Name, &p.Email, &p.Adventure, &p.Avatar)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}
@@ -190,6 +191,10 @@ func (s *Store) Player(id string) (*Player, error) {
 
 func (s *Store) Rename(player, name string) error {
 	return s.exec(`UPDATE players SET name = ? WHERE id = ?`, name, player)
+}
+
+func (s *Store) SetAvatar(player, avatar string) error {
+	return s.exec(`UPDATE players SET avatar = ? WHERE id = ?`, avatar, player)
 }
 
 func (s *Store) SaveAdventure(player string, b []byte) error {
@@ -232,8 +237,8 @@ type Identity struct{ Issuer, Subject, Email string }
 
 // SignIn finds the player an identity belongs to. If it is new, it is given to
 // guest, so that a guest keeps what they have when they sign up; without a guest,
-// a new player is made with the given id and name.
-func (s *Store) SignIn(who Identity, guest, id, name string) (player string, created bool, err error) {
+// a new player is made with the given id, name and avatar.
+func (s *Store) SignIn(who Identity, guest, id, name, avatar string) (player string, created bool, err error) {
 	err = s.tx(func(exec func(string, ...any) error, row func(string, ...any) *sql.Row) error {
 		find := func() error {
 			return row(`SELECT player FROM identities WHERE issuer = ? AND subject = ?`, who.Issuer, who.Subject).Scan(&player)
@@ -251,7 +256,7 @@ func (s *Store) SignIn(who Identity, guest, id, name string) (player string, cre
 		}
 		if player = guest; guest == "" || taken > 0 {
 			player, created = id, true
-			if err := exec(`INSERT INTO players (id, name) VALUES (?, ?)`, id, name); err != nil {
+			if err := exec(`INSERT INTO players (id, name, avatar) VALUES (?, ?, ?)`, id, name, avatar); err != nil {
 				return err
 			}
 		}

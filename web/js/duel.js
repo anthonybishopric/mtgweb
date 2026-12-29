@@ -2,6 +2,7 @@
 // clicks into answers. All rules live on the server; this only offers what the
 // current decision lists.
 import { h, toast, wait, calm, dialog, setting, setSetting } from './util.js';
+import { avatar, dress as portray } from './avatar.js';
 import { lines } from './log.js';
 import { learn, face, faceOf, printed, defOf, symbols, pip, drawCard, previewOn, hidePreview, cardButton } from './cards.js';
 
@@ -24,16 +25,18 @@ export function duel(root, gameId, { onLeave }) {
   const els = new Map();          // card id -> element, kept across redraws
   const queue = [];
   let drawing = false;
+  let faces = []; // the avatars of both seats
 
   const $ = {};
   const side = (who) => {
     const s = {};
     s.life = h('b.life');
     s.name = h('span.who');
+    s.face = avatar();
     s.counts = h('span.counts');
     s.brief = h('span.brief'); // instead of the piles, where there is no room for them
     s.mana = h('span.floating', { title: 'Mana not spent yet. Most of it is lost when the step ends.' });
-    s.bar = h('button.player.' + who, { type: 'button', onclick: () => clickPlayer(who === 'me' ? me : 1 - me) }, s.life, h('span', null, s.name, s.counts, s.brief), s.mana);
+    s.bar = h('button.player.' + who, { type: 'button', onclick: () => clickPlayer(who === 'me' ? me : 1 - me) }, s.face, s.life, h('span', null, s.name, s.counts, s.brief), s.mana);
     s.lands = h('div.row.lands');
     s.creatures = h('div.row.creatures');
     s.grave = h('button.pile', { type: 'button', title: 'Graveyard', onclick: () => showPile(who === 'me' ? me : 1 - me) });
@@ -102,6 +105,7 @@ export function duel(root, gameId, { onLeave }) {
       deaf = null;
       const m = JSON.parse(e.data);
       if (m.t === 'here') return;
+      if (m.t === 'faces') { faces = m.faces; return; }
       if (m.t === 'error') { toast(m.error); return; }
       if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
       if (m.t === 'away') { away(m.left); return; }
@@ -270,6 +274,7 @@ export function duel(root, gameId, { onLeave }) {
       if (r.life.textContent !== '' && +r.life.textContent !== pl.life && !calm()) r.life.animate({ scale: [1.6, 1] }, { duration: 350, easing: 'ease-out' });
       r.life.textContent = pl.life;
       r.name.textContent = pl.name;
+      portray(r.face, faces[p], pl.name);
       r.counts.textContent = [`${pl.hand.length} in hand`, pl.poison && `${pl.poison} poison`, ...Object.entries(pl.cnt || {}).map(([k, n]) => n && `${n} ${k.toLowerCase()}`),
         ...(s.commanders || []).map(m => m.dmg[p] && `${m.dmg[p]} of 21 from ${face(s.cards[m.c]?.def)?.name || 'a commander'}`),
         s.monarch === p + 1 && 'monarch', s.holder === p + 1 && 'initiative', ...Object.entries(pl.marks || {}).filter(([k, n]) => n && MARKS[k]).map(([k, n]) => MARKS[k] + (n > 1 || k === 'speed' ? ' ' + n : '')),

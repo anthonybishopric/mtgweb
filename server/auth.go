@@ -105,7 +105,7 @@ func (s *Server) handleGuest(w http.ResponseWriter, r *http.Request) {
 	}
 	id := newID(9)
 	if err == nil {
-		err = s.store.AddPlayer(id, in.Name)
+		err = s.store.AddPlayer(id, in.Name, s.randomAvatar())
 	}
 	if err == nil {
 		err = s.signIn(w, r, id)
@@ -137,12 +137,27 @@ func (s *Server) handleName(w http.ResponseWriter, r *http.Request, p *store.Pla
 	reply(w, map[string]string{"name": in.Name}, err)
 }
 
+func (s *Server) handleAccount(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	var in struct{ Name, Avatar string }
+	err := read(w, r, &in)
+	if err == nil {
+		in.Name, err = cleanName(in.Name)
+	}
+	if err == nil && !goodAvatar.MatchString(in.Avatar) {
+		err = fail("that is no picture")
+	}
+	if err == nil {
+		err = errors.Join(s.store.Rename(p.ID, in.Name), s.store.SetAvatar(p.ID, in.Avatar))
+	}
+	reply(w, map[string]string{"name": in.Name, "avatar": in.Avatar}, err)
+}
+
 func (s *Server) handleMe(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	if c, err := r.Cookie(cookie); err == nil {
 		s.store.Seen(hashToken(c.Value))
 	}
 	games, err := s.store.OpenGames(p.ID)
-	reply(w, map[string]any{"id": p.ID, "name": p.Name, "guest": p.Guest(), "email": p.Email, "adventure": p.Adventure != nil, "games": games}, err)
+	reply(w, map[string]any{"id": p.ID, "name": p.Name, "avatar": p.Avatar, "guest": p.Guest(), "email": p.Email, "adventure": p.Adventure != nil, "games": games}, err)
 }
 
 // ---- Google
@@ -237,7 +252,7 @@ func (s *Server) googleBack(w http.ResponseWriter, r *http.Request) (string, err
 	if err != nil {
 		name = "Planeswalker"
 	}
-	id, created, err := s.store.SignIn(store.Identity{Issuer: "google", Subject: who.Subject, Email: who.Email}, guest, newID(9), name)
+	id, created, err := s.store.SignIn(store.Identity{Issuer: "google", Subject: who.Subject, Email: who.Email}, guest, newID(9), name, s.randomAvatar())
 	if err != nil {
 		return "", err
 	}

@@ -125,6 +125,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("GET /auth/google", s.handleGoogle)
 	m.HandleFunc("GET /auth/google/callback", s.handleGoogleBack)
 	m.HandleFunc("POST /api/name", s.user(s.handleName))
+	m.HandleFunc("POST /api/account", s.user(s.handleAccount))
 	m.HandleFunc("GET /api/me", s.user(s.handleMe))
 	m.HandleFunc("GET /api/starters", s.user(s.handleStarters))
 	m.HandleFunc("POST /api/faces", s.user(s.handleFaces))
