@@ -97,6 +97,14 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 /* duel */
 .duel { height: 100%; display: grid; grid-template-columns: 1fr 250px; }
 .table { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr 1.2fr auto 1.2fr 1fr auto; min-width: 0; min-height: 0; background: #1d3b38; overflow: hidden; }
+.far { grid-row: span 3; display: grid; grid-template: subgrid / minmax(0, 1fr); min-width: 0; min-height: 0; } .foe { grid-area: 1 / 1 / -1 / -1; display: grid; grid-template: subgrid / minmax(0, 1fr); min-width: 0; min-height: 0; }
+/* Several opponents: their names are above the one in front, and the boards turn like the walls of a room. */
+.table.many { grid-template-rows: auto auto 1fr 1.2fr auto 1.2fr 1fr auto; } .many .foe { touch-action: pan-y; } .many .foe .edge { cursor: grab; } .turning { perspective: 1100px; cursor: grabbing; } .turning .foe { will-change: transform, opacity; }
+@media (min-width: 761px) { .many .counts { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } }
+.chips { position: relative; z-index: 3; display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; background: var(--ink); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .chips[hidden] { display: none; }
+.chip { --near: 0; position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; padding: 4px 8px; background: none; box-shadow: none; color: var(--text); font-size: .85rem; } .chip::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--act); opacity: var(--near); scale: var(--near) 1; }
+.chip .avatar { flex: none; width: 26px; height: 26px; } .chip b { font-size: 1.15rem; } .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .chip.active { box-shadow: inset 5px 0 var(--act); } .chip:disabled { opacity: .45; } .chip.can { outline: 3px solid var(--act); outline-offset: -3px; } .chip.can.harm { outline-color: var(--harm); }
+.aim, .badges i.at { background: var(--harm); color: #210; font-style: normal; font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; } .aim { position: absolute; left: 50%; bottom: -4px; translate: -50% 0; z-index: 3; padding: 1px 6px; font-size: .72rem; max-width: 130%; overflow: hidden; text-overflow: ellipsis; }
 .row { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 0; padding: 4px 10px; flex-wrap: nowrap; }
 .row .card { height: min(100%, calc(var(--card) * 1.4)); width: auto; min-width: 0; flex: none; }
 /* A row with more than fits scrolls. The room above and below is for cards that step forward or are turned, which scrolling would cut off. */
@@ -111,24 +119,24 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 /* while something is to be chosen: what can be is lit, and the rest steps back */
 .choosing .card, .choosing .player { transition: rotate .22s, filter .18s; }
 .choosing :is(.row, .hand, .zone) .card:not(.can, .asker) { filter: brightness(.42) saturate(.6); }
-.choosing :is(.card, .player).can:not(.picked) { --ring: var(--act); animation: beckon 1.1s ease-in-out infinite alternate; } .choosing :is(.card, .player).can.harm:not(.picked), .choosing .player.can { --ring: var(--harm); }
+.choosing :is(.card, .player, .chip).can:not(.picked) { --ring: var(--act); animation: beckon 1.1s ease-in-out infinite alternate; } .choosing :is(.card, .player).can.harm:not(.picked), .choosing :is(.player.can, .chip.can.harm) { --ring: var(--harm); }
 .choosing .row .card.tapped.can { filter: brightness(.9); }
 @keyframes beckon { from { box-shadow: 0 0 0 3px var(--ring); } to { box-shadow: 0 0 0 5px var(--ring), 0 0 20px 6px var(--ring); } }
 .group { display: flex; height: 100%; align-items: center; flex: none; } .group .card + .card { margin-left: calc(var(--card) * -.72); }
 .edge { display: grid; grid-template-columns: 196px 1fr auto; align-items: center; gap: 10px; background: var(--deep); padding: 6px 10px; z-index: 2; }
-.edge:first-child .hand { height: calc(var(--card) * .56); }
+.foe .edge .hand { height: calc(var(--card) * .56); }
 .hand { display: flex; justify-content: center; min-width: 0; height: calc(var(--card) * 1.4); }
 .hand .card { flex: 0 1 auto; min-width: 0; width: var(--card); transition: translate .12s; } .hand .card:not(:last-child) { margin-right: max(-1.5vw, -14px); }
 .hand:not(.opp) .card:is(:hover, :focus-visible) { translate: 0 -14px; z-index: 3; }
 .hand.opp { --card: clamp(30px, 3.4vw, 48px); align-items: center; }
 .player { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--panel); padding: 6px 10px; min-width: 0; }
 .player .avatar { flex: none; width: 40px; height: 40px; } .player .life { flex: none; font-size: 1.9rem; line-height: 1; min-width: 2ch; text-align: center; } .player > span { display: grid; min-width: 0; } .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85rem; } .counts { color: var(--dim); font-size: .75rem; }
-.player { position: relative; } .player > .floating { position: absolute; left: 0; bottom: calc(100% + 10px); display: flex; gap: 7px; align-items: center; width: max-content; padding: 3px 8px; background: var(--deep); border: 2px solid var(--act); font-size: .9rem; } .player > .floating[hidden] { display: none; } .edge:first-child .player > .floating { bottom: auto; top: calc(100% + 10px); }
+.player { position: relative; } .player > .floating { position: absolute; left: 0; bottom: calc(100% + 10px); display: flex; gap: 7px; align-items: center; width: max-content; padding: 3px 8px; background: var(--deep); border: 2px solid var(--act); font-size: .9rem; } .player > .floating[hidden] { display: none; } .foe .edge .player > .floating { bottom: auto; top: calc(100% + 10px); }
 .player.active { box-shadow: inset 5px 0 var(--act); } .player.can { outline: 3px solid var(--harm); } .player.picked { outline-width: 5px; }
 .piles { display: flex; gap: 8px; } .pile { position: relative; width: 44px; height: 56px; padding: 0; background: #0004; border: 2px dashed var(--line); box-shadow: none; } .pile .card { --card: 40px; font-size: 0; pointer-events: none; } .pile .card .pt { display: none; }
 .pile > span { position: absolute; right: -4px; bottom: -4px; background: var(--deep); border: 1px solid var(--line); padding: 0 5px; font-size: .75rem; }
 .zone { display: flex; gap: 4px; align-items: center; padding: 3px; border: 2px solid var(--act); } .zone[hidden] { display: none; } .zone .card { --card: 42px; width: var(--card); font-size: 0; } .zone .card .pt { display: none; } .zone .badges { font-size: .7rem; }
-.edge:not(:first-child) .zone .card { --card: clamp(56px, 6vw, 84px); font-size: .5rem; }
+.edge.own .zone .card { --card: clamp(56px, 6vw, 84px); font-size: .5rem; }
 .card.leader { outline: 2px solid var(--act); outline-offset: -2px; }
 .middle { display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 50px; padding: 0 10px; border-block: 2px solid #0003; position: relative; }
 .middle.asking { background: var(--deep); border-color: var(--act); } .asking .phases li:not(.on) { display: none; }
@@ -200,8 +208,8 @@ textarea { font: .9rem/1.5 ui-monospace, monospace; color: inherit; background: 
   .hints label { padding: .5rem 0; } .hints input { width: 1.2rem; height: 1.2rem; vertical-align: -.2rem; margin-right: .3rem; accent-color: var(--act); }
   body { overflow: auto; }
   .duel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; } .duel aside { grid-template-rows: auto; border-left: 0; padding: 8px; } .duel aside > :not(.ask, .stack) { display: none; } .stack:empty { display: none; } .ask { min-height: 5.4rem; gap: 5px; }
-  .edge { grid-template-columns: auto 1fr auto; gap: 6px; padding: 4px; } .edge:not(:first-child) .zone .card { --card: 48px; } .pile { display: none; } .player { position: relative; flex-direction: column; padding: 4px 8px; gap: 0; } .who { max-width: 70px; } .counts { display: none; } .brief { display: grid; font-size: .66rem; line-height: 1.25; color: var(--dim); } .phases li { padding: 2px 5px; font-size: .65rem; }
-  .player > .floating, .edge:first-child .player > .floating { inset: auto 0 0; width: auto; height: 30px; padding: 0 3px; gap: 0 4px; flex-wrap: wrap; justify-content: center; align-content: center; font-size: .72rem; line-height: 14px; border-width: 1px; } .floating > b { display: none; }
+  .edge { grid-template-columns: auto 1fr auto; gap: 6px; padding: 4px; } .edge.own .zone .card { --card: 48px; } .pile { display: none; } .player { position: relative; flex-direction: column; padding: 4px 8px; gap: 0; } .who { max-width: 70px; } .counts { display: none; } .brief { display: grid; font-size: .66rem; line-height: 1.25; color: var(--dim); } .phases li { padding: 2px 5px; font-size: .65rem; }
+  .player > .floating, .foe .edge .player > .floating { inset: auto 0 0; width: auto; height: 30px; padding: 0 3px; gap: 0 4px; flex-wrap: wrap; justify-content: center; align-content: center; font-size: .72rem; line-height: 14px; border-width: 1px; } .floating > b { display: none; }
   .past button { grid-template-columns: 1fr auto auto; gap: .7rem; }
   .player .avatar { position: absolute; left: 6px; top: 6px; width: 26px; height: 26px; } .player .life { padding-left: 28px; }
   .portrait { gap: .8rem; align-items: start; } .portrait > .avatar { width: 128px; height: 128px; } .inks { gap: .5rem; } .inks label { flex-direction: column; gap: .2rem; font-size: .85rem; } .creatures { grid-template-columns: repeat(5, 1fr); }

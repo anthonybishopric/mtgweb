@@ -3,6 +3,10 @@
 // that breaks. It plays as guests, who leave when it is done.
 //
 //	go run ./cmd/soak -url https://mtgweb.example.com -think 3s,20s -for 20m
+//
+// It can also fill the seats of a lobby, to play with people or to try the page:
+//
+//	go run ./cmd/soak -join ABC234 -deck "precon:Draconic Destruction" -think 1s,1s
 package main
 
 import (
@@ -37,6 +41,8 @@ var (
 	slow   = flag.Duration("slow", time.Second, "tell of answers that take longer")
 	hung   = flag.Duration("hung", 60*time.Second, "give up on an answer after this long")
 	set    = flag.String("set", "", "code of the set to play sealed with; any if empty")
+	join   = flag.String("join", "", "code of a lobby to play in instead")
+	deck   = flag.String("deck", "Red", "what to play with there, as the page names it")
 )
 
 type person struct {
@@ -80,6 +86,31 @@ func (p *person) post(path string, in, out any) error {
 		return json.Unmarshal(raw, out)
 	}
 	return nil
+}
+
+// meet sits in a lobby and is ready whenever that is asked for.
+func (p *person) meet(ctx context.Context, last string) (string, error) {
+	for ctx.Err() == nil {
+		var v struct {
+			T, Game string
+			You     int
+			Seats   []*struct{ Ready bool }
+		}
+		if err := p.post("/api/lobby/"+*join+"/enter", map[string]any{}, &v); err != nil {
+			return "", err
+		}
+		if v.T != "lobby" {
+			return "", fmt.Errorf("the lobby is %s", v.T)
+		}
+		if v.Game != "" && v.Game != last {
+			return v.Game, nil
+		}
+		if v.Game == "" && !v.Seats[v.You].Ready {
+			p.post("/api/lobby/"+*join, map[string]any{"ready": map[string]string{"deck": *deck}}, nil)
+		}
+		time.Sleep(500 * time.Millisecond)
+	}
+	return "", ctx.Err()
 }
 
 // next finds a game to play: that of an event against the computer.
@@ -126,7 +157,10 @@ type message struct {
 // play plays a game to its end over as many connections as that takes.
 func (p *person) play(ctx context.Context, game string) error {
 	db := data.Load().DB
-	ais := [2]*ai.Player{{Seat: 0, Budget: 60 * time.Millisecond}, {Seat: 1, Budget: 60 * time.Millisecond}}
+	var ais []*ai.Player
+	for i := range engine.MaxPlayers {
+		ais = append(ais, &ai.Player{Seat: i, Budget: 60 * time.Millisecond})
+	}
 	first := true
 	for ctx.Err() == nil {
 		start := time.Now()
@@ -158,7 +192,7 @@ func (p *person) play(ctx context.Context, game string) error {
 	return nil
 }
 
-func (p *person) sit(ctx context.Context, ws *websocket.Conn, db *engine.DB, ais [2]*ai.Player) (over bool, err error) {
+func (p *person) sit(ctx context.Context, ws *websocket.Conn, db *engine.DB, ais []*ai.Player) (over bool, err error) {
 	in, broken := make(chan message, 64), make(chan error, 1)
 	go func() { // reads all the time, as a browser does, or pings would not be answered
 		for {
@@ -265,9 +299,14 @@ func main() {
 				return
 			}
 			defer p.post("/api/signout", map[string]any{}, nil)
-			event := ""
+			event, game := "", ""
 			for ctx.Err() == nil {
-				game, err := p.next(&event)
+				var err error
+				if *join != "" {
+					game, err = p.meet(ctx, game)
+				} else {
+					game, err = p.next(&event)
+				}
 				if err == nil {
 					p.say("plays %s, thinking for %v", game, p.think)
 					err = p.play(ctx, game)

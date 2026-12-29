@@ -8,6 +8,7 @@
 //	make e2e ARGS="-phone commander"
 //	make e2e ARGS=constructed   an imported Commander deck: fixing it, and a game against a precon
 //	make e2e ARGS=people        a game against somebody who does not show up
+//	make e2e ARGS=table         a game of four; "-others 2 table" for three
 package main
 
 import (
@@ -39,6 +40,7 @@ var (
 	chrome = flag.String("chrome", "", "browser to run, if it is not found by itself")
 	db     = flag.String("db", "", "database to use, such as a postgres:// address; a new file if empty")
 	phone  = flag.Bool("phone", false, "use a screen the size of a phone's")
+	others = flag.Int("others", 3, "how many opponents there are at the table")
 	faults int
 )
 
@@ -102,14 +104,14 @@ const move = `(()=>{
 	if(dl){const c=dl.querySelector('.grid .card:not(.picked)');if(c&&(dl.querySelector('.main').disabled||!dl.querySelector('.picked'))){c.click();}
 		dl.querySelector('.buttons button:not(:disabled)').click();return 'dialog '+p}
 	const b=[...document.querySelectorAll('.ask .buttons button:not(:disabled)')];
-	if(!b.length&&!document.querySelector('.can'))return 'wait '+p;
+	if(!b.length&&!document.querySelector('.can')||/^You are out/.test(p))return 'wait '+p;
 	const all=b.find(x=>x.textContent==='Select all'); if(all){all.click();if(!window.stepped){window.stepped=1;return 'chose attackers'}document.querySelector('.ask .main').click();return 'attack'}
 	if(!window.lit&&document.querySelector('.choosing .can:not(.picked)')){window.lit=1;return 'targets are lit'}
 	if(/^Your main/.test(p)){const c=[...document.querySelectorAll('.zone .card.can'),...document.querySelectorAll('.hand:not(.opp) .card.can')].find(c=>!window.tried?.includes(c.dataset.id+p)); if(c){(window.tried??=[]).push(c.dataset.id+p);const z=c.closest('.zone');c.click();return (z?'command ':'play ')+c.getAttribute('aria-label')}}
 	const m=[...document.querySelectorAll('.ask .main')].at(-1); // what is chosen looks like it too, but comes before
 	const more=m?.disabled&&b.find(x=>!x.matches('.main,.quiet')); if(more){more.click();return p+' > '+more.textContent}
 	if(m&&!m.disabled){m.click();return p+' > '+m.textContent}
-	const t=document.querySelector('.can.harm:not(.mine):not(.picked)')||document.querySelector('.can.mine:not(.picked)')||document.querySelector('.player.can')||document.querySelector('.can:not(.picked)');
+	const t=document.querySelector('.can.harm:not(.mine,.chip,.picked)')||document.querySelector('.can.mine:not(.picked)')||document.querySelector('.player.can')||document.querySelector('.can:not(.picked,.chip)');
 	if(t){t.click();return p+' > picked'}
 	b[0]?.click();return p+' > '+b[0]?.textContent;
 })()`
@@ -125,20 +127,23 @@ func duel(name string) {
 		if r != last {
 			fmt.Println(" ", r)
 			still = 0
-		} else if still++; still > 60 {
+		} else if still++; still > 60 && name != "table" || still > 400 {
 			shot("stuck")
 			fail("stuck at %q", r)
 		}
 		last = r
 		time.Sleep(200 * time.Millisecond)
+		if strings.HasPrefix(r, "dialog You are out") {
+			shot(name + "-out")
+		}
 		switch r {
 		case "chose attackers", "targets are lit":
 			seen(name, r)
 		}
-		if i == 20 || i == 80 {
+		if i == 20 || i == 80 || name == "table" && i%120 == 0 {
 			shot(fmt.Sprintf("%s-%d", name, i))
 		}
-		if i == 60 && js(`!document.querySelector('dialog')`) == "true" {
+		if i == 60 && name != "table" && js(`!document.querySelector('dialog')`) == "true" {
 			floating(name)
 		}
 		if i == 80 && *phone {
@@ -179,7 +184,7 @@ func seen(name, what string) {
 func byHand() bool {
 	const land = `[...document.querySelectorAll('.lands')].at(-1).querySelectorAll('.card.tap:not(.can)')`
 	const lands = `[...` + land + `].filter(c=>/^(Plains|Island|Swamp|Mountain|Forest)/.test(c.textContent.trim()))`
-	const pips = `document.querySelectorAll('.edge:not(:first-child) .floating:not([hidden]) .pip').length`
+	const pips = `document.querySelectorAll('.edge.own .floating:not([hidden]) .pip').length`
 	id := js(`!document.querySelector('dialog')&&/^Your main/.test(document.querySelector('.prompt').textContent)&&!` + pips + `&&` + lands + `.find(c=>!c.classList.contains('tapped'))?.dataset.id||''`)
 	if id == "" || id == "false" {
 		return false
@@ -696,12 +701,12 @@ func friendly(post func(path, body string) string) {
 	seat := func(n int, has string) {
 		wait(fmt.Sprintf(`document.querySelectorAll('.seat')[%d]?.innerText.includes(%q)`, n, has))
 	}
-	click("Play against a friend")
+	click("Play with friends")
 	at("/friend/", `document.querySelector('#link')`)
 	if js(`document.querySelector('#link').value===location.href`) != "true" {
 		fail("the link is not the address")
 	}
-	seat(1, "Not here yet")
+	seat(1, "Empty seat")
 	shot("lobby-alone")
 	code := strings.TrimPrefix(js(`location.pathname`), "/friend/")
 	lobby := "/api/lobby/" + code
@@ -721,7 +726,7 @@ func friendly(post func(path, body string) string) {
 	wait(`document.querySelector('#long').checked`)
 	time.Sleep(300 * time.Millisecond)
 	click("I’m ready")
-	seat(0, "Waiting for Absent")
+	seat(0, "Waiting for the others")
 	wait(`[...document.querySelectorAll('.seat img')].every(i=>i.naturalWidth===128)`)
 	shot("lobby")
 	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
@@ -731,7 +736,7 @@ func friendly(post func(path, body string) string) {
 	seat(0, "Choose a deck")
 	post(lobby, `{"ready":{"deck":"precon:Token Triumph"}}`)
 	seat(1, "Ready, but away")
-	click("I’m ready")
+	click("Start with 2 players")
 	at("/game/", `document.querySelectorAll('.zone .card').length===2&&[...document.querySelectorAll('.life')].every(x=>x.textContent==='40')`)
 	wait(`document.querySelector('.player.me img').dataset.look.startsWith('dragon-ff00aa')&&document.querySelector('.player.me img').naturalWidth===128`)
 	shot("friend-game")
@@ -756,11 +761,19 @@ func friendly(post func(path, body string) string) {
 	js(`document.querySelector('#name').value='Tester'`)
 	click("Begin")
 	seat(1, "Absent")
-	js(`(async()=>{const u=await import('/js/util.js');await u.api('signout',{});await u.api('session',{name:'Third'});location.reload()})()`)
+	next := func(name string) {
+		js(`(async()=>{const u=await import('/js/util.js');await u.api('signout',{});await u.api('session',{name:'` + name + `'});location.reload()})()`)
+	}
+	for _, n := range []string{"Third", "Fourth"} {
+		next(n)
+		seat(0, n+" (you)")
+	}
+	shot("four")
+	next("Fifth")
 	wait(`/lobby is full/.test(document.body.innerText)`)
 	shot("full")
 	click("Open your own lobby")
-	seat(1, "Not here yet")
+	seat(1, "Empty seat")
 	click("Leave")
 	wait(`document.querySelector('.home')`)
 	post("/api/lobby/"+l.Code+"/leave", `{}`)
@@ -805,6 +818,88 @@ func people(addr string) {
 	}
 	js(`window.test.close()`)
 	wording()
+}
+
+// table plays Commander with two or three others, who are played by the computer.
+func table(addr string) {
+	click("Play with friends")
+	at("/friend/", `document.querySelector('#link')`)
+	js(`document.querySelector('input[value=commander]').checked||document.querySelector('input[value=commander]').click()`)
+	wait(`[...document.querySelector('#deck').options].some(o=>o.value==='precon:Draconic Destruction')`)
+	js(`(()=>{const d=document.querySelector('#deck');d.value='precon:Draconic Destruction';d.dispatchEvent(new Event('change'))})()`)
+	code := strings.TrimPrefix(js(`location.pathname`), "/friend/")
+	crowd := exec.Command("bin/soak", "-url", "http://"+addr, "-join", code, "-deck", "precon:Token Triumph", "-think", strings.TrimSuffix(strings.Repeat("300ms,", *others), ","), "-for", "20m")
+	crowd.Stdout, crowd.Stderr = os.Stderr, os.Stderr
+	if err := crowd.Start(); err != nil {
+		fail("%v", err)
+	}
+	stops = append(stops, func() { crowd.Process.Kill() })
+	wait(fmt.Sprintf(`document.querySelectorAll('.seat.sure').length===%d`, *others))
+	shot("lobby-four")
+	click(fmt.Sprintf("Start with %d players", *others+1))
+	at("/game/", `document.querySelectorAll('.chip').length===`+fmt.Sprint(*others)+`&&document.querySelectorAll('.foe').length===`+fmt.Sprint(*others))
+	time.Sleep(time.Second)
+	shot("table")
+	front := func() string { return js(`document.querySelector('.chip[aria-pressed=true] span').textContent`) }
+	still := `!document.querySelector('.turning')`
+	if js(`(()=>{const b=document.querySelector('.foe:not([style*=hidden])');b.id='b0';return true})()`) != "true" {
+		fail("nobody is in front")
+	}
+	// Dragging the opponent's row turns to the next, following the finger.
+	var x, y, w float64
+	fmt.Sscan(js(`(()=>{const r=document.querySelector('#b0 .edge').getBoundingClientRect();return [r.left+r.width*.7,r.top+r.height/2,r.width].join(' ')})()`), &x, &y, &w)
+	was := front()
+	down, over, up := func() {}, func(float64) {}, func() {}
+	if *phone {
+		down = func() { touch(input.TouchStart, &input.TouchPoint{X: x, Y: y}) }
+		over = func(d float64) { touch(input.TouchMove, &input.TouchPoint{X: x + d, Y: y}) }
+		up = func() { touch(input.TouchEnd) }
+	} else {
+		mouse := func(t input.MouseType, d float64) {
+			if err := chromedp.Run(ctx, input.DispatchMouseEvent(t, x+d, y).WithButton(input.Left).WithClickCount(1)); err != nil {
+				fail("%v", err)
+			}
+		}
+		far := 0.0
+		down = func() { mouse(input.MousePressed, 0) }
+		over = func(d float64) { far = d; mouse(input.MouseMoved, d) }
+		up = func() { mouse(input.MouseReleased, far) }
+	}
+	drag := func(share float64, name string) {
+		down()
+		for i := 1; i <= 12; i++ {
+			over(w * share * float64(i) / 12)
+			time.Sleep(20 * time.Millisecond)
+		}
+		if js(still) == "true" {
+			shot("stuck")
+			fail("the table does not turn")
+		}
+		shot(name)
+		time.Sleep(150 * time.Millisecond) // it rests before it is let go
+		up()
+		wait(still)
+	}
+	drag(-0.55, "turning")
+	if front() == was {
+		fail("dragging does not turn to another opponent")
+	}
+	drag(0.55, "turning-back")
+	if n := front(); n != was {
+		fail("turning back shows %s instead of %s", n, was)
+	}
+	drag(-0.2, "turning-little")
+	if n := front(); n != was {
+		fail("a small drag turns to %s", n)
+	}
+	js(`document.querySelector('.chip[aria-pressed=false]').click()`)
+	time.Sleep(100 * time.Millisecond)
+	wait(still)
+	if front() == was {
+		fail("a click on a name does not turn there")
+	}
+	fmt.Println("looked around")
+	duel("table")
 }
 
 func main() {
@@ -891,6 +986,8 @@ func main() {
 		sixty()
 	case "people":
 		people(addr)
+	case "table":
+		table(addr)
 	default:
 		limited()
 	}

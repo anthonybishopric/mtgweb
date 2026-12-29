@@ -20,6 +20,7 @@ import:
 
 # Play in a real browser (Chrome): make e2e, or make e2e ARGS=adventure
 e2e: all
+	go build -o bin/soak ./cmd/soak
 	cd e2e && go build -o ../bin/e2e .
 	./bin/e2e $(ARGS)
 

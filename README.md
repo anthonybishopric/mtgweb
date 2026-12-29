@@ -2,7 +2,7 @@
 
 Magic in the browser, with a Go server that keeps every game. Draft any booster
 set or a Commander cube against seven computer players, walk an overworld and duel what you meet, or
-play a friend in a lobby that you share by its link. It is a port of parts of
+play with up to three friends in a lobby that you share by its link. It is a port of parts of
 [Forge](https://github.com/Card-Forge/forge).
 
 ## Run it
@@ -97,10 +97,13 @@ Archidekt deck, a copy of a precon, or one built from nothing. (Moxfield refuses
 Unfinished decks can be kept, but only decks of the right size, colors and numbers can be played. Banned
 cards are pointed out, not refused. The computer plays any of one's decks or a precon, one on one.
 
-Two people can play each other. `/friend` opens a lobby, and its link brings in the other person. Both
-see what is played, which either can change: Commander (their own decks or precons), drafted, adventure and
-starter decks, or decks from a Commander cube. The game starts when both are ready. Lobbies are only kept
-in memory, so a restart of the server closes them; games go on.
+Two to four people can play together, each against all. `/friend` opens a lobby, and its link brings in the
+others. They all see what is played, which anyone can change: Commander (their own decks or precons), drafted, adventure and
+starter decks, or decks from a Commander cube. The game starts when everybody there is ready. Lobbies are only kept
+in memory, so a restart of the server closes them; games go on. With several opponents, one board is in front, and dragging their row left or right
+turns to the next. To try it alone, let the computer take the other seats of a lobby:
+
+    go run ./cmd/soak -join CODE -deck "precon:Draconic Destruction" -think 1s,1s,1s
 
 `data/commander.json.gz` holds the precons and the ban list from Forge, and how popular cards are, from
 Scryfall. A similar popular card stands in for each card of a precon that is not supported. To make it again:

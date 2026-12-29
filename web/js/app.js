@@ -30,7 +30,7 @@ async function home({ screen }) {
       btn('Past drafts', () => go('/decks')),
       adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => go('/adventure')),
       btn(adv ? 'Start a new adventure' : 'Start an adventure', () => go('/adventure/new')),
-      btn('Play against a friend', () => go('/friend')),
+      btn('Play with friends', () => go('/friend')),
       ...(me.games || []).filter(g => g !== adv?.duel?.game).slice(0, 5).map(g => btn('Rejoin game ' + g.slice(0, 4), () => go('/game/' + g)))),
   ));
 }
@@ -167,8 +167,8 @@ guard(async () => {
     { path: /^\/constructed\/([\w-]+)\/edit$/, show: built('edit'), title: 'Edit deck', up: '/constructed' },
     { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },
     { path: /^\/account$/, show: page => account(page, config), title: 'Your account' },
-    { path: /^\/friend$/, show: newLobby, title: 'Play against a friend' },
-    { path: /^\/friend\/(\w+)$/, show: friend, title: 'Play against a friend' },
+    { path: /^\/friend$/, show: newLobby, title: 'Play with friends' },
+    { path: /^\/friend\/(\w+)$/, show: friend, title: 'Play with friends' },
     { path: /^\/adventure$/, show: map, title: 'Adventure' },
     { path: /^\/adventure\/new$/, show: newAdventure, title: 'New adventure' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
