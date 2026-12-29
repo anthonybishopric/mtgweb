@@ -74,9 +74,9 @@ func (g *Game) single(rc *rctx, rs []Ref, prompt string) []Ref {
 	return g.chooseRef(Decision{Player: rc.you, Why: "player", Prompt: prompt, Min: 1, Max: 1, Source: &rc.src}, rs)
 }
 
-// defends is the player who is under attack when that player, their planeswalker,
+// Defends is the player who is under attack when that player, their planeswalker,
 // or a battle that they protect is.
-func (g *Game) defends(r Ref) int {
+func (g *Game) Defends(r Ref) int {
 	if len(g.S.Players) == 2 {
 		return 1 - g.S.Active
 	}
@@ -105,7 +105,7 @@ func (g *Game) defending() (out []int) {
 		return []int{1 - g.S.Active}
 	}
 	for _, p := range g.S.Foes(g.S.Active) {
-		if slices.ContainsFunc(g.S.Attacks, func(a Attack) bool { return g.defends(a.Target) == p }) {
+		if slices.ContainsFunc(g.S.Attacks, func(a Attack) bool { return g.Defends(a.Target) == p }) {
 			out = append(out, p)
 		}
 	}
@@ -123,11 +123,11 @@ func (g *Game) defender(rc *rctx, triggered bool) []Ref {
 			return nil
 		}
 		if i := g.attackIndex(r.I); i >= 0 {
-			return []Ref{PlayerRef(g.defends(g.S.Attacks[i].Target))}
+			return []Ref{PlayerRef(g.Defends(g.S.Attacks[i].Target))}
 		}
 		for i := len(g.S.Past) - 1; i >= 0; i-- { // it has left combat since
 			if e := &g.S.Past[i]; e.Mode == "Attacks" && e.Card.I == r.I {
-				return []Ref{PlayerRef(g.defends(*e.Target))}
+				return []Ref{PlayerRef(g.Defends(*e.Target))}
 			}
 		}
 		return nil
@@ -135,7 +135,7 @@ func (g *Game) defender(rc *rctx, triggered bool) []Ref {
 	if rc.it != nil && rc.it.Trig != nil {
 		switch e := rc.it.Trig; e.Mode {
 		case "Attacks", "AttackersDeclaredOneTarget":
-			return []Ref{PlayerRef(g.defends(*e.Target))}
+			return []Ref{PlayerRef(g.Defends(*e.Target))}
 		case "Blocks":
 			if out := attacked(e.Target); out != nil {
 				return out
@@ -226,7 +226,7 @@ func (g *Game) leaves(p int, why string) {
 		return e.Ctl == p+1 || e.Ref == PlayerRef(p) || e.Ref.K == "c" && s.Cards[e.Ref.I].Owner == p || e.By == p && (e.Until == "next" || e.Until == "nextup" || e.Until == "nextstep" || e.Until == "nextend")
 	})
 	s.Attacks = slices.DeleteFunc(slices.Clone(s.Attacks), func(a Attack) bool {
-		return s.Cards[a.Card.I].Owner == p || g.defends(a.Target) == p
+		return s.Cards[a.Card.I].Owner == p || g.Defends(a.Target) == p
 	})
 	for i := range s.Cards {
 		if c := &s.Cards[i]; c.Owner == p && c.Zone != NoZone {

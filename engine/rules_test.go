@@ -16,10 +16,16 @@ type side struct {
 // board starts a game in player 0's first main phase with the given cards.
 func board(t *testing.T, a, b side) *Game {
 	t.Helper()
+	return round(t, a, b)
+}
+
+// round is board for any number of players: Ann, Bob, Cat and Dan.
+func round(t *testing.T, sides ...side) *Game {
+	t.Helper()
 	db := data.Load().DB
-	s := &State{Turn: 3, Phase: Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1, Players: make([]Player, 2)}
-	for p, x := range []side{a, b} {
-		s.Players[p] = Player{Name: []string{"Ann", "Bob"}[p], Life: 20, LandsLeft: 1, Full: x.full}
+	s := &State{Turn: 3, Phase: Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1, Players: make([]Player, len(sides))}
+	for p, x := range sides {
+		s.Players[p] = Player{Name: []string{"Ann", "Bob", "Cat", "Dan"}[p], Life: 20, LandsLeft: 1, Full: x.full}
 		add := func(names []string, z Zone) (ids []int) {
 			for _, n := range names {
 				if db.Get(n).Name != n {

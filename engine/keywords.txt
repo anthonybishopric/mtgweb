@@ -230,7 +230,8 @@ SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | 
 SVar:@X:Count$CardPower
 # Melee
 T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ @Do | TriggerDescription$ Melee
-SVar:@Do:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1
+SVar:@Do:DB$ Pump | Defined$ Self | NumAtt$ @N | NumDef$ @N
+SVar:@N:PlayerCountPropertyYou$OpponentsAttackedThisCombat
 # Dethrone
 T:Mode$ Attacks | ValidCard$ Card.Self | Attacked$ Player.withMostLife | Execute$ @Grow | TriggerDescription$ Dethrone
 SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
@@ -304,6 +305,9 @@ SVar:@Back:DB$ GenericChoice | Choices$ @Pay | FallbackAbility$ @Gone
 SVar:@Pay:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Hand | UnlessCost$ $1 | UnlessPayer$ You | UnlessSwitched$ True | SubAbility$ @Gone
 SVar:@Gone:DB$ ChangeZone | Defined$ Self | Origin$ Graveyard | Destination$ Exile
 # Myriad
+T:Mode$ Attacks | ValidCard$ Card.Self | CheckSVar$ @N | SVarCompare$ GE2 | Execute$ @Do | TriggerDescription$ Myriad
+SVar:@Do:DB$ Myriad
+SVar:@N:PlayerCountOpponents$Amount
 # Increment
 T:Mode$ SpellCast | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ TriggeredCard$CastTotalManaSpent | SVarCompare$ GT@Low | Execute$ @Grow | TriggerDescription$ Increment
 SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1

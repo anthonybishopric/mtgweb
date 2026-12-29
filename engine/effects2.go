@@ -119,6 +119,16 @@ func init() {
 			g.addEffect(Effect{Ref: g.ref(id), KW: Detained | CantAttack | CantBlock}, rc, a.cloneWith("Duration", "UntilYourNextTurn"))
 		}
 	})
+	api("Myriad", "", func(g *Game, rc *rctx, a *Ability) { // a copy for each opponent who is not the one it attacks
+		def, fx := g.copiedFrom(rc.src)
+		var made []int
+		for _, p := range g.S.Foes(rc.you) {
+			if at := PlayerRef(p); !slices.Contains(g.defender(rc, true), at) && g.yes(rc.you, "may", g.name(rc.src.I)+": attack "+g.S.Players[p].Name+" with a copy?", rc.src, false) {
+				made = append(made, g.makeTokens(def, 1, rc.you, enterOpts{tapped: true, attacked: true, at: &at, fx: fx})...)
+			}
+		}
+		g.atEnd(rc, "ExileCombat", g.refs(made))
+	})
 	api("Clash", "WinSubAbility,OtherwiseSubAbility:sub", func(g *Game, rc *rctx, a *Ability) {
 		opp := g.pickFoe(rc.you, g.name(rc.src.I)+": clash with whom?", rc.src)
 		score := [MaxPlayers]int{-1, -1, -1, -1}

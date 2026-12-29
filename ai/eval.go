@@ -199,10 +199,13 @@ func score(g *engine.Game, p int) int {
 		switch s.Winner {
 		case p:
 			return 1000000 - s.Turn*100
-		case 1 - p:
-			return -1000000 + s.Turn*100
+		case -1:
+			return 0
 		}
-		return 0
+		return -1000000 + s.Turn*100
+	}
+	if s.Players[p].Out {
+		return -1000000 + s.Turn*100
 	}
 	title := func(who int) int {
 		if who == p+1 {
@@ -212,23 +215,32 @@ func score(g *engine.Game, p int) int {
 		}
 		return 0
 	}
-	v := title(s.Monarch) + title(s.Holder) + lifeValue(s.Players[p].Life) - lifeValue(s.Players[1-p].Life)
-	v += (s.Players[1-p].Poison - s.Players[p].Poison) * 40
+	// The others' boards count against p. With several of them each counts for less,
+	// as they are in each other's way too, and one who is out is good news.
+	theirs, foes := 0, s.Foes(p)
+	v := title(s.Monarch) + title(s.Holder) + lifeValue(s.Players[p].Life) - s.Players[p].Poison*40
 	for _, id := range s.Players[p].Hand {
 		v += heldValue(g, id)
 	}
-	for _, id := range s.Players[1-p].Hand {
-		v -= heldValue(g, id)
+	for _, q := range foes {
+		theirs += lifeValue(s.Players[q].Life) - s.Players[q].Poison*40
+		for _, id := range s.Players[q].Hand {
+			theirs += heldValue(g, id)
+		}
 	}
 	for _, m := range s.Commanders { // one that can be cast again is like a card in hand, but for the tax
 		if m.ID < 0 {
 			continue
 		}
 		if c := &s.Cards[m.ID]; c.Zone == engine.CommandZone {
-			v += (75 - 10*min(m.Casts, 5)) * (1 - 2*(c.Owner^p))
+			if x := 75 - 10*min(m.Casts, 5); c.Owner == p {
+				v += x
+			} else {
+				theirs += x
+			}
 		}
 	}
-	lands := [2]int{}
+	lands := [engine.MaxPlayers]int{}
 	for _, id := range s.Field {
 		c := s.Cards[id].Ctrl
 		x := permanentValue(g, id)
@@ -242,8 +254,11 @@ func score(g *engine.Game, p int) int {
 		if c == p {
 			v += x
 		} else {
-			v -= x
+			theirs += x
 		}
 	}
-	return v
+	if n := len(s.Players); n > 2 {
+		return v - theirs*2/n + 250*(n-1-len(foes))
+	}
+	return v - theirs
 }

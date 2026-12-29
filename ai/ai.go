@@ -191,9 +191,12 @@ func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []a
 	first = false
 	f.ClearAnswers()
 	f.Skip = true
-	end := f.S.Turn + 1
-	if f.S.Active != a.Seat {
+	end := f.S.Turn + len(f.S.Foes(a.Seat))
+	if f.S.Active != a.Seat { // until it is its own turn
 		end = f.S.Turn
+		for p := f.S.After(f.S.Active); p != a.Seat && p != f.S.Active; p = f.S.After(p) {
+			end++
+		}
 	}
 	start := time.Now()
 	guesses := 2
@@ -606,6 +609,12 @@ func instinct(g *engine.Game, d *engine.Decision) engine.Answer {
 			p = g.Chars(d.Source.I).P
 		}
 		best, top := 0, 0
+		for i, o := range d.Options {
+			if o.Ref != nil && *o.Ref == engine.PlayerRef(prey(g, d.Player)) {
+				best = i
+				break
+			}
+		}
 		for i, o := range d.Options {
 			if o.Ref != nil && o.Ref.K == "c" {
 				if n := s.Cards[o.Ref.I].Counters["LOYALTY"]; n > 0 && n <= p && permanentValue(g, o.Ref.I) > top {

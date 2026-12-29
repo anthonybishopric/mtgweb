@@ -37,6 +37,24 @@ func strikes(g *engine.Game, atk, blk int) (atkDies, blkDies bool) {
 	return
 }
 
+// prey is the opponent that player p would attack: the one who is the easiest to
+// finish, going by their life and what they could block with.
+func prey(g *engine.Game, p int) int {
+	best, least := g.S.After(p), 1<<30
+	for _, q := range g.S.Foes(p) {
+		v := 2 * g.S.Players[q].Life
+		for _, id := range g.S.Field {
+			if c := &g.S.Cards[id]; c.Ctrl == q && !c.Tapped && g.Chars(id).Is("Creature") {
+				v += 2 + g.Chars(id).T
+			}
+		}
+		if v < least {
+			best, least = q, v
+		}
+	}
+	return best
+}
+
 // chooseAttackers follows Forge's AiAttackController: each attacker is judged
 // against the creatures that could block it, and the aggression level says how
 // good the outcome must be. 0 attacks with nothing and 5 with everything.
@@ -45,8 +63,9 @@ func chooseAttackers(g *engine.Game, p int, ids []int, aggression int) (out []in
 		return ids
 	}
 	var blockers []int
+	foe := prey(g, p)
 	for _, id := range g.S.Field {
-		if g.S.Cards[id].Ctrl != p && g.Chars(id).Is("Creature") && !g.S.Cards[id].Tapped {
+		if g.S.Cards[id].Ctrl == foe && g.Chars(id).Is("Creature") && !g.S.Cards[id].Tapped {
 			blockers = append(blockers, id)
 		}
 	}
@@ -108,7 +127,7 @@ func overwhelming(g *engine.Game, p int, ids []int, blockers int) bool {
 			dmg += max(0, g.Chars(a).P)
 		}
 	}
-	return dmg >= g.S.Players[1-p].Life
+	return dmg >= g.S.Players[prey(g, p)].Life
 }
 
 // attacks lists the attacks worth playing forward, in the order to do so: on a
@@ -165,7 +184,9 @@ func chooseBlocks(g *engine.Game, d *engine.Decision, caution int) (pairs [][2]i
 	}
 	var atk []int
 	for _, a := range s.Attacks {
-		atk = append(atk, a.Card.I)
+		if len(s.Players) == 2 || g.Defends(a.Target) == d.Player {
+			atk = append(atk, a.Card.I)
+		}
 	}
 	slices.SortStableFunc(atk, func(a, b int) int { return creatureValue(g, b) - creatureValue(g, a) })
 	incoming := func() (n int) {

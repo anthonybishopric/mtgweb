@@ -220,9 +220,14 @@ func init() {
 		}
 	})
 	api("LoseLife", "LifeAmount:num", func(g *Game, rc *rctx, a *Ability) {
-		n := g.amount(rc, a.P["LifeAmount"])
+		n, sum := g.amount(rc, a.P["LifeAmount"]), 0
 		for _, p := range g.players(rc, a, "You") {
+			was := g.S.Players[p].Lost
 			g.loseLife(p, n)
+			sum += g.S.Players[p].Lost - was
+		}
+		if _, ok := g.rcDef(rc).SVars["AFLifeLost"]; ok { // "you gain life equal to the life lost this way"
+			g.setVar(rc.src, "AFLifeLost", sum)
 		}
 	})
 	api("SetLife", "LifeAmount:num", func(g *Game, rc *rctx, a *Ability) {
@@ -1143,7 +1148,7 @@ func init() {
 	})
 	api("TwoPiles", "DefinedCards:who Zone:zone ValidCards:valid Separator,Chooser:who ChosenPile,UnchosenPile:sub FaceDown:One", func(g *Game, rc *rctx, a *Ability) {
 		who := func(p string, def int) int {
-			for _, r := range g.defined(rc, a.P[p]) {
+			for _, r := range g.single(rc, g.defined(rc, a.P[p]), ternary(p == "Chooser", "Who chooses a pile?", "Who makes the piles?")) {
 				if r.K == "p" {
 					return r.I
 				}

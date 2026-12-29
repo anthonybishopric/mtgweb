@@ -343,7 +343,7 @@ func (g *Game) blocks(p int) {
 		}
 		var can []int
 		for _, a := range s.Attacks {
-			if g.defends(a.Target) == p && g.CanBlock(id, a.Card.I) {
+			if g.Defends(a.Target) == p && g.CanBlock(id, a.Card.I) {
 				can = append(can, a.Card.I)
 			}
 		}
@@ -392,7 +392,7 @@ func (g *Game) blocks(p int) {
 		}
 		for i := range s.Attacks { // attackers that must be blocked by something
 			a := &s.Attacks[i]
-			if !g.Chars(a.Card.I).Has(LureOne) || len(a.Blockers) > 0 || len(busy) >= most || g.defends(a.Target) != p {
+			if !g.Chars(a.Card.I).Has(LureOne) || len(a.Blockers) > 0 || len(busy) >= most || g.Defends(a.Target) != p {
 				continue
 			}
 			if lo, _ := g.blockLimits(a.Card.I); lo > 1 {
@@ -433,7 +433,7 @@ func (g *Game) settleBlocks() {
 	g.touch()
 	for _, a := range slices.Clone(s.Attacks) {
 		for _, b := range a.Blockers {
-			g.fire(Event{Mode: "Blocks", Card: refp(b), Target: refp(a.Card), Player: g.defends(a.Target)})
+			g.fire(Event{Mode: "Blocks", Card: refp(b), Target: refp(a.Card), Player: g.Defends(a.Target)})
 			g.trigger(Event{Mode: "AttackerBlockedByCreature", Card: refp(a.Card), Target: refp(b), Player: s.Active})
 		}
 		g.fire(Event{Mode: ternary(a.Blocked, "AttackerBlocked", "AttackerUnblocked"), Card: refp(a.Card), Player: s.Active, N: len(a.Blockers), Cards: a.Blockers})
