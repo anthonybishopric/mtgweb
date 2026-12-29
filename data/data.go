@@ -93,6 +93,18 @@ var Commander = sync.OnceValue(func() (c CommanderData) {
 	return
 })
 
+//go:embed standard.json.gz
+var standard []byte
+
+// Standard is decks from tournaments of that format, the most played kinds
+// first; see cmd/standard-import.
+var Standard = sync.OnceValue(func() (l []limited.Listed) {
+	if err := json.Unmarshal([]byte(unzip(standard)), &l); err != nil {
+		panic(err)
+	}
+	return
+})
+
 type Cards struct {
 	DB     *engine.DB
 	Rarity map[string]string // C, U, R, M, or L for basic lands

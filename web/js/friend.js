@@ -6,18 +6,21 @@ import { avatar, dress } from './avatar.js';
 const leadNames = l => (l || []).map(x => x.name).join(' and ');
 const KINDS = {
   commander: ['Commander', 'Decks of 100 cards, 40 life'],
+  sixty: ['60-card constructed', 'Your own or tournament decks, 20 life'],
   regular: ['Drafted and starter decks', '20 life'],
   cube: ['Commander cube', 'Decks drafted from a cube, 40 life'],
 };
 
 export async function friend({ screen, current, onLeave }, code) {
-  const [{ decks }, player, { mine: brews, precons }, drafted] = await Promise.all([api('starters'), api('me'), api('brews'), api('decks')]);
+  const [{ decks }, player, { mine: brews, precons, listed }, drafted] = await Promise.all([api('starters'), api('me'), api('brews'), api('decks')]);
   const draftName = d => `${leadNames(d.leads) || d.sets.join(', ')}, ${new Date(d.date).toLocaleDateString(undefined, { dateStyle: 'medium' })} (${d.games[0]} won, ${d.games[1]} lost)`;
   const drafts = cube => drafted.filter(d => d.kind === 'commander' === cube).map(d => ['event:' + d.id, draftName(d)]);
+  const own = format => brews.filter(d => !d.problem && (d.format || '') === format).map(d => ['brew:' + d.id, d.name]);
   // Groups of decks for each kind: [title, [[value, text], …]].
   const shelf = {
-    commander: [['Your decks', brews.filter(d => !d.problem).map(d => ['brew:' + d.id, d.name])],
+    commander: [['Your decks', own('')],
       ['Precons', precons.toSorted((a, b) => a.name.localeCompare(b.name)).map(p => ['precon:' + p.name, `${p.name} (${leadNames(p.leads)})`])]],
+    sixty: [['Your decks', own('sixty')], ['Standard tournament decks', listed.map(d => ['listed:' + d.name, d.name])]],
     regular: [['Drafted decks', drafts(false)], ['Other decks', [...(player.adventure ? [['adventure', 'Your adventure deck']] : []), ...Object.keys(decks).map(c => [c, c + ' starter'])]]],
     cube: [['Drafted decks', drafts(true)]],
   };
@@ -54,8 +57,8 @@ export async function friend({ screen, current, onLeave }, code) {
     deck.replaceChildren(...groups.map(([t, l]) => h('optgroup', { label: t }, ...l.map(([v, text]) => h('option', { value: v }, text)))));
     if (has(kind, chosen[kind])) deck.value = chosen[kind];
     deck.hidden = deckLabel.hidden = !groups.length;
-    const unfinished = brews.filter(d => d.problem).length;
-    note.replaceChildren(...(kind === 'commander' ? [unfinished ? `${unfinished} of your decks cannot be played until ${unfinished > 1 ? 'they are' : 'it is'} finished. ` : '', h('a', { href: '/constructed' }, 'See or import Commander decks')]
+    const format = kind === 'sixty' ? kind : '', unfinished = brews.filter(d => d.problem && (d.format || '') === format).length;
+    note.replaceChildren(...(kind === 'commander' || kind === 'sixty' ? [unfinished ? `${unfinished} of your decks cannot be played until ${unfinished > 1 ? 'they are' : 'it is'} finished. ` : '', h('a', { href: format ? '/sixty' : '/constructed' }, format ? 'See or import decks of 60 cards' : 'See or import Commander decks')]
       : groups.length ? [] : ['You have not drafted a deck from a cube yet. ', h('a', { href: '/commander' }, 'Draft one')]));
   }
 

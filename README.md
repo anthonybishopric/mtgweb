@@ -107,6 +107,15 @@ Scryfall. A similar popular card stands in for each card of a precon that is not
 
     go run ./cmd/commander-import -forge /path/to/forge -scryfall oracle-cards.jsonl.gz
 
+## 60-card constructed
+
+Decks of at least 60 cards with up to four of each work the same way. The
+computer has a deck of each kind that did well in recent Standard tournaments,
+from the lists that Forge offers as "Net Decks". Their addresses are in Forge's
+`forge-gui/res/lists/net-decks-archive-standard.txt`; with the zip files in a folder:
+
+    go run ./cmd/standard-import -least 3 /path/to/*.zip
+
 ## Avatars
 
 People choose one of 20 creatures and three colors on `/account`. `cmd/avatars` draws the creatures as PNGs with
@@ -163,6 +172,6 @@ Companions are not supported. To add another cube, or bring one up to date:
 ## Test
 
     make test
-    make e2e                               # a draft in Chrome; ARGS=commander for a cube, constructed, adventure, or people
+    make e2e                               # a draft in Chrome; ARGS=commander for a cube, constructed, sixty, adventure, or people
     GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set, SET=commander, or SET=precon
     TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite

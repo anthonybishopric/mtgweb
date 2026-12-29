@@ -26,6 +26,7 @@ async function home({ screen }) {
       btn('Draft and sealed', () => go('/draft'), '.main'),
       btn('Commander cube draft', () => go('/commander')),
       btn('Constructed Commander', () => go('/constructed')),
+      btn('60-card constructed', () => go('/sixty')),
       btn('Past drafts', () => go('/decks')),
       adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => go('/adventure')),
       btn(adv ? 'Start a new adventure' : 'Start an adventure', () => go('/adventure/new')),
@@ -42,7 +43,7 @@ function signIn({ screen }) {
   screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await render(); }) },
     h('h1', null, 'Mtgweb'),
     location.pathname.startsWith('/friend/') && h('p', null, h('b', null, 'A friend has invited you to a game.')),
-    h('p', null, 'Draft any set or a Commander cube, bring your own Commander deck, or walk a world of five colours and build a deck from what you win.'),
+    h('p', null, 'Draft any set or a Commander cube, bring your own deck for Commander or of 60 cards, or walk a world of five colours and build a deck from what you win.'),
     config.google ? h('a.button.main', { href: '/auth/google', onclick: () => { try { sessionStorage.setItem(AFTER, location.pathname); } catch { /* private window */ } } }, 'Continue with Google') : null,
     config.google ? h('p.muted', null, 'Or play as a guest, and sign up later without losing anything.') : null,
     h('label', { htmlFor: 'name' }, 'What should we call you?'), name,
@@ -150,7 +151,7 @@ guard(async () => {
     if (after && location.pathname === '/') history.replaceState(history.state, '', after);
   } catch { /* private window */ }
   const drafts = f => (page, ...a) => limited(page)[f](...a);
-  const built = f => (page, ...a) => brews(page)[f](...a);
+  const built = (f, ...with_) => (page, ...a) => brews(page)[f](...with_, ...a);
   await start([
     { path: /^\/$/, show: home },
     { path: /^\/(draft|sealed|commander)$/, show: drafts('lobby'), title: 'New draft' },
@@ -158,8 +159,10 @@ guard(async () => {
     { path: /^\/deck\/([\w-]+)$/, show: drafts('deck'), title: 'Deck', up: '/decks' },
     { path: /^\/event\/([\w-]+)$/, show: drafts('open'), title: 'Draft' },
     { path: /^\/event\/([\w-]+)\/deck$/, show: drafts('edit'), title: 'Your deck' },
-    { path: /^\/constructed$/, show: built('list'), title: 'Constructed Commander' },
-    { path: /^\/constructed\/import$/, show: built('add'), title: 'Import a deck', up: '/constructed' },
+    { path: /^\/constructed$/, show: built('list', ''), title: 'Constructed Commander' },
+    { path: /^\/sixty$/, show: built('list', 'sixty'), title: '60-card constructed' },
+    { path: /^\/sixty\/import$/, show: built('add', 'sixty'), title: 'Import a deck', up: '/sixty' },
+    { path: /^\/constructed\/import$/, show: built('add', ''), title: 'Import a deck', up: '/constructed' },
     { path: /^\/constructed\/([\w-]+)$/, show: built('open'), title: 'Deck', up: '/constructed' },
     { path: /^\/constructed\/([\w-]+)\/edit$/, show: built('edit'), title: 'Edit deck', up: '/constructed' },
     { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },

@@ -21,8 +21,8 @@ import (
 	"github.com/anthonybishopric/mtgweb/store"
 )
 
-// Constructed Commander: decks that people bring, against decks that the
-// computer plays. They are called brews here, as decks are what drafts end in.
+// Constructed games: decks that people bring, for Commander or of 60 cards,
+// against decks that the computer plays. They are called brews here, as decks are what drafts end in.
 
 const maxBrews = 200 // that one player can keep
 
@@ -39,6 +39,7 @@ func (s *Server) brewCard(name string) *limited.Card { return s.limitedCard("", 
 // brewLine is a brew as the page lists it.
 type brewLine struct {
 	ID      string        `json:"id"`
+	Format  string        `json:"format,omitempty"` // as in limited.Brew
 	Name    string        `json:"name"`
 	Leads   []engine.Lead `json:"leads"`
 	Colors  uint8         `json:"colors"`
@@ -49,14 +50,27 @@ type brewLine struct {
 }
 
 func (s *Server) lineOf(id string, b *limited.Brew) brewLine {
-	l := brewLine{ID: id, Name: b.Name, Leads: b.Leads, Size: len(b.Deck) + len(b.Leads), Record: b.Record()}
+	l := brewLine{ID: id, Format: b.Format, Name: b.Name, Leads: b.Leads, Size: len(b.Deck) + len(b.Leads), Record: b.Record()}
 	for _, x := range b.Leads {
 		l.Colors |= s.brewCard(x.Name).Identity | x.Color
 	}
-	if err := limited.CheckBrew(b.Deck, b.Leads, s.brewCard); err != nil {
+	if b.Format == limited.Sixty {
+		l.Colors = s.colorsOf(b.Deck)
+	}
+	if err := b.Check(s.brewCard); err != nil {
 		l.Problem = err.Error()
 	}
 	return l
+}
+
+// colorsOf is the colors of a deck's spells.
+func (s *Server) colorsOf(deck []string) (c uint8) {
+	for _, n := range deck {
+		if x := s.brewCard(n); x.Kind != "land" && x.Kind != "basic" {
+			c |= x.Colors
+		}
+	}
+	return
 }
 
 type brewView struct {
@@ -142,9 +156,15 @@ func (s *Server) handleBrews(w http.ResponseWriter, r *http.Request, p *store.Pl
 		Colors uint8         `json:"colors"`
 		Other  int           `json:"other,omitempty"`
 	}
+	type listed struct {
+		limited.Listed
+		Deck   []string `json:"deck,omitempty"` // left out here
+		Colors uint8    `json:"colors"`
+	}
 	out := struct {
 		Mine    []brewLine `json:"mine"`
 		Precons []precon   `json:"precons"`
+		Listed  []listed   `json:"listed"`
 	}{Mine: []brewLine{}}
 	all, err := s.store.Brews(p.ID)
 	for _, x := range all {
@@ -163,6 +183,9 @@ func (s *Server) handleBrews(w http.ResponseWriter, r *http.Request, p *store.Pl
 		}
 		out.Precons = append(out.Precons, c)
 	}
+	for _, x := range data.Standard() {
+		out.Listed = append(out.Listed, listed{Listed: x, Colors: s.colorsOf(x.Deck)})
+	}
 	reply(w, out, err)
 }
 
@@ -175,21 +198,25 @@ func (s *Server) handleBrew(w http.ResponseWriter, r *http.Request, p *store.Pla
 	reply(w, s.viewBrew(r.PathValue("id"), b), nil)
 }
 
-// handleNewBrew makes a deck from a list, a link, a precon or nothing.
+// handleNewBrew makes a deck from a list, a link, a deck that is here (see stock) or nothing.
 func (s *Server) handleNewBrew(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	var in struct{ Name, Text, Precon string }
+	var in struct{ Name, Text, Precon, Format string }
 	if err := read(w, r, &in); err != nil {
 		reply(w, nil, err)
 		return
 	}
-	b := limited.Brew{}
+	if in.Format != "" && in.Format != limited.Sixty {
+		reply(w, nil, fail("there is no such format"))
+		return
+	}
+	b := limited.Brew{Format: in.Format}
 	if in.Precon != "" {
-		x := preconOf(in.Precon)
+		x := stock(in.Format, in.Precon)
 		if x == nil {
 			reply(w, nil, fail("there is no such deck"))
 			return
 		}
-		b = limited.Brew{Name: x.Name, Deck: x.Deck, Leads: x.Leads}
+		b = *x
 	} else if in.Text = strings.TrimSpace(in.Text); in.Text != "" {
 		title := ""
 		if !strings.Contains(in.Text, "\n") && strings.Contains(in.Text, "/") {
@@ -199,7 +226,7 @@ func (s *Server) handleNewBrew(w http.ResponseWriter, r *http.Request, p *store.
 				return
 			}
 		}
-		b = limited.ReadList(in.Text, s.names, s.brewCard)
+		b = limited.ReadList(in.Text, in.Format, s.names, s.brewCard)
 		b.Name = title
 		if len(b.Deck)+len(b.Leads) == 0 {
 			reply(w, nil, fail("no cards were found in that. Each line should be a number and a name, such as 1 Sol Ring"))
@@ -244,6 +271,31 @@ func preconOf(name string) *limited.Precon {
 	return nil
 }
 
+// stock is a deck that anybody can play or copy, by name: a precon, or for 60
+// cards one from a tournament. Without a name it is any.
+func stock(format, name string) *limited.Brew {
+	if format == limited.Sixty {
+		all := data.Standard()
+		if name == "" {
+			name = all[rand.IntN(len(all))].Name
+		}
+		for _, x := range all {
+			if x.Name == name {
+				return &limited.Brew{Format: format, Name: x.Name, Deck: x.Deck}
+			}
+		}
+		return nil
+	}
+	if name == "" {
+		all := data.Commander().Precons
+		name = all[rand.IntN(len(all))].Name
+	}
+	if x := preconOf(name); x != nil {
+		return &limited.Brew{Name: x.Name, Deck: x.Deck, Leads: x.Leads}
+	}
+	return nil
+}
+
 // brew wraps a handler that changes a brew.
 func (s *Server) brew(f func(p *store.Player, id string, b *limited.Brew, in json.RawMessage) (any, error)) http.HandlerFunc {
 	return s.user(func(w http.ResponseWriter, r *http.Request, p *store.Player) {
@@ -283,6 +335,9 @@ func (s *Server) doSaveBrew(_ *store.Player, _ string, b *limited.Brew, in json.
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
 	}
+	if b.Format == limited.Sixty && len(m.Leads) > 0 {
+		return nil, fail("such a deck has no commander")
+	}
 	if len(m.Deck) > 250 || len(m.Leads) > 2 || len(m.Missing) > 100 {
 		return nil, fail("that deck is too large")
 	}
@@ -319,32 +374,31 @@ func (s *Server) handleDropBrew(w http.ResponseWriter, r *http.Request, p *store
 }
 
 // doPlayBrew starts a game against the computer with another deck: one of the
-// player's own by its id, a precon as "precon:" and its name, or any precon.
+// player's own by its id, one that is ready as "precon:" and its name, or any of those.
 func (s *Server) doPlayBrew(p *store.Player, id string, b *limited.Brew, in json.RawMessage) (any, error) {
 	var m struct{ Foe string }
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
 	}
-	if err := limited.CheckBrew(b.Deck, b.Leads, s.brewCard); err != nil {
+	if err := b.Check(s.brewCard); err != nil {
 		return nil, userError{err}
 	}
 	foe := limited.Brew{}
-	name, precon := strings.CutPrefix(m.Foe, "precon:")
-	if all := data.Commander().Precons; m.Foe == "" {
-		name, precon = all[rand.IntN(len(all))].Name, true
-	}
-	if precon {
-		x := preconOf(name)
+	if name, ok := strings.CutPrefix(m.Foe, "precon:"); ok || m.Foe == "" {
+		x := stock(b.Format, name)
 		if x == nil {
 			return nil, fail("there is no such deck")
 		}
-		foe = limited.Brew{Name: x.Name, Deck: x.Deck, Leads: x.Leads}
+		foe = *x
 	} else {
 		x, err := s.loadBrew(m.Foe, p.ID)
 		if err != nil {
 			return nil, err
 		}
-		if err := limited.CheckBrew(x.Deck, x.Leads, s.brewCard); err != nil {
+		if x.Format != b.Format {
+			return nil, fail(x.Name + " is for another format")
+		}
+		if err := x.Check(s.brewCard); err != nil {
 			return nil, userError{fmt.Errorf("%s cannot be played yet: %w", x.Name, err)}
 		}
 		foe = *x
@@ -354,7 +408,7 @@ func (s *Server) doPlayBrew(p *store.Player, id string, b *limited.Brew, in json
 		return map[string]string{"game": b.Games[n-1].Game}, nil
 	}
 	seat := func(name string, b *limited.Brew) engine.Seat {
-		return engine.Seat{Name: name, Deck: b.Deck, Leads: b.Leads, Life: 40, Art: pictures(b)}
+		return engine.Seat{Name: name, Deck: b.Deck, Leads: b.Leads, Life: b.Life(), Art: pictures(b)}
 	}
 	r := []rune(foe.Name)
 	g, err := s.newGame(meta{Player: [2]string{p.ID, p.ID}, AI: 1, For: "brew", Ref: id}, [2]engine.Seat{seat(p.Name, b), seat(string(r[:min(len(r), 24)]), &foe)})
@@ -390,14 +444,37 @@ type searchable struct {
 	rank     int
 }
 
-// searchables are the cards that a Commander deck may have, the most played first.
-func (s *Server) searchables() (out []searchable) {
-	for i, n := range data.Commander().Popular {
-		if _, ok := s.cards.Rarity[n]; ok {
-			out = append(out, searchable{n, limited.Plain(n), s.cards.DB.Get(n).Identity(), i})
+// searchables are the cards that a deck may have, by format, the most played
+// first: for 60 cards those of tournament decks, and then as in Commander.
+func (s *Server) searchables() map[string][]searchable {
+	list := func(names []string) (out []searchable) {
+		for i, n := range names {
+			if _, ok := s.cards.Rarity[n]; ok {
+				out = append(out, searchable{n, limited.Plain(n), s.cards.DB.Get(n).Identity(), i})
+			}
+		}
+		return
+	}
+	n := map[string]int{}
+	for _, x := range data.Standard() {
+		for _, c := range x.Deck {
+			n[c]++
 		}
 	}
-	return
+	var sixty []string
+	for c := range n {
+		sixty = append(sixty, c)
+	}
+	slices.SortFunc(sixty, func(a, b string) int { return (n[b]-n[a])*2 + strings.Compare(a, b) })
+	for _, l := range [][]string{data.Commander().Popular, s.cards.Names} {
+		for _, c := range l {
+			if _, ok := n[c]; !ok {
+				n[c] = 0
+				sixty = append(sixty, c)
+			}
+		}
+	}
+	return map[string][]searchable{"": list(data.Commander().Popular), limited.Sixty: list(sixty)}
 }
 
 // handleCards finds cards by words of their name, types or rules text, within a
@@ -408,6 +485,7 @@ func (s *Server) handleCards(w http.ResponseWriter, r *http.Request, p *store.Pl
 		Colors *uint8 // any if there are none
 		Leads  bool   // only what can be a commander
 		Not    []string
+		Format string // as in limited.Brew
 	}
 	if err := read(w, r, &in); err != nil {
 		reply(w, nil, err)
@@ -421,7 +499,7 @@ func (s *Server) handleCards(w http.ResponseWriter, r *http.Request, p *store.Pl
 	}
 	var named, rest []string
 	const most = 60
-	for _, x := range s.search() {
+	for _, x := range s.search()[in.Format] {
 		if in.Colors != nil && x.identity&^*in.Colors != 0 || not[x.name] {
 			continue
 		}

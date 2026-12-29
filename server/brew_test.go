@@ -119,3 +119,18 @@ func TestLinks(t *testing.T) {
 		t.Errorf("the list is %q", got)
 	}
 }
+
+// What is popular depends on the format.
+func TestFindSixty(t *testing.T) {
+	h := newHost(t)
+	var r struct{ Cards []*limited.Card }
+	b := h.browser("Ann")
+	b.must("POST", "/api/cards", map[string]any{"q": "", "format": "sixty", "colors": int(engine.Blue)}, &r)
+	if len(r.Cards) != 60 || slices.ContainsFunc(r.Cards[:10], func(c *limited.Card) bool { return c.Name == "Sol Ring" }) {
+		t.Errorf("found %d, first %s", len(r.Cards), r.Cards[0].Name)
+	}
+	b.must("POST", "/api/cards", map[string]any{"q": "black lotus", "format": "sixty"}, &r)
+	if len(r.Cards) == 0 || r.Cards[0].Name != "Black Lotus" {
+		t.Error("there is no Black Lotus")
+	}
+}

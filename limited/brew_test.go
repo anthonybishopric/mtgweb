@@ -23,7 +23,7 @@ func TestReadList(t *testing.T) {
 		"what is not here":      {"1 Krenko, Mob Boss\n1 No Such Card (ABC) 1\n1 Lim-Dul's Vault", "Krenko, Mob Boss", "Lim-Dûl's Vault", "No Such Card"},
 		"no commander":          {"1 Shock\n1 Krenko, Mob Boss", "", "Shock,Krenko, Mob Boss", ""},
 	} {
-		b := ReadList(x.list, names, brewCard)
+		b := ReadList(x.list, "", names, brewCard)
 		var leads []string
 		for _, l := range b.Leads {
 			leads = append(leads, l.Name)
@@ -38,7 +38,7 @@ func TestReadList(t *testing.T) {
 			t.Errorf("%s: missing %q", name, g)
 		}
 	}
-	if b := ReadList("1 Forest (TRK) 312", names, brewCard); b.Sets["Forest"] != "TRK" {
+	if b := ReadList("1 Forest (TRK) 312", "", names, brewCard); b.Sets["Forest"] != "TRK" {
 		t.Errorf("the sets are %v", b.Sets)
 	}
 }

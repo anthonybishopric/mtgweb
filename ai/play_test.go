@@ -21,7 +21,8 @@ import (
 var basics = []string{"Plains", "Island", "Swamp", "Mountain", "Forest"}
 
 // randomDeck is two colours of random playable cards. With SET=commander, games are
-// Commander with decks drafted from the cube. With SET=TRK in the
+// Commander with decks drafted from the cube, with
+// SET=precon or standard of decks that are here. With SET=TRK in the
 // environment it is three colours of that set's cards, the dearest ones too; with a path
 // there, of the cards named in that file, one to a line, and with some of its lands.
 func randomDeck(r *rand.Rand) (deck []string) {
@@ -30,7 +31,7 @@ func randomDeck(r *rand.Rand) (deck []string) {
 	names, colors, most := c.Names, r.Perm(5)[:2], 6
 	if code := os.Getenv("SET"); code != "" {
 		names, colors, most = nil, r.Perm(5)[:3], 9
-		if code == "commander" || code == "precon" { // see TestSelfPlay
+		if code == "commander" || code == "precon" || code == "standard" { // see TestSelfPlay
 			return
 		}
 		if b, err := os.ReadFile(code); err == nil {
@@ -164,6 +165,12 @@ func TestSelfPlay(t *testing.T) {
 				for i := range seats { // each of them in turn, against any
 					d := all[(seed*(1-i)+i*r.Intn(len(all)))%len(all)]
 					seats[i] = engine.Seat{Name: d.Name, Deck: d.Deck, Leads: d.Leads, Life: 40}
+				}
+			}
+			if all := data.Standard(); os.Getenv("SET") == "standard" {
+				for i := range seats { // in the same way
+					d := all[(seed*(1-i)+i*r.Intn(len(all)))%len(all)]
+					seats[i] = engine.Seat{Name: d.Name, Deck: d.Deck}
 				}
 			}
 			g := engine.NewGame(db, uint64(seed), seats)

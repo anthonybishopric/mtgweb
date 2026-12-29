@@ -49,7 +49,7 @@ type Server struct {
 	worlds  map[uint64]*adventure.World
 	zipped  sync.Map
 	names   *limited.Names
-	search  func() []searchable
+	search  func() map[string][]searchable
 	google  Google
 	secure  bool
 	base    string

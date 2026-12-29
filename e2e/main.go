@@ -556,6 +556,39 @@ func constructed() {
 	fmt.Println("played a constructed deck")
 }
 
+// sixty copies a tournament deck, looks at it in the editor, and plays it.
+func sixty() {
+	click("60-card constructed")
+	at("/sixty", `document.querySelector('.past button')`)
+	shot("sixty")
+	click("Import a deck")
+	wait(`document.querySelector('#list')`)
+	js(`document.querySelector('#list').value="4 Goblin Guide\n5 Lightning Bolt\n40 Mountain\n\nSideboard\n4 Pyroblast"`)
+	click("Import")
+	wait(`document.querySelectorAll('.faults li').length===2&&document.querySelectorAll('.decks section:last-child li').length>20`)
+	shot("sixty-fix")
+	if got := js(`document.querySelector('.faults').innerText`); !strings.Contains(got, "Too many of Lightning Bolt") || !strings.Contains(got, "11 cards to add") {
+		fail("the deck's faults are said to be %s", got)
+	}
+	click("Take out the extras")
+	js(`(async()=>{for(let i=0;i<12;i++){[...document.querySelectorAll('.decks section:last-child .cards button')].find(b=>/Mountain/.test(b.textContent)).click();await new Promise(r=>setTimeout(r,30))}})()`)
+	wait(`document.querySelector('.faults .good')`)
+	click("Save")
+	wait(`document.querySelector('.brew select')`)
+	js(`(()=>{const f=document.querySelector('#foe');f.value=[...f.options].find(o=>/^Dimir Midrange/.test(o.text)).value;f.dispatchEvent(new Event('change'))})()`)
+	shot("sixty-deck")
+	if *phone && js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+		fail("the deck's page is wider than the phone")
+	}
+	click("Play")
+	at("/game/", `document.querySelector('.prompt')`)
+	duel("sixty")
+	at("/constructed/", `/Games: (1 won, 0 lost|0 won, 1 lost)/.test(document.querySelector('.brew')?.textContent)`)
+	click("Back")
+	at("/sixty", `document.querySelector('.past button')`)
+	fmt.Println("played a deck of 60 cards")
+}
+
 // wide looks at a table with more on it than fits.
 func wide() {
 	js(`window.unwiden=(()=>{const p=JSON.parse;JSON.parse=(...a)=>{const r=p(...a);const s=r?.view?.state;if(s&&!r.ai){const me=r.view.you,c=s.cards.find(c=>c.def&&c.own===me&&c.zone===6||c.def&&c.own===me);for(let i=0;i<24;i++){const id=s.cards.length;s.cards.push({...c,id,zone:3,ctl:me,tok:true,tap:i%3===0});s.field.push(id);r.view.now[id]={types:['Creature'],p:2,t:2,kw:[]}}}return r};return()=>{JSON.parse=p}})()`)
@@ -850,6 +883,8 @@ func main() {
 		commander()
 	case "constructed":
 		constructed()
+	case "sixty":
+		sixty()
 	case "people":
 		people(addr)
 	default:

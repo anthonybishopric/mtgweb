@@ -28,11 +28,12 @@ import (
 const (
 	kindRegular   = "regular"   // drafted, of an adventure or a starter
 	kindCommander = "commander" // constructed or a precon
+	kindSixty     = "sixty"     // constructed or from a tournament, of 60 cards
 	kindCube      = "cube"      // from a Commander cube
 )
 
 // seatFor is a seat with the deck that a player names: a starter, "adventure"
-// for that of their own, or "brew:", "precon:" or "event:" and which one.
+// for that of their own, or "brew:", "precon:", "listed:" or "event:" and which one.
 func (s *Server) seatFor(p *store.Player, name string) (seat engine.Seat, kind string, err error) {
 	seat = engine.Seat{Name: p.Name}
 	of, id, _ := strings.Cut(name, ":")
@@ -42,18 +43,26 @@ func (s *Server) seatFor(p *store.Player, name string) (seat engine.Seat, kind s
 		if err != nil {
 			return seat, "", err
 		}
-		if err := limited.CheckBrew(b.Deck, b.Leads, s.brewCard); err != nil {
+		if err := b.Check(s.brewCard); err != nil {
 			return seat, "", userError{err}
 		}
-		seat.Deck, seat.Leads, seat.Life, seat.Art = b.Deck, b.Leads, 40, pictures(b)
-		return seat, kindCommander, nil
-	case of == "precon":
-		x := preconOf(id)
+		kind = kindCommander
+		if b.Format == limited.Sixty {
+			kind = kindSixty
+		}
+		seat.Deck, seat.Leads, seat.Life, seat.Art = b.Deck, b.Leads, b.Life(), pictures(b)
+		return seat, kind, nil
+	case (of == "precon" || of == "listed") && id != "":
+		format := ""
+		if kind = kindCommander; of == "listed" {
+			format, kind = limited.Sixty, kindSixty
+		}
+		x := stock(format, id)
 		if x == nil {
 			return seat, "", fail("there is no such deck")
 		}
-		seat.Deck, seat.Leads, seat.Life = x.Deck, x.Leads, 40
-		return seat, kindCommander, nil
+		seat.Deck, seat.Leads, seat.Life = x.Deck, x.Leads, x.Life()
+		return seat, kind, nil
 	case of == "event":
 		e, err := s.loadEvent(id, p.ID)
 		if err != nil {
@@ -292,7 +301,9 @@ func (s *Server) enter(code string, p *store.Player) (*lobby, lobbyView) {
 	return l, v
 }
 
-func goodKind(k string) bool { return k == kindRegular || k == kindCommander || k == kindCube }
+func goodKind(k string) bool {
+	return k == kindRegular || k == kindCommander || k == kindSixty || k == kindCube
+}
 
 // handleNewLobby opens a lobby, or finds the one that the player sits in already.
 func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store.Player) {

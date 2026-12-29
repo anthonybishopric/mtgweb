@@ -36,9 +36,10 @@ export function curve(cards) {
  * art: the pictures of cards, by name, for those that are not to have the usual one.
  * size: how many cards a deck has at least, or exactly. command: for decks with commanders, the
  * leads there are ({ name, color }) and what is known of the cards; save then gets the leads as well.
- * find: for decks of any cards there are, instead of owned. It has search(text, colors), which gives
- * cards to choose from, the name of the deck, and missing: names of cards that it should have but that
- * are not here. Such a deck may be saved unfinished, and save gets the name and what is missing too.
+ * find: for decks of any cards there are, instead of owned. It has what is known of the cards, search(text, colors),
+ * which gives cards to choose from, the name of the deck, and missing: names of cards that it should have but that
+ * are not here. Such a deck may be saved unfinished, and save gets the name and what is missing too. Without
+ * command it is one with up to four of each card, and size is the least it has.
  */
 export async function deckEditor({ title, owned = {}, find, deck: names, save, back, tools, extra, size: want = 40, exact, command, art = {}, saveText = 'Save and close' }) {
   let deck = count(names), query = '', dirty = false;
@@ -48,7 +49,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   const search = h('input', { type: 'search', placeholder: 'Name, type or rules text', 'aria-label': find ? 'Search all cards' : 'Search your cards', oninput: () => { query = search.value.toLowerCase(); draw(); } });
   const left = h('ul.cards'), right = h('ul.cards'), size = h('b'), bars = h('div'), spare = h('h2');
   const add = n => {
-    if (find && known(n)?.most && (deck[n] || 0) >= known(n).most) { toast(`A deck may have only ${known(n).most > 1 ? known(n).most : 'one'} of ${n}`); return; }
+    if (find && most(n) && (deck[n] || 0) >= most(n)) { toast(`A deck may have only ${most(n) > 1 ? most(n) : 'one'} of ${n}`); return; }
     deck[n] = (deck[n] || 0) + 1; changed();
   };
   const drop = n => { if (!--deck[n]) delete deck[n]; changed(); };
@@ -57,8 +58,9 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
 
   // Commanders. The server has the last word on which can lead together.
   const chief = h('div.command');
-  const known = n => command.cards[n];
-  const identity = () => leads.reduce((c, l) => c | known(l.name).identity | (l.color || 0), 0);
+  const known = n => (command || find).cards[n];
+  const most = n => !command && known(n).most === 1 ? 4 : known(n).most;
+  const identity = () => command ? leads.reduce((c, l) => c | known(l.name).identity | (l.color || 0), 0) : Object.keys(deck).reduce((c, n) => c | (known(n).identity || 0), 0);
   const bits = c => [1, 2, 4, 8, 16].filter(b => c & b).length;
   const free = c => c.partner === '*' || bits(c.identity || 0) < 2;
   const DOCTOR = 'the Doctor'; // what a Doctor's companion has for a partner
@@ -75,7 +77,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   };
   const unlead = n => { leads = leads.filter(l => l.name !== n); if (find) deck[n] = 1; changed(); };
   const basicOk = n => !command || n === 'Wastes' || !BASICS.includes(n) || !!(identity() & 1 << BASICS.indexOf(n));
-  const star = n => known(n)?.leads ? h('button.star', { type: 'button', title: `Make ${n} your commander`, 'aria-label': `Make ${n} your commander`, onclick: () => lead(n) }, '★') : null;
+  const star = n => command && known(n)?.leads ? h('button.star', { type: 'button', title: `Make ${n} your commander`, 'aria-label': `Make ${n} your commander`, onclick: () => lead(n) }, '★') : null;
   function drawChief() {
     const colors = COLORS.filter((_, i) => identity() & 1 << i);
     const stray = find ? [] : Object.keys(deck).filter(n => !basicOk(n));
@@ -93,17 +95,17 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   function drawFaults() {
     const short = want - sum(deck) - leads.length, all = Object.keys(deck);
     const stray = leads.length ? all.filter(n => (known(n).identity || 0) & ~identity()) : [];
-    const twice = all.filter(n => known(n).most && deck[n] > known(n).most);
+    const twice = all.filter(n => most(n) && deck[n] > most(n));
     const out = [...all, ...leads.map(l => l.name)].filter(n => known(n).banned);
     const fault = (text, does, f) => h('li', null, h('span', null, text), does && btn(does, f));
     faults.replaceChildren(h('ul', null, ...[
       missing.length && fault(`${missing.length > 1 ? 'These cards are' : 'This card is'} not here yet, so choose something else instead: ${listed(missing)}`, 'Dismiss', () => { missing = []; changed(); }),
-      !leads.length && fault('Choose a commander: click the ★ beside a legendary creature.'),
+      command && !leads.length && fault('Choose a commander: click the ★ beside a legendary creature.'),
       stray.length && fault(`Not of your commander’s colors: ${listed(stray)}`, 'Take out', () => { stray.forEach(n => delete deck[n]); changed(); }),
-      twice.length && fault(`Too many of ${listed(twice)}`, 'Take out the extras', () => { twice.forEach(n => { deck[n] = known(n).most; }); changed(); }),
-      short > 0 && fault(`${short} card${short > 1 ? 's' : ''} to add.`, leads.length && 'Fill up for me', fill),
-      short < 0 && fault(`${-short} card${short < -1 ? 's' : ''} too many.`),
-      out.length && fault(`Banned in Commander, though you can play it here: ${listed(out)}`),
+      twice.length && fault(`Too many of ${listed(twice)}`, 'Take out the extras', () => { twice.forEach(n => { deck[n] = most(n); }); changed(); }),
+      short > 0 && fault(`${short} card${short > 1 ? 's' : ''} to add.`, leads.length > 0 && 'Fill up for me', fill),
+      command && short < 0 && fault(`${-short} card${short < -1 ? 's' : ''} too many.`),
+      command && out.length && fault(`Banned in Commander, though you can play it here: ${listed(out)}`),
     ].filter(Boolean)));
     if (!faults.querySelector('li')) faults.replaceChildren(h('p.good', null, 'This deck is ready to play.'));
   }
@@ -129,10 +131,10 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
     await fetchFaces(Object.keys(deck));
     changed();
   }
-  const learnCards = l => l.forEach(c => { command.cards[c.name] = c; });
+  const learnCards = l => l.forEach(c => { (command || find).cards[c.name] = c; });
   /** Looks for cards again if the words or the colors have changed. */
   function seek() {
-    const colors = leads.length ? identity() : null, key = query + '|' + colors;
+    const colors = command ? leads.length ? identity() : null : query ? null : identity() || null, key = query + '|' + colors;
     if (key === sought) return;
     sought = key;
     clearTimeout(timer);
@@ -152,8 +154,8 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   function draw() {
     const total = sum(deck);
     if (find) { drawFaults(); seek(); }
-    size.textContent = find ? `${total + leads.length} of ${want} cards` : exact ? `${total} of ${want} cards` : total + ' cards';
-    size.className = (find ? total + leads.length !== want : total < want || exact && total > want) ? 'dear' : '';
+    size.textContent = find ? command || total < want ? `${total + leads.length} of ${want} cards` : `${total} cards` : exact ? `${total} of ${want} cards` : total + ' cards';
+    size.className = (find && command ? total + leads.length !== want : total < want || exact && total > want) ? 'dear' : '';
     if (command) drawChief();
     bars.replaceChildren(curve(deck));
     left.replaceChildren(...Object.keys(deck).sort(byCost).map(n => line(n, deck[n], () => drop(n), command && star(n), art[n])));
@@ -161,8 +163,8 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
       .filter(([n, k]) => k > 0 && !LANDS.includes(n) && (!query || (n + face(n).types + face(n).text).toLowerCase().includes(query)));
     const lands = LANDS.filter(basicOk);
     if (find) {
-      const spares = hits.filter(n => (!known(n).most || (deck[n] || 0) < known(n).most) && !LANDS.includes(n) && !leads.some(l => l.name === n));
-      spare.textContent = query ? 'Cards found' : leads.length ? 'Popular in your colors' : 'Popular cards';
+      const spares = hits.filter(n => (!most(n) || (deck[n] || 0) < most(n)) && !LANDS.includes(n) && !leads.some(l => l.name === n));
+      spare.textContent = query ? 'Cards found' : leads.length || !command && identity() ? 'Popular in your colors' : 'Popular cards';
       right.replaceChildren(...(query ? [] : lands.map(n => line(n, '+', () => add(n), null, art[n]))), ...spares.map(n => line(n, '+', () => add(n), star(n))),
         ...(query && !spares.length ? [h('li.muted', null, 'Nothing found. Try part of a name, a type such as “instant”, or words from the rules text.')] : []));
       return;

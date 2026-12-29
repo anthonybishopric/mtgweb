@@ -15,8 +15,16 @@ import (
 // BrewSize is how many cards a constructed Commander deck has, commanders included.
 const BrewSize = 100
 
-// Brew is a constructed Commander deck. It may be unfinished.
+// Sixty is the format of decks of at least 60 cards without a commander. Decks
+// of no format are for Commander.
+const Sixty = "sixty"
+
+// SixtySize is how many cards such a deck has at least.
+const SixtySize = 60
+
+// Brew is a constructed deck. It may be unfinished.
 type Brew struct {
+	Format  string            `json:"format,omitempty"` // Sixty, or Commander if there is none
 	Name    string            `json:"name"`
 	Deck    []string          `json:"deck"` // beside the commanders
 	Leads   []engine.Lead     `json:"leads"`
@@ -31,6 +39,32 @@ type Played struct {
 	Foe    string `json:"foe"`            // the name of the other deck
 	Result string `json:"result"`         // won, lost, drawn, or "" while it lasts
 	Seat   int    `json:"seat,omitempty"` // the one that this deck has
+}
+
+// Life is how much a player of the deck starts with.
+func (b *Brew) Life() int {
+	if b.Format == Sixty {
+		return 20
+	}
+	return 40
+}
+
+// Check reports what keeps the deck from being played.
+func (b *Brew) Check(card func(string) *Card) error {
+	if b.Format == Sixty {
+		return CheckSixty(b.Deck, card)
+	}
+	return CheckBrew(b.Deck, b.Leads, card)
+}
+
+// Listed is a deck of 60 cards that did well in a tournament.
+type Listed struct {
+	Name  string   `json:"name"`
+	Event string   `json:"event"`
+	Date  string   `json:"date"`
+	Place int      `json:"place"`
+	Deck  []string `json:"deck"`
+	Other int      `json:"other,omitempty"` // cards that stand in for ones that are not here
 }
 
 // Precon is a deck that was sold ready to play.
@@ -121,6 +155,31 @@ func CheckBrew(deck []string, leads []engine.Lead, card func(string) *Card) erro
 	return nil
 }
 
+// CheckSixty is CheckBrew for a deck of 60 cards. Any card may be in it.
+func CheckSixty(deck []string, card func(string) *Card) error {
+	if len(deck) < SixtySize {
+		return fmt.Errorf("the deck has %d cards, and needs at least %d", len(deck), SixtySize)
+	}
+	n := map[string]int{}
+	for _, x := range deck {
+		if n[x]++; n[x] > fourOf(card(x)) {
+			return fmt.Errorf("the deck has more than %d of %s", fourOf(card(x)), x)
+		}
+	}
+	return nil
+}
+
+// fourOf is how many of a card a deck of 60 may have.
+func fourOf(c *Card) int {
+	switch c.Most {
+	case 0:
+		return 1000
+	case 1:
+		return 4
+	}
+	return c.Most
+}
+
 var anyNumber = regexp.MustCompile(`A deck can have (any number of|up to (\w+)) cards named`)
 
 // most is how many of a card a Commander deck may have, or 0 for any number.
@@ -185,9 +244,11 @@ var (
 // ReadList reads a deck list as Moxfield, Archidekt, Arena and the like write
 // them: a number and a name on each line, perhaps with a set, under headings or
 // not. Without a heading for them, it guesses the commanders: Moxfield puts
-// them first, and other sites last, apart from the rest.
-func ReadList(text string, names *Names, card func(string) *Card) (b Brew) {
-	b.Sets = map[string]string{}
+// them first, and other sites last, apart from the rest. A list for Sixty has
+// none, but what follows its first 60 cards after an empty line is a sideboard.
+func ReadList(text, format string, names *Names, card func(string) *Card) (b Brew) {
+	b.Format, b.Sets = format, map[string]string{}
+	total := 0
 	part, headed := "deck", false
 	type entry struct {
 		name string
@@ -198,7 +259,9 @@ func ReadList(text string, names *Names, card func(string) *Card) (b Brew) {
 	for _, l := range strings.Split(strings.ReplaceAll(text, "\r", ""), "\n") {
 		l = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(l), "\ufeff"))
 		if l == "" {
-			fresh = true
+			if fresh = true; format == Sixty && total >= SixtySize {
+				part = "aside"
+			}
 			continue
 		}
 		if strings.HasPrefix(l, "//") || strings.HasPrefix(l, "#") {
@@ -266,6 +329,10 @@ func ReadList(text string, names *Names, card func(string) *Card) (b Brew) {
 		}
 		if set != "" {
 			b.Sets[x] = set
+		}
+		total += n
+		if format == Sixty {
+			part, lead, headed = "deck", false, true
 		}
 		if part == "commander" || lead {
 			headed = true
