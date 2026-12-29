@@ -100,7 +100,9 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .row { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 0; padding: 4px 10px; flex-wrap: nowrap; }
 .row .card { height: min(100%, calc(var(--card) * 1.4)); width: auto; min-width: 0; flex: none; }
 /* A row with more than fits scrolls. The room above and below is for cards that step forward or are turned, which scrolling would cut off. */
-.row.wide { --room: 26px; justify-content: start; overflow: auto hidden; padding-block: var(--room); margin-block: calc(4px - var(--room)); scrollbar-width: none; overscroll-behavior-x: contain; pointer-events: none; } .row.wide > * { pointer-events: auto; } .row.wide::-webkit-scrollbar { display: none; }
+.row.wide { --room: calc(var(--step) + 6px); justify-content: start; overflow: auto hidden; padding-block: var(--room); scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pinch-zoom; } .row.wide::-webkit-scrollbar { display: none; }
+/* With a mouse the room lies over the rows beside it, so that cards keep their size, and lets clicks through. Safari on phones does not scroll what lets touches through. */
+@media (pointer: fine) { .row.wide { --room: 26px; margin-block: calc(4px - var(--room)); pointer-events: none; } .row.wide > * { pointer-events: auto; } }
 .row.wide { --l: 0px; --r: 0px; mask-image: linear-gradient(to right, #0000, #000 var(--l), #000 calc(100% - var(--r)), #0000); } .row.wide.l { --l: 34px; } .row.wide.r { --r: 34px; }
 .row .card.tapped { rotate: 12deg; filter: brightness(.72); }
 .lands .card { height: min(100%, calc(var(--card) * 1.2)); }

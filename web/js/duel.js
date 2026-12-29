@@ -369,6 +369,17 @@ export function duel(root, gameId, { onLeave }) {
   const rowsOf = [$.me, $.opp].flatMap(r => [r.creatures, r.lands]);
   rowsOf.forEach(row => {
     row.addEventListener('scroll', () => { fade(row); hidePreview(); drawLines(); }, { passive: true });
+    // A finger scrolls it too. The browser says so with a pointercancel; if it
+    // does not, the row follows the finger from here.
+    let drag = null;
+    row.addEventListener('pointerdown', e => { drag = e.pointerType === 'touch' && e.isPrimary && row.matches('.wide') ? { x: e.clientX, at: row.scrollLeft } : null; });
+    row.addEventListener('pointermove', e => {
+      if (!drag || e.pointerType !== 'touch' || !e.isPrimary) return;
+      const d = e.clientX - drag.x;
+      if (drag.on ||= Math.abs(d) > 24) row.scrollLeft = drag.at - d;
+    });
+    row.addEventListener('pointercancel', () => { drag = null; });
+    row.addEventListener('click', e => { if (drag?.on && e.detail) { e.preventDefault(); e.stopImmediatePropagation(); } drag = null; }, true);
     // A wheel that only goes up and down scrolls sideways here.
     row.addEventListener('wheel', e => { if (row.matches('.wide') && !e.deltaX && !e.ctrlKey) { e.preventDefault(); row.scrollLeft += e.deltaY; } }, { passive: false });
   });

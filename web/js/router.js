@@ -15,7 +15,7 @@ export const here = () => history.state || { n: 0 };
 function screen(...kids) {
   cleanup?.();
   cleanup = null;
-  hidePreview();
+  hidePreview(true);
   app.replaceChildren(...kids);
 }
 

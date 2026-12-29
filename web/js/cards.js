@@ -174,31 +174,43 @@ export function cardButton(f, props, rarity) {
 
 const HOLD = 350; // milliseconds of touching a card before it is shown large
 let press = null; // the touch that may become a long press, or has
+// What a long press shows stays until the next touch, which does nothing else.
+let pinned = false, dismissed = false;
 
 // One set of listeners for every card: the one that was touched may be redrawn
 // or gone by the time the finger lifts.
 const endPress = () => {
   if (!press) return;
   clearTimeout(press.timer);
-  if (press.shown) hidePreview();
   press.over = true;
 };
 addEventListener('pointerup', endPress);
 addEventListener('pointercancel', endPress); // such as when the page scrolls instead
 addEventListener('pointermove', e => { if (press && !press.over && !press.shown && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) endPress(); });
-addEventListener('pointerdown', () => { press = null; }, true);
+addEventListener('pointerdown', () => {
+  press = null;
+  dismissed = pinned;
+  if (pinned) hidePreview(true);
+}, true);
 // Letting go of a card that was only being read does not click it.
-addEventListener('click', e => { if (press?.shown && e.detail) { e.preventDefault(); e.stopImmediatePropagation(); press = null; } }, true);
+addEventListener('click', e => {
+  if (!e.detail || !press?.shown && !dismissed) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  press = null;
+  dismissed = false;
+}, true);
 addEventListener('contextmenu', e => { if (press) e.preventDefault(); }); // Android's long press
 
 /**
  * Shows a large readable card beside whatever the pointer or focus is on, or
- * while a finger rests on it: the printed card, or until that has loaded, and with
+ * after a finger has rested on it: the printed card, or until that has loaded, and with
  * card art switched off, one drawn here.
  */
 export function previewOn(el, getFace, getExtra) {
   const box = document.getElementById('preview');
   const show = touch => {
+    if (pinned) return false;
     const f = getFace();
     if (!f) return false;
     const extra = getExtra?.();
@@ -243,12 +255,15 @@ export function previewOn(el, getFace, getExtra) {
   el.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'touch' || !e.isPrimary) return;
     const p = press = { x: e.clientX, y: e.clientY };
-    p.timer = setTimeout(() => { if (press === p && el.isConnected) p.shown = show(true); }, HOLD);
+    p.timer = setTimeout(() => { if (press === p && el.isConnected) p.shown = pinned = show(true); }, HOLD);
   });
   el.addEventListener('focus', () => { if (el.matches(':focus-visible')) show(); });
   el.addEventListener('blur', hidePreview);
 }
-export function hidePreview() {
+/** Hides the large card. One that a long press shows stays through changes on the page, unless it must go. */
+export function hidePreview(must) {
+  if (pinned && must !== true) return;
+  pinned = false;
   const box = document.getElementById('preview');
   box.hidden = true;
   box.hidePopover?.();

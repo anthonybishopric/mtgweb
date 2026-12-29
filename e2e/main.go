@@ -296,24 +296,32 @@ func midgame() {
 	fmt.Println("a click outlived its connection:", before, ">", js(asked))
 }
 
-// hold rests a finger on something: it must show the card large, and letting go
-// must not click it.
+// touch moves fingers.
+func touch(t input.TouchType, at ...*input.TouchPoint) {
+	if err := chromedp.Run(ctx, input.DispatchTouchEvent(t, at)); err != nil {
+		fail("%v", err)
+	}
+}
+
+// hold rests a finger on something: it must show the card large until the
+// next tap, and neither letting go nor that tap may click it.
 func hold(what, name string) {
 	var x, y float64
 	at := `(()=>{const r=` + what + `.getBoundingClientRect();return %s})()`
 	fmt.Sscan(js(fmt.Sprintf(at, "r.left+r.width/2")), &x)
 	fmt.Sscan(js(fmt.Sprintf(at, "r.top+r.height/2")), &y)
-	touch := func(t input.TouchType, at ...*input.TouchPoint) {
-		if err := chromedp.Run(ctx, input.DispatchTouchEvent(t, at)); err != nil {
-			fail("%v", err)
-		}
-	}
 	js(`window.clicks=0;window.onclick=()=>{window.clicks++}`)
 	const shown = `!document.querySelector('#preview').hidden&&document.querySelector('#preview').getBoundingClientRect().height>0`
 	touch(input.TouchStart, &input.TouchPoint{X: x, Y: y})
 	wait(shown)
 	wait(`document.querySelector('#preview .photo')`) // the printed card has loaded
 	shot(name)
+	touch(input.TouchEnd)
+	time.Sleep(600 * time.Millisecond)
+	if js(shown) != "true" {
+		fail("the large card goes when the finger does")
+	}
+	touch(input.TouchStart, &input.TouchPoint{X: x, Y: y}) // which only closes it
 	touch(input.TouchEnd)
 	wait("!(" + shown + ")")
 	time.Sleep(400 * time.Millisecond)
@@ -554,6 +562,29 @@ func wide() {
 	click("Play")
 	at("/game/", `document.querySelector('.row.wide.r')`)
 	time.Sleep(time.Second)
+	if *phone { // a finger drags it, from a card and from between two
+		for _, from := range []string{`c.right-20`, `c.right+3`} {
+			var x, y float64
+			js(`document.querySelector('.row.wide').scrollLeft=0`)
+			at := `(()=>{const l=[...document.querySelector('.row.wide').children].map(e=>e.getBoundingClientRect()),c=l.filter(c=>c.right<innerWidth-40).at(-1);return %s})()`
+			fmt.Sscan(js(fmt.Sprintf(at, from)), &x)
+			fmt.Sscan(js(fmt.Sprintf(at, `c.top+c.height/2`)), &y)
+			touch(input.TouchStart, &input.TouchPoint{X: x, Y: y})
+			for i := 1; i <= 10; i++ {
+				touch(input.TouchMove, &input.TouchPoint{X: x - float64(i)*18, Y: y})
+				time.Sleep(16 * time.Millisecond)
+			}
+			touch(input.TouchEnd)
+			wait(`document.querySelector('.row.wide').scrollLeft>100`)
+		}
+		if js(`getComputedStyle(document.querySelector('.row.wide')).pointerEvents`) != "auto" {
+			fail("Safari would not scroll this row")
+		}
+		time.Sleep(time.Second)
+		// And by itself, where the browser does not scroll it.
+		js(`(()=>{const r=document.querySelector('.row.wide'),c=r.children[3],f=(t,x)=>c.dispatchEvent(new PointerEvent(t,{pointerType:'touch',isPrimary:true,bubbles:true,clientX:x,clientY:450}));r.scrollLeft=0;f('pointerdown',300);f('pointermove',290);window.still=r.scrollLeft;f('pointermove',150);f('pointerup',150);window.moved=r.scrollLeft})()`)
+		wait(`window.still===0&&window.moved===150`)
+	}
 	js(`document.querySelector('.row.wide').scrollLeft=200`)
 	wait(`document.querySelector('.row.wide.l.r')`)
 	shot("wide")
@@ -761,7 +792,7 @@ func main() {
 		fail("the server did not start")
 	}
 
-	opts := chromedp.DefaultExecAllocatorOptions[:]
+	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.WindowSize(1400, 1000)) // touches outside the window do not scroll
 	if *chrome != "" {
 		opts = append(opts, chromedp.ExecPath(*chrome))
 	}
