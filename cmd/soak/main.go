@@ -105,7 +105,17 @@ func (p *person) meet(ctx context.Context, last string) (string, error) {
 		if v.Game != "" && v.Game != last {
 			return v.Game, nil
 		}
-		if v.Game == "" && !v.Seats[v.You].Ready {
+		// If all are ready but nothing happens, somebody who was not has left; saying it again starts the game.
+		sat, waits := 0, 0
+		for _, x := range v.Seats {
+			if x != nil {
+				sat++
+				if !x.Ready {
+					waits++
+				}
+			}
+		}
+		if v.Game == "" && (!v.Seats[v.You].Ready || sat > 1 && waits == 0) {
 			p.post("/api/lobby/"+*join, map[string]any{"ready": map[string]string{"deck": *deck}}, nil)
 		}
 		time.Sleep(500 * time.Millisecond)
