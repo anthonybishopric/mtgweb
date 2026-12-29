@@ -21,6 +21,7 @@ export function duel(root, gameId, { onLeave }) {
   let lastSeq = -1;
   let yieldTurn = -1;             // pass everything until this turn is over
   let menu = null;                // the open menu, on a phone
+  let waits = false;              // for somebody who may take as long as they like
   let claimAt = null, claimTimer; // when the win can be claimed from somebody who left
   const els = new Map();          // card id -> element, kept across redraws
   const queue = [];
@@ -108,7 +109,7 @@ export function duel(root, gameId, { onLeave }) {
       if (m.t === 'faces') { faces = m.faces; return; }
       if (m.t === 'error') { toast(m.error); return; }
       if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
-      if (m.t === 'away') { away(m.left); return; }
+      if (m.t === 'away') { waits = !!m.long; away(m.left); return; }
       if (m.ai) { think(m.view); return; }
       queue.push(m.view);
       drain();
@@ -122,6 +123,7 @@ export function duel(root, gameId, { onLeave }) {
     ws.close(); // which can take long to notice that nobody is there
     clearTimeout(deaf);
     deaf = null;
+    waits = false;
     away(null);
     $.prompt.textContent = 'Reconnecting…';
     $.buttons.replaceChildren();
@@ -564,7 +566,8 @@ export function duel(root, gameId, { onLeave }) {
         const min = Math.ceil((claimAt - performance.now()) / 60000), who = view.state.players[1 - me].name;
         $.prompt.textContent = min > 0 ? `${who} is not connected. You can claim the win in ${min} minute${min > 1 ? 's' : ''}.` : `${who} has not come back. You can keep waiting, or claim the win.`;
         if (min <= 0) $.buttons.append(button('Claim the win', () => send({ t: 'claim', seat: me })));
-      } else if (view && !view.state.over) $.prompt.textContent = view.waiting === me ? '' : `${view.state.players[1 - me].name} is thinking…`;
+      } else if (view && !view.state.over && waits && view.waiting !== me) $.prompt.textContent = `${view.state.players[1 - me].name} is away. The game is saved, so you can leave too and rejoin it from the first page.`;
+      else if (view && !view.state.over) $.prompt.textContent = view.waiting === me ? '' : `${view.state.players[1 - me].name} is thinking…`;
       return;
     }
     $.prompt.replaceChildren(...symbols(d.prompt));

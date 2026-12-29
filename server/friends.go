@@ -93,6 +93,8 @@ const (
 	holdReady = 5 * time.Minute
 	// A lobby that nobody looks at is closed after this long.
 	holdLobby = 3 * time.Hour
+	// One for a long game stays open for longer.
+	holdLong = 48 * time.Hour
 )
 
 // lobby is where two people meet. Lock it before Server.mu and rooms, never after.
@@ -101,6 +103,7 @@ type lobby struct {
 
 	mu      sync.Mutex
 	kind    string // of the decks
+	long    bool   // see meta
 	seats   [2]lobbySeat
 	game    string // that they play now
 	watches map[*watch]bool
@@ -124,6 +127,7 @@ type lobbyView struct {
 	T     string        `json:"t"` // lobby, or why there is none: full or gone
 	Code  string        `json:"code,omitempty"`
 	Kind  string        `json:"kind,omitempty"`
+	Long  bool          `json:"long,omitempty"`
 	You   int           `json:"you"`
 	Seats [2]*seatState `json:"seats"`
 	Game  string        `json:"game,omitempty"`
@@ -167,7 +171,7 @@ func (l *lobby) changed() {
 }
 
 func (l *lobby) view(player string) lobbyView {
-	v := lobbyView{T: "lobby", Code: l.code, Kind: l.kind, You: l.seat(player), Game: l.game}
+	v := lobbyView{T: "lobby", Code: l.code, Kind: l.kind, Long: l.long, You: l.seat(player), Game: l.game}
 	if v.You < 0 {
 		return lobbyView{T: "gone"}
 	}
@@ -228,7 +232,11 @@ func (s *Server) lobby(code string) *lobby {
 func (s *Server) sweepLobbies() {
 	for _, l := range s.allLobbies() {
 		l.mu.Lock()
-		if len(l.watches) == 0 && time.Since(l.used) > holdLobby {
+		hold := holdLobby
+		if l.long {
+			hold = holdLong
+		}
+		if len(l.watches) == 0 && time.Since(l.used) > hold {
 			s.closeLobby(l)
 		}
 		l.mu.Unlock()
@@ -315,17 +323,17 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	if in.Set {
-		l.setKind(in.Kind)
+		l.set(in.Kind, l.long)
 	}
 	reply(w, l.view(p.ID), nil)
 }
 
-// setKind changes what is played. Nobody is ready for that yet.
-func (l *lobby) setKind(kind string) {
-	if l.kind == kind || l.game != "" {
+// set changes what is played, and whether at leisure. Nobody is ready for that yet.
+func (l *lobby) set(kind string, long bool) {
+	if l.kind == kind && l.long == long || l.game != "" {
 		return
 	}
-	l.kind = kind
+	l.kind, l.long = kind, long
 	for i := range l.seats {
 		l.seats[i].deck = ""
 	}
@@ -344,11 +352,12 @@ func (s *Server) handleQuitLobby(w http.ResponseWriter, r *http.Request, p *stor
 	reply(w, nil, nil)
 }
 
-// handleLobby changes the kind of deck, or says that a player is ready with a
+// handleLobby changes the kind of deck or of game, or says that a player is ready with a
 // deck or, without one, not ready. The game starts when both are.
 func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	var in struct {
 		Kind  string
+		Long  *bool
 		Ready *struct{ Deck string }
 	}
 	if err := read(w, r, &in); err != nil {
@@ -369,11 +378,14 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 			return fail("you have no seat in this lobby")
 		case l.game != "":
 			return fail("finish your game first")
+		case in.Long != nil:
+			l.set(l.kind, *in.Long)
+			return nil
 		case in.Ready == nil:
 			if !goodKind(in.Kind) {
 				return fail("bad request")
 			}
-			l.setKind(in.Kind)
+			l.set(in.Kind, l.long)
 			return nil
 		}
 		if in.Ready.Deck != "" {
@@ -400,7 +412,7 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 // startFriends starts the game of a lobby where both are ready.
 func (s *Server) startFriends(l *lobby) error {
 	var seats [2]engine.Seat
-	m := meta{AI: -1, For: "friends"}
+	m := meta{AI: -1, For: "friends", Long: l.long}
 	ref := [3]string{2: l.code} // the decks, and the lobby
 	for i, x := range l.seats {
 		p, err := s.store.Player(x.player)

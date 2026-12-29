@@ -46,7 +46,7 @@ label { display: block; }
 .starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem; }
 .starter { display: grid; align-content: start; grid-template-columns: auto 1fr; gap: 0 .6rem; padding: .7rem; background: var(--panel); border-left: 6px solid var(--c); cursor: pointer; }
 .starter span { grid-column: 2; color: var(--dim); font-size: .9rem; } .starter:has(:checked) { outline: 2px solid var(--act); }
-.starter input { accent-color: var(--act); }
+.starter input { accent-color: var(--act); } .starter.long { margin-top: .5rem; }
 
 #toast { position: fixed; left: 50%; bottom: 1.5rem; translate: -50% 200%; background: var(--deep); border: 2px solid var(--act); padding: .6rem 1rem; z-index: 60; transition: translate .2s; max-width: 90vw; pointer-events: none; }
 #toast.on { translate: -50% 0; }

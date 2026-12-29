@@ -23,6 +23,8 @@ type meta struct {
 	AI     int       `json:"ai"`            // the seat the computer plays, or -1
 	For    string    `json:"for,omitempty"` // whom to tell the result, a key of purposes
 	Ref    string    `json:"ref,omitempty"` // which of that purpose's things it belongs to
+	// Long is a game that people play when they have time, so nobody wins because the other is away.
+	Long bool `json:"long,omitempty"`
 }
 
 // purposes are the reasons a game is played for. Each is told the result once the
@@ -123,6 +125,7 @@ type toBrowser struct {
 	View  *engine.View `json:"view,omitempty"`
 	Error string       `json:"error,omitempty"`
 	Faces []string     `json:"faces,omitempty"` // the avatars of both seats; empty for the computer
+	Long  bool         `json:"long,omitempty"`  // with away: the game waits for somebody who is not here, for as long as it takes
 	Left  *int64       `json:"left,omitempty"`  // with away: milliseconds until the win can be claimed
 }
 
@@ -275,11 +278,16 @@ func (rm *room) here(seat int) bool {
 	return false
 }
 
+// deserted reports whether a seat waits for another person who is not here.
+func (rm *room) deserted(seat int) bool {
+	return rm.meta.AI < 0 && !rm.g.S.Over && rm.g.D != nil && rm.g.D.Player != seat && !rm.here(1-seat)
+}
+
 // claim is how long a seat has to wait before it can claim the win. It cannot at
 // all unless the game waits for another person who is not here. The time counts
 // from when both became true, and starts again if the server does.
 func (rm *room) claim(seat int) (time.Duration, bool) {
-	if rm.meta.AI >= 0 || rm.g.S.Over || rm.g.D == nil || rm.g.D.Player == seat || rm.here(1-seat) {
+	if rm.meta.Long || !rm.deserted(seat) {
 		return 0, false
 	}
 	since := rm.left[1-seat]
@@ -299,7 +307,7 @@ func (rm *room) tellAway() {
 			if p != c.player {
 				continue
 			}
-			m := toBrowser{T: "away", Seat: seat}
+			m := toBrowser{T: "away", Seat: seat, Long: rm.meta.Long && rm.deserted(seat)}
 			if d, ok := rm.claim(seat); ok {
 				ms := d.Milliseconds()
 				m.Left = &ms

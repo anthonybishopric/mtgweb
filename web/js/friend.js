@@ -43,6 +43,10 @@ export async function friend({ screen, current, onLeave }, code) {
     }) });
     return { k, input, el: h('label.starter', null, input, h('b', null, name), h('span', null, what)) };
   });
+  const long = h('input', { type: 'checkbox', id: 'long', onchange: guard(async () => {
+    const want = asked = long.checked;
+    try { await say({ long: want }); } finally { asked = null; if (now) long.checked = !!now.long; }
+  }) });
   const deck = h('select', { id: 'deck', onchange: () => { chosen[now.kind] = deck.value; setSetting('friendDecks', chosen); } });
   const deckLabel = h('label', { htmlFor: 'deck' }, 'Your deck'), note = h('p.muted');
   function stock(kind) {
@@ -76,6 +80,9 @@ export async function friend({ screen, current, onLeave }, code) {
       stock(v.kind);
       if (was && asked !== v.kind) toast(`${theirs()?.name || 'Your friend'} switched to ${KINDS[v.kind][0]}`);
     }
+    if (was && !was.long !== !v.long && asked !== !!v.long) toast(`${theirs()?.name || 'Your friend'} turned the long game ${v.long ? 'on' : 'off'}`);
+    long.checked = !!v.long;
+    long.disabled = !!v.game;
     const f = theirs(), ready = mine().ready;
     radios.forEach(r => { r.input.checked = r.k === v.kind; r.input.disabled = !!v.game; });
     invite.hidden = !!f;
@@ -123,6 +130,7 @@ export async function friend({ screen, current, onLeave }, code) {
   screen(h('div.sheet.mid.lobby', null, h('header.bar', null, h('h1', null, 'Play against a friend'),
     btn('Leave', async () => { stop(); await api(`lobby/${code}/leave`, {}); await leave('/'); }, '.quiet')),
   lost, invite, h('h2', null, 'What to play'), h('p.muted', null, 'Either of you can change this.'), h('div.starters', null, ...radios.map(r => r.el)),
+  h('label.starter.long', null, long, h('b', null, 'Long game'), h('span', null, 'Play when you both have time, even over days. Nobody can claim the win because the other is away.')),
   deckLabel, deck, note, seats, playing));
   onLeave(stop);
   document.addEventListener('visibilitychange', back);

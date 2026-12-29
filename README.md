@@ -45,7 +45,8 @@ after every move, so a restart or deploy loses nothing).
 Drafted decks and their results are kept for good, under **Past decks**.
 Finished games are deleted after 30 days, and unfinished ones after 90 days
 without a move. If the game waits for a person who has not been connected for 10
-minutes, the other player can claim the win.
+minutes, the other player can claim the win, unless they
+chose a long game in their lobby.
 
 ### Google sign-in
 

@@ -99,6 +99,11 @@ func TestLobby(t *testing.T) {
 		t.Errorf("Bob can play Ann's deck: %d", c)
 	}
 
+	// So it is with a long game.
+	ann.must("POST", at, ready("brew:"+a.ID), nil)
+	bob.must("POST", at, map[string]any{"long": true}, nil)
+	la.until("a long game", func(v lobbyView) bool { return v.Long && v.Kind == kindCommander && !v.Seats[0].Ready })
+
 	// Somebody who thinks again is not ready.
 	ann.must("POST", at, ready("brew:"+a.ID), nil)
 	ann.must("POST", at, ready(""), nil)
@@ -119,6 +124,11 @@ func TestLobby(t *testing.T) {
 		t.Fatal(err)
 	}
 	rm.mu.Lock()
+	waits := 1 - rm.g.D.Player // with nobody here, for the other one
+	rm.asked, rm.left = time.Time{}, [2]time.Time{}
+	if _, ok := rm.claim(waits); ok || !rm.meta.Long || !rm.deserted(waits) {
+		t.Error("the win of a long game can be claimed")
+	}
 	for _, p := range rm.g.S.Players {
 		if p.Life != 40 || len(p.Command) == 0 {
 			t.Errorf("%s starts at %d life with %d commanders", p.Name, p.Life, len(p.Command))
