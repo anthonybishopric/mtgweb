@@ -78,6 +78,7 @@ export function brews({ screen, title: setTitle }) {
           !b.problem && h('label', { htmlFor: 'foe' }, 'The computer plays'), !b.problem && foe,
           h('div.buttons', null, !b.problem && btn(b.open ? 'Start another game' : 'Play', async () => enter((await api(`brew/${id}/play`, { foe: foe.value })).out.game), b.open ? '' : '.main'),
             btn(b.problem ? 'Fix this deck' : 'Edit', () => go(`/constructed/${id}/edit`), b.problem ? '.main' : ''),
+            !b.problem && btn('Play a friend', () => { setSetting('friendDeck', 'brew:' + id); return go('/friend'); }),
             btn('Delete', async () => { if (confirm(`Delete ${b.name} for good?`)) { await api(`brew/${id}/delete`, {}); await leave('/constructed'); } }, '.quiet')),
           games.length ? h('details', null, h('summary', null, 'Games played'), h('ol.matches', null, ...games.map(g => h('li', null, h('b', null, g.foe), h('span', null, g.result))))) : null)),
       names.length ? h('div', null, curve(main)) : null,

@@ -28,8 +28,9 @@ type Brew struct {
 // Played is a game of a brew.
 type Played struct {
 	Game   string `json:"game"`
-	Foe    string `json:"foe"`    // the name of the other deck
-	Result string `json:"result"` // won, lost, drawn, or "" while it lasts
+	Foe    string `json:"foe"`            // the name of the other deck
+	Result string `json:"result"`         // won, lost, drawn, or "" while it lasts
+	Seat   int    `json:"seat,omitempty"` // the one that this deck has
 }
 
 // Precon is a deck that was sold ready to play.
@@ -42,12 +43,22 @@ type Precon struct {
 	Other int           `json:"other,omitempty"` // cards that stand in for ones that are not here
 }
 
+// Start notes a new game. Only so many are remembered.
+func (b *Brew) Start(game, foe string, seat int) {
+	b.Games = append(b.Games, Played{Game: game, Foe: foe, Seat: seat})
+	b.Games = b.Games[max(0, len(b.Games)-300):]
+}
+
 // Result notes how a game ended. It reports whether that was news.
 func (b *Brew) Result(game string, winner int) bool {
 	for i := range b.Games {
 		if g := &b.Games[i]; g.Game == game && g.Result == "" {
-			g.Result = map[int]string{0: "won", 1: "lost"}[winner]
-			if g.Result == "" {
+			switch winner {
+			case g.Seat:
+				g.Result = "won"
+			case 1 - g.Seat:
+				g.Result = "lost"
+			default:
 				g.Result = "drawn"
 			}
 			return true

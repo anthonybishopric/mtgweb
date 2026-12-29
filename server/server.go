@@ -155,6 +155,8 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/cards", s.user(s.handleCards))
 	m.HandleFunc("POST /api/lobby", s.user(s.handleInvite))
 	m.HandleFunc("POST /api/lobby/join", s.user(s.handleJoin))
+	m.HandleFunc("POST /api/lobby/{code}/withdraw", s.user(s.handleWithdraw))
+	m.HandleFunc("GET /api/lobby/{code}/host", s.user(s.handleHost))
 	m.HandleFunc("GET /api/lobby/{code}", s.user(s.handleInviteState))
 	m.HandleFunc("GET /ws/game/{id}", s.user(s.handleSocket))
 	m.HandleFunc("GET /", s.handlePage)

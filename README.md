@@ -96,6 +96,9 @@ Archidekt deck, a copy of a precon, or one built from nothing. (Moxfield refuses
 Unfinished decks can be kept, but only decks of the right size, colors and numbers can be played. Banned
 cards are pointed out, not refused. The computer plays any of one's decks or a precon, one on one.
 
+Two people can play each other with a code, each with a deck of the same kind: Commander (their own or a
+precon), a drafted, adventure or starter deck, or a deck from a Commander cube.
+
 `data/commander.json.gz` holds the precons and the ban list from Forge, and how popular cards are, from
 Scryfall. A similar popular card stands in for each card of a precon that is not supported. To make it again:
 

@@ -10,22 +10,6 @@ import (
 	"github.com/anthonybishopric/mtgweb/store"
 )
 
-// deckFor finds a deck by name: a starter, or "adventure" for the player's own.
-func (s *Server) deckFor(p *store.Player, name string) ([]string, error) {
-	if name == "adventure" {
-		if p.Adventure == nil {
-			return nil, fail("start an adventure first, or choose a starter deck")
-		}
-		var sv adventure.Save
-		err := json.Unmarshal(p.Adventure, &sv)
-		return sv.Deck, err
-	}
-	if d, ok := s.world.Starters[name]; ok {
-		return d, nil
-	}
-	return nil, fail("no such deck")
-}
-
 func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	var in struct{ Starter, Hero string }
 	if err := read(w, r, &in); err != nil {

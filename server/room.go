@@ -6,7 +6,6 @@ import (
 	"errors"
 	"log"
 	"net/http"
-	"strings"
 	"sync"
 	"time"
 
@@ -32,6 +31,7 @@ var purposes = map[string]func(*Server, *room) error{
 	"adventure": (*Server).settleDuel,
 	"event":     (*Server).settleMatch,
 	"brew":      (*Server).settleBrew,
+	"friends":   (*Server).settleFriends,
 }
 
 func (s *Server) settle(rm *room) {
@@ -378,88 +378,4 @@ func (s *Server) Close() {
 		r.mu.Unlock()
 		delete(s.rooms, id)
 	}
-}
-
-// ---- games between people
-
-type invite struct {
-	host, name, deck string
-	game             string
-	made             time.Time
-}
-
-const codeLetters = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
-
-func (s *Server) handleInvite(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	var in struct{ Deck string }
-	if err := read(w, r, &in); err != nil {
-		reply(w, nil, err)
-		return
-	}
-	if _, err := s.deckFor(p, in.Deck); err != nil {
-		reply(w, nil, err)
-		return
-	}
-	code := ""
-	for _, b := range newID(8)[:6] {
-		code += string(codeLetters[int(b)%len(codeLetters)])
-	}
-	s.mu.Lock()
-	for c, i := range s.lobby {
-		if i.host == p.ID && i.game == "" {
-			delete(s.lobby, c)
-		}
-	}
-	s.lobby[code] = &invite{host: p.ID, name: p.Name, deck: in.Deck, made: time.Now()}
-	s.mu.Unlock()
-	reply(w, map[string]string{"code": code}, nil)
-}
-
-func (s *Server) handleInviteState(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	s.mu.Lock()
-	i := s.lobby[r.PathValue("code")]
-	s.mu.Unlock()
-	if i == nil || i.host != p.ID {
-		reply(w, nil, fail("that invitation has expired"))
-		return
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	reply(w, map[string]string{"game": i.game}, nil)
-}
-
-func (s *Server) handleJoin(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	var in struct{ Code, Deck string }
-	if err := read(w, r, &in); err != nil {
-		reply(w, nil, err)
-		return
-	}
-	mine, err := s.deckFor(p, in.Deck)
-	if err != nil {
-		reply(w, nil, err)
-		return
-	}
-	s.mu.Lock()
-	i := s.lobby[strings.ToUpper(strings.TrimSpace(in.Code))]
-	ok := i != nil && i.game == "" && i.host != p.ID
-	if ok {
-		i.game = "starting"
-	}
-	s.mu.Unlock()
-	if !ok {
-		reply(w, nil, fail("no open game has that code"))
-		return
-	}
-	id, err := "", error(nil)
-	host, err := s.store.Player(i.host)
-	if err == nil {
-		var theirs []string
-		if theirs, err = s.deckFor(host, i.deck); err == nil {
-			id, err = s.newGame(meta{Player: [2]string{i.host, p.ID}, AI: -1}, [2]engine.Seat{{Name: i.name, Deck: theirs}, {Name: p.Name, Deck: mine}})
-		}
-	}
-	s.mu.Lock()
-	i.game = id // empty again if it failed, so someone can retry
-	s.mu.Unlock()
-	reply(w, map[string]string{"game": id}, err)
 }

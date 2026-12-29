@@ -601,6 +601,38 @@ a card goes from Bob’s graveyard to the library; Bob mills a card; a card goes
 	fmt.Println("the log reads well")
 }
 
+// friendly joins somebody with a Commander deck from the page for it.
+func friendly(post func(path, body string) string) {
+	var inv struct{ Code string }
+	json.Unmarshal([]byte(post("/api/lobby", `{"deck":"precon:Token Triumph"}`)), &inv)
+	click("Play against a friend")
+	wait(`document.querySelector('#deck option')`)
+	js(`document.querySelector('.starter input[value=regular]').click()`)
+	wait(`document.querySelector('#deck').value==='White'||[...document.querySelector('#deck').options].some(o=>o.value==='Red')`)
+	js(`document.querySelector('#code').value='` + strings.ToLower(inv.Code) + `'`)
+	click("Join")
+	wait(`/Absent is playing: Commander/.test(document.body.innerText)&&document.querySelector('.starter input[value=commander]').checked`)
+	js(`(()=>{const d=document.querySelector('#deck');d.value='precon:Draconic Destruction';d.dispatchEvent(new Event('change'))})()`)
+	shot("friend")
+	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+		fail("the page for friends is too wide")
+	}
+	click("Get a code")
+	wait(`document.querySelector('p b.code')?.textContent.length===6`)
+	js(`window.oldCode=document.querySelector('p b.code').textContent;document.querySelector('#deck').dispatchEvent(new Event('change'))`)
+	wait(`/get a new code/.test(document.body.innerText)`)
+	click("Get a code")
+	wait(`document.querySelector('p b.code')?.textContent.length===6&&document.querySelector('p b.code').textContent!==window.oldCode`)
+	click("Join")
+	at("/game/", `document.querySelectorAll('.zone .card').length===2&&[...document.querySelectorAll('.life')].every(x=>x.textContent==='40')`)
+	shot("friend-game")
+	js(`history.back()`)
+	at("/friend", `document.querySelector('#deck')?.value==='precon:Draconic Destruction'`)
+	click("Back")
+	wait(`document.querySelector('.home')`)
+	fmt.Println("joined a friend with a Commander deck")
+}
+
 // people starts a game with somebody who never connects, and looks at some cards.
 func people(addr string) {
 	jar, _ := cookiejar.New(nil)
@@ -618,6 +650,7 @@ func people(addr string) {
 		return string(b)
 	}
 	post("/api/session", `{"name":"Absent"}`)
+	friendly(post)
 	var inv struct{ Code string }
 	json.Unmarshal([]byte(post("/api/lobby", `{"deck":"Red"}`)), &inv)
 	js(`(async()=>{const u=await import('/js/util.js'),d=await import('/js/duel.js');const g=await u.api('lobby/join',{code:'` + inv.Code + `',deck:'Blue'});d.duel(document.querySelector('#app'),g.game,{onLeave(){}})})()`)

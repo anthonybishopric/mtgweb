@@ -4,6 +4,7 @@ import { fetchFaces, face, cardButton } from './cards.js';
 import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
 import { brews } from './brews.js';
+import { friend } from './friend.js';
 import { duel } from './duel.js';
 import { overworld } from './map.js';
 import { start, render, go, leave, here } from './router.js';
@@ -97,33 +98,6 @@ function game({ screen, onLeave }, id) {
   const box = h('div.whole');
   screen(box);
   onLeave(duel(box, id, { onLeave: guard(() => leave(here().back || '/')) }));
-}
-
-async function friend({ screen, onLeave }) {
-  const [{ decks }, me] = await Promise.all([api('starters'), api('me')]);
-  const names = [...(me.adventure ? [['adventure', 'Your adventure deck']] : []), ...Object.keys(decks).map(c => [c, c + ' starter'])];
-  const deck = h('select', { id: 'deck' }, ...names.map(([v, t]) => h('option', { value: v }, t)));
-  const code = h('input.code', { id: 'code', maxLength: 6, autocomplete: 'off', placeholder: 'ABC123' });
-  const made = h('p');
-  let timer = null;
-  screen(h('div.sheet', null, h('h1', null, 'Play against a friend'),
-    h('label', { htmlFor: 'deck' }, 'Your deck'), deck,
-    h('h2', null, 'Host'), h('p.muted', null, 'You get a code. Give it to your friend, and the game starts when they join.'),
-    btn('Get a code', async () => {
-      clearInterval(timer);
-      const r = await api('lobby', { deck: deck.value });
-      made.replaceChildren('Your code is ', h('b.code', null, r.code), '. Waiting for your friend…');
-      timer = setInterval(async () => {
-        try {
-          const { game } = await api('lobby/' + r.code);
-          if (game && game !== 'starting') { clearInterval(timer); go('/game/' + game); }
-        } catch (e) { clearInterval(timer); made.textContent = e.message; }
-      }, 1500);
-    }), made,
-    h('h2', null, 'Join'), h('label', { htmlFor: 'code' }, 'Your friend’s code'), h('div.buttons', null, code,
-      btn('Join', async () => { const { game } = await api('lobby/join', { code: code.value, deck: deck.value }); await go('/game/' + game); }, '.main')),
-    h('div.buttons', null, btn('Back', () => leave('/'), '.quiet'))));
-  onLeave(() => clearInterval(timer));
 }
 
 // ---- towns

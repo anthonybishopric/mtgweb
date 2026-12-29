@@ -361,8 +361,7 @@ func (s *Server) doPlayBrew(p *store.Player, id string, b *limited.Brew, in json
 	if err != nil {
 		return nil, err
 	}
-	b.Games = append(b.Games, limited.Played{Game: g, Foe: foe.Name})
-	b.Games = b.Games[max(0, len(b.Games)-300):]
+	b.Start(g, foe.Name, 0)
 	return map[string]string{"game": g}, nil
 }
 
