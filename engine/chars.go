@@ -79,12 +79,27 @@ func (g *Game) repls(c *Chars) []*Repl {
 
 var basicTypes = []string{"Plains", "Island", "Swamp", "Mountain", "Forest"}
 
-var notCreatureTypes = map[string]bool{"Creature": true, "Artifact": true, "Enchantment": true, "Land": true, "Instant": true, "Sorcery": true,
-	"Planeswalker": true, "Battle": true, "Legendary": true, "Basic": true, "Snow": true, "World": true, "Kindred": true, "Tribal": true, "Plains": true,
-	"Island": true, "Swamp": true, "Mountain": true, "Forest": true, "Equipment": true, "Aura": true, "Vehicle": true, "Gate": true,
-	"Treasure": true, "Food": true, "Clue": true, "Blood": true, "Saga": true, "Curse": true, "Shrine": true, "Desert": true, "Cave": true,
-	"Locus": true, "Lair": true, "Fortification": true, "Room": true, "Class": true, "Case": true, "Token": true, "Permanent": true, "Card": true, "Outlaw": true,
-	"Trap": true, "Arcane": true, "Lesson": true, "Adventure": true, "Omen": true}
+var notCreatureTypes = map[string]bool{}
+
+// These are the types that a creature of every creature type does not have: every other type in Forge's TypeLists.txt.
+func init() {
+	for _, t := range strings.Fields(`Creature Artifact Enchantment Land Instant Sorcery Planeswalker Battle Dungeon Legendary Basic Snow World Kindred Tribal Token Permanent Card Outlaw
+		Plains Island Swamp Mountain Forest
+		Cave Desert Gate Lair Locus Mine Planet Power-Plant Sphere Tower Town Urza's
+		Adventure Arcane Chorus Lesson Omen Trap Vengeance
+		Aura Background Cartouche Case Class Curse Plan Role Room Rune Saga Shrine Shard
+		Attraction Blood Bobblehead Book Clue Communicator Equipment Food Fortification Gold Heartwood Incubator Infinity Junk Lander Map Mutagen
+		Powerstone Spacecraft Stone Treasure Vehicle Vibranium
+		Siege
+		Undercity
+		Ajani Aminatou Angrath Arlinn Arzakon Ashiok Bahamut Basri Bolas Calix Chandra Comet Dack Dakkon Daretti Davriel Dellian Dihada Domri Dovin
+		Dyfed Ellywick Elminster Elspeth Estrid Feroz Freyalise Garruk Gideon Greensleeves Grist Guff Huatli Jace Jared Jaya Jeska Kaito Karn
+		Kasmina Kaya Kiora Koth Liliana Lolth Lukka Minsc Mordenkainen Nahiri Narset Niko Nissa Nixilis Oko Quintorius Ral Rowan Saheeli Samut
+		Sarkhan Serra Sifa Sivitri Sorin Szat Tamiyo Tasha Teferi Teyo Tezzeret Thomil Tibalt Tyvar Ugin Urza Venser Vivien Vraska Vronos Will
+		Windgrace Worzel Wrenn Xenagos Yanggu Yanling Zariel`) {
+		notCreatureTypes[t] = true
+	}
+}
 
 func creatureType(t string) bool {
 	return !notCreatureTypes[t] && t != "" && t[0] >= 'A' && t[0] <= 'Z'

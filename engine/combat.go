@@ -33,7 +33,7 @@ func (g *Game) attackTargets(id int) (out []Ref) {
 	all := []Ref{PlayerRef(p)}
 	for _, x := range g.S.Field {
 		// A Siege is protected by its controller's opponent, so its own controller attacks it.
-		if g.S.Cards[x].Ctrl == p && g.Chars(x).Is("Planeswalker") || g.S.Cards[x].Ctrl != p && g.Chars(x).Is("Siege") {
+		if g.S.Cards[x].Ctrl == p && g.Chars(x).Is("Planeswalker") || g.S.Cards[x].Ctrl != p && g.Chars(x).Is("Battle") && g.Chars(x).Is("Siege") {
 			all = append(all, g.ref(x))
 		}
 	}
