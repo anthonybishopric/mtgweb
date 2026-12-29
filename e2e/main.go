@@ -102,7 +102,8 @@ const move = `(()=>{
 		dl.querySelector('.buttons button:not(:disabled)').click();return 'dialog '+p}
 	const b=[...document.querySelectorAll('.ask .buttons button:not(:disabled)')];
 	if(!b.length&&!document.querySelector('.can'))return 'wait '+p;
-	const all=b.find(x=>x.textContent==='Select all'); if(all){all.click();document.querySelector('.ask .main').click();return 'attack'}
+	const all=b.find(x=>x.textContent==='Select all'); if(all){all.click();if(!window.stepped){window.stepped=1;return 'chose attackers'}document.querySelector('.ask .main').click();return 'attack'}
+	if(!window.lit&&document.querySelector('.choosing .can:not(.picked)')){window.lit=1;return 'targets are lit'}
 	if(/^Your main/.test(p)){const c=[...document.querySelectorAll('.zone .card.can'),...document.querySelectorAll('.hand:not(.opp) .card.can')].find(c=>!window.tried?.includes(c.dataset.id+p)); if(c){(window.tried??=[]).push(c.dataset.id+p);const z=c.closest('.zone');c.click();return (z?'command ':'play ')+c.getAttribute('aria-label')}}
 	const m=[...document.querySelectorAll('.ask .main')].at(-1); // what is chosen looks like it too, but comes before
 	const more=m?.disabled&&b.find(x=>!x.matches('.main,.quiet')); if(more){more.click();return p+' > '+more.textContent}
@@ -129,6 +130,10 @@ func duel(name string) {
 		}
 		last = r
 		time.Sleep(200 * time.Millisecond)
+		switch r {
+		case "chose attackers", "targets are lit":
+			seen(name, r)
+		}
 		if i == 20 || i == 80 {
 			shot(fmt.Sprintf("%s-%d", name, i))
 		}
@@ -149,6 +154,24 @@ func duel(name string) {
 		}
 	}
 	fail("the duel does not end")
+}
+
+// seen looks at what is chosen on the table, and at where the answer is given.
+func seen(name, what string) {
+	time.Sleep(700 * time.Millisecond) // for the cards to have moved
+	where := `.strip:not([hidden])`
+	if *phone {
+		where = `aside .ask`
+	}
+	check := `[...document.querySelectorAll('.row .going')].some(c=>parseFloat(getComputedStyle(c).top)<0)`
+	if what == "targets are lit" {
+		check = `getComputedStyle(document.querySelector('.choosing .can')).animationName==='beckon'`
+	}
+	if js(check+`&&!!document.querySelector('`+where+` .prompt')`) != "true" {
+		shot("stuck")
+		fail("%s, but it does not show", what)
+	}
+	shot(name + "-" + strings.Fields(what)[0])
 }
 
 // byHand taps a basic land for mana and takes it back, if it is the time for it.

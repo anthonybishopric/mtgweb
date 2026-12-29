@@ -51,15 +51,16 @@ export function duel(root, gameId, { onLeave }) {
   $.lines.setAttribute('class', 'lines');
   $.table = h('section.table', null,
     h('div.edge', null, $.opp.bar, $.oppHand, h('div.piles', null, $.opp.command, $.opp.library, $.opp.grave)),
-    $.opp.lands, $.opp.creatures, h('div.middle', null, $.phases), $.me.creatures, $.me.lands,
+    $.opp.lands, $.opp.creatures, $.middle = h('div.middle', null, $.phases, $.strip = h('div.ask.strip', { hidden: true })), $.me.creatures, $.me.lands,
     h('div.edge', null, $.me.bar, $.hand, h('div.piles', null, $.me.command, $.me.library, $.me.grave)), $.lines);
   const full = h('input', { type: 'checkbox', onchange: () => send({ t: 'full', seat: me, on: full.checked }) });
   const artBox = h('input', { type: 'checkbox', checked: setting('art', true), onchange: () => { setSetting('art', artBox.checked); els.forEach(e => { e.def = null; }); if (view) layout(view); } });
   const concede = () => { if (view?.state.over) onLeave(); else if (confirm('Concede this duel?')) { menu?.close(); insist({ t: 'concede', seat: me }); } };
   $.opts = h('div.opts', null, h('label', { title: 'Offer priority in every step, not only where it usually matters' }, full, 'Stop at every step'), h('label', null, artBox, 'Card art'),
     h('button.quiet', { type: 'button', onclick: concede }, 'Concede'));
+  $.elsewhere = h('p.muted', { hidden: true }, 'Your choice is on the table.');
   root.replaceChildren(h('div.duel', null, $.table, h('aside', null,
-    h('div.ask', null, $.prompt, h('button.more', { type: 'button', ariaLabel: 'Menu', onclick: openMenu }, '☰'), $.buttons), h('h3', null, 'Stack'), $.stack, h('h3', null, 'Log'), $.log, $.opts)));
+    $.ask = h('div.ask', null, $.prompt, $.elsewhere, h('button.more', { type: 'button', ariaLabel: 'Menu', onclick: openMenu }, '☰'), $.buttons), h('h3', null, 'Stack'), $.stack, h('h3', null, 'Log'), $.log, $.opts)));
 
   // On a phone, a menu holds what is beside the table elsewhere.
   function openMenu() {
@@ -347,6 +348,7 @@ export function duel(root, gameId, { onLeave }) {
 
   function dress(id, e, c, v) {
     const now = v.now[id];
+    e.classList.remove('going');
     e.classList.toggle('tapped', !!c.tap);
     e.classList.toggle('sick', !!now?.sick && c.zone === Z.FIELD);
     const atk = (v.state.attacks || []).some(a => a.card.i === id);
@@ -394,6 +396,7 @@ export function duel(root, gameId, { onLeave }) {
         await announce(faceOf(v.state.cards[e.c.i]), pause);
       } else if (e.m === 'Attacks') {
         const a = whereIs(e.c);
+        if (a?.classList.contains('going')) continue; // it stepped forward when it was chosen
         a?.animate({ translate: ['0 0', `0 ${e.p === me ? -14 : 14}px`] }, { duration: 160, fill: 'forwards', composite: 'add' }).finished.then(x => { setTimeout(() => x.cancel(), 500); });
         await pause(90);
       } else if (e.m === 'DamageDone') {
@@ -486,12 +489,36 @@ export function duel(root, gameId, { onLeave }) {
   const button = (text, f, cls = '') => h('button' + cls, { type: 'button', onclick: f }, ...symbols(text));
 
   function ask() {
+    question();
+    place();
+    drawLines(); // which end elsewhere if the cards have moved
+  }
+
+  const narrow = matchMedia('(max-width: 760px)');
+
+  /** Puts the question where the eyes are: on the table, unless it is only about going on. On a phone, it is always below the hand. */
+  function place() {
+    const here = !!decision && decision.kind !== 'priority' && !narrow.matches;
+    if (here !== $.strip.contains($.prompt)) {
+      if (here) $.strip.append($.prompt, $.buttons);
+      else { $.ask.prepend($.prompt); $.ask.append($.buttons); }
+    }
+    $.strip.hidden = !here;
+    $.elsewhere.hidden = !here;
+    $.middle.classList.toggle('asking', here);
+    // More than fits in a line lies over the table instead of pushing the cards aside.
+    $.strip.classList.toggle('tall', here && ($.prompt.textContent + $.buttons.textContent).length > 110);
+  }
+
+  function question() {
     const d = decision;
+    if (d) els.forEach(e => e.classList.remove('going')); // without a question they wait for what the server says
+    els.forEach(e => e.classList.remove('asker'));
+    $.table.classList.remove('choosing');
     els.forEach(e => e.classList.remove('can', 'picked', 'harm', 'tap'));
     [$.me.bar, $.opp.bar].forEach(e => e.classList.remove('can', 'picked'));
     document.querySelectorAll('.stack .can').forEach(e => e.classList.remove('can', 'picked'));
     $.buttons.replaceChildren();
-    drawLines();
     if (!d) {
       if (view && !view.state.over && claimAt != null && view.waiting !== me) {
         const min = Math.ceil((claimAt - performance.now()) / 60000), who = view.state.players[1 - me].name;
@@ -508,6 +535,7 @@ export function duel(root, gameId, { onLeave }) {
     if (d.kind === 'block') {
       const drawn = pairs.length;
       d.options.forEach(o => mark(o.ref, pairs.some(p => p[0] === o.ref.i) || blocker === o.ref.i));
+      $.table.classList.toggle('choosing', blocker != null);
       if (blocker != null) d.options.find(o => o.ref.i === blocker).can.forEach(i => els.get(i)?.classList.add('can', 'harm'));
       $.prompt.textContent = blocker != null ? 'Click the attacker to block' : 'Click a creature, then the attacker it should block';
       $.buttons.append(button(drawn ? `Block with ${drawn}` : 'No blocks', () => answer({ pairs }), '.main'));
@@ -538,7 +566,12 @@ export function duel(root, gameId, { onLeave }) {
       $.buttons.append(b);
     } else if (onTable && d.options.length) {
       d.options.forEach((o, i) => mark(o.ref, picked.includes(i) || d.kind === 'attack' && o.n === 1, d.harm && d.why === 'target'));
+      if (d.kind !== 'attack') {
+        $.table.classList.add('choosing');
+        if (d.src?.k === 'c') els.get(d.src.i)?.classList.add('asker');
+      }
       if (d.kind === 'attack') {
+        d.options.forEach((o, i) => { if (picked.includes(i) || o.n === 1) els.get(o.ref.i)?.classList.add('going'); });
         const n = d.options.filter((o, i) => picked.includes(i) || o.n === 1).length;
         $.buttons.append(button(n ? `Attack with ${n}` : 'No attack', () => answer({ picks: picked }), '.main'));
         if (n < d.options.length) $.buttons.append(button('Select all', () => { picked = d.options.map((_, i) => i); ask(); }));
@@ -691,6 +724,7 @@ export function duel(root, gameId, { onLeave }) {
 
   let ended = false;
   function finish(v) {
+    ask();
     $.prompt.textContent = 'The duel is over';
     $.buttons.replaceChildren(button('Leave', onLeave, '.main'));
     if (ended) return;
@@ -708,7 +742,8 @@ export function duel(root, gameId, { onLeave }) {
     } else if (e.key === 'Escape' && decision?.cancel) answer({ cancel: true });
   };
   addEventListener('keydown', keys);
-  addEventListener('resize', drawLines);
+  const resized = () => { place(); drawLines(); };
+  addEventListener('resize', resized);
   connect();
   return () => {
     closed = true;
@@ -719,7 +754,7 @@ export function duel(root, gameId, { onLeave }) {
     document.removeEventListener('visibilitychange', check);
     removeEventListener('online', check);
     removeEventListener('keydown', keys);
-    removeEventListener('resize', drawLines);
+    removeEventListener('resize', resized);
     ws.close(); worker?.terminate(); open?.close(); menu?.close(); hidePreview();
   };
 }
