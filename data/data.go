@@ -75,6 +75,24 @@ func unzip(b []byte) string {
 	return string(b)
 }
 
+//go:embed commander.json.gz
+var commander []byte
+
+// CommanderData is what constructed Commander needs beside the cards; see
+// cmd/commander-import.
+type CommanderData struct {
+	Precons []limited.Precon `json:"precons"` // the latest first
+	Banned  []string         `json:"banned"`
+	Popular []string         `json:"popular"` // the legal cards, the most played first
+}
+
+var Commander = sync.OnceValue(func() (c CommanderData) {
+	if err := json.Unmarshal([]byte(unzip(commander)), &c); err != nil {
+		panic(err)
+	}
+	return
+})
+
 type Cards struct {
 	DB     *engine.DB
 	Rarity map[string]string // C, U, R, M, or L for basic lands

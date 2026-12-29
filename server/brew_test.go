@@ -1,0 +1,121 @@
+package server
+
+import (
+	"encoding/json"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/anthonybishopric/mtgweb/data"
+	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/limited"
+)
+
+// Somebody brings a deck that lacks some cards, fixes it, and plays it.
+func TestBrew(t *testing.T) {
+	h := newHost(t)
+	b, eve := h.browser("Ann"), h.browser("Eve")
+	x := data.Commander().Precons[0]
+	list := "1 " + x.Leads[0].Name + "\n1 No Such Card\n"
+	for _, n := range x.Deck[1:] {
+		list += "1 " + n + "\n"
+	}
+	var v brewView
+	b.must("POST", "/api/brews", map[string]any{"text": list}, &v)
+	if v.Size != 99 || len(v.Missing) != 1 || v.Problem == "" || v.Name != x.Leads[0].Name {
+		t.Fatalf("read %d cards, missing %v, problem %q, name %q", v.Size, v.Missing, v.Problem, v.Name)
+	}
+	at := "/api/brew/" + v.ID
+	if c := b.do("POST", at+"/play", map[string]any{}, nil); c != 422 {
+		t.Errorf("an unfinished deck can be played: %d", c)
+	}
+	for _, path := range []string{at, at + "/play", at + "/delete"} {
+		if c := eve.do("POST", path, map[string]any{"deck": []string{}}, nil); c != 422 {
+			t.Errorf("a stranger may use %s: %d", path, c)
+		}
+	}
+	if c := b.do("POST", at, map[string]any{"deck": []string{"Black Lotus of Doom"}}, nil); c != 422 {
+		t.Errorf("a made up card can be saved: %d", c)
+	}
+	var r struct {
+		Brew brewView
+		Out  struct{ Game string }
+	}
+	b.must("POST", at, map[string]any{"name": "  Fixed  deck ", "deck": x.Deck, "leads": x.Leads}, &r)
+	if r.Brew.Problem != "" || r.Brew.Name != "Fixed deck" || len(r.Brew.Missing) != 0 {
+		t.Fatalf("after fixing: %q, %q, %v", r.Brew.Problem, r.Brew.Name, r.Brew.Missing)
+	}
+	foe := map[string]any{"foe": "precon:" + data.Commander().Precons[1].Name}
+	b.must("POST", at+"/play", foe, &r)
+	game := r.Out.Game
+	if b.must("POST", at+"/play", foe, &r); r.Out.Game != game || r.Brew.Open != game {
+		t.Error("a second click starts a second game")
+	}
+	rm, err := h.s.room(game)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range rm.g.S.Players {
+		if p.Life != 40 || len(p.Command) == 0 || len(p.Library)+len(p.Hand)+len(p.Command) != 100 {
+			t.Errorf("%s starts at %d life with %d commanders", p.Name, p.Life, len(p.Command))
+		}
+	}
+	rm.mu.Lock()
+	rm.g.Concede(1)
+	h.s.settle(rm)
+	h.s.settle(rm)
+	rm.mu.Unlock()
+	if b.must("GET", at, nil, &v); v.Record != [3]int{1, 0, 0} || v.Games[0].Result != "won" {
+		t.Errorf("the record is %v, %v", v.Record, v.Games)
+	}
+	b.must("POST", at+"/play", map[string]any{"foe": v.ID}, &r) // against itself
+	b.must("POST", at+"/play", map[string]any{"foe": ""}, &r)
+	b.must("POST", at+"/delete", map[string]any{}, nil)
+	var all struct{ Mine []brewLine }
+	if b.must("GET", "/api/brews", nil, &all); len(all.Mine) != 0 {
+		t.Error("the deck is still there")
+	}
+}
+
+func TestFindCards(t *testing.T) {
+	h := newHost(t)
+	b := h.browser("Ann")
+	find := func(q map[string]any) (out []string) {
+		var r struct{ Cards []*limited.Card }
+		b.must("POST", "/api/cards", q, &r)
+		for _, c := range r.Cards {
+			if k, ok := q["colors"]; ok && int(c.Identity)&^k.(int) != 0 {
+				t.Errorf("%s is not of the colors", c.Name)
+			}
+			out = append(out, c.Name)
+		}
+		return
+	}
+	if l := find(map[string]any{"q": ""}); len(l) != 60 || l[0] != "Sol Ring" {
+		t.Errorf("the most played are %v", l)
+	}
+	if l := find(map[string]any{"q": "llanowar elv", "colors": int(engine.Green)}); len(l) == 0 || l[0] != "Llanowar Elves" {
+		t.Errorf("found %v", l)
+	}
+	if l := find(map[string]any{"q": "llanowar elves", "colors": int(engine.Red)}); len(l) != 0 {
+		t.Errorf("found %v", l)
+	}
+	if l := find(map[string]any{"q": "instant draw", "colors": int(engine.Blue)}); !slices.Contains(l, "Brainstorm") {
+		t.Errorf("found %v", l)
+	}
+}
+
+func TestLinks(t *testing.T) {
+	for link, want := range map[string]string{"https://www.moxfield.com/decks/abc": "choose More", "http://localhost/decks/1": "only links to Archidekt", "https://evil.example/?archidekt.com/decks/1": "only links"} {
+		if _, _, err := fetchList(t.Context(), link); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: %v", link, err)
+		}
+	}
+	var d archidektDeck
+	json.Unmarshal([]byte(`{"name":"X","categories":[{"name":"Commander","isPremier":true,"includedInDeck":true},{"name":"Maybeboard","includedInDeck":false}],"cards":[
+		{"quantity":1,"categories":["Commander"],"card":{"oracleCard":{"name":"Krenko, Mob Boss"}}},{"quantity":9,"categories":["Land"],"card":{"oracleCard":{"name":"Mountain"}}},
+		{"quantity":1,"categories":["Maybeboard"],"card":{"oracleCard":{"name":"Shock"}}}]}`), &d)
+	if got := d.list(); got != "Commander\n1 Krenko, Mob Boss\n\nDeck\n9 Mountain\n" {
+		t.Errorf("the list is %q", got)
+	}
+}

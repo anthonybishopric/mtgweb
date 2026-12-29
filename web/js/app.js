@@ -3,6 +3,7 @@ import { h, api, btn, guard, toast, dialog } from './util.js';
 import { fetchFaces, face, cardButton } from './cards.js';
 import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
+import { brews } from './brews.js';
 import { duel } from './duel.js';
 import { overworld } from './map.js';
 import { start, render, go, leave, here } from './router.js';
@@ -21,7 +22,8 @@ async function home({ screen }) {
     h('div.menu', null,
       btn('Draft and sealed', () => go('/draft'), '.main'),
       btn('Commander cube draft', () => go('/commander')),
-      btn('Past decks', () => go('/decks')),
+      btn('Constructed Commander', () => go('/constructed')),
+      btn('Past drafts', () => go('/decks')),
       adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => go('/adventure')),
       btn(adv ? 'Start a new adventure' : 'Start an adventure', () => go('/adventure/new')),
       btn('Play against a friend', () => go('/friend')),
@@ -38,7 +40,7 @@ function signIn({ screen }) {
   const name = h('input', { id: 'name', maxLength: 24, required: true, autocomplete: 'nickname' });
   screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await render(); }) },
     h('h1', null, 'Mtgweb'),
-    h('p', null, 'Draft any set or a Commander cube, or walk a world of five colours and build a deck from what you win.'),
+    h('p', null, 'Draft any set or a Commander cube, bring your own Commander deck, or walk a world of five colours and build a deck from what you win.'),
     config.google ? h('a.button.main', { href: '/auth/google' }, 'Continue with Google') : null,
     config.google ? h('p.muted', null, 'Or play as a guest, and sign up later without losing anything.') : null,
     h('label', { htmlFor: 'name' }, 'What should we call you?'), name,
@@ -168,13 +170,18 @@ guard(async () => {
   config = await api('config');
   const q = new URLSearchParams(location.search);
   const drafts = f => (page, ...a) => limited(page)[f](...a);
+  const built = f => (page, ...a) => brews(page)[f](...a);
   await start([
     { path: /^\/$/, show: home },
     { path: /^\/(draft|sealed|commander)$/, show: drafts('lobby'), title: 'New draft' },
-    { path: /^\/decks$/, show: drafts('history'), title: 'Past decks' },
+    { path: /^\/decks$/, show: drafts('history'), title: 'Past drafts' },
     { path: /^\/deck\/([\w-]+)$/, show: drafts('deck'), title: 'Deck', up: '/decks' },
     { path: /^\/event\/([\w-]+)$/, show: drafts('open'), title: 'Draft' },
     { path: /^\/event\/([\w-]+)\/deck$/, show: drafts('edit'), title: 'Your deck' },
+    { path: /^\/constructed$/, show: built('list'), title: 'Constructed Commander' },
+    { path: /^\/constructed\/import$/, show: built('add'), title: 'Import a deck', up: '/constructed' },
+    { path: /^\/constructed\/([\w-]+)$/, show: built('open'), title: 'Deck', up: '/constructed' },
+    { path: /^\/constructed\/([\w-]+)\/edit$/, show: built('edit'), title: 'Edit deck', up: '/constructed' },
     { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },
     { path: /^\/friend$/, show: friend, title: 'Play against a friend' },
     { path: /^\/adventure$/, show: map, title: 'Adventure' },

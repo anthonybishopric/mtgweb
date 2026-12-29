@@ -30,7 +30,7 @@ func randomDeck(r *rand.Rand) (deck []string) {
 	names, colors, most := c.Names, r.Perm(5)[:2], 6
 	if code := os.Getenv("SET"); code != "" {
 		names, colors, most = nil, r.Perm(5)[:3], 9
-		if code == "commander" { // see drafted
+		if code == "commander" || code == "precon" { // see TestSelfPlay
 			return
 		}
 		if b, err := os.ReadFile(code); err == nil {
@@ -159,6 +159,12 @@ func TestSelfPlay(t *testing.T) {
 			seats := [2]engine.Seat{{Name: "A", Deck: randomDeck(r)}, {Name: "B", Deck: randomDeck(r)}}
 			if os.Getenv("SET") == "commander" {
 				seats = drafted(t, uint64(seed))
+			}
+			if all := data.Commander().Precons; os.Getenv("SET") == "precon" {
+				for i := range seats { // each of them in turn, against any
+					d := all[(seed*(1-i)+i*r.Intn(len(all)))%len(all)]
+					seats[i] = engine.Seat{Name: d.Name, Deck: d.Deck, Leads: d.Leads, Life: 40}
+				}
 			}
 			g := engine.NewGame(db, uint64(seed), seats)
 			ais := [2]*Player{{Seat: 0, Budget: 60 * time.Millisecond}, {Seat: 1, Budget: 60 * time.Millisecond}}

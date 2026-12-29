@@ -250,7 +250,7 @@ export function duel(root, gameId, { onLeave }) {
       const a = s.cards[id].att;
       if (a?.k === 'c' && s.cards[a.i]?.zone === Z.FIELD) attached.set(a.i, [...(attached.get(a.i) || []), id]);
     }
-    const rows = { [me]: $.me, [1 - me]: $.opp };
+    const rows = { [me]: $.me, [1 - me]: $.opp }, scrolled = [];
     for (const p of [0, 1]) {
       const r = rows[p], pl = s.players[p];
       const creatures = [], lands = [];
@@ -263,8 +263,10 @@ export function duel(root, gameId, { onLeave }) {
         (v.now[id]?.types?.includes('Creature') ? creatures : lands).push(node);
       }
       lands.sort((a, b) => (rank(a) - rank(b)));
-      r.creatures.replaceChildren(...creatures);
-      r.lands.replaceChildren(...lands);
+      for (const [row, l] of [[r.creatures, creatures], [r.lands, lands]]) {
+        scrolled.push([row, row.scrollLeft]);
+        row.replaceChildren(...l);
+      }
       if (r.life.textContent !== '' && +r.life.textContent !== pl.life && !calm()) r.life.animate({ scale: [1.6, 1] }, { duration: 350, easing: 'ease-out' });
       r.life.textContent = pl.life;
       r.name.textContent = pl.name;
@@ -317,6 +319,8 @@ export function duel(root, gameId, { onLeave }) {
       dress(id, e, c, v);
     }
 
+    scrolled.forEach(([row, at]) => fit(row, at));
+
     // First-Last-Invert-Play: each card starts where it was and slides to where it is.
     if (old && !calm()) {
       for (const [id, e] of els) {
@@ -343,6 +347,26 @@ export function duel(root, gameId, { onLeave }) {
     $.table.classList.toggle('day', s.day === 'day');
     drawLines();
   }
+
+  /** Lets a row scroll if its cards do not fit, keeping it where it was. */
+  function fit(row, at = row.scrollLeft) {
+    row.classList.remove('wide');
+    const l = [...row.children], w = l.reduce((n, e) => n + e.offsetWidth + 8, 12);
+    row.classList.toggle('wide', w > row.clientWidth);
+    row.scrollLeft = at;
+    fade(row);
+  }
+  /** Shows on which sides of a row there is more. */
+  function fade(row) {
+    row.classList.toggle('l', row.scrollLeft > 4);
+    row.classList.toggle('r', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+  }
+  const rowsOf = [$.me, $.opp].flatMap(r => [r.creatures, r.lands]);
+  rowsOf.forEach(row => {
+    row.addEventListener('scroll', () => { fade(row); hidePreview(); drawLines(); }, { passive: true });
+    // A wheel that only goes up and down scrolls sideways here.
+    row.addEventListener('wheel', e => { if (row.matches('.wide') && !e.deltaX && !e.ctrlKey) { e.preventDefault(); row.scrollLeft += e.deltaY; } }, { passive: false });
+  });
 
   const rank = n => { const e = n.dataset?.id != null ? n : n.lastElementChild; const f = face(defOf(view.state.cards[e.dataset.id])); return f?.types.includes('Land') ? 0 : 1; };
 
@@ -742,7 +766,7 @@ export function duel(root, gameId, { onLeave }) {
     } else if (e.key === 'Escape' && decision?.cancel) answer({ cancel: true });
   };
   addEventListener('keydown', keys);
-  const resized = () => { place(); drawLines(); };
+  const resized = () => { place(); rowsOf.forEach(r => fit(r)); drawLines(); };
   addEventListener('resize', resized);
   connect();
   return () => {

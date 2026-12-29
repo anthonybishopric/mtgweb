@@ -47,6 +47,14 @@ CREATE TABLE events (
 	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX events_player ON events(player);
+`, `
+CREATE TABLE brews (
+	id      TEXT PRIMARY KEY,
+	player  TEXT NOT NULL REFERENCES players(id),
+	data    BLOB NOT NULL, -- limited.Brew
+	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX brews_player ON brews(player);
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

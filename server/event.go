@@ -61,6 +61,7 @@ func (s *Server) limitedCard(set, name string) *limited.Card {
 	}
 	c := limited.CardOf(s.cards.DB.Get(name), score)
 	c.Rarity = rarity
+	c.Banned = banned()[name]
 	if l := data.Pictures()[set][name]; len(l) > 0 {
 		c.Art = l[0]
 	}

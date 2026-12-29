@@ -31,6 +31,7 @@ type meta struct {
 var purposes = map[string]func(*Server, *room) error{
 	"adventure": (*Server).settleDuel,
 	"event":     (*Server).settleMatch,
+	"brew":      (*Server).settleBrew,
 }
 
 func (s *Server) settle(rm *room) {

@@ -89,6 +89,18 @@ A guest who signs up keeps their games, drafts and adventure.
 | `cmd/forge-import` | Turns a Forge checkout into `data/` and `web/forge-art/` |
 | `e2e/` | Plays the game in a real browser |
 
+## Constructed Commander
+
+People can bring decks of 100 cards: a list pasted from Moxfield or anywhere else, a link to a public
+Archidekt deck, a copy of a precon, or one built from nothing. (Moxfield refuses requests from servers.)
+Unfinished decks can be kept, but only decks of the right size, colors and numbers can be played. Banned
+cards are pointed out, not refused. The computer plays any of one's decks or a precon, one on one.
+
+`data/commander.json.gz` holds the precons and the ban list from Forge, and how popular cards are, from
+Scryfall. A similar popular card stands in for each card of a precon that is not supported. To make it again:
+
+    go run ./cmd/commander-import -forge /path/to/forge -scryfall oracle-cards.jsonl.gz
+
 ## Commander cubes
 
 A cube is drafted the way the
@@ -137,6 +149,6 @@ Companions are not supported. To add another cube, or bring one up to date:
 ## Test
 
     make test
-    make e2e                               # a draft in Chrome; ARGS=commander for a cube, adventure, or people
-    GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set, or SET=commander
+    make e2e                               # a draft in Chrome; ARGS=commander for a cube, constructed, adventure, or people
+    GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set, SET=commander, or SET=precon
     TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite

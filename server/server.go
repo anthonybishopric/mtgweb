@@ -48,6 +48,8 @@ type Server struct {
 	users  map[string]*sync.Mutex
 	worlds map[uint64]*adventure.World
 	zipped sync.Map
+	names  *limited.Names
+	search func() []searchable
 	google Google
 	secure bool
 	base   string
@@ -71,6 +73,8 @@ func New(o Options) (*Server, error) {
 	for _, x := range data.Sets() {
 		s.sets[x.Code] = x
 	}
+	s.names = limited.NewNames(s.cards.Names)
+	s.search = sync.OnceValue(s.searchables)
 	s.cubes = map[string]*limited.Cube{}
 	for _, x := range data.Cubes() {
 		s.cubes[x.Code] = x
@@ -142,6 +146,13 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/event/{id}/play", s.event(s.doPlay))
 	m.HandleFunc("POST /api/event/{id}/rival", s.event(s.doRival))
 	m.HandleFunc("POST /api/event/{id}/drop", s.event(s.doDrop))
+	m.HandleFunc("GET /api/brews", s.user(s.handleBrews))
+	m.HandleFunc("POST /api/brews", s.user(s.handleNewBrew))
+	m.HandleFunc("GET /api/brew/{id}", s.user(s.handleBrew))
+	m.HandleFunc("POST /api/brew/{id}", s.brew(s.doSaveBrew))
+	m.HandleFunc("POST /api/brew/{id}/play", s.brew(s.doPlayBrew))
+	m.HandleFunc("POST /api/brew/{id}/delete", s.user(s.handleDropBrew))
+	m.HandleFunc("POST /api/cards", s.user(s.handleCards))
 	m.HandleFunc("POST /api/lobby", s.user(s.handleInvite))
 	m.HandleFunc("POST /api/lobby/join", s.user(s.handleJoin))
 	m.HandleFunc("GET /api/lobby/{code}", s.user(s.handleInviteState))

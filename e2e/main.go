@@ -6,6 +6,7 @@
 //	make e2e ARGS=adventure     an adventure's first duel
 //	make e2e ARGS=commander     a draft of the Commander cube, then one game
 //	make e2e ARGS="-phone commander"
+//	make e2e ARGS=constructed   an imported Commander deck: fixing it, and a game against a precon
 //	make e2e ARGS=people        a game against somebody who does not show up
 package main
 
@@ -436,7 +437,7 @@ func menu(name string) {
 // past looks at the deck that was just played, from the list of all.
 func past() {
 	click("Back")
-	click("Past decks")
+	click("Past drafts")
 	wait(`document.querySelector('.past button')`)
 	shot("past")
 	fmt.Println(js(`document.querySelector('.past').innerText`))
@@ -494,6 +495,73 @@ func adventure() {
 	at("/adventure", `document.querySelector('.world')`)
 	click("Menu")
 	at("/", `document.querySelector('.home .menu')`)
+}
+
+// constructed brings a deck that needs fixing, and plays it.
+func constructed() {
+	click("Constructed Commander")
+	at("/constructed", `document.querySelector('.past button')`)
+	shot("brews")
+	click("Import a deck")
+	wait(`document.querySelector('#list')`)
+	js(`document.querySelector('#list').value='https://www.moxfield.com/decks/abc'`)
+	click("Import")
+	wait(`/choose More/.test(document.querySelector('#toast.on')?.textContent)`)
+	shot("import")
+	faults-- // which the page has noted
+	js(`document.querySelector('#list').value="1 Krenko, Mob Boss (DDT) 52\n1 Sol Ring (C21) 263 *F*\n2 Goblin Guide\n1 Counterspell\n1 No Such Card\n1 Impact Tremors\n30 Mountain (TRK) 319\n\nSIDEBOARD:\n1 Shock"`)
+	click("Import")
+	wait(`document.querySelectorAll('.faults li').length===4&&document.querySelectorAll('.decks section:last-child li').length>20`)
+	shot("fix")
+	if js(`(()=>{const [a,b]=[...document.querySelectorAll('.decks section')].map(x=>x.getBoundingClientRect()),l=document.querySelector('.decks section>.cards').getBoundingClientRect();return l.height>90&&(a.right<=b.left||l.bottom<=b.top)})()`) != "true" {
+		fail("the deck's cards are out of sight or under something")
+	}
+	if got := js(`document.querySelector('.faults').innerText`); !strings.Contains(got, "No Such Card") || !strings.Contains(got, "colors: Counterspell") || !strings.Contains(got, "Too many of Goblin Guide") {
+		fail("the deck's faults are said to be %s", got)
+	}
+	js(`(()=>{const s=document.querySelector('.decks input[type=search]');s.value='goblin chief';s.dispatchEvent(new Event('input'))})()`)
+	wait(`document.querySelector('.decks section:last-child .cards .nm')?.textContent==='Goblin Chieftain'`)
+	js(`document.querySelector('.decks section:last-child .cards button').click()`)
+	click("Take out the extras")
+	click("Take out")
+	click("Dismiss")
+	click("Fill up for me")
+	wait(`document.querySelector('.faults .good')`)
+	if n := js(`+document.querySelector('.decks .curve .lands').textContent.split(' ')[0]`); n != "37" {
+		fail("the filled deck has %s lands", n)
+	}
+	shot("fixed")
+	click("Save")
+	wait(`document.querySelector('.brew select')`)
+	shot("brew")
+	if *phone && js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+		fail("the deck's page is wider than the phone")
+	}
+	js(`(()=>{const f=document.querySelector('#foe');f.value=[...f.options].find(o=>/^Token Triumph/.test(o.text)).value;f.dispatchEvent(new Event('change'))})()`)
+	click("Play")
+	at("/game/", `document.querySelector('.prompt')`)
+	duel("constructed")
+	at("/constructed/", `/Games: (1 won, 0 lost|0 won, 1 lost)/.test(document.querySelector('.brew')?.textContent)`)
+	wide()
+	click("Back")
+	at("/constructed", `document.querySelector('.past button')`)
+	fmt.Println("played a constructed deck")
+}
+
+// wide looks at a table with more on it than fits.
+func wide() {
+	js(`window.unwiden=(()=>{const p=JSON.parse;JSON.parse=(...a)=>{const r=p(...a);const s=r?.view?.state;if(s&&!r.ai){const me=r.view.you,c=s.cards.find(c=>c.def&&c.own===me&&c.zone===6||c.def&&c.own===me);for(let i=0;i<24;i++){const id=s.cards.length;s.cards.push({...c,id,zone:3,ctl:me,tok:true,tap:i%3===0});s.field.push(id);r.view.now[id]={types:['Creature'],p:2,t:2,kw:[]}}}return r};return()=>{JSON.parse=p}})()`)
+	click("Play")
+	at("/game/", `document.querySelector('.row.wide.r')`)
+	time.Sleep(time.Second)
+	js(`document.querySelector('.row.wide').scrollLeft=200`)
+	wait(`document.querySelector('.row.wide.l.r')`)
+	shot("wide")
+	js(`document.querySelector('.row.wide').scrollLeft=1e6`)
+	wait(`document.querySelector('.row.wide.l:not(.r)')&&(()=>{const r=document.querySelector('.row.wide'),c=r.lastElementChild.getBoundingClientRect();return c.right<=innerWidth&&r.contains(document.elementFromPoint(c.left+c.width/2,c.top+c.height/2))})()`)
+	js(`window.unwiden();history.back()`)
+	at("/constructed/", `document.querySelector('.brew select')`)
+	fmt.Println("scrolled a wide table")
 }
 
 // wording checks what the log says of cards that move, and what it keeps quiet.
@@ -648,6 +716,8 @@ func main() {
 		adventure()
 	case "commander":
 		commander()
+	case "constructed":
+		constructed()
 	case "people":
 		people(addr)
 	default:

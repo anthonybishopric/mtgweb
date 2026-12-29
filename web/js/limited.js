@@ -36,7 +36,7 @@ export function limited({ screen, title: setTitle }) {
     const all = await api('decks');
     const sum = f => all.reduce((n, d) => n + f(d), 0);
     const total = [0, 1, 2].map(i => sum(d => d.games[i]));
-    screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Past decks'), btn('Back', () => back('/'), '.quiet')),
+    screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Past drafts'), btn('Back', () => back('/'), '.quiet')),
       all.length ? h('p', null, `${all.length} deck${all.length > 1 ? 's' : ''}. Matches: `, h('b', null, `${sum(d => d.won)} won, ${sum(d => d.lost)} lost`), '. Games: ', h('b', null, `${total[0]} won, ${total[1]} lost, ${total[2]} drawn`), '.')
         : h('p.muted', null, 'Decks appear here once you have drafted and built one.'),
       h('ul.past', null, ...all.map(d => h('li', null, h('button', { type: 'button', onclick: guard(() => go('/deck/' + d.id)) },
@@ -134,7 +134,7 @@ export function limited({ screen, title: setTitle }) {
       h('label.starter', null, h('input', { type: 'radio', name: 'kind', value: k, checked: k === kind, onchange: () => pickKind(k) }), h('b', null, n), h('span', null, t))));
     draw();
     pickKind(kind);
-    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Limited'), h('div.buttons', null, btn('Past decks', () => go('/decks')), btn('Back', () => leave('/'), '.quiet'))),
+    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Limited'), h('div.buttons', null, btn('Past drafts', () => go('/decks')), btn('Back', () => leave('/'), '.quiet'))),
       events.length ? h('section', null, h('h2', null, 'Your events'), h('div.menu', null, ...events.map(e => btn(`${e.sets.map(c => by[c]?.name || c).join(', ')} ${e.kind === 'commander' ? 'draft' : e.kind}: ${STAGE[e.stage](e)}`, () => go('/event/' + e.id))))) : null,
       h('h2', null, 'New event'), kinds, boosters, cubeList,
       h('div.buttons', null, btn('Open the first pack', async () => {

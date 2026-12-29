@@ -117,6 +117,10 @@ func CanPair(a, b *Card) bool {
 // CheckLeads reports what is wrong with a choice of commanders, and their
 // colour identity.
 func CheckLeads(leads []engine.Lead, card func(string) *Card) (colors uint8, err error) {
+	return checkLeads(leads, card, CanPair)
+}
+
+func checkLeads(leads []engine.Lead, card func(string) *Card, canPair func(a, b *Card) bool) (colors uint8, err error) {
 	var l []*Card
 	for _, x := range leads {
 		c := card(x.Name)
@@ -136,7 +140,7 @@ func CheckLeads(leads []engine.Lead, card func(string) *Card) (colors uint8, err
 		return 0, errors.New("choose one commander, or two that can be partners")
 	case len(l) == 1 && l[0].Leads == 2:
 		return 0, errors.New("a Background needs a creature to lead with")
-	case len(l) == 2 && !CanPair(l[0], l[1]):
+	case len(l) == 2 && !canPair(l[0], l[1]):
 		return 0, errors.New(l[0].Name + " and " + l[1].Name + " cannot lead together")
 	}
 	return colors, nil

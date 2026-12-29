@@ -393,3 +393,47 @@ func (s *Store) Events(player string, limit int) (out []Event, err error) {
 	}
 	return out, rows.Err()
 }
+
+// ---- brews: constructed decks
+
+type Brew struct {
+	ID, Player string
+	Data       []byte
+	Updated    time.Time
+}
+
+func (s *Store) AddBrew(id, player string, data []byte) error {
+	return s.exec(`INSERT INTO brews (id, player, data) VALUES (?, ?, ?)`, id, player, data)
+}
+
+func (s *Store) SaveBrew(id string, data []byte) error {
+	return s.exec(`UPDATE brews SET data = ?, updated = CURRENT_TIMESTAMP WHERE id = ?`, data, id)
+}
+
+func (s *Store) DropBrew(id string) error { return s.exec(`DELETE FROM brews WHERE id = ?`, id) }
+
+func (s *Store) Brew(id string) (*Brew, error) {
+	b := &Brew{ID: id}
+	err := s.db.QueryRow(s.q(`SELECT player, data, updated FROM brews WHERE id = ?`), id).Scan(&b.Player, &b.Data, &b.Updated)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, ErrNotFound
+	}
+	return b, err
+}
+
+// Brews lists a player's constructed decks, the latest first.
+func (s *Store) Brews(player string) (out []Brew, err error) {
+	rows, err := s.db.Query(s.q(`SELECT id, player, data, updated FROM brews WHERE player = ? ORDER BY updated DESC`), player)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var b Brew
+		if err := rows.Scan(&b.ID, &b.Player, &b.Data, &b.Updated); err != nil {
+			return nil, err
+		}
+		out = append(out, b)
+	}
+	return out, rows.Err()
+}

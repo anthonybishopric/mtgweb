@@ -162,3 +162,27 @@ func TestLegacy(t *testing.T) {
 	}
 	ok(t, s.AddPlayer("b", "Bob"))
 }
+
+func TestBrews(t *testing.T) {
+	each(t, func(t *testing.T, where string) {
+		s := open(t, where)
+		ok(t, s.AddPlayer("a", "Ann"))
+		ok(t, s.AddBrew("x", "a", []byte("one")))
+		ok(t, s.AddBrew("y", "a", []byte("two")))
+		ok(t, s.SaveBrew("x", []byte("three")))
+		b, err := s.Brew("x")
+		ok(t, err)
+		if b.Player != "a" || string(b.Data) != "three" || b.Updated.IsZero() {
+			t.Errorf("got %+v", b)
+		}
+		ok(t, s.DropBrew("x"))
+		if _, err := s.Brew("x"); err != ErrNotFound {
+			t.Errorf("a dropped brew gives %v", err)
+		}
+		all, err := s.Brews("a")
+		ok(t, err)
+		if len(all) != 1 || all[0].ID != "y" || string(all[0].Data) != "two" {
+			t.Errorf("got %+v", all)
+		}
+	})
+}
