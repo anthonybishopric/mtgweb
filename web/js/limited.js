@@ -210,13 +210,22 @@ export function limited({ screen, title: setTitle }) {
     const names = Object.keys(mine).sort((a, b) => (face(a).cmc - face(b).cmc) || a.localeCompare(b));
     const info = Object.fromEntries(e.pool.map(p => [p.n, e.cards[p.s + '|' + p.n]]));
     const leads = e.format.leads ? names.filter(n => info[n].leads) : [];
-    screen(h('div.sheet.wide.draft', null,
+    // On a phone these two wait in drawers behind buttons, so that the pack gets the screen.
+    const hints = h('div.hints', { id: 'draft-hints' }, h('label', null, advice, ' Show what the computer would take'),
+      h('label', { title: 'How early each card is usually picked, from 0 to 99, not counting what you have drafted' }, ratings, ' Show card ratings'));
+    const pool = h('section.pool', { id: 'draft-pool' }, h('h2', null, `Your ${e.pool.length} cards`), curve(mine), ...groups(mine, leads, pictures(e)));
+    const drawers = [[pool, e.pool.length === 1 ? '1 card' : `${e.pool.length} cards`], [hints, 'Hints']].map(([box, text]) =>
+      [box, h('button.tab', { type: 'button', 'aria-expanded': 'false', 'aria-controls': box.id, onclick: () => slide(box) }, text)]);
+    // Opens a drawer and closes the other, or closes the one that is open.
+    const slide = which => drawers.forEach(([box, tab]) => {
+      const on = box === which && !box.classList.contains('open');
+      box.classList.toggle('open', on);
+      tab.setAttribute('aria-expanded', on);
+    });
+    screen(h('div.sheet.wide.draft', { onkeydown: k => { if (k.key === 'Escape') slide(); } },
       h('header.bar', null, h('h1', null, title(e)), h('p', null, `Pack ${e.round} of ${e.sets.length}, pick ${(first - e.pack.length) / e.format.take + 1} of ${Math.ceil(first / e.format.take)}`),
-        h('div.buttons', null, h('label', null, advice, ' Show what the computer would take'),
-          h('label', { title: 'How early each card is usually picked, from 0 to 99, not counting what you have drafted' }, ratings, ' Show card ratings'), go1, btn('Leave for now', () => toLobby(e), '.quiet'))),
-      h('div.cols', null, h('section.pack', null, h('div.grid', null, ...cards)),
-        h('section.pool', null, h('h2', null, `Your ${e.pool.length} cards`), curve(mine),
-          ...groups(mine, leads, pictures(e))))));
+        h('div.buttons', null, hints, ...drawers.map(([, tab]) => tab), go1, btn('Leave for now', () => toLobby(e), '.quiet'))),
+      h('div.cols', null, h('section.pack', { onclick: () => slide() }, h('div.grid', null, ...cards)), pool)));
     rate();
     guard(advise)();
   }

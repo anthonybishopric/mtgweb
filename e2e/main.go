@@ -302,6 +302,22 @@ func hold(what, name string) {
 	fmt.Println("held a card:", name)
 }
 
+// drawers opens what a draft keeps out of the way on a phone, one at a time, and
+// taps the pack to close it.
+func drawers() {
+	const open = `[...document.querySelectorAll('.pool,.hints')].filter(x=>x.getClientRects().length).map(x=>x.id).join()`
+	const tab = `document.querySelectorAll('.draft .tab')[%d].click()`
+	wait(open + `===''&&document.querySelector('.pack').clientHeight>innerHeight*.7`)
+	js(fmt.Sprintf(tab, 0))
+	wait(open + `==='draft-pool'`)
+	shot("drawer")
+	js(fmt.Sprintf(tab, 1))
+	wait(open + `==='draft-hints'`)
+	js(`document.querySelector('.pack').click()`)
+	wait(open + `===''`)
+	fmt.Println("opened the drawers")
+}
+
 // draft goes through a draft until there is a match to play. n is how many cards
 // it takes at a time.
 func draft(menu string, n int) {
@@ -316,6 +332,7 @@ func draft(menu string, n int) {
 	shot("pack")
 	addresses()
 	if *phone {
+		drawers()
 		hold(`document.querySelector('.draft .grid .card')`, "hold-draft")
 		js(`document.querySelector('.draft .grid .card.picked')?.click()`)
 	}
