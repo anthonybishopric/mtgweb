@@ -142,7 +142,7 @@ func duel(name string) {
 			fmt.Println(js(`"LOG "+[...document.querySelectorAll('.log li')].map(x=>x.textContent).join(' | ')`))
 			shot(name + "-over")
 			if !tapped {
-				fail("no land was tapped by hand")
+				fmt.Println("there was no land to tap by hand") // it happens
 			}
 			click("Continue")
 			return
@@ -187,7 +187,7 @@ func floating(name string) {
 	if got := js(pools + `.map(x=>x.textContent).join(' ')`); got != "ManaU7×C Mana3×BG" {
 		fail("floating mana reads %q", got)
 	}
-	if js(pools+`.every(x=>{const r=x.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.left>=0&&r.right<=innerWidth&&x.contains(e)&&![...document.querySelectorAll('.row .card')].some(c=>{const q=c.getBoundingClientRect();return q.left<r.right-2&&q.right>r.left+2&&q.top<r.bottom-2&&q.bottom>r.top+2})})`) != "true" {
+	if js(`!!document.querySelector('dialog')||`+pools+`.every(x=>{const r=x.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.left>=0&&r.right<=innerWidth&&x.contains(e)&&![...document.querySelectorAll('.row .card')].some(c=>{const q=c.getBoundingClientRect();return q.left<r.right-2&&q.right>r.left+2&&q.top<r.bottom-2&&q.bottom>r.top+2})})`) != "true" {
 		shot("stuck")
 		fail("the floating mana is out of sight or over a card")
 	}

@@ -1,6 +1,6 @@
 // Drafts and sealed events: choosing a set, picking, building, and the matches.
 import { h, api, btn, guard, toast, setting, setSetting } from './util.js';
-import { fetchFaces, face, cardButton, pip } from './cards.js';
+import { fetchFaces, face, printed, cardButton, pip } from './cards.js';
 import { deckEditor, line, curve, count } from './decks.js';
 import { go, leave, back, rename, here } from './router.js';
 
@@ -53,7 +53,7 @@ export function limited({ screen, title: setTitle }) {
     setTitle(leadNames(e.leads?.[0]) || title(e));
     await fetchFaces([...e.deck, ...e.pool.map(p => p.n)]);
     const main = count(e.deck), rest = count(e.pool.map(p => p.n));
-    const leads = (e.leads?.[0] || []).map(l => l.name);
+    const leads = (e.leads?.[0] || []).map(l => l.name), art = pictures(e);
     for (const n of [...e.deck, ...leads]) if (rest[n] && !--rest[n]) delete rest[n];
     screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, leadNames(e.leads?.[0]) || title(e)), btn('Back', () => back('/decks'), '.quiet')),
       h('p', null, leads.length ? title(e) + '. ' : '', e.format.games > 1 ? `Matches: ${e.won} won, ${e.lost} lost. ` : '', `Games: ${e.games[0]} won, ${e.games[1]} lost, ${e.games[2]} drawn.`),
@@ -62,8 +62,8 @@ export function limited({ screen, title: setTitle }) {
       rivals(e),
       h('div.cols.deck', null,
         h('section', null, h('h2', null, `Deck, ${e.deck.length} cards`), curve(main),
-          ...(leads.length ? [h('h3', null, 'Commander'), h('ul.cards', null, ...leads.map(n => line(n, 1)))] : []), ...groups(main)),
-        h('section', null, h('h2', null, `Not played, ${Object.values(rest).reduce((a, b) => a + b, 0)} cards`), ...groups(rest)))));
+          ...(leads.length ? [h('h3', null, 'Commander'), h('ul.cards', null, ...leads.map(n => line(n, 1, null, null, art[n])))] : []), ...groups(main, [], art)),
+        h('section', null, h('h2', null, `Not played, ${Object.values(rest).reduce((a, b) => a + b, 0)} cards`), ...groups(rest, [], art)))));
   }
 
   const need = m => m.need || 2;
@@ -89,11 +89,14 @@ export function limited({ screen, title: setTitle }) {
     return e.stage === 'over' ? h('section', null, h('h2', null, 'Play the table'), note, all) : h('details', { open: e.rivals.length > 0 }, h('summary', null, 'Practice against the table'), note, all);
   }
 
+  /** The pictures of an event's cards by name, as they are in the sets they came from. */
+  const pictures = e => Object.fromEntries(e.pool.map(p => [p.n, e.cards[p.s + '|' + p.n]?.art]));
+
   /** Cards by sort, each with its heading. leads are listed first, on their own. */
-  function groups(cards, leads = []) {
+  function groups(cards, leads = [], art = {}) {
     const names = Object.keys(cards).sort((a, b) => (face(a).cmc - face(b).cmc) || a.localeCompare(b)).filter(n => !leads.includes(n));
     const is = (n, t) => face(n).types.includes(t);
-    const group = (t, l) => l.length ? [h('h3', null, `${t}, ${l.reduce((a, n) => a + cards[n], 0)}`), h('ul.cards', null, ...l.map(n => line(n, cards[n])))] : [];
+    const group = (t, l) => l.length ? [h('h3', null, `${t}, ${l.reduce((a, n) => a + cards[n], 0)}`), h('ul.cards', null, ...l.map(n => line(n, cards[n], null, null, art[n])))] : [];
     return [...group('Can be your commander', leads), ...group(leads.length ? 'Other creatures' : 'Creatures', names.filter(n => is(n, 'Creature'))),
       ...group('Other spells', names.filter(n => !is(n, 'Creature') && !is(n, 'Land'))), ...group('Lands', names.filter(n => is(n, 'Land') && !is(n, 'Creature')))];
   }
@@ -178,7 +181,7 @@ export function limited({ screen, title: setTitle }) {
     const go1 = btn(n > 1 ? `Choose ${n} cards` : 'Choose a card', take, '.main');
     go1.disabled = true;
     // With one card to take, a double click takes it.
-    const cards = e.pack.map((p, i) => cardButton(p.n, { ondblclick: () => { if (n === 1) { pick(i); take(); } }, onclick: () => pick(i) }, e.cards[p.s + '|' + p.n].rarity));
+    const cards = e.pack.map((p, i) => cardButton(printed(face(p.n), e.cards[p.s + '|' + p.n].art), { ondblclick: () => { if (n === 1) { pick(i); take(); } }, onclick: () => pick(i) }, e.cards[p.s + '|' + p.n].rarity));
     const pick = i => {
       if (n === 1) sel = [i];
       else if (sel.includes(i)) sel = sel.filter(x => x !== i);
@@ -213,7 +216,7 @@ export function limited({ screen, title: setTitle }) {
           h('label', { title: 'How early each card is usually picked, from 0 to 99, not counting what you have drafted' }, ratings, ' Show card ratings'), go1, btn('Leave for now', () => toLobby(e), '.quiet'))),
       h('div.cols', null, h('section.pack', null, h('div.grid', null, ...cards)),
         h('section.pool', null, h('h2', null, `Your ${e.pool.length} cards`), curve(mine),
-          ...groups(mine, leads)))));
+          ...groups(mine, leads, pictures(e))))));
     rate();
     guard(advise)();
   }
@@ -223,7 +226,7 @@ export function limited({ screen, title: setTitle }) {
     const best = () => think(e.format.leads ? 'build commander' : 'build', { pool: known(e, e.pool) });
     const { deck, leads } = e.deck?.length ? { deck: e.deck, leads: e.leads?.[0] } : await best().catch(() => ({ deck: [] }));
     screen(await deckEditor({
-      title: 'Your deck', owned: count(e.pool.map(p => p.n)), deck, size: e.format.deck, exact: e.format.exact,
+      title: 'Your deck', art: pictures(e), owned: count(e.pool.map(p => p.n)), deck, size: e.format.deck, exact: e.format.exact,
       command: e.format.leads && { leads: leads || [], cards: Object.fromEntries(known(e, e.pool).map(c => [c.name, c])) }, saveText: 'Play this deck',
       tools: ed => [btn('Build it for me', async () => { const b = await best(); ed.set(b.deck, b.leads); toast('The computer built a deck from your cards'); })],
       save: async (deck, leads) => { e = (await api(`event/${e.id}/deck`, { deck, leads })).event; },

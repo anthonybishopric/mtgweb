@@ -357,6 +357,24 @@ func (e *Event) Result(game string, winner int) bool {
 	return true
 }
 
+// Pictures are those of a seat's cards, for the copies of each in turn: as they
+// are in the sets that they were picked from. all is every picture, by set and
+// name. Basic lands are of all the kinds that the event's sets have.
+func (e *Event) Pictures(seat int, all map[string]map[string][]string) map[string][]string {
+	out := map[string][]string{}
+	for _, p := range e.Seats[seat].Pool {
+		if l := all[p.Set][p.Name]; len(l) > 0 && !isBasic(p.Name) {
+			out[p.Name] = append(out[p.Name], l[0])
+		}
+	}
+	for _, n := range append(Basics[:], Colorless) {
+		for _, s := range slices.Compact(slices.Sorted(slices.Values(e.Sets))) {
+			out[n] = append(out[n], all[s][n]...)
+		}
+	}
+	return out
+}
+
 // Drop ends the event early.
 func (e *Event) Drop() { e.Stage, e.Packs, e.Waiting = "over", nil, nil }
 

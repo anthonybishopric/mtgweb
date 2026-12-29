@@ -58,7 +58,7 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 		c := &n.Cards[i]
 		c.Seen &= 1 << p // what others know is a secret too
 		if c.Down != 0 && c.Down != p+1 && !show[i] {
-			c.Def, c.Last, c.Side = "", nil, 0
+			c.Def, c.Art, c.Last, c.Side = "", "", nil, 0
 			if !strings.HasPrefix(c.As, "facedown") {
 				c.As = ""
 			}
@@ -68,7 +68,7 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 			if c.Seen&(1<<p) != 0 {
 				continue // but p remembers it
 			}
-			c.Def = ""
+			c.Def, c.Art = "", ""
 			for j := range n.Commanders { // or it would give away where one is
 				if n.Commanders[j].ID == i {
 					n.Commanders[j].ID = -1

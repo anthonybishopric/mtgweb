@@ -18,6 +18,7 @@ type Card struct {
 	Score  int    `json:"score"`            // how early to pick it, 0 to 100
 	Guess  bool   `json:"guess,omitempty"`  // the score is estimated, for want of a ranking
 	Rarity string `json:"rarity,omitempty"` // in its set: C, U, R, M, S or L; none in a cube
+	Art    string `json:"art,omitempty"`    // which picture shows it as it is in its set
 	// The rest is for finding cards that go together; see Forge's DeckHints.
 	Types    string `json:"types"`
 	Keywords string `json:"kw,omitempty"`

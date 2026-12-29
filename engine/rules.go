@@ -813,7 +813,7 @@ func (g *Game) shuffle(p int) {
 	for i := len(l) - 1; i > 0; i-- {
 		j := g.S.rand(i + 1)
 		a, b := &g.S.Cards[l[i]], &g.S.Cards[l[j]]
-		a.Def, b.Def = b.Def, a.Def
+		a.Def, b.Def, a.Art, b.Art = b.Def, a.Def, b.Art, a.Art
 		for k := range g.S.Effects {
 			if e := &g.S.Effects[k]; e.Until == "ever" && e.Ref == g.ref(l[i]) {
 				e.Ref = g.ref(l[j])

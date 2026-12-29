@@ -1,6 +1,6 @@
 // The deck editor, for the adventure and for drafts alike.
 import { h, btn, toast } from './util.js';
-import { fetchFaces, face, costPips, hidePreview, previewOn } from './cards.js';
+import { fetchFaces, face, printed, costPips, hidePreview, previewOn } from './cards.js';
 
 export const BASICS = ['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'];
 const COLORS = ['White', 'Blue', 'Black', 'Red', 'Green'];
@@ -10,8 +10,8 @@ const sum = m => Object.values(m).reduce((a, b) => a + b, 0);
 const byCost = (a, b) => (face(a).cmc - face(b).cmc) || a.localeCompare(b);
 
 /** One line of a list of cards. */
-export function line(name, n, onclick, extra) {
-  const f = face(name);
+export function line(name, n, onclick, extra, art) {
+  const f = printed(face(name), art);
   const b = h('button', { type: 'button', onclick }, h('span.n', null, String(n)), h('span.nm', null, name), f.pt || f.loy ? h('small', null, f.pt || f.loy) : null, costPips(f.cost));
   b.classList.add('r-' + (f.rarity || 'C'));
   previewOn(b, () => f);
@@ -33,10 +33,11 @@ export function curve(cards) {
  * Builds the editor's element.
  * owned: cards by name; deck: names; save(names) keeps the deck; back() leaves;
  * tools: more buttons, given set(names, leads) to change the deck; extra(name): something beside each spare card.
+ * art: the pictures of cards, by name, for those that are not to have the usual one.
  * size: how many cards a deck has at least, or exactly. command: for decks with commanders, the
  * leads there are ({ name, color }) and what is known of the cards; save then gets the leads as well.
  */
-export async function deckEditor({ title, owned, deck: names, save, back, tools, extra, size: want = 40, exact, command, saveText = 'Save and close' }) {
+export async function deckEditor({ title, owned, deck: names, save, back, tools, extra, size: want = 40, exact, command, art = {}, saveText = 'Save and close' }) {
   let deck = count(names), query = '', dirty = false;
   let leads = command ? [...command.leads] : [];
   const LANDS = command ? [...BASICS, 'Wastes'] : BASICS;
@@ -70,7 +71,7 @@ export async function deckEditor({ title, owned, deck: names, save, back, tools,
     const stray = Object.keys(deck).filter(n => !basicOk(n));
     chief.replaceChildren(h('h2', null, leads.length > 1 ? 'Your commanders' : 'Your commander'),
       h('ul.cards', null, ...leads.map(l => line(l.name, 1, () => unlead(l.name), known(l.name).chooses ? h('select', { 'aria-label': `Color of ${l.name}`, onchange: e => { l.color = +e.target.value; changed(); } },
-        ...COLORS.map((c, i) => h('option', { value: 1 << i, selected: l.color === 1 << i }, c))) : null))),
+        ...COLORS.map((c, i) => h('option', { value: 1 << i, selected: l.color === 1 << i }, c))) : null, art[l.name]))),
       h('p.muted', null, leads.length ? `Basic lands: ${colors.join(', ') || 'Wastes only'}.` : 'Click the ★ beside a legendary creature to choose it.'),
       ...(stray.length ? [h('p.dear', null, `Not of your commander’s colors: ${stray.join(', ')}`)] : []));
   }
@@ -81,12 +82,12 @@ export async function deckEditor({ title, owned, deck: names, save, back, tools,
     size.className = total < want || exact && total > want ? 'dear' : '';
     if (command) drawChief();
     bars.replaceChildren(curve(deck));
-    left.replaceChildren(...Object.keys(deck).sort(byCost).map(n => line(n, deck[n], () => drop(n), command && star(n))));
+    left.replaceChildren(...Object.keys(deck).sort(byCost).map(n => line(n, deck[n], () => drop(n), command && star(n), art[n])));
     const free = Object.keys(owned).map(n => [n, owned[n] - (deck[n] || 0) - leads.filter(l => l.name === n).length])
       .filter(([n, k]) => k > 0 && !LANDS.includes(n) && (!query || (n + face(n).types + face(n).text).toLowerCase().includes(query)));
     const lands = LANDS.filter(basicOk);
     spare.textContent = `Not in your deck (${free.reduce((a, [, k]) => a + k, 0)})`;
-    right.replaceChildren(...(query ? [] : lands.map(n => line(n, '∞', () => add(n)))), ...free.sort((a, b) => byCost(a[0], b[0])).map(([n, k]) => line(n, k, () => add(n), command ? star(n) : extra?.(n, more))));
+    right.replaceChildren(...(query ? [] : lands.map(n => line(n, '∞', () => add(n), null, art[n]))), ...free.sort((a, b) => byCost(a[0], b[0])).map(([n, k]) => line(n, k, () => add(n), command ? star(n) : extra?.(n, more), art[n])));
   }
   draw();
   const page = h('div.sheet.wide.decks', null,

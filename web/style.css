@@ -49,13 +49,17 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 /* cards */
 .land { --c: var(--land); }
 .w { --c: var(--w); } .u { --c: var(--u); } .b { --c: var(--b); } .r { --c: var(--r); } .g { --c: var(--g); } .gold { --c: var(--gold); } .grey { --c: var(--grey); }
-.card { position: relative; width: var(--card); aspect-ratio: 5 / 6.4; flex: none; padding: 3px; display: grid; grid-template-rows: auto 1fr auto; gap: 1px; text-align: left; color: #181410; background: var(--c); border-radius: 5px;
+.card { position: relative; width: var(--card); aspect-ratio: 5 / 7; flex: none; padding: 3px; display: grid; grid-template-rows: auto 1fr auto; gap: 1px; text-align: left; color: #181410; background: var(--c); border-radius: 5px;
   box-shadow: 0 0 0 2px var(--deep); transition: rotate .22s, margin .22s; font-size: calc(var(--card) * .105); line-height: 1.2; }
 .card .top { display: flex; justify-content: space-between; gap: 2px; overflow: hidden; }
 .card .top b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .card .art { overflow: hidden; background: color-mix(in oklab, var(--c), #000 35%); min-height: 0; }
 .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card .type { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 32%; }
+/* the printed card, over the drawn one, with only what a printed card cannot say on top */
+.print { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left; border-radius: inherit; opacity: 0; }
+.card.real { background: #171310; padding: 0; } .card.real > .print { opacity: 1; } .card.real > :is(.top, .art, .type, .pt) { visibility: hidden; } .row .card.real > .pt { visibility: visible; }
+.card > .rar { position: absolute; left: 3px; bottom: 3px; font-size: .8rem; line-height: 1.35; } .card:has(> .rar) .type { padding-left: 1.5rem; }
 .rar { display: inline-block; background: var(--deep); padding: 0 .4em; margin-right: .35em; border-radius: 3px; font-weight: 700; } .rar-C { color: #e8ecec; } .rar-U { color: #a9cbdc; } .rar-R { color: #f0c95a; } .rar-M { color: #ff8a4c; } .rar-S { color: #cf9df0; }
 .card .pt { position: absolute; right: 1px; bottom: 1px; background: var(--deep); color: var(--text); padding: 0 4px; font: 700 calc(var(--card) * .155)/1.4 ui-monospace, monospace; border-radius: 3px; }
 .card .pt.up { color: var(--good); } .card .pt.hurt { color: var(--harm); }
@@ -66,7 +70,7 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .pip.w { background: #fbf3cf; } .pip.u { background: #9fd0f5; } .pip.b { background: #b9acc4; } .pip.r { background: #f5a086; } .pip.g { background: #9ed69a; } .pip.half { font-size: .62em; }
 .card.tap { cursor: pointer; } .card.can { box-shadow: 0 0 0 3px var(--act); cursor: pointer; } .card.can.harm { box-shadow: 0 0 0 3px var(--harm); }
 .card.picked { box-shadow: 0 0 0 5px var(--act); } .card.picked.harm { box-shadow: 0 0 0 5px var(--harm); }
-.card.sick .art { opacity: .55; }
+.card.sick .art, .card.sick.real > .print { opacity: .78; }
 .grid { display: flex; flex-wrap: wrap; gap: .8rem; --card: 116px; } .grid:empty { display: none; }
 .ware { display: grid; justify-items: center; gap: .3rem; }
 
@@ -87,14 +91,14 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .duel { height: 100%; display: grid; grid-template-columns: 1fr 250px; }
 .table { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr 1.2fr auto 1.2fr 1fr auto; min-width: 0; min-height: 0; background: #1d3b38; overflow: hidden; }
 .row { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 0; padding: 4px 10px; flex-wrap: nowrap; }
-.row .card { height: min(100%, calc(var(--card) * 1.28)); width: auto; min-width: 0; flex: 0 1 auto; }
+.row .card { height: min(100%, calc(var(--card) * 1.4)); width: auto; min-width: 0; flex: 0 1 auto; }
 .row .card.tapped { rotate: 12deg; filter: brightness(.72); }
-.lands .card { aspect-ratio: 5 / 4.4; height: min(82%, calc(var(--card) * .82)); } .lands .card .type { display: none; }
+.lands .card { height: min(100%, calc(var(--card) * 1.2)); }
 .me .card.attacking, .card.mine.attacking { margin-bottom: 18px; } .card.attacking:not(.mine) { margin-top: 18px; } .card.attacking { box-shadow: 0 0 0 3px var(--harm); }
 .group { display: flex; height: 100%; align-items: center; min-width: 0; } .group .card + .card { margin-left: calc(var(--card) * -.72); }
 .edge { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 10px; background: var(--deep); padding: 6px 10px; z-index: 2; }
-.edge:first-child .hand { height: calc(var(--card) * .5); }
-.hand { display: flex; justify-content: center; min-width: 0; height: calc(var(--card) * 1.28); }
+.edge:first-child .hand { height: calc(var(--card) * .56); }
+.hand { display: flex; justify-content: center; min-width: 0; height: calc(var(--card) * 1.4); }
 .hand .card { flex: 0 1 auto; min-width: 0; width: var(--card); transition: translate .12s; } .hand .card:not(:last-child) { margin-right: max(-1.5vw, -14px); }
 .hand:not(.opp) .card:is(:hover, :focus-visible) { translate: 0 -14px; z-index: 3; }
 .hand.opp { --card: clamp(30px, 3.4vw, 48px); align-items: center; }

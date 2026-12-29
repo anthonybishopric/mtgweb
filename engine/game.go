@@ -99,6 +99,18 @@ type Seat struct {
 	Life int
 	// Leads are the commanders, which are not in the deck.
 	Leads []Lead
+	// Art is the pictures of the copies of a card, taken in turn. Without any it has the usual one.
+	Art map[string][]string
+}
+
+// picture is that of the next copy of a card.
+func (s *Seat) picture(name string, used map[string]int) string {
+	l := s.Art[name]
+	if len(l) == 0 {
+		return ""
+	}
+	used[name]++
+	return l[(used[name]-1)%len(l)]
 }
 
 func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
@@ -109,13 +121,17 @@ func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
 			seat.Life = 20
 		}
 		s.Players[p] = Player{Name: seat.Name, Life: seat.Life, Start: seat.Life}
+		used := map[string]int{}
 		for _, n := range seat.Deck {
 			id := len(s.Cards)
-			s.Cards = append(s.Cards, Card{ID: id, Def: n, Owner: p, Ctrl: p, Base: p, Zone: Library})
+			s.Cards = append(s.Cards, Card{ID: id, Def: n, Art: seat.picture(n, used), Owner: p, Ctrl: p, Base: p, Zone: Library})
 			s.Players[p].Library = append(s.Players[p].Library, id)
 		}
 		s.Players[p].Identity = identity(db, seat.Deck)
 		g.lead(p, seat.Leads)
+		for _, id := range s.Players[p].Command {
+			s.Cards[id].Art = seat.picture(s.Cards[id].Def, used)
+		}
 		g.shuffle(p)
 		g.draw(p, 7)
 	}

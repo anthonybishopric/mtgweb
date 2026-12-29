@@ -61,6 +61,9 @@ func (s *Server) limitedCard(set, name string) *limited.Card {
 	}
 	c := limited.CardOf(s.cards.DB.Get(name), score)
 	c.Rarity = rarity
+	if l := data.Pictures()[set][name]; len(l) > 0 {
+		c.Art = l[0]
+	}
 	s.scored.Store(k, &c)
 	return &c
 }
@@ -381,7 +384,7 @@ func (s *Server) eventGame(p *store.Player, id string, e *limited.Event, seat in
 	if *game == "" || !s.playable(*game) {
 		me, other, life := e.Seats[0], e.Seats[seat], e.Format().Life
 		g, err := s.newGame(meta{Player: [2]string{p.ID, p.ID}, AI: 1, For: "event", Ref: id},
-			[2]engine.Seat{{Name: p.Name, Deck: me.Deck, Leads: me.Leads, Life: life}, {Name: other.Name, Deck: other.Deck, Leads: other.Leads, Life: life}})
+			[2]engine.Seat{{Name: p.Name, Deck: me.Deck, Leads: me.Leads, Life: life, Art: e.Pictures(0, data.Pictures())}, {Name: other.Name, Deck: other.Deck, Leads: other.Leads, Life: life, Art: e.Pictures(seat, data.Pictures())}})
 		if err != nil {
 			return nil, err
 		}

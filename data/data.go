@@ -44,6 +44,37 @@ var Cubes = sync.OnceValue(func() (out []*limited.Cube) {
 	return
 })
 
+//go:embed pictures.txt.gz
+var pictures []byte
+
+// Pictures are Scryfall's ids of the pictures of each card, by set and name; see
+// cmd/art-import. Only basic lands have more than one. A card or set that is not
+// here is shown with the picture that its script names.
+var Pictures = sync.OnceValue(func() map[string]map[string][]string {
+	out := map[string]map[string][]string{}
+	var in map[string][]string
+	for _, l := range strings.Split(unzip(pictures), "\n") {
+		if code, ok := strings.CutPrefix(l, "#"); ok {
+			in = map[string][]string{}
+			out[code] = in
+		} else if f := strings.Split(l, "\t"); len(f) > 1 {
+			in[f[0]] = f[1:]
+		}
+	}
+	return out
+})
+
+func unzip(b []byte) string {
+	z, err := gzip.NewReader(bytes.NewReader(b))
+	if err != nil {
+		panic(err)
+	}
+	if b, err = io.ReadAll(z); err != nil {
+		panic(err)
+	}
+	return string(b)
+}
+
 type Cards struct {
 	DB     *engine.DB
 	Rarity map[string]string // C, U, R, M, or L for basic lands
@@ -52,16 +83,8 @@ type Cards struct {
 
 // Load parses the embedded cards once.
 var Load = sync.OnceValue(func() *Cards {
-	z, err := gzip.NewReader(bytes.NewReader(cards))
-	if err != nil {
-		panic(err)
-	}
-	b, err := io.ReadAll(z)
-	if err != nil {
-		panic(err)
-	}
 	c := &Cards{DB: engine.NewDB(), Rarity: map[string]string{}}
-	for _, s := range strings.Split("\n"+string(b), "\n#")[1:] {
+	for _, s := range strings.Split("\n"+unzip(cards), "\n#")[1:] {
 		head, body, _ := strings.Cut(s, "\n")
 		kind, arg, _ := strings.Cut(head, " ")
 		d, err := engine.ParseCard(strings.TrimSpace(body))

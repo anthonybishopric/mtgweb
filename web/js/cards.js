@@ -59,6 +59,19 @@ function colorsOf(f) {
 
 export const face = key => faces.get(key);
 
+/** A face as it is on a certain printing: art is one of Scryfall's pictures. */
+const printings = new WeakMap(); // by face, then by picture
+export function printed(f, art) {
+  if (!f || !art || f.token || f.art === art) return f;
+  let all = printings.get(f);
+  if (!all) printings.set(f, all = new Map());
+  if (!all.has(art)) all.set(art, { ...f, art, other: f.other && { ...f.other, art } });
+  return all.get(art);
+}
+
+/** The face of a card in a game. What is a copy of another card has no printing. */
+export const faceOf = c => printed(face(defOf(c)), c?.as ? '' : c?.art);
+
 /** Fetches faces by name for the shop and deck screens. */
 export async function fetchFaces(names) {
   const need = [...new Set(names)].filter(n => !faces.get(n)?.rarity);
@@ -126,13 +139,20 @@ function photo(f, extra, ready) {
   else Promise.all(waiting.map(i => new Promise((yes, no) => { i.onload = yes; i.onerror = no; }))).then(() => ready(all), () => {}); // without it the drawn card stays
 }
 
-/** Fills an element with a small card. */
+/** Fills an element with a small card: the printed one, or one drawn here for as long as there is no picture. */
 export function drawCard(el, f) {
   el.className = 'card ' + frameColor(f);
   if (!f) { el.replaceChildren(); return; }
-  el.replaceChildren(
+  const real = f.art && setting('art', true) && h('img.print', { alt: '', decoding: 'async', draggable: false });
+  if (real) {
+    real.onload = () => { if (real.parentNode === el) el.classList.add('real'); };
+    real.onerror = () => { real.remove(); el.querySelector('.art')?.append(art(f) || ''); };
+    real.src = picture(f, 'normal');
+    if (real.complete && real.naturalWidth) el.classList.add('real');
+  }
+  el.replaceChildren(...(real ? [real] : []),
     h('span.top', null, h('b', null, f.name), costPips(f.cost)),
-    h('span.art', null, art(f)),
+    h('span.art'),
     h('span.type', null, f.types.replace(/^(Basic|Legendary) /, '')),
     ...(f.pt || f.loy ? [h('span.pt', null, f.pt || f.loy)] : []),
   );
@@ -140,13 +160,14 @@ export function drawCard(el, f) {
 
 const RARITY = { C: 'Common', U: 'Uncommon', R: 'Rare', M: 'Mythic rare', S: 'Special' };
 
-/** rarity is a letter, for where it matters: the picture may be from another set. */
-export function cardButton(name, props, rarity) {
-  const el = h('button', { type: 'button', ...props });
-  drawCard(el, face(name));
+/** f is a face, or a card's name. rarity is a letter, for where it matters. */
+export function cardButton(f, props, rarity) {
+  if (typeof f === 'string') f = face(f);
+  const el = h('button', { type: 'button', ariaLabel: f?.name, ...props });
+  drawCard(el, f);
   const word = RARITY[rarity];
-  if (word) el.querySelector('.type').prepend(h('span.rar.rar-' + rarity, { title: word }, rarity));
-  previewOn(el, () => face(name), () => word);
+  if (word) el.append(h('span.rar.rar-' + rarity, { title: word }, rarity));
+  previewOn(el, () => f, () => word);
   return el;
 }
 

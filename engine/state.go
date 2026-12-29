@@ -70,6 +70,7 @@ func PlayerRef(p int) Ref { return Ref{K: "p", I: p} }
 type Card struct {
 	ID       int            `json:"id"`
 	Def      string         `json:"def,omitempty"` // empty when the viewer may not see it
+	Art      string         `json:"art,omitempty"` // which picture shows it, if not the usual one; as secret as Def
 	Owner    int            `json:"own"`
 	Ctrl     int            `json:"ctl"`
 	Zone     Zone           `json:"zone"`
