@@ -145,10 +145,11 @@ export function drawCard(el, f) {
   if (!f) { el.replaceChildren(); return; }
   const real = f.art && setting('art', true) && h('img.print', { alt: '', decoding: 'async', draggable: false });
   if (real) {
-    real.onload = () => { if (real.parentNode === el) el.classList.add('real'); };
+    // A picture that has loaded is still blank until it is decoded.
+    const show = () => { if (real.parentNode === el) el.classList.add('real'); };
+    real.onload = () => real.decode().then(show, show);
     real.onerror = () => { real.remove(); el.querySelector('.art')?.append(art(f) || ''); };
     real.src = picture(f, 'normal');
-    if (real.complete && real.naturalWidth) el.classList.add('real');
   }
   el.replaceChildren(...(real ? [real] : []),
     h('span.top', null, h('b', null, f.name), costPips(f.cost)),
