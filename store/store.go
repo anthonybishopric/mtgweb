@@ -399,6 +399,42 @@ func (s *Store) Events(player string, limit int) (out []Event, err error) {
 	return out, rows.Err()
 }
 
+// ---- pods: drafts of several people
+
+// AddPod keeps a pod and the event that each person has of it, by id and player.
+func (s *Store) AddPod(id string, data []byte, events []Event) error {
+	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
+		for _, e := range events {
+			if err := exec(`INSERT INTO events (id, player, data) VALUES (?, ?, ?)`, e.ID, e.Player, e.Data); err != nil {
+				return err
+			}
+		}
+		return exec(`INSERT INTO pods (id, data) VALUES (?, ?)`, id, data)
+	})
+}
+
+// SavePod replaces revision rev of a pod, making it rev+1, as SaveGame does.
+func (s *Store) SavePod(id string, rev int, data []byte) error {
+	ctx, done := context.WithTimeout(context.Background(), 10*time.Second)
+	defer done()
+	res, err := s.db.ExecContext(ctx, s.q(`UPDATE pods SET data = ?, rev = rev + 1, updated = CURRENT_TIMESTAMP WHERE id = ? AND rev = ?`), data, id, rev)
+	if err != nil {
+		return err
+	}
+	if n, err := res.RowsAffected(); err == nil && n == 0 {
+		return ErrStale
+	}
+	return nil
+}
+
+func (s *Store) Pod(id string) (data []byte, rev int, err error) {
+	err = s.db.QueryRow(s.q(`SELECT data, rev FROM pods WHERE id = ?`), id).Scan(&data, &rev)
+	if errors.Is(err, sql.ErrNoRows) {
+		err = ErrNotFound
+	}
+	return
+}
+
 // ---- brews: constructed decks
 
 type Brew struct {

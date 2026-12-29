@@ -1,0 +1,321 @@
+package limited
+
+import (
+	"errors"
+	"math/rand/v2"
+	"slices"
+	"time"
+
+	"github.com/anthonybishopric/mtgweb/engine"
+)
+
+// Pod is a table of eight that several people draft at, with computer players in
+// the other seats, and the tournament that follows: three rounds in which those
+// play each other who have done equally well, so that one of the eight wins all.
+type Pod struct {
+	Event            // of everybody; the packs and pools are by seat
+	People []string  `json:"people"`          // the player in each seat, or empty for the computer
+	Events []string  `json:"events"`          // each person's own event, see Part
+	Takes  [][]int   `json:"takes"`           // what people chose of the packs in front of them, or null
+	Missed []bool    `json:"missed"`          // who did not choose in time
+	Long   bool      `json:"long,omitempty"`  // without a clock
+	Due    time.Time `json:"due"`             // when the packs move on in any case
+	Pairs  [][]Pair  `json:"pairs,omitempty"` // by round
+	Lots   []int     `json:"lots,omitempty"`  // an order drawn by lot, for want of a better one
+}
+
+// Pair is a match of the tournament. If one of the two is a person, that is the first.
+type Pair struct {
+	Seats [2]int    `json:"seats"`
+	Wins  [2]int    `json:"wins"`
+	Drawn int       `json:"drawn,omitempty"`
+	Need  int       `json:"need"`
+	Game  string    `json:"game,omitempty"` // being played now
+	Ready [2]bool   `json:"ready"`          // for the next game
+	Since time.Time `json:"since"`          // when the first of them was
+}
+
+// Over reports whether somebody has won.
+func (p *Pair) Over() bool { return max(p.Wins[0], p.Wins[1]) >= p.Need }
+
+// Person is somebody who sits down at a pod.
+type Person struct{ ID, Name string }
+
+const podRounds = 3
+
+// NewPod seats people at random among computer players. It drafts a cube if there is one, and otherwise the sets.
+func NewPod(people []Person, sets []*Set, cube *Cube, r *rand.Rand, cards Cards) (*Pod, error) {
+	if len(people) == 0 || len(people) > table {
+		return nil, errors.New("one to eight people can draft together")
+	}
+	var e *Event
+	var err error
+	if cube != nil {
+		e, err = NewCube("", cube, r)
+	} else {
+		e, err = NewEvent("draft", "", sets, r, cards)
+	}
+	if err != nil {
+		return nil, err
+	}
+	p := &Pod{Event: *e, People: make([]string, table), Events: make([]string, table), Takes: make([][]int, table), Missed: make([]bool, table), Lots: r.Perm(table)}
+	free := slices.DeleteFunc(slices.Clone(names), func(n string) bool {
+		return slices.ContainsFunc(e.Seats[1:], func(s Seat) bool { return s.Name == n })
+	})
+	p.Seats[0].Name = free[r.IntN(len(free))] // the first seat was made for a person
+	for i, k := range r.Perm(table)[:len(people)] {
+		p.People[k], p.Seats[k].Name, p.Seats[k].Person = people[i].ID, people[i].Name, true
+	}
+	return p, nil
+}
+
+// Seat is where a player sits, or -1.
+func (p *Pod) Seat(player string) int {
+	if player == "" {
+		return -1
+	}
+	return slices.Index(p.People, player)
+}
+
+// Choose notes what somebody takes. They can change their mind until everybody has chosen.
+func (p *Pod) Choose(seat int, take []int) error {
+	if err := p.canTake(seat, take); err != nil {
+		return err
+	}
+	p.Takes[seat], p.Missed[seat] = slices.Clone(take), false
+	return nil
+}
+
+// Choosing reports whether a seat has a person who has not chosen.
+func (p *Pod) Choosing(seat int) bool {
+	return p.Stage == "draft" && p.People[seat] != "" && p.Takes[seat] == nil
+}
+
+// Pass moves the packs on. The computer chooses for people who have not. Once the
+// packs are empty everybody gets a deck, which people can change, and the first round begins.
+func (p *Pod) Pass(cards Cards) {
+	for i := range p.People {
+		p.Missed[i] = p.Choosing(i)
+	}
+	for {
+		done := p.pass(p.Takes, cards)
+		p.Takes = make([][]int, table)
+		if done {
+			p.build(cards, 0)
+			p.Stage = "play"
+			p.pair()
+			return
+		}
+		if len(p.Packs[0]) > p.Format().Take {
+			return
+		} // or there is nothing left to choose
+	}
+}
+
+// Clock is how long people have for the packs in front of them.
+func (p *Pod) Clock() time.Duration {
+	if p.Stage != "draft" {
+		return 0
+	}
+	return time.Duration(20+4*len(p.Packs[0])) * time.Second
+}
+
+// Leave gives a person's seat, their cards and their deck to the computer.
+func (p *Pod) Leave(seat int) {
+	p.People[seat], p.Takes[seat], p.Seats[seat].Person = "", nil, false
+	if n := len(p.Pairs); n > 0 {
+		for i := range p.Pairs[n-1] {
+			if x := &p.Pairs[n-1][i]; !x.Over() && slices.Contains(x.Seats[:], seat) {
+				x.Game, x.Ready = "", [2]bool{}
+				p.order(x)
+			}
+		}
+	}
+}
+
+// order puts the person first.
+func (p *Pod) order(x *Pair) {
+	if p.People[x.Seats[0]] == "" && p.People[x.Seats[1]] != "" {
+		x.Seats[0], x.Seats[1] = x.Seats[1], x.Seats[0]
+		x.Wins[0], x.Wins[1] = x.Wins[1], x.Wins[0]
+	}
+}
+
+// Part is the event as somebody has it who sits first in it.
+func (p *Pod) Part(seat int, id string) *Event {
+	e := p.Event
+	turn := func(i int) int { return (seat + i) % table }
+	e.Pod, e.Rounds, e.Order = id, podRounds, nil
+	e.Seats, e.Packs, e.Waiting, e.Matches = make([]Seat, table), nil, nil, nil
+	for i := range table {
+		e.Seats[i] = p.Seats[turn(i)]
+		if p.Stage == "draft" {
+			e.Packs = append(e.Packs, p.Packs[turn(i)])
+		}
+	}
+	e.Seats[0].Person = false
+	if p.Stage != "draft" {
+		e.Stage = "build"
+	}
+	p.Update(seat, &e)
+	return &e
+}
+
+// Update brings the matches of somebody's own event up to date.
+func (p *Pod) Update(seat int, e *Event) {
+	e.Matches = nil
+	for _, round := range p.Pairs {
+		for _, x := range round {
+			me := slices.Index(x.Seats[:], seat)
+			if me < 0 || x.Wins[0]+x.Wins[1]+x.Drawn == 0 {
+				continue
+			}
+			e.Matches = append(e.Matches, Match{Seat: (x.Seats[1-me] - seat + table) % table, Need: x.Need, Wins: [2]int{x.Wins[me], x.Wins[1-me]}, Drawn: x.Drawn})
+		}
+	}
+	if p.Stage == "over" {
+		e.Stage = "over"
+	}
+}
+
+// Pair finds the match that a seat plays in this round.
+func (p *Pod) Pair(seat int) *Pair {
+	if len(p.Pairs) == 0 {
+		return nil
+	}
+	now := p.Pairs[len(p.Pairs)-1]
+	i := slices.IndexFunc(now, func(x Pair) bool { return slices.Contains(x.Seats[:], seat) })
+	return &now[i]
+}
+
+// Won notes who won a game of a match of this round, by their place in it, or -1 for a
+// draw. With all, that decides the match. The next round begins when the last match is over.
+func (p *Pod) Won(x *Pair, winner int, all bool) {
+	if x.Over() {
+		return
+	}
+	x.Game, x.Ready = "", [2]bool{}
+	switch {
+	case winner < 0:
+		x.Drawn++
+	case all:
+		x.Wins[winner] = x.Need
+	default:
+		x.Wins[winner]++
+	}
+	if slices.ContainsFunc(p.Pairs[len(p.Pairs)-1], func(x Pair) bool { return !x.Over() }) {
+		return
+	}
+	if len(p.Pairs) == podRounds {
+		p.Stage = "over"
+		return
+	}
+	p.pair()
+}
+
+// pair begins a round.
+func (p *Pod) pair() {
+	var order []int
+	if len(p.Pairs) == 0 { // everybody meets who sat opposite
+		for i := range table / 2 {
+			order = append(order, i, i+table/2)
+		}
+	} else {
+		var all []int
+		for _, s := range p.Standings() {
+			all = append(all, s.Seat)
+		}
+		met := map[[2]int]bool{}
+		for _, round := range p.Pairs {
+			for _, x := range round {
+				met[x.Seats], met[[2]int{x.Seats[1], x.Seats[0]}] = true, true
+			}
+		}
+		if order = match(all, met); order == nil {
+			order = all
+		}
+	}
+	var round []Pair
+	for i := 0; i < len(order); i += 2 {
+		x := Pair{Seats: [2]int{order[i], order[i+1]}, Need: p.Format().Games}
+		p.order(&x)
+		round = append(round, x)
+	}
+	p.Pairs = append(p.Pairs, round)
+}
+
+// match pairs seats, the best first, with the nearest that they have not met.
+func match(left []int, met map[[2]int]bool) []int {
+	if len(left) == 0 {
+		return []int{}
+	}
+	for i := 1; i < len(left); i++ {
+		if met[[2]int{left[0], left[i]}] {
+			continue
+		}
+		rest := slices.Concat(left[1:i], left[i+1:])
+		if more := match(rest, met); more != nil {
+			return append([]int{left[0], left[i]}, more...)
+		}
+	}
+	return nil
+}
+
+// Standing is how a seat does in the tournament.
+type Standing struct {
+	Seat  int    `json:"seat"`
+	Won   int    `json:"won"` // matches
+	Lost  int    `json:"lost"`
+	Games [2]int `json:"games"` // won and lost
+	Foes  int    `json:"foes"`  // matches won by those they have met
+}
+
+// Standings lists the seats, the best first: by matches won, then by how well their
+// opponents did, then by games, and then by lot.
+func (p *Pod) Standings() []Standing {
+	out := make([]Standing, table)
+	for i := range out {
+		out[i].Seat = i
+	}
+	for _, round := range p.Pairs {
+		for _, x := range round {
+			for k, s := range x.Seats {
+				out[s].Games[0] += x.Wins[k]
+				out[s].Games[1] += x.Wins[1-k]
+				if x.Over() {
+					if x.Wins[k] > x.Wins[1-k] {
+						out[s].Won++
+					} else {
+						out[s].Lost++
+					}
+				}
+			}
+		}
+	}
+	won := make([]int, table)
+	for i := range out {
+		won[i] = out[i].Won
+	}
+	for _, round := range p.Pairs {
+		for _, x := range round {
+			if x.Over() {
+				out[x.Seats[0]].Foes += won[x.Seats[1]]
+				out[x.Seats[1]].Foes += won[x.Seats[0]]
+			}
+		}
+	}
+	slices.SortFunc(out, func(a, b Standing) int {
+		for _, d := range []int{b.Won - a.Won, a.Lost - b.Lost, b.Foes - a.Foes, (b.Games[0] - b.Games[1]) - (a.Games[0] - a.Games[1])} {
+			if d != 0 {
+				return d
+			}
+		}
+		return p.Lots[a.Seat] - p.Lots[b.Seat]
+	})
+	return out
+}
+
+// Deck is what a seat plays with.
+func (p *Pod) Deck(seat int, deck []string, leads []engine.Lead) {
+	p.Seats[seat].Deck, p.Seats[seat].Leads = deck, leads
+}

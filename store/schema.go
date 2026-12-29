@@ -57,6 +57,13 @@ CREATE TABLE brews (
 CREATE INDEX brews_player ON brews(player);
 `, `
 ALTER TABLE players ADD COLUMN avatar TEXT NOT NULL DEFAULT '';
+`, `
+CREATE TABLE pods (
+	id      TEXT PRIMARY KEY,
+	data    BLOB NOT NULL, -- limited.Pod
+	rev     INTEGER NOT NULL DEFAULT 0,
+	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

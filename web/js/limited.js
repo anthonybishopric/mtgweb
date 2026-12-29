@@ -84,7 +84,7 @@ export function limited({ screen, title: setTitle }) {
         h('span.vs', null, r.games.some(Boolean) && h('span', { title: 'Games won, lost and drawn' }, r.games.join('–')),
           btn(r.game ? 'Return to the game' : r.games.some(Boolean) ? 'Play again' : 'Play', play)));
     };
-    const all = h('ol.rivals', null, ...e.seats.slice(1).map((n, i) => row(n, i + 1)));
+    const all = h('ol.rivals', null, ...e.seats.map((n, i) => i > 0 && !e.people?.includes(i) && row(n, i)).filter(Boolean));
     const note = h('p.muted', null, 'Play this deck against anyone you drafted with, as often as you like. These games are counted here and not in the event.');
     return e.stage === 'over' ? h('section', null, h('h2', null, 'Play the table'), note, all) : h('details', { open: e.rivals.length > 0 }, h('summary', null, 'Practice against the table'), note, all);
   }
@@ -129,21 +129,24 @@ export function limited({ screen, title: setTitle }) {
       h('li', null, 'Two commanders can lead together if each has one color or none, or if a card says so, such as a Doctor’s companion.'),
       h('li', null, 'Everybody also gets Command Tower, Commander’s Sphere and The Prismatic Piper.')),
     ...cubes.map(c => h('p.muted', null, h('a', { href: c.from, target: '_blank', rel: 'noopener' }, `See the ${c.name} on CubeCobra`))));
-    const pickKind = k => { kind = k; rename('/' + k); packs(); boosters.hidden = k === 'commander'; cubeList.hidden = !boosters.hidden; };
+    const pickKind = k => { kind = k; rename('/' + k); packs(); boosters.hidden = k === 'commander'; cubeList.hidden = !boosters.hidden; together.hidden = k === 'sealed'; };
+    let together;
     const kinds = h('div.buttons', { role: 'radiogroup', 'aria-label': 'Kind of event' }, ...Object.entries(KINDS).map(([k, [n, t]]) =>
       h('label.starter', null, h('input', { type: 'radio', name: 'kind', value: k, checked: k === kind, onchange: () => pickKind(k) }), h('b', null, n), h('span', null, t))));
     draw();
-    pickKind(kind);
     screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Limited'), h('div.buttons', null, btn('Past drafts', () => go('/decks')), btn('Back', () => leave('/'), '.quiet'))),
-      events.length ? h('section', null, h('h2', null, 'Your events'), h('div.menu', null, ...events.map(e => btn(`${e.sets.map(c => by[c]?.name || c).join(', ')} ${e.kind === 'commander' ? 'draft' : e.kind}: ${STAGE[e.stage](e)}`, () => go('/event/' + e.id))))) : null,
+      events.length ? h('section', null, h('h2', null, 'Your events'), h('div.menu', null, ...events.map(e => btn(`${e.sets.map(c => by[c]?.name || c).join(', ')} ${e.kind === 'commander' ? 'draft' : e.kind}: ${e.pod && e.stage === 'draft' ? 'picking' : STAGE[e.stage](e)}${e.pod ? ', with friends' : ''}`, () => go('/event/' + e.id))))) : null,
       h('h2', null, 'New event'), kinds, boosters, cubeList,
       h('div.buttons', null, btn('Open the first pack', async () => {
         if (kind === 'commander') { await go('/event/' + (await api('events', { kind, sets: [cube] })).id); return; }
         const codes = [chosen, ...Array.from({ length: kind === 'draft' ? 2 : 5 }, (_, i) => mixed[i] || chosen)];
         await go('/event/' + (await api('events', { kind, sets: codes })).id);
-      }, '.main'))));
+      }, '.main'), together = btn('Draft it with friends', () => friends(kind === 'commander' ? cube : chosen)))));
+    pickKind(kind);
     list.querySelector(':checked')?.scrollIntoView({ block: 'nearest' });
   }
+
+  const friends = async code => { const { code: at } = await api('lobby', { kind: 'draft', of: code, set: true }); await go('/friend/' + at); };
 
   const open = async id => show(await api('event/' + id));
 
@@ -156,6 +159,7 @@ export function limited({ screen, title: setTitle }) {
   }
 
   async function show(e) {
+    if (e.pod && e.stage !== 'build') { await go('/pod/' + e.pod, { replace: true }); return; }
     setTitle(title(e));
     await fetchFaces([...(e.pack || []), ...e.pool].map(p => p.n));
     if (e.stage === 'draft') draft(e);
@@ -165,7 +169,8 @@ export function limited({ screen, title: setTitle }) {
 
   const title = e => [...new Set(e.sets.map(s => s.name))].join(', ');
 
-  function draft(e) {
+  /** The pack to choose from. live says how it goes when others draft too: take(cards, have), took, status and leave(). */
+  function draft(e, live) {
     const n = Math.min(e.format.take, e.pack.length); // how many cards to take now
     let sel = [], busy = false;
     const got = e.pool.length - e.given;
@@ -174,6 +179,11 @@ export function limited({ screen, title: setTitle }) {
       if (sel.length < n || busy) return;
       busy = true;
       try {
+        if (live) {
+          await live.take(sel, e.pool.length);
+          chose(sel);
+          return;
+        }
         const r = await api(`event/${e.id}/pick`, { cards: sel, have: e.pool.length });
         await show(r.event);
       } finally { busy = false; }
@@ -189,6 +199,13 @@ export function limited({ screen, title: setTitle }) {
       cards.forEach((c, k) => { c.classList.toggle('picked', sel.includes(k)); c.setAttribute('aria-pressed', sel.includes(k)); });
       go1.disabled = sel.length < n;
       go1.textContent = sel.length < n ? `Choose ${n - sel.length} more` : 'Take ' + sel.map(k => e.pack[k].n).join(' and ');
+    };
+    // While others choose, one can still change one's mind.
+    const chose = l => {
+      if (!go1.isConnected && l !== live.took) return; // the next pack is here
+      cards.forEach((c, k) => c.classList.toggle('took', l.includes(k)));
+      go1.disabled = true;
+      go1.textContent = `You take ${l.map(k => e.pack[k].n).join(' and ')}`;
     };
     const advise = async () => {
       if (!setting('advice', false)) { cards.forEach(c => c.querySelector('.tip')?.remove()); return; }
@@ -223,10 +240,11 @@ export function limited({ screen, title: setTitle }) {
       tab.setAttribute('aria-expanded', on);
     });
     screen(h('div.sheet.wide.draft', { onkeydown: k => { if (k.key === 'Escape') slide(); } },
-      h('header.bar', null, h('h1', null, title(e)), h('p', null, `Pack ${e.round} of ${e.sets.length}, pick ${(first - e.pack.length) / e.format.take + 1} of ${Math.ceil(first / e.format.take)}`),
-        h('div.buttons', null, hints, ...drawers.map(([, tab]) => tab), go1, btn('Leave for now', () => toLobby(e), '.quiet'))),
+      h('header.bar', null, h('h1', null, title(e)), h('p', null, `Pack ${e.round} of ${e.sets.length}, pick ${(first - e.pack.length) / e.format.take + 1} of ${Math.ceil(first / e.format.take)}`, live?.status),
+        h('div.buttons', null, hints, ...drawers.map(([, tab]) => tab), go1, btn('Leave for now', () => live ? live.leave() : toLobby(e), '.quiet'))),
       h('div.cols', null, h('section.pack', { onclick: () => slide() }, h('div.grid', null, ...cards)), pool)));
     rate();
+    if (live?.took) { sel = [...live.took]; cards.forEach((c, k) => c.classList.toggle('picked', sel.includes(k))); chose(live.took); }
     guard(advise)();
   }
 
@@ -239,7 +257,7 @@ export function limited({ screen, title: setTitle }) {
       command: e.format.leads && { leads: leads || [], cards: Object.fromEntries(known(e, e.pool).map(c => [c.name, c])) }, saveText: 'Play this deck',
       tools: ed => [btn('Build it for me', async () => { const b = await best(); ed.set(b.deck, b.leads); toast('The computer built a deck from your cards'); })],
       save: async (deck, leads) => { e = (await api(`event/${e.id}/deck`, { deck, leads })).event; },
-      back: saved => !first ? leave('/event/' + e.id) : saved ? overview(e) : toLobby(e),
+      back: saved => e.pod ? leave('/pod/' + e.pod) : !first ? leave('/event/' + e.id) : saved ? overview(e) : toLobby(e),
     }));
   }
 
@@ -264,5 +282,5 @@ export function limited({ screen, title: setTitle }) {
       rivals(e)));
   }
 
-  return { lobby, open, history, deck, edit };
+  return { draft, lobby, open, history, deck, edit };
 }

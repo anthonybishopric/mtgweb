@@ -9,10 +9,11 @@ const KINDS = {
   sixty: ['60-card constructed', 'Your own or tournament decks, 20 life'],
   regular: ['Drafted and starter decks', '20 life'],
   cube: ['Commander cube', 'Decks drafted from a cube, 40 life'],
+  draft: ['Draft together', 'Up to eight people, the computer in the other seats, then a tournament'],
 };
 
 export async function friend({ screen, current, onLeave }, code) {
-  const [{ decks }, player, { mine: brews, precons, listed }, drafted] = await Promise.all([api('starters'), api('me'), api('brews'), api('decks')]);
+  const [{ decks }, player, { mine: brews, precons, listed }, drafted, sets, cubes] = await Promise.all([api('starters'), api('me'), api('brews'), api('decks'), api('sets'), api('cubes')]);
   const draftName = d => `${leadNames(d.leads) || d.sets.join(', ')}, ${new Date(d.date).toLocaleDateString(undefined, { dateStyle: 'medium' })} (${d.games[0]} won, ${d.games[1]} lost)`;
   const drafts = cube => drafted.filter(d => d.kind === 'commander' === cube).map(d => ['event:' + d.id, draftName(d)]);
   const own = format => brews.filter(d => !d.problem && (d.format || '') === format).map(d => ['brew:' + d.id, d.name]);
@@ -23,6 +24,7 @@ export async function friend({ screen, current, onLeave }, code) {
     sixty: [['Your decks', own('sixty')], ['Standard tournament decks', listed.map(d => ['listed:' + d.name, d.name])]],
     regular: [['Drafted decks', drafts(false)], ['Other decks', [...(player.adventure ? [['adventure', 'Your adventure deck']] : []), ...Object.keys(decks).map(c => [c, c + ' starter'])]]],
     cube: [['Drafted decks', drafts(true)]],
+    draft: [],
   };
   const has = (kind, deck) => shelf[kind].some(([, l]) => l.some(([v]) => v === deck));
   // The last deck of each kind that somebody chose here.
@@ -52,7 +54,19 @@ export async function friend({ screen, current, onLeave }, code) {
   }) });
   const deck = h('select', { id: 'deck', onchange: () => { chosen[now.kind] = deck.value; setSetting('friendDecks', chosen); } });
   const deckLabel = h('label', { htmlFor: 'deck' }, 'Your deck'), note = h('p.muted');
+  // What to draft, which is the same for all.
+  const of = h('select', { id: 'of', onchange: guard(() => say({ of: of.value })) }, h('optgroup', { label: 'Commander cubes' }, ...cubes.map(c => h('option', { value: c.code }, c.name))),
+    h('optgroup', { label: 'Sets' }, ...sets.map(x => h('option', { value: x.code }, `${x.name}, ${x.date.slice(0, 4)}`))));
+  const ofLabel = h('label', { htmlFor: 'of' }, 'What to draft');
+  const canPlay = () => now.kind === 'draft' ? !!now.of : deck.options.length > 0;
   function stock(kind) {
+    of.hidden = ofLabel.hidden = kind !== 'draft';
+    if (kind === 'draft') {
+      deck.replaceChildren();
+      deck.hidden = deckLabel.hidden = true;
+      note.replaceChildren('The computer takes the seats that are left at the table of eight. Everybody builds a deck, and then plays three rounds.');
+      return;
+    }
     const groups = shelf[kind].filter(([, l]) => l.length);
     deck.replaceChildren(...groups.map(([t, l]) => h('optgroup', { label: t }, ...l.map(([v, text]) => h('option', { value: v }, text)))));
     if (has(kind, chosen[kind])) deck.value = chosen[kind];
@@ -62,20 +76,21 @@ export async function friend({ screen, current, onLeave }, code) {
       : groups.length ? [] : ['You have not drafted a deck from a cube yet. ', h('a', { href: '/commander' }, 'Draft one')]));
   }
 
-  const readyBtn = btn('I’m ready', () => say({ ready: { deck: mine().ready && !starts() ? '' : deck.value } }), '.main');
+  const readyBtn = btn('I’m ready', () => say({ ready: { deck: mine().ready && !starts() ? '' : now.kind === 'draft' ? 'draft' : deck.value } }), '.main');
   /** Whether pressing the button starts the game, because everybody else is ready. */
-  const starts = () => others().length > 0 && others().every(x => x.ready);
+  const starts = () => (others().length > 0 || now.kind === 'draft') && others().every(x => x.ready);
   const seats = h('div.seats', { role: 'status' });
   function chair(x, i) {
-    if (!x) return h('div.seat.empty', null, h('b', null, 'Empty seat'), h('span', null, 'Anyone with the link can sit here'));
+    if (!x) return h('div.seat.empty', null, h('b', null, 'Empty seat'), h('span', null, now.kind === 'draft' ? 'Anyone with the link can sit here, or the computer plays' : 'Anyone with the link can sit here'));
     const face = avatar(), me = i === now.you;
     dress(face, x.avatar, x.name);
-    const what = me ? x.ready ? starts() ? 'Everybody is ready' : others().length ? 'Waiting for the others' : 'Waiting for your friends' : deck.options.length ? 'Choose a deck, then press ready' : 'You have no deck of this kind'
-      : !x.here ? x.ready ? 'Ready, but away from this page' : 'Away from this page' : x.ready ? 'Ready' : 'Choosing a deck';
+    const what = me ? x.ready ? starts() && others().length ? 'Everybody is ready' : others().length ? 'Waiting for the others' : 'Waiting for your friends' : now.kind === 'draft' ? others().length ? 'Press ready when you know what to draft' : 'Wait for friends, or start with the computer' : deck.options.length ? 'Choose a deck, then press ready' : 'You have no deck of this kind'
+      : !x.here ? x.ready ? 'Ready, but away from this page' : 'Away from this page' : x.ready ? 'Ready' : now.kind === 'draft' ? 'Not ready yet' : 'Choosing a deck';
     return h('div.seat' + (x.ready ? '.sure' : ''), null, h('b', null, x.name + (me ? ' (you)' : '')), h('span', null, what), me ? readyBtn : !x.here && btn('Free this seat', () => say({ free: i }), '.quiet'), face);
   }
   const playing = h('div.buttons', null, btn('Return to the game', () => enter(now.game), '.main'), h('span.muted', null, 'Your game is still going.'));
   const busy = h('p.muted', null, 'The others are in a game. You can choose a deck when it is over.');
+  const longName = h('b'), longWhat = h('span'), toDraft = h('div.buttons', { hidden: true }, btn('Go to your draft', () => go('/pod/' + now.pod)), h('span.muted', null, 'You are in a draft that began here.'));
   const enter = game => go('/game/' + game, { back: location.pathname });
 
   function show(v) {
@@ -84,21 +99,29 @@ export async function friend({ screen, current, onLeave }, code) {
     const was = now;
     now = v;
     if (v.game && was && was.game !== v.game) { enter(v.game).catch(e => toast(e.message)); return; }
+    if (v.pod && was && was.pod !== v.pod) { go('/pod/' + v.pod).catch(e => toast(e.message)); return; }
+    if (v.kind === 'draft' && !v.of && !asked && v.you === v.seats.findIndex(Boolean)) guard(say)({ of: setting('friendOf', sets[0].code) });
+    if (v.of) { of.value = v.of; setSetting('friendOf', v.of); }
+    if (was?.of && was.of !== v.of && document.activeElement !== of) toast(`Now to draft: ${of.selectedOptions[0]?.textContent}`);
+    of.disabled = !!(v.game || v.busy);
+    longName.textContent = v.kind === 'draft' ? 'No clock' : 'Long game';
+    longWhat.textContent = v.kind === 'draft' ? 'Take as long as you like for every pick and match, even days. Otherwise a pick takes a minute or so at most.' : 'Play when you have time, even over days. Nobody loses because they are away.';
+    toDraft.hidden = !v.pod;
     if (was?.kind !== v.kind) {
       setSetting('friendKind', v.kind);
       stock(v.kind);
       if (was && asked !== v.kind) toast(`The game is now ${KINDS[v.kind][0]}`);
     }
-    if (was && !was.long !== !v.long && asked !== !!v.long) toast(`Long game is now ${v.long ? 'on' : 'off'}`);
+    if (was && !was.long !== !v.long && asked !== !!v.long) toast(v.kind === 'draft' ? `The clock is now ${v.long ? 'off' : 'on'}` : `Long game is now ${v.long ? 'on' : 'off'}`);
     long.checked = !!v.long;
     const going = !!(v.game || v.busy), ready = mine().ready, n = others().length + 1;
     long.disabled = going;
     radios.forEach(r => { r.input.checked = r.k === v.kind; r.input.disabled = going; });
     invite.hidden = n === v.seats.length;
     deck.disabled = ready || going;
-    readyBtn.textContent = starts() ? `Start with ${n} players` : ready ? 'Not ready after all' : 'I’m ready';
+    readyBtn.textContent = starts() ? v.kind === 'draft' ? n === v.seats.length ? 'Start the draft' : `Start with ${v.seats.length - n} computer player${v.seats.length - n > 1 ? 's' : ''}` : `Start with ${n} players` : ready ? 'Not ready after all' : 'I’m ready';
     readyBtn.classList.toggle('main', !ready || starts());
-    readyBtn.disabled = !deck.options.length;
+    readyBtn.disabled = !canPlay();
     // One empty chair is enough to show that there is room.
     const free = v.seats.indexOf(null);
     const held = document.activeElement === readyBtn;
@@ -113,7 +136,7 @@ export async function friend({ screen, current, onLeave }, code) {
   function shut(why) {
     stop();
     screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, why === 'full' ? 'This lobby is full' : 'This lobby has closed')),
-      h('p', null, why === 'full' ? 'Four people are already in it.' : 'Everybody left it, or the server has been updated since.'),
+      h('p', null, why === 'full' ? 'Everybody who fits is in it already.' : 'Everybody left it, or the server has been updated since.'),
       h('div.buttons', null, btn('Open your own lobby', () => go('/friend', { replace: true }), '.main'), why === 'full' && btn('Try again', () => go(location.pathname)), btn('Back', () => leave('/'), '.quiet'))));
   }
 
@@ -134,9 +157,9 @@ export async function friend({ screen, current, onLeave }, code) {
   if (first.t !== 'lobby') { shut(first.t); return; }
   screen(h('div.sheet.mid.lobby', null, h('header.bar', null, h('h1', null, 'Play with friends'),
     btn('Leave', async () => { stop(); await api(`lobby/${code}/leave`, {}); await leave('/'); }, '.quiet')),
-  lost, invite, h('h2', null, 'What to play'), h('p.muted', null, 'Two to four can play. Anyone here can change this.'), h('div.starters', null, ...radios.map(r => r.el)),
-  h('label.starter.long', null, long, h('b', null, 'Long game'), h('span', null, 'Play when you have time, even over days. Nobody loses because they are away.')),
-  deckLabel, deck, note, seats, playing, busy));
+  lost, invite, h('h2', null, 'What to play'), h('p.muted', null, 'Two to four can play, or up to eight draft. Anyone here can change this.'), h('div.starters', null, ...radios.map(r => r.el)),
+  h('label.starter.long', null, long, longName, longWhat),
+  ofLabel, of, deckLabel, deck, note, toDraft, seats, playing, busy));
   onLeave(stop);
   document.addEventListener('visibilitychange', back);
   show(first);
@@ -145,7 +168,7 @@ export async function friend({ screen, current, onLeave }, code) {
 
 /** Opens a lobby, or goes to the one that somebody is in already. */
 export async function newLobby({ current }) {
-  const { code } = await api('lobby', { kind: setting('friendKind', 'commander') });
+  const { code } = await api('lobby', { kind: setting('friendKind', 'commander'), of: setting('friendOf', '') });
   if (current()) await go('/friend/' + code, { replace: true });
 }
 

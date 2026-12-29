@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log"
+	"maps"
 	"net/http"
 	"slices"
 	"sync"
@@ -35,6 +36,7 @@ var purposes = map[string]func(*Server, *room) error{
 	"event":     (*Server).settleMatch,
 	"brew":      (*Server).settleBrew,
 	"friends":   (*Server).settleFriends,
+	"pod":       (*Server).settlePod,
 }
 
 func (s *Server) settle(rm *room) {
@@ -47,16 +49,17 @@ func (s *Server) settle(rm *room) {
 
 // room is a game in memory with the browsers that are looking at it.
 type room struct {
-	id    string
-	mu    sync.Mutex
-	g     *engine.Game
-	meta  meta
-	rev   int // of the game in the store
-	conns map[*conn]bool
-	used  time.Time
-	left  []time.Time // when the person in a seat was last seen, if they are not here
-	asked time.Time   // when the decision that the game waits for came up
-	gone  bool        // dropped from memory; look it up again
+	id       string
+	mu       sync.Mutex
+	g        *engine.Game
+	meta     meta
+	rev      int // of the game in the store
+	conns    map[*conn]bool
+	used     time.Time
+	left     []time.Time // when the person in a seat was last seen, if they are not here
+	asked    time.Time   // when the decision that the game waits for came up
+	gone     bool        // dropped from memory; look it up again
+	deserter bool        // somebody did not come back, which costs them more than this game
 }
 
 type conn struct {
@@ -219,6 +222,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 			case b := <-c.send:
 				err = say(func(wc context.Context) error { return ws.Write(wc, websocket.MessageText, b) })
 			case <-ping.C:
+				s.saw(p.ID)
 				err = say(ws.Ping)
 			case <-ctx.Done():
 				return
@@ -357,6 +361,7 @@ func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 			return
 		}
 		rm.g.Abandon(rm.g.D.Player)
+		rm.deserter = true
 		rm.asked = rm.used
 	default:
 		return
@@ -397,14 +402,20 @@ func (s *Server) drop(rm *room) {
 // Close disconnects every browser, so that they turn to the server that takes over.
 func (s *Server) Close() {
 	s.mu.Lock()
-	defer s.mu.Unlock()
-	for id, r := range s.rooms {
+	rooms, pods := slices.Collect(maps.Values(s.rooms)), slices.Collect(maps.Values(s.pods))
+	clear(s.rooms)
+	s.mu.Unlock()
+	for _, r := range rooms { // each may want the lock of the server before it lets go of its own
 		r.mu.Lock()
 		r.gone = true
 		for c := range r.conns {
 			c.cancel()
 		}
 		r.mu.Unlock()
-		delete(s.rooms, id)
+	}
+	for _, x := range pods {
+		x.mu.Lock()
+		s.dropPod(x)
+		x.mu.Unlock()
 	}
 }

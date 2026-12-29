@@ -1,0 +1,340 @@
+package server
+
+import (
+	"context"
+	"encoding/json"
+	"slices"
+	"testing"
+	"time"
+
+	"github.com/anthonybishopric/mtgweb/ai"
+	"github.com/anthonybishopric/mtgweb/data"
+	"github.com/anthonybishopric/mtgweb/engine"
+)
+
+// gather has people meet in a lobby and start a draft, whose id it returns.
+func gather(t *testing.T, of string, long bool, all ...*browser) string {
+	t.Helper()
+	var v lobbyView
+	all[0].must("POST", "/api/lobby", map[string]any{"kind": kindDraft, "of": of}, &v)
+	at := "/api/lobby/" + v.Code
+	if long {
+		all[0].must("POST", at, map[string]any{"long": true}, nil)
+	}
+	for _, b := range all[1:] {
+		b.must("POST", at+"/enter", map[string]any{}, nil)
+	}
+	for _, b := range all {
+		v = lobbyView{}
+		b.must("POST", at, ready("draft"), &v)
+	}
+	if v.Pod == "" {
+		t.Fatalf("no draft starts: %+v", v)
+	}
+	return v.Pod
+}
+
+func draftable() string {
+	for _, s := range data.Sets() {
+		if s.Draftable() {
+			return s.Code
+		}
+	}
+	return ""
+}
+
+func TestPodTournament(t *testing.T) {
+	h := newHost(t)
+	defer func() { h.ts.CloseClientConnections() }()
+	ann, bob, eve := h.browser("Ann"), h.browser("Bob"), h.browser("Eve")
+	id := gather(t, draftable(), true, ann, bob)
+	for { // until they sit opposite and so play each other first
+		x, err := h.s.pod(id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var at []int
+		for i, p := range x.p.People {
+			if p != "" {
+				at = append(at, i)
+			}
+		}
+		if at[1]-at[0] == 4 {
+			break
+		}
+		id = gather(t, draftable(), true, ann, bob)
+	}
+	at := "/api/pod/" + id
+	look := func(b *browser) (v podView) {
+		b.must("POST", at, map[string]any{}, &v)
+		return
+	}
+	if c := eve.do("POST", at, map[string]any{}, nil); c != 422 {
+		t.Errorf("Eve can look: %d", c)
+	}
+	for n := 0; ; n++ {
+		a, b := look(ann), look(bob)
+		if a.Stage != "draft" {
+			break
+		}
+		if n > 60 {
+			t.Fatal("the draft does not end")
+		}
+		if a.Draft.Pack[0] == b.Draft.Pack[0] && a.Draft.Pack[1] == b.Draft.Pack[1] || a.Left != nil {
+			t.Fatal("both have the same pack, or there is a clock")
+		}
+		have := len(a.Draft.Pool)
+		var after podView
+		ann.must("POST", at, map[string]any{"take": []int{0}, "have": have}, &after)
+		if len(after.Draft.Pool) != have || len(after.Took) != 1 || after.Seats[after.You].Busy || !after.Seats[b.You].Busy {
+			t.Fatalf("after Ann chose, she sees %+v", after)
+		}
+		ann.must("POST", at, map[string]any{"take": []int{1}, "have": have}, nil) // she thinks again
+		if n == 5 {
+			h.stop()
+			h.start()
+		}
+		after = podView{}
+		bob.must("POST", at, map[string]any{"take": []int{0}, "have": have}, &after)
+		if after.Stage == "draft" && (len(after.Draft.Pool) <= have || after.Took != nil) {
+			t.Fatalf("after both chose, Bob has %d cards", len(after.Draft.Pool))
+		}
+		bob.must("POST", at, map[string]any{"take": []int{0}, "have": have}, &after) // a click too many
+		if after.Took != nil {
+			t.Fatal("a late click takes from the next pack")
+		}
+		if got := look(ann); got.Stage == "draft" && got.Draft.Pool[have] != a.Draft.Pack[1] {
+			t.Fatalf("Ann took %v and got %v", a.Draft.Pack[1], got.Draft.Pool[have])
+		}
+	}
+
+	yes := map[string]any{"ready": true}
+	if c := ann.do("POST", at, yes, nil); c != 422 {
+		t.Errorf("one can play before one's deck is ready: %d", c)
+	}
+	for _, b := range []*browser{ann, bob} {
+		var e eventView
+		b.must("GET", "/api/event/"+look(b).Event, nil, &e)
+		if e.Pod != id || e.Stage != "build" || len(e.Deck) == 0 || len(e.People) != 1 {
+			t.Fatalf("the event is %s with a deck of %d, and people in %v", e.Stage, len(e.Deck), e.People)
+		}
+		b.must("POST", "/api/event/"+e.ID+"/deck", map[string]any{"deck": e.Deck}, nil)
+		if c := b.do("POST", "/api/event/"+e.ID+"/rival", map[string]any{"seat": e.People[0]}, nil); c != 422 {
+			t.Errorf("the computer plays the deck of a person: %d", c)
+		}
+	}
+	db := data.Load().DB
+	met := false
+	end := time.Now().Add(4 * time.Minute)
+	for time.Now().Before(end) {
+		a := look(ann)
+		if a.Stage == "over" {
+			break
+		}
+		round := len(a.Rounds)
+		games := map[string][]*browser{}
+		for _, b := range []*browser{ann, bob} {
+			v := podView{}
+			b.do("POST", at, yes, &v) // which fails if they are done with this round
+			if v.Stage != "play" || len(v.Rounds) != round {
+				continue
+			}
+			for _, m := range v.Rounds[round-1] {
+				if m.Game != "" {
+					games[m.Game] = append(games[m.Game], b)
+				}
+			}
+		}
+		if len(games) == 0 {
+			// If they play each other, Ann saw no game yet when she was ready.
+			v := look(ann)
+			for _, m := range v.Rounds[len(v.Rounds)-1] {
+				if m.Game != "" {
+					games[m.Game] = []*browser{ann, bob}
+				}
+			}
+			time.Sleep(50 * time.Millisecond)
+		}
+		for g, who := range games {
+			if rm, err := h.s.room(g); err == nil && rm.meta.AI < 0 {
+				who, met = []*browser{ann, bob}, true
+			}
+			done := make(chan error, 2)
+			for _, b := range who {
+				go func() {
+					c := &client{b: b, db: db, ais: map[int]*ai.Player{0: {Seat: 0, Budget: time.Millisecond}, 1: {Seat: 1, Budget: time.Millisecond}}, last: map[int]*engine.View{}}
+					ws, err := b.dial(g)
+					if err != nil {
+						done <- err
+						return
+					}
+					defer ws.CloseNow()
+					c.ws = ws
+					for over := false; !over && err == nil; {
+						over, err = c.next()
+					}
+					done <- err
+				}()
+			}
+			for range who {
+				if err := <-done; err != nil {
+					t.Fatal(err)
+				}
+			}
+		}
+	}
+	a, b := look(ann), look(bob)
+	if a.Stage != "over" || len(a.Rounds) != 3 || a.Standings[0].Won != 3 || a.Standings[7].Lost != 3 || a.Seats[0].Colors == "" {
+		t.Fatalf("stage %s after %d rounds: %+v", a.Stage, len(a.Rounds), a.Standings)
+	}
+	if !met {
+		t.Error("Ann and Bob did not play each other")
+	}
+	for _, x := range []struct {
+		b *browser
+		v podView
+	}{{ann, a}, {bob, b}} {
+		var e eventView
+		x.b.must("GET", "/api/event/"+x.v.Event, nil, &e)
+		for _, s := range a.Standings {
+			if s.Seat == x.v.You && (e.Won != s.Won || e.Lost != s.Lost || e.Stage != "over") {
+				t.Errorf("the event says %d to %d, and the pod %+v", e.Won, e.Lost, s)
+			}
+		}
+	}
+}
+
+func TestPodClock(t *testing.T) {
+	was := settleIn
+	settleIn = 200 * time.Millisecond
+	defer func() { settleIn = was }()
+	h := newHost(t)
+	defer h.ts.CloseClientConnections()
+	ann, bob := h.browser("Ann"), h.browser("Bob")
+	id := gather(t, data.Cubes()[0].Code, false, ann, bob)
+	at := "/api/pod/" + id
+	ws, err := ann.dialAt("/ws/pod/" + id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ws.CloseNow()
+	ws.SetReadLimit(1 << 22)
+	next := func(what string, ok func(podView) bool) (v podView) {
+		t.Helper()
+		ctx, done := context.WithTimeout(context.Background(), 8*time.Second)
+		defer done()
+		for {
+			_, raw, err := ws.Read(ctx)
+			if err != nil {
+				t.Fatalf("%s: %v", what, err)
+			}
+			v = podView{}
+			json.Unmarshal(raw, &v)
+			if ok(v) {
+				return
+			}
+		}
+	}
+	v := next("the first pack", func(v podView) bool { return v.Stage == "draft" })
+	if v.Left == nil || *v.Left < 60e3 || len(v.Draft.Pack) != 20 {
+		t.Fatalf("got %+v", v)
+	}
+	hurry := func() {
+		err := h.s.withPod(id, func(x *pod) (bool, error) {
+			x.p.Due = time.Now().Add(100 * time.Millisecond)
+			return true, nil
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	have := len(v.Draft.Pool)
+	hurry()
+	v = next("the clock", func(v podView) bool { return len(v.Draft.Pool) == have+2 })
+	// Neither chose. Bob is not here, so from now on nobody waits for him.
+	take := map[string]any{"take": []int{0, 1}, "have": have + 2}
+	ann.must("POST", at, take, nil)
+	next("going on without Bob", func(v podView) bool { return len(v.Draft.Pool) == have+4 })
+	// Ann leaves, and the computer has the table for itself.
+	ann.must("POST", at, map[string]any{"leave": true}, nil)
+	next("leaving", func(v podView) bool { return v.T == "gone" })
+	var e eventView
+	if ann.must("GET", "/api/event/"+v.Event, nil, &e); e.Stage != "over" {
+		t.Errorf("the event of one who left is at %s", e.Stage)
+	}
+	if bob.must("POST", at, map[string]any{}, &v); v.Seats[v.You].Name != "Bob" {
+		t.Errorf("Bob sees %+v", v)
+	}
+}
+
+// One who does not come back holds up the round only for so long.
+func TestPodGoesOn(t *testing.T) {
+	h := newHost(t)
+	defer func() { h.ts.CloseClientConnections() }()
+	ann, bob := h.browser("Ann"), h.browser("Bob")
+	id := gather(t, draftable(), false, ann, bob)
+	at := "/api/pod/" + id
+	in := func(f func(x *pod) error) {
+		t.Helper()
+		if err := h.s.withPod(id, func(x *pod) (bool, error) { return true, f(x) }); err != nil {
+			t.Fatal(err)
+		}
+	}
+	in(func(x *pod) error {
+		for x.p.Stage == "draft" {
+			if err := h.s.pass(x); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	var a, b podView
+	ann.must("POST", at, map[string]any{}, &a)
+	bob.must("POST", at, map[string]any{}, &b)
+	for _, x := range []struct {
+		b *browser
+		v podView
+	}{{ann, a}, {bob, b}} {
+		var e eventView
+		x.b.must("GET", "/api/event/"+x.v.Event, nil, &e)
+		x.b.must("POST", "/api/event/"+e.ID+"/deck", map[string]any{"deck": e.Deck}, nil)
+	}
+	in(func(x *pod) error { // Ann has won, whoever it was against, and so have all but Bob
+		for i := range x.p.Pairs[0] {
+			m := &x.p.Pairs[0][i]
+			switch {
+			case slices.Contains(m.Seats[:], a.You):
+				if slices.Contains(m.Seats[:], b.You) {
+					t.Skip("they play each other") // as TestPodTournament has them do
+				}
+				x.p.Won(m, 0, true)
+			case !slices.Contains(m.Seats[:], b.You):
+				x.p.Won(m, 0, true)
+			}
+		}
+		return nil
+	})
+	bob.must("POST", at, map[string]any{"ready": true}, nil) // and leaves this game
+	a = podView{}
+	ann.must("POST", at, map[string]any{}, &a)
+	if a.Stuck == nil || *a.Stuck < 9*60e3 {
+		t.Fatalf("Ann has to wait for %v", a.Stuck)
+	}
+	if c := ann.do("POST", at, map[string]any{"goOn": true}, nil); c != 422 {
+		t.Errorf("Ann need not wait: %d", c)
+	}
+	in(func(x *pod) error { x.from = time.Now().Add(-time.Hour); return nil })
+	h.s.mu.Lock()
+	h.s.seen = map[string]time.Time{}
+	h.s.mu.Unlock()
+	a = podView{}
+	ann.must("POST", at, map[string]any{"goOn": true}, &a)
+	if len(a.Rounds) != 2 || a.Stuck != nil {
+		t.Fatalf("after going on there are %d rounds", len(a.Rounds))
+	}
+	for _, m := range a.Rounds[0] {
+		if m.Seats[0] == b.You && m.Wins != [2]int{0, 2} {
+			t.Errorf("Bob's match ended %v", m.Wins)
+		}
+	}
+}

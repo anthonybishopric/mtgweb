@@ -17,6 +17,7 @@ import (
 	"errors"
 	"io/fs"
 	"log"
+	"maps"
 	"mime"
 	"net/http"
 	"path"
@@ -45,6 +46,9 @@ type Server struct {
 	mu      sync.Mutex
 	rooms   map[string]*room
 	lobbies map[string]*lobby // by code
+	pods    map[string]*pod
+	seen    map[string]time.Time // when players last did something, or had a page open that is connected
+	quiet   chan struct{}        // held by a game that nobody watches
 	users   map[string]*sync.Mutex
 	worlds  map[uint64]*adventure.World
 	zipped  sync.Map
@@ -64,7 +68,7 @@ type Options struct {
 
 func New(o Options) (*Server, error) {
 	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), cards: data.Load(), world: &adventure.Data{}, pools: map[string][]string{},
-		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
+		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, pods: map[string]*pod{}, seen: map[string]time.Time{}, quiet: make(chan struct{}, 1), users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
 	if err := json.Unmarshal(data.World, s.world); err != nil {
 		return nil, err
 	}
@@ -158,6 +162,8 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/lobby/{code}", s.user(s.handleLobby))
 	m.HandleFunc("POST /api/lobby/{code}/enter", s.user(s.handleEnter))
 	m.HandleFunc("POST /api/lobby/{code}/leave", s.user(s.handleQuitLobby))
+	m.HandleFunc("POST /api/pod/{id}", s.user(s.handlePod))
+	m.HandleFunc("GET /ws/pod/{id}", s.user(s.handlePodSocket))
 	m.HandleFunc("GET /ws/lobby/{code}", s.user(s.handleLobbySocket))
 	m.HandleFunc("GET /ws/game/{id}", s.user(s.handleSocket))
 	m.HandleFunc("GET /", s.handlePage)
@@ -334,12 +340,23 @@ func (s *Server) worldFor(seed uint64) *adventure.World {
 }
 
 // Sweep drops idle games from memory. They are all in the store already.
-func (s *Server) Sweep(idle time.Duration) {
-	s.sweepLobbies()
+// saw notes that a player is around.
+func (s *Server) saw(player string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.seen[player] = time.Now()
+}
+
+func (s *Server) Sweep(idle time.Duration) {
+	s.sweepLobbies()
+	s.sweepPods(idle)
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	maps.DeleteFunc(s.seen, func(_ string, at time.Time) bool { return time.Since(at) > 2*grace })
 	for id, r := range s.rooms {
-		r.mu.Lock()
+		if !r.mu.TryLock() {
+			continue // it is in use, and may want the lock of the server
+		}
 		if len(r.conns) == 0 && time.Since(r.used) > idle {
 			r.gone = true
 			delete(s.rooms, id)

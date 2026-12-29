@@ -2,7 +2,7 @@
 
 Magic in the browser, with a Go server that keeps every game. Draft any booster
 set or a Commander cube against seven computer players, walk an overworld and duel what you meet, or
-play with up to three friends in a lobby that you share by its link. It is a port of parts of
+play with up to three friends, or draft with up to seven, in a lobby that you share by its link. It is a port of parts of
 [Forge](https://github.com/Card-Forge/forge).
 
 ## Run it
@@ -105,6 +105,14 @@ turns to the next. To try it alone, let the computer take the other seats of a l
 
     go run ./cmd/soak -join CODE -deck "precon:Draconic Destruction" -think 1s,1s,1s
 
+A lobby can also draft together: a set or a cube, at a table of eight where the computer takes the seats that are
+left. All choose at once, against a clock unless the lobby turns it off, and then the packs move. After that
+come three rounds between players who have done about as well (Swiss), best of three, or single games for a cube. The computer
+plays its own matches on the server, one at a time. `limited/pod.go` has the rules and `server/pod.go` the rest. A
+pod is kept in the database, and each person has an event of their own for their deck and record. Who leaves is
+replaced by the computer, and who disappears for ten minutes can lose their match, but not if the clock is off.
+The page is `/pod/ID`. `cmd/soak -join CODE` drafts and plays too.
+
 `data/commander.json.gz` holds the precons and the ban list from Forge, and how popular cards are, from
 Scryfall. A similar popular card stands in for each card of a precon that is not supported. To make it again:
 
@@ -175,6 +183,6 @@ Companions are not supported. To add another cube, or bring one up to date:
 ## Test
 
     make test
-    make e2e                               # a draft in Chrome; ARGS=commander for a cube, constructed, sixty, adventure, or people
+    make e2e                               # a draft in Chrome; ARGS=commander for a cube, constructed, sixty, adventure, people, table or pod
     GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set, SET=commander, or SET=precon
     TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite

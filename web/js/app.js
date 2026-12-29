@@ -5,6 +5,7 @@ import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
 import { brews } from './brews.js';
 import { friend, newLobby } from './friend.js';
+import { pod } from './pod.js';
 import { account } from './account.js';
 import { avatar } from './avatar.js';
 import { duel } from './duel.js';
@@ -159,6 +160,7 @@ guard(async () => {
     { path: /^\/deck\/([\w-]+)$/, show: drafts('deck'), title: 'Deck', up: '/decks' },
     { path: /^\/event\/([\w-]+)$/, show: drafts('open'), title: 'Draft' },
     { path: /^\/event\/([\w-]+)\/deck$/, show: drafts('edit'), title: 'Your deck' },
+    { path: /^\/pod\/([\w-]+)$/, show: pod, title: 'Draft with friends' },
     { path: /^\/constructed$/, show: built('list', ''), title: 'Constructed Commander' },
     { path: /^\/sixty$/, show: built('list', 'sixty'), title: '60-card constructed' },
     { path: /^\/sixty\/import$/, show: built('add', 'sixty'), title: 'Import a deck', up: '/sixty' },

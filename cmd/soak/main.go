@@ -92,15 +92,18 @@ func (p *person) post(path string, in, out any) error {
 func (p *person) meet(ctx context.Context, last string) (string, error) {
 	for ctx.Err() == nil {
 		var v struct {
-			T, Game string
-			You     int
-			Seats   []*struct{ Ready bool }
+			T, Game, Kind, Pod string
+			You                int
+			Seats              []*struct{ Ready bool }
 		}
 		if err := p.post("/api/lobby/"+*join+"/enter", map[string]any{}, &v); err != nil {
 			return "", err
 		}
 		if v.T != "lobby" {
 			return "", fmt.Errorf("the lobby is %s", v.T)
+		}
+		if v.Kind == "draft" && v.Pod != "" && v.Pod != last {
+			return v.Pod, p.draft(ctx, v.Pod)
 		}
 		if v.Game != "" && v.Game != last {
 			return v.Game, nil
@@ -116,11 +119,84 @@ func (p *person) meet(ctx context.Context, last string) (string, error) {
 			}
 		}
 		if v.Game == "" && (!v.Seats[v.You].Ready || sat > 1 && waits == 0) {
-			p.post("/api/lobby/"+*join, map[string]any{"ready": map[string]string{"deck": *deck}}, nil)
+			p.post("/api/lobby/"+*join, map[string]any{"ready": map[string]string{"deck": map[bool]string{true: "draft", false: *deck}[v.Kind == "draft"]}}, nil)
 		}
 		time.Sleep(500 * time.Millisecond)
 	}
 	return "", ctx.Err()
+}
+
+// errDrafted says that what was joined was a draft, which is over now.
+var errDrafted = errors.New("the draft is over")
+
+// draft drafts at a pod, always the first cards, and plays its tournament.
+func (p *person) draft(ctx context.Context, id string) error {
+	p.say("drafts %s", id)
+	at, started := "/api/pod/"+id, ""
+	for ctx.Err() == nil {
+		var v struct {
+			Stage, Event string
+			You          int
+			Took         []int
+			Seats        []struct{ Busy bool }
+			Draft        struct {
+				Pack, Pool []limited.Picked
+				Format     limited.Format
+			}
+			Rounds [][]struct {
+				Seats [2]int
+				Ready [2]bool
+				Over  bool
+				Game  string
+			}
+		}
+		if err := p.post(at, map[string]any{}, &v); err != nil {
+			return err
+		}
+		switch {
+		case v.Stage == "over":
+			return errDrafted
+		case v.Stage == "draft" && v.Took == nil:
+			var take []int
+			for i := range min(v.Draft.Format.Take, len(v.Draft.Pack)) {
+				take = append(take, i)
+			}
+			p.post(at, map[string]any{"take": take, "have": len(v.Draft.Pool)}, nil)
+		case v.Stage == "play" && v.Seats[v.You].Busy:
+			var e struct {
+				Deck  []string
+				Leads [][]engine.Lead
+			}
+			if err := p.post("/api/event/"+v.Event, nil, &e); err != nil {
+				return err
+			}
+			var leads []engine.Lead
+			if len(e.Leads) > 0 {
+				leads = e.Leads[0]
+			}
+			if err := p.post("/api/event/"+v.Event+"/deck", map[string]any{"deck": e.Deck, "leads": leads}, nil); err != nil {
+				return err
+			}
+		case v.Stage == "play":
+			for _, m := range v.Rounds[len(v.Rounds)-1] {
+				me := slices.Index(m.Seats[:], v.You)
+				if me < 0 || m.Over {
+					continue
+				}
+				if m.Game != "" && m.Game != started {
+					started = m.Game
+					p.games++
+					if err := p.play(ctx, m.Game); err != nil {
+						return err
+					}
+				} else if m.Game == "" && !m.Ready[me] {
+					p.post(at, map[string]any{"ready": true}, nil)
+				}
+			}
+		}
+		time.Sleep(300 * time.Millisecond)
+	}
+	return ctx.Err()
 }
 
 // next finds a game to play: that of an event against the computer.
@@ -324,6 +400,9 @@ func main() {
 				}
 				if err != nil {
 					p.say("%v", err)
+					if errors.Is(err, errDrafted) {
+						break
+					}
 					time.Sleep(3 * time.Second)
 				}
 			}

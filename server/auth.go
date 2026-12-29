@@ -80,6 +80,8 @@ func (s *Server) user(h userHandler) http.HandlerFunc {
 			w.Write([]byte(`{"error":"sign in first"}`))
 			return
 		}
+		s.saw(p.ID)
+		defer s.saw(p.ID) // which is later for one who was connected
 		h(w, r, p)
 	}
 }

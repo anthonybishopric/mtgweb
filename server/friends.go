@@ -30,6 +30,7 @@ const (
 	kindCommander = "commander" // constructed or a precon
 	kindSixty     = "sixty"     // constructed or from a tournament, of 60 cards
 	kindCube      = "cube"      // from a Commander cube
+	kindDraft     = "draft"     // none yet: they draft together, see pod
 )
 
 // seatFor is a seat with the deck that a player names: a starter, "adventure"
@@ -111,11 +112,13 @@ type lobby struct {
 	code string
 
 	mu      sync.Mutex
-	kind    string // of the decks
-	long    bool   // see meta
-	seats   [engine.MaxPlayers]lobbySeat
-	game    string   // that they play now
-	in      []string // who does
+	kind    string       // of the decks
+	long    bool         // see meta
+	seats   [8]lobbySeat // of which there are fewer unless they draft, see room
+	of      string       // the set or cube to draft
+	pod     string       // the draft that they went to last
+	game    string       // that they play now
+	in      []string     // who does
 	watches map[*watch]bool
 	used    time.Time
 }
@@ -140,6 +143,8 @@ type lobbyView struct {
 	Long  bool         `json:"long,omitempty"`
 	You   int          `json:"you"`
 	Seats []*seatState `json:"seats"` // nil where nobody sits
+	Of    string       `json:"of,omitempty"`
+	Pod   string       `json:"pod,omitempty"`
 	Game  string       `json:"game,omitempty"`
 	Busy  bool         `json:"busy,omitempty"` // the others play a game that this one is not in
 }
@@ -155,6 +160,14 @@ const codeLetters = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
 func (l *lobby) seat(player string) int {
 	return slices.IndexFunc(l.seats[:], func(x lobbySeat) bool { return x.player == player })
+}
+
+// room is how many can sit here.
+func (l *lobby) room() int {
+	if l.kind == kindDraft {
+		return len(l.seats)
+	}
+	return engine.MaxPlayers
 }
 
 // taken is the seats where somebody sits.
@@ -192,16 +205,16 @@ func (l *lobby) changed() {
 }
 
 func (l *lobby) view(player string) lobbyView {
-	v := lobbyView{T: "lobby", Code: l.code, Kind: l.kind, Long: l.long, You: l.seat(player), Seats: make([]*seatState, len(l.seats))}
+	v := lobbyView{T: "lobby", Code: l.code, Kind: l.kind, Long: l.long, You: l.seat(player), Seats: make([]*seatState, l.room()), Of: l.of}
 	if v.You < 0 {
 		return lobbyView{T: "gone"}
 	}
 	if slices.Contains(l.in, player) {
-		v.Game = l.game
+		v.Game, v.Pod = l.game, l.pod
 	} else {
 		v.Busy = l.game != ""
 	}
-	for i, x := range l.seats {
+	for i, x := range l.seats[:l.room()] {
 		if x.player != "" {
 			v.Seats[i] = &seatState{Name: x.name, Avatar: x.avatar, Here: l.here(x.player), Ready: l.ready(i)}
 		}
@@ -213,8 +226,11 @@ func (l *lobby) view(player string) lobbyView {
 func (l *lobby) sit(p *store.Player) bool {
 	i := l.seat(p.ID)
 	if i < 0 {
-		if i = l.seat(""); i < 0 && l.game == "" {
-			i = slices.IndexFunc(l.seats[:], func(x lobbySeat) bool { return !l.here(x.player) && time.Since(x.left) > holdSeat })
+		if i = l.seat(""); i >= l.room() {
+			i = -1
+		}
+		if i < 0 && l.game == "" {
+			i = slices.IndexFunc(l.seats[:l.room()], func(x lobbySeat) bool { return !l.here(x.player) && time.Since(x.left) > holdSeat })
 		}
 		if i < 0 {
 			return false
@@ -271,7 +287,7 @@ func (s *Server) sweepLobbies() {
 
 // closeLobby takes a lobby, which is locked, off the list. Nobody can sit in it any more.
 func (s *Server) closeLobby(l *lobby) {
-	l.seats = [engine.MaxPlayers]lobbySeat{}
+	l.seats = [8]lobbySeat{}
 	l.kind = ""
 	s.mu.Lock()
 	delete(s.lobbies, l.code)
@@ -319,13 +335,14 @@ func (s *Server) enter(code string, p *store.Player) (*lobby, lobbyView) {
 }
 
 func goodKind(k string) bool {
-	return k == kindRegular || k == kindCommander || k == kindSixty || k == kindCube
+	return k == kindRegular || k == kindCommander || k == kindSixty || k == kindCube || k == kindDraft
 }
 
 // handleNewLobby opens a lobby, or finds the one that the player sits in already.
 func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	var in struct {
 		Kind string
+		Of   string
 		Set  bool // also change the kind of a lobby that exists
 	}
 	err := read(w, r, &in)
@@ -339,7 +356,7 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 	defer s.lockUser(p.ID)()
 	l := s.lobbyOf(p.ID)
 	if l == nil {
-		l = &lobby{kind: in.Kind, watches: map[*watch]bool{}, used: time.Now()}
+		l = &lobby{kind: in.Kind, of: in.Of, watches: map[*watch]bool{}, used: time.Now()}
 		for _, b := range newID(8)[:6] {
 			l.code += string(codeLetters[int(b)%len(codeLetters)])
 		}
@@ -351,21 +368,37 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	if in.Set {
-		l.set(in.Kind, l.long)
+		if in.Of == "" {
+			in.Of = l.of
+		}
+		if err := l.set(in.Kind, in.Of, l.long); err != nil {
+			reply(w, nil, err)
+			return
+		}
 	}
 	reply(w, l.view(p.ID), nil)
 }
 
 // set changes what is played, and whether at leisure. Nobody is ready for that yet.
-func (l *lobby) set(kind string, long bool) {
-	if l.kind == kind && l.long == long || l.game != "" {
-		return
+func (l *lobby) set(kind, of string, long bool) error {
+	if l.kind == kind && l.of == of && l.long == long || l.game != "" {
+		return nil
 	}
-	l.kind, l.long = kind, long
+	if at := l.taken(); kind != kindDraft && len(at) > engine.MaxPlayers {
+		return fail("a game is for four at most")
+	} else if kind != kindDraft { // nobody may sit where there are no seats
+		var here [8]lobbySeat
+		for i, k := range at {
+			here[i] = l.seats[k]
+		}
+		l.seats = here
+	}
+	l.kind, l.of, l.long = kind, of, long
 	for i := range l.seats {
 		l.seats[i].deck = ""
 	}
 	l.changed()
+	return nil
 }
 
 func (s *Server) handleEnter(w http.ResponseWriter, r *http.Request, p *store.Player) {
@@ -386,6 +419,7 @@ func (s *Server) handleQuitLobby(w http.ResponseWriter, r *http.Request, p *stor
 func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	var in struct {
 		Kind  string
+		Of    *string // the set or cube to draft
 		Long  *bool
 		Ready *struct{ Deck string }
 		Free  *int
@@ -409,8 +443,12 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 		case l.game != "":
 			return fail("a game is still going")
 		case in.Long != nil:
-			l.set(l.kind, *in.Long)
-			return nil
+			return l.set(l.kind, l.of, *in.Long)
+		case in.Of != nil:
+			if s.cubes[*in.Of] == nil && (s.sets[*in.Of] == nil || !s.sets[*in.Of].Draftable()) {
+				return fail("there is no such set")
+			}
+			return l.set(l.kind, *in.Of, l.long)
 		case in.Free != nil:
 			i := *in.Free
 			if i < 0 || i >= len(l.seats) || l.seats[i].player == "" || i == me {
@@ -426,10 +464,13 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 			if !goodKind(in.Kind) {
 				return fail("bad request")
 			}
-			l.set(in.Kind, l.long)
-			return nil
+			return l.set(in.Kind, l.of, l.long)
 		}
-		if in.Ready.Deck != "" {
+		if l.kind == kindDraft {
+			if in.Ready.Deck != "" && l.of == "" {
+				return fail("choose what to draft")
+			}
+		} else if in.Ready.Deck != "" {
 			if _, kind, err := s.seatFor(p, in.Ready.Deck); err != nil {
 				return err
 			} else if kind != l.kind {
@@ -438,7 +479,10 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 		}
 		l.seats[me].deck = in.Ready.Deck
 		defer l.changed()
-		if at := l.taken(); len(at) > 1 && !slices.ContainsFunc(at, func(i int) bool { return !l.ready(i) }) {
+		if at := l.taken(); !slices.ContainsFunc(at, func(i int) bool { return !l.ready(i) }) && (len(at) > 1 || l.kind == kindDraft) {
+			if l.kind == kindDraft {
+				return s.startPod(l)
+			}
 			return s.startFriends(l)
 		}
 		return nil
@@ -481,7 +525,7 @@ func (s *Server) startFriends(l *lobby) error {
 	if err != nil {
 		return err
 	}
-	l.game, l.in = id, m.Player
+	l.game, l.pod, l.in = id, "", m.Player
 	for n, i := range at {
 		x := l.seats[i]
 		l.seats[i].deck = ""

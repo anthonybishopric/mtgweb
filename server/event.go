@@ -93,12 +93,14 @@ type eventView struct {
 	Colors  []string                 `json:"colors,omitempty"` // of everybody's deck, once it is over
 	Built   bool                     `json:"built"`            // the others have decks to play against
 	Rivals  []limited.Rival          `json:"rivals"`           // those met outside the matches
+	Pod     string                   `json:"pod,omitempty"`    // the draft with others that it belongs to
+	People  []int                    `json:"people,omitempty"` // the other seats of people
 }
 
 func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 	v := &eventView{ID: id, Kind: e.Kind, Stage: e.Stage, Round: e.Round, Pool: e.Seats[0].Pool, Deck: e.Seats[0].Deck,
 		Cards: map[string]*limited.Card{}, Matches: e.Matches, Rounds: e.Rounds, Format: e.Format(), Given: e.Given, Games: e.Games(),
-		Built: e.Built(), Rivals: e.Rivals}
+		Built: e.Built(), Rivals: e.Rivals, Pod: e.Pod}
 	v.Won, v.Lost = e.Record()
 	for _, c := range e.Sets {
 		x := setInfo{Code: c, Name: s.setName(c)}
@@ -107,7 +109,7 @@ func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 		}
 		v.Sets = append(v.Sets, x)
 	}
-	if e.Stage == "draft" {
+	if e.Stage == "draft" && len(e.Packs) > 0 {
 		v.Pack = e.Packs[0]
 	}
 	if v.Pool == nil {
@@ -124,6 +126,9 @@ func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 	}
 	for i, x := range e.Seats {
 		v.Seats = append(v.Seats, x.Name)
+		if x.Person {
+			v.People = append(v.People, i)
+		}
 		if v.Format.Leads {
 			var l []engine.Lead
 			if i == 0 || e.Stage == "over" || slices.ContainsFunc(e.Matches, func(m limited.Match) bool { return m.Seat == i }) ||
@@ -173,6 +178,7 @@ func (s *Server) handleEvents(w http.ResponseWriter, r *http.Request, p *store.P
 		Picks int      `json:"picks"`
 		Won   int      `json:"won"`
 		Lost  int      `json:"lost"`
+		Pod   string   `json:"pod,omitempty"`
 	}
 	all, err := s.store.Events(p.ID, 12)
 	out := []line{}
@@ -181,7 +187,7 @@ func (s *Server) handleEvents(w http.ResponseWriter, r *http.Request, p *store.P
 		if err = json.Unmarshal(x.Data, &e); err != nil {
 			break
 		}
-		l := line{ID: x.ID, Kind: e.Kind, Stage: e.Stage, Sets: slices.Compact(slices.Clone(e.Sets)), Picks: len(e.Seats[0].Pool)}
+		l := line{ID: x.ID, Kind: e.Kind, Stage: e.Stage, Sets: slices.Compact(slices.Clone(e.Sets)), Picks: len(e.Seats[0].Pool), Pod: e.Pod}
 		l.Won, l.Lost = e.Record()
 		out = append(out, l)
 	}
@@ -395,6 +401,9 @@ func (s *Server) eventGame(p *store.Player, id string, e *limited.Event, seat in
 }
 
 func (s *Server) doDrop(_ *store.Player, _ string, e *limited.Event, _ json.RawMessage) (any, error) {
+	if e.Pod != "" {
+		return nil, fail("leave it from its own page")
+	}
 	e.Drop()
 	return nil, nil
 }

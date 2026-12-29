@@ -26,6 +26,8 @@ type Seat struct {
 	Deck []string `json:"deck,omitempty"`
 	// Leads are the commanders, which are not counted in the deck.
 	Leads []engine.Lead `json:"leads,omitempty"`
+	// Person is somebody other than the owner of the event who is no computer player.
+	Person bool `json:"person,omitempty"`
 }
 
 // Match is played against one of the other seats.
@@ -92,6 +94,7 @@ type Event struct {
 	Order   []int        `json:"order,omitempty"`   // the opponents to come
 	Given   int          `json:"given,omitempty"`   // how many cards everybody began with
 	Rivals  []Rival      `json:"rivals,omitempty"`  // those met outside the matches
+	Pod     string       `json:"pod,omitempty"`     // the draft with others that this is one's own part of
 }
 
 var (
@@ -142,7 +145,8 @@ func NewEvent(kind, player string, sets []*Set, r *rand.Rand, cards Cards) (*Eve
 			}
 		}
 		e.Waiting = nil
-		e.build(cards)
+		e.Stage = "build"
+		e.build(cards, 1)
 		return e, nil
 	}
 	e.open()
@@ -176,27 +180,48 @@ func lookup(l []Picked, cards Cards) (out []*Card) {
 // Pick takes cards of the pack in front of the person, as many as the format
 // says. Everybody else picks at the same time, and the packs move on.
 func (e *Event) Pick(take []int, cards Cards) error {
-	if e.Stage != "draft" {
+	if err := e.canTake(0, take); err != nil {
+		return err
+	}
+	if e.pass([][]int{take}, cards) {
+		e.Stage = "build"
+		e.build(cards, 1)
+	}
+	return nil
+}
+
+// canTake reports what is wrong with taking some cards of the pack in front of a seat.
+func (e *Event) canTake(seat int, take []int) error {
+	if e.Stage != "draft" || seat >= len(e.Packs) {
 		return errStage
 	}
-	n := min(e.Format().Take, len(e.Packs[0]))
-	if len(take) != n {
+	pack := e.Packs[seat]
+	if n := min(e.Format().Take, len(pack)); len(take) != n {
 		return fmt.Errorf("take %d cards", n)
 	}
 	for i, k := range take {
-		if k < 0 || k >= len(e.Packs[0]) || slices.Contains(take[:i], k) {
+		if k < 0 || k >= len(pack) || slices.Contains(take[:i], k) {
 			return errCard
 		}
 	}
+	return nil
+}
+
+// pass has every seat take its cards, which the computer chooses where takes has none,
+// and moves the packs on. It reports whether that was the last of them.
+func (e *Event) pass(takes [][]int, cards Cards) bool {
+	n := min(e.Format().Take, len(e.Packs[0]))
 	for s := range e.Seats {
 		seat := &e.Seats[s]
-		mine := take
-		if s > 0 {
+		var mine []int
+		if s < len(takes) {
+			mine = takes[s]
+		}
+		if mine == nil {
 			order := Rank
 			if e.Format().Leads {
 				order = RankCommander
 			}
-			mine = nil
 			for _, x := range order(lookup(e.Packs[s], cards), lookup(seat.Pool, cards))[:n] {
 				mine = append(mine, x.Card)
 			}
@@ -222,16 +247,15 @@ func (e *Event) Pick(take []int, cards Cards) error {
 		e.open()
 	default:
 		e.Packs = nil
-		e.build(cards)
+		return true
 	}
-	return nil
+	return false
 }
 
-// build has the computer players make their decks, and lets the person make theirs.
-func (e *Event) build(cards Cards) {
-	e.Stage = "build"
-	for i := range e.Seats[1:] {
-		s := &e.Seats[i+1]
+// build has the computer make the decks of all seats from one on.
+func (e *Event) build(cards Cards, from int) {
+	for i := from; i < len(e.Seats); i++ {
+		s := &e.Seats[i]
 		if pool := lookup(s.Pool, cards); e.Format().Leads {
 			d := BuildCommander(pool)
 			s.Deck, s.Leads = d.Deck, d.Leads
@@ -299,7 +323,7 @@ func (e *Event) SetDeck(deck []string, leads []engine.Lead, cards Cards) error {
 
 // Next is the match to play: the current one, or the one after it.
 func (e *Event) Next() (*Match, error) {
-	if e.Stage != "play" {
+	if e.Stage != "play" || e.Pod != "" {
 		return nil, errStage
 	}
 	if n := len(e.Matches); n == 0 || e.Matches[n-1].Over() {
@@ -316,6 +340,9 @@ func (e *Event) Rival(seat int) (*Rival, error) {
 	}
 	if seat < 1 || seat >= len(e.Seats) {
 		return nil, errors.New("nobody sits there")
+	}
+	if e.Seats[seat].Person {
+		return nil, errors.New("play them in a lobby for friends")
 	}
 	i := slices.IndexFunc(e.Rivals, func(r Rival) bool { return r.Seat == seat })
 	if i < 0 {
@@ -351,7 +378,7 @@ func (e *Event) Result(game string, winner int) bool {
 	} else {
 		m.Drawn++
 	}
-	if m.Over() && len(e.Matches) >= e.Rounds {
+	if m.Over() && len(e.Matches) >= e.Rounds && e.Pod == "" {
 		e.Stage = "over"
 	}
 	return true

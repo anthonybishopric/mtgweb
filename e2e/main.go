@@ -8,6 +8,7 @@
 //	make e2e ARGS="-phone commander"
 //	make e2e ARGS=constructed   an imported Commander deck: fixing it, and a game against a precon
 //	make e2e ARGS=people        a game against somebody who does not show up
+//	make e2e ARGS=pod           a draft with three others and its tournament; "-cube pod" for a cube
 //	make e2e ARGS=table         a game of four; "-others 2 table" for three
 package main
 
@@ -41,6 +42,7 @@ var (
 	db     = flag.String("db", "", "database to use, such as a postgres:// address; a new file if empty")
 	phone  = flag.Bool("phone", false, "use a screen the size of a phone's")
 	others = flag.Int("others", 3, "how many opponents there are at the table")
+	cube   = flag.Bool("cube", false, "draft a cube with others")
 	faults int
 )
 
@@ -143,7 +145,7 @@ func duel(name string) {
 		if i == 20 || i == 80 || name == "table" && i%120 == 0 {
 			shot(fmt.Sprintf("%s-%d", name, i))
 		}
-		if i == 60 && name != "table" && js(`!document.querySelector('dialog')`) == "true" {
+		if i == 60 && name != "table" && !strings.HasPrefix(name, "pod") && js(`!document.querySelector('dialog')`) == "true" {
 			floating(name)
 		}
 		if i == 80 && *phone {
@@ -208,7 +210,10 @@ func floating(name string) {
 		if js(pools+`.length===2`) == "true" {
 			break
 		}
-		js(move)
+		if strings.HasPrefix(js(move), "OVER") { // too soon to see any
+			js(`window.unfloat()`)
+			return
+		}
 		time.Sleep(200 * time.Millisecond)
 	}
 	wait(pools + `.length===2`)
@@ -820,6 +825,100 @@ func people(addr string) {
 	wording()
 }
 
+// tournament drafts with others, who are played by the computer, and plays until it is over.
+func tournament(addr string) {
+	click("Play with friends")
+	at("/friend/", `document.querySelector('#link')`)
+	js(`document.querySelector('input[value=draft]').click()`)
+	wait(`document.querySelector('#of').offsetParent&&document.querySelectorAll('.seat').length===2`)
+	of := `[...document.querySelector('#of').options].find(o=>o.parentElement.label==='Sets').value`
+	if *cube {
+		of = `document.querySelector('#of').options[0].value`
+	}
+	js(`(()=>{const d=document.querySelector('#of');d.value=` + of + `;d.dispatchEvent(new Event('change'))})()`)
+	time.Sleep(500 * time.Millisecond)
+	code := strings.TrimPrefix(js(`location.pathname`), "/friend/")
+	if *others > 0 {
+		crowd := exec.Command("bin/soak", "-url", "http://"+addr, "-join", code, "-think", strings.TrimSuffix(strings.Repeat("20ms,", *others), ","), "-for", "30m")
+		crowd.Stdout, crowd.Stderr = os.Stderr, os.Stderr
+		if err := crowd.Start(); err != nil {
+			fail("%v", err)
+		}
+		stops = append(stops, func() { crowd.Process.Kill() })
+	}
+	wait(fmt.Sprintf(`document.querySelectorAll('.seat.sure').length===%d`, *others))
+	shot("pod-lobby")
+	click("Start with")
+	at("/pod/", `document.querySelector('.pack .card')`)
+	for n := 0; ; n++ {
+		if n > 80 {
+			fail("the draft does not end")
+		}
+		if js(`location.pathname.startsWith('/event/')`) == "true" {
+			break
+		}
+		wait(`location.pathname.startsWith('/event/')||document.querySelector('.pack .card')&&!document.querySelector('.took')`)
+		if js(`location.pathname.startsWith('/event/')`) == "true" {
+			break
+		}
+		if n == 0 && !strings.Contains(js(`document.querySelector('.table-status').textContent`), ":") {
+			fail("there is no clock")
+		}
+		was := js(`document.querySelector('.bar p').textContent.split('·')[0]`)
+		js(`[...document.querySelectorAll('.pack .card')].slice(0,` + map[bool]string{true: "2", false: "1"}[*cube] + `).forEach(c=>c.click())`)
+		if n == 3 {
+			shot("pod-draft")
+		}
+		js(`document.querySelector('.draft .main').click()`)
+		if n == 3 {
+			time.Sleep(30 * time.Millisecond)
+			shot("pod-took")
+		}
+		wait(`location.pathname.startsWith('/event/')||document.querySelector('.bar p')?.textContent.split('·')[0]!==` + fmt.Sprintf("%q", was))
+	}
+	fmt.Println("drafted")
+	click("Play this deck")
+	at("/pod/", `document.querySelector('.next')&&document.querySelectorAll('.standings tbody tr').length===8`)
+	time.Sleep(time.Second)
+	shot("pod-round")
+	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+		fail("the tournament is too wide")
+	}
+	rounds := 0
+	for games := 0; games < 12; {
+		time.Sleep(300 * time.Millisecond)
+		if js(`!!document.querySelector('.phases')`) == "true" {
+			games++
+			duel(fmt.Sprintf("pod-game-%d", games))
+			at("/pod/", `document.querySelector('.next')`)
+			shot(fmt.Sprintf("pod-after-%d", games))
+			continue
+		}
+		s := js(`document.querySelector('.next h2')?.textContent||''`)
+		if strings.Contains(s, "won the draft") {
+			fmt.Println(s, js(`document.querySelector('.standings').innerText`))
+			time.Sleep(500 * time.Millisecond)
+			shot("pod-over")
+			click("See your deck")
+			at("/deck/", `document.querySelector('.matches')`)
+			shot("pod-deck")
+			return
+		}
+		if n := int(roundOf(s)); n > rounds {
+			rounds = n
+			fmt.Println(s)
+		}
+		js(`[...document.querySelectorAll('.next .main')].find(b=>!b.disabled)?.click()`)
+	}
+	fail("the tournament does not end")
+}
+
+// roundOf is the number of the round in a heading.
+func roundOf(s string) (n int64) {
+	fmt.Sscanf(s, "Round %d", &n)
+	return
+}
+
 // table plays Commander with two or three others, who are played by the computer.
 func table(addr string) {
 	click("Play with friends")
@@ -986,6 +1085,8 @@ func main() {
 		sixty()
 	case "people":
 		people(addr)
+	case "pod":
+		tournament(addr)
 	case "table":
 		table(addr)
 	default:
