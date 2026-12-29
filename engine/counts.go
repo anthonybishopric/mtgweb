@@ -69,9 +69,9 @@ func (n *number) filter(f string) *Filter {
 	return fl
 }
 
-func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp *Player) int) *number, choice func(func(g *Game, rc *rctx) bool, string) *number) *number {
+func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Player) int) *number, foes func(func(p *Player) int, bool) *number, choice func(func(g *Game, rc *rctx) bool, string) *number) *number {
 	flat := func(f func(g *Game, rc *rctx) int) *number {
-		return set(func(g *Game, rc *rctx, _, _ *Player) int { return f(g, rc) })
+		return set(func(g *Game, rc *rctx, _ *Player) int { return f(g, rc) })
 	}
 	cast := func(f func(c *Cast) int) *number {
 		return flat(func(g *Game, rc *rctx) int {
@@ -102,11 +102,11 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 	case "Party":
 		return flat((*Game).party)
 	case "YourStartingLife":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return max(me.Start, 20) })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return max(me.Start, 20) })
 	case "YourSpeed":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Marks["speed"] })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return me.Marks["speed"] })
 	case "TotalOppPoisonCounters":
-		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return opp.Poison })
+		return foes(func(p *Player) int { return p.Poison }, false)
 	case "TotalCommanderCastFromCommandZone":
 		return flat(func(g *Game, rc *rctx) (k int) {
 			for _, m := range g.S.Commanders {
@@ -119,7 +119,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 	case "CommanderCastFromCommandZone":
 		return flat(func(g *Game, rc *rctx) int { return g.led(rc.src) })
 	case "ColorsColorIdentity":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return colorCount(me.Identity) })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return colorCount(me.Identity) })
 	case "ThisTurnActivated_Activated.Equip+YouCtrl":
 		return flat(func(g *Game, rc *rctx) int {
 			return g.past("Equip", func(e *Event) bool { return e.Player == rc.you })
@@ -139,7 +139,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 	case "LowerPT":
 		return flat(func(g *Game, rc *rctx) int { c := g.charsLast(rc.src); return min(c.P, c.T) })
 	case "TopOfLibraryCMC":
-		return set(func(g *Game, _ *rctx, me, _ *Player) int {
+		return set(func(g *Game, _ *rctx, me *Player) int {
 			if len(me.Library) == 0 {
 				return 0
 			}
@@ -161,8 +161,13 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 		return flat(func(g *Game, rc *rctx) int {
 			return g.past("FacesDilemma", func(e *Event) bool { return e.Player == rc.you })
 		})
-	case "OppDamageThisTurn", "MaxOppDamageThisTurn":
-		return flat(func(g *Game, rc *rctx) int { return g.hurt(1 - rc.you) })
+	case "MaxOppDamageThisTurn":
+		return flat(func(g *Game, rc *rctx) (most int) {
+			for _, p := range g.S.Foes(rc.you) {
+				most = max(most, g.hurt(p))
+			}
+			return
+		})
 	case "TotalDamageDoneByThisTurn":
 		return flat(func(g *Game, rc *rctx) int {
 			return g.pastSum("DamageDone", func(e *Event) bool { return e.Source.I == rc.src.I })
@@ -173,8 +178,8 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 		return flat(func(g *Game, rc *rctx) int { return g.devoted(rc.you, g.notes(rc.src).Color) })
 	case "Landfall":
 		return nil
-	case "BloodthirstAmount":
-		return flat(func(g *Game, rc *rctx) int { return g.hurt(1 - rc.you) })
+	case "BloodthirstAmount", "OppDamageThisTurn":
+		return flat(func(g *Game, rc *rctx) int { return g.sumFoes(rc.you, g.hurt) })
 	case "SingleMaxDamageThisTurn":
 		return flat(func(g *Game, _ *rctx) (most int) {
 			g.past("DamageDone", func(e *Event) bool { most = max(most, e.N); return false })
@@ -225,7 +230,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 		})
 	case strings.HasPrefix(arg, "Bloodthirst "):
 		n.need(arg[12:])
-		return flat(func(g *Game, rc *rctx) int { return ternary(g.hurt(1-rc.you) > 0, g.amount(rc, arg[12:]), 0) })
+		return flat(func(g *Game, rc *rctx) int { return ternary(g.sumFoes(rc.you, g.hurt) > 0, g.amount(rc, arg[12:]), 0) })
 	case strings.HasPrefix(arg, "CastTotalManaSpent "):
 		t := arg[19:]
 		return cast(func(c *Cast) (n int) {
@@ -236,7 +241,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 		})
 	case strings.HasPrefix(arg, "YourCounters"):
 		k := arg[12:]
-		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.playerCounter(rc.you, k) })
+		return set(func(g *Game, rc *rctx, _ *Player) int { return g.playerCounter(rc.you, k) })
 	case strings.HasPrefix(arg, "MostCardName "):
 		n.filter(arg[13:])
 		return flat(func(g *Game, rc *rctx) int {
@@ -615,7 +620,9 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		return player(func(g *Game, rc *rctx, p int) int { x := *rc; x.you = p; return getNumber("Count$Domain").f(g, &x) })
 	case "OpponentsAttackedThisTurn", "OpponentsAttackedThisCombat":
 		return player(func(g *Game, _ *rctx, p int) int {
-			return min(1, g.past("Attacks", func(e *Event) bool { return e.Player == p && *e.Target == PlayerRef(1-p) }))
+			return g.sumFoes(p, func(q int) int {
+				return min(1, g.past("Attacks", func(e *Event) bool { return e.Player == p && *e.Target == PlayerRef(q) }))
+			})
 		})
 	case "TimesKicked", "CastTotalManaSpent", "Converge":
 		if f != "" && k != "CastTotalManaSpent" {

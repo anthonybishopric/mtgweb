@@ -912,10 +912,11 @@ func (g *Game) control() {
 			p = w[0]
 		}
 		if p != c.Ctrl {
+			was := c.Ctrl
 			c.Ctrl, c.Sick = p, true
 			g.leaveCombat(id)
 			g.touch()
-			g.trigger(Event{Mode: "ChangesController", Card: refp(g.ref(id)), Player: 1 - p})
+			g.trigger(Event{Mode: "ChangesController", Card: refp(g.ref(id)), Player: was})
 		}
 	}
 }

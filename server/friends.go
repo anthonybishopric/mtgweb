@@ -422,7 +422,7 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 
 // startFriends starts the game of a lobby where both are ready.
 func (s *Server) startFriends(l *lobby) error {
-	var seats [2]engine.Seat
+	seats := make([]engine.Seat, 2)
 	m := meta{AI: -1, For: "friends", Long: l.long}
 	ref := [3]string{2: l.code} // the decks, and the lobby
 	for i, x := range l.seats {

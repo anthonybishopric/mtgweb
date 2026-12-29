@@ -1047,6 +1047,7 @@ func (g *Game) putAll(ids []int, to Zone, bottom bool) {
 type enterOpts struct {
 	tapped   bool
 	attacked bool // it enters attacking
+	at       *Ref // this, if a card says what
 	blocks   *Ref // or blocking this
 	att      *Ref
 	counters map[string]int
@@ -1129,8 +1130,14 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 	if g.Chars(id).Is("Aura") && c.Att == nil {
 		g.chooseHost(id)
 	}
+	if len(s.Players) > 2 && g.Chars(id).Is("Battle") {
+		who := g.pickFoe(ctrl, g.name(id)+": who protects it?", g.ref(id)) + 1
+		s.Cards[id].Guard = who
+	}
 	if o.attacked && s.Active == ctrl && s.Phase >= Attackers && s.Phase <= EndCombat {
-		s.Attacks = append(s.Attacks, Attack{Card: g.ref(id), Target: PlayerRef(1 - ctrl)})
+		if at := g.aims(id, ctrl, o.at); at != nil {
+			s.Attacks = append(s.Attacks, Attack{Card: g.ref(id), Target: *at})
+		}
 	}
 	if o.blocks != nil && s.Phase >= Blockers && s.Phase <= EndCombat {
 		for i := range s.Attacks {
@@ -1546,10 +1553,11 @@ func (g *Game) reduceLife(p, n int, damage bool) {
 	}
 	g.S.Players[p].Life -= e.N
 	g.S.Players[p].Lost += e.N
-	if s := g.S.Players[1-p].Marks["speed"]; s > 0 && s < 4 && g.S.Active == 1-p && g.S.Players[1-p].Marks["sped"] != g.S.Turn {
-		g.markPlayer(1-p, "sped", g.S.Turn)
-		g.markPlayer(1-p, "speed", s+1)
-		g.trigger(Event{Mode: "SpeedUp", Player: 1 - p, N: s + 1})
+	a := g.S.Active
+	if s := g.S.Players[a].Marks["speed"]; s > 0 && s < 4 && a != p && g.S.Players[a].Marks["sped"] != g.S.Turn {
+		g.markPlayer(a, "sped", g.S.Turn)
+		g.markPlayer(a, "speed", s+1)
+		g.trigger(Event{Mode: "SpeedUp", Player: a, N: s + 1})
 	}
 	g.touch()
 	g.fire(Event{Mode: "LifeLost", Player: p, N: e.N})
@@ -1813,9 +1821,12 @@ func (g *Game) loses(p int, why string) bool {
 func (g *Game) stateBased() bool {
 	s := g.S
 	g.control()
-	lose := [2]string{}
+	lose := map[int]string{}
 	for p := range s.Players {
 		pl := &s.Players[p]
+		if pl.Out {
+			continue
+		}
 		switch {
 		case pl.Life <= 0:
 			lose[p] = pl.Name + " has no life left"
@@ -1829,22 +1840,15 @@ func (g *Game) stateBased() bool {
 			}
 		}
 		if lose[p] != "" && g.anyStatic("CantLose", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) }) {
-			lose[p] = ""
+			delete(lose, p)
 		}
 		if lose[p] != "" && !g.loses(p, ternary(s.Players[p].Life <= 0, "LifeReachedZero", "")) {
-			lose[p] = ""
+			delete(lose, p)
 		}
 		pl.DrewEmpty = false
 	}
-	switch {
-	case lose[0] != "" && lose[1] != "":
-		g.finish(-1, "Both players lost")
-		return true
-	case lose[0] != "":
-		g.finish(1, lose[0])
-		return true
-	case lose[1] != "":
-		g.finish(0, lose[1])
+	if len(lose) > 0 {
+		g.lose(lose)
 		return true
 	}
 	if g.endEffects(func(e *Effect) bool {

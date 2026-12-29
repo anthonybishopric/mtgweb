@@ -18,11 +18,11 @@ type Lead struct {
 
 // Commander is what a game remembers about one.
 type Commander struct {
-	ID    int    `json:"c"` // its card, or -1 if the viewer may not know which that is
-	Color uint8  `json:"color,omitempty"`
-	Casts int    `json:"casts,omitempty"` // how often it was cast from the command zone
-	Dmg   [2]int `json:"dmg"`             // the combat damage it has dealt to each player
-	Asked int    `json:"asked,omitempty"` // the object of it, plus one, whose owner has chosen to leave it where it is
+	ID    int             `json:"c"` // its card, or -1 if the viewer may not know which that is
+	Color uint8           `json:"color,omitempty"`
+	Casts int             `json:"casts,omitempty"` // how often it was cast from the command zone
+	Dmg   [MaxPlayers]int `json:"dmg"`             // the combat damage it has dealt to each player
+	Asked int             `json:"asked,omitempty"` // the object of it, plus one, whose owner has chosen to leave it where it is
 }
 
 // lethalCommander is how much combat damage from one commander loses the game.

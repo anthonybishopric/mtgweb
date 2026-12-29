@@ -310,9 +310,9 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 	case "dealtDamageToYouThisTurn", "dealtDamageToOppThisTurn", "dealtCombatDamageToYouThisTurn", "dealtDamagetoYouThisTurn", "dealtCombatDamageToOppThisTurn":
 		return func(g *Game, id int, rc *rctx) bool {
-			who := ternary(strings.Contains(p, "Opp"), 1-rc.you, rc.you)
+			opp := strings.Contains(p, "Opp")
 			return g.past("DamageDone", func(e *Event) bool {
-				return e.Source.I == id && *e.Target == PlayerRef(who) && (e.Combat || !strings.Contains(p, "Combat"))
+				return e.Source.I == id && e.Target.K == "p" && (e.Target.I != rc.you) == opp && (e.Combat || !strings.Contains(p, "Combat"))
 			}) > 0
 		}
 	case "attackedLastTurn":
@@ -619,7 +619,9 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 		if _, err := definedFunc(who); err != nil {
 			return nil
 		}
-		return func(g *Game, p int, rc *rctx) bool { return slices.Contains(g.defined(rc, who), PlayerRef(1-p)) }
+		return func(g *Game, p int, rc *rctx) bool {
+			return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool { return r.K == "p" && r.I != p })
+		}
 	}
 	happened := func(mode string, test func(e *Event, p int) bool) playerAlt {
 		return func(g *Game, p int, _ *rctx) bool { return g.past(mode, func(e *Event) bool { return test(e, p) }) > 0 }
@@ -630,7 +632,7 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 		}
 		return func(g *Game, p int, _ *rctx) bool {
 			n := func(p int) int { return g.countValid(&rctx{you: p}, t+".YouCtrl", Battlefield) }
-			return n(p) >= n(1-p)
+			return !g.anyFoe(p, func(q int) bool { return n(q) > n(p) })
 		}
 	}
 	switch p {
@@ -680,11 +682,17 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 			return n(p) < n(rc.you)
 		}
 	case "withMostLife":
-		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Life >= g.S.Players[1-p].Life }
+		return func(g *Game, p int, _ *rctx) bool {
+			return !g.anyFoe(p, func(q int) bool { return g.S.Players[q].Life > g.S.Players[p].Life })
+		}
 	case "withLeastLife":
-		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Life <= g.S.Players[1-p].Life }
+		return func(g *Game, p int, _ *rctx) bool {
+			return !g.anyFoe(p, func(q int) bool { return g.S.Players[q].Life < g.S.Players[p].Life })
+		}
 	case "withMostCardsInHand":
-		return func(g *Game, p int, _ *rctx) bool { return len(g.S.Players[p].Hand) >= len(g.S.Players[1-p].Hand) }
+		return func(g *Game, p int, _ *rctx) bool {
+			return !g.anyFoe(p, func(q int) bool { return len(g.S.Players[q].Hand) > len(g.S.Players[p].Hand) })
+		}
 	case "isMonarch":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Monarch == p+1 }
 	case "IsRememberedOrController":

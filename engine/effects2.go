@@ -120,8 +120,8 @@ func init() {
 		}
 	})
 	api("Clash", "WinSubAbility,OtherwiseSubAbility:sub", func(g *Game, rc *rctx, a *Ability) {
-		opp := 1 - rc.you
-		score := [2]int{-1, -1}
+		opp := g.pickFoe(rc.you, g.name(rc.src.I)+": clash with whom?", rc.src)
+		score := [MaxPlayers]int{-1, -1, -1, -1}
 		for _, p := range []int{rc.you, opp} {
 			if top := g.top(p, 1); len(top) > 0 {
 				g.reveal(p, top, 0)
@@ -196,13 +196,17 @@ func init() {
 	})
 	api("Balance", "Valid:valid Zone:Hand", func(g *Game, rc *rctx, a *Ability) { // down to as many as whoever has the fewest
 		hand, f := a.P["Zone"] == "Hand", a.P.or("Valid", "Card")
-		var has [2][]int
+		var has [MaxPlayers][]int
 		for _, id := range slices.Clone(g.matching(rc, f, ternary(hand, Hand, Battlefield))) {
 			p := ternary(hand, g.S.Cards[id].Owner, g.S.Cards[id].Ctrl)
 			has[p] = append(has[p], id)
 		}
-		n := min(len(has[0]), len(has[1]))
-		for _, p := range []int{g.S.Active, 1 - g.S.Active} {
+		all := g.S.Around(g.S.Active)
+		n := len(has[all[0]])
+		for _, p := range all {
+			n = min(n, len(has[p]))
+		}
+		for _, p := range all {
 			k := len(has[p]) - n
 			if k <= 0 {
 				continue
@@ -756,7 +760,7 @@ func (g *Game) vote(rc *rctx, a *Ability) {
 		labels = append(labels, a.Def.Ability("V:"+k).P.or("SpellDescription", k))
 	}
 	count := make([]int, len(keys))
-	order := []int{rc.you, 1 - rc.you}
+	order := g.S.Around(rc.you)
 	ps := g.players(rc, a, "Player")
 	for _, p := range order {
 		if slices.Contains(ps, p) {

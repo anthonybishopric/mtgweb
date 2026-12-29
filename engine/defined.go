@@ -76,7 +76,7 @@ func compileDefined(name string) who {
 	}
 	if strings.HasPrefix(name, "Player.") && getFilter(name).err == nil {
 		return func(g *Game, rc *rctx) (out []Ref) {
-			for _, p := range []int{rc.you, 1 - rc.you} {
+			for _, p := range g.S.Around(rc.you) {
 				if getFilter(name).player(g, p, rc) {
 					out = append(out, PlayerRef(p))
 				}
@@ -116,7 +116,7 @@ func compileDefined(name string) who {
 				return nil
 			}
 			return func(g *Game, rc *rctx) (out []Ref) {
-				for _, p := range []int{g.S.Active, 1 - g.S.Active} {
+				for _, p := range g.S.Around(g.S.Active) {
 					if fl.player(g, p, rc) {
 						out = append(out, PlayerRef(p))
 					}
@@ -165,7 +165,7 @@ func compileDefined(name string) who {
 	if n, ok := strings.CutPrefix(name, "Opp"); ok && strings.HasPrefix(n, "Non") {
 		if f := compileDefined(n); f != nil {
 			return func(g *Game, rc *rctx) []Ref {
-				return slices.DeleteFunc(slices.Clone(f(g, rc)), func(r Ref) bool { return r != PlayerRef(1-rc.you) })
+				return slices.DeleteFunc(slices.Clone(f(g, rc)), func(r Ref) bool { return r.K != "p" || r.I == rc.you })
 			}
 		}
 	}
@@ -173,7 +173,7 @@ func compileDefined(name string) who {
 		if f := compileDefined(n); f != nil {
 			return func(g *Game, rc *rctx) (out []Ref) {
 				not := f(g, rc)
-				for _, p := range []int{g.S.Active, 1 - g.S.Active} {
+				for _, p := range g.S.Around(g.S.Active) {
 					if !slices.Contains(not, PlayerRef(p)) {
 						out = append(out, PlayerRef(p))
 					}
@@ -211,7 +211,7 @@ func (g *Game) playersOf(rc *rctx, rs []Ref, owner bool) (out []Ref) {
 				p = g.ctrlLast(r)
 			}
 		case "s":
-			p = g.whose(r, 1-rc.you)
+			p = g.whose(r, g.S.After(rc.you))
 		}
 		if x := PlayerRef(p); !slices.Contains(out, x) {
 			out = append(out, x)
@@ -352,8 +352,8 @@ func init() {
 	attached := func(g *Game, rc *rctx) []Ref { return one(g.attachedTo(rc.src)) }
 	definedNames = map[string]who{
 		"You":      func(_ *Game, rc *rctx) []Ref { return []Ref{PlayerRef(rc.you)} },
-		"Opponent": func(_ *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - rc.you)} },
-		"Player":   func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(g.S.Active), PlayerRef(1 - g.S.Active)} },
+		"Opponent": func(g *Game, rc *rctx) []Ref { return playerRefs(g.S.Foes(rc.you)) },
+		"Player":   func(g *Game, rc *rctx) []Ref { return playerRefs(g.S.Around(g.S.Active)) },
 		"Self":     func(_ *Game, rc *rctx) []Ref { return []Ref{rc.src} },
 
 		"Targeted":             chosen(""),
@@ -380,7 +380,7 @@ func init() {
 		"TriggeredSource":          trig(func(e *Event) *Ref { return e.Source }),
 		"TriggeredTarget":          trig(func(e *Event) *Ref { return e.Target }),
 		"TriggeredPlayer":          trig(player),
-		"TriggeredDefendingPlayer": func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - g.S.Active)} },
+		"TriggeredDefendingPlayer": func(g *Game, rc *rctx) []Ref { return g.defender(rc, true) },
 		"TriggeredDefender":        trig(func(e *Event) *Ref { return e.Target }),
 		"TriggeredSpellAbility":    trig(func(e *Event) *Ref { return &Ref{K: "s", I: e.Item} }),
 		"Enchanted":                attached,
@@ -432,8 +432,10 @@ func init() {
 		"ThisTargetedCard":        tgt("c"),
 		"AttachedBy Self":         attached,
 		"TriggeredAttackedTarget": definedNames["TriggeredTarget"],
-		"Promised":                func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - rc.you)} },
-		"Collected":               cast(func(c *Cast) []Ref { return c.Paid }),
+		"Promised": func(g *Game, rc *rctx) []Ref {
+			return []Ref{PlayerRef(g.pickFoe(rc.you, "Who gets the gift?", rc.src))}
+		},
+		"Collected": cast(func(c *Cast) []Ref { return c.Paid }),
 		"OriginalHost": func(g *Game, rc *rctx) []Ref {
 			if g.rcDef(rc).Key == g.defKey(rc.src.I) {
 				return []Ref{rc.src}
@@ -456,8 +458,8 @@ func init() {
 		"Convoked":                   cast(func(c *Cast) []Ref { return c.Helped }),
 		"TriggerRemembered":          definedNames["DelayTriggerRemembered"],
 		"AttachedTo":                 attached,
-		"DefendingPlayer":            func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - g.S.Active)} },
-		"TriggeredDefender.Opponent": func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - rc.you)} },
+		"DefendingPlayer":            func(g *Game, rc *rctx) []Ref { return g.defender(rc, false) },
+		"TriggeredDefender.Opponent": func(g *Game, rc *rctx) []Ref { return playerRefs(g.S.Foes(rc.you)) },
 		"TriggeredSpellAbilityTargets": func(g *Game, rc *rctx) (out []Ref) {
 			if rc.it != nil && rc.it.Trig != nil {
 				if it := g.item(Ref{K: "s", I: rc.it.Trig.Item}); it != nil {
@@ -468,10 +470,12 @@ func init() {
 			}
 			return
 		},
-		"ActivePlayer": func(g *Game, _ *rctx) []Ref { return []Ref{PlayerRef(g.S.Active)} },
+		"NextPlayerToYourLeft":  func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(g.S.After(rc.you))} },
+		"NextPlayerToYourRight": func(g *Game, rc *rctx) []Ref { f := g.S.Around(rc.you); return []Ref{PlayerRef(f[len(f)-1])} },
+		"ActivePlayer":          func(g *Game, _ *rctx) []Ref { return []Ref{PlayerRef(g.S.Active)} },
 		"TriggeredCardOpponent": func(g *Game, rc *rctx) (out []Ref) {
 			for _, r := range g.playersOf(rc, g.defined(rc, "TriggeredCard"), false) {
-				out = append(out, PlayerRef(1-r.I))
+				out = append(out, playerRefs(g.S.Foes(r.I))...)
 			}
 			return
 		},
@@ -495,7 +499,7 @@ func init() {
 		definedNames[n] = f
 	}
 	for alias, n := range map[string]string{"Player.You": "You", "Player.Opponent": "Opponent", "Player.Other": "Opponent", "OpponentYouCtrl": "Opponent", "Each": "Player",
-		"CardSource": "Self", "ExiledCards": "Sacrificed", "NextPlayerToYourRight": "Opponent", "EnchantedPlayer": "Enchanted", "TriggeredOriginalController": "TriggeredPlayer", "ExiledWithSource": "ExiledWith", "CorrectedSelf": "Self", "Parent": "Targeted", "ThisTargetedPlayer": "TargetedPlayer",
+		"CardSource": "Self", "ExiledCards": "Sacrificed", "EnchantedPlayer": "Enchanted", "TriggeredOriginalController": "TriggeredPlayer", "ExiledWithSource": "ExiledWith", "CorrectedSelf": "Self", "Parent": "Targeted", "ThisTargetedPlayer": "TargetedPlayer",
 		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
 		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
 		"EffectSource": "Self", "DirectRemembered": "Remembered", "Exiled": "Sacrificed", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",

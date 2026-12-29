@@ -1002,7 +1002,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 		case "Draw":
 			g.draw(p, n)
 		case "GainLife":
-			g.gainLife(1-p, n)
+			g.gainLife(g.pickFoe(p, "Who gains the life?", g.ref(src)), n)
 		case "DamageYou":
 			g.damage(g.ref(src), PlayerRef(p), n, false)
 		case "Mill", "ExileFromTop":

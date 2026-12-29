@@ -115,7 +115,8 @@ func where() (out string) {
 }
 
 // drafted is two decks that the computer drafted from the first cube.
-func drafted(t *testing.T, seed uint64) (out [2]engine.Seat) {
+func drafted(t *testing.T, seed uint64) (out []engine.Seat) {
+	out = make([]engine.Seat, 2)
 	c := data.Cubes()[0]
 	made := map[string]*limited.Card{}
 	look := func(_, n string) *limited.Card {
@@ -157,7 +158,7 @@ func TestSelfPlay(t *testing.T) {
 				}
 			}()
 			r := rand.New(rand.NewSource(int64(seed)))
-			seats := [2]engine.Seat{{Name: "A", Deck: randomDeck(r)}, {Name: "B", Deck: randomDeck(r)}}
+			seats := []engine.Seat{{Name: "A", Deck: randomDeck(r)}, {Name: "B", Deck: randomDeck(r)}}
 			if os.Getenv("SET") == "commander" {
 				seats = drafted(t, uint64(seed))
 			}

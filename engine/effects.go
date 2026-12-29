@@ -257,7 +257,7 @@ func init() {
 	api("LosesGame", "", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			if g.loses(p, "SpellEffect") {
-				g.finish(1-p, g.S.Players[p].Name+" lost to "+g.name(rc.src.I))
+				g.lose(map[int]string{p: g.S.Players[p].Name + " lost to " + g.name(rc.src.I)})
 			}
 		}
 	})
@@ -582,7 +582,7 @@ func init() {
 				lo = 0
 			}
 			who := rc.you
-			if rs := g.defined(rc, a.P.or("Chooser", "You")); len(rs) > 0 && rs[0].K == "p" {
+			if rs := g.single(rc, g.defined(rc, a.P.or("Chooser", "You")), "Which player chooses?"); len(rs) > 0 && rs[0].K == "p" {
 				who = rs[0].I
 			}
 			what := ": put a counter on"
@@ -813,8 +813,8 @@ func init() {
 	})
 	api("Token", `RememberOriginalTokens TokenScript:token TokenAmount:num TokenOwner:who TokenTapped RememberTokens TokenPower,TokenToughness:num TokenAttacking:whoflag AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|SacrificeCombat|ExileCombat
 		PumpKeywords:kw PumpDuration:dur AttachedTo,TokenBlocking:who ImprintTokens GiftDescription,LockTokenScript:text WithCountersType:counter WithCountersAmount:num`, func(g *Game, rc *rctx, a *Ability) {
-		fights := a.P.or("TokenAttacking", "False") != "False" // there is only one player to attack
-		o := enterOpts{tapped: a.P.is("TokenTapped") || fights, attacked: fights}
+		fights := a.P.or("TokenAttacking", "False") != "False"
+		o := enterOpts{tapped: a.P.is("TokenTapped") || fights, attacked: fights, at: g.aim(rc, a.P["TokenAttacking"])}
 		if a.P.has("TokenPower") || a.P.has("TokenToughness") {
 			x, y := a.P.or("TokenPower", "0"), a.P.or("TokenToughness", "0")
 			p := g.amount(rc, x)
@@ -882,8 +882,8 @@ func init() {
 			if !g.DB.Get(def).IsPermanent() {
 				continue
 			}
-			fights := a.P.or("TokenAttacking", "False") != "False" // there is only one player to attack
-			o := enterOpts{tapped: a.P.is("TokenTapped") || fights, attacked: fights, fx: fx}
+			fights := a.P.or("TokenAttacking", "False") != "False"
+			o := enterOpts{tapped: a.P.is("TokenTapped") || fights, attacked: fights, at: g.aim(rc, a.P["TokenAttacking"]), fx: fx}
 			if rs := g.defined(rc, a.P["TokenBlocking"]); len(rs) > 0 {
 				o.blocks = &rs[0]
 			}
@@ -1595,7 +1595,7 @@ func init() {
 	api("ChoosePlayer", "Choices:valid ChoiceTitle:text Random RememberChosen", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			var can []Ref
-			for _, x := range []int{1 - p, p} {
+			for _, x := range append(g.S.Foes(p), p) {
 				if getFilter(a.P.or("Choices", "Player")).player(g, x, rc) {
 					can = append(can, PlayerRef(x))
 				}
@@ -2462,7 +2462,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 	if a.P.is("ForgetOtherRemembered") {
 		g.memo(rc, func([]Ref) []Ref { return nil })
 	}
-	o := enterOpts{tapped: a.P.is("Tapped"), attacked: a.P.or("Attacking", "False") != "False", side: ternary(a.P.is("Transformed"), 1, 0)}
+	o := enterOpts{tapped: a.P.is("Tapped"), attacked: a.P.or("Attacking", "False") != "False", at: g.aim(rc, a.P["Attacking"]), side: ternary(a.P.is("Transformed"), 1, 0)}
 	if a.P.has("LeaveBattlefield") {
 		o.fx = append(o.fx, Effect{Until: "perm", By: rc.you, Grants: []Grant{{K: "R", Def: "rules", Key: "V:ExileLeaving"}}})
 	}
@@ -2584,7 +2584,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		if aimed && !a.P.has("DefinedPlayer") {
 			who = rc.you
 		}
-		for _, r := range g.defined(rc, a.P["Chooser"]) {
+		for _, r := range g.single(rc, g.defined(rc, a.P["Chooser"]), "Which player chooses?") {
 			if r.K == "p" {
 				who = r.I
 			}
@@ -2696,7 +2696,7 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 	}
 	to := zoneNames[a.P["Destination"]]
 	var was []Zone
-	var owners [2]bool
+	var owners [MaxPlayers]bool
 	for _, id := range ids {
 		was = append(was, g.S.Cards[id].Zone)
 		owners[g.S.Cards[id].Owner] = true
@@ -2745,7 +2745,7 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 			continue
 		}
 		who := rc.you
-		for _, r := range g.defined(rc, a.P["Choser"]) {
+		for _, r := range g.single(rc, g.defined(rc, a.P["Choser"]), "Which player chooses?") {
 			who = r.I
 		}
 		if v, ok := a.P["ForceReveal"]; ok {

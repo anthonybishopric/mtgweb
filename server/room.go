@@ -65,7 +65,7 @@ type conn struct {
 	cancel context.CancelFunc
 }
 
-func (s *Server) newGame(m meta, seats [2]engine.Seat) (string, error) {
+func (s *Server) newGame(m meta, seats []engine.Seat) (string, error) {
 	g := engine.NewGame(s.cards.DB, newSeed(), seats)
 	b, err := g.Save()
 	if err != nil {

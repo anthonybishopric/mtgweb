@@ -610,8 +610,21 @@ func compileBase(e string) *number {
 
 func compileCount(arg string) *number {
 	n := &number{}
-	set := func(f func(g *Game, rc *rctx, me, opp *Player) int) *number {
-		n.f = func(g *Game, rc *rctx) int { return f(g, rc, &g.S.Players[rc.you], &g.S.Players[1-rc.you]) }
+	set := func(f func(g *Game, rc *rctx, me *Player) int) *number {
+		n.f = func(g *Game, rc *rctx) int { return f(g, rc, &g.S.Players[rc.you]) }
+		return n
+	}
+	foes := func(f func(p *Player) int, most bool) *number { // the opponents' numbers together, or the greatest of them
+		n.f = func(g *Game, rc *rctx) (k int) {
+			for i, p := range g.S.Foes(rc.you) {
+				if v := f(&g.S.Players[p]); !most {
+					k += v
+				} else if i == 0 || v > k {
+					k = v
+				}
+			}
+			return
+		}
 		return n
 	}
 	choice := func(test func(g *Game, rc *rctx) bool, r string) *number { // "Kicked.4.2"
@@ -625,40 +638,40 @@ func compileCount(arg string) *number {
 	}
 	switch arg {
 	case "xPaid":
-		return set(func(g *Game, rc *rctx, _, _ *Player) int {
+		return set(func(g *Game, rc *rctx, _ *Player) int {
 			if rc.it != nil && (rc.it.Kind != "trigger" || rc.it.X > 0) {
 				return rc.it.X
 			}
 			return g.S.Cards[rc.src.I].X
 		})
 	case "YourLifeTotal":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Life })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return me.Life })
 	case "OppGreatestLifeTotal":
-		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return opp.Life })
+		return foes(func(p *Player) int { return p.Life }, true)
 	case "InYourHand", "CardsInYourHand":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return len(me.Hand) })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return len(me.Hand) })
 	case "InOppHand":
-		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return len(opp.Hand) })
+		return foes(func(p *Player) int { return len(p.Hand) }, false)
 	case "InYourGraveyard":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return len(me.Grave) })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return len(me.Grave) })
 	case "InYourLibrary":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return len(me.Library) })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return len(me.Library) })
 	case "LifeYouGainedThisTurn":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Gained })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return me.Gained })
 	case "LifeYouLostThisTurn":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Lost })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return me.Lost })
 	case "LifeOppsLostThisTurn":
-		return set(func(_ *Game, _ *rctx, _, opp *Player) int { return opp.Lost })
+		return foes(func(p *Player) int { return p.Lost }, false)
 	case "YouDrewThisTurn":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Drawn })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return me.Drawn })
 	case "YourExtraTurns":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Extras })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return me.Extras })
 	case "YouCastThisGame":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Casts })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return me.Casts })
 	case "YourTurns":
-		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return me.Turns })
+		return set(func(_ *Game, _ *rctx, me *Player) int { return me.Turns })
 	case "AttackersDeclared":
-		return set(func(g *Game, rc *rctx, _, _ *Player) int {
+		return set(func(g *Game, rc *rctx, _ *Player) int {
 			n := 0
 			for i := range g.S.Cards {
 				if c := &g.S.Cards[i]; c.Did&DidAttack != 0 && g.S.Active == rc.you {
@@ -668,11 +681,11 @@ func compileCount(arg string) *number {
 			return n
 		})
 	case "RememberedSize":
-		return set(func(g *Game, rc *rctx, _, _ *Player) int { return len(g.defined(rc, "Remembered")) })
+		return set(func(g *Game, rc *rctx, _ *Player) int { return len(g.defined(rc, "Remembered")) })
 	case "ChosenNumber":
-		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.notes(rc.src).N })
+		return set(func(g *Game, rc *rctx, _ *Player) int { return g.notes(rc.src).N })
 	case "Domain":
-		return set(func(g *Game, rc *rctx, _, _ *Player) int {
+		return set(func(g *Game, rc *rctx, _ *Player) int {
 			n := 0
 			for _, t := range basicTypes {
 				if g.countValid(rc, "Land.YouCtrl+"+t, Battlefield) > 0 {
@@ -682,12 +695,12 @@ func compileCount(arg string) *number {
 			return n
 		})
 	}
-	if m := moreCounts(arg, n, set, choice); m != nil {
+	if m := moreCounts(arg, n, set, foes, choice); m != nil {
 		return m
 	}
 	if strings.HasPrefix(arg, "Card") {
 		if f := refNumber(arg); f != nil {
-			return set(func(g *Game, rc *rctx, _, _ *Player) int { return f(g, rc, rc.src) })
+			return set(func(g *Game, rc *rctx, _ *Player) int { return f(g, rc, rc.src) })
 		}
 	}
 	if c, ok := strings.CutPrefix(arg, "Devotion."); ok {
@@ -695,7 +708,7 @@ func compileCount(arg string) *number {
 		if b == 0 {
 			return badNumber("Count$" + arg)
 		}
-		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.devoted(rc.you, b) })
+		return set(func(g *Game, rc *rctx, _ *Player) int { return g.devoted(rc.you, b) })
 	}
 	if c, ok := strings.CutPrefix(arg, "DevotionDual."); ok { // a symbol that is both colours counts once
 		x, y, _ := strings.Cut(strings.ToLower(c), ".")
@@ -703,10 +716,10 @@ func compileCount(arg string) *number {
 		if a == 0 || b == 0 {
 			return badNumber("Count$" + arg)
 		}
-		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.devoted(rc.you, a|b) })
+		return set(func(g *Game, rc *rctx, _ *Player) int { return g.devoted(rc.you, a|b) })
 	}
 	if o, ok := strings.CutPrefix(arg, "OptCost "); ok {
-		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.castOf(rc).times(o) })
+		return set(func(g *Game, rc *rctx, _ *Player) int { return g.castOf(rc).times(o) })
 	}
 	if r, ok := strings.CutPrefix(arg, "Kicked."); ok {
 		return choice(func(g *Game, rc *rctx) bool { return g.castOf(rc).kicks() > 0 }, r)
@@ -735,7 +748,7 @@ func compileCount(arg string) *number {
 		}
 		fl := getFilter(r)
 		n.err, n.uses = fl.err, fl.uses
-		return set(func(g *Game, rc *rctx, _, _ *Player) int {
+		return set(func(g *Game, rc *rctx, _ *Player) int {
 			n := 0
 			x := *rc
 			x.last = from == Battlefield
@@ -771,7 +784,7 @@ func compileCount(arg string) *number {
 				return badNumber("Count$Valid$" + over)
 			}
 			n.err, n.uses = fl.err, fl.uses
-			return set(func(g *Game, rc *rctx, _, _ *Player) int {
+			return set(func(g *Game, rc *rctx, _ *Player) int {
 				var rs []Ref
 				for _, z := range zs {
 					for _, id := range g.zoneCards(z) {

@@ -36,17 +36,21 @@ func init() {
 			if i < 0 {
 				continue
 			}
-			foe := 1 - g.S.Cards[id].Ctrl
+			ctrl := g.S.Cards[id].Ctrl
 			var can []Ref
 			if v := a.P["Attacking"]; v == "True" {
-				can = []Ref{PlayerRef(foe)}
+				can = playerRefs(g.S.Foes(ctrl))
 				for _, x := range g.S.Field {
-					if walker := g.Chars(x).Is("Planeswalker"); g.S.Cards[x].Ctrl == foe && walker || g.S.Cards[x].Ctrl != foe && g.Chars(x).Is("Siege") {
+					if walker := g.Chars(x).Is("Planeswalker"); g.S.Cards[x].Ctrl != ctrl && walker || g.Chars(x).Is("Siege") && g.protector(x) != ctrl {
 						can = append(can, g.ref(x))
 					}
 				}
-			} else if slices.Contains(g.defined(rc, v), PlayerRef(foe)) {
-				can = []Ref{PlayerRef(foe)}
+			} else {
+				for _, p := range g.S.Foes(ctrl) {
+					if slices.Contains(g.defined(rc, v), PlayerRef(p)) {
+						can = append(can, PlayerRef(p))
+					}
+				}
 			}
 			if len(can) > 0 {
 				g.S.Attacks[i].Target = g.chooseRef(Decision{Player: rc.you, Why: "target", Prompt: g.name(rc.src.I) + ": what does " + g.name(id) + " attack?", Min: 1, Max: 1, Source: &rc.src}, can)[0]

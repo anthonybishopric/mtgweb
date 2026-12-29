@@ -44,13 +44,14 @@ func (g *Game) asks(d *Decision) {
 // slips is for a card that leaves player p's hand without being shown: whoever
 // knew some of that hand cannot tell which card it was, except the one who chose it.
 func (g *Game) slips(p, id int) {
-	q := 1 - p
-	if g.asked == q+1 {
-		return
-	}
-	g.S.Cards[id].Seen &^= 1 << q
-	for _, x := range g.S.Players[p].Hand {
-		g.S.Cards[x].Seen &^= 1 << q
+	for q := range g.S.Players {
+		if q == p || g.asked == q+1 {
+			continue
+		}
+		g.S.Cards[id].Seen &^= 1 << q
+		for _, x := range g.S.Players[p].Hand {
+			g.S.Cards[x].Seen &^= 1 << q
+		}
 	}
 }
 

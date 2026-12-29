@@ -101,6 +101,7 @@ type Card struct {
 	Hit   int    `json:"hit,omitempty"`   // the last turn it attacked on
 	Pair  *Ref   `json:"pair,omitempty"`  // the creature it is soulbonded with
 	Back  int    `json:"back,omitempty"`  // while phased out: whose untap step returns it, plus one
+	Guard int    `json:"guard,omitempty"` // the player who protects this battle, plus one, if there are several to choose from
 	Seen  uint8  `json:"seen,omitempty"`  // in a hand or library: the players who know it, as bits; see known.go
 }
 
@@ -191,6 +192,7 @@ type Player struct {
 	Lost      int            `json:"lost,omitempty"`   // life this turn
 	Spells    int            `json:"spells,omitempty"` // cast this turn
 	Conceded  bool           `json:"conceded,omitempty"`
+	Out       bool           `json:"out,omitempty"`    // has lost, while others play on
 	Turns     int            `json:"turns,omitempty"`  // turns taken, this one included
 	Extra     int            `json:"extra,omitempty"`  // extra turns to come
 	Extras    int            `json:"extras,omitempty"` // extra turns begun, this one included
@@ -336,7 +338,7 @@ type State struct {
 	Phase    Phase     `json:"phase"`
 	Began    bool      `json:"began"` // the phase's own action has been done
 	Setup    int       `json:"setup"` // players still to keep an opening hand
-	Players  [2]Player `json:"players"`
+	Players  []Player  `json:"players"`
 	Cards    []Card    `json:"cards"`
 	Field    []int     `json:"field"`
 	Stack    []Item    `json:"stack"`
@@ -366,6 +368,7 @@ type State struct {
 	Lead    []int   `json:"lead,omitempty"`    // for each phase in Queue, the lasting effect that was added with it, or 0
 	Added   int     `json:"added,omitempty"`   // the same for the current phase
 	First   int     `json:"first,omitempty"`   // who took the first turn
+	Due     int     `json:"due,omitempty"`     // with more than two players: whose the latest turn was that was not an extra one
 
 	Commanders []Commander `json:"commanders,omitempty"`
 }
@@ -390,6 +393,7 @@ func cp[T any](s []T) []T {
 // written in place, except blockers, which are copied.
 func (s *State) Clone() *State {
 	n := *s
+	n.Players = cp(s.Players)
 	for i := range n.Players {
 		p := &n.Players[i]
 		p.Library, p.Hand, p.Grave, p.Exile, p.Side, p.Command = cp(p.Library), cp(p.Hand), cp(p.Grave), cp(p.Exile), cp(p.Side), cp(p.Command)

@@ -117,7 +117,7 @@ func init() {
 		}},
 		"Evoke": {}, "Dash": {}, "Blitz": {}, "Overload": {}, "Emerge": {}, "Bestow": {}, "Warp": {}, "Prototype": {}, "Impending": {arg: 1}, "Awaken": {arg: 1},
 		"Bargained": {},
-		"Spectacle": {when: func(g *Game, p, _ int) bool { return g.S.Players[1-p].Lost > 0 }},
+		"Spectacle": {when: func(g *Game, p, _ int) bool { return g.anyFoe(p, func(q int) bool { return g.S.Players[q].Lost > 0 }) }},
 		"Surge":     {when: func(g *Game, p, _ int) bool { return g.S.Players[p].Spells > 0 }},
 		"Prowl": {when: func(g *Game, p, id int) bool {
 			for _, t := range g.def(id).Types {
@@ -803,7 +803,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 			prompt := "Pay " + strings.TrimRight(o.name, " 12") + " (" + costText(text) + ")?"
 			switch o.name {
 			case "Gift":
-				prompt = "Promise your opponent the gift?"
+				prompt = ternary(len(s.Players) == 2, "Promise your opponent the gift?", "Promise an opponent the gift?")
 			case "Optional", "Bargain", "Casualty", "Conspire", "Teamwork":
 				prompt = d.Name + ": pay the additional cost (" + o.name + ")?"
 			}
@@ -881,7 +881,10 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 			info.Plus = append(info.Plus, x.Def.Key+"_"+x.Key)
 		}
 	}
-	info.Storm = s.Players[0].Spells + s.Players[1].Spells + 1
+	info.Storm = 1
+	for i := range s.Players {
+		info.Storm += s.Players[i].Spells
+	}
 	g.S.Cards[id].Cast = info
 	if m := g.commander(id); m != nil && info.From == CommandZone {
 		m.Casts++

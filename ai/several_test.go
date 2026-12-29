@@ -11,7 +11,7 @@ import (
 
 // table is Ann's main phase on turn 9, with these cards.
 func table(field, theirs, hand, held []string) *engine.Game {
-	s := &engine.State{Turn: 9, Phase: engine.Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1}
+	s := &engine.State{Turn: 9, Phase: engine.Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1, Players: make([]engine.Player, 2)}
 	add := func(p int, z engine.Zone, names []string) (ids []int) {
 		for _, n := range names {
 			id := len(s.Cards)

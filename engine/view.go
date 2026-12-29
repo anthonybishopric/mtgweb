@@ -34,8 +34,12 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 	n := s.Clone()
 	n.Rng = 0
 	// The page iterates over these, so an empty list must not become null.
-	for _, l := range []*[]int{&n.Field, &n.Players[0].Library, &n.Players[0].Hand, &n.Players[0].Grave, &n.Players[0].Exile,
-		&n.Players[1].Library, &n.Players[1].Hand, &n.Players[1].Grave, &n.Players[1].Exile} {
+	lists := []*[]int{&n.Field}
+	for i := range n.Players {
+		q := &n.Players[i]
+		lists = append(lists, &q.Library, &q.Hand, &q.Grave, &q.Exile)
+	}
+	for _, l := range lists {
 		if *l == nil {
 			*l = []int{}
 		}

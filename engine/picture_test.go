@@ -13,7 +13,7 @@ func TestPictures(t *testing.T) {
 	deck := append(many(20, "Forest"), many(20, "Grizzly Bears")...)
 	art := map[string][]string{"Forest": {"forest-1", "forest-2"}, "Grizzly Bears": {"bears"}, "Fertilid": {"lead"}}
 	seat := Seat{Name: "Ann", Deck: deck, Leads: []Lead{{Name: "Fertilid"}}, Art: art}
-	g := NewGame(data.Load().DB, 7, [2]Seat{seat, {Name: "Bob", Deck: deck}})
+	g := NewGame(data.Load().DB, 7, []Seat{seat, {Name: "Bob", Deck: deck}})
 	n := map[string]int{}
 	for i := range g.S.Cards {
 		c := &g.S.Cards[i]

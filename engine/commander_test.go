@@ -77,7 +77,7 @@ func TestCommanderDamage(t *testing.T) {
 func TestCommanderGame(t *testing.T) {
 	db := data.Load().DB
 	deck := many(60, "Plains")
-	g := NewGame(db, 5, [2]Seat{{Name: "Ann", Deck: deck, Life: 40, Leads: []Lead{{Name: "The Prismatic Piper", Color: Blue}, {Name: "Isamaru, Hound of Konda"}}},
+	g := NewGame(db, 5, []Seat{{Name: "Ann", Deck: deck, Life: 40, Leads: []Lead{{Name: "The Prismatic Piper", Color: Blue}, {Name: "Isamaru, Hound of Konda"}}},
 		{Name: "Bob", Deck: deck, Life: 40, Leads: []Lead{{Name: "Coram, the Undertaker"}}}})
 	want(t, "Ann's identity", int(g.S.Players[0].Identity), int(White|Blue))
 	want(t, "Bob's identity", int(g.S.Players[1].Identity), int(Black|Red|Green))

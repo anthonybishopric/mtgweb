@@ -153,7 +153,7 @@ func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 		return nil, userError{err}
 	}
 	id, err := s.newGame(meta{Player: [2]string{a.p.ID, a.p.ID}, AI: 1, For: "adventure"},
-		[2]engine.Seat{{Name: a.p.Name, Deck: a.save.Deck, Life: a.save.Life}, {Name: e.Name, Deck: e.Deck, Life: e.Life}})
+		[]engine.Seat{{Name: a.p.Name, Deck: a.save.Deck, Life: a.save.Life}, {Name: e.Name, Deck: e.Deck, Life: e.Life}})
 	if err != nil {
 		return nil, err
 	}

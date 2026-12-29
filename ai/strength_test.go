@@ -27,7 +27,7 @@ func TestSearchBeatsInstinct(t *testing.T) {
 	for seed := range n {
 		r := rand.New(rand.NewSource(int64(1000 + seed)))
 		deck := randomDeck(r)
-		g := engine.NewGame(db, uint64(seed), [2]engine.Seat{{Name: "A", Deck: deck}, {Name: "B", Deck: deck}})
+		g := engine.NewGame(db, uint64(seed), []engine.Seat{{Name: "A", Deck: deck}, {Name: "B", Deck: deck}})
 		me := seed % 2
 		p := &Player{Seat: me, Budget: 60 * time.Millisecond}
 		for i := 0; g.D != nil && i < 3000; i++ {

@@ -114,8 +114,8 @@ func (s *Seat) picture(name string, used map[string]int) string {
 	return l[(used[name]-1)%len(l)]
 }
 
-func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
-	s := &State{Winner: -1, Rng: seed, Setup: 2, NextItem: 1, Phase: Untap}
+func NewGame(db *DB, seed uint64, seats []Seat) *Game {
+	s := &State{Winner: -1, Rng: seed, Setup: len(seats), NextItem: 1, Phase: Untap, Players: make([]Player, len(seats))}
 	g := &Game{DB: db, S: s}
 	for p, seat := range seats {
 		if seat.Life == 0 {
@@ -137,8 +137,11 @@ func NewGame(db *DB, seed uint64, seats [2]Seat) *Game {
 		g.draw(p, 7)
 	}
 	s.Events, s.Waiting = nil, nil
-	s.Active = s.rand(2)
+	s.Active = s.rand(len(seats))
 	s.First = s.Active
+	if len(seats) > 2 {
+		s.Due = s.Active
+	}
 	s.Priority = s.Active
 	g.advance()
 	return g
@@ -202,6 +205,13 @@ func (g *Game) Fork() *Game {
 func (g *Game) ask(d Decision) Answer {
 	if g.S.Ruled != 0 && d.Player == g.S.Active {
 		d.Player = g.S.Ruled - 1
+	}
+	if g.S.Players[d.Player].Out { // whatever it was, it goes on without them
+		a := Answer{}
+		for i := range max(0, min(d.Min, len(d.Options))) {
+			a.Picks = append(a.Picks, i)
+		}
+		return a
 	}
 	g.asks(&d)
 	if !d.Cancel && d.Kind == "choose" && d.Why != "order" && (len(d.Options) == 0 || d.Min >= len(d.Options)) {
@@ -340,10 +350,10 @@ func (g *Game) stepAround(faults int) bool {
 		g.finish(-1, "The rules engine failed")
 	case len(s.Waiting) > 0:
 		s.Waiting = nil
-	case s.Passes >= 2 && len(s.Stack) > 0:
+	case s.Passes >= len(s.Around(0)) && len(s.Stack) > 0:
 		it := s.Stack[len(s.Stack)-1]
 		s.Stack = s.Stack[:len(s.Stack)-1]
-		s.Passes, s.Priority = 0, s.Active
+		s.Passes, s.Priority = 0, s.first()
 		g.event(Event{Mode: "Fizzle", Card: &it.Src, Player: it.Ctrl, Item: it.ID, Text: it.Text})
 		if it.Kind == "spell" {
 			c := &s.Cards[it.Src.I]
@@ -402,13 +412,17 @@ func (g *Game) Concede(p int) { g.quit(p, "conceded") }
 func (g *Game) Abandon(p int) { g.quit(p, "left the game") }
 
 func (g *Game) quit(p int, how string) {
-	if g.S.Over {
+	if g.S.Over || g.S.Players[p].Out {
 		return
 	}
 	g.S = g.base.Clone()
 	g.S.Players[p].Conceded = true
-	g.finish(1-p, g.S.Players[p].Name+" "+how)
+	g.lose(map[int]string{p: g.S.Players[p].Name + " " + how})
 	g.base, g.ans, g.D = g.S, nil, nil
+	if !g.S.Over { // the others play on
+		g.fresh = false
+		g.advance()
+	}
 }
 
 // SetFull turns stopping at every priority on or off for a player.
@@ -434,12 +448,12 @@ func (g *Game) step() {
 	}
 	if !s.Began {
 		s.Began = true
-		s.Passes, s.Priority = 0, s.Active
+		s.Passes, s.Priority = 0, s.first()
 		g.beginPhase()
 		return
 	}
-	if s.Passes >= 2 {
-		s.Passes, s.Priority = 0, s.Active
+	if s.Passes >= len(s.Around(0)) {
+		s.Passes, s.Priority = 0, s.first()
 		if len(s.Stack) > 0 {
 			g.resolveTop()
 		} else {
@@ -448,7 +462,7 @@ func (g *Game) step() {
 		return
 	}
 	if s.Phase == Untap || s.Phase == Cleanup && len(s.Stack) == 0 {
-		s.Passes = 2 // nobody gets priority
+		s.Passes = len(s.Players) // nobody gets priority
 		return
 	}
 	g.priority(s.Priority)
@@ -456,10 +470,11 @@ func (g *Game) step() {
 
 func (g *Game) openingHand() {
 	s := g.S
-	p := s.Active
-	if s.Setup == 1 {
-		p = 1 - p
+	turns := s.Around(s.Active)
+	if s.Setup > len(turns) { // someone left before the game began
+		s.Setup = len(turns)
 	}
+	p := turns[len(turns)-s.Setup]
 	pl := &s.Players[p]
 	if pl.Mulligans < 6 {
 		a := g.ask(Decision{Player: p, Kind: "mulligan", Prompt: "Keep this hand?", Min: 1, Max: 1, Options: []Option{{Label: "Keep"}, {Label: "Mulligan"}}})
@@ -473,8 +488,8 @@ func (g *Game) openingHand() {
 			return
 		}
 	}
-	if pl.Mulligans > 0 {
-		for _, id := range g.chooseCards(p, pl.Hand, pl.Mulligans, pl.Mulligans, "bottom", "Put cards on the bottom of your library", true) {
+	if n := pl.Mulligans - ternary(len(s.Players) > 2, 1, 0); n > 0 { // the first is free with several opponents
+		for _, id := range g.chooseCards(p, pl.Hand, n, n, "bottom", "Put cards on the bottom of your library", true) {
 			g.put(id, Library, true)
 		}
 	}
@@ -482,7 +497,7 @@ func (g *Game) openingHand() {
 	if s.Setup == 0 {
 		s.Turn, s.Phase, s.Began = 1, Untap, false
 		s.Waiting = nil
-		for _, p := range []int{s.Active, 1 - s.Active} {
+		for _, p := range s.Around(s.Active) {
 			for _, id := range slices.Clone(s.Players[p].Hand) {
 				if k, ok := g.def(id).kwArg("MayEffectFromOpeningHand"); ok && g.yes(p, "may", "Use "+g.name(id)+" from your opening hand?", g.ref(id), false) {
 					it := Item{Kind: "ability", Def: g.def(id).Key, Src: g.ref(id), Ctrl: p, Text: g.name(id)}
@@ -504,7 +519,7 @@ func (g *Game) beginPhase() {
 			if s.Phase == BeginCombat {
 				s.Phase = EndCombat
 			}
-			s.Passes = 2 // the phase is skipped
+			s.Passes = len(s.Players) // the phase is skipped
 			return
 		}
 		until := map[Phase]string{Upkeep: "nextup", End: "nextstep"}[s.Phase]
@@ -595,7 +610,7 @@ func (g *Game) beginPhase() {
 			g.venture(s.Active, s.Title[1], "undercity")
 		}
 	case Draw:
-		if s.Turn > 1 {
+		if (s.Turn > 1 || len(s.Players) > 2) && !s.Players[s.Active].Out {
 			g.draw(s.Active, 1)
 		}
 	case Main1:
@@ -678,8 +693,11 @@ func (g *Game) nextPhase() {
 		s.Turn++
 		for range 50 {
 			before := s.Active
-			next, extra := 1-s.Active, false
-			for _, p := range []int{s.Active, 1 - s.Active} {
+			next, extra := s.After(s.Active), false
+			if len(s.Players) > 2 {
+				next = s.After(s.Due)
+			}
+			for _, p := range s.Around(s.Active) {
 				if s.Players[p].Extra > 0 {
 					s.Players[p].Extra--
 					next, extra = p, true
@@ -687,6 +705,9 @@ func (g *Game) nextPhase() {
 				}
 			}
 			s.Active = next
+			if len(s.Players) > 2 && !extra {
+				s.Due = next
+			}
 			if s.Players[next].Skip > 0 {
 				s.Players[next].Skip--
 				continue
@@ -780,7 +801,7 @@ func (g *Game) wantsStop(p int) bool {
 
 func (g *Game) priority(p int) {
 	s := g.S
-	pass := func() { s.Passes++; s.Priority = 1 - p }
+	pass := func() { s.Passes++; s.Priority = s.After(p) }
 	if g.Skip || !g.wantsStop(p) {
 		pass()
 		return
@@ -854,7 +875,7 @@ func (g *Game) priorityPrompt(p int) string {
 	if s.Active == p {
 		return "Your " + strings.ToLower(PhaseNames[s.Phase])
 	}
-	return s.Players[1-p].Name + "'s " + strings.ToLower(PhaseNames[s.Phase])
+	return s.Players[s.Active].Name + "'s " + strings.ToLower(PhaseNames[s.Phase])
 }
 
 func refp(r Ref) *Ref { return &r }
@@ -1408,7 +1429,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		lo, hi := g.amount(rc, a.P.or("TargetMin", "1")), g.amount(rc, a.P.or("TargetMax", "1"))
 		cand := g.legalTargets(rc, a)
 		who := it.Ctrl
-		for _, r := range g.defined(rc, a.P["TargetingPlayer"]) {
+		for _, r := range g.single(rc, g.defined(rc, a.P["TargetingPlayer"]), "Which player chooses the target?") {
 			who = r.I
 		}
 		if a.P.is("TargetUnique") {
@@ -1739,7 +1760,8 @@ func (g *Game) stackTriggers() {
 	s := g.S
 	w := s.Waiting
 	s.Waiting = nil
-	slices.SortStableFunc(w, func(a, b Item) int { return (a.Ctrl ^ s.Active) - (b.Ctrl ^ s.Active) })
+	n := len(s.Players)
+	slices.SortStableFunc(w, func(a, b Item) int { return (a.Ctrl-s.Active+n)%n - (b.Ctrl-s.Active+n)%n })
 	for _, it := range w {
 		exec := it.Exec
 		if it.TKey != "" {
@@ -1752,7 +1774,7 @@ func (g *Game) stackTriggers() {
 		g.event(Event{Mode: "Trigger", Card: &it.Src, Player: it.Ctrl, Text: it.Text})
 		g.targeted(s.Stack[len(s.Stack)-1])
 	}
-	s.Passes, s.Priority = 0, s.Active
+	s.Passes, s.Priority = 0, s.first()
 }
 
 func (g *Game) yes(p int, why, prompt string, src Ref, cancel bool) bool {

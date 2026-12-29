@@ -512,24 +512,11 @@ func (g *Game) CMC(id int) int {
 
 // zoneCards lists every card in a zone, both players' together.
 func (g *Game) zoneCards(z Zone) []int {
-	a, b := &g.S.Players[0], &g.S.Players[1]
+	var out []int
 	switch z {
 	case Battlefield:
 		return g.S.Field
-	case Library:
-		return slices.Concat(a.Library, b.Library)
-	case Hand:
-		return slices.Concat(a.Hand, b.Hand)
-	case Graveyard:
-		return slices.Concat(a.Grave, b.Grave)
-	case Exile:
-		return slices.Concat(a.Exile, b.Exile)
-	case CommandZone:
-		return slices.Concat(a.Command, b.Command)
-	case Sideboard:
-		return slices.Concat(a.Side, b.Side)
 	case Phased:
-		var out []int
 		for i := range g.S.Cards {
 			if g.S.Cards[i].Zone == Phased {
 				out = append(out, i)
@@ -537,7 +524,6 @@ func (g *Game) zoneCards(z Zone) []int {
 		}
 		return out
 	case StackZone:
-		var out []int
 		for _, it := range g.S.Stack {
 			if it.Kind == "spell" {
 				out = append(out, it.Src.I)
@@ -545,7 +531,28 @@ func (g *Game) zoneCards(z Zone) []int {
 		}
 		return out
 	}
-	return nil
+	of := func(p *Player) []int {
+		switch z {
+		case Library:
+			return p.Library
+		case Hand:
+			return p.Hand
+		case Graveyard:
+			return p.Grave
+		case Exile:
+			return p.Exile
+		case CommandZone:
+			return p.Command
+		case Sideboard:
+			return p.Side
+		}
+		return nil
+	}
+	var all [MaxPlayers][]int
+	for i := range g.S.Players {
+		all[i] = of(&g.S.Players[i])
+	}
+	return slices.Concat(all[:]...)
 }
 
 // ForgetFilters drops compiled filters. A browser learns cards as it goes, and a

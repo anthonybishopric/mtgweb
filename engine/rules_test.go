@@ -17,7 +17,7 @@ type side struct {
 func board(t *testing.T, a, b side) *Game {
 	t.Helper()
 	db := data.Load().DB
-	s := &State{Turn: 3, Phase: Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1}
+	s := &State{Turn: 3, Phase: Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1, Players: make([]Player, 2)}
 	for p, x := range []side{a, b} {
 		s.Players[p] = Player{Name: []string{"Ann", "Bob"}[p], Life: 20, LandsLeft: 1, Full: x.full}
 		add := func(names []string, z Zone) (ids []int) {
