@@ -60,6 +60,9 @@ func (s *Server) lineOf(id string, b *limited.Brew) brewLine {
 	if err := b.Check(s.brewCard); err != nil {
 		l.Problem = err.Error()
 	}
+	if l.Leads == nil { // the page expects a list
+		l.Leads = []engine.Lead{}
+	}
 	return l
 }
 
