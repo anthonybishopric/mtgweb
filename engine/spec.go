@@ -65,7 +65,8 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 	If:cond PresentPlayer:who ResolvedLimit:num CheckDefinedPlayer:who UnlessResolveSubs:WhenPaid|WhenNotPaid TgtZone:zone PowerUp
 	ConditionPlayerTurn,ConditionOpponentTurn,ConditionFirstCombat,ActivationFirstCombat,ActivationAfterBlockers,Forecast ConditionPhases:phases ConditionManaSpent,ConditionManaNotSpent:pips
 	ConditionNotPresent:valid TargetsWithDefinedController:who TargetsForEachPlayer,TargetsWithSameController,TargetsWithDifferentControllers,TargetsWithDifferentNames,TargetsWithDifferentCMC
-	TargetsWithSameCreatureType,TargetsWithSameCardType MaxTotalTargetCMC,MaxTotalTargetPower:num TargetValidTargeting:valid Announce:X TargetsAtRandom TargetingPlayer:who ForgetOtherTargets CheckSecondSVar:num SecondSVarCompare:cmp DayTime:Neither|Day|Night|Not TargetType:sa Craft`)
+	TargetsWithSameCreatureType,TargetsWithSameCardType MaxTotalTargetCMC,MaxTotalTargetPower:num TargetValidTargeting:valid Announce:X TargetsAtRandom TargetingPlayer:who ForgetOtherTargets CheckSecondSVar:num SecondSVarCompare:cmp DayTime:Neither|Day|Night|Not TargetType:sa Craft
+	TargetsWithControllerProperty:cmcLECardsInGraveyard|powerLECardsInGraveyard`)
 
 // Validate lists every reason the engine cannot play a card faithfully. An empty
 // result means that every line of its script is declared and implemented.
@@ -148,7 +149,13 @@ func (c *checker) face(d *CardDef) {
 			c.bad("static %s", s.Mode)
 			continue
 		}
+		if z, ok := s.P["ExcludeZone"]; ok && (z != "Battlefield" || s.P["Affected"] != "Card.Self" || s.P.has("SetPower") && !isNumber(s.P["SetPower"]+s.P["SetToughness"])) {
+			c.bad("static elsewhere") // see awayChars
+		}
 		c.params(s.Mode+" static", sp, s.P)
+		if s.Mode == "Continuous" && (s.P.has("ManaConversion") && !s.P.has("GainsAbilitiesOf") || s.P.has("ReplaceGraveyard") && !s.P.is("MayPlay")) {
+			c.bad("static to spend or lose otherwise")
+		}
 		if s.Mode == "Continuous" && !s.P.has("Affected") && !s.P.has("AffectedDefined") && !s.P.is("CharacteristicDefining") {
 			c.bad("static affects nothing")
 		}
@@ -382,7 +389,7 @@ func (c *checker) value(kind, v string) {
 		}
 	case "kwbits":
 		for _, k := range splitKW(v) {
-			if _, ok := parseKW(k); !ok {
+			if _, ok := parseKW(k); !ok && !strings.HasPrefix(k, "Enchant:") { // that comes with another one instead
 				c.bad("removes %s", k)
 			}
 		}
@@ -518,6 +525,8 @@ func (c *checker) mana(a *Ability) {
 		}
 	}
 }
+
+func isNumber(s string) bool { _, err := strconv.Atoi(s); return err == nil }
 
 func knowsCounter(k string) bool {
 	switch k {

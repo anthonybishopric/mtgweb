@@ -142,7 +142,7 @@ func (d *CardDef) CanLead() int {
 		return 0
 	case d.Is("Background"):
 		return 2
-	case d.Is("Creature"), d.Is("Vehicle"), slices.Contains(d.Keywords, "CARDNAME can be your commander."):
+	case d.Is("Creature"), d.elsewhere().Is("Creature"), d.Is("Vehicle"), slices.Contains(d.Keywords, "CARDNAME can be your commander."):
 		return 1
 	}
 	return 0

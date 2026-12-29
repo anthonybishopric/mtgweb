@@ -176,11 +176,17 @@ func (g *Game) protected(id int, src Ref, targeting bool) bool {
 		if !ok || p.hexproof && (!targeting || g.ctrlLast(src) == g.S.Cards[id].Ctrl) || src.K != "c" {
 			continue
 		}
-		if g.refMatches(getFilter(p.filter), src, &rctx{src: g.ref(id), you: g.S.Cards[id].Ctrl}) {
+		if g.keepsOff(p, src, &rctx{src: g.ref(id), you: g.S.Cards[id].Ctrl}) {
 			return true
 		}
 	}
 	return false
+}
+
+// keepsOff reports whether a source is what a protection is from: a kind of card, or a player's.
+func (g *Game) keepsOff(p protection, src Ref, rc *rctx) bool {
+	fl := getFilter(p.filter)
+	return g.refMatches(fl, src, rc) || fl.player(g, g.ctrlLast(src), rc)
 }
 
 //go:embed keywords.txt

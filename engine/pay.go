@@ -30,7 +30,8 @@ var restrictions = map[string]func(g *Game, sp *spend, p int) bool{
 	"CostContainsX": func(g *Game, sp *spend, p int) bool {
 		return sp.a == nil && sp.d.Cost.X > 0 || sp.a != nil && sp.a.Cost.Mana.X > 0
 	},
-	"OnlySecondSpell": func(g *Game, sp *spend, p int) bool { return sp.a == nil && g.S.Players[p].Spells == 1 },
+	"CantPayGenericCosts": func(*Game, *spend, int) bool { return true }, // see onlyPips
+	"OnlySecondSpell":     func(g *Game, sp *spend, p int) bool { return sp.a == nil && g.S.Players[p].Spells == 1 },
 }
 
 func (g *Game) maySpend(restrict string, sp *spend, rc *rctx) bool {
@@ -103,6 +104,18 @@ func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
 	} else if v == colorIdentity {
 		if c := g.S.Players[rc.you].Identity; c != 0 {
 			u = []uint8{c}
+		}
+	} else if who, ok := strings.CutPrefix(v, eachColor); ok {
+		c := uint8(0)
+		for _, r := range g.defined(rc, who) {
+			if r.K == "c" {
+				c |= g.charsLast(r).Colors
+			}
+		}
+		for i := range 5 {
+			if c&(1<<i) != 0 {
+				u = append(u, 1<<i)
+			}
 		}
 	} else {
 		u, _ = parseProduced(v)
@@ -226,6 +239,11 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			if ch.Is("Snow") {
 				for i := range units {
 					units[i] |= snowMana
+				}
+			}
+			if a.P["RestrictValid"] == "CantPayGenericCosts" {
+				for i := range units {
+					units[i] |= onlyPips
 				}
 			}
 			rank := 0
@@ -487,7 +505,9 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		}
 	}
 	for _, k := range plan.use {
-		units = append(units, srcs[k].units...)
+		for _, u := range srcs[k].units {
+			units = append(units, u&^onlyPips)
+		}
 		r.from = append(r.from, g.ref(srcs[k].card))
 	}
 	slices.SortFunc(units, func(a, b uint8) int { return bits.OnesCount8(a) - bits.OnesCount8(b) })
@@ -558,7 +578,7 @@ func (g *Game) useMana(p int, src manaSource) {
 func (g *Game) tapped(p, id int, units []uint8) {
 	e := Event{Mode: "TapsForMana", Card: refp(g.ref(id)), Player: p}
 	for _, u := range units {
-		e.N |= int(u &^ snowMana)
+		e.N |= int(u &^ (snowMana | onlyPips))
 	}
 	g.trigger(e)
 }
@@ -735,6 +755,7 @@ func init() {
 
 func (g *Game) exert(p, id int) {
 	g.addEffect(Effect{Ref: g.ref(id), KW: SkipUntap}, &rctx{src: g.ref(id), you: p}, &Ability{P: Params{"Duration": "Permanent"}})
+	g.S.Cards[id].Did |= DidExert
 	g.fire(Event{Mode: "Exerted", Card: refp(g.ref(id)), Player: p})
 }
 
@@ -746,7 +767,10 @@ func isSelf(filter string) bool {
 func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []int) {
 	k := costKinds[part.Kind]
 	c := &g.S.Cards[src]
-	if isSelf(part.Filter) {
+	if isSelf(part.Filter) && part.Filter != "OriginalHost" {
+		if part.Kind == "Unattach" && c.Att == nil {
+			return nil
+		}
 		if slices.Contains(k.zone, c.Zone) || c.Zone == StackZone && len(k.zone) == 1 && k.zone[0] == Hand {
 			return []int{src}
 		}

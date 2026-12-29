@@ -15,10 +15,11 @@ func init() {
 		"Continuous": `Affected:valid AffectedDefined:who AddPower,AddToughness,SetPower,SetToughness:num AddKeyword:kw RemoveKeyword:kwbits
 			AddType:types AddColor,SetColor:colors RemoveCreatureTypes,RemoveCardTypes,RemoveLandTypes,RemoveAllAbilities,CharacteristicDefining
 			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:who AddHiddenKeyword:kw CantHaveKeyword:kwbits RemoveType:types
-			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone RaiseCost:cost MayPlayDontGrantZonePermissions
+			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost MayPlayDontGrantZonePermissions
 			SetMaxHandSize:unlimited RaiseMaxHandSize:num AdjustLandPlays:unlimited MayPlay MayPlayWithoutManaCost MayLookAt:Player|You|True
 			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text Phases:phases
 			SharedKeywordsZone:zone SharedRestrictions:valid ValidSA:sa LethalDamageByPower LockInText MayPlayText:text`,
+		"Activations":                          "ValidCard,ValidPlayer:valid ValidSA:Activated.Boast MinLimit:num PlayerTurn:You",
 		"CantChangeLife":                       "ValidPlayer:valid",
 		"CantAttack":                           "ValidCard:valid Target:valid UnlessDefender:playerprop",
 		"CantBlock":                            "ValidCard:valid",
@@ -207,6 +208,18 @@ func (g *Game) topShown(owner int) (who int) {
 			who |= 1 << x.rc.you
 		}
 		return false
+	})
+	return
+}
+
+// seeker is who makes the choices while a player searches their own library: the
+// player, unless an effect hands that to somebody else, who is then boss.
+func (g *Game) seeker(p int) (who int, boss bool) {
+	who = p
+	g.eachStatic("Continuous", func(l *live) {
+		if l.P.has("ControlOpponentsSearchingLibrary") && g.about(l, "Affected", PlayerRef(p)) {
+			who, boss = l.rc.you, true
+		}
 	})
 	return
 }

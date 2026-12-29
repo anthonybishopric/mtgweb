@@ -125,7 +125,9 @@ func parseCost(s string) (Cost, error) {
 			if part.N == "OriginalHost" {
 				part.N, part.Filter = "1", "OriginalHost"
 			} else if k == "Exert" || k == "Unattach" {
-				part.Filter = "CARDNAME"
+				if part.Filter = "CARDNAME"; isSelf(part.N) {
+					part.N = "1"
+				}
 			}
 			if _, ok := costKinds[k]; !ok {
 				return c, fmt.Errorf("cost %s", k)
@@ -177,7 +179,8 @@ type CardDef struct {
 	Back    bool     // this is the second face
 
 	typeSet map[string]bool
-	base    Chars // characteristics before anything changes them
+	base    Chars  // characteristics before anything changes them
+	away    *Chars // and those it has everywhere but on the battlefield, if they differ
 	subs    map[string]*Ability
 	trigs   map[string]*Trigger
 	stats   map[string]*Static
@@ -401,7 +404,7 @@ func parseFace(src string) (*CardDef, error) {
 			if !ok {
 				d.bad("mana cost symbols")
 			}
-			d.Cost, d.CostStr = c, v
+			d.Cost, d.CostStr = c, strings.ReplaceAll(v, "/", "")
 		case "Types":
 			d.Types = strings.Fields(v)
 		case "PT":
@@ -468,6 +471,9 @@ func (d *CardDef) finish(l lines) {
 	}
 	if d.Is("Aura") && d.Spell == nil {
 		l := "SP$ Attach | ValidTgts$ " + d.enchants()
+		if strings.Contains(l, inGraveyard) {
+			l += " | TgtZone$ Graveyard"
+		}
 		if d.SVars["AttachAILogic"] == "Curse" || d.SVars["AttachAILogic"] == "GainControl" {
 			l += " | Curse$ True"
 		}
@@ -495,6 +501,7 @@ func (d *CardDef) finish(l lines) {
 		}
 	}
 	d.base = d.baseChars()
+	d.away = d.awayChars()
 }
 
 func (d *CardDef) addBasicLandMana(abil *[]string) {
@@ -550,6 +557,8 @@ func builtin(key string) *CardDef {
 		d.SVars["DoExileDying"] = "DB$ ChangeZone | Defined$ ReplacedCard | Destination$ Exile"
 		d.parseRepl("V:ExileDying", "Event$ Moved | ValidCard$ Card.IsRemembered | Origin$ Battlefield | Destination$ Graveyard | ReplaceWith$ DoExileDying", 0)
 		d.parseRepl("V:Fog", "Event$ DamageDone | Prevent$ True | IsCombat$ True", 0)
+		d.SVars["DoExileLeaving"] = "DB$ ChangeZone | Defined$ ReplacedCard | Destination$ Exile"
+		d.parseRepl("V:ExileLeaving", "Event$ Moved | ValidCard$ Card.Self | Origin$ Battlefield | ExcludeDestination$ Exile | ReplaceWith$ DoExileLeaving", 0)
 		d.SVars["DoFlashSac"] = "DB$ SacrificeAll | Defined$ Self"
 		d.parseTrigger("V:FlashSac", "Mode$ Phase | Phase$ Cleanup | Execute$ DoFlashSac", 0)
 		d.SVars["Draw"] = "DB$ Draw"
@@ -581,15 +590,23 @@ func (db *DB) Add(key string, d *CardDef) {
 	db.mu.Lock()
 	defer db.mu.Unlock()
 	d.Token = strings.HasPrefix(key, "token:")
-	d.Key, d.base.Def = key, key
+	d.name(key)
 	db.Cards[key] = d
 	if b := d.Alt; b != nil {
-		b.Key, b.base.Def, b.Token = key+"//2", key+"//2", d.Token
+		b.name(key + "//2")
+		b.Token = d.Token
 		db.Cards[b.Key] = b
 	}
 	if f := d.fuse(); f != nil {
-		f.Key, f.base.Def = key+fused, key+fused
+		f.name(key + fused)
 		db.Cards[f.Key] = f
+	}
+}
+
+// name records the key that a definition is stored under.
+func (d *CardDef) name(key string) {
+	if d.Key, d.base.Def = key, key; d.away != nil {
+		d.away.Def = key
 	}
 }
 
@@ -600,7 +617,10 @@ func (db *DB) Get(key string) *CardDef {
 	if d != nil {
 		return d
 	}
-	if d = builtin(key); d == nil {
+	if d = db.spliced(key); d == nil {
+		d = builtin(key)
+	}
+	if d == nil {
 		return unknownCard
 	}
 	db.mu.Lock()
@@ -645,8 +665,11 @@ func (db *DB) Has(key string) bool { return db.Cards[key] != nil }
 func (db *DB) Closure(keys []string) map[string]string {
 	out := map[string]string{}
 	for len(keys) > 0 {
-		k := scriptKey(keys[0])
-		keys = keys[1:]
+		k, more, _ := strings.Cut(keys[0], splicedOn)
+		if keys = keys[1:]; more != "" {
+			keys = append(keys, strings.Split(more, splicedOn)...)
+		}
+		k = scriptKey(k)
 		d := db.Get(k)
 		if _, seen := out[k]; seen || d == unknownCard {
 			continue

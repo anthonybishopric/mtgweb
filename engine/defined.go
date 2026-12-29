@@ -201,18 +201,29 @@ func (g *Game) playersOf(rc *rctx, rs []Ref, owner bool) (out []Ref) {
 				p = g.ctrlLast(r)
 			}
 		case "s":
-			p = 1 - rc.you // it may have left the stack already
-			for _, it := range g.S.Stack {
-				if it.ID == r.I {
-					p = it.Ctrl
-				}
-			}
+			p = g.whose(r, 1-rc.you)
 		}
 		if x := PlayerRef(p); !slices.Contains(out, x) {
 			out = append(out, x)
 		}
 	}
 	return
+}
+
+// whose is the player who controls something on the stack, or did until it left.
+func (g *Game) whose(r Ref, unknown int) int {
+	if it := g.item(r); it != nil {
+		return it.Ctrl
+	}
+	for i := len(g.S.Past) - 1; i >= 0; i-- {
+		switch e := &g.S.Past[i]; e.Mode {
+		case "SpellCast", "SpellCastOrCopy", "SpellAbilityCast", "AbilityCast", "Countered":
+			if e.Item == r.I {
+				return e.Player
+			}
+		}
+	}
+	return unknown
 }
 
 // targets finds the targets of this part of a spell, or of the nearest one before it that has any.
@@ -387,6 +398,13 @@ func init() {
 					return []Ref{g.ref(id)}
 				}
 			}
+			if rc.it != nil { // it was unattached or sacrificed as a cost
+				for _, r := range rc.it.Paid {
+					if r.K == "c" && g.defKey(r.I) == g.rcDef(rc).Key {
+						return []Ref{r}
+					}
+				}
+			}
 			return nil
 		}, "TriggeredTargets": trigAll(func(e *Event) []Ref { return e.Cards }),
 		"Emerged":                    cast(func(c *Cast) []Ref { return one(c.Fed) }),
@@ -416,7 +434,7 @@ func init() {
 		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
 		"EffectSource": "Self", "DirectRemembered": "Remembered", "Exiled": "Sacrificed", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",
 		"TriggeredSources": "TriggeredTargets", "TriggeredAttackers": "TriggeredTargets", "TriggeredCards": "TriggeredTargets", "TriggerObjectsAttackers": "TriggeredTargets", "TriggerObjectsCards": "TriggeredTargets", "TriggeredCrew": "TriggeredTargets",
-		"SourceController": "You", "ThisTargetedController": "TargetedController", "ParentTargetedController": "ParentTargetController", "SpellTargeted": "Targeted", "TriggeredSourceSA": "TriggeredSpellAbility", "TriggeredExploited": "TriggeredCard", "TriggeredObject": "TriggeredCard", "TriggeredVoter": "TriggeredPlayer", "CardOwner": "SelfOwner", "ChosenCards": "ChosenCard", "TriggeredScryer": "TriggeredPlayer", "ReplacedCards": "ReplacedCard"} {
+		"SourceController": "You", "ThisTargetedController": "TargetedController", "ParentTargetedController": "ParentTargetController", "SpellTargeted": "Targeted", "TriggeredSourceSA": "TriggeredSpellAbility", "TriggeredExploited": "TriggeredCard", "TriggeredObject": "TriggeredCard", "TriggeredVoter": "TriggeredPlayer", "CardOwner": "SelfOwner", "ChosenCards": "ChosenCard", "TriggeredScryer": "TriggeredPlayer", "ReplacedCards": "ReplacedCard", "ReplacedNewCard": "ReplacedCard", "DiscardedCards": "Sacrificed"} {
 		if definedNames[n] == nil {
 			definedNames[n] = compileDefined(n)
 		}
@@ -501,6 +519,8 @@ func (g *Game) players(rc *rctx, a *Ability, def string) (out []int) {
 	rs := g.subjects(rc, a, def)
 	if d, ok := a.P["DefinedPlayer"]; ok {
 		rs = g.defined(rc, d)
+	} else if d, ok := a.P["Defined"]; ok && a.P.has("ValidTgts") && !slices.ContainsFunc([]string{"Player", "Opponent", "Any"}, func(w string) bool { return strings.Contains(a.P["ValidTgts"], w) }) {
+		rs = g.defined(rc, d) // the targets are cards, and this is who does something about them
 	}
 	for _, r := range rs {
 		if r.K == "p" {

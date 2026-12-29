@@ -103,6 +103,42 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			i := g.attackIndex(id)
 			return i >= 0 && slices.ContainsFunc(g.defined(rc, "Remembered"), func(r Ref) bool { return r.K == "c" && g.blocking(r.I) == i })
 		}
+	case "DrawnThisTurn":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&WasDrawn != 0 })
+	case "notExertedThisTurn":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidExert == 0 })
+	case "ControllerControlsMoreLand": // than you
+		return func(g *Game, id int, rc *rctx) bool {
+			lands := func(p int) int { return g.countValid(&rctx{you: p}, "Land.YouCtrl", Battlefield) }
+			return lands(g.lookCtrl(id, rc)) > lands(rc.you)
+		}
+	case "attackingYouOrYourPW", "attackingYouOrYourPWLKI":
+		return func(g *Game, id int, rc *rctx) bool {
+			mine := func(r Ref) bool {
+				return r == PlayerRef(rc.you) || r.K == "c" && g.ctrlLast(r) == rc.you && g.charsLast(r).Is("Planeswalker")
+			}
+			if i := g.attackIndex(id); i >= 0 {
+				return mine(g.S.Attacks[i].Target)
+			}
+			if rc.it == nil || rc.it.Trig == nil || !strings.HasSuffix(p, "LKI") || !slices.ContainsFunc(rc.it.Trig.Cards, func(r Ref) bool { return r.I == id }) {
+				return false
+			}
+			at := false // what it attacked before it left combat
+			g.past("Attacks", func(e *Event) bool {
+				if e.Card.I == id && e.Seq < rc.it.Trig.Seq {
+					at = mine(*e.Target)
+				}
+				return false
+			})
+			return at
+		}
+	case "blockedBySourceLKI":
+		now, _ := f.compileProp("blockedBySource")
+		return func(g *Game, id int, rc *rctx) bool {
+			return now(g, id, rc) || g.lastOf(rc.src) != nil && g.attackIndex(id) >= 0 && g.past("Blocks", func(e *Event) bool { return e.Card.I == rc.src.I && *e.Target == g.ref(id) }) > 0
+		}
+	case "greatestCMC_Artifact", "greatestCMC_Creature":
+		return extreme("greatestCMC", p[len("greatestCMC_"):], nil)
 	case "wasCast":
 		return cs(func(c *Cast) bool { return c.From != NoZone })
 	case "wasCastByYou":
@@ -290,6 +326,12 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			return c != nil && c.From == z && (!you && !own || c.By == rc.you) && (!own || g.S.Cards[id].Owner == rc.you)
 		}
 	}
+	if who, ok := strings.CutPrefix(p, "doesNotShareNameWith "); ok {
+		if t, err := f.compileProp("sharesNameWith " + who); err == nil {
+			return func(g *Game, id int, rc *rctx) bool { return !t(g, id, rc) }
+		}
+		return nil
+	}
 	for _, w := range []string{"DamagedBy", "sharesCreatureTypeWith", "sharesNameWith", "sharesColorWith", "SharesColorWith", "sharesCardTypeWith", "sharesCMCWith", "sharesPermanentTypeWith", "AttachedTo", "EnchantedBy", "EquippedBy", "sharesOwnerWith", "sharesControllerWith"} {
 		who, ok := strings.CutPrefix(p, w)
 		if !ok || who != "" && who[0] != ' ' {
@@ -301,8 +343,13 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		switch who {
 		case "YourGraveyard":
 			who = "ValidGraveyard Card.YouOwn"
-		case "OtherYourBattlefield":
-			who = "Valid Permanent.YouCtrl+Other"
+		case "OtherYourBattlefield": // other than the card in question
+			if t, err := f.compileProp(w + " Valid Permanent.YouCtrl"); err == nil && w == "sharesNameWith" {
+				return func(g *Game, id int, rc *rctx) bool {
+					return t(g, id, rc) && slices.ContainsFunc(g.S.Field, func(x int) bool { return x != id && g.S.Cards[x].Ctrl == rc.you && g.name(x) == g.name(id) })
+				}
+			}
+			return nil
 		case "AnotherThatYouControl":
 			who = "Valid Permanent.YouCtrl"
 		}
@@ -477,6 +524,10 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 		return func(g *Game, p int, _ *rctx) bool { return len(g.S.Players[p].Hand) >= len(g.S.Players[1-p].Hand) }
 	case "isMonarch":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Monarch == p+1 }
+	case "IsRememberedOrController":
+		return func(g *Game, p int, rc *rctx) bool {
+			return slices.Contains(g.playersOf(rc, g.defined(rc, "Remembered"), false), PlayerRef(p))
+		}
 	case "hasInitiative":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Holder == p+1 }
 	case "hasBlessing", "HasBlessing":

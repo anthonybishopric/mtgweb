@@ -130,8 +130,8 @@ func compileNumber(e string) *number {
 	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Amount"); ok {
 		e = "Count$DungeonsCompleted" + r
 	}
-	e = strings.TrimPrefix(e, "CastSA>") // the spell that became this permanent, whose Cast the permanent keeps
-	if e == "Chosen" {                   // as in "cmcEQChosen"
+	e = strings.TrimPrefix(e, "CastSA>")      // the spell that became this permanent, whose Cast the permanent keeps
+	if e == "Chosen" || e == "ChosenNumber" { // as in "cmcEQChosen"
 		e = "Count$ChosenNumber"
 	}
 	base, rest, _ := strings.Cut(e, "/")
@@ -482,11 +482,63 @@ func compileBase(e string) *number {
 				return n
 			}
 		}
+		if p, ok := strings.CutPrefix(arg, "HasProperty"); ok { // how many of them do
+			fl := n.filter("Player." + p)
+			n.f = func(g *Game, rc *rctx) (k int) {
+				for _, r := range g.defined(rc, who) {
+					if r.K == "p" && fl.player(g, r.I, rc) {
+						k++
+					}
+				}
+				return
+			}
+			return n
+		}
+		if r, ok := strings.CutPrefix(arg, "Condition"); ok { // for how many of them a number is so: "ConditionGE3 SpellsCastThisTurn"
+			op, what, _ := strings.Cut(r, " ")
+			f := refNumber(what)
+			if f == nil { // it may be a count that is about "you"
+				c := compileCount(what)
+				n.err, n.uses = c.err, c.uses
+				f = func(g *Game, rc *rctx, r Ref) int { x := *rc; x.you = r.I; return c.f(g, &x) }
+			}
+			if len(op) < 3 {
+				return badNumber(kind + "$" + arg)
+			}
+			n.need(op[2:])
+			n.f = func(g *Game, rc *rctx) (k int) {
+				for _, r := range g.defined(rc, who) {
+					if compare(g, rc, f(g, rc, r), op) {
+						k++
+					}
+				}
+				return
+			}
+			return n
+		}
 		f := overRefs(arg)
 		if f == nil {
 			return badNumber(kind + "$" + arg)
 		}
 		n.f = func(g *Game, rc *rctx) int { return f(g, rc, g.defined(rc, who)) }
+		return n
+	case "TriggerObjectsCurrentCastSpells": // what was cast this turn up to and including the spell that triggered this
+		f, ok := strings.CutPrefix(arg, "Valid ")
+		if !ok {
+			return badNumber(e)
+		}
+		fl := n.filter(f)
+		n.f = func(g *Game, rc *rctx) int {
+			if rc.it == nil || rc.it.Trig == nil {
+				return 0
+			}
+			return g.past("SpellCast", func(e *Event) bool {
+				c := &g.S.Cards[e.Card.I]
+				defer func(was int) { c.Ctrl = was }(c.Ctrl)
+				c.Ctrl = e.Player // whoever cast it controlled it then
+				return e.Seq <= rc.it.Trig.Seq && fl.card(g, e.Card.I, rc)
+			})
+		}
 		return n
 	case "Count":
 		return compileCount(arg)
@@ -504,6 +556,9 @@ func compileBase(e string) *number {
 	}
 	n.f = func(g *Game, rc *rctx) int {
 		rs := who(g, rc)
+		if kind == "Remembered" && strings.HasPrefix(arg, "Valid ") { // the players among them are remembered for something else
+			rs = slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return r.K == "p" })
+		}
 		if kind == "ExiledWith" { // cards that have left exile no longer count
 			rs = slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return g.S.Cards[r.I].Zone != Exile || g.S.Cards[r.I].Z != r.Z })
 		}
@@ -573,7 +628,7 @@ func compileCount(arg string) *number {
 		})
 	case "RememberedSize":
 		return set(func(g *Game, rc *rctx, _, _ *Player) int { return len(g.defined(rc, "Remembered")) })
-	case "ChosenNumber", "RememberedNumber":
+	case "ChosenNumber":
 		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.notes(rc.src).N })
 	case "Domain":
 		return set(func(g *Game, rc *rctx, _, _ *Player) int {
@@ -599,19 +654,15 @@ func compileCount(arg string) *number {
 		if b == 0 {
 			return badNumber("Count$" + arg)
 		}
-		return set(func(g *Game, rc *rctx, _, _ *Player) int {
-			n := 0
-			for _, id := range g.S.Field {
-				if g.S.Cards[id].Ctrl == rc.you {
-					for _, p := range g.def(id).Cost.Pips {
-						if p&b != 0 {
-							n++
-						}
-					}
-				}
-			}
-			return n
-		})
+		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.devotion(rc.you, b, Battlefield) })
+	}
+	if c, ok := strings.CutPrefix(arg, "DevotionDual."); ok { // a symbol that is both colours counts once
+		x, y, _ := strings.Cut(strings.ToLower(c), ".")
+		a, b := colorNames[x], colorNames[y]
+		if a == 0 || b == 0 {
+			return badNumber("Count$" + arg)
+		}
+		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.devotion(rc.you, a|b, Battlefield) })
 	}
 	if o, ok := strings.CutPrefix(arg, "OptCost "); ok {
 		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.castOf(rc).times(o) })

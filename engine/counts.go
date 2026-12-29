@@ -15,7 +15,7 @@ var kept = map[string]bool{}
 func init() {
 	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget CounterAdded
 		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
-		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast`) {
+		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks`) {
 		kept[m] = true
 	}
 }
@@ -185,6 +185,11 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 	case strings.HasPrefix(arg, "YourCounters"):
 		k := arg[12:]
 		return set(func(g *Game, rc *rctx, _, _ *Player) int { return g.playerCounter(rc.you, k) })
+	case strings.HasPrefix(arg, "MostCardName "):
+		n.filter(arg[13:])
+		return flat(func(g *Game, rc *rctx) int {
+			return most(g, rc, arg[13:], func(id int) []string { return []string{g.name(id)} })
+		})
 	case arg == "RememberedNumber":
 		return flat(func(g *Game, rc *rctx) int { return g.notes(rc.src).Vars["RememberedNumber"] })
 	case strings.HasPrefix(arg, "NotedNumber"):
@@ -429,9 +434,11 @@ func (c *Cast) from(t string) (n int) {
 func (g *Game) devotion(p int, col uint8, z Zone) (n int) {
 	for _, id := range g.zoneCards(z) {
 		if g.S.Cards[id].Ctrl == p {
-			for _, x := range g.def(id).Cost.Pips {
-				if x&col != 0 {
-					n++
+			for _, l := range [][]uint8{g.def(id).Cost.Pips, g.def(id).Cost.Two} {
+				for _, x := range l {
+					if x&col != 0 {
+						n++
+					}
 				}
 			}
 		}
@@ -513,6 +520,12 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		return mine("Discarded", f)
 	case "LandsPlayed":
 		return mine("LandPlayed", "")
+	case "SpellsCastThisTurn":
+		return player(func(g *Game, _ *rctx, p int) int { return g.S.Players[p].Spells })
+	case "CardNumAttacksThisTurn":
+		return func(g *Game, _ *rctx, r Ref) int {
+			return g.past("Attacks", func(e *Event) bool { return r.K == "c" && *e.Card == r })
+		}
 	case "AttackersDeclared":
 		return mine("Attacks", f)
 	case "DamageThisTurn":

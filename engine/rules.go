@@ -28,6 +28,7 @@ var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "colors", "last": "flag", "amt": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
+	"getter": "valid", "found": "flag", "notself": "flag",
 }
 
 type eventSpec struct{ spec spec }
@@ -42,7 +43,7 @@ func init() {
 	const counters = "ValidCard:card CounterType:ctype ValidSource,ValidPlayer:source CounterAmount:amt NewCounterAmount:reach "
 	const common = " Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
 	for m, p := range map[string]string{
-		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ManaSpent:spent ManaNotSpent:unspent Phase:nowphase",
+		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself",
 		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by",
 		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount DelayedTriggerDefinedPlayer:onebig Revolt:None",
 		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat",
@@ -153,15 +154,15 @@ func init() {
 	}
 	const how = " ReplaceWith:sub ReplacementResult:Updated|Replaced Layer:CantHappen|Copy|Control|Other ActiveZones:zone Prevent PreventionEffect AlwaysReplace EffectOnly:text Skip ExecuteMode:text "
 	for m, p := range map[string]string{
-		"Moved":         "ValidCard:card ValidLKI:card Origin:from Destination:to Cause:discard Discard:word ExcludeDestination:notto ValidCause,Fizzle:text Adamant:adamant",
+		"Moved":         "ValidCard:card ValidLKI:card Origin:from Destination:to Cause:discard Discard:word ExcludeDestination:notto ValidCause,Fizzle:text Adamant:adamant FoundSearchingLibrary:found",
 		"DamageDone":    "ValidSource:source ValidTarget:target IsCombat:combat DamageAmount:amt DamageTarget:text",
 		"LifeReduced":   "ValidPlayer:player Result:leaves IsDamage:combat",
 		"GainLife":      "ValidPlayer:player",
 		"Draw":          "ValidPlayer:player NotFirstCardInDrawStep:notfirst",
-		"AddCounter":    "ValidCard:card ValidCounterType:ctype ValidSource:actor ValidObject:object ValidCause:text",
+		"AddCounter":    "ValidCard:card ValidCounterType:ctype ValidSource:actor ValidObject:object ValidCause:text ValidPlayer:getter",
 		"CreateToken":   "ValidPlayer:player ValidToken:card",
 		"ProduceMana":   "ValidCard:card ValidActivator,ValidPlayer:player ValidAbility:act",
-		"BeginTurn":     "ValidPlayer:player",
+		"BeginTurn":     "ValidPlayer:player ExtraTurn:alone",
 		"TurnFaceUp":    "ValidCard:card",
 		"Destroy":       "ValidCard:card",
 		"Transform":     "ValidCard:card",
@@ -175,7 +176,7 @@ func init() {
 		"Attached":      "ValidCard:card ValidTarget:target",
 		"RollDice":      "ValidPlayer:player",
 		"Untap":         "ValidCard:card ValidStepTurnToController:You",
-		"Counter":       "ValidCard:card ValidSA:Spell",
+		"Counter":       "ValidCard:card ValidSA:act ValidCause:by",
 		"GameLoss":      "ValidPlayer:player ValidLoseReason:word",
 		"GameWin":       "ValidPlayer:player",
 		"BeginPhase":    "ValidPlayer:player Phase:phase",
@@ -222,6 +223,13 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = g.itemTargets(e.Item, v, rc)
 		case "player":
 			ok = getFilter(v).player(g, e.Player, rc)
+		case "getter": // a player gets counters, not one of their permanents
+			ok = e.Card == nil && getFilter(v).player(g, e.Player, rc)
+		case "found":
+			ok = g.found == (v == "True")
+		case "notself": // something else than this very ability did it
+			by := e.cause
+			ok = by == nil || by.Src != rc.src || by.Def != g.rcDef(rc).Key || !slices.ContainsFunc(by.Parts, func(x Part) bool { return x.Key == "V:"+p["Execute"] })
 		case "firstcombat":
 			ok = g.S.Combats <= 1
 		case "spent", "unspent":
@@ -496,7 +504,7 @@ func (g *Game) trigger(e Event) {
 		}
 	}
 	for _, l := range slices.Clone(s.Lasting) {
-		if s.Turn < l.Turn {
+		if s.Turn < l.Turn || l.Extra && s.Added != l.ID {
 			continue
 		}
 		for _, k := range l.Trigs {
@@ -519,6 +527,9 @@ func (g *Game) pull(t *Trigger, rc rctx, e Event, l *Lasting) bool {
 				return false
 			}
 		}
+	}
+	if g.usedUp(t, "did:"+t.Def.Key+t.Key, &rc) {
+		return false
 	}
 	if g.once != nil {
 		k := t.Def.Key + t.Key + strconv.Itoa(rc.src.I)
@@ -739,6 +750,9 @@ func (g *Game) replace(e *Event) bool {
 		if r.P["Layer"] == "CantHappen" || r.P.is("Skip") {
 			return false
 		}
+		if b := r.Body; b != nil && b.API == "Clone" && r.P.has("Optional") && b.P.has("Choices") && !g.canCopy(&r.rc, b) {
+			continue // what comes with being a copy does not happen either
+		}
 		if v := r.P["Optional"]; v != "" && !g.yes(r.rc.you, "may", g.name(r.rc.src.I)+": "+describe(r.P, r.Body)+"?", r.rc.src, false) {
 			continue
 		}
@@ -770,6 +784,11 @@ func (g *Game) replace(e *Event) bool {
 			return false
 		}
 	}
+}
+
+// canCopy reports whether there is anything for something that enters as a copy to be one of.
+func (g *Game) canCopy(rc *rctx, a *Ability) bool {
+	return slices.ContainsFunc(g.matching(rc, a.P["Choices"], zoneNames[a.P.or("ChoiceZone", "Battlefield")]), func(id int) bool { return id != rc.src.I })
 }
 
 func describe(p Params, a *Ability) string {
@@ -827,6 +846,10 @@ func (g *Game) lift(id int) (from Zone) {
 	c := &s.Cards[id]
 	from = c.Zone
 	o := &s.Players[c.Owner]
+	var notes *Notes
+	if from == StackZone && !g.def(id).IsPermanent() { // what it leaves behind may still ask
+		notes = c.Notes
+	}
 	switch from {
 	case Library:
 		o.Library = remove(o.Library, id)
@@ -854,7 +877,7 @@ func (g *Game) lift(id int) (from Zone) {
 			e.Ref.Z = c.Z
 		}
 	}
-	c.Tapped, c.Sick, c.Dmg, c.DT, c.Counters, c.Att, c.Used, c.Notes, c.Did = false, false, 0, false, nil, nil, nil, nil, 0
+	c.Tapped, c.Sick, c.Dmg, c.DT, c.Counters, c.Att, c.Used, c.Notes, c.Did = false, false, 0, false, nil, nil, nil, notes, 0
 	if from != StackZone {
 		c.Was = nil
 	} else {
@@ -1057,11 +1080,12 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 // chooseHost attaches an Aura that was not cast.
 func (g *Game) chooseHost(id int) {
 	c := &g.S.Cards[id]
-	fl := getFilter(g.def(id).enchants())
+	kind := g.enchanting(id)
+	fl := getFilter(kind)
 	rc := &rctx{src: g.ref(id), you: c.Ctrl}
 	var rs []Ref
-	for _, x := range g.S.Field {
-		if x != id && fl.card(g, x, rc) && !g.protected(x, g.ref(id), false) {
+	for _, x := range g.zoneCards(ternary(strings.Contains(kind, inGraveyard), Graveyard, Battlefield)) {
+		if x != id && fl.card(g, x, rc) && (g.S.Cards[x].Zone != Battlefield || !g.protected(x, g.ref(id), false)) {
 			rs = append(rs, g.ref(x))
 		}
 	}
@@ -1075,6 +1099,32 @@ func (g *Game) chooseHost(id int) {
 	}
 	i := g.chooseRef(Decision{Player: c.Ctrl, Why: "target", Prompt: g.name(id) + ": attach to", Min: 1, Max: 1, Harm: g.def(id).Spell != nil && harmful(g.def(id).Spell)}, rs)[0]
 	c.Att = &i
+}
+
+// inGraveyard is in the enchant ability of an Aura that is put on a card in a graveyard.
+const inGraveyard = "inZoneGraveyard"
+
+// enchanting is the filter for what an Aura can be on now: what its enchant
+// ability was changed to, or else what is printed.
+func (g *Game) enchanting(id int) string {
+	x := g.Chars(id).Extra
+	for i := len(x) - 1; i >= 0; i-- {
+		if f, ok := strings.CutPrefix(x[i].Def, "kw:Enchant:"); ok {
+			f, _, _ = strings.Cut(f, ":")
+			return f
+		}
+	}
+	return g.def(id).enchants()
+}
+
+// hosted reports whether what a permanent is attached to is still there.
+func (g *Game) hosted(id int) bool {
+	a := g.S.Cards[id].Att
+	if a == nil || a.K == "p" || g.onField(*a) {
+		return a != nil
+	}
+	x := &g.S.Cards[a.I]
+	return x.Zone == Graveyard && x.Z == a.Z && strings.Contains(g.enchanting(id), inGraveyard)
 }
 
 func sortedKeys[V any](m map[string]V) []string {
@@ -1304,6 +1354,7 @@ func (g *Game) draw(p, n int) {
 		id := pl.Library[len(pl.Library)-1]
 		g.put(id, Hand, false)
 		pl.Drawn++
+		g.S.Cards[id].Did |= WasDrawn
 		g.fire(Event{Mode: "Drawn", Card: refp(g.ref(id)), Player: p, N: pl.Drawn})
 	}
 }
@@ -1446,6 +1497,8 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 	sc := *g.charsLast(src)
 	if to.K == "c" && g.protected(to.I, src, false) {
 		return 0
+	} else if _, text := g.playerKeywords(to.I); to.K == "p" && g.playerProtected(to.I, src, text, false) {
+		return 0
 	}
 	e := Event{Mode: "DamageDone", Card: &src, Source: &src, Target: &to, N: n, Combat: combat, Player: g.ctrlLast(src)}
 	if !g.replace(&e) {
@@ -1523,6 +1576,18 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		g.excess[to] = v + excess
 	}
 	return
+}
+
+// room is how much damage a source can deal to a permanent before it is more than lethal.
+func (g *Game) room(src Ref, id int) int {
+	n := 1 << 30
+	if c := g.Chars(id); c.Is("Creature") {
+		n = max(0, ternary(g.charsLast(src).Has(Deathtouch), 1, g.lethal(id)))
+	}
+	if g.Chars(id).Is("Planeswalker") {
+		n = min(n, g.S.Cards[id].Counters["LOYALTY"])
+	}
+	return n
 }
 
 func (g *Game) unpreventable(e *Event) bool {
@@ -1760,12 +1825,12 @@ func (g *Game) stateBased() bool {
 		}
 		aura := ch.Is("Aura")
 		if aura || c.Att != nil {
-			ok := c.Att != nil && (c.Att.K == "p" || g.onField(*c.Att))
+			ok := g.hosted(id)
 			if ok && c.Att.K == "c" {
 				host := g.Chars(c.Att.I)
-				ok = !g.protected(c.Att.I, g.ref(id), false) && (aura || host.Is("Creature"))
+				ok = (!g.onField(*c.Att) || !g.protected(c.Att.I, g.ref(id), false)) && (aura || host.Is("Creature"))
 				if aura && ok {
-					ok = getFilter(g.def(id).enchants()).card(g, c.Att.I, &rctx{src: g.ref(id), you: c.Ctrl})
+					ok = getFilter(g.enchanting(id)).card(g, c.Att.I, &rctx{src: g.ref(id), you: c.Ctrl})
 				}
 			}
 			if !ok && aura {

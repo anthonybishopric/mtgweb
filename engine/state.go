@@ -124,6 +124,8 @@ const (
 	WasHit // dealt noncombat damage
 	DidDamage
 	WasTargeted
+	WasDrawn
+	DidExert
 )
 
 // Notes is what a card's own abilities have recorded on it. Notes are shared
@@ -292,8 +294,9 @@ type Lasting struct {
 	Turn  int      `json:"turn,omitempty"` // the first turn it works on
 	Until string   `json:"until"`
 	While *Ref     `json:"while,omitempty"`
-	Name  string   `json:"name,omitempty"` // for an emblem
-	Need  string   `json:"need,omitempty"` // it ends when Item.Own has none of these counters
+	Name  string   `json:"name,omitempty"`  // for an emblem
+	Extra bool     `json:"extra,omitempty"` // it waits for the phase that was added together with it, see State.Added
+	Need  string   `json:"need,omitempty"`  // it ends when Item.Own has none of these counters
 	TS    int      `json:"ts"`
 }
 
@@ -357,6 +360,8 @@ type State struct {
 	Combats int     `json:"combats,omitempty"` // combat phases begun this turn
 	More    []Extra `json:"more,omitempty"`    // phases that have been added to this turn
 	Queue   []Phase `json:"queue,omitempty"`   // where the turn goes on, if not to the next phase in order
+	Lead    []int   `json:"lead,omitempty"`    // for each phase in Queue, the lasting effect that was added with it, or 0
+	Added   int     `json:"added,omitempty"`   // the same for the current phase
 	First   int     `json:"first,omitempty"`   // who took the first turn
 
 	Commanders []Commander `json:"commanders,omitempty"`
@@ -367,6 +372,7 @@ type State struct {
 type Extra struct {
 	After Phase   `json:"after"`
 	Then  []Phase `json:"then"`
+	With  int     `json:"with,omitempty"` // the lasting effect that waits for the first of them
 }
 
 func cp[T any](s []T) []T {

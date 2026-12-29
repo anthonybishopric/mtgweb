@@ -20,6 +20,7 @@ const (
 
 	snowMana  uint8 = 1 << 6 // in a pip: snow mana is needed; in a unit: it is from a snow source
 	phyrexian uint8 = 1 << 7 // in a pip: 2 life will do instead
+	onlyPips  uint8 = 1 << 7 // in a unit: it cannot pay for generic mana
 )
 
 const manaLetters = "WUBRGC"
@@ -59,7 +60,7 @@ func parseManaSymbol(s string, m *ManaCost) bool {
 		m.X++
 		return true
 	}
-	if len(s) == 0 || len(s) > 3 {
+	if s = strings.ReplaceAll(s, "/", ""); len(s) == 0 || len(s) > 3 {
 		return false
 	}
 	var pip uint8
@@ -106,6 +107,9 @@ func ParseManaCost(s string) (ManaCost, bool) {
 
 const colorIdentity = "Combo ColorIdentity"
 
+// eachColor is one mana of each colour among some permanents or cards.
+const eachColor = "Special EachColorAmong_"
+
 // parseProduced returns the units of mana an ability makes, each as the set of
 // colours that unit may be.
 func parseProduced(s string) ([]uint8, bool) {
@@ -114,6 +118,10 @@ func parseProduced(s string) ([]uint8, bool) {
 	}
 	if s == colorIdentity { // see makes, which knows whose
 		return []uint8{AnyColor}, true
+	}
+	if who, ok := strings.CutPrefix(s, eachColor); ok { // likewise
+		_, err := definedFunc(who)
+		return []uint8{AnyColor}, err == nil
 	}
 	combo := strings.HasPrefix(s, "Combo ")
 	var out []uint8
@@ -197,6 +205,12 @@ func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left 
 			loose = append(loose, 1<<c)
 		}
 	}
+	any := func(us []uint8) (n int) { // how many of these can pay for generic mana
+		for _, u := range us {
+			n += int(1 - u>>7)
+		}
+		return
+	}
 	budget := 4000
 	var dfs func(i int) bool
 	dfs = func(i int) bool {
@@ -206,15 +220,15 @@ func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left 
 		if i == len(pips) {
 			was, had := slices.Clone(spent), loose
 			for _, in := range [][]int{order, most} {
-				need := cost.Generic - len(loose)
+				need := cost.Generic - any(loose)
 				for _, k := range in {
 					if need <= 0 {
 						break
 					}
-					if !busy(k) {
+					if n := any(srcs[k].units); n > 0 && !busy(k) {
 						spent[k] = true
 						loose = append(slices.Clip(loose), srcs[k].units...)
-						need -= len(srcs[k].units)
+						need -= n
 					}
 				}
 				if need <= 0 {
@@ -264,11 +278,13 @@ func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left 
 	if !dfs(0) {
 		return nil, pool, false
 	}
-	// Generic mana is paid from the loose units, least flexible first.
-	sort.SliceStable(loose, func(a, b int) bool { return bits.OnesCount8(loose[a]&^snowMana) < bits.OnesCount8(loose[b]&^snowMana) })
+	// Generic mana is paid from the loose units, least flexible first. What cannot
+	// pay for it is lost if it is left over, as the pool does not know of that.
+	stiff := func(u uint8) int { return bits.OnesCount8(u&^(snowMana|onlyPips)) + int(u>>7)*8 }
+	sort.SliceStable(loose, func(a, b int) bool { return stiff(loose[a]) < stiff(loose[b]) })
 	left = [6]int{}
 	for _, u := range loose[cost.Generic:] {
-		if u &^= snowMana; u != 0 {
+		if u &^= snowMana; u != 0 && u&onlyPips == 0 {
 			left[bits.TrailingZeros8(u)]++
 		}
 	}

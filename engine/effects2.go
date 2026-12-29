@@ -29,6 +29,12 @@ var shorthand = map[string]func(d *CardDef, p Params){
 			p["CounterType"] = "P1P1"
 		}
 	},
+	"AddPhase": func(d *CardDef, p Params) { // what its trigger does is written here rather than there
+		n, ok := p["ExtraPhaseDelayedTrigger"]
+		if do := p["ExtraPhaseDelayedTriggerExecute"]; ok && do != "" && !strings.Contains(d.SVars[n], "Execute$") {
+			d.SVars[n] += " | Execute$ " + do
+		}
+	},
 	"ChooseType": func(_ *CardDef, p Params) { p["Type"] = strings.ReplaceAll(p["Type"], " ", "_") },
 	"StoreSVar": func(d *CardDef, p Params) {
 		x := p["Expression"]
@@ -148,7 +154,7 @@ func init() {
 			}
 		}
 	})
-	api("MustBlock", "DefinedAttacker:who Duration:dur Choices:valid", func(g *Game, rc *rctx, a *Ability) {
+	api("MustBlock", "DefinedAttacker:who Duration:dur Choices:valid BlockAllDefined", func(g *Game, rc *rctx, a *Ability) {
 		for _, atk := range g.defined(rc, a.P.or("DefinedAttacker", "Self")) {
 			for _, id := range g.permanents(rc, a, "Targeted") {
 				if atk.K == "c" {
@@ -176,12 +182,15 @@ func init() {
 		} else if after >= BeginCombat && after < EndCombat {
 			after = EndCombat
 		}
-		for range g.amount(rc, a.P.or("NumPhases", "1")) {
-			g.S.More = append(g.S.More, Extra{After: after, Then: then})
-		}
+		with := 0
 		if t := a.P["ExtraPhaseDelayedTrigger"]; t != "" {
 			it := g.laterItem(rc, a)
-			g.last(Lasting{Item: it, Trigs: []string{"V:" + t}, Once: true, Turn: g.S.Turn, Until: "eot"})
+			g.last(Lasting{Item: it, Trigs: []string{"V:" + t}, Once: true, Turn: g.S.Turn, Until: "eot", Extra: true})
+			with = g.S.Lasting[len(g.S.Lasting)-1].ID
+		}
+		for range g.amount(rc, a.P.or("NumPhases", "1")) {
+			g.S.More = append(g.S.More, Extra{After: after, Then: then, With: with})
+			with = 0
 		}
 	})
 	api("SkipPhase", "Step,Phase:Untap|Upkeep|Draw|Main1|Main2|BeginCombat|Combat|Main Duration:dur", func(g *Game, rc *rctx, a *Ability) {
@@ -206,7 +215,7 @@ func init() {
 		if s.Cards[rc.src.I].Zone == StackZone {
 			g.put(rc.src.I, Exile, false)
 		}
-		s.Stack, s.Waiting, s.Attacks, s.More, s.Queue = nil, nil, nil, nil, nil
+		s.Stack, s.Waiting, s.Attacks, s.More, s.Queue, s.Lead = nil, nil, nil, nil, nil, nil
 		s.Phase, s.Began = Cleanup, false
 	})
 	api("EndCombatPhase", "Optional:optional", func(g *Game, rc *rctx, a *Ability) {

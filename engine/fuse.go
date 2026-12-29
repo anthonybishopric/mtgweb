@@ -2,6 +2,7 @@ package engine
 
 import (
 	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -16,6 +17,14 @@ func scriptKey(k string) string {
 	return strings.TrimSuffix(strings.TrimSuffix(k, "//2"), fused)
 }
 
+// rename gives a line of a script another name everywhere it is meant, which is
+// not where the same word says what kind of effect something is.
+func rename(script, from, to string) string {
+	return regexp.MustCompile(`((?:Mode|Event|SP|AB|DB)\$ )?\b`+regexp.QuoteMeta(from)+`\b`).ReplaceAllStringFunc(script, func(m string) string {
+		return ternary(m == from, to, m)
+	})
+}
+
 func (d *CardDef) fuse() *CardDef {
 	if _, ok := d.kwArg("Fuse"); !ok || d.Alt == nil || d.Back {
 		return nil
@@ -23,7 +32,7 @@ func (d *CardDef) fuse() *CardDef {
 	front, back, _ := strings.Cut(d.Raw, "\nALTERNATE")
 	for n, v := range d.Alt.SVars {
 		if w, ok := d.SVars[n]; ok && w != v {
-			back = regexp.MustCompile(`\b`+regexp.QuoteMeta(n)+`\b`).ReplaceAllString(back, n+"Second")
+			back = rename(back, n, n+"Second")
 		}
 	}
 	var out []string
@@ -62,5 +71,50 @@ func (d *CardDef) fuse() *CardDef {
 	f.CostStr = d.CostStr + " " + d.Alt.CostStr
 	f.Colors = d.Colors | d.Alt.Colors
 	f.base = f.baseChars()
+	return f
+}
+
+// A card spliced onto a spell adds its instructions to it, for that time only.
+// Such a spell is a definition of its own too, named after both cards.
+
+const splicedOn = "//+"
+
+// spliced makes the definition that a key such as "Glacial Ray//+Desperate
+// Ritual" names, or nil. V:Splice1 and so on are what each spliced card adds.
+func (db *DB) spliced(key string) *CardDef {
+	ks := strings.Split(key, splicedOn)
+	if len(ks) == 1 {
+		return nil
+	}
+	d := db.Get(ks[0])
+	src, _, _ := strings.Cut(d.Raw, "\nALTERNATE")
+	var also []string
+	for i, k := range ks[1:] {
+		x := db.Get(k)
+		if d == unknownCard || x.Spell == nil {
+			return nil
+		}
+		nth := strconv.Itoa(i + 1)
+		add, _, _ := strings.Cut(x.Raw, "\nALTERNATE")
+		for n := range x.SVars { // each card's amounts and effects are its own
+			add = rename(add, n, n+"Spliced"+nth)
+		}
+		for _, l := range strings.Split(add, "\n") {
+			if a, ok := strings.CutPrefix(l, "A:"); ok {
+				src += "\nSVar:Splice" + nth + ":" + a
+				also = append(also, "Splice"+nth)
+			} else if strings.HasPrefix(l, "SVar:") {
+				src += "\n" + l
+			}
+		}
+	}
+	f, err := parseFace(src)
+	if err != nil {
+		return nil
+	}
+	for _, n := range also {
+		f.parseAbility("V:"+n, f.SVars[n], 0)
+	}
+	f.name(key)
 	return f
 }

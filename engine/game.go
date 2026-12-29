@@ -84,6 +84,7 @@ type Game struct {
 	actor   int             // who is putting counters on things
 	busy    map[string]bool // the replacement effects being applied
 	now     *Item           // what is resolving
+	found   bool            // what is moving was found by searching its owner's library
 	excess  map[Ref]int     // damage beyond what was lethal, while an effect wants to know
 }
 
@@ -510,7 +511,7 @@ func (g *Game) beginPhase() {
 			}
 		}
 		me.Prev, me.Now = me.Now, s.Turn
-		s.Past, s.Combats, s.More, s.Queue = nil, 0, nil, nil
+		s.Past, s.Combats, s.More, s.Queue, s.Lead = nil, 0, nil, nil, nil
 		for i := range s.Players {
 			p := &s.Players[i]
 			p.SpellsWas, p.LostWas = p.Spells, p.Lost
@@ -624,7 +625,7 @@ func (g *Game) nextPhase() {
 			}
 		}
 	}
-	s.Began, s.Taps = false, nil
+	s.Began, s.Taps, s.Added = false, nil, 0
 	g.touch()
 	was := s.Phase
 	defer func() {
@@ -656,6 +657,7 @@ func (g *Game) nextPhase() {
 		s.Phase = Untap
 		s.Turn++
 		for range 50 {
+			before := s.Active
 			next, extra := 1-s.Active, false
 			for _, p := range []int{s.Active, 1 - s.Active} {
 				if s.Players[p].Extra > 0 {
@@ -669,11 +671,14 @@ func (g *Game) nextPhase() {
 				s.Players[next].Skip--
 				continue
 			}
-			if g.replace(&Event{Mode: "BeginTurn", Player: next}) {
+			if g.replace(&Event{Mode: "BeginTurn", Player: next, Alone: extra}) { // Alone here means "an extra one"
 				if extra {
 					s.Players[next].Extras++
 				}
 				break
+			}
+			if extra { // turns go on as if it had not been there
+				s.Active = before
 			}
 		}
 		me := &s.Players[s.Active]
@@ -686,17 +691,28 @@ func (g *Game) nextPhase() {
 // detour sends the turn to phases that have been added to it.
 func (g *Game) detour(after Phase) {
 	s := g.S
-	if i := slices.IndexFunc(s.More, func(x Extra) bool { return x.After == after }); i >= 0 {
-		q := slices.Clone(s.More[i].Then)
-		if len(s.Queue) == 0 {
-			q = append(q, s.Phase)
+	var q []Phase
+	var with []int
+	for _, x := range s.More {
+		if x.After == after { // the last to be added comes first
+			w := make([]int, len(x.Then))
+			w[0] = x.With
+			q, with = append(slices.Clone(x.Then), q...), append(w, with...)
 		}
-		s.Queue = append(q, s.Queue...)
-		s.More = slices.Delete(slices.Clone(s.More), i, i+1)
+	}
+	if q != nil {
+		if len(s.Queue) == 0 {
+			q, with = append(q, s.Phase), append(with, 0)
+		}
+		s.Queue, s.Lead = append(q, s.Queue...), append(with, s.Lead...)
+		s.More = slices.DeleteFunc(slices.Clone(s.More), func(x Extra) bool { return x.After == after })
 	}
 	if len(s.Queue) > 0 {
 		s.Phase = s.Queue[0]
 		s.Queue = slices.Clone(s.Queue[1:])
+		if len(s.Lead) > 0 {
+			s.Added, s.Lead = s.Lead[0], slices.Clone(s.Lead[1:])
+		}
 	}
 }
 
@@ -1060,7 +1076,7 @@ func (g *Game) canActivate(p, id int, a *Ability, slow bool) bool {
 		a.P.is("ActivationFirstCombat") && g.S.Combats > 1 || a.P.is("ActivationAfterBlockers") && (g.S.Phase < Blockers || g.S.Phase > EndCombat) {
 		return false
 	}
-	if pw && c.Used["loyalty"] >= g.loyalties(id) || a.P.is("Exhaust") && c.Used["once:"+key] > 0 || a.P.is("Boast") && (c.Did&DidAttack == 0 || c.Used[key] > 0) {
+	if pw && c.Used["loyalty"] >= g.loyalties(id) || a.P.is("Exhaust") && c.Used["once:"+key] > 0 || a.P.is("Boast") && (c.Did&DidAttack == 0 || c.Used[key] >= g.activations(p, id, a)) {
 		return false
 	}
 	if (a.Cost.Tap && c.Tapped || a.Cost.Untap && !c.Tapped) || (a.Cost.Tap || a.Cost.Untap) && c.Sick && g.Chars(id).Is("Creature") && !g.Chars(id).Has(Haste) && !g.restricted("ActivateAbilityAsIfHaste", id) {
@@ -1107,6 +1123,18 @@ func (g *Game) loyalties(id int) int {
 				n = max(n, 2)
 			}
 			n += g.amount(&l.rc, l.P.or("Additional", "0"))
+		}
+	})
+	return n
+}
+
+// activations is how often an ability that can be activated once a turn may be.
+func (g *Game) activations(p, id int, a *Ability) int {
+	n := 1
+	g.eachStatic("Activations", func(l *live) {
+		if g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidPlayer", PlayerRef(p)) && (!l.P.has("PlayerTurn") || g.S.Active == l.rc.you) &&
+			g.actOK(l.P["ValidSA"], act{id: id, d: a.Def, a: a, kind: "Activated", by: p}, &l.rc) {
+			n = max(n, g.amount(&l.rc, l.P["MinLimit"]))
 		}
 	})
 	return n
@@ -1553,6 +1581,22 @@ func (g *Game) legalTargets(rc *rctx, a *Ability) (out []Ref) {
 			})
 		}()
 	}
+	if w, ok := a.P["TargetsWithControllerProperty"]; ok { // no more than there are cards in its controller's graveyard
+		defer func() {
+			out = slices.DeleteFunc(out, func(r Ref) bool {
+				id, p := r.I, 0
+				if r.K == "p" {
+					return true
+				} else if r.K == "s" {
+					it := g.item(r)
+					id, p = it.Src.I, it.Ctrl
+				} else {
+					p = g.S.Cards[id].Ctrl
+				}
+				return ternary(strings.HasPrefix(w, "power"), g.Chars(id).P, g.CMC(id)) > len(g.S.Players[p].Grave)
+			})
+		}()
+	}
 	fl := getFilter(a.P["ValidTgts"])
 	if t := a.P["TargetType"]; t != "" || a.API == "Counter" {
 		for _, it := range g.S.Stack {
@@ -1583,7 +1627,7 @@ func (g *Game) legalTargets(rc *rctx, a *Ability) (out []Ref) {
 		}
 	}
 	for p := range g.S.Players {
-		if fl.player(g, p, rc) && !g.untargetable(PlayerRef(p), rc) {
+		if fl.player(g, p, rc) && !g.untargetable(PlayerRef(p), rc) && !g.playerSafe(p, rc.src, rc.you) {
 			out = append(out, PlayerRef(p))
 		}
 	}
@@ -1616,6 +1660,39 @@ func (g *Game) untargetable(r Ref, rc *rctx) bool {
 		}
 		return g.about(l, "ValidTarget", r) && g.about(l, "ValidSource", rc.src) && g.about(l, "Activator", PlayerRef(rc.you))
 	})
+}
+
+// playerSafe reports whether hexproof, shroud or protection keeps something that
+// player by controls from targeting player p.
+func (g *Game) playerSafe(p int, src Ref, by int) bool {
+	kw, text := g.playerKeywords(p)
+	return kw&Shroud != 0 || kw&Hexproof != 0 && by != p || g.playerProtected(p, src, text, by != p)
+}
+
+// playerProtected reports whether player p has protection from a source or, if
+// that is asked for, hexproof from it.
+func (g *Game) playerProtected(p int, src Ref, text []string, hexproof bool) bool {
+	return src.K == "c" && slices.ContainsFunc(text, func(t string) bool {
+		x, ok := protectionFrom(t)
+		return ok && (hexproof || !x.hexproof) && g.keepsOff(x, src, &rctx{src: src, you: p})
+	})
+}
+
+// playerKeywords are the keywords that a player has been given.
+func (g *Game) playerKeywords(p int) (kw KW, text []string) {
+	for i := range g.S.Effects {
+		if e := &g.S.Effects[i]; e.Ref == PlayerRef(p) {
+			kw, text = kw|e.KW, append(text, e.Text...)
+		}
+	}
+	g.anyStatic("Continuous", func(l *live) bool {
+		if v, ok := l.P["AddKeyword"]; ok && l.P.has("Affected") && g.about(l, "Affected", PlayerRef(p)) && g.staticOn(&l.rc, l.P) {
+			k, t, _ := splitKeywords(v)
+			kw, text = kw|k, append(text, t...)
+		}
+		return false
+	})
+	return
 }
 
 func (g *Game) canTarget(id int, rc *rctx) bool {

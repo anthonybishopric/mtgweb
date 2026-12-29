@@ -135,12 +135,20 @@ func (g *Game) resolveTop() {
 		if t.Def.Ability(it.TKey) == nil && !t.P.is("NoResolvingCheck") && !g.presentOK(rc, t.P) {
 			return
 		}
+		once := "did:" + it.Def + it.TKey // "do this only once each turn"
+		if g.usedUp(t, once, rc) {
+			return
+		}
 		if w, ok := t.P["OptionalDecider"]; ok {
 			for _, r := range g.defined(rc, ternary(w == "True", "You", w)) {
 				if r.K == "p" && !g.yes(r.I, "may", strings.ReplaceAll(t.P.or("TriggerDescription", d.Name+": use it?"), "CARDNAME", d.Name), it.Src, false) {
 					return
 				}
 			}
+		}
+		if t.P.has("ResolvedLimit") {
+			c := &g.S.Cards[it.Src.I]
+			c.Used = bump(c.Used, once)
 		}
 	}
 	if len(it.Parts) > 0 && it.Kind == "trigger" {
@@ -156,6 +164,12 @@ func (g *Game) resolveTop() {
 	}
 	g.runParts(&it, 0)
 	g.now = nil
+}
+
+// usedUp reports whether a trigger has done all that it can do in a turn.
+func (g *Game) usedUp(t *Trigger, key string, rc *rctx) bool {
+	n, ok := t.P["ResolvedLimit"]
+	return ok && g.S.Cards[rc.src.I].Used[key] >= g.amount(rc, n)
 }
 
 // rebound exiles a spell as it resolves, to be cast again at its controller's next upkeep.
@@ -233,7 +247,7 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 
 // runParts runs an item's effects from the given one on.
 func (g *Game) runParts(it *Item, from int) {
-	defer func(was int) { g.actor = was }(g.actor)
+	defer func(was int, now *Item) { g.actor, g.now = was, now }(g.actor, g.now)
 	for i := from; i < len(it.Parts); i++ {
 		a := g.DB.Get(it.Def).Ability(it.Parts[i].Key)
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: it, part: i}

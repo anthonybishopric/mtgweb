@@ -171,6 +171,7 @@ type permission struct {
 	cost  string // instead of the mana cost: "free", a cost, or "" for no change
 	any   bool   // mana of any type can be spent on it
 	raise string // paid as well
+	exile bool   // it is exiled when it leaves the stack
 }
 
 func (g *Game) permissions(p, id int) (out []permission) {
@@ -186,7 +187,7 @@ func (g *Game) permissions(p, id int) (out []permission) {
 		if l.P.has("MayPlayPlayer") && c.Owner != p {
 			return false
 		}
-		m := permission{key: "may" + l.Def.Key + "|" + l.Key, src: l.rc.src.I, any: l.P.is("MayPlayIgnoreColor") || l.P.is("MayPlayIgnoreType")}
+		m := permission{key: "may" + l.Def.Key + "|" + l.Key, src: l.rc.src.I, any: l.P.is("MayPlayIgnoreColor") || l.P.is("MayPlayIgnoreType"), exile: l.P.has("ReplaceGraveyard")}
 		if l.rc.it != nil {
 			m.key += strconv.Itoa(l.rc.it.Eff)
 		}
@@ -203,7 +204,9 @@ func (g *Game) permissions(p, id int) (out []permission) {
 				m.raise = strconv.Itoa(g.amount(&l.rc, m.raise))
 			}
 		}
-		if !slices.ContainsFunc(out, func(x permission) bool { return x.cost == m.cost && x.any == m.any && x.raise == m.raise }) {
+		if !slices.ContainsFunc(out, func(x permission) bool {
+			return x.cost == m.cost && x.any == m.any && x.raise == m.raise && x.exile == m.exile
+		}) {
 			out = append(out, m)
 		}
 		return false
@@ -706,7 +709,7 @@ func (g *Game) optCosts(p, id int, d *CardDef) (out []optCost) {
 var readOnCast = map[string]string{ // to the kinds of their arguments
 	"Kicker": "cost,cost", "Multikicker": "cost", "Buyback": "cost", "Entwine": "cost", "Bargain": "", "Strive": "cost", "Escalate": "cost", "Fuse": "", "Offering": "valid", "Rebound": "", "Spree": "", "Tiered": "",
 	"AlternateAdditionalCost": "cost,cost,cost,cost", "MayFlashCost": "cost", "Convoke": "", "Improvise": "", "Delve": "", "Affinity": "valid,text", "Undaunted": "", "Teamwork": "num", "MayEffectFromOpeningHand": "text,text",
-	"Flashback": "cost", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Emerge": "cost",
+	"Splice": "valid,cost", "Flashback": "cost", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Emerge": "cost",
 	"Spectacle": "cost", "Surge": "cost", "Prowl": "cost", "Freerunning": "cost", "Web-slinging": "cost", "More Than Meets the Eye": "cost", "Bestow": "cost", "Sneak": "cost", "Prototype": "cost,text,text",
 }
 
@@ -735,6 +738,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		i, _ := strconv.Atoi(n)
 		m := g.permissions(p, id)[i]
 		raise = m.raise
+		w.Exile = w.Exile || m.exile
 		if m.src >= 0 {
 			s.Cards[m.src].Used = bump(s.Cards[m.src].Used, m.key)
 			info.Via = m.src + 1
@@ -743,11 +747,11 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	alts := g.alternates(p, id, d)
 	sp := &spend{id: id, d: d, w: w}
 	it := Item{Kind: "spell", Def: d.Key, Ctrl: p, Exile: w.Exile, Text: d.Name}
-	as := s.Cards[id].As
+	as, drawn := s.Cards[id].As, s.Cards[id].Did&WasDrawn
 	down := altCosts[w.How].down
 	g.put(id, StackZone, false)
 	c := &s.Cards[id]
-	c.Ctrl, c.Side, c.As, c.Cast = p, w.Side, as, info
+	c.Ctrl, c.Side, c.As, c.Cast, c.Did = p, w.Side, as, info, drawn
 	if w.How == "Fuse" {
 		c.As = d.Key
 	}
@@ -844,6 +848,9 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		it.Def = d.Key
 	case d.Spell != nil:
 		g.buildParts(&it, d.Spell, cancel)
+		if x, ok := g.splice(&it, d, cost, sp, cancel); ok {
+			cost = x
+		}
 	}
 	if w.How == "Awaken" {
 		g.buildParts(&it, d.Ability("V:KwAwaken"), cancel)
@@ -876,8 +883,44 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	g.expend(p, r.n)
 	if needFlash {
 		if _, ok := g.kwArg(id, d, "MayFlashSac"); ok {
-			g.last(Lasting{Item: Item{Kind: "trigger", Def: "rules", Src: it.Src, Ctrl: p, Text: d.Name + " trigger"}, Trigs: []string{"V:FlashSac"}, Once: true, Turn: s.Turn, Until: "perm"})
+			was := it.Src
+			was.Z++ // the permanent that it becomes
+			g.last(Lasting{Item: Item{Kind: "trigger", Def: "rules", Src: was, Ctrl: p, Text: d.Name + " trigger"}, Trigs: []string{"V:FlashSac"}, Once: true, Turn: s.Turn, Until: "perm"})
 		}
+	}
+}
+
+// splice lets a player reveal cards from their hand to add their instructions to
+// a spell that is being cast. It returns the cost with what that takes.
+func (g *Game) splice(it *Item, d *CardDef, cost Cost, sp *spend, cancel bool) (Cost, bool) {
+	p := it.Ctrl
+	used := []int{it.Src.I}
+	for {
+		var can []int
+		costs := map[int]Cost{}
+		for _, id := range g.S.Players[p].Hand {
+			arg, ok := g.kwArg(id, g.def(id), "Splice")
+			onto, text, _ := strings.Cut(arg, ":")
+			if !ok || slices.Contains(used, id) || !slices.ContainsFunc(strings.Split(onto, ","), d.Is) || !g.targetable(p, it.Src.I, g.def(id).Spell, true) {
+				continue
+			}
+			x, err := g.def(id).costOf(text)
+			if err != nil || !g.canPay(p, it.Src.I, g.adjust(p, it.Src.I, d, nil, cost.plus(x), it), sp) {
+				continue
+			}
+			can, costs[id] = append(can, id), cost.plus(x)
+		}
+		if len(can) == 0 {
+			return cost, len(used) > 1
+		}
+		got := g.chooseFrom(Decision{Player: p, Why: "splice", Prompt: d.Name + ": splice a card onto it?", Max: 1, Cancel: cancel, Source: &it.Src}, can)
+		if len(got) == 0 {
+			return cost, len(used) > 1
+		}
+		used, cost = append(used, got[0]), costs[got[0]]
+		g.reveal(p, got, 0)
+		it.Def += splicedOn + g.defKey(got[0])
+		g.buildParts(it, g.DB.Get(it.Def).Ability("V:Splice"+strconv.Itoa(len(used)-1)), cancel)
 	}
 }
 

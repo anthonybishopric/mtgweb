@@ -109,11 +109,13 @@ Companions are not supported. To add another cube, or bring one up to date:
 
 ## Limits
 
-- **31,051 of 34,450 cards (90%) are playable**, and on average 93% of
+- **31,242 of 34,450 cards (91%) are playable**, and on average 93% of
   each booster set (all of Star Trek, the latest). The importer drops any card that uses a
   feature the engine lacks, rather than let it misbehave; boosters leave those
   cards out. To see why cards of a set are missing:
   `go run ./cmd/forge-import -forge ../forge -why BLB`
+- Of EDHREC's thousand most played cards (December 2026), the 999 that were checked are
+  all playable, and `engine/edhrec_test.go` plays those that needed new rules.
 - Playable means that every feature a card uses is implemented, not that every
   card has been tested. If one crashes the rules, the server logs it and the game
   goes on without that effect.

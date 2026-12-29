@@ -135,9 +135,33 @@ func (g *Game) Chars(id int) *Chars {
 		g.recompute()
 	}
 	if g.S.Cards[id].Zone != Battlefield && !g.off[id] {
-		return &g.def(id).base
+		return g.def(id).elsewhere()
 	}
 	return &g.ch[id]
+}
+
+// awayChars is what "as long as this isn't on the battlefield" makes of a card.
+func (d *CardDef) awayChars() *Chars {
+	for _, s := range d.Statics {
+		if s.P["ExcludeZone"] != "Battlefield" {
+			continue
+		}
+		c := d.base
+		c.Types = union(c.Types, names(s.P["AddType"]))
+		c.P, _ = strconv.Atoi(s.P["SetPower"])
+		c.T, _ = strconv.Atoi(s.P["SetToughness"])
+		c.BP = c.P
+		return &c
+	}
+	return nil
+}
+
+// elsewhere is what a card is like off the battlefield, before anything changes it.
+func (d *CardDef) elsewhere() *Chars {
+	if d.away != nil {
+		return d.away
+	}
+	return &d.base
 }
 
 // change gives the characteristics of a card to be altered. Those of a card off
@@ -147,7 +171,7 @@ func (g *Game) alter(id int) *Chars {
 		if g.off == nil {
 			g.off = map[int]bool{}
 		}
-		g.off[id], g.ch[id] = true, g.def(id).base
+		g.off[id], g.ch[id] = true, *g.def(id).elsewhere()
 	}
 	return &g.ch[id]
 }
@@ -211,7 +235,7 @@ func (g *Game) recompute() {
 			if g.ch[id].NoAbil {
 				break
 			}
-			if zoneIn(x.P.or("EffectZone", "Battlefield"), Battlefield) {
+			if zoneIn(x.P.or("EffectZone", "Battlefield"), Battlefield) && !x.P.has("ExcludeZone") {
 				g.live = append(g.live, live{x, rctx{src: g.ref(id), you: c.Ctrl, def: x.Def}, c.TS, id})
 			}
 		}
@@ -321,10 +345,10 @@ func (g *Game) recompute() {
 			}
 			for _, id := range g.affected(x) {
 				if v, ok := p["SetPower"]; ok {
-					g.alter(id).P = g.amount(&x.l.rc, v)
+					g.alter(id).P = g.amountFor(x.l, v, id)
 				}
 				if v, ok := p["SetToughness"]; ok {
-					g.alter(id).T = g.amount(&x.l.rc, v)
+					g.alter(id).T = g.amountFor(x.l, v, id)
 				}
 			}
 		}
@@ -353,8 +377,12 @@ func (g *Game) recompute() {
 			continue
 		}
 		if p := x.l.P; p.has("AddPower") || p.has("AddToughness") {
-			dp, dt := g.amount(&x.l.rc, p.or("AddPower", "0")), g.amount(&x.l.rc, p.or("AddToughness", "0"))
+			p, t := p.or("AddPower", "0"), p.or("AddToughness", "0")
+			dp, dt := g.amount(&x.l.rc, p), g.amount(&x.l.rc, t)
 			for _, id := range g.affected(x) {
+				if perCard(p) || perCard(t) {
+					dp, dt = g.amountFor(x.l, p, id), g.amountFor(x.l, t, id)
+				}
 				g.alter(id).P += dp
 				g.alter(id).T += dt
 			}
@@ -365,6 +393,19 @@ func (g *Game) recompute() {
 			c.P, c.T = c.T, c.P
 		}
 	}
+}
+
+// perCard reports whether an amount is worked out anew for each card that an
+// effect applies to, which Forge says by calling it AffectedX.
+func perCard(v string) bool { return strings.HasPrefix(strings.TrimLeft(v, "+-"), "Affected") }
+
+// amountFor is an amount in a static ability as it is for one of the cards it applies to.
+func (g *Game) amountFor(l *live, v string, id int) int {
+	rc := l.rc
+	if perCard(v) {
+		rc.def, rc.src = g.rcDef(&l.rc), g.ref(id)
+	}
+	return g.amount(&rc, v)
 }
 
 // sizeCounter reads counters such as P1P1, M1M1 or P0P2.
@@ -603,6 +644,9 @@ func (g *Game) changeAbilities(x *change) {
 				for _, id := range g.matching(&x.l.rc, f, zoneNames[z]) {
 					d := g.def(id)
 					for _, a := range d.Abils {
+						if v, ok := p["GainsValidAbilities"]; ok && !g.actOK(v, act{id: id, d: d, a: a, kind: "Activated", by: g.S.Cards[id].Ctrl}, &x.l.rc) {
+							continue
+						}
 						if k == "GainsAbilitiesOf" {
 							extra = append(extra, Grant{K: "A", Def: d.Key, Key: a.Key})
 						}
@@ -723,8 +767,9 @@ func (db *DB) knowsKeyword(k string) bool {
 		return true
 	}
 	n, _, _ := strings.Cut(k, ":")
-	if n == "Enchant" {
-		return false
+	if n == "Enchant" { // see enchanting
+		f, _, _ := strings.Cut(k[min(len(n)+1, len(k)):], ":")
+		return f != "" && getFilter(f).err == nil
 	}
 	d := db.Get("kw:" + k)
 	return len(d.problem) == 0 && len(db.Validate(d)) == 0
