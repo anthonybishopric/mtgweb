@@ -1,44 +1,119 @@
 package server
 
 import (
+	"context"
 	"encoding/json"
 	"testing"
+	"time"
 
 	"github.com/anthonybishopric/mtgweb/data"
 )
 
-// Two people play Commander, one with a deck of their own that keeps the score.
-func TestFriendsCommander(t *testing.T) {
+// looker follows a lobby like a page does.
+type looker struct {
+	t    *testing.T
+	got  chan lobbyView
+	stop func()
+}
+
+func (b *browser) look(code string) *looker {
+	b.t.Helper()
+	ws, err := b.dialAt("/ws/lobby/" + code)
+	if err != nil {
+		b.t.Fatal(err)
+	}
+	l := &looker{b.t, make(chan lobbyView, 50), func() { ws.CloseNow() }}
+	go func() {
+		defer close(l.got)
+		for {
+			_, raw, err := ws.Read(context.Background())
+			if err != nil {
+				return
+			}
+			var v lobbyView
+			json.Unmarshal(raw, &v)
+			l.got <- v
+		}
+	}()
+	return l
+}
+
+func (l *looker) until(what string, ok func(lobbyView) bool) (v lobbyView) {
+	l.t.Helper()
+	late := time.After(5 * time.Second)
+	for {
+		select {
+		case x, open := <-l.got:
+			if !open {
+				l.t.Fatalf("the connection closed before %s", what)
+			}
+			if v = x; ok(v) {
+				return v
+			}
+		case <-late:
+			l.t.Fatalf("waited in vain for %s; the last was %+v", what, v)
+		}
+	}
+}
+
+func ready(deck string) map[string]any {
+	return map[string]any{"ready": map[string]string{"deck": deck}}
+}
+
+func TestLobby(t *testing.T) {
 	h := newHost(t)
-	ann, bob := h.browser("Ann"), h.browser("Bob")
+	defer h.ts.CloseClientConnections()
+	ann, bob, eve := h.browser("Ann"), h.browser("Bob"), h.browser("Eve")
 	name := data.Commander().Precons[0].Name
 	var a, b brewView
 	ann.must("POST", "/api/brews", map[string]any{"precon": name}, &a)
 	bob.must("POST", "/api/brews", map[string]any{"precon": name}, &b)
-	var inv struct{ Code string }
-	if c := bob.do("POST", "/api/lobby", map[string]string{"deck": "brew:" + a.ID}, nil); c != 422 {
+
+	var v, again lobbyView
+	ann.must("POST", "/api/lobby", map[string]any{"kind": kindRegular}, &v)
+	ann.must("POST", "/api/lobby", map[string]any{"kind": kindCube}, &again)
+	if v.Code == "" || again.Code != v.Code || again.Kind != kindRegular {
+		t.Fatalf("got %+v, then %+v", v, again)
+	}
+	at := "/api/lobby/" + v.Code
+	la := ann.look(v.Code)
+	la.until("Ann", func(v lobbyView) bool { return v.Seats[0] != nil && v.Seats[0].Here && v.Seats[1] == nil })
+	lb := bob.look(v.Code)
+	la.until("Bob", func(v lobbyView) bool { return v.Seats[1] != nil && v.Seats[1].Here && v.Seats[1].Name == "Bob" })
+	eve.look(v.Code).until("a full lobby", func(v lobbyView) bool { return v.T == "full" })
+	eve.look("NOSUCH").until("no lobby", func(v lobbyView) bool { return v.T == "gone" })
+	if c := eve.do("POST", at, map[string]any{"kind": kindCube}, nil); c != 422 {
+		t.Errorf("Eve can change the lobby: %d", c)
+	}
+
+	// Either can change the kind, which the other sees, and nobody is ready then.
+	ann.must("POST", at, ready("Red"), nil)
+	lb.until("Ann being ready", func(v lobbyView) bool { return v.Seats[0].Ready })
+	bob.must("POST", at, map[string]any{"kind": kindCommander}, nil)
+	la.until("the new kind", func(v lobbyView) bool { return v.Kind == kindCommander && !v.Seats[0].Ready })
+	if c := ann.do("POST", at, ready("Red"), nil); c != 422 {
+		t.Errorf("a starter can play Commander: %d", c)
+	}
+	if c := bob.do("POST", at, ready("brew:"+a.ID), nil); c != 422 {
 		t.Errorf("Bob can play Ann's deck: %d", c)
 	}
-	ann.must("POST", "/api/lobby", map[string]string{"deck": "brew:" + a.ID}, &inv)
-	var who struct{ Name, Kind string }
-	if bob.must("GET", "/api/lobby/"+inv.Code+"/host", nil, &who); who.Name != "Ann" || who.Kind != kindCommander {
-		t.Errorf("behind the code is %+v", who)
+
+	// Somebody who thinks again is not ready.
+	ann.must("POST", at, ready("brew:"+a.ID), nil)
+	ann.must("POST", at, ready(""), nil)
+	bob.must("POST", at, ready("brew:"+b.ID), &v)
+	if v.Game != "" || v.Seats[0].Ready || !v.Seats[1].Ready {
+		t.Fatalf("got %+v", v)
 	}
-	join := func(deck string) int {
-		return bob.do("POST", "/api/lobby/join", map[string]string{"code": inv.Code, "deck": deck}, nil)
+	ann.must("POST", at, ready("brew:"+a.ID), nil)
+	game := la.until("the game", func(v lobbyView) bool { return v.Game != "" }).Game
+	if g := lb.until("the game", func(v lobbyView) bool { return v.Game != "" }).Game; g != game {
+		t.Fatalf("they are in games %s and %s", game, g)
 	}
-	if c := join("Red"); c != 422 {
-		t.Errorf("a starter can play against a Commander deck: %d", c)
+	if c := ann.do("POST", at, ready("brew:"+a.ID), nil); c != 422 {
+		t.Errorf("a second game can start during the first: %d", c)
 	}
-	if c := ann.do("POST", "/api/lobby/join", map[string]string{"code": inv.Code, "deck": "precon:" + name}, nil); c != 422 {
-		t.Errorf("Ann can join herself: %d", c)
-	}
-	var g struct{ Game string }
-	bob.must("POST", "/api/lobby/join", map[string]string{"code": inv.Code, "deck": "brew:" + b.ID}, &g)
-	if c := join("brew:" + b.ID); c != 422 {
-		t.Errorf("a code works twice: %d", c)
-	}
-	rm, err := h.s.room(g.Game)
+	rm, err := h.s.room(game)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,6 +127,7 @@ func TestFriendsCommander(t *testing.T) {
 	h.s.settle(rm)
 	h.s.settle(rm)
 	rm.mu.Unlock()
+	la.until("the end of the game", func(v lobbyView) bool { return v.Game == "" && !v.Seats[0].Ready && !v.Seats[1].Ready })
 	ann.must("GET", "/api/brew/"+a.ID, nil, &a)
 	bob.must("GET", "/api/brew/"+b.ID, nil, &b)
 	if a.Record != [3]int{0, 1, 0} || b.Record != [3]int{1, 0, 0} || a.Games[0].Foe != "Bob" || b.Games[0].Foe != "Ann" {
@@ -59,19 +135,31 @@ func TestFriendsCommander(t *testing.T) {
 		t.Errorf("the records are %s", x)
 	}
 
-	// Nor can one whose owner thought better of it.
-	ann.must("POST", "/api/lobby", map[string]string{"deck": "brew:" + a.ID}, &inv)
-	bob.must("POST", "/api/lobby/"+inv.Code+"/withdraw", map[string]any{}, nil) // which is not his to do
-	bob.must("GET", "/api/lobby/"+inv.Code+"/host", nil, nil)
-	ann.must("POST", "/api/lobby/"+inv.Code+"/withdraw", map[string]any{}, nil)
-	if c := join("precon:" + name); c != 422 {
-		t.Errorf("a withdrawn code can be joined: %d", c)
+	// A deck that is taken apart after its owner was ready cannot be played.
+	ann.must("POST", at, ready("brew:"+a.ID), nil)
+	ann.must("POST", "/api/brew/"+a.ID, map[string]any{"deck": []string{}, "leads": a.Leads}, nil)
+	if c := bob.do("POST", at, ready("precon:"+name), nil); c != 422 {
+		t.Errorf("a broken deck can be played: %d", c)
 	}
 
-	// A deck that is taken apart after the invitation cannot be joined.
-	ann.must("POST", "/api/lobby", map[string]string{"deck": "brew:" + a.ID}, &inv)
-	ann.must("POST", "/api/brew/"+a.ID, map[string]any{"deck": []string{}, "leads": a.Leads}, nil)
-	if c := join("precon:" + name); c != 422 {
-		t.Errorf("a broken deck can be joined: %d", c)
+	// Bob's seat is kept for a while after he is gone, and then Eve may have it.
+	lb.stop()
+	la.until("Bob being away", func(v lobbyView) bool { return v.Seats[1] != nil && !v.Seats[1].Here })
+	eve.look(v.Code).until("a full lobby", func(v lobbyView) bool { return v.T == "full" })
+	l := h.s.lobby(v.Code)
+	l.mu.Lock()
+	l.seats[1].left = time.Now().Add(-2 * holdSeat)
+	l.mu.Unlock()
+	le := eve.look(v.Code)
+	le.until("a seat", func(v lobbyView) bool { return v.T == "lobby" && v.You == 1 })
+	bob.look(v.Code).until("a full lobby", func(v lobbyView) bool { return v.T == "full" })
+
+	// One who leaves makes room at once, and the last closes the lobby.
+	ann.must("POST", at+"/leave", map[string]any{}, nil)
+	la.until("leaving", func(v lobbyView) bool { return v.T == "gone" })
+	le.until("an empty seat", func(v lobbyView) bool { return v.Seats[0] == nil })
+	eve.must("POST", at+"/leave", map[string]any{}, nil)
+	if bob.must("POST", at+"/enter", map[string]any{}, &v); v.T != "gone" || len(h.s.lobbies) != 0 {
+		t.Errorf("the empty lobby is still there: %+v", v)
 	}
 }

@@ -601,36 +601,65 @@ a card goes from Bob’s graveyard to the library; Bob mills a card; a card goes
 	fmt.Println("the log reads well")
 }
 
-// friendly joins somebody with a Commander deck from the page for it.
+// friendly meets somebody in a lobby, twice: in its own, and by their link.
 func friendly(post func(path, body string) string) {
-	var inv struct{ Code string }
-	json.Unmarshal([]byte(post("/api/lobby", `{"deck":"precon:Token Triumph"}`)), &inv)
-	click("Play against a friend")
-	wait(`document.querySelector('#deck option')`)
-	js(`document.querySelector('.starter input[value=regular]').click()`)
-	wait(`document.querySelector('#deck').value==='White'||[...document.querySelector('#deck').options].some(o=>o.value==='Red')`)
-	js(`document.querySelector('#code').value='` + strings.ToLower(inv.Code) + `'`)
-	click("Join")
-	wait(`/Absent is playing: Commander/.test(document.body.innerText)&&document.querySelector('.starter input[value=commander]').checked`)
-	js(`(()=>{const d=document.querySelector('#deck');d.value='precon:Draconic Destruction';d.dispatchEvent(new Event('change'))})()`)
-	shot("friend")
-	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
-		fail("the page for friends is too wide")
+	seat := func(n int, has string) {
+		wait(fmt.Sprintf(`document.querySelectorAll('.seat')[%d]?.innerText.includes(%q)`, n, has))
 	}
-	click("Get a code")
-	wait(`document.querySelector('p b.code')?.textContent.length===6`)
-	js(`window.oldCode=document.querySelector('p b.code').textContent;document.querySelector('#deck').dispatchEvent(new Event('change'))`)
-	wait(`/get a new code/.test(document.body.innerText)`)
-	click("Get a code")
-	wait(`document.querySelector('p b.code')?.textContent.length===6&&document.querySelector('p b.code').textContent!==window.oldCode`)
-	click("Join")
+	click("Play against a friend")
+	at("/friend/", `document.querySelector('#link')`)
+	if js(`document.querySelector('#link').value===location.href`) != "true" {
+		fail("the link is not the address")
+	}
+	seat(1, "Not here yet")
+	shot("lobby-alone")
+	code := strings.TrimPrefix(js(`location.pathname`), "/friend/")
+	lobby := "/api/lobby/" + code
+	post(lobby+"/enter", `{}`)
+	seat(1, "Absent")
+	post(lobby, `{"kind":"regular"}`)
+	wait(`document.querySelector('input[value=regular]').checked&&[...document.querySelector('#deck').options].some(o=>o.value==='Red')`)
+	js(`document.querySelector('input[value=commander]').click()`)
+	wait(`[...document.querySelector('#deck').options].some(o=>o.value==='precon:Draconic Destruction')`)
+	js(`(()=>{const d=document.querySelector('#deck');d.value='precon:Draconic Destruction';d.dispatchEvent(new Event('change'))})()`)
+	click("I’m ready")
+	seat(0, "Waiting for Absent")
+	shot("lobby")
+	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+		fail("the lobby is too wide")
+	}
+	click("Not ready after all")
+	seat(0, "Choose a deck")
+	post(lobby, `{"ready":{"deck":"precon:Token Triumph"}}`)
+	seat(1, "Ready, but away")
+	click("I’m ready")
 	at("/game/", `document.querySelectorAll('.zone .card').length===2&&[...document.querySelectorAll('.life')].every(x=>x.textContent==='40')`)
 	shot("friend-game")
 	js(`history.back()`)
-	at("/friend", `document.querySelector('#deck')?.value==='precon:Draconic Destruction'`)
-	click("Back")
+	at("/friend/", `document.querySelector('.lobby .buttons:not([hidden]) button.main')&&/still going/.test(document.body.innerText)`)
+	shot("lobby-playing")
+	click("Leave")
 	wait(`document.querySelector('.home')`)
-	fmt.Println("joined a friend with a Commander deck")
+
+	// Somebody without a name comes by a link, and another finds the lobby full.
+	post(lobby+"/leave", `{}`)
+	var l struct{ Code string }
+	json.Unmarshal([]byte(post("/api/lobby", `{"kind":"regular"}`)), &l)
+	js(`(async()=>{const u=await import('/js/util.js');await u.api('signout',{});location.href='/friend/` + l.Code + `'})()`)
+	wait(`location.pathname==='/friend/` + l.Code + `'&&document.querySelector('#name')&&/invited you/.test(document.body.innerText)`)
+	shot("invited")
+	js(`document.querySelector('#name').value='Tester'`)
+	click("Begin")
+	seat(1, "Absent")
+	js(`(async()=>{const u=await import('/js/util.js');await u.api('signout',{});await u.api('session',{name:'Third'});location.reload()})()`)
+	wait(`/lobby is full/.test(document.body.innerText)`)
+	shot("full")
+	click("Open your own lobby")
+	seat(1, "Not here yet")
+	click("Leave")
+	wait(`document.querySelector('.home')`)
+	post("/api/lobby/"+l.Code+"/leave", `{}`)
+	fmt.Println("met a friend in a lobby")
 }
 
 // people starts a game with somebody who never connects, and looks at some cards.
@@ -651,9 +680,10 @@ func people(addr string) {
 	}
 	post("/api/session", `{"name":"Absent"}`)
 	friendly(post)
-	var inv struct{ Code string }
-	json.Unmarshal([]byte(post("/api/lobby", `{"deck":"Red"}`)), &inv)
-	js(`(async()=>{const u=await import('/js/util.js'),d=await import('/js/duel.js');const g=await u.api('lobby/join',{code:'` + inv.Code + `',deck:'Blue'});d.duel(document.querySelector('#app'),g.game,{onLeave(){}})})()`)
+	var l struct{ Code string }
+	json.Unmarshal([]byte(post("/api/lobby", `{"kind":"regular"}`)), &l)
+	post("/api/lobby/"+l.Code, `{"ready":{"deck":"Red"}}`)
+	js(`(async()=>{const u=await import('/js/util.js'),d=await import('/js/duel.js');const at='lobby/` + l.Code + `';await u.api(at+'/enter',{});const g=await u.api(at,{ready:{deck:'Blue'}});d.duel(document.querySelector('#app'),g.game,{onLeave(){}})})()`)
 	wait(`document.querySelector('.prompt')?.textContent`)
 	if js(`!!document.querySelector('.ask .main')`) == "true" { // this one decides first
 		js(`document.querySelector('.ask .main').click()`)

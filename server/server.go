@@ -42,17 +42,17 @@ type Server struct {
 	cubes  map[string]*limited.Cube
 	scored sync.Map // limited.Picked to *limited.Card
 
-	mu     sync.Mutex
-	rooms  map[string]*room
-	lobby  map[string]*invite // open invitations by code
-	users  map[string]*sync.Mutex
-	worlds map[uint64]*adventure.World
-	zipped sync.Map
-	names  *limited.Names
-	search func() []searchable
-	google Google
-	secure bool
-	base   string
+	mu      sync.Mutex
+	rooms   map[string]*room
+	lobbies map[string]*lobby // by code
+	users   map[string]*sync.Mutex
+	worlds  map[uint64]*adventure.World
+	zipped  sync.Map
+	names   *limited.Names
+	search  func() []searchable
+	google  Google
+	secure  bool
+	base    string
 }
 
 type Options struct {
@@ -64,7 +64,7 @@ type Options struct {
 
 func New(o Options) (*Server, error) {
 	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), cards: data.Load(), world: &adventure.Data{}, pools: map[string][]string{},
-		rooms: map[string]*room{}, lobby: map[string]*invite{}, users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
+		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
 	if err := json.Unmarshal(data.World, s.world); err != nil {
 		return nil, err
 	}
@@ -153,11 +153,11 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/brew/{id}/play", s.brew(s.doPlayBrew))
 	m.HandleFunc("POST /api/brew/{id}/delete", s.user(s.handleDropBrew))
 	m.HandleFunc("POST /api/cards", s.user(s.handleCards))
-	m.HandleFunc("POST /api/lobby", s.user(s.handleInvite))
-	m.HandleFunc("POST /api/lobby/join", s.user(s.handleJoin))
-	m.HandleFunc("POST /api/lobby/{code}/withdraw", s.user(s.handleWithdraw))
-	m.HandleFunc("GET /api/lobby/{code}/host", s.user(s.handleHost))
-	m.HandleFunc("GET /api/lobby/{code}", s.user(s.handleInviteState))
+	m.HandleFunc("POST /api/lobby", s.user(s.handleNewLobby))
+	m.HandleFunc("POST /api/lobby/{code}", s.user(s.handleLobby))
+	m.HandleFunc("POST /api/lobby/{code}/enter", s.user(s.handleEnter))
+	m.HandleFunc("POST /api/lobby/{code}/leave", s.user(s.handleQuitLobby))
+	m.HandleFunc("GET /ws/lobby/{code}", s.user(s.handleLobbySocket))
 	m.HandleFunc("GET /ws/game/{id}", s.user(s.handleSocket))
 	m.HandleFunc("GET /", s.handlePage)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -334,6 +334,7 @@ func (s *Server) worldFor(seed uint64) *adventure.World {
 
 // Sweep drops idle games from memory. They are all in the store already.
 func (s *Server) Sweep(idle time.Duration) {
+	s.sweepLobbies()
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	for id, r := range s.rooms {
@@ -343,10 +344,5 @@ func (s *Server) Sweep(idle time.Duration) {
 			delete(s.rooms, id)
 		}
 		r.mu.Unlock()
-	}
-	for c, i := range s.lobby {
-		if time.Since(i.made) > 30*time.Minute {
-			delete(s.lobby, c)
-		}
 	}
 }

@@ -55,8 +55,10 @@ func (b *browser) must(method, path string, in, out any) {
 	}
 }
 
-func (b *browser) dial(game string) (*websocket.Conn, error) {
-	ws, _, err := websocket.Dial(context.Background(), "ws"+strings.TrimPrefix(*b.url, "http")+"/ws/game/"+game, &websocket.DialOptions{HTTPClient: b.http})
+func (b *browser) dial(game string) (*websocket.Conn, error) { return b.dialAt("/ws/game/" + game) }
+
+func (b *browser) dialAt(path string) (*websocket.Conn, error) {
+	ws, _, err := websocket.Dial(context.Background(), "ws"+strings.TrimPrefix(*b.url, "http")+path, &websocket.DialOptions{HTTPClient: b.http})
 	if err == nil {
 		ws.SetReadLimit(1 << 22)
 	}
@@ -93,6 +95,21 @@ func (h *host) browser(name string) *browser {
 	b := &browser{h.t, &http.Client{Jar: jar}, &h.url}
 	b.must("POST", "/api/session", map[string]string{"name": name}, nil)
 	return b
+}
+
+// meet has two people start a game with their decks, which are not for Commander.
+func meet(a, b *browser, deckA, deckB string) string {
+	a.t.Helper()
+	var l lobbyView
+	a.must("POST", "/api/lobby", map[string]any{"kind": kindRegular}, &l)
+	at := "/api/lobby/" + l.Code
+	b.must("POST", at+"/enter", map[string]any{}, nil)
+	a.must("POST", at, map[string]any{"ready": map[string]string{"deck": deckA}}, nil)
+	b.must("POST", at, map[string]any{"ready": map[string]string{"deck": deckB}}, &l)
+	if l.Game == "" {
+		a.t.Fatal("no game starts when both are ready")
+	}
+	return l.Game
 }
 
 type client struct {
@@ -204,16 +221,13 @@ func TestDuelSurvivesRestart(t *testing.T) {
 func TestTwoPeople(t *testing.T) {
 	h := newHost(t)
 	a, b := h.browser("Ann"), h.browser("Bob")
-	var inv struct{ Code string }
-	a.must("POST", "/api/lobby", map[string]string{"deck": "Red"}, &inv)
-	var g struct{ Game string }
-	b.must("POST", "/api/lobby/join", map[string]string{"code": inv.Code, "deck": "Blue"}, &g)
+	g := meet(a, b, "Red", "Blue")
 	db := data.Load().DB
 	done := make(chan *client, 2)
 	for _, x := range []*browser{a, b} {
 		c := &client{b: x, db: db, ais: map[int]*ai.Player{}, last: map[int]*engine.View{}}
 		var err error
-		if c.ws, err = x.dial(g.Game); err != nil {
+		if c.ws, err = x.dial(g); err != nil {
 			t.Fatal(err)
 		}
 		go func() {
@@ -243,11 +257,8 @@ func TestTwoPeople(t *testing.T) {
 func TestClaim(t *testing.T) {
 	h := newHost(t)
 	who := []*browser{h.browser("Ann"), h.browser("Bob")}
-	var inv struct{ Code string }
-	who[0].must("POST", "/api/lobby", map[string]string{"deck": "Red"}, &inv)
-	var g struct{ Game string }
-	who[1].must("POST", "/api/lobby/join", map[string]string{"code": inv.Code, "deck": "Blue"}, &g)
-	rm, err := h.s.room(g.Game)
+	g := meet(who[0], who[1], "Red", "Blue")
+	rm, err := h.s.room(g)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -258,7 +269,7 @@ func TestClaim(t *testing.T) {
 	ctx, done := context.WithTimeout(context.Background(), 20*time.Second)
 	defer done()
 	dial := func(seat int) *websocket.Conn {
-		ws, err := who[seat].dial(g.Game)
+		ws, err := who[seat].dial(g)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -356,11 +367,8 @@ func TestThinking(t *testing.T) {
 	h := newHost(t)
 	defer h.ts.CloseClientConnections()
 	ann, bob := h.browser("Ann"), h.browser("Bob")
-	var inv struct{ Code string }
-	ann.must("POST", "/api/lobby", map[string]string{"deck": "Red"}, &inv)
-	var g struct{ Game string }
-	bob.must("POST", "/api/lobby/join", map[string]string{"code": inv.Code, "deck": "Blue"}, &g)
-	ws, err := ann.dial(g.Game)
+	g := meet(ann, bob, "Red", "Blue")
+	ws, err := ann.dial(g)
 	if err != nil {
 		t.Fatal(err)
 	}

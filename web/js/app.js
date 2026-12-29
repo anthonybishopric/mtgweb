@@ -4,7 +4,7 @@ import { fetchFaces, face, cardButton } from './cards.js';
 import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
 import { brews } from './brews.js';
-import { friend } from './friend.js';
+import { friend, newLobby } from './friend.js';
 import { duel } from './duel.js';
 import { overworld } from './map.js';
 import { start, render, go, leave, here } from './router.js';
@@ -37,12 +37,16 @@ async function home({ screen }) {
   ));
 }
 
+// Google sends people back to the first page, so this remembers what they came for.
+const AFTER = 'mtgweb.after';
+
 function signIn({ screen }) {
   const name = h('input', { id: 'name', maxLength: 24, required: true, autocomplete: 'nickname' });
   screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await render(); }) },
     h('h1', null, 'Mtgweb'),
+    location.pathname.startsWith('/friend/') && h('p', null, h('b', null, 'A friend has invited you to a game.')),
     h('p', null, 'Draft any set or a Commander cube, bring your own Commander deck, or walk a world of five colours and build a deck from what you win.'),
-    config.google ? h('a.button.main', { href: '/auth/google' }, 'Continue with Google') : null,
+    config.google ? h('a.button.main', { href: '/auth/google', onclick: () => { try { sessionStorage.setItem(AFTER, location.pathname); } catch { /* private window */ } } }, 'Continue with Google') : null,
     config.google ? h('p.muted', null, 'Or play as a guest, and sign up later without losing anything.') : null,
     h('label', { htmlFor: 'name' }, 'What should we call you?'), name,
     h('button' + (config.google ? '' : '.main'), { type: 'submit' }, config.google ? 'Play as a guest' : 'Begin'),
@@ -143,6 +147,11 @@ async function deckScreen({ screen }, up, selling) {
 guard(async () => {
   config = await api('config');
   const q = new URLSearchParams(location.search);
+  try {
+    const after = sessionStorage.getItem(AFTER);
+    sessionStorage.removeItem(AFTER);
+    if (after && location.pathname === '/') history.replaceState(history.state, '', after);
+  } catch { /* private window */ }
   const drafts = f => (page, ...a) => limited(page)[f](...a);
   const built = f => (page, ...a) => brews(page)[f](...a);
   await start([
@@ -157,7 +166,8 @@ guard(async () => {
     { path: /^\/constructed\/([\w-]+)$/, show: built('open'), title: 'Deck', up: '/constructed' },
     { path: /^\/constructed\/([\w-]+)\/edit$/, show: built('edit'), title: 'Edit deck', up: '/constructed' },
     { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },
-    { path: /^\/friend$/, show: friend, title: 'Play against a friend' },
+    { path: /^\/friend$/, show: newLobby, title: 'Play against a friend' },
+    { path: /^\/friend\/(\w+)$/, show: friend, title: 'Play against a friend' },
     { path: /^\/adventure$/, show: map, title: 'Adventure' },
     { path: /^\/adventure\/new$/, show: newAdventure, title: 'New adventure' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
