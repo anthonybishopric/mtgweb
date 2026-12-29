@@ -81,7 +81,18 @@ func TestLobby(t *testing.T) {
 	la.until("Ann", func(v lobbyView) bool { return v.Seats[0] != nil && v.Seats[0].Here && v.Seats[1] == nil })
 	lb := bob.look(v.Code)
 	la.until("Bob", func(v lobbyView) bool { return v.Seats[1] != nil && v.Seats[1].Here && v.Seats[1].Name == "Bob" })
+	cat, dan := h.browser("Cat"), h.browser("Dan")
+	fill := func(at string) {
+		cat.must("POST", at+"/enter", map[string]any{}, nil)
+		dan.must("POST", at+"/enter", map[string]any{}, nil)
+	}
+	thin := func(at string) {
+		cat.must("POST", at+"/leave", map[string]any{}, nil)
+		dan.must("POST", at+"/leave", map[string]any{}, nil)
+	}
+	fill(at)
 	eve.look(v.Code).until("a full lobby", func(v lobbyView) bool { return v.T == "full" })
+	thin(at)
 	eve.look("NOSUCH").until("no lobby", func(v lobbyView) bool { return v.T == "gone" })
 	if c := eve.do("POST", at, map[string]any{"kind": kindCube}, nil); c != 422 {
 		t.Errorf("Eve can change the lobby: %d", c)
@@ -125,7 +136,7 @@ func TestLobby(t *testing.T) {
 	}
 	rm.mu.Lock()
 	waits := 1 - rm.g.D.Player // with nobody here, for the other one
-	rm.asked, rm.left = time.Time{}, [2]time.Time{}
+	rm.asked, rm.left = time.Time{}, make([]time.Time, 2)
 	if _, ok := rm.claim(waits); ok || !rm.meta.Long || !rm.deserted(waits) {
 		t.Error("the win of a long game can be claimed")
 	}
@@ -153,7 +164,8 @@ func TestLobby(t *testing.T) {
 		t.Errorf("a broken deck can be played: %d", c)
 	}
 
-	// Bob's seat is kept for a while after he is gone, and then Eve may have it.
+	// In a full lobby, Bob's seat is kept for a while after he is gone, and then Eve may have it.
+	fill(at)
 	lb.stop()
 	la.until("Bob being away", func(v lobbyView) bool { return v.Seats[1] != nil && !v.Seats[1].Here })
 	eve.look(v.Code).until("a full lobby", func(v lobbyView) bool { return v.T == "full" })
@@ -166,12 +178,98 @@ func TestLobby(t *testing.T) {
 	bob.look(v.Code).until("a full lobby", func(v lobbyView) bool { return v.T == "full" })
 
 	// One who leaves makes room at once, and the last closes the lobby.
+	thin(at)
 	ann.must("POST", at+"/leave", map[string]any{}, nil)
 	la.until("leaving", func(v lobbyView) bool { return v.T == "gone" })
 	le.until("an empty seat", func(v lobbyView) bool { return v.Seats[0] == nil })
 	eve.must("POST", at+"/leave", map[string]any{}, nil)
 	if bob.must("POST", at+"/enter", map[string]any{}, &v); v.T != "gone" || len(h.s.lobbies) != 0 {
 		t.Errorf("the empty lobby is still there: %+v", v)
+	}
+}
+
+func TestTableOfThree(t *testing.T) {
+	h := newHost(t)
+	defer h.ts.CloseClientConnections()
+	ann, bob, cat, dan := h.browser("Ann"), h.browser("Bob"), h.browser("Cat"), h.browser("Dan")
+	name := data.Commander().Precons[0].Name
+	var b brewView
+	bob.must("POST", "/api/brews", map[string]any{"precon": name}, &b)
+	var v lobbyView
+	ann.must("POST", "/api/lobby", map[string]any{"kind": kindCommander}, &v)
+	at := "/api/lobby/" + v.Code
+	for _, x := range []*browser{dan, bob, cat} {
+		x.must("POST", at+"/enter", map[string]any{}, nil)
+	}
+	ann.must("POST", at, ready("precon:"+name), nil)
+	bob.must("POST", at, ready("brew:"+b.ID), nil)
+	if cat.must("POST", at, ready("precon:"+name), &v); v.Game != "" {
+		t.Fatal("a game starts before Dan is ready")
+	}
+
+	// Dan has never looked, so the seat can be given to others. Bob's cannot while he is there.
+	lb := bob.look(v.Code)
+	lb.until("Bob", func(v lobbyView) bool { return v.Seats[2].Here })
+	if c := ann.do("POST", at, map[string]any{"free": 2}, nil); c != 422 {
+		t.Errorf("Ann can take Bob's seat while he is there: %d", c)
+	}
+	ann.must("POST", at, map[string]any{"free": 1}, nil)
+	if ann.must("POST", at, ready("precon:"+name), &v); v.Game == "" || v.Seats[1] != nil {
+		t.Fatalf("three play, but got %+v", v)
+	}
+	v = lobbyView{}
+	if dan.must("POST", at+"/enter", map[string]any{}, &v); v.Game != "" || !v.Busy {
+		t.Errorf("Dan sees %+v", v)
+	}
+	game := lb.until("the game", func(v lobbyView) bool { return v.Game != "" }).Game
+	if _, err := dan.dial(game); err == nil {
+		t.Error("Dan can look at the game of the others")
+	}
+
+	// The game waits for somebody who is away. After a while anybody can go on without them.
+	rm, err := h.s.room(game)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rm.mu.Lock()
+	away := rm.g.D.Player
+	left := (away + 1) % 3
+	rm.asked, rm.left = time.Time{}, make([]time.Time, 3)
+	if d, ok := rm.claim(left); !ok || d != 0 {
+		t.Errorf("claim: %v, %v", d, ok)
+	}
+	if _, ok := rm.claim(away); ok {
+		t.Error("one can claim to be away oneself")
+	}
+	c := &conn{player: rm.meta.Player[left], send: make(chan []byte, 100), cancel: func() {}}
+	for range 3 {
+		c.known = append(c.known, map[string]bool{})
+	}
+	rm.conns[c] = true
+	rm.mu.Unlock()
+	h.s.handleMove(rm, c, fromBrowser{T: "claim", Seat: left})
+	rm.mu.Lock()
+	if s := rm.g.S; s.Over || !s.Players[away].Out || rm.g.D == nil || rm.g.D.Player == away {
+		t.Fatalf("over: %v, out: %v", s.Over, s.Players[away].Out)
+	}
+	if d, ok := rm.claim(left); ok && d == 0 {
+		t.Error("the next one has no time to come back")
+	}
+	delete(rm.conns, c)
+	rm.g.Concede(left)
+	last := 3 - away - left
+	if !rm.g.S.Over || rm.g.S.Winner != last {
+		t.Fatalf("over: %v, winner %d", rm.g.S.Over, rm.g.S.Winner)
+	}
+	h.s.settle(rm)
+	rm.mu.Unlock()
+	bob.must("GET", "/api/brew/"+b.ID, nil, &b)
+	want := "lost"
+	if last == 1 {
+		want = "won"
+	}
+	if g := b.Games[0]; g.Result != want || g.Foe != "Ann, Cat" {
+		t.Errorf("got %+v, want %s", g, want)
 	}
 }
 

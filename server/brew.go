@@ -414,7 +414,7 @@ func (s *Server) doPlayBrew(p *store.Player, id string, b *limited.Brew, in json
 		return engine.Seat{Name: name, Deck: b.Deck, Leads: b.Leads, Life: b.Life(), Art: pictures(b)}
 	}
 	r := []rune(foe.Name)
-	g, err := s.newGame(meta{Player: [2]string{p.ID, p.ID}, AI: 1, For: "brew", Ref: id}, []engine.Seat{seat(p.Name, b), seat(string(r[:min(len(r), 24)]), &foe)})
+	g, err := s.newGame(meta{Player: []string{p.ID, p.ID}, AI: 1, For: "brew", Ref: id}, []engine.Seat{seat(p.Name, b), seat(string(r[:min(len(r), 24)]), &foe)})
 	if err != nil {
 		return nil, err
 	}

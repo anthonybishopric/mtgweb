@@ -87,13 +87,13 @@ func (b *Brew) Start(game, foe string, seat int) {
 func (b *Brew) Result(game string, winner int) bool {
 	for i := range b.Games {
 		if g := &b.Games[i]; g.Game == game && g.Result == "" {
-			switch winner {
-			case g.Seat:
+			switch {
+			case winner == g.Seat:
 				g.Result = "won"
-			case 1 - g.Seat:
-				g.Result = "lost"
-			default:
+			case winner < 0:
 				g.Result = "drawn"
+			default:
+				g.Result = "lost"
 			}
 			return true
 		}

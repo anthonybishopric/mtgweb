@@ -6,6 +6,7 @@ import (
 	"errors"
 	"log"
 	"net/http"
+	"slices"
 	"sync"
 	"time"
 
@@ -19,11 +20,11 @@ import (
 type meta struct {
 	// Player is who answers for each seat. In a duel against the computer both
 	// seats belong to the same person, whose browser runs the AI for the second.
-	Player [2]string `json:"player"`
-	AI     int       `json:"ai"`            // the seat the computer plays, or -1
-	For    string    `json:"for,omitempty"` // whom to tell the result, a key of purposes
-	Ref    string    `json:"ref,omitempty"` // which of that purpose's things it belongs to
-	// Long is a game that people play when they have time, so nobody wins because the other is away.
+	Player []string `json:"player"`
+	AI     int      `json:"ai"`            // the seat the computer plays, or -1
+	For    string   `json:"for,omitempty"` // whom to tell the result, a key of purposes
+	Ref    string   `json:"ref,omitempty"` // which of that purpose's things it belongs to
+	// Long is a game that people play when they have time, so nobody loses because they are away.
 	Long bool `json:"long,omitempty"`
 }
 
@@ -53,15 +54,15 @@ type room struct {
 	rev   int // of the game in the store
 	conns map[*conn]bool
 	used  time.Time
-	left  [2]time.Time // when the person in a seat was last seen, if they are not here
-	asked time.Time    // when the decision that the game waits for came up
-	gone  bool         // dropped from memory; look it up again
+	left  []time.Time // when the person in a seat was last seen, if they are not here
+	asked time.Time   // when the decision that the game waits for came up
+	gone  bool        // dropped from memory; look it up again
 }
 
 type conn struct {
 	player string
 	send   chan []byte
-	known  [2]map[string]bool // card definitions this browser has, by seat
+	known  []map[string]bool // card definitions this browser has, by seat
 	cancel context.CancelFunc
 }
 
@@ -76,7 +77,7 @@ func (s *Server) newGame(m meta, seats []engine.Seat) (string, error) {
 		return "", err
 	}
 	id := newID(9)
-	return id, s.store.AddGame(id, mb, b, m.Player[:])
+	return id, s.store.AddGame(id, mb, b, m.Player)
 }
 
 func (s *Server) room(id string) (*room, error) {
@@ -91,7 +92,7 @@ func (s *Server) room(id string) (*room, error) {
 		return nil, err
 	}
 	now := time.Now()
-	r = &room{id: id, rev: rev, conns: map[*conn]bool{}, used: now, left: [2]time.Time{now, now}, asked: now}
+	r = &room{id: id, rev: rev, conns: map[*conn]bool{}, used: now, asked: now}
 	if err := json.Unmarshal(mb, &r.meta); err != nil {
 		return nil, err
 	}
@@ -101,6 +102,7 @@ func (s *Server) room(id string) (*room, error) {
 		}
 		return nil, err
 	}
+	r.left = slices.Repeat([]time.Time{now}, len(r.meta.Player))
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if old := s.rooms[id]; old != nil { // somebody else was quicker
@@ -124,9 +126,9 @@ type toBrowser struct {
 	AI    bool         `json:"ai,omitempty"`
 	View  *engine.View `json:"view,omitempty"`
 	Error string       `json:"error,omitempty"`
-	Faces []string     `json:"faces,omitempty"` // the avatars of both seats; empty for the computer
+	Faces []string     `json:"faces,omitempty"` // the avatars of all seats; empty for the computer
 	Long  bool         `json:"long,omitempty"`  // with away: the game waits for somebody who is not here, for as long as it takes
-	Left  *int64       `json:"left,omitempty"`  // with away: milliseconds until the win can be claimed
+	Left  *int64       `json:"left,omitempty"`  // with away: milliseconds until one can go on without them
 }
 
 // A browser is pinged every so often, and has some time to take each message.
@@ -147,7 +149,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 		}
 		return
 	}
-	if err != nil || rm.meta.Player[0] != p.ID && rm.meta.Player[1] != p.ID {
+	if err != nil || !slices.Contains(rm.meta.Player, p.ID) {
 		http.NotFound(w, r)
 		return
 	}
@@ -159,7 +161,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	ws.SetReadLimit(64 << 10)
 	ctx, cancel := context.WithCancel(r.Context())
 	defer cancel()
-	faces := make([]string, 2)
+	faces := make([]string, len(rm.meta.Player))
 	for i, id := range rm.meta.Player {
 		if i != rm.meta.AI {
 			if x, err := s.store.Player(id); err == nil {
@@ -167,7 +169,10 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 			}
 		}
 	}
-	c := &conn{player: p.ID, send: make(chan []byte, 32), cancel: cancel, known: [2]map[string]bool{{}, {}}}
+	c := &conn{player: p.ID, send: make(chan []byte, 32), cancel: cancel}
+	for range rm.meta.Player {
+		c.known = append(c.known, map[string]bool{})
+	}
 
 	for {
 		rm.mu.Lock()
@@ -229,7 +234,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 			return
 		}
 		var m fromBrowser
-		if json.Unmarshal(b, &m) != nil || m.Seat < 0 || m.Seat > 1 {
+		if json.Unmarshal(b, &m) != nil || m.Seat < 0 || m.Seat >= len(rm.meta.Player) {
 			return
 		}
 		if m.T == "here" { // it wants to know whether the connection still works
@@ -265,7 +270,8 @@ func (rm *room) show(c *conn) {
 	}
 }
 
-// grace is how long somebody may be gone before the other player can claim the win.
+// grace is how long somebody may be gone before the others can go on without them, which wins the
+// game if there is only one other.
 const grace = 10 * time.Minute
 
 // here reports whether the person in a seat is connected.
@@ -280,17 +286,17 @@ func (rm *room) here(seat int) bool {
 
 // deserted reports whether a seat waits for another person who is not here.
 func (rm *room) deserted(seat int) bool {
-	return rm.meta.AI < 0 && !rm.g.S.Over && rm.g.D != nil && rm.g.D.Player != seat && !rm.here(1-seat)
+	return rm.meta.AI < 0 && !rm.g.S.Over && !rm.g.S.Players[seat].Out && rm.g.D != nil && rm.g.D.Player != seat && !rm.here(rm.g.D.Player)
 }
 
-// claim is how long a seat has to wait before it can claim the win. It cannot at
-// all unless the game waits for another person who is not here. The time counts
+// claim is how long a seat has to wait before it can go on without the person that
+// the game waits for. It cannot at all unless they are not here. The time counts
 // from when both became true, and starts again if the server does.
 func (rm *room) claim(seat int) (time.Duration, bool) {
 	if rm.meta.Long || !rm.deserted(seat) {
 		return 0, false
 	}
-	since := rm.left[1-seat]
+	since := rm.left[rm.g.D.Player]
 	if rm.asked.After(since) {
 		since = rm.asked
 	}
@@ -339,14 +345,19 @@ func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 	case "full":
 		rm.g.SetFull(m.Seat, m.On)
 	case "concede":
+		if rm.g.S.Players[m.Seat].Out {
+			return
+		}
 		rm.g.Concede(m.Seat)
+		rm.asked = rm.used
 	case "claim":
 		if d, ok := rm.claim(m.Seat); !ok || d > 0 {
-			c.push(toBrowser{T: "error", Seat: m.Seat, Error: "you cannot claim the win now"})
+			c.push(toBrowser{T: "error", Seat: m.Seat, Error: "you cannot do that now"})
 			rm.tellAway()
 			return
 		}
-		rm.g.Abandon(1 - m.Seat)
+		rm.g.Abandon(rm.g.D.Player)
+		rm.asked = rm.used
 	default:
 		return
 	}
