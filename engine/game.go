@@ -1118,6 +1118,9 @@ func (g *Game) canActivate(p, id int, a *Ability, slow bool) bool {
 	if v, ok := a.P["Activation"]; ok && !conditions[v](g, rc) {
 		return false
 	}
+	if a.P.has("ActivationGameTypes") && len(g.S.Commanders) == 0 {
+		return false
+	}
 	if v, ok := a.P["ActivationPhases"]; ok && !g.inPhases(v) {
 		return false
 	}

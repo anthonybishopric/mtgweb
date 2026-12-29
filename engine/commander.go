@@ -38,6 +38,14 @@ func (g *Game) commander(id int) *Commander {
 	return nil
 }
 
+// led is how often a card was cast as a commander from the command zone.
+func (g *Game) led(r Ref) int {
+	if c := g.commander(r.I); c != nil && r.K == "c" {
+		return c.Casts
+	}
+	return 0
+}
+
 // tax is what casting a card costs on top for having been cast from the command
 // zone before.
 func (g *Game) tax(id int) int {

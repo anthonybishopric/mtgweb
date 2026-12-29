@@ -778,7 +778,7 @@ func (g *Game) keywordsAmong(in []*Chars, list string) string {
 
 // knowsKeyword reports whether a permanent can be granted a keyword.
 func (db *DB) knowsKeyword(k string) bool {
-	if _, ok := parseKW(k); ok || isTextKeyword(k) {
+	if _, ok := parseKW(k); ok || isTextKeyword(k) || k == cantSearch {
 		return true
 	}
 	n, _, _ := strings.Cut(k, ":")

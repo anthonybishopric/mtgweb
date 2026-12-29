@@ -27,8 +27,16 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			return c.marked(m)
 		})
 	}
-	if z, ok := strings.CutPrefix(p, "inRealZone "); ok && zoneNames[z] != NoZone {
-		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == zoneNames[z] })
+	if z, ok := strings.CutPrefix(p, "inRealZone"); ok && zoneNames[strings.TrimSpace(z)] != NoZone {
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == zoneNames[strings.TrimSpace(z)] })
+	}
+	if who, ok := strings.CutPrefix(p, "NotDefined"); ok {
+		if _, err := definedFunc(who); err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			return !slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool { return r.K == "c" && r.I == id })
+		}
 	}
 	if who, ok := strings.CutPrefix(p, "attacking "); ok {
 		if _, err := definedFunc(who); err != nil {
@@ -45,6 +53,25 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	switch p {
 	case "powerGTbasePower":
 		return func(g *Game, id int, rc *rctx) bool { c := g.look(id, rc); return c.P > c.BP }
+	case "cmcEven", "cmcOdd":
+		return func(g *Game, id int, _ *rctx) bool { return (g.CMC(id)%2 == 0) == (p == "cmcEven") }
+	case "powerEven", "powerOdd":
+		return func(g *Game, id int, rc *rctx) bool { return (g.look(id, rc).P%2 == 0) == (p == "powerEven") }
+	case "ProtectedBy You": // a battle that you have an opponent attack
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.look(id, rc).Is("Battle") && g.lookCtrl(id, rc) != rc.you
+		}
+	case "milledThisTurn":
+		return func(g *Game, id int, _ *rctx) bool {
+			return g.past("MilledAll", func(e *Event) bool { return slices.Contains(e.Cards, g.ref(id)) }) > 0
+		}
+	case "greatestPowerControlledByCardController":
+		return func(g *Game, id int, rc *rctx) bool {
+			n, who := g.look(id, rc).P, g.lookCtrl(id, rc)
+			return !slices.ContainsFunc(g.S.Field, func(x int) bool {
+				return x != id && g.S.Cards[x].Ctrl == who && g.Chars(x).Is("Creature") && g.Chars(x).P > n
+			})
+		}
 	case "cmcM20", "cmcM21": // even or odd
 		return func(g *Game, id int, _ *rctx) bool { return g.CMC(id)%2 == int(p[5]-'0') }
 	case "Worthy":
@@ -516,6 +543,20 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 		return func(g *Game, x int, rc *rctx) bool { return slices.Contains(g.defined(rc, p), PlayerRef(x)) }
 	case "descended":
 		return happened("ChangesZone", func(e *Event, p int) bool { return e.To == Graveyard && e.Player == p && !e.Alone })
+	case "withMoreLandsThanYou", "withAtLeast1MoreLandsThanYou", "withAtLeast2MoreLandsThanYou":
+		least := 1
+		if p[11] == '2' {
+			least = 2
+		}
+		return func(g *Game, p int, rc *rctx) bool {
+			n := func(p int) int { return g.countValid(&rctx{you: p}, "Land.YouCtrl", Battlefield) }
+			return n(p) >= n(rc.you)+least
+		}
+	case "hasFewerCreaturesInPlayThanYou":
+		return func(g *Game, p int, rc *rctx) bool {
+			n := func(p int) int { return g.countValid(&rctx{you: p}, "Creature.YouCtrl", Battlefield) }
+			return n(p) < n(rc.you)
+		}
 	case "withMostLife":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Life >= g.S.Players[1-p].Life }
 	case "withLeastLife":
@@ -542,7 +583,7 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 		return happened("Attacks", func(e *Event, p int) bool { return e.Player == p })
 	case "LostLifeThisTurn", "lostLifeThisTurn":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Lost > 0 }
-	case "wasDealtDamageThisTurn", "wasDealtCombatDamageThisTurn", "wasDealtDamageBySourceThisTurn":
+	case "wasDealtDamageThisTurn", "wasDealtCombatDamageThisTurn", "wasDealtDamageBySourceThisTurn", "wasDealtCombatDamageThisTurnBySource":
 		return func(g *Game, x int, rc *rctx) bool {
 			return g.past("DamageDone", func(e *Event) bool {
 				return *e.Target == PlayerRef(x) && (e.Combat || !strings.Contains(p, "Combat")) && (!strings.Contains(p, "BySource") || e.Source.I == rc.src.I)
@@ -629,6 +670,12 @@ func compileAct(s string) ([]actTest, []string, bool) {
 	for _, w := range strings.Split(s, ",") {
 		kind, props, _ := strings.Cut(strings.TrimSpace(w), ".")
 		switch kind {
+		case "Static": // what does not use the stack
+			if props == "Plotting" {
+				alts = append(alts, func(_ *Game, x *act, _ *rctx) bool { return x.a != nil && x.a.P["MarkAs"] == "plotted" })
+				continue
+			}
+			return nil, nil, false
 		case "Spell", "Activated", "Triggered", "SpellAbility", "Instant", "Sorcery":
 		default:
 			return nil, nil, false

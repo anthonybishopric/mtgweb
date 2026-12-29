@@ -261,7 +261,7 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			need := a.Cost.Mana
 			// Free abilities that make as much mana as each other are one source
 			// with more colours. Others are alternatives that solveMana picks between.
-			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(a.Cost.Parts) == 0 && len(out[n].units) == len(units) && !a.P.has("TriggersWhenSpent") && !out[n].abil.P.has("TriggersWhenSpent") {
+			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(a.Cost.Parts) == 0 && len(out[n].units) == len(units) && !a.P.has("TriggersWhenSpent") && !a.P.has("AddsCounters") && !out[n].abil.P.has("TriggersWhenSpent") {
 				for i := range units {
 					out[n].units[i] |= units[i]
 				}
@@ -470,6 +470,7 @@ type receipt struct {
 	srcs   []string
 	each   [6]int
 	then   []spentTrigger
+	plus   []spentTrigger // counters to enter with
 }
 
 // spentTrigger is a trigger that comes with mana, for when it is spent on a spell.
@@ -543,6 +544,9 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 			for _, n := range names(a.P["TriggersWhenSpent"]) {
 				r.then = append(r.then, spentTrigger{"V:" + n, a.Def, g.ref(srcs[k].card)})
 			}
+		}
+		if a := srcs[k].abil; a != nil && a.P.has("AddsCounters") {
+			r.plus = append(r.plus, spentTrigger{a.P["AddsCounters"], a.Def, g.ref(srcs[k].card)})
 		}
 		g.useMana(p, srcs[k])
 	}
@@ -623,7 +627,7 @@ func (g *Game) taps(p int) (out []Option) {
 		}
 		var seen []string
 		for _, a := range g.Abils(g.Chars(id)) {
-			if !automatic(a) || a.Cost.Mana.CMC() > 0 || a.P.has("RestrictValid") || a.P.has("TriggersWhenSpent") || !g.canActivate(p, id, a, false) {
+			if !automatic(a) || a.Cost.Mana.CMC() > 0 || a.P.has("RestrictValid") || a.P.has("TriggersWhenSpent") || a.P.has("AddsCounters") || !g.canActivate(p, id, a, false) {
 				continue
 			}
 			k := g.abilityKey(id, a)

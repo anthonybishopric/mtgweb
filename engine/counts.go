@@ -116,6 +116,14 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me, opp 
 			}
 			return
 		})
+	case "CommanderCastFromCommandZone":
+		return flat(func(g *Game, rc *rctx) int { return g.led(rc.src) })
+	case "ColorsColorIdentity":
+		return set(func(_ *Game, _ *rctx, me, _ *Player) int { return colorCount(me.Identity) })
+	case "ThisTurnActivated_Activated.Equip+YouCtrl":
+		return flat(func(g *Game, rc *rctx) int {
+			return g.past("Equip", func(e *Event) bool { return e.Player == rc.you })
+		})
 	case "Mutates":
 		return flat(func(*Game, *rctx) int { return 0 })
 	case "YouDescendedThisTurn":

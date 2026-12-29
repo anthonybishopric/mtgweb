@@ -200,6 +200,15 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 				o.fx = append(o.fx, Effect{Until: "perm", By: it.Ctrl, Grants: []Grant{e}})
 			}
 		}
+		if it.Cast != nil {
+			for _, x := range it.Cast.Plus {
+				w := strings.Split(x, "_")
+				if o.counters == nil {
+					o.counters = map[string]int{}
+				}
+				o.counters[w[2]] += g.amount(&rctx{src: it.Src, you: it.Ctrl, def: g.DB.Get(w[0])}, w[3])
+			}
+		}
 		g.enter(id, it.Ctrl, o)
 		if it.Cast.times("Gift") > 0 {
 			g.give(it, d)

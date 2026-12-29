@@ -59,7 +59,8 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 	Cycling Optional:optional OptionalDecider:optional UnlessCost:cost UnlessPayer:who UnlessSwitched UnlessTimes:num RememberTargets IsCurse
 	Activator:valid ActivationPhases:phases GameActivationLimit:num Activation:cond Special,AsCast,Exhaust,Boast,Crew,Saddle,Station,Ninjutsu,Equip ReduceCost:num ModeCost:cost
 	RoomName,NextRoom,Pawprint,SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
-	SelectPrompt,AIPhyrexianPayment,AIPreference,AIActivateLast,AIMaxTgtsCount,UnlessAI,SacMessage,AIValid,ValidDescription,ShowCurrentCard:text
+	ActivationGameTypes:Commander,Brawl,TinyLeaders,Oathbreaker RaiseCost:num
+	SelectPrompt,AIManaPref,AIPhyrexianPayment,AIPreference,AIActivateLast,AIMaxTgtsCount,UnlessAI,SacMessage,AIValid,ValidDescription,ShowCurrentCard:text
 	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,CostDesc,ETB,IfDesc,Notify,AILifeThreshold,AIMinTgts,AIXMax,AITgtsStrict,AITgtOwnCards,ValidCardsDesc:text
 	ChangeNumDesc,PrimaryPrompt,OptionQuestion,VoteMessage,InstantSpeed,AdditionalDesc,DefinedDesc,ChoiceTitle,SorcerySpeedDesc:text
 	If:cond PresentPlayer:who ResolvedLimit:num CheckDefinedPlayer:who UnlessResolveSubs:WhenPaid|WhenNotPaid TgtZone:zone PowerUp
@@ -350,7 +351,7 @@ func (c *checker) value(kind, v string) {
 			}
 		}
 	case "counterall":
-		if v != "All" {
+		if v != "All" && v != "Any" {
 			c.value("counter", v)
 		}
 	case "lose":
@@ -417,6 +418,24 @@ func (c *checker) value(kind, v string) {
 			if (strings.Contains(t, "Chosen") || strings.HasPrefix(t, "All") && t != "Ally") && t != "ChosenType" && t != "AllBasicLandType" && t != "AllNonBasicLandType" {
 				c.bad("chosen type")
 			}
+		}
+	case "aimer":
+		c.value(ternary(strings.HasPrefix(v, "Spell"), "sa", "valid"), v)
+	case "made":
+		if v != "C" {
+			c.value("colors", v)
+		}
+	case "numcmp":
+		n, op, _ := strings.Cut(v, " ")
+		c.value("num", n)
+		c.value("cmp", op)
+	case "plus":
+		if w := strings.Split(v, "_"); len(w) != 3 {
+			c.bad("mana with counters")
+		} else {
+			c.value("valid", w[0])
+			c.value("counter", w[1])
+			c.value("num", w[2])
 		}
 	case "colors":
 		if v == "Colorless" || v == "All" || v == "ChosenColor" {

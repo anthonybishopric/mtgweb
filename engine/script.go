@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -321,6 +322,9 @@ func (d *CardDef) parseTrigger(key, line string, depth int) *Trigger {
 		return t
 	}
 	p := parseParams(line)
+	if p["Mode"] == "ManaAdded" && p["ValidSource"] == "Land" && p["ValidSA"] == "SpellAbility.ManaAbility" { // every land's mana comes from tapping it for mana
+		p = Params{"Mode": "TapsForMana", "ValidCard": "Land", "Activator": p.or("Player", "You"), "Produced": p["Produced"], "Execute": p["Execute"], "TriggerZones": p["TriggerZones"], "Static": "True", "TriggerDescription": p["TriggerDescription"]}
+	}
 	t := &Trigger{Def: d, Key: key, Mode: p["Mode"], P: p}
 	d.trigs[key] = t
 	d.follow(triggerModes[t.Mode].spec, p, depth)
@@ -458,6 +462,17 @@ func parseFace(src string) (*CardDef, error) {
 func (d *CardDef) finish(l lines) {
 	d.expandKeywords(&l)
 	d.addBasicLandMana(&l.abil)
+	for i, x := range l.stat { // an additional cost with X, which has to be known before the targets
+		if strings.Contains(x, "Mode$ RaiseCost | ValidCard$ Card.Self") && strings.Contains(x, "Cost$ Waterbend<X>") {
+			for k, a := range l.abil {
+				if strings.HasPrefix(a, "SP$") && !strings.Contains(a, "| Cost$") {
+					l.abil[k] = a + " | Cost$ Waterbend<X> " + d.CostStr
+					l.stat = slices.Delete(slices.Clone(l.stat), i, i+1)
+				}
+			}
+			break
+		}
+	}
 	for i, x := range l.abil {
 		a := d.parseAbility("A"+strconv.Itoa(i), x, 0)
 		if a.Kind == "SP" {
@@ -480,6 +495,9 @@ func (d *CardDef) finish(l lines) {
 		d.Spell = d.parseAbility("Aura", l, 0)
 	}
 	for i, x := range l.trig {
+		if strings.Contains(x, "Mode$ ManaAdded") && strings.Contains(x, "SpellAbility.!ManaAbility") {
+			continue // see parseTrigger
+		}
 		t := d.parseTrigger("T"+strconv.Itoa(i), x, 0)
 		d.Triggers = append(d.Triggers, t)
 		d.always = d.always || t.Mode == "Always"

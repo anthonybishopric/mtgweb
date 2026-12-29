@@ -26,7 +26,7 @@ func (g *Game) event(e Event) Event {
 // effect against an event, and the kind of value each holds. eventOK runs them.
 var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
-	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "colors", "last": "flag", "amt": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
+	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
 	"getter": "valid", "found": "flag", "notself": "flag",
 }
@@ -43,16 +43,17 @@ func init() {
 	const counters = "ValidCard:card CounterType:ctype ValidSource,ValidPlayer:source CounterAmount:amt NewCounterAmount:reach "
 	const common = " Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
 	for m, p := range map[string]string{
-		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself",
+		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard",
 		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by",
 		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount DelayedTriggerDefinedPlayer:onebig Revolt:None",
-		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat",
+		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat ValidSource:text",
 		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked",
 		"AttackersDeclaredOneTarget": "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:target",
 		"Blocks":                     "ValidCard:card ValidBlocked:target",
 		"AttackerBlocked":            "ValidCard:card ValidBlocker:cards",
 		"AttackerBlockedByCreature":  "ValidCard:card ValidBlocker,ValidBlocked:target",
 		"AttackerUnblocked":          "ValidCard:card",
+		"AttackerUnblockedOnce":      "ValidAttackingPlayer:player ValidDefenders:unblocked",
 		"DamageDone":                 "ValidSource:source ValidTarget:target CombatDamage:combat DamageAmount:amt",
 		"DamageDoneOnce":             "ValidSource:cards ValidTarget:target CombatDamage:combat DamageAmount:amt",
 		"DamageDealtOnce":            "ValidSource:source ValidTarget:cards CombatDamage:combat DamageAmount:amt",
@@ -60,11 +61,11 @@ func init() {
 		"SpellCastOrCopy":            "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ValidSA,ValidSAonCard:act IsSingleTarget:single",
 		"SpellAbilityCast":           "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ValidSA:act IsSingleTarget:single",
 		"SpellCopy":                  "ValidCard:card ValidActivatingPlayer:player ValidSA:act",
-		"BecomesTarget":              "ValidTarget:target ValidSource:source",
+		"BecomesTarget":              "ValidTarget:target ValidSource:aimer",
 		"LifeGained":                 "ValidPlayer:player",
 		"LifeLost":                   "ValidPlayer:player",
 		"Drawn":                      "ValidCard:card ValidPlayer:player Number:nth FirstCardInDrawStep:firstdraw ForReveal:text",
-		"Sacrificed":                 "ValidCard:lki ValidPlayer:player",
+		"Sacrificed":                 "ValidCard:lki ValidPlayer:player Origin,Destination:text",
 		"Discarded":                  "ValidCard:card ValidPlayer:player ValidCause:by",
 		"Cycled":                     "ValidCard:card ValidPlayer:player",
 		"LandPlayed":                 "ValidCard:card Origin:from",
@@ -154,32 +155,33 @@ func init() {
 	}
 	const how = " ReplaceWith:sub ReplacementResult:Updated|Replaced Layer:CantHappen|Copy|Control|Other ActiveZones:zone Prevent PreventionEffect AlwaysReplace EffectOnly:text Skip ExecuteMode:text "
 	for m, p := range map[string]string{
-		"Moved":         "ValidCard:card ValidLKI:card Origin:from Destination:to Cause:discard Discard:word ExcludeDestination:notto ValidCause,Fizzle:text Adamant:adamant FoundSearchingLibrary:found",
-		"DamageDone":    "ValidSource:source ValidTarget:target IsCombat:combat DamageAmount:amt DamageTarget:text",
-		"LifeReduced":   "ValidPlayer:player Result:leaves IsDamage:combat",
-		"GainLife":      "ValidPlayer:player",
-		"Draw":          "ValidPlayer:player NotFirstCardInDrawStep:notfirst",
-		"AddCounter":    "ValidCard:card ValidCounterType:ctype ValidSource:actor ValidObject:object ValidCause:text ValidPlayer:getter",
-		"CreateToken":   "ValidPlayer:player ValidToken:card",
-		"ProduceMana":   "ValidCard:card ValidActivator,ValidPlayer:player ValidAbility:act",
-		"BeginTurn":     "ValidPlayer:player ExtraTurn:alone",
-		"TurnFaceUp":    "ValidCard:card",
-		"Destroy":       "ValidCard:card",
-		"Transform":     "ValidCard:card",
-		"Scry":          "ValidPlayer:player",
-		"Mill":          "ValidPlayer:player",
-		"Proliferate":   "ValidPlayer:player",
-		"Explore":       "ValidExplorer,ValidCard:card",
-		"RemoveCounter": "ValidCard:card ValidCounterType:ctype",
-		"Learn":         "ValidPlayer:player",
-		"DrawCards":     "ValidPlayer:player",
-		"Attached":      "ValidCard:card ValidTarget:target",
-		"RollDice":      "ValidPlayer:player",
-		"Untap":         "ValidCard:card ValidStepTurnToController:You",
-		"Counter":       "ValidCard:card ValidSA:act ValidCause:by",
-		"GameLoss":      "ValidPlayer:player ValidLoseReason:word",
-		"GameWin":       "ValidPlayer:player",
-		"BeginPhase":    "ValidPlayer:player Phase:phase",
+		"Moved":          "ValidCard:card ValidLKI:card Origin:from Destination:to Cause:discard Discard:word ExcludeDestination:notto ValidCause,Fizzle:text Adamant:adamant FoundSearchingLibrary:found",
+		"DamageDone":     "ValidSource:source ValidTarget:target IsCombat:combat DamageAmount:amt DamageTarget:text",
+		"LifeReduced":    "ValidPlayer:player Result:leaves IsDamage:combat",
+		"GainLife":       "ValidPlayer:player",
+		"Draw":           "ValidPlayer:player NotFirstCardInDrawStep:notfirst",
+		"AddCounter":     "ValidCard:card ValidCounterType:ctype ValidSource:actor ValidObject:object ValidCause:text ValidPlayer:getter",
+		"CreateToken":    "ValidPlayer:player ValidToken:card",
+		"ProduceMana":    "ValidCard:card ValidActivator,ValidPlayer:player ValidAbility:act",
+		"BeginTurn":      "ValidPlayer:player ExtraTurn:alone",
+		"TurnFaceUp":     "ValidCard:card",
+		"Destroy":        "ValidCard:card",
+		"Transform":      "ValidCard:card",
+		"Scry":           "ValidPlayer:player",
+		"Mill":           "ValidPlayer:player",
+		"Proliferate":    "ValidPlayer:player",
+		"Explore":        "ValidExplorer,ValidCard:card",
+		"RemoveCounter":  "ValidCard:card ValidCounterType:ctype",
+		"Learn":          "ValidPlayer:player",
+		"DrawCards":      "ValidPlayer:player",
+		"Attached":       "ValidCard:card ValidTarget:target",
+		"RollDice":       "ValidPlayer:player",
+		"RollPlanarDice": "ValidPlayer:player",
+		"Untap":          "ValidCard:card ValidStepTurnToController:You",
+		"Counter":        "ValidCard:card ValidSA:act ValidCause:by",
+		"GameLoss":       "ValidPlayer:player ValidLoseReason:word",
+		"GameWin":        "ValidPlayer:player",
+		"BeginPhase":     "ValidPlayer:player Phase:phase",
 	} {
 		replaceEvents[m] = eventSpec{parseSpec(p + how)}
 	}
@@ -330,7 +332,26 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			n, now := g.amount(rc, v), g.S.Cards[e.Card.I].Counters[e.Text]
 			ok = now >= n && now-e.N < n
 		case "madecolor":
-			ok = parseColors(v)&uint8(e.N) != 0
+			c := parseColors(v)
+			if v == "C" {
+				c = Colorless
+			} else if v == "ChosenColor" {
+				c = g.notes(rc.src).Color
+			}
+			ok = c&uint8(e.N) != 0
+		case "unblocked":
+			ok = slices.ContainsFunc(g.S.Attacks, func(a Attack) bool { return !a.Blocked && ref(v, &a.Target, false) })
+		case "aimer": // the spell or ability that has the target
+			if it := g.item(Ref{K: "s", I: e.Item}); it != nil && strings.HasPrefix(v, "Spell") {
+				ok = g.actOK(v, g.asAct(it), rc)
+			} else {
+				ok = e.Source != nil && ref(v, e.Source, g.lastOf(*e.Source) != nil)
+			}
+		case "oncard": // a number about the card itself
+			what, op, _ := strings.Cut(v, " ")
+			x := *rc
+			x.def, x.src, x.last = g.rcDef(rc), *e.Card, left
+			ok = compare(g, rc, g.amount(&x, what), op)
 		case "last":
 			ok = g.S.Cards[e.Card.I].Counters[e.Text] == 0
 		case "phase":
@@ -599,6 +620,9 @@ func (g *Game) causeFits(l *live, t *Trigger, rc *rctx, e *Event) bool {
 			rs = append(rs, &e.Cards[i])
 		}
 		return slices.ContainsFunc(rs, func(r *Ref) bool { return r != nil && g.refFits(f, r, &x) })
+	}
+	if l.P.has("ValidTrigger") && !strings.HasPrefix(t.P["TriggerDescription"], "Ward") {
+		return false
 	}
 	if v, ok := l.P["CombatDamage"]; ok && (v == "True") != e.Combat {
 		return false
@@ -1783,7 +1807,7 @@ func (g *Game) stateBased() bool {
 		return true
 	}
 	s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool {
-		return l.While != nil && !g.onField(*l.While) || l.Need != "" && !slices.ContainsFunc(l.Item.Own, func(r Ref) bool { return g.counter(r, l.Need) > 0 })
+		return l.While != nil && (!g.onField(*l.While) || l.Tapped && !s.Cards[l.While.I].Tapped) || l.Need != "" && !slices.ContainsFunc(l.Item.Own, func(r Ref) bool { return g.counter(r, l.Need) > 0 })
 	})
 	g.distinctions()
 	var die, gone []int

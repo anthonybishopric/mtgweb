@@ -36,7 +36,7 @@ func init() {
 		"AlternativeCost":                      "ValidCard:valid ValidPlayer,Activator:valid ValidSA:sa Cost:cost",
 		"OptionalCost":                         "ValidCard:valid ValidPlayer,Activator:valid ValidSA:spellsa Cost:cost ReduceColor:colors",
 		"Panharmonicon":                        "ValidMode:text ValidCard,ValidCause,ValidTarget,ValidSource,ValidPlayer,ValidActivator:valid Origin,Destination,ValidZone:zone CombatDamage",
-		"DisableTriggers":                      "ValidMode:text ValidCard,ValidCause,ValidTarget,ValidSource:valid Origin,Destination:zone",
+		"DisableTriggers":                      "ValidMode:text ValidCard,ValidCause,ValidTarget,ValidSource:valid Origin,Destination:zone ValidTrigger:Triggered.Ward",
 		"OptionalAttackCost":                   "ValidCard:valid Cost:cost Trigger:sub",
 		"CantAttackUnless":                     "ValidCard:valid Target:valid Cost:cost",
 		"CantBlockUnless":                      "ValidCard,Attacker:valid Cost:cost",
@@ -222,4 +222,13 @@ func (g *Game) seeker(p int) (who int, boss bool) {
 		}
 	})
 	return
+}
+
+const cantSearch = "CantSearchLibrary"
+
+// searchless reports whether something keeps a player from searching libraries.
+func (g *Game) searchless(p int) bool {
+	return g.anyStatic("Continuous", func(l *live) bool {
+		return l.P["AddKeyword"] == cantSearch && g.about(l, "Affected", PlayerRef(p))
+	})
 }

@@ -352,6 +352,9 @@ func (g *Game) declareBlockers() {
 		}
 		g.fire(Event{Mode: ternary(a.Blocked, "AttackerBlocked", "AttackerUnblocked"), Card: refp(a.Card), Player: s.Active, N: len(a.Blockers), Cards: a.Blockers})
 	}
+	if slices.ContainsFunc(s.Attacks, func(a Attack) bool { return !a.Blocked }) {
+		g.trigger(Event{Mode: "AttackerUnblockedOnce", Player: s.Active, Seq: s.Seq})
+	}
 	var met []Ref
 	for _, a := range s.Attacks {
 		if a.Blocked {

@@ -266,7 +266,7 @@ func init() {
 	api("Destroy", "NoRegen RememberDestroyed RememberLKI:text", func(g *Game, rc *rctx, a *Ability) {
 		g.destroyed(rc, a, g.permanents(rc, a, "Self"))
 	})
-	api("DestroyAll", "ValidCards:valid NoRegen RememberDestroyed Zone:Battlefield", func(g *Game, rc *rctx, a *Ability) {
+	api("DestroyAll", "ValidCards:valid NoRegen RememberDestroyed Hidden Zone:Battlefield", func(g *Game, rc *rctx, a *Ability) {
 		g.destroyed(rc, a, g.matching(rc, a.P["ValidCards"], Battlefield))
 	})
 	api("Regenerate", "", func(g *Game, rc *rctx, a *Ability) {
@@ -289,9 +289,12 @@ func init() {
 		}
 		g.last(l)
 	})
-	api("ImmediateTrigger", "Execute:sub RememberObjects:who TriggerAmount:num RememberEach RememberSVarAmount:num", func(g *Game, rc *rctx, a *Ability) {
+	api("ImmediateTrigger", "Execute:sub RememberObjects:who TriggerAmount:num RememberEach RememberDiscarded RememberSVarAmount:num", func(g *Game, rc *rctx, a *Ability) {
 		it := g.laterItem(rc, a)
 		it.Exec = "V:" + a.P["Execute"]
+		if a.P.is("RememberDiscarded") { // to pay for it
+			it.Own = append(it.Own, rc.it.Paid...)
+		}
 		if v, ok := a.P["RememberSVarAmount"]; ok {
 			it.X = g.amount(rc, v)
 		}
@@ -343,6 +346,12 @@ func init() {
 				return
 			}
 			l.While, l.Until = refp(rc.src), ternary(d == "eothost", "eot", "perm")
+		case "tgttap":
+			ts := g.defined(rc, "Targeted")
+			if len(ts) != 1 || !g.onField(ts[0]) || !g.S.Cards[ts[0].I].Tapped {
+				return
+			}
+			l.While, l.Tapped, l.Until = &ts[0], true, "perm"
 		default:
 			l.Until = d
 		}
@@ -444,8 +453,11 @@ func init() {
 			g.remember(rc, g.refs(ids)...)
 		}
 	})
-	api("PumpAll", "NumAtt,NumDef:numtimes KW:kw ValidCards:valid Duration:dur RememberPumped", func(g *Game, rc *rctx, a *Ability) {
-		ids := g.matching(rc, a.P["ValidCards"], Battlefield)
+	api("PumpAll", "NumAtt,NumDef:numtimes KW:kw ValidCards:valid PumpZone:zone Duration:dur RememberPumped", func(g *Game, rc *rctx, a *Ability) {
+		var ids []int
+		for _, z := range strings.Split(a.P.or("PumpZone", "Battlefield"), ",") {
+			ids = append(ids, g.matching(rc, a.P["ValidCards"], zoneNames[z])...)
+		}
 		g.pump(rc, a, ids)
 		if a.P.is("RememberPumped") {
 			g.remember(rc, g.refs(ids)...)
@@ -499,7 +511,7 @@ func init() {
 		}
 	})
 	const animate = `Name:text RemoveTypes:types Power,Toughness:num Types:types Colors:colors Keywords:kw Duration:dur OverwriteColors RemoveCreatureTypes RemoveCardTypes RemoveAllAbilities RemoveLandTypes AddAllCreatureTypes HiddenKeywords:kw
-		LeaveBattlefield:Exile RemoveKeywords:kwbits Abilities:subs Triggers:trigs staticAbilities,StaticAbilities:stats Replacements:repls sVars:text AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand|SacrificeCombat|ExileCombat `
+		LeaveBattlefield:Exile RemoveKeywords,CantHaveKeyword:kwbits Abilities:subs Triggers:trigs staticAbilities,StaticAbilities:stats Replacements:repls sVars:text AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand|SacrificeCombat|ExileCombat `
 	api("Animate", animate, func(g *Game, rc *rctx, a *Ability) { g.animate(rc, a, g.permanents(rc, a, "Self")) })
 	api("AnimateAll", animate+"ValidCards:valid", func(g *Game, rc *rctx, a *Ability) {
 		g.animate(rc, a, g.matching(rc, a.P["ValidCards"], Battlefield))
@@ -648,7 +660,8 @@ func init() {
 			}
 		}
 	})
-	api("PutCounterAll", "CounterType,CounterType2:counter CounterNum,CounterNum2:num ValidCards,ValidCards2:valid ValidZone:zone", func(g *Game, rc *rctx, a *Ability) {
+	api("PutCounterAll", "CounterType,CounterType2:counter CounterNum,CounterNum2:num ValidCards,ValidCards2:valid ValidZone:zone Placer:Controller RememberPut", func(g *Game, rc *rctx, a *Ability) {
+		defer func(was int) { g.actor = was }(g.actor)
 		if k, ok := a.P["CounterType2"]; ok {
 			defer func() {
 				for _, id := range slices.Clone(g.matching(rc, a.P.or("ValidCards2", a.P["ValidCards"]), Battlefield)) {
@@ -658,10 +671,17 @@ func init() {
 		}
 		n := g.amount(rc, a.P.or("CounterNum", "1"))
 		for _, id := range slices.Clone(g.matching(rc, a.P["ValidCards"], zoneNames[a.P.or("ValidZone", "Battlefield")])) {
+			if a.P["Placer"] == "Controller" {
+				g.actor = g.S.Cards[id].Ctrl
+			}
+			had := g.S.Cards[id].Counters[a.P["CounterType"]]
 			g.addCounters(id, a.P["CounterType"], n)
+			if a.P.is("RememberPut") && g.S.Cards[id].Counters[a.P["CounterType"]] > had {
+				g.remember(rc, g.ref(id))
+			}
 		}
 	})
-	api("RemoveCounter", "CounterType:counterany CounterNum:numany RememberRemoved,RememberAmount Choices:valid ChoiceOptional UpTo", (*Game).removeCounters)
+	api("RemoveCounter", "CounterType:counterany CounterNum:numany RememberRemoved,RememberAmount Choices:valid ChoiceNum:num ChoiceOptional UpTo", (*Game).removeCounters)
 	api("RemoveCounterAll", "CounterType:counterany CounterNum:numany ValidCards:valid ValidZone:zone AllCounters RememberAmount", (*Game).removeCounters)
 	api("MultiplyCounter", "CounterType:counter Multiplier:num", func(g *Game, rc *rctx, a *Ability) {
 		m := g.amount(rc, a.P.or("Multiplier", "2")) - 1
@@ -729,8 +749,16 @@ func init() {
 		if l := g.lastOf(from[0]); l != nil {
 			cnt = l.Counters
 		}
+		kind := a.P["CounterType"]
+		if kind == "Any" {
+			ks := slices.DeleteFunc(sortedKeys(cnt), func(k string) bool { return cnt[k] <= 0 })
+			if len(ks) == 0 {
+				return
+			}
+			kind = ks[g.chooseN(rc.you, "which counter", g.name(from[0].I)+": move which counter?", rc.src, ks)]
+		}
 		for _, k := range sortedKeys(cnt) {
-			if t := a.P["CounterType"]; t != "All" && t != k {
+			if t := kind; t != "All" && t != k {
 				continue
 			}
 			n := cnt[k]
@@ -1057,7 +1085,7 @@ func init() {
 			show(p, g.refs(can))
 		}
 	})
-	api("TwoPiles", "DefinedCards:who Zone:zone ValidCards:valid Separator,Chooser:who ChosenPile,UnchosenPile:sub", func(g *Game, rc *rctx, a *Ability) {
+	api("TwoPiles", "DefinedCards:who Zone:zone ValidCards:valid Separator,Chooser:who ChosenPile,UnchosenPile:sub FaceDown:One", func(g *Game, rc *rctx, a *Ability) {
 		who := func(p string, def int) int {
 			for _, r := range g.defined(rc, a.P[p]) {
 				if r.K == "p" {
@@ -1079,14 +1107,18 @@ func init() {
 					continue
 				}
 			}
-			one := g.chooseRef(Decision{Player: who("Separator", rc.you), Why: "pile", Prompt: "Choose the cards for the first pile", Max: len(all), Source: &rc.src}, all)
+			one := g.chooseRef(Decision{Player: who("Separator", rc.you), Why: "pile", Prompt: "Choose the cards for the " + ternary(a.P.has("FaceDown"), "face-down", "first") + " pile", Max: len(all), Source: &rc.src}, all)
 			two := slices.DeleteFunc(slices.Clone(all), func(r Ref) bool { return slices.Contains(one, r) })
 			d := Decision{Player: who("Chooser", p), Kind: "choose", Why: "pick pile", Prompt: "Choose a pile", Min: 1, Max: 1, Source: &rc.src}
 			if x := g.rcDef(rc).Ability("V:" + a.P["ChosenPile"]); x != nil && slices.Contains([]string{"Destroy", "DestroyAll", "Sacrifice", "SacrificeAll"}, x.API) {
 				d.Harm = true
 				d.Prompt = "Choose the pile to lose"
 			}
-			for _, rs := range [][]Ref{one, two} {
+			for i, rs := range [][]Ref{one, two} {
+				if i == 0 && a.P.has("FaceDown") {
+					d.Options = append(d.Options, Option{Label: fmt.Sprintf("The face-down pile (%d)", len(rs)), Can: []int{}})
+					continue
+				}
 				var n []string
 				o := Option{Can: []int{}}
 				for _, r := range rs {
@@ -1252,6 +1284,15 @@ func init() {
 			g.detach(id)
 		}
 	})
+	api("GainControlVariant", "AllValid:valid ChangeController:CardOwner", func(g *Game, rc *rctx, a *Ability) {
+		for _, id := range slices.Clone(g.matching(rc, a.P["AllValid"], Battlefield)) {
+			if c := &g.S.Cards[id]; c.Ctrl != c.Owner {
+				g.addEffect(Effect{Ref: g.ref(id), Ctl: c.Owner + 1}, rc, a.cloneWith("Duration", "Permanent"))
+			}
+		}
+	})
+	// The planar die is for games with planes, which these are not.
+	api("RollPlanarDice", "", func(*Game, *rctx, *Ability) {})
 	api("GainControl", "LoseControl:lose NewController:who Untap AddKWs:kw AllValid:valid RememberControlled", func(g *Game, rc *rctx, a *Ability) {
 		kw, text, extra := splitKeywords(a.P["AddKWs"])
 		to := rc.you
@@ -1321,7 +1362,7 @@ func init() {
 			g.leaveCombat(id)
 		}
 	})
-	api("Mana", "Produced:produced Amount:num RestrictValid:restrict AddsNoCounter:text CombatMana PersistentMana TriggersWhenSpent:trigs", func(g *Game, rc *rctx, a *Ability) {
+	api("Mana", "Produced:produced Amount:num RestrictValid:restrict AddsNoCounter:text CombatMana PersistentMana TriggersWhenSpent:trigs AddsCounters:plus", func(g *Game, rc *rctx, a *Ability) {
 		// Only spells such as Dark Ritual and triggers come here; permanents' mana
 		// abilities are used by the payer without the stack.
 		n := g.amount(rc, a.P.or("Amount", "1"))
@@ -1338,16 +1379,16 @@ func init() {
 	api("ChangeZone", `Origin,Destination:zone ChangeType:each ChangeNum:num GainControl:whoflag Hidden,Mandatory,Tapped,Shuffle,ShuffleNonMandatory,Reveal,NoReveal
 		RememberChanged LibraryPosition:libpos DefinedPlayer,Chooser:who ChangeTypeDesc:text NoLooking WithCountersType:counter WithCountersAmount:num TgtZone:zone
 		ForgetOtherRemembered ExileFaceDown Optional:optional StaticEffect:stats Duration:dur Imprint Transformed AtRandom Attacking AttachedTo:who NumCards:text
-		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber`, (*Game).changeZone)
+		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber ShareLandType Unimprint,ImprintLast WithTotalCMC:num`, (*Game).changeZone)
 	api("ChangeZoneAll", `Origin,Destination:zone ChangeType:valid Tapped,GainControl,Shuffle,RememberChanged,ExileFaceDown,RandomOrder,ForgetOtherRemembered,ForgetChanged Imprint
-		UseAllOriginZones LibraryPosition:libpos Duration:dur`, (*Game).changeZoneAll)
+		UseAllOriginZones LibraryPosition:libpos Duration:dur DefinedPlayer:who WithCountersType:counter WithCountersAmount:num StaticEffect:stats`, (*Game).changeZoneAll)
 	api("Dig", `DigNum:num ChangeNum:numany ChangeValid:valid ChangeValidDesc:text DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
 		RememberChanged ForceRevealToController SkipReorder Optional:optional ExileFaceDown Imprint RememberRevealed Choser:who WithMayLook PromptToSkipOptionalAbility:text
-		OptionalAbilityPrompt:text NoLooking ForgetOtherRemembered Attacking WithCounters:counter WithCountersAmount:num DestZone2Optional:text ForceReveal,DefinedExiler:who`, (*Game).dig)
+		OptionalAbilityPrompt:text NoLooking ForgetOtherRemembered Attacking WithCounters:counter WithCountersAmount:num DestZone2Optional:text ForceReveal,DefinedExiler:who WithTotalCMC:num`, (*Game).dig)
 	api("DigUntil", `Valid:valid ValidDescription:text Amount:num FoundDestination,RevealedDestination:zone FoundLibraryPosition,RevealedLibraryPosition:libpos RememberFound
 		RememberRevealed RevealRandomOrder Shuffle Tapped GainControl ImprintFound NoMoveRevealed OptionalFoundMove NoPutDesc:text MinTotalCMC:num ImprintRevealed ForgetOtherRemembered`, (*Game).digUntil)
 	api("Play", `Valid:valid ValidZone:zone ValidSA:valid WithoutManaCost Optional:optional Amount:numall CopyCard RememberPlayed ForgetPlayed ForgetRemembered ReplaceGraveyard:Exile
-		Controller:who DefinedDesc:text CastHow:Suspend|Madness|Miracle|Transformed PlayCost:cost AllowRepeats ImprintPlayed`, (*Game).play)
+		Controller:who DefinedDesc:text CastHow:Suspend|Madness|Miracle|Transformed PlayCost:cost AllowRepeats ImprintPlayed WithTotalCMC:num ShowCardToActivator,ShowCards:text`, (*Game).play)
 	api("Cleanup", "ClearRemembered,ClearImprinted,ClearChosenCard,ClearChosenPlayer,ClearChosenColor,ClearChosenType,ClearNamedCard ClearTriggered:text ForgetDefined:who", func(g *Game, rc *rctx, a *Ability) {
 		if a.P.is("ClearRemembered") {
 			g.memo(rc, func([]Ref) []Ref { return nil })
@@ -1897,7 +1938,7 @@ func (g *Game) animate(rc *rctx, a *Ability, ids []int) {
 	if p.is("AddAllCreatureTypes") {
 		kw |= Changeling
 	}
-	lose, _, _ := splitKeywords(p["RemoveKeywords"])
+	lose, _, _ := splitKeywords(p["RemoveKeywords"] + " & " + p["CantHaveKeyword"])
 	e := Effect{Name: p["Name"], KW: kw, Text: text, LoseKW: lose, Types: names(p["Types"]), Color: parseColors(p["Colors"]), Paint: p.is("OverwriteColors"),
 		Drop: p.is("RemoveCreatureTypes"), NoCard: p.is("RemoveCardTypes"), NoLand: p.is("RemoveLandTypes"), Lose: p.is("RemoveAllAbilities"), Gone: names(p["RemoveTypes"])}
 	if p["Colors"] == "ChosenColor" {
@@ -2298,6 +2339,9 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 	if d := durations[a.P["Duration"]]; (d == "host" || d == "eothost" || d == "hostctl") && !g.onField(rc.src) {
 		return
 	}
+	if a.P.is("Unimprint") {
+		g.note(rc.src).Imp = nil
+	}
 	what := g.subjects(rc, a, "Self")
 	if a.P.is("Hidden") && a.P.has("Defined") { // the target only has a say in it
 		what = g.defined(rc, a.P["Defined"])
@@ -2443,7 +2487,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			var ids []int
 			for _, z := range strings.Split(from, ",") {
 				for _, id := range g.matching(rc, kind, zoneNames[z]) {
-					if c := &s.Cards[id]; ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p && !slices.Contains(picked, id) {
+					if c := &s.Cards[id]; ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p && !slices.Contains(picked, id) && (c.Zone != Library || !g.searchless(who)) {
 						ids = append(ids, id)
 					}
 				}
@@ -2463,18 +2507,17 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			} else if a.P.is("AtRandom") {
 				ids = g.random(ids, n)
 			} else if a.P.is("DifferentNames") {
-				var got []int
-				for len(got) < n {
-					left := slices.DeleteFunc(slices.Clone(ids), func(id int) bool {
-						return slices.ContainsFunc(got, func(x int) bool { return g.name(x) == g.name(id) })
+				ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), func(got []int, id int) bool {
+					return !slices.ContainsFunc(got, func(x int) bool { return g.name(x) == g.name(id) })
+				})
+			} else if a.P.is("ShareLandType") {
+				ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a land"), func(got []int, id int) bool {
+					return len(got) == 0 || slices.ContainsFunc(g.Chars(id).Types, func(t string) bool {
+						return landType(t) && !slices.ContainsFunc(got, func(x int) bool { return !g.Chars(x).Is(t) })
 					})
-					one := g.chooseCards(who, left, 0, 1, "search", g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), false)
-					if len(one) == 0 {
-						break
-					}
-					got = append(got, one...)
-				}
-				ids = got
+				})
+			} else if v, ok := a.P["WithTotalCMC"]; ok {
+				ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), g.within(g.amount(rc, v)))
 			} else {
 				ids = g.chooseCards(who, ids, lo, n, "search", g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), false)
 			}
@@ -2516,7 +2559,7 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 	for _, z := range strings.Split(a.P["Origin"], ",") {
 		ids = append(ids, g.matching(rc, a.P.or("ChangeType", "Card"), zoneNames[z])...)
 	}
-	if a.P.has("ValidTgts") || a.P.has("Defined") {
+	if a.P.has("ValidTgts") || a.P.has("Defined") || a.P.has("DefinedPlayer") {
 		ps := g.players(rc, a, "")
 		ids = slices.DeleteFunc(ids, func(id int) bool {
 			c := &g.S.Cards[id]
@@ -2537,8 +2580,12 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 		owners[g.S.Cards[id].Owner] = true
 	}
 	if to == Battlefield {
+		o := enterOpts{tapped: a.P.is("Tapped")}
+		if k, ok := a.P["WithCountersType"]; ok {
+			o.counters = map[string]int{k: g.amount(rc, a.P.or("WithCountersAmount", "1"))}
+		}
 		for _, id := range ids {
-			g.enter(id, ternary(a.P.is("GainControl"), rc.you, g.S.Cards[id].Owner), enterOpts{tapped: a.P.is("Tapped")})
+			g.enter(id, ternary(a.P.is("GainControl"), rc.you, g.S.Cards[id].Owner), o)
 		}
 	} else {
 		g.putAll(ids, to, a.P["LibraryPosition"] == "-1")
@@ -2610,7 +2657,12 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 		if a.P.has("Optional") || a.P["ChangeNum"] == "Any" || a.P.has("ChangeValid") && !all && !a.P.is("Reveal") {
 			lo = 0
 		}
-		picked := g.chooseCards(who, ok, lo, hi, "search", g.name(rc.src.I)+": choose from the top cards", false)
+		var picked []int
+		if v, has := a.P["WithTotalCMC"]; has {
+			picked = g.chooseSome(who, ok, hi, g.name(rc.src.I)+": choose from the top cards", g.within(g.amount(rc, v)))
+		} else {
+			picked = g.chooseCards(who, ok, lo, hi, "search", g.name(rc.src.I)+": choose from the top cards", false)
+		}
 		if a.P.has("ChangeValid") && !a.P.is("Reveal") && !a.P.is("NoReveal") && !all {
 			g.reveal(p, picked, 0)
 		}
@@ -2747,6 +2799,10 @@ func (g *Game) play(rc *rctx, a *Ability) {
 		}
 		how.How = "cost:" + v
 	}
+	budget := -1
+	if v, ok := a.P["WithTotalCMC"]; ok {
+		budget = g.amount(rc, v)
+	}
 	left := len(can)
 	if v := a.P.or("Amount", "1"); v != "All" {
 		left = g.amount(rc, v)
@@ -2756,7 +2812,7 @@ func (g *Game) play(rc *rctx, a *Ability) {
 		for _, id := range can {
 			d := g.def(id)
 			w := how
-			if sa != "" && (!getFilter(sa).card(g, id, rc) || d.Is("Land") && strings.HasPrefix(sa, "Spell")) {
+			if sa != "" && (!getFilter(sa).card(g, id, rc) || d.Is("Land") && strings.HasPrefix(sa, "Spell")) || budget >= 0 && g.CMC(id) > budget {
 				continue
 			}
 			if d.Is("Land") {
@@ -2779,6 +2835,9 @@ func (g *Game) play(rc *rctx, a *Ability) {
 			can = slices.DeleteFunc(can, func(x int) bool { return x == id })
 		}
 		r := g.ref(id)
+		if budget >= 0 {
+			budget -= g.CMC(id)
+		}
 		if a.P.is("CopyCard") {
 			id = g.newToken(g.defKey(id), who, Exile)
 		}

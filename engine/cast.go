@@ -13,6 +13,7 @@ import (
 // Cast is how a spell was cast. The permanent it becomes keeps it. It is shared
 // between copies of a State and never changed once the spell is on the stack.
 type Cast struct {
+	Plus   []string `json:"plus,omitempty"` // counters that the mana spent on it adds
 	By     int      `json:"by"`
 	From   Zone     `json:"from"`
 	How    string   `json:"how,omitempty"`  // the alternative cost, see way
@@ -480,6 +481,9 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 				}
 				down += d.Cost.Generic
 			}
+			if a.P.has("RaiseCost") && !lower {
+				up += g.amount(&rctx{src: g.ref(id), you: p, def: a.Def}, a.P["RaiseCost"])
+			}
 			if a.P.has("ReduceCost") && lower {
 				down += g.amount(&rctx{src: g.ref(id), you: p, def: a.Def}, a.P["ReduceCost"])
 			}
@@ -862,11 +866,21 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	for _, x := range g.extraByChoice(&it, d) {
 		cost = cost.plus(x)
 	}
+	if strings.HasPrefix(d.SVars["X"], "AllTargeted$") {
+		cost = cost.withX(g.amount(&rctx{src: it.Src, you: p, it: &it, def: d}, "X"))
+	}
 	cost = g.adjust(p, id, d, nil, cost, &it)
 	cost.Mana = cost.Mana.less(cut)
 	paid, r := g.payAll(p, id, cost, cancel, sp)
 	it.Paid = paid
 	info.Paid, info.Mana, info.Colors, info.Life, info.Snow, info.Each, info.Helped, info.Srcs = paid, r.n, r.colors, r.life, r.snow, r.each, r.helped, r.srcs
+	for _, x := range r.plus {
+		w := strings.Split(x.Key, "_")
+		rc := &rctx{src: x.src, you: p, def: x.Def}
+		if getFilter(w[0]).card(g, id, rc) {
+			info.Plus = append(info.Plus, x.Def.Key+"_"+x.Key)
+		}
+	}
 	info.Storm = s.Players[0].Spells + s.Players[1].Spells + 1
 	g.S.Cards[id].Cast = info
 	if m := g.commander(id); m != nil && info.From == CommandZone {

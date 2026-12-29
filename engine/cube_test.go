@@ -84,7 +84,7 @@ func TestCosmicSovereign(t *testing.T) {
 	}
 	c := g.S.Cards[n]
 	d := g.DB.Get(c.Def)
-	if !d.Is("Creature") || d.Cost.CMC() != g.Chars(find(t, g, "Cosmic Sovereign")).P {
+	if !d.Is("Creature") || d.Cost.CMC() != 3 { // the Sovereign itself may be gone, as it is any creature
 		t.Errorf("conjured %s", d.Name)
 	}
 }

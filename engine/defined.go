@@ -68,6 +68,9 @@ func compileDefined(name string) who {
 	if f := definedNames[name]; f != nil {
 		return f
 	}
+	if name == ".Chosen,You" {
+		return compileDefined("ChosenPlayer & You")
+	}
 	if n, ok := strings.CutPrefix(name, "Spawner>"); ok { // what set off the ability that this one came from
 		return compileDefined(n)
 	}
@@ -245,6 +248,40 @@ func targets(rc *rctx, from int, only string) []Ref {
 	return nil
 }
 
+// chosen is targets together with those of the parts just before that only
+// choose targets: "up to one target artifact, up to one target creature, …".
+func chosen(only string) who {
+	return func(g *Game, rc *rctx) []Ref {
+		out := targets(rc, rc.part, only)
+		if rc.it == nil {
+			return out
+		}
+		i := min(rc.part, len(rc.it.Parts)-1)
+		only1 := func(i int) bool {
+			if i < 0 {
+				return false
+			}
+			a := g.DB.Get(rc.it.Def).Ability(rc.it.Parts[i].Key)
+			return a != nil && a.API == "TargetOnly"
+		}
+		for i >= 0 && len(rc.it.Parts[i].Targets) == 0 && !only1(i) {
+			i--
+		}
+		if !only1(i) || !only1(i-1) {
+			return out
+		}
+		out = nil
+		for ; only1(i); i-- {
+			for _, r := range rc.it.Parts[i].Targets {
+				if (only == "" || r.K == only) && !slices.Contains(out, r) {
+					out = append([]Ref{r}, out...)
+				}
+			}
+		}
+		return out
+	}
+}
+
 var definedNames map[string]who
 
 func init() {
@@ -312,9 +349,9 @@ func init() {
 		"Player":   func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(g.S.Active), PlayerRef(1 - g.S.Active)} },
 		"Self":     func(_ *Game, rc *rctx) []Ref { return []Ref{rc.src} },
 
-		"Targeted":             tgt(""),
+		"Targeted":             chosen(""),
 		"TargetedPlayer":       tgt("p"),
-		"TargetedCard":         tgt("c"),
+		"TargetedCard":         chosen("c"),
 		"ParentTarget":         func(_ *Game, rc *rctx) []Ref { return targets(rc, rc.part-1, "") },
 		"TargetedOrController": func(g *Game, rc *rctx) []Ref { return g.playersOf(rc, targets(rc, rc.part, ""), false) },
 		"TargetedAndYou": func(_ *Game, rc *rctx) []Ref {
@@ -385,6 +422,7 @@ func init() {
 		}
 	}
 	more := map[string]who{
+		"ThisTargetedCard":        tgt("c"),
 		"AttachedBy Self":         attached,
 		"TriggeredAttackedTarget": definedNames["TriggeredTarget"],
 		"Promised":                func(g *Game, rc *rctx) []Ref { return []Ref{PlayerRef(1 - rc.you)} },
@@ -424,12 +462,20 @@ func init() {
 			return
 		},
 		"TargetedPlayerOrController": definedNames["TargetedOrController"],
+		"Commander": func(g *Game, rc *rctx) (out []Ref) { // the ones that this player owns
+			for _, m := range g.S.Commanders {
+				if m.ID >= 0 && g.S.Cards[m.ID].Owner == rc.you {
+					out = append(out, g.ref(m.ID))
+				}
+			}
+			return
+		},
 	}
 	for n, f := range more {
 		definedNames[n] = f
 	}
 	for alias, n := range map[string]string{"Player.You": "You", "Player.Opponent": "Opponent", "Player.Other": "Opponent", "OpponentYouCtrl": "Opponent", "Each": "Player",
-		"CardSource": "Self", "CorrectedSelf": "Self", "Parent": "Targeted", "ThisTargetedCard": "Targeted", "ThisTargetedPlayer": "TargetedPlayer",
+		"CardSource": "Self", "CorrectedSelf": "Self", "Parent": "Targeted", "ThisTargetedPlayer": "TargetedPlayer",
 		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
 		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
 		"EffectSource": "Self", "DirectRemembered": "Remembered", "Exiled": "Sacrificed", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",

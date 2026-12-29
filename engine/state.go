@@ -286,20 +286,21 @@ type Tap struct {
 // without a card to carry them: emblems, "until end of turn" rules, and delayed
 // triggers. The keys name abilities of Item.Def.
 type Lasting struct {
-	ID    int      `json:"id"`
-	Item  Item     `json:"item"` // the context its abilities are read in
-	Stats []string `json:"s,omitempty"`
-	Trigs []string `json:"t,omitempty"`
-	Repls []string `json:"r,omitempty"`
-	Abils []string `json:"a,omitempty"`    // mana abilities that Item.Ctrl can use
-	Once  bool     `json:"once,omitempty"` // gone after it triggers
-	Turn  int      `json:"turn,omitempty"` // the first turn it works on
-	Until string   `json:"until"`
-	While *Ref     `json:"while,omitempty"`
-	Name  string   `json:"name,omitempty"`  // for an emblem
-	Extra bool     `json:"extra,omitempty"` // it waits for the phase that was added together with it, see State.Added
-	Need  string   `json:"need,omitempty"`  // it ends when Item.Own has none of these counters
-	TS    int      `json:"ts"`
+	ID     int      `json:"id"`
+	Item   Item     `json:"item"` // the context its abilities are read in
+	Stats  []string `json:"s,omitempty"`
+	Trigs  []string `json:"t,omitempty"`
+	Repls  []string `json:"r,omitempty"`
+	Abils  []string `json:"a,omitempty"`    // mana abilities that Item.Ctrl can use
+	Once   bool     `json:"once,omitempty"` // gone after it triggers
+	Turn   int      `json:"turn,omitempty"` // the first turn it works on
+	Until  string   `json:"until"`
+	While  *Ref     `json:"while,omitempty"`
+	Tapped bool     `json:"tapped,omitempty"` // and only while that stays tapped
+	Name   string   `json:"name,omitempty"`   // for an emblem
+	Extra  bool     `json:"extra,omitempty"`  // it waits for the phase that was added together with it, see State.Added
+	Need   string   `json:"need,omitempty"`   // it ends when Item.Own has none of these counters
+	TS     int      `json:"ts"`
 }
 
 // Event is something that happened. Triggers match on it, and the page animates it.

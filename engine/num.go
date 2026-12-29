@@ -251,6 +251,8 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 			}
 			return n
 		})
+	case "CommanderCastFromCommandZone":
+		return func(g *Game, _ *rctx, r Ref) int { return g.led(g.asCard(r)) }
 	case "LifeTotal":
 		return player(func(p *Player) int { return p.Life })
 	case "CardsInHand":
@@ -416,7 +418,37 @@ func compileBase(e string) *number {
 		}
 		kind = "PlayerCountPlayers"
 	}
+	if p, ok := strings.CutPrefix(kind, "PlayerCountProperty"); ok && arg == "Amount" { // how many players have it
+		fl := n.filter("Player." + p)
+		n.f = func(g *Game, rc *rctx) (k int) {
+			for p := range g.S.Players {
+				if fl.player(g, p, rc) {
+					k++
+				}
+			}
+			return
+		}
+		if n.err == nil {
+			return n
+		}
+		n = &number{}
+	}
 	switch kind {
+	case "AllTargeted":
+		f := overRefs(arg)
+		if f == nil {
+			return badNumber(e)
+		}
+		n.f = func(g *Game, rc *rctx) int {
+			var all []Ref
+			if rc.it != nil {
+				for _, p := range rc.it.Parts {
+					all = append(all, p.Targets...)
+				}
+			}
+			return f(g, rc, all)
+		}
+		return n
 	case "Number":
 		v, err := strconv.Atoi(arg)
 		if err != nil {
@@ -850,4 +882,4 @@ func castHow(how string) func(g *Game, rc *rctx) bool {
 // durations maps Forge's Duration$ words to Until values. "host" lasts while the source stays.
 var durations = map[string]string{"": "eot", "Perpetual": "ever", "UntilUnattached": "unattached", "EOT": "eot", "Permanent": "perm", "UntilYourNextTurn": "next", "UntilEndOfCombat": "eoc", "UntilHostLeavesPlay": "host",
 	"UntilEndOfTurn": "eot", "EndOfTurn": "eot", "AsLongAsInPlay": "host", "UntilHostLeavesPlayOrEOT": "eothost", "AsLongAsControl": "hostctl", "UntilTheEndOfYourNextTurn": "nextend",
-	"UntilUntaps": "hosttap", "UntilYourNextEndStep": "nextstep", "UntilYourNextUpkeep": "nextup", "UntilLoseControlOfHost": "hostctl"}
+	"UntilUntaps": "hosttap", "UntilYourNextEndStep": "nextstep", "UntilYourNextUpkeep": "nextup", "UntilLoseControlOfHost": "hostctl", "UntilTargetedUntaps": "tgttap"}

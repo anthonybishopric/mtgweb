@@ -221,9 +221,12 @@ func init() {
 	api("EndCombatPhase", "Optional:optional", func(g *Game, rc *rctx, a *Ability) {
 		g.S.Attacks, g.S.Phase = nil, EndCombat
 	})
-	api("Bookkeeping", "RememberObjects,ForgetObjects,ImprintCards,ForgetImprinted:who NoteNumber:num", func(g *Game, rc *rctx, a *Ability) {
+	api("Bookkeeping", "RememberObjects,ForgetObjects,ImprintCards,ForgetImprinted:who RememberAll:valid NoteNumber:num", func(g *Game, rc *rctx, a *Ability) {
 		if v, ok := a.P["RememberObjects"]; ok {
 			g.remember(rc, g.defined(rc, v)...)
+		}
+		if v, ok := a.P["RememberAll"]; ok {
+			g.remember(rc, g.refs(g.matching(rc, v, Battlefield))...)
 		}
 		without := func(l, gone []Ref) []Ref {
 			return slices.DeleteFunc(slices.Clone(l), func(r Ref) bool { return slices.Contains(gone, r) })
@@ -891,7 +894,11 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 			}
 		}
 		if num != "Any" {
-			ids = g.chooseCards(rc.you, ids, ternary(a.P.is("ChoiceOptional"), 0, min(1, len(ids))), 1, "uncounter", g.name(rc.src.I)+": remove counters from", false)
+			most := g.amount(rc, a.P.or("ChoiceNum", "1"))
+			if len(ids) < most && a.P.has("ChoiceNum") && !a.P.is("ChoiceOptional") {
+				ids = nil // it takes that many
+			}
+			ids = g.chooseCards(rc.you, ids, ternary(a.P.is("ChoiceOptional"), 0, min(most, len(ids))), most, "uncounter", g.name(rc.src.I)+": remove counters from", false)
 		}
 	} else {
 		for _, r := range g.subjects(rc, a, "Self") {
@@ -1091,5 +1098,35 @@ func (g *Game) assimilate(rc *rctx, a *Ability) {
 		case Graveyard, Exile, Hand, Library:
 			g.enter(r.I, rc.you, enterOpts{counters: map[string]int{"P1P1": 1}, fx: []Effect{borg}})
 		}
+	}
+}
+
+// landTypes are the types that only lands have.
+var landTypes = strings.Fields("Plains Island Swamp Mountain Forest Cave Cloud Desert Gate Lair Locus Mine Planet Power-Plant Sphere Tower Town Urza's")
+
+func landType(t string) bool { return slices.Contains(landTypes, t) }
+
+// chooseSome has a player choose up to n cards one at a time, each of which has
+// to fit with those already chosen.
+func (g *Game) chooseSome(p int, ids []int, n int, prompt string, fits func(got []int, id int) bool) (got []int) {
+	for len(got) < n {
+		left := slices.DeleteFunc(slices.Clone(ids), func(id int) bool { return slices.Contains(got, id) || !fits(got, id) })
+		one := g.chooseCards(p, left, 0, 1, "search", prompt, false)
+		if len(one) == 0 {
+			break
+		}
+		got = append(got, one...)
+	}
+	return
+}
+
+// within is a limit on the total mana value of the cards for chooseSome.
+func (g *Game) within(most int) func(got []int, id int) bool {
+	return func(got []int, id int) bool {
+		sum := g.CMC(id)
+		for _, x := range got {
+			sum += g.CMC(x)
+		}
+		return sum <= most
 	}
 }
