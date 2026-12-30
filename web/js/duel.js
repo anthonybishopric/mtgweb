@@ -3,7 +3,7 @@
 // current decision lists.
 import { h, toast, wait, calm, dialog, setting, setSetting } from './util.js';
 import { avatar, dress as portray } from './avatar.js';
-import { lines } from './log.js';
+import { lines, named } from './log.js';
 import { gaze } from './gaze.js';
 import { learn, face, faceOf, printed, defOf, symbols, pip, drawCard, previewOn, hidePreview, cardButton } from './cards.js';
 
@@ -14,9 +14,27 @@ const MARKS = { ring: 'Ring', speed: 'speed', blessing: 'city’s blessing', dun
 const SORTS = [['Creature', 'creatures'], ['Instant', 'instants'], ['Sorcery', 'sorceries'], ['Artifact', 'artifacts'], ['Enchantment', 'enchantments'], ['Planeswalker', 'planeswalkers'], ['Battle', 'battles'], ['Land', 'lands']];
 const WHERE = { 1: 'library', 2: 'hand', 4: 'graveyard', 5: 'exile', 9: 'command zone' };
 
+// What counts in combat, and pictures of it: a sword, two swords, a skull, a hoof and a heart.
+const TRAITS = [
+  ['First Strike', 'first', '.......## ......### .....###. #...###.. ##.###... .####.... ..##..... .####.... ##..#....'],
+  ['Double Strike', 'double', '##.....## ###...### .###.###. ..#####.. ...###... #.#####.# .###.###. .##...##. #..#.#..#'],
+  ['Deathtouch', 'death', '.#######. ######### #..###..# #..###..# ####.#### .#######. ..#.#.#.. ..#####.. .........'],
+  ['Trample', 'trample', '.##...##. ###...### ###...### ####.#### ####.#### ####.#### ####.#### .###.###. ..#...#..'],
+  ['Lifelink', 'life', '......... .##...##. ####.#### ######### ######### .#######. ..#####.. ...###... ....#....'],
+];
+function trait([name, cls, dots]) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  svg.setAttribute('viewBox', '-1 -1 11 11');
+  svg.setAttribute('class', cls);
+  p.setAttribute('d', dots.split(' ').flatMap((r, y) => [...r].map((c, x) => c === '#' ? `M${x} ${y}h1v1h-1z` : '')).join(''));
+  svg.append(p);
+  return h('i', { title: name }, svg);
+}
+
 export function duel(root, gameId, { onLeave }) {
   let ws, worker, closed = false, retry = 500;
   let view = null, me = 0;        // the last view drawn
+  let lit = null;               // the item of the stack whose targets are marked, if not the top one
   let decision = null;            // what this person has to answer now
   let picked = [], pairs = [], blocker = null;
   let lastSeq = -1;
@@ -405,8 +423,8 @@ export function duel(root, gameId, { onLeave }) {
       ...(s.stack || []).toReversed().map(i => {
         const spell = i.kind === 'spell';
         const node = spell ? el(i.src.i) : h('span.dot');
-        const tg = (i.parts || []).flatMap(p => p.tg || []).map(refName).join(', ');
-        const item = h('button.item', { type: 'button', onclick: () => clickStack(i.id) }, node, h('span', null, i.text || 'Ability', tg ? h('small', null, '→ ' + tg) : null));
+        const tg = [...new Set(aimedAt(i).map(r => named(r, v, true)))].join(', ');
+        const item = h('button.item', { type: 'button', onclick: () => clickStack(i.id) }, node, h('span', null, i.text || 'Ability', tg && h('b', null, '→ ' + tg), tg && many() && h('small', { hidden: true }, 'Tap to look there')));
         item.dataset.stack = i.id;
         return item;
       }));
@@ -521,6 +539,21 @@ export function duel(root, gameId, { onLeave }) {
     const b = Object.entries(c.cnt || {}).filter(([k]) => k !== 'LOYALTY' && k !== 'DEFENSE').map(([k, n]) => h('i', null, `${COUNTERS[k] || k.toLowerCase()}${n > 1 ? ' ×' + n : ''}`));
     if (attack && many()) b.push(h('i.at', null, '→ ' + (attack.at.k === 'p' && attack.at.i === me ? 'you' : refNameIn(attack.at, v))));
     if (b.length) e.append(h('span.badges', null, ...b));
+  }
+
+  /** Shows what matters in combat on the creatures that are in it, or could be. */
+  function traits() {
+    if (!view) return;
+    const s = view.state, d = decision, on = new Set((s.attacks || []).flatMap(a => [a.card.i, ...(a.blk || []).map(b => b.i)]));
+    if (d?.kind === 'attack' || d?.kind === 'block') d.options.forEach(o => o.ref?.k === 'c' && on.add(o.ref.i));
+    if (d?.kind === 'attack') s.field.forEach(i => s.cards[i].ctl !== me && !s.cards[i].tap && view.now[i]?.types?.includes('Creature') && on.add(i)); // who could block them
+    for (const [id, e] of els) {
+      e.querySelector('.traits')?.remove();
+      const l = on.has(id) ? TRAITS.filter(([k]) => view.now[id]?.kw?.includes(k) && !(k === 'First Strike' && view.now[id].kw.includes('Double Strike'))) : [];
+      const n = face(defOf(s.cards[id]))?.name || 'Hidden card';
+      e.setAttribute('aria-label', [n, ...l.map(([k]) => k.toLowerCase())].join(', '));
+      if (l.length) e.append(h('span.traits' + (l.length > 3 ? '.two' : ''), null, ...l.map(trait)));
+    }
   }
 
   // ---- events: what happened between two views
@@ -657,7 +690,6 @@ export function duel(root, gameId, { onLeave }) {
     if (r.k === 's') return v.state.stack?.find(i => i.id === r.i)?.text || 'a spell';
     return face(defOf(v.state.cards[r.i]))?.name || 'a card';
   }
-  const refName = r => refNameIn(r, view);
 
   // ---- asking
 
@@ -665,6 +697,7 @@ export function duel(root, gameId, { onLeave }) {
 
   function ask() {
     question();
+    traits();
     hints();
     place();
     drawLines(); // which end elsewhere if the cards have moved
@@ -911,18 +944,51 @@ export function duel(root, gameId, { onLeave }) {
   }
   function clickStack(id) {
     const i = decision?.options.findIndex(o => o.ref?.k === 's' && o.ref.i === id) ?? -1;
-    if (i >= 0) pick(i);
+    if (i >= 0) { pick(i); return; }
+    lit = id;
+    const p = elsewhere(view.state.stack.find(x => x.id === id));
+    if (p != null) { looked = view.state.turn; look.look(foes.indexOf(p)); }
+    drawLines();
+  }
+
+  /** The targets of something on the stack, each once. */
+  const aimedAt = item => (item?.parts || []).flatMap(p => p.tg || []).filter((r, i, l) => l.findIndex(x => x.k === r.k && x.i === r.i) === i);
+  /** An opponent out of sight who is a target of it, or has one. */
+  const elsewhere = item => aimedAt(item).map(r => r.k === 'p' ? r.i : r.k === 'c' && view.state.cards[r.i].zone === Z.FIELD ? view.state.cards[r.i].ctl : null).find(p => p != null && theirs.has(p) && !visible(p));
+  /** Where a target is to be seen, unless it has gone. */
+  function targetAt(r) {
+    if (r.k === 's') return $.stack.querySelector(`[data-stack="${r.i}"]`);
+    if (r.k === 'p') return whereIs(r);
+    const c = view.state.cards[r.i];
+    if ((c.z || 0) !== (r.z || 0)) return null;
+    return c.zone === Z.GRAVE && !els.get(r.i)?.isConnected ? sideOf(c.own).grave : whereIs(r);
+  }
+
+  /** Marks the targets of one item of the stack, and returns lines to them. */
+  function aimLines() {
+    const stack = view.state.stack || [], item = stack.find(i => i.id === lit) || stack.at(-1);
+    root.querySelectorAll('.aimed').forEach(e => e.classList.remove('aimed'));
+    $.stack.querySelectorAll('.item').forEach(e => {
+      const i = stack.find(x => String(x.id) === e.dataset.stack);
+      e.classList.toggle('shown', stack.length > 1 && i === item);
+      const hint = i && e.querySelector('small');
+      if (hint) hint.hidden = elsewhere(i) == null;
+    });
+    if (!item || look.moving()) return [];
+    const from = $.stack.querySelector(`[data-stack="${item.id}"]`);
+    return aimedAt(item).map(targetAt).filter(e => e?.isConnected).map(e => { e.classList.add('aimed'); return $.table.contains(e) && [from, e]; }).filter(Boolean);
   }
 
   function drawLines() {
     if (!view) return;
     const box = $.table.getBoundingClientRect();
     const all = [...pairs, ...(view.state.attacks || []).flatMap(a => (a.blk || []).map(b => [b.i, a.card.i]))];
-    $.lines.replaceChildren(...all.map(([b, a]) => {
-      const x = els.get(b), y = els.get(a);
+    const ends = all.map(([b, a]) => [els.get(b), els.get(a)]);
+    $.lines.replaceChildren(...[...ends, ...aimLines().map(l => [...l, 'aims'])].map(([x, y, cls]) => {
       if (!x?.isConnected || !y?.isConnected || look.moving() || [x, y].some(e => { const p = boardOf(e); return p != null && !visible(p); })) return null;
       const p = center(x.getBoundingClientRect()), q = center(y.getBoundingClientRect());
       const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      if (cls) l.setAttribute('class', cls);
       for (const [k, n] of Object.entries({ x1: p.x - box.left, y1: p.y - box.top, x2: q.x - box.left, y2: q.y - box.top })) l.setAttribute(k, n);
       return l;
     }).filter(Boolean));

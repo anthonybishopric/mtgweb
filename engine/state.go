@@ -326,6 +326,7 @@ type Event struct {
 	Defs   []string `json:"defs,omitempty"` // cards shown, by definition
 	Only   int      `json:"only,omitempty"` // seen only by this player, plus one
 	Text   string   `json:"text,omitempty"`
+	Aims   []Ref    `json:"aims,omitempty"` // the targets of a spell or trigger, for the log; the rules do not read it
 
 	tokens []string // a replacement effect adds these tokens to those made
 	each   []int    // how much damage came from, or went to, each of the Cards

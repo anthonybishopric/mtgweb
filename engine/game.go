@@ -1771,6 +1771,18 @@ func (g *Game) canTarget(id int, rc *rctx) bool {
 	return !g.protected(id, rc.src, true)
 }
 
+// aims are all the targets of a spell or ability, each once.
+func (it *Item) aims() (out []Ref) {
+	for _, p := range it.Parts {
+		for _, r := range p.Targets {
+			if !slices.Contains(out, r) {
+				out = append(out, r)
+			}
+		}
+	}
+	return
+}
+
 // stackTriggers puts waiting triggers on the stack, the active player's first.
 func (g *Game) stackTriggers() {
 	s := g.S
@@ -1787,7 +1799,7 @@ func (g *Game) stackTriggers() {
 			continue // no legal target
 		}
 		g.push(it)
-		g.event(Event{Mode: "Trigger", Card: &it.Src, Player: it.Ctrl, Text: it.Text})
+		g.event(Event{Mode: "Trigger", Card: &it.Src, Player: it.Ctrl, Text: it.Text, Aims: it.aims()})
 		g.targeted(s.Stack[len(s.Stack)-1])
 	}
 	s.Passes, s.Priority = 0, s.first()

@@ -923,7 +923,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	s.Players[p].Cast = append(slices.Clip(s.Players[p].Cast), g.ref(id))
 	s.Players[p].Sides = append(slices.Clip(s.Players[p].Sides), s.Cards[id].Side)
 	n := s.Stack[len(s.Stack)-1].ID
-	g.fire(Event{Mode: "SpellCast", Card: &it.Src, Player: p, From: info.From, Item: n})
+	g.fire(Event{Mode: "SpellCast", Card: &it.Src, Player: p, From: info.From, Item: n, Aims: it.aims()})
 	for _, t := range r.then {
 		g.pull(t.Def.trigger(t.Key), rctx{src: t.src, you: p, def: t.Def}, Event{Mode: "SpellCast", Card: &it.Src, Player: p, From: info.From, Item: n}, nil)
 	}

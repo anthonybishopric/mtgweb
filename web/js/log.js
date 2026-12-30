@@ -7,6 +7,16 @@ const PLACE = { [LIBRARY]: 'library', [HAND]: 'hand', [GRAVE]: 'graveyard', [EXI
 const list = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
 const cards = n => n === 1 ? 'a card' : `${n} cards`;
 
+/** What something is called, and whose it is: always, or only if there are others like it. */
+export function named(r, v, always) {
+  if (r.k === 'p') return always && r.i === v.you ? 'you' : v.state.players[r.i].name;
+  if (r.k === 's') return v.state.stack?.find(i => i.id === r.i)?.text || 'a spell';
+  const c = v.state.cards[r.i], n = face(defOf(c))?.name;
+  if (!n) return 'a card';
+  const twin = always || c.tok || v.state.field.some(i => i !== r.i && defOf(v.state.cards[i]) === defOf(c)), p = c.zone === FIELD ? c.ctl : c.own;
+  return !twin ? n : always && p === v.you ? `your ${n}` : `${v.state.players[p].name}’s ${n}`;
+}
+
 /** The lines for some events that came with a view: [{ text, turn }]. */
 export function lines(events, v) {
   const out = [];
@@ -28,6 +38,8 @@ export function lines(events, v) {
     const unknown = names.filter(n => n === 'a card').length;
     return list([...names.filter(n => n !== 'a card'), ...(unknown ? [unknown === names.length ? cards(unknown) : unknown === 1 ? 'another card' : `${unknown} other cards`] : [])]);
   };
+  const at = l => l?.length ? list([...new Set(l.map(r => named(r, v)))]) : '';
+  const on = l => l?.length ? ' on ' + at(l) : '';
   const followed = (e, m) => events.some(x => x.m === m && x.seq > e.seq && x.seq <= e.seq + 3 && same(x, e));
 
   /** What to say of cards that moved, or nothing if another event says it. */
@@ -49,9 +61,9 @@ export function lines(events, v) {
 
   const SAY = {
     Turn: e => `Turn ${e.n}: ${who(e.p)}`,
-    SpellCast: e => `${who(e.p)} casts ${name(e.c)}${{ [GRAVE]: ' from the graveyard', [EXILE]: ' from exile', [LIBRARY]: ' from the library' }[e.from] || ''}`,
+    SpellCast: e => `${who(e.p)} casts ${name(e.c)}${{ [GRAVE]: ' from the graveyard', [EXILE]: ' from exile', [LIBRARY]: ' from the library' }[e.from] || ''}${on(e.aims)}`,
     LandPlayed: e => `${who(e.p)} plays ${name(e.c)}`,
-    Ability: e => `${who(e.p)} uses ${name(e.c)}${e.text?.[0] === '[' ? ` (${e.text.slice(1).split(']')[0]})` : ''}${e.cs?.length ? ' on ' + list([...new Set(e.cs.map(name))]) : ''}`, Trigger: e => e.text, Attacks: e => `${name(e.c)} attacks${v.state.players.length > 2 && e.tg ? ' ' + name(e.tg) : ''}`, Blocks: e => `${name(e.c)} blocks ${name(e.tg)}`,
+    Ability: e => `${who(e.p)} uses ${name(e.c)}${e.text?.[0] === '[' ? ` (${e.text.slice(1).split(']')[0]})` : ''}${on(e.cs)}`, Trigger: e => e.text + on(e.aims), Attacks: e => `${name(e.c)} attacks${v.state.players.length > 2 && e.tg ? ' ' + name(e.tg) : ''}`, Blocks: e => `${name(e.c)} blocks ${name(e.tg)}`,
     DamageDone: e => `${name(e.src)} deals ${e.n} to ${name(e.tg)}`, LifeGained: e => `${who(e.p)} gains ${e.n} life`,
     Sacrificed: e => `${who(e.p)} sacrifices ${name(e.c)}`, Countered: e => `${e.text} is countered`, Fizzle: e => `${e.text} has no legal target`, GameOver: e => e.text, Left: e => e.text,
     Regenerated: e => `${name(e.c)} regenerates`, Reveal: e => `${who(e.p)} shows ${list((e.defs || []).map(d => face(d)?.name))}`,
