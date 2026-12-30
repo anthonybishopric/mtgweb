@@ -543,6 +543,14 @@ export function duel(root, gameId, { onLeave }) {
         await pause(500);
       } else if (e.m === 'SpellCast' && e.p !== me) {
         await announce(faceOf(v.state.cards[e.c.i]), pause);
+      } else if (e.m === 'Ability' && e.p !== me) {
+        // What a planeswalker does is as good as a spell. Of others it is enough to see who does it to whom.
+        const lit = [e.c, ...(e.cs || [])].map(whereIs).filter(Boolean);
+        lit.forEach(x => x.classList.add('struck'));
+        if (e.text) await announce(faceOf(v.state.cards[e.c.i]), pause, e.text,
+          [...new Set((e.cs || []).map(r => refNameIn(r, v)))].join(', ')); // which the card may lie over
+        else await pause(350);
+        lit.forEach(x => x.classList.remove('struck'));
       } else if (e.m === 'Attacks') {
         const a = whereIs(e.c);
         if (a?.matches('.chip')) continue;
@@ -613,14 +621,16 @@ export function duel(root, gameId, { onLeave }) {
     b.animate({ opacity: [0, 1, 1, 0], translate: ['-40px 0', '0 0', '0 0', '40px 0'], offset: [0, 0.2, 0.75, 1] }, { duration: 950 }).finished.finally(() => b.remove());
   }
 
-  async function announce(f, pause) {
+  /** Shows a card in the middle of the table for a moment, with what it does if that is not all it says. */
+  async function announce(f, pause, text, at) {
     if (!f) return;
     const c = h('div');
     drawCard(c, f);
     c.classList.add('announce');
     $.table.append(c);
     c.animate({ opacity: [0, 1], scale: [0.6, 1], translate: ['0 -120px', '0 0'] }, { duration: 200, easing: 'ease-out' });
-    await pause(620);
+    if (text) c.append(h('p.does', null, ...symbols(text), at && h('b', null, '→ ' + at)));
+    await pause(text ? 1500 : 620);
     c.animate({ opacity: [1, 0], scale: [1, 0.8] }, { duration: 140, fill: 'forwards' }).finished.finally(() => c.remove());
   }
 

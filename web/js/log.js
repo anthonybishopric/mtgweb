@@ -51,7 +51,7 @@ export function lines(events, v) {
     Turn: e => `Turn ${e.n}: ${who(e.p)}`,
     SpellCast: e => `${who(e.p)} casts ${name(e.c)}${{ [GRAVE]: ' from the graveyard', [EXILE]: ' from exile', [LIBRARY]: ' from the library' }[e.from] || ''}`,
     LandPlayed: e => `${who(e.p)} plays ${name(e.c)}`,
-    Ability: e => `${who(e.p)} uses ${name(e.c)}`, Trigger: e => e.text, Attacks: e => `${name(e.c)} attacks${v.state.players.length > 2 && e.tg ? ' ' + name(e.tg) : ''}`, Blocks: e => `${name(e.c)} blocks ${name(e.tg)}`,
+    Ability: e => `${who(e.p)} uses ${name(e.c)}${e.text?.[0] === '[' ? ` (${e.text.slice(1).split(']')[0]})` : ''}${e.cs?.length ? ' on ' + list([...new Set(e.cs.map(name))]) : ''}`, Trigger: e => e.text, Attacks: e => `${name(e.c)} attacks${v.state.players.length > 2 && e.tg ? ' ' + name(e.tg) : ''}`, Blocks: e => `${name(e.c)} blocks ${name(e.tg)}`,
     DamageDone: e => `${name(e.src)} deals ${e.n} to ${name(e.tg)}`, LifeGained: e => `${who(e.p)} gains ${e.n} life`,
     Sacrificed: e => `${who(e.p)} sacrifices ${name(e.c)}`, Countered: e => `${e.text} is countered`, Fizzle: e => `${e.text} has no legal target`, GameOver: e => e.text, Left: e => e.text,
     Regenerated: e => `${name(e.c)} regenerates`, Reveal: e => `${who(e.p)} shows ${list((e.defs || []).map(d => face(d)?.name))}`,

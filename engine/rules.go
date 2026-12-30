@@ -26,7 +26,7 @@ func (g *Game) event(e Event) Event {
 // effect against an event, and the kind of value each holds. eventOK runs them.
 var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
-	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
+	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
 	"getter": "valid", "found": "flag", "notself": "flag",
 }
@@ -40,7 +40,7 @@ var triggerModes = map[string]eventSpec{}
 var replaceEvents = map[string]eventSpec{}
 
 func init() {
-	const counters = "ValidCard:card CounterType:ctype ValidSource,ValidPlayer:source CounterAmount:amt NewCounterAmount:reach "
+	const counters = "ValidCard:card CounterType:ctype ValidSource,ValidPlayer:source "
 	const common = " Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
 	for m, p := range map[string]string{
 		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard",
@@ -71,7 +71,7 @@ func init() {
 		"LandPlayed":                 "ValidCard:card Origin:from ValidActivatingPlayer:player",
 		"Taps":                       "ValidCard:card Attacker:combat",
 		"Untaps":                     "ValidCard:card",
-		"CounterAdded":               counters + "ValidCard:card CounterType:ctype Reaches:reach Chapter:text Ahead:text",
+		"CounterAdded":               counters + "ValidCard:card CounterType:ctype CounterAmount:total Reaches:reach Chapter:text Ahead:text",
 		"CounterAddedOnce":           counters + "ValidCard:card CounterType:ctype",
 		"Transformed":                "ValidCard:card",
 		"Scry":                       "ValidPlayer:player",
@@ -332,9 +332,10 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = !zoneIn(v, e.To)
 		case "discard":
 			ok = e.Text == "discard"
-		case "reach": // the counter number v was one of those just added
-			n, now := g.amount(rc, v), g.S.Cards[e.Card.I].Counters[e.Text]
-			ok = now >= n && now-e.N < n
+		case "reach": // it is counter number v
+			ok = e.Item == g.amount(rc, v)
+		case "total":
+			ok = compare(g, rc, e.Item, v)
 		case "madecolor":
 			c := parseColors(v)
 			if v == "C" {
@@ -1517,7 +1518,12 @@ func (g *Game) addCounters(id int, kind string, n int) {
 		}
 	}
 	if n > 0 {
-		for _, m := range []string{"CounterAdded", "CounterAddedOnce", "CounterPlayerAddedAll"} {
+		// Each counter by itself, with which one it is, then all together. Nothing
+		// asks for a high number, and a combo may well add millions.
+		for i := range min(n, 100) {
+			g.trigger(Event{Mode: "CounterAdded", Card: refp(g.ref(id)), N: 1, Item: m[kind] - n + i + 1, Text: kind, Player: c.Ctrl, Seq: g.S.Seq, Source: refp(PlayerRef(g.actor))})
+		}
+		for _, m := range []string{"CounterAddedOnce", "CounterPlayerAddedAll"} {
 			g.trigger(Event{Mode: m, Card: refp(g.ref(id)), N: n, Text: kind, Player: c.Ctrl, Seq: g.S.Seq, Source: refp(PlayerRef(g.actor))})
 		}
 	}

@@ -28,6 +28,7 @@ import (
 	"github.com/anthonybishopric/mtgweb/adventure"
 	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/find"
 	"github.com/anthonybishopric/mtgweb/limited"
 	"github.com/anthonybishopric/mtgweb/store"
 )
@@ -54,7 +55,7 @@ type Server struct {
 	worlds  map[uint64]*adventure.World
 	zipped  sync.Map
 	names   *limited.Names
-	search  func() map[string][]searchable
+	search  func() map[string][]*find.Card
 	google  Google
 	admin   string // the address of whoever may see the admin page, or empty
 	secure  bool
@@ -134,6 +135,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/name", s.user(s.handleName))
 	m.HandleFunc("POST /api/account", s.user(s.handleAccount))
 	m.HandleFunc("GET /api/me", s.user(s.handleMe))
+	m.HandleFunc("GET /api/games", s.user(s.handleGames))
 	m.HandleFunc("GET /api/starters", s.user(s.handleStarters))
 	m.HandleFunc("POST /api/faces", s.user(s.handleFaces))
 	m.HandleFunc("POST /api/adventure/new", s.user(s.handleNew))

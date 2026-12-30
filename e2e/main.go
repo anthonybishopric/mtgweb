@@ -542,6 +542,19 @@ func constructed() {
 	js(`(()=>{const s=document.querySelector('.decks input[type=search]');s.value='goblin chief';s.dispatchEvent(new Event('input'))})()`)
 	wait(`document.querySelector('.decks section:last-child .cards .nm')?.textContent==='Goblin Chieftain'`)
 	js(`document.querySelector('.decks section:last-child .cards button').click()`)
+	seek := func(q string) {
+		js(`(()=>{const s=document.querySelector('.decks input[type=search]');s.value=` + fmt.Sprintf("%q", q) + `;s.dispatchEvent(new Event('input'))})()`)
+	}
+	seek("t:goblin mv=1 usd<1")
+	wait(`/prices/.test(document.querySelector('.decks section:last-child p.dear:not([hidden])')?.textContent)`)
+	faults-- // likewise
+	js(`document.querySelector('.syntax').open=true`)
+	seek("t:goblin mv=1 pow>=2")
+	wait(`!document.querySelector('.decks section:last-child p.dear:not([hidden])')&&[...document.querySelectorAll('.decks section:last-child .cards .nm')].some(x=>x.textContent==='Goblin Guide'||x.textContent==='Jackal Familiar'||x.textContent==='Goblin Cohort')`)
+	js(`document.querySelector('.syntax').scrollIntoView()`)
+	shot("syntax")
+	js(`document.querySelector('.syntax').open=false`)
+	seek("")
 	click("Take out the extras")
 	click("Take out")
 	click("Dismiss")

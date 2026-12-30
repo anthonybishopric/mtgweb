@@ -1,5 +1,5 @@
 // The screens, and the addresses they are at.
-import { h, api, btn, guard, toast, dialog } from './util.js';
+import { h, api, btn, guard, toast, dialog, ago } from './util.js';
 import { fetchFaces, face, cardButton } from './cards.js';
 import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
@@ -17,8 +17,29 @@ let config = {};
 
 const brand = () => h('h1.brand', null, h('img', { src: '/favicon.png', alt: '', width: 96, height: 96, draggable: false }), h('span', null, 'Darksteel Forge'));
 
+const shortly = l => l.map(n => n.split(',')[0]).join(' and ');
+
+/** The games to go on with: those that wait for the player first. */
+function unfinished(games, item) {
+  if (!games.length) return [];
+  const waits = g => !!g.mine && !g.computer && !g.out;
+  const one = g => {
+    const foe = f => f.name + (f.leads ? ` (${shortly(f.leads)})` : ''), l = new Intl.ListFormat('en');
+    const what = [g.long && 'Long game', g.for === 'pod' && 'Tournament', g.leads && `You play ${shortly(g.leads)}`, g.turn ? `Turn ${g.turn}` : 'Just started',
+      g.out ? 'You are out' : g.computer ? '' : g.mine ? 'Your move' : `Waiting for ${g.waits}`, ago(g.updated)].filter(Boolean).join(' · ');
+    return item(`${g.what} ${g.computer ? 'against' : 'with'} ${l.format(g.foes.map(foe))}`, what, () => go('/game/' + g.id), waits(g) ? '.main' : '');
+  };
+  const all = games.toSorted((a, b) => waits(b) - waits(a)), menu = h('div.menu', null, ...all.slice(0, 5).map(one));
+  if (all.length > 5) {
+    const more = btn(`${all.length - 5} more`, () => more.replaceWith(...all.slice(5).map(one)), '.quiet');
+    menu.append(more);
+  }
+  return [h('h2', null, 'Go on playing'), menu];
+}
+
 async function home({ screen }) {
   const me = await api('me');
+  const games = me.games?.length ? await api('games') : [];
   // Adventures are not ready to be shown, but those who know the address can play on.
   const adv = me.adventure ? (await api('adventure')).save : null;
   const item = (name, what, f, cls) => { const b = btn(name, f, cls); b.append(h('small', null, what)); return b; };
@@ -26,8 +47,7 @@ async function home({ screen }) {
     brand(),
     h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
-    h('div.menu', null,
-      ...(me.games || []).filter(g => g !== adv?.duel?.game).slice(0, 5).map(g => btn('Rejoin game ' + g.slice(0, 4), () => go('/game/' + g)))),
+    ...unfinished(games.filter(g => g.id !== adv?.duel?.game), item),
     h('h2', null, 'With friends'),
     h('div.menu', null,
       item('Draft with friends', 'Up to 8 players draft a set or a cube, then play a tournament. The computer fills empty seats.', draftFriends, '.main'),

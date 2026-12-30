@@ -8,7 +8,9 @@ import (
 
 	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/find"
 	"github.com/anthonybishopric/mtgweb/limited"
+	"github.com/anthonybishopric/mtgweb/store"
 )
 
 // Somebody brings a deck that lacks some cards, fixes it, and plays it.
@@ -102,6 +104,46 @@ func TestFindCards(t *testing.T) {
 	}
 	if l := find(map[string]any{"q": "instant draw", "colors": int(engine.Blue)}); !slices.Contains(l, "Brainstorm") {
 		t.Errorf("found %v", l)
+	}
+}
+
+func TestFindLikeScryfall(t *testing.T) {
+	h := newHost(t)
+	b := h.browser("Ann")
+	var r struct {
+		Cards []*limited.Card
+		Total int
+		Names []string
+	}
+	b.must("POST", "/api/cards", map[string]any{"q": `t:elf mv=1 produces:g id<=g`}, &r)
+	if len(r.Cards) < 3 || r.Total < len(r.Cards) || !slices.ContainsFunc(r.Cards, func(c *limited.Card) bool { return c.Name == "Llanowar Elves" }) {
+		t.Errorf("found %d of %d", len(r.Cards), r.Total)
+	}
+	b.must("POST", "/api/cards", map[string]any{"q": "s:ltr r:mythic", "format": limited.Sixty}, &r)
+	if n := len(data.Sets()[slices.IndexFunc(data.Sets(), func(s *limited.Set) bool { return s.Code == "LTR" })].Cards["M"]); r.Total != n {
+		t.Errorf("found %d mythics, not %d", r.Total, n)
+	}
+	b.must("POST", "/api/cards", map[string]any{"q": "c:r -t:creature", "among": []string{"Shock", "Llanowar Elves", "Krenko, Mob Boss"}}, &r)
+	if !slices.Equal(r.Names, []string{"Shock"}) {
+		t.Errorf("found %v", r.Names)
+	}
+	if c := b.do("POST", "/api/cards", map[string]any{"q": "usd<5"}, nil); c != 422 {
+		t.Errorf("status %d", c)
+	}
+}
+
+func BenchmarkFind(b *testing.B) {
+	st, _ := store.Open(b.TempDir() + "/x.db")
+	s, err := New(Options{Store: st})
+	if err != nil {
+		b.Fatal(err)
+	}
+	all := s.search()[limited.Sixty]
+	q, _ := find.Parse(`o:"no such words" or zzz`, s.setCode)
+	for b.Loop() {
+		for _, c := range all {
+			q.Match(c)
+		}
 	}
 }
 

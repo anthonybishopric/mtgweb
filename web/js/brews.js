@@ -117,7 +117,7 @@ export function brews({ screen, title: setTitle }) {
     screen(await deckEditor({
       title: 'Edit deck', deck: b.deck, size: formatOf(b).size, art: b.art, saveText: 'Save',
       command: b.format ? null : { leads: b.leads, cards: b.cards },
-      find: { cards: b.cards, name: b.name, missing: b.missing, search: async (q, colors, not) => (await api('cards', { q, colors, not, format: b.format })).cards },
+      find: { cards: b.cards, name: b.name, missing: b.missing, search: async (q, colors, not) => api('cards', { q, colors, not, format: b.format }) },
       save: (deck, leads, { name, missing }) => api('brew/' + id, { name, deck, leads, missing }),
       back: () => go('/constructed/' + id, { replace: true }),
     }));

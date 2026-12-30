@@ -61,3 +61,9 @@ export function dialog(...kids) {
   d.showModal();
   return d;
 }
+
+/** How long ago something was. */
+export function ago(t) {
+  const s = (Date.now() - new Date(t)) / 1000;
+  return s < 60 ? 'just now' : s < 3600 ? `${Math.floor(s / 60)} min ago` : s < 86400 ? `${Math.floor(s / 3600)} h ago` : new Date(t).toLocaleDateString(undefined, { dateStyle: 'medium' });
+}

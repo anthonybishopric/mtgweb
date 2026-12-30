@@ -344,6 +344,30 @@ func (s *Store) OpenGames(player string) (ids []string, err error) {
 	return ids, rows.Err()
 }
 
+// OpenGame is an unfinished game as it was saved.
+type OpenGame struct {
+	ID          string
+	Meta, State []byte
+	Updated     time.Time
+}
+
+// LastGames is OpenGames with the games themselves.
+func (s *Store) LastGames(player string, limit int) (out []OpenGame, err error) {
+	rows, err := s.db.Query(s.q(`SELECT g.id, g.meta, g.state, g.updated FROM games g JOIN seats s ON s.game = g.id WHERE s.player = ? AND g.over = 0 ORDER BY g.updated DESC LIMIT ?`), player, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var g OpenGame
+		if err := rows.Scan(&g.ID, &g.Meta, &g.State, &g.Updated); err != nil {
+			return nil, err
+		}
+		out = append(out, g)
+	}
+	return out, rows.Err()
+}
+
 // Prune deletes the games that nobody has touched for a while: finished ones
 // after one time, and unfinished ones after another.
 func (s *Store) Prune(over, open time.Duration) error {

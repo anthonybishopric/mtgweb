@@ -155,3 +155,54 @@ func TestWarp(t *testing.T) {
 		want(t, "there to stay", count(g, Battlefield, n), 1)
 	}
 }
+
+// Those who watch are told what a planeswalker does, and to what.
+func TestLoyaltyIsTold(t *testing.T) {
+	g := board(t, side{field: cards(many(2, "Swamp"), many(2, "Forest")), hand: []string{"Vraska, Golgari Queen"}}, side{field: []string{"Grizzly Bears"}})
+	pick(t, g, "Vraska")
+	settle(t, g)
+	pick(t, g, "Destroy target")
+	for g.D.Kind != "priority" {
+		pick(t, g, "Grizzly")
+	}
+	for _, e := range g.S.Events {
+		if e.Mode == "Ability" {
+			want(t, "targets", len(e.Cards), 1)
+			if e.Text != "[−3] Destroy target nonland permanent with mana value 3 or less." {
+				t.Errorf("told %q", e.Text)
+			}
+			return
+		}
+	}
+	t.Error("nothing is told")
+}
+
+// The fourth counter counts, however many were there or come at once.
+func TestFourthCounter(t *testing.T) {
+	for doubled, casts := range map[string]int{"Mountain": 4, "Doubling Season": 2} {
+		g := board(t, side{field: cards([]string{"Political Triumph", "Hill Giant", doubled}, many(8, "Forest")), hand: many(5, "Grizzly Bears"), lib: many(9, "Forest")}, side{})
+		for n := 1; n <= casts; n++ {
+			want(t, doubled+": still there", count(g, Battlefield, "Political Triumph"), 1)
+			hand := len(g.S.Players[0].Hand)
+			pick(t, g, "Grizzly Bears")
+			settle(t, g)
+			if n == casts {
+				want(t, doubled+": drawn", len(g.S.Players[0].Hand), hand)
+			}
+		}
+		want(t, doubled+": sacrificed", count(g, Graveyard, "Political Triumph"), 1)
+		want(t, doubled+": +1/+1 counters", cardIn(t, g.S, "Hill Giant").Counters["P1P1"], map[string]int{"Mountain": 1, "Doubling Season": 2}[doubled])
+	}
+}
+
+// "Whenever a counter is put on" is for each counter, "one or more" is not.
+func TestEachCounter(t *testing.T) {
+	for name, drawn := range map[string]int{"Fathom Mage": 2, "Lonis, Cryptozoologist": 0} {
+		g := board(t, side{field: cards([]string{name, "Doubling Season"}, many(8, "Forest")), hand: []string{"Battlegrowth"}, lib: many(9, "Forest")}, side{})
+		pick(t, g, "Battlegrowth")
+		pick(t, g, name)
+		settle(t, g)
+		want(t, name+": counters", cardIn(t, g.S, name).Counters["P1P1"], 2)
+		want(t, name+": drawn", len(g.S.Players[0].Hand), drawn)
+	}
+}

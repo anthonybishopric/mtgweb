@@ -1,5 +1,5 @@
 // The deck editor, for the adventure and for drafts alike.
-import { h, btn, toast } from './util.js';
+import { api, h, btn, toast } from './util.js';
 import { fetchFaces, face, printed, costPips, hidePreview, previewOn } from './cards.js';
 
 export const BASICS = ['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'];
@@ -37,7 +37,7 @@ export function curve(cards) {
  * size: how many cards a deck has at least, or exactly. command: for decks with commanders, the
  * leads there are ({ name, color }) and what is known of the cards; save then gets the leads as well.
  * find: for decks of any cards there are, instead of owned. It has what is known of the cards, search(text, colors),
- * which gives cards to choose from, the name of the deck, and missing: names of cards that it should have but that
+ * which gives cards to choose from and the total that there are, the name of the deck, and missing: names of cards that it should have but that
  * are not here. Such a deck may be saved unfinished, and save gets the name and what is missing too. Without
  * command it is one with up to four of each card, and size is the least it has.
  */
@@ -46,7 +46,9 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   let leads = command ? [...command.leads] : [];
   const LANDS = command ? [...BASICS, 'Wastes'] : BASICS;
   await fetchFaces([...Object.keys(owned), ...names, ...leads.map(l => l.name), ...LANDS]);
-  const search = h('input', { type: 'search', placeholder: 'Name, type or rules text', 'aria-label': find ? 'Search all cards' : 'Search your cards', oninput: () => { query = search.value.toLowerCase(); draw(); } });
+  const search = h('input', { type: 'search', placeholder: 'Name, type or rules text, or t:elf mv<=3', autocapitalize: 'none', autocomplete: 'off', spellcheck: false, 'aria-label': find ? 'Search all cards' : 'Search your cards', oninput: () => { query = search.value.toLowerCase(); draw(); } });
+  const wrong = h('p.dear', { role: 'status', hidden: true });
+  const say = text => { wrong.textContent = text; wrong.hidden = !text; };
   const left = h('ul.cards'), right = h('ul.cards'), size = h('b'), bars = h('div'), spare = h('h2');
   const add = n => {
     if (find && most(n) && (deck[n] || 0) >= most(n)) { toast(`A deck may have only ${most(n) > 1 ? most(n) : 'one'} of ${n}`); return; }
@@ -90,7 +92,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   // For a deck of any cards: what is to be fixed, and what to fix it with.
   const name = h('input', { value: find?.name || '', maxLength: 60, 'aria-label': 'Name of the deck', oninput: () => { dirty = true; } });
   const faults = h('div.faults');
-  let missing = find?.missing || [], hits = [], asked = 0, timer = null, sought = '';
+  let missing = find?.missing || [], hits = [], found = 0, asked = 0, timer = null, sought = '';
   const listed = l => l.slice(0, 12).join(', ') + (l.length > 12 ? ` and ${l.length - 12} more` : '');
   function drawFaults() {
     const short = want - sum(deck) - leads.length, all = Object.keys(deck);
@@ -117,7 +119,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
     const room = () => want - sum(deck) - leads.length;
     for (let i = Math.min(room(), Math.max(0, 37 - lands)); i > 0; i--) { const n = basics[i % basics.length]; deck[n] = (deck[n] || 0) + 1; }
     while (room() > 0) {
-      const [bodies, rest] = await Promise.all(['creature', ''].map(q => find.search(q, identity(), seen)));
+      const [{ cards: bodies }, { cards: rest }] = await Promise.all(['creature', ''].map(q => find.search(q, identity(), seen)));
       if (!bodies.length && !rest.length) break;
       learnCards(bodies.concat(rest));
       seen.push(...bodies.concat(rest).map(c => c.name));
@@ -141,30 +143,52 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
     const turn = ++asked;
     timer = setTimeout(async () => {
       try {
-        const l = await find.search(query, colors);
+        const { cards: l, total } = await find.search(query, colors);
         await fetchFaces(l.map(c => c.name));
         if (turn !== asked) return;
         learnCards(l);
         hits = l.map(c => c.name);
+        found = total;
+        say('');
         draw();
-      } catch (e) { sought = ''; toast(e.message); }
+      } catch (e) { if (turn === asked) say(e.message); }
     }, query ? 250 : 0);
   }
-  const more = { set: (l, c) => { deck = count(l); if (command) leads = c || []; changed(); }, store: async () => { if (dirty) await store(); }, own: o => { owned = o; draw(); } };
+  /** Whether a search is more than words, so that the server has to look; see package find. */
+  const asks = q => /[:<>=!"()]|(^|\s)(-[a-z("]|or\s)/.test(q);
+  let among = null; // the cards of one's own that such a search finds
+  function sift() {
+    const key = asks(query) ? query : '';
+    if (key === sought) return;
+    sought = key;
+    clearTimeout(timer);
+    const turn = ++asked;
+    if (!key) { among = null; say(''); return; }
+    timer = setTimeout(async () => {
+      try {
+        const { names } = await api('cards', { q: key, among: Object.keys(owned) });
+        if (turn !== asked) return;
+        among = new Set(names);
+        say('');
+        draw();
+      } catch (e) { if (turn === asked) say(e.message); }
+    }, 250);
+  }
+  const more = { set: (l, c) => { deck = count(l); if (command) leads = c || []; changed(); }, store: async () => { if (dirty) await store(); }, own: o => { owned = o; sought = ''; draw(); } };
   function draw() {
     const total = sum(deck);
-    if (find) { drawFaults(); seek(); }
+    if (find) { drawFaults(); seek(); } else sift();
     size.textContent = find ? command || total < want ? `${total + leads.length} of ${want} cards` : `${total} cards` : exact ? `${total} of ${want} cards` : total + ' cards';
     size.className = (find && command ? total + leads.length !== want : total < want || exact && total > want) ? 'dear' : '';
     if (command) drawChief();
     bars.replaceChildren(curve(deck));
     left.replaceChildren(...Object.keys(deck).sort(byCost).map(n => line(n, deck[n], () => drop(n), command && star(n), art[n])));
     const free = Object.keys(owned).map(n => [n, owned[n] - (deck[n] || 0) - leads.filter(l => l.name === n).length])
-      .filter(([n, k]) => k > 0 && !LANDS.includes(n) && (!query || (n + face(n).types + face(n).text).toLowerCase().includes(query)));
+      .filter(([n, k]) => k > 0 && !LANDS.includes(n) && (!query || (asks(query) ? !among || among.has(n) : (n + face(n).types + face(n).text).toLowerCase().includes(query))));
     const lands = LANDS.filter(basicOk);
     if (find) {
       const spares = hits.filter(n => (!most(n) || (deck[n] || 0) < most(n)) && !LANDS.includes(n) && !leads.some(l => l.name === n));
-      spare.textContent = query ? 'Cards found' : leads.length || !command && identity() ? 'Popular in your colors' : 'Popular cards';
+      spare.textContent = query ? found > hits.length ? `The first ${hits.length} of ${found} cards` : 'Cards found' : leads.length || !command && identity() ? 'Popular in your colors' : 'Popular cards';
       right.replaceChildren(...(query ? [] : lands.map(n => line(n, '+', () => add(n), null, art[n]))), ...spares.map(n => line(n, '+', () => add(n), star(n))),
         ...(query && !spares.length ? [h('li.muted', null, 'Nothing found. Try part of a name, a type such as “instant”, or words from the rules text.')] : []));
       return;
@@ -172,6 +196,12 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
     spare.textContent = `Not in your deck (${free.reduce((a, [, k]) => a + k, 0)})`;
     right.replaceChildren(...(query ? [] : lands.map(n => line(n, '∞', () => add(n), null, art[n]))), ...free.sort((a, b) => byCost(a[0], b[0])).map(([n, k]) => line(n, k, () => add(n), command ? star(n) : extra?.(n, more), art[n])));
   }
+  const EXAMPLES = [['t:elf', 'Type. Quotes keep words together: t:"legendary creature"'], ['o:"draw a card"', 'Rules text, with ~ for the card’s own name'], ['c:rg', 'Colors: at least red and green. c=rg is exactly those, c:c is colorless'],
+    ['id<=wub', 'Color identity, as for a commander'], ['mv<=3', 'Mana value. Also pow, tou and loy, as in pow>=4 or pow>tou'], ['m:{g}{g}', 'Mana cost'], ['kw:flying', 'Keyword'], ['produces:g', 'Mana it makes'],
+    ['r>=rare', 'Rarity: common, uncommon, rare or mythic'], ['s:ltr', 'Set, by its code or name, if it can be drafted here'], ['is:commander', 'Also permanent, historic, vanilla, party, split, adventure, dfc, hybrid and more'],
+    ['t:elf -c:g', 'A minus leaves things out'], ['(t:elf or t:goblin) mv<3', 'Either of several, with brackets'], ['!"lightning bolt"', 'Exactly this name']];
+  const help = h('details.syntax', null, h('summary', null, 'Search like on Scryfall'), h('dl', null, ...EXAMPLES.flatMap(([q, what]) =>
+    [h('dt', null, h('button', { type: 'button', title: 'Search for this', onclick: () => { search.value = query = q; draw(); search.focus(); } }, q)), h('dd', null, what)])));
   draw();
   const page = h('div.sheet.wide.decks', null,
     h('header.bar', null, h('h1', null, title), h('div.buttons', null, ...(tools?.(more) || []),
@@ -181,7 +211,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
         await store(); await back(true);
       }, '.main'),
       btn('Close without saving', () => { if (!dirty || confirm('Discard your changes?')) { dirty = false; return back(false); } }, '.quiet'))),
-    h('div.cols', null, h('section', null, find && h('label', null, 'Name', name), find && faults, command && chief, h('h2', null, 'In your deck, ', size), bars, left), h('section', null, spare, search, right)));
+    h('div.cols', null, h('section', null, find && h('label', null, 'Name', name), find && faults, command && chief, h('h2', null, 'In your deck, ', size), bars, left), h('section', null, spare, search, wrong, help, right)));
   page.unsaved = () => dirty; // see router.js
   return page;
 }

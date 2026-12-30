@@ -17,6 +17,7 @@ import (
 
 	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/find"
 	"github.com/anthonybishopric/mtgweb/limited"
 	"github.com/anthonybishopric/mtgweb/store"
 )
@@ -440,21 +441,21 @@ func (s *Server) settleBrew(rm *room) error {
 
 // ---- finding cards
 
-type searchable struct {
-	name     string
-	plain    string
-	identity uint8
-	rank     int
-}
-
 // searchables are the cards that a deck may have, by format, the most played
 // first: for 60 cards those of tournament decks, and then as in Commander.
-func (s *Server) searchables() map[string][]searchable {
-	list := func(names []string) (out []searchable) {
-		for i, n := range names {
-			if _, ok := s.cards.Rarity[n]; ok {
-				out = append(out, searchable{n, limited.Plain(n), s.cards.DB.Get(n).Identity(), i})
+func (s *Server) searchables() map[string][]*find.Card {
+	known := map[string]*find.Card{}
+	list := func(names []string) (out []*find.Card) {
+		for _, n := range names {
+			r, ok := s.cards.Rarity[n]
+			if !ok {
+				continue
 			}
+			if known[n] == nil {
+				known[n] = find.New(s.cards.DB.Get(n), r)
+				known[n].Banned = banned()[n]
+			}
+			out = append(out, known[n])
 		}
 		return
 	}
@@ -477,65 +478,90 @@ func (s *Server) searchables() map[string][]searchable {
 			}
 		}
 	}
-	return map[string][]searchable{"": list(data.Commander().Popular), limited.Sixty: list(sixty)}
+	out := map[string][]*find.Card{"": list(data.Commander().Popular), limited.Sixty: list(sixty)}
+	for _, x := range data.Sets() {
+		for r, l := range x.Cards {
+			for _, n := range l {
+				if c := known[n]; c != nil {
+					c.Sets[x.Code] = r
+				}
+			}
+		}
+	}
+	return out
 }
 
-// handleCards finds cards by words of their name, types or rules text, within a
-// colour identity. Without words they are the most played ones.
+// setCode finds a set by its code or name, or "".
+func (s *Server) setCode(name string) string {
+	if c := strings.ToUpper(name); s.sets[c] != nil {
+		return c
+	}
+	for c, x := range s.sets {
+		if strings.EqualFold(c, name) || limited.Plain(x.Name) == limited.Plain(name) {
+			return c
+		}
+	}
+	return ""
+}
+
+// handleCards finds cards within a colour identity, or among those of a pool; see
+// package find. Without a query they are the most played ones.
 func (s *Server) handleCards(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	var in struct {
 		Q      string
 		Colors *uint8 // any if there are none
-		Leads  bool   // only what can be a commander
 		Not    []string
-		Format string // as in limited.Brew
+		Among  []string // then only their names are returned, but of all that are found
+		Format string   // as in limited.Brew
 	}
 	if err := read(w, r, &in); err != nil {
 		reply(w, nil, err)
 		return
 	}
 	q := []rune(in.Q)
-	words, name := strings.Fields(strings.ToLower(string(q[:min(len(q), 80)]))), limited.Plain(string(q[:min(len(q), 80)]))
+	if len(q) > 300 {
+		reply(w, nil, fail("that is too long to search for"))
+		return
+	}
+	query, err := find.Parse(in.Q, s.setCode)
+	if err != nil {
+		reply(w, nil, userError{err})
+		return
+	}
+	among, format := map[string]bool{}, in.Format
+	if in.Among != nil {
+		format = limited.Sixty // which has every card
+		for _, n := range in.Among {
+			among[n] = true
+		}
+	}
 	not := map[string]bool{}
 	for _, n := range in.Not {
 		not[n] = true
 	}
 	var named, rest []string
 	const most = 60
-	for _, x := range s.search()[in.Format] {
-		if in.Colors != nil && x.identity&^*in.Colors != 0 || not[x.name] {
+	for _, x := range s.search()[format] {
+		n := x.Def.Name
+		if in.Among != nil && !among[n] || in.Colors != nil && x.Identity&^*in.Colors != 0 || not[n] || query.Empty && in.Among == nil && x.Def.Is("Basic") || !query.Match(x) {
 			continue
 		}
-		d := s.cards.DB.Get(x.name)
-		if in.Leads && d.CanLead() == 0 {
-			continue
-		}
-		switch {
-		case len(words) == 0:
-			if !d.Is("Basic") {
-				rest = append(rest, x.name)
-			}
-		case name != "" && strings.HasPrefix(x.plain, name):
-			named = append(named, x.name)
-		default:
-			if len(rest) >= most {
-				continue
-			}
-			text := strings.ToLower(x.name + " " + strings.Join(d.Types, " ") + " " + d.Oracle)
-			if name != "" && strings.Contains(x.plain, name) || !slices.ContainsFunc(words, func(w string) bool { return !strings.Contains(text, w) }) {
-				rest = append(rest, x.name)
-			}
-		}
-		if len(words) == 0 && len(rest) >= most {
-			break
+		if query.Named(x) {
+			named = append(named, n)
+		} else {
+			rest = append(rest, n)
 		}
 	}
 	all := append(named, rest...)
+	if in.Among != nil {
+		reply(w, map[string]any{"names": append([]string{}, all...)}, nil)
+		return
+	}
 	out := []*limited.Card{}
 	for _, n := range all[:min(len(all), most)] {
 		out = append(out, s.brewCard(n))
 	}
-	reply(w, map[string]any{"cards": out}, nil)
+	reply(w, map[string]any{"cards": out, "total": len(all)}, nil)
 }
 
 // ---- reading decks from elsewhere

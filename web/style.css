@@ -154,6 +154,9 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .log { list-style: none; padding: 0; overflow: auto; min-height: 0; font-size: .8rem; color: var(--dim); display: grid; gap: 2px; align-content: start; } .log .turn { color: var(--text); font-weight: 700; margin-top: 6px; }
 .opts { display: grid; gap: 4px; font-size: .82rem; } .opts input { accent-color: var(--act); margin-right: 6px; }
 .banner { position: absolute; inset: 0; margin: auto; height: 4rem; display: grid; place-items: center; background: var(--deep); font-size: 1.7rem; color: var(--act); z-index: 8; pointer-events: none; }
+.announce .does { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; width: max-content; max-width: min(24rem, 86vw); margin: 0; padding: .5rem .8rem; background: var(--deep); border: 2px solid var(--act); color: var(--text); font-size: 1rem; line-height: 1.35; text-align: center; }
+.does b { display: block; color: var(--act); }
+.struck { outline: 4px solid var(--act); outline-offset: 2px; }
 .announce.card { position: absolute; inset: 0; margin: auto; --card: 190px; z-index: 9; pointer-events: none; }
 .float { position: fixed; z-index: 40; pointer-events: none; font: 800 2rem ui-monospace, monospace; -webkit-text-stroke: 5px var(--deep); paint-order: stroke fill; } .float.loss { color: var(--harm); } .float.gain { color: var(--good); }
 .bolt { position: fixed; z-index: 39; width: 16px; height: 16px; margin: -8px; rotate: 45deg; background: var(--act); box-shadow: 0 0 0 4px var(--harm); pointer-events: none; }
@@ -233,3 +236,4 @@ textarea { font: .9rem/1.5 ui-monospace, monospace; color: inherit; background: 
 .names { columns: 13rem; list-style: none; padding: 0; margin: .5rem 0; font-size: .9rem; } .admin details { background: var(--panel); padding: .6rem .8rem; } .admin summary { cursor: pointer; }
 .data .avatar { width: 36px; height: 36px; } .data td:has(.avatar) { padding-block: .2rem; }
 .tops { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .4rem 1.6rem; } .tops ol { list-style: none; margin: .4rem 0 0; padding: 0; } .tops li { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; border-bottom: 1px solid var(--line); }
+.syntax { margin: .4rem 0; font-size: .9rem; } .syntax dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; align-items: baseline; margin: .5rem 0; } .syntax dd { margin: 0; color: var(--dim); } .syntax dt button { padding: .15rem .5rem; font: .85rem ui-monospace, monospace; white-space: nowrap; box-shadow: none; }

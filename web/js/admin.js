@@ -1,14 +1,10 @@
 // What the person who runs the server sees: who plays, and what. Only looking.
-import { h, api, btn, guard } from './util.js';
+import { h, ago, api, btn, guard } from './util.js';
 import { avatar } from './avatar.js';
 import { count } from './decks.js';
 import { go, back, render } from './router.js';
 
-const time = t => {
-  const s = (Date.now() - new Date(t)) / 1000;
-  const text = s < 60 ? 'just now' : s < 3600 ? `${Math.floor(s / 60)} min ago` : s < 86400 ? `${Math.floor(s / 3600)} h ago` : new Date(t).toLocaleDateString(undefined, { dateStyle: 'medium' });
-  return h('time', { title: new Date(t).toLocaleString() }, text);
-};
+const time = t => h('time', { title: new Date(t).toLocaleString() }, ago(t));
 const link = (text, path) => h('a', { href: path, onclick: guard(async e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); await go(path); }) }, text);
 const leadNames = l => (l || []).map(x => x.name).join(' and ');
 const FOR = { adventure: 'Adventure', event: 'Draft match', brew: 'Constructed', friends: 'With friends', pod: 'Draft tournament' };

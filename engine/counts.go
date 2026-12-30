@@ -13,7 +13,7 @@ import (
 var kept = map[string]bool{}
 
 func init() {
-	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget CounterAdded
+	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget
 		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
 		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks TurnFaceUp`) {
 		kept[m] = true
@@ -395,7 +395,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		n.filter(f[1])
 		n.filter(f[2])
 		return flat(func(g *Game, rc *rctx) int {
-			return g.pastSum("CounterAdded", func(e *Event) bool {
+			return g.pastSum("CounterAddedOnce", func(e *Event) bool {
 				return (f[0] == "Any" || f[0] == e.Text) && getFilter(f[1]).player(g, e.Source.I, rc) && g.refFits(f[2], e.Card, rc)
 			})
 		})

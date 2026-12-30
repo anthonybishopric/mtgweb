@@ -1270,7 +1270,14 @@ func (g *Game) activate(p, id int, key string) {
 	}
 	g.push(it)
 	n := s.Stack[len(s.Stack)-1].ID
-	g.event(Event{Mode: "Ability", Card: &it.Src, Player: p})
+	e := Event{Mode: "Ability", Card: &it.Src, Player: p}
+	for _, x := range it.Parts {
+		e.Cards = append(e.Cards, x.Targets...)
+	}
+	if a.P.is("Planeswalker") {
+		e.Text = g.abilityText(id, a)
+	}
+	g.event(e)
 	for _, x := range it.Paid {
 		if a.P.is("Craft") && x.K == "c" && x.I != id {
 			g.note(g.ref(id)).With = append(slices.Clone(g.notes(g.ref(id)).With), x)
