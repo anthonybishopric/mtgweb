@@ -35,7 +35,7 @@ label { display: block; }
 .sheet.wide { max-width: 72rem; }
 .menu:empty { display: none; } .menu small { display: block; font-weight: 400; font-size: .9rem; opacity: .85; margin-top: .15rem; } .sheet.home .brand { display: flex; align-items: center; gap: 1rem; line-height: 1.1; margin: 0 0 .5rem; } .brand img { width: 96px; height: 96px; flex: none; image-rendering: pixelated; } @media (max-width: 480px) { .sheet.home .brand { font-size: 2.4rem; } }
 .offers { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; } .sheet.home:has(.menu) { padding-top: 5vh; } .home h2 { margin: 1.2rem 0 0; }
-.menu { display: grid; gap: .6rem; margin-top: .6rem; } .menu button { text-align: left; padding: .8rem 1rem; }
+.menu { display: grid; gap: .6rem; margin-top: .6rem; } .menu button { text-align: left; padding: .8rem 1rem; } .kept { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .kept .end { padding: 0 1rem; font-size: 1.5rem; text-decoration: none; }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .avatar { display: block; width: 64px; height: 64px; image-rendering: pixelated; background: var(--line); border-radius: 4px; pointer-events: none; }
 .hello { display: flex; align-items: center; gap: .9rem; text-align: left; padding: .5rem; font-size: 1.1rem; } .hello small { display: block; color: var(--dim); font-size: .85rem; }

@@ -9,6 +9,7 @@ import { pod } from './pod.js';
 import { account } from './account.js';
 import { avatar } from './avatar.js';
 import { admin, adminDraft, adminBrew } from './admin.js';
+import { quitGame, quitLobby, quitPod, withQuit } from './quit.js';
 import { duel } from './duel.js';
 import { overworld } from './map.js';
 import { start, render, go, leave, here } from './router.js';
@@ -19,6 +20,9 @@ const brand = () => h('h1.brand', null, h('img', { src: '/favicon.png', alt: '',
 
 const shortly = l => l.map(n => n.split(',')[0]).join(' and ');
 
+/** When a game that is not longplay goes away, if that is soon. */
+const fades = t => { const left = 24 - (Date.now() - new Date(t)) / 3600e3; return left < 12 && `gone in ${left < 1 ? 'less than an hour' : `${Math.floor(left)} h`} unless played`; };
+
 /** The games to go on with: those that wait for the player first. */
 function unfinished(games, item) {
   if (!games.length) return [];
@@ -26,8 +30,10 @@ function unfinished(games, item) {
   const one = g => {
     const foe = f => f.name + (f.leads ? ` (${shortly(f.leads)})` : ''), l = new Intl.ListFormat('en');
     const what = [g.long && 'Longplay', g.for === 'pod' && 'Tournament', g.leads && `You play ${shortly(g.leads)}`, g.turn ? `Turn ${g.turn}` : 'Just started',
-      g.out ? 'You are out' : g.computer ? '' : g.mine ? 'Your move' : `Waiting for ${g.waits}`, ago(g.updated)].filter(Boolean).join(' · ');
-    return item(`${g.what} ${g.computer ? 'against' : 'with'} ${l.format(g.foes.map(foe))}`, what, () => go('/game/' + g.id), waits(g) ? '.main' : '');
+      g.out ? 'You are out' : g.computer ? '' : g.mine ? 'Your move' : `Waiting for ${g.waits}`, ago(g.updated), !g.long && fades(g.updated)].filter(Boolean).join(' · ');
+    const name = `${g.what} ${g.computer ? 'against' : 'with'} ${l.format(g.foes.map(foe))}`, to = item(name, what, () => go('/game/' + g.id), waits(g) ? '.main' : '');
+    // One of a tournament is not canceled alone, but the draft it belongs to is.
+    return withQuit(to, name, () => g.for === 'pod' ? quitPod(g.pod, g.with || [], 'play') : quitGame(g.id, g.computer ? [] : g.foes.map(f => f.name)), render);
   };
   const all = games.toSorted((a, b) => waits(b) - waits(a)), menu = h('div.menu', null, ...all.slice(0, 5).map(one));
   if (all.length > 5) {
@@ -50,9 +56,11 @@ function tables(all, item) {
     }
   };
   const l = new Intl.ListFormat('en');
-  return [h('h2', null, 'Your drafts and lobbies'), h('div.menu', null, ...all.toSorted((a, b) => !!b.mine - !!a.mine).map(t =>
-    item(t.t === 'lobby' && !t.with.length ? t.what.replace(/ with Friends$/, '') : t.t === 'lobby' ? t.what.replace(/Friends$/, l.format(t.with)) : t.with.length ? `${t.what} with ${l.format(t.with)}` : t.what,
-      what(t).filter(Boolean).join(' · '), () => go((t.t === 'lobby' ? '/friend/' : '/pod/') + t.id), t.mine ? '.main' : '')))];
+  return [h('h2', null, 'Your drafts and lobbies'), h('div.menu', null, ...all.toSorted((a, b) => !!b.mine - !!a.mine).map(t => {
+    const name = t.t === 'lobby' && !t.with.length ? t.what.replace(/ with Friends$/, '') : t.t === 'lobby' ? t.what.replace(/Friends$/, l.format(t.with)) : t.with.length ? `${t.what} with ${l.format(t.with)}` : t.what;
+    return withQuit(item(name, what(t).filter(Boolean).join(' · '), () => go((t.t === 'lobby' ? '/friend/' : '/pod/') + t.id), t.mine ? '.main' : ''), name,
+      () => t.t === 'lobby' ? quitLobby(t.id, t.with) : quitPod(t.id, t.with, t.stage), render);
+  }))];
 }
 
 async function home({ screen }) {

@@ -770,6 +770,8 @@ func friendly(post func(path, body string) string) {
 	at("/friend/", `document.querySelector('.lobby .buttons:not([hidden]) button.main')&&/still going/.test(document.body.innerText)`)
 	shot("lobby-playing")
 	click("Leave")
+	wait(`document.querySelector('dialog .quit')`)
+	js(`[...document.querySelectorAll('dialog button')].find(b=>b.textContent==='Leave').click()`)
 	wait(`document.querySelector('.home')`)
 
 	// Somebody without a name comes by a link, and another finds the lobby full.
@@ -1267,6 +1269,31 @@ func longplay(addr string) {
 		shot(fmt.Sprintf("long-round-%d", i))
 		wide()
 	}
+	// The host cancels the draft for both, and then an event of their own.
+	home := func() {
+		js(`location.href='/'`)
+		wait(`location.pathname==='/'&&document.querySelector('.kept .end')`)
+	}
+	home()
+	time.Sleep(300 * time.Millisecond)
+	shot("long-cancel")
+	wide()
+	js(`document.querySelector('.kept .end').click()`)
+	wait(`document.querySelector('dialog .quit')`)
+	time.Sleep(300 * time.Millisecond)
+	shot("long-quit")
+	click("Cancel it for everybody")
+	wait(`!document.querySelector('.kept')`)
+	ctx = guest
+	wait(`location.pathname==='/'&&/canceled this draft/.test(document.querySelector('#toast').textContent)`)
+	ctx = host
+	started := js(`fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'sealed',sets:Array(6).fill('TRK')})}).then(r=>r.status)`)
+	js(`location.href='/draft'`)
+	wait(`document.querySelector('.kept .end')`)
+	js(`document.querySelector('.kept .end').click()`)
+	click("Cancel the event")
+	wait(`location.pathname==='/draft'&&document.querySelector('.set')&&!document.querySelector('.kept')`)
+	fmt.Println("canceled a draft and an event", started)
 }
 
 // pair has two people in browsers of their own meet in a lobby and draft: first as

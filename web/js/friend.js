@@ -2,6 +2,7 @@
 import { h, api, btn, guard, toast, setting, setSetting } from './util.js';
 import { go, leave } from './router.js';
 import { avatar, dress } from './avatar.js';
+import { quitLobby } from './quit.js';
 
 const leadNames = l => (l || []).map(x => x.name).join(' and ');
 const KINDS = {
@@ -159,7 +160,7 @@ export async function friend({ screen, current, onLeave, title }, code) {
     title(what);
     stop();
     screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, ({ full: 'This lobby is full', started: 'This draft has started' })[why] || 'This lobby has closed')),
-      h('p', null, ({ full: 'Everybody who fits is in it already.', started: `This link was for “${what}”. ${new Intl.ListFormat('en').format(who || [])} ${who?.length > 1 ? 'have' : 'has'} begun, so nobody else can join, but you can open a lobby of your own.` })[why] || 'Everybody left it, or nobody came back for a long time.'),
+      h('p', null, ({ full: 'Everybody who fits is in it already.', started: `This link was for “${what}”. ${new Intl.ListFormat('en').format(who || [])} ${who?.length > 1 ? 'have' : 'has'} begun, so nobody else can join, but you can open a lobby of your own.` })[why] || 'Somebody closed it, or nobody came back for a long time.'),
       h('div.buttons', null, btn('Open your own lobby', () => go('/friend', { replace: true }), '.main'), why === 'full' && btn('Try again', () => go(location.pathname)), btn('Back', () => leave('/'), '.quiet'))));
   }
 
@@ -197,7 +198,11 @@ export async function friend({ screen, current, onLeave, title }, code) {
     h('label.starter.long', null, long, longName, longWhat), ofLabel, of];
   const choice = [deckLabel, deck, note, toDraft], sitting = [seats, later, startRow, playing, busy];
   screen(h('div.sheet.mid.lobby', null, h('header.bar', null, heading,
-    btn('Leave', async () => { stop(); await api(`lobby/${code}/leave`, {}); await leave('/'); }, '.quiet')),
+    btn('Leave', async () => {
+      if (others().length) { if (!await quitLobby(code, others().map(x => x.name))) return; } else await api(`lobby/${code}/leave`, {});
+      stop();
+      await leave('/');
+    }, '.quiet')),
   lost, ...(first.you === first.seats.findIndex(Boolean) ? [invite, ...settings, ...choice, ...sitting] : [...choice, ...sitting, invite, ...settings])));
   onLeave(stop);
   document.addEventListener('visibilitychange', back);

@@ -26,6 +26,7 @@ type Pod struct {
 	// pack on, and it lines up at the next seat. These are the packs at each seat, the
 	// next one to choose from first, instead of Packs.
 	Lines [][][]Picked `json:"lines,omitempty"`
+	By    string       `json:"by,omitempty"` // who canceled it, which is a stage of its own
 }
 
 // Pair is a match of the tournament. If one of the two is a person, that is the first.
@@ -233,6 +234,23 @@ func (p *Pod) order(x *Pair) {
 		x.Seats[0], x.Seats[1] = x.Seats[1], x.Seats[0]
 		x.Wins[0], x.Wins[1] = x.Wins[1], x.Wins[0]
 	}
+}
+
+// Cancel ends the draft for everybody.
+func (p *Pod) Cancel(by string) {
+	p.Stage, p.By, p.Packs, p.Lines, p.Waiting = "canceled", by, nil, nil, nil
+}
+
+// Forget takes out a game that nobody won because it was given up for all. It can be played again.
+func (p *Pod) Forget(game string) (found bool) {
+	for _, round := range p.Pairs {
+		for i := range round {
+			if x := &round[i]; x.Game == game {
+				x.Game, x.Ready, found = "", [2]bool{}, true
+			}
+		}
+	}
+	return
 }
 
 // Part is the event as somebody has it who sits first in it.

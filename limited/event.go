@@ -416,6 +416,20 @@ func (e *Event) Pictures(seat int, all map[string]map[string][]string) map[strin
 // Drop ends the event early.
 func (e *Event) Drop() { e.Stage, e.Packs, e.Waiting = "over", nil, nil }
 
+// Forget takes out a game that nobody won because it was given up for all. It can be played again.
+func (e *Event) Forget(game string) {
+	for i := range e.Matches {
+		if m := &e.Matches[i]; m.Game == game {
+			m.Game = ""
+		}
+	}
+	for i := range e.Rivals {
+		if r := &e.Rivals[i]; r.Game == game {
+			r.Game = ""
+		}
+	}
+}
+
 // Games counts the games won, lost and drawn, in matches that are not over too.
 func (e *Event) Games() (n [3]int) {
 	for _, m := range e.Matches {

@@ -83,6 +83,13 @@ func (b *Brew) Start(game, foe string, seat int) {
 	b.Games = b.Games[max(0, len(b.Games)-300):]
 }
 
+// Forget takes out a game that was given up without a result. It reports whether there was one.
+func (b *Brew) Forget(game string) bool {
+	n := len(b.Games)
+	b.Games = slices.DeleteFunc(b.Games, func(g Played) bool { return g.Game == game && g.Result == "" })
+	return len(b.Games) < n
+}
+
 // Result notes how a game ended. It reports whether that was news.
 func (b *Brew) Result(game string, winner int) bool {
 	for i := range b.Games {

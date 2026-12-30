@@ -28,6 +28,8 @@ type openGame struct {
 	Waits    string    `json:"waits,omitempty"`
 	Out      bool      `json:"out,omitempty"` // the others play on
 	Updated  time.Time `json:"updated"`
+	Pod      string    `json:"pod,omitempty"`  // the draft that it belongs to
+	With     []string  `json:"with,omitempty"` // the other people in that
 }
 
 type foeLine struct {
@@ -85,6 +87,17 @@ func (s *Server) openGame(p *store.Player, x store.OpenGame) (v openGame, err er
 		if !v.Mine {
 			v.Waits = g.S.Players[g.D.Player].Name
 		}
+	}
+	if m.For == "pod" {
+		v.Pod = m.Ref
+		s.withPod(m.Ref, func(x *pod) (bool, error) {
+			for i, who := range x.p.People {
+				if who != "" && who != p.ID {
+					v.With = append(v.With, x.p.Seats[i].Name)
+				}
+			}
+			return false, nil
+		})
 	}
 	v.What = s.whatIsPlayed(p, m, len(g.S.Commanders) > 0)
 	return v, nil

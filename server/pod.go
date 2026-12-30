@@ -447,7 +447,7 @@ func (s *Server) concede(game, player string, seat int) {
 // settlePod counts a finished game towards its match.
 func (s *Server) settlePod(rm *room) error {
 	return s.withPod(rm.meta.Ref, func(x *pod) (bool, error) {
-		if len(x.p.Pairs) == 0 {
+		if x.p.Stage != "play" {
 			return false, nil
 		}
 		round := x.p.Pairs[len(x.p.Pairs)-1]
@@ -592,7 +592,8 @@ type podPair struct {
 }
 
 type podView struct {
-	T         string             `json:"t"` // pod, or gone
+	T         string             `json:"t"`            // pod, or gone
+	By        string             `json:"by,omitempty"` // who canceled it
 	ID        string             `json:"id"`
 	Stage     string             `json:"stage"`
 	Kind      string             `json:"kind"`
@@ -616,6 +617,9 @@ func (s *Server) viewPod(x *pod, player string) (*podView, error) {
 	me := x.p.Seat(player)
 	if me < 0 {
 		return &podView{T: "gone"}, nil
+	}
+	if x.p.By != "" {
+		return &podView{T: "gone", By: x.p.By}, nil
 	}
 	v := &podView{T: "pod", ID: x.id, Stage: x.p.Stage, Kind: x.p.Kind, Long: x.p.Long, You: me, Event: x.p.Events[me], Of: 3}
 	for _, c := range x.p.Sets {
@@ -679,12 +683,13 @@ func (s *Server) viewPod(x *pod, player string) (*podView, error) {
 // handlePod does what somebody at a pod wants and shows it to them.
 func (s *Server) handlePod(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	var in struct {
-		Take  []int
-		Have  int // how many cards they have, so that a late click does not choose from the next pack
-		Ready *bool
-		Alone bool
-		Leave bool
-		GoOn  bool // without those who are gone
+		Take   []int
+		Have   int // how many cards they have, so that a late click does not choose from the next pack
+		Ready  *bool
+		Alone  bool
+		Leave  bool
+		Cancel bool // for everybody
+		GoOn   bool // without those who are gone
 	}
 	err := read(w, r, &in)
 	if err != nil {
@@ -694,6 +699,10 @@ func (s *Server) handlePod(w http.ResponseWriter, r *http.Request, p *store.Play
 	id := r.PathValue("id")
 	if in.Leave {
 		reply(w, nil, s.leavePod(id, p.ID))
+		return
+	}
+	if in.Cancel {
+		reply(w, nil, s.cancelPod(id, p))
 		return
 	}
 	if in.GoOn {
@@ -764,7 +773,7 @@ func (s *Server) leavePod(id, player string) error {
 			return false, nil
 		}
 		own := x.p.Events[me]
-		if x.p.Stage != "over" {
+		if x.p.Stage == "draft" || x.p.Stage == "play" {
 			drafts := x.p.Stage == "draft"
 			x.p.Leave(me, s.limitedCard)
 			if drafts && x.p.Stage != "draft" {

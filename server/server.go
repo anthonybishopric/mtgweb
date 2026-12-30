@@ -136,6 +136,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/account", s.user(s.handleAccount))
 	m.HandleFunc("GET /api/me", s.user(s.handleMe))
 	m.HandleFunc("GET /api/games", s.user(s.handleGames))
+	m.HandleFunc("POST /api/game/{id}/cancel", s.user(s.handleCancel))
 	m.HandleFunc("GET /api/waiting", s.user(s.handleWaiting))
 	m.HandleFunc("GET /api/starters", s.user(s.handleStarters))
 	m.HandleFunc("POST /api/faces", s.user(s.handleFaces))
@@ -361,6 +362,7 @@ func (s *Server) saw(player string) {
 }
 
 func (s *Server) Sweep(idle time.Duration) {
+	s.sweepGames()
 	s.sweepLobbies()
 	s.sweepPods(idle)
 	s.mu.Lock()

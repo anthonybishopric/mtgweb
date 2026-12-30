@@ -368,6 +368,33 @@ func (s *Store) LastGames(player string, limit int) (out []OpenGame, err error) 
 	return out, rows.Err()
 }
 
+// IdleGames lists the unfinished games that nobody has played on for a while, without their state.
+func (s *Store) IdleGames(idle time.Duration) (out []OpenGame, err error) {
+	rows, err := s.db.Query(s.q(`SELECT id, meta, updated FROM games WHERE over = 0 AND updated < ?`), time.Now().UTC().Add(-idle))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var g OpenGame
+		if err := rows.Scan(&g.ID, &g.Meta, &g.Updated); err != nil {
+			return nil, err
+		}
+		out = append(out, g)
+	}
+	return out, rows.Err()
+}
+
+// DropGame deletes an unfinished game.
+func (s *Store) DropGame(id string) error {
+	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
+		if err := exec(`DELETE FROM seats WHERE game IN (SELECT id FROM games WHERE id = ? AND over = 0)`, id); err != nil {
+			return err
+		}
+		return exec(`DELETE FROM games WHERE id = ? AND over = 0`, id)
+	})
+}
+
 // Prune deletes the games that nobody has touched for a while: finished ones
 // after one time, and unfinished ones after another.
 func (s *Store) Prune(over, open time.Duration) error {

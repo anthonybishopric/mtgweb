@@ -182,8 +182,19 @@ func TestLobby(t *testing.T) {
 	la.until("leaving", func(v lobbyView) bool { return v.T == "gone" })
 	le.until("an empty seat", func(v lobbyView) bool { return v.Seats[0] == nil })
 	eve.must("POST", at+"/leave", map[string]any{}, nil)
-	if bob.must("POST", at+"/enter", map[string]any{}, &v); v.T != "gone" || len(h.s.lobbies) != 0 {
+	if bob.must("POST", at+"/enter", map[string]any{}, &v); v.T != "gone" {
 		t.Errorf("the empty lobby is still there: %+v", v)
+	}
+	// The connections that end may look it up once more before it is forgotten.
+	for end := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+		h.s.mu.Lock()
+		n := len(h.s.lobbies)
+		h.s.mu.Unlock()
+		if n == 0 {
+			break
+		} else if time.Now().After(end) {
+			t.Fatalf("%d lobbies stay in memory", n)
+		}
 	}
 }
 

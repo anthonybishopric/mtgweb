@@ -98,6 +98,17 @@ func TestStore(t *testing.T) {
 		if _, _, _, err := s.Game("g"); err != nil {
 			t.Errorf("an open game was lost: %v", err)
 		}
+		if l, err := s.IdleGames(time.Hour); err != nil || len(l) != 0 {
+			t.Errorf("idle for an hour are %v %v", l, err)
+		}
+		if l, err := s.IdleGames(-time.Hour); err != nil || len(l) != 1 || l[0].ID != "g" || len(l[0].Meta) == 0 {
+			t.Errorf("idle are %v %v", l, err)
+		}
+		ok(t, s.AddGame("x", []byte("{}"), []byte("x"), []string{"a"}))
+		ok(t, s.DropGame("x"))
+		if over, err := s.GameOver("x"); err != nil || !over {
+			t.Errorf("a dropped game is still there: %v", err)
+		}
 		ok(t, s.Prune(-time.Hour, -time.Hour))
 		if _, _, _, err := s.Game("g"); !errors.Is(err, ErrNotFound) {
 			t.Errorf("an abandoned game was kept: %v", err)

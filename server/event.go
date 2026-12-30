@@ -405,9 +405,13 @@ func (s *Server) eventGame(p *store.Player, id string, e *limited.Event, seat in
 	return map[string]string{"game": *game}, nil
 }
 
-func (s *Server) doDrop(_ *store.Player, _ string, e *limited.Event, _ json.RawMessage) (any, error) {
+func (s *Server) doDrop(p *store.Player, id string, e *limited.Event, _ json.RawMessage) (any, error) {
 	if e.Pod != "" {
 		return nil, fail("leave it from its own page")
+	}
+	if n := len(e.Matches); n > 0 && e.Matches[n-1].Game != "" {
+		game := e.Matches[n-1].Game
+		go s.cancelGame(game, meta{For: "event", Ref: id, Player: []string{p.ID}}, "you left this event") // which takes the lock of the player
 	}
 	e.Drop()
 	return nil, nil

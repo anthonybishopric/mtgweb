@@ -6,6 +6,7 @@ import { limited } from './limited.js';
 import { playFriend } from './friend.js';
 import { go, leave } from './router.js';
 import { avatar, dress } from './avatar.js';
+import { quitPod } from './quit.js';
 
 const list = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
 const minutes = ms => { const n = Math.ceil(ms / 60000); return `${n} minute${n === 1 ? '' : 's'}`; };
@@ -54,7 +55,7 @@ export async function pod(page, id) {
     await fetchFaces([...(v.draft.pack || []), ...v.draft.pool].map(p => p.n));
     if (!current() || have !== at) return; // there is a later one already
     if (!v.draft.pack) {
-      drafts.idle(v.draft, { list: idle, lost, leave: () => leave('/') });
+      drafts.idle(v.draft, { list: idle, lost, leave: () => leave('/'), quit });
       return;
     }
     drafts.draft(v.draft, {
@@ -169,15 +170,12 @@ export async function pod(page, id) {
       h('h2', null, 'Standings'), table,
       h('p.muted', null, 'Three rounds. Each time you meet somebody who has done about as well as you. With equal wins, those with stronger opponents come first.'),
       h('div.rounds', null, ...v.rounds.map((l, i) => round(v, l, i)).toReversed()),
-      v.stage === 'play' && h('div.buttons', null, btn('Leave the tournament', quit, '.quiet'))));
+      v.stage === 'play' && h('div.buttons', null, btn('Leave or cancel the tournament', quit, '.quiet'))));
     scrollTo(0, at);
   }
 
   async function quit() {
-    if (!confirm('Leave for good? The computer plays on with your deck.')) return;
-    stop();
-    await api('pod/' + id, { leave: true });
-    await leave('/');
+    if (await quitPod(id, now.seats.filter((x, i) => x.person && i !== now.you).map(x => x.name), now.stage)) { stop(); await leave('/'); }
   }
 
   // ---- what the server says
@@ -187,7 +185,7 @@ export async function pod(page, id) {
     if (over || !current()) return turn;
     if (v.t !== 'pod') {
       stop();
-      return go('/', { replace: true }).then(() => toast('You have no seat in that draft'));
+      return go('/', { replace: true }).then(() => toast(v.by ? `${v.by} canceled this draft` : 'You have no seat in that draft'));
     }
     const was = now;
     now = v;

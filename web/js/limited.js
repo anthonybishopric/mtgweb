@@ -2,7 +2,8 @@
 import { h, api, btn, guard, toast, setting, setSetting } from './util.js';
 import { fetchFaces, face, printed, cardButton, pip } from './cards.js';
 import { deckEditor, line, curve, count } from './decks.js';
-import { go, leave, back, rename, here } from './router.js';
+import { go, leave, back, rename, here, render } from './router.js';
+import { quitEvent, withQuit } from './quit.js';
 
 // The drafting AI runs in a worker, in this browser. It is the same code that
 // picks for the other seats on the server.
@@ -137,7 +138,7 @@ export function limited({ screen, title: setTitle }) {
       h('label.starter', null, h('input', { type: 'radio', name: 'kind', value: k, checked: k === kind, onchange: () => pickKind(k) }), h('b', null, n), h('span', null, t))));
     draw();
     screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Limited'), h('div.buttons', null, btn('Past drafts', () => go('/decks')), btn('Back', () => leave('/'), '.quiet'))),
-      events.length ? h('section', null, h('h2', null, 'Your events'), h('div.menu', null, ...events.map(e => btn(`${e.sets.map(c => by[c]?.name || c).join(', ')} ${e.kind === 'commander' ? 'draft' : e.kind}: ${e.pod && e.stage === 'draft' ? 'picking' : STAGE[e.stage](e)}${e.pod ? ', with friends' : ''}`, () => go('/event/' + e.id))))) : null,
+      events.length ? h('section', null, h('h2', null, 'Your events'), h('div.menu', null, ...events.map(e => mayQuit(e, btn(`${e.sets.map(c => by[c]?.name || c).join(', ')} ${e.kind === 'commander' ? 'draft' : e.kind}: ${e.pod && e.stage === 'draft' ? 'picking' : STAGE[e.stage](e)}${e.pod ? ', with friends' : ''}`, () => go('/event/' + e.id)))))) : null,
       h('h2', null, 'New event'), kinds, boosters, cubeList,
       h('div.buttons', null, btn('Open the first pack', async () => {
         if (kind === 'commander') { await go('/event/' + (await api('events', { kind, sets: [cube] })).id); return; }
@@ -147,6 +148,9 @@ export function limited({ screen, title: setTitle }) {
     pickKind(kind);
     list.querySelector(':checked')?.scrollIntoView({ block: 'nearest' });
   }
+
+  // A draft with others is ended from its own page or the first one.
+  const mayQuit = (e, to) => e.pod ? to : withQuit(to, to.textContent, () => quitEvent(e.id, e.stage), render);
 
   const friends = async code => { const { code: at } = await api('lobby', { kind: 'draft', of: code, set: true }); await go('/friend/' + at); };
 
@@ -255,11 +259,11 @@ export function limited({ screen, title: setTitle }) {
   }
 
   /** What there is to see while others have all the packs. */
-  function idle(e, { list, lost, leave }) {
+  function idle(e, { list, lost, leave, quit }) {
     const mine = count(e.pool.map(p => p.n)), info = Object.fromEntries(e.pool.map(p => [p.n, e.cards[p.s + '|' + p.n]]));
     screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, title(e)), btn('Leave for now', leave, '.quiet')), lost,
       h('section.next', null, h('h2', null, 'No pack for you at the moment'), list,
-        h('p', null, 'The next one shows up here as soon as somebody passes it. You can also close this page and come back later: the draft is on your home page.')),
+        h('p', null, 'The next one shows up here as soon as somebody passes it. You can also close this page and come back later: the draft is on your home page.'), h('div.buttons', null, btn('Leave or cancel the draft', quit, '.quiet'))),
       h('section', null, h('h2', null, `Your ${e.pool.length} cards, pack ${e.round} of ${e.sets.length}`), curve(mine), ...groups(mine, e.format.leads ? Object.keys(mine).filter(n => info[n].leads) : [], pictures(e)))));
   }
 
@@ -293,7 +297,7 @@ export function limited({ screen, title: setTitle }) {
         (e.stage === 'play' ? !now?.game : e.built) && btn('Change your deck', () => go(`/event/${e.id}/deck`)),
         e.deck?.length && btn('See your deck', () => go('/deck/' + e.id)),
         btn('Back', () => toLobby(e), e.stage === 'over' ? '.main' : ''),
-        e.stage === 'play' && btn('Drop out', async () => { if (confirm('Leave this event for good?')) await show((await api(`event/${e.id}/drop`, {})).event); }, '.quiet')),
+        e.stage === 'play' && btn('Drop out', async () => { if (await quitEvent(e.id, e.stage)) await show(await api('event/' + e.id)); }, '.quiet')),
       rivals(e)));
   }
 

@@ -709,6 +709,7 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 		Ready *struct{ Deck string }
 		Start bool // a long draft, with the computer in the empty seats
 		Free  *int
+		Close bool // for everybody
 	}
 	if err := read(w, r, &in); err != nil {
 		reply(w, nil, err)
@@ -723,6 +724,9 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 			return nil
 		case me < 0:
 			return fail("you have no seat in this lobby")
+		case in.Close:
+			l.close()
+			return nil
 		case l.game != "":
 			return fail("a game is still going")
 		case in.Long != nil:

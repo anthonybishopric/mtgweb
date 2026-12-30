@@ -331,7 +331,7 @@ func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 	rm.mu.Lock()
 	defer rm.mu.Unlock()
 	rm.used = time.Now()
-	if rm.meta.Player[m.Seat] != c.player || rm.g.S.Over {
+	if rm.gone || rm.meta.Player[m.Seat] != c.player || rm.g.S.Over {
 		return
 	}
 	switch m.T {
