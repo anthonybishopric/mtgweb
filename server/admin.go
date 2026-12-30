@@ -240,8 +240,12 @@ func (s *Server) adminLook(r *http.Request) (any, error) {
 			rooms[g.ID] = rm
 		}
 	}
-	v.Lobbies = len(s.lobbies)
 	s.mu.Unlock()
+	lobbies, err := s.store.Lobbies()
+	if err != nil {
+		return nil, err
+	}
+	v.Lobbies = len(lobbies)
 
 	for _, p := range players {
 		at := seen[p.ID]

@@ -401,6 +401,7 @@ func (s *Server) drop(rm *room) {
 
 // Close disconnects every browser, so that they turn to the server that takes over.
 func (s *Server) Close() {
+	s.closeLobbies()
 	s.mu.Lock()
 	rooms, pods := slices.Collect(maps.Values(s.rooms)), slices.Collect(maps.Values(s.pods))
 	clear(s.rooms)

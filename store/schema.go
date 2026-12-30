@@ -64,6 +64,13 @@ CREATE TABLE pods (
 	rev     INTEGER NOT NULL DEFAULT 0,
 	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+`, `
+CREATE TABLE lobbies (
+	code    TEXT PRIMARY KEY,
+	data    BLOB NOT NULL, -- server.savedLobby
+	rev     INTEGER NOT NULL DEFAULT 0,
+	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

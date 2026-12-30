@@ -45,7 +45,8 @@ type Server struct {
 
 	mu      sync.Mutex
 	rooms   map[string]*room
-	lobbies map[string]*lobby // by code
+	lobbies map[string]*lobby // by code, those that somebody has used here
+	started time.Time
 	pods    map[string]*pod
 	seen    map[string]time.Time // when players last did something, or had a page open that is connected
 	quiet   chan struct{}        // held by a game that nobody watches
@@ -70,7 +71,7 @@ type Options struct {
 
 func New(o Options) (*Server, error) {
 	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), admin: strings.TrimSpace(o.Admin), cards: data.Load(), world: &adventure.Data{}, pools: map[string][]string{},
-		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, pods: map[string]*pod{}, seen: map[string]time.Time{}, quiet: make(chan struct{}, 1), users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
+		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, started: time.Now(), pods: map[string]*pod{}, seen: map[string]time.Time{}, quiet: make(chan struct{}, 1), users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
 	if err := json.Unmarshal(data.World, s.world); err != nil {
 		return nil, err
 	}

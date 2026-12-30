@@ -138,7 +138,7 @@ export async function friend({ screen, current, onLeave }, code) {
   function shut(why) {
     stop();
     screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, why === 'full' ? 'This lobby is full' : 'This lobby has closed')),
-      h('p', null, why === 'full' ? 'Everybody who fits is in it already.' : 'Everybody left it, or the server has been updated since.'),
+      h('p', null, why === 'full' ? 'Everybody who fits is in it already.' : 'Everybody left it, or nobody came back for a long time.'),
       h('div.buttons', null, btn('Open your own lobby', () => go('/friend', { replace: true }), '.main'), why === 'full' && btn('Try again', () => go(location.pathname)), btn('Back', () => leave('/'), '.quiet'))));
   }
 

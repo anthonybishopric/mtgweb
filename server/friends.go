@@ -21,8 +21,9 @@ import (
 	"github.com/anthonybishopric/mtgweb/store"
 )
 
-// Games between people: two to four of them sit in a lobby, choose decks, and say
-// that they are ready. Lobbies are only kept in memory.
+// Games between people: two to four of them sit in a lobby, choose decks, and say that
+// they are ready. What is in the store is what counts, so that a lobby outlives the
+// server; only who looks at it is kept in memory.
 
 // The kinds of deck. Only those of the same kind play each other.
 const (
@@ -107,9 +108,10 @@ const (
 	holdLong = 48 * time.Hour
 )
 
-// lobby is where people meet. Lock it before Server.mu and rooms, never after.
+// lobby is where people meet. Use it in withLobby, and before Server.mu and rooms, never after.
 type lobby struct {
 	code string
+	rev  int // of what was read from the store, or -1
 
 	mu      sync.Mutex
 	kind    string       // of the decks
@@ -134,6 +136,7 @@ type lobbySeat struct {
 type watch struct {
 	player string
 	poke   chan struct{} // something has changed
+	cancel context.CancelFunc
 }
 
 type lobbyView struct {
@@ -196,6 +199,10 @@ func (l *lobby) ready(seat int) bool {
 
 func (l *lobby) changed() {
 	l.used = time.Now()
+	l.poke()
+}
+
+func (l *lobby) poke() {
 	for w := range l.watches {
 		select {
 		case w.poke <- struct{}{}:
@@ -245,93 +252,288 @@ func (l *lobby) sit(p *store.Player) bool {
 	return true
 }
 
-// lobbyOf finds the lobby that a player sits in.
-func (s *Server) lobbyOf(player string) *lobby {
-	for _, l := range s.allLobbies() {
-		l.mu.Lock()
-		in := l.seat(player) >= 0
-		l.mu.Unlock()
-		if in {
-			return l
+// savedLobby is a lobby in the store.
+type savedLobby struct {
+	Kind  string      `json:"kind"`
+	Long  bool        `json:"long,omitempty"`
+	Of    string      `json:"of,omitempty"`
+	Pod   string      `json:"pod,omitempty"`
+	Game  string      `json:"game,omitempty"`
+	In    []string    `json:"in,omitempty"`
+	Used  time.Time   `json:"used"`
+	Seats []savedSeat `json:"seats"`
+}
+
+type savedSeat struct {
+	Player string    `json:"player,omitempty"`
+	Name   string    `json:"name,omitempty"`
+	Avatar string    `json:"avatar,omitempty"`
+	Deck   string    `json:"deck,omitempty"`
+	Left   time.Time `json:"left,omitzero"`
+	Here   bool      `json:"here,omitempty"` // when it was saved
+}
+
+func (l *lobby) save() ([]byte, error) {
+	v := savedLobby{Kind: l.kind, Long: l.long, Of: l.of, Pod: l.pod, Game: l.game, In: l.in, Used: l.used}
+	for _, x := range l.seats {
+		v.Seats = append(v.Seats, savedSeat{x.player, x.name, x.avatar, x.deck, x.left, x.player != "" && l.here(x.player)})
+	}
+	return json.Marshal(v)
+}
+
+// load takes over what is in the store. Those who were here when the last server
+// stopped, without a chance to say so, count as here until this one started.
+func (l *lobby) load(b []byte, started time.Time) error {
+	var v savedLobby
+	if err := json.Unmarshal(b, &v); err != nil {
+		return err
+	}
+	l.kind, l.long, l.of, l.pod, l.game, l.in, l.used = v.Kind, v.Long, v.Of, v.Pod, v.Game, v.In, v.Used
+	l.seats = [8]lobbySeat{}
+	for i, x := range v.Seats[:min(len(v.Seats), len(l.seats))] {
+		if x.Here && x.Left.Before(started) {
+			x.Left = started
 		}
+		l.seats[i] = lobbySeat{x.Player, x.Name, x.Avatar, x.Deck, x.Left}
 	}
 	return nil
 }
 
-func (s *Server) allLobbies() []*lobby {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return slices.Collect(maps.Values(s.lobbies))
-}
+var errClosed = fail("this lobby has closed")
 
-func (s *Server) lobby(code string) *lobby {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.lobbies[strings.ToUpper(code)]
-}
-
-// sweepLobbies closes those that nobody has looked at for long.
-func (s *Server) sweepLobbies() {
-	for _, l := range s.allLobbies() {
-		l.mu.Lock()
-		hold := holdLobby
-		if l.long {
-			hold = holdLong
+// withLobby runs f on a lobby, which is locked and as it is in the store, and saves
+// what f changes, even if it fails. It may run f again if another server, which this
+// one takes over from, was quicker.
+func (s *Server) withLobby(code string, f func(l *lobby) error) (err error) {
+	code = strings.ToUpper(code)
+	for range 4 {
+		s.mu.Lock()
+		l := s.lobbies[code]
+		if l == nil {
+			l = &lobby{code: code, rev: -1, watches: map[*watch]bool{}}
+			s.lobbies[code] = l
 		}
-		if len(l.watches) == 0 && time.Since(l.used) > hold {
-			s.closeLobby(l)
+		s.mu.Unlock()
+		if err = s.inLobby(l, f); !errors.Is(err, store.ErrStale) {
+			return err
 		}
-		l.mu.Unlock()
 	}
+	return err
 }
 
-// closeLobby takes a lobby, which is locked, off the list. Nobody can sit in it any more.
-func (s *Server) closeLobby(l *lobby) {
-	l.seats = [8]lobbySeat{}
-	l.kind = ""
-	s.mu.Lock()
-	delete(s.lobbies, l.code)
-	s.mu.Unlock()
-}
-
-// quitLobby gives up a player's seat.
-func (s *Server) quitLobby(l *lobby, player string) {
+func (s *Server) inLobby(l *lobby, f func(l *lobby) error) error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	i := l.seat(player)
-	if i < 0 {
-		return
+	x, err := s.store.Lobby(l.code)
+	if err == store.ErrNotFound {
+		l.close()
+		s.forgetLobby(l)
+		return errClosed
+	} else if err != nil {
+		return err
 	}
-	l.seats[i] = lobbySeat{}
-	if len(l.taken()) == 0 {
-		s.closeLobby(l)
+	ended := false
+	if x.Rev != l.rev {
+		if err := l.load(x.Data, s.started); err != nil {
+			return err
+		}
+		l.rev = x.Rev
+		l.poke()
+		if l.game != "" { // the server may have stopped before it could tell the lobby that this is over
+			if ended, err = s.store.GameOver(l.game); err != nil {
+				l.rev = -1
+				return err
+			} else if ended {
+				l.gameOver()
+			}
+		}
+	}
+	before, err := l.save()
+	if err != nil {
+		return err
+	}
+	game, pod := l.game, l.pod
+	failed := f(l)
+	if l.kind == "" {
+		if err := s.store.DropLobby(l.code); err != nil {
+			l.rev = -1
+			return err
+		}
+		s.forgetLobby(l)
+		return failed
+	}
+	after, err := l.save()
+	if err != nil {
+		return err
+	}
+	if !ended && string(before) == string(after) {
+		return failed
+	}
+	if err := s.store.SaveLobby(l.code, l.rev, after); err != nil {
+		started := l.game != game && l.game != "" || l.pod != pod && l.pod != ""
+		l.rev = -1 // read it again
+		l.poke()
+		if started && err == store.ErrStale { // and do not start another
+			return fail("somebody was quicker, so try again")
+		}
+		return err
+	}
+	l.rev++
+	return failed
+}
+
+func (s *Server) forgetLobby(l *lobby) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.lobbies[l.code] == l {
+		delete(s.lobbies, l.code)
+	}
+}
+
+// close ends a lobby. Nobody can sit in it any more.
+func (l *lobby) close() {
+	l.seats = [8]lobbySeat{}
+	l.kind = ""
+	l.poke()
+}
+
+// gameOver lets a lobby start another game.
+func (l *lobby) gameOver() {
+	l.game, l.in = "", nil
+	for i := range l.seats {
+		if l.seats[i].player != "" {
+			l.seats[i].left = time.Now() // they were in the game until now
+		}
 	}
 	l.changed()
 }
 
-// enter seats a player in a lobby, and takes them out of any other.
-func (s *Server) enter(code string, p *store.Player) (*lobby, lobbyView) {
-	l := s.lobby(code)
-	if l == nil {
-		return nil, lobbyView{T: "gone"}
-	}
-	l.mu.Lock()
-	if l.kind == "" { // closed since
-		l.mu.Unlock()
-		return nil, lobbyView{T: "gone"}
-	}
-	ok := l.sit(p)
-	v := l.view(p.ID)
-	l.mu.Unlock()
-	if !ok {
-		return nil, lobbyView{T: "full"}
-	}
-	for _, o := range s.allLobbies() {
-		if o != l {
-			s.quitLobby(o, p.ID)
+// lobbiesOf finds the codes of the lobbies that a player sits in.
+func (s *Server) lobbiesOf(player string) (codes []string, err error) {
+	all, err := s.store.Lobbies()
+	for _, x := range all {
+		var v savedLobby
+		if json.Unmarshal(x.Data, &v) == nil && slices.ContainsFunc(v.Seats, func(y savedSeat) bool { return y.Player == player }) {
+			codes = append(codes, x.Code)
 		}
 	}
-	return l, v
+	return codes, err
+}
+
+// sweepLobbies closes those that nobody has looked at for long.
+func (s *Server) sweepLobbies() {
+	all, err := s.store.Lobbies()
+	if err != nil {
+		log.Printf("error: looking for old lobbies: %v", err)
+		return
+	}
+	stored := map[string]bool{}
+	for _, x := range all {
+		stored[x.Code] = true
+		var v savedLobby
+		if err := json.Unmarshal(x.Data, &v); err != nil {
+			log.Printf("error: lobby %s: %v", x.Code, err)
+			continue
+		}
+		hold := holdLobby
+		if v.Long {
+			hold = holdLong
+		}
+		looked := slices.ContainsFunc(v.Seats, func(y savedSeat) bool { return y.Here }) // perhaps at another server until now
+		if time.Since(v.Used) <= hold || looked && time.Since(s.started) <= hold {
+			continue
+		}
+		if err := s.withLobby(x.Code, func(l *lobby) error {
+			if len(l.watches) == 0 && time.Since(l.used) > hold {
+				l.close()
+			}
+			return nil
+		}); err != nil && err != errClosed {
+			log.Printf("error: closing lobby %s: %v", x.Code, err)
+		}
+	}
+	s.mu.Lock()
+	known := slices.Collect(maps.Keys(s.lobbies))
+	s.mu.Unlock()
+	for _, code := range known {
+		if !stored[code] {
+			s.withLobby(code, func(*lobby) error { return nil }) // which forgets it if it is gone
+		}
+	}
+}
+
+// closeLobbies disconnects everybody, noting that they were here until now.
+func (s *Server) closeLobbies() {
+	s.mu.Lock()
+	all := slices.Collect(maps.Values(s.lobbies))
+	s.mu.Unlock()
+	for _, l := range all {
+		l.mu.Lock()
+		gone := l.watches
+		l.watches = map[*watch]bool{}
+		l.mu.Unlock()
+		if len(gone) > 0 {
+			if err := s.withLobby(l.code, func(l *lobby) error {
+				for w := range gone {
+					if i := l.seat(w.player); i >= 0 {
+						l.seats[i].left = time.Now()
+					}
+				}
+				l.changed()
+				return nil
+			}); err != nil && err != errClosed {
+				log.Printf("error: lobby %s: %v", l.code, err)
+			}
+		}
+		for w := range gone {
+			w.cancel()
+		}
+	}
+}
+
+// quitLobby gives up a player's seat.
+func (s *Server) quitLobby(code, player string) error {
+	err := s.withLobby(code, func(l *lobby) error {
+		i := l.seat(player)
+		if i < 0 {
+			return nil
+		}
+		l.seats[i] = lobbySeat{}
+		if len(l.taken()) == 0 {
+			l.close()
+		}
+		l.changed()
+		return nil
+	})
+	if err == errClosed {
+		return nil
+	}
+	return err
+}
+
+// enter seats a player in a lobby, and takes them out of any other.
+func (s *Server) enter(code string, p *store.Player) (v lobbyView, err error) {
+	ok := false
+	err = s.withLobby(code, func(l *lobby) error {
+		ok = l.sit(p)
+		v = l.view(p.ID)
+		return nil
+	})
+	if err == errClosed {
+		return lobbyView{T: "gone"}, nil
+	} else if err != nil {
+		return v, err
+	}
+	if !ok {
+		return lobbyView{T: "full"}, nil
+	}
+	others, err := s.lobbiesOf(p.ID)
+	for _, o := range others {
+		if o != v.Code {
+			err = errors.Join(err, s.quitLobby(o, p.ID))
+		}
+	}
+	return v, err
 }
 
 func goodKind(k string) bool {
@@ -353,30 +555,45 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 		reply(w, nil, err)
 		return
 	}
-	defer s.lockUser(p.ID)()
-	l := s.lobbyOf(p.ID)
-	if l == nil {
-		l = &lobby{kind: in.Kind, of: in.Of, watches: map[*watch]bool{}, used: time.Now()}
-		for _, b := range newID(8)[:6] {
-			l.code += string(codeLetters[int(b)%len(codeLetters)])
-		}
-		l.sit(p)
-		s.mu.Lock()
-		s.lobbies[l.code] = l
-		s.mu.Unlock()
+	// Not the lock of the player, which comes after that of a lobby.
+	defer s.lockUser("lobby " + p.ID)()
+	var v lobbyView
+	mine, err := s.lobbiesOf(p.ID)
+	if err != nil {
+		reply(w, nil, err)
+		return
 	}
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	if in.Set {
-		if in.Of == "" {
-			in.Of = l.of
-		}
-		if err := l.set(in.Kind, in.Of, l.long); err != nil {
-			reply(w, nil, err)
+	for _, code := range mine {
+		err := s.withLobby(code, func(l *lobby) error {
+			if l.seat(p.ID) < 0 {
+				return errClosed // to them
+			}
+			if in.Set {
+				if in.Of == "" {
+					in.Of = l.of
+				}
+				if err := l.set(in.Kind, in.Of, l.long); err != nil {
+					return err
+				}
+			}
+			v = l.view(p.ID)
+			return nil
+		})
+		if err != errClosed {
+			reply(w, v, err)
 			return
 		}
 	}
-	reply(w, l.view(p.ID), nil)
+	l := &lobby{kind: in.Kind, of: in.Of}
+	for _, b := range newID(8)[:6] {
+		l.code += string(codeLetters[int(b)%len(codeLetters)])
+	}
+	l.sit(p)
+	b, err := l.save()
+	if err == nil {
+		err = s.store.AddLobby(l.code, b)
+	}
+	reply(w, l.view(p.ID), err)
 }
 
 // set changes what is played, and whether at leisure. Nobody is ready for that yet.
@@ -402,15 +619,12 @@ func (l *lobby) set(kind, of string, long bool) error {
 }
 
 func (s *Server) handleEnter(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	_, v := s.enter(r.PathValue("code"), p)
-	reply(w, v, nil)
+	v, err := s.enter(r.PathValue("code"), p)
+	reply(w, v, err)
 }
 
 func (s *Server) handleQuitLobby(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	if l := s.lobby(r.PathValue("code")); l != nil {
-		s.quitLobby(l, p.ID)
-	}
-	reply(w, nil, nil)
+	reply(w, nil, s.quitLobby(r.PathValue("code"), p.ID))
 }
 
 // handleLobby changes the kind of deck or of game, or says that a player is ready with a
@@ -429,14 +643,9 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 		reply(w, nil, err)
 		return
 	}
-	l := s.lobby(r.PathValue("code"))
-	if l == nil {
-		reply(w, nil, fail("this lobby has closed"))
-		return
-	}
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	err := func() error {
+	var v lobbyView
+	err := s.withLobby(r.PathValue("code"), func(l *lobby) error {
+		defer func() { v = l.view(p.ID) }()
 		me := l.seat(p.ID)
 		switch {
 		case me < 0:
@@ -489,12 +698,8 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 			return s.startFriends(l)
 		}
 		return nil
-	}()
-	if err != nil {
-		reply(w, nil, err)
-		return
-	}
-	reply(w, l.view(p.ID), nil)
+	})
+	reply(w, v, err)
 }
 
 // startFriends starts the game of a lobby where everybody is ready.
@@ -559,36 +764,59 @@ func (s *Server) handleLobbySocket(w http.ResponseWriter, r *http.Request, p *st
 		defer done()
 		return ws.Write(ctx, websocket.MessageText, b)
 	}
-	l, v := s.enter(r.PathValue("code"), p)
-	if l == nil {
+	v, err := s.enter(r.PathValue("code"), p)
+	if err != nil {
+		log.Printf("error: lobby: %v", err)
+		return // it connects again
+	}
+	if v.T != "lobby" {
 		say(r.Context(), v)
 		ws.Close(websocket.StatusNormalClosure, "")
 		return
 	}
-	me := &watch{player: p.ID, poke: make(chan struct{}, 1)}
-	l.mu.Lock()
-	l.watches[me] = true
-	l.changed()
-	l.mu.Unlock()
+	ctx, cancel := context.WithCancel(ws.CloseRead(r.Context())) // browsers have nothing to say here
+	defer cancel()
+	code := v.Code
+	me := &watch{player: p.ID, poke: make(chan struct{}, 1), cancel: cancel}
+	me.poke <- struct{}{}
+	var l *lobby
 	defer func() {
-		l.mu.Lock()
-		defer l.mu.Unlock()
-		delete(l.watches, me)
-		if i := l.seat(p.ID); i >= 0 && !l.here(p.ID) {
-			l.seats[i].left = time.Now()
+		if l == nil {
+			return
 		}
-		l.changed()
+		leave := func(l *lobby) error {
+			if i := l.seat(p.ID); i >= 0 && !l.here(p.ID) {
+				l.seats[i].left = time.Now()
+			}
+			return nil
+		}
+		l.mu.Lock()
+		here := l.watches[me]
+		delete(l.watches, me)
+		leave(l)
+		l.mu.Unlock()
+		if !here {
+			return // see closeLobbies
+		}
+		if err := s.withLobby(l.code, func(l *lobby) error { l.changed(); return leave(l) }); err != nil && err != errClosed {
+			log.Printf("error: lobby %s: %v", l.code, err)
+		}
 	}()
-	ctx := ws.CloseRead(r.Context()) // browsers have nothing to say here
+	if err := s.withLobby(v.Code, func(x *lobby) error {
+		l = x
+		l.watches[me] = true
+		l.changed()
+		return nil
+	}); err != nil && err != errClosed {
+		return
+	}
 	ping := time.NewTicker(pingEvery)
 	defer ping.Stop()
 	for {
 		select {
 		case <-me.poke:
-			l.mu.Lock()
-			v := l.view(p.ID)
-			l.mu.Unlock()
-			if say(ctx, v) != nil {
+			v := lobbyView{T: "gone"}
+			if err := s.withLobby(code, func(l *lobby) error { v = l.view(p.ID); return nil }); err != nil && err != errClosed || say(ctx, v) != nil {
 				return
 			}
 			if v.T != "lobby" {
@@ -639,19 +867,15 @@ func (s *Server) settleFriends(rm *room) error {
 	for seat, d := range ref[:n] {
 		errs = append(errs, s.withBrew(rm.meta.Player[seat], d, func(b *limited.Brew) bool { return b.Result(rm.id, rm.g.S.Winner) }))
 	}
-	if l := s.lobby(ref[n]); l != nil {
-		go func() { // the room is locked now, and lobbies come first
-			l.mu.Lock()
-			defer l.mu.Unlock()
-			if l.game != rm.id {
-				return
+	go func() { // the room is locked now, and lobbies come first
+		if err := s.withLobby(ref[n], func(l *lobby) error {
+			if l.game == rm.id {
+				l.gameOver()
 			}
-			l.game, l.in = "", nil
-			for i := range l.seats {
-				l.seats[i].left = time.Now() // they were in the game until now
-			}
-			l.changed()
-		}()
-	}
+			return nil
+		}); err != nil && err != errClosed {
+			log.Printf("error: lobby %s: %v", ref[n], err)
+		}
+	}()
 	return errors.Join(errs...)
 }

@@ -169,10 +169,9 @@ func TestLobby(t *testing.T) {
 	lb.stop()
 	la.until("Bob being away", func(v lobbyView) bool { return v.Seats[1] != nil && !v.Seats[1].Here })
 	eve.look(v.Code).until("a full lobby", func(v lobbyView) bool { return v.T == "full" })
-	l := h.s.lobby(v.Code)
-	l.mu.Lock()
-	l.seats[1].left = time.Now().Add(-2 * holdSeat)
-	l.mu.Unlock()
+	if err := h.s.withLobby(v.Code, func(l *lobby) error { l.seats[1].left = time.Now().Add(-2 * holdSeat); return nil }); err != nil {
+		t.Fatal(err)
+	}
 	le := eve.look(v.Code)
 	le.until("a seat", func(v lobbyView) bool { return v.T == "lobby" && v.You == 1 })
 	bob.look(v.Code).until("a full lobby", func(v lobbyView) bool { return v.T == "full" })

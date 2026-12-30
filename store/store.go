@@ -317,6 +317,16 @@ func (s *Store) Game(id string) (meta, state []byte, rev int, err error) {
 	return
 }
 
+// GameOver reports whether a game is over, or gone.
+func (s *Store) GameOver(id string) (bool, error) {
+	over := 0
+	err := s.db.QueryRow(s.q(`SELECT over FROM games WHERE id = ?`), id).Scan(&over)
+	if errors.Is(err, sql.ErrNoRows) {
+		return true, nil
+	}
+	return over != 0, err
+}
+
 // OpenGames lists a player's unfinished games, the latest first.
 func (s *Store) OpenGames(player string) (ids []string, err error) {
 	rows, err := s.db.Query(s.q(`SELECT g.id FROM games g JOIN seats s ON s.game = g.id WHERE s.player = ? AND g.over = 0 ORDER BY g.updated DESC LIMIT 20`), player)
@@ -433,6 +443,64 @@ func (s *Store) Pod(id string) (data []byte, rev int, err error) {
 		err = ErrNotFound
 	}
 	return
+}
+
+// ---- lobbies, where people meet
+
+type Lobby struct {
+	Code string
+	Data []byte
+	Rev  int
+}
+
+func (s *Store) AddLobby(code string, data []byte) error {
+	return s.exec(`INSERT INTO lobbies (code, data) VALUES (?, ?)`, code, data)
+}
+
+// SaveLobby replaces revision rev of a lobby, making it rev+1, as SaveGame does.
+func (s *Store) SaveLobby(code string, rev int, data []byte) error {
+	ctx, done := context.WithTimeout(context.Background(), 10*time.Second)
+	defer done()
+	res, err := s.db.ExecContext(ctx, s.q(`UPDATE lobbies SET data = ?, rev = rev + 1, updated = CURRENT_TIMESTAMP WHERE code = ? AND rev = ?`), data, code, rev)
+	if err != nil {
+		return err
+	}
+	if n, err := res.RowsAffected(); err == nil && n == 0 {
+		return ErrStale
+	}
+	return nil
+}
+
+func (s *Store) DropLobby(code string) error {
+	return s.exec(`DELETE FROM lobbies WHERE code = ?`, code)
+}
+
+func (s *Store) Lobby(code string) (*Lobby, error) {
+	ctx, done := context.WithTimeout(context.Background(), 10*time.Second)
+	defer done()
+	l := &Lobby{Code: code}
+	err := s.db.QueryRowContext(ctx, s.q(`SELECT data, rev FROM lobbies WHERE code = ?`), code).Scan(&l.Data, &l.Rev)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, ErrNotFound
+	}
+	return l, err
+}
+
+// Lobbies lists all of them, which are never many.
+func (s *Store) Lobbies() (out []Lobby, err error) {
+	rows, err := s.db.Query(`SELECT code, data, rev FROM lobbies ORDER BY updated DESC`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var l Lobby
+		if err := rows.Scan(&l.Code, &l.Data, &l.Rev); err != nil {
+			return nil, err
+		}
+		out = append(out, l)
+	}
+	return out, rows.Err()
 }
 
 // ---- brews: constructed decks
