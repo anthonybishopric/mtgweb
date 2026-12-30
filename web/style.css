@@ -130,6 +130,7 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .hand { display: flex; justify-content: center; min-width: 0; height: calc(var(--card) * 1.4); }
 .hand .card { flex: 0 1 auto; min-width: 0; width: var(--card); transition: translate .12s; } .hand .card:not(:last-child) { margin-right: max(-1.5vw, -14px); }
 .hand:not(.opp) .card:is(:hover, :focus-visible) { translate: 0 -14px; z-index: 3; }
+.hand .card.away { margin-left: 10px; } .card .from { position: absolute; left: 50%; bottom: 8%; translate: -50% 0; background: var(--act); color: var(--act-ink); padding: 0 6px; border-radius: 3px; font-weight: 700; white-space: nowrap; text-transform: capitalize; box-shadow: 0 0 0 1px var(--deep); }
 .hand.opp { --card: clamp(30px, 3.4vw, 48px); align-items: center; }
 .player { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--panel); padding: 6px 10px; min-width: 0; }
 .player .avatar { flex: none; width: 40px; height: 40px; } .player .life { flex: none; font-size: 1.9rem; line-height: 1; min-width: 2ch; text-align: center; } .player > span { display: grid; min-width: 0; } .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85rem; } .counts { color: var(--dim); font-size: .75rem; }

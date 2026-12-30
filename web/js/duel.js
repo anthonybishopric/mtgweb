@@ -360,7 +360,7 @@ export function duel(root, gameId, { onLeave }) {
       r.mana.hidden = !pool.length;
       r.mana.replaceChildren(h('b', null, 'Mana'), ...pool.map(([c, n]) => h('span', null, ...(n > (pool.length > 1 ? 2 : 4) ? [`${n}×`, pip(c)] : Array.from({ length: n }, () => pip(c))))));
       const hurt = Math.max(0, ...(s.commanders || []).map(m => m.dmg[p]));
-      r.brief.replaceChildren(...[`Grave ${pl.grave.length}`, `Library ${pl.lib.length}`, pl.poison && `Poison ${pl.poison}`, hurt && `Cmdr ${hurt}/21`].filter(Boolean).map(t => h('span', null, t)));
+      r.brief.replaceChildren(...[`Grave ${pl.grave.length}`, pl.exile.length && `Exile ${pl.exile.length}`, `Library ${pl.lib.length}`, pl.poison && `Poison ${pl.poison}`, hurt && `Cmdr ${hurt}/21`].filter(Boolean).map(t => h('span', null, t)));
       r.bar.classList.toggle('active', s.active === p);
       const next = faceOf(s.cards[pl.lib.at(-1)]); // the top card, if you know it
       const peek = next && h('div');
@@ -371,8 +371,12 @@ export function duel(root, gameId, { onLeave }) {
       r.command.hidden = !pl.command?.length;
       const top = pl.grave.at(-1);
       r.grave.replaceChildren(...(top != null ? [el(top)] : []), h('span', null, String(pl.grave.length)));
+      r.grave.title = `Graveyard, ${pl.grave.length}, and exile, ${pl.exile.length}`;
     }
-    $.hand.replaceChildren(...s.players[me].hand.map(el));
+    // Beside the hand lies what can be played from the graveyard, exile or a library.
+    const away = v.decision?.kind !== 'priority' ? [] : v.decision.options.filter(o => o.ref?.k === 'c' && !byHand(o)).map(o => o.ref.i)
+      .filter(id => [Z.LIBRARY, Z.GRAVE, Z.EXILE].includes(s.cards[id].zone) && defOf(s.cards[id]));
+    $.hand.replaceChildren(...s.players[me].hand.map(el), ...[...new Set(away)].map(el));
     for (const [p, r] of theirs) {
       const pl = s.players[p];
       r.hand.replaceChildren(...pl.hand.map(el));
@@ -489,6 +493,10 @@ export function duel(root, gameId, { onLeave }) {
     e.classList.toggle('leader', !!lead);
     e.setAttribute('aria-label', face(defOf(c))?.name || 'Hidden card');
     e.querySelector('.badges')?.remove();
+    e.querySelector('.from')?.remove();
+    const away = e.parentElement === $.hand && c.zone !== Z.HAND;
+    e.classList.toggle('away', away);
+    if (away && WHERE[c.zone]) e.append(h('span.from', null, WHERE[c.zone]));
     if (lead?.casts && c.zone === Z.COMMAND) e.append(h('span.badges', null, h('i', null, `+${2 * lead.casts}`)));
     if (!now || c.zone !== Z.FIELD) return;
     const pt = e.querySelector('.pt');
@@ -702,7 +710,6 @@ export function duel(root, gameId, { onLeave }) {
       return;
     }
     if (d.kind === 'priority') {
-      const byHand = o => o.how === 'tap' || o.how === 'use' || o.act === 'untap'; // tapping for mana, which paying does by itself
       d.options.forEach(o => o.ref && (byHand(o) ? els.get(o.ref.i)?.classList.add('tap') : mark(o.ref)));
       const s = view.state;
       // What can be played from somewhere that is not in sight.
@@ -763,10 +770,14 @@ export function duel(root, gameId, { onLeave }) {
     if (d.cancel) $.buttons.append(button('Take back', () => answer({ cancel: true }), '.quiet'));
   }
 
+  /** Whether an option is tapping for mana, which paying does by itself. */
+  const byHand = o => o.how === 'tap' || o.how === 'use' || o.act === 'untap';
+
   /** Whether a card can be clicked where it is. */
   const shown = id => {
     const c = view.state.cards[id];
-    return els.get(id)?.isConnected && c.zone !== Z.GRAVE && !!defOf(c);
+    const e = els.get(id);
+    return e?.isConnected && (c.zone !== Z.GRAVE || e.parentElement === $.hand) && !!defOf(c);
   };
 
   /** A choice among many names or numbers, narrowed down by typing. */
