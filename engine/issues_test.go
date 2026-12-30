@@ -132,3 +132,26 @@ func TestFirstKicked(t *testing.T) {
 		want(t, "mana after "+[]string{"one", "two"}[i], tapped(g, 0), total)
 	}
 }
+
+func TestWarp(t *testing.T) {
+	for _, n := range []string{"Bygone Colossus", "Nova Hellkite"} {
+		g := table(t, side{field: cards(many(9, "Mountain")), hand: []string{n}, lib: many(9, "Mountain")}, side{lib: many(9, "Mountain")})
+		pick(t, g, n+" (warp)")
+		settle(t, g)
+		want(t, "warped in", count(g, Battlefield, n), 1)
+		to(t, g, 3, End)
+		for g.S.Phase == End && g.S.Turn == 3 {
+			if count(g, Exile, n) == 1 && options(g, n) > 0 {
+				t.Errorf("%s can be cast in the turn it was exiled", n)
+			}
+			do(t, g, "Pass")
+		}
+		want(t, "exiled", count(g, Exile, n), 1)
+		to(t, g, 5, Main1)
+		want(t, "ways to cast it from exile", options(g, n), 1)
+		pick(t, g, n)
+		settle(t, g)
+		to(t, g, 6, Main1)
+		want(t, "there to stay", count(g, Battlefield, n), 1)
+	}
+}

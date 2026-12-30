@@ -261,7 +261,8 @@ func (g *Game) ways(p, id int) (out []way) {
 		}
 		sides("may:" + strconv.Itoa(i))
 	}
-	if c.Zone == Exile && mine && c.marked("adventure") {
+	warped := c.Zone == Exile && mine && c.marked("warped") && c.Since < g.S.Turn
+	if c.Zone == Exile && mine && c.marked("adventure") || warped {
 		sides("")
 		normal = true
 	}
@@ -272,7 +273,8 @@ func (g *Game) ways(p, id int) (out []way) {
 	face := func(side int, d *CardDef) {
 		for _, k := range altNames(g, id, d) {
 			a := altCosts[k]
-			if a.from != NoZone && (a.from != c.Zone || !mine) || a.from == NoZone && !normal && !g.mayCastFor(p, id, k) || a.when != nil && !a.when(g, p, id) {
+			if a.from != NoZone && (a.from != c.Zone || !mine) || a.from == NoZone && !normal && !g.mayCastFor(p, id, k) || a.when != nil && !a.when(g, p, id) ||
+				k == "Warp" && warped { // that is only for casting it from the hand
 				continue
 			}
 			s := max(side, a.side)
