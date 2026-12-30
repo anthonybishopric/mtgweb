@@ -19,7 +19,7 @@ function screen(...kids) {
   app.replaceChildren(...kids);
 }
 
-const setTitle = t => { document.title = t ? t + ' · Mtgweb' : 'Mtgweb'; };
+const setTitle = t => { document.title = t ? t + ' · Darksteel Forge' : 'Darksteel Forge'; };
 
 /** Shows the screen of the current address. */
 export async function render() {

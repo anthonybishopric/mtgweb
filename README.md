@@ -1,4 +1,4 @@
-# mtgweb
+# Darksteel Forge
 
 Magic in the browser, with a Go server that keeps every game. Draft any booster
 set or a Commander cube against seven computer players, walk an overworld and duel what you meet, or

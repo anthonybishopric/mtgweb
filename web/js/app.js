@@ -19,7 +19,7 @@ async function home({ screen }) {
   let adv = null;
   if (me.adventure) adv = (await api('adventure')).save;
   screen(h('div.sheet.home', null,
-    h('h1', null, 'Mtgweb'),
+    h('h1', null, 'Darksteel Forge'),
     h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
     adv && h('p.muted', null, `${adv.wins} wins, ${adv.gold} gold, ${(adv.beaten || []).length} of 5 castles cleared`),
@@ -42,7 +42,7 @@ const AFTER = 'mtgweb.after';
 function signIn({ screen }) {
   const name = h('input', { id: 'name', maxLength: 24, required: true, autocomplete: 'nickname' });
   screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await render(); }) },
-    h('h1', null, 'Mtgweb'),
+    h('h1', null, 'Darksteel Forge'),
     location.pathname.startsWith('/friend/') && h('p', null, h('b', null, 'A friend has invited you to a game.')),
     h('p', null, 'Draft any set or a Commander cube, bring your own deck for Commander or of 60 cards, or walk a world of five colours and build a deck from what you win.'),
     config.google ? h('a.button.main', { href: '/auth/google', onclick: () => { try { sessionStorage.setItem(AFTER, location.pathname); } catch { /* private window */ } } }, 'Continue with Google') : null,
