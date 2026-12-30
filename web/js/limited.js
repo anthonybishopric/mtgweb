@@ -254,6 +254,15 @@ export function limited({ screen, title: setTitle }) {
     guard(advise)();
   }
 
+  /** What there is to see while others have all the packs. */
+  function idle(e, { list, lost, leave }) {
+    const mine = count(e.pool.map(p => p.n)), info = Object.fromEntries(e.pool.map(p => [p.n, e.cards[p.s + '|' + p.n]]));
+    screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, title(e)), btn('Leave for now', leave, '.quiet')), lost,
+      h('section.next', null, h('h2', null, 'No pack for you at the moment'), list,
+        h('p', null, 'The next one shows up here as soon as somebody passes it. You can also close this page and come back later: the draft is on your home page.')),
+      h('section', null, h('h2', null, `Your ${e.pool.length} cards, pack ${e.round} of ${e.sets.length}`), curve(mine), ...groups(mine, e.format.leads ? Object.keys(mine).filter(n => info[n].leads) : [], pictures(e)))));
+  }
+
   async function build(e) {
     const first = e.stage === 'build';
     const best = () => think(e.format.leads ? 'build commander' : 'build', { pool: known(e, e.pool) });
@@ -288,5 +297,5 @@ export function limited({ screen, title: setTitle }) {
       rivals(e)));
   }
 
-  return { draft, lobby, open, history, deck, edit };
+  return { draft, idle, lobby, open, history, deck, edit };
 }

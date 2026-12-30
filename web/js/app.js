@@ -25,7 +25,7 @@ function unfinished(games, item) {
   const waits = g => !!g.mine && !g.computer && !g.out;
   const one = g => {
     const foe = f => f.name + (f.leads ? ` (${shortly(f.leads)})` : ''), l = new Intl.ListFormat('en');
-    const what = [g.long && 'Long game', g.for === 'pod' && 'Tournament', g.leads && `You play ${shortly(g.leads)}`, g.turn ? `Turn ${g.turn}` : 'Just started',
+    const what = [g.long && 'Longplay', g.for === 'pod' && 'Tournament', g.leads && `You play ${shortly(g.leads)}`, g.turn ? `Turn ${g.turn}` : 'Just started',
       g.out ? 'You are out' : g.computer ? '' : g.mine ? 'Your move' : `Waiting for ${g.waits}`, ago(g.updated)].filter(Boolean).join(' · ');
     return item(`${g.what} ${g.computer ? 'against' : 'with'} ${l.format(g.foes.map(foe))}`, what, () => go('/game/' + g.id), waits(g) ? '.main' : '');
   };
@@ -37,9 +37,27 @@ function unfinished(games, item) {
   return [h('h2', null, 'Go on playing'), menu];
 }
 
+/** The drafts, and the lobbies for long games, to go back to: those where there is something to do first. */
+function tables(all, item) {
+  if (!all.length) return [];
+  const what = t => {
+    if (t.t === 'lobby') return [t.mine ? 'Say that you are ready' : 'You are ready', `${t.ready} of ${t.with.length + 1} ready`, 'not started yet'];
+    switch (t.stage) {
+      case 'draft': return [t.long && 'Longplay', !t.mine ? 'No pack for you at the moment' : t.packs ? `${t.packs} pack${t.packs > 1 ? 's' : ''} to pick from` : 'Your pick'];
+      case 'build': return [t.long && 'Longplay', 'Build your deck'];
+      case 'wait': return [t.long && 'Longplay', `Waiting for the others to finish round ${t.round}`];
+      default: return [t.long && 'Longplay', `Round ${t.round}: ${t.mine ? 'play' : 'waiting for'} ${t.foe}`];
+    }
+  };
+  const l = new Intl.ListFormat('en');
+  return [h('h2', null, 'Your drafts and lobbies'), h('div.menu', null, ...all.toSorted((a, b) => !!b.mine - !!a.mine).map(t =>
+    item(t.t === 'lobby' && !t.with.length ? t.what.replace(/ with Friends$/, '') : t.t === 'lobby' ? t.what.replace(/Friends$/, l.format(t.with)) : t.with.length ? `${t.what} with ${l.format(t.with)}` : t.what,
+      what(t).filter(Boolean).join(' · '), () => go((t.t === 'lobby' ? '/friend/' : '/pod/') + t.id), t.mine ? '.main' : '')))];
+}
+
 async function home({ screen }) {
   const me = await api('me');
-  const games = me.games?.length ? await api('games') : [];
+  const [games, open] = await Promise.all([me.games?.length ? api('games') : [], api('waiting')]);
   // Adventures are not ready to be shown, but those who know the address can play on.
   const adv = me.adventure ? (await api('adventure')).save : null;
   const item = (name, what, f, cls) => { const b = btn(name, f, cls); b.append(h('small', null, what)); return b; };
@@ -48,6 +66,7 @@ async function home({ screen }) {
     h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
     ...unfinished(games.filter(g => g.id !== adv?.duel?.game), item),
+    ...tables(open, item),
     h('h2', null, 'With friends'),
     h('div.menu', null,
       item('Draft with friends', 'Up to 8 players draft a set or a cube, then play a tournament. The computer fills empty seats.', draftFriends, '.main'),
@@ -64,6 +83,9 @@ async function home({ screen }) {
   ));
 }
 
+// The server names the lobby in the page that an invitation opens.
+const invited = location.pathname.startsWith('/friend/') && document.title.includes(' · ') ? document.title.split(' · ')[0] : '';
+
 // Google sends people back to the first page, so this remembers what they came for.
 const AFTER = 'mtgweb.after';
 
@@ -71,7 +93,7 @@ function signIn({ screen }) {
   const name = h('input', { id: 'name', maxLength: 24, required: true, autocomplete: 'nickname' });
   screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await render(); }) },
     brand(),
-    location.pathname.startsWith('/friend/') && h('p', null, h('b', null, 'A friend has invited you to a game.')),
+    location.pathname.startsWith('/friend/') && h('p', null, h('b', null, /already started/.test(invited) ? invited : invited ? 'You are invited to ' + invited : 'A friend has invited you to a game.')),
     h('p', null, 'Play Magic in your browser, with friends or against the computer.'),
     h('ul.offers', null,
       h('li', null, h('b', null, 'Draft with up to 8 players'), ' from any set or a Commander cube, then play a tournament. The computer fills empty seats.'),

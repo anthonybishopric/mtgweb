@@ -3,7 +3,11 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"html"
+	"io"
+	"net/http"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -28,8 +32,18 @@ func gather(t *testing.T, of string, long bool, all ...*browser) string {
 		v = lobbyView{}
 		b.must("POST", at, ready("draft"), &v)
 	}
+	if long {
+		v = lobbyView{}
+		all[0].must("POST", at, map[string]any{"start": true}, &v)
+	}
 	if v.Pod == "" {
 		t.Fatalf("no draft starts: %+v", v)
+	}
+	if late := all[0]; len(all) > 1 { // the link leads there from now on
+		var w lobbyView
+		if late.must("POST", at+"/enter", map[string]any{}, &w); w.T != "draft" || w.Pod != v.Pod {
+			t.Errorf("the link of the lobby shows %+v", w)
+		}
 	}
 	return v.Pod
 }
@@ -47,7 +61,7 @@ func TestPodTournament(t *testing.T) {
 	h := newHost(t)
 	defer func() { h.ts.CloseClientConnections() }()
 	ann, bob, eve := h.browser("Ann"), h.browser("Bob"), h.browser("Eve")
-	id := gather(t, draftable(), true, ann, bob)
+	id := gather(t, draftable(), false, ann, bob)
 	for { // until they sit opposite and so play each other first
 		x, err := h.s.pod(id)
 		if err != nil {
@@ -62,7 +76,7 @@ func TestPodTournament(t *testing.T) {
 		if at[1]-at[0] == 4 {
 			break
 		}
-		id = gather(t, draftable(), true, ann, bob)
+		id = gather(t, draftable(), false, ann, bob)
 	}
 	at := "/api/pod/" + id
 	look := func(b *browser) (v podView) {
@@ -80,8 +94,8 @@ func TestPodTournament(t *testing.T) {
 		if n > 60 {
 			t.Fatal("the draft does not end")
 		}
-		if a.Draft.Pack[0] == b.Draft.Pack[0] && a.Draft.Pack[1] == b.Draft.Pack[1] || a.Left != nil {
-			t.Fatal("both have the same pack, or there is a clock")
+		if a.Draft.Pack[0] == b.Draft.Pack[0] && a.Draft.Pack[1] == b.Draft.Pack[1] || a.Left == nil {
+			t.Fatal("both have the same pack, or there is no clock")
 		}
 		have := len(a.Draft.Pool)
 		var after podView
@@ -335,6 +349,229 @@ func TestPodGoesOn(t *testing.T) {
 	for _, m := range a.Rounds[0] {
 		if m.Seats[0] == b.You && m.Wins != [2]int{0, 2} {
 			t.Errorf("Bob's match ended %v", m.Wins)
+		}
+	}
+}
+
+// People get ready for a long draft and leave, choose when they have time, and play long games.
+func TestLongDraft(t *testing.T) {
+	h := newHost(t)
+	defer func() { h.ts.CloseClientConnections() }()
+	ann, bob, cat, eve := h.browser("Ann"), h.browser("Bob"), h.browser("Cat"), h.browser("Eve")
+	var v lobbyView
+	ann.must("POST", "/api/lobby", map[string]any{"kind": kindDraft, "of": draftable()}, &v)
+	at := "/api/lobby/" + v.Code
+	ann.must("POST", at, map[string]any{"long": true}, nil)
+	for _, b := range []*browser{bob, cat} {
+		b.must("POST", at+"/enter", map[string]any{}, nil)
+		v = lobbyView{}
+		if b.must("POST", at, ready("draft"), &v); v.Pod != "" || !v.Seats[v.You].Ready {
+			t.Fatalf("not everybody is ready: %+v", v)
+		}
+	}
+	if c := bob.do("POST", at, map[string]any{"start": true}, nil); c != 422 {
+		t.Errorf("Bob starts without Ann, who is not ready: %d", c)
+	}
+	// Days later, after a deploy, and after Bob was in another lobby.
+	if err := h.s.withLobby(v.Code, func(l *lobby) error {
+		for i := range l.seats {
+			l.seats[i].left = time.Now().Add(-100 * time.Hour)
+		}
+		l.used = time.Now().Add(-100 * time.Hour)
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	h.stop()
+	h.start()
+	h.s.sweepLobbies()
+	var other lobbyView
+	bob.must("POST", "/api/lobby", map[string]any{"kind": kindRegular}, &other)
+	if other.Code == v.Code {
+		t.Error("Bob cannot open another lobby while he waits")
+	}
+	var wait []openTable
+	if bob.must("GET", "/api/waiting", nil, &wait); len(wait) != 1 || wait[0].T != "lobby" || wait[0].Mine || wait[0].Ready != 2 || len(wait[0].With) != 2 {
+		t.Errorf("Bob waits for %+v", wait)
+	}
+	v = lobbyView{}
+	if ann.must("POST", at, ready("draft"), &v); v.Pod != "" || !v.Seats[1].Ready || !v.Seats[2].Ready {
+		t.Fatalf("the others are not ready any more, or it starts by itself: %+v", v)
+	}
+	v = lobbyView{}
+	if ann.must("POST", at, map[string]any{"start": true}, &v); v.T != "draft" || v.Pod == "" {
+		t.Fatalf("Ann cannot start: %+v", v)
+	}
+	id := v.Pod
+	for _, x := range []struct {
+		b    *browser
+		want string
+	}{{bob, "draft"}, {eve, "started"}} { // who open the link of the lobby
+		v = lobbyView{}
+		if x.b.must("POST", at+"/enter", map[string]any{}, &v); v.T != x.want || v.Pod != "" != (x.b == bob) || x.b == eve && !slices.Equal(v.In, []string{"Ann", "Bob", "Cat"}) {
+			t.Errorf("the lobby shows %+v, not %s", v, x.want)
+		}
+	}
+	var again lobbyView
+	if ann.must("POST", "/api/lobby", map[string]any{"kind": kindRegular}, &again); again.Code == "" || at == "/api/lobby/"+again.Code {
+		t.Errorf("Ann cannot open another lobby: %+v", again)
+	}
+
+	at = "/api/pod/" + id
+	look := func(b *browser) (v podView) {
+		b.must("POST", at, map[string]any{}, &v)
+		return
+	}
+	all := []*browser{ann, bob, cat}
+	visits, most := 0, 0
+	for look(ann).Stage == "draft" {
+		if visits++; visits > 200 {
+			t.Fatal("the draft does not end")
+		}
+		b, n := all[visits%3], 0
+		for v := look(b); v.Stage == "draft" && len(v.Draft.Pack) > 0; n++ { // all that wait for them
+			have, first := len(v.Draft.Pool), v.Draft.Pack[0]
+			if v.Left != nil || v.Seats[v.You].Packs == 0 || !v.Seats[v.You].Busy {
+				t.Fatalf("there is a clock, or no pack: %+v", v.Seats[v.You])
+			}
+			take := map[string]any{"take": []int{0}, "have": have}
+			b.must("POST", at, take, nil)
+			b.must("POST", at, take, nil) // a click too many
+			if v = look(b); v.Stage == "draft" && (len(v.Draft.Pool) < have+1 || v.Draft.Pool[have] != first) {
+				t.Fatalf("took %v and has %v", first, v.Draft.Pool[have:])
+			}
+		}
+		most = max(most, n)
+		if visits == 5 {
+			h.stop()
+			h.start()
+		}
+	}
+	if most < 3 {
+		t.Errorf("nobody could choose more than %d times in a row", most)
+	}
+	t.Logf("%d visits, at most %d picks in one", visits, most)
+
+	size := 0
+	for _, b := range all {
+		var e eventView
+		b.must("GET", "/api/event/"+look(b).Event, nil, &e)
+		if size == 0 {
+			size = len(e.Pool)
+		}
+		if e.Stage != "build" || len(e.Pool) != size {
+			t.Fatalf("at %s with %d cards, not %d", e.Stage, len(e.Pool), size)
+		}
+		wait = nil
+		if b.must("GET", "/api/waiting", nil, &wait); !slices.ContainsFunc(wait, func(x openTable) bool { return x.ID == id && x.Stage == "build" && x.Mine }) {
+			t.Errorf("no deck to build: %+v", wait)
+		}
+	}
+	// Two people play each other in the first round, or are made to.
+	a, b := look(ann).You, look(bob).You
+	if err := h.s.withPod(id, func(x *pod) (bool, error) {
+		round := x.p.Pairs[0]
+		if m := x.p.Pair(a); !slices.Contains(m.Seats[:], b) {
+			m.Seats = [2]int{a, b}
+			var rest []int
+			for i := range 8 {
+				if i != a && i != b {
+					rest = append(rest, i)
+				}
+			}
+			for i := range round {
+				if &round[i] != m {
+					round[i].Seats, rest = [2]int(rest[:2]), rest[2:]
+				}
+			}
+		}
+		return true, nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	game := func(b *browser) string {
+		v := look(b)
+		for _, m := range v.Rounds[0] {
+			if slices.Contains(m.Seats[:], v.You) {
+				return m.Game
+			}
+		}
+		return ""
+	}
+	build := func(b *browser) {
+		var e eventView
+		b.must("GET", "/api/event/"+look(b).Event, nil, &e)
+		b.must("POST", "/api/event/"+e.ID+"/deck", map[string]any{"deck": e.Deck}, nil)
+	}
+	yes := map[string]any{"ready": true}
+	build(ann)
+	if ann.must("POST", at, yes, nil); game(ann) != "" {
+		t.Fatal("a game starts against somebody without a deck")
+	}
+	build(bob)
+	if ann.must("POST", at, yes, nil); game(ann) == "" || game(ann) != game(bob) {
+		t.Fatal("no game starts while Bob is away")
+	}
+	if rm, err := h.s.room(game(ann)); err != nil || !rm.meta.Long || rm.meta.AI >= 0 {
+		t.Errorf("not a long game between people: %+v %v", rm.meta, err)
+	}
+}
+
+// Drafts from when all packs still moved at once go on.
+func TestOldLongDraft(t *testing.T) {
+	h := newHost(t)
+	ann, bob := h.browser("Ann"), h.browser("Bob")
+	id := gather(t, draftable(), false, ann, bob)
+	var a, b podView
+	ann.must("POST", "/api/pod/"+id, map[string]any{}, &a)
+	bob.must("POST", "/api/pod/"+id, map[string]any{}, &b)
+	first := a.Draft.Pack[0]
+	ann.must("POST", "/api/pod/"+id, map[string]any{"take": []int{0}, "have": 0}, nil)
+	if err := h.s.withPod(id, func(x *pod) (bool, error) { x.p.Long = true; return true, nil }); err != nil {
+		t.Fatal(err)
+	}
+	h.stop()
+	h.start()
+	a, b2 := podView{}, podView{}
+	ann.must("POST", "/api/pod/"+id, map[string]any{}, &a)
+	bob.must("POST", "/api/pod/"+id, map[string]any{}, &b2)
+	if len(a.Draft.Pool) != 1 || a.Draft.Pool[0] != first || len(b2.Draft.Pool) != 0 || !slices.Equal(b.Draft.Pack, b2.Draft.Pack) || b2.Seats[b2.You].Packs == 0 {
+		t.Fatalf("Ann has %v, and Bob %+v", a.Draft.Pool, b2.Draft)
+	}
+	// Bob leaves, and Ann drafts with the computer.
+	bob.must("POST", "/api/pod/"+id, map[string]any{"leave": true}, nil)
+	for n := 0; ; n++ {
+		a = podView{}
+		if ann.must("POST", "/api/pod/"+id, map[string]any{}, &a); a.Stage != "draft" {
+			break
+		}
+		if n > 60 || len(a.Draft.Pack) == 0 {
+			t.Fatalf("Ann has no pack after %d", n)
+		}
+		ann.must("POST", "/api/pod/"+id, map[string]any{"take": []int{0}, "have": len(a.Draft.Pool)}, nil)
+	}
+}
+
+// Apps that show what a link is about are told what the lobby plays.
+func TestInvitation(t *testing.T) {
+	h := newHost(t)
+	ann := h.browser("Ann")
+	var v lobbyView
+	ann.must("POST", "/api/lobby", map[string]any{"kind": kindDraft, "of": draftable()}, &v)
+	ann.must("POST", "/api/lobby/"+v.Code, map[string]any{"long": true}, &v)
+	want := "Longplay: " + h.s.setName(draftable()) + " Draft with Friends"
+	if v.Title != want {
+		t.Errorf("the lobby is called %q", v.Title)
+	}
+	for path, there := range map[string]bool{"/friend/" + v.Code: true, "/friend/nowhere": false, "/": false} {
+		r, err := http.Get(h.url + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, _ := io.ReadAll(r.Body)
+		r.Body.Close()
+		if strings.Contains(string(b), `og:title" content="`+html.EscapeString(want)+`"`) != there || r.StatusCode != 200 {
+			t.Errorf("%s: %d %s", path, r.StatusCode, b)
 		}
 	}
 }

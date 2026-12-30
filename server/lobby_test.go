@@ -81,9 +81,9 @@ func TestLobbySurvivesRestart(t *testing.T) {
 				t.Fatalf("the lobby has changed: %+v", v)
 			}
 			var again lobbyView
-			ann.must("POST", "/api/lobby", map[string]any{"kind": kindRegular}, &again)
+			bob.must("POST", "/api/lobby", map[string]any{"kind": kindRegular}, &again)
 			if again.Code != v.Code {
-				t.Error("Ann gets another lobby")
+				t.Error("Bob gets another lobby")
 			}
 			bob.must("POST", at, ready("Red"), nil)
 			game := look(t, a, func(v lobbyView) bool { return v.Game != "" }).Game

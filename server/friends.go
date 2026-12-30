@@ -1,9 +1,12 @@
 package server
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"html"
 	"log"
 	"maps"
 	"net/http"
@@ -100,12 +103,12 @@ const (
 	// A stranger may take the seat of somebody who has been away for this long.
 	// It is short because people open a link in one browser and move to another.
 	holdSeat = time.Minute
-	// Somebody who has been away for this long is not ready any more.
+	// Somebody who has been away for this long is not ready any more, unless it is for a long game.
 	holdReady = 5 * time.Minute
 	// A lobby that nobody looks at is closed after this long.
 	holdLobby = 3 * time.Hour
-	// One for a long game stays open for longer.
-	holdLong = 48 * time.Hour
+	// One for a long game stays open for longer, and so does the way to a draft.
+	holdLong = 14 * 24 * time.Hour
 )
 
 // lobby is where people meet. Use it in withLobby, and before Server.mu and rooms, never after.
@@ -140,7 +143,9 @@ type watch struct {
 }
 
 type lobbyView struct {
-	T     string       `json:"t"` // lobby, or why there is none: full or gone
+	T     string       `json:"t"` // lobby, or why there is none: full, gone, draft for those who went to it, or started for others
+	Title string       `json:"title,omitempty"`
+	In    []string     `json:"in,omitempty"` // who went to the draft that has started
 	Code  string       `json:"code,omitempty"`
 	Kind  string       `json:"kind,omitempty"`
 	Long  bool         `json:"long,omitempty"`
@@ -194,7 +199,7 @@ func (l *lobby) here(player string) bool {
 
 func (l *lobby) ready(seat int) bool {
 	x := l.seats[seat]
-	return x.deck != "" && (l.here(x.player) || time.Since(x.left) < holdReady)
+	return x.deck != "" && (l.long || l.here(x.player) || time.Since(x.left) < holdReady)
 }
 
 func (l *lobby) changed() {
@@ -211,7 +216,17 @@ func (l *lobby) poke() {
 	}
 }
 
+// sent reports whether everybody has gone to a draft. The lobby then only shows
+// them the way there when they open its link again, and they can sit in others.
+func (l *lobby) sent() bool { return l.pod != "" && len(l.taken()) == 0 }
+
 func (l *lobby) view(player string) lobbyView {
+	if l.sent() {
+		if slices.Contains(l.in, player) {
+			return lobbyView{T: "draft", Pod: l.pod}
+		}
+		return lobbyView{T: "started", Kind: l.kind, Of: l.of, Long: l.long}
+	}
 	v := lobbyView{T: "lobby", Code: l.code, Kind: l.kind, Long: l.long, You: l.seat(player), Seats: make([]*seatState, l.room()), Of: l.of}
 	if v.You < 0 {
 		return lobbyView{T: "gone"}
@@ -236,7 +251,7 @@ func (l *lobby) sit(p *store.Player) bool {
 		if i = l.seat(""); i >= l.room() {
 			i = -1
 		}
-		if i < 0 && l.game == "" {
+		if i < 0 && l.game == "" && !l.long { // where people may be away for days, but see handleLobby
 			i = slices.IndexFunc(l.seats[:l.room()], func(x lobbySeat) bool { return !l.here(x.player) && time.Since(x.left) > holdSeat })
 		}
 		if i < 0 {
@@ -262,6 +277,11 @@ type savedLobby struct {
 	In    []string    `json:"in,omitempty"`
 	Used  time.Time   `json:"used"`
 	Seats []savedSeat `json:"seats"`
+}
+
+// sent is as for a lobby.
+func (l *savedLobby) sent() bool {
+	return l.Pod != "" && !slices.ContainsFunc(l.Seats, func(x savedSeat) bool { return x.Player != "" })
 }
 
 type savedSeat struct {
@@ -408,16 +428,30 @@ func (l *lobby) gameOver() {
 	l.changed()
 }
 
-// lobbiesOf finds the codes of the lobbies that a player sits in.
-func (s *Server) lobbiesOf(player string) (codes []string, err error) {
+// seated is a lobby that a player sits in, as it is in the store.
+type seated struct {
+	code string
+	savedLobby
+	at int
+}
+
+// booked reports whether a player keeps this seat while they go to other lobbies:
+// one where they said that they are ready for a long game.
+func (l *seated) booked() bool { return l.Long && l.Game == "" && l.Seats[l.at].Deck != "" }
+
+// lobbiesOf finds the lobbies that a player sits in.
+func (s *Server) lobbiesOf(player string) (out []seated, err error) {
 	all, err := s.store.Lobbies()
 	for _, x := range all {
-		var v savedLobby
-		if json.Unmarshal(x.Data, &v) == nil && slices.ContainsFunc(v.Seats, func(y savedSeat) bool { return y.Player == player }) {
-			codes = append(codes, x.Code)
+		l := seated{code: x.Code}
+		if json.Unmarshal(x.Data, &l.savedLobby) != nil {
+			continue
+		}
+		if l.at = slices.IndexFunc(l.Seats, func(y savedSeat) bool { return y.Player == player }); l.at >= 0 {
+			out = append(out, l)
 		}
 	}
-	return codes, err
+	return out, err
 }
 
 // sweepLobbies closes those that nobody has looked at for long.
@@ -436,7 +470,7 @@ func (s *Server) sweepLobbies() {
 			continue
 		}
 		hold := holdLobby
-		if v.Long {
+		if v.Long || v.sent() {
 			hold = holdLong
 		}
 		looked := slices.ContainsFunc(v.Seats, func(y savedSeat) bool { return y.Here }) // perhaps at another server until now
@@ -514,8 +548,11 @@ func (s *Server) quitLobby(code, player string) error {
 // enter seats a player in a lobby, and takes them out of any other.
 func (s *Server) enter(code string, p *store.Player) (v lobbyView, err error) {
 	ok := false
+	var in []string
 	err = s.withLobby(code, func(l *lobby) error {
-		ok = l.sit(p)
+		if ok = l.sent() || l.sit(p); l.sent() {
+			in = l.in
+		}
 		v = l.view(p.ID)
 		return nil
 	})
@@ -526,11 +563,22 @@ func (s *Server) enter(code string, p *store.Player) (v lobbyView, err error) {
 	}
 	if !ok {
 		return lobbyView{T: "full"}, nil
+	} else if v.T != "lobby" {
+		if v.T == "started" {
+			v.Title = s.lobbyTitle(v.Kind, v.Of, v.Long)
+			for _, id := range in {
+				if q, err := s.store.Player(id); err == nil {
+					v.In = append(v.In, q.Name)
+				}
+			}
+		}
+		return v, nil
 	}
+	v = s.titled(v)
 	others, err := s.lobbiesOf(p.ID)
 	for _, o := range others {
-		if o != v.Code {
-			err = errors.Join(err, s.quitLobby(o, p.ID))
+		if o.code != v.Code && !o.booked() {
+			err = errors.Join(err, s.quitLobby(o.code, p.ID))
 		}
 	}
 	return v, err
@@ -563,8 +611,11 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 		reply(w, nil, err)
 		return
 	}
-	for _, code := range mine {
-		err := s.withLobby(code, func(l *lobby) error {
+	for _, m := range mine {
+		if m.booked() {
+			continue
+		}
+		err := s.withLobby(m.code, func(l *lobby) error {
 			if l.seat(p.ID) < 0 {
 				return errClosed // to them
 			}
@@ -576,7 +627,7 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 					return err
 				}
 			}
-			v = l.view(p.ID)
+			v = s.titled(l.view(p.ID))
 			return nil
 		})
 		if err != errClosed {
@@ -593,7 +644,26 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 	if err == nil {
 		err = s.store.AddLobby(l.code, b)
 	}
-	reply(w, l.view(p.ID), err)
+	reply(w, s.titled(l.view(p.ID)), err)
+}
+
+// lobbyTitle says what a lobby is for.
+func (s *Server) lobbyTitle(kind, of string, long bool) string {
+	what := map[string]string{kindCommander: "Commander", kindSixty: "60-Card Magic", kindCube: "Commander Cube Game", kindRegular: "Magic", kindDraft: "Draft"}[kind]
+	if kind == kindDraft && of != "" {
+		what = s.setName(of) + " Draft"
+	}
+	if long {
+		what = "Longplay: " + what
+	}
+	return what + " with Friends"
+}
+
+func (s *Server) titled(v lobbyView) lobbyView {
+	if v.T == "lobby" {
+		v.Title = s.lobbyTitle(v.Kind, v.Of, v.Long)
+	}
+	return v
 }
 
 // set changes what is played, and whether at leisure. Nobody is ready for that yet.
@@ -637,6 +707,7 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 		Look  bool    // and change nothing
 		Long  *bool
 		Ready *struct{ Deck string }
+		Start bool // a long draft, with the computer in the empty seats
 		Free  *int
 	}
 	if err := read(w, r, &in); err != nil {
@@ -645,13 +716,13 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 	}
 	var v lobbyView
 	err := s.withLobby(r.PathValue("code"), func(l *lobby) error {
-		defer func() { v = l.view(p.ID) }()
+		defer func() { v = s.titled(l.view(p.ID)) }()
 		me := l.seat(p.ID)
 		switch {
-		case me < 0:
-			return fail("you have no seat in this lobby")
 		case in.Look:
 			return nil
+		case me < 0:
+			return fail("you have no seat in this lobby")
 		case l.game != "":
 			return fail("a game is still going")
 		case in.Long != nil:
@@ -672,6 +743,19 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 			l.seats[i] = lobbySeat{}
 			l.changed()
 			return nil
+		case in.Start:
+			if l.kind != kindDraft || !l.long {
+				return fail("bad request")
+			} else if l.of == "" {
+				return fail("choose what to draft")
+			}
+			for _, i := range l.taken() {
+				if i != me && !l.ready(i) {
+					return fail(l.seats[i].name + " is not ready yet")
+				}
+			}
+			defer l.changed()
+			return s.startPod(l)
 		case in.Ready == nil:
 			if !goodKind(in.Kind) {
 				return fail("bad request")
@@ -692,7 +776,9 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 		l.seats[me].deck = in.Ready.Deck
 		defer l.changed()
 		if at := l.taken(); !slices.ContainsFunc(at, func(i int) bool { return !l.ready(i) }) && (len(at) > 1 || l.kind == kindDraft) {
-			if l.kind == kindDraft {
+			if l.kind == kindDraft && l.long && len(at) < l.room() {
+				return nil // more may join while those who are ready are away, so somebody has to say when
+			} else if l.kind == kindDraft {
 				return s.startPod(l)
 			}
 			return s.startFriends(l)
@@ -816,7 +902,7 @@ func (s *Server) handleLobbySocket(w http.ResponseWriter, r *http.Request, p *st
 		select {
 		case <-me.poke:
 			v := lobbyView{T: "gone"}
-			if err := s.withLobby(code, func(l *lobby) error { v = l.view(p.ID); return nil }); err != nil && err != errClosed || say(ctx, v) != nil {
+			if err := s.withLobby(code, func(l *lobby) error { v = s.titled(l.view(p.ID)); return nil }); err != nil && err != errClosed || say(ctx, v) != nil {
 				return
 			}
 			if v.T != "lobby" {
@@ -878,4 +964,32 @@ func (s *Server) settleFriends(rm *room) error {
 		}
 	}()
 	return errors.Join(errs...)
+}
+
+// invitation is the page as the link to a lobby gives it. Apps that show what a link
+// is about read only this, and run nothing.
+func (s *Server) invitation(page []byte, code string) []byte {
+	x, err := s.store.Lobby(strings.ToUpper(code))
+	var l savedLobby
+	if err != nil || json.Unmarshal(x.Data, &l) != nil {
+		return page
+	}
+	title := html.EscapeString(s.lobbyTitle(l.Kind, l.Of, l.Long))
+	what := "Open the link to join."
+	if l.sent() {
+		title += " (already started)"
+		what = "Those who are in it go on from here."
+	} else if l.Long {
+		what = "Join, say you are ready, and play whenever you have time."
+	}
+	head := fmt.Sprintf(`<title>%s · Darksteel Forge</title>
+<meta property="og:title" content="%s">
+<meta property="og:site_name" content="Darksteel Forge">
+<meta property="og:type" content="website">
+<meta property="og:description" content="%s">
+<meta name="description" content="%s">`, title, title, what, what)
+	if s.base != "" {
+		head += fmt.Sprintf("\n<meta property=\"og:image\" content=\"%s/icon.png\">", html.EscapeString(s.base))
+	}
+	return bytes.Replace(page, []byte("<title>Darksteel Forge</title>"), []byte(head), 1)
 }

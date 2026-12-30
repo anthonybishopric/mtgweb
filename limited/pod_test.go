@@ -95,7 +95,7 @@ func TestPod(t *testing.T) {
 			}
 		}
 		if kind == Commander {
-			p.Leave(c)
+			p.Leave(c, look)
 		}
 		met := map[[2]int]bool{}
 		for p.Stage == "play" {

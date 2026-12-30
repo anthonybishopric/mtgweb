@@ -93,11 +93,15 @@ func (p *person) meet(ctx context.Context, last string) (string, error) {
 	for ctx.Err() == nil {
 		var v struct {
 			T, Game, Kind, Pod string
+			Long               bool
 			You                int
 			Seats              []*struct{ Ready bool }
 		}
 		if err := p.post("/api/lobby/"+*join+"/enter", map[string]any{}, &v); err != nil {
 			return "", err
+		}
+		if v.T == "draft" && v.Pod != last {
+			return v.Pod, p.draft(ctx, v.Pod)
 		}
 		if v.T != "lobby" {
 			return "", fmt.Errorf("the lobby is %s", v.T)
@@ -118,7 +122,7 @@ func (p *person) meet(ctx context.Context, last string) (string, error) {
 				}
 			}
 		}
-		if v.Game == "" && (!v.Seats[v.You].Ready || sat > 1 && waits == 0) {
+		if v.Game == "" && (!v.Seats[v.You].Ready || sat > 1 && waits == 0 && !(v.Long && v.Kind == "draft")) {
 			p.post("/api/lobby/"+*join, map[string]any{"ready": map[string]string{"deck": map[bool]string{true: "draft", false: *deck}[v.Kind == "draft"]}}, nil)
 		}
 		time.Sleep(500 * time.Millisecond)

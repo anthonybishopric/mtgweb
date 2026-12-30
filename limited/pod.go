@@ -18,10 +18,14 @@ type Pod struct {
 	Events []string  `json:"events"`          // each person's own event, see Part
 	Takes  [][]int   `json:"takes"`           // what people chose of the packs in front of them, or null
 	Missed []bool    `json:"missed"`          // who did not choose in time
-	Long   bool      `json:"long,omitempty"`  // without a clock
+	Long   bool      `json:"long,omitempty"`  // without a clock, see Line
 	Due    time.Time `json:"due"`             // when the packs move on in any case
 	Pairs  [][]Pair  `json:"pairs,omitempty"` // by round
 	Lots   []int     `json:"lots,omitempty"`  // an order drawn by lot, for want of a better one
+	// Without a clock nobody waits for the whole table: whoever has chosen passes the
+	// pack on, and it lines up at the next seat. These are the packs at each seat, the
+	// next one to choose from first, instead of Packs.
+	Lines [][][]Picked `json:"lines,omitempty"`
 }
 
 // Pair is a match of the tournament. If one of the two is a person, that is the first.
@@ -86,12 +90,99 @@ func (p *Pod) Choose(seat int, take []int) error {
 	return nil
 }
 
-// Choosing reports whether a seat has a person who has not chosen.
+// Choosing reports whether a seat has a person with a pack who has not chosen.
 func (p *Pod) Choosing(seat int) bool {
+	if p.Lines != nil {
+		return p.People[seat] != "" && len(p.Lines[seat]) > 0
+	}
 	return p.Stage == "draft" && p.People[seat] != "" && p.Takes[seat] == nil
 }
 
-// Pass moves the packs on. The computer chooses for people who have not. Once the
+// Line has a draft without a clock begin, or go on from when all packs still moved at once.
+func (p *Pod) Line(cards Cards) {
+	if !p.Long || p.Stage != "draft" || p.Lines != nil {
+		return
+	}
+	p.deal()
+	for i, take := range p.Takes {
+		if take != nil {
+			p.hand(i, take)
+		}
+	}
+	p.Takes, p.Missed = make([][]int, table), make([]bool, table)
+	p.flow(cards)
+}
+
+// deal puts the packs that were just opened in front of the seats.
+func (p *Pod) deal() {
+	p.Lines = make([][][]Picked, table)
+	for i, pack := range p.Packs {
+		p.Lines[i] = [][]Picked{pack}
+	}
+	p.Packs = nil
+}
+
+// Take takes cards of the first pack at somebody's seat and passes it on, in a draft without a clock.
+func (p *Pod) Take(seat int, take []int, cards Cards) error {
+	if p.Stage != "draft" || p.Lines == nil {
+		return errStage
+	} else if len(p.Lines[seat]) == 0 {
+		return errCard
+	} else if err := p.canTakeOf(p.Lines[seat][0], take); err != nil {
+		return err
+	}
+	p.hand(seat, take)
+	p.flow(cards)
+	return nil
+}
+
+// hand passes the first pack at a seat on to the next one, without the cards that are taken.
+func (p *Pod) hand(seat int, take []int) {
+	left := p.keep(seat, p.Lines[seat][0], take)
+	p.Lines[seat] = p.Lines[seat][1:]
+	if len(left) == 0 {
+		return
+	}
+	next := (seat + 1) % table
+	if p.Round%2 == 0 {
+		next = (seat + table - 1) % table
+	}
+	p.Lines[next] = append(p.Lines[next], left)
+}
+
+// flow has the computer choose, and people where there is no choice, until everything
+// waits for people. The next packs are opened when everybody is done with the last.
+func (p *Pod) flow(cards Cards) {
+	for {
+		moved := false
+		for i := range p.Lines {
+			for len(p.Lines[i]) > 0 {
+				pack := p.Lines[i][0]
+				if p.People[i] != "" && len(pack) > p.Format().Take {
+					break
+				}
+				p.hand(i, p.choice(i, pack, cards))
+				moved = true
+			}
+		}
+		if moved {
+			continue
+		}
+		if slices.ContainsFunc(p.Lines, func(l [][]Picked) bool { return len(l) > 0 }) {
+			return
+		}
+		if len(p.Waiting) == 0 {
+			p.Lines, p.Stage = nil, "play"
+			p.build(cards, 0)
+			p.pair()
+			return
+		}
+		p.open()
+		p.deal()
+	}
+}
+
+// Pass moves the packs on, where there is a clock. The computer chooses for people who have not. Once the
 // packs are empty everybody gets a deck, which people can change, and the first round begins.
 func (p *Pod) Pass(cards Cards) {
 	for i := range p.People {
@@ -114,14 +205,14 @@ func (p *Pod) Pass(cards Cards) {
 
 // Clock is how long people have for the packs in front of them.
 func (p *Pod) Clock() time.Duration {
-	if p.Stage != "draft" {
+	if p.Stage != "draft" || p.Lines != nil {
 		return 0
 	}
 	return time.Duration(20+4*len(p.Packs[0])) * time.Second
 }
 
 // Leave gives a person's seat, their cards and their deck to the computer.
-func (p *Pod) Leave(seat int) {
+func (p *Pod) Leave(seat int, cards Cards) {
 	p.People[seat], p.Takes[seat], p.Seats[seat].Person = "", nil, false
 	if n := len(p.Pairs); n > 0 {
 		for i := range p.Pairs[n-1] {
@@ -130,6 +221,9 @@ func (p *Pod) Leave(seat int) {
 				p.order(x)
 			}
 		}
+	}
+	if p.Lines != nil && slices.ContainsFunc(p.People, func(who string) bool { return who != "" }) {
+		p.flow(cards)
 	}
 }
 
@@ -149,9 +243,12 @@ func (p *Pod) Part(seat int, id string) *Event {
 	e.Seats, e.Packs, e.Waiting, e.Matches = make([]Seat, table), nil, nil, nil
 	for i := range table {
 		e.Seats[i] = p.Seats[turn(i)]
-		if p.Stage == "draft" {
+		if p.Stage == "draft" && p.Lines == nil {
 			e.Packs = append(e.Packs, p.Packs[turn(i)])
 		}
+	}
+	if p.Lines != nil && len(p.Lines[seat]) > 0 {
+		e.Packs = p.Lines[seat][:1]
 	}
 	e.Seats[0].Person = false
 	if p.Stage != "draft" {

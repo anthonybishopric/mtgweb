@@ -100,14 +100,16 @@ cards are pointed out, not refused. The computer plays any of one's decks or a p
 
 Two to four people can play together, each against all. `/friend` opens a lobby, and its link brings in the
 others. They all see what is played, which anyone can change: Commander (their own decks or precons), drafted, adventure and
-starter decks, or decks from a Commander cube. The game starts when everybody there is ready. Lobbies are only kept
-in memory, so a restart of the server closes them; games go on. With several opponents, one board is in front, and dragging their row left or right
+starter decks, or decks from a Commander cube. The game starts when everybody there is ready. Lobbies are kept
+in the database for a few hours, or two weeks for longplay. With several opponents, one board is in front, and dragging their row left or right
 turns to the next. To try it alone, let the computer take the other seats of a lobby:
 
     go run ./cmd/soak -join CODE -deck "precon:Draconic Destruction" -think 1s,1s,1s
 
 A lobby can also draft together: a set or a cube, at a table of eight where the computer takes the seats that are
-left. All choose at once, against a clock unless the lobby turns it off, and then the packs move. After that
+left. All choose at once, against a clock, and then the packs move. With longplay there is no clock: packs line up at each seat, everybody
+picks when they have time, and the tournament's games are long ones too. People can say they are ready and leave, and somebody starts the draft
+when all have come; the lobby's link then leads to it. After that
 come three rounds between players who have done about as well (Swiss), best of three, or single games for a cube. The computer
 plays its own matches on the server, one at a time. `limited/pod.go` has the rules and `server/pod.go` the rest. A
 pod is kept in the database, and each person has an event of their own for their deck and record. Who leaves is

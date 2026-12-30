@@ -136,6 +136,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/account", s.user(s.handleAccount))
 	m.HandleFunc("GET /api/me", s.user(s.handleMe))
 	m.HandleFunc("GET /api/games", s.user(s.handleGames))
+	m.HandleFunc("GET /api/waiting", s.user(s.handleWaiting))
 	m.HandleFunc("GET /api/starters", s.user(s.handleStarters))
 	m.HandleFunc("POST /api/faces", s.user(s.handleFaces))
 	m.HandleFunc("POST /api/adventure/new", s.user(s.handleNew))
@@ -211,6 +212,9 @@ func (s *Server) handlePage(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		http.NotFound(w, r)
 		return
+	}
+	if code, ok := strings.CutPrefix(path.Clean(r.URL.Path), "/friend/"); ok && name == "index.html" {
+		b = s.invitation(b, code)
 	}
 	sum := sha256.Sum256(b)
 	tag := `"` + hex.EncodeToString(sum[:8]) + `"`

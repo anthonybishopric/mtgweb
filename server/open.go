@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/limited"
 	"github.com/anthonybishopric/mtgweb/store"
 )
 
@@ -132,4 +133,95 @@ func (s *Server) whatIsPlayed(p *store.Player, m meta, leads bool) string {
 		return "Commander"
 	}
 	return "60 cards"
+}
+
+// openTable is a lobby or a draft with others to go back to.
+type openTable struct {
+	T     string   `json:"t"`  // lobby or pod
+	ID    string   `json:"id"` // for the address
+	What  string   `json:"what"`
+	Long  bool     `json:"long,omitempty"`
+	With  []string `json:"with"`
+	Mine  bool     `json:"mine,omitempty"`  // there is something for the player to do
+	Stage string   `json:"stage,omitempty"` // draft, build, play or wait, for the next round
+	Ready int      `json:"ready,omitempty"` // how many are, in a lobby
+	Packs int      `json:"packs,omitempty"` // to choose from
+	Round int      `json:"round,omitempty"`
+	Foe   string   `json:"foe,omitempty"`
+}
+
+// handleWaiting lists the lobbies for long games and the drafts that a player is in.
+// A match of a draft that has begun is among their games instead.
+func (s *Server) handleWaiting(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	out := []openTable{}
+	lobbies, err := s.lobbiesOf(p.ID)
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
+	for _, l := range lobbies {
+		if !l.Long || l.Game != "" {
+			continue
+		}
+		v := openTable{T: "lobby", ID: l.code, What: s.lobbyTitle(l.Kind, l.Of, l.Long), Long: true, With: []string{}, Mine: l.Seats[l.at].Deck == ""}
+		for i, x := range l.Seats {
+			if x.Player == "" {
+				continue
+			}
+			if x.Deck != "" {
+				v.Ready++
+			}
+			if i != l.at {
+				v.With = append(v.With, x.Name)
+			}
+		}
+		out = append(out, v)
+	}
+	events, err := s.store.Events(p.ID, 12)
+	for _, y := range events {
+		var e limited.Event
+		if err := json.Unmarshal(y.Data, &e); err != nil || e.Pod == "" || e.Stage == "over" {
+			continue
+		}
+		err := s.withPod(e.Pod, func(x *pod) (bool, error) {
+			me := x.p.Seat(p.ID)
+			if me < 0 || x.p.Stage == "over" {
+				return false, nil
+			}
+			v := openTable{T: "pod", ID: x.id, What: s.setName(x.p.Sets[0]) + " Draft", Long: x.p.Long, With: []string{}, Stage: x.p.Stage}
+			for i, who := range x.p.People {
+				if who != "" && i != me {
+					v.With = append(v.With, x.p.Seats[i].Name)
+				}
+			}
+			if v.Stage == "draft" {
+				v.Mine = x.p.Choosing(me)
+				if x.p.Lines != nil {
+					v.Packs = len(x.p.Lines[me])
+				}
+				out = append(out, v)
+				return false, nil
+			}
+			m := x.p.Pair(me)
+			at := slices.Index(m.Seats[:], me)
+			foe := m.Seats[1-at]
+			v.Round, v.Foe = len(x.p.Pairs), x.p.Seats[foe].Name
+			switch {
+			case e.Stage == "build":
+				v.Stage, v.Mine = "build", true
+			case m.Over():
+				v.Stage = "wait"
+			case m.Game != "" && s.playable(m.Game):
+				return false, nil
+			default:
+				v.Mine = !m.Ready[at]
+			}
+			out = append(out, v)
+			return false, nil
+		})
+		if err != nil {
+			log.Printf("error: draft %s: %v", e.Pod, err)
+		}
+	}
+	reply(w, out, err)
 }

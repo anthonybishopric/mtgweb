@@ -195,7 +195,10 @@ func (e *Event) canTake(seat int, take []int) error {
 	if e.Stage != "draft" || seat >= len(e.Packs) {
 		return errStage
 	}
-	pack := e.Packs[seat]
+	return e.canTakeOf(e.Packs[seat], take)
+}
+
+func (e *Event) canTakeOf(pack []Picked, take []int) error {
 	if n := min(e.Format().Take, len(pack)); len(take) != n {
 		return fmt.Errorf("take %d cards", n)
 	}
@@ -210,31 +213,15 @@ func (e *Event) canTake(seat int, take []int) error {
 // pass has every seat take its cards, which the computer chooses where takes has none,
 // and moves the packs on. It reports whether that was the last of them.
 func (e *Event) pass(takes [][]int, cards Cards) bool {
-	n := min(e.Format().Take, len(e.Packs[0]))
 	for s := range e.Seats {
-		seat := &e.Seats[s]
 		var mine []int
 		if s < len(takes) {
 			mine = takes[s]
 		}
 		if mine == nil {
-			order := Rank
-			if e.Format().Leads {
-				order = RankCommander
-			}
-			for _, x := range order(lookup(e.Packs[s], cards), lookup(seat.Pool, cards))[:n] {
-				mine = append(mine, x.Card)
-			}
+			mine = e.choice(s, e.Packs[s], cards)
 		}
-		var left []Picked
-		for k, c := range e.Packs[s] {
-			if slices.Contains(mine, k) {
-				seat.Pool = append(seat.Pool, c)
-			} else {
-				left = append(left, c)
-			}
-		}
-		e.Packs[s] = left
+		e.Packs[s] = e.keep(s, e.Packs[s], mine)
 	}
 	switch {
 	case len(e.Packs[0]) > 0: // to the left, then to the right, then to the left
@@ -250,6 +237,30 @@ func (e *Event) pass(takes [][]int, cards Cards) bool {
 		return true
 	}
 	return false
+}
+
+// choice is what the computer takes of a pack for a seat.
+func (e *Event) choice(seat int, pack []Picked, cards Cards) (take []int) {
+	order := Rank
+	if e.Format().Leads {
+		order = RankCommander
+	}
+	for _, x := range order(lookup(pack, cards), lookup(e.Seats[seat].Pool, cards))[:min(e.Format().Take, len(pack))] {
+		take = append(take, x.Card)
+	}
+	return
+}
+
+// keep gives a seat cards of a pack, and returns the others.
+func (e *Event) keep(seat int, pack []Picked, take []int) (left []Picked) {
+	for k, c := range pack {
+		if slices.Contains(take, k) {
+			e.Seats[seat].Pool = append(e.Seats[seat].Pool, c)
+		} else {
+			left = append(left, c)
+		}
+	}
+	return
 }
 
 // build has the computer make the decks of all seats from one on.

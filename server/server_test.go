@@ -21,6 +21,7 @@ import (
 	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
 	"github.com/anthonybishopric/mtgweb/store"
+	"github.com/anthonybishopric/mtgweb/web"
 )
 
 type browser struct {
@@ -81,7 +82,11 @@ func (h *host) start() {
 	if err != nil {
 		h.t.Fatal(err)
 	}
-	s, err := New(Options{Google: h.google, Admin: h.admin, Store: st, Pages: fstest.MapFS{"index.html": {Data: []byte("hi")}, "avatars/ooze.png": {}}})
+	page, err := web.Files.ReadFile("index.html")
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	s, err := New(Options{Google: h.google, Admin: h.admin, Store: st, Pages: fstest.MapFS{"index.html": {Data: page}, "avatars/ooze.png": {}}})
 	if err != nil {
 		h.t.Fatal(err)
 	}

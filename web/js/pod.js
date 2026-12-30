@@ -23,12 +23,13 @@ export async function pod(page, id) {
     onLeave(stop);
   };
   const drafts = limited({ ...page, screen: draw });
-  let now = null, have = -1, ends = null, waits = null, over = false, ws = null, again = null, retry = 500, playing = '', wanted = false;
+  let now = null, have = '', ends = null, waits = null, over = false, ws = null, again = null, retry = 500, playing = '', wanted = false;
 
   // ---- drafting
 
   const clock = h('b'), who = h('span', { role: 'status' });
   const status = h('span.table-status', null, clock, who);
+  const idle = h('ul', { role: 'status' }); // whom one waits for
   const beat = () => {
     if (ends != null) {
       const s = Math.max(0, Math.ceil((ends - performance.now()) / 1000));
@@ -44,10 +45,18 @@ export async function pod(page, id) {
     if (ends == null) clock.textContent = ''; else beat();
     const slow = v.seats.filter((x, i) => x.busy && i !== v.you).map(x => x.name + (x.here ? '' : ' (away)'));
     who.textContent = v.took && slow.length ? ` · Waiting for ${list(slow)}` : '';
-    if (v.draft.pool.length === have) return; // the same pack, which stays as it is
-    have = v.draft.pool.length;
-    await fetchFaces([...v.draft.pack, ...v.draft.pool].map(p => p.n));
-    if (!current() || now !== v && now?.draft?.pool.length !== have) return; // there is a later one already
+    const more = (v.seats[v.you].packs || 1) - 1;
+    if (more) who.textContent = ` · ${more} more pack${more > 1 ? 's' : ''} waiting for you`;
+    idle.replaceChildren(...v.seats.filter((x, i) => x.busy && i !== v.you).map(x => h('li', null, h('b', null, x.name), ` has ${x.packs} pack${x.packs === 1 ? '' : 's'} to pick from${x.here ? ' and is here now' : ''}.`)));
+    const at = `${v.draft.pool.length} ${v.draft.pack?.length || 0}`;
+    if (at === have) return; // the same pack, which stays as it is
+    have = at;
+    await fetchFaces([...(v.draft.pack || []), ...v.draft.pool].map(p => p.n));
+    if (!current() || have !== at) return; // there is a later one already
+    if (!v.draft.pack) {
+      drafts.idle(v.draft, { list: idle, lost, leave: () => leave('/') });
+      return;
+    }
     drafts.draft(v.draft, {
       took: v.took, status,
       take: (take, n) => say({ take, have: n }),
@@ -111,13 +120,14 @@ export async function pod(page, id) {
       return h('section.next', null, h('h2', null, `Round ${n} of ${v.of}: you ${m.wins[me] > m.wins[1 - me] ? 'beat' : 'lost to'} ${foe.name}${m.need > 1 ? `, ${m.wins[me]} to ${m.wins[1 - me]}` : ''}`), h('p', { role: 'status' }, left.length ? `Still playing: ${list(left)}.` : ''), goOn(v));
     }
     const ready = m.ready[me];
-    const word = m.game ? 'Return to the game' : m.wins[0] + m.wins[1] + (m.drawn || 0) ? 'Next game' : 'Play';
-    const play = btn(foe.person && !m.game ? ready ? 'Not ready after all' : 'I’m ready' : word, async () => {
+    const now = v.long && foe.person && !foe.busy; // it starts without them, since they can play later
+    const word = m.game ? now ? 'Go to the game' : 'Return to the game' : m.wins[0] + m.wins[1] + (m.drawn || 0) ? 'Next game' : 'Play';
+    const play = btn(foe.person && !m.game && !now ? ready ? 'Not ready after all' : 'I’m ready' : word, async () => {
       if (m.game) { await enter(m.game); return; }
-      wanted = !ready;
-      await say({ ready: !ready });
-    }, ready && !m.game ? '' : '.main');
-    const about = !foe.person || m.game ? '' : ready ? `Waiting for ${foe.name}, who is ${foe.busy ? 'still building a deck' : foe.here ? 'here but not ready' : 'not here'}.` : m.ready[1 - me] ? `${foe.name} is ready.` : `The game starts when you are both ready. ${foe.name} is ${foe.busy ? 'still building a deck' : foe.here ? 'here' : 'not here now'}.`;
+      wanted = now || !ready;
+      await say({ ready: wanted });
+    }, ready && !m.game && !now ? '' : '.main');
+    const about = !foe.person || m.game ? '' : now ? `You need not be here at the same time as ${foe.name}. The game waits for whoever is to move.` : ready ? `Waiting for ${foe.name}, who is ${foe.busy ? 'still building a deck' : foe.here ? 'here but not ready' : 'not here'}.` : m.ready[1 - me] ? `${foe.name} is ready.` : `The game starts when you are both ready. ${foe.name} is ${foe.busy ? 'still building a deck' : foe.here ? 'here' : 'not here now'}.`;
     return h('section.next', null, heading, score, h('p', { role: 'status' }, about), h('div.buttons', null, play), alone);
   }
 

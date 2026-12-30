@@ -60,6 +60,7 @@ func (s *Server) pod(id string) (*pod, error) {
 	if err := json.Unmarshal(b, x.p); err != nil {
 		return nil, err
 	}
+	x.p.Line(s.limitedCard) // which may be from when all packs moved at once
 	x.look(s)
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -190,7 +191,9 @@ func (s *Server) startPod(l *lobby) error {
 	if err != nil {
 		return userError{err}
 	}
-	p.Long = l.long
+	if p.Long = l.long; p.Long {
+		p.Line(s.limitedCard)
+	}
 	p.Due = time.Now().Add(p.Clock() + settleIn)
 	id := newID(9)
 	var events []store.Event
@@ -217,8 +220,8 @@ func (s *Server) startPod(l *lobby) error {
 	l.pod, l.in = id, nil
 	for _, i := range l.taken() {
 		l.in = append(l.in, l.seats[i].player)
-		l.seats[i].deck = ""
 	}
+	l.seats = [8]lobbySeat{} // see sent
 	return nil
 }
 
@@ -246,10 +249,13 @@ func (s *Server) arm(x *pod) {
 }
 
 // waits reports whether the packs have to wait for somebody. One who did not choose
-// last time and is not here holds nobody up, unless there is all the time in the world.
+// last time and is not here holds nobody up. Without a clock each pack moves on its own.
 func (x *pod) waits() bool {
+	if x.p.Long {
+		return true
+	}
 	for i, who := range x.p.People {
-		if x.p.Choosing(i) && (x.p.Long || !x.p.Missed[i] || x.here(who)) {
+		if x.p.Choosing(i) && (!x.p.Missed[i] || x.here(who)) {
 			return true
 		}
 	}
@@ -260,6 +266,11 @@ func (x *pod) waits() bool {
 func (s *Server) pass(x *pod) error {
 	x.p.Pass(s.limitedCard)
 	x.p.Due = time.Now().Add(x.p.Clock())
+	return s.handOut(x)
+}
+
+// handOut gives people their decks if the draft has just ended.
+func (s *Server) handOut(x *pod) error {
 	if x.p.Stage == "draft" {
 		return nil
 	}
@@ -280,7 +291,8 @@ func (s *Server) pass(x *pod) error {
 // ---- the tournament
 
 // ready notes that somebody would play the next game of their match, and starts it
-// if their opponent would too. Against somebody who does not turn up, it can be
+// if their opponent would too. A long game starts as soon as both have their decks,
+// since its players need not be there together. Against somebody who does not turn up, it can be
 // started without them after a while, and then goes like any game whose player is away.
 func (s *Server) ready(x *pod, seat int, on, alone bool) error {
 	m := x.p.Pair(seat)
@@ -301,8 +313,17 @@ func (s *Server) ready(x *pod, seat int, on, alone bool) error {
 		m.Since = time.Now()
 	}
 	m.Ready[me] = on
-	if !on || foe != "" && !m.Ready[1-me] && !(alone && x.patience(m) == 0) {
+	if !on {
 		return nil
+	}
+	if foe != "" && !m.Ready[1-me] && !(alone && x.patience(m) == 0) {
+		if !x.p.Long {
+			return nil
+		}
+		e, err := s.loadEvent(x.p.Events[m.Seats[1-me]], foe)
+		if err != nil || e.Stage == "build" {
+			return err
+		}
 	}
 	seats, who := make([]engine.Seat, 2), make([]string, 2)
 	for k, i := range m.Seats {
@@ -559,6 +580,7 @@ type podSeat struct {
 	Person bool          `json:"person,omitempty"`
 	Here   bool          `json:"here,omitempty"`
 	Busy   bool          `json:"busy,omitempty"`   // still chooses cards, or builds a deck
+	Packs  int           `json:"packs,omitempty"`  // how many wait for them, without a clock
 	Colors string        `json:"colors,omitempty"` // of the deck, once it is over
 	Leads  []engine.Lead `json:"leads,omitempty"`  // likewise
 }
@@ -604,6 +626,9 @@ func (s *Server) viewPod(x *pod, player string) (*podView, error) {
 	for i, y := range x.p.Seats {
 		who := x.p.People[i]
 		z := podSeat{Name: y.Name, Avatar: x.faces[i], Person: who != "", Here: who != "" && x.here(who), Busy: x.p.Choosing(i)}
+		if x.p.Lines != nil {
+			z.Packs = len(x.p.Lines[i])
+		}
 		if who != "" && x.p.Stage == "play" {
 			e, err := s.loadEvent(x.p.Events[i], who)
 			if err != nil {
@@ -688,6 +713,13 @@ func (s *Server) handlePod(w http.ResponseWriter, r *http.Request, p *store.Play
 			if x.p.Stage != "draft" || in.Have != len(x.p.Seats[me].Pool) {
 				break
 			}
+			if x.p.Long {
+				if err := x.p.Take(me, in.Take, s.limitedCard); err != nil {
+					return false, userError{err}
+				}
+				changed, err = true, s.handOut(x)
+				break
+			}
 			if err := x.p.Choose(me, in.Take); err != nil {
 				return false, userError{err}
 			}
@@ -733,8 +765,13 @@ func (s *Server) leavePod(id, player string) error {
 		}
 		own := x.p.Events[me]
 		if x.p.Stage != "over" {
-			x.p.Leave(me)
-			if x.p.Stage == "draft" && slices.ContainsFunc(x.p.People, func(p string) bool { return p != "" }) && !x.waits() {
+			drafts := x.p.Stage == "draft"
+			x.p.Leave(me, s.limitedCard)
+			if drafts && x.p.Stage != "draft" {
+				if err := s.handOut(x); err != nil {
+					return false, err
+				}
+			} else if drafts && slices.ContainsFunc(x.p.People, func(p string) bool { return p != "" }) && !x.waits() {
 				if err := s.pass(x); err != nil {
 					return false, err
 				}

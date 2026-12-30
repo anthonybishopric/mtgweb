@@ -9,6 +9,7 @@
 //	make e2e ARGS=constructed   an imported Commander deck: fixing it, and a game against a precon
 //	make e2e ARGS=people        a game against somebody who does not show up
 //	make e2e ARGS=pod           a draft with three others and its tournament; "-cube pod" for a cube
+//	make e2e ARGS=long          two people get ready for a longplay draft, close it, and draft in turns
 //	make e2e ARGS=pair          two browsers meet in a lobby and draft, one of them after its connection died
 //	make e2e ARGS=admin         the page of the person who runs the server
 //	make e2e ARGS=table         a game of four; "-others 2 table" for three
@@ -755,7 +756,7 @@ func friendly(post func(path, body string) string) {
 	click("Not ready after all")
 	seat(0, "Choose a deck")
 	post(lobby, `{"ready":{"deck":"precon:Token Triumph"}}`)
-	seat(1, "Ready, but away")
+	seat(1, "Ready")
 	click("Start with 2 players")
 	at("/game/", `document.querySelectorAll('.zone .card').length===2&&[...document.querySelectorAll('.life')].every(x=>x.textContent==='40')`)
 	wait(`document.querySelector('.player.me img').dataset.look.startsWith('dragon-ff00aa')&&document.querySelector('.player.me img').naturalWidth===128`)
@@ -776,7 +777,7 @@ func friendly(post func(path, body string) string) {
 	var l struct{ Code string }
 	json.Unmarshal([]byte(post("/api/lobby", `{"kind":"regular"}`)), &l)
 	js(`(async()=>{const u=await import('/js/util.js');await u.api('signout',{});location.href='/friend/` + l.Code + `'})()`)
-	wait(`location.pathname==='/friend/` + l.Code + `'&&document.querySelector('#name')&&/invited you/.test(document.body.innerText)`)
+	wait(`location.pathname==='/friend/` + l.Code + `'&&document.querySelector('#name')&&/You are invited to /.test(document.body.innerText)`)
 	shot("invited")
 	js(`document.querySelector('#name').value='Tester'`)
 	click("Begin")
@@ -1106,6 +1107,8 @@ func main() {
 		pair(addr)
 	case "pod":
 		tournament(addr)
+	case "long":
+		longplay(addr)
 	case "table":
 		table(addr)
 	default:
@@ -1151,6 +1154,118 @@ INSERT INTO seats (game, player) VALUES ('game1', 'ME');`
 		shot("admin-" + x)
 		click("Back")
 		wait(`document.querySelector('.totals')`)
+	}
+}
+
+// longplay has two people get ready at different times, close the page, and come back
+// by the link and from their first page to choose from the packs that lined up.
+func longplay(addr string) {
+	host := ctx
+	guest, cancel := chromedp.NewContext(host, chromedp.WithNewBrowserContext())
+	stops = append(stops, cancel)
+	wide := func() {
+		if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+			fail("the page is too wide")
+		}
+	}
+	click("Draft with friends")
+	at("/friend/", `document.querySelector('#link')`)
+	js(`(()=>{const d=document.querySelector('#of');d.value='TRK';if(!d.value)d.selectedIndex=3;d.dispatchEvent(new Event('change'))})()`)
+	time.Sleep(300 * time.Millisecond)
+	js(`document.querySelector('#long').click()`)
+	wait(`document.title.startsWith('Longplay: ')`)
+	fmt.Println(js(`document.title`))
+	url := js(`document.querySelector('#link').value`)
+
+	ctx = guest
+	size := []int64{1360, 820}
+	if *phone {
+		size = []int64{390, 844}
+	}
+	if err := chromedp.Run(ctx, emulation.SetDeviceMetricsOverride(size[0], size[1], 1, *phone), chromedp.Navigate(url)); err != nil {
+		fail("%v", err)
+	}
+	wait(`document.querySelector('#name')&&/invited to Longplay: /.test(document.body.innerText)`)
+	shot("long-invited")
+	js(`document.querySelector('#name').value='Guest'`)
+	js(`document.querySelector('form').requestSubmit()`)
+	wait(`document.querySelectorAll('.seat').length===3`)
+	click("I’m ready")
+	wait(`/You can close this page/.test(document.body.innerText)`)
+	time.Sleep(300 * time.Millisecond)
+	shot("long-ready")
+	wide()
+	js(`location.href='/'`)
+	wait(`location.pathname==='/'&&/Your drafts and lobbies/i.test(document.body.innerText)`)
+	shot("long-home")
+	wide()
+
+	ctx = host
+	wait(`document.querySelectorAll('.seat.sure').length===1`)
+	shot("long-lobby")
+	wide()
+	click("Start now with 2 people")
+	at("/pod/", `document.querySelector('.pack .card')`)
+	ctx = guest
+	if err := chromedp.Run(ctx, chromedp.Navigate(url)); err != nil {
+		fail("%v", err)
+	}
+	at("/pod/", `document.querySelector('.pack .card')`)
+	late, gone := chromedp.NewContext(host, chromedp.WithNewBrowserContext())
+	ctx = late
+	if err := chromedp.Run(ctx, emulation.SetDeviceMetricsOverride(size[0], size[1], 1, *phone), chromedp.Navigate(url)); err != nil {
+		fail("%v", err)
+	}
+	wait(`document.querySelector('#name')&&/already started/.test(document.body.innerText)`)
+	js(`document.querySelector('#name').value='Late'`)
+	js(`document.querySelector('form').requestSubmit()`)
+	wait(`/This draft has started/.test(document.body.innerText)`)
+	shot("long-late")
+	gone()
+	for n, done := 0, 0; done < 2; n++ {
+		if n > 80 {
+			fail("the draft does not end")
+		}
+		ctx = map[bool]context.Context{true: guest, false: host}[n%2 == 0]
+		if done = 0; js(`location.pathname.startsWith('/event/')`) == "true" {
+			ctx = map[bool]context.Context{true: host, false: guest}[n%2 == 0]
+			wait(`location.pathname.startsWith('/event/')`)
+			break
+		}
+		js(`location.href='/'`)
+		wait(`location.pathname==='/'&&document.querySelector('.menu')`)
+		js(`[...document.querySelectorAll('.menu button')].find(b=>/Draft with/.test(b.textContent)&&/Longplay/.test(b.textContent)).click()`)
+		picks := 0
+		for ; ; picks++ {
+			wait(`location.pathname.startsWith('/event/')||/No pack for you/.test(document.body.innerText)||document.querySelector('.pack .card')`)
+			if js(`!!document.querySelector('.pack .card')`) != "true" {
+				break
+			}
+			if picks == 1 && n < 3 {
+				shot("long-draft")
+			}
+			was := js(`document.querySelector('.bar p').textContent.split('·')[0]`)
+			js(`document.querySelector('.pack .card').click()`)
+			js(`document.querySelector('.draft .main').click()`)
+			wait(`location.pathname.startsWith('/event/')||/No pack for you/.test(document.body.innerText)||document.querySelector('.bar p')?.textContent.split('·')[0]!==` + fmt.Sprintf("%q", was))
+		}
+		fmt.Println("picks in this visit:", picks)
+		if n == 2 {
+			time.Sleep(300 * time.Millisecond)
+			shot("long-idle")
+			wide()
+		}
+	}
+	for i, c := range []context.Context{guest, host} {
+		ctx = c
+		if js(`location.pathname.startsWith('/event/')`) != "true" {
+			fail("somebody has no deck to build")
+		}
+		click("Play this deck")
+		at("/pod/", `document.querySelector('.next')`)
+		time.Sleep(500 * time.Millisecond)
+		shot(fmt.Sprintf("long-round-%d", i))
+		wide()
 	}
 }
 
