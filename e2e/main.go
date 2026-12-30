@@ -9,6 +9,7 @@
 //	make e2e ARGS=constructed   an imported Commander deck: fixing it, and a game against a precon
 //	make e2e ARGS=people        a game against somebody who does not show up
 //	make e2e ARGS=pod           a draft with three others and its tournament; "-cube pod" for a cube
+//	make e2e ARGS=pair          two browsers meet in a lobby and draft, one of them after its connection died
 //	make e2e ARGS=table         a game of four; "-others 2 table" for three
 package main
 
@@ -1085,6 +1086,8 @@ func main() {
 		sixty()
 	case "people":
 		people(addr)
+	case "pair":
+		pair(addr)
 	case "pod":
 		tournament(addr)
 	case "table":
@@ -1097,4 +1100,57 @@ func main() {
 		fail("%d errors on the page", faults)
 	}
 	leave(0)
+}
+
+// pair has two people in browsers of their own meet in a lobby and draft: first as
+// it should go, and then with a host whose connection has died without a word, as it
+// does on a phone that was away, while the guest is the one who starts.
+func pair(addr string) {
+	host := ctx
+	guest, cancel := chromedp.NewContext(host, chromedp.WithNewBrowserContext())
+	stops = append(stops, cancel)
+	for n, deaf := range []bool{false, true} {
+		ctx = host
+		js(`location.href='/'`)
+		at("/", `document.querySelector('.menu')`)
+		click("Play with friends")
+		at("/friend/", `document.querySelector('#link')`)
+		js(`document.querySelector('input[value=draft]').click()`)
+		wait(`document.querySelector('#of').offsetParent&&document.querySelectorAll('.seat').length>1`)
+		url := js(`document.querySelector('#link').value`)
+		ctx = guest
+		if err := chromedp.Run(ctx, chromedp.Navigate(url)); err != nil {
+			fail("%v", err)
+		}
+		if n == 0 {
+			wait(`document.querySelector('#name')`)
+			js(`document.querySelector('#name').value='Guest'`)
+			js(`document.querySelector('form').requestSubmit()`)
+		}
+		wait(`document.querySelectorAll('.seat').length===3`)
+		first, last := guest, host
+		if deaf {
+			first, last = host, guest
+		}
+		ctx = first
+		wait(`document.querySelectorAll('.seat').length===3`)
+		click("I’m ready")
+		ctx = last
+		wait(`document.querySelectorAll('.seat.sure').length===1`)
+		if deaf {
+			ctx = host
+			wait(`/Waiting for the others/.test(document.body.innerText)`)
+			js(`sockets.forEach(s=>{s.onmessage=s.onclose=null})`)
+			ctx = last
+		}
+		click("Start with")
+		for _, c := range []context.Context{guest, host} {
+			ctx = c
+			at("/pod/", `document.querySelector('.pack .card')`)
+		}
+		if js(`sockets.filter(s=>s.readyState===1&&s.url.includes('/lobby/')).length`) != "0" {
+			fail("the lobby is still connected")
+		}
+		fmt.Println("both draft; the host was deaf:", deaf)
+	}
 }

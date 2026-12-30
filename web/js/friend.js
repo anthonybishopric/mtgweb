@@ -93,8 +93,10 @@ export async function friend({ screen, current, onLeave }, code) {
   const longName = h('b'), longWhat = h('span'), toDraft = h('div.buttons', { hidden: true }, btn('Go to your draft', () => go('/pod/' + now.pod)), h('span.muted', null, 'You are in a draft that began here.'));
   const enter = game => go('/game/' + game, { back: location.pathname });
 
+  let last = '';
   function show(v) {
     if (over || !current()) return;
+    last = JSON.stringify(v);
     if (v.t !== 'lobby') { shut(v.t); return; }
     const was = now;
     now = v;
@@ -150,10 +152,23 @@ export async function friend({ screen, current, onLeave }, code) {
   }
   // A phone drops connections while another app is in front, and may not say so.
   const back = () => { if (!document.hidden && !over) { const s = ws; connect(); s.close(); } };
-  function stop() { over = true; clearTimeout(again); ws?.close(); document.removeEventListener('visibilitychange', back); }
+  // A connection can also die without a word, so this asks how things are now and then.
+  const poll = setInterval(async () => {
+    if (document.hidden || over) return;
+    const v = await api('lobby/' + code, { look: true }).catch(() => null), had = last;
+    if (!v || over || JSON.stringify(v) === had) return;
+    setTimeout(() => { // unless the connection was about to say so
+      if (over || last !== had) return;
+      const s = ws;
+      connect();
+      s?.close();
+      show(v);
+    }, 500);
+  }, 4000);
+  function stop() { over = true; clearInterval(poll); clearTimeout(again); ws?.close(); document.removeEventListener('visibilitychange', back); }
 
   const first = await api(`lobby/${code}/enter`, {});
-  if (!current()) return;
+  if (!current()) { stop(); return; }
   if (first.t !== 'lobby') { shut(first.t); return; }
   screen(h('div.sheet.mid.lobby', null, h('header.bar', null, h('h1', null, 'Play with friends'),
     btn('Leave', async () => { stop(); await api(`lobby/${code}/leave`, {}); await leave('/'); }, '.quiet')),

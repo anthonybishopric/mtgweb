@@ -183,6 +183,6 @@ Companions are not supported. To add another cube, or bring one up to date:
 ## Test
 
     make test
-    make e2e                               # a draft in Chrome; ARGS=commander for a cube, constructed, sixty, adventure, people, table or pod
+    make e2e                               # a draft in Chrome; ARGS=commander for a cube, constructed, sixty, adventure, people, table, pod or pair
     GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set, SET=commander, or SET=precon
     TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite

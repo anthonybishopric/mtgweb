@@ -420,6 +420,7 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 	var in struct {
 		Kind  string
 		Of    *string // the set or cube to draft
+		Look  bool    // and change nothing
 		Long  *bool
 		Ready *struct{ Deck string }
 		Free  *int
@@ -440,6 +441,8 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 		switch {
 		case me < 0:
 			return fail("you have no seat in this lobby")
+		case in.Look:
+			return nil
 		case l.game != "":
 			return fail("a game is still going")
 		case in.Long != nil:

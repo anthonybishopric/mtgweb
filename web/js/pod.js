@@ -14,7 +14,14 @@ export async function pod(page, id) {
   const { screen, current, onLeave, title } = page;
   const say = async body => show(await api('pod/' + id, body));
   // The connection outlives what is drawn, but not the page.
-  const draw = (...kids) => { if (current()) { onLeave(null); screen(...kids); onLeave(stop); } };
+  let ours = false;
+  const draw = (...kids) => {
+    if (!current()) return;
+    if (ours) onLeave(null);
+    ours = true;
+    screen(...kids);
+    onLeave(stop);
+  };
   const drafts = limited({ ...page, screen: draw });
   let now = null, have = -1, ends = null, waits = null, over = false, ws = null, again = null, retry = 500, playing = '', wanted = false;
 
@@ -64,10 +71,21 @@ export async function pod(page, id) {
     }
   }
 
-  // Those still to finish may be gone for good. The server knows, and is asked now and then.
-  const poll = setInterval(() => {
-    if (now?.stage === 'play' && now.stuck != null && !document.hidden) say({}).catch(() => {});
-  }, 30000);
+  // A connection can die without a word, and those still to finish may be gone for good.
+  // The server knows both, and is asked now and then.
+  const gist = v => JSON.stringify({ ...v, left: 0, wait: 0, stuck: v?.stuck == null ? 0 : Math.ceil(v.stuck / 60000) });
+  const poll = setInterval(async () => {
+    if (document.hidden || over || !now) return;
+    const had = gist(now), v = await api('pod/' + id, {}).catch(() => null);
+    if (!v || over || gist(v) === had) return;
+    setTimeout(() => { // unless the connection was about to say so
+      if (over || gist(now) !== had) return;
+      const s = ws;
+      connect();
+      s?.close();
+      show(v).catch(e => toast(e.message));
+    }, 500);
+  }, 8000);
   function goOn(v) {
     if (v.stuck == null || v.stuck > 9 * 60000) return null; // they were here a moment ago
     if (v.stuck > 0) return h('p.muted', null, `Nobody left to play has been here for a while. You can go on without them in ${minutes(v.stuck)}.`);
@@ -183,6 +201,7 @@ export async function pod(page, id) {
   const back = () => { if (!document.hidden && !over) { const s = ws; connect(); s?.close(); } };
   function stop() { over = true; clearInterval(tick); clearInterval(poll); clearTimeout(again); ws?.close(); document.removeEventListener('visibilitychange', back); }
 
+  draw(h('p.loading', { role: 'status' }, 'Dealing the cards…'));
   await show(await api('pod/' + id, {}));
   if (over || !current()) { stop(); return; }
   document.addEventListener('visibilitychange', back);

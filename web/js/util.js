@@ -17,9 +17,11 @@ export function h(spec, props, ...kids) {
 }
 
 export async function api(path, body) {
-  const res = await fetch('/api/' + path, body === undefined ? {} : {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-  });
+  // A phone that was away may wait forever on a connection that is long dead.
+  const signal = AbortSignal.timeout?.(20000);
+  const res = await fetch('/api/' + path, body === undefined ? { signal } : {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal,
+  }).catch(e => { throw e.name === 'TimeoutError' ? new Error('the server did not answer, so try again') : e; });
   const out = await res.json().catch(() => ({ error: 'the server sent something unreadable' }));
   if (!res.ok) throw Object.assign(new Error(out.error || 'the request failed'), { status: res.status });
   return out;
