@@ -2,7 +2,7 @@
 //
 // What differs from one place to another can be set in the environment, which is
 // how it is hosted: PORT, DATABASE_URL, PUBLIC_URL (or RENDER_EXTERNAL_URL),
-// GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.
+// GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and ADMIN_EMAIL.
 package main
 
 import (
@@ -52,7 +52,7 @@ func main() {
 	if *dir != "" {
 		pages = os.DirFS(*dir)
 	}
-	s, err := server.New(server.Options{Store: st, Pages: pages, URL: *url,
+	s, err := server.New(server.Options{Store: st, Pages: pages, URL: *url, Admin: os.Getenv("ADMIN_EMAIL"),
 		Google: server.Google{ID: os.Getenv("GOOGLE_CLIENT_ID"), Secret: os.Getenv("GOOGLE_CLIENT_SECRET")}})
 	if err != nil {
 		log.Fatal(err)

@@ -26,6 +26,7 @@ included (see `NOTICE.md`):
 | `-db` | `DATABASE_URL` | A `postgres://` URL, or a SQLite file; `mtgweb.db` by default |
 | `-url` | `PUBLIC_URL`, `RENDER_EXTERNAL_URL` | The address browsers use. Needed for Google sign-in; `https` makes cookies secure |
 | | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Turns on Google sign-in |
+| | `ADMIN_EMAIL` | Who may open `/admin`, which shows players, games, drafts and decks: the Google account with this address. Nobody by default |
 | `-web` | | Serve page files from this folder, while editing them |
 
 ## Host it on Render

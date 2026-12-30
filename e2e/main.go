@@ -10,6 +10,7 @@
 //	make e2e ARGS=people        a game against somebody who does not show up
 //	make e2e ARGS=pod           a draft with three others and its tournament; "-cube pod" for a cube
 //	make e2e ARGS=pair          two browsers meet in a lobby and draft, one of them after its connection died
+//	make e2e ARGS=admin         the page of the person who runs the server
 //	make e2e ARGS=table         a game of four; "-others 2 table" for three
 package main
 
@@ -1020,6 +1021,7 @@ func main() {
 	}
 	srv := exec.Command("bin/mtgweb", "-addr", addr, "-db", where, "-web", "web")
 	srv.Stdout, srv.Stderr = os.Stderr, os.Stderr
+	srv.Env = append(os.Environ(), "ADMIN_EMAIL=admin@example.com")
 	if err := srv.Start(); err != nil {
 		fail("%v", err)
 	}
@@ -1077,6 +1079,8 @@ func main() {
 	switch flag.Arg(0) {
 	case "adventure":
 		adventure()
+	case "admin":
+		admin(where)
 	case "commander":
 		commander()
 	case "constructed":
@@ -1099,6 +1103,42 @@ func main() {
 		fail("%d errors on the page", faults)
 	}
 	leave(0)
+}
+
+// admin looks at who plays and what, which is refused until the player is the admin.
+func admin(where string) {
+	at := func(path string) {
+		if err := chromedp.Run(ctx, chromedp.Evaluate(fmt.Sprintf(`history.pushState({n:1},'',%q);dispatchEvent(new PopStateEvent('popstate'))`, path), nil)); err != nil {
+			fail("%v", err)
+		}
+	}
+	faulty := faults
+	at("/admin")
+	wait(`document.querySelector('#toast.on') && location.pathname === '/'`)
+	time.Sleep(200 * time.Millisecond)
+	faults = faulty // being refused is what should happen
+
+	id := js(`fetch('/api/me').then(r=>r.json()).then(m=>m.id)`)
+	js(`fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'sealed',sets:Array(6).fill('FRA')})}).then(r=>r.status)`)
+	// Signing in needs Google, so the database is told instead.
+	sql := `PRAGMA busy_timeout = 5000;
+INSERT INTO identities (issuer, subject, player, email) VALUES ('google', '1', 'ME', 'admin@example.com');
+INSERT INTO brews (id, player, data) VALUES ('brew1', 'ME', '{"name":"Bolts","format":"sixty","deck":["Mountain","Mountain","Lightning Bolt"]}');
+INSERT INTO games (id, meta, state) VALUES ('game1', '{"player":["ME","ME"],"ai":1,"for":"brew"}', 'x');
+INSERT INTO seats (game, player) VALUES ('game1', 'ME');`
+	if b, err := exec.Command("sqlite3", where, strings.ReplaceAll(sql, "ME", id)).CombinedOutput(); err != nil {
+		fail("%v: %s", err, b)
+	}
+	js(`location.href='/admin'`)
+	wait(`document.querySelectorAll('.admin table').length === 4`)
+	shot("admin")
+	for _, x := range []string{"event", "brew", "player"} {
+		js(`document.querySelector('.admin td a[href^="/admin/` + x + `"]').click()`)
+		wait(`location.pathname.startsWith('/admin/` + x + `/') && document.querySelector('.admin') && !document.querySelector('.totals')`)
+		shot("admin-" + x)
+		click("Back")
+		wait(`document.querySelector('.totals')`)
+	}
 }
 
 // pair has two people in browsers of their own meet in a lobby and draft: first as

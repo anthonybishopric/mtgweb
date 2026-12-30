@@ -372,7 +372,7 @@ func (s *Store) SaveEvent(id string, data []byte, over bool) error {
 func (s *Store) Event(id string) (*Event, error) {
 	e := &Event{ID: id}
 	n := 0
-	err := s.db.QueryRow(s.q(`SELECT player, data, over FROM events WHERE id = ?`), id).Scan(&e.Player, &e.Data, &n)
+	err := s.db.QueryRow(s.q(`SELECT player, data, over, updated FROM events WHERE id = ?`), id).Scan(&e.Player, &e.Data, &n, &e.Updated)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}

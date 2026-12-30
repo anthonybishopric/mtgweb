@@ -199,3 +199,63 @@ func TestAvatar(t *testing.T) {
 		}
 	})
 }
+
+func TestLists(t *testing.T) {
+	each(t, func(t *testing.T, where string) {
+		s := open(t, where)
+		ok(t, s.AddPlayer("a", "Ann", ""))
+		ok(t, s.AddPlayer("b", "Bob", ""))
+		_, _, err := s.SignIn(Identity{"google", "1", "ann@example.com"}, "a", "", "", "")
+		ok(t, err)
+		ok(t, s.AddSession("hash", "a"))
+		ok(t, s.AddGame("g", []byte("meta"), []byte("one"), []string{"a", "b"}))
+		ok(t, s.AddGame("h", []byte("meta"), []byte("one"), []string{"b"}))
+		ok(t, s.SaveGame("h", 0, []byte("two"), true))
+		ok(t, s.AddEvent("e", "a", []byte("event")))
+		ok(t, s.AddBrew("x", "b", []byte("brew")))
+
+		n, err := s.Totals()
+		ok(t, err)
+		if n != (Totals{Players: 2, Accounts: 1, Open: 1, Over: 1, Events: 1, Brews: 1}) {
+			t.Errorf("totals: %+v", n)
+		}
+		for ago, want := range map[time.Duration][2]int{time.Hour: {2, 1}, -time.Hour: {0, 0}} {
+			joined, came, err := s.Since(time.Now().Add(-ago))
+			ok(t, err)
+			if joined != want[0] || came != want[1] {
+				t.Errorf("since %v ago: %d joined, %d came", ago, joined, came)
+			}
+		}
+		games := 0
+		ok(t, s.Activity(func(meta []byte, at time.Time) {
+			if games++; string(meta) != "meta" || time.Since(at) > time.Minute {
+				t.Errorf("a game of %q at %v", meta, at)
+			}
+		}))
+		if games != 2 {
+			t.Errorf("%d games", games)
+		}
+		all, err := s.Players("", 10)
+		ok(t, err)
+		ann, err := s.Players("a", 10)
+		ok(t, err)
+		if len(all) != 2 || len(ann) != 1 || ann[0].Email != "ann@example.com" || ann[0].Events != 1 || ann[0].Games != 1 || time.Since(ann[0].Seen) > time.Minute {
+			t.Errorf("players: %d, %+v", len(all), ann)
+		}
+		for player, want := range map[string][3]int{"": {2, 1, 1}, "a": {1, 1, 0}, "b": {2, 0, 1}} {
+			g, err := s.Games(player, 10)
+			ok(t, err)
+			got := [3]int{len(g)}
+			ok(t, s.LastEvents(player, 10, func(Owned) { got[1]++ }))
+			ok(t, s.LastBrews(player, 10, func(Owned) { got[2]++ }))
+			if got != want {
+				t.Errorf("%q has %v, not %v", player, got, want)
+			}
+			for _, x := range g {
+				if x.Names["b"] != "Bob" || x.Over != (x.ID == "h") {
+					t.Errorf("game %+v", x)
+				}
+			}
+		}
+	})
+}

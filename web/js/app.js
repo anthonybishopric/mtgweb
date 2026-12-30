@@ -8,6 +8,7 @@ import { friend, newLobby, draftFriends } from './friend.js';
 import { pod } from './pod.js';
 import { account } from './account.js';
 import { avatar } from './avatar.js';
+import { admin, adminDraft, adminBrew } from './admin.js';
 import { duel } from './duel.js';
 import { overworld } from './map.js';
 import { start, render, go, leave, here } from './router.js';
@@ -180,6 +181,10 @@ guard(async () => {
     { path: /^\/constructed\/([\w-]+)\/edit$/, show: built('edit'), title: 'Edit deck', up: '/constructed' },
     { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },
     { path: /^\/account$/, show: page => account(page, config), title: 'Your account' },
+    { path: /^\/admin$/, show: admin, title: 'Admin' },
+    { path: /^\/admin\/player\/([\w-]+)$/, show: admin, title: 'Player', up: '/admin' },
+    { path: /^\/admin\/event\/([\w-]+)$/, show: adminDraft, title: 'Draft', up: '/admin' },
+    { path: /^\/admin\/brew\/([\w-]+)$/, show: adminBrew, title: 'Deck', up: '/admin' },
     { path: /^\/friend$/, show: newLobby, title: 'Play with friends' },
     { path: /^\/friend\/(\w+)$/, show: friend, title: 'Play with friends' },
     { path: /^\/adventure$/, show: map, title: 'Adventure' },

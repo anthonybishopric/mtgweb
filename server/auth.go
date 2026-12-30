@@ -311,6 +311,7 @@ func (g Google) exchange(ctx context.Context, code, callback string, f flow) (*g
 	var t struct {
 		Iss, Aud, Sub, Nonce, Email, Name string
 		GivenName                         string `json:"given_name"`
+		Verified                          *bool  `json:"email_verified"`
 		Exp                               int64
 	}
 	if err := json.Unmarshal(b, &t); err != nil {
@@ -327,6 +328,8 @@ func (g Google) exchange(ctx context.Context, code, callback string, f flow) (*g
 		return nil, errors.New("the token has expired")
 	case t.Sub == "" || t.Email == "":
 		return nil, errors.New("the token does not say who it is")
+	case t.Verified != nil && !*t.Verified:
+		return nil, errors.New("the address is not known to be theirs")
 	}
 	if t.GivenName != "" {
 		t.Name = t.GivenName

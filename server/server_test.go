@@ -73,6 +73,7 @@ type host struct {
 	ts     *httptest.Server
 	url    string
 	google Google
+	admin  string
 }
 
 func (h *host) start() {
@@ -80,7 +81,7 @@ func (h *host) start() {
 	if err != nil {
 		h.t.Fatal(err)
 	}
-	s, err := New(Options{Google: h.google, Store: st, Pages: fstest.MapFS{"index.html": {Data: []byte("hi")}, "avatars/ooze.png": {}}})
+	s, err := New(Options{Google: h.google, Admin: h.admin, Store: st, Pages: fstest.MapFS{"index.html": {Data: []byte("hi")}, "avatars/ooze.png": {}}})
 	if err != nil {
 		h.t.Fatal(err)
 	}

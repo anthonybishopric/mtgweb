@@ -149,7 +149,7 @@ func TestPodTournament(t *testing.T) {
 			// If they play each other, Ann saw no game yet when she was ready.
 			v := look(ann)
 			for _, m := range v.Rounds[len(v.Rounds)-1] {
-				if m.Game != "" {
+				if rm, err := h.s.room(m.Game); err == nil && rm.meta.AI < 0 { // and not one against the computer since
 					games[m.Game] = []*browser{ann, bob}
 				}
 			}

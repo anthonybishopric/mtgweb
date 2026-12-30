@@ -55,6 +55,7 @@ type Server struct {
 	names   *limited.Names
 	search  func() map[string][]searchable
 	google  Google
+	admin   string // the address of whoever may see the admin page, or empty
 	secure  bool
 	base    string
 }
@@ -64,10 +65,11 @@ type Options struct {
 	Pages  fs.FS
 	URL    string // where browsers find the server, such as https://example.com; empty to go by each request
 	Google Google
+	Admin  string // the e-mail address that opens /admin, once signed in with Google; empty for nobody
 }
 
 func New(o Options) (*Server, error) {
-	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), cards: data.Load(), world: &adventure.Data{}, pools: map[string][]string{},
+	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), admin: strings.TrimSpace(o.Admin), cards: data.Load(), world: &adventure.Data{}, pools: map[string][]string{},
 		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, pods: map[string]*pod{}, seen: map[string]time.Time{}, quiet: make(chan struct{}, 1), users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
 	if err := json.Unmarshal(data.World, s.world); err != nil {
 		return nil, err
@@ -166,6 +168,10 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("GET /ws/pod/{id}", s.user(s.handlePodSocket))
 	m.HandleFunc("GET /ws/lobby/{code}", s.user(s.handleLobbySocket))
 	m.HandleFunc("GET /ws/game/{id}", s.user(s.handleSocket))
+	m.HandleFunc("GET /api/admin", s.onlyAdmin(s.adminLook))
+	m.HandleFunc("GET /api/admin/player/{id}", s.onlyAdmin(s.adminLook))
+	m.HandleFunc("GET /api/admin/event/{id}", s.onlyAdmin(s.adminDraft))
+	m.HandleFunc("GET /api/admin/brew/{id}", s.onlyAdmin(s.adminBrew))
 	m.HandleFunc("GET /", s.handlePage)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()

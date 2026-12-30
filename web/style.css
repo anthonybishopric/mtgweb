@@ -224,3 +224,10 @@ textarea { font: .9rem/1.5 ui-monospace, monospace; color: inherit; background: 
   .cols { grid-template-columns: 1fr; } .decks { height: auto; max-height: none; } .decks section { overflow: visible; } .decks section > .cards { min-height: 0; flex: none; } .cards { max-height: 60vh; } .draft .cards { max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .choosing .can { animation: none !important; } }
+/* the admin page */
+.admin a { color: var(--act); } .admin .scroll { overflow-x: auto; } .admin section { min-width: 0; } .admin { grid-template-columns: minmax(0, 1fr); }
+.data { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; } .data :is(th, td) { text-align: left; padding: .4rem .7rem; border-bottom: 1px solid var(--line); white-space: nowrap; } .data th { color: var(--dim); font-weight: 600; } .admin .on { color: var(--good); }
+.totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .6rem; margin: 0; } .totals div { background: var(--panel); padding: .6rem .8rem; } .totals dt { color: var(--dim); font-size: .85rem; } .totals dd { margin: 0; font-size: 1.6rem; font-weight: 700; }
+.names { columns: 13rem; list-style: none; padding: 0; margin: .5rem 0; font-size: .9rem; } .admin details { background: var(--panel); padding: .6rem .8rem; } .admin summary { cursor: pointer; }
+.data .avatar { width: 36px; height: 36px; } .data td:has(.avatar) { padding-block: .2rem; }
+.tops { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .4rem 1.6rem; } .tops ol { list-style: none; margin: .4rem 0 0; padding: 0; } .tops li { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; border-bottom: 1px solid var(--line); }
