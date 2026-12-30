@@ -108,7 +108,7 @@ const move = `(()=>{
 	const p=document.querySelector('.prompt').textContent;
 	if(dl){const c=dl.querySelector('.grid .card:not(.picked)');if(c&&(dl.querySelector('.main').disabled||!dl.querySelector('.picked'))){c.click();}
 		dl.querySelector('.buttons button:not(:disabled)').click();return 'dialog '+p}
-	const b=[...document.querySelectorAll('.ask .buttons button:not(:disabled)')];
+	const b=[...document.querySelectorAll('.ask .buttons button:not(:disabled):not(.leave)')];
 	if(!b.length&&!document.querySelector('.can')||/^You are out/.test(p))return 'wait '+p;
 	const all=b.find(x=>x.textContent==='Select all'); if(all){all.click();if(!window.stepped){window.stepped=1;return 'chose attackers'}document.querySelector('.ask .main').click();return 'attack'}
 	if(!window.lit&&document.querySelector('.choosing .can:not(.picked)')){window.lit=1;return 'targets are lit'}
@@ -766,7 +766,16 @@ func friendly(post func(path, body string) string) {
 	}
 	wait(`/Absent is away. The game is saved/.test(document.querySelector('.prompt').textContent)`)
 	shot("long")
-	js(`history.back()`)
+	if *phone { // the menu has it too, away from giving up
+		js(`document.querySelector('.more').click()`)
+		wait(`[...document.querySelectorAll('.menu-duel .bar button')].some(b=>b.textContent==='Leave for now')&&!document.querySelector('.menu-duel .opts .leave').offsetParent`)
+		time.Sleep(300 * time.Millisecond)
+		shot("long-menu")
+		js(`document.querySelector('.menu-duel .bar .leave').click()`)
+	} else {
+		wait(`document.querySelector('aside .opts .leave').offsetParent`)
+		js(`document.querySelector('.ask .buttons .leave').click()`)
+	}
 	at("/friend/", `document.querySelector('.lobby .buttons:not([hidden]) button.main')&&/still going/.test(document.body.innerText)`)
 	shot("lobby-playing")
 	click("Leave")

@@ -131,6 +131,7 @@ type toBrowser struct {
 	Error string       `json:"error,omitempty"`
 	Faces []string     `json:"faces,omitempty"` // the avatars of all seats; empty for the computer
 	Long  bool         `json:"long,omitempty"`  // with away: the game waits for somebody who is not here, for as long as it takes
+	Clock bool         `json:"clock,omitempty"` // with away: the others can go on without somebody who is away too long
 	Left  *int64       `json:"left,omitempty"`  // with away: milliseconds until one can go on without them
 }
 
@@ -317,7 +318,7 @@ func (rm *room) tellAway() {
 			if p != c.player {
 				continue
 			}
-			m := toBrowser{T: "away", Seat: seat, Long: rm.meta.Long && rm.deserted(seat)}
+			m := toBrowser{T: "away", Seat: seat, Long: rm.meta.Long && rm.deserted(seat), Clock: !rm.meta.Long}
 			if d, ok := rm.claim(seat); ok {
 				ms := d.Milliseconds()
 				m.Left = &ms

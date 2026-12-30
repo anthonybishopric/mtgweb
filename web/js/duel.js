@@ -23,6 +23,7 @@ export function duel(root, gameId, { onLeave }) {
   let yieldTurn = -1;             // pass everything until this turn is over
   let menu = null;                // the open menu, on a phone
   let waits = false;              // for somebody who may take as long as they like
+  let pace = '';                  // with other people: 'long' if everybody takes the time they like, or 'clock'
   let claimAt = null, claimTimer; // when the win can be claimed from somebody who left
   const els = new Map();          // card id -> element, kept across redraws
   const queue = [];
@@ -110,9 +111,16 @@ export function duel(root, gameId, { onLeave }) {
     look.seat(foes.map(p => theirs.get(p).board));
   }
 
-  const concede = () => { if (view?.state.over || isOut(me)) onLeave(); else if (confirm('Concede this duel?')) { menu?.close(); insist({ t: 'concede', seat: me }); } };
+  const concede = () => { if (confirm('Concede this duel?')) { menu?.close(); insist({ t: 'concede', seat: me }); } };
+  const done = () => !!view && (view.state.over || isOut(me));
+  /** Goes back to where the game was opened from. The game stays as it is, but not everybody has to wait for it. */
+  const pause = () => {
+    if (pace === 'clock' && !done() && !confirm('Leave for now? You can come back from the home page. But when it is up to you and you stay away for 10 minutes, the others can go on without you, and you lose.')) return;
+    menu?.close();
+    onLeave();
+  };
   $.opts = h('div.opts', null, h('label', { title: 'Offer priority in every step, not only where it usually matters' }, full, 'Stop at every step'), h('label', null, artBox, 'Card art'),
-    $.concede = h('button.quiet', { type: 'button', onclick: concede }, 'Concede'));
+    $.leave = h('button.leave', { type: 'button', onclick: pause }, 'Leave for now'), $.concede = h('button.quiet', { type: 'button', onclick: concede }, 'Concede'));
   $.elsewhere = h('p.muted', { hidden: true }, 'Your choice is on the table.');
   root.replaceChildren(h('div.duel', null, $.table, h('aside', null,
     $.ask = h('div.ask', null, $.prompt, $.elsewhere, h('button.more', { type: 'button', ariaLabel: 'Menu', onclick: openMenu }, '☰'), $.buttons), h('h3', null, 'Stack'), $.stack, h('h3', null, 'Log'), $.log, $.opts)));
@@ -123,7 +131,7 @@ export function duel(root, gameId, { onLeave }) {
     // The log and the options are the same elements, so they are only lent.
     const lent = [$.log, $.opts].map(e => { const mark = document.createComment(''); e.replaceWith(mark); return () => mark.replaceWith(e); });
     $.sides = h('div.sides2');
-    menu = dialog(h('header.bar', null, h('h2', null, 'Menu'), button('Close', () => menu.close(), '.main')), $.sides, h('h3', null, 'Log'), $.log, $.opts);
+    menu = dialog(h('header.bar', null, h('h2', null, 'Menu'), button(done() ? 'Leave' : 'Leave for now', pause, '.leave'), button('Close', () => menu.close(), '.main')), $.sides, h('h3', null, 'Log'), $.log, $.opts);
     menu.classList.add('menu-duel');
     menu.addEventListener('close', () => { menu = null; lent.forEach(f => f()); });
     drawMenu();
@@ -160,7 +168,7 @@ export function duel(root, gameId, { onLeave }) {
       if (m.t === 'faces') { faces = m.faces; return; }
       if (m.t === 'error') { toast(m.error); return; }
       if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
-      if (m.t === 'away') { waits = !!m.long; away(m.left); return; }
+      if (m.t === 'away') { waits = !!m.long; pace = m.clock ? 'clock' : 'long'; away(m.left); return; }
       if (m.ai) { think(m.view); return; }
       queue.push(m.view);
       drain();
@@ -389,7 +397,8 @@ export function duel(root, gameId, { onLeave }) {
       r.chip.disabled = !!pl.out;
       r.chip.classList.toggle('active', s.active === p);
     }
-    $.concede.textContent = isOut(me) || s.over ? 'Leave' : 'Concede';
+    $.leave.textContent = done() ? 'Leave' : 'Leave for now';
+    $.concede.hidden = done();
     const casting = s.cards.filter(c => c.zone === Z.STACK && !(s.stack || []).some(i => i.src.i === c.id));
     $.stack.replaceChildren(
       ...casting.map(c => h('div.item', null, el(c.id), h('span', null, 'Casting…'))),
@@ -703,9 +712,10 @@ export function duel(root, gameId, { onLeave }) {
         const min = Math.ceil((claimAt - performance.now()) / 60000), win = foes.length === 1, what = win ? 'claim the win' : 'go on without them';
         $.prompt.textContent = min > 0 ? `${who} is not connected. You can ${what} in ${min} minute${min > 1 ? 's' : ''}.` : `${who} has not come back. You can keep waiting, or ${what}.`;
         if (min <= 0) $.buttons.append(button(win ? 'Claim the win' : `Go on without ${who}`, () => send({ t: 'claim', seat: me })));
-      } else if (view && !view.state.over && waits && view.waiting !== me) $.prompt.textContent = `${who} is away. The game is saved, so you can leave too and rejoin it from the first page.`;
+      } else if (view && !view.state.over && waits && view.waiting !== me) $.prompt.textContent = `${who} is away. The game is saved, so you can leave too and come back from the home page.`;
       else if (view && !view.state.over) $.prompt.textContent = view.waiting === me ? '' : (isOut(me) ? 'You are out of the game. ' : '') + `${who} is thinking…`;
       if (view && !view.state.over && isOut(me)) $.buttons.append(button('Leave', onLeave));
+      else if (view && !view.state.over && pace === 'long' && view.waiting !== me) $.buttons.append(button('Leave for now', pause, '.leave'));
       return;
     }
     $.prompt.replaceChildren(...symbols(d.prompt));
