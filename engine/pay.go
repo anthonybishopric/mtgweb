@@ -594,7 +594,7 @@ func (g *Game) tapForMana(p, id int, a *Ability) {
 	it := &Item{Kind: "ability", Def: a.Def.Key, Src: g.ref(id), Ctrl: p}
 	cost := a.Cost
 	if cost.hasX(a.Def) {
-		it.X = g.chooseX(p, it.Src, cost, &spend{id: id, a: a, d: g.def(id)}, true)
+		it.X = g.chooseX(p, it.Src, cost, &spend{id: id, a: a, d: g.def(id)}, true, func(c Cost) Cost { return c })
 		cost = cost.withX(it.X)
 	}
 	it.Parts = flatten(a)
@@ -1104,11 +1104,13 @@ func (g *Game) playerCounters(p int, kind string, n int) {
 	g.fire(Event{Mode: "PlayerCounter", Player: p, N: n, Text: kind})
 }
 
-func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool) int {
+// chooseX asks for X, up to what can be paid. all adds to a cost with X chosen what
+// changes it, which has to come last: a reduction may pay for a part of X.
+func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool, all func(Cost) Cost) int {
 	srcs := g.manaSources(p, ternary(cost.Tap, src.I, -1), sp)
 	var opts []Option
 	for x := 0; x <= 60; x++ {
-		c := cost.withX(x)
+		c := all(cost.withX(x))
 		if !g.canPayParts(p, src.I, c) || !c.free() && len(g.affordable(p, g.convert(p, g.withWater(c), sp), srcs)) == 0 {
 			break
 		}

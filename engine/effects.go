@@ -1360,7 +1360,15 @@ func init() {
 	api("GainControl", "Choices:valid ChoiceTitle:text LoseControl:lose NewController:who Untap AddKWs:kw AllValid:valid RememberControlled", func(g *Game, rc *rctx, a *Ability) {
 		kw, text, extra := splitKeywords(a.P["AddKWs"])
 		to := rc.you
-		for _, r := range g.defined(rc, a.P.or("NewController", "You")) {
+		who := g.defined(rc, a.P.or("NewController", "You"))
+		if a.P.has("ValidTgts") && !a.P.has("NewController") {
+			for _, r := range rc.it.Parts[rc.part].Targets {
+				if r.K == "p" { // "target opponent gains control of"
+					who = []Ref{r}
+				}
+			}
+		}
+		for _, r := range who {
 			to = r.I
 			if r.K == "c" {
 				to = g.ctrlLast(r)

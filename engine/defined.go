@@ -572,10 +572,15 @@ func (g *Game) note(r Ref) *Notes {
 	return &n
 }
 
+// named are the effects that apply to what Defined$ names even if they have
+// targets, which are then who gets it or what is counted: "target opponent gains
+// control of this creature".
+var named = map[string]bool{"GainControl": true, "CopyPermanent": true, "PutCounter": true, "RemoveCounter": true, "ChangeZone": true, "Goad": true}
+
 // subjects is what an effect applies to: its targets if it has any of its own,
 // otherwise what Defined$ names, otherwise the default.
 func (g *Game) subjects(rc *rctx, a *Ability, def string) []Ref {
-	if a.P.has("ValidTgts") {
+	if a.P.has("ValidTgts") && !(named[a.API] && a.P.has("Defined")) {
 		t := rc.it.Parts[rc.part].Targets
 		if d := a.P["ThisDefinedAndTgts"]; d != "" {
 			t = append(slices.Clone(g.defined(rc, d)), t...)
@@ -585,12 +590,18 @@ func (g *Game) subjects(rc *rctx, a *Ability, def string) []Ref {
 	return g.defined(rc, a.P.or("Defined", def))
 }
 
+// players is who an effect applies to. If it has targets and also says who does
+// something, the targets are only what that is about, as in "you and target
+// opponent each draw" or "draw a card for each creature target opponent controls".
 func (g *Game) players(rc *rctx, a *Ability, def string) (out []int) {
 	rs := g.subjects(rc, a, def)
 	if d, ok := a.P["DefinedPlayer"]; ok {
 		rs = g.defined(rc, d)
-	} else if d, ok := a.P["Defined"]; ok && a.P.has("ValidTgts") && !slices.ContainsFunc([]string{"Player", "Opponent", "Any"}, func(w string) bool { return strings.Contains(a.P["ValidTgts"], w) }) {
-		rs = g.defined(rc, d) // the targets are cards, and this is who does something about them
+	} else if d, ok := a.P["Defined"]; ok && a.P.has("ValidTgts") {
+		player := func(r Ref) bool { return r.K == "p" }
+		if who := g.defined(rc, d); slices.ContainsFunc(who, player) || !slices.ContainsFunc(rs, player) {
+			rs = who
+		}
 	}
 	for _, r := range rs {
 		if r.K == "p" {

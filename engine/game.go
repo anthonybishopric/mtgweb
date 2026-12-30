@@ -930,7 +930,7 @@ func (g *Game) Actions(p int) (out []Option) {
 				}
 			}
 			if n := g.tax(id); n > 0 {
-				o.Label += fmt.Sprintf(" ({%d} more)", n)
+				o.Label += fmt.Sprintf(" (commander tax {%d})", n)
 			}
 			out = append(out, o)
 		}
@@ -1248,7 +1248,7 @@ func (g *Game) activate(p, id int, key string) {
 	cost := a.Cost
 	sp := &spend{id: id, d: d, a: a}
 	if cost.hasX(a.Def) {
-		it.X = g.chooseX(p, it.Src, g.adjust(p, id, d, a, cost, nil), sp, true)
+		it.X = g.chooseX(p, it.Src, cost, sp, true, func(c Cost) Cost { return g.adjust(p, id, d, a, c, nil) })
 		cost = cost.withX(it.X)
 	}
 	g.buildParts(&it, a, true)

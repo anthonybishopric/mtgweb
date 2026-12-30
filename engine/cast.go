@@ -388,6 +388,30 @@ func (g *Game) castCost(p, id int, w way) (Cost, bool) {
 	return c, true
 }
 
+// castBefore reports whether a player has cast a spell this turn of the kind that
+// a static ability makes only the first of cheaper.
+func (g *Game) castBefore(p int, l *live) bool {
+	return slices.ContainsFunc(g.S.Players[p].Cast, func(r Ref) bool {
+		// Whoever cast it controlled it then, wherever it is now.
+		c := &g.S.Cards[r.I]
+		was := c.Ctrl
+		c.Ctrl = p
+		defer func() { c.Ctrl = was }()
+		if f, ok := l.P["ValidCard"]; ok && !getFilter(f).card(g, r.I, &l.rc) {
+			return false
+		}
+		how := c.Cast
+		if how == nil {
+			how = c.Was
+		}
+		if how == nil && c.Last != nil {
+			how = c.Last.Cast
+		}
+		v, ok := l.P["ValidSpell"]
+		return !ok || g.actOK(v, act{id: r.I, d: g.def(r.I), it: &Item{Src: r, Ctrl: p, Cast: how}, by: p, kind: "Spell"}, &l.rc)
+	})
+}
+
 // adjust applies what raises and lowers a cost. ts is what the spell or ability
 // targets; before that is known, reductions for targets it could have count.
 func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost {
@@ -410,7 +434,7 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 			if v, ok := l.P["ValidSpell"]; ok && !g.actOK(v, act{id: id, d: d, a: a, it: it, by: p, kind: ternary(a == nil, "Spell", "Activated")}, &l.rc) {
 				return
 			}
-			if l.P.is("OnlyFirstSpell") && g.S.Players[p].Spells > 0 {
+			if l.P.is("OnlyFirstSpell") && g.castBefore(p, l) {
 				return
 			}
 			if v, ok := l.P["ValidTarget"]; ok {
@@ -840,9 +864,11 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		}
 	}
 	if cost.hasX(d) {
-		total := g.adjust(p, id, d, nil, cost, nil)
-		total.Mana = total.Mana.less(cut)
-		it.X = g.chooseX(p, it.Src, total, sp, cancel)
+		it.X = g.chooseX(p, it.Src, cost, sp, cancel, func(c Cost) Cost {
+			c = g.adjust(p, id, d, nil, c, nil)
+			c.Mana = c.Mana.less(cut)
+			return c
+		})
 		cost = cost.withX(it.X)
 		c.X = it.X
 	}

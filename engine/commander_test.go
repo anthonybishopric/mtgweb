@@ -37,7 +37,7 @@ func TestCommanderTax(t *testing.T) {
 		want(t, "commanders in the command zone", count(g, CommandZone, bear), 1)
 	}
 	want(t, "casts", g.S.Commanders[0].Casts, 2)
-	do(t, g, "!"+bear, "!"+bear+" ({4} more)") // only three lands are left
+	do(t, g, "!"+bear, "!"+bear+" (commander tax {4})") // only three lands are left
 }
 
 func TestCommanderStays(t *testing.T) {
