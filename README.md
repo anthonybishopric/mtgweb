@@ -1,7 +1,7 @@
 # Darksteel Forge
 
 Magic in the browser, with a Go server that keeps every game. Draft any booster
-set or a Commander cube against seven computer players, walk an overworld and duel what you meet, or
+set or a Commander cube against seven computer players, or
 play with up to three friends, or draft with up to seven, in a lobby that you share by its link. It is a port of parts of
 [Forge](https://github.com/Card-Forge/forge).
 

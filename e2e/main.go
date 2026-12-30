@@ -490,7 +490,7 @@ func limited() {
 }
 
 func adventure() {
-	click("Start an adventure")
+	js(`location.href='/adventure/new'`) // which nothing leads to yet
 	wait(`document.querySelector('input[value=Green]')`)
 	js(`document.querySelector('input[value=Green]').click()`)
 	click("Set out")
@@ -707,7 +707,7 @@ func friendly(post func(path, body string) string) {
 	seat := func(n int, has string) {
 		wait(fmt.Sprintf(`document.querySelectorAll('.seat')[%d]?.innerText.includes(%q)`, n, has))
 	}
-	click("Play with friends")
+	click("Play a game with friends")
 	at("/friend/", `document.querySelector('#link')`)
 	if js(`document.querySelector('#link').value===location.href`) != "true" {
 		fail("the link is not the address")
@@ -828,9 +828,8 @@ func people(addr string) {
 
 // tournament drafts with others, who are played by the computer, and plays until it is over.
 func tournament(addr string) {
-	click("Play with friends")
+	click("Draft with friends")
 	at("/friend/", `document.querySelector('#link')`)
-	js(`document.querySelector('input[value=draft]').click()`)
 	wait(`document.querySelector('#of').offsetParent&&document.querySelectorAll('.seat').length===2`)
 	of := `[...document.querySelector('#of').options].find(o=>o.parentElement.label==='Sets').value`
 	if *cube {
@@ -922,7 +921,7 @@ func roundOf(s string) (n int64) {
 
 // table plays Commander with two or three others, who are played by the computer.
 func table(addr string) {
-	click("Play with friends")
+	click("Play a game with friends")
 	at("/friend/", `document.querySelector('#link')`)
 	js(`document.querySelector('input[value=commander]').checked||document.querySelector('input[value=commander]').click()`)
 	wait(`[...document.querySelector('#deck').options].some(o=>o.value==='precon:Draconic Destruction')`)
@@ -1113,7 +1112,7 @@ func pair(addr string) {
 		ctx = host
 		js(`location.href='/'`)
 		at("/", `document.querySelector('.menu')`)
-		click("Play with friends")
+		click("Play a game with friends")
 		at("/friend/", `document.querySelector('#link')`)
 		js(`document.querySelector('input[value=draft]').click()`)
 		wait(`document.querySelector('#of').offsetParent&&document.querySelectorAll('.seat').length>1`)

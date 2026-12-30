@@ -183,8 +183,16 @@ export async function friend({ screen, current, onLeave }, code) {
 
 /** Opens a lobby, or goes to the one that somebody is in already. */
 export async function newLobby({ current }) {
-  const { code } = await api('lobby', { kind: setting('friendKind', 'commander'), of: setting('friendOf', '') });
+  const last = setting('friendKind', 'commander'), kind = last === 'draft' ? 'commander' : last;
+  const { code, kind: now, seats } = await api('lobby', { kind, of: setting('friendOf', '') });
+  if (now === 'draft' && seats?.filter(Boolean).length === 1) await api('lobby', { kind, set: true }); // it was left open, and nobody else is there
   if (current()) await go('/friend/' + code, { replace: true });
+}
+
+/** Opens a lobby to draft. */
+export async function draftFriends() {
+  const { code } = await api('lobby', { kind: 'draft', of: setting('friendOf', ''), set: true });
+  await go('/friend/' + code);
 }
 
 /** Opens a lobby to play a deck of one's own. */

@@ -4,7 +4,7 @@ import { fetchFaces, face, cardButton } from './cards.js';
 import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
 import { brews } from './brews.js';
-import { friend, newLobby } from './friend.js';
+import { friend, newLobby, draftFriends } from './friend.js';
 import { pod } from './pod.js';
 import { account } from './account.js';
 import { avatar } from './avatar.js';
@@ -14,25 +14,32 @@ import { start, render, go, leave, here } from './router.js';
 
 let config = {};
 
+const brand = () => h('h1.brand', null, h('img', { src: '/favicon.png', alt: '', width: 96, height: 96, draggable: false }), h('span', null, 'Darksteel Forge'));
+
 async function home({ screen }) {
   const me = await api('me');
-  let adv = null;
-  if (me.adventure) adv = (await api('adventure')).save;
+  // Adventures are not ready to be shown, but those who know the address can play on.
+  const adv = me.adventure ? (await api('adventure')).save : null;
+  const item = (name, what, f, cls) => { const b = btn(name, f, cls); b.append(h('small', null, what)); return b; };
   screen(h('div.sheet.home', null,
-    h('h1', null, 'Darksteel Forge'),
+    brand(),
     h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
-    adv && h('p.muted', null, `${adv.wins} wins, ${adv.gold} gold, ${(adv.beaten || []).length} of 5 castles cleared`),
     h('div.menu', null,
-      btn('Draft and sealed', () => go('/draft'), '.main'),
-      btn('Commander cube draft', () => go('/commander')),
-      btn('Constructed Commander', () => go('/constructed')),
-      btn('60-card constructed', () => go('/sixty')),
-      btn('Past drafts', () => go('/decks')),
-      adv && btn(adv.duel ? 'Return to your duel' : 'Continue adventure', () => go('/adventure')),
-      btn(adv ? 'Start a new adventure' : 'Start an adventure', () => go('/adventure/new')),
-      btn('Play with friends', () => go('/friend')),
       ...(me.games || []).filter(g => g !== adv?.duel?.game).slice(0, 5).map(g => btn('Rejoin game ' + g.slice(0, 4), () => go('/game/' + g)))),
+    h('h2', null, 'With friends'),
+    h('div.menu', null,
+      item('Draft with friends', 'Up to 8 players draft a set or a cube, then play a tournament. The computer fills empty seats.', draftFriends, '.main'),
+      item('Play a game with friends', 'A one-off game for 2 to 4, with Commander, 60-card or drafted decks.', () => go('/friend'))),
+    h('h2', null, 'On your own'),
+    h('div.menu', null,
+      item('Draft and sealed', 'Any set, against seven computer players.', () => go('/draft')),
+      item('Commander cube draft', 'Draft a Commander deck from a cube.', () => go('/commander')),
+      item('Constructed Commander', 'Your own decks and precons, against the computer.', () => go('/constructed')),
+      item('60-card constructed', 'Your own and tournament decks, against the computer.', () => go('/sixty'))),
+    h('h2', null, 'Look back'),
+    h('div.menu', null,
+      item('Past drafts', 'See how your old decks did, and play with them again.', () => go('/decks'))),
   ));
 }
 
@@ -42,9 +49,13 @@ const AFTER = 'mtgweb.after';
 function signIn({ screen }) {
   const name = h('input', { id: 'name', maxLength: 24, required: true, autocomplete: 'nickname' });
   screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await render(); }) },
-    h('h1', null, 'Darksteel Forge'),
+    brand(),
     location.pathname.startsWith('/friend/') && h('p', null, h('b', null, 'A friend has invited you to a game.')),
-    h('p', null, 'Draft any set or a Commander cube, bring your own deck for Commander or of 60 cards, or walk a world of five colours and build a deck from what you win.'),
+    h('p', null, 'Play Magic in your browser, with friends or against the computer.'),
+    h('ul.offers', null,
+      h('li', null, h('b', null, 'Draft with up to 8 players'), ' from any set or a Commander cube, then play a tournament. The computer fills empty seats.'),
+      h('li', null, h('b', null, 'Play one-off games'), ' with up to three friends, with Commander, 60-card or drafted decks.'),
+      h('li', null, h('b', null, 'Bring back old drafts'), ' and play with those decks again.')),
     config.google ? h('a.button.main', { href: '/auth/google', onclick: () => { try { sessionStorage.setItem(AFTER, location.pathname); } catch { /* private window */ } } }, 'Continue with Google') : null,
     config.google ? h('p.muted', null, 'Or play as a guest, and sign up later without losing anything.') : null,
     h('label', { htmlFor: 'name' }, 'What should we call you?'), name,
