@@ -41,7 +41,7 @@ func TestDraftCube(t *testing.T) {
 							t.Fatalf("%s was dealt twice", x.Name)
 						}
 						dealt[x.Name] = true
-						if card(x.Name).Leads > 0 {
+						if card(x.Name).Leads == 1 {
 							leads++
 						}
 					}

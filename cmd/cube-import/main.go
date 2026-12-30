@@ -79,7 +79,7 @@ func main() {
 		}
 		elo[n] = x.Details.Elo
 		c.Cards = append(c.Cards, n)
-		if all.DB.Get(n).CanLead() > 0 && (all.DB.Get(n).Is("Creature") || all.DB.Get(n).Is("Background")) {
+		if all.DB.Get(n).CanLead() == 1 && all.DB.Get(n).Is("Creature") { // a Background cannot lead alone
 			c.Leads = append(c.Leads, n)
 		}
 	}
