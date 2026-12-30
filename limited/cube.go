@@ -23,6 +23,7 @@ type Cube struct {
 	Leads []string `json:"leads"`           // the cards that packs are seeded with
 	Given []string `json:"given,omitempty"` // what everybody has from the start
 	Mark  bool     `json:"mark,omitempty"`  // whether the cards that can lead a deck are marked in packs
+	Art   []string `json:"art,omitempty"`   // the printing of each card, as Scryfall's id of its picture
 }
 
 const (

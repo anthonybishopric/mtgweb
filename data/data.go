@@ -48,7 +48,7 @@ var Cubes = sync.OnceValue(func() (out []*limited.Cube) {
 var pictures []byte
 
 // Pictures are Scryfall's ids of the pictures of each card, by set and name; see
-// cmd/art-import. Only basic lands have more than one. A card or set that is not
+// cmd/art-import. Those of a cube are under its code. Only basic lands have more than one. A card or set that is not
 // here is shown with the picture that its script names.
 var Pictures = sync.OnceValue(func() map[string]map[string][]string {
 	out := map[string]map[string][]string{}
@@ -60,6 +60,13 @@ var Pictures = sync.OnceValue(func() map[string]map[string][]string {
 		} else if f := strings.Split(l, "\t"); len(f) > 1 {
 			in[f[0]] = f[1:]
 		}
+	}
+	for _, c := range Cubes() { // which are lists of certain printings
+		in := map[string][]string{}
+		for i, id := range c.Art {
+			in[c.Cards[i]] = []string{id}
+		}
+		out[c.Code] = in
 	}
 	return out
 })

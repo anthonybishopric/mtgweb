@@ -32,6 +32,7 @@ type cobra struct {
 			Details struct {
 				Name string
 				Elo  float64 // from everybody's drafts on CubeCobra
+				Art  string  `json:"scryfall_id"` // the printing that the cube has
 			}
 		}
 	}
@@ -64,7 +65,7 @@ func main() {
 	c := &limited.Cube{Code: in.ShortID, Name: in.Name, From: "https://cubecobra.com/cube/list/" + in.ShortID,
 		Given: []string{"Command Tower", "Commander's Sphere", "The Prismatic Piper"}}
 	missing := 0
-	elo := map[string]float64{}
+	elo, art := map[string]float64{}, map[string]string{}
 	for _, x := range in.Cards.Mainboard {
 		n := x.Details.Name
 		if !known[n] {
@@ -78,7 +79,7 @@ func main() {
 		if _, twice := elo[n]; twice {
 			continue
 		}
-		elo[n] = x.Details.Elo
+		elo[n], art[n] = x.Details.Elo, x.Details.Art
 		c.Cards = append(c.Cards, n)
 		if all.DB.Get(n).CanLead() == 1 && all.DB.Get(n).Is("Creature") { // a Background cannot lead alone
 			c.Leads = append(c.Leads, n)
@@ -94,7 +95,7 @@ func main() {
 		place[n] = 20 + 75*i/max(1, len(order)-1)
 	}
 	for _, n := range c.Cards {
-		c.Score = append(c.Score, place[n])
+		c.Score, c.Art = append(c.Score, place[n]), append(c.Art, art[n])
 	}
 
 	c.Mark = *mark || slices.ContainsFunc(data.Cubes(), func(x *limited.Cube) bool { return x.Code == c.Code && x.Mark })
