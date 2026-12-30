@@ -1032,7 +1032,7 @@ func init() {
 		for _, p := range g.players(rc, a, "You") {
 			for range g.amount(rc, a.P.or("Num", "1")) {
 				g.makeTokens(TokenKey("c_a_clue_draw"), 1, p, enterOpts{})
-				g.trigger(Event{Mode: "Investigated", Player: p})
+				g.fire(Event{Mode: "Investigated", Player: p})
 			}
 		}
 	})
@@ -1266,7 +1266,7 @@ func init() {
 				continue
 			}
 			g.S.Stack = slices.Delete(slices.Clone(g.S.Stack), i, i+1)
-			g.fire(Event{Mode: "Countered", Card: &it.Src, Player: it.Ctrl, Item: it.ID, Text: it.Text})
+			g.fire(Event{Mode: "Countered", Card: &it.Src, Player: it.Ctrl, Item: it.ID, Text: it.Text, Combat: it.Kind == "spell"})
 			if a.P.is("DestroyPermanent") && it.Kind != "spell" && g.onField(it.Src) {
 				g.destroy([]int{it.Src.I}, false)
 			}

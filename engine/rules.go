@@ -27,7 +27,7 @@ func (g *Game) event(e Event) Event {
 var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
-	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
+	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
 	"getter": "valid", "found": "flag", "notself": "flag",
 }
 
@@ -82,12 +82,12 @@ func init() {
 		"TapsForMana":                "ValidCard:card Activator:player Produced:madecolor",
 		"Exerted":                    "ValidCard:card",
 		"PlayerCounter":              "ValidPlayer:player CounterType:ctype",
-		"TurnFaceUp":                 "ValidCard:card ValidPlayer:player ValidCause:text",
+		"TurnFaceUp":                 "ValidCard:card ValidPlayer:player ValidCause:blame",
 		"Crewed":                     "ValidVehicle:card ValidCrew:cards",
 		"Saddled":                    "ValidSaddled:card ValidCrew:cards",
 		"CounterRemoved":             "ValidCard:card CounterType:ctype LastOne:last ValidPlayer:object",
 		"AbilityCast":                "ValidCard:card ValidActivatingPlayer:player ValidSA:act TargetsValid:hits",
-		"RolledDie":                  "ValidPlayer:player ValidResult:die Number:nth ValidSides:sides",
+		"RolledDie":                  "ValidPlayer:player ValidResult:die Number:rolls ValidSides:sides",
 		"RolledDieOnce":              "ValidPlayer:player ValidResult:die",
 		"FlippedCoin":                "ValidPlayer:player ValidResult:word",
 		"Exploited":                  "ValidCard:lki ValidSource:source",
@@ -124,7 +124,7 @@ func init() {
 		"ClassLevelGained":           "ValidCard:card ClassLevel:nth",
 		"SearchedLibrary":            "ValidPlayer:player SearchOwnLibrary:combat",
 		"Exiled":                     "ValidCard:lki Origin:from",
-		"Countered":                  "ValidCard:card ValidPlayer:player ValidSA:text",
+		"Countered":                  "ValidCard:card ValidPlayer:player ValidSA:wasspell",
 		"Connives":                   "ValidCard:lki ValidPlayer:player",
 		"Vote":                       "",
 		"Discover":                   "ValidPlayer:player",
@@ -157,14 +157,14 @@ func init() {
 	} {
 		triggerModes[m] = eventSpec{parseSpec(p + common)}
 	}
-	const how = " ReplaceWith:sub ReplacementResult:Updated|Replaced Layer:CantHappen|Copy|Control|Other ActiveZones:zone Prevent PreventionEffect AlwaysReplace EffectOnly:text Skip ExecuteMode:text "
+	const how = " ReplaceWith:sub ReplacementResult:Updated|Replaced Layer:CantHappen|Copy|Control|Other ActiveZones:zone Prevent PreventionEffect AlwaysReplace EffectOnly:effect Skip ExecuteMode:text "
 	for m, p := range map[string]string{
-		"Moved":          "ValidCard:card ValidLKI:card Origin:from Destination:to Cause:discard Discard:word ExcludeDestination:notto ValidCause,Fizzle:text Adamant:adamant FoundSearchingLibrary:found",
+		"Moved":          "ValidCard:card ValidLKI:card Origin:from Destination:to Cause,Discard:discard ExcludeDestination:notto ValidCause:blame Fizzle:stays Adamant:adamant FoundSearchingLibrary:found",
 		"DamageDone":     "ValidSource:source ValidTarget:target IsCombat:combat DamageAmount:amt DamageTarget:text",
 		"LifeReduced":    "ValidPlayer:player Result:leaves IsDamage:combat",
 		"GainLife":       "ValidPlayer:player",
 		"Draw":           "ValidPlayer:player NotFirstCardInDrawStep:notfirst",
-		"AddCounter":     "ValidCard:card ValidCounterType:ctype ValidSource:actor ValidObject:object ValidCause:text ValidPlayer:getter",
+		"AddCounter":     "ValidCard:card ValidCounterType:ctype ValidSource:actor ValidObject:object ValidCause:blame ValidPlayer:getter",
 		"CreateToken":    "ValidPlayer:player ValidToken:card",
 		"ProduceMana":    "ValidCard:card ValidActivator,ValidPlayer:player ValidAbility:act",
 		"BeginTurn":      "ValidPlayer:player ExtraTurn:alone",
@@ -247,8 +247,9 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			}
 			ok = by != nil && g.actOK(v, g.asAct(by), rc)
 		case "notfirst", "firstdraw": // the turn's ordinary draw
-			first := g.S.Phase == Draw && g.S.Active == e.Player && g.S.Players[e.Player].Drawn == ternary(e.Mode == "Drawn", 1, 0)
-			ok = first == (sp[k] == "firstdraw")
+			pl := &g.S.Players[e.Player]
+			first := g.S.Phase == Draw && g.S.Active == e.Player && pl.Drawn-pl.DrawnWas == ternary(e.Mode == "Drawn", 1, 0)
+			ok = first == ((sp[k] == "firstdraw") == (v == "True"))
 		case "adamant":
 			ok = false
 			for i := range 5 {
@@ -275,11 +276,30 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "amt":
 			ok = compare(g, rc, e.N, v)
 		case "spells":
-			ok = compare(g, rc, g.S.Players[e.Player].Spells, v)
+			ok = compare(g, rc, g.castBy(e.Player, getFilter(p.or("ValidCard", "Card")), rc), v)
 		case "leaves":
 			ok = compare(g, rc, g.S.Players[e.Player].Life-e.N, v)
 		case "ctype":
 			ok = v == e.Text
+		case "rolls":
+			ok = g.amount(rc, v) == g.past("RolledDie", func(x *Event) bool { return x.Player == e.Player && x.Seq <= e.Seq })
+		case "blame": // whose doing it is, or for modular what does it
+			by := ternary(e.cause != nil, e.cause, g.now)
+			switch {
+			case v == "Triggered.Modular":
+				ok = by != nil && by.Kind == "trigger" && by.TKey != "" && g.DB.Get(by.Def).trigger(by.TKey).P["TriggerDescription"] == "Modular"
+			case strings.HasPrefix(v, "SpellAbility.") && (e.Mode == "TurnFaceUp" || e.Text == "discard"):
+				ok = by != nil && g.actOK(v, g.asAct(by), rc) || by == nil && e.Mode == "TurnFaceUp" && e.Player == rc.you
+			case strings.Contains(v, "Spell.wasCast"): // an opponent plays it
+				c := &g.S.Cards[e.Card.I]
+				ok = (e.From == StackZone && c.Cast != nil && c.Cast.By != rc.you) || e.From == Hand && by == nil && e.Player != rc.you
+			}
+		case "effect": // and not a cost or the rules
+			ok = e.Mode != "Moved" || g.now != nil
+		case "stays": // a spell that is done, not one that was countered or whose targets are gone
+			ok = e.Text == "resolve"
+		case "wasspell":
+			ok = e.Combat
 		case "act":
 			it := g.item(Ref{K: "s", I: e.Item})
 			ok = it != nil && g.actOK(v, g.asAct(it), rc)
@@ -400,7 +420,7 @@ func (g *Game) flush() {
 				if x.Mode == e.Mode && same(x) {
 					n.N += x.N
 					if r := card(x); r != nil {
-						n.Cards = append(n.Cards, *r)
+						n.Cards, n.each = append(n.Cards, *r), append(n.each, x.N)
 					}
 					if mode != "DamageDealtOnce" {
 						done[i+j] = true
@@ -459,7 +479,7 @@ func (g *Game) flush() {
 			for _, x := range b {
 				if x.Mode == "DamageDone" && *x.Source == *e.Source {
 					n.N += x.N
-					n.Cards = append(n.Cards, *x.Target)
+					n.Cards, n.each = append(n.Cards, *x.Target), append(n.each, x.N)
 				}
 			}
 			g.trigger(n)
@@ -556,8 +576,46 @@ func (g *Game) trigger(e Event) {
 	}
 }
 
+// narrow leaves of all the damage dealt at once only what a trigger is about.
+func (g *Game) narrow(t *Trigger, rc *rctx, e Event) Event {
+	f := t.P[map[string]string{"DamageDoneOnce": "ValidSource", "DamageDealtOnce": "ValidTarget"}[t.Mode]]
+	if f == "" || len(e.each) < 2 {
+		return e
+	}
+	cards, n := []Ref(nil), 0
+	for i, r := range e.Cards {
+		one := Event{Mode: t.Mode, Cards: []Ref{r}, From: e.From}
+		if g.eventOK(spec{"by": "cards"}, Params{"by": f}, rc, &one) {
+			cards, n = append(cards, r), n+e.each[i]
+		}
+	}
+	e.Cards, e.N = cards, n
+	return e
+}
+
+// castBy counts the spells a player has cast this turn that fit a filter. They
+// are looked at as they were cast, wherever they are now.
+func (g *Game) castBy(p int, fl *Filter, rc *rctx) (k int) {
+	pl := &g.S.Players[p]
+	for i, r := range pl.Cast {
+		c := &g.S.Cards[r.I]
+		was, side, zone := c.Ctrl, c.Side, c.Zone
+		c.Ctrl = p
+		if i < len(pl.Sides) {
+			c.Side = pl.Sides[i]
+			c.Zone = StackZone
+		}
+		if fl.card(g, r.I, rc) {
+			k++
+		}
+		c.Ctrl, c.Side, c.Zone = was, side, zone
+	}
+	return
+}
+
 // pull tests one trigger against an event and, if it matches, sets it off.
 func (g *Game) pull(t *Trigger, rc rctx, e Event, l *Lasting) bool {
+	e = g.narrow(t, &rc, e)
 	if !g.eventOK(triggerModes[t.Mode].spec, t.P, &rc, &e) || !g.presentOK(&rc, t.P) {
 		return false
 	}

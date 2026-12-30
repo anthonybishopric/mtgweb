@@ -83,6 +83,9 @@ func TestStore(t *testing.T) {
 		if string(state) != "\x00\xc8" || rev != 1 {
 			t.Errorf("the state is %v", state)
 		}
+		if last, err := s.LastGames("a", 5); err != nil || len(last) == 0 || len(last[0].State) == 0 || last[0].Updated.IsZero() {
+			t.Errorf("last games: %+v %v", last, err)
+		}
 		games, err := s.OpenGames("a")
 		ok(t, err)
 		if len(games) != 1 || games[0] != "g" {

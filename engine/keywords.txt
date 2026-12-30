@@ -165,6 +165,8 @@ T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | E
 SVar:@Age:DB$ PutCounter | Defined$ Self | CounterType$ AGE | CounterNum$ 1 | SubAbility$ @Pay
 SVar:@Pay:DB$ Sacrifice | UnlessCost$ $1 | UnlessTimes$ Count$CardCounters.AGE | UnlessPayer$ You
 # Modular
+K:etbCounter:P1P1:$1
+SVar:Sunburst:Count$Converge
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ @Move | TriggerDescription$ Modular
 SVar:@Move:DB$ PutCounter | ValidTgts$ Artifact.Creature | CounterType$ P1P1 | CounterNum$ TriggeredCard$CardCounters.P1P1
 # Graft
@@ -188,7 +190,7 @@ A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Grav
 # Eternalize
 A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | SetColor$ Black | AddTypes$ Zombie | SetPower$ 4 | SetToughness$ 4 | SpellDescription$ Eternalize
 # Encore
-A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | PumpKeywords$ Haste & CARDNAME attacks this turn if able. | AtEOT$ Sacrifice | SpellDescription$ Encore
+A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | NumCopies$ PlayerCountOpponents$Amount | PumpKeywords$ Haste & CARDNAME attacks this turn if able. | AtEOT$ Sacrifice | SpellDescription$ Encore
 # Transmute
 A:AB$ ChangeZone | Cost$ $1 Discard<1/CARDNAME> | ActivationZone$ Hand | SorcerySpeed$ True | Origin$ Library | Destination$ Hand | ChangeType$ Card.cmcEQ@X | ChangeNum$ 1 | SpellDescription$ Transmute
 SVar:@X:Count$CardManaCost

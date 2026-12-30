@@ -559,13 +559,16 @@ export function duel(root, gameId, { onLeave }) {
         await pause(90);
       } else if (e.m === 'DamageDone') {
         // Damage dealt at the same moment is shown at the same moment.
-        const all = [e];
+        const all = [e], gains = [];
         while (events[i + 1] && ['DamageDone', 'LifeLost', 'LifeGained'].includes(events[i + 1].m) && (events[i + 1].m !== 'DamageDone' || events[i + 1].cb === e.cb)) {
           i++;
           if (events[i].m === 'DamageDone') all.push(events[i]);
+          if (events[i].m === 'LifeGained') gains.push(events[i]);
         }
         for (const d of all) hit(d);
         await pause(430);
+        for (const g of gains) float(whereIs({ k: 'p', i: g.p }), '+' + g.n, 'gain');
+        if (gains.length) await pause(300);
       } else if (e.m === 'LifeGained') {
         float(whereIs({ k: 'p', i: e.p }), '+' + e.n, 'gain');
         await pause(150);

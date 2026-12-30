@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -595,8 +596,19 @@ func compileBase(e string) *number {
 	if err != nil || f == nil {
 		return badNumber(e)
 	}
+	// What has left the battlefield counts as it last was there, with its
+	// counters and all, not as the card that it is now.
+	asItWas := strings.HasPrefix(kind, "TriggeredCard") && regexp.MustCompile(`^(Greatest|Highest|Lowest|Least)?Card(Power|Toughness|SumPT|NumColors|Counters\.)`).MatchString(arg)
 	n.f = func(g *Game, rc *rctx) int {
 		rs := who(g, rc)
+		if asItWas && rc.it != nil && rc.it.Trig != nil && rc.it.Trig.From == Battlefield {
+			rs = slices.Clone(rs)
+			for i, r := range rs {
+				if r.Z--; g.lastOf(r) != nil {
+					rs[i] = r
+				}
+			}
+		}
 		if kind == "Remembered" && strings.HasPrefix(arg, "Valid ") { // the players among them are remembered for something else
 			rs = slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return r.K == "p" })
 		}

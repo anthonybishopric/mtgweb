@@ -14,7 +14,7 @@ var kept = map[string]bool{}
 
 func init() {
 	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget
-		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
+		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime Investigated DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
 		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks TurnFaceUp`) {
 		kept[m] = true
 	}
@@ -346,16 +346,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		}
 		return flat(func(g *Game, rc *rctx) (k int) {
 			for p := range g.S.Players {
-				for _, r := range g.S.Players[p].Cast {
-					// Whoever cast it controlled it then, wherever it is now.
-					c := &g.S.Cards[r.I]
-					was := c.Ctrl
-					c.Ctrl = p
-					if fl.card(g, r.I, rc) {
-						k++
-					}
-					c.Ctrl = was
-				}
+				k += g.castBy(p, fl, rc)
 			}
 			return
 		})

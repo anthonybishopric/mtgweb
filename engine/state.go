@@ -165,9 +165,10 @@ type Player struct {
 	Life      int            `json:"life"`
 	Start     int            `json:"start,omitempty"` // starting life
 	Poison    int            `json:"poison,omitempty"`
-	Counters  map[string]int `json:"cnt,omitempty"`  // energy and the like; replaced, never written in place
-	Cast      []Ref          `json:"cast,omitempty"` // spells cast this turn
-	Library   []int          `json:"lib"`            // the last element is the top
+	Counters  map[string]int `json:"cnt,omitempty"`   // energy and the like; replaced, never written in place
+	Cast      []Ref          `json:"cast,omitempty"`  // spells cast this turn
+	Sides     []int          `json:"sides,omitempty"` // which face of each
+	Library   []int          `json:"lib"`             // the last element is the top
 	Hand      []int          `json:"hand"`
 	Grave     []int          `json:"grave"`
 	Exile     []int          `json:"exile"`
@@ -187,10 +188,11 @@ type Player struct {
 	Mulligans int            `json:"mull,omitempty"`
 	Full      bool           `json:"full,omitempty"` // stop at every priority
 	DrewEmpty bool           `json:"empty,omitempty"`
-	Drawn     int            `json:"drawn,omitempty"`  // this turn
-	Gained    int            `json:"gained,omitempty"` // life this turn
-	Lost      int            `json:"lost,omitempty"`   // life this turn
-	Spells    int            `json:"spells,omitempty"` // cast this turn
+	Drawn     int            `json:"drawn,omitempty"`    // this turn
+	DrawnWas  int            `json:"drawnWas,omitempty"` // before the draw step
+	Gained    int            `json:"gained,omitempty"`   // life this turn
+	Lost      int            `json:"lost,omitempty"`     // life this turn
+	Spells    int            `json:"spells,omitempty"`   // cast this turn
 	Conceded  bool           `json:"conceded,omitempty"`
 	Out       bool           `json:"out,omitempty"`    // has lost, while others play on
 	Turns     int            `json:"turns,omitempty"`  // turns taken, this one included
@@ -326,6 +328,7 @@ type Event struct {
 	Text   string   `json:"text,omitempty"`
 
 	tokens []string // a replacement effect adds these tokens to those made
+	each   []int    // how much damage came from, or went to, each of the Cards
 	cause  *Item    // the spell or ability whose effect did it
 	upd    bool     // a replacement effect changed it, and it still happens
 }

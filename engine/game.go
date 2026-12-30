@@ -550,7 +550,7 @@ func (g *Game) beginPhase() {
 		for i := range s.Players {
 			p := &s.Players[i]
 			p.SpellsWas, p.LostWas = p.Spells, p.Lost
-			p.Drawn, p.Gained, p.Lost, p.Spells, p.Cast, p.Spent = 0, 0, 0, 0, nil, 0
+			p.Drawn, p.DrawnWas, p.Gained, p.Lost, p.Spells, p.Cast, p.Sides, p.Spent = 0, 0, 0, 0, 0, nil, nil, 0
 		}
 		for i := range s.Cards {
 			c := &s.Cards[i]
@@ -610,6 +610,7 @@ func (g *Game) beginPhase() {
 			g.venture(s.Active, s.Title[1], "undercity")
 		}
 	case Draw:
+		s.Players[s.Active].DrawnWas = s.Players[s.Active].Drawn
 		if (s.Turn > 1 || len(s.Players) > 2) && !s.Players[s.Active].Out {
 			g.draw(s.Active, 1)
 		}

@@ -254,7 +254,7 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		g.put(id, Library, false)
 		g.shuffle(c.Owner)
 	default:
-		g.put(id, Graveyard, false)
+		g.putFor(id, Graveyard, false, ternary(fizzled, "", "resolve"))
 	}
 }
 

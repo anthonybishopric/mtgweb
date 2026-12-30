@@ -206,3 +206,138 @@ func TestEachCounter(t *testing.T) {
 		want(t, name+": drawn", len(g.S.Players[0].Hand), drawn)
 	}
 }
+
+// Parameters of triggers that hardly any cards use, each of which was once misread.
+func TestRareConditions(t *testing.T) {
+	lands := cards(many(4, "Plains"), many(4, "Island"), many(4, "Mountain"), many(4, "Forest"), many(4, "Swamp"))
+	lib := many(20, "Island")
+	zone := func(g *Game, z Zone, name string) int { return count(g, z, name) }
+	t.Run("The first enchantment spell, whatever was cast before it", func(t *testing.T) {
+		g := board(t, side{field: cards([]string{"Tuvasa the Sunlit"}, lands, many(4, "Plains")), hand: []string{"Grizzly Bears", "Glorious Anthem", "Glorious Anthem"}, lib: lib}, side{})
+		for i, name := range []string{"Grizzly Bears", "Glorious Anthem", "Glorious Anthem"} {
+			pick(t, g, name)
+			settle(t, g)
+			want(t, "Tuvasa after "+name, len(g.S.Players[0].Hand), []int{2, 2, 1}[i])
+		}
+	})
+	t.Run("Every card but the first of the draw step", func(t *testing.T) {
+		for n, mine := range []string{"Island", "Howling Mine"} {
+			g := board(t, side{field: []string{"Leela, Sevateem Warrior", mine}, lib: lib}, side{lib: lib})
+			to(t, g, 4, Main1)
+			want(t, "Leela and "+mine, cardIn(t, g.S, "Leela, Sevateem Warrior").Counters["P1P1"], n)
+		}
+	})
+	t.Run("Only the first time each turn", func(t *testing.T) {
+		g := board(t, side{field: cards([]string{"Erdwal Illuminator"}, lands), hand: many(2, "Thraben Inspector"), lib: lib}, side{})
+		for i := range 2 {
+			pick(t, g, "Thraben Inspector")
+			settle(t, g)
+			want(t, "clues", zone(g, Battlefield, "Clue Token"), 2+i)
+		}
+	})
+	t.Run("Only what opponents play", func(t *testing.T) {
+		for p, used := range []int{1, 0} {
+			x := []side{{field: lands, hand: []string{"Grizzly Bears"}}, {}}
+			x[p].field = cards(x[p].field, []string{"Uphill Battle"})
+			g := board(t, x[0], x[1])
+			pick(t, g, "Grizzly Bears")
+			settle(t, g)
+			want(t, "Uphill Battle", len(g.S.Field), 22)
+			if c := cardIn(t, g.S, "Grizzly Bears"); c.Tapped != (used == 0) {
+				t.Errorf("with Uphill Battle on side %d the bears are tapped: %v", p, c.Tapped)
+			}
+		}
+	})
+	t.Run("Only modular", func(t *testing.T) {
+		g := board(t, side{field: cards([]string{"Zabaz, the Glimmerwasp", "Glorious Anthem", "Grizzly Bears"}, lands), hand: []string{"Battlegrowth", "Arcbound Worker", "Lightning Bolt"}}, side{})
+		pick(t, g, "Battlegrowth", "Grizzly Bears")
+		settle(t, g)
+		want(t, "not modular", cardIn(t, g.S, "Grizzly Bears").Counters["P1P1"], 1)
+		pick(t, g, "Arcbound Worker")
+		settle(t, g)
+		pick(t, g, "Lightning Bolt", "Arcbound Worker")
+		settle(t, g, "Zabaz", "Yes")
+		want(t, "modular", cardIn(t, g.S, "Zabaz, the Glimmerwasp").Counters["P1P1"], 2)
+	})
+	t.Run("Only an opponent's doing", func(t *testing.T) {
+		g := board(t, side{field: cards([]string{"Merfolk Looter"}, lands), hand: []string{"Obstinate Baloth"}, lib: lib}, side{})
+		pick(t, g, "Merfolk Looter")
+		settle(t, g, "Obstinate Baloth")
+		want(t, "own discard", zone(g, Graveyard, "Obstinate Baloth"), 1)
+		g = board(t, side{field: lands, hand: []string{"Mind Rot"}}, side{hand: []string{"Obstinate Baloth", "Island"}})
+		pick(t, g, "Mind Rot", "Bob")
+		settle(t, g)
+		want(t, "Bob's discard", zone(g, Battlefield, "Obstinate Baloth"), 1)
+	})
+	t.Run("The third die, not a die that shows three", func(t *testing.T) {
+		g := board(t, side{field: cards([]string{"Resolute Veggiesaur"}, lands, many(4, "Island")), hand: many(4, "Contact Other Plane"), lib: lib}, side{})
+		for i := range 4 {
+			pick(t, g, "Contact Other Plane")
+			settle(t, g)
+			want(t, "dice", cardIn(t, g.S, "Resolute Veggiesaur").Counters["P1P1"], i/2)
+		}
+	})
+	t.Run("Its own damage, not that of whatever attacks beside it", func(t *testing.T) {
+		g := board(t, side{field: []string{"Spinneret and Spiderling", "Colossal Dreadmaw"}, lib: lib}, side{})
+		attackAt(t, g, "Spinneret and Spiderling", "", "Colossal Dreadmaw", "")
+		to(t, g, 4, Main1)
+		want(t, "damage", g.S.Players[1].Life, 13)
+		want(t, "Spinneret", zone(g, Exile, "Island"), 0)
+	})
+	t.Run("As it resolves, not when it is countered", func(t *testing.T) {
+		for name, z := range map[string]Zone{"Island": Exile, "Counterspell": Graveyard} {
+			g := board(t, side{field: cards([]string{"Goliath Daydreamer"}, lands), hand: []string{"Lightning Bolt", name}}, side{})
+			g.SetFull(0, true)
+			pick(t, g, "Lightning Bolt", "Bob")
+			if name == "Counterspell" {
+				for i := 0; i < 4 && len(g.S.Stack) > 0 && g.D.Player != 0; i++ {
+					do(t, g, "Pass")
+				}
+				pick(t, g, "Counterspell")
+				if g.D.Kind != "priority" {
+					pick(t, g, "Lightning Bolt")
+				}
+			}
+			settle(t, g)
+			want(t, "Daydreamer and "+name, zone(g, z, "Lightning Bolt"), 1)
+		}
+	})
+}
+
+// What a creature was when it died counts, not the card in the graveyard.
+func TestAsItDied(t *testing.T) {
+	for _, x := range []struct {
+		name string
+		n    int
+		got  func(g *Game) int
+	}{
+		{"Hangarback Walker", 3, func(g *Game) int { return count(g, Battlefield, "Thopter Token") }},
+		{"Arcbound Ravager", 3, func(g *Game) int { return cardIn(t, g.S, "Ornithopter").Counters["P1P1"] }},
+		{"Conclave Mentor", 6, func(g *Game) int { return g.S.Players[0].Life - 20 }}, // a 2/2, and the Anthem
+	} {
+		g := board(t, side{field: cards([]string{x.name, "Ornithopter", "Glorious Anthem"}, many(4, "Swamp")), hand: []string{"Murder"}}, side{})
+		g = with(g, t, x.name, func(c *Card) { c.Counters = map[string]int{"P1P1": 3} })
+		pick(t, g, "Murder", x.name)
+		settle(t, g, "Yes")
+		want(t, x.name, x.got(g), x.n)
+	}
+	// Modular creatures arrive with their counters.
+	g := board(t, side{field: many(4, "Swamp"), hand: []string{"Arcbound Worker"}}, side{})
+	pick(t, g, "Arcbound Worker")
+	settle(t, g)
+	want(t, "Arcbound Worker", count(g, Battlefield, "Arcbound Worker"), 1)
+}
+
+// "You" is whoever casts it, whatever and whoever it is aimed at.
+func TestOpponentsLife(t *testing.T) {
+	bob := side{full: true, field: cards(many(3, "Island"), many(3, "Mountain"), many(3, "Plains")), hand: []string{"Jeskai Revelation"}, lib: many(9, "Island")}
+	g := board(t, side{field: many(3, "Mountain"), hand: []string{"Lightning Bolt"}, full: true}, bob)
+	pick(t, g, "Lightning Bolt", "Bob")
+	for g.D.Player != 1 {
+		do(t, g, "Pass")
+	}
+	pick(t, g, "Jeskai Revelation", "Lightning Bolt", "Ann")
+	settle(t, g)
+	want(t, "Ann", g.S.Players[0].Life, 16)
+	want(t, "Bob", g.S.Players[1].Life, 24)
+}
