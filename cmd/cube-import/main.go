@@ -39,6 +39,7 @@ type cobra struct {
 
 func main() {
 	out := flag.String("out", "data/cubes.json", "the file to change")
+	mark := flag.Bool("mark", false, "mark the cards that can lead a deck in packs; a cube that is imported again stays as it is")
 	flag.Parse()
 	log.SetFlags(0)
 	if flag.NArg() != 1 {
@@ -96,6 +97,7 @@ func main() {
 		c.Score = append(c.Score, place[n])
 	}
 
+	c.Mark = *mark || slices.ContainsFunc(data.Cubes(), func(x *limited.Cube) bool { return x.Code == c.Code && x.Mark })
 	cubes := slices.DeleteFunc(data.Cubes(), func(x *limited.Cube) bool { return x.Code == c.Code })
 	cubes = append(cubes, c)
 	slices.SortFunc(cubes, func(a, b *limited.Cube) int { return strings.Compare(a.Name, b.Name) })

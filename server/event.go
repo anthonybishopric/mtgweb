@@ -37,12 +37,13 @@ type cubeInfo struct {
 	Name string `json:"name"`
 	From string `json:"from"`
 	Size int    `json:"size"`
+	Mark bool   `json:"mark,omitempty"`
 }
 
 func (s *Server) handleCubes(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	out := []cubeInfo{}
 	for _, x := range data.Cubes() {
-		out = append(out, cubeInfo{x.Code, x.Name, x.From, len(x.Cards)})
+		out = append(out, cubeInfo{x.Code, x.Name, x.From, len(x.Cards), x.Mark})
 	}
 	reply(w, out, nil)
 }
@@ -83,6 +84,7 @@ type eventView struct {
 	Cards   map[string]*limited.Card `json:"cards"` // by set, "|" and name, for the drafting AI
 	Seats   []string                 `json:"seats"`
 	Format  limited.Format           `json:"format"`
+	Mark    bool                     `json:"mark,omitempty"`  // see limited.Cube
 	Given   int                      `json:"given"`           // cards of the pool that were not picked
 	Leads   [][]engine.Lead          `json:"leads,omitempty"` // the commanders of each seat, once they are known
 	Matches []limited.Match          `json:"matches"`
@@ -106,6 +108,9 @@ func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 		x := setInfo{Code: c, Name: s.setName(c)}
 		if y := s.sets[c]; y != nil {
 			x.Date = y.Date
+		}
+		if y := s.cubes[c]; y != nil && y.Mark {
+			v.Mark = true
 		}
 		v.Sets = append(v.Sets, x)
 	}

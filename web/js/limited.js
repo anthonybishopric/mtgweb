@@ -122,9 +122,11 @@ export function limited({ screen, title: setTitle }) {
     };
     const search = h('input', { type: 'search', placeholder: 'Name or year', 'aria-label': 'Search sets', oninput: () => { query = search.value; draw(); } });
     const boosters = h('div.from', null, search, list, h('details', null, h('summary', null, 'Mix sets'), others));
+    const marked = h('li', { hidden: !by[cube]?.mark }, 'Cards that can lead your deck are marked in the packs.');
     const cubeList = h('div.from', null, h('div.sets', { role: 'radiogroup', 'aria-label': 'Cube' }, ...cubes.map(c => h('label.set', null,
-      h('input', { type: 'radio', name: 'cube', value: c.code, checked: c.code === cube, onchange: () => { cube = c.code; } }), h('b', null, c.name), h('span', null, `${c.size} cards`)))),
-    h('ul.muted', null, h('li', null, 'Three packs of 20 cards. Each holds at least two commanders when it is opened, and cards that can lead your deck are marked. You take two cards at a time.'),
+      h('input', { type: 'radio', name: 'cube', value: c.code, checked: c.code === cube, onchange: () => { cube = c.code; marked.hidden = !c.mark; } }), h('b', null, c.name), h('span', null, `${c.size} cards`)))),
+    h('ul.muted', null, h('li', null, 'Three packs of 20 cards. Each holds at least two commanders when it is opened. You take two cards at a time.'),
+      marked,
       h('li', null, 'Your deck is 60 cards and your commander. Any card may go in, but basic lands have to be of your commander’s colors.'),
       h('li', null, 'Two commanders can lead together if each has one color or none, or if a card says so, such as a Doctor’s companion.'),
       h('li', null, 'Everybody also gets Command Tower, Commander’s Sphere and The Prismatic Piper.')),
@@ -192,7 +194,7 @@ export function limited({ screen, title: setTitle }) {
     go1.disabled = true;
     // With one card to take, a double click takes it.
     const cards = e.pack.map((p, i) => cardButton(printed(face(p.n), e.cards[p.s + '|' + p.n].art), { ondblclick: () => { if (n === 1) { pick(i); take(); } }, onclick: () => pick(i) }, e.cards[p.s + '|' + p.n].rarity));
-    if (e.format.leads) cards.forEach((el, i) => {
+    if (e.mark) cards.forEach((el, i) => {
       const { leads } = e.cards[e.pack[i].s + '|' + e.pack[i].n];
       if (leads) el.append(h('span.may-lead', { title: leads === 2 ? 'Can lead your deck together with a commander' : 'Can be your commander' }, leads === 2 ? 'Background' : 'Commander'));
     });

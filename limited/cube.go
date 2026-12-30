@@ -22,6 +22,7 @@ type Cube struct {
 	Score []int    `json:"score"`           // how early to pick them, 0 to 100
 	Leads []string `json:"leads"`           // the cards that packs are seeded with
 	Given []string `json:"given,omitempty"` // what everybody has from the start
+	Mark  bool     `json:"mark,omitempty"`  // whether the cards that can lead a deck are marked in packs
 }
 
 const (
