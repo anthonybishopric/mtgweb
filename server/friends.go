@@ -116,16 +116,17 @@ type lobby struct {
 	code string
 	rev  int // of what was read from the store, or -1
 
-	mu      sync.Mutex
-	kind    string       // of the decks
-	long    bool         // see meta
-	seats   [8]lobbySeat // of which there are fewer unless they draft, see room
-	of      string       // the set or cube to draft
-	pod     string       // the draft that they went to last
-	game    string       // that they play now
-	in      []string     // who does
-	watches map[*watch]bool
-	used    time.Time
+	mu       sync.Mutex
+	kind     string       // of the decks
+	long     bool         // see meta
+	friendly bool         // likewise
+	seats    [8]lobbySeat // of which there are fewer unless they draft, see room
+	of       string       // the set or cube to draft
+	pod      string       // the draft that they went to last
+	game     string       // that they play now
+	in       []string     // who does
+	watches  map[*watch]bool
+	used     time.Time
 }
 
 type lobbySeat struct {
@@ -143,18 +144,19 @@ type watch struct {
 }
 
 type lobbyView struct {
-	T     string       `json:"t"` // lobby, or why there is none: full, gone, draft for those who went to it, or started for others
-	Title string       `json:"title,omitempty"`
-	In    []string     `json:"in,omitempty"` // who went to the draft that has started
-	Code  string       `json:"code,omitempty"`
-	Kind  string       `json:"kind,omitempty"`
-	Long  bool         `json:"long,omitempty"`
-	You   int          `json:"you"`
-	Seats []*seatState `json:"seats"` // nil where nobody sits
-	Of    string       `json:"of,omitempty"`
-	Pod   string       `json:"pod,omitempty"`
-	Game  string       `json:"game,omitempty"`
-	Busy  bool         `json:"busy,omitempty"` // the others play a game that this one is not in
+	T        string       `json:"t"` // lobby, or why there is none: full, gone, draft for those who went to it, or started for others
+	Title    string       `json:"title,omitempty"`
+	In       []string     `json:"in,omitempty"` // who went to the draft that has started
+	Code     string       `json:"code,omitempty"`
+	Kind     string       `json:"kind,omitempty"`
+	Long     bool         `json:"long,omitempty"`
+	Friendly bool         `json:"friendly,omitempty"`
+	You      int          `json:"you"`
+	Seats    []*seatState `json:"seats"` // nil where nobody sits
+	Of       string       `json:"of,omitempty"`
+	Pod      string       `json:"pod,omitempty"`
+	Game     string       `json:"game,omitempty"`
+	Busy     bool         `json:"busy,omitempty"` // the others play a game that this one is not in
 }
 
 type seatState struct {
@@ -227,7 +229,7 @@ func (l *lobby) view(player string) lobbyView {
 		}
 		return lobbyView{T: "started", Kind: l.kind, Of: l.of, Long: l.long}
 	}
-	v := lobbyView{T: "lobby", Code: l.code, Kind: l.kind, Long: l.long, You: l.seat(player), Seats: make([]*seatState, l.room()), Of: l.of}
+	v := lobbyView{T: "lobby", Code: l.code, Kind: l.kind, Long: l.long, Friendly: l.friendly, You: l.seat(player), Seats: make([]*seatState, l.room()), Of: l.of}
 	if v.You < 0 {
 		return lobbyView{T: "gone"}
 	}
@@ -269,14 +271,15 @@ func (l *lobby) sit(p *store.Player) bool {
 
 // savedLobby is a lobby in the store.
 type savedLobby struct {
-	Kind  string      `json:"kind"`
-	Long  bool        `json:"long,omitempty"`
-	Of    string      `json:"of,omitempty"`
-	Pod   string      `json:"pod,omitempty"`
-	Game  string      `json:"game,omitempty"`
-	In    []string    `json:"in,omitempty"`
-	Used  time.Time   `json:"used"`
-	Seats []savedSeat `json:"seats"`
+	Kind     string      `json:"kind"`
+	Long     bool        `json:"long,omitempty"`
+	Friendly bool        `json:"friendly,omitempty"`
+	Of       string      `json:"of,omitempty"`
+	Pod      string      `json:"pod,omitempty"`
+	Game     string      `json:"game,omitempty"`
+	In       []string    `json:"in,omitempty"`
+	Used     time.Time   `json:"used"`
+	Seats    []savedSeat `json:"seats"`
 }
 
 // sent is as for a lobby.
@@ -294,7 +297,7 @@ type savedSeat struct {
 }
 
 func (l *lobby) save() ([]byte, error) {
-	v := savedLobby{Kind: l.kind, Long: l.long, Of: l.of, Pod: l.pod, Game: l.game, In: l.in, Used: l.used}
+	v := savedLobby{Kind: l.kind, Long: l.long, Friendly: l.friendly, Of: l.of, Pod: l.pod, Game: l.game, In: l.in, Used: l.used}
 	for _, x := range l.seats {
 		v.Seats = append(v.Seats, savedSeat{x.player, x.name, x.avatar, x.deck, x.left, x.player != "" && l.here(x.player)})
 	}
@@ -308,7 +311,7 @@ func (l *lobby) load(b []byte, started time.Time) error {
 	if err := json.Unmarshal(b, &v); err != nil {
 		return err
 	}
-	l.kind, l.long, l.of, l.pod, l.game, l.in, l.used = v.Kind, v.Long, v.Of, v.Pod, v.Game, v.In, v.Used
+	l.kind, l.long, l.friendly, l.of, l.pod, l.game, l.in, l.used = v.Kind, v.Long, v.Friendly, v.Of, v.Pod, v.Game, v.In, v.Used
 	l.seats = [8]lobbySeat{}
 	for i, x := range v.Seats[:min(len(v.Seats), len(l.seats))] {
 		if x.Here && x.Left.Before(started) {
@@ -623,7 +626,7 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 				if in.Of == "" {
 					in.Of = l.of
 				}
-				if err := l.set(in.Kind, in.Of, l.long); err != nil {
+				if err := l.set(in.Kind, in.Of, l.long, l.friendly); err != nil {
 					return err
 				}
 			}
@@ -666,9 +669,9 @@ func (s *Server) titled(v lobbyView) lobbyView {
 	return v
 }
 
-// set changes what is played, and whether at leisure. Nobody is ready for that yet.
-func (l *lobby) set(kind, of string, long bool) error {
-	if l.kind == kind && l.of == of && l.long == long || l.game != "" {
+// set changes what is played, and how. Nobody is ready for that yet.
+func (l *lobby) set(kind, of string, long, friendly bool) error {
+	if l.kind == kind && l.of == of && l.long == long && l.friendly == friendly || l.game != "" {
 		return nil
 	}
 	if at := l.taken(); kind != kindDraft && len(at) > engine.MaxPlayers {
@@ -680,7 +683,7 @@ func (l *lobby) set(kind, of string, long bool) error {
 		}
 		l.seats = here
 	}
-	l.kind, l.of, l.long = kind, of, long
+	l.kind, l.of, l.long, l.friendly = kind, of, long, friendly
 	for i := range l.seats {
 		l.seats[i].deck = ""
 	}
@@ -702,14 +705,15 @@ func (s *Server) handleQuitLobby(w http.ResponseWriter, r *http.Request, p *stor
 // The game starts when everybody is ready.
 func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	var in struct {
-		Kind  string
-		Of    *string // the set or cube to draft
-		Look  bool    // and change nothing
-		Long  *bool
-		Ready *struct{ Deck string }
-		Start bool // a long draft, with the computer in the empty seats
-		Free  *int
-		Close bool // for everybody
+		Kind     string
+		Of       *string // the set or cube to draft
+		Look     bool    // and change nothing
+		Long     *bool
+		Friendly *bool
+		Ready    *struct{ Deck string }
+		Start    bool // a long draft, with the computer in the empty seats
+		Free     *int
+		Close    bool // for everybody
 	}
 	if err := read(w, r, &in); err != nil {
 		reply(w, nil, err)
@@ -730,12 +734,14 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 		case l.game != "":
 			return fail("a game is still going")
 		case in.Long != nil:
-			return l.set(l.kind, l.of, *in.Long)
+			return l.set(l.kind, l.of, *in.Long, l.friendly)
+		case in.Friendly != nil:
+			return l.set(l.kind, l.of, l.long, *in.Friendly)
 		case in.Of != nil:
 			if s.cubes[*in.Of] == nil && (s.sets[*in.Of] == nil || !s.sets[*in.Of].Draftable()) {
 				return fail("there is no such set")
 			}
-			return l.set(l.kind, *in.Of, l.long)
+			return l.set(l.kind, *in.Of, l.long, l.friendly)
 		case in.Free != nil:
 			i := *in.Free
 			if i < 0 || i >= len(l.seats) || l.seats[i].player == "" || i == me {
@@ -764,7 +770,7 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 			if !goodKind(in.Kind) {
 				return fail("bad request")
 			}
-			return l.set(in.Kind, l.of, l.long)
+			return l.set(in.Kind, l.of, l.long, l.friendly)
 		}
 		if l.kind == kindDraft {
 			if in.Ready.Deck != "" && l.of == "" {
@@ -795,7 +801,7 @@ func (s *Server) handleLobby(w http.ResponseWriter, r *http.Request, p *store.Pl
 // startFriends starts the game of a lobby where everybody is ready.
 func (s *Server) startFriends(l *lobby) error {
 	var seats []engine.Seat
-	m := meta{AI: -1, For: "friends", Long: l.long}
+	m := meta{AI: -1, For: "friends", Long: l.long, Friendly: l.friendly}
 	var ref []string // the decks, and the lobby
 	at := l.taken()
 	for _, i := range at {

@@ -114,8 +114,11 @@ func (s *Seat) picture(name string, used map[string]int) string {
 	return l[(used[name]-1)%len(l)]
 }
 
-func NewGame(db *DB, seed uint64, seats []Seat) *Game {
+func NewGame(db *DB, seed uint64, seats []Seat, options ...func(*State)) *Game {
 	s := &State{Winner: -1, Rng: seed, Setup: len(seats), NextItem: 1, Phase: Untap, Players: make([]Player, len(seats))}
+	for _, f := range options {
+		f(s)
+	}
 	g := &Game{DB: db, S: s}
 	for p, seat := range seats {
 		if seat.Life == 0 {
@@ -146,6 +149,9 @@ func NewGame(db *DB, seed uint64, seats []Seat) *Game {
 	g.advance()
 	return g
 }
+
+// Friendly is an option of a game in which the first mulligan is free for everybody.
+func Friendly(s *State) { s.Friendly = true }
 
 // identity is what stands in for a commander's colour identity in a game that
 // is played without commanders: the colours of everything in the deck.
@@ -476,8 +482,10 @@ func (g *Game) openingHand() {
 	}
 	p := turns[len(turns)-s.Setup]
 	pl := &s.Players[p]
+	free := ternary(s.Friendly || len(s.Players) > 2, 1, 0)
 	if pl.Mulligans < 6 {
-		a := g.ask(Decision{Player: p, Kind: "mulligan", Prompt: "Keep this hand?", Min: 1, Max: 1, Options: []Option{{Label: "Keep"}, {Label: "Mulligan"}}})
+		again := ternary(pl.Mulligans < free, "Free mulligan", "Mulligan")
+		a := g.ask(Decision{Player: p, Kind: "mulligan", Prompt: "Keep this hand?", Min: 1, Max: 1, Options: []Option{{Label: "Keep"}, {Label: again}}})
 		if a.Picks[0] == 1 {
 			pl.Mulligans++
 			for len(pl.Hand) > 0 {
@@ -488,7 +496,7 @@ func (g *Game) openingHand() {
 			return
 		}
 	}
-	if n := pl.Mulligans - ternary(len(s.Players) > 2, 1, 0); n > 0 { // the first is free with several opponents
+	if n := pl.Mulligans - free; n > 0 {
 		for _, id := range g.chooseCards(p, pl.Hand, n, n, "bottom", "Put cards on the bottom of your library", true) {
 			g.put(id, Library, true)
 		}

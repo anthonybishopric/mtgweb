@@ -55,10 +55,14 @@ export async function friend({ screen, current, onLeave, title }, code) {
     }) });
     return { k, input, el: h('label.starter', null, input, h('b', null, name), h('span', null, what)) };
   });
-  const long = h('input', { type: 'checkbox', id: 'long', onchange: guard(async () => {
-    const want = asked = long.checked;
-    try { await change({ long: want }); } finally { asked = null; if (now) long.checked = !!now.long; }
-  }) });
+  const box = key => {
+    const e = h('input', { type: 'checkbox', id: key, onchange: guard(async () => {
+      const want = asked = e.checked;
+      try { await change({ [key]: want }); } finally { asked = null; if (now) e.checked = !!now[key]; }
+    }) });
+    return e;
+  };
+  const long = box('long'), friendly = box('friendly');
   const deck = h('select', { id: 'deck', onchange: () => { chosen[now.kind] = deck.value; setSetting('friendDecks', chosen); } });
   const deckLabel = h('label', { htmlFor: 'deck' }, 'Your deck'), note = h('p.muted');
   // What to draft, which is the same for all.
@@ -129,9 +133,11 @@ export async function friend({ screen, current, onLeave, title }, code) {
       if (was && asked !== v.kind) toast(`The game is now ${KINDS[v.kind][0]}`);
     }
     if (was && !was.long !== !v.long && asked !== !!v.long) toast(`Longplay is now ${v.long ? 'on' : 'off'}`);
+    if (was && !was.friendly !== !v.friendly && asked !== !!v.friendly) toast(`The first mulligan is ${v.friendly ? 'now free' : 'no longer free'}`);
     long.checked = !!v.long;
+    friendly.checked = !!v.friendly;
     const going = !!(v.game || v.busy), ready = mine().ready, n = others().length + 1;
-    long.disabled = going;
+    long.disabled = friendly.disabled = going;
     radios.forEach(r => { r.input.checked = r.k === v.kind; r.input.disabled = going; });
     invite.hidden = n === v.seats.length;
     deck.disabled = ready || going;
@@ -195,7 +201,8 @@ export async function friend({ screen, current, onLeave, title }, code) {
   if (first.t !== 'lobby') { show(first); return; }
   // Who opened the lobby begins with what to play, and who was invited with being ready for it.
   const settings = [h('h2', null, 'What to play'), h('p.muted', null, 'Two to four can play, or up to eight draft. Anyone here can change this.'), h('div.starters', null, ...radios.map(r => r.el)),
-    h('label.starter.long', null, long, longName, longWhat), ofLabel, of];
+    h('label.starter.long', null, long, longName, longWhat),
+    h('label.starter.long', null, friendly, h('b', null, 'Free first mulligan'), h('span', null, 'Your first new hand costs no card. With three or four players in a game, it never does.')), ofLabel, of];
   const choice = [deckLabel, deck, note, toDraft], sitting = [seats, later, startRow, playing, busy];
   screen(h('div.sheet.mid.lobby', null, h('header.bar', null, heading,
     btn('Leave', async () => {

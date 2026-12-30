@@ -362,6 +362,7 @@ func TestLongDraft(t *testing.T) {
 	ann.must("POST", "/api/lobby", map[string]any{"kind": kindDraft, "of": draftable()}, &v)
 	at := "/api/lobby/" + v.Code
 	ann.must("POST", at, map[string]any{"long": true}, nil)
+	ann.must("POST", at, map[string]any{"friendly": true}, nil)
 	for _, b := range []*browser{bob, cat} {
 		b.must("POST", at+"/enter", map[string]any{}, nil)
 		v = lobbyView{}
@@ -512,8 +513,8 @@ func TestLongDraft(t *testing.T) {
 	if ann.must("POST", at, yes, nil); game(ann) == "" || game(ann) != game(bob) {
 		t.Fatal("no game starts while Bob is away")
 	}
-	if rm, err := h.s.room(game(ann)); err != nil || !rm.meta.Long || rm.meta.AI >= 0 {
-		t.Errorf("not a long game between people: %+v %v", rm.meta, err)
+	if rm, err := h.s.room(game(ann)); err != nil || !rm.meta.Long || rm.meta.AI >= 0 || !rm.g.S.Friendly {
+		t.Errorf("not a long, friendly game between people: %+v %v", rm.meta, err)
 	}
 }
 

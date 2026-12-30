@@ -13,15 +13,16 @@ import (
 // the other seats, and the tournament that follows: three rounds in which those
 // play each other who have done equally well, so that one of the eight wins all.
 type Pod struct {
-	Event            // of everybody; the packs and pools are by seat
-	People []string  `json:"people"`          // the player in each seat, or empty for the computer
-	Events []string  `json:"events"`          // each person's own event, see Part
-	Takes  [][]int   `json:"takes"`           // what people chose of the packs in front of them, or null
-	Missed []bool    `json:"missed"`          // who did not choose in time
-	Long   bool      `json:"long,omitempty"`  // without a clock, see Line
-	Due    time.Time `json:"due"`             // when the packs move on in any case
-	Pairs  [][]Pair  `json:"pairs,omitempty"` // by round
-	Lots   []int     `json:"lots,omitempty"`  // an order drawn by lot, for want of a better one
+	Event              // of everybody; the packs and pools are by seat
+	People   []string  `json:"people"`             // the player in each seat, or empty for the computer
+	Events   []string  `json:"events"`             // each person's own event, see Part
+	Takes    [][]int   `json:"takes"`              // what people chose of the packs in front of them, or null
+	Missed   []bool    `json:"missed"`             // who did not choose in time
+	Long     bool      `json:"long,omitempty"`     // without a clock, see Line
+	Friendly bool      `json:"friendly,omitempty"` // the first mulligan of each game is free
+	Due      time.Time `json:"due"`                // when the packs move on in any case
+	Pairs    [][]Pair  `json:"pairs,omitempty"`    // by round
+	Lots     []int     `json:"lots,omitempty"`     // an order drawn by lot, for want of a better one
 	// Without a clock nobody waits for the whole table: whoever has chosen passes the
 	// pack on, and it lines up at the next seat. These are the packs at each seat, the
 	// next one to choose from first, instead of Packs.

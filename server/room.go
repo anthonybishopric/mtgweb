@@ -27,6 +27,8 @@ type meta struct {
 	Ref    string   `json:"ref,omitempty"` // which of that purpose's things it belongs to
 	// Long is a game that people play when they have time, so nobody loses because they are away.
 	Long bool `json:"long,omitempty"`
+	// Friendly is a game in which the first mulligan is free even with one opponent.
+	Friendly bool `json:"friendly,omitempty"`
 }
 
 // purposes are the reasons a game is played for. Each is told the result once the
@@ -70,7 +72,11 @@ type conn struct {
 }
 
 func (s *Server) newGame(m meta, seats []engine.Seat) (string, error) {
-	g := engine.NewGame(s.cards.DB, newSeed(), seats)
+	var options []func(*engine.State)
+	if m.Friendly {
+		options = append(options, engine.Friendly)
+	}
+	g := engine.NewGame(s.cards.DB, newSeed(), seats, options...)
 	b, err := g.Save()
 	if err != nil {
 		return "", err

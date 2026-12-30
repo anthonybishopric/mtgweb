@@ -191,6 +191,7 @@ func (s *Server) startPod(l *lobby) error {
 	if err != nil {
 		return userError{err}
 	}
+	p.Friendly = l.friendly
 	if p.Long = l.long; p.Long {
 		p.Line(s.limitedCard)
 	}
@@ -337,7 +338,7 @@ func (s *Server) ready(x *pod, seat int, on, alone bool) error {
 		y := x.p.Seats[i]
 		seats[k] = engine.Seat{Name: y.Name, Deck: y.Deck, Leads: y.Leads, Life: x.p.Format().Life, Art: x.p.Pictures(i, data.Pictures())}
 	}
-	t := meta{Player: who, AI: -1, For: "pod", Ref: x.id, Long: x.p.Long}
+	t := meta{Player: who, AI: -1, For: "pod", Ref: x.id, Long: x.p.Long, Friendly: x.p.Friendly}
 	if foe == "" { // who always comes second
 		t.Player[1], t.AI = who[0], 1
 	}

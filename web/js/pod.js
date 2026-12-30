@@ -30,7 +30,7 @@ export async function pod(page, id) {
 
   const clock = h('b'), who = h('span', { role: 'status' });
   const status = h('span.table-status', null, clock, who);
-  const idle = h('ul', { role: 'status' }); // whom one waits for
+  const idle = h('div'); // the others, while there is nothing to pick from
   const beat = () => {
     if (ends != null) {
       const s = Math.max(0, Math.ceil((ends - performance.now()) / 1000));
@@ -48,7 +48,7 @@ export async function pod(page, id) {
     who.textContent = v.took && slow.length ? ` · Waiting for ${list(slow)}` : '';
     const more = (v.seats[v.you].packs || 1) - 1;
     if (more) who.textContent = ` · ${more} more pack${more > 1 ? 's' : ''} waiting for you`;
-    idle.replaceChildren(...v.seats.filter((x, i) => x.busy && i !== v.you).map(x => h('li', null, h('b', null, x.name), ` has ${x.packs} pack${x.packs === 1 ? '' : 's'} to pick from${x.here ? ' and is here now' : ''}.`)));
+    if (v.long && !v.draft.pack) idle.replaceChildren(others(v));
     const at = `${v.draft.pool.length} ${v.draft.pack?.length || 0}`;
     if (at === have) return; // the same pack, which stays as it is
     have = at;
@@ -69,6 +69,13 @@ export async function pod(page, id) {
 
   const name = (v, i) => v.seats[i].name + (i === v.you ? ' (you)' : '');
   const face = (v, i) => { const a = avatar(); dress(a, v.seats[i].avatar || '', v.seats[i].name); return a; };
+  /** Everybody else at the table, in the order that they sit in, and what they do while there is no pack for this player. */
+  const others = v => h('table.standings', null, h('thead', null, h('tr', null, h('th', null, 'Player'), h('th', null, 'Status'))),
+    h('tbody', null, ...v.seats.slice(1).map((_, k) => {
+      const i = (v.you + k + 1) % v.seats.length, x = v.seats[i];
+      return h('tr', null, h('td', null, h('span.one', null, face(v, i), h('span', null, x.name, h('small', null, !x.person ? ' computer' : x.here ? ' here' : ' away')))),
+        h('td', null, x.packs ? h('b', null, `Picking from ${x.packs} pack${x.packs > 1 ? 's' : ''}`) : h('span.muted', null, 'Waiting for a pack')));
+    })));
   const lead = x => (x.leads || []).map(l => l.name).join(' and ');
   const alone = h('div.buttons');
 

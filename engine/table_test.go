@@ -220,12 +220,31 @@ func TestSecrets(t *testing.T) {
 	}
 }
 
+func TestFriendlyMulligan(t *testing.T) {
+	seats := []Seat{{Name: "Ann", Deck: many(40, "Forest")}, {Name: "Bob", Deck: many(40, "Forest")}}
+	db := round(t, side{}).DB
+	g := NewGame(db, 3, seats, Friendly)
+	first := g.S.Active
+	do(t, g, "Free mulligan")
+	do(t, g, "Mulligan") // the second one costs a card
+	do(t, g, "Keep")
+	want(t, "cards to put back", g.D.Min, 1)
+	do(t, g, "Forest")
+	do(t, g, "Free mulligan")
+	do(t, g, "Keep")
+	want(t, "the first hand", hand(g, first), 6)
+	want(t, "the second hand", hand(g, 1-first), 7)
+	if l := NewGame(db, 3, seats).D.Options[1].Label; l != "Mulligan" {
+		t.Errorf("without the option there is a %q", l)
+	}
+}
+
 func TestLongTableStart(t *testing.T) {
 	g := NewGame(round(t, side{}).DB, 3, []Seat{{Name: "Ann", Deck: many(40, "Forest")}, {Name: "Bob", Deck: many(40, "Forest")}, {Name: "Cat", Deck: many(40, "Forest")}})
 	first := g.S.Active
 	want(t, "who decides first", g.D.Player, first)
-	do(t, g, "Mulligan")
-	do(t, g, "Keep") // the first one is free
+	do(t, g, "Free mulligan")
+	do(t, g, "Keep")
 	want(t, "next", g.D.Player, (first+1)%3)
 	do(t, g, "Keep", "Keep")
 	to(t, g, 1, Main1)

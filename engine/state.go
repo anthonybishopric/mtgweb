@@ -339,8 +339,9 @@ type State struct {
 	Priority int       `json:"prio"`
 	Passes   int       `json:"passes"`
 	Phase    Phase     `json:"phase"`
-	Began    bool      `json:"began"` // the phase's own action has been done
-	Setup    int       `json:"setup"` // players still to keep an opening hand
+	Began    bool      `json:"began"`              // the phase's own action has been done
+	Setup    int       `json:"setup"`              // players still to keep an opening hand
+	Friendly bool      `json:"friendly,omitempty"` // the first mulligan is free, as it always is with several opponents
 	Players  []Player  `json:"players"`
 	Cards    []Card    `json:"cards"`
 	Field    []int     `json:"field"`

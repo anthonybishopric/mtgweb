@@ -1185,6 +1185,9 @@ func longplay(addr string) {
 	time.Sleep(300 * time.Millisecond)
 	js(`document.querySelector('#long').click()`)
 	wait(`document.title.startsWith('Longplay: ')`)
+	js(`document.querySelector('#friendly').click()`)
+	time.Sleep(300 * time.Millisecond)
+	wait(`document.querySelector('#friendly').checked`)
 	fmt.Println(js(`document.title`))
 	url := js(`document.querySelector('#link').value`)
 
@@ -1207,7 +1210,7 @@ func longplay(addr string) {
 	shot("long-ready")
 	wide()
 	js(`location.href='/'`)
-	wait(`location.pathname==='/'&&/Your drafts and lobbies/i.test(document.body.innerText)`)
+	wait(`location.pathname==='/'&&/In progress/i.test(document.body.innerText)`)
 	shot("long-home")
 	wide()
 
@@ -1263,6 +1266,9 @@ func longplay(addr string) {
 		fmt.Println("picks in this visit:", picks)
 		if n == 2 {
 			time.Sleep(300 * time.Millisecond)
+			if js(`document.querySelectorAll('.next .standings tbody tr').length===7&&/Picking from \d/.test(document.querySelector('.next .standings').textContent)`) != "true" {
+				fail("the others are not shown")
+			}
 			shot("long-idle")
 			wide()
 		}

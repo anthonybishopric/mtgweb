@@ -720,7 +720,7 @@ export function duel(root, gameId, { onLeave }) {
     }
     $.prompt.replaceChildren(...symbols(d.prompt));
     if (d.kind === 'mulligan') {
-      $.buttons.append(button('Keep', () => answer({ picks: [0] }), '.main'), button('Mulligan', () => answer({ picks: [1] })));
+      $.buttons.append(button('Keep', () => answer({ picks: [0] }), '.main'), button(d.options[1].label, () => answer({ picks: [1] })));
       return;
     }
     if (d.kind === 'block') {

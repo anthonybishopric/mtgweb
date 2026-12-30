@@ -100,7 +100,7 @@ cards are pointed out, not refused. The computer plays any of one's decks or a p
 
 Two to four people can play together, each against all. `/friend` opens a lobby, and its link brings in the
 others. They all see what is played, which anyone can change: Commander (their own decks or precons), drafted, adventure and
-starter decks, or decks from a Commander cube. The game starts when everybody there is ready. Lobbies are kept
+starter decks, or decks from a Commander cube. The first mulligan is free with three or more players, and for two if the lobby says so. The game starts when everybody there is ready. Lobbies are kept
 in the database for a few hours, or two weeks for longplay. With several opponents, one board is in front, and dragging their row left or right
 turns to the next. To try it alone, let the computer take the other seats of a lobby:
 

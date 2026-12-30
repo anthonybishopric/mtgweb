@@ -115,6 +115,9 @@ func TestLobby(t *testing.T) {
 	bob.must("POST", at, map[string]any{"long": true}, nil)
 	la.until("a long game", func(v lobbyView) bool { return v.Long && v.Kind == kindCommander && !v.Seats[0].Ready })
 
+	bob.must("POST", at, map[string]any{"friendly": true}, nil)
+	la.until("free mulligans", func(v lobbyView) bool { return v.Long && v.Friendly })
+
 	// Somebody who thinks again is not ready.
 	ann.must("POST", at, ready("brew:"+a.ID), nil)
 	ann.must("POST", at, ready(""), nil)
@@ -139,6 +142,9 @@ func TestLobby(t *testing.T) {
 	rm.asked, rm.left = time.Time{}, make([]time.Time, 2)
 	if _, ok := rm.claim(waits); ok || !rm.meta.Long || !rm.deserted(waits) {
 		t.Error("the win of a long game can be claimed")
+	}
+	if l := rm.g.D.Options[1].Label; l != "Free mulligan" {
+		t.Errorf("the first hand can go back with %q", l)
 	}
 	for _, p := range rm.g.S.Players {
 		if p.Life != 40 || len(p.Command) == 0 {
