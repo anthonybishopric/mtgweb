@@ -33,7 +33,7 @@ func (b *browser) upload(path string, file []byte, v any) int {
 // Somebody brings a game over from Forge, looks at it first, and plays on with it.
 func TestBring(t *testing.T) {
 	h := newHost(t)
-	ann := h.browser("Ann")
+	ann := h.adventurer("Ann")
 	file := forgetest.Save("quick save", map[string]any{
 		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 3, "isFemale": true, "gold": 1234, "shards": 56, "life": 9, "maxLife": 12,
 		"cards":     []string{"4 Shock|FDN|[12]", "1 A-The One Ring|LTR|[A-246]", "1 Fire // Ice|MH2|[290]", "2 No Such Card|XXX|[1]"},
@@ -101,6 +101,28 @@ func TestBring(t *testing.T) {
 	x := adventure.Save{Cards: map[string]int{}, Lacks: map[string]int{"Later": 2, "Never": 1}}
 	if !x.Settle(func(n string) string { return map[string]string{"Later": "Here"}[n] }) || x.Cards["Here"] != 2 || len(x.Lacks) != 1 {
 		t.Errorf("settled %+v", x)
+	}
+}
+
+// Nobody but the admin finds the adventure, in whatever way they look for it.
+func TestAdventureIsHidden(t *testing.T) {
+	h := newHost(t)
+	boss, eve := h.adventurer("Ann"), h.browser("Eve")
+	type me struct{ Adventurer, Adventure bool }
+	var a, b me
+	boss.must("POST", "/api/adventure/new", map[string]string{"starter": "Green", "hero": "human_m"}, nil)
+	boss.must("GET", "/api/me", nil, &a)
+	eve.must("GET", "/api/me", nil, &b)
+	if !a.Adventurer || !a.Adventure || b.Adventurer || b.Adventure {
+		t.Errorf("the admin is told %+v and others %+v", a, b)
+	}
+	for _, p := range []string{"new", "bring", "move", "duel", "town", "deck", "seen"} {
+		if c := eve.do("POST", "/api/adventure/"+p, map[string]any{"starter": "Green", "hero": "human_m"}, nil); c != 404 {
+			t.Errorf("%s: another gets %d", p, c)
+		}
+	}
+	if c := eve.do("GET", "/api/adventure", nil, nil); c != 404 {
+		t.Errorf("another gets %d", c)
 	}
 }
 

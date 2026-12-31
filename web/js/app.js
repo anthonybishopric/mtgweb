@@ -68,7 +68,6 @@ function tableLine(t, item, cls) {
 async function home({ screen }) {
   const me = await api('me');
   const [games, open] = await Promise.all([me.games?.length ? api('games') : [], api('waiting')]);
-  // Adventures are not ready to be shown, but those who know the address can play on.
   const adv = me.adventure ? (await api('adventure')).save : null;
   const item = (name, what, f, cls) => { const b = btn(name, f, cls); b.append(h('small', null, ...[what].flat())); return b; };
   screen(h('div.sheet.home', null,
@@ -86,6 +85,11 @@ async function home({ screen }) {
       item('Commander cube draft', 'Draft a Commander deck from a cube.', () => go('/commander')),
       item('Constructed Commander', 'Your own decks and precons, against the computer.', () => go('/constructed')),
       item('60-card constructed', 'Your own and tournament decks, against the computer.', () => go('/sixty'))),
+    // Only for the admin until it is ready; the server keeps others out.
+    ...(me.adventurer ? [h('h2', null, 'Adventure'), h('div.menu', null,
+      adv && item('Continue your adventure', `${adv.life}/${adv.max} life · ${adv.gold.toLocaleString('en')} gold · ${adv.wins} won`, () => go('/adventure')),
+      item('New adventure', 'Choose a hero and a starting deck, and set out into a new world.', () => go('/adventure/new')),
+      item('Import from Forge', 'Bring a character over from a saved game (.sav).', () => go('/adventure/import')))] : []),
     h('h2', null, 'Look back'),
     h('div.menu', null,
       item('Past drafts', 'See how your old decks did, and play with them again.', () => go('/decks')),
@@ -151,7 +155,7 @@ async function newAdventure({ screen }) {
       if (me.adventure && !confirm('This replaces your current adventure. Continue?')) return;
       await api('adventure/new', { starter, hero });
       await go('/adventure', { replace: true });
-    }, '.main'), btn('Bring one from Forge', () => go('/adventure/import')), btn('Back', () => leave('/'), '.quiet'))));
+    }, '.main'), btn('Import from Forge instead', () => go('/adventure/import'), '.quiet'), btn('Back', () => leave('/'), '.quiet'))));
 }
 
 /** Sends a saved game of Forge. With keep, it becomes the player's adventure; without, this only tells what would come of it. */
@@ -193,7 +197,7 @@ async function importAdventure({ screen }) {
     h('label', { htmlFor: 'save' }, 'A saved game (.sav)'), input,
     h('details', null, h('summary', null, 'Where Forge keeps them'), h('dl', null, ...path('Mac', '~/Library/Application Support/Forge/adventure'), ...path('Windows', '%APPDATA%\\Forge\\adventure'), ...path('Linux', '~/.forge/adventure')),
       h('p.muted', null, 'There is a folder for each world, such as Shandalar. On a Mac, press Shift-Command-G in the file dialog to go there.')),
-    result, h('div.buttons', null, btn('Back', () => leave('/adventure/new'), '.quiet'))));
+    result, h('div.buttons', null, btn('Back', () => leave('/'), '.quiet'))));
 }
 
 async function map({ screen, onLeave }) {
@@ -324,7 +328,7 @@ guard(async () => {
     { path: /^\/friend\/(\w+)$/, show: friend, title: 'Play with friends' },
     { path: /^\/adventure$/, show: map, title: 'Adventure' },
     { path: /^\/adventure\/new$/, show: newAdventure, title: 'New adventure' },
-    { path: /^\/adventure\/import$/, show: importAdventure, title: 'Bring your adventure from Forge', up: '/adventure/new' },
+    { path: /^\/adventure\/import$/, show: importAdventure, title: 'Import from Forge', up: '/' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
     { path: /^\/adventure\/town$/, show: town, title: 'Town', up: '/adventure' },
     { path: /^\/adventure\/town\/deck$/, show: page => deckScreen(page, '/adventure/town', true), title: 'Deck', up: '/adventure' },

@@ -568,8 +568,15 @@ func replay() {
 	fmt.Println("watched a replay:", js(title))
 }
 
-func adventure() {
-	js(`location.href='/adventure/new'`) // which nothing leads to yet
+func adventure(where string) {
+	if js(`document.querySelector('.home').textContent.includes('New adventure')`) == "true" {
+		fail("the adventure is shown to everybody")
+	}
+	becomeAdmin(where)
+	reload()
+	wait(`document.querySelector('.home')?.textContent.includes('Import from Forge')`)
+	shot("home-adventure")
+	click("New adventure")
 	wait(`document.querySelector('input[value=Green]')`)
 	js(`document.querySelector('input[value=Green]').click()`)
 	click("Set out")
@@ -598,7 +605,9 @@ func adventure() {
 
 // broughtOver replaces the adventure with a saved game of Forge, and turns to another of its decks.
 func broughtOver() {
-	js(`location.href='/adventure/import'`)
+	click("Menu")
+	at("/", `document.querySelector('.home')?.textContent.includes('Continue your adventure')`)
+	click("Import from Forge")
 	wait(`document.querySelector('#save')`)
 	send := func(file []byte) {
 		js(fmt.Sprintf(`(()=>{const d=new DataTransfer();d.items.add(new File([Uint8Array.from(atob('%s'),c=>c.charCodeAt(0))],'1.sav'));const i=document.querySelector('#save');i.files=d.files;i.dispatchEvent(new Event('change'));return 1})()`, base64.StdEncoding.EncodeToString(file)))
@@ -1269,7 +1278,7 @@ func main() {
 	shot("home")
 	switch flag.Arg(0) {
 	case "adventure":
-		adventure()
+		adventure(where)
 	case "admin":
 		admin(where)
 	case "commander":
@@ -1301,6 +1310,15 @@ func main() {
 }
 
 // admin looks at who plays and what, which is refused until the player is the admin.
+// becomeAdmin signs the player in with the admin's address. That needs Google, so the database is told instead.
+func becomeAdmin(where string) {
+	id := js(`fetch('/api/me').then(r=>r.json()).then(m=>m.id)`)
+	sql := `PRAGMA busy_timeout = 5000; INSERT INTO identities (issuer, subject, player, email) VALUES ('google', '1', '` + id + `', 'admin@example.com');`
+	if b, err := exec.Command("sqlite3", where, sql).CombinedOutput(); err != nil {
+		fail("%v: %s", err, b)
+	}
+}
+
 func admin(where string) {
 	at := func(path string) {
 		if err := chromedp.Run(ctx, chromedp.Evaluate(fmt.Sprintf(`history.pushState({n:1},'',%q);dispatchEvent(new PopStateEvent('popstate'))`, path), nil)); err != nil {

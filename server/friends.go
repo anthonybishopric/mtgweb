@@ -83,7 +83,7 @@ func (s *Server) seatFor(p *store.Player, name string) (seat engine.Seat, kind s
 		seat.Deck, seat.Leads, seat.Life, seat.Art = me.Deck, me.Leads, e.Format().Life, eventPictures(e, 0)
 		return seat, kind, nil
 	case name == "adventure":
-		if p.Adventure == nil {
+		if p.Adventure == nil || !s.mayAdventure(p) {
 			return seat, "", fail("start an adventure first, or choose another deck")
 		}
 		var sv adventure.Save

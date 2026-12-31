@@ -141,7 +141,7 @@ type acting struct {
 // adventure wraps a handler that changes the adventure. The reply always holds
 // the new save next to whatever the handler returns.
 func (s *Server) adventure(f func(*acting, json.RawMessage) (any, error)) http.HandlerFunc {
-	return s.user(func(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	return s.adventurer(func(w http.ResponseWriter, r *http.Request, p *store.Player) {
 		var in json.RawMessage
 		if err := read(w, r, &in); err != nil {
 			reply(w, nil, err)

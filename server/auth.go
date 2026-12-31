@@ -182,7 +182,7 @@ func (s *Server) handleAccount(w http.ResponseWriter, r *http.Request, p *store.
 
 func (s *Server) handleMe(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	games, err := s.store.OpenGames(p.ID)
-	reply(w, map[string]any{"id": p.ID, "name": p.Name, "avatar": p.Avatar, "speed": p.Speed, "guest": p.Guest(), "email": p.Email, "adventure": p.Adventure != nil, "games": games}, err)
+	reply(w, map[string]any{"id": p.ID, "name": p.Name, "avatar": p.Avatar, "speed": p.Speed, "guest": p.Guest(), "email": p.Email, "adventure": p.Adventure != nil && s.mayAdventure(p), "adventurer": s.mayAdventure(p), "games": games}, err)
 }
 
 // ---- Google
