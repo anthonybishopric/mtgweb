@@ -373,7 +373,7 @@ func init() {
 				}
 			}
 		}
-		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Abils: keys("Abilities"), Name: a.P["Name"], Need: a.P["ForgetCounter"], Follow: strings.Contains(a.P["ExileOnMoved"], "Stack")}
+		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Abils: keys("Abilities"), Name: a.P["Name"], Need: a.P["ForgetCounter"], Follow: strings.Contains(a.P["ExileOnMoved"], "Stack") || !a.P.has("ExileOnMoved") && !a.P.has("ForgetOnMoved")}
 		switch d := durations[a.P["Duration"]]; d {
 		case "host", "eothost", "hostctl":
 			if !g.onField(rc.src) {
@@ -2576,8 +2576,13 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		o.counters = map[string]int{k: g.amount(rc, a.P.or("WithCountersAmount", "1"))}
 	}
 	if v := a.P.or("AttachedTo", a.P["AttachedToPlayer"]); v != "" {
-		if rs := g.defined(rc, v); len(rs) > 0 && (rs[0].K == "p" || g.onField(rs[0])) {
-			o.att = &rs[0]
+		if rs := slices.Clone(g.defined(rc, v)); len(rs) > 0 {
+			if r := rs[0]; r.K == "c" && s.Cards[r.I].Zone == Battlefield && s.Cards[r.I].Z == r.Z+1 { // it has just been put there
+				rs[0].Z++
+			}
+			if rs[0].K == "p" || g.onField(rs[0]) {
+				o.att = &rs[0]
+			}
 		}
 	}
 	var got []Ref

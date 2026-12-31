@@ -253,6 +253,9 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		return
 	}
 	if !fizzled && !d.IsPermanent() {
+		if slices.Contains(d.Keywords, "Ascend") {
+			g.ascend(&rctx{you: it.Ctrl})
+		}
 		if it.Cast.times("Gift") > 0 {
 			g.give(it, d)
 		}

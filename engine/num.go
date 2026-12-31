@@ -348,7 +348,7 @@ func overRefs(what string) func(g *Game, rc *rctx, rs []Ref) int {
 			for _, r := range rs {
 				if r = g.asCard(r); r.K == "c" && g.refMatches(fl, r, rc) || r.K == "p" && fl.player(g, r.I, rc) {
 					n++
-				} else if r.K == "p" && len(fl.players) == 0 { // what that player has of it
+				} else if r.K == "p" && len(fl.players) == 0 && !strings.Contains(f, "Remembered") { // what that player has of it
 					x := *rc
 					x.you = r.I
 					n += g.countValid(&x, f, Battlefield)

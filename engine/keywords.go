@@ -327,6 +327,11 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 	case "Dungeon":
 		l.also = append(l.also, strings.Split(arg, ",")...)
 	case "Sunburst":
+		if len(d.Types) == 0 { // given by another card, to it is not known what
+			d.expandKeyword(l, "etbCounter:P1P1:Count$Converge:IsPresent$ Creature.Self", nth+"s")
+			d.expandKeyword(l, "etbCounter:CHARGE:Count$Converge:IsPresent$ Card.Self+nonCreature", nth+"t")
+			return
+		}
 		d.expandKeyword(l, "etbCounter:"+ternary(slices.Contains(d.Types, "Creature"), "P1P1", "CHARGE")+":Count$Converge", nth+"s")
 	case "TypeCycling":
 		if len(args) < 2 {

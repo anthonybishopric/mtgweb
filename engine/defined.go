@@ -580,7 +580,7 @@ func (g *Game) note(r Ref) *Notes {
 // named are the effects that apply to what Defined$ names even if they have
 // targets, which are then who gets it or what is counted: "target opponent gains
 // control of this creature".
-var named = map[string]bool{"GainControl": true, "CopyPermanent": true, "PutCounter": true, "RemoveCounter": true, "ChangeZone": true, "Goad": true}
+var named = map[string]bool{"GainControl": true, "CopyPermanent": true, "PutCounter": true, "RemoveCounter": true, "ChangeZone": true, "Goad": true, "Attach": true}
 
 // subjects is what an effect applies to: its targets if it has any of its own,
 // otherwise what Defined$ names, otherwise the default.
