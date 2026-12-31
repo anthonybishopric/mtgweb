@@ -3375,3 +3375,105 @@ Endbringer; me field Endbringer; do Endbringer: {T}: Endbringer ~ Bob; foe life 
 Lignify; foe field Serra Angel; me hand Travel Preparations; do > Serra; Serra Angel is 0/4; Serra Angel lacks Flying; do Travel Preparations > Serra; Serra Angel is 1/5
 Kaya, Bane of the Dead; me field Kaya, Bane of the Dead; foe field Hill Giant*2; do Kaya, Bane of the Dead: [−3] > Hill; foe exile Hill Giant; cannot Kaya, Bane of the Dead:
 Jaya, Venerated Firemage; me field Jaya, Venerated Firemage; do Jaya, Venerated Firemage: [−2] > Bob; foe life 18; cannot Jaya, Venerated Firemage:
+# One loyalty ability a turn, however many there are.
+Ichormoon Gauntlet; me field Ichormoon Gauntlet + Oko, Thief of Crowns; do Oko, Thief of Crowns: [0]; cannot Oko, Thief of Crowns:
+# Life can't change, everything is phased out until the next turn, extra turn with the gift.
+Perch Protection; me field Grizzly Bears; do > No; me tokens 4; me field Grizzly Bears
+Perch Protection; me field Grizzly Bears; me hand Shock; do > Yes; me tokens 0; me field Grizzly Bears 0; do Shock > Bob; foe life 18; me exile Perch Protection
+# Never the spell itself; copies of all the cards it has.
+Arcane Bombardment; me field Arcane Bombardment; me grave Shock; me hand Opt; do Opt ~ Yes ~ Bob ~ Shock; foe life 18; me exile Shock; me grave Opt
+# Tapping, so not new; lifelink for those with counters.
+Envoy of the Ancestors; do; cannot Envoy of the Ancestors: Outlast
+# Decayed: attack once, never block.
+Crowded Crypt; me field Crowded Crypt + Grizzly Bears; me hand Murder; do Murder > Grizzly; Crowded Crypt counters CORPSE 1; do Crowded Crypt: {4}; me tokens 1; to foe upkeep; to upkeep; to main; attack; me tokens 0
+# Activated abilities of the cards exiled with it, for Foods.
+# The small ones there as it resolves.
+Arabella, Abandoned Doll; me field Arabella, Abandoned Doll + Grizzly Bears; attack; foe life 15; me life 22
+# Attached to one of the Heroes; before the spell.
+Black Mage's Rod; me hand Shock; do; me tokens 1; Hero Token is 2/1; do Shock > Bob; foe life 17
+# Two modes.
+Titan of Industry; foe field Sol Ring; push; do Pass > Pass > Destroy & gains > Ann; foe grave Sol Ring; me life 25
+# The one named as it entered.
+Outpost Siege; me lib Forest; do ~ Khans; to upkeep; to main; do Forest; me field Forest
+Outpost Siege; me field Grizzly Bears; me hand Shock; do ~ Dragons; do Shock > Grizzly ~ Bob; foe life 19
+# With three tapped Pirates or Vehicles as one begins to cast it.
+The Indomitable; me grave The Indomitable + Shock; cannot The Indomitable
+# The second and the fifth card of a turn.
+Alandra, Sky Dreamer; me field Alandra, Sky Dreamer; me hand Ancestral Recall*2; do Ancestral Recall > Ann; me tokens 1; do Ancestral Recall > Ann; Alandra, Sky Dreamer is 8/10
+# The target before the cost, so not itself.
+Codex Shredder; me field Codex Shredder; cannot Codex Shredder: {5}
+Codex Shredder; me field Codex Shredder; me grave Shock; do Codex Shredder: {5} > Shock; me hand Shock; me grave Codex Shredder
+# The second card, whenever the first was drawn.
+Mischievous Mystic; me hand Ancestral Recall; me field Mischievous Mystic; do Ancestral Recall > Ann; me tokens 1
+# The first spell in the turn of an opponent, before it resolves.
+Wavebreak Hippocamp; me field Wavebreak Hippocamp; me hand Shock*2; to foe main; wait; rich; do Shock > Bob; me hand 2; foe life 18
+# As many as each had.
+Winds of Change; me hand Shock*3; foe hand Shock; do; me hand 3; foe hand 1
+# Untapped with two instants or sorceries in the graveyard, only those lands.
+Animist's Awakening; me lib Shock + Forest*3; me grave Shock*2; do > 4; me field Forest 3; Forest untapped
+Animist's Awakening; me lib Shock + Forest*3; do > 4; me field Forest 3; Forest tapped
+# Theirs enter tapped; one may be destroyed.
+Manglehorn; foe field Sol Ring; foe hand Mind Stone; do ~ Yes ~ Sol; foe grave Sol Ring; to foe main; rich; foe do Mind Stone; Mind Stone tapped
+# Any draw of anyone.
+Spiteful Visions; me field Spiteful Visions; me hand Ancestral Recall; do Ancestral Recall > Ann; me life 17
+# Dinosaurs among that many cards.
+Gishath, Sun's Avatar; me field Gishath, Sun's Avatar; me lib Craw Wurm + Ghalta, Primal Hunger; attack ~ Ghalta; foe life 13; me field Ghalta, Primal Hunger
+# A new creature, that is, with haste and red alone.
+Crimson Wisps; me hand Grizzly Bears; do Grizzly Bears; do > Grizzly; Grizzly Bears has Haste; me hand 1
+# Before the spell; a copy that is an artifact still.
+Saheeli, Sublime Artificer; me field Saheeli, Sublime Artificer + Craw Wurm; me hand Shock; do Shock > Bob; me tokens 1; do Saheeli, Sublime Artificer: [−2] > Servo > Craw; me field Craw Wurm
+# The second card in each opponent's turn or not, once a turn.
+The Unagi of Kyoshi Island; me field The Unagi of Kyoshi Island; foe hand Ancestral Recall; to foe main; rich; foe do Ancestral Recall > Bob; me hand 2
+# Two of them guard one another.
+Greater Auramancy; me field Greater Auramancy*2 + Glorious Anthem; me hand Disenchant; cannot Disenchant
+Greater Auramancy; me field Greater Auramancy; me hand Disenchant; do Disenchant > Auramancy; me grave Greater Auramancy
+# Before Kozilek; the one card they have.
+Kozilek, the Broken Reality; foe hand Shock; do ~ Bob; foe hand 0; me field Kozilek, the Broken Reality
+# For good; an Equipment goes on it.
+Thieving Skydiver; foe field Bonesplitter; push > Yes > 1; do Pass > Pass; me field Bonesplitter; Thieving Skydiver is 4/1
+# Twice as many, as they enter too; four times with two.
+Loading Zone; me field Loading Zone; me hand Endless One; do Endless One > 2; Endless One is 4/4
+Loading Zone; me field Loading Zone*2; me hand Endless One; do Endless One > 1; Endless One is 4/4
+# From anywhere but the hand, before the spell.
+Vega, the Watcher; me field Vega, the Watcher; me grave Think Twice; do Think Twice; me hand 2
+# By its toughness, once a turn; itself too.
+Pantlaza, Sun-Favored; me lib Hill Giant + Forest; do ~ Yes ~ cast; me field Hill Giant
+# Each may; goaded with the counters.
+Agitator Ant; me field Agitator Ant + Grizzly Bears; to end ~ Yes ~ Grizzly; Grizzly Bears is 4/4
+# Any permanent, untapped and with haste, until the end.
+Zealous Conscripts; foe field Craw Wurm; do ~ Craw; attack; foe life 11; to foe upkeep; foe field Craw Wurm
+# From the top for life, in this turn and the rest of it.
+Gwenom, Remorseless; me field Gwenom, Remorseless; me lib Shock + Forest; attack; do Forest; do Shock > Bob; foe life 14; me life 23
+# Each mode once at the most.
+Inscription of Abundance; me field Craw Wurm; do > No > gains > Ann; me life 26
+# The monarch's lands make one more.
+Regal Behemoth; poor; me field Forest*7; do; me hand 0; to foe upkeep; me hand 1
+# Seven, like it or not.
+Forced Fruition; me field Forced Fruition; foe hand Shock; to foe main; rich; foe do Shock > Bob; foe hand 8
+# New Vampires too, for good.
+Captivating Vampire; me field Captivating Vampire + Vampire of the Dire Moon*3; me hand Vampire of the Dire Moon; foe field Hill Giant; do Vampire of the Dire Moon; do Captivating Vampire: > Hill; me field Hill Giant; to foe upkeep; me field Hill Giant; Hill Giant is 4/4
+# A 1/1 changeling for its controller.
+Crib Swap; foe field Hill Giant; do > Hill; foe exile Hill Giant; foe tokens 1; Shapeshifter Token is 1/1
+# 3/3 Dragons with what is printed there.
+Astral Dragon; me field Glorious Anthem; do ~ Glorious; me tokens 2; Astral Dragon is 7/7
+# Every counter there was, and an Equipment.
+Zack Fair; me field Grizzly Bears; me hand Travel Preparations; do; Zack Fair is 1/2; do Travel Preparations > Zack; do Zack Fair: > Grizzly; Grizzly Bears is 4/4; Grizzly Bears has Indestructible
+# Back to the hand only from the battlefield.
+Ilharg, the Raze-Boar; me field Ilharg, the Raze-Boar; me hand Craw Wurm; attack ~ Yes ~ Craw; foe life 8; to foe upkeep; me hand Craw Wurm
+# One more combat, once a turn, with four types.
+Fear of Missing Out; me field Fear of Missing Out; me grave Shock + Forest + Ornithopter; attack ~ Fear; foe life 16
+# Its power then.
+Tifa Lockhart; me field Tifa Lockhart; me hand Forest*2; do Forest; Tifa Lockhart is 2/2
+# Any creature that isn't a token, one card at a time; the token goes at the next end.
+Mimic Vat; me field Mimic Vat; foe field Elvish Visionary + Hill Giant; me hand Murder*2; do Murder > Elvish ~ Yes; foe exile Elvish Visionary; do Mimic Vat:; me hand 2; me tokens 1; to foe upkeep; me tokens 0
+Mimic Vat; me field Mimic Vat; foe field Elvish Visionary + Hill Giant; me hand Murder*2; do Murder > Elvish ~ Yes; do Murder > Hill ~ Yes; foe exile Hill Giant; foe grave Elvish Visionary
+# Choices one after another, each thing goes once.
+Druid of Purification; foe field Sol Ring + Mind Stone; do ~ Sol; foe grave Sol Ring
+# Chosen as it is activated.
+Bow of Nylea; me field Bow of Nylea + Grizzly Bears; do Bow of Nylea: ~ counter ~ Grizzly; Grizzly Bears is 3/3
+# With fifteen artifact cards in the graveyard, counted on resolution.
+Mirrodin Besieged; me grave Ornithopter*15; do ~ Phyrexian; to end ~ Bob; me won
+Mirrodin Besieged; me hand Ornithopter; do ~ Mirran; do Ornithopter; me tokens 1
+# Of the type chosen; the token goes at the end.
+Molten Echoes; me hand Elvish Visionary; do ~ Elf; do Elvish Visionary; me tokens 1; me hand 2; to foe upkeep; me tokens 0
+Bolas's Citadel; me field Bolas's Citadel; me lib Shock + Forest; do Forest; do Shock > Bob; me field Forest; foe life 18; me life 19
