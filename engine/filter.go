@@ -437,6 +437,7 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		return card(func(g *Game, c *Card, _ *rctx) bool { return c.Since == g.S.Turn && c.From == zoneNames[z] })
 	}
 	if n, ok := strings.CutPrefix(p, "named"); ok {
+		n = strings.ReplaceAll(n, ";", ",") // which stands between filters
 		return func(g *Game, id int, _ *rctx) bool { return g.name(id) == n }, nil
 	}
 	if r, ok := strings.CutPrefix(p, "counters_"); ok {

@@ -435,7 +435,14 @@ func (g *Game) memo(rc *rctx, f func([]Ref) []Ref) {
 
 func (g *Game) remember(rc *rctx, rs ...Ref) {
 	if len(rs) > 0 {
-		g.memo(rc, func(m []Ref) []Ref { return append(m, rs...) })
+		g.memo(rc, func(m []Ref) []Ref { // each thing once
+			for _, r := range rs {
+				if !slices.Contains(m, r) {
+					m = append(m, r)
+				}
+			}
+			return m
+		})
 	}
 }
 

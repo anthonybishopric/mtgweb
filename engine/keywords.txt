@@ -333,6 +333,8 @@ T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Creature.Other+YouCt
 SVar:@Theirs:DB$ Bond | ValidCards$ Creature.TriggeredCard+!Paired
 # Partner
 # Partner with
+T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ @Find | TriggerDescription$ When CARDNAME enters, target player may put $1 into their hand from their library, then shuffle.
+SVar:@Find:DB$ ChangeZone | ValidTgts$ Player | Origin$ Library | Destination$ Hand | ChangeType$ Card.named$1 | ChangeNum$ 1 | Optional$ True | ShuffleNonMandatory$ True | SpellDescription$ Target player may put $1 into their hand from their library, then shuffle.
 # Friends forever
 # Choose a Background
 # Doctor's companion

@@ -5084,3 +5084,178 @@ Maul of the Skyclaves; me field Hill Giant; do ~ Hill; Hill Giant is 5/5; Hill G
 Portent; do ~ Ann ~ No; me hand 0; to foe upkeep; me hand 1
 Flickering Ward; me field Hill Giant; me hand Shock; do > Hill ~ red; cannot Shock > Hill; me field Flickering Ward; do Flickering Ward:; me hand Flickering Ward
 Dress Down; me field Serra Angel; do; me hand 1; Serra Angel lacks Flying; Serra Angel is 4/4; to end; me grave Dress Down; Serra Angel has Flying
+# Opponents can cast spells only when they could cast a sorcery.
+Teferi, Mage of Zhalfir; me field Teferi, Mage of Zhalfir; foe hand Shock; me hand Hill Giant; push Hill Giant; foe hand Shock; me hand 0
+# A creature card in hand can be cast at instant speed.
+Teferi, Mage of Zhalfir; me field Teferi, Mage of Zhalfir; me hand Hill Giant; to combat; can Hill Giant
+# The fight does not happen without an opposing creature, but the counters do.
+Smell Fear; me field Hill Giant; foe field Grizzly Bears; do Smell Fear > Hill Giant; Hill Giant damage 0
+Smell Fear; me field Hill Giant; foe field Grizzly Bears; do Smell Fear > Hill Giant > Grizzly Bears; foe grave Grizzly Bears; Hill Giant damage 2
+# Without a creature of one's own it cannot be cast.
+Smell Fear; foe field Grizzly Bears; cannot Smell Fear
+# One land a turn, from wherever.
+Titania, Nature's Force; me field Titania, Nature's Force; me grave Forest; me hand Island; do Forest; me tokens 1; me field Forest; cannot Island
+# Counts the spells of the turn, also those cast before it and itself.
+Murmuration; me hand Shock; do Shock > Bob; do Murmuration; to end; me tokens 2
+# It has cascade of its own, and gives it to Slivers.
+The First Sliver; me lib Shock; me hand The First Sliver; do The First Sliver ~ No; me field The First Sliver
+# Only opponents' lands count, but any nonbasic land can be destroyed.
+Tectonic Edge; me field Tectonic Edge; foe field Island*3; foe field Mutavault; do sacrifice > Mutavault; foe grave Mutavault
+Tectonic Edge; me field Tectonic Edge; foe field Island*2; foe field Mutavault; cannot sacrifice
+# Each player but its controller gets a copy.
+Fractured Identity; foe field Hill Giant; do Fractured Identity > Hill Giant; foe exile Hill Giant; me tokens 1; me field Hill Giant
+Fractured Identity; me field Hill Giant; do Fractured Identity > Hill Giant; me exile Hill Giant; foe tokens 1
+# Two of them add two.
+Michelangelo, Weirdness to 11; me field Michelangelo, Weirdness to 11; me field Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill Giant; Hill Giant counters P1P1 2
+# The first loyalty ability needs no target.
+Ajani, Caller of the Pride; me field Ajani, Caller of the Pride; do [+1]; Ajani, Caller of the Pride counters LOYALTY 5
+# X is the life total as it resolves.
+Tifa's Limit Break; me field Hill Giant; do Tifa's Limit Break > {2} > Hill Giant; Hill Giant is 6/6
+# The druid's damage uses the stack.
+Zhur-Taa Druid; me field Zhur-Taa Druid; do Zhur-Taa Druid; foe life 19
+# X creature cards are put into the graveyard before it resolves.
+Old Stickfingers; me lib Hill Giant + Island + Grizzly Bears; do Old Stickfingers > 2; me grave Hill Giant; me grave Grizzly Bears; Old Stickfingers is 2/2
+# Life becomes ten.
+Sorin Markov; me field Sorin Markov; do [−3] > Bob; foe life 10
+Sorin Markov; me field Sorin Markov; do [+2] > Bob; foe life 18; me life 22
+# Itself counts; one Soldier more for each time tokens are made.
+Queen Allenal of Ruadach; do Queen Allenal of Ruadach; Queen Allenal of Ruadach is 1/1
+Queen Allenal of Ruadach; me field Queen Allenal of Ruadach; me hand Raise the Alarm; do Raise the Alarm; me tokens 3; Queen Allenal of Ruadach is 4/4
+# The enchantment stays a creature.
+Zur, Eternal Schemer; me field Zur, Eternal Schemer; me field Impact Tremors; do {1}{W} > Impact Tremors; Impact Tremors is 2/2; to end; Impact Tremors is 2/2
+# Life gained before it came counts, and three is all they lose.
+Indulging Patrician; me hand Angel's Mercy; do Angel's Mercy; do Indulging Patrician; to end; foe life 17
+Indulging Patrician; me field Indulging Patrician; to end; foe life 20
+# The copy of a permanent spell becomes a token.
+Archmage of Echoes; me field Archmage of Echoes; me hand Fugitive Wizard; do Fugitive Wizard; me tokens 1; me field Fugitive Wizard 2
+# A Desert can sacrifice itself.
+Ifnir Deadlands; me field Ifnir Deadlands; foe field Hill Giant; do {2}{B}{B} > Hill Giant; me grave Ifnir Deadlands; Hill Giant is 1/1
+# Without a target it is a rummage, with one it brings the Role.
+Witch's Mark; me hand Island; do Witch's Mark ~ Yes; me hand 2; me tokens 0
+Witch's Mark; me field Hill Giant; do Witch's Mark > Hill Giant ~ No; Hill Giant is 4/4; me tokens 1
+# Only opponents take what makes the X.
+Notorious Throng; me hand Lava Spike; do Lava Spike > Bob; do Notorious Throng; me tokens 3
+Reki, the History of Kamigawa; me field Reki, the History of Kamigawa; me hand Isamaru, Hound of Konda; do Isamaru, Hound of Konda; me hand 1
+Reki, the History of Kamigawa; me field Reki, the History of Kamigawa; me hand Hill Giant; do Hill Giant; me hand 0
+# One spell each turn is copied.
+Chandra, Hope's Beacon; me field Chandra, Hope's Beacon; me hand Lava Spike*2; do Lava Spike > Bob ~ No; foe life 14; do Lava Spike > Bob; foe life 11
+# It can fetch what was just milled.
+Realmbreaker, the Invasion Tree; me field Realmbreaker, the Invasion Tree; foe lib Mountain; do {2} > Bob; me field Mountain
+# An opponent gets the horse.
+Akroan Horse; do Akroan Horse; foe field Akroan Horse
+Hanweir Garrison; me field Hanweir Garrison; attack Hanweir Garrison; me tokens 2; foe life 16
+Tyvar Kell; me field Tyvar Kell; me field Llanowar Elves; do [+1] > Llanowar Elves; Llanowar Elves is 2/2; Llanowar Elves has Deathtouch
+Tezzeret, Artifice Master; me field Tezzeret, Artifice Master; me field Sol Ring*3; do [0]; me hand 2
+Tezzeret, Artifice Master; me field Tezzeret, Artifice Master; me field Sol Ring*2; do [0]; me hand 1
+Quandrix Command; me field Hill Giant; foe field Grizzly Bears; do Quandrix Command > Return & Put > Grizzly Bears > Hill Giant; foe hand Grizzly Bears; Hill Giant is 5/5
+Merfolk Looter; me field Merfolk Looter; me hand Island; do Merfolk Looter ~ Island; me hand 1; me grave Island
+Biotransference; me field Biotransference; me hand Hill Giant; do Hill Giant; me life 19; me tokens 1; Hill Giant is Artifact
+Vraska, Golgari Queen; me field Vraska, Golgari Queen; me field Island; do [+2] ~ Island; me life 21; me hand 1; me grave Island
+Diffusion Sliver; foe field Diffusion Sliver; me hand Shock; poor; me field Mountain; do Shock > Diffusion Sliver; foe field Diffusion Sliver; me grave Shock
+Resurrection Orb; me field Resurrection Orb; me field Hill Giant; me hand Murder; do Equip > Hill Giant; rich; do Murder > Hill Giant; me grave Hill Giant; to end; me field Hill Giant
+# What is dealt is up to the opponent: one nonland card or two cards.
+Bandit's Talent; foe hand Hill Giant; foe hand Island*2; do Bandit's Talent ~ Hill; foe hand 2; foe grave Hill Giant
+Heartbeat of Spring; me field Heartbeat of Spring; poor; me field Forest; me hand Grizzly Bears; do Grizzly Bears; me field Grizzly Bears
+Bitter Work; me field Bitter Work; me field Craw Wurm*2; attack Craw Wurm; me hand 1
+Koth, Fire of Resistance; me field Koth, Fire of Resistance; me field Mountain*3; foe field Hill Giant; do [−3] > Hill Giant; foe grave Hill Giant
+Hakoda, Selfless Commander; me field Hakoda, Selfless Commander; me field Hill Giant; do Hakoda; Hill Giant is 3/8; me grave Hakoda, Selfless Commander
+Syr Vondam, Sunstar Exemplar; me field Syr Vondam, Sunstar Exemplar; me field Hill Giant; me hand Path to Exile; do Path to Exile > Hill Giant; Syr Vondam, Sunstar Exemplar counters P1P1 1; me life 21
+Mauhúr, Uruk-hai Captain; me field Mauhúr, Uruk-hai Captain; me hand Battlegrowth; do Battlegrowth > Mauh; Mauhúr, Uruk-hai Captain counters P1P1 2
+Soaring Lightbringer; me field Soaring Lightbringer; attack Soaring Lightbringer; me tokens 1; foe life 15
+Three Tree Mascot; me field Three Tree Mascot; do {1}; cannot {1}
+# An illegal target leaves no Treasure.
+Ancestors' Aid; me field Hill Giant; foe hand Murder; push Ancestors' Aid > Hill Giant; foe do Murder > Hill Giant; me tokens 0
+Ancestors' Aid; me field Hill Giant; do Ancestors' Aid > Hill Giant; me tokens 1; Hill Giant is 5/3
+Bonescythe Sliver; me field Bonescythe Sliver; attack Bonescythe Sliver; foe life 16
+# No noncreature spell of theirs this turn.
+Permission Denied; foe field Mountain*4; foe hand Shock*2; me hand Hill Giant; do Hill Giant; me field Hill Giant
+Crystalline Sliver; foe field Crystalline Sliver; me hand Shock; me field Hill Giant; do Shock > Bob; Crystalline Sliver has Shroud; Hill Giant lacks Shroud
+# Two life whether or not there is something to discard.
+Thoughtseize; foe hand Island; do Thoughtseize > Bob; me life 18; foe hand 1
+Thoughtseize; foe hand Hill Giant; do Thoughtseize > Bob; me life 18; foe hand 0
+# Any creature but Werewolves and Wolves, also one that came later.
+Moonmist; me field Hill Giant; do Moonmist; attack Hill Giant; foe life 20
+Moonmist; me field Russet Wolves; do Moonmist; attack Russet Wolves; foe life 17
+Spectral Deluge; me field Island*3; foe field Hill Giant; foe field Craw Wurm; do Spectral Deluge; foe hand Hill Giant; foe field Craw Wurm
+# Two make it four times as much.
+Boon Reflection; me field Boon Reflection*2; me hand Healing Salve; do Healing Salve > gain > Ann; me life 32
+Consuming Tide; me field Hill Giant; foe field Grizzly Bears*2; do Consuming Tide; me field Hill Giant; foe field Grizzly Bears; foe hand Grizzly Bears; me hand 1
+# Its target may be what is sacrificed.
+Erebos, Bleak-Hearted; me field Erebos, Bleak-Hearted; me field Hill Giant; do {1}{B} > Hill Giant ~ Yes; me life 18; me hand 1; me grave Hill Giant
+# Two life for one card, once.
+Erebos, Bleak-Hearted; me field Erebos, Bleak-Hearted; me field Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; me life 18; me hand 1
+Dissipation Field; foe field Dissipation Field; me field Hill Giant; attack Hill Giant; foe life 17; me hand Hill Giant
+# The third counter, on attacking.
+Ordeal of Nylea; me field Hill Giant; do Ordeal of Nylea > Hill Giant; attack Hill Giant; Hill Giant counters P1P1 1; me field Ordeal of Nylea
+Ordeal of Nylea; me field Hill Giant; me hand Battlegrowth*2; me lib Forest + Forest + Forest; do Ordeal of Nylea > Hill Giant; do Battlegrowth > Hill Giant; do Battlegrowth > Hill Giant; me field Ordeal of Nylea; attack Hill Giant ~ Forest; Hill Giant counters P1P1 3; me grave Ordeal of Nylea
+# What would go to the graveyard is exiled, so nothing dies.
+Necrodominance; me field Necrodominance; me field Solemn Simulacrum; me hand Murder; do Murder > Solemn; me exile Solemn Simulacrum; me exile Murder; me hand 0
+# Destroyed by one's own spell, it goes first, and the spell is put into the graveyard.
+Necrodominance; me field Necrodominance; me hand Disenchant; do Disenchant > Necrodominance; me exile Necrodominance; me grave Disenchant
+Pippin, Warden of Isengard; me lib Island + Merry, Warden of Isengard + Island; do Pippin, Warden of Isengard ~ Ann ~ Merry ~ Yes; me hand Merry, Warden of Isengard
+Enter the Infinite; me hand Hill Giant; do Enter the Infinite ~ Hill; me lib 1; me lib Hill Giant; to end; me hand 15
+Staff of Titania; me field Staff of Titania; me field Hill Giant; me field Forest*2; do Equip > Hill Giant; Hill Giant is 5/5; attack Hill Giant; me tokens 1; Hill Giant is 6/6
+# No cost but X is 0, and what is not cast goes under the library.
+Chaos Wand; me field Chaos Wand; foe lib Hill Giant + Shock + Island; do {4} > Bob ~ Shock ~ Bob; foe grave Shock; foe life 18
+Chaos Wand; me field Chaos Wand; foe lib Hill Giant + Shock + Island; do {4} > Bob ~ No; foe lib Shock; foe grave 0; foe life 20
+# Only generic mana is saved.
+Gargos, Vicious Watcher; me field Gargos, Vicious Watcher; poor; me field Forest; me hand Hydra Omnivore; cannot Hydra Omnivore
+Gargos, Vicious Watcher; me field Gargos, Vicious Watcher; foe field Hill Giant; me hand Giant Growth; do Giant Growth > Gargos ~ Hill Giant; foe grave Hill Giant; Gargos, Vicious Watcher damage 3
+# Its power stays what it is.
+Walking Bulwark; me field Walking Bulwark; do {2} > Walking Bulwark; Walking Bulwark is 0/3; attack Walking Bulwark; foe life 17
+Birthing Ritual; me field Birthing Ritual; me field Grizzly Bears; me lib Hill Giant + Savannah Lions + Gnarled Mass; to end ~ Yes ~ Grizzly ~ Gnarled; me field Gnarled Mass; me grave Grizzly Bears
+Birthing Ritual; me field Birthing Ritual; me lib Savannah Lions; to end; me field Savannah Lions 0
+Helga, Skittish Seer; me field Helga, Skittish Seer; me hand Hill Giant; do Hill Giant; me hand 1; me life 21; Helga, Skittish Seer counters P1P1 1
+Darksteel Juggernaut; me field Darksteel Juggernaut; Darksteel Juggernaut is 1/1; me field Darksteel Juggernaut
+Rolling Hamsphere; me field Rolling Hamsphere; me field Craw Wurm; do Crew ~ Craw; attack Rolling Hamsphere ~ Bob; me tokens 3; foe life 10
+# Elves of everybody, and itself.
+Timberwatch Elf; me field Timberwatch Elf; foe field Llanowar Elves; me field Hill Giant; do Timberwatch Elf > Hill Giant; Hill Giant is 5/5
+Dragonlord Atarka; foe field Hill Giant; do Dragonlord Atarka ~ Hill Giant; foe grave Hill Giant
+Sword of Body and Mind; me field Sword of Body and Mind; me field Hill Giant; foe lib Island*4; do Equip > Hill Giant; attack Hill Giant; me tokens 1; foe life 15; foe lib 9
+# The ability is its own: it is the Ooze that is turned.
+Necrotic Ooze; me field Necrotic Ooze; foe grave Prodigal Sorcerer; do Necrotic Ooze > Bob; foe life 19; Necrotic Ooze tapped
+Necrotic Ooze; me field Necrotic Ooze; me grave Serra Angel; Necrotic Ooze lacks Flying
+Chittering Dispatcher; me field Chittering Dispatcher; me hand Murder; do Murder > Chittering Dispatcher; me tokens 1
+Urza's Factory; me field Urza's Factory; do {7}; me tokens 1
+Braids, Cabal Minion; me field Braids, Cabal Minion; foe field Island; to foe upkeep; foe grave Island
+# The first spell counts, also when it is this card.
+Rammas Echor, Ancient Shield; me hand Shock; do Rammas Echor, Ancient Shield; do Shock > Bob; me hand 1; me tokens 1
+Rammas Echor, Ancient Shield; me hand Shock; do Shock > Bob; do Rammas Echor, Ancient Shield; me hand 0; me tokens 0
+Pridemalkin; do Pridemalkin ~ Pridemalkin; Pridemalkin is 3/2; Pridemalkin has Trample
+Animation Module; me field Animation Module; me field Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill Giant ~ Yes; me tokens 1
+Animation Module; me field Animation Module; me field Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill Giant ~ No; me tokens 0; do {3} > Hill Giant ~ No; Hill Giant counters P1P1 2
+Mothdust Changeling; do Mothdust Changeling; do Mothdust Changeling; Mothdust Changeling has Flying; Mothdust Changeling tapped
+# The token comes before the spell resolves.
+Deeproot Waters; me field Deeproot Waters; me hand Merfolk Looter; foe hand Counterspell; push Merfolk Looter; foe do Counterspell > Merfolk Looter; me tokens 1; me grave Merfolk Looter
+# It can be sacrificed for its own ability, but does not see itself die.
+Teysa, Orzhov Scion; me field Teysa, Orzhov Scion; me field Savannah Lions*2; foe field Hill Giant; do Sacrifice > Hill Giant; foe exile Hill Giant; me grave Teysa, Orzhov Scion; me tokens 0
+Teysa, Orzhov Scion; me field Teysa, Orzhov Scion; me field Gravedigger; me hand Murder; do Murder > Gravedigger; me tokens 1
+Goblin Ringleader; me lib Goblin Piker + Goblin Gathering + Island + Raging Goblin; do Goblin Ringleader; me hand 2; me hand Goblin Piker; me hand Raging Goblin
+Blue Sun's Twilight; foe field Hill Giant; do Blue Sun's Twilight > 5 > Hill Giant; me field Hill Giant 2; me tokens 1
+Blue Sun's Twilight; foe field Hill Giant; do Blue Sun's Twilight > 4 > Hill Giant; me field Hill Giant; me tokens 0
+# An empty hand can be discarded.
+Snort; do Snort ~ Yes; foe life 15; foe hand 5; me life 20; me hand 5
+Hydra Broodmaster; me field Hydra Broodmaster; do Monstrosity > 2; Hydra Broodmaster is 9/9; me tokens 2
+Seer's Sundial; me field Seer's Sundial; me hand Forest; do Forest ~ Yes; me hand 1
+Dazzling Denial; foe field Hill Giant; me field Hill Giant; me hand Shock; do Shock > Bob; foe life 18
+Compulsive Research; me hand Forest; me hand Hill Giant; do Compulsive Research > Ann ~ Forest; me hand 4; me grave Forest
+# The persisting creature comes back once.
+Cauldron of Souls; me field Cauldron of Souls; me field Hill Giant; me hand Murder; do Cauldron of Souls > Hill Giant; do Murder > Hill Giant; me field Hill Giant; Hill Giant is 2/2
+Gyruda, Doom of Depths; foe lib Island + Hill Giant + Ornithopter + Craw Wurm; do Gyruda, Doom of Depths ~ Craw; me field Craw Wurm; foe grave Hill Giant
+Stifle; foe field Prodigal Sorcerer; me hand Hill Giant; me field Solemn Simulacrum; do Hill Giant; me field Hill Giant
+# The Liliana is looked for as it resolves, and the discard does not need a sacrifice.
+Liliana's Triumph; me field Liliana of the Veil; foe hand Island; do Liliana's Triumph; foe hand 0
+Liliana's Triumph; foe hand Island; foe field Hill Giant; do Liliana's Triumph; foe hand 1; foe grave Hill Giant
+Cayth, Famed Mechanist; do Cayth, Famed Mechanist ~ Servo; me tokens 1; Cayth, Famed Mechanist is 3/3
+Cayth, Famed Mechanist; me field Cayth, Famed Mechanist; me hand Hill Giant; do Hill Giant ~ Servo; me tokens 1
+# Life becomes 1, whatever it was.
+The Golden Throne; me field The Golden Throne; me field Sign in Blood; me hand Phyrexian Arena; do Phyrexian Arena; me exile The Golden Throne 0
+Horn of the Mark; me field Horn of the Mark; me field Hill Giant*2; me lib Craw Wurm + Island; attack Hill Giant*2 ~ Craw; me hand Craw Wurm
+Siphon Insight; foe lib Hill Giant + Island; do Siphon Insight > Bob ~ Hill; can Hill Giant; do Hill Giant; me field Hill Giant
+Siphon Insight; foe lib Hill Giant + Island; do Siphon Insight > Bob ~ Island; do Island; me field Island
+Light of Promise; me field Hill Giant; me hand Angel's Mercy; do Light of Promise > Hill Giant; do Angel's Mercy; Hill Giant counters P1P1 7
+High-Society Hunter; me field High-Society Hunter; foe field Hill Giant; me hand Murder; do Murder > Hill Giant; me hand 1
+Jinnie Fay, Jetmir's Second; me field Jinnie Fay, Jetmir's Second; me hand Raise the Alarm; do Raise the Alarm ~ Yes ~ Dog; me tokens 2; Dog Token is 3/1
+Luxior, Giada's Gift; me field Luxior, Giada's Gift; me field Ajani, Caller of the Pride; do Equip {1} > Ajani; Ajani, Caller of the Pride is 4/4; do [+1]; Ajani, Caller of the Pride is 5/5
+Neyith of the Dire Hunt; me field Neyith of the Dire Hunt; me field Hill Giant; foe field Grizzly Bears; me hand Prey Upon; do Prey Upon > Hill Giant > Grizzly Bears; me hand 1
+Helix Pinnacle; me field Helix Pinnacle; do {X} > 3; Helix Pinnacle counters TOWER 3

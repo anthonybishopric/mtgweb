@@ -698,8 +698,9 @@ func init() {
 					continue
 				}
 				g.S.Cards[id].mark("monstrous", true)
-				g.addCounters(id, "P1P1", g.amount(rc, a.P["Monstrosity"]))
-				g.trigger(Event{Mode: "BecomeMonstrous", Card: refp(g.ref(id)), Player: rc.you})
+				n := g.amount(rc, a.P["Monstrosity"])
+				g.addCounters(id, "P1P1", n)
+				g.trigger(Event{Mode: "BecomeMonstrous", Card: refp(g.ref(id)), Player: rc.you, N: n})
 				continue
 			}
 			if a.P.is("UpTo") {
@@ -2397,6 +2398,9 @@ func (g *Game) discardEffect(rc *rctx, a *Ability) {
 				}
 			}
 			hand = g.chooseCards(p, hand, lo, n, "discard", prompt, true)
+		}
+		if len(hand) == 0 && mode == "Hand" && a.P.is("RememberDiscardingPlayers") { // an empty hand can be discarded as well
+			g.remember(rc, PlayerRef(p))
 		}
 		drop(hand)
 	}

@@ -23,7 +23,11 @@ func (g *Game) noMode(it *Item, all, can []*Ability, why string) (out []Cant) {
 }
 
 func modeText(g *Game, it *Item, m *Ability) string {
-	return strings.ReplaceAll(m.P.or("SpellDescription", m.API), "CARDNAME", g.name(it.Src.I))
+	price := ""
+	if c, ok := m.P["ModeCost"]; ok { // choosing it costs more
+		price = "{" + strings.ReplaceAll(c, " ", "}{") + "}: "
+	}
+	return price + strings.ReplaceAll(m.P.or("SpellDescription", m.API), "CARDNAME", g.name(it.Src.I))
 }
 
 // Beside lists what else is on the cards that a player with priority can use, by

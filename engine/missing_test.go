@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"strings"
 	"testing"
 
 	. "github.com/anthonybishopric/mtgweb/engine"
@@ -170,7 +171,7 @@ func TestLivelyDirge(t *testing.T) {
 	pick(t, g, "Lively Dirge")
 	settleTo(t, g, "mode")
 	for i, o := range g.D.Options {
-		if len(o.Label) > 9 && o.Label[:9] == "Return up" {
+		if strings.HasPrefix(o.Label, "{2}: Return up") {
 			if err := g.Submit(0, Answer{Picks: []int{i}}); err != nil {
 				t.Fatal(err)
 			}

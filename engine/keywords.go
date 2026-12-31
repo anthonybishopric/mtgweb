@@ -282,6 +282,7 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 				return p[2]
 			})
 			for n := 1; n <= 3; n++ {
+				line = strings.ReplaceAll(line, "named$"+strconv.Itoa(n), "named"+strings.ReplaceAll(at(n-1), ",", ";"))
 				line = strings.ReplaceAll(line, "$"+strconv.Itoa(n), at(n-1))
 			}
 			line = strings.ReplaceAll(line, "@", pre)
