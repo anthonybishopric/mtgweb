@@ -1320,10 +1320,10 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 		g.addCounters(id, k, o.counters[k])
 	}
 	e := Event{Mode: "Moved", Card: refp(g.ref(id)), Player: ctrl, From: from, To: Battlefield}
-	came := g.entering
-	g.entering = id + 1
+	came, was := g.entering, g.exhumed
+	g.entering, g.exhumed = id+1, from == Graveyard
 	ok := g.replace(&e)
-	g.entering = came
+	g.entering, g.exhumed = came, was
 	c = &s.Cards[id] // a replacement may have made tokens, which moves the cards
 	if !g.onField(*e.Card) {
 		return

@@ -99,6 +99,7 @@ type Game struct {
 	asked    int             // who made the last choice while it did, plus one
 	bared    map[int]bool    // the cards that it has revealed to both players
 	found    bool            // what is moving was found by searching its owner's library
+	exhumed  bool            // whether that one comes from a graveyard
 	entering int             // the card, plus one, that is about to be on the battlefield
 	excess   map[Ref]int     // damage beyond what was lethal, while an effect wants to know
 	sure     bool            // the damage being dealt cannot be prevented
@@ -1152,7 +1153,7 @@ func (g *Game) canActivate(p, id int, a *Ability, slow bool) bool {
 	}
 	key := g.abilityKey(id, a)
 	if g.Chars(id).Has(Detained) || a.P.is("PowerUp") && c.Used["once:"+key] > 0 || a.P.is("Forecast") && (g.S.Phase != Upkeep || g.S.Active != p || c.Used[key] > 0) ||
-		a.P.is("ActivationFirstCombat") && g.S.Combats > 1 || a.P.is("ActivationAfterBlockers") && (g.S.Phase < Blockers || g.S.Phase > EndCombat) {
+		!g.inTime(a.P) {
 		return false
 	}
 	if pw && c.Used["loyalty"] >= g.loyalties(id) || a.P.is("Exhaust") && c.Used["once:"+key] > 0 || a.P.is("Boast") && (c.Did&DidAttack == 0 || c.Used[key] >= g.activations(p, id, a)) {
@@ -1179,9 +1180,6 @@ func (g *Game) canActivate(p, id int, a *Ability, slow bool) bool {
 		return false
 	}
 	if a.P.has("ActivationGameTypes") && len(g.S.Commanders) == 0 {
-		return false
-	}
-	if v, ok := a.P["ActivationPhases"]; ok && !g.inPhases(v) {
 		return false
 	}
 	if a.P.is("Special") && a.P.is("AsCast") && !g.DB.Get(c.Def).Is("Instant") && !g.Chars(id).Has(Flash) && !slow {
@@ -1291,6 +1289,13 @@ func (g *Game) targetableX(p, id int, a *Ability, c Cost, need string) bool {
 		}
 	}
 	return false
+}
+
+// inTime reports whether it is one of the phases that a spell or ability is limited to.
+func (g *Game) inTime(p Params) bool {
+	v, ok := p["ActivationPhases"]
+	return (!ok || g.inPhases(v)) && !(p.is("ActivationFirstCombat") && g.S.Combats > 1) &&
+		!(p.is("ActivationAfterBlockers") && (g.S.Phase < Blockers || g.S.Phase > EndCombat))
 }
 
 // targetable reports whether every required target of an ability has a candidate.

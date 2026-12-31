@@ -3943,3 +3943,129 @@ Struggle for Project Purity; foe field Hill Giant*2; do ~ Enclave; to foe main2;
 Vein Ripper; me field Vein Ripper; foe field Hill Giant; me hand Wrath of God; do Wrath of God; foe life 16; me life 24
 # In all zones; a Badger for each land.
 Greensleeves, Maro-Sorcerer; me field Greensleeves, Maro-Sorcerer + Forest*2; me hand Forest; Greensleeves, Maro-Sorcerer is 2/2; do Forest; Greensleeves, Maro-Sorcerer is 3/3; me tokens 1
+# X is 0 in a graveyard.
+Raise the Past; me grave Grizzly Bears + Genesis Hydra + Hill Giant + Walking Ballista; do; me field Grizzly Bears; me grave Hill Giant; me grave Genesis Hydra; me grave Walking Ballista
+# All the life gained this turn, whatever was lost.
+Celestine, the Living Saint; me field Celestine, the Living Saint; me grave Grizzly Bears + Hill Giant; me hand Healing Salve + Shock; do Healing Salve > life > Ann; do Shock > Ann; to foe upkeep ~ Grizzly; me field Grizzly Bears
+# With X as it was chosen, before the spell.
+Kozilek's Unsealing; me field Kozilek's Unsealing; me hand Hill Giant; do Hill Giant; me tokens 2
+Kozilek's Unsealing; me field Kozilek's Unsealing; me hand Genesis Hydra; foe hand Counterspell; push Genesis Hydra > 5; foe do Counterspell; me hand 3
+# None is fine; one of the sacrificed can be among those returned.
+Lich-Knights' Conquest; me field Mind Stone + Ornithopter; me grave Hill Giant; do ~ Ornithopter ~ Hill; me field Ornithopter; me field Mind Stone
+Lich-Knights' Conquest; me field Mind Stone; me grave Hill Giant; do; me field Mind Stone; me grave Hill Giant
+# Its last power; back with a counter, once.
+Gleeful Arsonist; me field Gleeful Arsonist; me hand Murder*2; do Murder > Gleeful; Gleeful Arsonist is 2/3; do Murder > Gleeful; me grave Gleeful Arsonist
+Gleeful Arsonist; foe field Gleeful Arsonist; me hand Shock; do Shock > Gleeful; me life 19
+# As it was printed, but a 2/2 Zombie and not legendary.
+Ratadrabik of Urborg; me field Ratadrabik of Urborg + Isamaru, Hound of Konda; me hand Murder; do Murder > Isamaru; me tokens 1; Isamaru, Hound of Konda is Zombie; Isamaru, Hound of Konda has Vigilance
+# Even lethal, once each time.
+Flumph; me field Flumph; me hand Blaze; do Blaze > 6 > Flumph; me hand 1; foe hand 1
+# X and all, even when the spell is countered; anything can be paid with it.
+Pyromancer's Goggles; poor; me field Pyromancer's Goggles; me hand Shock; do Shock > Bob ~ No; foe life 16
+Pyromancer's Goggles; poor; me field Pyromancer's Goggles; me hand Raging Goblin; do Raging Goblin; me field Raging Goblin
+# Life gained for what looks at it; into the library.
+Beacon of Immortality; me field Voice of the Blessed; do > Ann; me life 40; Voice of the Blessed is 3/3; me lib 16; me grave Beacon of Immortality 0
+# Through hexproof, without ward.
+Nowhere to Run; me field Nowhere to Run; foe field Silhana Ledgewalker + Ratadrabik of Urborg; me hand Murder*2; poor; rich; do Murder > Silhana; do Murder > Ratadrabik; foe grave Silhana Ledgewalker; foe grave Ratadrabik of Urborg
+# Creature cards in the graveyard, itself too when it comes from there.
+Golgari Grave-Troll; me grave Hill Giant*3; do; Golgari Grave-Troll is 3/3
+Golgari Grave-Troll; me grave Golgari Grave-Troll + Hill Giant*3; me hand Reanimate; do Reanimate > Golgari; Golgari Grave-Troll is 4/4
+# Checked as it resolves, tokens leaving count.
+Fatal Push; foe field Craw Wurm; do > Craw; foe field Craw Wurm
+Fatal Push; foe field Hill Giant; do > Hill; foe field Hill Giant
+Fatal Push; foe field Hill Giant; me field Ashnod's Altar + Ornithopter; do Ashnod's Altar:; do > Hill; foe grave Hill Giant
+# All its counters, once for a card that is both.
+Herald of War; poor; me field Herald of War + Plains*4; me hand Serra Angel; attack; foe life 16; do Serra Angel; me field Serra Angel
+# It can be sacrificed itself; one creature at most.
+Sidisi, Undead Vizier; me lib Hill Giant; do ~ Sidisi ~ Yes ~ Hill; me hand Hill Giant; me grave Sidisi, Undead Vizier
+# Its last power.
+Prime Speaker Zegana; me field Hill Giant; do; Prime Speaker Zegana is 4/4; me hand 4
+Prime Speaker Zegana; do; Prime Speaker Zegana is 1/1; me hand 1
+# Only then; both with the entwine cost.
+Savage Beating; cannot Savage Beating
+# As the first card drawn, on any turn.
+Metamorphosis Fanatic; poor; me field Swamp*2; me grave Hill Giant; me hand Shock; me lib Metamorphosis Fanatic; to foe upkeep; me hand 1
+# Those there as it resolves.
+Elven Ambush; me field Llanowar Elves*2; do; me tokens 2
+# What an effect makes one discard, not a cost, one by one.
+# The effect deals it, to the creature or the player.
+Comeuppance; foe field Hill Giant; me hand Shock; do; do Shock > Ann; me life 18
+# {2} or {B} for each; by the number of lands.
+Beseech the Queen; poor; me field Swamp*3; me lib Hill Giant + Prodigal Sorcerer + Craw Wurm; do ~ Prodigal; me hand Prodigal Sorcerer
+Beseech the Queen; poor; me field Forest*4 + Swamp; me lib Craw Wurm + Hill Giant; do ~ Hill; me hand Hill Giant
+# Counted from the start of the turn, itself too.
+Cosmogrand Zenith; me hand Shock; do; do Shock > Bob ~ Create; me tokens 2
+# Legends stay beside their copies.
+Impostor Syndrome; me field Impostor Syndrome + Isamaru, Hound of Konda; attack; me tokens 1; me field Isamaru, Hound of Konda 2
+# Only this turn; the red mana for instants and sorceries.
+Tablet of Discovery; me lib Shock; do; do Shock > Bob; foe life 18
+Tablet of Discovery; me lib Forest; do; do Forest; me field Forest
+# All lands Islands with all they were; nothing else attacks.
+Stormtide Leviathan; me field Stormtide Leviathan + Forest + Hill Giant; Forest is Island; Forest is Forest; attack; foe life 12
+# Printed mana value and one more.
+Oswald Fiddlebender; me field Oswald Fiddlebender + Ornithopter; me lib Sol Ring + Mind Stone; do Oswald Fiddlebender: ~ Ring; me field Sol Ring
+# The card for free with twenty in the graveyard.
+Cemetery Tampering; me lib Hill Giant; me grave Shock*20; do ~ Hill; me exile Hill Giant; to foe upkeep; to upkeep ~ Yes ~ Hill; me field Hill Giant
+# At any time; on whatever it is attached to as it resolves.
+Umezawa's Jitte; me field Umezawa's Jitte + Hill Giant; foe field Grizzly Bears; do Umezawa's Jitte: Equip > Hill; attack; Umezawa's Jitte counters CHARGE 2; do Umezawa's Jitte: Remove > -1/-1 > Grizzly; Grizzly Bears is 1/1; do Umezawa's Jitte: Remove > 2 life; me life 22
+# An ability with its choices.
+Peter Parker's Camera; me hand Prophetic Prism; do; Peter Parker's Camera counters FILM 3; push Prophetic Prism
+# Everything that got there this turn, from anywhere.
+Fraying Sanity; me hand Mind Rot + Traumatize; do > Bob; do Traumatize > Bob; foe grave Fraying Sanity 0; foe lib 8; to foe upkeep; foe lib 1
+# What is printed, and what comes with it.
+Cackling Counterpart; me field Elvish Visionary; do > Elvish; me tokens 1; me hand 1
+# Counters on lands, its own too.
+Toph, the Blind Bandit; me field Forest; do ~ Forest; Toph, the Blind Bandit is 2/3; Forest is 2/2
+# Once; not with a -1/-1 counter.
+Persistent Constrictor; me field Persistent Constrictor; foe field Hill Giant; me hand Murder*2; do Murder > Persistent; Persistent Constrictor is 4/2; to foe upkeep; to foe main; foe life 19
+Tower Defense; me field Hill Giant; do; Hill Giant is 3/8; Hill Giant has Reach
+# Exiled instead, all come at the upkeep.
+Gisa, Glorious Resurrector; me field Gisa, Glorious Resurrector; foe field Hill Giant; me hand Murder; do Murder > Hill; foe exile Hill Giant; to foe upkeep; to upkeep; to main; me field Hill Giant
+# The counter stays, the name too.
+Irma, Part-Time Mutant; me field Irma, Part-Time Mutant + Hill Giant; to combat ~ Hill; Irma, Part-Time Mutant is 4/4
+# Itself and other Wraiths.
+Nazgûl; me field Nazgûl; me hand Nazgûl; do ~ Nazg; me field Nazgûl 2
+Uncharted Haven; me hand Shock; do ~ red; Uncharted Haven tapped
+# Once a turn, any counter.
+Hollowmurk Siege; me field Hill Giant; me hand Battlegrowth*2; do ~ Sultai; do Battlegrowth > Hill; me hand 2; do Battlegrowth > Hill; me hand 1
+# All at once.
+Resurgent Belief; me grave Glorious Anthem + Phyrexian Arena + Hill Giant; do Resurgent Belief:; to foe upkeep; to upkeep; to foe upkeep; to upkeep ~ Yes ~ Resurgent; to main; me field Glorious Anthem; me field Phyrexian Arena; me grave Hill Giant
+# With a value of 3 or less.
+Zur the Enchanter; me field Zur the Enchanter; me lib Glorious Anthem + Hill Giant; attack ~ Yes ~ Glorious; me field Glorious Anthem; foe life 18
+# What is more than lethal.
+Hell to Pay; foe field Hill Giant; do > 5 > Hill; me tokens 2
+# Four lands in all.
+Summer Bloom; me hand Forest*5; do; do Forest; do Forest; do Forest; do Forest; me field Forest 4
+# For each of the creatures.
+Revenge of Ravens; foe field Revenge of Ravens; me field Hill Giant*2; attack; me life 18; foe life 16
+Mocking Sprite; poor; me field Mocking Sprite + Island*2; me hand Divination; do Divination; me hand 2
+# With ten lands; land onto the battlefield, others into the hand.
+Fecund Greenshell; me field Forest*9; me lib Forest + Hill Giant; do; me hand Hill Giant; Fecund Greenshell is 4/6
+Fecund Greenshell; me field Forest*9; me lib Hill Giant + Forest; do ~ Forest; me field Forest 10; Fecund Greenshell is 6/8
+# As it comes and as it is sacrificed for whatever.
+# By anyone, itself not; its power then.
+Carmen, Cruel Skymarcher; me field Carmen, Cruel Skymarcher + Ornithopter + Ashnod's Altar; me grave Prodigal Sorcerer; do Ashnod's Altar: > Ornithopter; Carmen, Cruel Skymarcher is 3/3; me life 21; attack ~ Prodigal; me field Prodigal Sorcerer
+# For each Dragon targeted, whatever becomes of the spell.
+Thunderbreak Regent; foe field Thunderbreak Regent; me hand Shock; do Shock > Thunderbreak; me life 17
+Cultivator's Caravan; me field Cultivator's Caravan + Hill Giant; do Cultivator's Caravan: Crew; Cultivator's Caravan is 5/5; Hill Giant tapped
+Rite of the Dragoncaller; me field Rite of the Dragoncaller; me hand Shock; do Shock > Bob; me tokens 1; Dragon Token is 5/5
+# Toughness as it is then; the copy gains life as well.
+Trostani, Selesnya's Voice; me field Trostani, Selesnya's Voice; me hand Hill Giant + Dragon Fodder; do Hill Giant; me life 23; do Dragon Fodder; me life 25; do Trostani, Selesnya's Voice: ~ Goblin; me tokens 3; me life 26
+Stonespeaker Crystal; me field Stonespeaker Crystal; foe grave Hill Giant; me grave Shock; do Stonespeaker Crystal: {2} > Bob; foe exile Hill Giant; me grave Shock; me hand 1
+# Both gain; the end comes for who was attacked.
+Angel of Destiny; me field Angel of Destiny; attack; me life 24; foe life 20
+# Compared to its base power.
+Sovereign Okinec Ahau; me field Sovereign Okinec Ahau + Hill Giant + Grizzly Bears; me hand Giant Growth; do Giant Growth > Hill; attack; Hill Giant is 9/9; Grizzly Bears is 2/2
+# No creature with fewer than eight.
+The Warring Triad; me field The Warring Triad; me grave Shock*7; do The Warring Triad: > Ann ~ red; The Warring Triad is 5/5
+# From the command zone without being cast.
+Derevi, Empyrial Tactician; me commander Derevi, Empyrial Tactician; foe field Hill Giant; do Derevi, Empyrial Tactician: ~ Yes ~ Hill ~ Tap; me field Derevi, Empyrial Tactician; Hill Giant tapped
+Savage Beating; me field Hill Giant; to combat; can Savage Beating
+# Only when they say.
+Angelic Favor; me field Plains*5; cannot Angelic Favor
+Angelic Favor; me field Plains; to combat; do; me tokens 1
+Berserk; me field Hill Giant; do > Hill; Hill Giant is 6/3
+Berserk; me field Hill Giant; to main2; cannot Berserk
+Feast of Blood; me field Vampire of the Dire Moon; foe field Hill Giant; cannot Feast of Blood
+Feast of Blood; me field Vampire of the Dire Moon*2; foe field Hill Giant; do > Hill; me life 24
+Assassin's Blade; me field Hill Giant; foe field Hill Giant; to combat; cannot Assassin

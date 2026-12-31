@@ -823,6 +823,9 @@ func compileCount(arg string) *number {
 							rs = append(rs, g.ref(id))
 						}
 					}
+					if id := g.entering - 1; rc.src.K == "c" && rc.src.I == id && g.stillThere(id, z) && fl.card(g, id, rc) {
+						rs = append(rs, g.ref(id))
+					}
 				}
 				return sum(g, rc, rs)
 			})
@@ -861,6 +864,9 @@ func (g *Game) countValid(rc *rctx, f string, z Zone) (n int) {
 			n++
 		}
 	}
+	if id := g.entering - 1; rc.src.K == "c" && rc.src.I == id && g.stillThere(id, z) && fl.card(g, id, rc) {
+		n++
+	}
 	return
 }
 
@@ -874,6 +880,12 @@ func (g *Game) arriving(id int, rc *rctx, f string) bool {
 		return rc.it.rep.Card != nil && rc.it.rep.Card.I == id
 	}
 	return rc.src.K == "c" && rc.src.I == id && !strings.Contains(f, "Self")
+}
+
+// stillThere reports whether a card is one that comes from a graveyard and counts
+// the cards there as it does: it is still among them.
+func (g *Game) stillThere(id int, z Zone) bool {
+	return z == Graveyard && id >= 0 && g.entering == id+1 && g.exhumed && g.S.Cards[id].Owner == g.S.Cards[id].Ctrl
 }
 
 // conditions are named states of the game that abilities check.

@@ -204,3 +204,4 @@ Instant/ Counter target spell unless its controller pays \{(\d)\}\. => poor; me 
 ! Yidaro, Wandering Monster
 ! Zombie Musher
 ! Champion of the Clachan
+! Warrior's Stand
