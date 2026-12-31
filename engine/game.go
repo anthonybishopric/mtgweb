@@ -191,7 +191,7 @@ func NewGame(db *DB, seed uint64, seats []Seat, options ...func(*State)) *Game {
 func (p *Player) opening() int { return max(0, 7+p.Open) }
 
 // begin puts a card that is in no deck where it is when the game begins. It does not
-// enter, so nothing triggers and it comes with no counters but its loyalty or defense.
+// enter, so nothing triggers and it comes with no counters.
 func (g *Game) begin(p int, name string, z Zone) {
 	s := g.S
 	id, d := len(s.Cards), g.DB.Get(name)

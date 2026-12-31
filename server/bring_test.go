@@ -140,7 +140,7 @@ func TestAdventureIsHidden(t *testing.T) {
 	if !a.Adventurer || !a.Adventure || b.Adventurer || b.Adventure {
 		t.Errorf("the admin is told %+v and others %+v", a, b)
 	}
-	for _, p := range []string{"new", "bring", "move", "duel", "town", "deck", "seen"} {
+	for _, p := range []string{"new", "bring", "move", "duel", "town", "deck", "items", "seen"} {
 		if c := eve.do("POST", "/api/adventure/"+p, map[string]any{"starter": "Green", "hero": "human_m"}, nil); c != 404 {
 			t.Errorf("%s: another gets %d", p, c)
 		}

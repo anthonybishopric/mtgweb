@@ -465,7 +465,7 @@ func menu(name string) {
 	wait(`document.querySelectorAll('dialog').length===2`)
 	shot(name + "-grave")
 	js(`document.querySelectorAll('dialog')[1].close();document.querySelector('.menu-duel').close()`)
-	wait(`!document.querySelector('dialog')&&document.querySelector('aside .log li')`)
+	wait(`!document.querySelector('.menu-duel')&&document.querySelector('aside .log li')`)
 	fmt.Println("looked at the menu")
 }
 
@@ -619,7 +619,7 @@ func broughtOver() {
 		"cards":     []string{"4 Shock|FDN|[12]", "2 Lightning Bolt|A25|[141]", "2 No Such Card|XXX|[1]"},
 		"deckCount": 2, "selectedDeckIndex": 1, "deckName": "Burn", "deckCards": []string{"4 Shock|FDN|[12]", "2 No Such Card|XXX|[1]", "40 Mountain|FDN|[280]"},
 		"deck_name_0": "Trees", "deck_0": []string{"50 Forest|FDN|[281]"},
-		"inventory": []forgetest.Item{{ID: 5, Name: "Leather Boots", Slot: "Boots"}}, "worldPosX": []float32{160}, "worldPosY": []float32{16 * 180},
+		"inventory": []forgetest.Item{{ID: 5, Name: "Leather Boots", Slot: "Boots"}, {ID: 6, Name: "Garruk's Mighty Axe", Slot: "Left"}, {ID: 7, Name: "White Staff", Slot: "Ability1"}, {ID: 8, Name: "Steel Shield", Slot: "Right"}, {ID: 9, Name: "Manasight Amulet", Slot: "Neck"}}, "worldPosX": []float32{160}, "worldPosY": []float32{16 * 180},
 	}, forgetest.World(200, forgetest.Place{Name: "Plains Town", Label: "Ox", X: 160, Y: 16 * 180}, forgetest.Place{Name: "Aerie", Label: "Nest", X: 260, Y: 16 * 178}, forgetest.Place{Name: "White Castle", Label: "White Castle", X: 100, Y: 16 * 176})))
 	wait(`/1,234 gold/.test(document.querySelector('[role=status]').textContent)`)
 	shot("bring")
@@ -636,6 +636,38 @@ func broughtOver() {
 	shot("bring-deck")
 	click("Close without saving")
 	at("/adventure", `document.querySelector('.world')`)
+	// Put everything on, heal with the staff, look into the town, and take it all to a duel.
+	click("Items")
+	at("/adventure/items", `document.querySelectorAll('.thing').length===5`)
+	for i := range 5 {
+		wait(fmt.Sprintf(`document.querySelectorAll('.thing.worn').length===%d`, i))
+		js(`[...document.querySelectorAll('.thing:not(.worn) button')].find(b=>b.textContent==='Put on').click()`)
+	}
+	wait(`document.querySelectorAll('.thing.worn').length===5`)
+	time.Sleep(500 * time.Millisecond)
+	shot("items")
+	click("Back")
+	at("/adventure", `document.querySelector('.knacks button')`)
+	js(`document.querySelector('.knacks button').click()`)
+	wait(`/You gain 3 life/.test(document.querySelector('#toast')?.textContent)&&document.querySelector('.lifestat b').textContent==='12/12'`)
+	shot("items-map")
+	wait(`!document.querySelector('.enter').hidden`)
+	js(`document.querySelector('.enter').click()`)
+	at("/adventure/town", `document.querySelector('.things .thing')`)
+	time.Sleep(500 * time.Millisecond)
+	shot("items-town")
+	click("Leave")
+	at("/adventure", `document.querySelector('.world')`)
+	js(`(()=>{fetch('/api/adventure').then(r=>r.json()).then(a=>fetch('/api/adventure/duel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roam:a.save.roam[0].id,x:a.save.x,y:a.save.y})})).then(()=>1);return 1})()`)
+	time.Sleep(time.Second)
+	reload()
+	at("/game/", `document.querySelector('.prompt')`)
+	time.Sleep(3 * time.Second)
+	shot("items-duel")
+	duel("items-won")
+	wait(`document.querySelector('.world')&&document.querySelector('dialog')`)
+	shot("items-after")
+	js(`document.querySelector('dialog')?.close()`)
 }
 
 // constructed brings a deck that needs fixing, and plays it.

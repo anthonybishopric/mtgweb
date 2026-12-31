@@ -113,6 +113,7 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 		return
 	}
 	sv.Settle(s.forgeCard)
+	sv.Tidy()
 	if sv.Duel != nil && !s.playable(sv.Duel.Game) {
 		defer s.lockUser(p.ID)()
 		a, err := s.load(p.ID)
@@ -141,7 +142,8 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 	for _, b := range s.world.Biomes {
 		bs = append(bs, biome{b.Name, b.Color, b.Tileset, b.Decor})
 	}
-	out := map[string]any{"save": sv, "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "map": wd.Map(), "places": wd.Places, "biomes": bs, "inn": adventure.InnPrice}
+	out := map[string]any{"save": sv, "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "map": wd.Map(), "places": wd.Places, "biomes": bs, "inn": adventure.InnPrice,
+		"pace": sv.Pace(s.kit), "sight": sv.Sight(s.kit), "knacks": sv.Knacks(s.kit)}
 	if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 		reply(w, out, nil)
 		return
@@ -209,6 +211,7 @@ func (s *Server) load(id string) (*acting, error) {
 		return nil, err
 	}
 	a.save.Settle(s.forgeCard) // it is saved with whatever is done next
+	a.save.Tidy()
 	return a, nil
 }
 
@@ -225,7 +228,7 @@ func (s *Server) doMove(a *acting, in json.RawMessage) (any, error) {
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad position")
 	}
-	a.save.Move(s.world, a.world, m.X, m.Y, time.Now())
+	a.save.Move(s.world, a.world, s.kit, m.X, m.Y, time.Now())
 	return nil, nil
 }
 
@@ -240,13 +243,15 @@ func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 	if a.save.Duel != nil {
 		return map[string]string{"game": a.save.Duel.Game}, nil
 	}
-	a.save.Move(s.world, a.world, m.X, m.Y, time.Now())
+	a.save.Move(s.world, a.world, s.kit, m.X, m.Y, time.Now())
 	name, e, err := a.save.Challenge(s.world, a.world, m.Roam, m.X, m.Y)
 	if err != nil {
 		return nil, userError{err}
 	}
+	me, foe := a.save.Sides(s.kit)
 	id, err := s.newGame(meta{Player: []string{a.p.ID, a.p.ID}, AI: 1, For: "adventure"},
-		[]engine.Seat{{Name: cmp.Or(a.save.Name, a.p.Name), Deck: a.save.Deck, Life: a.save.Life}, {Name: e.Name, Deck: e.Deck, Life: e.Life}})
+		[]engine.Seat{{Name: cmp.Or(a.save.Name, a.p.Name), Deck: a.save.Deck, Life: max(1, a.save.Life+me.Life), Field: me.Field, Command: me.Command, More: me.More, Shards: me.Shards},
+			{Name: e.Name, Deck: e.Deck, Life: max(1, e.Life+foe.Life), Field: foe.Field, Command: foe.Command, More: foe.More, Shards: foe.Shards}})
 	if err != nil {
 		return nil, err
 	}
@@ -265,7 +270,8 @@ func (s *Server) settleDuel(rm *room) error {
 	if a.save.Duel == nil || a.save.Duel.Game != rm.id {
 		return nil
 	}
-	a.save.Finish(s.world, a.world, cardInfo{s}, rm.g.S.Winner == 0, rm.g.S.Players[0].Life)
+	me := rm.g.S.Players[0]
+	a.save.Finish(s.world, a.world, s.kit, cardInfo{s}, rm.g.S.Winner == 0, me.Life, me.Shards)
 	return s.keep(a)
 }
 
@@ -292,7 +298,9 @@ func (s *Server) doTown(a *acting, in json.RawMessage) (any, error) {
 	switch m.Do {
 	case "look":
 	case "buy":
-		err = a.save.Buy(s.world, cardInfo{s}, p, m.Slot)
+		err = a.save.Buy(s.kit, cardInfo{s}, p, m.Slot)
+	case "item":
+		err = a.save.BuyItem(s.kit, p, m.Card)
 	case "sell":
 		err = a.save.Sell(cardInfo{s}, m.Card)
 	case "rest":
@@ -303,7 +311,81 @@ func (s *Server) doTown(a *acting, in json.RawMessage) (any, error) {
 	if err != nil {
 		return nil, userError{err}
 	}
-	return map[string]any{"place": p, "shop": a.save.Shop(s.world, cardInfo{s}, p)}, nil
+	type good struct {
+		adventure.Good
+		About adventure.About `json:"about"`
+	}
+	goods := []good{}
+	for _, g := range a.save.Goods(s.kit, p) {
+		goods = append(goods, good{g, s.kit.About(g.Name)})
+	}
+	return map[string]any{"place": p, "shop": a.save.Shop(s.kit, cardInfo{s}, p), "goods": goods}, nil
+}
+
+// outfit reads Forge's items, their shops and who has them.
+func (s *Server) outfit() (err error) {
+	k := &adventure.Kit{Card: s.thing}
+	if k.Items, err = s.plane.Items(); err != nil {
+		return
+	}
+	if k.Shops, err = s.plane.Shops(); err != nil {
+		return
+	}
+	if k.Spoils, err = s.plane.Spoils(); err != nil {
+		return
+	}
+	s.kit, s.things = k, map[string]bool{}
+	for n := range k.Items {
+		for _, c := range k.About(n).Cards {
+			s.things[c] = true
+		}
+	}
+	return
+}
+
+// thing is the key of what an item puts into a duel: a card, one that only the
+// adventure has, or a token by the name of its script. It is "" if that is not here.
+func (s *Server) thing(name string) string {
+	name, _, _ = strings.Cut(name, "|") // the set it is from
+	for _, k := range []string{name, engine.ExtraKey(name), engine.TokenKey(name)} {
+		if s.cards.DB.Has(k) {
+			return k
+		}
+	}
+	return s.forgeCard(name)
+}
+
+func (s *Server) doItems(a *acting, in json.RawMessage) (any, error) {
+	var m struct {
+		Do, ID string
+		X, Y   *float64 // where the player is, for what is used on the map
+	}
+	if json.Unmarshal(in, &m) != nil {
+		return nil, fail("bad request")
+	}
+	if a.save.Duel != nil && m.Do != "look" {
+		return nil, fail("you are in a duel")
+	}
+	var err error
+	var used *adventure.Used
+	switch m.Do {
+	case "look":
+	case "wear":
+		err = a.save.Wear(s.kit, m.ID)
+	case "repair":
+		err = a.save.Repair(s.kit, m.ID)
+	case "use":
+		if m.X != nil && m.Y != nil {
+			a.save.Move(s.world, a.world, s.kit, *m.X, *m.Y, time.Now())
+		}
+		used, err = a.save.Use(s.world, a.world, s.kit, m.ID, time.Now())
+	default:
+		err = fail("bad request")
+	}
+	if err != nil {
+		return nil, userError{err}
+	}
+	return map[string]any{"items": a.save.Inventory(s.kit), "used": used}, nil
 }
 
 func (s *Server) doDeck(a *acting, in json.RawMessage) (any, error) {

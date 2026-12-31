@@ -1,6 +1,6 @@
 // The screens, and the addresses they are at.
 import { h, api, btn, guard, toast, dialog, ago } from './util.js';
-import { fetchFaces, face, cardButton } from './cards.js';
+import { fetchFaces, face, cardButton, symbols } from './cards.js';
 import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
 import { brews } from './brews.js';
@@ -194,7 +194,7 @@ async function importAdventure({ screen }) {
   } });
   const path = (os, p) => [h('dt', null, os), h('dd', null, h('code', null, p))];
   screen(h('div.sheet', null, h('h1', null, 'Bring your adventure from Forge'),
-    h('p', null, 'Your character comes along with their life, gold, shards, cards and decks, and goes on where they stood, in the same world. Dungeons, items and quests are still to come. Your game in Forge stays as it is.'),
+    h('p', null, 'Your character comes along with their life, gold, shards, cards and decks, and goes on where they stood, in the same world. Dungeons and quests are still to come. Your game in Forge stays as it is.'),
     h('label', { htmlFor: 'save' }, 'A saved game (.sav)'), input,
     h('details', null, h('summary', null, 'Where Forge keeps them'), h('dl', null, ...path('Mac', '~/Library/Application Support/Forge/adventure'), ...path('Windows', '%APPDATA%\\Forge\\adventure'), ...path('Linux', '~/.forge/adventure')),
       h('p.muted', null, 'There is a folder for each world, such as Shandalar. On a Mac, press Shift-Command-G in the file dialog to go there.')),
@@ -206,7 +206,7 @@ async function map({ screen, onLeave }) {
   screen(box);
   const { save } = await api('adventure');
   if (save.duel) { await go('/game/' + save.duel.game, { replace: true, back: '/adventure' }); return; } // it has to be finished first
-  onLeave(await overworld(box, { onDuel: id => go('/game/' + id, { back: '/adventure' }), onTown: () => go('/adventure/town'), onDeck: () => go('/adventure/deck'), onMenu: () => leave('/') }));
+  onLeave(await overworld(box, { onDuel: id => go('/game/' + id, { back: '/adventure' }), onTown: () => go('/adventure/town'), onDeck: () => go('/adventure/deck'), onItems: () => go('/adventure/items'), onMenu: () => leave('/') }));
 }
 
 function game({ screen, onLeave }, id) {
@@ -249,20 +249,58 @@ async function pastGames({ screen }) {
 async function town({ screen, title }) {
   const act = async body => draw(await api('adventure/town', body));
   async function draw({ save, out }) {
-    await fetchFaces(out.shop.map(w => w.card));
+    await fetchFaces([...out.shop.map(w => w.card), ...out.goods.flatMap(g => g.about.cards || [])]);
     title(out.place.name);
     screen(h('div.sheet.wide', null,
-      h('header.bar', null, h('h1', null, out.place.name), h('span', null, `${save.gold} gold · ${save.life}/${save.max} life`)),
+      h('header.bar', null, h('h1', null, out.place.name), h('span', null, `${save.gold} gold · ${save.shards || 0} shards · ${save.life}/${save.max} life`)),
       h('div.buttons', null,
         btn('Leave', () => leave('/adventure'), '.main'),
         save.life < save.max && btn('Rest at the inn, 15 gold', () => act({ do: 'rest' })),
-        btn('Deck and collection', () => go('/adventure/town/deck'))),
-      h('h2', null, 'For sale'),
+        btn('Deck and collection', () => go('/adventure/town/deck')), btn('Items', () => go('/adventure/town/items'))),
+      out.goods.length > 0 && h('h2', null, 'Items for sale'),
+      out.goods.length > 0 && h('div.things', null, ...out.goods.map(g => thing(g.about, unless(btn(g.owned ? 'You have one' : `Buy for ${g.price} gold`, async () => { await act({ do: 'item', card: g.name }); toast(`Bought ${g.name}`); }, '.main'), g.owned || g.price > save.gold)))),
+      h('h2', null, 'Cards for sale'),
       h('div.grid.shop', null, ...out.shop.map((w, i) => {
         const b = cardButton(w.card, { disabled: w.sold || w.price > save.gold, onclick: guard(async () => { await act({ do: 'buy', slot: i }); toast(`Bought ${w.card}`); }) });
         return h('div.ware', null, b, h('span' + (w.price > save.gold ? '.dear' : ''), null, w.sold ? 'Sold' : `${w.price} gold`));
       })),
       h('p.muted', null, 'The stock changes after every third win.')));
+  }
+  await act({ do: 'look' });
+}
+
+// ---- items
+
+const SLOT = { Left: 'Left hand', Right: 'Right hand', Neck: 'Neck', Body: 'Body', Boots: 'Boots', Ability1: 'Staff', Ability2: 'Rune' };
+
+const unless = (button, no) => Object.assign(button, { disabled: no });
+
+/** An item with what it does, the cards it brings and what can be done with it. */
+const thing = (a, ...buttons) => h('article.thing' + (a.worn ? '.worn' : '') + (a.broken ? '.broken' : ''), null,
+  h('header', null, h('h3', null, a.name), h('small', null, [SLOT[a.slot] || (a.quest ? 'For a quest' : ''), a.broken && 'cracked'].filter(Boolean).join(' · '))),
+  a.text && h('p', null, a.text),
+  a.does.length > 0 && h('ul', null, ...a.does.map(t => h('li', null, ...symbols(t)))),
+  a.lacks && h('p.muted', null, 'Not all of this works here yet.'),
+  // Cards that only the adventure has are without a picture, so their text is shown.
+  ...[...new Set(a.cards)].filter(c => c.startsWith('extra:')).flatMap(c => (face(c)?.text || '').split('\n').filter(Boolean)).map(t => h('p.rules', null, ...symbols(t))),
+  a.cards?.some(c => !c.startsWith('extra:')) && h('div.brings', null, ...[...new Set(a.cards)].filter(c => !c.startsWith('extra:')).map(c => cardButton(c))),
+  h('div.buttons', null, ...buttons.filter(Boolean)));
+
+async function items({ screen }, up) {
+  const act = async body => draw(await api('adventure/items', body));
+  async function draw({ save, out }) {
+    const worn = out.items.filter(a => a.worn), rest = out.items.filter(a => !a.worn);
+    await fetchFaces(out.items.flatMap(a => a.cards || []));
+    const deck = save.decks?.length > 1 ? ` with ${save.decks[save.pick || 0].name}` : '';
+    const show = a => thing(a,
+      a.slot && (a.worn || !a.broken) && btn(a.worn ? 'Take off' : 'Put on', () => act({ do: 'wear', id: a.id }), a.worn ? '.quiet' : '.main'),
+      a.broken && unless(btn(`Repair for ${a.repair} gold`, () => act({ do: 'repair', id: a.id }), '.main'), a.repair > save.gold));
+    screen(h('div.sheet.wide', null,
+      h('header.bar', null, h('h1', null, 'Items'), h('span', null, `${save.gold} gold · ${save.shards || 0} shards`), btn('Back', () => leave(up), '.quiet')),
+      out.items.length ? null : h('p', null, 'Nothing yet. Towns sell items, and some enemies carry them.'),
+      worn.length > 0 && h('h2', null, deck ? `Worn${deck}` : 'Worn'), worn.length > 0 && h('div.things', null, ...worn.map(show)),
+      rest.length > 0 && h('h2', null, 'In your bag'), rest.length > 0 && h('div.things', null, ...rest.map(show)),
+      out.items.length > 0 && h('p.muted', null, 'Each deck remembers what you wear with it. If you lose a duel, something on your neck, body or feet can crack, and does nothing until it is repaired.')));
   }
   await act({ do: 'look' });
 }
@@ -332,6 +370,8 @@ guard(async () => {
     { path: /^\/adventure\/import$/, show: importAdventure, title: 'Import from Forge', up: '/' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
     { path: /^\/adventure\/town$/, show: town, title: 'Town', up: '/adventure' },
+    { path: /^\/adventure\/items$/, show: page => items(page, '/adventure'), title: 'Items', up: '/adventure' },
+    { path: /^\/adventure\/town\/items$/, show: page => items(page, '/adventure/town'), title: 'Items', up: '/adventure' },
     { path: /^\/adventure\/town\/deck$/, show: page => deckScreen(page, '/adventure/town', true), title: 'Deck', up: '/adventure' },
   ], signIn);
   if (q.has('welcome')) rename((await api('me')).name, 'Welcome');

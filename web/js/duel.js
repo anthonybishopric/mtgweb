@@ -502,7 +502,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       r.life.textContent = pl.life;
       r.name.textContent = pl.name;
       portray(r.face, faces[p], pl.name);
-      r.counts.textContent = [`${pl.hand.length} in hand`, pl.poison && `${pl.poison} poison`, ...Object.entries(pl.cnt || {}).map(([k, n]) => n && `${n} ${k.toLowerCase()}`),
+      r.counts.textContent = [`${pl.hand.length} in hand`, pl.poison && `${pl.poison} poison`, pl.shards && `${pl.shards} shards`, ...Object.entries(pl.cnt || {}).map(([k, n]) => n && `${n} ${k.toLowerCase()}`),
         ...(s.commanders || []).map(m => m.dmg[p] && `${m.dmg[p]} of 21 from ${many() ? s.players[s.cards[m.c]?.own]?.name + '’s ' : ''}${(face(s.cards[m.c]?.def)?.name || 'commander').split(',')[0]}`),
         s.monarch === p + 1 && 'monarch', s.holder === p + 1 && 'initiative', ...Object.entries(pl.marks || {}).filter(([k, n]) => n && MARKS[k]).map(([k, n]) => MARKS[k] + (n > 1 || k === 'speed' ? ' ' + n : '')),
         pl.dungeon && face(pl.dungeon)?.name].filter(Boolean).join(' · ');
@@ -513,7 +513,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       r.mana.replaceChildren(h('b', null, 'Mana'), ...pool.map(([c, n]) => h('span', null, ...(n > (pool.length > 1 ? 2 : 4) ? [`${n}×`, pip(c)] : Array.from({ length: n }, () => pip(c))))),
         ...held.map(m => h('span.held', { title: m.text ? `Only ${m.text}` : '' }, ...(m.n > 2 ? [`${m.n}×`, pip('WUBRGC'[m.c])] : Array.from({ length: m.n }, () => pip('WUBRGC'[m.c]))), h('small', null, m.text ? `only ${m.text}` : 'restricted'))));
       const hurt = Math.max(0, ...(s.commanders || []).map(m => m.dmg[p]));
-      r.brief.replaceChildren(...[`Grave ${pl.grave.length}`, pl.exile.length && `Exile ${pl.exile.length}`, `Library ${pl.lib.length}`, pl.poison && `Poison ${pl.poison}`, hurt && `Cmdr ${hurt}/21`].filter(Boolean).map(t => h('span', null, t)));
+      r.brief.replaceChildren(...[`Grave ${pl.grave.length}`, pl.exile.length && `Exile ${pl.exile.length}`, `Library ${pl.lib.length}`, pl.poison && `Poison ${pl.poison}`, pl.shards && `Shards ${pl.shards}`, hurt && `Cmdr ${hurt}/21`].filter(Boolean).map(t => h('span', null, t)));
       r.bar.classList.toggle('active', s.active === p);
       const next = faceOf(s.cards[pl.lib.at(-1)]); // the top card, if you know it
       const peek = next && h('div');

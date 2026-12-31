@@ -62,6 +62,8 @@ type Server struct {
 	google   Google
 	admin    string       // the address of whoever may see the admin page, or empty
 	plane    *forge.Plane // Forge's own data for the adventure
+	kit      *adventure.Kit
+	things   map[string]bool // cards that only items have
 	bringing sync.Mutex
 	secure   bool
 	base     string
@@ -88,6 +90,9 @@ func New(o Options) (*Server, error) {
 	}
 	s.names = limited.NewNames(s.cards.Names)
 	s.search = sync.OnceValue(s.searchables)
+	if err := s.outfit(); err != nil {
+		return nil, err
+	}
 	s.cubes = map[string]*limited.Cube{}
 	for _, x := range data.Cubes() {
 		s.cubes[x.Code] = x
@@ -152,6 +157,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/adventure/duel", s.adventure(s.doDuel))
 	m.HandleFunc("POST /api/adventure/town", s.adventure(s.doTown))
 	m.HandleFunc("POST /api/adventure/deck", s.adventure(s.doDeck))
+	m.HandleFunc("POST /api/adventure/items", s.adventure(s.doItems))
 	m.HandleFunc("POST /api/adventure/seen", s.adventure(func(a *acting, _ json.RawMessage) (any, error) { a.save.Reward = nil; return nil, nil }))
 	m.HandleFunc("GET /api/sets", s.user(s.handleSets))
 	m.HandleFunc("GET /api/cubes", s.user(s.handleCubes))
@@ -333,6 +339,8 @@ func (s *Server) handleFaces(w http.ResponseWriter, r *http.Request, p *store.Pl
 	for _, n := range in.Names {
 		if rar, ok := s.cards.Rarity[n]; ok {
 			out[n] = face{s.cards.DB.Get(n).Face(), rar}
+		} else if s.things[n] {
+			out[n] = face{s.cards.DB.Get(n).Face(), "R"}
 		}
 	}
 	reply(w, out, nil)

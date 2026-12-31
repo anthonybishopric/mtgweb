@@ -34,6 +34,7 @@ type Save struct {
 	Decks  []Deck         `json:"decks,omitempty"`
 	Pick   int            `json:"pick,omitempty"` // which of Decks that is
 	Items  []Item         `json:"items,omitempty"`
+	Magic  []Magic        `json:"magic,omitempty"`
 	Lacks  map[string]int `json:"lacks,omitempty"` // cards brought from Forge that are not here yet
 	Roam   []Roamer       `json:"roam"`
 	NextID int            `json:"next"`
@@ -57,6 +58,7 @@ type Roamer struct {
 	Speed float64 `json:"speed"`
 	Life  int     `json:"life"`
 	Fly   bool    `json:"fly,omitempty"`
+	Color string  `json:"color,omitempty"` // what it plays
 }
 
 type Duel struct {
@@ -71,6 +73,11 @@ type Reward struct {
 	Gold  int      `json:"gold"`
 	Cards []string `json:"cards,omitempty"`
 	Boss  bool     `json:"boss,omitempty"`
+	// What came with it, and what cracked in a defeat.
+	Shards int      `json:"shards,omitempty"`
+	Life   int      `json:"life,omitempty"`
+	Items  []string `json:"items,omitempty"`
+	Broke  string   `json:"broke,omitempty"`
 }
 
 const (
@@ -100,19 +107,27 @@ func New(d *Data, seed uint64, starter, hero string) (*Save, error) {
 
 // Move walks the player towards x, y. The browser moves the hero itself and
 // reports where it got to; this holds it to the walking speed and dry land.
-func (s *Save) Move(d *Data, w *World, x, y float64, now time.Time) {
+func (s *Save) Move(d *Data, w *World, k *Kit, x, y float64, now time.Time) {
 	if s.Duel != nil || math.IsNaN(x) || math.IsNaN(y) {
 		return
 	}
 	dt := min(max(now.Sub(s.Moved).Seconds(), 0)+.35, 6)
 	s.Moved = now
 	dist := math.Hypot(x-s.X, y-s.Y)
-	if reach := Speed * 1.3 * dt; dist > reach {
+	pace := s.Pace(k)
+	if s.under("sprint", now) {
+		pace *= 2
+	}
+	if reach := Speed * 1.3 * pace * dt; dist > reach {
 		x, y = s.X+(x-s.X)*reach/dist, s.Y+(y-s.Y)*reach/dist
 	}
-	if w.Walkable(x, y) {
+	edge := float64(w.Size * Tile)
+	if fly := s.under("fly", now); w.Walkable(x, y) || fly && x >= 0 && y >= 0 && x < edge && y < edge {
 		s.X, s.Y = x, y
+	} else if !fly {
+		s.X, s.Y = w.near(s.X, s.Y) // whoever could fly until now comes down on land
 	}
+	s.Magic = slices.DeleteFunc(s.Magic, func(m Magic) bool { return now.After(m.Until.Add(grace)) })
 	s.populate(d, w, rand.New(rand.NewPCG(rand.Uint64(), 3)))
 }
 
@@ -136,7 +151,7 @@ func (s *Save) populate(d *Data, w *World, r *rand.Rand) {
 			continue
 		}
 		s.NextID++
-		s.Roam = append(s.Roam, Roamer{ID: s.NextID, Enemy: n, Name: e.Name, Sheet: e.Sprite, X: x, Y: y, Speed: min(max(e.Speed, 18), 45), Life: e.Life, Fly: e.Flying})
+		s.Roam = append(s.Roam, Roamer{ID: s.NextID, Enemy: n, Name: e.Name, Sheet: e.Sprite, X: x, Y: y, Speed: min(max(e.Speed, 18), 45), Life: e.Life, Fly: e.Flying, Color: e.Colors})
 	}
 }
 
@@ -189,7 +204,9 @@ func (s *Save) Town(w *World) (*Place, error) {
 }
 
 // Finish settles a duel.
-func (s *Save) Finish(d *Data, w *World, cards Cards, won bool, life int) {
+//
+// The shards that were not spent in it are kept.
+func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, shards int) {
 	if s.Duel == nil {
 		return
 	}
@@ -199,9 +216,11 @@ func (s *Save) Finish(d *Data, w *World, cards Cards, won bool, life int) {
 	s.Roam = slices.DeleteFunc(s.Roam, func(r Roamer) bool { return r.ID == du.Roam })
 	r := &Reward{Won: won, Enemy: e.Name, Boss: du.Roam < 0}
 	s.Reward = r
+	s.Shards, s.Magic = shards, nil
 	s.Moved = time.Now()
 	if !won {
 		s.Losses++
+		r.Broke = s.crack(k, rand.IntN)
 		r.Gold = -s.Gold / 5
 		s.Gold += r.Gold
 		s.Life = s.Max
@@ -220,6 +239,7 @@ func (s *Save) Finish(d *Data, w *World, cards Cards, won bool, life int) {
 	}
 	s.Wins++
 	s.Life = min(max(life, 1), s.Max)
+	r.Shards = 1
 	r.Gold = max(e.Gold, 10) + rand.IntN(max(e.GoldMore, 10)+1)
 	n := 2
 	if r.Boss {
@@ -230,6 +250,12 @@ func (s *Save) Finish(d *Data, w *World, cards Cards, won bool, life int) {
 		n = 5
 	}
 	s.Gold += r.Gold
+	bonus := 0
+	for _, e := range s.effects(k) {
+		bonus += e.CardRewardBonus
+	}
+	n += min(bonus, 3)
+	s.loot(k, du.Enemy, r)
 	var spoils []string
 	for _, c := range e.Deck {
 		if cards.Rarity(c) != "L" && !slices.Contains(spoils, c) {
@@ -272,7 +298,7 @@ type Ware struct {
 }
 
 // Shop is what a town sells. The stock changes after every few wins.
-func (s *Save) Shop(d *Data, cards Cards, p *Place) (out []Ware) {
+func (s *Save) Shop(k *Kit, cards Cards, p *Place) (out []Ware) {
 	h := fnv.New64a()
 	fmt.Fprint(h, s.Seed, p.ID, s.Wins/3)
 	r := rand.New(rand.NewPCG(h.Sum64(), 5))
@@ -283,15 +309,15 @@ func (s *Save) Shop(d *Data, cards Cards, p *Place) (out []Ware) {
 	}
 	for i := range n {
 		c := pick(cards, pool, r.IntN)
-		out = append(out, Ware{Card: c, Price: Price(cards.Rarity(c)), Sold: s.Bought[s.slot(p, i)] > 0})
+		out = append(out, Ware{Card: c, Price: max(1, int(float64(Price(cards.Rarity(c)))*s.discount(k))), Sold: s.Bought[s.slot(p, i)] > 0})
 	}
 	return
 }
 
 func (s *Save) slot(p *Place, i int) string { return fmt.Sprintf("%d/%d/%d", p.ID, s.Wins/3, i) }
 
-func (s *Save) Buy(d *Data, cards Cards, p *Place, i int) error {
-	stock := s.Shop(d, cards, p)
+func (s *Save) Buy(k *Kit, cards Cards, p *Place, i int) error {
+	stock := s.Shop(k, cards, p)
 	if i < 0 || i >= len(stock) || stock[i].Sold {
 		return errors.New("that is not for sale")
 	}

@@ -28,7 +28,7 @@ const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 
 /** Mixes tile coordinates into a repeatable number, so scenery needs no storage. */
 const mix = (x, y, s) => { let n = Math.imul(x * 73856093 ^ y * 19349663 ^ s * 83492791, 0x5bd1e995); n ^= n >>> 15; return (Math.imul(n, 0x27d4eb2d) >>> 0) / 4294967296; };
 
-export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
+export async function overworld(root, { onDuel, onTown, onDeck, onItems, onMenu }) {
   await loadArt();
   const world = await api('adventure');
   const T = world.tile, N = world.size;
@@ -41,12 +41,15 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
 
   const canvas = h('canvas.world', { tabIndex: 0, 'aria-label': 'World map. Move with the arrow keys or by clicking.' });
   const mini = h('canvas.mini', { width: N, height: N, 'aria-hidden': 'true' });
-  const life = h('b'), gold = h('b'), wins = h('b');
+  const life = h('b'), gold = h('b'), wins = h('b'), shards = h('b');
+  const knacks = h('div.knacks', null, ...(world.knacks || []).map((k, i) => h('button', { type: 'button', title: k.text, onclick: () => use(k) }, `${k.name} · ${k.shards} (${i + 1})`)));
+  const magic = {}; // when what was used wears off
+  const under = kind => (magic[kind] || 0) > performance.now();
   const enter = h('button.main.enter', { type: 'button', hidden: true, onclick: () => visit() });
   root.replaceChildren(h('div.over', null, canvas,
-    h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Wins ', wins),
-      h('button', { type: 'button', onclick: () => leave(onDeck) }, 'Deck'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu')),
-    mini, enter));
+    h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards), h('span.stat', null, 'Wins ', wins),
+      h('button', { type: 'button', onclick: () => leave(onDeck) }, 'Deck'), h('button', { type: 'button', onclick: () => leave(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu')),
+    mini, knacks, enter));
   const c = canvas.getContext('2d');
   // A tile is the number of its land, with marks if the world is from Forge; see adventure/forge/world.go.
   const LAND = 7, ROAD = 8, SOLID = 16;
@@ -156,11 +159,17 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
     const things = shown.map(p => [p, ...spot(p)]).filter(([, x, y]) => x > cam.x - 60 && x < cam.x + vw + 60 && y > cam.y - 40 && y < cam.y + vh + 90)
       .map(([p, x, y]) => ({ y, f: () => place(p, x, y) }));
     for (const r of roam.values()) things.push({ y: r.y, f: () => sprite(r.sheet, r.moving ? 'Walk' : 'Idle', r.x, r.y, time + r.id * 77, { flip: r.left, color: '#e4572e' }) });
-    things.push({ y: hero.y, f: () => sprite(save.hero, (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y, time) });
+    things.push({ y: under('fly') ? Infinity : hero.y, f: () => { c.globalAlpha = under('hide') ? 0.45 : 1; sprite(save.hero, (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y - (under('fly') ? 8 : 0), time); c.globalAlpha = 1; } });
     things.sort((a, b) => a.y - b.y).forEach(t => t.f());
     // A mark over enemies that have seen the hero.
     c.font = 'bold 9px ui-monospace, monospace'; c.textAlign = 'center';
     for (const r of roam.values()) if (r.chase) { c.fillStyle = '#16242b'; c.fillRect(r.x - 3, r.y - 27, 6, 10); c.fillStyle = '#ffd75e'; c.fillText('!', r.x, r.y - 19); }
+    // With the right amulet, what each enemy plays.
+    const DYE = { W: '#f8f3d6', U: '#3b8fd9', B: '#3a3340', R: '#d9442f', G: '#3a9a4f' };
+    if (world.sight) for (const r of roam.values()) [...(r.color || 'C')].forEach((l, i, a) => {
+      c.fillStyle = DYE[l] || '#b9b4ad'; c.strokeStyle = '#16242b'; c.lineWidth = 0.6;
+      c.beginPath(); c.arc(r.x + (i - (a.length - 1) / 2) * 5, r.y + 7, 2, 0, 7); c.fill(); c.stroke();
+    });
     map(time);
   }
 
@@ -210,18 +219,18 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
     const d = Math.hypot(dx, dy);
     hero.moving = d > 0;
     if (d) {
-      const v = world.speed * dt;
-      if (!step(hero, dx / d * v, dy / d * v)) goal = null;
+      const v = world.speed * (world.pace || 1) * (under('sprint') ? 2 : 1) * dt;
+      if (!step(hero, dx / d * v, dy / d * v, under('fly'))) goal = null;
       hero.dir = DIRS[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8];
     }
     for (const r of roam.values()) {
       const ex = hero.x - r.x, ey = hero.y - r.y, e = Math.hypot(ex, ey);
-      r.chase = e < 6.5 * T && time > r.awake;
+      r.chase = e < 6.5 * T && time > r.awake && !under('hide');
       if (time > r.turn) { const a = Math.random() * 7; r.turn = time + 900 + Math.random() * 2200; r.vx = Math.random() < 0.4 ? 0 : Math.cos(a); r.vy = r.vx ? Math.sin(a) : 0; }
       const [vx, vy, v] = r.chase ? [ex / e, ey / e, r.speed * 1.25] : [r.vx, r.vy, r.speed * 0.5];
       r.moving = !!(vx || vy) && step(r, vx * v * dt, vy * v * dt, r.fly);
       if (vx) r.left = vx < 0;
-      if (e < 11 && time > r.awake && !busy) { fight(r.id, r); return; }
+      if (e < 11 && time > r.awake && !busy && !under('hide')) { fight(r.id, r); return; }
     }
     const p = shown.find(p => { const [x, y] = spot(p); return Math.hypot(x - hero.x, y - hero.y) < 30; }) || null;
     if (p !== near) {
@@ -234,7 +243,8 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
 
   function take(s) {
     save = s;
-    life.textContent = `${s.life}/${s.max}`; gold.textContent = s.gold; wins.textContent = s.wins;
+    life.textContent = `${s.life}/${s.max}`; gold.textContent = s.gold; shards.textContent = s.shards || 0;
+    (world.knacks || []).forEach((k, i) => { knacks.children[i].disabled = k.shards > (s.shards || 0); }); wins.textContent = s.wins;
     const now = performance.now(), old = roam;
     roam = new Map();
     for (const r of s.roam || []) roam.set(r.id, old.get(r.id) || { ...r, turn: 0, awake: now + 1500, vx: 0, vy: 0 });
@@ -254,6 +264,33 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
     } finally { busy = false; }
   });
 
+  /** Uses something that is worn. The server decides what comes of it. */
+  const use = guard(async k => {
+    if (busy || stopped) return;
+    busy = true;
+    try {
+      const { save: s, out } = await api('adventure/items', { do: 'use', id: k.id, x: hero.x, y: hero.y });
+      const u = out.used;
+      if (u.kind) {
+        magic[u.kind] = performance.now() + u.seconds * 1000;
+        if (u.kind === 'fly') setTimeout(touchDown, u.seconds * 1000 + 50);
+      } else if (Math.hypot(s.x - hero.x, s.y - hero.y) > 3 * T) { hero.x = s.x; hero.y = s.y; goal = null; }
+      take(s);
+      toast(u.text);
+    } finally { busy = false; }
+  });
+  /** Whoever is over the sea or a mountain when they can no longer fly comes down on the closest land. */
+  function touchDown() {
+    if (stopped || under('fly') || walk(hero.x, hero.y)) return;
+    let best = Infinity, to = null;
+    const tx = Math.floor(hero.x / T), ty = Math.floor(hero.y / T);
+    for (let r = 1; r < N && !to; r++) for (let y = ty - r; y <= ty + r; y++) for (let x = tx - r; x <= tx + r; x++) {
+      const px = (x + 0.5) * T, py = (y + 0.5) * T, e = Math.hypot(px - hero.x, py - hero.y);
+      if (e < best && walk(px, py)) { best = e; to = [px, py]; }
+    }
+    if (to) { [hero.x, hero.y] = to; goal = null; }
+  }
+
   const visit = guard(async () => {
     if (!near || busy || enter.hidden || enter.disabled) return;
     busy = true;
@@ -272,6 +309,7 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
     if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey) return;
     const k = KEY[e.key] || KEY[e.key.toLowerCase()];
     if (k) { held.add(k); e.preventDefault(); } else if (e.key.toLowerCase() === 'e') visit();
+    else if (world.knacks?.[+e.key - 1]) use(world.knacks[+e.key - 1]);
   };
   const up = e => held.delete(KEY[e.key] || KEY[e.key.toLowerCase()]);
   const blur = () => held.clear();
@@ -311,6 +349,8 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
     await fetchFaces(r.cards || []);
     const d = dialog(h('h2', null, r.won ? `You beat ${r.enemy}` : `${r.enemy} won`),
       h('p', null, r.won ? `You take ${r.gold} gold${r.cards ? ' and these cards' : ''}.${r.boss ? ' Your life total grows by 5.' : ''}` : `You lose ${-r.gold} gold and wake up in town, rested.`),
+      (r.shards > 0 || r.life > 0 || r.items) && h('p', null, 'You also get ' + new Intl.ListFormat('en').format([r.shards > 0 && `${r.shards} mana shard${r.shards > 1 ? 's' : ''}`, r.life > 0 && `${r.life} more life for good`, ...(r.items || [])].filter(Boolean)) + '.'),
+      r.broke && h('p', null, `Your ${r.broke} cracked. It does nothing until you repair it, under Items.`),
       h('div.grid', null, ...(r.cards || []).map(n => cardButton(n))),
       h('div.buttons', null, h('button.main', { type: 'button', onclick: () => d.close() }, 'Continue')));
     api('adventure/seen', {}).catch(() => {});
