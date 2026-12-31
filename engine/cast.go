@@ -456,6 +456,10 @@ func (g *Game) castBefore(p int, l *live) bool {
 // targets; before that is known, reductions for targets it could have count.
 func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost {
 	up, down := 0, 0
+	if z := g.S.Cards[id].Zone; a == nil && z != StackZone && z != Battlefield { // what a spell from there would cost
+		defer func(was int, as Cast) { g.priced, g.asCast = was, as }(g.priced, g.asCast)
+		g.priced, g.asCast = id+1, Cast{From: z, By: p}
+	}
 	var ts []Ref
 	if it != nil {
 		for _, x := range it.Parts {

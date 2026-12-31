@@ -87,6 +87,8 @@ type Game struct {
 	once     map[string]bool // triggers already set off by this batch of events
 	actor    int             // who is putting counters on things
 	lifting  int             // one more than the card in hand that is about to be cast
+	priced   int             // one more than the card whose cost is being worked out before it is cast
+	asCast   Cast            // and how it would be cast
 	paying   bool            // a cost, which is not an effect
 	busy     map[string]bool // the replacement effects being applied
 	now      *Item           // what is resolving

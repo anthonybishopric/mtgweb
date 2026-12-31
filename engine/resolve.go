@@ -2,7 +2,9 @@ package engine
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -311,6 +313,13 @@ func (g *Game) runParts(it *Item, from int) {
 			if t, ok := a.P["UnlessTimes"]; ok { // all of it at once, since a part of it does not help
 				u = timesCost(u, g.amount(rc, t))
 			}
+			// Numbers in it are those of this ability, not of the player who pays.
+			u = costNumber.ReplaceAllStringFunc(u, func(s string) string {
+				if v := strings.Trim(s, "</>"); g.rcDef(rc).SVars[v] != "" {
+					return strings.Replace(s, v, strconv.Itoa(g.amount(rc, v)), 1)
+				}
+				return s
+			})
 			for _, r := range g.defined(rc, a.P.or("UnlessPayer", ternary(a.API == "Counter", "TargetedController", "You"))) {
 				if r.K == "p" && !paid {
 					if _, isVar := g.rcDef(rc).SVars[u]; isVar || u == "X" {
@@ -540,3 +549,5 @@ func (g *Game) give(it *Item, d *CardDef) {
 		g.trigger(Event{Mode: "GiveGift", Player: it.Ctrl, Card: &it.Src})
 	}
 }
+
+var costNumber = regexp.MustCompile(`<[A-Z]\w*[/>]`)

@@ -3477,3 +3477,123 @@ Mirrodin Besieged; me hand Ornithopter; do ~ Mirran; do Ornithopter; me tokens 1
 # Of the type chosen; the token goes at the end.
 Molten Echoes; me hand Elvish Visionary; do ~ Elf; do Elvish Visionary; me tokens 1; me hand 2; to foe upkeep; me tokens 0
 Bolas's Citadel; me field Bolas's Citadel; me lib Shock + Forest; do Forest; do Shock > Bob; me field Forest; foe life 18; me life 19
+# As high as the life, all the time.
+Aettir and Priwen; me field Aettir and Priwen + Grizzly Bears; me hand Healing Salve; do Aettir and Priwen: > Grizzly; Grizzly Bears is 20/20; do Healing Salve > life > Ann; Grizzly Bears is 23/23
+# Once as it comes and once as it goes.
+Mycosynth Wellspring; me hand Disenchant; me lib Forest*4; do ~ Forest; do Disenchant > Mycosynth ~ Forest; me hand Forest 2
+# It counts itself; attached at any time for {B}{B}.
+Cranial Plating; me field Cranial Plating + Grizzly Bears + Ornithopter; do Cranial Plating: {B} > Grizzly; Grizzly Bears is 4/2; attack; foe life 16
+# Abilities of creatures and lands, but no mana abilities.
+Runic Armasaur; foe field Runic Armasaur; me field Prodigal Sorcerer + Mind Stone + Llanowar Elves; do Prodigal Sorcerer: > Bob; do Mind Stone: {1}; foe hand 1
+# The greatest mana value among the artifacts, its own too.
+Karn, Legacy Reforged; me field Karn, Legacy Reforged + Ornithopter*2; Karn, Legacy Reforged is 5/5
+# None of them, not even for mana; from other zones they can.
+Collector Ouphe; me field Collector Ouphe + Sol Ring + Bonesplitter; cannot Sol Ring; cannot Bonesplitter
+# One counter, two on a Vampire; whoever's creature.
+Blade of the Bloodchief; me field Blade of the Bloodchief + Vampire of the Dire Moon; foe field Hill Giant; me hand Murder; do Blade of the Bloodchief: > Vampire; do Murder > Hill; Vampire of the Dire Moon counters P1P1 2
+# The cards before it, even when countered.
+Nulldrifter; foe hand Counterspell; push Nulldrifter; foe do Counterspell; me hand 2
+# X stays; back to the hand with buyback.
+Reiterate; me hand Blaze; push Blaze > 3 > Bob; do > Yes > Blaze ~ No; foe life 14; me hand Reiterate
+# A copy of a land card from a graveyard, a Cave besides, tapped.
+Echoing Deeps; foe grave Bayou; do ~ Yes ~ Bayou; Echoing Deeps tapped
+Echoing Deeps; me field Forest; do; Echoing Deeps untapped
+# As much as was prevented, by whatever.
+# Back only when the creature dies.
+Angelic Destiny; me field Grizzly Bears; me hand Murder; do > Grizzly; Grizzly Bears is 6/6; Grizzly Bears has First Strike; do Murder > Grizzly; me hand Angelic Destiny
+# Any attackers make it cheaper; a Construct as it dies.
+Ancient Stone Idol; me hand Murder; do; do Murder > Ancient; me tokens 1; Construct Token is 6/12
+# Damage by toughness, the power stays.
+Assault Formation; me field Assault Formation + Vampire of the Dire Moon + Ornithopter; Ornithopter is 0/2; attack; foe life 17
+# Before the spell; one mana more of a type the land made.
+Zendikar Resurgent; poor; me field Zendikar Resurgent + Forest; me hand Grizzly Bears; do Grizzly Bears; me hand 1
+# Another land this turn.
+Urban Evolution; me hand Forest*2; do; do Forest; do Forest; me field Forest 2; me hand 3
+# Before the spell, countered or not.
+Efficient Construction; me field Efficient Construction; me hand Ornithopter; foe hand Counterspell; push Ornithopter; foe do Counterspell; me tokens 1
+# All at once as it resolves; lands stay in exile.
+Villainous Wealth; foe lib Forest + Hill Giant + Grizzly Bears; do > 4 > Bob ~ Hill ~ Grizzly; foe exile Forest; me field Hill Giant
+# Artifacts that go with it.
+Disciple of the Vault; me field Disciple of the Vault + Ornithopter*2; me hand Wrath of God; do Wrath of God ~ Yes ~ Bob; foe life 18
+# Four attackers: its controller chooses the blocks.
+Odric, Master Tactician; me field Odric, Master Tactician + Grizzly Bears*3; foe field Hill Giant; attack; foe life 11
+# Generic mana only, from graveyard and exile.
+Doc Aurlock, Grizzled Genius; poor; me field Doc Aurlock, Grizzled Genius + Island; me grave Think Twice; do Think Twice; me hand 1
+# If life was gained, once, though it came late.
+Witch of the Moors; me hand Healing Salve; me grave Grizzly Bears; foe field Hill Giant; do Healing Salve > life > Ann; do; to foe upkeep ~ Grizzly; foe grave Hill Giant; me hand Grizzly Bears
+Witch of the Moors; foe field Hill Giant; do; to foe upkeep; foe field Hill Giant
+# As much as was dealt, lethal or not.
+Pain for All; me field Grizzly Bears; me hand Shock; do > Grizzly ~ Bob; foe life 18; do Shock > Grizzly; foe life 16
+# Three life, or a card; twice that for the monarch.
+Court of Ambition; do; to foe upkeep; to upkeep; to main; foe life 14; foe hand 1
+# Generic mana only; -1/-1.
+Heartless Summoning; poor; me field Heartless Summoning + Swamp; me hand Vampire of the Dire Moon + Elvish Visionary; do Vampire of the Dire Moon; me field Vampire of the Dire Moon 0
+# Each creature that dies with her comes back.
+Avacyn, Angel of Horror; me field Avacyn, Angel of Horror + Grizzly Bears; me hand Wrath of God; do Wrath of God; to foe upkeep; me field Grizzly Bears; me field Avacyn, Angel of Horror
+# Whatever the opponents discard can be played, by its timing, with any mana.
+Tinybones, Bauble Burglar; me field Tinybones, Bauble Burglar; foe hand Hill Giant*2; me hand Mind Rot; do Mind Rot > Bob; foe exile Hill Giant 2; do Hill Giant; me field Hill Giant
+# As it resolves: Squirrels, Bats, Lizards and Rats.
+Valley Rotcaller; me field Valley Rotcaller + Typhoid Rats*2; attack; foe life 15; me life 22
+# The spell's value as it was on the stack; {1} less for Eldrazi and Horrors.
+Ancient Cellarspawn; me field Ancient Cellarspawn; me commander Craw Wurm; do Craw Wurm; foe life 20
+# Only spells from elsewhere than the hand.
+Emet-Selch of the Third Seat; poor; me field Emet-Selch of the Third Seat + Island; me hand Think Twice; cannot Think Twice
+Emet-Selch of the Third Seat; poor; me field Emet-Selch of the Third Seat + Island; me grave Think Twice; do Think Twice; me hand 1
+# On whatever it can enchant, or attached.
+Armored Skyhunter; me field Armored Skyhunter + Grizzly Bears; me lib Forest + Bonesplitter; attack ~ Bonesplitter ~ Yes ~ Grizzly; me field Bonesplitter
+# The same mode as often as wanted.
+Eldrazi Confluence; foe field Hill Giant + Grizzly Bears; do > Scion > Scion > Scion; me tokens 3
+# The card shown is the one drawn.
+Thrasios, Triton Hero; me field Thrasios, Triton Hero; me lib Forest; do Thrasios, Triton Hero:; me hand 0
+# Abilities of artifacts, creatures and lands, but no mana abilities.
+Harsh Mentor; foe field Harsh Mentor; me field Prodigal Sorcerer + Llanowar Elves; do Llanowar Elves:; me life 20; do Prodigal Sorcerer: > Bob; me life 18
+# Of the same value as the spell of the opponent.
+Powerbalance; me field Powerbalance; foe hand Grizzly Bears; me lib Elvish Visionary; to foe main; rich; foe do Grizzly Bears ~ Yes ~ Elvish; me field Elvish Visionary
+# Before the spell.
+Erebor Flamesmith; me field Erebor Flamesmith; me hand Shock; do Shock > Bob; foe life 17
+# From the command zone with no tax, attacking; the card's value for each opponent.
+Yuriko, the Tiger's Shadow; me commander Yuriko, the Tiger's Shadow; me field Ornithopter; me lib Hill Giant; attack; foe life 20
+# Gone with its creature, back at the next end; it must attack.
+Ghoulish Impetus; foe field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Deathtouch; to foe main2; me life 16
+# As long as Kellogg is there.
+Kellogg, Dangerous Mind; me field Kellogg, Dangerous Mind; attack; me tokens 1; foe life 17
+# Creature spells only.
+Somberwald Sage; poor; me field Somberwald Sage + Forest; me hand Trained Armodon; do Trained Armodon; me field Trained Armodon
+Somberwald Sage; poor; me field Somberwald Sage + Forest; me hand Naturalize + Dragon Fodder; foe field Sol Ring; cannot Naturalize
+# With one's commander, once.
+Siege-Gang Lieutenant; me commander Llanowar Elves; me field Siege-Gang Lieutenant; to combat; me tokens 0
+Siege-Gang Lieutenant; me commander Llanowar Elves; me field Siege-Gang Lieutenant; do Llanowar Elves; to combat; me tokens 2
+# Spells but no lands, by their timing, any mana; what is left goes back.
+Mnemonic Betrayal; foe grave Hill Giant + Forest + Shock; do; do Hill Giant; me field Hill Giant; cannot Forest; to foe upkeep; foe grave Shock; foe grave Forest; me exile Mnemonic Betrayal
+# 7/7 whatever set it before, counters on top.
+Wrecking Ball Arm; me field Wrecking Ball Arm + Grizzly Bears; me hand Travel Preparations; do Travel Preparations > Grizzly; do Wrecking Ball Arm: Equip > Grizzly; Grizzly Bears is 8/8
+# Untapped with a Dragon in the hand or on the battlefield.
+Temple of the Dragon Queen; me field Shivan Dragon; do ~ red; Temple of the Dragon Queen untapped
+Temple of the Dragon Queen; do ~ red; Temple of the Dragon Queen tapped
+# All of the Urza's types.
+Planar Nexus; me field Planar Nexus + Urza's Tower; can Urza's Tower: Add {C}
+# All that attack, a basic land for each, if wanted.
+Settle the Wreckage; foe field Hill Giant*2; foe lib Forest*3; to foe main; to foe combat; foe exile Hill Giant 0
+# Without a creature to give it is the damage.
+Mogis, God of Slaughter; me field Mogis, God of Slaughter; to foe upkeep; to foe main; foe life 18
+# Any Swamp; one of the two.
+Dread Presence; me field Dread Presence; me hand Bayou; do Bayou ~ damage ~ Bob; foe life 18; me life 22
+# As big as its power then.
+Railway Brawler; me field Railway Brawler; me hand Hill Giant; do Hill Giant; Hill Giant is 6/6
+# {1} for each attacker.
+Baird, Steward of Argive; poor; foe field Baird, Steward of Argive; me field Grizzly Bears*2 + Forest; attack; foe life 18
+# Another land for each player; three cards for an empty hand.
+Ghirapur Orrery; me field Ghirapur Orrery; me hand Forest*2; do Forest; do Forest; to upkeep; to main; me hand 4
+# The land for the turn and spells at their cost from the graveyard, everything else is exiled.
+Yawgmoth's Will; me grave Shock + Forest; do; do Forest; do Shock > Bob; foe life 18; me exile Shock; me exile Yawgmoth's Will; me field Forest
+# Once for each card; {1} less.
+Haughty Djinn; me field Haughty Djinn; me grave Shock*2 + Forest; Haughty Djinn is 2/4
+# Attached to a Shaman as it comes.
+Thornbite Staff; me field Thornbite Staff; me hand Elvish Visionary; do Elvish Visionary ~ Yes; me hand 1
+# Onto the battlefield only while behind on lands; into the hand if wanted.
+# By the other lands it finds.
+Lair of the Hydra; me field Forest*2; do; Lair of the Hydra tapped
+Lair of the Hydra; me field Forest; do; Lair of the Hydra untapped
+Lair of the Hydra; do; do Lair of the Hydra: {X} > 3; Lair of the Hydra is 3/3; cannot Lair of the Hydra: Add
+# Any number with a total of 6 or less.
+Protean Hulk; me field Protean Hulk; me hand Murder; me lib Ornithopter*2 + Hill Giant + Grizzly Bears; do Murder > Protean ~ Hill ~ Grizzly; me field Hill Giant

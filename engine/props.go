@@ -614,6 +614,9 @@ func extreme(p, f string, among func(g *Game, rc *rctx, id int) bool) cardTest {
 
 // lookCast is how a card was cast, as the thing being resolved should see it.
 func (g *Game) lookCast(id int, rc *rctx) *Cast {
+	if g.priced == id+1 {
+		return &g.asCast
+	}
 	if l := g.S.Cards[id].Last; rc.last && l != nil {
 		return l.Cast
 	}
