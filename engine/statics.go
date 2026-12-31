@@ -137,7 +137,7 @@ func (g *Game) anyStaticOn(mode string, p, id int, d *CardDef, test func(l *live
 
 func (g *Game) restricted(mode string, id int) bool {
 	return g.anyStatic(mode, func(l *live) bool {
-		return (l.P.has("ValidCard") || l.P.has("ValidCreature") || l.src == id) &&
+		return (l.P.has("ValidCard") || l.P.has("ValidCreature") || l.src == id || mode == "IgnoreLegendRule") && // which Mirror Gallery lifts for all
 			g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidCreature", g.ref(id)) && (!l.P.has("ValidAttacked") || g.anyFoe(g.S.Active, func(q int) bool { return g.about(l, "ValidAttacked", PlayerRef(q)) })) && !l.P.has("Target") && !l.P.has("UnlessDefender")
 	})
 }

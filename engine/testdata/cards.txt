@@ -551,3 +551,5 @@ Mirari's Wake; poor; me field Mirari's Wake + Forest + Grizzly Bears; Grizzly Be
 Overwhelming Stampede; me field Memnite + Serra Angel; do; Memnite is 5/5; Serra Angel is 8/8
 At Knifepoint; me field At Knifepoint + Goblin Piker + Hill Giant; Hill Giant lacks First Strike
 Maskwood Nexus; poor; me field Maskwood Nexus + Goblin Warchief + Mountain*3; me hand Hill Giant; can Hill Giant
+Isamaru, Hound of Konda; me field Isamaru, Hound of Konda; me hand Isamaru, Hound of Konda; do Isamaru ~ new; me field Isamaru, Hound of Konda 1; me grave Isamaru, Hound of Konda 1; Isamaru, Hound of Konda counters P1P1 0
+Mirror Gallery; me field Mirror Gallery + Isamaru, Hound of Konda; me hand Isamaru, Hound of Konda; do Isamaru; me field Isamaru, Hound of Konda 2

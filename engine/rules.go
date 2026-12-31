@@ -1949,7 +1949,7 @@ func (g *Game) stateBased() bool {
 	g.distinctions()
 	var die, gone []int
 	did := g.recall()
-	legends := map[string]int{}
+	legends, names := map[string][]int{}, []string{}
 	for _, id := range slices.Clone(s.Field) {
 		c := &s.Cards[id]
 		ch := g.Chars(id)
@@ -1990,8 +1990,8 @@ func (g *Game) stateBased() bool {
 			if c.Dmg > 0 && (g.lethal(id) <= 0 || c.DT) {
 				if !ch.Has(Indestructible) {
 					die = append(die, id)
+					continue
 				}
-				continue
 			}
 		}
 		aura := ch.Is("Aura")
@@ -2013,10 +2013,28 @@ func (g *Game) stateBased() bool {
 		}
 		if ch.Is("Legendary") && !g.restricted("IgnoreLegendRule", id) {
 			k := fmt.Sprint(g.name(id), c.Ctrl)
-			if old, dup := legends[k]; dup { // the newest one stays
-				gone = append(gone, old)
+			if legends[k] == nil {
+				names = append(names, k)
 			}
-			legends[k] = id
+			legends[k] = append(legends[k], id)
+		}
+	}
+	// Whoever has several of the same name keeps one, the active player choosing first.
+	slices.SortStableFunc(names, func(a, b string) int {
+		return g.after(s.Cards[legends[a][0]].Ctrl) - g.after(s.Cards[legends[b][0]].Ctrl)
+	})
+	for _, k := range names {
+		if l := legends[k]; len(l) > 1 {
+			d := Decision{Player: s.Cards[l[0]].Ctrl, Kind: "choose", Why: "legend", Prompt: "Legend rule: choose which " + g.name(l[0]) + " to keep", Min: 1, Max: 1}
+			for _, id := range l {
+				d.Options = append(d.Options, Option{Label: g.name(id) + g.apart(id), Ref: refp(g.ref(id))})
+			}
+			keep := l[g.ask(d).Picks[0]]
+			for _, id := range l {
+				if id != keep {
+					gone = append(gone, id)
+				}
+			}
 		}
 	}
 	if len(gone) > 0 || len(die) > 0 {
@@ -2038,6 +2056,50 @@ func (g *Game) stateBased() bool {
 		return true
 	}
 	return did
+}
+
+// after is how many turns after that of the active player p's comes.
+func (g *Game) after(p int) int {
+	return (p - g.S.Active + len(g.S.Players)) % len(g.S.Players)
+}
+
+// apart tells a permanent from another of the same name, for the label of a choice.
+func (g *Game) apart(id int) string {
+	c := &g.S.Cards[id]
+	var l []string
+	switch {
+	case c.Token:
+		l = append(l, "token")
+	case g.commander(id) != nil:
+		l = append(l, "commander")
+	}
+	for _, k := range slices.Sorted(maps.Keys(c.Counters)) {
+		if n := c.Counters[k]; n > 0 {
+			w, short := map[string]string{"P1P1": "+1/+1", "M1M1": "-1/-1"}[k]
+			if !short {
+				w = strings.ToLower(k)
+			}
+			l = append(l, fmt.Sprintf("%d %s counter%s", n, w, ternary(n > 1, "s", "")))
+		}
+	}
+	for _, x := range g.S.Field {
+		if a := g.S.Cards[x].Att; a != nil && *a == g.ref(id) {
+			l = append(l, "with "+g.name(x))
+		}
+	}
+	if c.Tapped {
+		l = append(l, "tapped")
+	}
+	if c.Dmg > 0 {
+		l = append(l, fmt.Sprintf("%d damage", c.Dmg))
+	}
+	if c.Since == g.S.Turn {
+		l = append(l, "new")
+	}
+	if l == nil {
+		return ""
+	}
+	return " (" + strings.Join(l, ", ") + ")"
 }
 
 // chapters is how many chapters a Saga has.

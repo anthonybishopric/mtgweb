@@ -600,6 +600,35 @@ func instinct(g *engine.Game, d *engine.Decision) engine.Answer {
 		return engine.Answer{Picks: []int{0}}
 	case "x", "number":
 		return engine.Answer{Picks: []int{len(d.Options) - 1}}
+	case "legend": // the one that has more to it, or can still do more
+		best, top := 0, -1<<60
+		for i, o := range d.Options {
+			id := o.Ref.I
+			c := &s.Cards[id]
+			v := permanentValue(g, id)
+			for _, x := range s.Field {
+				if a := s.Cards[x].Att; a != nil && *a == *o.Ref && g.Chars(x).Is("Aura") {
+					if s.Cards[x].Ctrl == d.Player {
+						v += permanentValue(g, x)
+					} else {
+						v -= 60
+					}
+				}
+			}
+			if c.Used["loyalty"] == 0 && s.Active == d.Player && s.Phase <= engine.Main2 {
+				v += 30
+			}
+			if c.Tapped {
+				v -= 12
+			}
+			if c.Sick && g.Chars(id).Is("Creature") {
+				v -= 10
+			}
+			if v >= top { // the newer of two alike
+				best, top = i, v
+			}
+		}
+		return engine.Answer{Picks: []int{best}}
 	case "commander to hand": // from there it costs no more than before
 		return engine.Answer{Picks: []int{1}}
 	case "defender":
