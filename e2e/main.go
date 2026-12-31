@@ -916,18 +916,27 @@ func tournament(addr string) {
 		if js(`!!document.querySelector('.phases')`) == "true" {
 			games++
 			duel(fmt.Sprintf("pod-game-%d", games))
-			at("/pod/", `document.querySelector('.next')`)
+			wait(`/^.(pod|deck)./.test(location.pathname)&&document.querySelector('.next')`) // the results come at once if it was the last
 			shot(fmt.Sprintf("pod-after-%d", games))
 			continue
 		}
 		s := js(`document.querySelector('.next h2')?.textContent||''`)
 		if strings.Contains(s, "won the draft") {
 			fmt.Println(s, js(`document.querySelector('.standings').innerText`))
+			at("/deck/", `document.querySelector('.matches')&&document.querySelectorAll('.standings tbody tr').length===8&&document.querySelectorAll('.pairs li').length===12`)
 			time.Sleep(500 * time.Millisecond)
 			shot("pod-over")
-			click("See your deck")
-			at("/deck/", `document.querySelector('.matches')`)
-			shot("pod-deck")
+			if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+				fail("the results are too wide")
+			}
+			js(`location.href='/'`)
+			at("/", `document.querySelector('.menu')`)
+			if js(`/See the results/.test(document.body.innerText)`) == "true" {
+				fail("the results were seen, but are still announced")
+			}
+			click("Past drafts")
+			at("/decks", `document.querySelector('.past .company .you')`)
+			fmt.Println(js(`document.querySelector('.past .company').innerText.replaceAll('\n',' ')`))
 			return
 		}
 		if n := int(roundOf(s)); n > rounds {

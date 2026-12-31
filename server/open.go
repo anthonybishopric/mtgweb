@@ -191,6 +191,13 @@ func (s *Server) handleWaiting(w http.ResponseWriter, r *http.Request, p *store.
 		out = append(out, v)
 	}
 	events, err := s.store.Events(p.ID, 12)
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
+	events = slices.DeleteFunc(events, func(e store.Event) bool { return e.Over })
+	ended, err := s.store.Ended(p.ID, 12) // which may not have been seen yet
+	events = append(events, ended...)
 	for _, y := range events {
 		var e limited.Event
 		if err := json.Unmarshal(y.Data, &e); err != nil || e.Pod == "" || e.Stage == "over" && !e.Fresh {

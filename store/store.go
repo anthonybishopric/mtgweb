@@ -441,9 +441,18 @@ func (s *Store) Event(id string) (*Event, error) {
 	return e, err
 }
 
-// Events lists a player's events, the latest first.
-func (s *Store) Events(player string, limit int) (out []Event, err error) {
-	rows, err := s.db.Query(s.q(`SELECT id, player, data, over, updated FROM events WHERE player = ? ORDER BY over, updated DESC LIMIT ?`), player, limit)
+// Events lists a player's events, those that go on before the others and the latest first.
+func (s *Store) Events(player string, limit int) ([]Event, error) {
+	return s.events(`player = ? ORDER BY over, updated DESC LIMIT ?`, player, limit)
+}
+
+// Ended lists the events of a player that are over, the latest first.
+func (s *Store) Ended(player string, limit int) ([]Event, error) {
+	return s.events(`player = ? AND over = 1 ORDER BY updated DESC LIMIT ?`, player, limit)
+}
+
+func (s *Store) events(which string, args ...any) (out []Event, err error) {
+	rows, err := s.db.Query(s.q(`SELECT id, player, data, over, updated FROM events WHERE `+which), args...)
 	if err != nil {
 		return nil, err
 	}

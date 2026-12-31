@@ -216,8 +216,11 @@ func TestPodTournament(t *testing.T) {
 			}
 		}
 		// It is under way until they have looked at how it went.
-		waiting := func() (l []openTable) { x.b.must("GET", "/api/waiting", nil, &l); return }
-		if l := waiting(); !e.Fresh || len(l) != 1 || l[0].T != "done" || l[0].ID != x.v.Event || !l[0].Mine || len(l[0].With) != 1 {
+		waiting := func() (l []openTable) {
+			x.b.must("GET", "/api/waiting", nil, &l)
+			return slices.DeleteFunc(l, func(y openTable) bool { return y.T != "done" }) // others were begun
+		}
+		if l := waiting(); !e.Fresh || len(l) != 1 || l[0].ID != x.v.Event || !l[0].Mine || len(l[0].With) != 1 {
 			t.Errorf("under way: %+v", l)
 		}
 		x.b.must("POST", "/api/event/"+x.v.Event+"/seen", map[string]any{}, nil)

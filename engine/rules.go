@@ -861,7 +861,7 @@ func (g *Game) replace(e *Event) bool {
 		if b := r.Body; b != nil && b.API == "Clone" && r.P.has("Optional") && b.P.has("Choices") && !g.canCopy(&r.rc, b) {
 			continue // what comes with being a copy does not happen either
 		}
-		if v := r.P["Optional"]; v != "" && !g.yes(r.rc.you, "may", g.name(r.rc.src.I)+": "+describe(r.P, r.Body)+"?", r.rc.src, false) {
+		if v := r.P["Optional"]; v != "" && !g.yes(r.rc.you, "may", g.name(r.rc.src.I)+": "+strings.TrimSuffix(strings.ReplaceAll(describe(r.P, r.Body), "CARDNAME", g.name(r.rc.src.I)), ".")+"?", r.rc.src, false) {
 			continue
 		}
 		if r.P.is("Prevent") {

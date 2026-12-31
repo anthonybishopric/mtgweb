@@ -121,6 +121,10 @@ func TestStore(t *testing.T) {
 		if len(es) != 1 || string(es[0].Data) != "y" || !es[0].Over || time.Since(es[0].Updated).Abs() > 24*time.Hour {
 			t.Errorf("events are %+v", es)
 		}
+		ok(t, s.AddEvent("on", "a", []byte("z")))
+		if es, err = s.Ended("a", 5); err != nil || len(es) != 1 || es[0].ID != "e" {
+			t.Errorf("those that ended are %+v, %v", es, err)
+		}
 		ok(t, s.EndSession("hash"))
 		if _, err := s.PlayerByToken("hash"); !errors.Is(err, ErrNotFound) {
 			t.Errorf("signing out left %v", err)
