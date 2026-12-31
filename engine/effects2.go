@@ -78,7 +78,7 @@ func init() {
 		for _, p := range g.players(rc, a, "You") {
 			g.trigger(Event{Mode: "FacesDilemma", Player: p})
 		}
-		effects["GenericChoice"].run(g, rc, a)
+		effects["GenericChoice"].run(g, rc, a.cloneWith("TempRemember", "Chooser"))
 	})
 	api("Discover", "Num:num Cascade RememberDiscovered", (*Game).discover)
 	api("NameCard", "ValidCards:valid ChooseFromList,SelectPrompt:text AtRandom", func(g *Game, rc *rctx, a *Ability) {
@@ -1020,6 +1020,9 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 	}
 	if a.P.is("RememberRemoved") || a.P.is("RememberAmount") {
 		g.setVar(rc.src, "RememberedNumber", total)
+	}
+	if a.P.is("RememberRemoved") { // each of them is something remembered
+		g.setVar(rc.src, "RememberedCounters", g.notes(rc.src).Vars["RememberedCounters"]+total)
 	}
 }
 

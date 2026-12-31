@@ -1519,6 +1519,9 @@ func init() {
 	api("Cleanup", "ClearRemembered,ClearImprinted,ClearChosenCard,ClearChosenPlayer,ClearChosenColor,ClearChosenType,ClearNamedCard ClearTriggered:text ForgetDefined:who", func(g *Game, rc *rctx, a *Ability) {
 		if a.P.is("ClearRemembered") {
 			g.memo(rc, func([]Ref) []Ref { return nil })
+			if g.notes(rc.src).Vars["RememberedCounters"] != 0 {
+				g.setVar(rc.src, "RememberedCounters", 0)
+			}
 			if g.notes(rc.src).Vars["RememberedNumber"] != 0 {
 				g.setVar(rc.src, "RememberedNumber", 0)
 			}

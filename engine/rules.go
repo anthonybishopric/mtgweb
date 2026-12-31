@@ -1653,7 +1653,11 @@ func (g *Game) offer(p, src int, cost, prompt string) (bool, []Ref) {
 	if err != nil {
 		return false, nil
 	}
-	c = c.withX(g.S.Cards[src].X)
+	x, rc := g.S.Cards[src].X, g.payer(p, src)
+	if d := g.rcDef(rc); !d.payX() && slices.ContainsFunc(c.Parts, func(p CostPart) bool { return p.N == "X" }) {
+		x = g.amount(rc, "X") // what the card says X is
+	}
+	c = c.withX(x)
 	sp := &spend{id: src, d: g.def(src), a: &Ability{P: Params{}}}
 	if !g.canPay(p, src, c, sp) || !c.Must && !g.yes(p, "pay", prompt, g.ref(src), false) {
 		return false, nil
@@ -2148,6 +2152,7 @@ func (g *Game) loses(p int, why string) bool {
 
 // stateBased applies state-based actions once and reports whether any did anything.
 func (g *Game) stateBased() bool {
+	roles := map[string]int{}
 	s := g.S
 	g.control()
 	lose := map[int]string{}
@@ -2261,6 +2266,16 @@ func (g *Game) stateBased() bool {
 		}
 		if ch.Is("World") {
 			worlds = append(worlds, id)
+		}
+		if ch.Is("Role") && c.Att != nil { // a player has one Role on each thing, the newest
+			k := fmt.Sprint(*c.Att, c.Ctrl)
+			if was, ok := roles[k]; !ok {
+				roles[k] = id
+			} else if s.Cards[was].TS < c.TS {
+				gone, roles[k] = append(gone, was), id
+			} else {
+				gone = append(gone, id)
+			}
 		}
 		if ch.Is("Legendary") && !g.restricted("IgnoreLegendRule", id) {
 			k := fmt.Sprint(g.name(id), c.Ctrl)

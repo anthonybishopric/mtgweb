@@ -4369,3 +4369,98 @@ Bilbo's Gambit; me hand Shock; push Shock > Bob; do > No > Shock; me hand Shock;
 Skittering Cicada; me field Skittering Cicada; me hand Mind Stone; do Mind Stone; Skittering Cicada is 4/4; Skittering Cicada has Trample
 Dalkovan Encampment; me field Dalkovan Encampment + Hill Giant; do Dalkovan Encampment: {2}; attack; foe life 15; me tokens 2; to foe upkeep; me tokens 0
 Ichor Rats; do; me life 20; Ichor Rats is 2/1
+# Once for each Ninja that hits.
+Ingenious Infiltrator; me field Ingenious Infiltrator + Ornithopter; attack; me hand 1
+Extract from Darkness; foe grave Hill Giant; do ~ Hill; me field Hill Giant; me lib 13; foe lib 13
+Manaweft Sliver; poor; me field Manaweft Sliver; do Manaweft Sliver: ~ red; me pool R
+# Each mode once a turn.
+Breeches, Eager Pillager; me field Breeches, Eager Pillager; attack ~ Treasure; me tokens 1; foe life 17
+Fertilid; me lib Forest*4; do; Fertilid is 2/2; do Fertilid: > Ann ~ Forest; Forest tapped; Fertilid is 1/1
+# Twice, a card for each.
+Ezuri, Stalker of Spheres; me field Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill; do ~ Yes ~ Hill; Hill Giant counters P1P1 3; me hand 2
+# The colour as it resolves; still possible to kill with another.
+Gods Willing; me field Hill Giant; me hand Murder + Shock; do > Hill ~ black; cannot Murder > Hill; do Shock > Hill; Hill Giant damage 2
+# The older Role goes.
+Monstrous Rage; me field Hill Giant; me hand Monstrous Rage*2; do > Hill; Hill Giant is 6/4; Hill Giant has Trample; me tokens 1; do Monstrous Rage > Hill; Hill Giant is 8/4; me tokens 1
+Ovika, Enigma Goliath; me field Ovika, Enigma Goliath; me hand Blaze; do Blaze > 3 > Bob; me tokens 4; Phyrexian Goblin Token has Haste
+# Its power as the other enters.
+Master Biomancer; me field Master Biomancer; me hand Hill Giant + Giant Growth; do Giant Growth > Master; do Hill Giant; Hill Giant is 8/8; Hill Giant is Mutant
+Parhelion II; me field Parhelion II + Craw Wurm; do Parhelion II: Crew; attack; foe life 7; me tokens 2
+# Neither countered nor prevented; riot for Spiders.
+Spider-Punk; me field Spider-Punk; me hand Shock; foe hand Counterspell; push Shock > Bob; foe do Counterspell; foe life 18
+Take the Bait; cannot Take the Bait
+# Every counter it had.
+Yuna, Grand Summoner; me field Yuna, Grand Summoner + Hill Giant; me hand Grizzly Bears + Murder; do Yuna, Grand Summoner: ~ red; do Grizzly Bears; Grizzly Bears is 4/4; do Murder > Grizzly ~ Yes ~ Hill; Hill Giant is 5/5
+# Only when cast from the hand.
+Wakening Sun's Avatar; me field Hill Giant + Colossal Dreadmaw; do; me grave Hill Giant; me field Colossal Dreadmaw
+Wakening Sun's Avatar; me field Hill Giant; me hand Reanimate; me grave Wakening Sun's Avatar; do Reanimate > Wakening; me field Hill Giant
+# A black Dragon and nothing else of its kinds, counters on top.
+Eye of Nidhogg; foe field Hill Giant; me hand Battlegrowth + Murder; do Battlegrowth > Hill; do > Hill; Hill Giant is 5/3; Hill Giant is Dragon; Hill Giant has Flying; do Murder > Hill; me hand Eye of Nidhogg
+Etchings of the Chosen; me field Hill Giant + Grizzly Bears; do ~ Giant; Hill Giant is 4/4; do Etchings of the Chosen: ~ Grizzly; me grave Hill Giant
+Mjölnir, Storm Hammer; me field Isamaru, Hound of Konda; foe field Hill Giant; do ~ Isamaru; attack ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1; foe life 17
+Mishra's Factory; me field Mishra's Factory*2; do Mishra's Factory: {1}; Mishra's Factory is 2/2
+# They choose; every value.
+Ensnared by the Mara; foe lib Hill Giant*4; do ~ Hill; me field Hill Giant
+Leonin Warleader; me field Leonin Warleader; attack; me tokens 2; foe life 14; me life 22
+Nautiloid Ship; foe grave Hill Giant; do ~ Bob; foe exile Hill Giant
+Mask of Griselbrand; me field Mask of Griselbrand + Hill Giant; me hand Murder; do Mask of Griselbrand: > Hill; Hill Giant has Flying; do Murder > Hill ~ Yes; me life 17; me hand 3
+# Once for each gain, two of them two more.
+Leyline of Hope; me field Leyline of Hope*2; me hand Healing Salve; do Healing Salve > life > Ann; me life 25
+# They choose their own creature.
+High Perfect Morcant; me field Llanowar Elves*2; foe field Hill Giant; do; Hill Giant counters M1M1 1; do High Perfect Morcant: ~ Hill; Hill Giant counters M1M1 2
+# The greatest power then.
+Pathbreaker Ibex; me field Pathbreaker Ibex + Craw Wurm; attack; foe life -1
+# Itself for itself does nothing.
+Goblin Chirurgeon; me field Goblin Chirurgeon + Raging Goblin + Hill Giant; me hand Murder; do Goblin Chirurgeon: > Hill ~ Raging; do Murder > Hill; me field Hill Giant; Hill Giant tapped; me grave Raging Goblin
+Mana Flare; poor; me field Mana Flare + Forest; do Forest:; me pool GG
+Mana Flare; poor; foe field Mana Flare; me field Forest*2; me hand Trained Armodon; do Trained Armodon; me field Trained Armodon
+# Its last power.
+Rampant Rejuvenator; me hand Murder + Battlegrowth; me lib Forest*4; do; do Battlegrowth > Rampant; do Murder > Rampant ~ Forest; me grave Rampant Rejuvenator
+# Both main phases.
+Frontier Siege; poor; me field Forest*4; do ~ Khans; to main2; me pool GG
+Frontier Siege; foe field Grizzly Bears; me hand Serra Angel; do ~ Dragons; do Serra Angel ~ Yes ~ Grizzly; foe grave Grizzly Bears; Serra Angel damage 2
+Éowyn, Fearless Knight; me field Isamaru, Hound of Konda; foe field Craw Wurm; do ~ Craw; foe exile Craw Wurm; Isamaru, Hound of Konda lacks Haste
+# Counters of any kind on an artifact, creature or land.
+Vorel of the Hull Clade; me field Vorel of the Hull Clade + Hill Giant; me hand Battlegrowth*2; do Battlegrowth > Hill; do Battlegrowth > Hill; do Vorel of the Hull Clade: > Hill; Hill Giant counters P1P1 4
+# One for the one opponent; for the others with the commander.
+Skyhunter Strike Force; me field Skyhunter Strike Force + Hill Giant; me commander Isamaru, Hound of Konda; attack; foe life 14
+Skyhunter Strike Force; me field Skyhunter Strike Force + Hill Giant; me commander Isamaru, Hound of Konda; do Isamaru; attack; foe life 13
+Merciless Eviction; me field Hill Giant + Mind Stone; foe field Craw Wurm; do ~ creatures; me exile Hill Giant; foe exile Craw Wurm; me field Mind Stone
+# Creature spells can still be cast from there.
+Soulless Jailer; me field Soulless Jailer; me grave Think Twice + Hill Giant; me hand Reanimate; do Reanimate > Hill; me grave Hill Giant; cannot Think Twice
+Shelter; me field Hill Giant; me hand Shock + Murder; do > Hill ~ red; cannot Shock > Hill; me hand 3
+Cori Mountain Monastery; me field Plains; do; Cori Mountain Monastery untapped
+Cori Mountain Monastery; me field Mountain; do; Cori Mountain Monastery tapped
+# Only lands attack in the additional combat.
+Bumi, Unleashed; me field Forest; do ~ Forest; Forest is 4/4
+Bumi, Unleashed; me field Bumi, Unleashed + Hill Giant; attack; foe life 12
+# For all artifact tokens, one more Map.
+Worldwalker Helm; me field Worldwalker Helm; me hand Inspired Tinkering; do Inspired Tinkering; me tokens 4
+Sphinx's Revelation; do > 3; me life 23; me hand 3
+Angelic Accord; me field Angelic Accord; me hand Healing Salve*2; do Healing Salve > life > Ann; do Healing Salve > life > Ann; to foe upkeep; me tokens 1
+# Tokens even if the spell isn't countered.
+Spell Swindle; me hand Hill Giant; push Hill Giant; do > Hill; me grave Hill Giant; me tokens 4
+Coalition Relic; me field Coalition Relic; do Coalition Relic: {T}: Put; to foe upkeep; to upkeep; to main ~ red; me pool R; Coalition Relic counters CHARGE 0
+Evolutionary Leap; me field Evolutionary Leap + Hill Giant; me lib Grizzly Bears + Forest*2; do Evolutionary Leap:; me hand Grizzly Bears; me lib 17
+Quest for Renewal; me field Quest for Renewal + Hill Giant*4; attack ~ Yes; Quest for Renewal counters QUEST 4; Hill Giant tapped; to foe upkeep; Hill Giant untapped
+Ride the Shoopuf; me field Ride the Shoopuf + Hill Giant; me hand Forest; do Forest ~ Hill; Hill Giant is 4/4; do Ride the Shoopuf: {5}; Ride the Shoopuf is 7/7; Ride the Shoopuf is Enchantment
+Sigarda, Font of Blessings; me field Sigarda, Font of Blessings + Hill Giant; me lib Serra Angel; Hill Giant has Hexproof; Sigarda, Font of Blessings lacks Hexproof; do Serra Angel; me field Serra Angel
+Maester Seymour; me field Maester Seymour + Hill Giant; to combat ~ Hill; Hill Giant is 4/4
+Restless Anchorage; me field Restless Anchorage; do Restless Anchorage: {1}; attack; me tokens 1; foe life 18
+Luminarch Ascension; me field Luminarch Ascension; to foe end ~ Yes; to upkeep; Luminarch Ascension counters QUEST 1; cannot Luminarch Ascension
+Godo, Bandit Warlord; me lib Bonesplitter; do ~ Yes ~ Bonesplitter; me field Bonesplitter
+Godo, Bandit Warlord; me field Godo, Bandit Warlord; attack; foe life 14
+Bishop of Wings; me field Bishop of Wings; me hand Serra Angel + Murder; do Serra Angel; me life 24; do Murder > Serra; me tokens 1
+Scion of Calamity; me field Scion of Calamity; foe field Sol Ring; attack ~ Sol; foe life 15; foe grave Sol Ring
+Hope of Ghirapur; me field Hope of Ghirapur; foe hand Shock; attack; do Hope of Ghirapur: > Bob; to foe main; me grave Hope of Ghirapur
+Goblin Recruiter; me lib Raging Goblin + Hill Giant; do ~ Raging; me lib 17
+Ensnared by the Mara; foe lib Hill Giant*4; do ~ damage; foe life 4; foe exile Hill Giant 4
+# The player who chooses is the one it happens to.
+Sycorax Commander; foe hand Shock*3; do ~ damage; foe life 17
+Sycorax Commander; foe hand Shock*3; do ~ discards; foe hand 2
+The Dalek Emperor; me field The Dalek Emperor; foe field Hill Giant; to combat ~ sacrifices; foe grave Hill Giant
+This Is How It Ends; foe field Hill Giant; do > Hill ~ lose; foe life 15; foe lib 16
+# What the counters that were removed are counted for.
+Noosegraf Mob; me hand Shock; do; do Shock > Bob; me tokens 1; Noosegraf Mob is 4/4
+Dawn of a New Age; me field Hill Giant; do; to foe upkeep; me hand 1; me life 24; me grave Dawn of a New Age
+Ashling the Pilgrim; me field Ashling the Pilgrim; do Ashling the Pilgrim:; do Ashling the Pilgrim:; do Ashling the Pilgrim:; foe life 17; me life 17

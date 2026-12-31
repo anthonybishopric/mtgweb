@@ -712,7 +712,9 @@ func compileCount(arg string) *number {
 			return n
 		})
 	case "RememberedSize":
-		return set(func(g *Game, rc *rctx, _ *Player) int { return len(g.defined(rc, "Remembered")) })
+		return set(func(g *Game, rc *rctx, _ *Player) int {
+			return len(g.defined(rc, "Remembered")) + g.notes(rc.src).Vars["RememberedCounters"]
+		})
 	case "ChosenNumber":
 		return set(func(g *Game, rc *rctx, _ *Player) int { return g.notes(rc.src).N })
 	case "Domain":
