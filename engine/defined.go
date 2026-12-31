@@ -626,6 +626,21 @@ func (g *Game) permanents(rc *rctx, a *Ability, def string) (out []int) {
 	return
 }
 
+// among is what an effect about all of something is about: when it is aimed at a
+// player, only what that player has.
+func (g *Game) among(rc *rctx, a *Ability, f string, z Zone) []int {
+	ids := g.matching(rc, f, z)
+	var ps []Ref
+	if t := a.P["ValidTgts"]; strings.HasPrefix(t, "Player") || strings.HasPrefix(t, "Opponent") {
+		ps = targets(rc, rc.part, "p")
+	} else if d, ok := a.P["Defined"]; ok && t == "" {
+		ps = g.defined(rc, d)
+	} else {
+		return ids
+	}
+	return slices.DeleteFunc(slices.Clone(ids), func(id int) bool { return !slices.Contains(ps, PlayerRef(g.S.Cards[id].Ctrl)) })
+}
+
 func (g *Game) matching(rc *rctx, f string, z Zone) (out []int) {
 	fl := getFilter(f)
 	for _, id := range g.zoneCards(z) {

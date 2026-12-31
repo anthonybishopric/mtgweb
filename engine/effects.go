@@ -132,7 +132,6 @@ func init() {
 				src = rs[0]
 			}
 		}
-		g.exileDying(rc, a)
 		for i, r := range g.radiant(rc, a, g.subjects(rc, a, "You")) {
 			k, rest := share(rc, a, i, n), 0
 			if a.P.has("ExcessDamage") && r.K == "c" && g.onField(r) && (!a.P.has("ExcessDamageCondition") || g.refMatches(getFilter(a.P["ExcessDamageCondition"]), src, rc)) {
@@ -141,6 +140,7 @@ func init() {
 				}
 			}
 			extra := g.damage(src, r, k, false)
+			dealt := g.dealt > 0
 			if rest > 0 {
 				for _, x := range g.defined(rc, a.P["ExcessDamage"]) {
 					g.damage(src, x, rest, false)
@@ -149,10 +149,11 @@ func init() {
 			if f, ok := a.P["ExcessSVarCondition"]; !ok || r.K == "c" && getFilter(f).card(g, r.I, rc) {
 				over += extra
 			}
-			if a.P.is("RememberDamaged") {
+			if dealt && a.P.is("RememberDamaged") {
 				g.remember(rc, r)
 			}
 		}
+		g.exileDying(rc, a) // those that it remembers, perhaps
 	})
 	api("DamageAll", "ReplaceDyingDefined:who NumDmg:num ValidCards,ValidPlayers:valid DamageSource:who DamageMap RememberDamaged", func(g *Game, rc *rctx, a *Ability) {
 		n := g.amount(rc, a.P["NumDmg"])
@@ -161,9 +162,9 @@ func init() {
 			src = rs[0]
 		}
 		if f, ok := a.P["ValidCards"]; ok {
-			for _, r := range g.refs(g.matching(rc, f, Battlefield)) {
+			for _, r := range g.refs(g.among(rc, a, f, Battlefield)) {
 				g.damage(src, r, n, false)
-				if a.P.is("RememberDamaged") {
+				if g.dealt > 0 && a.P.is("RememberDamaged") {
 					g.remember(rc, r)
 				}
 			}
@@ -291,7 +292,7 @@ func init() {
 		g.destroyed(rc, a, g.permanents(rc, a, "Self"))
 	})
 	api("DestroyAll", "ValidCards:valid NoRegen RememberDestroyed Hidden Zone:Battlefield", func(g *Game, rc *rctx, a *Ability) {
-		g.destroyed(rc, a, g.matching(rc, a.P["ValidCards"], Battlefield))
+		g.destroyed(rc, a, g.among(rc, a, a.P["ValidCards"], Battlefield))
 	})
 	api("Regenerate", "", func(g *Game, rc *rctx, a *Ability) {
 		for _, id := range g.permanents(rc, a, "Self") {
@@ -372,7 +373,7 @@ func init() {
 				}
 			}
 		}
-		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Abils: keys("Abilities"), Name: a.P["Name"], Need: a.P["ForgetCounter"]}
+		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Abils: keys("Abilities"), Name: a.P["Name"], Need: a.P["ForgetCounter"], Follow: strings.Contains(a.P["ExileOnMoved"], "Stack")}
 		switch d := durations[a.P["Duration"]]; d {
 		case "host", "eothost", "hostctl":
 			if !g.onField(rc.src) {
@@ -454,7 +455,7 @@ func init() {
 		}
 	})
 	api("UntapAll", "ValidCards:valid", func(g *Game, rc *rctx, a *Ability) {
-		for _, id := range g.matching(rc, a.P["ValidCards"], Battlefield) {
+		for _, id := range g.among(rc, a, a.P["ValidCards"], Battlefield) {
 			g.untap(id)
 		}
 	})
@@ -496,7 +497,7 @@ func init() {
 	api("PumpAll", "NumAtt,NumDef:numtimes KW:kw ValidCards:valid PumpZone:zone Duration:dur RememberPumped", func(g *Game, rc *rctx, a *Ability) {
 		var ids []int
 		for _, z := range strings.Split(a.P.or("PumpZone", "Battlefield"), ",") {
-			ids = append(ids, g.matching(rc, a.P["ValidCards"], zoneNames[z])...)
+			ids = append(ids, g.among(rc, a, a.P["ValidCards"], zoneNames[z])...)
 		}
 		g.pump(rc, a, ids)
 		if a.P.is("RememberPumped") {
@@ -568,7 +569,7 @@ func init() {
 		g.animate(rc, a, ids)
 	})
 	api("AnimateAll", animate+"ValidCards:valid", func(g *Game, rc *rctx, a *Ability) {
-		g.animate(rc, a, g.matching(rc, a.P["ValidCards"], Battlefield))
+		g.animate(rc, a, g.among(rc, a, a.P["ValidCards"], Battlefield))
 	})
 	api("PutCounter", `ChoiceOptional Mandatory,DividedUpTo:text CounterType:counterhere CounterNum:num ETB:text DividedAsYouChoose:num Choices:valid ChoiceTitle:text ChoiceAmount:num Adapt,Bolster,Monstrosity:num EachFromSource:who EachExistingCounter MinChoiceAmount:num RememberAmount ForColor
 		RememberPut RememberCards MarkAs:text Evolve Training Mentor CounterTypes:counter UpTo Placer,Chooser:who CounterNumPerDefined:num SharedKeywords:text SharedKeywordsDefined:who`, func(g *Game, rc *rctx, a *Ability) {
@@ -729,7 +730,7 @@ func init() {
 		defer func(was int) { g.actor = was }(g.actor)
 		if k, ok := a.P["CounterType2"]; ok {
 			defer func() {
-				for _, id := range slices.Clone(g.matching(rc, a.P.or("ValidCards2", a.P["ValidCards"]), Battlefield)) {
+				for _, id := range slices.Clone(g.among(rc, a, a.P.or("ValidCards2", a.P["ValidCards"]), Battlefield)) {
 					g.addCounters(id, k, g.amount(rc, a.P.or("CounterNum2", "1")))
 				}
 			}()
@@ -743,7 +744,7 @@ func init() {
 		if a.P.is("RememberAmount") {
 			defer func() { g.setVar(rc.src, "RememberedNumber", put) }()
 		}
-		for _, id := range slices.Clone(g.matching(rc, a.P["ValidCards"], zoneNames[a.P.or("ValidZone", "Battlefield")])) {
+		for _, id := range slices.Clone(g.among(rc, a, a.P["ValidCards"], zoneNames[a.P.or("ValidZone", "Battlefield")])) {
 			if a.P["Placer"] == "Controller" {
 				g.actor = g.S.Cards[id].Ctrl
 			}

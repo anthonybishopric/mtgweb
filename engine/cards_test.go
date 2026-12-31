@@ -421,6 +421,10 @@ func look(t *testing.T, g *Game, name, p string) {
 		case "is":
 			if a, b, ok := strings.Cut(x, "/"); ok {
 				pt(t, g, id, num(a), num(b))
+			} else if i := slices.Index([]string{"white", "blue", "black", "red", "green"}, x); i >= 0 {
+				if c.Colors&(1<<i) == 0 {
+					t.Errorf("it isn't %s", x)
+				}
 			} else if !c.Is(x) {
 				t.Errorf("it is %v", c.Types)
 			}

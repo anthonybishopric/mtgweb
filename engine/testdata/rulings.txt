@@ -4464,3 +4464,236 @@ This Is How It Ends; foe field Hill Giant; do > Hill ~ lose; foe life 15; foe li
 Noosegraf Mob; me hand Shock; do; do Shock > Bob; me tokens 1; Noosegraf Mob is 4/4
 Dawn of a New Age; me field Hill Giant; do; to foe upkeep; me hand 1; me life 24; me grave Dawn of a New Age
 Ashling the Pilgrim; me field Ashling the Pilgrim; do Ashling the Pilgrim:; do Ashling the Pilgrim:; do Ashling the Pilgrim:; foe life 17; me life 17
+Summon: Ixion; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
+# Deserts just found count.
+Hour of Promise; me field Desert*2; me lib Desert*2; do ~ Desert; me field Desert 3; me tokens 2
+Court of Vantress; foe field Sol Ring; do; to foe upkeep; to upkeep ~ Sol ~ Yes; me tokens 1
+Renegade Tactics; foe field Hill Giant; do > Hill; me hand 1
+# Not the coloured part.
+Killian, Ink Duelist; poor; me field Killian, Ink Duelist + Swamp*2; me hand Murder; foe field Hill Giant; do Murder > Hill; foe grave Hill Giant
+Killian, Ink Duelist; poor; me field Killian, Ink Duelist + Swamp; me hand Murder; foe field Hill Giant; cannot Murder
+Bane of Bala Ged; me field Bane of Bala Ged; foe field Hill Giant; attack; foe exile Hill Giant; foe life 13
+# The emblem hits in their upkeep.
+Chandra, Awakened Inferno; me field Chandra, Awakened Inferno; do Chandra, Awakened Inferno: [+2]; to foe main; foe life 19
+Chandra, Awakened Inferno; me field Chandra, Awakened Inferno; foe field Hill Giant; do Chandra, Awakened Inferno: [−X] > 3 > Hill; foe exile Hill Giant; Chandra, Awakened Inferno counters LOYALTY 3
+Immaculate Magistrate; me field Immaculate Magistrate + Llanowar Elves + Hill Giant; do Immaculate Magistrate: > Hill; Hill Giant is 5/5
+Archpriest of Shadows; me field Hill Giant; do ~ Hill; Hill Giant is 4/4; Hill Giant has Deathtouch; Archpriest of Shadows has Deathtouch
+Squall, SeeD Mercenary; me field Squall, SeeD Mercenary; me grave Grizzly Bears; attack ~ Grizzly; foe life 14; me field Grizzly Bears
+Mech Hangar; me field Mech Hangar + Parhelion II; do Mech Hangar: {3} > Parhelion; Parhelion II is 5/5
+# Cast for mana: nothing; put there: a card.
+Satoru, the Infiltrator; me field Satoru, the Infiltrator; me hand Grizzly Bears; do Grizzly Bears; me hand 0
+Satoru, the Infiltrator; me field Satoru, the Infiltrator; me hand Reanimate; me grave Grizzly Bears; do Reanimate > Grizzly; me hand 1
+Songbirds' Blessing; me field Hill Giant; me lib Rancor + Forest; do > Hill; attack ~ Yes ~ Hill; me field Rancor; foe life 15
+# Lands, three for each.
+Famished Worldsire; me field Forest*2; do ~ Forest; me grave Forest
+# It comes back under your control without the counter.
+Athreos, Shroud-Veiled; me field Athreos, Shroud-Veiled; foe field Hill Giant; me hand Murder; to end ~ Hill; Hill Giant counters COIN 1; do Murder > Hill; me field Hill Giant; Hill Giant counters COIN 0
+Kinjalli's Sunwing; foe field Kinjalli's Sunwing; me hand Hill Giant; do Hill Giant; Hill Giant tapped
+# Never to less than one mana.
+Zirda, the Dawnwaker; poor; me field Zirda, the Dawnwaker + Mishra's Factory + Forest*2; do Mishra's Factory: {1}; Mishra's Factory is 2/2
+Chittering Witch; me field Chittering Witch; foe field Grizzly Bears; do Chittering Witch: > Grizzly; foe grave Grizzly Bears; me grave Chittering Witch
+Chittering Witch; do; me tokens 1
+Meathook Massacre II; me field Meathook Massacre II + Hill Giant; me hand Murder; do Murder > Hill ~ Yes; me field Hill Giant; me life 17; Hill Giant counters FINALITY 1
+Meathook Massacre II; me field Meathook Massacre II; foe field Hill Giant; me hand Murder; do Murder > Hill ~ No; me field Hill Giant; foe life 20
+# Exiled afterwards.
+Quasiduplicate; me field Hill Giant; me grave Quasiduplicate; me hand Forest; do Quasiduplicate > Hill; me tokens 1; me exile Quasiduplicate; me grave Forest
+Visions of Beyond; do; me hand 1
+Visions of Beyond; foe grave Hill Giant*20; do; me hand 3
+# Spells from before it count.
+Rule of Law; me hand Shock; do; cannot Shock
+Selective Obliteration; me field Hill Giant + Sol Ring; foe field Grizzly Bears; do ~ green; me exile Hill Giant; me field Sol Ring; foe field Grizzly Bears
+# Half, then half of the rest.
+Cut Your Losses; me field Hill Giant; do ~ Yes ~ Hill ~ Bob; foe lib 4
+Rite of the Raging Storm; me field Rite of the Raging Storm; to foe main; foe tokens 1; to upkeep; me tokens 1
+Stinging Study; me commander Isamaru, Hound of Konda; do; me hand 1; me life 19
+Goblin King; me field Goblin King + Raging Goblin; Raging Goblin is 2/2; Goblin King is 2/2
+Seal of Cleansing; me field Seal of Cleansing; foe field Sol Ring; do Seal of Cleansing: > Sol; foe grave Sol Ring
+Rapacious Guest; me field Rapacious Guest; me hand Murder; attack; me tokens 1; do Murder > Rapacious; foe life 16
+Lion Umbra; me field Hill Giant; me hand Battlegrowth + Murder; do Battlegrowth > Hill; do > Hill; Hill Giant is 7/7; do Murder > Hill; me field Hill Giant; me grave Lion Umbra
+Jace Beleren; me field Jace Beleren; do Jace Beleren: [+2]; me hand 1; foe hand 1
+Lord of the Void; me field Lord of the Void; foe lib Hill Giant; attack ~ Hill; me field Hill Giant; foe lib 9
+Aragorn, the Uniter; me field Aragorn, the Uniter; me hand Shock + Giant Growth; do Shock > Bob ~ Bob; foe life 15; do Giant Growth > Aragorn ~ Aragorn; Aragorn, the Uniter is 12/12
+Prismatic Omen; poor; me field Prismatic Omen + Forest*4; me hand Hill Giant; do Hill Giant; Forest is Island
+Eden, Seat of the Sanctum; me field Eden, Seat of the Sanctum; me grave Hill Giant; do Eden, Seat of the Sanctum: {5} ~ Yes ~ Hill; me hand Hill Giant; me grave Eden, Seat of the Sanctum
+Titan's Presence; foe field Hill Giant; cannot Titan's Presence
+Titan's Presence; foe field Hill Giant; me hand Bane of Bala Ged; do ~ Bane ~ Hill; foe exile Hill Giant; me hand Bane of Bala Ged
+Rikku, Resourceful Guardian; me field Rikku, Resourceful Guardian + Hill Giant; foe field Craw Wurm; me hand Battlegrowth; do Battlegrowth > Hill; clash Hill Giant > Craw Wurm; foe life 16
+# Its power then, and destroyed only when it attacked.
+Berserk; me field Hill Giant; do > Hill; Hill Giant is 6/3; to foe upkeep; me field Hill Giant
+Berserk; me field Hill Giant; do > Hill; attack; foe life 14; to foe upkeep; me grave Hill Giant
+Nest of Scarabs; me field Nest of Scarabs; me hand Scar; foe field Hill Giant; do Scar > Hill; me tokens 1
+Mob Rule; foe field Hill Giant + Craw Wurm; do ~ greater; me field Craw Wurm; foe field Hill Giant; Craw Wurm has Haste
+Soul's Majesty; me field Hill Giant; do > Hill; me hand 3
+White Auracite; foe field Hill Giant; me hand Disenchant; do ~ Hill; foe exile Hill Giant; do Disenchant > White; foe field Hill Giant
+Blossoming Tortoise; me field Forest; me lib Mishra's Factory; do ~ Mishra; me field Mishra's Factory; do Mishra's Factory: {1}; Mishra's Factory is 3/3
+Nicol Bolas, Dragon-God; me field Nicol Bolas, Dragon-God + Jace Beleren; do Nicol Bolas, Dragon-God: [−1] > Ann; me hand 1; Nicol Bolas, Dragon-God counters LOYALTY 3
+Nicol Bolas, Dragon-God; me field Nicol Bolas, Dragon-God; foe field Hill Giant; do Nicol Bolas, Dragon-God: [+1] ~ Hill; foe exile Hill Giant; me hand 1
+Kaalia of the Vast; me field Kaalia of the Vast; me hand Serra Angel; attack ~ Yes ~ Serra; foe life 14; Serra Angel tapped
+Zada, Hedron Grinder; me field Zada, Hedron Grinder + Hill Giant + Grizzly Bears; me hand Giant Growth; do Giant Growth > Zada; Hill Giant is 6/6; Grizzly Bears is 5/5; Zada, Hedron Grinder is 6/6
+Omnath, Locus of the Roil; me hand Forest; do ~ Bob; foe life 19; do Forest ~ Omnath; Omnath, Locus of the Roil is 4/4; me hand 0
+Omnath, Locus of the Roil; me field Omnath, Locus of the Roil + Forest*7; me hand Forest; do Forest ~ Omnath; me hand 1
+Out of the Tombs; me field Out of the Tombs; to foe upkeep; to upkeep; Out of the Tombs counters EON 2
+Ertai Resurrected; foe field Hill Giant; do ~ Destroy ~ Hill; foe grave Hill Giant; foe hand 1
+Fire Lord Azula; me field Fire Lord Azula; me hand Shock; to combat; do Shock > Bob; foe life 18
+# What dies of it is exiled, not what it couldn't hurt.
+Annihilating Fire; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Annihilating Fire; me field Hill Giant; me hand Healing Salve + Murder; push > Hill; do Healing Salve > revent > Hill; do Murder > Hill; me grave Hill Giant
+Torch the Tower; foe field Grizzly Bears; do ~ Grizzly; foe exile Grizzly Bears
+Anger of the Gods; me field Hill Giant; do; me exile Hill Giant
+Alela, Cunning Conqueror; me field Alela, Cunning Conqueror; me hand Shock*2; to foe main; wait; rich; do Shock > Bob; me tokens 1; wait; do Shock > Bob; me tokens 1
+Moseo, Vein's New Dean; me field Moseo, Vein's New Dean; me grave Grizzly Bears; me hand Healing Salve; do Healing Salve > gain > Ann; to end ~ Grizzly; me field Grizzly Bears
+Deceptive Frostkite; me field Craw Wurm; do ~ Yes ~ Craw; Deceptive Frostkite is 6/4; Deceptive Frostkite is Dragon
+Deceptive Frostkite; me field Hill Giant; do; Deceptive Frostkite is 1/1
+# Only artifact spells.
+Mishra's Workshop; poor; me field Mishra's Workshop; me hand Mind Stone + Hill Giant; do Mind Stone; me field Mind Stone; cannot Hill Giant
+Cloudshredder Sliver; me field Cloudshredder Sliver; me hand Manaweft Sliver; do Manaweft Sliver; attack; foe life 18
+Wirewood Symbiote; me field Wirewood Symbiote + Llanowar Elves*2 + Hill Giant; do Wirewood Symbiote: > Hill ~ Llanowar; me hand Llanowar Elves; cannot Wirewood Symbiote
+# After the damage, half of the rest, rounded up.
+Grievous Wound; me hand Shock; do > Bob; do Shock > Bob; foe life 9
+Grievous Wound; me hand Healing Salve; do > Bob; do Healing Salve > gain > Bob; foe life 20
+Ulamog's Crusher; me field Ulamog's Crusher; foe field Hill Giant*2; attack; foe grave Hill Giant 2; foe life 12
+# Only once for several commanders; three more.
+Esior, Wardwing Familiar; poor; foe commander Isamaru, Hound of Konda; me hand Shock; me field Mountain*3; foe field Esior, Wardwing Familiar; cannot Shock > Isamaru; do Shock > Esior; foe life 20
+# Its spell, and what enters from there.
+River Kelpie; me field River Kelpie; me grave Think Twice; do Think Twice; me hand 2
+River Kelpie; me field River Kelpie; me grave Hill Giant; me hand Reanimate; do Reanimate > Hill; me hand 1
+River Kelpie; me field River Kelpie; me hand Murder; do Murder > River; River Kelpie is 2/2; me hand 1
+Ghostway; me field Hill Giant + Rancor; do; me exile Hill Giant; to end; me field Hill Giant
+Inventory Management; me field Bonesplitter + Hill Giant; do ~ Yes ~ Hill; Hill Giant is 5/3
+Repurposing Bay; me field Repurposing Bay + Sol Ring; me lib Mind Stone; do Repurposing Bay: ~ Sol ~ Mind; me field Mind Stone; me grave Sol Ring
+Court of Locthwain; foe lib Hill Giant*3; do; to foe upkeep; to upkeep ~ Bob; foe exile Hill Giant; to main; do Hill Giant; me field Hill Giant
+Forgotten Creation; me field Forgotten Creation; me hand Hill Giant*2; to foe upkeep; to upkeep ~ Yes; me grave Hill Giant 2; me hand 2
+Burning Inquiry; me hand Forest; do; me hand 1; foe hand 0
+Hooded Hydra; me hand Murder; do > 3; Hooded Hydra is 3/3; do Murder > Hooded; me tokens 3
+Eidolon of Countless Battles; me field Hill Giant + Grizzly Bears; do Eidolon of Countless Battles (bestow) > Hill; Hill Giant is 6/6
+Eidolon of Countless Battles; me field Hill Giant; do; Eidolon of Countless Battles is 2/2
+# Cast with any mana, then exiled.
+Dire Fleet Daredevil; foe grave Shock; do ~ Shock; do Shock > Bob; foe life 18; foe exile Shock
+Lux Artillery; me field Lux Artillery; me hand Ornithopter; do Ornithopter; Ornithopter is 0/2
+Plague Belcher; me hand Murder; me field Walking Corpse; do ~ Plague; Plague Belcher is 3/2; do Murder > Walking; foe life 19
+Invigorate; poor; me field Forest + Hill Giant; do ~ Hill; Hill Giant is 7/7; foe life 23
+Edric, Spymaster of Trest; me field Edric, Spymaster of Trest + Hill Giant; attack ~ Yes; me hand 2
+# The power stays as it is.
+Bedrock Tortoise; me field Bedrock Tortoise + Ornithopter; Bedrock Tortoise is 0/6; Bedrock Tortoise has Hexproof; attack; foe life 12
+Atraxa, Grand Unifier; me lib Shock + Hill Giant + Forest + Sol Ring; do ~ Shock ~ Hill ~ Forest ~ Sol; me hand Hill Giant; me hand Sol Ring
+Daybreak Coronet; me field Hill Giant; cannot Daybreak Coronet
+Daybreak Coronet; me field Hill Giant; me hand Rancor; do Rancor > Hill; do > Hill; Hill Giant is 8/6; Hill Giant has Lifelink
+# From the graveyard they are free.
+Ignite the Future; me lib Hill Giant*3; do; can Hill Giant
+Ignite the Future; me grave Ignite the Future; me lib Hill Giant*3; do Ignite the Future; do Hill Giant; me field Hill Giant; me exile Ignite the Future
+Steel of the Godhead; me field Hill Giant; do > Hill; Hill Giant is 3/3
+Steel of the Godhead; me field Judge's Familiar; do > Judge; Judge's Familiar is 3/3; Judge's Familiar has Lifelink
+See Double; foe field Craw Wurm; do ~ Craw; me tokens 1
+See Double; foe field Craw Wurm; foe grave Hill Giant*8; me hand Shock; push Shock > Bob; do See Double > Copy & Create > Shock > Craw ~ No; me tokens 1; foe life 16
+General's Enforcer; me field General's Enforcer; foe grave Hill Giant; do General's Enforcer: > Hill; foe exile Hill Giant; me tokens 1
+Arahbo, the First Fang; do; me tokens 1; Cat Token is 2/2
+Thryx, the Sudden Storm; me field Thryx, the Sudden Storm; me hand Craw Wurm; foe hand Counterspell; push Craw Wurm; foe do Counterspell; me field Craw Wurm
+Breaching Dragonstorm; me lib Hill Giant + Forest*2; do ~ Hill; me field Hill Giant
+Breaching Dragonstorm; me lib Hill Giant; do ~ No; me hand Hill Giant
+Necromantic Selection; me field Hill Giant; foe field Craw Wurm; do ~ Craw; me field Craw Wurm; Craw Wurm is Zombie; Craw Wurm is black; Craw Wurm is green; me exile Necromantic Selection
+Demon of Fate's Design; poor; me field Demon of Fate's Design; me hand Fervor*2; do Fervor; me life 17; cannot Fervor
+Demon of Fate's Design; me field Demon of Fate's Design + Fervor; do Demon of Fate's Design:; Demon of Fate's Design is 9/6
+Nim Deathmantle; me field Nim Deathmantle + Hill Giant; me hand Murder; do Murder > Hill ~ Yes; Hill Giant is 5/5; Hill Giant is Zombie; Hill Giant is black; Hill Giant lacks Haste
+Andúril, Flame of the West; me field Andúril, Flame of the West + Isamaru, Hound of Konda; do Andúril, Flame of the West: > Isamaru; attack; me tokens 2; foe life 13
+Andúril, Flame of the West; me field Andúril, Flame of the West + Hill Giant; do Andúril, Flame of the West: > Hill; attack; me tokens 2; foe life 14
+Mardu Siegebreaker; me field Hill Giant; do ~ Hill; me exile Hill Giant; attack; foe life 13; to foe upkeep; me tokens 0
+Tifa, Martial Artist; me field Tifa, Martial Artist + Craw Wurm; me hand Giant Growth; do Giant Growth > Craw; attack; foe life -9
+Path of Discovery; me field Path of Discovery; me lib Forest; me hand Hill Giant; do Hill Giant; me hand Forest; Hill Giant is 3/3
+Prosperity; do > 3; me hand 3; foe hand 3
+Species Specialist; me field Hill Giant; me hand Murder; do ~ Giant; do Murder > Hill ~ Yes; me hand 1
+# One token however many there are.
+Sidisi, Brood Tyrant; me lib Hill Giant*3; do; me tokens 1; me grave Hill Giant 3
+Spellstutter Sprite; me hand Shock; push Shock > Bob; do ~ Shock; foe life 20; me grave Shock
+Deadbridge Chant; me lib Hill Giant*10; do; to foe upkeep; to upkeep; me field Hill Giant
+Earthquake Dragon; poor; me field Shivan Dragon + Forest*9; do; me field Earthquake Dragon
+Earthquake Dragon; me grave Earthquake Dragon; me field Forest; do Earthquake Dragon:; me hand Earthquake Dragon; me grave Forest
+Chrome Host Seedshark; me field Chrome Host Seedshark; me hand Murder; do Murder > Chrome; me tokens 1; Incubator Token counters P1P1 3
+Wall of Roots; poor; me field Wall of Roots; do Wall of Roots:; me pool G; Wall of Roots is 0/4; cannot Wall of Roots
+Countersquall; me hand Shock; push Shock > Bob; do > Shock; foe life 20; me life 18
+Leyline of the Void; me field Leyline of the Void; foe field Hill Giant; me hand Murder; do Murder > Hill; foe exile Hill Giant; me grave Murder
+Costly Plunder; me field Hill Giant; do; me hand 2; me grave Hill Giant
+Hide on the Ceiling; me field Hill Giant; foe field Sol Ring; do > 2 > Hill & Sol; me exile Hill Giant; foe exile Sol Ring; to end; me field Hill Giant; foe field Sol Ring
+Mission Briefing; me grave Shock; me lib Forest*3; do ~ Shock; do Shock > Bob; foe life 18; me exile Shock
+Sins of the Past; me grave Shock; do > Shock; do Shock > Bob; me exile Shock
+Radiant Scrollwielder; me field Radiant Scrollwielder; me grave Shock; to foe upkeep; to upkeep; rich; do Shock > Bob; foe life 18; me life 22; me exile Shock
+Devilish Valet; me field Devilish Valet; me hand Hill Giant*2; do Hill Giant; Devilish Valet is 2/3; do Hill Giant; Devilish Valet is 4/3
+Ninja Pizza; me field Ninja Pizza; to main2; me tokens 1; do Food Token: {T} ~ red; me tokens 0
+# Its own enters trigger, others' too; counters it enters with stay.
+Torpor Orb; me field Torpor Orb; me hand Wall of Omens + Fertilid; do Wall of Omens; me hand 1; do Fertilid; Fertilid is 2/2
+Magus of the Moon; poor; me field Magus of the Moon + Mishra's Factory; do Mishra's Factory:; me pool R
+Selfless Safewright; me field Hill Giant + Grizzly Bears; do ~ Giant; Hill Giant has Hexproof; Grizzly Bears lacks Hexproof
+Eidolon of Rhetoric; me hand Shock; do; cannot Shock
+# As written: the creatures it kills are exiled with the graveyards.
+Final Act; me field Hill Giant; do > creatures & graveyards; me exile Hill Giant
+Trailtracker Scout; me field Trailtracker Scout; me grave Hill Giant; me hand Craw Wurm*2; do Craw Wurm; me hand 1; do Craw Wurm ~ Hill; me hand Hill Giant
+Putrid Goblin; me field Putrid Goblin; me hand Murder*2; do Murder > Putrid; Putrid Goblin is 1/1; do Murder > Putrid; me grave Putrid Goblin
+# With a +1/+1 counter it can come back again.
+Putrid Goblin; me field Putrid Goblin; me hand Murder*2 + Battlegrowth; do Murder > Putrid; do Battlegrowth > Putrid; Putrid Goblin is 2/2; do Murder > Putrid; Putrid Goblin is 1/1
+Absorb; me hand Shock; push Shock > Bob; do > Shock; foe life 20; me life 23
+# Copying nothing: a 0/0.
+Clone; foe field Hill Giant; do ~ No; me grave Clone
+Clone; foe field Wall of Omens; do ~ Yes ~ Wall; Clone is 0/4; me hand 1
+Neyali, Suns' Vanguard; me field Neyali, Suns' Vanguard; me hand Raise the Alarm; me lib Hill Giant; do Raise the Alarm; attack; foe life 17
+Agent Frank Horrigan; me field Agent Frank Horrigan; Agent Frank Horrigan lacks Indestructible; attack; Agent Frank Horrigan has Indestructible
+# Outside the battlefield too.
+Leyline of Transformation; me field Hill Giant; me hand Goblin Recruiter; do ~ Elf; Hill Giant is Elf; Hill Giant is Giant; me hand Goblin Recruiter
+Pit of Offerings; foe grave Hill Giant + Grizzly Bears; do ~ Hill; foe exile Hill Giant; Pit of Offerings tapped
+# The opponent's copy, then mine, then the spell.
+Incarnation Technique; me grave Hill Giant; do ~ No ~ Hill; me field Hill Giant; me lib 10
+Nissa's Pilgrimage; me lib Forest*3; do ~ Forest; Forest tapped; me field Forest
+White Lotus Tile; poor; me field White Lotus Tile + Hill Giant*2 + Grizzly Bears; do White Lotus Tile: ~ red; me pool RR
+Echocasting Symposium; me field Hill Giant; do > Ann > Hill; me tokens 1; me exile Echocasting Symposium; to foe upkeep; to upkeep; to main ~ Echocasting ~ Ann ~ Hill; me tokens 2
+Skyline Despot; do; to foe upkeep; to upkeep; me tokens 1
+K-9, Mark I; me field K-9, Mark I + Isamaru, Hound of Konda; foe field Hill Giant; do K-9, Mark I: > Isamaru; attack; foe life 18
+Saruman, the White Hand; me field Saruman, the White Hand; me hand Murder; foe field Hill Giant; do Murder > Hill; me tokens 1; Orc Army Token is 3/3
+Behemoth Sledge; me field Behemoth Sledge + Hill Giant; do Behemoth Sledge: > Hill; Hill Giant is 5/5; attack; me life 25
+Greenwarden of Murasa; me grave Hill Giant; me hand Murder; do ~ Yes ~ Hill; me hand Hill Giant; do Murder > Greenwarden ~ Yes ~ Murder; me exile Greenwarden of Murasa; me hand Murder
+Ikra Shidiqi, the Usurper; me field Ikra Shidiqi, the Usurper; attack; me life 27
+The Book of Exalted Deeds; me field The Book of Exalted Deeds + Serra Angel; do The Book of Exalted Deeds: > Serra; me exile The Book of Exalted Deeds
+The Book of Exalted Deeds; me field The Book of Exalted Deeds; me hand Healing Salve; do Healing Salve > gain > Ann; to foe upkeep; me tokens 1
+# Only the generic part.
+Didn't Say Please; me hand Shock; push Shock > Bob; do > Shock; me lib 12; me grave Shock
+Arcbound Ravager; me field Ornithopter*2; do; Arcbound Ravager is 1/1; do Arcbound Ravager: ~ Ornithopter; Arcbound Ravager is 2/2; do Arcbound Ravager: ~ Ravager ~ Yes ~ Ornithopter; Ornithopter is 2/4
+Sephiroth, Fallen Hero; me field Sephiroth, Fallen Hero + Hill Giant; attack ~ Yes ~ Hill; foe life 6
+Sephiroth, Fallen Hero; me grave Sephiroth, Fallen Hero; me field Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill; do Sephiroth, Fallen Hero:; Sephiroth, Fallen Hero tapped; me grave Hill Giant
+The Second Doctor; me field The Second Doctor; to foe upkeep ~ Yes; me hand 1
+Soul of New Phyrexia; me grave Soul of New Phyrexia; me field Hill Giant; do Soul of New Phyrexia:; Hill Giant has Indestructible; me exile Soul of New Phyrexia
+Sower of Discord; me hand Shock; do; do Shock > Bob; foe life 18; me life 18
+Liquimetal Coating; me field Liquimetal Coating + Hill Giant; do Liquimetal Coating: > Hill; Hill Giant is Artifact; Hill Giant is red
+Knight Exemplar; me field Knight Exemplar*2; Knight Exemplar is 3/3; Knight Exemplar has Indestructible
+Regal Force; me field Llanowar Elves; do; me hand 2
+Champion of Dusk; do; me hand 1; me life 19
+# With what it had when it left.
+Nibelheim Aflame; me field Craw Wurm; foe field Hill Giant; do > Craw; foe grave Hill Giant; Craw Wurm damage 0
+Nibelheim Aflame; me grave Nibelheim Aflame; me field Craw Wurm; me hand Forest; do Nibelheim Aflame > Craw; me hand 4; me grave Forest; me exile Nibelheim Aflame
+Stone of Erech; me field Stone of Erech; foe field Hill Giant; me hand Murder; do Murder > Hill; foe exile Hill Giant
+Winged Words; poor; me field Island*2 + Ornithopter; do; me hand 2
+Frontline Medic; me field Frontline Medic + Hill Giant*2; attack; Hill Giant has Indestructible; foe life 11
+Frontline Medic; poor; me field Frontline Medic + Mountain*3; me hand Blaze; push Blaze > 2 > Bob; do Frontline Medic: > Blaze; foe life 20
+Dragonborn Champion; me field Dragonborn Champion; attack; me hand 1
+Cool but Rude; me field Cool but Rude + Hill Giant; me hand Forest; do Cool but Rude: Level 2; attack ~ Yes; me hand 1; me grave Forest; foe life 15
+Kiora, the Rising Tide; me field Kiora, the Rising Tide; me grave Forest*7; attack ~ Yes; me tokens 1; Scion of the Deep is 8/8
+Come Back Wrong; foe field Hill Giant; do > Hill; me field Hill Giant; to foe upkeep; foe grave Hill Giant
+Timetwister; me hand Forest*2; me grave Hill Giant; do; me hand 7; foe hand 7; me grave Timetwister
+Lord of Extinction; me grave Forest*3; foe grave Forest*2; do; Lord of Extinction is 5/5
+Open the Graves; me field Open the Graves + Hill Giant; me hand Murder*2; do Murder > Hill; me tokens 1; do Murder > Zombie; me tokens 0
+Teferi, Hero of Dominaria; me field Teferi, Hero of Dominaria; foe field Hill Giant; do Teferi, Hero of Dominaria: [−3] > Hill; foe lib 16
+Haste Magic; me field Hill Giant; me lib Shock; do > Hill; Hill Giant is 6/4; do Shock > Bob; foe life 18
+Raid Bombardment; me field Raid Bombardment + Grizzly Bears + Hill Giant; attack; foe life 14
+Haunting Voyage; me grave Hill Giant*2 + Grizzly Bears; do ~ Giant ~ Hill; me field Hill Giant 2; me grave Grizzly Bears
+Flourishing Defenses; me field Flourishing Defenses + Hill Giant; me hand Scar; do Scar > Hill ~ Yes; me tokens 1
+Extinguisher Battleship; foe field Sol Ring + Hill Giant; do ~ Sol; foe grave Sol Ring; foe grave Hill Giant
+Angel of Serenity; foe field Hill Giant; me grave Grizzly Bears; me hand Murder; do ~ Yes ~ Hill; foe exile Hill Giant; do Murder > Angel; foe hand Hill Giant
+# Damage to a player and all they control.
+Cerebral Eruption; foe lib Hill Giant; foe field Grizzly Bears; do; foe life 16; foe grave Grizzly Bears
+Friendly Fire; foe hand Hill Giant; foe field Grizzly Bears; do > Grizzly; foe life 16; foe grave Grizzly Bears
+# All that the player it is aimed at has, and nothing of anybody else.
+Overwhelming Forces; me field Hill Giant; foe field Grizzly Bears; do; foe grave Grizzly Bears; me field Hill Giant; me hand 1
+Simoon; me field Llanowar Elves; foe field Raging Goblin; do; foe grave Raging Goblin; me field Llanowar Elves
+Ego Erasure; me field Hill Giant; foe field Grizzly Bears; do > Bob; Grizzly Bears is 0/2; Hill Giant is 3/3
+Meadowboon; me field Hill Giant; foe field Grizzly Bears; me hand Murder; do; do Murder > Meadowboon ~ Ann; Hill Giant is 4/4; Grizzly Bears is 2/2
+Sudden Spoiling; me field Hill Giant; foe field Grizzly Bears; do > Bob; Grizzly Bears is 0/2; Hill Giant is 3/3
+Aggravate; me field Hill Giant; foe field Grizzly Bears; do > Bob; Grizzly Bears damage 1; Hill Giant damage 0
+Primeval Light; me field Rule of Law; foe field Fervor; do > Bob; me field Rule of Law; foe grave Fervor
+Bojuka Bog; me grave Hill Giant; foe grave Grizzly Bears; do ~ Bob; me grave Hill Giant; foe exile Grizzly Bears
+Sleep; me field Hill Giant; foe field Grizzly Bears; do > Bob; Grizzly Bears tapped; Hill Giant untapped

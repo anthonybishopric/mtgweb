@@ -321,6 +321,7 @@ type Lasting struct {
 	Name   string   `json:"name,omitempty"`   // for an emblem
 	Extra  bool     `json:"extra,omitempty"`  // it waits for the phase that was added together with it, see State.Added
 	Need   string   `json:"need,omitempty"`   // it ends when Item.Own has none of these counters
+	Follow bool     `json:"fol,omitempty"`    // it goes on being about a card of Item.Own that is cast
 	TS     int      `json:"ts"`
 }
 

@@ -250,3 +250,11 @@ func TestLongTableStart(t *testing.T) {
 	to(t, g, 1, Main1)
 	want(t, "cards, with a draw on the first turn", hand(g, first), 8)
 }
+
+// TestEachOther has an effect that reaches every opponent but the one who was hit.
+func TestEachOther(t *testing.T) {
+	g := round(t, full(side{field: []string{"Hydra Omnivore"}}, side{}, side{}, side{})...)
+	attackAt(t, g, "Hydra Omnivore", "Bob")
+	to(t, g, g.S.Turn, Main2)
+	lives(t, g, 20, 12, 12, 12)
+}

@@ -102,6 +102,7 @@ type Game struct {
 	exhumed  bool            // whether that one comes from a graveyard
 	entering int             // the card, plus one, that is about to be on the battlefield
 	excess   map[Ref]int     // damage beyond what was lethal, while an effect wants to know
+	dealt    int             // how much the last damage came to, after everything that changes it
 	sure     bool            // the damage being dealt cannot be prevented
 }
 

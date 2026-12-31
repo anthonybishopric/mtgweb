@@ -76,6 +76,9 @@ func compileReferred(s, who string) *Filter {
 	if _, err := definedFunc(who); err != nil {
 		f.err = err
 	}
+	if s == who { // it may be a player
+		f.players = []playerAlt{func(g *Game, p int, rc *rctx) bool { return slices.Contains(g.defined(rc, who), PlayerRef(p)) }}
+	}
 	f.alts = []cardAlt{{func(g *Game, id int, rc *rctx) bool {
 		return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool {
 			as := *rc
@@ -98,6 +101,18 @@ func compileFilter(s string) *Filter {
 			f.alts = append(f.alts, cardAlt{typeTest("Creature")}, cardAlt{typeTest("Planeswalker")})
 			f.players = append(f.players, func(*Game, int, *rctx) bool { return true })
 			continue
+		case "NonChosenPlayer":
+			f.players = append(f.players, func(g *Game, p int, rc *rctx) bool { return g.notes(rc.src).Player != p+1 })
+			continue
+		case "OppNonTriggeredTarget":
+			f.players = append(f.players, func(g *Game, p int, rc *rctx) bool {
+				return p != rc.you && !slices.Contains(g.defined(rc, "TriggeredTarget"), PlayerRef(p))
+			})
+			continue
+		case "TargetedController", "ChosenCardController", "ThisTargetedPlayer":
+			if props == "" { // whoever that is, or the card
+				f.players = append(f.players, func(g *Game, p int, rc *rctx) bool { return slices.Contains(g.defined(rc, base), PlayerRef(p)) })
+			}
 		case "You", "Opponent", "Player":
 			alts := []playerAlt{map[string]playerAlt{
 				"You":      func(_ *Game, p int, rc *rctx) bool { return p == rc.you },

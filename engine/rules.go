@@ -1155,6 +1155,16 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	}
 	c.Ctrl = c.Owner
 	c.Zone = to
+	if to == StackZone {
+		for i := range s.Lasting {
+			if l := &s.Lasting[i]; l.Follow {
+				if k := slices.Index(l.Item.Own, Ref{K: "c", I: id, Z: c.Z - 1}); k >= 0 {
+					l.Item.Own = slices.Clone(l.Item.Own)
+					l.Item.Own[k].Z++
+				}
+			}
+		}
+	}
 	o := &s.Players[c.Owner]
 	switch to {
 	case Library:
@@ -1899,6 +1909,7 @@ func (g *Game) setLife(p, n int) {
 
 // damage deals damage from a source to a permanent or player.
 func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
+	g.dealt = 0
 	if n <= 0 || to.K == "c" && !g.onField(to) {
 		return 0
 	}
@@ -1991,6 +2002,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 	if src.K == "c" && src.I < len(g.S.Cards) {
 		g.S.Cards[src.I].Did |= DidDamage
 	}
+	g.dealt = n
 	if v, ok := g.excess[to]; ok || g.excess != nil {
 		g.excess[to] = v + excess
 	}
