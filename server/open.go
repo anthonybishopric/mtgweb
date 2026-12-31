@@ -150,7 +150,7 @@ func (s *Server) whatIsPlayed(p *store.Player, m meta, leads bool) string {
 
 // openTable is a lobby or a draft with others to go back to.
 type openTable struct {
-	T     string   `json:"t"`  // lobby or pod
+	T     string   `json:"t"`  // lobby, pod or done
 	ID    string   `json:"id"` // for the address
 	What  string   `json:"what"`
 	Long  bool     `json:"long,omitempty"`
@@ -193,12 +193,12 @@ func (s *Server) handleWaiting(w http.ResponseWriter, r *http.Request, p *store.
 	events, err := s.store.Events(p.ID, 12)
 	for _, y := range events {
 		var e limited.Event
-		if err := json.Unmarshal(y.Data, &e); err != nil || e.Pod == "" || e.Stage == "over" {
+		if err := json.Unmarshal(y.Data, &e); err != nil || e.Pod == "" || e.Stage == "over" && !e.Fresh {
 			continue
 		}
 		err := s.withPod(e.Pod, func(x *pod) (bool, error) {
 			me := x.p.Seat(p.ID)
-			if me < 0 || x.p.Stage == "over" {
+			if me < 0 {
 				return false, nil
 			}
 			v := openTable{T: "pod", ID: x.id, What: s.setName(x.p.Sets[0]) + " Draft", Long: x.p.Long, With: []string{}, Stage: x.p.Stage}
@@ -206,6 +206,12 @@ func (s *Server) handleWaiting(w http.ResponseWriter, r *http.Request, p *store.
 				if who != "" && i != me {
 					v.With = append(v.With, x.p.Seats[i].Name)
 				}
+			}
+			if v.Stage == "over" { // until they have seen how it went
+				if v.T, v.ID, v.Mine = "done", y.ID, true; e.Fresh {
+					out = append(out, v)
+				}
+				return false, nil
 			}
 			if v.Stage == "draft" {
 				v.Mine = x.p.Choosing(me)

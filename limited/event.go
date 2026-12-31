@@ -95,6 +95,7 @@ type Event struct {
 	Given   int          `json:"given,omitempty"`   // how many cards everybody began with
 	Rivals  []Rival      `json:"rivals,omitempty"`  // those met outside the matches
 	Pod     string       `json:"pod,omitempty"`     // the draft with others that this is one's own part of
+	Fresh   bool         `json:"fresh,omitempty"`   // it ended, and the person has not seen how
 }
 
 var (

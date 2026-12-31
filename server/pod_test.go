@@ -215,6 +215,45 @@ func TestPodTournament(t *testing.T) {
 				t.Errorf("the event says %d to %d, and the pod %+v", e.Won, e.Lost, s)
 			}
 		}
+		// It is under way until they have looked at how it went.
+		waiting := func() (l []openTable) { x.b.must("GET", "/api/waiting", nil, &l); return }
+		if l := waiting(); !e.Fresh || len(l) != 1 || l[0].T != "done" || l[0].ID != x.v.Event || !l[0].Mine || len(l[0].With) != 1 {
+			t.Errorf("under way: %+v", l)
+		}
+		x.b.must("POST", "/api/event/"+x.v.Event+"/seen", map[string]any{}, nil)
+		if l := waiting(); len(l) != 0 {
+			t.Errorf("still under way: %+v", l)
+		}
+		// Past drafts say how everybody did.
+		var past []deckLine
+		x.b.must("GET", "/api/decks", nil, &past)
+		if len(past) != 1 || !past[0].Pod {
+			t.Fatalf("past drafts: %+v", past)
+		}
+		for i, l := range []*podTable{past[0].Table, e.Table} {
+			if l == nil || !l.Final || len(l.Rows) != 8 {
+				t.Fatalf("the standings are %+v", l)
+			}
+			if len(l.Rounds) != 3 || len(l.Rounds[0]) != 4 || !l.Rounds[2][3].Over {
+				t.Errorf("the rounds are %+v", l.Rounds)
+			}
+			if full := i == 1; (l.Rows[0].Colors != "") != full {
+				t.Errorf("the winner's colors are %q", l.Rows[0].Colors)
+			}
+			people := 0
+			for i, r := range l.Rows {
+				s := a.Standings[i]
+				if r.You != (s.Seat == x.v.You) || r.Name != a.Seats[s.Seat].Name || r.Person != a.Seats[s.Seat].Person || r.Won != s.Won || r.Lost != s.Lost || r.Games != s.Games {
+					t.Errorf("place %d is %+v and not %+v", i+1, r, s)
+				}
+				if r.Person {
+					people++
+				}
+			}
+			if people != 2 {
+				t.Errorf("%d people played", people)
+			}
+		}
 	}
 }
 

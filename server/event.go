@@ -97,12 +97,89 @@ type eventView struct {
 	Rivals  []limited.Rival          `json:"rivals"`           // those met outside the matches
 	Pod     string                   `json:"pod,omitempty"`    // the draft with others that it belongs to
 	People  []int                    `json:"people,omitempty"` // the other seats of people
+	Fresh   bool                     `json:"fresh,omitempty"`  // see limited.Event
+	Table   *podTable                `json:"table,omitempty"`  // how everybody did, for a deck that is looked at again
+}
+
+// podTable is how everybody did in the tournament of a draft with others.
+type podTable struct {
+	Final  bool        `json:"final"`  // it was played to the end
+	Rows   []podLine   `json:"rows"`   // the best first
+	Rounds [][]podGame `json:"rounds"` // who met whom, by their place in the rows
+}
+
+type podGame struct {
+	Rows [2]int `json:"rows"`
+	Wins [2]int `json:"wins"`
+	Over bool   `json:"over"`
+}
+
+type podLine struct {
+	Name   string `json:"name"`
+	You    bool   `json:"you,omitempty"`
+	Person bool   `json:"person,omitempty"`
+	// In full, and of the others once it is over:
+	Avatar string        `json:"avatar,omitempty"`
+	Colors string        `json:"colors,omitempty"`
+	Leads  []engine.Lead `json:"leads,omitempty"`
+	Won    int           `json:"won"` // matches
+	Lost   int           `json:"lost"`
+	Games  [2]int        `json:"games"` // won and lost
+}
+
+// podTable reads how the draft that somebody's event belongs to went. There is
+// none for a draft against the computer, nor before the first match.
+func (s *Server) podTable(e *limited.Event, player string, full bool) (*podTable, error) {
+	if e.Pod == "" {
+		return nil, nil
+	}
+	b, _, err := s.store.Pod(e.Pod)
+	if err == store.ErrNotFound {
+		return nil, nil
+	} else if err != nil {
+		return nil, err
+	}
+	var p limited.Pod
+	if err := json.Unmarshal(b, &p); err != nil {
+		return nil, err
+	}
+	if len(p.Pairs) == 0 {
+		return nil, nil
+	}
+	t := &podTable{Final: p.Stage == "over"}
+	var place [8]int
+	for i, x := range p.Standings() {
+		place[x.Seat] = i
+		who, seat := p.People[x.Seat], p.Seats[x.Seat]
+		l := podLine{Name: seat.Name, You: who == player, Person: who != "", Won: x.Won, Lost: x.Lost, Games: x.Games}
+		if full && who != "" {
+			if q, err := s.store.Player(who); err == nil {
+				l.Avatar = q.Avatar
+			}
+		}
+		if full && t.Final {
+			var cards []*limited.Card
+			for _, n := range seat.Deck {
+				cards = append(cards, s.limitedCard("", n))
+			}
+			l.Colors, l.Leads = limited.Colors(cards), seat.Leads
+		}
+		t.Rows = append(t.Rows, l)
+	}
+	for _, round := range p.Pairs {
+		var l []podGame
+		for _, m := range round {
+			l = append(l, podGame{Rows: [2]int{place[m.Seats[0]], place[m.Seats[1]]}, Wins: m.Wins, Over: m.Over()})
+		}
+		t.Rounds = append(t.Rounds, l)
+	}
+	return t, nil
 }
 
 func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 	v := &eventView{ID: id, Kind: e.Kind, Stage: e.Stage, Round: e.Round, Pool: e.Seats[0].Pool, Deck: e.Seats[0].Deck,
 		Cards: map[string]*limited.Card{}, Matches: e.Matches, Rounds: e.Rounds, Format: e.Format(), Given: e.Given, Games: e.Games(),
-		Built: e.Built(), Rivals: e.Rivals, Pod: e.Pod}
+		Built: e.Built(), Rivals: e.Rivals, Pod: e.Pod, Fresh: e.Fresh}
 	v.Won, v.Lost = e.Record()
 	for _, c := range e.Sets {
 		x := setInfo{Code: c, Name: s.setName(c)}
@@ -210,7 +287,9 @@ type deckLine struct {
 	Leads  []engine.Lead `json:"leads,omitempty"`
 	Won    int           `json:"won"` // matches
 	Lost   int           `json:"lost"`
-	Games  [3]int        `json:"games"` // won, lost and drawn
+	Games  [3]int        `json:"games"`         // won, lost and drawn
+	Pod    bool          `json:"pod,omitempty"` // drafted with others
+	Table  *podTable     `json:"table,omitempty"`
 }
 
 // handleDecks lists the decks a player has drafted, the latest first.
@@ -230,8 +309,11 @@ func (s *Server) handleDecks(w http.ResponseWriter, r *http.Request, p *store.Pl
 		for _, n := range me.Deck {
 			cards = append(cards, s.limitedCard("", n))
 		}
-		l := deckLine{ID: x.ID, Kind: e.Kind, Over: e.Stage == "over", Date: x.Updated, Colors: limited.Colors(cards), Leads: me.Leads, Games: e.Games()}
+		l := deckLine{ID: x.ID, Kind: e.Kind, Over: e.Stage == "over", Date: x.Updated, Colors: limited.Colors(cards), Leads: me.Leads, Games: e.Games(), Pod: e.Pod != ""}
 		l.Won, l.Lost = e.Record()
+		if l.Table, err = s.podTable(&e, p.ID, false); err != nil {
+			break
+		}
 		for _, c := range e.Sets {
 			if n := s.setName(c); !slices.Contains(l.Sets, n) {
 				l.Sets = append(l.Sets, n)
@@ -304,7 +386,9 @@ func (s *Server) handleEvent(w http.ResponseWriter, r *http.Request, p *store.Pl
 		reply(w, nil, err)
 		return
 	}
-	reply(w, s.viewEvent(r.PathValue("id"), e), nil)
+	v := s.viewEvent(r.PathValue("id"), e)
+	v.Table, err = s.podTable(e, p.ID, true)
+	reply(w, v, err)
 }
 
 // event wraps a handler that changes an event. The reply always holds the new

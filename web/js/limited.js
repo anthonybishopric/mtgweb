@@ -1,8 +1,10 @@
 // Drafts and sealed events: choosing a set, picking, building, and the matches.
 import { h, api, btn, guard, toast, setting, setSetting } from './util.js';
+import { playFriend } from './friend.js';
 import { fetchFaces, face, printed, cardButton, pip } from './cards.js';
 import { deckEditor, line, curve, count } from './decks.js';
 import { go, leave, back, rename, here, render } from './router.js';
+import { avatar, dress } from './avatar.js';
 import { quitEvent, withQuit } from './quit.js';
 
 // The drafting AI runs in a worker, in this browser. It is the same code that
@@ -30,6 +32,36 @@ const KINDS = { draft: ['Booster draft', 'Three packs, eight at the table'], sea
 const toLobby = e => leave(KINDS[here().from?.slice(1)] ? here().from : '/' + e.kind);
 const leadNames = l => (l || []).map(x => x.name).join(' and ');
 
+// The share of the games with a winner that were won, or nothing before the first.
+const rate = ([won, lost]) => won + lost ? Math.round(100 * won / (won + lost)) + '%' : '';
+const RATE = 'Games won, of those that somebody won';
+const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+
+/** The people of a draft with others in a line of the list: where they came, and how many of their games they won. */
+function company(t) {
+  if (!t) return null;
+  return h('small.company', null, ...t.rows.map((r, i) => r.person && h('span' + (r.you ? '.you' : ''), null, h('b', null, nth(i + 1)), ` ${r.you ? 'You' : r.name}`, rate(r.games) && h('i', { title: RATE }, ' ' + rate(r.games)))).filter(Boolean));
+}
+
+const portrait = r => { const a = avatar(); dress(a, r.avatar || '', r.name); return a; };
+
+/** How everybody did, computer players too. */
+const placings = t => t && h('section', null, h('h2', null, t.final ? 'Final standings' : 'Standings so far'),
+  h('table.standings', null, h('thead', null, h('tr', null, h('th'), h('th', null, 'Player'), h('th', null, 'Matches'), h('th', null, 'Games'), h('th', { title: RATE }, 'Win rate'))),
+    h('tbody', null, ...t.rows.map((r, i) => h('tr' + (r.you ? '.mine' : ''), null, h('td', null, String(i + 1)), h('td', null, h('span.one', null, portrait(r), h('span', null, r.name, ' ', ...[...(r.colors || '')].filter(c => 'WUBRG'.includes(c)).map(pip), !r.person && h('small', null, ' computer'), r.leads?.length > 0 && h('small', null, ' with ' + r.leads.map(l => l.name).join(' and '))))),
+      h('td', null, `${r.won}–${r.lost}`), h('td', null, r.games.join('–')), h('td', null, rate(r.games) || '–'))))),
+  h('details', null, h('summary', null, 'All matches'), h('div.rounds', null, ...t.rounds.map((l, i) => h('section', null, h('h3', null, `Round ${i + 1}`), h('ol.pairs', null, ...l.map(m => {
+    const one = k => h('span.one' + (!m.over ? '' : m.wins[k] > m.wins[1 - k] ? '.won' : '.lost'), null, portrait(t.rows[m.rows[k]]), h('span', null, t.rows[m.rows[k]].name));
+    return h('li' + (m.rows.some(k => t.rows[k].you) ? '.mine' : ''), null, one(0), h('b', null, m.over || m.wins[0] + m.wins[1] ? m.wins.join('–') : 'vs'), one(1));
+  })))))));
+
+/** Who won, and where one came oneself. */
+const outcome = t => {
+  if (!t?.final) return null;
+  const at = t.rows.findIndex(r => r.you);
+  return h('section.next', null, h('h2', null, at === 0 ? 'You won the draft!' : `${t.rows[0].name} won the draft`), at > 0 && h('p', null, `You came ${nth(at + 1)} of ${t.rows.length}.`));
+};
+
 /** The screens for drafts, drawn on a page of the router. */
 export function limited({ screen, title: setTitle }) {
   /** The decks drafted so far, and how they did. */
@@ -38,27 +70,31 @@ export function limited({ screen, title: setTitle }) {
     const sum = f => all.reduce((n, d) => n + f(d), 0);
     const total = [0, 1, 2].map(i => sum(d => d.games[i]));
     screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Past drafts'), btn('Back', () => back('/'), '.quiet')),
-      all.length ? h('p', null, `${all.length} deck${all.length > 1 ? 's' : ''}. Matches: `, h('b', null, `${sum(d => d.won)} won, ${sum(d => d.lost)} lost`), '. Games: ', h('b', null, `${total[0]} won, ${total[1]} lost, ${total[2]} drawn`), '.')
+      all.length ? h('p', null, `${all.length} deck${all.length > 1 ? 's' : ''}. Matches: `, h('b', null, `${sum(d => d.won)} won, ${sum(d => d.lost)} lost`), '. Games: ', h('b', null, `${total[0]} won, ${total[1]} lost, ${total[2]} drawn`), rate(total) && `, a win rate of ${rate(total)}`, '.')
         : h('p.muted', null, 'Decks appear here once you have drafted and built one.'),
       h('ul.past', null, ...all.map(d => h('li', null, h('button', { type: 'button', onclick: guard(() => go('/deck/' + d.id)) },
         h('span.what', null, h('b', null, leadNames(d.leads) || d.sets.join(', ')),
-          h('small', null, [d.leads?.length && d.sets.join(', '), d.kind === 'sealed' ? 'Sealed' : 'Draft', new Date(d.date).toLocaleDateString(undefined, { dateStyle: 'medium' }), !d.over && 'still playing'].filter(Boolean).join(' · '))),
+          h('small', null, [d.leads?.length && d.sets.join(', '), d.kind === 'sealed' ? 'Sealed' : 'Draft', new Date(d.date).toLocaleDateString(undefined, { dateStyle: 'medium' }), !d.pod && 'against the computer', !d.over && 'still playing'].filter(Boolean).join(' · '))),
         h('span.cost', { title: 'Colors' }, ...[...d.colors].filter(c => 'WUBRG'.includes(c)).map(pip)),
-        h('span.score', { title: 'Games won, lost and drawn' }, h('b', null, d.games.join('–')), d.kind === 'commander' ? null : h('small', null, `matches ${d.won}–${d.lost}`))))))));
+        h('span.score', { title: 'Games won, lost and drawn' }, h('b', null, d.games.join('–')), h('small', null, [d.kind !== 'commander' && `matches ${d.won}–${d.lost}`, rate(d.games)].filter(Boolean).join(' · '))), company(d.table)))))));
   }
 
   /** A deck that was played, to look at. */
   async function deck(id) {
     const e = await api('event/' + id);
     if (!e.deck?.length) throw new Error('there is no deck in that event yet');
+    if (e.fresh) api(`event/${id}/seen`, {}).catch(() => {}); // else it is shown as new again
     setTitle(leadNames(e.leads?.[0]) || title(e));
     await fetchFaces([...e.deck, ...e.pool.map(p => p.n)]);
     const main = count(e.deck), rest = count(e.pool.map(p => p.n));
     const leads = (e.leads?.[0] || []).map(l => l.name), art = pictures(e);
     for (const n of [...e.deck, ...leads]) if (rest[n] && !--rest[n]) delete rest[n];
-    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, leadNames(e.leads?.[0]) || title(e)), btn('Back', () => back('/decks'), '.quiet')),
-      h('p', null, leads.length ? title(e) + '. ' : '', e.format.games > 1 ? `Matches: ${e.won} won, ${e.lost} lost. ` : '', `Games: ${e.games[0]} won, ${e.games[1]} lost, ${e.games[2]} drawn.`),
+    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, leadNames(e.leads?.[0]) || title(e)), btn('Back', () => e.fresh ? leave('/') : back('/decks'), '.quiet')),
+      outcome(e.table),
+      e.pod && e.stage === 'over' && h('div.buttons', null, btn('Play friends with it', () => playFriend(e.kind === 'commander' ? 'cube' : 'regular', 'event:' + id))),
+      h('p', null, leads.length ? title(e) + '. ' : '', e.format.games > 1 ? `Matches: ${e.won} won, ${e.lost} lost. ` : '', `Games: ${e.games[0]} won, ${e.games[1]} lost, ${e.games[2]} drawn.`, rate(e.games) && ` Win rate: ${rate(e.games)}.`),
       e.stage === 'play' && h('div.buttons', null, btn('Continue this event', () => go('/event/' + id), '.main')),
+      placings(e.table),
       e.matches.length ? h('ol.matches', null, ...matchRows(e)) : null,
       rivals(e),
       h('div.cols.deck', null,

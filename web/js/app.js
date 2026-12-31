@@ -47,6 +47,7 @@ function gameLine(g, item, cls) {
 
 /** A draft, or a lobby. */
 function tableLine(t, item, cls) {
+  if (t.t === 'done') return item(t.with.length ? `${t.what} with ${new Intl.ListFormat('en').format(t.with)}` : t.what, 'Complete · See the results', () => go('/deck/' + t.id), cls);
   const what = () => {
     if (t.t === 'lobby') return [t.mine ? 'Say that you are ready' : 'You are ready', `${t.ready} of ${t.with.length + 1} ready`, 'not started yet'];
     switch (t.stage) {

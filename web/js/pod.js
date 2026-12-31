@@ -3,7 +3,6 @@
 import { h, api, btn, toast } from './util.js';
 import { fetchFaces, pip } from './cards.js';
 import { limited } from './limited.js';
-import { playFriend } from './friend.js';
 import { go, leave } from './router.js';
 import { avatar, dress } from './avatar.js';
 import { quitPod } from './quit.js';
@@ -116,10 +115,6 @@ export async function pod(page, id) {
   /** What there is to do now. */
   function next(v) {
     const m = mine(v), me = m.seats.indexOf(v.you), foe = v.seats[m.seats[1 - me]], n = v.rounds.length;
-    if (v.stage === 'over') {
-      const first = v.standings[0];
-      return h('section.next', null, h('h2', null, first.seat === v.you ? 'You won the draft!' : `${v.seats[first.seat].name} won the draft`), h('p', null, `Everybody has played ${v.of} rounds. You came ${['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][v.standings.findIndex(s => s.seat === v.you)]}.`));
-    }
     const heading = h('h2', null, `Round ${n} of ${v.of}: you play ${foe.name}`);
     const score = m.need > 1 && m.wins[0] + m.wins[1] > 0 && h('p', null, `Games: ${m.wins[me]} to ${m.wins[1 - me]}.`);
     if (v.seats[v.you].busy) return h('section.next', null, heading, h('p', null, 'First finish your deck. The computer has made one from your cards to begin with.'), h('div.buttons', null, btn('Build your deck', () => go('/event/' + v.event), '.main')));
@@ -172,8 +167,8 @@ export async function pod(page, id) {
       next(v),
       h('div.buttons', null,
         !v.seats[v.you].busy && v.stage === 'play' && !m.game && btn('Change your deck', () => go(`/event/${v.event}/deck`)),
-        !v.seats[v.you].busy && btn('See your deck', () => go('/deck/' + v.event)),
-        v.stage === 'over' && btn('Play friends with it', () => playFriend(v.kind === 'commander' ? 'cube' : 'regular', 'event:' + v.event))),
+        !v.seats[v.you].busy && btn('See your deck', () => go('/deck/' + v.event))),
+
       h('h2', null, 'Standings'), table,
       h('p.muted', null, 'Three rounds. Each time you meet somebody who has done about as well as you. With equal wins, those with stronger opponents come first.'),
       h('div.rounds', null, ...v.rounds.map((l, i) => round(v, l, i)).toReversed()),
@@ -201,6 +196,7 @@ export async function pod(page, id) {
       if (now !== v || !current()) return; // there is news already
       if (v.stage === 'draft') { await draft(v); return; }
       ends = null;
+      if (v.stage === 'over') { stop(); await go('/deck/' + v.event, { replace: true }); return; } // how it went
       if (was?.stage === 'draft') { stop(); await go('/event/' + v.event); return; }
       tournament(v);
     });

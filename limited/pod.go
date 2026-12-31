@@ -290,6 +290,7 @@ func (p *Pod) Update(seat int, e *Event) {
 		}
 	}
 	if p.Stage == "over" {
+		e.Fresh = e.Fresh || e.Stage != "over"
 		e.Stage = "over"
 	}
 }
