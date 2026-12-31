@@ -90,6 +90,7 @@ type Game struct {
 	found    bool            // what is moving was found by searching its owner's library
 	entering int             // the card, plus one, that is about to be on the battlefield
 	excess   map[Ref]int     // damage beyond what was lethal, while an effect wants to know
+	sure     bool            // the damage being dealt cannot be prevented
 }
 
 type needAnswer struct{}

@@ -1,0 +1,205 @@
+# Lines of rules text that many cards share, without their reminder text and with
+# ~ for the card's name, and what they do. See TestLines and, for the language on
+# the right, TestCards.
+#
+#	kinds of card / the line => what happens
+#
+# $1 is what the first group matched, $P and $T are power and toughness, and
+# [20-$1], [color U], [basic Island] and [mana GU] work something out. ~~ is the ~
+# that comes before words to choose by.
+
+/ \{T\}: Add \{(.)\}\. => poor; me field ~; do ~: Add {$1}; me pool $1; ~ tapped
+/ \{T\}: Add \{(.)\}\{(.)\}\. => poor; me field ~; do ~: Add {$1}; me pool [mana $1$2]; ~ tapped
+/ \{T\}: Add \{(.)\} or \{(.)\}\. => poor; me field ~; do Add [adds $1$2] > [color $1]; me pool $1; ~ tapped
+/ \{T\}: Add \{(.)\} or \{(.)\}\. => poor; me field ~; do Add [adds $1$2] > [color $2]; me pool $2; ~ tapped
+/ \{T\}: Add \{(.)\}, \{(.)\}, or \{(.)\}\. => poor; me field ~; do Add [adds $1$2$3] > [color $3]; me pool $3
+/ \{T\}: Add \{(.)\} or \{(.)\}\. ~ deals 1 damage to you\. => poor; me field ~; do Add {$1} or {$2} > [color $1]; me pool $1; me life 19
+/ \{T\}: Add \{(.)\} or \{(.)\}\. ~ deals 1 damage to you\. => poor; me field ~; do Add {$1} or {$2} > [color $2]; me pool $2; me life 19
+/ \{T\}: Add one mana of any color\. => poor; me field ~; do ~: Add {W} > green; me pool G; ~ tapped
+/ \{T\}, Sacrifice ~: Add one mana of any color\. => poor; me field ~; do acrifice > green; me pool G; me grave ~
+/ \{1\}, \{T\}: Add \{(.)\}\{(.)\}\. => poor; me field ~ + Wastes; me hand Mind Stone; do Mind Stone; me field Mind Stone; ~ tapped
+Land,Artifact,Creature/ ~ enters tapped\. => do; ~ tapped
+Land/ As ~ enters, you may pay 2 life\. If you don't, it enters tapped\. => do ~~ Yes; ~ untapped; me life 18
+Land/ As ~ enters, you may pay 2 life\. If you don't, it enters tapped\. => do ~~ No; ~ tapped; me life 20
+Land/ ~ enters tapped unless you control an? (\w+) or an? (\w+)\. => me field [basic $1]; do; ~ untapped
+Land/ ~ enters tapped unless you control an? (\w+) or an? (\w+)\. => me field [basic $2]; do; ~ untapped
+Land/ ~ enters tapped unless you control an? (\w+) or an? (\w+)\. => foe field [basic $1]; me field Wastes*3; do; ~ tapped
+Land/ ~ enters tapped unless you control two or more basic lands\. => me field Forest + Island; do; ~ untapped
+Land/ ~ enters tapped unless you control two or more basic lands\. => me field Forest + Taiga; do; ~ tapped
+Land/ ~ enters tapped unless you control two or fewer other lands\. => me field Forest*2; do; ~ untapped
+Land/ ~ enters tapped unless you control two or fewer other lands\. => me field Forest*3; do; ~ tapped
+Land/ ~ enters tapped unless you control two or more other lands\. => me field Taiga*2; do; ~ untapped
+Land/ ~ enters tapped unless you control two or more other lands\. => me field Taiga; do; ~ tapped
+Land/ ~ enters tapped unless you have two or more opponents\. => do; ~ tapped
+Land/ ~ enters tapped unless a player has 13 or less life\. => do; ~ tapped
+Land/ \{T\}, Pay 1 life, Sacrifice ~: Search your library for an? (\w+) or (\w+) card, put it onto the battlefield, then shuffle\. => me field ~; me lib [basic $1] + [other $1 $2]; do ~: ~~ [basic $1]; me field [basic $1]; [basic $1] untapped; me life 19; me grave ~; me lib 16
+Land/ \{T\}, Pay 1 life, Sacrifice ~: Search your library for an? (\w+) or (\w+) card, put it onto the battlefield, then shuffle\. => me field ~; me lib [basic $2] + [other $1 $2]; do ~: ~~ [other $1 $2] ~~ [basic $2]; me field [basic $2]
+Land/ When ~ enters, return a land you control to its owner's hand\. => me field Taiga; do ~~ Taiga; me hand Taiga; me field ~
+/ When ~ enters, you gain (\d+) life\. => do; me life [20+$1]
+/ When ~ enters, draw a card\. => do; me hand 1
+/ When ~ enters, it deals (\d+) damage to target opponent\. => do; foe life [20-$1]
+/ When ~ enters, (scry|surveil) (\d+)\. => do; me field ~; me hand 0
+/ Cycling \{.*\} => do ycling; me hand 1; me grave ~
+/ \{\d\}, \{T\}, Sacrifice ~: Draw a card\. => me field ~; do Draw a card; me hand 1; me grave ~
+
+Creature/ (Flying|First strike|Double strike|Deathtouch|Defender|Haste|Hexproof|Shroud|Indestructible|Lifelink|Menace|Reach|Trample|Vigilance|Fear|Intimidate|Shadow|Skulk|Horsemanship|Infect|Wither|Persist|Undying) => me field ~; ~ has [title $1]
+Creature/ (Flying|First strike|Double strike|Deathtouch|Defender|Haste|Hexproof|Shroud|Indestructible|Lifelink|Menace|Reach|Trample|Vigilance), (flying|first strike|double strike|deathtouch|defender|haste|hexproof|indestructible|lifelink|menace|reach|trample|vigilance) => me field ~; ~ has [title $1]; ~ has [title $2]
+Creature/ (Flying|First strike|Double strike|Deathtouch|Defender|Haste|Hexproof|Indestructible|Lifelink|Menace|Reach|Trample|Vigilance), (flying|first strike|double strike|deathtouch|haste|hexproof|indestructible|lifelink|menace|reach|trample|vigilance), (flying|first strike|double strike|deathtouch|haste|hexproof|indestructible|lifelink|menace|reach|trample|vigilance) => me field ~; ~ has [title $1]; ~ has [title $2]; ~ has [title $3]
+Creature/ Flash => to foe main; wait; rich; can ~
+Creature/ Prowess => me field ~; me hand Opt; do Opt; ~ is [$P+1]/[$T+1]
+Creature/ Protection from (white|blue|black|red|green) => me field ~; me hand [zap $1]; cannot [zap $1]
+Creature/ (?:\{[^T]\})+: ~ gets \+(\d)/\+(\d) until end of turn\. => me field ~; do +$1/+$2; ~ is [$P+$1]/[$T+$2]; to foe upkeep; ~ is $P/$T
+Creature/ Whenever ~ attacks, it gets \+(\d)/\+(\d) until end of turn\. => me field ~; attack; ~ is [$P+$1]/[$T+$2]; foe life [20-$P-$1]
+Creature/ Landfall — Whenever a land you control enters, ~ gets \+(\d)/\+(\d) until end of turn\. => me field ~; me hand Forest; do Forest; ~ is [$P+$1]/[$T+$2]
+Creature/ ~ can't be blocked\. => me field ~; foe field Giant Spider; clash; foe life [20-$P]
+Creature/ When ~ dies, draw a card\. => me field ~; me hand Damnation; do Damnation; me hand 1
+Creature/ When ~ dies, you gain (\d+) life\. => me field ~; me hand Damnation; do Damnation; me life [20+$1]
+Creature/ When ~ enters, target creature gets \+(\d+)/\+(\d+) until end of turn\. => me field Hill Giant; do ~~ Hill Giant; Hill Giant is [3+$1]/[3+$2]
+Creature/ When ~ enters, put a \+1/\+1 counter on target creature\. => me field Hill Giant; do ~~ Hill Giant; Hill Giant is 4/4
+Creature/ When ~ enters, creatures you control get \+(\d+)/\+(\d+) until end of turn\. => me field Hill Giant; do; Hill Giant is [3+$1]/[3+$2]
+Creature/ \{T\}: ~ deals (\d+) damage to any target\. => me field ~; do ~: > Bob; foe life [20-$1]
+Creature/ (?:\{.\})+: Regenerate ~\. => me field ~; me hand Doom Blade + Murder; do Regenerate; ~ untapped
+Creature,Artifact,Enchantment/ Creatures you control get \+(\d+)/\+(\d+)\. => me field ~ + Hill Giant; foe field Craw Wurm; Hill Giant is [3+$1]/[3+$2]; Craw Wurm is 6/4
+Creature,Artifact,Enchantment/ Other creatures you control get \+(\d+)/\+(\d+)\. => me field ~ + Hill Giant; foe field Craw Wurm; Hill Giant is [3+$1]/[3+$2]; Craw Wurm is 6/4; ~ is $P/$T
+
+Artifact/ Equipped creature gets \+(\d+)/\+(\d+)\. => me field ~ + Hill Giant; do ~ > Hill Giant; Hill Giant is [3+$1]/[3+$2]
+Enchantment/ Enchanted creature gets \+(\d+)/\+(\d+)\. => me field Hill Giant; do > Hill Giant; Hill Giant is [3+$1]/[3+$2]
+Enchantment/ Enchanted creature gets -(\d+)/-(\d+)\. => foe field Darksteel Colossus; do > Darksteel Colossus; Darksteel Colossus is [11-$1]/[11-$2]
+Enchantment/ Enchanted creature gets \+(\d+)/\+(\d+) and has (flying|trample|first strike|haste|vigilance|lifelink|reach|deathtouch|menace|hexproof|indestructible)\. => me field Hill Giant; do > Hill Giant; Hill Giant is [3+$1]/[3+$2]; Hill Giant has [title $3]
+Artifact/ Equipped creature gets \+(\d+)/\+(\d+) and has (flying|trample|first strike|haste|vigilance|lifelink|reach|deathtouch|menace|hexproof|indestructible)\. => me field ~ + Hill Giant; do ~ > Hill Giant; Hill Giant is [3+$1]/[3+$2]; Hill Giant has [title $3]
+
+Instant,Sorcery/ ~ deals (\d+) damage to any target\. => do > Bob; foe life [20-$1]
+Instant,Sorcery/ ~ deals (\d+) damage to target creature\. => foe field Autochthon Wurm; do > Autochthon Wurm; foe life 20; Autochthon Wurm damage $1
+Instant,Sorcery/ ~ deals (\d+) damage to any target and you gain (\d+) life\. => do > Bob; foe life [20-$1]; me life [20+$2]
+Instant,Sorcery/ ~ deals (\d+) damage to target creature and you gain (\d+) life\. => foe field Autochthon Wurm; do > Autochthon Wurm; me life [20+$2]; Autochthon Wurm damage $1
+Instant,Sorcery/ ~ deals (\d+) damage to each creature and each player\. => me field Autochthon Wurm; do; me life [20-$1]; foe life [20-$1]; Autochthon Wurm damage $1
+Instant,Sorcery/ Target creature gets \+(\d+)/\+(\d+) until end of turn\. => me field Hill Giant; do > Hill Giant; Hill Giant is [3+$1]/[3+$2]; to foe upkeep; Hill Giant is 3/3
+Instant,Sorcery/ Target creature gets \+(\d+)/\+(\d+) and gains (flying|trample|first strike|double strike|haste|vigilance|lifelink|reach|deathtouch|menace|hexproof|indestructible) until end of turn\. => me field Hill Giant; do > Hill Giant; Hill Giant is [3+$1]/[3+$2]; Hill Giant has [title $3]; to foe upkeep; Hill Giant lacks [title $3]
+Instant,Sorcery/ Target creature gets -(\d+)/-(\d+) until end of turn\. => foe field Autochthon Wurm; do > Autochthon Wurm; Autochthon Wurm is [9-$1]/[14-$2]
+Instant,Sorcery/ Creatures you control get \+(\d+)/\+(\d+) until end of turn\. => me field Hill Giant; foe field Craw Wurm; do; Hill Giant is [3+$1]/[3+$2]; Craw Wurm is 6/4
+Instant,Sorcery/ All creatures get -(\d+)/-(\d+) until end of turn\. => me field Autochthon Wurm; foe field Darksteel Colossus; do; Autochthon Wurm is [9-$1]/[14-$2]; Darksteel Colossus is [11-$1]/[11-$2]
+Instant,Sorcery/ Creatures your opponents control get -(\d+)/-(\d+) until end of turn\. => me field Hill Giant; foe field Darksteel Colossus; do; Hill Giant is 3/3; Darksteel Colossus is [11-$1]/[11-$2]
+Instant,Sorcery/ Destroy target creature\. => foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Instant,Sorcery/ Destroy target artifact\. => foe field Sol Ring; do > Sol Ring; foe grave Sol Ring
+Instant,Sorcery/ Destroy target enchantment\. => foe field Glorious Anthem; do > Glorious Anthem; foe grave Glorious Anthem
+Instant,Sorcery/ Destroy target artifact or enchantment\. => foe field Sol Ring; do > Sol Ring; foe grave Sol Ring
+Instant,Sorcery/ Destroy target artifact or enchantment\. => foe field Glorious Anthem + Forest; push ~; cannot Forest; do Glorious Anthem; foe grave Glorious Anthem
+Instant,Sorcery/ Destroy target land\. => foe field Forest; do > Forest; foe grave Forest
+Instant,Sorcery/ Destroy all creatures\. => me field Hill Giant; foe field Hill Giant*2 + Darksteel Colossus + Forest; do; me grave Hill Giant; foe grave Hill Giant 2; foe field Darksteel Colossus; foe field Forest
+Instant,Sorcery/ Exile target creature\. => foe field Darksteel Colossus; do > Darksteel Colossus; foe exile Darksteel Colossus
+Instant,Sorcery/ Exile target artifact or enchantment\. => foe field Sol Ring; do > Sol Ring; foe exile Sol Ring
+Instant,Sorcery/ Draw two cards\. => do; me hand 2
+Instant,Sorcery/ Draw three cards\. => do; me hand 3
+Instant,Sorcery/ You gain (\d+) life\. => do; me life [20+$1]
+Instant,Sorcery/ Return target creature to its owner's hand\. => foe field Hill Giant; do > Hill Giant; foe hand Hill Giant
+Instant,Sorcery/ Return target creature card from your graveyard to your hand\. => me grave Hill Giant + Shock; push ~; cannot Shock; do Hill Giant; me hand Hill Giant
+Instant,Sorcery/ Return target card from your graveyard to your hand\. => me grave Shock; do > Shock; me hand Shock
+Instant,Sorcery/ Return target creature card from your graveyard to the battlefield\. => me grave Hill Giant; do > Hill Giant; me field Hill Giant
+Instant/ Counter target spell\. => me hand Divination; foe hand ~; push Divination; foe do ~ > Divination; foe hand ~ 0; me hand 0
+Instant/ Counter target creature spell\. => me hand Hill Giant; foe hand ~; push Hill Giant; foe do ~ > Hill Giant; me field Hill Giant 0
+Instant/ Counter target noncreature spell\. => me hand Divination; foe hand ~; push Divination; foe do ~ > Divination; me hand 0
+Instant/ Counter target spell unless its controller pays \{(\d)\}\. => poor; me field Island*3; me hand Divination; foe field Island*2 + Mountain*2 + Swamp*2 + Plains*2 + Forest*2; foe hand ~; push Divination; foe do ~ > Divination; me hand 0
+
+# These have more on them that gets in the way: a condition, a cost, another effect.
+! Agony Warp
+! Animate Dead
+! Apocalypse Demon
+! Arcades Sabboth
+! Arcum's Astrolabe
+! Arid Archway
+! Aven Trailblazer
+! Azorius Chancery
+! Blight Grenade
+! Blighted Agent
+! Boros Garrison
+! Bounty of Might
+! Broodstar
+! Cackling Flames
+! Cantivore
+! Cartouche of Ambition
+! Chilling Shade
+! Cognivore
+! Command Bridge
+! Control Win Condition
+! Coral Atoll
+! Cosmic Rebirth
+! Crystal Fragments
+! Cultivator Colossus
+! Dash Hopes
+! Demonmail Hauberk
+! Dimir Aqueduct
+! Dormant Volcano
+! Drift of the Dead
+! Dungrove Elder
+! Elesh Norn, Grand Cenobite
+! Ensouled Scimitar
+! Entropic Specter
+! Ethereal Absolution
+! Everglades
+! Excalibur, Sword of Eden
+! Fleeting Effigy
+! Flora Colossus
+! Gate Smasher
+! Golgari Rot Farm
+! Grim Wanderer
+! Grixis Sojourners
+! Gruul Turf
+! Guildless Commons
+! Hailstorm Valkyrie
+! Hypnotic Pattern
+! Infuse with Vitality
+! Inventor's Axe
+! Iron Man Armor
+! Izzet Boilerworks
+! Jokulmorder
+! Jungle Basin
+! Karoo
+! Krovod Haunch
+! Lead Pipe
+! Lightning Spear
+! Loch Larent
+! Lotus Field
+! Lt. Arex, Ever-Adapting
+! Lumra, Bellow of the Woods
+! Magnivore
+! Martial Glory
+! Minion of the Wastes
+! Molimo, Maro-Sorcerer
+! Mortivore
+! Murderer's Axe
+! Nightmare
+! Orzhov Basilica
+! Overkill
+! Paladin Class
+! Photon Blast Barrage
+! Phyrexian Snowcrusher
+! Piston Sledge
+! Public Thoroughfare
+! Quantum Riddler
+! Rakdos Carnarium
+! Revenant
+! Rimebound Dead
+! Robe of Stars
+! Samite Archer
+! Seeds of Strength
+! Selesnya Sanctuary
+! Shredder's Armor
+! Simic Growth Chamber
+! Skyshroud War Beast
+! Sokka's Haiku
+! Soramaro, First to Dream
+! Splinterfright
+! Sturmgeist
+! Talisman of Unity
+! Taste for Mayhem
+! Tatsumasa, the Dragon's Fang
+! Teferi's Response
+! Terravore
+! The Mindskinner
+! Toe-Breaking Helmet
+! Tragic Fall
+! Ulvenwald Hydra
+! Vorpal Sword
+! Wurmweaver Coil
+! Yidaro, Wandering Monster
+! Zombie Musher

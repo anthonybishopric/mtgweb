@@ -208,7 +208,7 @@ func (g *Game) topShown(owner int) (who int) {
 			return false
 		}
 		if v == "Player" {
-			who |= 3
+			who |= 1<<len(g.S.Players) - 1
 		} else {
 			who |= 1 << x.rc.you
 		}

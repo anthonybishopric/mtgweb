@@ -1643,7 +1643,9 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		return 0
 	}
 	sc := *g.charsLast(src)
-	if to.K == "c" && g.protected(to.I, src, false) {
+	sure := g.unpreventable(&Event{Source: &src, Combat: combat})
+	if sure { // protection would have prevented it
+	} else if to.K == "c" && g.protected(to.I, src, false) {
 		return 0
 	} else if to.K == "p" {
 		if _, text := g.playerKeywords(to.I); g.playerProtected(to.I, src, text, false) {
@@ -1661,7 +1663,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		return 0
 	}
 	n = e.N
-	if !g.unpreventable(&e) {
+	if !sure {
 		n = g.shield(to, n)
 		prevented(e.N - n)
 		if n > 0 && to.K == "c" && g.S.Cards[to.I].Counters["SHIELD"] > 0 {
@@ -1748,7 +1750,7 @@ func (g *Game) room(src Ref, id int) int {
 }
 
 func (g *Game) unpreventable(e *Event) bool {
-	return g.anyStatic("CantPreventDamage", func(l *live) bool {
+	return g.sure || g.anyStatic("CantPreventDamage", func(l *live) bool {
 		return (e.Source == nil || g.about(l, "ValidSource", *e.Source)) && (!l.P.is("IsCombat") || e.Combat)
 	})
 }

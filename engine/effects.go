@@ -115,6 +115,10 @@ func init() {
 		if v, ok := a.P["ExcessSVar"]; ok {
 			defer func() { g.setVar(rc.src, v, over) }()
 		}
+		if a.P.is("NoPrevention") {
+			g.sure = true
+			defer func() { g.sure = false }()
+		}
 		n := g.amount(rc, a.P["NumDmg"])
 		src := rc.src
 		if d, ok := a.P["DamageSource"]; ok {
@@ -165,6 +169,7 @@ func init() {
 				}
 			}
 		}
+		g.exileDying(rc, a) // those that it remembers, perhaps
 	})
 	api("EachDamage", "EachToItself NumDmg:num DefinedDamagers:who ValidCards:valid DamageMap", func(g *Game, rc *rctx, a *Ability) {
 		from := g.defined(rc, a.P["DefinedDamagers"])
@@ -201,6 +206,10 @@ func init() {
 		for _, p := range g.players(rc, a, "You") {
 			if !g.optional(rc, a, p) {
 				continue
+			}
+			n := n
+			if a.P.is("Upto") && n > 0 {
+				n = g.chooseN(p, "number", g.name(rc.src.I)+": draw how many cards?", rc.src, upTo(n))
 			}
 			before := slices.Clone(g.S.Players[p].Hand)
 			g.draw(p, n)
@@ -991,7 +1000,14 @@ func init() {
 					continue
 				}
 				for range min(n, 40) {
+					had := len(g.S.Stack)
 					g.copyItem(*it, p.I, a.P.is("MayChooseTarget"))
+					if a.P.is("NonLegendary") && len(g.S.Stack) > had {
+						r := g.S.Stack[len(g.S.Stack)-1].Src
+						g.addEffect(Effect{Ref: r, NonLeg: true, Copy: true, Until: "perm"}, rc, a.cloneWith("Duration", "Permanent"))
+						r.Z++ // and as the token that it becomes
+						g.addEffect(Effect{Ref: r, NonLeg: true, Copy: true, Until: "perm"}, rc, a.cloneWith("Duration", "Permanent"))
+					}
 					if a.P.is("RememberNewCard") && len(g.S.Stack) > 0 {
 						g.remember(rc, g.S.Stack[len(g.S.Stack)-1].Src)
 					}
@@ -1345,6 +1361,9 @@ func init() {
 			g.S.Cards[o.I].Att, g.S.Cards[o.I].TS = &r, g.S.Clock
 			g.touch()
 			g.fire(Event{Mode: "Attached", Card: refp(o), Source: refp(o), Target: &r, Player: rc.you})
+			if a.P.is("RememberAttached") {
+				g.remember(rc, o)
+			}
 		}
 	})
 	api("Unattach", "", func(g *Game, rc *rctx, a *Ability) {
@@ -1510,8 +1529,12 @@ func init() {
 	api("ChooseCard", "Choices:valid ChoiceZone:zone Amount,MinAmount:num Mandatory ChoiceTitle,ChoiceDesc:text RememberChosen ImprintChosen AtRandom DefinedCards:who Optional:optional Reveal ControlledByPlayer:Chooser|Left|Remembered StartingWith:You|Opponent ChoiceTitleAppend:text WithTotalPower:num EachDifferentPower ChooseEach:text Secretly ForgetChosen WithDifferentPowers", func(g *Game, rc *rctx, a *Ability) {
 		var got []Ref
 		who := g.players(rc, a, "You")
-		if v := a.P["StartingWith"]; v != "" && len(who) > 1 && (who[0] == rc.you) != (v == "You") {
-			slices.Reverse(who)
+		if a.P.has("StartingWith") {
+			rs := playerRefs(who)
+			g.startWith(rc, a, rs)
+			for i, r := range rs {
+				who[i] = r.I
+			}
 		}
 		for _, p := range who {
 			var can []int
@@ -1784,7 +1807,8 @@ func init() {
 			}
 		}
 		over = slices.Clone(over)
-		if a.P.is("ClearRememberedBeforeLoop") {
+		g.startWith(rc, a, over)
+		if a.P.is("ClearRememberedBeforeLoop") || a.P.is("ClearRemembered") {
 			g.memo(rc, func([]Ref) []Ref { return nil })
 		}
 		for _, r := range over {
@@ -2553,7 +2577,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		}
 	}()
 
-	hidden := a.P.is("Hidden") || from != "Battlefield" && !a.P.has("Defined")
+	hidden := a.P.is("Hidden") || from != "Battlefield" && from != "Stack" && !a.P.has("Defined")
 	// With a ChangeType, cards are looked for, and a target is the player to whom they belong.
 	if !a.P.has("ChangeType") && (a.P.has("ValidTgts") || a.P.has("Defined") || !hidden) {
 		if !g.optional(rc, a, rc.you) {
@@ -2746,6 +2770,18 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 	}
 }
 
+// startWith puts players in turn order, starting with StartingWith$: whoever it is
+// up to, or the next opponent.
+func (g *Game) startWith(rc *rctx, a *Ability, rs []Ref) {
+	v, ok := a.P["StartingWith"]
+	if !ok {
+		return
+	}
+	n := len(g.S.Players)
+	first := rc.you + ternary(v == "You", 0, 1)
+	slices.SortStableFunc(rs, func(a, b Ref) int { return (a.I-first+n)%n - (b.I-first+n)%n })
+}
+
 func (g *Game) dig(rc *rctx, a *Ability) {
 	whose := g.players(rc, a, "You")
 	if d, ok := a.P["Defined"]; ok { // even if it targets someone else
@@ -2833,6 +2869,9 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 				g.orderTop(who, p, rest, "Put the rest back, top card first")
 			}
 		} else {
+			if a.P.is("DestZone2Optional") && len(rest) > 0 && !g.yes(who, "may", g.name(rc.src.I)+": put "+g.name(rest[0])+" into the "+strings.ToLower(z2)+"?", rc.src, false) {
+				rest = nil
+			}
 			place(rest, z2, pos2)
 			place(picked, a.P.or("DestinationZone", "Hand"), a.P.or("LibraryPosition", "-1"))
 		}

@@ -479,8 +479,14 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 						continue
 					}
 					for _, pip := range m.Pips {
-						if i := slices.Index(c.Mana.Pips, pip); i >= 0 {
+						i := slices.Index(c.Mana.Pips, pip)
+						if i < 0 { // half of a hybrid symbol will do
+							i = slices.IndexFunc(c.Mana.Pips, func(x uint8) bool { return x&pip != 0 && x&phyrexian == 0 })
+						}
+						if i >= 0 {
 							c.Mana.Pips = slices.Delete(c.Mana.Pips, i, i+1)
+						} else if !l.P.is("IgnoreGeneric") { // what is more than its coloured mana comes off the rest
+							down++
 						}
 					}
 					down += m.Generic

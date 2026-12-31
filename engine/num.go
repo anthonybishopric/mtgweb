@@ -503,16 +503,15 @@ func compileBase(e string) *number {
 			who = "Opponent"
 		}
 		for _, pre := range []string{"Highest", "Lowest", ""} {
-			if f, ok := strings.CutPrefix(arg, pre+"Valid "); ok { // each player's own count of something
-				fl := getFilter(f)
-				n.err = fl.err
-				n.uses = fl.uses
+			if f, ok := strings.CutPrefix(arg, pre+"Valid"); ok { // each player's own count of something
+				c := compileCount("Valid" + f)
+				n.err, n.uses = c.err, c.uses
 				n.f = func(g *Game, rc *rctx) int {
 					best := 0
 					for i, r := range g.defined(rc, who) {
 						x := *rc
 						x.you = r.I
-						v := g.countValid(&x, f, Battlefield)
+						v := c.f(g, &x)
 						if i == 0 || pre == "Highest" && v > best || pre == "Lowest" && v < best {
 							best = v
 						} else if pre == "" {
@@ -810,7 +809,7 @@ func compileCount(arg string) *number {
 				var rs []Ref
 				for _, z := range zs {
 					for _, id := range g.zoneCards(z) {
-						if fl.card(g, id, rc) {
+						if fl.card(g, id, rc) && !g.arriving(id, rc, f) {
 							rs = append(rs, g.ref(id))
 						}
 					}
@@ -848,11 +847,17 @@ func compare(g *Game, rc *rctx, n int, op string) bool {
 func (g *Game) countValid(rc *rctx, f string, z Zone) (n int) {
 	fl := getFilter(f)
 	for _, id := range g.zoneCards(z) {
-		if fl.card(g, id, rc) {
+		if fl.card(g, id, rc) && !g.arriving(id, rc, f) {
 			n++
 		}
 	}
 	return
+}
+
+// arriving reports whether a card is one that counts what matches f as it enters
+// the battlefield, tapped or with counters, and so does not count itself yet.
+func (g *Game) arriving(id int, rc *rctx, f string) bool {
+	return g.entering == id+1 && rc.src.K == "c" && rc.src.I == id && !strings.Contains(f, "Self")
 }
 
 // conditions are named states of the game that abilities check.

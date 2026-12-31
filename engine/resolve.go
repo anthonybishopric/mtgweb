@@ -62,7 +62,7 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 			who := g.defined(rc, p["PresentPlayer"])
 			for _, z := range strings.Split(p.or("ConditionZone", "Battlefield"), ",") {
 				for _, id := range g.matching(rc, f, zoneNames[z]) {
-					if c := &g.S.Cards[id]; who == nil || slices.Contains(who, PlayerRef(ternary(c.Zone == Battlefield, c.Ctrl, c.Owner))) {
+					if c := &g.S.Cards[id]; !g.arriving(id, rc, f) && (who == nil || slices.Contains(who, PlayerRef(ternary(c.Zone == Battlefield, c.Ctrl, c.Owner)))) {
 						n++
 					}
 				}

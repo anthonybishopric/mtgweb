@@ -381,3 +381,13 @@ func ternary[T any](c bool, a, b T) T {
 	}
 	return b
 }
+
+// Damage that can't be prevented goes through protection and prevention.
+func TestSureDamage(t *testing.T) {
+	g := rich(table(t, side{hand: []string{"Flames of the Blood Hand", "Lightning Bolt"}}, side{hand: []string{"Healing Salve"}, field: []string{"Grizzly Bears"}}))
+	pick(t, g, "Flames of the Blood Hand", "Bob")
+	do(t, g, "Pass")
+	pick(t, g, "Healing Salve", "Prevent", "Bob")
+	settle(t, g)
+	want(t, "Bob, after the Flames", g.S.Players[1].Life, 16)
+}
