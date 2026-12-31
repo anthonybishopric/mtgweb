@@ -1263,7 +1263,7 @@ func init() {
 			if a.P.is("RememberCounteredCMC") { // whether or not it can be countered
 				g.setVar(rc.src, "RememberedNumber", g.CMC(it.Src.I))
 			}
-			if it.Kind == "spell" && g.DB.Get(it.Def).base.Has(Uncounterable) || !g.replace(&Event{Mode: "Counter", Card: &it.Src, Player: it.Ctrl, Item: it.ID}) {
+			if it.Kind == "spell" && (it.Sure || g.DB.Get(it.Def).base.Has(Uncounterable)) || !g.replace(&Event{Mode: "Counter", Card: &it.Src, Player: it.Ctrl, Item: it.ID}) {
 				if a.P.is("RememberForCounter") {
 					g.remember(rc, it.Src)
 				}
@@ -3032,7 +3032,7 @@ func (g *Game) copyItem(it Item, ctrl int, retarget bool) {
 			n.By, n.From = ctrl, NoZone // a copy was not cast
 			c.Cast = &n
 		}
-		it.Src, it.Exile, it.Cast = g.ref(id), false, c.Cast
+		it.Src, it.Exile, it.Sure, it.Cast = g.ref(id), false, false, c.Cast
 	}
 	if retarget {
 		g.retarget(&it, ctrl)

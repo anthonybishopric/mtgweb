@@ -221,7 +221,8 @@ type Item struct {
 	Parts []Part `json:"parts,omitempty"`
 	X     int    `json:"x,omitempty"`
 	Cast  *Cast  `json:"cast,omitempty"`
-	Exile bool   `json:"ex,omitempty"` // it is exiled as it leaves the stack
+	Exile bool   `json:"ex,omitempty"`   // it is exiled as it leaves the stack
+	Sure  bool   `json:"sure,omitempty"` // it can't be countered, because of the mana spent on it
 	Trig  *Event `json:"trig,omitempty"`
 	Exec  string `json:"exec,omitempty"` // for delayed triggers, the ability to run
 	TKey  string `json:"tkey,omitempty"` // which trigger of Def this is

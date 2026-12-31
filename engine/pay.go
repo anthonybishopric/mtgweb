@@ -472,6 +472,7 @@ type receipt struct {
 	each   [6]int
 	then   []spentTrigger
 	plus   []spentTrigger // counters to enter with
+	sure   []spentTrigger // the spells that it keeps from being countered
 }
 
 // spentTrigger is a trigger that comes with mana, for when it is spent on a spell.
@@ -549,7 +550,20 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		if a := srcs[k].abil; a != nil && a.P.has("AddsCounters") {
 			r.plus = append(r.plus, spentTrigger{a.P["AddsCounters"], a.Def, g.ref(srcs[k].card)})
 		}
+		if a := srcs[k].abil; a != nil && a.P.has("AddsNoCounter") {
+			r.sure = append(r.sure, spentTrigger{a.P["AddsNoCounter"], a.Def, g.ref(srcs[k].card)})
+		}
 		g.useMana(p, srcs[k])
+	}
+	for i := range g.S.Taps { // the same for what was tapped by hand
+		t := &g.S.Taps[i]
+		if t.Player != p || !slices.ContainsFunc([]int{0, 1, 2, 3, 4, 5}, func(c int) bool { return t.Mana[c] > 0 && before[c] > plan.left[c] }) {
+			continue
+		}
+		if a := g.AbilityOf(t.Card.I, t.Key); a != nil && a.P.has("AddsNoCounter") {
+			r.sure = append(r.sure, spentTrigger{a.P["AddsNoCounter"], a.Def, t.Card})
+			t.Mana, t.Undo = [6]int{}, false // only once
+		}
 	}
 	if f.life > 0 {
 		g.loseLife(p, f.life)

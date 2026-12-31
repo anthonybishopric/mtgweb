@@ -902,6 +902,10 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	paid, r := g.payAll(p, id, cost, cancel, sp)
 	it.Paid = paid
 	info.Paid, info.Mana, info.Colors, info.Life, info.Snow, info.Each, info.Helped, info.Srcs = paid, r.n, r.colors, r.life, r.snow, r.each, r.helped, r.srcs
+	it.Sure = slices.ContainsFunc(r.sure, func(x spentTrigger) bool {
+		of, not := strings.CutPrefix(x.Key, "!") // either True or !Permanent
+		return of == "True" || getFilter(of).card(g, id, &rctx{src: x.src, you: p, def: x.Def}) != not
+	})
 	for _, x := range r.plus {
 		w := strings.Split(x.Key, "_")
 		rc := &rctx{src: x.src, you: p, def: x.Def}
