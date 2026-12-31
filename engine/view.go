@@ -13,8 +13,9 @@ type View struct {
 	Base     *State            `json:"base,omitempty"` // the start of the step, if State is part-way through it
 	Ans      []Answer          `json:"ans,omitempty"`
 	Decision *Decision         `json:"decision,omitempty"`
-	Waiting  int               `json:"waiting"` // whose decision it is, -1 if the game is over
-	Now      map[int]Now       `json:"now"`     // permanents as they are after continuous effects
+	Beside   map[int][]Cant    `json:"beside,omitempty"` // see Game.Beside
+	Waiting  int               `json:"waiting"`          // whose decision it is, -1 if the game is over
+	Now      map[int]Now       `json:"now"`              // permanents as they are after continuous effects
 	Defs     map[string]string `json:"defs,omitempty"`
 }
 

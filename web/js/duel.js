@@ -816,7 +816,7 @@ export function duel(root, gameId, { onLeave }) {
     } else if (d.options.length > 24 && d.max === 1) {
       longList(d);
     } else {
-      d.options.forEach((o, i) => $.buttons.append(button(o.label, () => pick(i), picked.includes(i) ? '.main' : '')));
+      $.buttons.append(...among(d.options.map((o, i) => button(o.label, () => pick(i), picked.includes(i) ? '.main' : '')), d.cant));
       if (d.max > 1 || d.min === 0) {
         const b = button(picked.length ? 'Confirm' : 'None', () => answer({ picks: picked }), '.main');
         b.disabled = picked.length < d.min;
@@ -835,6 +835,18 @@ export function duel(root, gameId, { onLeave }) {
     const e = els.get(id);
     return e?.isConnected && (c.zone !== Z.GRAVE || e.parentElement === $.hand) && !!defOf(c);
   };
+
+  /** Buttons for what can be chosen, and grey ones between them for what cannot, saying why. */
+  function among(can, cant) {
+    const all = [...can];
+    for (const x of (cant || []).toSorted((a, b) => a.at - b.at)) {
+      const b = button(x.label, () => {}, '.cant');
+      b.disabled = true;
+      if (x.why) b.append(h('small', null, x.why));
+      all.splice(x.at, 0, b);
+    }
+    return all;
+  }
 
   /** A choice among many names or numbers, narrowed down by typing. */
   function longList(d) {
@@ -935,8 +947,10 @@ export function duel(root, gameId, { onLeave }) {
       if (c.zone === Z.GRAVE) showPile(c.own);
       return;
     }
-    if (opts.length === 1 && opts[0][0].how !== 'use') { pick(opts[0][1]); return; }
-    const m = dialog(h('h2', null, face(defOf(c)).name), h('div.buttons.tall', null, ...opts.map(([o, i]) => button(o.label, () => { m.close(); pick(i); })), button('Never mind', () => m.close(), '.quiet')));
+    // What a card can do beside this is shown if there would be no way back.
+    const cant = view.beside?.[id];
+    if (opts.length === 1 && opts[0][0].how !== 'use' && !cant) { pick(opts[0][1]); return; }
+    const m = dialog(h('h2', null, face(defOf(c)).name), h('div.buttons.tall', null, ...among(opts.map(([o, i]) => button(o.label, () => { m.close(); pick(i); })), cant), button('Never mind', () => m.close(), '.quiet')));
   }
   function clickPlayer(p) {
     const i = decision?.options.findIndex(o => o.ref?.k === 'p' && o.ref.i === p) ?? -1;

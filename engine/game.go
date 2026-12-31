@@ -32,6 +32,7 @@ type Decision struct {
 	Prompt  string   `json:"prompt"`
 	Source  *Ref     `json:"src,omitempty"`
 	Options []Option `json:"options"`
+	Cant    []Cant   `json:"cant,omitempty"` // what there would be to choose besides, for the player to see
 	Min     int      `json:"min"`
 	Max     int      `json:"max"`
 	Cancel  bool     `json:"cancel,omitempty"` // the whole action may be taken back
@@ -220,7 +221,7 @@ func (g *Game) ask(d Decision) Answer {
 		return a
 	}
 	g.asks(&d)
-	if !d.Cancel && d.Kind == "choose" && d.Why != "order" && (len(d.Options) == 0 || d.Min >= len(d.Options)) {
+	if !d.Cancel && len(d.Cant) == 0 && d.Kind == "choose" && d.Why != "order" && (len(d.Options) == 0 || d.Min >= len(d.Options)) {
 		a := Answer{} // nothing to choose
 		for i := range d.Options {
 			a.Picks = append(a.Picks, i)
@@ -1369,7 +1370,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		var modes []*Ability
 		for _, m := range a.Modes {
 			if g.targetable(it.Ctrl, it.Src.I, m, true) {
-				opts = append(opts, Option{Label: strings.ReplaceAll(m.P.or("SpellDescription", m.API), "CARDNAME", g.name(it.Src.I)), Key: m.Key})
+				opts = append(opts, Option{Label: modeText(g, it, m), Key: m.Key})
 				modes = append(modes, m)
 			}
 		}
@@ -1386,7 +1387,17 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 			if len(modes) == 0 {
 				panic(undo{ErrIllegal})
 			}
-			i := g.chooseN(it.Ctrl, "mode", g.name(it.Src.I)+": choose one", it.Src, modeLabels(g, it, modes))
+			cant := g.noMode(it, a.Modes, modes, "no legal target")
+			for i := range cant {
+				if used[pre+a.Modes[cant[i].At].Key] > 0 {
+					cant[i].Why = "chosen before"
+				}
+			}
+			opts = nil
+			for i, l := range modeLabels(g, it, modes) {
+				opts = append(opts, Option{Label: l, N: i})
+			}
+			i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: g.name(it.Src.I) + ": choose one", Options: opts, Cant: cant, Min: 1, Max: 1, Source: &it.Src}).Picks[0]
 			g.S.Cards[it.Src.I].Used = bump(used, pre+modes[i].Key)
 			g.buildParts(it, modes[i], cancel)
 			return
@@ -1397,6 +1408,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		if len(modes) < lo {
 			panic(undo{ErrIllegal})
 		}
+		cant := g.noMode(it, a.Modes, modes, "no legal target")
 		if v, ok := a.P["Pawprint"]; ok { // each mode has a price, and there is so much to spend
 			for left := g.amount(&rctx{src: it.Src, you: it.Ctrl, it: it}, v); left > 0; {
 				var can []*Ability
@@ -1408,7 +1420,16 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 						can, labels = append(can, m), append(labels, o)
 					}
 				}
-				i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: fmt.Sprintf("%s: choose modes (%d left)", g.name(it.Src.I), left), Options: labels, Max: 1, Cancel: cancel && left == 5, Source: &it.Src}).Picks
+				cant := g.noMode(it, a.Modes, can, "costs more than is left")
+				for i := range cant {
+					if m := a.Modes[cant[i].At]; !slices.Contains(modes, m) {
+						cant[i].Why = "no legal target"
+					}
+				}
+				if len(can) == 0 {
+					break
+				}
+				i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: fmt.Sprintf("%s: choose modes (%d left)", g.name(it.Src.I), left), Options: labels, Cant: cant, Max: 1, Cancel: cancel && left == 5, Source: &it.Src}).Picks
 				if len(i) == 0 || len(can) == 0 {
 					break
 				}
@@ -1420,7 +1441,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		}
 		if a.P.is("CanRepeatModes") {
 			for n := 0; n < hi; n++ {
-				i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: fmt.Sprintf("%s: choose (%d of %d)", g.name(it.Src.I), n+1, hi), Options: opts, Min: ternary(n < lo, 1, 0), Max: 1, Cancel: cancel, Source: &it.Src}).Picks
+				i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: fmt.Sprintf("%s: choose (%d of %d)", g.name(it.Src.I), n+1, hi), Options: opts, Cant: cant, Min: ternary(n < lo, 1, 0), Max: 1, Cancel: cancel, Source: &it.Src}).Picks
 				if len(i) == 0 {
 					break
 				}
@@ -1428,7 +1449,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 			}
 			return
 		}
-		picks := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: g.name(it.Src.I) + ": choose", Options: opts, Min: lo, Max: hi, Cancel: cancel, Source: &it.Src}).Picks
+		picks := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: g.name(it.Src.I) + ": choose", Options: opts, Cant: cant, Min: lo, Max: hi, Cancel: cancel, Source: &it.Src}).Picks
 		picks = slices.Sorted(slices.Values(picks))
 		for _, i := range picks {
 			g.buildParts(it, modes[i], cancel)

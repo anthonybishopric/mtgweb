@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"math/bits"
@@ -496,7 +497,7 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 	}
 	pl := &g.S.Players[p]
 	before := pl.Pool
-	plan, _ := planMana(f.mana, pl.Pool, srcs)
+	plan := g.bestPlan(p, f.mana, srcs, sp)
 	pl.Pool = plan.left
 	r.n, r.life = f.mana.CMC(), f.life/2
 	var units []uint8
@@ -554,6 +555,116 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		g.loseLife(p, f.life)
 	}
 	return
+}
+
+// want is something that a player may like to pay for next.
+type want struct {
+	mana  ManaCost
+	worth int
+}
+
+// wants are the spells in a player's hand, as far as they are known, and their
+// commanders. Those that can still be cast later this turn, whoever's it is, count most.
+func (g *Game) wants(p int, sp *spend) (out []want) {
+	s := g.S
+	now := s.Active == p && s.Phase <= Main2
+	add := func(id, tax int) {
+		if s.Cards[id].Def == "" || sp != nil && sp.a == nil && id == sp.id {
+			return
+		}
+		d := g.def(id)
+		if d.Is("Land") || d.Cost.None {
+			return
+		}
+		m := d.Cost.forms()[0].mana // without paying life
+		m.Generic += tax
+		if d.Is("Instant") || d.base.Has(Flash) {
+			out = append(out, want{m, 3})
+		} else if now {
+			out = append(out, want{m, 2})
+		}
+	}
+	for _, id := range s.Players[p].Hand {
+		add(id, 0)
+	}
+	for _, m := range s.Commanders {
+		if m.ID >= 0 && s.Cards[m.ID].Owner == p && s.Cards[m.ID].Zone == CommandZone {
+			add(m.ID, 2*m.Casts)
+		}
+	}
+	return
+}
+
+// bestPlan pays for m, which must be possible, with what leaves the player best
+// off: able to cast the most of what they have, then with the most mana, and
+// then with the most colours. It starts from the usual plan and holds back one
+// kind of source after another for as long as that helps. It never gives up more
+// than the usual plan does, such as life or a creature that could attack.
+func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPlan {
+	pool := g.S.Players[p].Pool
+	best, _ := planMana(m, pool, srcs)
+	kind := func(s manaSource) string { return s.via + string(rune(s.rank+100)) + string(s.units) }
+	kinds := map[string]bool{}
+	for _, s := range srcs {
+		kinds[kind(s)] = true
+	}
+	if len(kinds) < 2 || len(best.use) == 0 || len(best.use) == len(srcs) {
+		return best
+	}
+	wants := g.wants(p, sp)
+	type score struct{ price, worth, mana, colors int }
+	rate := func(pl manaPlan) (v score) {
+		used := map[int]bool{}
+		for _, k := range pl.use {
+			used[srcs[k].card] = true
+			v.price += max(0, srcs[k].rank)
+		}
+		var rest []manaSource
+		for _, s := range srcs {
+			// What only pays for this is of no use for anything else.
+			if !used[s.card] && s.via == "" && s.rank >= 0 {
+				rest = append(rest, s)
+				v.mana, v.colors = v.mana+len(s.units), v.colors+s.flex()
+			}
+		}
+		for _, w := range wants {
+			if _, ok := planMana(w.mana, pl.left, rest); ok {
+				v.worth += w.worth
+			}
+		}
+		return
+	}
+	better := func(a, b score) bool {
+		return a.price <= b.price && cmp.Or(a.worth-b.worth, a.mana-b.mana, a.colors-b.colors) > 0
+	}
+	top, tried := rate(best), slices.Clone(srcs)
+	for range 4 {
+		var next []manaSource
+		seen := map[string]bool{}
+		for _, k := range best.use {
+			hold := kind(srcs[k])
+			if seen[hold] {
+				continue
+			}
+			seen[hold] = true
+			try := slices.Clone(tried)
+			for i := range try {
+				if kind(try[i]) == hold {
+					try[i].keep++
+				}
+			}
+			if pl, ok := planMana(m, pool, try); ok {
+				if v := rate(pl); better(v, top) {
+					best, top, next = pl, v, try
+				}
+			}
+		}
+		if next == nil {
+			break
+		}
+		tried = next
+	}
+	return best
 }
 
 func (g *Game) useMana(p int, src manaSource) {

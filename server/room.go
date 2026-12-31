@@ -277,7 +277,11 @@ func (rm *room) show(c *conn) {
 		if p != c.player || ai && (rm.g.D == nil || rm.g.D.Player != seat) {
 			continue
 		}
-		c.push(toBrowser{T: "view", Seat: seat, AI: ai, View: rm.g.ViewFor(seat, c.known[seat])})
+		v := rm.g.ViewFor(seat, c.known[seat])
+		if !ai && v.Decision != nil {
+			v.Beside = rm.g.Beside()
+		}
+		c.push(toBrowser{T: "view", Seat: seat, AI: ai, View: v})
 	}
 }
 

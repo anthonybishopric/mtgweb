@@ -148,15 +148,27 @@ type manaSource struct {
 	units []uint8
 	rank  int      // lower is spent first
 	need  ManaCost // what using it costs, for a signet or filter land
+	keep  int      // among those of a rank, lower is spent first; see bestPlan
 	via   string   // how something that is not a mana ability pays: tap or exile it
 }
 
-func (s manaSource) flex() int {
-	n := 0
+// flex is how many colours the source could make, for all of its mana.
+func (s manaSource) flex() (n int) {
 	for _, u := range s.units {
-		n += bits.OnesCount8(u)
+		n += bits.OnesCount8(u & AnyColor)
 	}
-	return n
+	return
+}
+
+// before reports whether a source is spent before another: the one with fewer
+// colours for each mana, so that a Sol Ring goes before an Island.
+func (s manaSource) before(t manaSource) bool {
+	if s.rank != t.rank {
+		return s.rank < t.rank
+	} else if s.keep != t.keep {
+		return s.keep < t.keep
+	}
+	return s.flex()*len(t.units) < t.flex()*len(s.units)
 }
 
 // solveMana picks which sources to spend on a cost. It returns the indexes used
@@ -178,11 +190,7 @@ func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left 
 		order[i] = i
 	}
 	sort.SliceStable(order, func(a, b int) bool {
-		x, y := srcs[order[a]], srcs[order[b]]
-		if x.rank != y.rank {
-			return x.rank < y.rank
-		}
-		return x.flex() < y.flex()
+		return srcs[order[a]].before(srcs[order[b]])
 	})
 	most := slices.Clone(order) // for when a card's smaller ability is not enough
 	sort.SliceStable(most, func(a, b int) bool { return len(srcs[most[a]].units) > len(srcs[most[b]].units) })
