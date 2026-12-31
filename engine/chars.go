@@ -699,6 +699,12 @@ func (g *Game) typeNames(rc *rctx, s string) (out []string) {
 			if n := g.notes(rc.src).Type; n != "" {
 				out = append(out, n)
 			}
+		case "ImprintedCreatureType":
+			for _, r := range g.notes(rc.src).Imp {
+				if r.K == "c" {
+					out = append(out, slices.DeleteFunc(slices.Clone(g.def(r.I).Types), func(t string) bool { return !creatureType(t) })...)
+				}
+			}
 		case "AllBasicLandType":
 			out = append(out, basicTypes...)
 		case "AllNonBasicLandType":

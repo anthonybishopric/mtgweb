@@ -3840,3 +3840,106 @@ Sire of Stagnation; me field Sire of Stagnation; foe hand Forest; to foe main; f
 # The colours spent.
 # The value of {C} at the next main phase.
 Mana Sculpt; poor; me field Prodigal Sorcerer + Island*3 + Mountain; me hand Shock; push Shock > Bob; do > Shock; me grave Shock; to main2; me pool C
+# A token that must attack; other Goblins at once.
+Howlsquad Heavy; me field Howlsquad Heavy; to combat; me tokens 1; Goblin Token has Haste
+# 0 is a number too.
+Expel the Interlopers; me field Ornithopter + Hill Giant; foe field Craw Wurm; do ~ 3; me field Ornithopter; me grave Hill Giant; foe grave Craw Wurm
+Expel the Interlopers; me field Ornithopter; foe field Craw Wurm; do ~ 0; me field Ornithopter 0
+# The cards in hand as it resolves.
+Sword of War and Peace; me field Sword of War and Peace + Hill Giant; me hand Shock*2; foe hand Forest*3; do Sword of War and Peace: > Hill; attack; foe life 12; me life 22
+Sword of War and Peace; me field Sword of War and Peace + Hill Giant; me hand Shock; do Sword of War and Peace: > Hill; cannot Shock > Hill; foe life 20
+# The counters are the player's.
+Toph, Earthbending Master; me field Toph, Earthbending Master; me hand Forest + Shock; do Forest; do Shock > Toph; attack ~ Forest; Forest is 1/1
+# Once a turn, for one of the gains.
+Nykthos Paragon; me field Nykthos Paragon + Grizzly Bears; me hand Healing Salve*2; do Healing Salve > life > Ann ~ Yes; Grizzly Bears is 5/5; do Healing Salve > life > Ann ~ Yes; Grizzly Bears is 5/5; me life 26
+# The controller of the Aura gains it.
+Parasitic Impetus; foe field Hill Giant; do > Hill; Hill Giant is 5/5; to foe main2; me life 17; foe life 18
+# Any way it becomes tapped.
+Kilo, Apogee Mind; me field Kilo, Apogee Mind + Springleaf Drum; me hand Battlegrowth; do Battlegrowth > Kilo; attack ~ Kilo; Kilo, Apogee Mind is 5/5
+# Even when countered.
+Black Waltz No. 3; me field Black Waltz No. 3; me hand Divination; foe hand Counterspell; push Divination; foe do Counterspell; foe life 18
+# All of them at the next end, each with one counter of its kind.
+Semester's End; me field Hill Giant + Domri, Anarch of Bolas; do > Hill & Domri; me exile Hill Giant; to foe upkeep; Hill Giant counters P1P1 1; Domri, Anarch of Bolas counters LOYALTY 4
+# The token leaves after combat.
+Zurgo Stormrender; me field Zurgo Stormrender; attack; foe life 16; me tokens 1; to foe upkeep; me tokens 0; foe life 15
+# The power it has then.
+Thrakkus the Butcher; me field Thrakkus the Butcher + Shivan Dragon; attack; foe life 4
+# Itself too.
+Overgrown Battlement; poor; me field Overgrown Battlement + Wall of Wood; do Overgrown Battlement:; me pool GG
+# Creatures and planeswalkers.
+Brokers Ascendancy; me field Brokers Ascendancy + Grizzly Bears + Domri, Anarch of Bolas; to foe upkeep; Grizzly Bears is 4/3; Domri, Anarch of Bolas counters LOYALTY 4
+# The owner chooses for each.
+Aetherspouts; foe field Hill Giant*2; me field Forest; to foe main; rich; wait; me hand Aetherspouts; foe field Hill Giant 2
+# Enchanted and equipped only once; as it attacks.
+Reyav, Master Smith; me field Reyav, Master Smith + Bonesplitter + Hill Giant; do Bonesplitter: > Hill; attack; foe life 8
+# With what makes it bigger counted.
+Outcaster Trailblazer; me field Outcaster Trailblazer + Glorious Anthem; me hand Hill Giant + Grizzly Bears; do Hill Giant; me hand 2; do Grizzly Bears; me hand 1
+# Into the hand, or into the graveyard, or neither.
+Gathering Stone; me lib Llanowar Elves; do ~ Elf ~ Yes; me hand Llanowar Elves
+Gathering Stone; me lib Hill Giant; do ~ Elf ~ Yes; me grave Hill Giant
+# After the damage, rounded up.
+Quietus Spike; me field Quietus Spike + Hill Giant; do Quietus Spike: > Hill; attack; foe life 8
+# All creature spells of the turn; the fight comes even when Domri is gone.
+Domri, Anarch of Bolas; me field Domri, Anarch of Bolas; me hand Grizzly Bears; foe hand Counterspell; do Domri, Anarch of Bolas: [+1] ~ red; push Grizzly Bears; foe do Counterspell; me field Grizzly Bears
+Domri, Anarch of Bolas; me field Domri, Anarch of Bolas + Hill Giant; foe field Grizzly Bears; do Domri, Anarch of Bolas: [−2] > Hill > Grizzly; foe grave Grizzly Bears
+# Twice activated is two counters; they stay.
+Raging Ravine; me field Raging Ravine; do Raging Ravine: {2}; do Raging Ravine: {2}; attack; foe life 15; Raging Ravine counters P1P1 2
+# The ability is countered and all of them are lost.
+Tishana's Tidebinder; foe field Prodigal Sorcerer; to foe main; wait; foe field Prodigal Sorcerer
+# {2}{G}{G}, or the game is lost.
+Summoner's Pact; poor; me lib Hill Giant + Grizzly Bears; do ~ Grizzly; me hand Grizzly Bears; to foe upkeep; to upkeep; pass; foe won
+Summoner's Pact; me field Forest*4; me lib Grizzly Bears; do ~ Grizzly; to foe upkeep; to main ~ Yes; me life 20; me hand 2
+# The power it has then.
+Mightform Harmonizer; me field Mightform Harmonizer + Hill Giant; me hand Giant Growth + Forest; do Giant Growth > Hill; do Forest ~ Hill; Hill Giant is 12/6
+# {B} after a land was played this turn.
+River of Tears; poor; me field River of Tears; me hand Forest; do River of Tears:; me pool U
+River of Tears; poor; do; do River of Tears:; me pool B
+# The counters first.
+Repulsive Mutation; poor; me field Hill Giant + Forest*2 + Island; foe hand Shock; do > 1 > Hill; Hill Giant is 4/4
+# It can be one of the five.
+Time Sieve; me field Time Sieve + Ornithopter*4; do Time Sieve:; me grave Time Sieve; to upkeep; me life 20
+# From the hand only, a lesser one, before the spell.
+Jodah, the Unifier; me field Jodah, the Unifier; me hand Thalia, Guardian of Thraben; me lib Isamaru, Hound of Konda + Hill Giant; do Thalia ~ Isamaru; me field Isamaru, Hound of Konda; Isamaru, Hound of Konda is 5/5; Jodah, the Unifier is 8/8
+# Colorless Eldrazi only; colorless creature cards.
+Eye of Ugin; me field Eye of Ugin; me lib Hill Giant + Ornithopter; do Eye of Ugin: ~ Ornithopter; me hand Ornithopter; cannot Eye of Ugin: Add
+# An opponent's creature that died with one, without it.
+Necroskitter; me field Necroskitter; foe field Grizzly Bears; me hand Scar*2; do Scar > Grizzly; do Scar > Grizzly ~ Yes; me field Grizzly Bears; Grizzly Bears is 2/2
+# Spells and abilities of the chosen type.
+Eclipsed Realms; poor; me hand Llanowar Elves + Savannah Lions; do ~ Elf; cannot Savannah Lions; do Llanowar Elves; me field Llanowar Elves
+# The token made by it too, and the player.
+Lazotep Plating; me field Hill Giant; foe hand Shock; do; me tokens 1; Hill Giant has Hexproof; Zombie Army Token has Hexproof
+# Generic mana only.
+Starnheim Aspirant; poor; me field Starnheim Aspirant + Plains*3; me hand Serra Angel; do Serra Angel; me field Serra Angel
+# Those there as it resolves.
+Preposterous Proportions; me field Hill Giant; me hand Raging Goblin; do; Hill Giant is 13/13; Hill Giant has Vigilance; do Raging Goblin; Raging Goblin is 1/1
+# One for each gain; flying and vigilance with four, but not gained too late.
+Voice of the Blessed; me field Voice of the Blessed; me hand Healing Salve*4; do Healing Salve > life > Ann; do Healing Salve > life > Ann; do Healing Salve > life > Ann; Voice of the Blessed lacks Flying; do Healing Salve > life > Ann; Voice of the Blessed is 6/6; Voice of the Blessed has Flying; Voice of the Blessed has Vigilance
+# The first of the turn, X and all, even when countered.
+Double Vision; me field Double Vision; me hand Blaze + Shock; foe hand Counterspell; push Blaze > 3 > Bob; foe do Counterspell > Blaze ~ No; foe life 17; do Shock > Bob; foe life 15
+Double Vision; me hand Shock*2; do Shock > Bob; do; do Shock > Bob; foe life 16
+# One more on every creature, those it moves too.
+Benevolent Hydra; me field Hill Giant; do > 2; Benevolent Hydra counters P1P1 2; to foe upkeep; to upkeep; to main; do Benevolent Hydra: > Hill; Hill Giant counters P1P1 2
+# In time to pay for things.
+Kykar, Wind's Fury; poor; me field Kykar, Wind's Fury; me hand Mox Amber + Shock; do Mox Amber; me tokens 1; do Shock > Bob; foe life 18; me tokens 2
+# Its mana value in Saprolings.
+Aura Mutation; foe field Glorious Anthem; do > Glorious; me tokens 3
+# The printed power and toughness; with the counters on top.
+Duplicant; foe field Craw Wurm; me hand Battlegrowth; do ~ Yes ~ Craw; Duplicant is 6/4; foe exile Craw Wurm; do Battlegrowth > Duplicant; Duplicant is 7/5; Duplicant is Wurm
+# Poison and -1/-1.
+Phyresis; me field Hill Giant; foe field Craw Wurm; do > Hill; attack; foe life 20
+# The opponents' can't have it.
+Archetype of Aggression; me field Archetype of Aggression + Hill Giant; foe field Colossal Dreadmaw; Hill Giant has Trample; Colossal Dreadmaw lacks Trample
+# All spells of the turn, countered ones too.
+Chatterstorm; me hand Shock + Ornithopter; foe hand Counterspell; push Shock > Bob; foe do Counterspell; do Ornithopter; do; me tokens 4
+# After the card they draw.
+The Theorist, Jace Beleren; me field The Theorist, Jace Beleren; to foe draw; to foe main; me hand 1
+The Theorist, Jace Beleren; me field The Theorist, Jace Beleren; foe field Hill Giant; do The Theorist, Jace Beleren: [−2] > Hill; foe hand Hill Giant
+# Those there as it resolves.
+Geode Rager; me field Geode Rager; foe field Hill Giant; me hand Forest; do Forest ~ Bob; to foe main2; me life 17
+# As many cards as they drew; twice the attackers.
+Struggle for Project Purity; do ~ Brotherhood; to foe upkeep; to upkeep; to draw; foe hand 2; me hand 2
+Struggle for Project Purity; foe field Hill Giant*2; do ~ Enclave; to foe main2; foe life 20
+# For each creature that dies with it.
+Vein Ripper; me field Vein Ripper; foe field Hill Giant; me hand Wrath of God; do Wrath of God; foe life 16; me life 24
+# In all zones; a Badger for each land.
+Greensleeves, Maro-Sorcerer; me field Greensleeves, Maro-Sorcerer + Forest*2; me hand Forest; Greensleeves, Maro-Sorcerer is 2/2; do Forest; Greensleeves, Maro-Sorcerer is 3/3; me tokens 1
