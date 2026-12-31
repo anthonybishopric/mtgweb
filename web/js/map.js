@@ -28,7 +28,7 @@ const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 
 /** Mixes tile coordinates into a repeatable number, so scenery needs no storage. */
 export const mix = (x, y, s) => { let n = Math.imul(x * 73856093 ^ y * 19349663 ^ s * 83492791, 0x5bd1e995); n ^= n >>> 15; return (Math.imul(n, 0x27d4eb2d) >>> 0) / 4294967296; };
 
-export async function overworld(root, { onDuel, onTown, onDungeon, onDeck, onItems, onMenu }) {
+export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMenu }) {
   await loadArt();
   const world = await api('adventure');
   const T = world.tile, N = world.size;
@@ -221,7 +221,7 @@ export async function overworld(root, { onDuel, onTown, onDungeon, onDeck, onIte
     if (p !== near) {
       near = p;
       enter.hidden = !p;
-      if (p) enter.textContent = `Enter ${p.name} (E)`;
+      if (p) enter.textContent = `Enter ${p.name}` + (matchMedia('(hover: hover)').matches ? ' (E)' : '');
     }
   }
 
@@ -280,8 +280,6 @@ export async function overworld(root, { onDuel, onTown, onDungeon, onDeck, onIte
     busy = true;
     try {
       const s = (await api('adventure/move', { x: hero.x, y: hero.y })).save;
-      const p = near;
-      if (p.kind === 'town' || p.kind === 'capital') { leave(() => onTown(p)); return; }
       take(s);
       await api('adventure/dungeon', { do: 'enter' });
       leave(onDungeon);
@@ -355,10 +353,11 @@ export async function spoils(r, title) {
   const { fetchFaces, cardButton } = await import('./cards.js');
   await fetchFaces(r.cards || []);
   const list = l => new Intl.ListFormat('en').format(l.filter(Boolean));
-  const more = [title && r.gold > 0 && `${r.gold} gold`, r.shards > 0 && `${r.shards} mana shard${r.shards > 1 ? 's' : ''}`, r.life > 0 && `${r.life} more life for good`, ...(r.items || [])];
+  const more = [(title || r.arena) && r.gold > 0 && `${r.gold} gold`, r.shards > 0 && `${r.shards} mana shard${r.shards > 1 ? 's' : ''}`, r.life > 0 && `${r.life} more life for good`, ...(r.items || [])];
   await new Promise(done => {
     const d = dialog(h('h2', null, title || (r.won ? `You beat ${r.enemy}` : `${r.enemy} won`)),
-      !title && h('p', null, r.won ? `You take ${r.gold} gold${r.cards ? ' and these cards' : ''}.${r.boss ? ' Your life total grows by 5.' : ''}` : `You lose ${-r.gold} gold and wake up in town, rested.`),
+      r.arena && h('p', null, { on: 'You are through to the next round.', won: 'You won the arena!', lost: 'You are out of the arena, but nothing else is lost.' }[r.arena]),
+      !title && !r.arena && h('p', null, r.won ? `You take ${r.gold} gold${r.cards ? ' and these cards' : ''}.${r.boss ? ' Your life total grows by 5.' : ''}` : `You lose ${-r.gold} gold and wake up in town, rested.`),
       more.some(Boolean) && h('p', null, (title ? 'You get ' : 'You also get ') + list(more) + '.'),
       r.broke && h('p', null, `Your ${r.broke} cracked. It does nothing until you repair it, under Items.`),
       h('div.grid', null, ...(r.cards || []).map(n => cardButton(n))),

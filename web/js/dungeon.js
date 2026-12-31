@@ -4,25 +4,27 @@ import { h, api, guard, toast, calm } from './util.js';
 import { loadArt, image, figure, mix, spoils, DYE } from './map.js';
 
 const T = 16, C = 4; // a tile, and a step of the way that is looked for
+const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔' };
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
-export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }) {
+export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems, onMenu }) {
   await loadArt();
   const first = await api('adventure/dungeon', { do: 'look' });
   let save = first.save, info = first.out, floor, solid, picture, small, things = new Map();
   const hero = { x: 0, y: 0, dir: 'Down', moving: false };
-  let way = [], busy = false, stopped = false, back = null, touching = new Set(), fresh = 0;
+  let way = [], busy = false, stopped = false, back = null, touching = new Set(), fresh = 0, aim = 0;
   const held = new Set(), magic = {};
   const under = kind => (magic[kind] || 0) > performance.now();
 
   const canvas = h('canvas.world', { tabIndex: 0, 'aria-label': 'Dungeon. Move with the arrow keys or by clicking.' });
   const mini = h('canvas.mini', { 'aria-hidden': 'true' });
   const life = h('b'), gold = h('b'), shards = h('b'), knacks = h('div.knacks');
+  const inn = h('button', { type: 'button', hidden: true, onclick: () => { const t = [...things.values()].find(t => t.kind === 'inn'); if (t) away(() => onPlace(t.id)); } }, 'Inn');
   const speech = h('div.speech', { hidden: true, role: 'dialog', 'aria-label': 'Conversation' });
   const name = h('div.floorname', { role: 'status' });
   root.replaceChildren(h('div.over.under', null, canvas,
     h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards),
-      h('button', { type: 'button', onclick: () => away(onDeck) }, 'Deck'), h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'),
+      h('button', { type: 'button', onclick: () => away(() => onDeck(floor.town)) }, 'Deck'), h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'), inn,
       h('button', { type: 'button', title: 'Go back to the world map', onclick: () => leave() }, 'Leave'), h('button', { type: 'button', onclick: () => away(onMenu) }, 'Menu')),
     mini, name, knacks, speech));
   const c = canvas.getContext('2d'), m = mini.getContext('2d');
@@ -73,6 +75,8 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
     name.replaceChildren(h('b', null, s.name || ''), ...(s.effects || []).map(t => h('span', null, t)));
   }
 
+  const over = t => t.x < hero.x + 5 && hero.x - 5 < t.x + t.w && t.y < hero.y && hero.y - 6.4 < t.y + t.h;
+
   function wall(x, y, w, ht) {
     if (x < 0 || y < 0 || x + w > floor.pw || y + ht > floor.ph) return true;
     for (let ty = Math.floor(y / T); ty * T < y + ht; ty++) for (let tx = Math.floor(x / T); tx * T < x + w; tx++) {
@@ -96,7 +100,12 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
     if (!out.scene) return;
     if (out.scene.look || !floor) { build(out.scene); place = true; }
     people(out.scene);
-    if (place) { hero.x = s.inside.x; hero.y = s.inside.y; }
+    inn.hidden = !floor.town || !out.scene.things.some(t => t.kind === 'inn');
+    if (place) {
+      hero.x = s.inside.x; hero.y = s.inside.y;
+      // Whoever comes out of a shop stands in its door, and is not to go in again at once.
+      for (const t of things.values()) if (SIGNS[t.kind] && over(t)) touching.add(t.id);
+    }
     say(out.scene.talk);
   }
 
@@ -108,6 +117,7 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
     take(out, s);
     const t = out.turn || {};
     if (t.left) { away(onWorld); return; }
+    if (t.open) { away(() => onPlace(t.open)); return; }
     if (out.scene?.talk && back) { // nobody walks through what stops them, not even by loading the page again
       [hero.x, hero.y] = back; way = [];
       call({ do: 'walk' }).catch(() => {});
@@ -174,6 +184,11 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
 
   /** Looks for the shortest way to a spot, or to the closest one that can be reached. */
   function find(x, y) {
+    // A tap on a shop or its sign means its door, and on a thing the thing.
+    const door = [...things.values()].filter(t => t.kind !== 'enemy' && (SIGNS[t.kind] || t.kind === 'reward' || t.kind === 'entry') && x > t.x - 6 && x < t.x + t.w + 6 && y > t.y - 12 && y < t.y + t.h + 6)
+      .sort((a, b) => Math.hypot(a.x + a.w / 2 - x, a.y + a.h / 2 - y) - Math.hypot(b.x + b.w / 2 - x, b.y + b.h / 2 - y))[0];
+    aim = door?.id || 0;
+    if (door) { x = door.x + door.w / 2; y = door.y + door.h / 2; touching.delete(door.id); }
     const { w, h: ht, shut } = solid, cell = (x, y) => Math.max(0, Math.min(ht - 1, Math.floor(y / C))) * w + Math.max(0, Math.min(w - 1, Math.floor(x / C)));
     const to = cell(x, y), tx = to % w, ty = Math.floor(to / w), from = new Int32Array(w * ht).fill(-1);
     let start = cell(hero.x, hero.y);
@@ -186,7 +201,7 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
     from[start] = start;
     let near = start, dist = Infinity;
     for (let i = 0; i < list.length; i++) {
-      const at = list[i], ax = at % w, ay = Math.floor(at / w), e = Math.hypot(ax - tx, ay - ty);
+      const at = list[i], ax = at % w, ay = Math.floor(at / w), e = door && (ax + 0.5) * C + 5 > door.x + 1 && (ax + 0.5) * C - 5 < door.x + door.w - 1 && (ay + 0.5) * C > door.y + 1 && (ay + 0.5) * C - 6.4 < door.y + door.h - 1 ? 0 : Math.hypot(ax - tx, ay - ty) + 0.1;
       if (e < dist) { dist = e; near = at; if (!e) break; }
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
         const nx = ax + dx, ny = ay + dy, n = ny * w + nx;
@@ -204,8 +219,9 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
     const speed = info.speed * (info.pace || 1) * (under('sprint') ? 2 : 1);
     if (held.has('left')) dx--; if (held.has('right')) dx++; if (held.has('up')) dy--; if (held.has('down')) dy++;
     const ox = hero.x, oy = hero.y;
+    let walks = way.length > 0;
     if (dx || dy) {
-      way = [];
+      way = []; walks = false;
       const d = Math.hypot(dx, dy);
       step(hero, dx / d * speed * dt, dy / d * speed * dt);
     } else {
@@ -219,6 +235,8 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
     hero.moving = hero.x !== ox || hero.y !== oy;
     if (dx || dy) hero.dir = DIRS[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8];
 
+    // On the way to something that was tapped, nobody turns in at another door.
+    const passes = t => (SIGNS[t.kind] || t.kind === 'entry') && walks && t.id !== aim;
     const now = new Set();
     let hit = null;
     for (const t of things.values()) {
@@ -226,7 +244,7 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
       const [x, y, w, ht] = t.kind === 'enemy' ? [t.px - t.w / 2, t.py - t.h, t.w, t.h] : [t.x, t.y, t.w, t.h];
       if (!(x < hero.x + 5 && hero.x - 5 < x + w && y < hero.y && hero.y - 6.4 < y + ht)) continue;
       now.add(t.id);
-      if (t.kind === 'enemy' ? !t.still && time > fresh && time > t.awake && !under('hide') : !touching.has(t.id)) hit = hit || t;
+      if (t.kind === 'enemy' ? !t.still && time > fresh && time > t.awake && !under('hide') : !touching.has(t.id) && !passes(t)) hit = hit || t;
     }
     touching = now;
     if (!now.size) back = [hero.x, hero.y];
@@ -277,9 +295,12 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
       c.strokeStyle = '#c9c4bb'; c.lineWidth = 1.5;
       for (let i = 2; i < t.w; i += 4) { c.beginPath(); c.moveTo(t.x + i, t.y); c.lineTo(t.x + i, t.y + t.h); c.stroke(); }
       c.beginPath(); c.moveTo(t.x, t.y + 4); c.lineTo(t.x + t.w, t.y + 4); c.stroke();
-    } else if ((t.kind === 'dialog' || t.kind === 'inn') && !t.hidden) {
+    } else if (SIGNS[t.kind]) {
+      c.fillStyle = t.still ? '#8b8693' : '#f2b632'; c.strokeStyle = '#16242b'; c.beginPath(); c.roundRect(x - 7, y - 7, 14, 14, 3); c.fill(); c.stroke();
+      c.font = '9px system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#16242b'; c.fillText(SIGNS[t.kind], x, y + 3.5);
+    } else if (t.kind === 'dialog' && !t.hidden) {
       c.fillStyle = '#ffffffd0'; c.beginPath(); c.roundRect(x - 6, y - 5, 12, 8, 3); c.fill();
-      c.fillStyle = '#16242b'; c.font = 'bold 7px system-ui, sans-serif'; c.textAlign = 'center'; c.fillText(t.kind === 'inn' ? 'zz' : '…', x, y + 1);
+      c.fillStyle = '#16242b'; c.font = 'bold 7px system-ui, sans-serif'; c.textAlign = 'center'; c.fillText('…', x, y + 1);
     }
   }
 
@@ -308,12 +329,20 @@ export async function dungeon(root, { onDuel, onWorld, onDeck, onItems, onMenu }
     } }));
     all.push({ y: hero.y, f: () => { c.globalAlpha = under('hide') ? 0.45 : 1; figure(c, save.hero, (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y - 3, time); c.globalAlpha = 1; } });
     all.sort((a, b) => a.y - b.y).forEach(t => t.f());
+    // What the closest door leads to.
+    const at = [...things.values()].filter(t => SIGNS[t.kind]).map(t => [Math.hypot(t.x + t.w / 2 - hero.x, t.y + t.h / 2 - hero.y), t]).filter(([d]) => d < 45).sort((a, b) => a[0] - b[0])[0]?.[1];
+    if (at) {
+      c.font = '6px system-ui, sans-serif'; c.textAlign = 'center';
+      const x = at.x + at.w / 2, y = at.y - 7, n = c.measureText(at.name).width + 6;
+      c.fillStyle = '#16242be8'; c.fillRect(x - n / 2, y - 7, n, 9); c.fillStyle = '#ffd75e'; c.fillText(at.name, x, y);
+    }
     const k = mini.k;
     m.imageSmoothingEnabled = false;
     m.fillStyle = '#0b0d12'; m.fillRect(0, 0, mini.width, mini.height);
     m.drawImage(small, 0, 0, mini.width, mini.height);
     for (const t of things.values()) if (t.kind === 'entry') { m.fillStyle = t.out ? '#ffd75e' : '#fff'; m.fillRect(t.x / T * k, t.y / T * k, Math.max(2, t.w / T * k), Math.max(2, t.h / T * k)); }
-    if (Math.floor(time / 300) % 3) { m.fillStyle = '#f2b632'; m.fillRect(hero.x / T * k - 2, hero.y / T * k - 3, 5, 5); }
+    for (const t of things.values()) if (SIGNS[t.kind]) { m.fillStyle = '#f2b632'; m.fillRect(t.x / T * k, t.y / T * k, k + 1, k + 1); }
+    if (Math.floor(time / 300) % 3) { m.fillStyle = '#ff5d8f'; m.fillRect(hero.x / T * k - 2, hero.y / T * k - 3, 5, 5); }
   }
   const scale = (w, ht) => Math.max(2, Math.round(Math.min(w, ht) / 240));
 

@@ -58,6 +58,8 @@ type Server struct {
 	lands    map[uint64]*adventure.World // brought from Forge, which are larger
 	zipped   sync.Map
 	names    *limited.Names
+	finds    sync.Map        // what cardInfo.Find has answered
+	barred   map[string]bool // cards that the adventure gives nobody by chance
 	search   func() map[string][]*find.Card
 	google   Google
 	admin    string       // the address of whoever may see the admin page, or empty
@@ -156,6 +158,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/adventure/move", s.adventure(s.doMove))
 	m.HandleFunc("POST /api/adventure/duel", s.adventure(s.doDuel))
 	m.HandleFunc("POST /api/adventure/town", s.adventure(s.doTown))
+	m.HandleFunc("POST /api/adventure/stall", s.adventure(s.doStall))
 	m.HandleFunc("POST /api/adventure/deck", s.adventure(s.doDeck))
 	m.HandleFunc("POST /api/adventure/items", s.adventure(s.doItems))
 	m.HandleFunc("POST /api/adventure/dungeon", s.adventure(s.doDungeon))

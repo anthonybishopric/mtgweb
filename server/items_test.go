@@ -91,12 +91,6 @@ func TestItems(t *testing.T) {
 		Out  struct {
 			Items []adventure.About
 			Used  *adventure.Used
-			Goods []struct {
-				Name  string
-				Price int
-				Owned bool
-				About adventure.About
-			}
 		}
 	}
 	do := func(path string, in map[string]any) (r reply) {
@@ -130,19 +124,47 @@ func TestItems(t *testing.T) {
 	if u := do("items", map[string]any{"do": "use", "id": id["White Staff"]}); u.Save.Life != 12 || u.Save.Shards != 7 || u.Out.Used == nil {
 		t.Errorf("healed to %d with %d shards", u.Save.Life, u.Save.Shards)
 	}
-	town := do("town", map[string]any{"do": "look"})
-	if len(town.Out.Goods) != 8 {
-		t.Fatalf("the town has %+v", town.Out.Goods)
-	}
-	for _, g := range town.Out.Goods {
-		if g.Owned {
+	// Into the town, and shopping: the first shop that has something for sale.
+	ann.must("POST", "/api/adventure/dungeon", map[string]any{"do": "enter"}, nil)
+	f, _ := h.s.kit.Floor("maps/map/main_story/plains_capital.tmx")
+	bought := false
+	for _, x := range f.Things {
+		if x.Kind != "shop" || bought {
 			continue
 		}
-		if b := do("town", map[string]any{"do": "item", "card": g.Name}); b.Save.Gold != 90000-g.Price || len(b.Save.Items) != 5 {
-			t.Errorf("bought %s: %d gold, %+v", g.Name, b.Save.Gold, b.Save.Items)
+		if ann.do("POST", "/api/adventure/stall", map[string]any{"do": "look", "id": x.ID}, nil) != 422 {
+			t.Error("a shop far away can be used")
 		}
-		break
+		var me struct{ ID string }
+		ann.must("GET", "/api/me", nil, &me)
+		a, err := h.s.load(me.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		a.save.Inside.X, a.save.Inside.Y = x.X+8, x.Y+20
+		if err := h.s.keep(a); err != nil {
+			t.Fatal(err)
+		}
+		var l struct {
+			Save adventure.Save
+			Out  struct{ Stall adventure.Stall }
+		}
+		ann.must("POST", "/api/adventure/stall", map[string]any{"do": "look", "id": x.ID}, &l)
+		for i, w := range l.Out.Stall.Wares {
+			if w.Kind != "card" {
+				continue
+			}
+			ann.must("POST", "/api/adventure/stall", map[string]any{"do": "buy", "id": x.ID, "slot": i}, &l)
+			if bought = true; l.Save.Gold != 90000-w.Price || l.Save.Cards[w.Name] == 0 || !l.Out.Stall.Wares[i].Sold {
+				t.Errorf("bought %+v: %d gold", w, l.Save.Gold)
+			}
+			break
+		}
 	}
+	if !bought {
+		t.Error("no shop sells cards")
+	}
+	ann.must("POST", "/api/adventure/dungeon", map[string]any{"do": "leave"}, nil)
 	var a struct {
 		Save   adventure.Save
 		Pace   float64

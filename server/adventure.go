@@ -3,9 +3,13 @@ package server
 import (
 	"cmp"
 	"encoding/json"
+	"github.com/anthonybishopric/mtgweb/limited"
 	"io"
+	"math/bits"
 	"net/http"
+	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -257,7 +261,7 @@ func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 	var who *adventure.Foe
 	if a.save.Inside != nil {
 		if name, e, me, foe, err = a.save.Opponent(s.world, a.world, s.kit, m.Thing); err == nil {
-			who, m.Roam = &adventure.Foe{Thing: m.Thing, Name: e.Name}, -1
+			who, m.Roam = &adventure.Foe{Thing: m.Thing, Name: e.Name, Arena: a.save.Inside.Bout != nil}, -1
 		}
 	} else {
 		a.save.Move(s.world, a.world, s.kit, m.X, m.Y, time.Now())
@@ -300,44 +304,72 @@ func (s *Server) playable(id string) bool {
 	return err == nil
 }
 
+// doTown sells a card. Everybody in a town buys them.
 func (s *Server) doTown(a *acting, in json.RawMessage) (any, error) {
+	var m struct{ Do, Card string }
+	if json.Unmarshal(in, &m) != nil || m.Do != "sell" {
+		return nil, fail("bad request")
+	}
+	if _, err := a.save.Town(a.world); err != nil {
+		return nil, userError{err}
+	}
+	if err := a.save.Sell(cardInfo{s}, m.Card); err != nil {
+		return nil, userError{err}
+	}
+	return nil, nil
+}
+
+// doStall is everything at a shop, an inn, a spell smith, a shard trader or an arena.
+func (s *Server) doStall(a *acting, in json.RawMessage) (any, error) {
 	var m struct {
-		Do   string
-		Slot int
-		Card string
+		ID     int
+		Do     string
+		Slot   int
+		Shards bool
+		Wish   adventure.Wish
 	}
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
 	}
-	p, err := a.save.Town(a.world)
+	k, cards := s.kit, cardInfo{s}
+	f, t, err := a.save.At(a.world, k, m.ID)
 	if err != nil {
 		return nil, userError{err}
+	}
+	var got *adventure.Reward
+	kind := map[string]string{"buy": "shop", "restock": "shop", "rest": "inn", "trade": "shardtrader", "pull": "spellsmith", "take": "spellsmith", "decline": "spellsmith", "join": "arena", "quit": "arena"}[m.Do]
+	if m.Do != "look" && kind != t.Kind && !(kind == "shop" && t.Kind == "Rotating") {
+		return nil, fail("bad request")
 	}
 	switch m.Do {
-	case "look":
-	case "buy":
-		err = a.save.Buy(s.kit, cardInfo{s}, p, m.Slot)
-	case "item":
-		err = a.save.BuyItem(s.kit, p, m.Card)
-	case "sell":
-		err = a.save.Sell(cardInfo{s}, m.Card)
+	case "buy", "restock":
+		x, ok := a.save.Trades(k, f)[t.ID]
+		if !ok {
+			return nil, fail("this shop is closed")
+		}
+		if m.Do == "buy" {
+			got, err = a.save.Buy(k, cards, t, x, m.Slot)
+		} else {
+			err = a.save.Restock(t, x)
+		}
 	case "rest":
 		err = a.save.Rest()
-	default:
-		err = fail("bad request")
+	case "trade":
+		err = a.save.TradeShards(!m.Shards)
+	case "pull":
+		err = a.save.Pull(k, cards, m.Wish, m.Shards)
+	case "take", "decline":
+		err = a.save.Decide(m.Do == "take")
+	case "join":
+		err = a.save.Join(s.world, t)
+	case "quit":
+		got = &adventure.Reward{Won: true}
+		a.save.Quit(k, cards, t, got)
 	}
 	if err != nil {
 		return nil, userError{err}
 	}
-	type good struct {
-		adventure.Good
-		About adventure.About `json:"about"`
-	}
-	goods := []good{}
-	for _, g := range a.save.Goods(s.kit, p) {
-		goods = append(goods, good{g, s.kit.About(g.Name)})
-	}
-	return map[string]any{"place": p, "shop": a.save.Shop(s.kit, cardInfo{s}, p), "goods": goods}, nil
+	return map[string]any{"stall": a.save.Stall(s.world, a.world, k, cards, f, t, m.Wish), "got": got}, nil
 }
 
 // outfit reads Forge's items, their shops and who has them.
@@ -360,6 +392,15 @@ func (s *Server) outfit() (err error) {
 		}
 		floors.Store(name, f)
 		return f, nil
+	}
+	// Cards that Forge keeps out of rewards and shops.
+	var cfg struct{ RestrictedCards []string }
+	if err = s.plane.JSON("config.json", &cfg); err != nil {
+		return
+	}
+	s.barred = map[string]bool{}
+	for _, n := range cfg.RestrictedCards {
+		s.barred[n] = true
 	}
 	s.world.Sites = nil
 	for _, b := range s.world.Biomes {
@@ -446,6 +487,9 @@ func (s *Server) doDungeon(a *acting, in json.RawMessage) (any, error) {
 	case "answer":
 		turn, err = a.save.Answer(k, cardInfo{s}, m.Answer)
 	case "leave":
+		if a.save.Inside != nil && a.save.Inside.Bout != nil {
+			return nil, fail("you are in the arena")
+		}
 		if a.save.Inside != nil {
 			a.save.Leave()
 		}
@@ -530,8 +574,20 @@ func (s *Server) doDeck(a *acting, in json.RawMessage) (any, error) {
 }
 
 // Find lists the cards that a reward of Forge can be. One that asks for a set that is
-// not here can be from any.
-func (c cardInfo) Find(r forge.Reward) (out []string) {
+// not here can be from any. The answers are kept, as Forge has only so many questions.
+func (c cardInfo) Find(r forge.Reward) []string {
+	key, _ := json.Marshal([]any{r.Rarity, r.Colors, r.Editions, r.SubTypes, r.CardTypes, r.SuperTypes, r.CardText, r.ColorType, r.MatchAllColors})
+	if l, ok := c.s.finds.Load(string(key)); ok {
+		return l.([]string)
+	}
+	l := c.find(r)
+	c.s.finds.Store(string(key), l)
+	return l
+}
+
+var wubrg = []string{"white", "blue", "black", "red", "green"}
+
+func (c cardInfo) find(r forge.Reward) (out []string) {
 	want := ""
 	for _, x := range r.Rarity {
 		switch strings.ToLower(strings.ReplaceAll(x, " ", "")) {
@@ -551,30 +607,53 @@ func (c cardInfo) Find(r forge.Reward) (out []string) {
 		if x = strings.ToLower(x); x == "colorless" {
 			none = true
 		}
-		if i := slices.Index([]string{"white", "blue", "black", "red", "green"}, x); i >= 0 {
+		if i := slices.Index(wubrg, x); i >= 0 {
 			cols |= 1 << i
+		}
+	}
+	var text *regexp.Regexp
+	if r.CardText != "" {
+		var err error
+		if text, err = regexp.Compile("(?i)" + r.CardText); err != nil {
+			return nil
 		}
 	}
 	db := c.s.cards.DB
 	fits := func(n, rarity string) bool {
-		if rarity == "L" || want != "" && !strings.Contains(want, rarity) {
+		if rarity == "L" || want != "" && !strings.Contains(want, rarity) || c.s.barred[n] {
 			return false
 		}
 		d := db.Get(n)
-		if (cols != 0 || none) && d.Colors&cols == 0 && !(none && d.Colors == 0) {
+		many := bits.OnesCount8(d.Colors)
+		// As in Forge: no other colours than these, but at least one.
+		if cols != 0 && (d.Colors&^cols != 0 || many == 0 && !none) || cols == 0 && none && many > 0 || r.MatchAllColors == "true" && d.Colors&cols != cols {
 			return false
+		}
+		switch r.ColorType {
+		case "Colorless":
+			if many != 0 {
+				return false
+			}
+		case "MonoColor":
+			if many != 1 {
+				return false
+			}
+		case "MultiColor":
+			if many < 2 {
+				return false
+			}
 		}
 		for _, l := range [][]string{r.SubTypes, r.CardTypes, r.SuperTypes} {
 			if len(l) > 0 && !slices.ContainsFunc(l, d.Is) {
 				return false
 			}
 		}
-		return true
+		return text == nil || text.MatchString(d.Oracle)
 	}
 	for _, code := range r.Editions {
 		if x := c.s.sets[strings.ToUpper(code)]; x != nil {
-			for rarity, l := range x.Cards {
-				for _, n := range l {
+			for _, rarity := range []string{"C", "U", "R", "M", "S"} {
+				for _, n := range x.Cards[rarity] {
 					if fits(n, rarity) {
 						out = append(out, n)
 					}
@@ -589,6 +668,63 @@ func (c cardInfo) Find(r forge.Reward) (out []string) {
 		if fits(n, c.s.cards.Rarity[n]) {
 			out = append(out, n)
 		}
+	}
+	return
+}
+
+// Fits lists what a spell smith can make.
+func (c cardInfo) Fits(w adventure.Wish) (out []string) {
+	var cols uint8
+	for i, l := range "WUBRG" {
+		if strings.ContainsRune(w.Colors, l) {
+			cols |= 1 << i
+		}
+	}
+	lo, hi := 0, 1<<30
+	switch w.Cost {
+	case "0-2":
+		hi = 2
+	case "3-5":
+		lo, hi = 3, 5
+	case "6-8":
+		lo, hi = 6, 8
+	case "9+":
+		lo = 9
+	}
+	try := func(n, rarity string) {
+		d := c.s.cards.DB.Get(n)
+		if v := d.Cost.CMC(); rarity != "L" && !c.s.barred[n] && (w.Rarity == "" || w.Rarity == rarity) && (w.Colors == "" || d.Colors == cols) && v >= lo && v <= hi {
+			out = append(out, n)
+		}
+	}
+	if w.Set != "" {
+		if x := c.s.sets[w.Set]; x != nil {
+			for _, rarity := range []string{"C", "U", "R", "M"} {
+				for _, n := range x.Cards[rarity] {
+					try(n, rarity)
+				}
+			}
+		}
+		return
+	}
+	for _, n := range c.s.cards.Names {
+		try(n, c.s.cards.Rarity[n])
+	}
+	return
+}
+
+// Packs lists the sets that come in packs, the newest first.
+func (c cardInfo) Packs(from, to int) (out []adventure.Pack) {
+	var l []*limited.Set
+	for _, x := range c.s.sets {
+		year, _ := strconv.Atoi(x.Date[:min(4, len(x.Date))])
+		if x.Draftable() && (from == 0 || year >= from) && (to == 0 || year <= to) {
+			l = append(l, x)
+		}
+	}
+	slices.SortFunc(l, func(a, b *limited.Set) int { return cmp.Or(cmp.Compare(b.Date, a.Date), cmp.Compare(a.Code, b.Code)) })
+	for _, x := range l {
+		out = append(out, adventure.Pack{Code: x.Code, Name: x.Name})
 	}
 	return
 }

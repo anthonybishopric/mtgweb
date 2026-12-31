@@ -4,7 +4,6 @@ import (
 	"cmp"
 	"errors"
 	"fmt"
-	"hash/fnv"
 	"maps"
 	"math"
 	"math/rand/v2"
@@ -19,7 +18,7 @@ import (
 // Kit is what the adventure needs to know about items, straight from Forge's data.
 type Kit struct {
 	Items  map[string]*forge.ItemData
-	Shops  map[string][]forge.Reward
+	Shops  map[string]*forge.Shop
 	Spoils map[string][]forge.Reward // of each enemy
 	Sites  map[string]forge.Site
 	Floor  func(string) (*forge.Floor, error) // a map of a dungeon
@@ -364,60 +363,6 @@ func (k *Kit) Works(d *forge.ItemData) bool {
 		}
 	}
 	return true
-}
-
-// Good is an item that a town sells.
-type Good struct {
-	Name  string `json:"name"`
-	Price int    `json:"price"`
-	Owned bool   `json:"owned,omitempty"`
-}
-
-// Goods are the items that a town sells: those that Forge's shops of its land have, a
-// few at a time. They change together with the cards.
-func (s *Save) Goods(k *Kit, p *Place) (out []Good) {
-	h := fnv.New64a()
-	fmt.Fprint(h, s.Seed, p.ID, s.Wins/3)
-	r := rand.New(rand.NewPCG(h.Sum64(), 7))
-	land := []string{"", "White", "Blue", "Black", "Red", "Green"}[p.Biome]
-	shops := []string{land + "Equipment"}
-	if land != "" {
-		shops = append(shops, land+"Items", "Equipment")
-	}
-	var names []string
-	for _, shop := range shops {
-		for _, x := range k.Shops[shop] {
-			if d := k.Items[x.ItemName]; x.Type == "item" && d != nil && k.Works(d) && !slices.Contains(names, d.Name) {
-				names = append(names, d.Name)
-			}
-		}
-	}
-	r.Shuffle(len(names), func(i, j int) { names[i], names[j] = names[j], names[i] })
-	n := 4
-	if p.Kind == "capital" {
-		n = 8
-	}
-	for _, name := range names[:min(n, len(names))] {
-		out = append(out, Good{name, int(float64(cost(k.Items[name])) * s.discount(k)), s.has(name)})
-	}
-	return
-}
-
-func (s *Save) BuyItem(k *Kit, p *Place, name string) error {
-	l := s.Goods(k, p)
-	i := slices.IndexFunc(l, func(g Good) bool { return g.Name == name })
-	if i < 0 {
-		return errors.New("that is not for sale")
-	}
-	if l[i].Owned {
-		return errors.New("you already have one")
-	}
-	if s.Gold < l[i].Price {
-		return errors.New("you cannot afford that")
-	}
-	s.Gold -= l[i].Price
-	s.Gain(name)
-	return nil
 }
 
 // loot takes what an enemy has besides gold and cards.

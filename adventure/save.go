@@ -4,7 +4,6 @@ import (
 	"cmp"
 	"errors"
 	"fmt"
-	"hash/fnv"
 	"math"
 	"math/rand/v2"
 	"slices"
@@ -19,6 +18,8 @@ type Cards interface {
 	Rarity(name string) string   // C, U, R, M, or L for a basic land
 	Pool(colors string) []string // cards of those colours, for shops and rewards
 	Find(forge.Reward) []string  // all cards that a reward can be
+	Fits(Wish) []string          // and all that a smith can be asked for
+	Packs(from, to int) []Pack   // sets that come in packs, from some years or, with 0, any
 }
 
 // Save is one player's adventure.
@@ -43,6 +44,8 @@ type Save struct {
 	Done     map[string]*Done `json:"done,omitempty"`     // by place and map
 	Flags    map[string]int   `json:"flags,omitempty"`    // of quests
 	Blessing *forge.Effect    `json:"blessing,omitempty"` // for the next duel
+	Fresh    map[string]int   `json:"fresh,omitempty"`    // how often each shop was asked for new things
+	Offer    *Offer           `json:"offer,omitempty"`    // of a spell smith
 	Lacks    map[string]int   `json:"lacks,omitempty"`    // cards brought from Forge that are not here yet
 	Roam     []Roamer         `json:"roam"`
 	NextID   int              `json:"next"`
@@ -87,6 +90,7 @@ type Reward struct {
 	Life   int      `json:"life,omitempty"`
 	Items  []string `json:"items,omitempty"`
 	Broke  string   `json:"broke,omitempty"`
+	Arena  string   `json:"arena,omitempty"` // on, won or lost, after a duel there
 	kept   int      // how many of Cards the player has got already
 }
 
@@ -197,14 +201,6 @@ func (s *Save) here(w *World) (best *Place) {
 	return
 }
 
-// Town returns the town the player is in.
-func (s *Save) Town(w *World) (*Place, error) {
-	if p := s.here(w); p != nil && (p.Kind == "town" || p.Kind == "capital") {
-		return p, nil
-	}
-	return nil, errors.New("you are not in a town")
-}
-
 // Finish settles a duel.
 //
 // The shards that were not spent in it are kept.
@@ -223,6 +219,18 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 	s.Reward = r
 	s.Shards, s.Magic = shards, nil
 	s.Moved = time.Now()
+	if du.Foe != nil && du.Foe.Arena && s.Inside != nil {
+		// Only what the arena itself pays, and nothing is lost but the round.
+		if won {
+			s.Wins++
+			s.Life = min(max(life, 1), s.Max)
+		} else {
+			s.Losses++
+		}
+		r.Boss = false
+		s.round(d, k, cards, won, r)
+		return
+	}
 	if !won {
 		s.Losses++
 		s.Leave()
@@ -296,52 +304,6 @@ func pick(cards Cards, from []string, intn func(int) int) string {
 	return c
 }
 
-func Price(rarity string) int {
-	return map[string]int{"L": 1, "C": 12, "U": 40, "R": 140, "M": 320}[rarity]
-}
-
-type Ware struct {
-	Card  string `json:"card"`
-	Price int    `json:"price"`
-	Sold  bool   `json:"sold,omitempty"`
-}
-
-// Shop is what a town sells. The stock changes after every few wins.
-func (s *Save) Shop(k *Kit, cards Cards, p *Place) (out []Ware) {
-	h := fnv.New64a()
-	fmt.Fprint(h, s.Seed, p.ID, s.Wins/3)
-	r := rand.New(rand.NewPCG(h.Sum64(), 5))
-	pool := cards.Pool([]string{"C", "W", "U", "B", "R", "G"}[p.Biome])
-	n := 8
-	if p.Kind == "capital" {
-		n = 14
-	}
-	for i := range n {
-		c := pick(cards, pool, r.IntN)
-		out = append(out, Ware{Card: c, Price: max(1, int(float64(Price(cards.Rarity(c)))*s.discount(k))), Sold: s.Bought[s.slot(p, i)] > 0})
-	}
-	return
-}
-
-func (s *Save) slot(p *Place, i int) string { return fmt.Sprintf("%d/%d/%d", p.ID, s.Wins/3, i) }
-
-func (s *Save) Buy(k *Kit, cards Cards, p *Place, i int) error {
-	stock := s.Shop(k, cards, p)
-	if i < 0 || i >= len(stock) || stock[i].Sold {
-		return errors.New("that is not for sale")
-	}
-	if s.Gold < stock[i].Price {
-		return errors.New("you cannot afford that")
-	}
-	s.Gold -= stock[i].Price
-	if s.Bought == nil {
-		s.Bought = map[string]int{}
-	}
-	s.Bought[s.slot(p, i)] = 1
-	s.Cards[stock[i].Card]++
-	return nil
-}
-
 // Sell sells a card that is not in the deck.
 func (s *Save) Sell(cards Cards, name string) error {
 	used := 0
@@ -357,20 +319,6 @@ func (s *Save) Sell(cards Cards, name string) error {
 		delete(s.Cards, name)
 	}
 	s.Gold += Price(cards.Rarity(name)) / 3
-	return nil
-}
-
-const InnPrice = 15
-
-func (s *Save) Rest() error {
-	if s.Life >= s.Max {
-		return errors.New("you are already well rested")
-	}
-	if s.Gold < InnPrice {
-		return errors.New("you cannot afford a room")
-	}
-	s.Gold -= InnPrice
-	s.Life = s.Max
 	return nil
 }
 

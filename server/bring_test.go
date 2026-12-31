@@ -109,10 +109,10 @@ func TestBring(t *testing.T) {
 		t.Errorf("a world of %d with %+v; %+v", o.Size, o.Places, o.Save)
 	}
 	var town struct {
-		Out struct{ Place adventure.Place }
+		Out struct{ Scene adventure.Scene }
 	}
-	if c := ann.do("POST", "/api/adventure/town", map[string]any{"do": "look"}, &town); c != 200 || town.Out.Place.Name != "Ox" {
-		t.Errorf("the town is %d %+v", c, town)
+	if c := ann.do("POST", "/api/adventure/dungeon", map[string]any{"do": "enter"}, &town); c != 200 || town.Out.Scene.Name != "Ox" || !town.Out.Scene.Town {
+		t.Errorf("the town is %d %+v", c, town.Out.Scene.Name)
 	}
 	// Too small a deck starts no duel.
 	small := forgetest.Save("s", map[string]any{"name": "P", "maxLife": 12, "life": 12, "cards": []string{"4 Shock|FDN|[12]"}, "deckCount": 1, "deckName": "Small", "deckCards": []string{"4 Shock|FDN|[12]"}})
@@ -140,7 +140,7 @@ func TestAdventureIsHidden(t *testing.T) {
 	if !a.Adventurer || !a.Adventure || b.Adventurer || b.Adventure {
 		t.Errorf("the admin is told %+v and others %+v", a, b)
 	}
-	for _, p := range []string{"new", "bring", "move", "duel", "town", "deck", "items", "seen"} {
+	for _, p := range []string{"new", "bring", "move", "duel", "town", "stall", "dungeon", "deck", "items", "seen"} {
 		if c := eve.do("POST", "/api/adventure/"+p, map[string]any{"starter": "Green", "hero": "human_m"}, nil); c != 404 {
 			t.Errorf("%s: another gets %d", p, c)
 		}

@@ -12,7 +12,7 @@ import { avatar } from './avatar.js';
 import { admin, adminDraft, adminBrew } from './admin.js';
 import { quitGame, quitLobby, quitPod, withQuit } from './quit.js';
 import { duel } from './duel.js';
-import { overworld } from './map.js';
+import { overworld, spoils } from './map.js';
 import { dungeon } from './dungeon.js';
 import { start, render, go, leave, here } from './router.js';
 
@@ -207,9 +207,10 @@ async function map({ screen, onLeave }) {
   screen(box);
   const { save } = await api('adventure');
   if (save.duel) { await go('/game/' + save.duel.game, { replace: true, back: '/adventure' }); return; } // it has to be finished first
+  if (save.inside?.bout) { await go('/adventure/place/' + save.inside.bout.thing, { replace: true }); return; } // so has a visit to an arena
   const again = () => go('/adventure', { replace: true });
   const to = { onDuel: id => go('/game/' + id, { back: '/adventure' }), onDeck: () => go('/adventure/deck'), onItems: () => go('/adventure/items'), onMenu: () => leave('/') };
-  onLeave(save.inside ? await dungeon(box, { ...to, onWorld: again }) : await overworld(box, { ...to, onTown: () => go('/adventure/town'), onDungeon: again }));
+  onLeave(save.inside ? await dungeon(box, { ...to, onWorld: again, onDeck: town => go(town ? '/adventure/town/deck' : '/adventure/deck'), onPlace: id => go('/adventure/place/' + id) }) : await overworld(box, { ...to, onDungeon: again }));
 }
 
 function game({ screen, onLeave }, id) {
@@ -249,27 +250,76 @@ async function pastGames({ screen }) {
 
 // ---- towns
 
-async function town({ screen, title }) {
-  const act = async body => draw(await api('adventure/town', body));
-  async function draw({ save, out }) {
-    await fetchFaces([...out.shop.map(w => w.card), ...out.goods.flatMap(g => g.about.cards || [])]);
-    title(out.place.name);
+/** A shop, an inn, a spell smith, a shard trader or an arena, inside a town or a dungeon. */
+async function stall({ screen, title }, id) {
+  const wish = { set: '', rarity: '', colors: '', cost: '' };
+  const gold = n => `${n.toLocaleString('en')} gold`, shards = n => `${n} shard${n > 1 ? 's' : ''}`;
+  const send = body => api('adventure/stall', { id: +id, wish, ...body });
+  const act = async (body, said) => {
+    const r = await send(body), got = r.out.got;
+    if (said) toast(said);
+    await draw(r);
+    if (got && (got.cards || got.items || got.gold || got.shards)) await spoils(got, body.do === 'quit' ? 'Your winnings' : 'You open the pack');
+  };
+  const PAGES = {
+    async shop(save, x) {
+      const cards = x.wares.map((w, i) => [w, i]).filter(([w]) => w.kind === 'card'), rest = x.wares.map((w, i) => [w, i]).filter(([w]) => w.kind !== 'card');
+      await fetchFaces([...cards.map(([w]) => w.name), ...Object.values(x.about || {}).flatMap(a => a.cards || [])]);
+      const buy = (w, i) => unless(btn(w.owned ? 'You have one' : w.sold ? 'Sold' : `Buy for ${gold(w.price)}`, () => act({ do: 'buy', slot: i }, `Bought ${w.name}`), '.main'), w.owned || w.sold || w.price > save.gold);
+      return [
+        rest.length > 0 && h('div.things', null, ...rest.map(([w, i]) => w.kind === 'item' ? thing(x.about[w.name], buy(w, i)) :
+          h('article.thing', null, h('header', null, h('h3', null, w.name)), h('p', null, w.kind === 'pack' ? 'A booster pack. You open it at once, and the cards go to your collection.' : 'Your life total grows by 1 for the rest of the adventure.'), h('div.buttons', null, buy(w, i))))),
+        cards.length > 0 && h('div.grid.shop', null, ...cards.map(([w, i]) => h('div.ware', null,
+          cardButton(w.name, { disabled: w.sold || w.price > save.gold, onclick: guard(() => act({ do: 'buy', slot: i }, `Bought ${w.name}`)) }),
+          h('span' + (w.price > save.gold ? '.dear' : ''), null, w.sold ? 'Sold' : gold(w.price))))),
+        !x.wares.length && h('p', null, 'The shelves are empty today.'),
+        h('div.buttons', null, x.fresh > 0 && unless(btn(`Ask for other wares, ${shards(x.fresh)}`, () => act({ do: 'restock' })), x.fresh > (save.shards || 0)), btn('Sell cards', () => go('/adventure/town/deck'))),
+        h('p.muted', null, 'New wares come in after every third duel you win.')];
+    },
+    inn: (save, x) => [h('p', null, save.life < save.max ? 'A warm meal and a bed bring you back to full life.' : 'You are well rested.'),
+      h('div.buttons', null, unless(btn(`Rest for ${gold(x.price)}`, () => act({ do: 'rest' }, 'You are well rested'), '.main'), save.life >= save.max || save.gold < x.price))],
+    shardtrader: (save, x) => [h('p', null, 'Mana shards power what you carry, and pay for new wares in shops.'),
+      h('div.buttons', null, unless(btn(`Buy ${shards(x.trade[0])} for ${gold(x.trade[1])}`, () => act({ do: 'trade' }), '.main'), save.gold < x.trade[1]),
+        unless(btn(`Sell ${shards(x.trade[0])} for ${gold(x.trade[2])}`, () => act({ do: 'trade', shards: true })), (save.shards || 0) < x.trade[0]))],
+    async spellsmith(save, x) {
+      if (x.offer) {
+        await fetchFaces([x.offer.card]);
+        const price = n => x.offer.gold ? gold(Math.floor(x.offer.gold * n)) : shards(Math.floor(x.offer.shards * n));
+        return [h('p', null, 'The smith has made this card. Take it, or leave it for a tenth of the price.'), h('div.grid', null, cardButton(x.offer.card)),
+          h('div.buttons', null, btn(`Take it for ${price(1)}`, () => act({ do: 'take' }, `${x.offer.card} is yours`), '.main'), btn(`Leave it for ${price(0.1)}`, () => act({ do: 'decline' }), '.quiet'))];
+      }
+      const pick = (label, key, options) => h('label', null, label, h('select', { onchange: guard(async e => { wish[key] = e.target.value; await act({ do: 'look' }); }) }, ...options.map(([v, t]) => h('option', { value: v, selected: wish[key] === v }, t))));
+      const paint = l => h('button.dye' + (wish.colors.includes(l) ? '.on' : ''), { type: 'button', 'aria-pressed': String(wish.colors.includes(l)), 'aria-label': { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green', C: 'Colorless' }[l], onclick: guard(async () => {
+        wish.colors = l === 'C' ? (wish.colors === 'C' ? '' : 'C') : [...'WUBRG'].filter(k => k === l ? !wish.colors.includes(l) : wish.colors.includes(k)).join('');
+        await act({ do: 'look' });
+      }) }, ...symbols(`{${l}}`));
+      return [h('p', null, 'The smith makes one card at random from all that fit. The more you ask for, the more it costs.'),
+        h('div.wish', null, pick('Set', 'set', [['', 'Any set'], ...x.sets.map(p => [p.code, p.name])]), pick('Rarity', 'rarity', [['', 'Any rarity'], ['C', 'Common'], ['U', 'Uncommon'], ['R', 'Rare'], ['M', 'Mythic rare']]),
+          pick('Mana value', 'cost', [['', 'Any'], ['0-2', '0 to 2'], ['3-5', '3 to 5'], ['6-8', '6 to 8'], ['9+', '9 or more']]), h('div.dyes', { role: 'group', 'aria-label': 'Exactly these colors' }, ...[...'WUBRGC'].map(paint))),
+        h('p', null, x.fits ? `${x.fits.toLocaleString('en')} card${x.fits > 1 ? 's' : ''} could come out.` : 'No card is like that.'),
+        h('div.buttons', null, unless(btn(`Make one for ${gold(x.fee[0])}`, () => act({ do: 'pull' }), '.main'), !x.fits || save.gold < x.fee[0]), unless(btn(`Make one for ${shards(x.fee[1])}`, () => act({ do: 'pull', shards: true })), !x.fits || (save.shards || 0) < x.fee[1]))];
+    },
+    arena(save, x) {
+      const next = x.field?.at(-1);
+      const fight = async () => { const { out } = await api('adventure/duel', { thing: +id }); await go('/game/' + out.game, { back: '/adventure' }); };
+      return [h('p', null, x.field ? (x.won ? `You won ${x.won} of ${x.rounds} rounds. ` : '') + `${x.field.length > 1 ? `${x.field.length} others are still in it` : 'This is the final'}. Next you meet ${next.name}.`
+        : `${2 ** x.rounds - 1} others fight here besides you. Win ${x.rounds} duels in a row to win it all. You keep the prizes of every round you won, and only the fee is lost.`),
+        h('ol.prizes', null, ...x.prizes.map((l, i) => h('li' + (x.field && i < x.won ? '.won' : ''), null, new Intl.ListFormat('en').format(l)))),
+        x.field && h('p.muted', null, 'Still in: ' + [...x.field.map(f => f.name), 'you'].join(', ') + '.'),
+        h('div.buttons', null, x.field ? btn(`Fight ${next.name}`, fight, '.main') : unless(btn(`Enter for ${gold(x.price)}`, () => act({ do: 'join' }), '.main'), save.gold < x.price),
+          x.field && btn(x.won ? 'Leave with your prizes' : 'Give up', () => act({ do: 'quit' }), '.quiet'))];
+    },
+  };
+  async function draw({ save, out: { stall: x } }) {
+    title(x.name);
+    const inside = x.closed ? [h('p', null, 'It is closed.')] : await PAGES[x.kind](save, x);
     screen(h('div.sheet.wide', null,
-      h('header.bar', null, h('h1', null, out.place.name), h('span', null, `${save.gold} gold · ${save.shards || 0} shards · ${save.life}/${save.max} life`)),
-      h('div.buttons', null,
-        btn('Leave', () => leave('/adventure'), '.main'),
-        save.life < save.max && btn('Rest at the inn, 15 gold', () => act({ do: 'rest' })),
-        btn('Deck and collection', () => go('/adventure/town/deck')), btn('Items', () => go('/adventure/town/items'))),
-      out.goods.length > 0 && h('h2', null, 'Items for sale'),
-      out.goods.length > 0 && h('div.things', null, ...out.goods.map(g => thing(g.about, unless(btn(g.owned ? 'You have one' : `Buy for ${g.price} gold`, async () => { await act({ do: 'item', card: g.name }); toast(`Bought ${g.name}`); }, '.main'), g.owned || g.price > save.gold)))),
-      h('h2', null, 'Cards for sale'),
-      h('div.grid.shop', null, ...out.shop.map((w, i) => {
-        const b = cardButton(w.card, { disabled: w.sold || w.price > save.gold, onclick: guard(async () => { await act({ do: 'buy', slot: i }); toast(`Bought ${w.card}`); }) });
-        return h('div.ware', null, b, h('span' + (w.price > save.gold ? '.dear' : ''), null, w.sold ? 'Sold' : `${w.price} gold`));
-      })),
-      h('p.muted', null, 'The stock changes after every third win.')));
+      h('header.bar', null, h('h1', null, x.name), h('span', null, `${gold(save.gold)} · ${shards(save.shards || 0)} · ${save.life}/${save.max} life`), !x.field && btn(`Back to ${x.place}`, () => leave('/adventure'), '.quiet')),
+      ...inside));
   }
-  await act({ do: 'look' });
+  const first = await send({ do: 'look' });
+  await draw(first);
+  if (first.save.reward) { await spoils(first.save.reward); await api('adventure/seen', {}); }
 }
 
 // ---- items
@@ -300,7 +350,7 @@ async function items({ screen }, up) {
       a.broken && unless(btn(`Repair for ${a.repair} gold`, () => act({ do: 'repair', id: a.id }), '.main'), a.repair > save.gold));
     screen(h('div.sheet.wide', null,
       h('header.bar', null, h('h1', null, 'Items'), h('span', null, `${save.gold} gold · ${save.shards || 0} shards`), btn('Back', () => leave(up), '.quiet')),
-      out.items.length ? null : h('p', null, 'Nothing yet. Towns sell items, and some enemies carry them.'),
+      out.items.length ? null : h('p', null, 'Nothing yet. Shops in towns sell items, and some enemies carry them.'),
       worn.length > 0 && h('h2', null, deck ? `Worn${deck}` : 'Worn'), worn.length > 0 && h('div.things', null, ...worn.map(show)),
       rest.length > 0 && h('h2', null, 'In your bag'), rest.length > 0 && h('div.things', null, ...rest.map(show)),
       out.items.length > 0 && h('p.muted', null, 'Each deck remembers what you wear with it. If you lose a duel, something on your neck, body or feet can crack, and does nothing until it is repaired.')));
@@ -372,10 +422,9 @@ guard(async () => {
     { path: /^\/adventure\/new$/, show: newAdventure, title: 'New adventure' },
     { path: /^\/adventure\/import$/, show: importAdventure, title: 'Import from Forge', up: '/' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
-    { path: /^\/adventure\/town$/, show: town, title: 'Town', up: '/adventure' },
+    { path: /^\/adventure\/place\/(\d+)$/, show: stall, title: 'Shop', up: '/adventure' },
     { path: /^\/adventure\/items$/, show: page => items(page, '/adventure'), title: 'Items', up: '/adventure' },
-    { path: /^\/adventure\/town\/items$/, show: page => items(page, '/adventure/town'), title: 'Items', up: '/adventure' },
-    { path: /^\/adventure\/town\/deck$/, show: page => deckScreen(page, '/adventure/town', true), title: 'Deck', up: '/adventure' },
+    { path: /^\/adventure\/town\/deck$/, show: page => deckScreen(page, '/adventure', true), title: 'Deck', up: '/adventure' },
   ], signIn);
   if (q.has('welcome')) rename((await api('me')).name, 'Welcome');
   if (q.get('signin') === 'failed') toast('Signing in with Google did not work. Please try again.');

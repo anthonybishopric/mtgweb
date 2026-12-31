@@ -59,10 +59,22 @@ type Thing struct {
 	Effect                *Effect
 	NoFloorEffect         bool
 	Defeat                []Dialog // what comes after it was beaten
+	// Of shops: the lists that one is chosen from, the common ones first. A stall that
+	// changes has only the first.
+	Shops     [4][]string
+	NoRestock bool
+	Arena     *Arena
 	// Of anything.
 	Reward []Reward
 	Talk   []Dialog
 	Sprite string
+}
+
+// Arena is where one fights several enemies in turn.
+type Arena struct {
+	EnemyPool        []string
+	Rounds, EntryFee int
+	Rewards          [][]Reward // for each round that was won
 }
 
 // Step is a part of the way that an enemy goes: a place to go to or a time to wait.
@@ -445,10 +457,27 @@ func (p *Plane) thing(f *Floor, dir string, o *tmxObject) (*Thing, string) {
 		if v["spawn.Normal"] == "false" {
 			return nil, ""
 		}
-	case "entry", "portal", "dialog", "inn", "exit", "shop":
+	case "entry", "portal", "dialog", "inn", "exit", "shop", "spellsmith", "shardtrader":
+	case "arena":
+		if a := new(Arena); reads("arena", a) {
+			t.Arena = a
+		}
+	case "RotatingShop", "Rotating":
+		kind, t.Kind = "Rotating", "Rotating"
 	default:
 		return nil, ""
 	}
+	for i, k := range []string{"commonShopList", "uncommonShopList", "rareShopList", "mythicShopList"} {
+		if kind == "Rotating" && i == 0 {
+			k = "rotation"
+		}
+		for _, n := range strings.Split(v[k], ",") {
+			if n = strings.Join(strings.Fields(n), ""); n != "" {
+				t.Shops[i] = append(t.Shops[i], n)
+			}
+		}
+	}
+	t.NoRestock = v["noRestock"] == "true"
 	t.Sprite = v["sprite"]
 	if path.Base(o.Template) == "gate.tx" {
 		t.Sprite = "gate"
@@ -476,6 +505,11 @@ func (p *Plane) thing(f *Floor, dir string, o *tmxObject) (*Thing, string) {
 		if e := new(Effect); reads("effect", e) {
 			t.Effect = e
 		}
+	}
+	switch kind {
+	case "shop", "Rotating", "inn", "spellsmith", "shardtrader", "arena":
+		// Some doors end a hair behind the wall they are in.
+		t.Rect = Rect{t.X - 2, t.Y - 2, t.W + 4, t.H + 4}
 	}
 	return t, v["waypoints"]
 }

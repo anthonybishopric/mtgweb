@@ -373,7 +373,7 @@ func TestCheating(t *testing.T) {
 	if c := b.do("POST", "/api/adventure/duel", map[string]any{"roam": -1}, nil); c != 422 {
 		t.Errorf("fighting a boss from afar: %d", c)
 	}
-	if c := b.do("POST", "/api/adventure/town", map[string]any{"do": "rest"}, nil); c != 422 {
+	if c := b.do("POST", "/api/adventure/stall", map[string]any{"do": "rest"}, nil); c != 422 {
 		t.Errorf("resting in the wild: %d", c)
 	}
 }

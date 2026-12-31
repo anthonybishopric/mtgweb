@@ -22,6 +22,7 @@ type Inside struct {
 	Slain []int   `json:"slain,omitempty"` // enemies that come back when this floor is entered again
 	Awake []int   `json:"awake,omitempty"` // what was woken or opened on this floor
 	Talk  *Talk   `json:"talk,omitempty"`  // a dialog that waits for an answer
+	Bout  *Bout   `json:"bout,omitempty"`  // an arena
 	Fight int     `json:"fight,omitempty"` // an enemy that a dialog has angered
 }
 
@@ -42,6 +43,7 @@ type Done struct {
 type Foe struct {
 	Thing int    `json:"thing"`
 	Name  string `json:"name,omitempty"`
+	Arena bool   `json:"arena,omitempty"`
 }
 
 func floorKey(place int, name string) string { return strconv.Itoa(place) + "|" + name }
@@ -66,17 +68,20 @@ func (w *World) place(id int) *Place {
 	return nil
 }
 
-// site is what Forge has for a dungeon or castle.
+// site is what Forge has for a dungeon, castle or town.
 func (k *Kit) site(p *Place) (forge.Site, bool) {
 	t := p.Type
 	if t == "" && p.Kind == "castle" {
 		t = colorNames[p.Biome] + " Castle"
 	}
+	if t == "" && p.town() {
+		t = k.town(p)
+	}
 	x, ok := k.Sites[t]
 	return x, ok && x.Map != ""
 }
 
-// Enter goes into the dungeon or castle that the player is at.
+// Enter goes into the town, dungeon or castle that the player is at.
 func (s *Save) Enter(w *World, k *Kit) error {
 	if s.Duel != nil {
 		return errors.New("you are in a duel")
@@ -85,7 +90,7 @@ func (s *Save) Enter(w *World, k *Kit) error {
 		return nil
 	}
 	p := s.here(w)
-	if p == nil || p.Kind != "dungeon" && p.Kind != "castle" {
+	if p == nil {
 		return errors.New("there is no way in here")
 	}
 	x, ok := k.site(p)
@@ -222,6 +227,7 @@ type Turn struct {
 	Floor  bool    `json:"floor,omitempty"` // or on another floor
 	Reward *Reward `json:"reward,omitempty"`
 	Text   string  `json:"text,omitempty"`
+	Open   int     `json:"open,omitempty"` // a shop or the like, which has its own page
 }
 
 // Touch is what happens when the player walks into something.
@@ -229,6 +235,9 @@ func (s *Save) Touch(k *Kit, cards Cards, id int) (*Turn, error) {
 	out := &Turn{}
 	if s.Inside == nil || s.Duel != nil {
 		return nil, errors.New("you are not in a dungeon")
+	}
+	if s.Inside.Bout != nil {
+		return nil, errBout
 	}
 	if s.Inside.Talk != nil {
 		return out, nil
@@ -243,7 +252,7 @@ func (s *Save) Touch(k *Kit, cards Cards, id int) (*Turn, error) {
 		return out, nil // somebody was quicker, such as an earlier message
 	}
 	// Enemies walk about in the browser; everything else stays where it is.
-	if r := feet(s.Inside.X, s.Inside.Y); t.Kind != "enemy" && !t.Hits(forge.Rect{X: r.X - 48, Y: r.Y - 48, W: r.W + 96, H: r.H + 96}) {
+	if t.Kind != "enemy" && !s.near(t) {
 		return nil, errors.New("that is too far away")
 	}
 	switch t.Kind {
@@ -262,9 +271,8 @@ func (s *Save) Touch(k *Kit, cards Cards, id int) (*Turn, error) {
 	case "exit":
 		s.Leave()
 		out.Left = true
-	case "inn":
-		s.Life = max(s.Life, s.Max)
-		out.Text = "You rest until your wounds are healed"
+	case "shop", "Rotating", "inn", "spellsmith", "shardtrader", "arena":
+		out.Open = id
 	case "reward":
 		s.done().Gone = append(s.done().Gone, id)
 		out.Reward = &Reward{Won: true}
@@ -494,6 +502,24 @@ func (s *Save) act(k *Kit, cards Cards, f *forge.Floor, t *forge.Thing, a *forge
 	set(&s.Flags, a.SetCharacterFlag, a.AdvanceCharacterFlag)
 }
 
+// pool is every card that a reward can be.
+func (k *Kit) pool(cards Cards, x forge.Reward) (out []string) {
+	if x.CardName != "" {
+		if c := k.Card(x.CardName); c != "" && cards.Rarity(c) != "" {
+			out = append(out, c)
+		}
+		return
+	}
+	if x.Type != "Union" {
+		return cards.Find(x)
+	}
+	for _, u := range x.CardUnion {
+		u.Type = ""
+		out = append(out, k.pool(cards, u)...)
+	}
+	return
+}
+
 // grant gives rewards, and writes them down in r.
 func (s *Save) grant(k *Kit, cards Cards, l []forge.Reward, r *Reward) {
 	for _, x := range l {
@@ -516,23 +542,9 @@ func (s *Save) grant(k *Kit, cards Cards, l []forge.Reward, r *Reward) {
 			r.Gold += n
 			s.Gold += n
 		case "card", "randomCard", "":
-			if x.CardName != "" {
-				if c := k.Card(x.CardName); c != "" && cards.Rarity(c) != "" {
-					take([]string{c})
-				}
-				break
-			}
-			take(cards.Find(x))
+			take(k.pool(cards, x))
 		case "Union":
-			var from []string
-			for _, u := range x.CardUnion {
-				if u.CardName == "" {
-					from = append(from, cards.Find(u)...)
-				} else if c := k.Card(u.CardName); c != "" && cards.Rarity(c) != "" {
-					from = append(from, c)
-				}
-			}
-			take(from)
+			take(k.pool(cards, x))
 		case "cardPackShop": // a booster, which is opened at once
 			for range max(n, 1) {
 				for _, p := range []struct {
@@ -568,6 +580,11 @@ func (s *Save) Opponent(d *Data, w *World, k *Kit, id int) (name string, e Enemy
 	f, err := k.Floor(s.Inside.Map)
 	if err != nil {
 		return
+	}
+	if b := s.Inside.Bout; b != nil && b.Thing == id && len(b.Field) > 0 {
+		name = b.Field[len(b.Field)-1]
+		me, foe = s.Sides(k)
+		return name, d.Enemies[name], me, foe, nil
 	}
 	t := s.thing(f, id)
 	if t == nil || t.Kind != "enemy" || s.Inside.Fight != id {
@@ -662,6 +679,7 @@ type (
 		Talk    *Speech  `json:"talk,omitempty"`
 		Fight   int      `json:"fight,omitempty"`
 		Effects []string `json:"effects,omitempty"`
+		Town    bool     `json:"town,omitempty"`
 	}
 	Speech struct {
 		Who     string   `json:"who,omitempty"`
@@ -701,7 +719,7 @@ func (s *Save) Scene(d *Data, w *World, k *Kit, all bool) (*Scene, error) {
 	}
 	c := &Scene{Map: f.Map, W: f.W, H: f.H, Things: []Actor{}, Fight: s.Inside.Fight}
 	if p := w.place(s.Inside.Place); p != nil {
-		c.Name = p.Name
+		c.Name, c.Town = p.Name, p.town()
 	}
 	if all {
 		c.Look = f.Look
@@ -716,6 +734,7 @@ func (s *Save) Scene(d *Data, w *World, k *Kit, all bool) (*Scene, error) {
 			}
 		}
 	}
+	trades := s.Trades(k, f)
 	for _, t := range f.Things {
 		if !s.there(t) {
 			continue
@@ -743,8 +762,14 @@ func (s *Save) Scene(d *Data, w *World, k *Kit, all bool) (*Scene, error) {
 			if len(t.Reward) > 0 {
 				a.Name = cmp.Or(t.Reward[0].Type, "card")
 			}
-		case "shop":
-			continue // nobody is there yet
+		case "shop", "Rotating":
+			x, ok := trades[t.ID]
+			if !ok {
+				continue
+			}
+			a.Kind, a.Name = "shop", x.Shop.Title()
+		case "arena", "inn", "spellsmith", "shardtrader":
+			a.Name, a.Still = services[t.Kind], t.Kind == "arena" && t.Arena == nil
 		case "dialog":
 			a.Name = t.Sprite
 		}

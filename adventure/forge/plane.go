@@ -1,6 +1,7 @@
 package forge
 
 import (
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"io/fs"
@@ -112,18 +113,32 @@ type Reward struct {
 	// Which cards, of a random one.
 	Editions, SubTypes, SuperTypes, CardTypes []string
 	CardUnion                                 []Reward // any of these
+	CardText                                  string   // an expression that its text has to match
+	ColorType                                 string   // MonoColor, MultiColor or Colorless
+	MatchAllColors                            string   // "true": it has to have all of Colors
+	// Of shops: the years that packs are from, and cards from a deck or with a hint of Forge's.
+	StartDate, EndDate int
+	SourceDeck         string
+	DeckNeeds          []string
 }
 
-// Shops are what each kind of shop sells.
-func (p *Plane) Shops() (map[string][]Reward, error) {
-	var l []struct {
-		Name    string
-		Rewards []Reward
-	}
+// Shop is a kind of shop.
+type Shop struct {
+	Name, Description string
+	Unlimited         bool // nothing sells out
+	Rewards           []Reward
+}
+
+// Title is what stands on its sign.
+func (s *Shop) Title() string { return cmp.Or(s.Description, s.Name) }
+
+// Shops are all kinds, by name.
+func (p *Plane) Shops() (map[string]*Shop, error) {
+	var l []*Shop
 	err := p.JSON("world/shops.json", &l)
-	out := map[string][]Reward{}
+	out := map[string]*Shop{}
 	for _, x := range l {
-		out[x.Name] = x.Rewards
+		out[x.Name] = x
 	}
 	return out, err
 }

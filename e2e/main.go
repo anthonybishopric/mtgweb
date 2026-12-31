@@ -600,8 +600,80 @@ func adventure(where string) {
 	at("/adventure", `document.querySelector('.world')`)
 	broughtOver()
 	inside()
+	capital()
 	click("Menu")
 	at("/", `document.querySelector('.home .menu')`)
+}
+
+// tap touches the closest shop or the like on the map of a town, however far it is.
+func tap(kind string) {
+	js(`fetch('/api/adventure/dungeon',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"do":"look"}'}).then(r=>r.json()).then(a=>{
+		const i=a.save.inside,d=t=>Math.hypot(t.x+t.w/2-i.x,t.y+t.h/2-i.y),t=a.out.scene.things.filter(t=>t.kind==='` + kind + `').sort((a,b)=>d(a)-d(b))[0];
+		const c=document.querySelector('.world'),r=c.getBoundingClientRect(),z=Math.max(2,Math.round(Math.min(r.width,r.height)/240));
+		const at={clientX:r.left+r.width/2+(t.x+t.w/2-i.x)*z,clientY:r.top+r.height/2+(t.y+t.h/2-i.y)*z,bubbles:true,pointerId:1};c.setPointerCapture=()=>{};c.dispatchEvent(new PointerEvent('pointerdown',at))});1`)
+}
+
+// capital looks into the spell smith's, trades shards, and fights a round in the arena.
+func capital() {
+	click("Menu")
+	at("/", `document.querySelector('.home')?.textContent.includes('Import from Forge')`)
+	click("Import from Forge")
+	wait(`document.querySelector('#save')`)
+	bring(forgetest.Save("quick save", map[string]any{
+		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 7, "isFemale": false, "gold": 5000, "shards": 56, "life": 20, "maxLife": 20,
+		"cards": []string{"4 Shock|FDN|[12]"}, "deckCount": 1, "selectedDeckIndex": 0, "deckName": "Burn", "deckCards": []string{"4 Shock|FDN|[12]", "40 Mountain|FDN|[280]"},
+		"worldPosX": []float32{160}, "worldPosY": []float32{16 * 180},
+	}, forgetest.World(200, forgetest.Place{Name: "Plains Capital", Label: "Ox", X: 160, Y: 16 * 180}, forgetest.Place{Name: "White Castle", Label: "White Castle", X: 100, Y: 16 * 170})))
+	wait(`/5,000 gold/.test(document.querySelector('[role=status]').textContent)`)
+	js(`window.confirm=()=>true`)
+	click("Play on with this character")
+	wait(`/Enter Ox/.test(document.querySelector('.enter')?.textContent)`)
+	js(`document.querySelector('.enter').click()`)
+	back := func() {
+		js(`[...document.querySelectorAll('.bar button')].find(b=>/Back to/.test(b.textContent)).click()`)
+		at("/adventure", `document.querySelector('.under .floorname')`)
+		time.Sleep(700 * time.Millisecond)
+	}
+	wait(`document.querySelector('.under .floorname')`)
+	time.Sleep(700 * time.Millisecond)
+	shot("capital")
+	tap("shardtrader")
+	at("/adventure/place/", `/Shard trader/.test(document.querySelector('.bar h1')?.textContent)`)
+	click("Buy 5 shards for 100 gold")
+	wait(`/4,900 gold · 61 shards/.test(document.querySelector('.bar').textContent)`)
+	shot("trader")
+	back()
+	tap("spellsmith")
+	at("/adventure/place/", `document.querySelector('.dye')`)
+	js(`document.querySelectorAll('.dye')[4].click()`)
+	wait(`document.querySelectorAll('.dye.on').length===1`)
+	time.Sleep(300 * time.Millisecond)
+	shot("smith")
+	js(`[...document.querySelectorAll('button')].find(b=>/^Make one for .* gold/.test(b.textContent)).click()`)
+	wait(`[...document.querySelectorAll('button')].some(b=>/^Take it for/.test(b.textContent))`)
+	time.Sleep(time.Second)
+	shot("smith-card")
+	js(`[...document.querySelectorAll('button')].find(b=>/^Take it for/.test(b.textContent)).click()`)
+	wait(`document.querySelector('.dye')`)
+	back()
+	tap("arena")
+	at("/adventure/place/", `document.querySelector('.prizes')`)
+	click("Enter for 100 gold")
+	wait(`[...document.querySelectorAll('button')].some(b=>/^Fight /.test(b.textContent))`)
+	shot("arena")
+	js(`[...document.querySelectorAll('button')].find(b=>/^Fight /.test(b.textContent)).click()`)
+	at("/game/", `document.querySelector('.prompt')`)
+	duel("arena-duel")
+	wait(`document.querySelector('dialog')&&/arena|next round/.test(document.querySelector('dialog').textContent)`)
+	shot("arena-after")
+	js(`document.querySelector('dialog .main').click()`)
+	time.Sleep(500 * time.Millisecond)
+	if js(`location.pathname`) != "/adventure" {
+		js(`[...document.querySelectorAll('button')].find(b=>/^(Leave with|Give up)/.test(b.textContent)).click()`)
+		wait(`[...document.querySelectorAll('.bar button')].some(b=>/Back to/.test(b.textContent))`)
+		js(`document.querySelector('dialog')?.close()`)
+		back()
+	}
 }
 
 // inside brings a character over who stands before a dungeon, walks in, talks to somebody,
@@ -723,11 +795,27 @@ func broughtOver() {
 	shot("items-map")
 	wait(`!document.querySelector('.enter').hidden`)
 	js(`document.querySelector('.enter').click()`)
-	at("/adventure/town", `document.querySelector('.things .thing')`)
+	wait(`document.querySelector('.under .floorname')`)
+	time.Sleep(time.Second)
+	shot("town")
+	// A tap on the closest shop walks there and opens it.
+	tap("shop")
+	at("/adventure/place/", `document.querySelector('.sheet .bar h1')`)
 	time.Sleep(500 * time.Millisecond)
-	shot("items-town")
+	shot("shop")
+	reload()
+	at("/adventure/place/", `document.querySelector('.sheet .bar .quiet')`)
+	js(`[...document.querySelectorAll('.bar button')].find(b=>/Back to/.test(b.textContent)).click()`)
+	at("/adventure", `document.querySelector('.under .floorname')`)
+	time.Sleep(700 * time.Millisecond)
+	at("/adventure", `document.querySelector('.under .floorname')`)
+	click("Inn")
+	at("/adventure/place/", `/Inn/.test(document.querySelector('.bar h1')?.textContent)`)
+	shot("inn")
+	js(`[...document.querySelectorAll('.bar button')].find(b=>/Back to/.test(b.textContent)).click()`)
+	at("/adventure", `document.querySelector('.under .floorname')`)
 	click("Leave")
-	at("/adventure", `document.querySelector('.world')`)
+	wait(`document.querySelector('.world')&&!document.querySelector('.under')`)
 	js(`(()=>{fetch('/api/adventure').then(r=>r.json()).then(a=>fetch('/api/adventure/duel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roam:a.save.roam[0].id,x:a.save.x,y:a.save.y})})).then(()=>1);return 1})()`)
 	time.Sleep(time.Second)
 	reload()

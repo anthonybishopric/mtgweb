@@ -250,6 +250,92 @@ func TestCastles(t *testing.T) {
 	}
 }
 
+// Every town has its shops and the rest, each of which can be reached and has something to offer.
+func TestTowns(t *testing.T) {
+	h := newHost(t)
+	k, cards := h.s.kit, cardInfo{h.s}
+	shops := map[string]bool{}
+	kinds := map[string]int{}
+	for biome := range h.s.world.Biomes {
+		for id := range 5 {
+			kind := "town"
+			if id == 4 {
+				kind = "capital"
+			}
+			w := &adventure.World{Places: []adventure.Place{{ID: id, Kind: kind, Name: "Ox", Biome: biome, X: 9, Y: 9}}}
+			s := walker(h)
+			s.Seed = uint64(biome*10 + id)
+			if !enter(t, h, s, w, &w.Places[0]) {
+				continue
+			}
+			f, _ := k.Floor(s.Inside.Map)
+			can := reach(f, s.Inside.X, s.Inside.Y)
+			c, err := s.Scene(h.s.world, w, k, false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			open := 0
+			for _, a := range c.Things {
+				switch a.Kind {
+				case "shop", "inn", "spellsmith", "shardtrader", "arena":
+				default:
+					continue
+				}
+				kinds[a.Kind]++
+				if !can(forge.Rect{X: a.X, Y: a.Y, W: a.W, H: a.H}) {
+					t.Errorf("%s: %s %q cannot be reached", f.Map, a.Kind, a.Name)
+				}
+				s.Inside.X, s.Inside.Y = a.X+a.W/2, a.Y+a.H
+				turn, err := s.Touch(k, cards, a.ID)
+				if err != nil || turn.Open != a.ID {
+					t.Fatalf("%s: %+v %v", a.Name, turn, err)
+				}
+				f, x, err := s.At(w, k, a.ID)
+				if err != nil {
+					t.Fatal(err)
+				}
+				l := s.Stall(h.s.world, w, k, cards, f, x, adventure.Wish{Rarity: "R", Colors: "G"})
+				switch a.Kind {
+				case "shop":
+					open++
+					if len(l.Wares) == 0 {
+						t.Errorf("%s has nothing", l.Name)
+					}
+					if shops[l.Name] = true; !slices.EqualFunc(l.Wares, s.Stock(k, cards, x, s.Trades(k, f)[x.ID]), func(a, b adventure.Ware) bool { return a == b }) {
+						t.Errorf("%s does not keep its stock", l.Name)
+					}
+				case "spellsmith":
+					if l.Fits < 1000 || len(l.Sets) < 50 {
+						t.Errorf("a smith with %d cards and %d sets", l.Fits, len(l.Sets))
+					}
+				case "arena":
+					if l.Closed {
+						t.Logf("%s: the arena is closed: %v", f.Map, f.Wrong)
+					} else if len(l.Prizes) != l.Rounds {
+						t.Errorf("%s: %+v", f.Map, l)
+					}
+				}
+			}
+			if open < 5 {
+				t.Errorf("%s has %d shops", f.Map, open)
+			}
+		}
+	}
+	t.Logf("%v, %d kinds of shops", kinds, len(shops))
+	none := 0
+	for n, x := range k.Shops {
+		s := walker(h)
+		s.Inside = &adventure.Inside{}
+		if len(s.Stock(k, cards, &forge.Thing{}, adventure.Trade{Shop: x})) == 0 {
+			none++
+			t.Logf("%s sells nothing here", n)
+		}
+	}
+	if none > 12 {
+		t.Errorf("%d shops sell nothing", none)
+	}
+}
+
 // What was done in dungeons comes along from real saves.
 func TestBringDungeons(t *testing.T) {
 	files, _ := filepath.Glob(os.Getenv("SAVES") + "/*.sav")

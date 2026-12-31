@@ -37,13 +37,14 @@ func flat() (*Data, *World, *Kit) {
 	} {
 		k.Items[x.Name] = x
 	}
-	sells := func(l ...string) (out []forge.Reward) {
+	sells := func(l ...string) *forge.Shop {
+		out := &forge.Shop{}
 		for _, n := range l {
-			out = append(out, forge.Reward{Type: "item", ItemName: n})
+			out.Rewards = append(out.Rewards, forge.Reward{Type: "item", ItemName: n})
 		}
-		return
+		return out
 	}
-	k.Shops = map[string][]forge.Reward{"WhiteEquipment": sells("Boots", "Book"), "WhiteItems": sells("White rune")}
+	k.Shops = map[string]*forge.Shop{"WhiteEquipment": sells("Boots", "Book"), "WhiteItems": sells("White rune")}
 	k.Spoils = map[string][]forge.Reward{"Rat": {{Type: "shards", Probability: 1, Count: 3}, {Type: "life", Probability: 1, Count: 1}, {Type: "item", Probability: 1, Count: 1, ItemName: "Key"}}}
 	return d, w, k
 }
@@ -52,8 +53,10 @@ type noCards struct{}
 
 func (noCards) Find(forge.Reward) []string { return []string{"Bear"} }
 
-func (noCards) Rarity(string) string { return "C" }
-func (noCards) Pool(string) []string { return []string{"Bear"} }
+func (noCards) Fits(Wish) []string    { return []string{"Bear"} }
+func (noCards) Packs(int, int) []Pack { return nil }
+func (noCards) Rarity(string) string  { return "C" }
+func (noCards) Pool(string) []string  { return []string{"Bear"} }
 func hero(names ...string) *Save {
 	s := &Save{X: 100, Y: 100, Life: 10, Max: 20, Gold: 1000, Shards: 20, Cards: map[string]int{}, Deck: []string{"Plains"}, Moved: time.Now()}
 	for _, n := range names {
@@ -198,21 +201,5 @@ func TestSpoils(t *testing.T) {
 	s.Gold = 400
 	if err := s.Repair(k, id); err != nil || s.Gold != 0 || s.Pace(k) != 2 {
 		t.Error(err, s.Gold)
-	}
-}
-
-func TestGoods(t *testing.T) {
-	_, w, k := flat()
-	s := hero()
-	l := s.Goods(k, &w.Places[0])
-	if len(l) != 2 { // the book does not work here
-		t.Fatal(l)
-	}
-	if err := s.BuyItem(k, &w.Places[0], "Boots"); err != nil || s.Gold != 0 || !s.has("Boots") {
-		t.Error(err, s.Gold)
-	}
-	s.Gold = 5000
-	if s.BuyItem(k, &w.Places[0], "Boots") == nil || s.BuyItem(k, &w.Places[0], "Book") == nil {
-		t.Error("bought what is not for sale")
 	}
 }
