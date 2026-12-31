@@ -1633,3 +1633,178 @@ Skrelv, Defector Mite; me field Skrelv, Defector Mite + Grizzly Bears; foe field
 Sungold Sentinel; me field Sungold Sentinel + Ornithopter + Grizzly Bears; foe field Hill Giant; do Sungold Sentinel: ~ red; clash; foe life 17
 # A search that puts the card on top of the library is a search too.
 Vampiric Tutor; foe field Ob Nixilis, Unshackled; me field Grizzly Bears; me lib Shock; do ~ Shock; me life 8
+# It returns those that die with it, a creature that can fly doesn't return, nor does a token.
+Luminous Broodmoth; me field Luminous Broodmoth + Grizzly Bears + Serra Angel; me hand Wrath of God; do Wrath of God; me field Grizzly Bears; Grizzly Bears has Flying; me grave Serra Angel; me grave Luminous Broodmoth
+Luminous Broodmoth; me field Luminous Broodmoth; me hand Dragon Fodder + Pyroclasm; do Dragon Fodder; do Pyroclasm; me tokens 0
+# Two of all the cards in the hand go back.
+Brainsurge; me hand Forest*2; do ~ Forest ~ Forest; me hand 4; me lib Forest 2
+# They return as it leaves; counters and tokens don't.
+Grasp of Fate; foe field Hill Giant; me hand Disenchant; do ~ Hill; foe exile Hill Giant; do Disenchant > Grasp; foe field Hill Giant
+# It is what it copies, an Aura on what it is put on.
+Mirrormade; me field Sol Ring; do ~ Yes ~ Sol Ring; can Sol Ring: Add; me grave Mirrormade 0; me field Mirrormade
+Mirrormade; me field Grizzly Bears; me hand Rancor; do Rancor > Grizzly; do Mirrormade ~ Rancor ~ Grizzly; Grizzly Bears is 6/2
+Mirrormade; me field Glorious Anthem + Grizzly Bears; me hand Mirrormade*2; do Mirrormade ~ Anthem; do Mirrormade ~ Mirrormade; Grizzly Bears is 5/5
+# Each lowers generic mana by one, no color of it, and once for a spell that is both colors.
+Nightscape Familiar; poor; me field Nightscape Familiar + Island*2; me hand Divination; can Divination
+Nightscape Familiar; poor; me field Nightscape Familiar*2 + Island; me hand Divination + Counterspell; can Divination; cannot Counterspell
+Nightscape Familiar; poor; me field Nightscape Familiar + Island + Mountain + Forest; me hand Prophetic Bolt + Electrolyze; cannot Prophetic Bolt; can Electrolyze
+Nightscape Familiar; me field Nightscape Familiar; me hand Terminate + Shock; do Nightscape Familiar:; do Shock > Nightscape; me field Nightscape Familiar; Nightscape Familiar tapped
+Concealed Courtyard; me field Forest*2; do; Concealed Courtyard untapped
+Concealed Courtyard; me field Forest*3; do; Concealed Courtyard tapped
+# X counts on the stack.
+Up the Beanstalk; me field Up the Beanstalk; me hand Blaze*2; do Blaze > 4 > Bob; me hand 2; do Blaze > 3 > Bob; me hand 1
+# The copy keeps X and isn't cast.
+Flare of Duplication; me field Guttersnipe; me hand Blaze; push Blaze > 3 > Bob; do Flare of Duplication ~ Blaze ~ No; foe life 10
+Flare of Duplication; poor; me field Goblin Piker + Forest; me hand Ornithopter; push Ornithopter; cannot Flare of Duplication
+# Every creature's counters double as it attacks.
+Kalonian Hydra; me hand Walking Ballista; do; do Walking Ballista > 1; Kalonian Hydra is 4/4; to foe upkeep; to main; attack; Kalonian Hydra is 8/8; Walking Ballista counters P1P1 2
+# Three different powers are needed to cast creatures from the top; lands always.
+Augur of Autumn; me field Augur of Autumn; me lib Forest; can Forest; do Forest; me field Forest
+Augur of Autumn; me field Augur of Autumn + Llanowar Elves + Elvish Mystic + Hill Giant; me lib Grizzly Bears; can Grizzly Bears; to combat; cannot Grizzly Bears
+Augur of Autumn; me field Augur of Autumn + Grizzly Bears + Hill Giant; me lib Grizzly Bears; cannot Grizzly Bears
+Augur of Autumn; me field Augur of Autumn + Llanowar Elves + Hill Giant; me lib Shock; cannot Shock
+# X is counted once, itself included, and those that come later get nothing.
+Moonshaker Cavalry; me field Grizzly Bears; me hand Ornithopter; do; Grizzly Bears is 4/4; Grizzly Bears has Flying; Moonshaker Cavalry is 8/8; do Ornithopter; Ornithopter is 0/2; Grizzly Bears is 4/4
+# A nontoken creature is a card; not itself.
+Grim Haruspex; me field Grim Haruspex + Grizzly Bears; me hand Wrath of God; do Wrath of God; me hand 1
+Grim Haruspex; me field Grim Haruspex; me hand Dragon Fodder + Shock; do Dragon Fodder; do Shock > Goblin; me hand 0
+# Red mana stays, over phases, until Electro leaves; then X is chosen as the ability resolves.
+Electro, Assaulting Battery; poor; me field Electro, Assaulting Battery + Mountain; do Mountain: Add; to main2; me pool R; to foe main; me pool R
+Electro, Assaulting Battery; me field Electro, Assaulting Battery; me hand Murder; do Murder > Electro ~ Yes ~ 2 ~ Bob; foe life 18
+# A star is worked out in the library too.
+Recruiter of the Guard; me lib Tarmogoyf; do ~ Yes ~ Tarmogoyf; me hand Tarmogoyf
+Recruiter of the Guard; me lib Hill Giant; do ~ Yes ~ Hill; me hand Hill Giant 0
+# A creature that got its reach from it goes on blocking; without a counter there is no trample.
+Sphere Grid; me field Sphere Grid + Grizzly Bears; attack; Grizzly Bears is 3/3; foe life 18
+# Untapped only with a Swamp there already; X is 0 when nothing died.
+Spymaster's Vault; me field Swamp; do; Spymaster's Vault untapped
+Spymaster's Vault; me field Forest; do; Spymaster's Vault tapped
+Spymaster's Vault; me field Spymaster's Vault + Grizzly Bears + Llanowar Elves; me hand Shock + Forest; do Shock > Llanowar; do Spymaster's Vault: {B} > Grizzly ~ Forest; me hand 1; Grizzly Bears is 2/2
+Spymaster's Vault; me field Spymaster's Vault + Grizzly Bears + Llanowar Elves; me hand Shock + Divination; do Shock > Llanowar; do Spymaster's Vault: {B} > Grizzly ~ Divination; Grizzly Bears is 3/3
+# Damage as counters; more than one infect does nothing more.
+Triumph of the Hordes; me field Grizzly Bears; do; attack; foe life 20; foe poison 3
+Triumph of the Hordes; me field Glistener Elf; foe field Craw Wurm; do; clash; foe poison 0; Craw Wurm is 4/2
+# Two damage before the spell resolves.
+Fiery Inscription; me field Fiery Inscription; me hand Divination; foe hand Counterspell; push Divination; foe do Counterspell; foe life 18
+# Twice as many of every kind of token.
+Exalted Sunborn; me field Exalted Sunborn; me hand Dragon Fodder + Thraben Inspector; do Dragon Fodder; me tokens 4; do Thraben Inspector; me tokens 6
+# The Spawn comes even if the spell is countered, and is colorless itself.
+Glaring Fleshraker; me field Glaring Fleshraker; me hand Sol Ring; foe hand Counterspell; push Sol Ring; foe do Counterspell; me tokens 1; foe life 19
+Glaring Fleshraker; me field Glaring Fleshraker; me hand Ornithopter; do Ornithopter; me tokens 1; foe life 18
+# Lands and X count as 0.
+Twilight Prophet; me field Twilight Prophet + Forest*9; me lib Forest; to upkeep; me life 20; me hand Forest
+Twilight Prophet; me field Twilight Prophet + Forest*9; me lib Craw Wurm; to upkeep; me life 26; foe life 14
+Twilight Prophet; me field Twilight Prophet + Forest*8; me lib Craw Wurm; to upkeep; me life 20; me hand 0
+# Ten Treasures at upkeep win; a creature that dies along with it still pays.
+Revel in Riches; me field Revel in Riches + Pearl Medallion; foe field Grizzly Bears; me hand Shock; do Shock > Grizzly; me tokens 1
+Revel in Riches; me field Revel in Riches; foe field Grizzly Bears*10; me hand Pyroclasm; do Pyroclasm; me tokens 10; to upkeep; me won
+Revel in Riches; me field Revel in Riches; foe field Grizzly Bears*9; me hand Pyroclasm; do Pyroclasm; me tokens 9; to upkeep; me tokens 9
+Revel in Riches; me field Revel in Riches; foe field Grizzly Bears; me hand Planar Cleansing; do Planar Cleansing; me tokens 1
+# It lasts two turns, longer when its counters are proliferated.
+Dreamtide Whale; do; Dreamtide Whale counters TIME 2; to upkeep; Dreamtide Whale counters TIME 1; to foe upkeep; to upkeep; me grave Dreamtide Whale
+Dreamtide Whale; me hand Shock; do; do Shock > Bob ~ Whale; Dreamtide Whale counters TIME 3
+# It comes back as an enchantment only, and only if it was a creature; a token copy doesn't.
+Enduring Courage; me field Enduring Courage; me hand Murder*2 + Grizzly Bears; do Murder > Courage; me field Enduring Courage; Enduring Courage is Enchantment; cannot Murder; do Grizzly Bears; Grizzly Bears is 4/2; Grizzly Bears has Haste
+Enduring Courage; me field Enduring Courage; me hand Murder + Disenchant; do Murder > Courage; do Disenchant > Courage; me grave Enduring Courage
+# The highest mana value goes, a planeswalker too.
+Soul Shatter; foe field Grizzly Bears + Craw Wurm + Hill Giant; do; foe grave Craw Wurm; foe field Hill Giant
+Soul Shatter; foe field Grizzly Bears + Ugin, the Ineffable; do; foe grave Ugin, the Ineffable; foe field Grizzly Bears
+# Everyone gets back what they own.
+Homeward Path; me field Homeward Path + Grizzly Bears; foe hand Control Magic; to foe main; rich; foe do Control Magic > Grizzly; foe field Grizzly Bears; wait; rich; do Homeward Path: {T}: Each; me field Grizzly Bears
+# The player with the most life can't block it.
+The Black Gate; do ~ Yes; me life 17; The Black Gate untapped
+The Black Gate; do ~ No; me life 20; The Black Gate tapped
+The Black Gate; me field The Black Gate + Grizzly Bears; foe field Hill Giant; do The Black Gate: {1} ~ Bob; clash; foe life 18
+# An indestructible counter is as good as the keyword; a God stays one.
+Tyrite Sanctum; me field Tyrite Sanctum*2 + Krenko, Mob Boss; me hand Murder; do Tyrite Sanctum: {2}; Krenko, Mob Boss is God; Krenko, Mob Boss is 4/4; do Tyrite Sanctum: {4}; do Murder > Krenko; me field Krenko, Mob Boss
+# It is what it copies, on its own; with nothing to copy it dies.
+Clever Impersonator; me hand Murder; do; me grave Clever Impersonator
+Clever Impersonator; foe field Jace, Wielder of Mysteries; do ~ Yes ~ Jace; me field Clever Impersonator; can +1
+Clever Impersonator; me field Elvish Visionary; do ~ Yes ~ Elvish; me hand 1
+Clever Impersonator; me field Krenko, Mob Boss; do ~ Yes ~ Krenko; me grave Krenko, Mob Boss 0; me grave Clever Impersonator
+# Those that convoked it connive, each on its own; no more of them than the cost.
+Lethal Scheme; poor; me field Grizzly Bears*2 + Swamp*2; foe field Craw Wurm; me lib Shock*2; do > Craw; foe grave Craw Wurm; me grave Shock 2; Grizzly Bears is 3/3
+Lethal Scheme; me field Grizzly Bears*4; foe field Craw Wurm; me hand Forest; do > Craw; foe grave Craw Wurm; me hand Forest
+# Its price is asked before the spell resolves.
+Painful Quandary; me field Painful Quandary; foe hand Shock; foe do Shock > Ann ~ No; foe life 15; me life 18
+Painful Quandary; me field Painful Quandary; foe hand Shock + Forest; foe do Shock > Ann ~ Yes; foe life 20; foe grave Forest
+# Only from untapped to tapped, however that comes about.
+Magda, Brazen Outlaw; me field Magda, Brazen Outlaw; attack; me tokens 1
+Magda, Brazen Outlaw; me field Magda, Brazen Outlaw + Dwarven Grunt; attack; me tokens 2; Dwarven Grunt is 2/1
+# X in a mana cost is 0.
+Dark Confidant; me field Dark Confidant; me lib Hangarback Walker; to upkeep; me hand Hangarback Walker; me life 20
+Dark Confidant; me field Dark Confidant; me lib Craw Wurm; to upkeep; me life 14
+# Equip at instant speed in its controller's turn, the first one free; but reconfigure is not equip.
+Forge Anew; me grave Colossus Hammer; me field Grizzly Bears; do; me field Colossus Hammer
+Forge Anew; poor; me field Forge Anew + Colossus Hammer + Grizzly Bears; to combat; do Colossus Hammer: ; Grizzly Bears is 12/12
+Forge Anew; me field Forge Anew + The Reality Chip + Grizzly Bears; to combat; cannot The Reality Chip:
+Forge Anew; me field Forge Anew + Colossus Hammer + Grizzly Bears; to foe main; wait; rich; cannot Colossus Hammer:
+# They have to share a creature type.
+Secret Tunnel; me field Secret Tunnel + Llanowar Elves + Elvish Mystic; foe field Hill Giant; do Secret Tunnel: {4}; clash; foe life 18
+Secret Tunnel; me field Secret Tunnel + Llanowar Elves + Hill Giant; cannot Secret Tunnel: {4}
+# A tapped copy of each, once a turn, and that is one life more.
+Kambal, Profiteering Mayor; me field Kambal, Profiteering Mayor; foe hand Raise the Alarm*2; foe do Raise the Alarm; me tokens 2; foe life 19; me life 21; foe do Raise the Alarm; me tokens 2
+# X counts on the stack; the Shark comes before the card, and with 0 it dies.
+Shark Typhoon; me field Shark Typhoon; me hand Blaze; do Blaze > 3 > Bob; me tokens 1; Shark Token is 4/4
+Shark Typhoon; push Cycling > 3; me hand 0; pass; me tokens 1; me hand 1; Shark Token is 3/3
+Shark Typhoon; push Cycling > 0; pass; me tokens 0; me hand 1
+# One fight for each creature, all at the same time.
+Ezuri's Predation; foe field Grizzly Bears*2 + Colossal Dreadmaw; do; me tokens 2; foe grave Grizzly Bears 2; Colossal Dreadmaw damage 4
+Ezuri's Predation; me field Doubling Season; foe field Grizzly Bears; do; me tokens 2; foe grave Grizzly Bears
+# With too few cards in both libraries it is a draw.
+Magus of the Wheel; me field Magus of the Wheel; me hand Forest*3; do Magus of the Wheel:; me hand 7; foe hand 7; me grave Forest 3
+# Once for each creature with lifelink, once for a whole gain.
+Archangel of Thune; me field Archangel of Thune + Child of Night; attack; Archangel of Thune is 5/6; me life 25
+Archangel of Thune; me field Archangel of Thune; me hand Healing Salve; do Healing Salve > gain > Ann; Archangel of Thune is 4/5
+# Before the spell resolves, and even if that is countered.
+Flux Channeler; me field Flux Channeler + Forest; me hand Walking Ballista + Shock; do Walking Ballista > 1; do Shock > Bob ~ Ballista; Walking Ballista counters P1P1 2
+# The choice is no target: a creature with shroud can be kept.
+Mount Doom; me field Mount Doom + Mox Amber; foe field Slippery Bogle + Hill Giant; do Mount Doom: {5} ~ Slippery; foe field Slippery Bogle; foe grave Hill Giant; me grave Mox Amber
+Mount Doom; me field Mount Doom; do Mount Doom: {1}; foe life 19; me life 20
+# X is the life opponents lost, though they gained some; there is a second main phase without an attack.
+Neheb, the Eternal; poor; me field Neheb, the Eternal; attack; me pool RRRR
+Neheb, the Eternal; me field Neheb, the Eternal + Sulfuric Vortex; poor; to main2; me pool none
+Neheb, the Eternal; me field Neheb, the Eternal; foe field Hill Giant; clash; foe life 17
+# Only what the damaged player controls, with a mana value of just X; without damage it does nothing.
+Steel Hellkite; me field Steel Hellkite + Grizzly Bears; foe field Glorious Anthem + Hill Giant + Sol Ring; attack; do Steel Hellkite: {X} > 3; foe grave Glorious Anthem; foe field Hill Giant; foe field Sol Ring
+Steel Hellkite; me field Steel Hellkite; foe field Glorious Anthem; do Steel Hellkite: {X} > 3; foe field Glorious Anthem
+Steel Hellkite; me field Steel Hellkite + Ornithopter; foe field Ornithopter + Chalice of the Void; attack; do Steel Hellkite: {X} > 0; foe grave Chalice of the Void; me field Ornithopter
+# It answers abilities and spells that target you or yours, and nothing else.
+Siren Stormtamer; me field Siren Stormtamer + Grizzly Bears; foe hand Shock; to foe main; rich; foe do Shock > Ann; me life 18
+Siren Stormtamer; me field Siren Stormtamer + Grizzly Bears; me hand Shock; push Shock > Bob; cannot Siren Stormtamer:
+Siren Stormtamer; me field Siren Stormtamer + Grizzly Bears; me hand Shock; push Shock > Grizzly; do Siren Stormtamer:; me field Grizzly Bears; me grave Siren Stormtamer
+# The second card of a turn, seen or not; and two different players.
+Gleaming Splendor; me field Gleaming Splendor; foe hand Inspiration; foe do Inspiration > Bob; me tokens 1
+Gleaming Splendor; me hand Gleaming Splendor; foe hand Opt*2; foe do Opt; do Gleaming Splendor; foe do Opt; me tokens 1
+Gleaming Splendor; me field Gleaming Splendor; do Gleaming Splendor:; me hand 1; foe hand 1
+# Any Treasure that is sacrificed.
+Captain Lannery Storm; me field Captain Lannery Storm; attack; me tokens 1; do Treasure Token: ; Captain Lannery Storm is 3/2
+# Paid with life it comes with four loyalty; mana value six all the same.
+Vraska, Betrayal's Sting; poor; me field Swamp*5; do; me life 18; Vraska, Betrayal's Sting counters LOYALTY 4
+Vraska, Betrayal's Sting; poor; me field Swamp*6; do ~ mana; me life 20; Vraska, Betrayal's Sting counters LOYALTY 6
+Vraska, Betrayal's Sting; me field Vraska, Betrayal's Sting; foe field Krenko, Mob Boss; do 2] > Krenko; Krenko, Mob Boss is Treasure; Krenko, Mob Boss is Artifact; Krenko, Mob Boss is Legendary
+# The thief draws, and the other still discards; two thieves send it back.
+Notion Thief; me field Notion Thief; foe hand Inspiration + Forest; foe do Inspiration > Bob; me hand 2; foe hand 1
+Notion Thief; me field Notion Thief; foe hand Faithless Looting + Forest*3; to foe main; rich; foe do Faithless Looting; me hand 2; foe hand 2
+Notion Thief; me field Notion Thief; foe field Notion Thief; me hand Inspiration; do Inspiration > Ann; me hand 2; foe hand 0
+# It grows with each Elf, and its power is mana.
+Marwyn, the Nurturer; me field Marwyn, the Nurturer; me hand Llanowar Elves; do Llanowar Elves; Marwyn, the Nurturer is 2/2
+Marwyn, the Nurturer; poor; me field Marwyn, the Nurturer; do Marwyn, the Nurturer: Add; me pool G
+# It is cycling, and finds a card with the type, basic or not.
+Lórien Revealed; me lib Watery Grave; do cycling ~ Watery; me hand Watery Grave; me grave Lórien Revealed; me hand 1
+Lórien Revealed; me field Astral Drift; me lib Island; foe field Hill Giant; do cycling ~ Yes ~ Hill ~ Island; me hand Island
+# Each doubles again; power below 0 goes further below.
+Zopandrel, Hunger Dominus; me field Zopandrel, Hunger Dominus + Grizzly Bears; to combat; Grizzly Bears is 4/4; Zopandrel, Hunger Dominus is 8/12
+Zopandrel, Hunger Dominus; me field Zopandrel, Hunger Dominus + Grizzly Bears; me hand Clone; do Clone ~ Zopandrel; me grave Zopandrel, Hunger Dominus 0
+Zopandrel, Hunger Dominus; me field Zopandrel, Hunger Dominus + Grizzly Bears; to foe combat; Grizzly Bears is 4/4
+# Only what enters tapped; and not under an opponent's control.
+Amulet of Vigor; me field Amulet of Vigor + Forest*3; me hand Seachrome Coast; do Seachrome Coast; Seachrome Coast untapped
+Amulet of Vigor; foe field Amulet of Vigor; me field Forest*3; me hand Seachrome Coast; do Seachrome Coast; Seachrome Coast tapped
+# What isn't destroyed isn't counted; what goes elsewhere is.
+Bane of Progress; me field Sol Ring + Darksteel Ingot; foe field Glorious Anthem; do; Bane of Progress counters P1P1 2; me field Darksteel Ingot; me grave Sol Ring
+Bane of Progress; me field Rest in Peace; foe field Sol Ring; do; Bane of Progress counters P1P1 2; foe exile Sol Ring
+# Each spell of the turn is one more; the creature is only a blue Frog, but its counters hold.
+Amphibian Downpour; me hand Travel Preparations; foe field Krenko, Mob Boss + Serra Angel; me field Grizzly Bears; do Travel Preparations > Grizzly; do Amphibian Downpour > Krenko ~ Yes ~ Serra; Krenko, Mob Boss is 1/1; Krenko, Mob Boss is Frog; Krenko, Mob Boss is Legendary; Serra Angel is 1/1; Serra Angel lacks Flying
+# The other opponents take as much, no combat damage though.
+Kediss, Emberclaw Familiar; me commander Grizzly Bears; me field Kediss, Emberclaw Familiar; do Grizzly Bears; to foe upkeep; to main; attack; foe life 17
+The Darkness Crystal; me field The Darkness Crystal; foe field Grizzly Bears + Hill Giant; me hand Planar Cleansing; do Planar Cleansing; foe exile Grizzly Bears; foe exile Hill Giant; me life 24

@@ -663,6 +663,9 @@ func compileCount(arg string) *number {
 			if rc.it != nil && (rc.it.Kind != "trigger" || rc.it.X > 0) {
 				return rc.it.X
 			}
+			if rc.it != nil && rc.it.Trig != nil && rc.it.Trig.Mode == "Cycled" && rc.it.Trig.Card.I == rc.src.I {
+				return rc.it.Trig.N
+			}
 			return g.S.Cards[rc.src.I].X
 		})
 	case "YourLifeTotal":

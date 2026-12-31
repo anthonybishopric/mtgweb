@@ -342,7 +342,6 @@ SVar:@Theirs:DB$ Bond | ValidCards$ Creature.TriggeredCard+!Paired
 # Disguise
 # Read ahead
 # Compleated
-K:etbCounter:LOYALTY:Count$PhyrexianLife/Times.-2
 # MayFlashSac
 # A deck can have any number of cards named CARDNAME.
 # Prevent all combat damage that would be dealt to and dealt by CARDNAME.

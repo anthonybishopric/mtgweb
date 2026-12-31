@@ -1282,7 +1282,7 @@ func (g *Game) targetable(p, id int, a *Ability, required bool) bool {
 				if !g.targetableX(p, id, a, c, need) {
 					return false
 				}
-			} else if len(g.legalTargets(rc, a)) < g.amount(rc, need) {
+			} else if ts, n := g.legalTargets(rc, a), g.amount(rc, need); len(ts) < n || n > 1 && !fit(g.together(rc, a), nil, ts, n) {
 				return false
 			}
 		}
@@ -1397,7 +1397,7 @@ func (g *Game) activate(p, id int, key string) {
 				}
 			}
 			g.fire(Event{Mode: map[string]string{"Cycling": "Cycled", "Crew": "Crewed", "Saddle": "Saddled", "Station": "Stationed"}[k] + ternary(k == "Cycling" || k == "Crew" || k == "Saddle" || k == "Station", "", k),
-				Card: refp(g.ref(id)), Player: p, Cards: it.Paid, Item: n})
+				Card: refp(g.ref(id)), Player: p, Cards: it.Paid, Item: n, N: it.X})
 		}
 	}
 	if a.P.is("Crew") || a.P.is("Saddle") {
@@ -1632,6 +1632,19 @@ func seq(n int) (out []int) {
 		out = append(out, i)
 	}
 	return
+}
+
+// fit reports whether n targets can be found that go together.
+func fit(ok func(have []Ref, r Ref) bool, have, from []Ref, n int) bool {
+	if ok == nil || len(have) == n {
+		return true
+	}
+	for i, r := range from {
+		if ok(have, r) && fit(ok, append(slices.Clip(have), r), from[i+1:], n) {
+			return true
+		}
+	}
+	return false
 }
 
 // together returns the test for whether a target can join those already chosen,

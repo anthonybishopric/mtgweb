@@ -1183,6 +1183,22 @@ func (g *Game) putAll(ids []int, to Zone, bottom bool) {
 			g.leaving = append(g.leaving, g.ref(id))
 		}
 	}
+	// What happens to the others instead still happens if its source goes with
+	// them, so that goes last.
+	last := func(id int) int {
+		if g.S.Cards[id].Zone == Battlefield {
+			for _, r := range g.def(id).repls {
+				if v := r.P.or("ValidCard", "Card"); r.Event == "Moved" && zoneNames[r.P["Destination"]] == to && !strings.HasPrefix(v, "Card.Self") {
+					return 1
+				}
+			}
+		}
+		return 0
+	}
+	if len(ids) > 1 {
+		ids = slices.Clone(ids)
+		slices.SortStableFunc(ids, func(a, b int) int { return last(a) - last(b) })
+	}
 	for _, id := range ids {
 		g.put(id, to, bottom)
 	}
@@ -1258,7 +1274,11 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 	}
 	c.Tapped = c.Tapped || g.Chars(id).Has(EntersTapped)
 	if l := g.def(id).Loyalty; l != "" {
-		g.addCounters(id, "LOYALTY", g.amount(&rctx{src: g.ref(id), you: ctrl}, l))
+		n := g.amount(&rctx{src: g.ref(id), you: ctrl}, l)
+		if _, ok := g.def(id).kwArg("Compleated"); ok && c.Cast != nil {
+			n -= 2 * c.Cast.Life
+		}
+		g.addCounters(id, "LOYALTY", max(0, n))
 	}
 	if d := g.def(id).Defense; d != "" {
 		n, _ := strconv.Atoi(d)
