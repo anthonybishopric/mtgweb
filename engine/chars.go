@@ -677,7 +677,7 @@ func (g *Game) changeTypes(x *change) {
 	if v, ok := p["SetColor"]; ok {
 		col, paint = parseColors(v), true
 		if v == "ChosenColor" {
-			col = g.notes(x.l.rc.src).Color
+			col = g.hue(&x.l.rc)
 		}
 	}
 	gone := names(p["RemoveType"])

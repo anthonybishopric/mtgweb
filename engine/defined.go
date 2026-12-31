@@ -394,7 +394,12 @@ func init() {
 			}
 			return rc.own
 		},
-		"Imprinted":  note(func(n *Notes) []Ref { return n.Imp }),
+		"Imprinted": func(g *Game, rc *rctx) []Ref {
+			if rc.it != nil && rc.it.Eff != 0 && len(rc.it.Imp) > 0 {
+				return rc.it.Imp
+			}
+			return g.notes(rc.src).Imp
+		},
 		"ExiledWith": note(func(n *Notes) []Ref { return n.With }),
 		"ChosenCard": note(func(n *Notes) []Ref { return n.Cards }),
 		"ChosenPlayer": note(func(n *Notes) []Ref {

@@ -89,6 +89,7 @@ type Game struct {
 	paying   bool            // a cost, which is not an effect
 	busy     map[string]bool // the replacement effects being applied
 	now      *Item           // what is resolving
+	owed     *Item           // what is asking for a cost as it resolves
 	asking   *rctx           // the part of a spell or ability that is being chosen for or carried out
 	asked    int             // who made the last choice while it did, plus one
 	bared    map[int]bool    // the cards that it has revealed to both players
@@ -447,7 +448,7 @@ func (g *Game) SetFull(p int, on bool) {
 // step does one indivisible piece of the game.
 func (g *Game) step() {
 	s := g.S
-	g.now, g.busy, g.asking = nil, nil, nil
+	g.now, g.owed, g.busy, g.asking = nil, nil, nil, nil
 	if s.Setup > 0 {
 		g.openingHand()
 		return

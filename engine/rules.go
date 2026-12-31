@@ -366,7 +366,7 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			if v == "C" {
 				c = Colorless
 			} else if v == "ChosenColor" {
-				c = g.notes(rc.src).Color
+				c = g.hue(rc)
 			}
 			ok = c&uint8(e.N) != 0
 		case "unblocked":

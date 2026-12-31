@@ -404,7 +404,7 @@ func look(t *testing.T, g *Game, name, p string) {
 				t.Errorf("there is %q", got)
 			}
 		case "poison":
-			want(t, "poison", pl.Counters["POISON"], num(w[2]))
+			want(t, "poison", pl.Poison, num(w[2]))
 		default:
 			t.Fatalf("cannot read %q", p)
 		}

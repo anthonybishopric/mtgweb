@@ -714,7 +714,7 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 	case "hasInitiative":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Holder == p+1 }
 	case "hasBlessing", "HasBlessing":
-		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Marks["blessing"] > 0 }
+		return func(g *Game, p int, _ *rctx) bool { return g.blessed(p) }
 	case "IsPoisoned", "isPoisoned":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Poison > 0 }
 	case "IsCorrupted", "isCorrupted":

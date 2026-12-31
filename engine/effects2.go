@@ -302,8 +302,7 @@ func init() {
 		}
 		if v, ok := a.P["ForgetImprinted"]; ok {
 			gone := g.defined(rc, v)
-			n := g.note(rc.src)
-			n.Imp = without(n.Imp, gone)
+			g.imprints(rc, func(m []Ref) []Ref { return without(m, gone) })
 		}
 		if v, ok := a.P["NoteNumber"]; ok {
 			g.setVar(rc.src, "NotedNumber", g.amount(rc, v))
@@ -882,7 +881,7 @@ func (g *Game) protections(rc *rctx, a *Ability) (text []string) {
 	case "Choice":
 		add(g.chooseColor(rc.you, rc.src, parseColors(strings.Replace(a.P["Choices"], "AnyColor", "All", 1))))
 	case "ChosenColor":
-		add(g.notes(rc.src).Color)
+		add(g.hue(rc))
 	case "TargetedCardColor":
 		for _, r := range g.defined(rc, "Targeted") {
 			if r = g.asCard(r); r.K == "c" {

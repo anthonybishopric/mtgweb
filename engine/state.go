@@ -241,6 +241,8 @@ type Item struct {
 	Paid  []Ref  `json:"paid,omitempty"` // cards sacrificed or discarded as a cost
 	Mana  int    `json:"mana,omitempty"` // spent on activating it
 	Own   []Ref  `json:"own,omitempty"`  // what a delayed trigger or lasting effect was set up with
+	Imp   []Ref  `json:"imp,omitempty"`  // and what it was set up with as well, under the other name for that
+	Hue   uint8  `json:"hue,omitempty"`  // the color that had been chosen then
 	Eff   int    `json:"eff,omitempty"`  // the lasting effect it belongs to, rather than its source card
 	Text  string `json:"text,omitempty"`
 

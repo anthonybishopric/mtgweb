@@ -93,7 +93,7 @@ func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
 			u = []uint8{c}
 		}
 	} else if v := a.P["Produced"]; strings.Contains(v, "Chosen") {
-		c := g.notes(rc.src).Color
+		c := g.hue(rc)
 		for _, w := range strings.Fields(v) {
 			if w != "Combo" && w != "Chosen" {
 				c |= colorNames[strings.ToLower(w)]
@@ -1027,7 +1027,7 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 		return
 	}
 	fl := getFilter(strings.ReplaceAll(part.Filter, ";", ","))
-	rc := &rctx{src: g.ref(src), you: p}
+	rc := g.payer(p, src)
 	for _, z := range k.zone {
 		for _, id := range g.zoneCards(z) {
 			c := &g.S.Cards[id]
@@ -1053,11 +1053,21 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 	return
 }
 
+// payer is who pays a cost and for what: when something that is resolving asks
+// for it, the cost may name what set that off, like "sacrifice that creature".
+func (g *Game) payer(p, src int) *rctx {
+	rc := &rctx{src: g.ref(src), you: p}
+	if it := g.owed; it != nil && it.Src.I == src {
+		rc.it = it
+	}
+	return rc
+}
+
 // anyCounters lists the permanents that counters could be removed from for "remove a counter from ...".
 func (g *Game) anyCounters(p, src int, part CostPart) (ids []int, total int) {
 	kind, f, _ := strings.Cut(part.Filter, "/")
 	for _, id := range g.S.Field {
-		if g.S.Cards[id].Ctrl != p || isSelf(f) && id != src || !isSelf(f) && !getFilter(strings.ReplaceAll(f, ";", ",")).card(g, id, &rctx{src: g.ref(src), you: p}) {
+		if g.S.Cards[id].Ctrl != p || isSelf(f) && id != src || !isSelf(f) && !getFilter(strings.ReplaceAll(f, ";", ",")).card(g, id, g.payer(p, src)) {
 			continue
 		}
 		n := 0
@@ -1102,7 +1112,7 @@ func (g *Game) cmcOf(ids []int) (n int) {
 
 // canPayParts tests everything in a cost but the mana.
 func (g *Game) canPayParts(p, src int, c Cost) bool {
-	rc := &rctx{src: g.ref(src), you: p}
+	rc := g.payer(p, src)
 	pl := &g.S.Players[p]
 	for _, part := range c.Parts {
 		if part.N == "Any" || part.N == "X" && g.rcDef(rc).payX() {
@@ -1198,7 +1208,7 @@ func (g *Game) pay(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref) {
 }
 
 func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r receipt) {
-	rc := &rctx{src: g.ref(src), you: p}
+	rc := g.payer(p, src)
 	name := g.name(src)
 	defer func(was int, paying bool) { g.actor, g.paying = was, paying }(g.actor, g.paying)
 	g.actor, g.paying = p, true

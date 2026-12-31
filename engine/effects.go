@@ -336,8 +336,10 @@ func init() {
 	})
 	api("Effect", `StaticAbilities:stats ReplacementEffects:repls Triggers:trigs RememberObjects:who Duration:dur ExileOnMoved,ForgetOnMoved,ForgetOnCast:text
 		Name,Image,Stackable,Boon,sVars:text ImprintOnHost EffectOwner:who ImprintCards:who SetChosenNumber:num ForgetCounter:counter Abilities:subs`, func(g *Game, rc *rctx, a *Ability) {
+		var imp []Ref
 		if v, ok := a.P["ImprintCards"]; ok {
-			g.note(rc.src).Imp = g.defined(rc, v)
+			imp = slices.Clone(g.defined(rc, v))
+			g.note(rc.src).Imp = imp
 		}
 		if v, ok := a.P["SetChosenNumber"]; ok {
 			g.note(rc.src).N = g.amount(rc, v)
@@ -349,8 +351,8 @@ func init() {
 			return
 		}
 		it := *rc.it
-		it.Kind, it.Src, it.Def, it.Eff, it.Own, it.Parts, it.rep = "effect", rc.src, a.Def.Key, 1, nil, nil, nil
-		it.X = g.amount(rc, "Count$xPaid")
+		it.Kind, it.Src, it.Def, it.Eff, it.Own, it.Imp, it.Parts, it.rep = "effect", rc.src, a.Def.Key, 1, nil, imp, nil, nil
+		it.X, it.Hue = g.amount(rc, "Count$xPaid"), g.hue(rc)
 		if d, ok := a.P["RememberObjects"]; ok {
 			if it.Own = slices.Clone(g.defined(rc, d)); len(it.Own) == 0 {
 				return
@@ -1520,7 +1522,7 @@ func init() {
 		}
 		n := g.note(rc.src)
 		if a.P.is("ClearImprinted") {
-			n.Imp = nil
+			g.imprints(rc, func([]Ref) []Ref { return nil })
 		}
 		if a.P.is("ClearChosenCard") {
 			n.Cards = nil
@@ -1825,13 +1827,13 @@ func init() {
 		}
 		for _, r := range over {
 			if a.P.is("UseImprinted") {
-				g.note(rc.src).Imp = []Ref{r}
+				g.imprints(rc, func([]Ref) []Ref { return []Ref{r} })
 			} else {
 				g.remember(rc, r)
 			}
 			g.runSub(rc, "V:"+a.P["RepeatSubAbility"])
 			if a.P.is("UseImprinted") {
-				g.note(rc.src).Imp = nil
+				g.imprints(rc, func([]Ref) []Ref { return nil })
 			} else {
 				g.memo(rc, func(m []Ref) []Ref {
 					if i := slices.Index(m, r); i >= 0 {
@@ -2105,7 +2107,7 @@ func (g *Game) animate(rc *rctx, a *Ability, ids []int) {
 	e := Effect{Name: p["Name"], KW: kw, Text: text, LoseKW: lose, Types: names(p["Types"]), Color: parseColors(p["Colors"]), Paint: p.is("OverwriteColors"),
 		Drop: p.is("RemoveCreatureTypes"), NoCard: p.is("RemoveCardTypes"), NoLand: p.is("RemoveLandTypes"), Lose: p.is("RemoveAllAbilities"), Gone: names(p["RemoveTypes"])}
 	if p["Colors"] == "ChosenColor" {
-		e.Color = g.notes(rc.src).Color
+		e.Color = g.hue(rc)
 	}
 	if p["Types"] == "ChosenType" || strings.HasPrefix(p["Types"], "All") {
 		e.Types = g.typeNames(rc, p["Types"])
@@ -2154,9 +2156,33 @@ func (g *Game) madeTokens(rc *rctx, a *Ability, ids []int) {
 	g.atEnd(rc, a.P["AtEOT"], rs)
 }
 
+// hue is the color that has been chosen, which a lasting effect keeps to when
+// its source forgets it or another is chosen.
+func (g *Game) hue(rc *rctx) uint8 {
+	if rc.it != nil && rc.it.Eff != 0 && rc.it.Hue != 0 {
+		return rc.it.Hue
+	}
+	return g.notes(rc.src).Color
+}
+
 func (g *Game) imprint(rc *rctx, rs ...Ref) {
-	n := g.note(rc.src)
-	n.Imp = append(slices.Clone(n.Imp), rs...)
+	g.imprints(rc, func(m []Ref) []Ref { return append(slices.Clone(m), rs...) })
+}
+
+// imprints changes what the running ability has imprinted: for a lasting effect
+// what it was set up with, as long as there is any of that.
+func (g *Game) imprints(rc *rctx, f func([]Ref) []Ref) {
+	if rc.it == nil || rc.it.Eff == 0 || len(rc.it.Imp) == 0 {
+		n := g.note(rc.src)
+		n.Imp = f(n.Imp)
+		return
+	}
+	rc.it.Imp = f(rc.it.Imp)
+	for i := range g.S.Lasting {
+		if g.S.Lasting[i].ID == rc.it.Eff {
+			g.S.Lasting[i].Item.Imp = rc.it.Imp
+		}
+	}
 }
 
 // top is the first n cards of a library, top card first.
@@ -2515,7 +2541,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		return
 	}
 	if a.P.is("Unimprint") {
-		g.note(rc.src).Imp = nil
+		g.imprints(rc, func([]Ref) []Ref { return nil })
 	}
 	what := g.subjects(rc, a, "Self")
 	if a.P.is("Hidden") && a.P.has("Defined") { // the target only has a say in it
@@ -2737,6 +2763,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			s.Players[p].Library = append(s.Players[p].Library, picked...)
 			move(picked)
 			g.found = false
+			g.trigger(Event{Mode: "SearchedLibrary", Player: ternary(searches, p, who), Combat: searches})
 			continue
 		}
 		move(picked)

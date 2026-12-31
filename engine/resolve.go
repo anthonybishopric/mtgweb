@@ -154,6 +154,7 @@ func (g *Game) resolveTop() {
 	}
 	if len(it.Parts) > 0 && it.Kind == "trigger" {
 		if a := d.Ability(it.Parts[0].Key); a.Kind == "AB" && a.P.has("Cost") && a.P["Cost"] != "0" {
+			g.owed = &it
 			prompt := d.Name + ": pay " + costText(a.P["Cost"]) + "?"
 			var ok bool
 			var paid []Ref
@@ -166,6 +167,7 @@ func (g *Game) resolveTop() {
 			} else {
 				ok, paid = g.offer(it.Ctrl, it.Src.I, a.P["Cost"], prompt)
 			}
+			g.owed = nil
 			if !ok {
 				return
 			}
@@ -309,7 +311,9 @@ func (g *Game) runParts(it *Item, from int) {
 					if _, isVar := g.rcDef(rc).SVars[u]; isVar || u == "X" {
 						u = fmt.Sprint(g.amount(rc, u))
 					}
+					g.owed = it
 					ok, gave := g.offer(r.I, it.Src.I, u, g.name(it.Src.I)+": pay "+costText(u)+"?")
+					g.owed = nil
 					if paid = ok; len(gave) > 0 {
 						it.Paid = gave
 					}

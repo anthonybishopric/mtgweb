@@ -30,6 +30,13 @@ func (g *Game) distinctions() {
 	}
 }
 
+// blessed reports whether a player has the city's blessing, which ascend gives
+// at once, even while something is still resolving.
+func (g *Game) blessed(p int) bool {
+	g.distinctions()
+	return g.S.Players[p].Marks["blessing"] > 0
+}
+
 func (g *Game) ascend(rc *rctx) {
 	if g.S.Players[rc.you].Marks["blessing"] == 0 && g.countValid(rc, "Permanent.YouCtrl", Battlefield) >= 10 {
 		g.markPlayer(rc.you, "blessing", 1)
