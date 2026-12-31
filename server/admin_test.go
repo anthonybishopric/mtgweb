@@ -1,11 +1,13 @@
 package server
 
 import (
+	"database/sql"
 	"errors"
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"testing"
+	"time"
 )
 
 func TestAdmin(t *testing.T) {
@@ -74,6 +76,30 @@ func TestAdmin(t *testing.T) {
 	if x := v.Stats; x.NewWeek != 3 || x.ActiveWeek != 3 || x.GamesDay != 1 || len(x.Kinds) != 1 || len(x.Sets) != 1 || x.Sets[0].Count != 1 {
 		t.Errorf("stats: %+v", x)
 	}
+	// A visit today counts, whatever was asked for, also after the server has forgotten it.
+	db, err := sql.Open("sqlite", h.db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	for _, q := range []string{`UPDATE sessions SET seen = ?`, `UPDATE players SET created = ?`} {
+		if _, err := db.Exec(q, time.Now().UTC().Add(-20*time.Hour)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	guest.must("GET", "/api/brews", nil, nil)
+	time.Sleep(200 * time.Millisecond) // for the request to end, after its reply
+	h.s.mu.Lock()
+	clear(h.s.seen)
+	h.s.mu.Unlock()
+	var later adminView
+	boss.must("GET", "/api/admin", nil, &later)
+	for _, p := range later.Players {
+		if p.ID == me.ID && time.Since(p.Seen) > time.Minute {
+			t.Errorf("a visit just now was seen %v ago", time.Since(p.Seen))
+		}
+	}
+
 	for _, p := range v.Players {
 		if (p.Last != nil) != (p.ID == me.ID) {
 			t.Errorf("the last game of %s: %v", p.Name, p.Last)

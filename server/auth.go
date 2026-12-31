@@ -65,6 +65,16 @@ func (s *Server) signedIn(r *http.Request) (*store.Player, error) {
 	return p, err
 }
 
+// noteSession keeps in the store when somebody was last here, which memory
+// forgets after a while and when the server stops.
+func (s *Server) noteSession(r *http.Request) {
+	if c, err := r.Cookie(cookie); err == nil {
+		if err := s.store.Seen(hashToken(c.Value)); err != nil {
+			log.Printf("error: noting a visit: %v", err)
+		}
+	}
+}
+
 type userHandler func(w http.ResponseWriter, r *http.Request, p *store.Player)
 
 func (s *Server) user(h userHandler) http.HandlerFunc {
@@ -80,8 +90,15 @@ func (s *Server) user(h userHandler) http.HandlerFunc {
 			w.Write([]byte(`{"error":"sign in first"}`))
 			return
 		}
+		began := time.Now()
 		s.saw(p.ID)
-		defer s.saw(p.ID) // which is later for one who was connected
+		s.noteSession(r)
+		defer func() {
+			s.saw(p.ID)
+			if time.Since(began) > time.Minute { // they were connected
+				s.noteSession(r)
+			}
+		}()
 		h(w, r, p)
 	}
 }
@@ -155,9 +172,6 @@ func (s *Server) handleAccount(w http.ResponseWriter, r *http.Request, p *store.
 }
 
 func (s *Server) handleMe(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	if c, err := r.Cookie(cookie); err == nil {
-		s.store.Seen(hashToken(c.Value))
-	}
 	games, err := s.store.OpenGames(p.ID)
 	reply(w, map[string]any{"id": p.ID, "name": p.Name, "avatar": p.Avatar, "guest": p.Guest(), "email": p.Email, "adventure": p.Adventure != nil, "games": games}, err)
 }

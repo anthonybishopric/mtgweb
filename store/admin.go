@@ -51,7 +51,7 @@ type PlayerLine struct {
 	Email   string    `json:"email,omitempty"`
 	Avatar  string    `json:"avatar"`
 	Created time.Time `json:"created"`
-	Seen    time.Time `json:"seen"` // to the day, as sessions are
+	Seen    time.Time `json:"seen"` // to a few minutes, as sessions are
 	Events  int       `json:"events"`
 	Brews   int       `json:"brews"`
 	Games   int       `json:"games"` // that have not been deleted yet

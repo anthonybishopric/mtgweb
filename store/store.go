@@ -217,10 +217,10 @@ func (s *Store) PlayerByToken(hash string) (*Player, error) {
 		hash, time.Now().UTC().Add(-SessionLife)))
 }
 
-// Seen notes that a session is in use, at most once a day.
+// Seen notes that a session is in use, at most every few minutes.
 func (s *Store) Seen(hash string) error {
 	now := time.Now().UTC()
-	return s.exec(`UPDATE sessions SET seen = ? WHERE token = ? AND seen < ?`, now, hash, now.Add(-24*time.Hour))
+	return s.exec(`UPDATE sessions SET seen = ? WHERE token = ? AND seen < ?`, now, hash, now.Add(-3*time.Minute))
 }
 
 func (s *Store) EndSession(hash string) error {
