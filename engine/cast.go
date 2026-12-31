@@ -610,10 +610,23 @@ func (g *Game) flashCost(id int, d *CardDef) (string, bool) {
 	return g.kwArg(id, d, "MayFlashCost")
 }
 
+// hushed reports whether a spell with split second is on the stack, so that
+// nothing but mana abilities can be used.
+func (g *Game) hushed() bool {
+	for i := range g.S.Stack {
+		if it := &g.S.Stack[i]; it.Kind == "spell" {
+			if _, ok := g.kwArg(it.Src.I, g.def(it.Src.I), "Split second"); ok {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // castableNow reports whether a card could be cast now, apart from timing.
 func (g *Game) castableNow(p, id int, w way) bool {
 	d := g.face(id, w)
-	if d.Is("Land") || g.anyStaticOn("CantBeCast", p, id, d, func(l *live) bool {
+	if d.Is("Land") || g.hushed() || g.anyStaticOn("CantBeCast", p, id, d, func(l *live) bool {
 		if n, ok := l.P["NumLimitEachTurn"]; ok && g.S.Players[p].Spells < g.amount(&l.rc, n) {
 			return false
 		}

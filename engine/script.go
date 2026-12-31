@@ -295,6 +295,24 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 			p[k] = strings.ToUpper(v)
 		}
 	}
+	if a.Kind == "AB" && p["SpellDescription"] == "" { // what these do is known by a keyword
+		say := ""
+		for _, k := range [][2]string{
+			{"Adapt", "Adapt %s: put +1/+1 counters on it if it has none"}, {"Monstrosity", "Monstrosity %s: put +1/+1 counters on it, once"},
+			{"Bolster", "Bolster %s: put +1/+1 counters on your creature with the least toughness"}, {"Support", "Support %s: put a +1/+1 counter on each of up to that many creatures"},
+			{"Populate", "Populate: make a copy of a creature token you control"},
+		} {
+			if n := p[k[0]]; n != "" {
+				say = strings.ReplaceAll(k[1], "%s", n)
+			}
+		}
+		if a.API == "Charm" {
+			say = "Choose one of its modes"
+		}
+		if say != "" {
+			p["SpellDescription"] = say
+		}
+	}
 	if f := shorthand[a.API]; f != nil {
 		f(d, p)
 	}

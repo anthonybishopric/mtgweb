@@ -1121,6 +1121,9 @@ func ternary[T any](c bool, a, b T) T {
 func (g *Game) canActivate(p, id int, a *Ability, slow bool) bool {
 	c := &g.S.Cards[id]
 	pw := a.P.is("Planeswalker")
+	if !isMana(a) && g.hushed() {
+		return false
+	}
 	if (pw || a.P.is("SorcerySpeed")) && !slow {
 		fast := func(l *live) bool {
 			return g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Caster", PlayerRef(p)) && l.P.has("ValidSA") && g.actOK(l.P["ValidSA"], act{id: id, d: a.Def, a: a, kind: "Activated", by: p}, &l.rc)
@@ -1553,7 +1556,9 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 				ts = append(ts, cand[i])
 			}
 		case together == nil:
-			ts = pick(cand, lo, hi)
+			if hi > 0 {
+				ts = pick(cand, lo, hi)
+			}
 		default: // which targets are legal depends on those already chosen
 			for len(ts) < hi {
 				cand = slices.DeleteFunc(slices.Clone(cand), func(r Ref) bool { return slices.Contains(ts, r) || !together(ts, r) })
