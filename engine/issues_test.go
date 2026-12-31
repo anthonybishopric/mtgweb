@@ -341,3 +341,43 @@ func TestOpponentsLife(t *testing.T) {
 	want(t, "Ann", g.S.Players[0].Life, 16)
 	want(t, "Bob", g.S.Players[1].Life, 24)
 }
+
+// What dies with counters can hand them on, or not come back because of them.
+func TestCountersOfTheDead(t *testing.T) {
+	counters := func(g *Game, name string) int { return g.S.Cards[find(t, g, name)].Counters["P1P1"] }
+	for _, x := range []struct{ card, land string }{{"Dockworker Drone", "Plains"}, {"Iron Apprentice", "Plains"}} {
+		g := table(t, side{field: cards(many(5, "Swamp"), many(2, x.land), []string{"Hill Giant"}), hand: []string{x.card, "Murder"}}, side{})
+		pick(t, g, x.card)
+		settle(t, g)
+		pick(t, g, "Murder", x.card)
+		settle(t, g, "Hill Giant")
+		want(t, x.card+" is dead", count(g, Graveyard, x.card), 1)
+		want(t, "the counters of "+x.card, counters(g, "Hill Giant"), 1)
+	}
+	g := table(t, side{field: cards(many(5, "Swamp"), many(2, "Plains"), []string{"The Ozolith"}), hand: []string{"Dockworker Drone", "Murder"}}, side{})
+	pick(t, g, "Dockworker Drone")
+	settle(t, g)
+	pick(t, g, "Murder", "Dockworker Drone")
+	settle(t, g)
+	want(t, "The Ozolith", counters(g, "The Ozolith"), 1)
+
+	// Unstoppable Slasher comes back only without counters.
+	for _, with := range []bool{false, true} {
+		g := table(t, side{field: cards(many(6, "Swamp"), []string{"Forest", "Unstoppable Slasher"}), hand: []string{"Murder", "Battlegrowth"}}, side{})
+		if with {
+			pick(t, g, "Battlegrowth", "Unstoppable Slasher")
+			settle(t, g)
+			want(t, "the Slasher", counters(g, "Unstoppable Slasher"), 1)
+		}
+		pick(t, g, "Murder", "Unstoppable Slasher")
+		settle(t, g)
+		want(t, "Slashers that came back", count(g, Battlefield, "Unstoppable Slasher"), ternary(with, 0, 1))
+	}
+}
+
+func ternary[T any](c bool, a, b T) T {
+	if c {
+		return a
+	}
+	return b
+}

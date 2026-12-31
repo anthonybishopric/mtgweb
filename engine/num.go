@@ -601,13 +601,8 @@ func compileBase(e string) *number {
 	asItWas := strings.HasPrefix(kind, "TriggeredCard") && regexp.MustCompile(`^(Greatest|Highest|Lowest|Least)?Card(Power|Toughness|SumPT|NumColors|Counters\.)`).MatchString(arg)
 	n.f = func(g *Game, rc *rctx) int {
 		rs := who(g, rc)
-		if asItWas && rc.it != nil && rc.it.Trig != nil && rc.it.Trig.From == Battlefield {
-			rs = slices.Clone(rs)
-			for i, r := range rs {
-				if r.Z--; g.lastOf(r) != nil {
-					rs[i] = r
-				}
-			}
+		if asItWas {
+			rs = g.asTheyWere(rc, rs)
 		}
 		if kind == "Remembered" && strings.HasPrefix(arg, "Valid ") { // the players among them are remembered for something else
 			rs = slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return r.K == "p" })
@@ -618,6 +613,21 @@ func compileBase(e string) *number {
 		return f(g, rc, rs)
 	}
 	return n
+}
+
+// asTheyWere makes references to what a trigger is about mean the permanents
+// that left the battlefield, if they did, and not the cards that they are now.
+func (g *Game) asTheyWere(rc *rctx, rs []Ref) []Ref {
+	if rc.it == nil || rc.it.Trig == nil || rc.it.Trig.From != Battlefield {
+		return rs
+	}
+	rs = slices.Clone(rs)
+	for i, r := range rs {
+		if r.Z--; g.lastOf(r) != nil {
+			rs[i] = r
+		}
+	}
+	return rs
 }
 
 func compileCount(arg string) *number {

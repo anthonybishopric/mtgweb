@@ -301,7 +301,13 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	case "NamedCard":
 		return func(g *Game, id int, rc *rctx) bool { return g.name(id) == g.notes(rc.src).Name }, nil
 	case "HasCounters":
-		return card(func(_ *Game, c *Card, _ *rctx) bool { return len(c.Counters) > 0 })
+		return card(func(_ *Game, c *Card, rc *rctx) bool {
+			has := c.Counters
+			if rc.last && c.Last != nil {
+				has = c.Last.Counters
+			}
+			return len(has) > 0
+		})
 	case "attackedThisTurn":
 		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidAttack != 0 })
 	case "blockedThisTurn":

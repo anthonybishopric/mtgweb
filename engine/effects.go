@@ -640,7 +640,11 @@ func init() {
 				continue
 			}
 			if v, ok := a.P["EachFromSource"]; ok {
-				for _, r := range g.defined(rc, v) {
+				rs := g.defined(rc, v)
+				if strings.HasPrefix(v, "TriggeredCard") {
+					rs = g.asTheyWere(rc, rs)
+				}
+				for _, r := range rs {
 					if r.K != "c" {
 						continue
 					}
