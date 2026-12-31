@@ -2657,8 +2657,6 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			if r.K == "s" { // a spell put somewhere without countering it
 				if i := slices.IndexFunc(s.Stack, func(it Item) bool { return it.ID == r.I && it.Kind == "spell" }); i >= 0 {
 					r = s.Stack[i].Src
-					g.gone(s.Stack[i])
-					s.Stack = slices.Delete(slices.Clone(s.Stack), i, i+1)
 				}
 			}
 			if r.K != "c" || slices.Contains(ids, r.I) {

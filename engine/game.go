@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -1967,7 +1968,21 @@ func (g *Game) stackTriggers() {
 	w := s.Waiting
 	s.Waiting = nil
 	n := len(s.Players)
-	slices.SortStableFunc(w, func(a, b Item) int { return (a.Ctrl-s.Active+n)%n - (b.Ctrl-s.Active+n)%n })
+	// What strengthens a player's creatures goes under the rest and resolves
+	// last, so that it finds the ones the others make: battle cry under the
+	// tokens of Hero of Bladehold.
+	late := func(it Item) int {
+		if it.TKey != "" {
+			d := g.DB.Get(it.Def)
+			if a := d.Ability(d.trigger(it.TKey).Exec); a != nil && (a.API == "PumpAll" && strings.HasPrefix(a.P.or("NumAtt", a.P["NumDef"]), "+") || a.API == "PutCounterAll" && a.P["CounterType"] == "P1P1") {
+				return 0
+			}
+		}
+		return 1
+	}
+	slices.SortStableFunc(w, func(a, b Item) int {
+		return cmp.Or((a.Ctrl-s.Active+n)%n-(b.Ctrl-s.Active+n)%n, late(a)-late(b))
+	})
 	for _, it := range w {
 		exec := it.Exec
 		if it.TKey != "" {

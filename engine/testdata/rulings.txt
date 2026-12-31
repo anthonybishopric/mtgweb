@@ -202,7 +202,7 @@ Doubling Season; me field Doubling Season*2; me hand Raise the Alarm; do Raise t
 Doubling Season; me field Doubling Season; me hand Jace Beleren; do Jace Beleren; Jace Beleren counters LOYALTY 6; do Jace Beleren: [+2]; Jace Beleren counters LOYALTY 8
 Doubling Season; me field Doubling Season; me hand Walking Ballista; do Walking Ballista > 2; Walking Ballista is 4/4
 # Tokens that enter attacking are doubled as such.
-Doubling Season; me field Doubling Season + Hero of Bladehold; attack; foe life 13
+Doubling Season; me field Doubling Season + Hero of Bladehold; attack; foe life 9
 # Each one adds one, also as a creature enters.
 Hardened Scales; me field Hardened Scales*2; me hand Walking Ballista; do Walking Ballista > 1; Walking Ballista is 3/3
 Hardened Scales; me field Hardened Scales + Grizzly Bears; me hand Battlegrowth; do Battlegrowth > Grizzly Bears; Grizzly Bears is 4/4
@@ -2802,3 +2802,112 @@ Leaf-Crowned Visionary; me field Leaf-Crowned Visionary; me hand Llanowar Elves;
 Inkmoth Nexus; do; do Inkmoth Nexus: {1}; Inkmoth Nexus has Infect; cannot Inkmoth Nexus: Add
 Inkmoth Nexus; me field Inkmoth Nexus; do Inkmoth Nexus: {1}; can Inkmoth Nexus: Add; attack; foe life 20
 Arcane Lighthouse; me field Arcane Lighthouse + Prodigal Sorcerer; foe field Slippery Bogle; foe hand Ranger's Guile; push Arcane Lighthouse: {1}; pass; wait; foe do Ranger's Guile > Slippery; do Prodigal Sorcerer: > Slippery
+# The damage to the others is prevented, even together with its own.
+Crystal Barricade; me field Crystal Barricade + Grizzly Bears; me hand Pyroclasm; do Pyroclasm; me field Grizzly Bears; Crystal Barricade damage 2
+# A land only in the own turn, and only as the land for the turn.
+Gix, Yawgmoth Praetor; me field Gix, Yawgmoth Praetor; me hand Shock*2; me lib Shock; attack ~ Yes; me life 19; me hand 3
+# Any creature can crew, a new one too; no more than an artifact creature again.
+Smuggler's Copter; me field Smuggler's Copter; me hand Grizzly Bears; do Grizzly Bears; do Smuggler's Copter: ~ Grizzly; Smuggler's Copter is 3/3; Grizzly Bears tapped; attack; foe life 17
+# One more for each gain and each of them; big with 25 life.
+Angel of Vitality; me field Angel of Vitality*2; me hand Healing Salve; do Healing Salve > life > Ann; me life 25; Angel of Vitality is 4/4
+# A counter for others of the type.
+Bloodline Pretender; me hand Grizzly Bears + Llanowar Elves; do ~ Bear; do Llanowar Elves; Bloodline Pretender is 2/2; do Grizzly Bears; Bloodline Pretender is 3/3
+# Exiled from the stack, countered or not; its owner may cast it for nothing in a later turn.
+Aven Interrupter; me hand Shock; push Shock > Bob; do ~ Shock; foe life 20; me exile Shock; cannot Shock; to foe upkeep; to upkeep; to main; do Shock > Bob; foe life 18
+# Those with counters then; and each kind again.
+Mutational Advantage; me field Grizzly Bears + Hill Giant; me hand Travel Preparations + Murder; do Travel Preparations > Grizzly; do; Grizzly Bears has Hexproof; Grizzly Bears has Indestructible; Hill Giant lacks Hexproof
+# It returns once Hostage Taker has gone; or it can be cast.
+Hostage Taker; foe field Hill Giant; me hand Murder; do ~ Hill; foe exile Hill Giant; do Murder > Hostage; foe field Hill Giant
+Hostage Taker; foe field Hill Giant; do ~ Hill; do Hill Giant; me field Hill Giant
+# Any untapped Elves, also new ones.
+Lathril, Blade of the Elves; me field Lathril, Blade of the Elves + Llanowar Elves*9; me hand Llanowar Elves; cannot Lathril, Blade of the Elves:; do Llanowar Elves; do Lathril, Blade of the Elves:; foe life 10; me life 30
+Lathril, Blade of the Elves; me field Lathril, Blade of the Elves; attack; me tokens 2
+# As many cards as it is worth, one of no more value for nothing.
+Sunbird's Invocation; me field Sunbird's Invocation; me hand Grizzly Bears; me lib Shock + Hill Giant; do Grizzly Bears ~ Shock ~ Bob; foe life 18; me field Grizzly Bears
+# A spell goes back to the hand, one that can't be countered too, one with flashback is exiled.
+Venser, Shaper Savant; me hand Shock; push Shock > Bob; do ~ Shock; me hand Shock; foe life 20
+Venser, Shaper Savant; me grave Think Twice; push Think Twice; do ~ Think; me exile Think Twice; me hand 0
+# One life for each card, no limit on the hand.
+Venser's Journal; me field Venser's Journal; me hand Shock*9; to foe upkeep; me hand 9; to upkeep; me life 29
+# Those that go with it, but no tokens.
+Harvester of Souls; me field Harvester of Souls + Grizzly Bears; me hand Wrath of God; do Wrath of God ~ Yes; me hand 1
+# As much as was lost by then, gains or not; two double twice.
+Wound Reflection; me field Wound Reflection; me hand Shock; do Shock > Bob; to foe upkeep; foe life 16
+Wound Reflection; me field Wound Reflection*2; me hand Shock; do Shock > Bob; to foe upkeep; foe life 12
+# Another combat, but not against the same player again.
+Port Razer; me field Port Razer + Grizzly Bears; attack; foe life 12
+# One for each Zombie in the graveyard, and a token for each Zombie spell after it.
+Diregraf Colossus; me grave Diregraf Ghoul*2; me hand Diregraf Ghoul; do; Diregraf Colossus is 4/4; me tokens 0; do Diregraf Ghoul; me tokens 1
+# By its power as it enters, counters too.
+Garruk's Packleader; me field Garruk's Packleader; me hand Hill Giant + Grizzly Bears; do Hill Giant ~ Yes; me hand 2; do Grizzly Bears ~ Yes; me hand 1
+# The activated abilities of opponents' creatures, while they can't use them.
+Drana and Linvala; me field Drana and Linvala; foe field Prodigal Sorcerer; do Drana and Linvala: ~ Bob; foe life 19
+# The tokens too, but they didn't attack.
+Hero of Bladehold; me field Hero of Bladehold; attack; me tokens 2; foe life 13
+# Exactly one card.
+Tormenting Voice; cannot Tormenting Voice
+Tormenting Voice; me hand Shock + Hill Giant; do ~ Shock; me grave Shock; me hand 3
+# Maybe one, chosen as it resolves.
+Temur Sabertooth; me field Temur Sabertooth + Elvish Visionary; do Temur Sabertooth: ~ Yes ~ Elvish; me hand Elvish Visionary; Temur Sabertooth has Indestructible
+# Counters and pumps still count.
+Maha, Its Feathers Night; me field Maha, Its Feathers Night; foe field Craw Wurm + Hill Giant; me hand Giant Growth; do Giant Growth > Craw; Craw Wurm is 9/4; Hill Giant is 3/1
+# Types, not cards.
+Nighthawk Scavenger; me field Nighthawk Scavenger; foe grave Ornithopter + Grizzly Bears + Shock; Nighthawk Scavenger is 4/3
+# Historic spells only; not lands.
+Teshar, Ancestor's Apostle; me field Teshar, Ancestor's Apostle; me grave Grizzly Bears; me hand Ornithopter + Karakas; do Karakas; me grave Grizzly Bears; do Ornithopter ~ Grizzly; me field Grizzly Bears
+# Boast after attacking, once a turn.
+Varragoth, Bloodsky Sire; me field Varragoth, Bloodsky Sire; me lib Forest + Shock; cannot Varragoth, Bloodsky Sire:; attack; do Varragoth, Bloodsky Sire: ~ Ann ~ Forest; cannot Varragoth, Bloodsky Sire:
+# No draw happens; each card of several is on its own.
+Abundance; me field Abundance; me hand Ancestral Recall; me lib Shock + Forest*3 + Shock; do Ancestral Recall > Ann ~ Yes ~ onland; me hand 3
+# Its owner can plot what another card plots.
+Kellan Joins Up; me hand Grizzly Bears; do ~ Grizzly; me exile Grizzly Bears; cannot Grizzly Bears; to foe upkeep; to upkeep; to main; do Grizzly Bears; me field Grizzly Bears
+# Any Aura spell, before it resolves.
+Kor Spiritdancer; me field Kor Spiritdancer + Grizzly Bears; me hand Rancor; push Rancor > Grizzly; pass ~ Yes; me hand 1; pass; Kor Spiritdancer is 0/2
+# Not the land for the turn.
+Insidious Fungus; me field Insidious Fungus; me hand Forest*2; do Insidious Fungus: ~ Draw ~ Forest; me field Forest; do Forest; me field Forest 2
+# The loss by then, twice with two of them each on top of the other.
+Archfiend of Despair; me field Archfiend of Despair; me hand Shock; foe hand Healing Salve; do Shock > Bob; to foe upkeep; foe life 16
+Archfiend of Despair; me field Archfiend of Despair*2; me hand Shock; do Shock > Bob; to foe upkeep; foe life 12
+# A counter even as a land, given on by modular.
+Power Depot; do; Power Depot counters P1P1 1; Power Depot tapped
+# The last one made is taken first; one extra turn.
+Time Warp; do > Ann; to foe main; me hand 1; foe hand 0
+# Enchantment spells, generic mana only.
+Herald of the Pantheon; poor; me field Herald of the Pantheon + Plains; me hand Honor of the Pure; do Honor of the Pure; me life 21
+# Whatever makes one discard.
+Glint-Horn Buccaneer; me field Glint-Horn Buccaneer; me hand Tormenting Voice + Shock; do Tormenting Voice ~ Shock; foe life 19
+# Historic cards from the top, at their cost; a mana for each.
+Crystal Skull, Isu Spyglass; me field Crystal Skull, Isu Spyglass; me lib Ornithopter; do Ornithopter; me field Ornithopter
+Crystal Skull, Isu Spyglass; me field Crystal Skull, Isu Spyglass; me lib Grizzly Bears; cannot Grizzly Bears
+# The target comes once the Treasure is made.
+Generous Plunderer; me field Generous Plunderer; to upkeep ~ Yes ~ Bob; me tokens 1; foe tokens 1; to main; attack; foe life 17
+# An Aura comes back on something it can enchant.
+Flicker of Fate; me field Grizzly Bears + Hill Giant; me hand Ethereal Armor; do Ethereal Armor > Grizzly; do > Ethereal ~ Hill; Hill Giant is 4/4; Grizzly Bears is 2/2
+# X tokens, then two; X on a creature is 0.
+Kozilek's Command; foe field Grizzly Bears + Llanowar Elves; do > 2 > Eldrazi & Exile target creature > Ann > Grizzly; me tokens 2; foe exile Grizzly Bears
+# One Food for each noncreature spell of an opponent; two Foods make one mana.
+The Cabbage Merchant; me field The Cabbage Merchant; foe hand Shock; to foe main; rich; foe do Shock > Bob; me tokens 1; foe field Darksteel Relic 0
+# Nobody has to be a target.
+Singularity Rupture; foe field Hill Giant; me field Grizzly Bears; do ~ Bob; foe grave Hill Giant; me grave Grizzly Bears
+# With no targets it still shuffles.
+Perpetual Timepiece; me field Perpetual Timepiece; me grave Shock; do Perpetual Timepiece: {2} > Shock; me lib 16; me exile Perpetual Timepiece
+Perpetual Timepiece; me field Perpetual Timepiece; do Perpetual Timepiece: {T}; me grave Darksteel Relic 2
+# A copy with myriad, or nothing that lives.
+Auton Soldier; foe field Hill Giant; do ~ Yes ~ Hill; Hill Giant is 3/3; me field Auton Soldier
+# Only as a copy does it get to return.
+Sakashima the Impostor; do; Sakashima the Impostor is 3/1
+Sakashima the Impostor; foe field Grizzly Bears; do ~ Yes ~ Grizzly; do Sakashima the Impostor: {2}; to foe upkeep; me hand Sakashima the Impostor
+# {1} for each attacker while it is untapped.
+Archangel of Tithes; poor; foe field Archangel of Tithes; me field Hill Giant + Grizzly Bears + Forest; attack; foe life 17
+Archangel of Tithes; poor; foe field Archangel of Tithes; me field Hill Giant; attack; foe life 20
+# The full damage of those with trample that weren't blocked.
+Quartzwood Crasher; me field Quartzwood Crasher; attack; me tokens 1; foe life 14
+# It targets an opponent.
+Intuition; me lib Shock*3; push > Bob; do Pass > Pass > Shock & Shock & Shock; me hand 1; me grave Shock 2
+# Both with a commander; a player with no cards may discard none.
+Will of the Jeskai; me grave Shock; do > Each instant; can Shock (flashback)
+# All at the same time, then a permanent card but not the one just sacrificed.
+Rise of the Witch-king; me field Grizzly Bears; foe field Hill Giant; me grave Craw Wurm; do ~ Yes ~ Craw; foe grave Hill Giant; me field Craw Wurm; me grave Grizzly Bears
+Rise of the Witch-king; me field Grizzly Bears; do ~ Yes ~ Grizzly; me grave Grizzly Bears
+# To the hand, or with a Plains onto the battlefield.
+Emeria Shepherd; me field Emeria Shepherd; me hand Plains; me grave Grizzly Bears; do Plains ~ Yes ~ Grizzly; me field Grizzly Bears

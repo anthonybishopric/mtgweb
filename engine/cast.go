@@ -338,6 +338,9 @@ func altNames(g *Game, id int, d *CardDef) (out []string) {
 			out = append(out, n)
 		}
 	}
+	if g.S.Cards[id].marked("plotted") && !slices.Contains(out, "Plot") { // by another card
+		out = append(out, "Plot")
+	}
 	for _, n := range []string{"Blitz", "Emerge", "Freerunning", "Prowl"} { // those that other cards give to spells
 		if arg, ok := g.lent(id, n); ok && !slices.Contains(out, n) {
 			_, of, _ := strings.Cut(arg, ":")

@@ -1125,6 +1125,11 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	if to == Graveyard && c.Zone == Battlefield && c.Counters["FINALITY"] > 0 {
 		to = Exile
 	}
+	if c.Zone == StackZone && (to == Hand || to == Graveyard || to == Library) {
+		if it := g.item(g.ref(id)); it != nil && it.Exile { // flashback and the like: wherever it would go
+			to = Exile
+		}
+	}
 	var with map[string]int
 	if to != StackZone {
 		e := Event{Mode: "Moved", Card: refp(g.ref(id)), Player: c.Owner, From: c.Zone, To: to, Text: why}
