@@ -4195,3 +4195,87 @@ Bloodlord of Vaasgoth; me field Bloodlord of Vaasgoth; me hand Shock + Vampire o
 Galea, Kindler of Hope; me field Galea, Kindler of Hope + Hill Giant; me lib Bonesplitter; do Bonesplitter ~ Yes ~ Hill; Hill Giant is 5/3
 Solar Array; poor; me field Solar Array + Island; me hand Mind Stone; do Solar Array: ~ red; do Mind Stone; Mind Stone counters CHARGE 2
 Cherished Hatchling; me field Cherished Hatchling; foe field Grizzly Bears; me hand Murder + Colossal Dreadmaw; do Murder > Cherished; do Colossal Dreadmaw ~ Yes ~ Grizzly; foe grave Grizzly Bears
+# After the second main phase; those that attacked untap then.
+World at War; me field Hill Giant; do; attack; foe life 17; me exile World at War; to combat; attack; foe life 14
+# Tokens are gone but give a Soldier; the cards come back when Abdel leaves.
+Abdel Adrian, Gorion's Ward; me field Hill Giant + Mind Stone; me hand Murder; do ~ Hill; me tokens 1; me exile Hill Giant; do Murder > Abdel; me field Hill Giant; me tokens 1
+# Any creature one owns; 3 life or it comes back.
+Athreos, God of Passage; me field Athreos, God of Passage + Hill Giant; me hand Murder; do Murder > Hill ~ No; me hand Hill Giant; foe life 20
+# As printed in order; the player chooses.
+Pick Your Poison; foe field Serra Angel + Hill Giant; do ~ flying; foe grave Serra Angel; foe field Hill Giant
+# None is fine; third from the top.
+God-Eternal Bontu; me field Forest + Hill Giant; me hand Murder; do ~ Hill; me hand 2; me field Forest; do Murder > God-Eternal ~ Yes; me grave God-Eternal Bontu 0; me lib 15
+Angel of Indemnity; me grave Glorious Anthem + Craw Wurm; do ~ Glorious; me field Glorious Anthem; me grave Craw Wurm
+Stromkirk Captain; me field Stromkirk Captain + Vampire of the Dire Moon; Vampire of the Dire Moon is 2/2; Vampire of the Dire Moon has First Strike; Stromkirk Captain is 2/2
+# It goes with its creature.
+Robe of Stars; me field Robe of Stars + Hill Giant; do Robe of Stars: Equip > Hill; Hill Giant is 3/6; do Robe of Stars: {1}; me field Hill Giant 0; me field Robe of Stars 0
+# Even discarded as a cost.
+Surly Badgersaur; me field Surly Badgersaur + Skirge Familiar; me hand Hill Giant + Forest; do Skirge Familiar: ~ Hill; Surly Badgersaur is 4/4; do Skirge Familiar: ~ Forest; me tokens 1
+Mendicant Core, Guidelight; me field Mendicant Core, Guidelight + Sol Ring*2; Mendicant Core, Guidelight is 3/3
+Karametra's Acolyte; poor; me field Karametra's Acolyte + Grizzly Bears + Llanowar Elves; do Karametra's Acolyte:; me pool GGG
+Mountain Valley; me field Mountain Valley; me lib Taiga; do Mountain Valley: {T}; me field Taiga; Taiga untapped
+# Not one whose name another permanent has.
+Yenna, Redtooth Regent; me field Yenna, Redtooth Regent + Glorious Anthem; do Yenna, Redtooth Regent:; me tokens 1; Yenna, Redtooth Regent is 6/6
+# With no Eldrazi too.
+Spawnbed Protector; me field Spawnbed Protector; to foe upkeep; me tokens 2
+# Twice from the graveyard.
+Increasing Vengeance; me grave Increasing Vengeance; me hand Blaze; push Blaze > 2 > Bob; do Increasing Vengeance (flashback) ~ No; foe life 14; me exile Increasing Vengeance
+Increasing Vengeance; me hand Blaze; push Blaze > 2 > Bob; do ~ No; foe life 16
+Starnheim Courser; poor; me field Starnheim Courser + Plains*3; me hand Glorious Anthem + Mind Stone; do Glorious Anthem; do Mind Stone; me field Mind Stone
+# As a new object, tapped.
+Eldrazi Displacer; me field Eldrazi Displacer + Elvish Visionary; do Eldrazi Displacer: > Elvish; me hand 1; Elvish Visionary tapped
+Stonybrook Banneret; poor; me field Stonybrook Banneret + Island*2; me hand Prodigal Sorcerer; do Prodigal Sorcerer; me field Prodigal Sorcerer
+Bothersome Quasit; me field Bothersome Quasit; foe field Hill Giant; me hand Shock; do Shock > Bob ~ Hill; clash; foe life 15
+# Even if the spell can't be countered.
+Render Silent; foe hand Hill Giant + Shock; foe field Mountain; to foe main; rich; foe do Hill Giant; foe field Hill Giant
+# Only when it was cast.
+Tiamat; me lib Shivan Dragon + Dragon Mage + Hill Giant; do ~ Shivan; me hand Shivan Dragon
+# Devotion everywhere; one more counter.
+Renata, Called to the Hunt; me field Renata, Called to the Hunt + Grizzly Bears; me hand Hill Giant; Renata, Called to the Hunt is 3/3; do Hill Giant; Hill Giant is 4/4
+Kenrith, the Returned King; me field Kenrith, the Returned King; foe grave Hill Giant; do Kenrith, the Returned King: {4} > Hill; foe field Hill Giant; do Kenrith, the Returned King: {2} > Bob; foe life 25
+# All of it, at once, elsewhere.
+Phyrexian Vindicator; me field Phyrexian Vindicator; me hand Shock; do Shock > Phyrexian ~ Bob; foe life 18; Phyrexian Vindicator damage 0
+# The token even with none.
+Sunfall; me field Hill Giant; foe field Grizzly Bears; do; me exile Hill Giant; me tokens 1; Incubator Token counters P1P1 2
+Sunfall; do; me tokens 1; Incubator Token counters P1P1 0
+# Generic mana only, each artifact.
+Tezzeret, Master of the Bridge; poor; me field Tezzeret, Master of the Bridge + Ornithopter*3 + Mountain; me hand Hill Giant; do Hill Giant; me field Hill Giant
+Tezzeret, Master of the Bridge; me field Tezzeret, Master of the Bridge + Ornithopter*3; do Tezzeret, Master of the Bridge: [+2]; foe life 17; me life 23
+# X is 0 in the library.
+Reshape; me field Ornithopter; me lib Walking Ballista + Mind Stone; do > 1 ~ Walking; me grave Walking Ballista
+Flameshadow Conjuring; me field Flameshadow Conjuring; me hand Elvish Visionary; do Elvish Visionary ~ Yes; me hand 2; me tokens 1; to foe upkeep; me tokens 0
+Devastating Onslaught; me field Hill Giant; do > 2 > Hill; attack; foe life 11; to foe upkeep; me tokens 0
+# Those before it count.
+Lyse Hext; me hand Shock*2; do Shock > Bob; do Shock > Bob; do; Lyse Hext has Double Strike
+# By what it was; a token stays away.
+Splash Portal; me field Typhoid Rats; do > Typhoid; me field Typhoid Rats; me hand 1
+Splash Portal; me field Elvish Visionary; do > Elvish; me hand 1
+# Before the spell; an Army.
+Sauron, the Dark Lord; me field Sauron, the Dark Lord; foe hand Hill Giant; to foe main; rich; foe do Hill Giant; me tokens 1; Orc Army Token is 1/1
+# Two lands in a turn; in one's own turn.
+Hearthhull, the Worldseed; me field Hearthhull, the Worldseed + Hill Giant + Forest; me hand Plains*2; do Hearthhull, the Worldseed: Station; Hearthhull, the Worldseed counters CHARGE 3; do Hearthhull, the Worldseed: {1}; me hand 4; do Plains; do Plains; me field Plains 2
+Mizzium Mortars; foe field Hill Giant*2; me field Hill Giant; do Mizzium Mortars (overload); foe grave Hill Giant 2; me field Hill Giant
+Radstorm; me field Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill; do ~ Hill; Hill Giant counters P1P1 3
+Flaming Tyrannosaurus; me field Flaming Tyrannosaurus; me grave Think Twice; do Think Twice (flashback) ~ Bob; foe life 17; Flaming Tyrannosaurus is 6/6
+# Tapping a creature for each mode beyond the first; one that has just come too.
+Collective Effort; me hand Hill Giant; foe field Craw Wurm; do Hill Giant; do ~ power ~ Craw; foe grave Craw Wurm
+Darkstar Augur; do > Yes; me tokens 1; me lib 15; to foe upkeep; to upkeep; to draw; me life 20
+Inevitable Betrayal; foe lib Hill Giant; do Inevitable Betrayal:; me exile Inevitable Betrayal
+# With any mana, by its timing.
+Thief of Sanity; me field Thief of Sanity; foe lib Hill Giant + Shock*2; attack ~ Hill; foe grave Shock 2; rich; do Hill Giant; me field Hill Giant
+Bria, Riptide Rogue; me field Bria, Riptide Rogue + Hill Giant; foe field Grizzly Bears; me hand Shock; do Shock > Bob ~ Hill; Hill Giant is 4/4; Bria, Riptide Rogue is 4/4
+# All but 1, for others only.
+Temple Altisaur; me field Temple Altisaur + Colossal Dreadmaw; me hand Blaze*2; do Blaze > 6 > Colossal; Colossal Dreadmaw damage 1; do Blaze > 3 > Temple; Temple Altisaur damage 3
+# Only when one was sacrificed.
+Ziatora, the Incinerator; me field Ziatora, the Incinerator + Hill Giant; to foe upkeep ~ Yes ~ Hill ~ Bob; foe life 17; me tokens 3
+Jace, the Mind Sculptor; me field Jace, the Mind Sculptor; me hand Shock*2; do Jace, the Mind Sculptor: [0] ~ Shock; me hand 3; me lib 14
+Jace, the Mind Sculptor; me field Jace, the Mind Sculptor; foe field Hill Giant; do Jace, the Mind Sculptor: [−1] > Hill; foe hand Hill Giant
+Otepec Huntmaster; me field Otepec Huntmaster; me hand Colossal Dreadmaw; do Colossal Dreadmaw; do Otepec Huntmaster: > Colossal; attack; foe life 14
+Tolaria West; me lib Ornithopter + Sol Ring; do Tolaria West: Transmute ~ Ornithopter; me hand Ornithopter; me grave Tolaria West
+Piper of the Swarm; me field Piper of the Swarm + Typhoid Rats*3; foe field Craw Wurm; do Piper of the Swarm: {2} ~ Craw; me field Craw Wurm; me grave Typhoid Rats 3
+Roxanne, Starfall Savant; do ~ Bob; foe life 18; me tokens 1; Meteorite tapped
+# 3 or more; {2} more; a counter on it.
+Elspeth Conquers Death; foe field Hill Giant; me grave Grizzly Bears; do ~ Hill; foe exile Hill Giant; to foe upkeep; to upkeep; to main; to foe upkeep; to upkeep; to draw; to main ~ Grizzly; me field Grizzly Bears; Grizzly Bears counters P1P1 1; me grave Elspeth Conquers Death
+Ms. Bumbleflower; me field Ms. Bumbleflower; me hand Shock*2; do Shock > Bob; foe hand 1; Ms. Bumbleflower is 2/6; do Shock > Bob; foe hand 2; me hand 2
+Zimone, Paradox Sculptor; me field Zimone, Paradox Sculptor + Hill Giant; to combat ~ Hill; Hill Giant is 4/4
+Mutable Explorer; do; me tokens 1; Mutavault tapped
