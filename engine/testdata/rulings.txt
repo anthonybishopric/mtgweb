@@ -3887,7 +3887,7 @@ Raging Ravine; me field Raging Ravine; do Raging Ravine: {2}; do Raging Ravine: 
 # The ability is countered and all of them are lost.
 Tishana's Tidebinder; foe field Prodigal Sorcerer; to foe main; wait; foe field Prodigal Sorcerer
 # {2}{G}{G}, or the game is lost.
-Summoner's Pact; poor; me lib Hill Giant + Grizzly Bears; do ~ Grizzly; me hand Grizzly Bears; to foe upkeep; to upkeep; pass; foe won
+Summoner's Pact; poor; me lib Hill Giant + Grizzly Bears; do ~ Grizzly; me hand Grizzly Bears; to foe upkeep; to upkeep; foe won
 Summoner's Pact; me field Forest*4; me lib Grizzly Bears; do ~ Grizzly; to foe upkeep; to main ~ Yes; me life 20; me hand 2
 # The power it has then.
 Mightform Harmonizer; me field Mightform Harmonizer + Hill Giant; me hand Giant Growth + Forest; do Giant Growth > Hill; do Forest ~ Hill; Hill Giant is 12/6
