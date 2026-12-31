@@ -4,7 +4,7 @@
 //	data/cards.txt.gz  every card and token script the engine fully implements
 //	data/world.json    adventure enemies, biomes and town names
 //	data/adventure.zip Forge's own files for the adventure, unchanged
-//	web/forge-art/     sprites (not committed: see NOTICE.md)
+//	forge-art/         all sprites, for cmd/sprites to tell which may be used (not committed: see NOTICE.md)
 //
 // Cards that use anything the engine lacks are left out, and the reasons are
 // counted so it is clear what to implement next.

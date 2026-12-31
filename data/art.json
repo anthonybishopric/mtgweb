@@ -1,0 +1,1040 @@
+{
+ "forge": "e13175b6b7ea8a11a4c34b7d9e69b922d3181498",
+ "packs": {
+  "iknowkingrabbit__has-dungeon": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Dungeon",
+   "url": "https://iknowkingrabbit.itch.io/has-dungeon",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__has-dwarves": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Dwarves",
+   "url": "https://iknowkingrabbit.itch.io/has-dwarves",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__has-hero-pack": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Hero Pack",
+   "url": "https://iknowkingrabbit.itch.io/has-hero-pack",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__has-lizardmen": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Lizardmen Empire",
+   "url": "https://iknowkingrabbit.itch.io/has-lizardmen",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__has-starter-pack": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Starter Pack",
+   "url": "https://iknowkingrabbit.itch.io/has-starter-pack",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__heroic-building-pack": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Buildings Pack",
+   "url": "https://iknowkingrabbit.itch.io/heroic-building-pack",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__heroic-creature-pack": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Creature Pack",
+   "url": "https://iknowkingrabbit.itch.io/heroic-creature-pack",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__heroic-icon-pack": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Icon Pack",
+   "url": "https://iknowkingrabbit.itch.io/heroic-icon-pack",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__heroic-overworld": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Overworld",
+   "url": "https://iknowkingrabbit.itch.io/heroic-overworld",
+   "license": "Any project, with credit; not to be passed on by itself"
+  }
+ },
+ "sheets": {
+  "airelemental": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/elemental/airelemental.png",
+   "sha256": "685edbc1dfc3f7901ce680c26513f0a6868de12d6b2431b104c512afdd4fedb6",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "ancient": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/dinosaur/ancient.png",
+   "sha256": "071153d52b63784db66ce8f803b9b004d13e8e208d622742df94a3c83ec274d5",
+   "packs": ["iknowkingrabbit__has-lizardmen"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "ancient_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/dinosaur/ancient_2.png",
+   "sha256": "017ffb6da7e2a9d30c6e3433f64fdf97c40f5507072ecf5922a086d38afd26c5",
+   "packs": ["iknowkingrabbit__has-lizardmen"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "angel_1": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/celestial/angel_1.png",
+   "sha256": "03ec391f3eb6bc0410ee17726daa31cecbaeba2179859e363550e80365486e3d",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "archer_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/archer/archer_2.png",
+   "sha256": "0ba1f93d044703ea32bc37319654d236b3e043e9e31eef6b505be7c051ea45be",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "basilisk_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/monstrosity/basilisk_2.png",
+   "sha256": "a6f296ae94dfdb5244e63abf3d1ac2ee23bd623dbfdbacfc631d5103ac4d312a",
+   "packs": ["iknowkingrabbit__has-lizardmen"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "basilisk_3": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/monstrosity/basilisk_3.png",
+   "sha256": "8f90c9da3d406cda897a49c9db39bd5f4a94d9d0ea04c1dd988fa7906cce7225",
+   "packs": ["iknowkingrabbit__has-lizardmen"],
+   "frames": {
+    "Walk": [[16,32,16,16]]
+   }
+  },
+  "battler": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/viashino/battler.png",
+   "sha256": "8693765ab8957cdf0df4494bb3a659820fa62bbb15f486c44bd214d9ee26d238",
+   "packs": ["iknowkingrabbit__has-lizardmen"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "behemoth": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/ape/behemoth.png",
+   "sha256": "17b0d9a5285973001f3fdfa6a057031bd143d6f4a39f2bba022063079ec7a4a8",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "big_snake_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/reptile/big_snake_2.png",
+   "sha256": "444e015e74b3fd0e64bd46d9ee87fb0be3f43b17ec50659811f2b69365394c4a",
+   "packs": ["iknowkingrabbit__has-lizardmen"],
+   "frames": {
+    "Idle": [[16,16,16,16]]
+   }
+  },
+  "black_wizard": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/wizard/black_wizard.png",
+   "sha256": "34e709742e4b874017970e520ec21c3c7adad4bb2ee0d8d97f3d8e1c7b4b6131",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "buildings": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/buildings.png",
+   "sha256": "f66e2d8b35d685f3249f9f562eb0d474190bfb7ab62c38b8680bbe8c6119625e",
+   "packs": ["iknowkingrabbit__has-lizardmen"],
+   "frames": {
+    "WurmPond": [[224,400,32,32]]
+   }
+  },
+  "caribou_elite": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/warrior/caribou_elite.png",
+   "sha256": "eb3b22a073cbc3788c0d00dad79767706e92e65405def63bca585ddaa6282c15",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "cavalier": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/knight/cavalier.png",
+   "sha256": "6b81c2d96d9397fafb21b407f24a2366f11f725d6cb64e17c8bb3daa88b2462f",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "cavalier_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/knight/cavalier_2.png",
+   "sha256": "17157ba95675f30a6a89fa7456dd5f4f6876d2511ddc784b96a8297c0924562b",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "centaur": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fey/centaur.png",
+   "sha256": "754674a4a880a00d08f33c359b4d133ba50d12a3a3eb8eddff99a6ca694a7be6",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "centaur_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fey/centaur_2.png",
+   "sha256": "9ce8380db6aa7662d816d65286cd2cf1629c8a75783da018a7cd1a61d8a3c9e2",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "corrupted_redwiz": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/wizard/corrupted_redwiz.png",
+   "sha256": "8717614acbfdc767fcc986b10105370c6c125fa1cb6040cd1bcfc5cc9acc806f",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "Idle": [[48,16,16,16]]
+   }
+  },
+  "crystalelemental": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/elemental/crystalelemental.png",
+   "sha256": "8c6d798794544365ea2b7e039a98de54e9000b41a2cd1bf26be6333961b4b61d",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "cyclops": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/giant/cyclops.png",
+   "sha256": "acebb4d7c649c1566e32870c8e9446acd3f4e2e8c1d2ac55e895a708ec4bd2f9",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "death_knight": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/knight/death_knight.png",
+   "sha256": "7b9d4a9489337b3a70bb5eebdf81dc5c675c9b25a8829f468cc7606e53c6df75",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "death_knight_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/knight/death_knight_2.png",
+   "sha256": "2dd2f26fdece1acac184e1fb2cf0dbffd268a8c61caf77c6dde2ece7cc33d861",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "decor": {
+   "path": "forge-gui/res/adventure/common/world/sprites/map_sprites.png",
+   "sha256": "086349ca31d9d8dc9305437b59387fe1aee974e45a36df3a12501e23cb75a608",
+   "packs": ["iknowkingrabbit__has-hero-pack","iknowkingrabbit__has-lizardmen","iknowkingrabbit__has-starter-pack","iknowkingrabbit__heroic-overworld"],
+   "frames": {
+    "AutumnTree": [[16,192,16,16],[48,192,16,16],[112,192,16,16],[16,208,16,16]],
+    "Bush": [[96,160,16,16]],
+    "Cactus": [[32,128,16,16]],
+    "Coral": [[96,192,16,16],[48,208,16,16]],
+    "IslandRock": [[80,208,16,16]],
+    "LargeIslandRock": [[32,224,32,32]],
+    "LargeMountainRock": [[96,224,32,32]],
+    "LargePlainsRock": [[96,256,32,32],[96,256,32,32]],
+    "LargeSwampRock": [[32,256,32,32]],
+    "LargeWasteRock": [[64,224,32,32]],
+    "LargeWoodRock": [[0,224,32,32]],
+    "MountainRock": [[64,176,16,16],[80,176,16,16]],
+    "MountainTree": [[0,176,16,16],[16,176,16,16]],
+    "PlainsRock": [[80,128,16,16],[96,128,16,16],[64,256,16,16],[80,256,16,16]],
+    "PlainsTree": [[0,128,16,16]],
+    "Reed": [[64,0,16,16],[80,16,16,16]],
+    "SnowMountain": [[80,192,16,16]],
+    "SwampRock": [[80,112,16,16],[16,272,16,16]],
+    "SwampTree": [[0,112,16,16],[32,112,16,16],[32,208,16,16]],
+    "SwampTree2": [[96,112,16,16],[112,112,16,16]],
+    "WasteRock": [[48,96,16,16],[16,256,16,16]],
+    "WinterTree": [[32,192,16,16],[64,272,16,16],[80,272,16,16]],
+    "WoodRock": [[96,208,16,16],[0,272,16,16]],
+    "WoodTree": [[0,160,16,16],[16,160,16,16],[32,160,16,16],[48,160,16,16],[0,192,16,16]],
+    "WoodTree2": [[64,160,16,16],[80,160,16,16]]
+   }
+  },
+  "deer_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/largemammals/deer_2.png",
+   "sha256": "0fada8a3b42989a9846150614c3fc7dcbeaceeeb87477a9ca155d5edb9a9df32",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "demon_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/demon_2.png",
+   "sha256": "31d9a69d6a5b675c849b552592b7628edf2e79f060166fe0b8d23b0955797b3b",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "demon_4": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/demon_4.png",
+   "sha256": "bfc87724f3769db828422058a33a1a3f060d692879739ffe2783213cf03e0a42",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "demon_5": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/demon_5.png",
+   "sha256": "e8228a182227a8a811e76d369b33578562b7bfee9d9352504a8f8bee89ebb249",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "devil": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/devil.png",
+   "sha256": "1697c941f5935d6c56e19cf11604f355c091459e002dd52d046cefdb05d93b0c",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "devil_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/devil_2.png",
+   "sha256": "03f3a6d821c4868aceed2453ad945a6a4328f87989fd78d7a65321fbc217851a",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "dreamwalker": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/viashino/dreamwalker.png",
+   "sha256": "3bb2afb1df1abc2d6e151459721c035dc23dc48eab4aa8cb17048731df348191",
+   "packs": ["iknowkingrabbit__has-lizardmen"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "dreamwalker_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/viashino/dreamwalker_2.png",
+   "sha256": "3b642358a856bfbf4a248ae8b62ef9b60537169b1b41d73b7a64e2c7239effa3",
+   "packs": ["iknowkingrabbit__has-lizardmen"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "druid": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/elf/druid.png",
+   "sha256": "35283c3f7920cb26cc53bf028c9c107eb62eac4b89e31181465509154c986925",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "druid_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/elf/druid_2.png",
+   "sha256": "ccb55275b6494ef369ead9d6a2348c2d0be630f53905840abe00a6ef0b70a254",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "dwarf_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/dwarf/dwarf_2.png",
+   "sha256": "1bc6ef3e24445cda59d1d53d25e5ca987fb326adb6969f7fcdff0ea0ee391e1a",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "dwarf_f": {
+   "path": "forge-gui/res/adventure/common/sprites/heroes/dwarf_f.png",
+   "sha256": "73e1681970a5f63f7ae6bee0c1bf17a3cf2c6e7939bc252515262389d192b3dd",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "IdleDown": [[128,0,16,16],[144,0,16,16],[160,0,16,16],[176,0,16,16]],
+    "IdleLeft": [[256,0,16,16],[272,0,16,16],[288,0,16,16],[304,0,16,16]],
+    "IdleLeftDown": [[192,0,16,16],[208,0,16,16],[224,0,16,16],[240,0,16,16]],
+    "IdleLeftUp": [[320,0,16,16],[336,0,16,16],[352,0,16,16],[368,0,16,16]],
+    "IdleRight": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "IdleRightDown": [[64,0,16,16],[80,0,16,16],[96,0,16,16],[112,0,16,16]],
+    "IdleRightUp": [[448,0,16,16],[464,0,16,16],[480,0,16,16],[496,0,16,16]],
+    "IdleUp": [[384,0,16,16],[400,0,16,16],[416,0,16,16],[432,0,16,16]],
+    "WalkDown": [[128,16,16,16],[144,16,16,16],[160,16,16,16],[176,16,16,16]],
+    "WalkLeft": [[256,16,16,16],[272,16,16,16],[288,16,16,16],[304,16,16,16]],
+    "WalkLeftDown": [[192,16,16,16],[208,16,16,16],[224,16,16,16],[240,16,16,16]],
+    "WalkLeftUp": [[320,16,16,16],[336,16,16,16],[352,16,16,16],[368,16,16,16]],
+    "WalkRight": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "WalkRightDown": [[64,16,16,16],[80,16,16,16],[96,16,16,16],[112,16,16,16]],
+    "WalkRightUp": [[448,16,16,16],[464,16,16,16],[480,16,16,16],[496,16,16,16]],
+    "WalkUp": [[384,16,16,16],[400,16,16,16],[416,16,16,16],[432,16,16,16]]
+   }
+  },
+  "dwarf_m": {
+   "path": "forge-gui/res/adventure/common/sprites/heroes/dwarf_m.png",
+   "sha256": "053a57c93772d5542b72743d36a8a8f03bfca38bf5db8b411d4d0f02bc694485",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "IdleDown": [[128,0,16,16],[144,0,16,16],[160,0,16,16],[176,0,16,16]],
+    "IdleLeft": [[256,0,16,16],[272,0,16,16],[288,0,16,16],[304,0,16,16]],
+    "IdleLeftDown": [[192,0,16,16],[208,0,16,16],[224,0,16,16],[240,0,16,16]],
+    "IdleLeftUp": [[320,0,16,16],[336,0,16,16],[352,0,16,16],[368,0,16,16]],
+    "IdleRight": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "IdleRightDown": [[64,0,16,16],[80,0,16,16],[96,0,16,16],[112,0,16,16]],
+    "IdleRightUp": [[448,0,16,16],[464,0,16,16],[480,0,16,16],[496,0,16,16]],
+    "IdleUp": [[384,0,16,16],[400,0,16,16],[416,0,16,16],[432,0,16,16]],
+    "WalkDown": [[128,16,16,16],[144,16,16,16],[160,16,16,16],[176,16,16,16]],
+    "WalkLeft": [[256,16,16,16],[272,16,16,16],[288,16,16,16],[304,16,16,16]],
+    "WalkLeftDown": [[192,16,16,16],[208,16,16,16],[224,16,16,16],[240,16,16,16]],
+    "WalkLeftUp": [[320,16,16,16],[336,16,16,16],[352,16,16,16],[368,16,16,16]],
+    "WalkRight": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "WalkRightDown": [[64,16,16,16],[80,16,16,16],[96,16,16,16],[112,16,16,16]],
+    "WalkRightUp": [[448,16,16,16],[464,16,16,16],[480,16,16,16],[496,16,16,16]],
+    "WalkUp": [[384,16,16,16],[400,16,16,16],[416,16,16,16],[432,16,16,16]]
+   }
+  },
+  "efreet_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/elemental/efreet_2.png",
+   "sha256": "3d62e04a21f6de50401af86c52b3251e52e4d9316c8e6ade1536521f20e3ead7",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "elf_golgari": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/elf/elf_golgari.png",
+   "sha256": "df8bd7235c2e79ea7d6005f7248207ce6d5451e8518dcce9db2b01124d60b8e2",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Walk": [[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "enchanter": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/wizard/enchanter.png",
+   "sha256": "f26dbd22c7c167e5d266a1d0ad9921f659bc800bf01f45b6fa28d06748459eba",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "esper_artificer": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/artificer/esper_artificer.png",
+   "sha256": "31695c954c3542ee76be428314fd0bfff2fb5b73dc55a039c91c09d3d00212ad",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "false_knight": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/knight/false_knight.png",
+   "sha256": "0938445f03d88aae8bbe97c92bd64e0211c39f22ebe04cf51f22bde10a81b9aa",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "false_monk": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/warlock/false_monk.png",
+   "sha256": "20bf7b04275ad64fe3208860e1fa967f0b00fa810953c8a608011b49a7fb4b06",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Walk": [[16,32,16,16],[48,32,16,16]]
+   }
+  },
+  "farmer": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/peasant/farmer.png",
+   "sha256": "960dded8109be2dc6211a6525567218daa5feac50b156d6a57849a4ce8a854f3",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "fireelemental": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/elemental/fireelemental.png",
+   "sha256": "f04bcaa4881d5ea8b85457cb7a69b27a4aea2a382665ca786d9301e053748d90",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "gargoyle": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/construct/gargoyle.png",
+   "sha256": "2461a015c9acec2b5da64d9ca829cd9e9a5646ae601a47e5f1f0387d8023fe7f",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Walk": [[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "gargoyle_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/construct/gargoyle_2.png",
+   "sha256": "6120a4ee02a7361c7f81b1138a1a9a9824f7b93289b15435fd480bccee1da81b",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "ghost": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/ghost.png",
+   "sha256": "168b6c62f1fd516ec7e0b1f2ddbbf6a924333140a39364228bc595842681a7bf",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "ghost_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/ghost_2.png",
+   "sha256": "f091b9e4773f58021a8f733e690210b4303ed419d87325de586af35b1502cdc1",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "goblin": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/goblin/goblin.png",
+   "sha256": "afd601f0e0fec73b9b859a64bc5cc0ef318d9017414012e9a10a2d9ebc7944bc",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[32,16,16,16]],
+    "Walk": [[0,32,16,16],[32,32,16,16]]
+   }
+  },
+  "goblin_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/goblin/goblin_2.png",
+   "sha256": "702a0871d365546875b476902a460808b7aea80c97384061d148f2023f71f6d5",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[32,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "goblin_3": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/goblin/goblin_3.png",
+   "sha256": "be2c22214dc5242a0feafb6d51b28d2bd1a9def40093412aa67bc4bfb190f855",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[32,16,16,16]],
+    "Walk": [[0,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "golem": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/construct/golem.png",
+   "sha256": "fafa706cd6889442806e03455780fe43b0cdda3c3059eada062b1e2f29b94571",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "golem_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/construct/golem_2.png",
+   "sha256": "64f8e60bc480ff4d12a369d25736ef087728fabb5ddf82ddc189c55719742406",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "golem_3": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/construct/golem_3.png",
+   "sha256": "f9151b463c9a9b3ce39f20ab756724dadeb992ad9047d88d8f69dfff76b2f8e4",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "golem_4": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/construct/golem_4.png",
+   "sha256": "b4f607733f7d5ca07d8cc3f8884dd97990b3cc31656ae2cad0711964ca7af388",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "golem_black": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/construct/golem_black.png",
+   "sha256": "bc7dee3ccb70ddc7489001a61c5c564ece939e221fd81ee1eb92182332b42f12",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "golem_blue": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/construct/golem_blue.png",
+   "sha256": "4b0d4076a4ec7dffea5ab515c7148da781eaf78f452bbc76cd02cc8e1174f367",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "golem_green": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/construct/golem_green.png",
+   "sha256": "15f5d6b6e48e612437c5d117422b651e71352428e8999e7c46ee3c141b082995",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "gorgonen": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/monstrosity/gorgonen.png",
+   "sha256": "a537820d0e1de98dfcfe3e9d5502e7aa5d9179c1e6ae27d97876a23d036e1c61",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "harpy": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/monstrosity/harpy.png",
+   "sha256": "639cdfada36e374325b570eca1fc3fdd11a87d01b93c542dd6b702e9d28dbe50",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "harpy_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/monstrosity/harpy_2.png",
+   "sha256": "5e155a9cc3c23b375827acbb2690c0d8aed08bed3aa33e87dc08cf0979e6ded4",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16]]
+   }
+  },
+  "hellhound_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/hellhound_2.png",
+   "sha256": "9eead9d5ddc14f28206ce37e529533bcf2664ac079af2bba3ef9c1d9ce327ab8",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "high_cultist": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/warlock/high_cultist.png",
+   "sha256": "dcee1a41dd22edb888ac92ca856898733755f49516405d9b8e5a1b5bdeb63998",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Walk": [[16,32,16,16],[48,32,16,16]]
+   }
+  },
+  "hunter": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/elf/hunter.png",
+   "sha256": "c9a90a9da42c58cfb94f19257126b7b806cea87a1170a984da1308ec9cd39b32",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "imp": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/imp.png",
+   "sha256": "071b345219bbf052882087f49e6fe5c9b28a9d168f70a909f2a0b4c4a15ae64f",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "juggler": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/juggler.png",
+   "sha256": "1a25bde29477ee878a33eee4e9743f52537a8509c91c43d47638311a23598787",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "knight": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/knight.png",
+   "sha256": "802f1ab4fa55bce164e1e9b25a27d4e33cd8fcf9f6ccd69c0232b8aea32c194a",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "legionite": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/soldier/legionite.png",
+   "sha256": "3f738e6d2358fa25ecf62014a87a5e7ef8c5239f70c8f285495e04ed49bd8e26",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "lich": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/lich.png",
+   "sha256": "4dc755d78e95808c9d5a2a3068f31791d9762372af5d200b565fd7329b7b4d02",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "lich_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/lich_2.png",
+   "sha256": "c7222bf493f8ba075c0ea66ac79ea0359e44a54276cecd09eaba505c1162e646",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "lich_3": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/lich_3.png",
+   "sha256": "446a8d599ad9ee3c48fb0410197f1133626202e880a18137295f87c8c4441875",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "lion": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/leonin/lion.png",
+   "sha256": "819697b87255825b5bdfe1eeb91152b76aa1cbd8853ce9e6250609e932e11c7f",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "lion_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/leonin/lion_2.png",
+   "sha256": "bf02ef2295a79190e18e74e3471999a9f41076afab03771bff8342c9a60ebb5e",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "mage": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/wizard/mage.png",
+   "sha256": "b8c300602e860faf26241d279d07b9b081ecd9259be5b63941382c8bf5413568",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "mage_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/wizard/mage_2.png",
+   "sha256": "90cb651dbb7f28c8c842f6c2015cdc3568644f4d138086c095475fb168110bd0",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "magmaelemental": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/elemental/magmaelemental.png",
+   "sha256": "372b6e1650283c94b9c59b65b7490a84f75cd8303c3f8078da1f9d90906d3bc7",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "mimic": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/aberration/mimic.png",
+   "sha256": "950768ad71356c371ba0afbbaefb1fa2a85347ff649749607ede245aa3279dde",
+   "packs": ["iknowkingrabbit__heroic-building-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16]],
+    "Walk": [[0,32,16,16],[32,32,16,16]]
+   }
+  },
+  "monk": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/cleric/monk.png",
+   "sha256": "e7b27184d90e050548a49083d47649a27569b8c253e4fd973381e72c65cf7cc0",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Walk": [[16,32,16,16],[48,32,16,16]]
+   }
+  },
+  "paladin": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/knight/paladin.png",
+   "sha256": "35e3ab9935b10a6dc7a383225c778d7de41142bd42ef3d7d3b6378a02fc06dfc",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "paladin_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/paladin_2.png",
+   "sha256": "2449d22f20e0c06bbb11e1a0fe6561f988379e04e7da2eaa213727c5c01d804c",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "peasant2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/peasant/peasant2.png",
+   "sha256": "1521cc292d8aac1651d0726bb9ef5578cb3290ffba8dd74daf032f967f11c7e4",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "phoenix": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/elemental/phoenix.png",
+   "sha256": "5591ca0a0a89ef4e3fa62ac4f009ce4520baf972f8a2e46cbbd75251d30c96e9",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "pikeman": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/soldier/pikeman.png",
+   "sha256": "79bfb307aa02489af008fa037509772a2e5db7b701f13dd0ec34abb3f165559b",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[16,32,16,16]]
+   }
+  },
+  "pixie_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fey/pixie_2.png",
+   "sha256": "1a24fdb0bd313b2586456782f85e772de6f9f50ac3a0ec014b0be9837d37ebff",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "red_wiz2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/wizard/red_wiz2.png",
+   "sha256": "b97d3adc5b8ffa7a5ff619375d4716440ea13a9dd847d092a67f17ace696a94b",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "runescribe": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/wizard/runescribe.png",
+   "sha256": "ce50fe27f9ef05b8ce73167cf76e2d7f6ac1e918f07d5da6a4c4efc21ec41549",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "satyr": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fey/satyr.png",
+   "sha256": "8c89520bf3fa8fc858f219bb77004cc31245de4f12dfb67f22612e97455b98c7",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "satyr_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fey/satyr_2.png",
+   "sha256": "e7f192ba42668eedd165f5576bb1b71457785197cfc36a398b67d74bfdbf1af0",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "shaman_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/elf/shaman_2.png",
+   "sha256": "82bc050cb71afb59f8efbd07480eb9b6b03488032a04edd36c6df1e0c8debc8e",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "skeleton": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/skeleton.png",
+   "sha256": "fa287b3369ec1ecbcde7764b0a0f0c05deae4c59dc9d1f10deb665adcc7f8b24",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Walk": [[16,32,16,16]]
+   }
+  },
+  "skeleton_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/skeleton_2.png",
+   "sha256": "70c4369e0c3823c8446c54eb00c84ae89d634692e4976ccf4d0fa4d2aaaa7255",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[16,16,16,16],[32,16,16,16]],
+    "Walk": [[16,32,16,16]]
+   }
+  },
+  "spider_purple": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/arachnid/spider_purple.png",
+   "sha256": "a47540f73796300434e6bbf006246d43ecc5d62c30058b268bd7ba0f20a3525e",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "swordsman": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/soldier/swordsman.png",
+   "sha256": "832a4b20f457b68b36c4c5fc15d0dfe7034271a9f9dc9799463f5283f04c06a2",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "titan": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/giant/titan.png",
+   "sha256": "a87beab5a6b190c02821b16f1a0f07b2201448e06c1cb43b473e08267c1f929a",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "treant": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/plant/treant.png",
+   "sha256": "5392140d52a331434d5eb654e968593c1ebf32f8c98d0ca2ac24c5c5b1f2fbc1",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "treant_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/plant/treant_2.png",
+   "sha256": "b97da7e5edeb327c56bae0dc8f7068fa9965c3f65d72ffaf10c5f8cdcb98515e",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "troll": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/giant/troll.png",
+   "sha256": "d33160f9ab62b4dfa1e566f8cf335dd3eba02672511b7002b34293db4b6c8c08",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "vampire": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/vampire.png",
+   "sha256": "70b3c15828f464d9b9982492e05af13e18a5a251da3086072e3b9d4f134f5380",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "vampire_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/vampire_2.png",
+   "sha256": "89c37f894e51349174e47a2ba93fefbb4ed64fc76c1788d8596c3145adb4f4ad",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[32,32,16,16]]
+   }
+  },
+  "warden_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/warden_2.png",
+   "sha256": "3009c39469dd8ad0434734d9879a5202a361e24d5f4065d2caa41ef15ce74a8d",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "wolf_rider": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/goblin/wolf_rider.png",
+   "sha256": "3a3d1fb7d0884093f384d9d74b73d5caeab82ce10b6b17f428dea04ba5a36214",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "wolf_rider_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/goblin/wolf_rider_2.png",
+   "sha256": "d81f4456481445629db876e418c083d0718365861b89d8b3c60bf8bcbea8ac40",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "yeti_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/monstrosity/yeti_2.png",
+   "sha256": "cee8aeea351544a4aec7b9a1e74a685c910d9872afc12a74ee3964e32d9553e6",
+   "packs": ["iknowkingrabbit__has-dwarves"],
+   "frames": {
+    "Idle": [[48,16,16,16]]
+   }
+  },
+  "zombie": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/zombie.png",
+   "sha256": "fc1e0b78b34c3104685d0e3b5544f6a1f4b2f7dfe54dab1917b85908bbea0fa8",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "zombie_2": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/zombie_2.png",
+   "sha256": "12bca6945348991cd26e20dc579069cd8207254c57eb5b33151379eee50d1972",
+   "packs": ["iknowkingrabbit__heroic-creature-pack"],
+   "frames": {
+    "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
+    "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  }
+ }
+}

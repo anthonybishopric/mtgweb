@@ -216,7 +216,7 @@ func importWorld(res, out string, names map[string]bool) {
 			k.all[d.Name] = d
 		}
 	}
-	art := newArt(filepath.Join(out, "web", "forge-art"))
+	art := newArt(res, filepath.Join(out, "forge-art"))
 	w := adventure.Data{Enemies: map[string]adventure.Enemy{}, Starters: map[string][]string{}}
 
 	var fe []forgeEnemy
@@ -319,16 +319,18 @@ func importWorld(res, out string, names map[string]bool) {
 
 // art copies sprite sheets and rewrites their libGDX atlases as one JSON file.
 type art struct {
+	res    string // Forge's forge-gui/res
 	dir    string
 	Sheets map[string]*sheet
 }
 
 type sheet struct {
 	Img    string              `json:"img"`
+	Path   string              `json:"path"` // in Forge
 	Frames map[string][][4]int `json:"f"`
 }
 
-func newArt(dir string) *art { return &art{dir, map[string]*sheet{}} }
+func newArt(res, dir string) *art { return &art{res, dir, map[string]*sheet{}} }
 
 func (a *art) add(atlas string) string {
 	n := strings.TrimSuffix(filepath.Base(atlas), ".atlas")
@@ -374,6 +376,11 @@ func (a *art) addNamed(n, atlas string) {
 		log.Printf("no sheet: %v", err)
 		return
 	}
+	rel, err := filepath.Rel(filepath.Dir(filepath.Dir(a.res)), filepath.Join(filepath.Dir(atlas), png))
+	if err != nil {
+		log.Fatal(err)
+	}
+	s.Path = filepath.ToSlash(rel)
 	write(filepath.Join(a.dir, s.Img), img)
 	a.Sheets[n] = s
 }

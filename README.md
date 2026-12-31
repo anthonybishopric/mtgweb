@@ -14,11 +14,8 @@ Needs Go 1.26 or later. There is no JavaScript build step.
 To play from a phone on the same network, listen on every address with
 `./bin/mtgweb -addr :8080` and open `http://YOUR-COMPUTER:8080` there.
 
-The map uses plain shapes until you import Forge's sprites, which are not
-included (see `NOTICE.md`):
-
-    git clone --depth 1 https://github.com/Card-Forge/forge ../forge
-    make import FORGE=../forge && make run
+The build fetches the adventure's sprites from Forge, those of them that may be
+used (see `NOTICE.md`). Where there is none, or no connection, plain shapes stand in.
 
 | Flag | Environment | |
 | --- | --- | --- |
@@ -90,7 +87,8 @@ A guest who signs up keeps their games, drafts and adventure.
 | `web/` | The page: plain ES modules, canvas and Web Animations |
 | `cmd/cube-import` | Adds a cube from CubeCobra to `data/cubes.json` |
 | `cmd/replay` | Plays logged games again to see what a change to the rules does to them |
-| `cmd/forge-import` | Turns a Forge checkout into `data/` and `web/forge-art/` |
+| `cmd/forge-import` | Turns a Forge checkout into `data/` (and `forge-art/`, all of its sprites) |
+| `cmd/sprites` | Fetches the sprites that may be used from Forge, and finds out which ones those are |
 | `e2e/` | Plays the game in a real browser |
 
 ### Logs and replays

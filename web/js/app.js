@@ -95,7 +95,20 @@ async function home({ screen }) {
     h('div.menu', null,
       item('Past drafts', 'See how your old decks did, and play with them again.', () => go('/decks')),
       item('Past games', 'Watch a finished game again, move by move.', () => go('/games'))),
+    h('p.muted', null, h('a', { href: '/credits', onclick: e => { e.preventDefault(); go('/credits'); } }, 'Credits')),
   ));
+}
+
+/** Whose work this is built on. The packs are those that data/art.json clears. */
+function credits({ screen }) {
+  const out = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
+  screen(h('div.sheet', null, h('h1', null, 'Credits'),
+    h('p', null, 'Darksteel Forge is a port of parts of ', out('https://github.com/Card-Forge/forge', 'Forge'), ', by its many contributors, and is free software under the same license, the GNU GPL 3. ', out('https://github.com/anthonybishopric/mtgweb', 'The source is here'), '.'),
+    h('h2', null, 'Pictures in the adventure'),
+    h('p', null, 'Pixel art by ', out('https://iknowkingrabbit.itch.io/', 'Aleksandr Makarov (IKnowKingRabbit)'), ', from his Heroic Asset Series, with some pictures recolored for Forge.'),
+    h('h2', null, 'Cards'),
+    h('p', null, 'Card pictures come from ', out('https://scryfall.com', 'Scryfall'), '. Magic: The Gathering, its card names, rules text and art belong to Wizards of the Coast. This is an unofficial fan project, not affiliated with or endorsed by them.'),
+    h('div.buttons', null, btn('Back', () => leave('/'), '.quiet'))));
 }
 
 // The server names the lobby in the page that an invitation opens.
@@ -412,6 +425,7 @@ guard(async () => {
     { path: /^\/replay\/([\w-]+)$/, show: replay, title: 'Replay', up: '/games' },
     { path: /^\/watch\/([\w-]+)$/, show: watch, title: 'Watch a game' },
     { path: /^\/account$/, show: page => account(page, config), title: 'Your account' },
+    { path: /^\/credits$/, show: credits, title: 'Credits' },
     { path: /^\/admin$/, show: admin, title: 'Admin' },
     { path: /^\/admin\/player\/([\w-]+)$/, show: admin, title: 'Player', up: '/admin' },
     { path: /^\/admin\/event\/([\w-]+)$/, show: adminDraft, title: 'Draft', up: '/admin' },

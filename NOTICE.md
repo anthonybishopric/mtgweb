@@ -10,11 +10,18 @@ licensed, like Forge, under the GNU General Public License v3 (see `LICENSE`).
   limited deck builder.
 - **Card scripts and world data** (`data/cards.txt.gz`, `data/world.json`), and
   the **sets, boosters and draft rankings** (`data/sets.json`), are generated from Forge commit `3b6f7dec` by `cmd/forge-import`.
-- **Sprites** are not in this repository. `make import` copies them from your own
-  Forge checkout into `web/forge-art/`. Forge credits wampastompah, Aleksandr
-  Makarov, Elthen, DeepDiveGameStudio, Krishna Palacio and artists from
-  opengameart.org; see `docs/Credit-and-Thanks.md` there. Check their terms
-  before you host the sprites publicly.
+- **Sprites** are not in this repository, because their licenses do not allow
+  passing them on by themselves. The build fetches from Forge only those that
+  `data/art.json` clears, and puts them into the game (`cmd/sprites`). It lists
+  where each one is from. All of them are pixel art by Aleksandr Makarov
+  (IKnowKingRabbit), https://iknowkingrabbit.itch.io/, whose licenses allow use in
+  any project with credit. Some were recolored for Forge. The credit is on the
+  page `/credits` as well.
+  Forge has more sprites: by Makarov with other changes, by wampastompah, Elthen,
+  DeepDiveGameStudio, Krishna Palacio and artists from opengameart.org. Those are
+  not used here. `make import` copies all of them into `forge-art/`, which is never
+  committed or published. Before clearing any, read its license, and add its source
+  to `data/art.json`.
 - **Card art** is loaded by the player's browser from [Scryfall](https://scryfall.com).
   Only the pictures' ids are stored here. Players can switch it off.
 

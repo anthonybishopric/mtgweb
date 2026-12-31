@@ -3,7 +3,8 @@
 // which enemies exist, what a duel is against, and what it pays.
 import { h, api, guard, toast, dialog, calm } from './util.js';
 
-let sheets = null; // Forge's sprites, if they have been imported
+let sheets = null; // the pictures that cmd/sprites has put there, if any
+const images = {};
 export async function loadArt() {
   if (sheets) return sheets;
   sheets = {};
@@ -16,8 +17,8 @@ export async function loadArt() {
 export function image(sheet) {
   const s = sheets[sheet];
   if (!s) return null;
-  if (!s.image) { s.image = new Image(); s.image.src = '/forge-art/' + s.img; }
-  return s.image.complete && s.image.naturalWidth ? s.image : null;
+  const i = images[s.img] ||= Object.assign(new Image(), { src: '/forge-art/' + s.img });
+  return i.complete && i.naturalWidth ? i : null;
 }
 
 const TOWNS = ['WasteTown', 'PlainsTown', 'IslandTown', 'SwampTown', 'MountainTown', 'ForestTown'];
@@ -68,7 +69,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     b = b || Object.assign(document.createElement('canvas'), { width: BLOCK * T, height: BLOCK * T });
     const g = b.getContext('2d');
     const terrain = image('terrain'), decor = image('decor');
-    b.done = !sheets.terrain || !!(terrain && decor);
+    b.done = (!sheets.terrain || !!terrain) && (!sheets.decor || !!decor);
     for (let y = by * BLOCK; y < (by + 1) * BLOCK; y++) {
       for (let x = bx * BLOCK; x < (bx + 1) * BLOCK; x++) paint(g, terrain, decor, x, y, (x - bx * BLOCK) * T, (y - by * BLOCK) * T);
     }
@@ -98,6 +99,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
       const f = raw(x, y);
       if (f & ROAD) { g.fillStyle = '#c9b48a'; g.fillRect(px, py, T, T); return; }
       g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff10' : '#00000014'; g.fillRect(px, py, T, T);
+      if (scenery(g, decor, x, y, px, py)) return;
       if (f & SOLID) { g.fillStyle = '#00000059'; g.fillRect(px, py, T, T); g.fillStyle = '#ffffff26'; g.beginPath(); g.moveTo(px + 3, py + 13); g.lineTo(px + 8, py + 3); g.lineTo(px + 13, py + 13); g.fill(); }
       return;
     }
@@ -109,14 +111,23 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     if (under < t) auto(g, terrain, F[world.biomes[under - 1].tileset][0], (dx, dy) => at(x + dx, y + dy) !== 0, px, py);
     auto(g, terrain, F[world.biomes[t - 1].tileset][0], (dx, dy) => { const n = at(x + dx, y + dy); return n >= t; }, px, py);
     if (raw(x, y) & ROAD) { if (F.Road) auto(g, terrain, F.Road[0], (dx, dy) => (raw(x + dx, y + dy) & ROAD) !== 0, px, py); return; }
+    scenery(g, decor, x, y, px, py);
+  }
+
+  /** A tree, a rock or the like, where there is one and a picture of it. */
+  function scenery(g, decor, x, y, px, py) {
+    const t = at(x, y);
     const inside = raw(x, y) & SOLID || [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => at(x + dx, y + dy) === t);
-    if (!inside || !decor) return;
+    if (!inside || !decor) return false;
     const r = mix(x, y, 7), patch = mix(x >> 3, y >> 3, 3);
     let name = null;
     if (raw(x, y) & SOLID || !world.save.own && r < 0.03 + patch * 0.16) name = TREES[t - 1];
     else if (r > 0.95) { const l = world.biomes[t - 1].decor; name = l[Math.floor(mix(x, y, 9) * l.length)]; }
     const fr = name && sheets.decor.f[name];
-    if (fr) { const [sx, sy, sw, sh] = fr[Math.floor(mix(x, y, 11) * fr.length)]; g.drawImage(decor, sx, sy, sw, sh, px + (T - sw) / 2, py + T - sh, sw, sh); }
+    if (!fr) return false;
+    const [sx, sy, sw, sh] = fr[Math.floor(mix(x, y, 11) * fr.length)];
+    g.drawImage(decor, sx, sy, sw, sh, px + (T - sw) / 2, py + T - sh, sw, sh);
+    return true;
   }
 
   const sprite = (...a) => figure(c, ...a);
