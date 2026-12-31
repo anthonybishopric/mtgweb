@@ -250,10 +250,10 @@ export function previewOn(el, getFace, getExtra) {
     }
     box.style.top = Math.max(8, Math.min(r.top + r.height / 2 - ht / 2, innerHeight - ht - 8)) + 'px';
   };
-  el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(); });
-  el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hidePreview(); });
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hidePreview(); });
   el.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
     const p = press = { x: e.clientX, y: e.clientY };
     p.timer = setTimeout(() => { if (press === p && el.isConnected) p.shown = pinned = show(true); }, HOLD);
   });

@@ -282,6 +282,9 @@ func (g *Game) recompute() {
 		}
 		x := change{ts: e.TS, e: e, hit: []int{e.Ref.I}, ready: true}
 		if e.Copy {
+			if g.copiedOver(e) {
+				continue
+			}
 			g.changeTypes(&x)
 			g.changeAbilities(&x)
 			if c := g.alter(e.Ref.I); e.Set {

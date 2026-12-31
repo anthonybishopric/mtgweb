@@ -88,12 +88,18 @@ func (e *Effect) changes() bool {
 	return e.KW != 0 || len(e.Text)+len(e.Types)+len(e.Grants) > 0 || e.NonLeg || e.Name != "" || e.Drop || e.Paint || e.Color != 0 || e.Set || e.NoCard || e.NoTrig != ""
 }
 
+// copiedOver reports whether what a copy effect changed no longer counts, because
+// its permanent has since become a copy of something else.
+func (g *Game) copiedOver(e *Effect) bool {
+	return slices.ContainsFunc(g.S.Effects, func(x Effect) bool { return x.Over >= e.TS && x.Ref == e.Ref })
+}
+
 // copiedFrom is what a copy of r is: its definition, and the changes that r's own copy effect made.
 func (g *Game) copiedFrom(r Ref) (def string, fx []Effect) {
 	def = g.charsLast(r).Def
 	for _, e := range g.S.Effects {
-		if e.Copy && e.Ref == r {
-			e.Until, e.Was = "perm", nil
+		if e.Copy && e.Ref == r && !g.copiedOver(&e) {
+			e.Until, e.Was, e.Over = "perm", nil, 0
 			fx = append(fx, e)
 		}
 	}
@@ -946,7 +952,7 @@ func init() {
 		if a.P.is("RememberCloneOrigin") {
 			g.remember(rc, from)
 		}
-		for _, r := range g.defined(rc, a.P.or("CloneTarget", "Self")) {
+		for _, r := range g.defined(rc, a.P.or("CloneTarget", ternary(a.P.has("Choices") && a.P.has("ValidTgts"), "Targeted", "Self"))) {
 			if r.K == "c" && r.I == rc.src.I && rc.it.rep != nil {
 				r = g.ref(r.I)
 			}
@@ -969,7 +975,7 @@ func init() {
 				*e.Was = c.As
 			}
 			if from != r {
-				c.As = def
+				c.As, e.Over = def, g.S.Clock
 			}
 			dur := a.cloneWith("Duration", a.P.or("Duration", "Permanent"))
 			for _, x := range fx {

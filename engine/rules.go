@@ -1876,7 +1876,14 @@ func (g *Game) endEffects(over func(e *Effect) bool) (any bool) {
 			continue
 		}
 		if e.Was != nil {
-			s.Cards[e.Ref.I].As = *e.Was
+			// If it has become a copy of something else since, that is what it stays, and
+			// what this one hid is what it goes back to after that.
+			i := slices.IndexFunc(s.Effects, func(x Effect) bool { return x.Over >= e.TS && x.Ref == e.Ref })
+			if i < 0 {
+				s.Cards[e.Ref.I].As = *e.Was
+			} else if s.Effects[i].Was != nil {
+				s.Effects[i].Was = e.Was
+			}
 		}
 		if e.Back == Battlefield {
 			g.enter(e.Ref.I, s.Cards[e.Ref.I].Owner, enterOpts{})

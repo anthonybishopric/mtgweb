@@ -259,6 +259,7 @@ type Effect struct {
 	NoTrig string   `json:"notrig,omitempty"` // a triggered ability it does not have, as its definition and key
 	NonLeg bool     `json:"nonleg,omitempty"` // is not legendary
 	Copy   bool     `json:"copy,omitempty"`   // part of a copy effect, so it applies before anything else
+	Over   int      `json:"over,omitempty"`   // copy effects on Ref up to this time are passed over while this one lasts
 	Grants []Grant  `json:"grants,omitempty"`
 	While  *Ref     `json:"while,omitempty"` // it ends when this permanent leaves
 	Held   string   `json:"held,omitempty"`  // more ways for it to end: Untap or LoseControl of While

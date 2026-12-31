@@ -418,13 +418,18 @@ export function duel(root, gameId, { onLeave }) {
     $.leave.textContent = done() ? 'Leave' : 'Leave for now';
     $.concede.hidden = done();
     const casting = s.cards.filter(c => c.zone === Z.STACK && !(s.stack || []).some(i => i.src.i === c.id));
+    if ($.stack.matches(':hover')) hidePreview(); // what is under the pointer is drawn anew
     $.stack.replaceChildren(
       ...casting.map(c => h('div.item', null, el(c.id), h('span', null, 'Casting…'))),
       ...(s.stack || []).toReversed().map(i => {
         const spell = i.kind === 'spell';
         const node = spell ? el(i.src.i) : h('span.dot');
+        const words = h('span', null, i.text || 'Ability');
         const tg = [...new Set(aimedAt(i).map(r => named(r, v, true)))].join(', ');
-        const item = h('button.item', { type: 'button', onclick: () => clickStack(i.id) }, node, h('span', null, i.text || 'Ability', tg && h('b', null, '→ ' + tg), tg && many() && h('small', { hidden: true }, 'Tap to look there')));
+        const item = h('button.item', { type: 'button', onclick: () => clickStack(i.id) }, node, words);
+        words.append(...[tg && h('b', null, '→ ' + tg), tg && many() && h('small', { hidden: true }, 'Tap to look there')].filter(Boolean));
+        // The picture of a spell shows its card already.
+        previewOn(spell ? words : item, () => faceOf(view?.state.cards[i.src.i]) || face(i.def), () => describe(i.src.i));
         item.dataset.stack = i.id;
         return item;
       }));
@@ -675,12 +680,34 @@ export function duel(root, gameId, { onLeave }) {
     $.table.append(c);
     c.animate({ opacity: [0, 1], scale: [0.6, 1], translate: ['0 -120px', '0 0'] }, { duration: 200, easing: 'ease-out' });
     if (text) c.append(h('p.does', null, ...symbols(text), at && h('b', null, '→ ' + at)));
+    let held = false; // it stays for as long as it is
+    previewOn(c, () => f);
+    const lift = () => { held = false; };
+    c.addEventListener('pointerdown', () => { held = true; });
+    addEventListener('pointerup', lift);
+    addEventListener('pointercancel', lift);
     await pause(text ? 1500 : 620);
+    while (held && !closed) await wait(50);
+    removeEventListener('pointerup', lift);
+    removeEventListener('pointercancel', lift);
+    hidePreview();
+    c.style.pointerEvents = 'none';
     c.animate({ opacity: [1, 0], scale: [1, 0.8] }, { duration: 140, fill: 'forwards' }).finished.finally(() => c.remove());
   }
 
   function log(events, v) {
-    $.log.append(...lines(events, v).map(({ text, turn }) => h(turn ? 'li.turn' : 'li', null, text)));
+    const known = new Map(); // the cards that this is about, by name
+    for (const e of events) {
+      for (const r of [e.c, e.src, e.tg, ...(e.cs || []), ...(e.aims || []), ...(e.cards || [])]) {
+        const f = r?.k === 'c' && faceOf(v.state.cards[r.i]);
+        if (f) known.set(f.name, f);
+      }
+      for (const d of e.defs || []) if (face(d) && !known.has(face(d).name)) known.set(face(d).name, face(d));
+    }
+    const names = [...known.keys()].filter(Boolean).sort((a, b) => b.length - a.length);
+    const find = names.length && new RegExp('(' + names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')');
+    const cardName = n => { const e = h('span.name', null, n); previewOn(e, () => known.get(n)); return e; };
+    $.log.append(...lines(events, v).map(({ text, turn }) => h(turn ? 'li.turn' : 'li', null, ...(find && !turn ? text.split(find).filter(Boolean).map(t => known.has(t) ? cardName(t) : t) : [text]))));
     while ($.log.children.length > 200) $.log.firstChild.remove();
     $.log.scrollTop = $.log.scrollHeight;
   }
