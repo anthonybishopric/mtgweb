@@ -3136,3 +3136,242 @@ Deathreap Ritual; foe field Hill Giant*2; me hand Murder*2; do Murder > Hill; do
 Deathreap Ritual; do; to foe upkeep; me hand 0
 # No damage but as many cards milled, once.
 The Mindskinner; me field The Mindskinner; me hand Shock; do Shock > Bob; foe life 20; foe grave Darksteel Relic 2; attack; foe life 20; foe lib 3
+# Left uncast it goes to the bottom.
+Descendants' Path; me field Descendants' Path + Llanowar Elves; me lib Forest + Elvish Visionary; to upkeep ~ Yes ~ Elvish; to main; me field Elvish Visionary
+Descendants' Path; me field Descendants' Path + Llanowar Elves; me lib Forest + Hill Giant; to upkeep; to main; me field Hill Giant 0; me hand Hill Giant 0
+# Before the spell, countered or not.
+Primeval Bounty; me field Primeval Bounty; me hand Grizzly Bears + Shock + Forest; foe hand Counterspell; push Grizzly Bears; foe do Counterspell; me tokens 1; do Shock > Bob ~ Beast; Beast Token is 6/6; do Forest; me life 23
+# The Wizard's own trigger, before the spell.
+Circle of Power; me hand Shock; do; me life 18; me hand 3; me tokens 1; do Shock > Bob; foe life 17
+# One more copy for each time the commander was cast.
+Thunderclap Drake; me commander Llanowar Elves; me field Thunderclap Drake; me hand Shock; do Llanowar Elves; do Thunderclap Drake: ~ Yes; do Shock > Bob ~ No; foe life 16
+# Its counters go on another creature.
+Qarsi Revenant; me grave Qarsi Revenant; me field Grizzly Bears; do Qarsi Revenant: ~ Grizzly; me exile Qarsi Revenant; Grizzly Bears has Flying; Grizzly Bears has Lifelink; Grizzly Bears has Deathtouch
+# One that entered this turn.
+Forge of Heroes; me commander Grizzly Bears; me field Forge of Heroes; do Grizzly Bears; do Forge of Heroes: {T}: Choose ~ Grizzly; Grizzly Bears is 3/3
+# Neither damage nor destruction; into the library from anywhere.
+Darksteel Colossus; me field Darksteel Colossus; me hand Murder; do Murder > Darksteel; me field Darksteel Colossus
+Darksteel Colossus; me hand Tormenting Voice; do Tormenting Voice ~ Colossus; me grave Darksteel Colossus 0; me lib 14
+# Any two untapped artifacts, new ones too.
+Whirler Rogue; me field Whirler Rogue + Ornithopter*2; foe field Hill Giant; do Whirler Rogue: ~ Whirler; clash; foe life 18
+# Doubled until the next turn, for that player and what they control, from any source.
+Lightning, Army of One; me field Lightning, Army of One; me hand Shock; attack; foe life 17; do Shock > Bob; foe life 13
+# Any slime counter does, and a Slug for each that dies, whatever killed it.
+Toxrill, the Corrosive; me field Toxrill, the Corrosive; foe field Hill Giant; me hand Murder; to end; to foe upkeep; Hill Giant is 2/2; to main; me tokens 0
+# As many as opponents have creatures then; only one's own damage is prevented.
+Riot Control; foe field Hill Giant*2 + Prodigal Sorcerer; do; me life 23
+# As though with haste, but only for abilities.
+Tyvar, Jubilant Brawler; me field Tyvar, Jubilant Brawler; me hand Llanowar Elves; do Llanowar Elves; can Llanowar Elves: Add; do Tyvar, Jubilant Brawler: [+1] ~ Llanowar; attack; foe life 20
+# Any land with the type, once a turn, any creature.
+Quirion Ranger; me field Quirion Ranger + Bayou + Llanowar Elves; do Quirion Ranger: ~ Bayou ~ Llanowar; me hand Bayou; Llanowar Elves untapped; cannot Quirion Ranger:
+# It stays its controller's on the creature of an opponent.
+Bloodthirsty Blade; me field Bloodthirsty Blade; foe field Hill Giant; do Bloodthirsty Blade: > Hill; Hill Giant is 5/3; me field Bloodthirsty Blade; to foe main2; me life 15
+# Itself, if there is no other land.
+Glacial Chasm; do; me grave Glacial Chasm
+Glacial Chasm; me field Forest; do; me grave Forest; me field Glacial Chasm
+# The type on resolution.
+Harmonized Crescendo; me field Llanowar Elves*2 + Hill Giant; do ~ Elf; me hand 2
+# What died in the same combat can come back.
+Sword of Light and Shadow; me field Sword of Light and Shadow + Grizzly Bears; me grave Hill Giant; do Sword of Light and Shadow: > Grizzly; attack ~ Hill; me life 23; me hand Hill Giant
+# By the Islands as it resolves.
+Scourge of Fleets; me field Tropical Island*3; foe field Hill Giant + Craw Wurm; do; foe hand Hill Giant; foe field Craw Wurm
+# Itself can be the one.
+Demon's Disciple; foe field Hill Giant; do; me grave Demon's Disciple; foe grave Hill Giant
+# In its order, with the one chosen on resolution.
+Final Showdown; me field Serra Angel; foe field Hill Giant; do > lose & indestructible & Destroy ~ Serra; me field Serra Angel; foe grave Hill Giant
+# X as it was cast; a power as it last was.
+Jacked Rabbit; do > 5; Jacked Rabbit is 6/7; me hand 1
+Jacked Rabbit; do > 2; Jacked Rabbit is 3/4; me hand 0
+# With no basic land the whole library goes.
+Hermit Druid; me field Hermit Druid; do Hermit Druid:; me lib 0; me grave Darksteel Relic 15
+Hermit Druid; me field Hermit Druid; me lib Shock + Forest + Hill Giant; do Hermit Druid:; me hand Forest; me grave Hill Giant; me lib Shock
+# The permanent is chosen on resolution.
+Season of Weaving; me field Elvish Visionary; do ~ token ~ Elvish; me hand 2
+# Three different targets at most.
+Jaya's Immolating Inferno; me field Alesha, Who Laughs at Fate; foe field Hill Giant; do > 3 > Bob & Hill; foe life 17; foe grave Hill Giant
+# As it resolves; hexproof and indestructible for any permanent.
+Blacksmith's Skill; me field Ornithopter + Grizzly Bears; me hand Blacksmith's Skill*2; do > Ornithopter; Ornithopter is 2/4; Ornithopter has Indestructible; do Blacksmith's Skill > Grizzly; Grizzly Bears is 2/2
+# All of the damage, not just what would be lethal.
+Stuffy Doll; me hand Flame Slash; do ~ Bob; do Flame Slash > Stuffy; foe life 16; me field Stuffy Doll
+# Untapping is the cost.
+Umbral Mantle; me field Umbral Mantle + Grizzly Bears; do Umbral Mantle: > Grizzly; cannot Grizzly Bears: {3}; attack; do Grizzly Bears: {3}; Grizzly Bears is 4/4; Grizzly Bears untapped
+# Any permanent, before blocks.
+Argentum Armor; me field Argentum Armor + Grizzly Bears; foe field Hill Giant; do Argentum Armor: > Grizzly; Grizzly Bears is 8/8; clash ~ Hill; foe grave Hill Giant; foe life 12
+# Additional costs remain.
+Rooftop Storm; poor; me field Rooftop Storm; me hand Diregraf Ghoul + Grizzly Bears; do Diregraf Ghoul (; me field Diregraf Ghoul; cannot Grizzly Bears
+# Each creature counts once.
+Swarmyard Massacre; me field Typhoid Rats*2; foe field Grizzly Bears + Hill Giant; do; foe grave Grizzly Bears; foe grave Hill Giant; me field Typhoid Rats 2
+# Half of them, rounded down.
+Endless Ranks of the Dead; me field Endless Ranks of the Dead + Diregraf Ghoul*5; to upkeep; to main; me tokens 2
+Endless Ranks of the Dead; me field Endless Ranks of the Dead + Diregraf Ghoul; to upkeep; to main; me tokens 0
+# It can go back itself, and come again.
+Master Transmuter; me field Master Transmuter; do Master Transmuter: ~ Master ~ Master; me field Master Transmuter; Master Transmuter untapped
+# Compared again when it resolves; a token for each time it gets counters.
+Scurry Oak; me field Scurry Oak; me hand Hill Giant + Grizzly Bears; do Hill Giant ~ Yes; Scurry Oak is 2/3; me tokens 1; do Grizzly Bears; Scurry Oak is 2/3
+# As many as are tapped then; haste for artifact creatures.
+Alibou, Ancient Witness; me field Alibou, Ancient Witness + Ornithopter; attack ~ Bob; foe life 14
+# By three, six and nine creatures.
+Jetmir, Nexus of Revels; me field Jetmir, Nexus of Revels + Ornithopter; Ornithopter is 0/2; me field Ornithopter
+Jetmir, Nexus of Revels; me field Jetmir, Nexus of Revels + Ornithopter*2; Ornithopter is 1/2; Ornithopter has Vigilance; Ornithopter lacks Trample
+# Neither instants nor sorceries; the next one is copied.
+Sword of Wealth and Power; me field Sword of Wealth and Power + Grizzly Bears; me hand Shock; do Sword of Wealth and Power: > Grizzly; attack; foe life 16; me tokens 1; do Shock > Bob ~ No; foe life 12
+# The Rats too, but only those there then.
+Song of Totentanz; me hand Grizzly Bears; do > 3; me tokens 3; Rat Token has Haste; do Grizzly Bears; Grizzly Bears lacks Haste
+# Only from the graveyard, for each that goes there, not with it.
+Nether Traitor; me grave Nether Traitor; me field Grizzly Bears; me hand Shock; do Shock > Grizzly ~ Yes; me field Nether Traitor
+Nether Traitor; me field Nether Traitor + Grizzly Bears; me hand Wrath of God; do Wrath of God ~ Yes; me grave Nether Traitor
+# Fewer of them than there are is all there is.
+Kindred Summons; me field Llanowar Elves*2; me lib Elvish Visionary + Hill Giant; do ~ Elf; me field Elvish Visionary; me lib 15
+# Only this turn, from the graveyard, at its cost.
+Zul Ashur, Lich Lord; me field Zul Ashur, Lich Lord; me grave Diregraf Ghoul; do Zul Ashur, Lich Lord: > Diregraf; do Diregraf Ghoul; me field Diregraf Ghoul
+# Nothing gets to a graveyard, so nothing dies.
+Rest in Peace; me field Rest in Peace + Blood Artist + Grizzly Bears; me hand Shock; do Shock > Grizzly; me life 20; me exile Grizzly Bears; me exile Shock
+Rest in Peace; me field Rest in Peace; me hand Disenchant; do Disenchant > Rest; me exile Rest in Peace; me grave Disenchant
+# Each enchantment that enters.
+Entity Tracker; me field Entity Tracker; me hand Rest in Peace; do Rest in Peace; me hand 1
+# The type on resolution, any player.
+Pact of the Serpent; me field Llanowar Elves*2 + Hill Giant; do > Ann ~ Elf; me hand 2; me life 18
+# X counts on the stack.
+Disdainful Stroke; me hand Blaze + Grizzly Bears; push Blaze > 3 > Bob; do > Blaze; foe life 20
+Disdainful Stroke; me hand Grizzly Bears; push Grizzly Bears; cannot Disdainful Stroke
+# Before the spell, countered or not.
+Ral, Crackling Wit; me field Ral, Crackling Wit; me hand Shock; do Shock > Bob; Ral, Crackling Wit counters LOYALTY 5
+# A shield for each creature.
+Wrap in Vigor; me field Grizzly Bears + Hill Giant; me hand Pyroclasm; do; do Pyroclasm; me field Grizzly Bears; Grizzly Bears tapped
+# The first creature spell of the turn, generic mana, before it came too.
+Conduit of Ruin; poor; me field Conduit of Ruin + Forest*2; me hand Trained Armodon + Elvish Visionary; do Elvish Visionary; cannot Trained Armodon
+# For each creature; for a spell with a target one controls.
+Season of Growth; me field Season of Growth; me hand Grizzly Bears + Giant Growth; do Grizzly Bears; do Giant Growth > Grizzly; me hand 1
+# From exile and from the graveyard at its cost, later on too.
+Squee, the Immortal; me field Squee, the Immortal; me hand Swords to Plowshares; do Swords to Plowshares > Squee; do Squee, the Immortal; me field Squee, the Immortal
+Squee, the Immortal; me grave Squee, the Immortal; do Squee, the Immortal; me field Squee, the Immortal
+# Counters stay; poison for players.
+Tainted Strike; me field Grizzly Bears; foe field Craw Wurm; do > Grizzly; attack; foe life 20; me field Grizzly Bears
+# Though the land for the turn has been played.
+Broken Bond; foe field Sol Ring; me hand Forest*2; do Forest; do > Sol ~ Forest; me field Forest 2; foe grave Sol Ring
+# {2} less, never the colored mana; a target that must block.
+Fighter Class; me lib Bonesplitter; do ~ Bonesplitter; me hand Bonesplitter
+# Never into a graveyard.
+Nexus of Fate; do; me grave Nexus of Fate 0; me lib 16; to foe main; me hand 1
+# Any number with a total power of 4 or less.
+Slaughter the Strong; me field Grizzly Bears*2 + Craw Wurm; foe field Craw Wurm; do ~ Grizzly; me grave Craw Wurm; foe grave Craw Wurm
+# With the gift, one that was destroyed comes back.
+Starfall Invocation; me field Craw Wurm; foe field Hill Giant; push > Yes; do Pass > Pass ~ Craw; me field Craw Wurm; foe grave Hill Giant; foe hand 1
+# They enter as copies, and trigger.
+Orthion, Hero of Lavabrink; me field Orthion, Hero of Lavabrink + Elvish Visionary; do Orthion, Hero of Lavabrink: {1} > Elvish; me tokens 1; me hand 1; to foe upkeep; me tokens 0
+# Cast anew when the last counter goes.
+Delay; me hand Shock; push Shock > Bob; do > Shock; foe life 20; me exile Shock; to upkeep; to upkeep; to upkeep ~ Shock ~ Bob; to main; foe life 18
+# As many as attacked with that power.
+The Earth King; me field Craw Wurm; me lib Forest*3; do; me tokens 1; me field Forest 0
+# Three times with two of them, its own arrival too.
+Yarok, the Desecrated; me field Yarok, the Desecrated; me hand Elvish Visionary; do Elvish Visionary; me hand 2
+# Not without a target.
+Chthonian Nightmare; me field Chthonian Nightmare + Grizzly Bears; cannot Chthonian Nightmare:
+# Only with six counters among creatures, from the graveyard.
+Quilled Greatwurm; me grave Quilled Greatwurm; me field Grizzly Bears; cannot Quilled Greatwurm
+# As a new creature, and a card.
+Blur; me field Elvish Visionary; do > Elvish; me hand 2
+# Any such card, also one that was there before.
+Overlord of the Balemurk; me grave Hill Giant; do Overlord of the Balemurk ~ Hill; me hand Hill Giant; me grave Darksteel Relic 4
+# At least one for each target, divided at once.
+Fury; foe field Llanowar Elves + Hill Giant; do Fury ~ Hill; foe grave Hill Giant
+# One damage for each land tapped.
+Manabarbs; poor; me field Manabarbs + Mountain; foe field Forest; me hand Shock; do Shock > Bob; foe life 18; me life 19
+# A copy with its own name until the end of the turn.
+Gogo, Mysterious Mime; me field Gogo, Mysterious Mime + Craw Wurm; to combat ~ Yes ~ Craw; Craw Wurm has Haste; to foe upkeep; me field Gogo, Mysterious Mime
+# Itself too, after the damage.
+Brago, King Eternal; me field Brago, King Eternal + Elvish Visionary; attack ~ Elvish; foe life 17; me hand 1
+# The poison comes in any case.
+Vraska's Fall; do; foe hand 0; foe grave Darksteel Relic 0
+# The Elves there then, itself as well; it can't regenerate itself.
+Ezuri, Renegade Leader; me field Ezuri, Renegade Leader + Llanowar Elves; do Ezuri, Renegade Leader: {2}; Ezuri, Renegade Leader is 5/5; Llanowar Elves is 4/4; Llanowar Elves has Trample; do Ezuri, Renegade Leader: {G} ~ Llanowar
+# One counter for each of up to two; back to the hand when it dies.
+Together Forever; me field Grizzly Bears + Hill Giant; me hand Murder; do ~ Grizzly; Grizzly Bears is 3/3; do Together Forever: > Grizzly; do Murder > Grizzly; me hand Grizzly Bears
+# New ones, both.
+Displace; me field Elvish Visionary*2; do > Elvish & Elvish; me hand 2
+# Tapped when it is chosen and when it resolves; not itself.
+Royal Assassin; me field Royal Assassin; cannot Royal Assassin:
+# Copies count too.
+Sedgemoor Witch; me field Sedgemoor Witch; me hand Shock; do Shock > Bob; me tokens 1; foe life 18
+# The Swamps then.
+Consuming Corruption; me field Bayou*3; foe field Hill Giant; do > Hill; foe grave Hill Giant; me life 23
+Mutilate; me field Bayou*3; foe field Hill Giant + Craw Wurm; me hand Grizzly Bears; do; foe grave Hill Giant; Craw Wurm is 3/1; do Grizzly Bears; Grizzly Bears is 2/2
+# Before the Elf.
+Lys Alana Huntmaster; me field Lys Alana Huntmaster; me hand Llanowar Elves; foe hand Essence Scatter; push Llanowar Elves; foe do Essence Scatter; me tokens 1; me grave Llanowar Elves
+# Third from the top when it dies or is exiled; the Zombie before the spell.
+God-Eternal Oketra; me field God-Eternal Oketra; me hand Grizzly Bears + Swords to Plowshares; do Grizzly Bears; me tokens 1; do Swords to Plowshares > Oketra ~ Yes; me exile God-Eternal Oketra 0; me lib 16
+# Its own spell pays the old price; before the spell, countered or not.
+Animar, Soul of Elements; me field Animar, Soul of Elements; me hand Grizzly Bears; foe hand Essence Scatter; push Grizzly Bears; foe do Essence Scatter; Animar, Soul of Elements counters P1P1 1
+# For each card.
+Liliana's Caress; me field Liliana's Caress; foe hand Shock*3; me hand Mind Rot; do Mind Rot > Bob; foe life 16
+# One colorless spell a turn for tapping, from the hand.
+Oblivion Sower; foe lib Forest*4; push; do Pass > Pass > Forest & Forest & Forest; me field Forest 3; foe exile Forest
+# By its counters, not its size.
+Primordial Hydra; me hand Giant Growth*3; do > 2; Primordial Hydra is 2/2; do Giant Growth > Primordial; do Giant Growth > Primordial; do Giant Growth > Primordial; Primordial Hydra is 11/11; Primordial Hydra lacks Trample; to foe upkeep; to upkeep; to draw; Primordial Hydra is 4/4
+# Only in the graveyard then, once for each crime, paid as it resolves.
+Forsaken Miner; me grave Forsaken Miner; me hand Shock; do Shock > Bob ~ Yes; me field Forsaken Miner
+# Creature spells and all they cost, no abilities.
+Ancient Ziggurat; poor; me field Ancient Ziggurat + Forest; me hand Grizzly Bears + Mind Stone; do Grizzly Bears; me field Grizzly Bears
+Ancient Ziggurat; poor; me field Ancient Ziggurat + Forest; me hand Mind Stone; cannot Mind Stone
+# From any graveyard, when a card doesn't say whose.
+Extract from Darkness; foe grave Hill Giant; do ~ Hill; me field Hill Giant
+Soul of Windgrace; foe grave Forest; do ~ Yes ~ Forest; me field Forest; Forest tapped
+# Paid once for each gain.
+Dawn of Hope; me field Dawn of Hope; me hand Healing Salve; do Healing Salve > life > Ann ~ Yes; me hand 1
+# As often as life is paid for it.
+Lim-Dûl's Vault; me lib Shock; do ~ No; me life 20; me lib 16
+# Before the spell, countered or not.
+Satyr Enchanter; me field Satyr Enchanter; me hand Glorious Anthem; foe hand Counterspell; push Glorious Anthem; foe do Counterspell; me hand 1
+# Exactly 3.
+Trophy Mage; me lib Mind Stone + Darksteel Ingot; do ~ Ingot; me hand Darksteel Ingot
+# One damage each time; it goes at an end without creatures.
+Pyrohemia; me field Pyrohemia; foe field Grizzly Bears; do Pyrohemia:; Grizzly Bears damage 1; foe life 19; me life 19; do Pyrohemia:; foe grave Grizzly Bears; to foe upkeep; me grave Pyrohemia
+# The colors first, the card after.
+Manamorphose; poor; me field Mountain + Forest; me hand Shock; do ~ red; can Shock; me hand 2
+# Its power as it last was; monstrous once.
+Giggling Skitterspike; me field Giggling Skitterspike; attack; foe life 18
+Giggling Skitterspike; me field Giggling Skitterspike; do Giggling Skitterspike: ; Giggling Skitterspike is 6/6
+# In the first main phase of whoever has lost life; in one's own not.
+Sandwurm Convergence; me field Sandwurm Convergence; foe field Serra Angel; to end; me tokens 1; to foe main2; me life 20
+# Not a land.
+Samwise Gamgee; me field Samwise Gamgee; me hand Ornithopter; do Ornithopter; me tokens 1
+# As many as it has counters, or last had.
+Assemble the Legion; me field Assemble the Legion; to upkeep; to main; me tokens 1; to upkeep; to main; me tokens 3
+# Exactly one more than it, with a counter.
+Neoform; me field Grizzly Bears; me lib Prodigal Sorcerer + Craw Wurm; do ~ Grizzly ~ Prodigal; Prodigal Sorcerer is 2/2; me grave Grizzly Bears
+# Nothing is exiled if it has gone before; what is exiled comes back at once.
+Banishing Light; foe field Hill Giant; me hand Disenchant; do ~ Hill; foe exile Hill Giant; do Disenchant > Banishing; foe field Hill Giant
+# With five enchantments they are creatures.
+Starfield of Nyx; me field Starfield of Nyx + Glorious Anthem; me grave Pacifism; foe field Hill Giant; to upkeep ~ Yes ~ Hill; to main; me field Pacifism
+Starfield of Nyx; me field Starfield of Nyx + Glorious Anthem*4; Glorious Anthem is 7/7
+# By its power as it entered.
+Kiora, Behemoth Beckoner; me field Kiora, Behemoth Beckoner + Forest; me hand Craw Wurm; do Craw Wurm; me hand 1; attack; do Kiora, Behemoth Beckoner: [−1] ~ Forest; Forest untapped
+# The Elves and itself, the first time in a turn, not as they enter tapped.
+Dionus, Elvish Archdruid; me field Dionus, Elvish Archdruid + Llanowar Elves; do Llanowar Elves:; Llanowar Elves untapped; Llanowar Elves is 2/2; do Llanowar Elves:; Llanowar Elves tapped
+# Three 5/5 and itself back into the library.
+Worldspine Wurm; me field Worldspine Wurm; me hand Murder; do Murder > Worldspine; me tokens 3; me grave Worldspine Wurm 0; me lib 16
+# Another land, from wherever.
+Escape to the Wilds; me hand Forest*2; me lib Shock + Forest*4; do; do Forest; do Forest; me field Forest 2
+# The land keeps what it had.
+Abundant Growth; me field Forest; do > Forest; me hand 1; can Forest: Add {G}
+# Doubled for each of them, whoever's.
+Dictate of the Twin Gods; me field Dictate of the Twin Gods*2; me hand Shock; do Shock > Bob; foe life 12
+# One more on each, its power as it last was.
+Conclave Mentor; me field Conclave Mentor + Grizzly Bears; me hand Travel Preparations + Murder; do Travel Preparations > Conclave; Conclave Mentor is 4/4; do Murder > Conclave; me life 24
+# Each target gets one at least.
+Court of Garenbrig; me field Grizzly Bears; do; to foe upkeep; me hand 1; to upkeep ~ Grizzly; to draw; Grizzly Bears is 6/6
+# Magecraft for copies; the greatest power each.
+Professor Onyx; me field Professor Onyx; me hand Shock; do Shock > Bob; foe life 16; me life 22
+Professor Onyx; me field Professor Onyx; foe field Hill Giant + Craw Wurm; do Professor Onyx: [−3]; foe grave Craw Wurm; foe field Hill Giant
+# Only what entered this turn.
+Force of Despair; me field Hill Giant; me hand Grizzly Bears; do Grizzly Bears; do Force of Despair; me grave Grizzly Bears; me field Hill Giant
+# Twice each, the same one or two.
+Oath of Teferi; me field Oath of Teferi + Oko, Thief of Crowns; do Oko, Thief of Crowns: [+2]; do Oko, Thief of Crowns: [+2]; me tokens 2; cannot Oko, Thief of Crowns:
+# Its owner's spells too, but no creatures.
+Thalia, Guardian of Thraben; poor; me field Thalia, Guardian of Thraben + Mountain; me hand Shock + Raging Goblin; cannot Shock; can Raging Goblin
+# Untapped in the untap step of others too.
+Endbringer; me field Endbringer; do Endbringer: {T}: Endbringer ~ Bob; foe life 19; Endbringer tapped; to foe upkeep; Endbringer untapped
+# A 0/4 Treefolk; counters and anthems still count, and what it gains later.
+Lignify; foe field Serra Angel; me hand Travel Preparations; do > Serra; Serra Angel is 0/4; Serra Angel lacks Flying; do Travel Preparations > Serra; Serra Angel is 1/5
+Kaya, Bane of the Dead; me field Kaya, Bane of the Dead; foe field Hill Giant*2; do Kaya, Bane of the Dead: [−3] > Hill; foe exile Hill Giant; cannot Kaya, Bane of the Dead:
+Jaya, Venerated Firemage; me field Jaya, Venerated Firemage; do Jaya, Venerated Firemage: [−2] > Bob; foe life 18; cannot Jaya, Venerated Firemage:

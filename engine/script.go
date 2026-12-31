@@ -31,7 +31,10 @@ func parseParams(s string) Params {
 		if !ok {
 			continue
 		}
-		if k, v = strings.TrimSpace(k), strings.TrimSpace(v); turnConds[k] && v == "True" {
+		if k, v = strings.TrimSpace(k), strings.TrimSpace(v); v == "true" { // so written on three planeswalkers
+			v = "True"
+		}
+		if turnConds[k] && v == "True" {
 			k, v = "If", k
 		}
 		p[k] = v

@@ -2712,13 +2712,15 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			g.reveal(p, s.Players[p].Hand, 0)
 		}
 		var picked []int
+		// Out in the open the cards are anyone's, unless their kind says whose.
+		anyones := !aimed && !a.P.has("DefinedPlayer") && !zoneIn(from, Library) && !zoneIn(from, Hand)
 		n := g.amount(rc, a.P.or("ChangeNum", "1"))
 		kinds := eachTypes(a.P.or("ChangeType", "Card"))
 		for _, kind := range kinds {
 			var ids []int
 			for _, z := range strings.Split(from, ",") {
 				for _, id := range g.matching(rc, kind, zoneNames[z]) {
-					if c := &s.Cards[id]; ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p && !slices.Contains(picked, id) && (c.Zone != Library || !g.searchless(who) && g.inReach(who, id)) {
+					if c := &s.Cards[id]; (anyones || ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p) && !slices.Contains(picked, id) && (c.Zone != Library || !g.searchless(who) && g.inReach(who, id)) {
 						ids = append(ids, id)
 					}
 				}
