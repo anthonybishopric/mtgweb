@@ -624,7 +624,17 @@ func (g *Game) pull(t *Trigger, rc rctx, e Event, l *Lasting) bool {
 		return false
 	}
 	e = g.narrow(t, &rc, e)
-	if !g.eventOK(triggerModes[t.Mode].spec, t.P, &rc, &e) || !g.presentOK(&rc, t.P) {
+	if !g.eventOK(triggerModes[t.Mode].spec, t.P, &rc, &e) {
+		return false
+	}
+	with := rc // a condition may be about what set it off
+	about := Item{Kind: "trigger", Def: t.Def.Key, Src: rc.src, Ctrl: rc.you}
+	if rc.it != nil {
+		about = *rc.it
+	}
+	about.Trig = &e
+	with.it = &about
+	if !g.presentOK(&with, t.P) {
 		return false
 	}
 	if t.P.is("FirstTime") || t.P.is("Valiant") { // nothing like it has happened yet this turn
@@ -1052,7 +1062,9 @@ func (g *Game) lift(id int) (from Zone) {
 	case CommandZone:
 		o.Command = remove(o.Command, id)
 	case Battlefield:
-		c.Last = &Last{Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark}
+		if c.Last = g.before[id]; c.Last == nil || c.Last.Z != c.Z {
+			c.Last = g.asItIs(id)
+		}
 		s.Field = remove(s.Field, id)
 		g.leaveCombat(id)
 	}
@@ -1175,6 +1187,12 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	}
 }
 
+// asItIs is what will be known about a permanent after it has left.
+func (g *Game) asItIs(id int) *Last {
+	c := &g.S.Cards[id]
+	return &Last{Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark}
+}
+
 // putAll moves permanents at the same moment, so they see each other leave.
 func (g *Game) putAll(ids []int, to Zone, bottom bool) {
 	g.leaving = nil
@@ -1199,10 +1217,16 @@ func (g *Game) putAll(ids []int, to Zone, bottom bool) {
 		ids = slices.Clone(ids)
 		slices.SortStableFunc(ids, func(a, b int) int { return last(a) - last(b) })
 	}
+	if len(g.leaving) > 1 { // each is remembered as it was with the others there
+		g.before = map[int]*Last{}
+		for _, r := range g.leaving {
+			g.before[r.I] = g.asItIs(r.I)
+		}
+	}
 	for _, id := range ids {
 		g.put(id, to, bottom)
 	}
-	g.leaving = nil
+	g.leaving, g.before = nil, nil
 }
 
 type enterOpts struct {
@@ -1218,6 +1242,23 @@ type enterOpts struct {
 	fx       []Effect
 	mark     string // a designation it enters with
 	with     []Ref  // what was exiled to craft it
+}
+
+// atOnce runs something that may put several permanents onto the battlefield at
+// the same time: only when all are there does anything see them come, so that
+// they see each other.
+func (g *Game) atOnce(f func()) {
+	if g.arrivals != nil {
+		f()
+		return
+	}
+	var es []Event
+	g.arrivals = &es
+	f()
+	g.arrivals = nil
+	for _, e := range es {
+		g.fire(e)
+	}
 }
 
 // enter puts a card onto the battlefield under a player's control.
@@ -1312,7 +1353,12 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 		}
 	}
 	g.touch()
-	g.fire(Event{Mode: "ChangesZone", Card: refp(g.ref(id)), Player: ctrl, From: from, To: Battlefield})
+	arrival := Event{Mode: "ChangesZone", Card: refp(g.ref(id)), Player: ctrl, From: from, To: Battlefield}
+	if g.arrivals != nil {
+		*g.arrivals = append(*g.arrivals, arrival)
+	} else {
+		g.fire(arrival)
+	}
 	if c := &s.Cards[id]; g.def(id).Is("Room") && from == StackZone && c.Zone == Battlefield {
 		c.mark(ternary(c.Side == 1, "door2", "door1"), true)
 		g.touch()
@@ -1588,10 +1634,12 @@ func (g *Game) makeTokens(def string, n, ctrl int, o enterOpts) (ids []int) {
 	if e.Text != def {
 		o.fx = nil
 	}
-	make(e.Text, min(e.N, 120), o)
-	for _, t := range e.tokens {
-		make(t, 1, enterOpts{})
-	}
+	g.atOnce(func() {
+		make(e.Text, min(e.N, 120), o)
+		for _, t := range e.tokens {
+			make(t, 1, enterOpts{})
+		}
+	})
 	g.trigger(Event{Mode: "TokenCreatedOnce", Player: ctrl, N: len(ids), Cards: g.refs(ids)})
 	return
 }

@@ -1808,3 +1808,169 @@ Amphibian Downpour; me hand Travel Preparations; foe field Krenko, Mob Boss + Se
 # The other opponents take as much, no combat damage though.
 Kediss, Emberclaw Familiar; me commander Grizzly Bears; me field Kediss, Emberclaw Familiar; do Grizzly Bears; to foe upkeep; to main; attack; foe life 17
 The Darkness Crystal; me field The Darkness Crystal; foe field Grizzly Bears + Hill Giant; me hand Planar Cleansing; do Planar Cleansing; foe exile Grizzly Bears; foe exile Hill Giant; me life 24
+# X is fixed as the ability resolves; without enough devotion it is no creature, but works.
+Xenagos, God of Revels; me field Xenagos, God of Revels + Grizzly Bears; to combat; Grizzly Bears is 4/4; Grizzly Bears has Haste; Xenagos, God of Revels lacks Haste
+Xenagos, God of Revels; me field Xenagos, God of Revels + Soul Warden; me hand Wrath of God; do Wrath of God; me field Xenagos, God of Revels
+Xenagos, God of Revels; me field Soul Warden; do; me life 20
+Xenagos, God of Revels; me field Soul Warden + Boggart Ram-Gang + Burning-Tree Emissary; do; me life 21; Xenagos, God of Revels is 6/5
+# What was gained counts, whatever was lost.
+Haliya, Guided by Light; me field Haliya, Guided by Light; me hand Healing Salve; do Healing Salve > gain > Ann; to end; me hand 1
+Haliya, Guided by Light; me field Haliya, Guided by Light; me hand Ornithopter; do Ornithopter; to end; me hand 0; me life 21
+# One counter for a card that is cycled, before the card is drawn.
+Archfiend of Ifnir; me field Archfiend of Ifnir; me hand Barren Moor; foe field Grizzly Bears; do Cycling; foe field Grizzly Bears; Grizzly Bears is 1/1; Grizzly Bears counters M1M1 1
+Archfiend of Ifnir; foe field Grizzly Bears; do Cycling; Grizzly Bears is 2/2
+# The token is as big as the exiled card's mana value; X is 0; nothing without a card.
+Skyclave Apparition; foe field Hill Giant; me hand Murder; do ~ Hill; foe exile Hill Giant; do Murder > Skyclave; foe tokens 1; Illusion Token is 4/4
+Skyclave Apparition; me hand Murder; do; do Murder > Skyclave; foe tokens 0
+Skyclave Apparition; foe field Craw Wurm; do; foe field Craw Wurm
+# Spectacle needs only the loss of life; what isn't played stays in exile.
+Light Up the Stage; poor; me field Mountain; foe hand Shock; cannot Light Up the Stage
+Light Up the Stage; poor; me field Mountain + Prodigal Sorcerer; do Prodigal Sorcerer: > Bob; can Light Up the Stage
+Light Up the Stage; me lib Shock + Forest; do; can Forest; can Shock; to combat; cannot Forest; can Shock; to foe upkeep; to main; rich; can Shock; to foe upkeep; to main; rich; cannot Shock; me exile Shock
+# Two combats after this phase, and those that attacked untap for each.
+Full Throttle; me field Grizzly Bears; do; attack; foe life 14
+Full Throttle; me field Grizzly Bears; to main2; rich; do; to end; foe life 20
+# The number of targets sets the cost; the tokens go at the end of the turn, and see each other come.
+Twinflame; me field Elvish Visionary + Soul Warden; do > Elvish & Soul; me tokens 2; me hand 1; me life 23; to foe upkeep; me tokens 0
+Twinflame; poor; me field Mountain*2 + Elvish Visionary + Soul Warden; do > Elvish; me tokens 1
+Twinflame; poor; me field Mountain*4 + Elvish Visionary + Soul Warden; do > Elvish; me tokens 1; Mountain tapped
+# The attacker who gets through draws three and takes it, untapped; not if everything is blocked.
+Coveted Jewel; do; me hand 3; do Coveted Jewel: ~ red; me hand 3
+Coveted Jewel; foe field Coveted Jewel; me field Grizzly Bears; attack; me field Coveted Jewel; me hand 3; Coveted Jewel untapped
+Coveted Jewel; foe field Coveted Jewel + Hill Giant; me field Grizzly Bears; clash; foe field Coveted Jewel; me hand 0
+# If it is gone, the target creature isn't in a fight.
+Kogla, the Titan Ape; foe field Hill Giant; do ~ Hill; foe grave Hill Giant; Kogla, the Titan Ape damage 3
+Kogla, the Titan Ape; me field Kogla, the Titan Ape + Elite Vanguard; me hand Murder; do Kogla, the Titan Ape:; me hand Elite Vanguard; do Murder > Kogla; me field Kogla, the Titan Ape
+Kogla, the Titan Ape; me field Kogla, the Titan Ape; foe field Sol Ring; attack; foe grave Sol Ring; foe life 13
+# If it has left first, nothing is exiled at all.
+Sheltered by Ghosts; me field Grizzly Bears; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; Grizzly Bears is 3/2; Grizzly Bears has Lifelink
+Sheltered by Ghosts; me field Grizzly Bears; foe field Hill Giant; me hand Disenchant; do ~ Hill; do Disenchant > Sheltered; foe field Hill Giant
+# The mana really spent is what counts, and only spells get flash.
+Liberator, Urza's Battlethopter; poor; me field Liberator, Urza's Battlethopter + Forest*2; me hand Grizzly Bears; do Grizzly Bears; Liberator, Urza's Battlethopter counters P1P1 1
+Liberator, Urza's Battlethopter; me field Liberator, Urza's Battlethopter; me hand Ornithopter + Mind Stone + Grizzly Bears; to foe main; wait; rich; can Ornithopter; can Mind Stone; cannot Grizzly Bears
+# With one card in the library it can't mill two.
+Hedge Shredder; me field Hedge Shredder + Grizzly Bears; me lib Forest*2; do Crew; to combat; attack ~ Yes; me field Forest 2; Forest tapped
+# What comes at the same time sees the rest come.
+Soul Warden; me field Doubling Season + Soul Warden; me hand Cackling Counterpart; do Cackling Counterpart > Soul; me life 24
+Rise of the Dark Realms; me grave Soul Warden*2 + Grizzly Bears; do; me life 24
+Scapeshift; me field Forest*7; me lib Mountain*6 + Valakut, the Molten Pinnacle; do ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest ~ Mountain ~ Mountain ~ Mountain ~ Mountain ~ Mountain ~ Mountain ~ Valakut ~ Bob; foe life 2
+Scapeshift; me field Forest*3; foe hand Counterspell; push; foe do Counterspell; me field Forest 3
+# Five other Mountains are needed, and one that leaves may be missed.
+Valakut, the Molten Pinnacle; me field Valakut, the Molten Pinnacle + Mountain*5; me hand Mountain; do Mountain ~ Bob; foe life 17
+Valakut, the Molten Pinnacle; me field Valakut, the Molten Pinnacle + Mountain*4; me hand Mountain; do Mountain ~ Bob; foe life 20
+Primal Vigor; me field Primal Vigor*2; me hand Dragon Fodder; do Dragon Fodder; me tokens 8
+Primal Vigor; me field Primal Vigor; me hand Walking Ballista; foe hand Dragon Fodder; do Walking Ballista > 2; Walking Ballista is 4/4; to foe main; rich; foe do Dragon Fodder; foe tokens 4
+# The counter comes before blocks, and only for the player with the most life.
+Scourge of the Throne; me field Scourge of the Throne; attack; foe life 8
+Scourge of the Throne; me field Scourge of the Throne; me hand Healing Salve; do Healing Salve > gain > Ann; attack; foe life 15; Scourge of the Throne is 5/5
+# It cares who puts the counters on: double for its controller, half for the others.
+Vorinclex, Monstrous Raider; me field Vorinclex, Monstrous Raider + Grizzly Bears; me hand Walking Ballista; do Walking Ballista > 2; Walking Ballista is 4/4
+Vorinclex, Monstrous Raider; foe field Vorinclex, Monstrous Raider; me hand Walking Ballista*2; do Walking Ballista > 3; Walking Ballista is 1/1
+Vorinclex, Monstrous Raider; foe field Vorinclex, Monstrous Raider; me hand Teferi, Time Raveler; do Teferi, Time Raveler; Teferi, Time Raveler counters LOYALTY 2
+# At most five colors, and any mana pays for anything.
+Chromatic Orrery; me field Chromatic Orrery + Sol Ring + Grizzly Bears + Soul Warden; do Chromatic Orrery: {5}; me hand 2
+Chromatic Orrery; poor; me field Chromatic Orrery; me hand Wrath of God; can Wrath of God
+# Any player's attack; the target can be another's creature.
+Duelist's Heritage; me field Duelist's Heritage + Grizzly Bears; attack ~ Yes ~ Grizzly; foe life 16
+# It counters what cost no mana, though "when you cast" still works; one paid for otherwise is safe.
+Vexing Bauble; me field Vexing Bauble; me hand Ornithopter; do Ornithopter; me grave Ornithopter
+Vexing Bauble; me field Vexing Bauble; me grave Faithless Looting; do Faithless Looting; me exile Faithless Looting; me hand 0
+Vexing Bauble; poor; me field Vexing Bauble + Omniscience; me hand Kozilek, Butcher of Truth; do Kozilek, Butcher of Truth; me hand 4; me field Kozilek, Butcher of Truth 0
+# An Aura on another's creature is still yours.
+Starfield Mystic; me field Starfield Mystic; foe field Grizzly Bears; me hand Pacifism + Shock; do Pacifism > Grizzly; do Shock > Grizzly; Starfield Mystic counters P1P1 1
+# X is paid three times over.
+Astral Cornucopia; poor; me field Forest*6; do > 2; Astral Cornucopia counters CHARGE 2; Forest tapped
+Astral Cornucopia; do > 2; do Astral Cornucopia: ~ red; Astral Cornucopia tapped
+# The token's own abilities work, it is not cast, and it comes though the first has gone.
+Agate Instigator; do ~ Offspring ~ Yes; me tokens 1; foe life 19
+# Creature spells don't count, and it is before the spell.
+Kambal, Consul of Allocation; me field Kambal, Consul of Allocation; foe hand Counterspell + Ornithopter; me hand Shock; push Shock > Bob; foe do Counterspell; foe life 18; me life 22
+Kambal, Consul of Allocation; me field Kambal, Consul of Allocation; foe hand Ornithopter; to foe main; foe do Ornithopter; foe life 20
+# Both halves are rounded up.
+Peer into the Abyss; do > Bob; foe life 10
+# It checks at upkeep, and works though it is gone by then.
+Defense of the Heart; me field Defense of the Heart; foe field Grizzly Bears*3; me lib Craw Wurm + Hill Giant; to upkeep ~ Craw ~ Hill; me field Craw Wurm; me field Hill Giant; me grave Defense of the Heart
+Defense of the Heart; me field Defense of the Heart; foe field Grizzly Bears*2; to upkeep; me field Defense of the Heart
+# Without a mana cost there is no flashback; later cards don't get it, X is chosen anew.
+Past in Flames; me grave Ancestral Vision + Shock; do; cannot Ancestral Vision; do Shock > Bob; me exile Shock; foe life 18; cannot Shock
+Past in Flames; me hand Shock; do; do Shock > Bob; cannot Shock
+Past in Flames; me grave Blaze; do; do Blaze > 5 > Bob; foe life 15
+Past in Flames; me grave Altar's Reap; me field Grizzly Bears; do; do Altar's Reap; me grave Grizzly Bears; me hand 2
+# Conditions about the player whose turn or draw it is.
+Davriel, Rogue Shadowmage; me field Davriel, Rogue Shadowmage; to foe main; foe life 18
+Davriel, Rogue Shadowmage; me field Davriel, Rogue Shadowmage; foe hand Forest*2; to foe main; foe life 20
+Shrieking Affliction; me field Shrieking Affliction; foe hand Forest; to foe main; foe life 17
+Keeper of the Accord; me field Keeper of the Accord; foe field Grizzly Bears*3; to foe end; pass; me tokens 1
+Keeper of the Accord; me field Keeper of the Accord; foe field Grizzly Bears; to foe end; pass; me tokens 0
+Keeper of the Accord; me field Keeper of the Accord; foe field Forest*2; me lib Plains; to foe end; pass ~ Yes ~ Plains; me field Plains
+# It has lifelink with six power as it attacks; the Army gets the counters.
+Dreadhorde Invasion; me field Dreadhorde Invasion; to upkeep; me tokens 1; me life 19; to foe upkeep; to upkeep; me tokens 1; me life 18; Zombie Army Token is 2/2
+# Any Food, however it is sacrificed, a card too.
+Nuka-Cola Vending Machine; me field Nuka-Cola Vending Machine + Gilded Goose; me hand Krark-Clan Ironworks; do Nuka-Cola Vending Machine:; do Krark-Clan Ironworks; do Krark-Clan Ironworks: > Food; me tokens 1; Treasure Token tapped
+# At most five; opponents can't cast in its holder's turn.
+Conqueror's Flail; me field Conqueror's Flail + Grizzly Bears + Soul Warden + Shivan Dragon; do Conqueror's Flail: Equip > Grizzly; Grizzly Bears is 5/5
+Conqueror's Flail; me field Conqueror's Flail + Grizzly Bears; foe hand Shock; do Conqueror's Flail: Equip; wait; cannot Shock
+# Life for its mana value, and no other price.
+Valgavoth, Terror Eater; me field Valgavoth, Terror Eater; foe field Hill Giant; me hand Murder; do Murder > Hill; foe exile Hill Giant; do Hill Giant; me life 16; me field Hill Giant
+# As much to each creature of that player, no combat damage.
+Balefire Dragon; me field Balefire Dragon; foe field Craw Wurm + Llanowar Elves; attack; foe life 14; foe grave Craw Wurm; foe grave Llanowar Elves
+# The token need not attack, can't block, and dies at the end of combat if it did.
+Jadar, Ghoulcaller of Nephalia; me field Jadar, Ghoulcaller of Nephalia; to end; me tokens 1
+Jadar, Ghoulcaller of Nephalia; me field Jadar, Ghoulcaller of Nephalia; to foe upkeep; me tokens 1; to upkeep; me tokens 1; attack; me tokens 0
+# Once for each token, the token itself included.
+Rosie Cotton of South Lane; me field Grizzly Bears; me hand Dragon Fodder; do ~ Grizzly; me tokens 1; do Dragon Fodder ~ Grizzly; Grizzly Bears counters P1P1 3
+# An opponent sees only the four cards on top.
+Aven Mindcensor; foe field Aven Mindcensor; me lib Grizzly Bears + Shock*4; me hand Worldly Tutor; do Worldly Tutor ~ Grizzly; me lib Grizzly Bears
+# X is what was chosen; the Soldiers come first and stay.
+Martial Coup; me field Grizzly Bears; foe field Hill Giant; do > 5; me tokens 5; me grave Grizzly Bears; foe grave Hill Giant
+Martial Coup; me field Grizzly Bears; do > 4; me tokens 4; me field Grizzly Bears
+# Damage to the others becomes counters; from any zone it goes back to the library.
+Vigor; me field Vigor + Grizzly Bears; me hand Shock; do Shock > Grizzly; Grizzly Bears is 4/4; Grizzly Bears damage 0
+Vigor; me field Vigor; me hand Murder; do Murder > Vigor; me lib Vigor; me grave Vigor 0
+Vigor; me hand Faithless Looting + Vigor; do Faithless Looting ~ Vigor; me lib Vigor
+# With ten permanents the Saprolings are bigger.
+Tendershoot Dryad; me field Tendershoot Dryad + Forest*8; to upkeep; me tokens 2; Saproling Token is 3/3
+Tendershoot Dryad; me field Tendershoot Dryad; to foe upkeep; me tokens 1; Saproling Token is 1/1
+# It can't be sacrificed at all.
+Alexios, Deimos of Kosmos; me field Alexios, Deimos of Kosmos + Ashnod's Altar; cannot Ashnod's Altar
+Alexios, Deimos of Kosmos; foe field Alexios, Deimos of Kosmos + Grizzly Bears; me hand Diabolic Edict; do Diabolic Edict > Bob; foe grave Grizzly Bears; foe field Alexios, Deimos of Kosmos
+Alexios, Deimos of Kosmos; me field Alexios, Deimos of Kosmos; to foe upkeep; pass; foe field Alexios, Deimos of Kosmos; to foe main; Alexios, Deimos of Kosmos is 5/5
+Gisa, Glorious Resurrector; me field Gisa, Glorious Resurrector; foe field Hill Giant; me hand Murder; do Murder > Hill; foe exile Hill Giant; to upkeep; me field Hill Giant
+The Darkness Crystal; me field The Darkness Crystal; foe field Hill Giant; me hand Murder; do Murder > Hill; do The Darkness Crystal:; me field Hill Giant; Hill Giant tapped
+Void Maw; me field Void Maw + Ashnod's Altar + Grizzly Bears; do Ashnod's Altar: > Grizzly; me exile Grizzly Bears; do Void Maw:; me grave Grizzly Bears; Void Maw is 6/7
+# The type is chosen as it comes; the ability is before the spell.
+Chronicle of Victory; me field Llanowar Elves; me hand Elvish Mystic; do ~ Elf; Llanowar Elves is 3/3; do Elvish Mystic; me hand 1
+# The highest mana value; and the choice is the opponent's among equals.
+Flare of Malice; foe field Grizzly Bears + Craw Wurm; do; foe grave Craw Wurm; foe field Grizzly Bears
+Flare of Malice; poor; me field Yahenni, Undying Partisan; foe field Grizzly Bears; do; me grave Yahenni, Undying Partisan; foe grave Grizzly Bears
+# It triggers while untapping, and is paid for once, in the upkeep.
+Key to the City; me field Key to the City + Grizzly Bears + Forest*2; me hand Shock; foe field Hill Giant; do Key to the City: > Grizzly; clash; foe life 18; to upkeep ~ Yes; me hand 1; me lib 14
+# It is no creature without the devotion, but works; a stolen creature stays.
+Thassa, Deep-Dwelling; me field Thassa, Deep-Dwelling + Elvish Visionary; to end ~ Elvish; me hand 1
+Thassa, Deep-Dwelling; me field Thassa, Deep-Dwelling; me hand Threaten; foe field Hill Giant; do Threaten > Hill; to end ~ Hill; to foe upkeep; me field Hill Giant
+Thassa, Deep-Dwelling; me field Thassa, Deep-Dwelling; me hand Dragon Fodder; do Dragon Fodder; to end ~ Goblin; me tokens 1
+# It goes into the library too if it is in the graveyard by then.
+Endurance; poor; me hand Craw Wurm; me grave Shock*3; do ~ Craw ~ Ann; me exile Craw Wurm; me lib Shock 3; me lib Endurance
+# Without its target there is no card either.
+Sword of Fire and Ice; me field Sword of Fire and Ice + Grizzly Bears; do Sword of Fire and Ice:; attack ~ Bob; foe life 14; me hand 1
+# As many Vampires as it had power, and those that die with it don't count.
+Elenda, the Dusk Rose; me field Elenda, the Dusk Rose + Grizzly Bears; me hand Wrath of God; do Wrath of God; me tokens 1
+Elenda, the Dusk Rose; me field Elenda, the Dusk Rose + Grizzly Bears; me hand Shock + Murder; do Shock > Grizzly; do Murder > Elenda; me tokens 2
+# Its two targets go into exile though it is countered; with a small library all of it goes, and nobody loses yet.
+Ulamog, the Ceaseless Hunger; foe field Sol Ring + Hill Giant; foe hand Counterspell; push ~ Sol ~ Hill; foe do Counterspell; foe exile Sol Ring; foe exile Hill Giant; me grave Ulamog, the Ceaseless Hunger
+Ulamog, the Ceaseless Hunger; me field Ulamog, the Ceaseless Hunger; attack; foe lib 0; foe life 10
+# It doesn't matter whether Saryth itself is tapped.
+Saryth, the Viper's Fang; me field Saryth, the Viper's Fang + Grizzly Bears + Forest; attack; Saryth, the Viper's Fang lacks Hexproof; Grizzly Bears has Deathtouch; Grizzly Bears lacks Hexproof
+Saryth, the Viper's Fang; me field Saryth, the Viper's Fang + Grizzly Bears; Grizzly Bears has Hexproof; Saryth, the Viper's Fang lacks Hexproof
+# The copy has haste and what the creature does as it enters; each of two is sacrificed.
+Kiki-Jiki, Mirror Breaker; me field Kiki-Jiki, Mirror Breaker + Elvish Visionary; do Kiki-Jiki, Mirror Breaker:; me tokens 1; me hand 1; to foe upkeep; me tokens 0; me field Elvish Visionary
+Kiki-Jiki, Mirror Breaker; me field Kiki-Jiki, Mirror Breaker + Elvish Visionary + Doubling Season; do Kiki-Jiki, Mirror Breaker:; me tokens 2; to foe upkeep; me tokens 0
+# What dies with it comes back; any Human that damages its controller dies, their own too.
+Mikaeus, the Unhallowed; me field Mikaeus, the Unhallowed + Grizzly Bears; me hand Wrath of God; do Wrath of God; me field Grizzly Bears; Grizzly Bears is 3/3; me grave Mikaeus, the Unhallowed
+Mikaeus, the Unhallowed; foe field Mikaeus, the Unhallowed; me field Elite Vanguard; attack; foe life 18; me grave Elite Vanguard
+Mikaeus, the Unhallowed; me field Mikaeus, the Unhallowed + Elite Vanguard; Elite Vanguard is 2/1
+# With no other land it can only return itself.
+Guildless Commons; do; me hand Guildless Commons
+Guildless Commons; me field Forest; do ~ Forest; me hand Forest; Guildless Commons tapped
+# What leaves together is remembered as it was while the others were there.
+Glorious Anthem; me field Glorious Anthem + Elenda, the Dusk Rose; me hand Planar Cleansing; do Planar Cleansing; me tokens 2

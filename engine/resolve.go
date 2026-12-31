@@ -340,12 +340,20 @@ func (g *Game) runParts(it *Item, from int) {
 			g.remember(rc, it.Parts[i].Targets...)
 		}
 		if e.run != nil {
-			e.run(g, rc, a)
+			if gathers[a.API] {
+				g.atOnce(func() { e.run(g, rc, a) })
+			} else {
+				e.run(g, rc, a)
+			}
 		}
 		g.touch()
 		g.flush()
 	}
 }
+
+// gathers are the effects that put what they put onto the battlefield there all
+// at once.
+var gathers = map[string]bool{"Token": true, "CopyPermanent": true, "ChangeZone": true, "ChangeZoneAll": true, "Dig": true, "DigUntil": true, "DigMultiple": true, "Myriad": true}
 
 // optionText describes an effect for a question about whether to use it.
 func optionText(g *Game, rc *rctx, a *Ability) string {

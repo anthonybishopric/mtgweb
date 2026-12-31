@@ -90,6 +90,8 @@ type Game struct {
 	busy     map[string]bool // the replacement effects being applied
 	now      *Item           // what is resolving
 	owed     *Item           // what is asking for a cost as it resolves
+	before   map[int]*Last   // what leaves together, as it was before any of it did
+	arrivals *[]Event        // what enters together, while it does
 	asking   *rctx           // the part of a spell or ability that is being chosen for or carried out
 	asked    int             // who made the last choice while it did, plus one
 	bared    map[int]bool    // the cards that it has revealed to both players
@@ -399,7 +401,7 @@ func (g *Game) guard() (stopped bool, err error) {
 		}
 	}()
 	g.touch()
-	g.leaving, g.batch = nil, nil
+	g.leaving, g.before, g.batch = nil, nil, nil
 	g.step()
 	g.flush()
 	return false, nil
@@ -448,7 +450,7 @@ func (g *Game) SetFull(p int, on bool) {
 // step does one indivisible piece of the game.
 func (g *Game) step() {
 	s := g.S
-	g.now, g.owed, g.busy, g.asking = nil, nil, nil, nil
+	g.now, g.owed, g.busy, g.asking, g.arrivals = nil, nil, nil, nil, nil
 	if s.Setup > 0 {
 		g.openingHand()
 		return

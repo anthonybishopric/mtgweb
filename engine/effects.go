@@ -2660,6 +2660,10 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			c := &s.Cards[r.I]
 			if e := rc.it.rep; e != nil && e.Mode == "Moved" && e.Card.I == r.I && to != Battlefield {
 				e.To, e.upd, e.with = to, true, o.counters // it goes there instead
+				if to == Exile && rc.src.K == "c" {
+					n := g.note(rc.src)
+					n.With = append(slices.Clone(n.With), Ref{K: "c", I: r.I, Z: c.Z + 1})
+				}
 				continue
 			}
 			// A dies trigger's card is one zone change on from the event's permanent.
