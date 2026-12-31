@@ -1079,6 +1079,9 @@ func (g *Game) lift(id int) (from Zone) {
 			c.Last = g.asItIs(id)
 		}
 		s.Field = remove(s.Field, id)
+		if p := c.Pair; p != nil && g.onField(*p) { // it can pair with something else at once
+			s.Cards[p.I].Pair = nil
+		}
 		g.leaveCombat(id)
 	}
 	if from == StackZone { // a spell taken off the stack in any way is gone from it
@@ -2189,6 +2192,7 @@ func (g *Game) stateBased() bool {
 	var die, gone []int
 	did := g.recall()
 	legends, names := map[string][]int{}, []string{}
+	var worlds []int
 	for _, id := range slices.Clone(s.Field) {
 		c := &s.Cards[id]
 		ch := g.Chars(id)
@@ -2250,12 +2254,23 @@ func (g *Game) stateBased() bool {
 				did = true
 			}
 		}
+		if ch.Is("World") {
+			worlds = append(worlds, id)
+		}
 		if ch.Is("Legendary") && !g.restricted("IgnoreLegendRule", id) {
 			k := fmt.Sprint(g.name(id), c.Ctrl)
 			if legends[k] == nil {
 				names = append(names, k)
 			}
 			legends[k] = append(legends[k], id)
+		}
+	}
+	if len(worlds) > 1 { // the newest stays, if there is one that is newest
+		newest := slices.MaxFunc(worlds, func(a, b int) int { return s.Cards[a].TS - s.Cards[b].TS })
+		for _, id := range worlds {
+			if id != newest && !slices.Contains(gone, id) {
+				gone = append(gone, id)
+			}
 		}
 	}
 	// Whoever has several of the same name keeps one, the active player choosing first.

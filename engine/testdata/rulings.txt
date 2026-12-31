@@ -2110,3 +2110,132 @@ Adagia, Windswept Bastion; me field Adagia, Windswept Bastion + Craw Wurm*2 + Gl
 Thousand-Year Storm; me field Thousand-Year Storm; me hand Shock*2; foe hand Counterspell; do Shock > Bob; push Shock > Bob; foe do Counterspell ~ No; foe life 16
 Thousand-Year Storm; me field Thousand-Year Storm; me hand Shock + Blaze; foe hand Counterspell; do Shock > Bob; push Blaze > 5 > Bob; foe do Counterspell ~ No; foe life 13
 Thousand-Year Storm; me field Thousand-Year Storm; me hand Shock + Blaze; foe hand Remand; do Shock > Bob; push Blaze > 5 > Bob; foe do Remand ~ No; foe life 13; me hand Blaze
+# Paid for once; not for mana abilities; the same X and targets; it comes before the ability, which may be gone.
+Rings of Brighthearth; me field Rings of Brighthearth + Prodigal Sorcerer; do Prodigal Sorcerer: > Bob ~ Yes ~ Bob; foe life 18
+Rings of Brighthearth; me field Rings of Brighthearth + Llanowar Elves; push Llanowar Elves:; me field Llanowar Elves
+Rings of Brighthearth; me field Rings of Brighthearth + Mind Stone; do Mind Stone: {1} ~ Yes; me hand 2
+# It never costs less than its colored mana.
+Embercleave; poor; me field Mountain*2 + Ornithopter*5; to combat; cannot Embercleave
+Embercleave; me field Grizzly Bears; do; Grizzly Bears is 3/3; Grizzly Bears has Double Strike
+# One payment, one card; a spell from another place draws one too.
+Ghostly Pilferer; me field Ghostly Pilferer; attack; foe life 18; rich; to upkeep ~ Yes; me hand 0
+Ghostly Pilferer; me field Ghostly Pilferer; foe grave Faithless Looting; to foe main; rich; foe do Faithless Looting; me hand 1
+Ghostly Pilferer; me field Ghostly Pilferer; foe hand Shock; to foe main; rich; foe do Shock > Bob; me hand 0
+# Only what is on the battlefield is cheaper, and never below one mana.
+Forensic Gadgeteer; poor; me field Forensic Gadgeteer + Forest; me hand Ornithopter; do Ornithopter; do Clue Token:; me hand 1
+Forensic Gadgeteer; poor; me field Forensic Gadgeteer + Mind Stone; cannot Mind Stone: {1}
+# Its owner's creatures too, and damage outside combat.
+No Mercy; me field No Mercy + Prodigal Sorcerer; do Prodigal Sorcerer: > Ann; me grave Prodigal Sorcerer
+No Mercy; foe field No Mercy; me field Grizzly Bears; attack; foe life 18; me grave Grizzly Bears
+# Mana abilities still work under split second, nothing else does.
+Legolas's Quick Reflexes; me field Grizzly Bears + Forest + Prodigal Sorcerer; me hand Shock; push > Grizzly; cannot Shock; cannot Prodigal Sorcerer:; can Forest
+# Cast from the top, at the usual time; its cycling doesn't work there.
+Elven Chorus; me field Elven Chorus; me lib Grizzly Bears; do Grizzly Bears; me field Grizzly Bears
+Elven Chorus; me field Elven Chorus; me lib Archfiend of Ifnir; cannot Cycling; can Archfiend of Ifnir
+Elven Chorus; me field Elven Chorus; me lib Grizzly Bears; to foe main; wait; rich; cannot Grizzly Bears
+# Twice the tokens, alike in everything.
+Adrix and Nev, Twincasters; me field Adrix and Nev, Twincasters + Elvish Visionary + Kiki-Jiki, Mirror Breaker; do Kiki-Jiki, Mirror Breaker: > Elvish; me tokens 2; me hand 2; to foe upkeep; me tokens 0
+# Its power as it was on the battlefield.
+Goldvein Hydra; me hand Murder; do > 4; do Murder > Goldvein; me tokens 4; Treasure Token tapped
+# One more of each kind, on oneself too, and only what its controller puts.
+Lae'zel, Vlaakith's Champion; me field Lae'zel, Vlaakith's Champion; me hand Walking Ballista + Teferi, Time Raveler; do Walking Ballista > 2; Walking Ballista is 3/3; do Teferi, Time Raveler; Teferi, Time Raveler counters LOYALTY 5
+# Abilities of colorless permanents happen twice, a colorless spell is copied, and the copy wasn't cast.
+Echoes of Eternity; me field Echoes of Eternity; me hand Coveted Jewel; do Coveted Jewel; me hand 12
+Echoes of Eternity; me field Echoes of Eternity; me hand Elvish Visionary; do Elvish Visionary; me hand 1
+# Without a creature there is no Ring-bearer and no card; the same one again counts.
+Call of the Ring; me field Call of the Ring; to upkeep; me hand 0; me life 20
+Call of the Ring; me field Call of the Ring + Grizzly Bears; to upkeep ~ Yes; me hand 1; me life 18; to foe upkeep; to upkeep ~ Yes; me hand 3; me life 16
+# Once for each card.
+Underworld Dreams; me field Underworld Dreams; me hand Ancestral Recall; do Ancestral Recall > Bob; foe life 17
+Underworld Dreams; me field Underworld Dreams; me hand Ancestral Recall; do Ancestral Recall > Ann; me life 20
+# It pays once; the target is chosen then, and what it becomes stays.
+Guide of Souls; me field Guide of Souls; me hand Ornithopter*3; do Ornithopter; do Ornithopter; do Ornithopter; me life 23; to combat; attack ~ Yes ~ Guide; Guide of Souls is 3/4; to foe upkeep; Guide of Souls is 3/4; Guide of Souls has Flying
+# All damage to its attackers, but only while they attack.
+Iroas, God of Victory; me field Iroas, God of Victory + Balduvian Bears; me hand Pyroclasm; foe field Ballyrush Banneret; attack; me field Balduvian Bears; do Pyroclasm; me grave Balduvian Bears
+Iroas, God of Victory; me field Iroas, God of Victory + Grizzly Bears; me hand Shock; do Shock > Grizzly; me grave Grizzly Bears
+# 2, or 5 from exile, however it got to be cast from there.
+Delayed Blast Fireball; me field Grizzly Bears; foe field Craw Wurm; do; foe life 18; Craw Wurm damage 2; me field Grizzly Bears
+Delayed Blast Fireball; foe field Craw Wurm; do Foretell; to upkeep; to main; rich; do Delayed Blast Fireball; foe life 15; foe grave Craw Wurm
+# It goes back to its owner, and the Treasure to its controller; a token gives one too.
+Fake Your Own Death; me field Grizzly Bears; me hand Murder; do > Grizzly; do Murder > Grizzly; me field Grizzly Bears; Grizzly Bears tapped; me tokens 1
+Fake Your Own Death; me hand Dragon Fodder + Murder; do Dragon Fodder; do > Goblin; do Murder > Goblin; me tokens 2
+# Its own abilities and its Equipment's happen twice while it has one.
+Cloud, Midgar Mercenary; me lib Sword of Fire and Ice; do ~ Sword; me hand Sword of Fire and Ice
+Cloud, Midgar Mercenary; me field Cloud, Midgar Mercenary + Sword of Fire and Ice; do Sword of Fire and Ice:; attack ~ Bob; foe life 12; me hand 2
+# Each mode once, for this very creature.
+Silent Hallcreeper; me field Silent Hallcreeper; attack ~ +1/+1; Silent Hallcreeper is 3/3; to foe upkeep; to main; attack ~ +1/+1 ~ Draw; Silent Hallcreeper is 3/3; me hand 2
+Silent Hallcreeper; me field Silent Hallcreeper + Wall of Wood; attack ~ copy ~ Wall; Silent Hallcreeper is 0/3
+# At most four; with one or two the opponent has no choice.
+Gifts Ungiven; me lib Shock + Forest; do ~ Bob ~ Shock; me grave Shock
+# Each mode is done in full, in order, and none need be chosen.
+Rankle, Master of Pranks; me field Rankle, Master of Pranks + Grizzly Bears; foe field Hill Giant; foe hand Shock; attack ~ Done; foe hand 1; foe field Hill Giant
+# Each creature that dies, itself among them.
+Butcher of Malakir; me field Butcher of Malakir + Grizzly Bears; foe field Darksteel Myr*3; me hand Wrath of God; do Wrath of God; foe field Darksteel Myr 1
+Butcher of Malakir; me field Butcher of Malakir + Grizzly Bears; foe field Butcher of Malakir + Hill Giant; me hand Shock; do Shock > Grizzly ~ Hill; foe grave Hill Giant
+# The same X, anyone's spell, and the copy isn't cast.
+Reverberate; me hand Blaze; push Blaze > 3 > Bob; do > Blaze ~ No; foe life 14
+Reverberate; me field Guttersnipe; me hand Shock; push Shock > Bob; do > Shock ~ No; foe life 12
+# The power as it was on the battlefield.
+Fling; me field Grizzly Bears; me hand Giant Growth; do Giant Growth > Grizzly; do ~ Bob; foe life 15
+# One fewer each; with one card or none, nothing.
+Dark Deal; me hand Forest*3; foe hand Shock; do; me hand 2; foe hand 0; me grave Forest 3
+# With no other land it can only return itself.
+Arid Archway; do; me hand Arid Archway
+# One target more for each time it is kicked, all different; one that has gone doesn't save the others.
+Comet Storm; poor; me field Mountain*5; foe field Hill Giant; do > Yes > No; Mountain tapped
+Comet Storm; me field Grizzly Bears; foe field Hill Giant*2; push > Yes > No > 3 > Bob & Hill; pass; foe life 17; foe grave Hill Giant
+# Before the spell.
+Uthros Research Craft; me field Uthros Research Craft + Craw Wurm*2; me hand Ornithopter; do Station; do Station; Uthros Research Craft counters CHARGE 12; do Ornithopter; me hand 1; Uthros Research Craft counters CHARGE 13
+# Both have it while they are paired; it comes back as a new creature and can pair again.
+Deadeye Navigator; me field Elvish Visionary; do ~ Yes ~ Elvish; do Elvish Visionary: ~ Yes; me hand 1; do Elvish Visionary: ~ Yes; me hand 2
+# The newer world permanent stays, and everyone's creatures have haste.
+Concordant Crossroads; me hand Concordant Crossroads; foe field Concordant Crossroads + Grizzly Bears; do; foe grave Concordant Crossroads; me field Concordant Crossroads; Grizzly Bears has Haste
+# Each nontoken creature that dies, itself too.
+Pawn of Ulamog; me field Pawn of Ulamog + Grizzly Bears; me hand Wrath of God; do Wrath of God ~ Yes; me tokens 2
+Pawn of Ulamog; me field Pawn of Ulamog; me hand Dragon Fodder + Shock; do Dragon Fodder; do Shock > Goblin; me tokens 1
+# A copy counts as paid for in the same way, and its mana value is that of its mana cost.
+Baleful Mastery; foe field Hill Giant; do Baleful Mastery > Hill; foe exile Hill Giant; foe hand 0
+# A creature if there is one, itself only if there is none.
+Eldrazi Monument; me field Eldrazi Monument + Grizzly Bears; to upkeep; me grave Grizzly Bears; me field Eldrazi Monument
+Eldrazi Monument; me field Eldrazi Monument; to upkeep; me grave Eldrazi Monument
+# Exactly thirteen as the upkeep begins.
+Triskaidekaphile; me field Triskaidekaphile; me hand Shock*13; to upkeep; me won
+Triskaidekaphile; me field Triskaidekaphile; me hand Shock*12; to upkeep; me life 20; me hand 12
+# A Dragon that has left still does its damage.
+Scourge of Valkas; me field Scourge of Valkas; me hand Shivan Dragon + Murder; do Shivan Dragon ~ Bob; foe life 18
+# A Plains must be there first.
+Monumental Henge; do; Monumental Henge tapped
+Monumental Henge; me field Plains; do; Monumental Henge untapped
+# What can't be attached stays in the graveyard.
+Mantle of the Ancients; me field Grizzly Bears; me grave Sword of Fire and Ice + Pacifism; do ~ Sword; me field Sword of Fire and Ice; Grizzly Bears is 6/6
+# Exactly one green creature is the price; without one it can't be cast.
+Natural Order; me field Llanowar Elves; me lib Craw Wurm; do ~ Craw; me grave Llanowar Elves; me field Craw Wurm
+Natural Order; me field Hill Giant; cannot Natural Order
+# The +1/+1 counters it had count, and both X are the same.
+Hangarback Walker; poor; me field Forest*4; do > 2; Hangarback Walker counters P1P1 2; Forest tapped
+Hangarback Walker; me hand Murder; do > 3; do Murder > Hangarback; me tokens 3
+# Even what would enter untapped enters tapped; basic lands don't.
+Thalia, Heretic Cathar; foe field Thalia, Heretic Cathar; me field Plains; me hand Monumental Henge + Forest; do Monumental Henge; Monumental Henge tapped
+Thalia, Heretic Cathar; foe field Thalia, Heretic Cathar; me hand Forest + Grizzly Bears; do Forest; do Grizzly Bears; Forest untapped; Grizzly Bears tapped
+# It makes no mana; without its last counter it is sacrificed for Marit Lage.
+Dark Depths; do; Dark Depths counters ICE 10; cannot Add
+Dark Depths; me field Dark Depths; do Dark Depths:; me tokens 1; me grave Dark Depths
+# It goes into the library along with the graveyard, wherever of the two it is.
+Elixir of Immortality; me field Elixir of Immortality; me grave Shock; do Elixir of Immortality:; me life 25; me lib Elixir of Immortality; me lib Shock
+# The power it last had; another creature must be sacrificed if there is one.
+Disciple of Bolas; me field Craw Wurm; do; me life 26; me hand 6; me grave Craw Wurm
+Disciple of Bolas; do; me life 20; me hand 0; me field Disciple of Bolas
+# Any nonland card, whenever an instant could be cast.
+Vedalken Orrery; me field Vedalken Orrery; me hand Wrath of God + Forest; to foe main; wait; rich; can Wrath of God; cannot Forest
+# If it has left and come back it isn't sacrificed.
+Sneak Attack; me field Sneak Attack; me hand Craw Wurm + Cloudshift; do Sneak Attack: ~ Craw; Craw Wurm has Haste; do Cloudshift > Craw; to foe upkeep; me field Craw Wurm
+Sneak Attack; me field Sneak Attack; me hand Craw Wurm; do Sneak Attack: ~ Craw; to foe upkeep; me grave Craw Wurm
+# Targets of different players; an Elephant only for what went to the graveyard.
+Terastodon; me field Forest; foe field Sol Ring + Darksteel Citadel; push; do Pass > Pass > Forest & Sol & Darksteel; me tokens 1; foe tokens 1; foe field Darksteel Citadel
+# It can't be countered, and any other Serpent can be sacrificed for it.
+Koma, Cosmos Serpent; foe hand Counterspell; push; foe do Counterspell; me field Koma, Cosmos Serpent
+Koma, Cosmos Serpent; me field Koma, Cosmos Serpent; cannot Koma, Cosmos Serpent:; to foe upkeep; me tokens 1
+# A copy of what the Dragon is, without its counters, and not legendary.
+Miirym, Sentinel Wyrm; me field Miirym, Sentinel Wyrm; me hand Shivan Dragon; do Shivan Dragon; me tokens 1; me field Shivan Dragon 2
+# Once, however many leave together.
+Insidious Roots; me field Insidious Roots; me grave Grizzly Bears + Hill Giant; me hand Bojuka Bog; do Bojuka Bog > Ann; me tokens 1

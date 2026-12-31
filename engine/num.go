@@ -603,7 +603,7 @@ func compileBase(e string) *number {
 		if asItWas {
 			rs = g.asTheyWere(rc, rs)
 		}
-		if kind == "Remembered" && strings.HasPrefix(arg, "Valid ") { // the players among them are remembered for something else
+		if kind == "Remembered" { // the players among them are remembered for something else
 			rs = slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return r.K == "p" })
 		}
 		if kind == "ExiledWith" { // cards that have left exile no longer count
