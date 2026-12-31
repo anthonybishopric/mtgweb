@@ -97,15 +97,16 @@ func (o pic) window(x, y int) (h uint64, colors int, solid bool) {
 
 // A source tells where a picture is from, and how much of it is found there.
 type source struct {
-	mu    sync.Mutex
-	pack  string
-	share float64
+	mu     sync.Mutex
+	pack   string
+	share  float64
+	colors int // of the original
 }
 
-func (s *source) offer(pack string, share float64) {
+func (s *source) offer(pack string, share float64, colors int) {
 	s.mu.Lock()
 	if share > s.share {
-		s.pack, s.share = pack, share
+		s.pack, s.share, s.colors = pack, share, colors
 	}
 	s.mu.Unlock()
 }
@@ -170,7 +171,8 @@ func (f *finder) search(o pic, from string) {
 						continue
 					}
 					for _, w := range f.by[h] {
-						w.found.offer(from, o.share(w.o, x-probe+1-w.x, y-w.y))
+						share, colors := o.share(w.o, x-probe+1-w.x, y-w.y)
+						w.found.offer(from, share, colors)
 					}
 				}
 			}
@@ -181,7 +183,7 @@ func (f *finder) search(o pic, from string) {
 
 // share tells how much of n is at that place in o, either as it is or with each color changed for
 // another one throughout. There have to be enough pixels for each color to tell that from chance.
-func (o pic) share(n pic, x, y int) float64 {
+func (o pic) share(n pic, x, y int) (share float64, colors int) {
 	to := map[[2]uint32]int{}
 	solid := 0
 	for i, c := range n.p {
@@ -203,9 +205,9 @@ func (o pic) share(n pic, x, y int) float64 {
 		sum += n
 	}
 	if solid < 6*len(best) {
-		return 0
+		return 0, 0
 	}
-	return float64(sum) / float64(solid)
+	return float64(sum) / float64(solid), len(best)
 }
 
 // each goes through the pictures in a file, also those inside of an archive.

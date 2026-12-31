@@ -584,7 +584,7 @@ func adventure(where string) {
 	time.Sleep(1500 * time.Millisecond)
 	shot("map")
 	// The pictures are there: the heroes' and the scenery's. A build that could not fetch them has none.
-	if got := js(`(async()=>{const a=await(await fetch('/forge-art/atlas.json')).json(),i=new Image();i.src='/forge-art/'+a.dwarf_f.img;await i.decode();return i.naturalWidth>0&&!!a.decor.f.WoodTree})().catch(e=>String(e))`); got != "true" {
+	if got := js(`(async()=>{const a=await(await fetch('/forge-art/atlas.json')).json(),i=new Image();i.src='/forge-art/'+a.dwarf_f.img;await i.decode();const t=await(await fetch('/forge-art/tiles.json')).json();return i.naturalWidth>0&&!!a.decor.f.WoodTree&&t.cells['main.png'].length>1000})().catch(e=>String(e))`); got != "true" {
 		fail("the sprites are missing: " + got)
 	}
 	js(`fetch('/api/adventure').then(r=>r.json()).then(a=>fetch('/api/adventure/duel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roam:a.save.roam[0].id,x:a.save.x,y:a.save.y})})).then(()=>1)`)

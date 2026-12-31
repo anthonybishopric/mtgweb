@@ -19,14 +19,27 @@ import (
 
 // Floor is one map of a dungeon, drawn with Tiled. Positions are in units from its
 // north-west corner, like those of the world.
+// A Tile is a cell of one of Forge's pictures, counted from the left and then downwards.
+type Tile struct {
+	Picture string // its file's name
+	N       int
+	Tint    [4]byte // its average color: red, green, blue and how much there is
+}
+
+// A cell of a layer is the number of its tile plus one, or 0. The upper three bits tell that
+// it is mirrored: from left to right, from top to bottom, and then along the diagonal, which
+// comes first.
+const Flipped = 0xE000
+
 type Floor struct {
 	Map     string // its file, see Plane.MapName
 	W, H    int    // in tiles
 	Walls   []Rect // where nobody can walk
 	Things  []*Thing
-	Look    []byte  // red, green, blue and how much there is, of each tile
-	Effect  *Effect // on everybody who lives there
-	Respawn bool    // enemies come back
+	Tiles   []Tile
+	Layers  [][]uint16 // what is seen, from the bottom up; see Flipped
+	Effect  *Effect    // on everybody who lives there
+	Respawn bool       // enemies come back
 	points  map[string][2]float64
 	Wrong   []string // texts that are not valid JSON, which are left out
 }
@@ -272,7 +285,7 @@ func (p *Plane) Floor(name string, tints map[string][]byte) (*Floor, error) {
 	if m.W <= 0 || m.H <= 0 || m.W*m.H > maxTiles {
 		return nil, fmt.Errorf("%s has no good size", name)
 	}
-	f := &Floor{Map: name, W: m.W, H: m.H, Look: make([]byte, 4*m.W*m.H), points: map[string][2]float64{}}
+	f := &Floor{Map: name, W: m.W, H: m.H, points: map[string][2]float64{}}
 	dir := path.Dir(name)
 	solid := map[uint32][]tmxObject{}
 	for i := range m.Sets {
@@ -293,16 +306,27 @@ func (p *Plane) Floor(name string, tints map[string][]byte) (*Floor, error) {
 		}
 	}
 	slices.SortStableFunc(m.Sets, func(a, b tmxSet) int { return int(a.First) - int(b.First) })
-	tint := func(g uint32) []byte {
+	known := map[uint32]uint16{}
+	tile := func(g uint32) uint16 {
+		if n, ok := known[g]; ok {
+			return n
+		}
+		n := uint16(0)
 		for i := len(m.Sets) - 1; i >= 0; i-- {
 			if s := &m.Sets[i]; g >= s.First {
-				if t, at := tints[path.Base(s.Image.Source)], int(g-s.First)*4; at+4 <= len(t) {
-					return t[at : at+4]
+				x := Tile{Picture: path.Base(s.Image.Source), N: int(g - s.First)}
+				if t := tints[x.Picture]; x.N*4+4 <= len(t) {
+					copy(x.Tint[:], t[x.N*4:])
 				}
-				return nil
+				if x.Tint[3] > 0 && len(f.Tiles) < Flipped^0xFFFF {
+					f.Tiles = append(f.Tiles, x)
+					n = uint16(len(f.Tiles))
+				}
+				break
 			}
 		}
-		return nil
+		known[g] = n
+		return n
 	}
 	for i := range m.Layers {
 		l := &m.Layers[i]
@@ -311,7 +335,9 @@ func (p *Plane) Floor(name string, tints map[string][]byte) (*Floor, error) {
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}
 		seen := (l.Visible == nil || *l.Visible != 0) && l.Opacity != "0"
+		look := make([]uint16, f.W*f.H)
 		for c, g := range cells {
+			turn := uint16(g >> 16 & Flipped)
 			x, y := c%l.W, c/l.W
 			if g &= ^uint32(flips); g == 0 || x >= f.W || y >= f.H {
 				continue
@@ -321,14 +347,12 @@ func (p *Plane) Floor(name string, tints map[string][]byte) (*Floor, error) {
 					f.Walls = append(f.Walls, Rect{float64(x*Unit) + o.X, float64(y*Unit) + o.Y, math.Round(*o.W), math.Round(*o.H)})
 				}
 			}
-			if t := tint(g); t != nil && seen {
-				o := f.Look[4*(y*f.W+x):][:4]
-				a := int(t[3])
-				for j := range 3 {
-					o[j] = byte((int(t[j])*a + int(o[j])*(255-a)) / 255)
-				}
-				o[3] = byte(max(int(o[3]), a))
+			if n := tile(g); n > 0 {
+				look[y*f.W+x] = n | turn
 			}
+		}
+		if seen && slices.Max(look) > 0 {
+			f.Layers = append(f.Layers, look)
 		}
 	}
 	f.join()

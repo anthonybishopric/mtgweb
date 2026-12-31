@@ -14,6 +14,21 @@ export async function loadArt() {
   } catch { /* the map is drawn with plain shapes instead */ }
   return sheets;
 }
+let tiles = null; // of the floors in dungeons and towns
+export async function loadTiles() {
+  if (tiles) return tiles;
+  tiles = { at: () => null };
+  try {
+    const res = await fetch('/forge-art/tiles.json');
+    if (!res.ok) return tiles;
+    const { img, row, cells } = await res.json(), image = new Image();
+    image.src = '/forge-art/' + img;
+    await image.decode();
+    const where = new Map(Object.entries(cells).flatMap(([name, [first, ...l]]) => l.map((n, i) => [name + n, first + i])));
+    tiles = { image, at: (name, n) => { const i = where.get(name + n); return i === undefined ? null : [i % row * 16, Math.floor(i / row) * 16]; } };
+  } catch { /* the floors are drawn with plain colors instead */ }
+  return tiles;
+}
 export function image(sheet) {
   const s = sheets[sheet];
   if (!s) return null;
@@ -24,13 +39,15 @@ export function image(sheet) {
 const TOWNS = ['WasteTown', 'PlainsTown', 'IslandTown', 'SwampTown', 'MountainTown', 'ForestTown'];
 const CAPITALS = ['WasteTown', 'PlainsCapital', 'IslandCapital', 'SwampCapital', 'MountainCapital', 'ForestCapital'];
 const TREES = ['WasteTree', 'PlainsTree', 'IslandTree', 'SwampTree', 'MountainTree', 'WoodTree'];
+// Tiles of Forge's main.png that lie well next to each other, for each land, and for roads.
+const GROUND = [[2817], [5058], [3560], [2515], [1605], [2563, 2563, 2247, 2409]], PEBBLES = 1229;
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
 /** Mixes tile coordinates into a repeatable number, so scenery needs no storage. */
 export const mix = (x, y, s) => { let n = Math.imul(x * 73856093 ^ y * 19349663 ^ s * 83492791, 0x5bd1e995); n ^= n >>> 15; return (Math.imul(n, 0x27d4eb2d) >>> 0) / 4294967296; };
 
 export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMenu }) {
-  await loadArt();
+  const [art] = await Promise.all([loadTiles(), loadArt()]);
   const world = await api('adventure');
   const T = world.tile, N = world.size;
   const tiles = Uint8Array.from(atob(world.map), c => c.charCodeAt(0));
@@ -96,9 +113,12 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
       g.fillStyle = t ? '#' + world.biomes[t - 1].color : '#0054a2';
       g.fillRect(px, py, T, T);
       if (!t) return;
-      const f = raw(x, y);
+      const f = raw(x, y), l = GROUND[t - 1] || [];
+      const tile = art.at('main.png', f & ROAD ? PEBBLES : l[Math.floor(mix(x, y, 1) * l.length)]);
+      if (tile) g.drawImage(art.image, ...tile, T, T, px, py, T, T);
+      if (tile && f & ROAD) return;
       if (f & ROAD) { g.fillStyle = '#c9b48a'; g.fillRect(px, py, T, T); return; }
-      g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff10' : '#00000014'; g.fillRect(px, py, T, T);
+      if (!tile) { g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff10' : '#00000014'; g.fillRect(px, py, T, T); }
       if (scenery(g, decor, x, y, px, py)) return;
       if (f & SOLID) { g.fillStyle = '#00000059'; g.fillRect(px, py, T, T); g.fillStyle = '#ffffff26'; g.beginPath(); g.moveTo(px + 3, py + 13); g.lineTo(px + 8, py + 3); g.lineTo(px + 13, py + 13); g.fill(); }
       return;
@@ -156,7 +176,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     const things = shown.map(p => [p, ...spot(p)]).filter(([, x, y]) => x > cam.x - 60 && x < cam.x + vw + 60 && y > cam.y - 40 && y < cam.y + vh + 90)
       .map(([p, x, y]) => ({ y, f: () => place(p, x, y) }));
     for (const r of roam.values()) things.push({ y: r.y, f: () => sprite(r.sheet, r.moving ? 'Walk' : 'Idle', r.x, r.y, time + r.id * 77, { flip: r.left, color: '#e4572e' }) });
-    things.push({ y: under('fly') ? Infinity : hero.y, f: () => { c.globalAlpha = under('hide') ? 0.45 : 1; sprite(save.hero, (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y - (under('fly') ? 8 : 0), time); c.globalAlpha = 1; } });
+    things.push({ y: under('fly') ? Infinity : hero.y, f: () => { c.globalAlpha = under('hide') ? 0.45 : 1; sprite(guise(save.hero), (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y - (under('fly') ? 8 : 0), time); c.globalAlpha = 1; } });
     things.sort((a, b) => a.y - b.y).forEach(t => t.f());
     // A mark over enemies that have seen the hero.
     c.font = 'bold 9px ui-monospace, monospace'; c.textAlign = 'center';
@@ -339,6 +359,9 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
 
   return stop;
 }
+
+/** The player's sheet. Not every people of Forge has pictures here: then it is a human. */
+export const guise = hero => sheets[hero] || !sheets.human_m ? hero : /_f$/.test(hero) ? 'human_f' : 'human_m';
 
 /** Draws somebody, or a dot while there are no pictures of them. */
 export function figure(c, sheet, anim, x, y, time, opts = {}) {

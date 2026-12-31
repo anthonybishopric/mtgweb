@@ -1,14 +1,14 @@
 // The inside of a dungeon or castle. As on the world map, the browser moves everybody,
 // and the server decides what comes of walking into something.
 import { h, api, guard, toast, calm } from './util.js';
-import { loadArt, image, figure, mix, spoils, DYE } from './map.js';
+import { guise, loadArt, loadTiles, image, figure, mix, spoils, DYE } from './map.js';
 
 const T = 16, C = 4; // a tile, and a step of the way that is looked for
 const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔' };
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
 export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems, onMenu }) {
-  await loadArt();
+  const [art] = await Promise.all([loadTiles(), loadArt()]);
   const first = await api('adventure/dungeon', { do: 'look' });
   let save = first.save, info = first.out, floor, solid, picture, small, things = new Map();
   const hero = { x: 0, y: 0, dir: 'Down', moving: false };
@@ -34,7 +34,6 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   function build(s) {
     floor = s;
     floor.pw = s.w * T; floor.ph = s.h * T;
-    const look = Uint8Array.from(atob(s.look || ''), x => x.charCodeAt(0));
     // Where the middle of somebody's feet cannot be, in steps of four units.
     const gw = s.w * T / C, gh = s.h * T / C;
     solid = { w: gw, h: gh, shut: new Uint8Array(gw * gh), walls: Array.from({ length: s.w * s.h }, () => []) };
@@ -50,13 +49,36 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     small = Object.assign(document.createElement('canvas'), { width: s.w, height: s.h });
     const l = small.getContext('2d'), d = l.createImageData(s.w, s.h);
     g.fillStyle = '#0b0d12'; g.fillRect(0, 0, floor.pw, floor.ph);
-    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) {
-      const [r, gr, b, a] = look.subarray((y * s.w + x) * 4);
-      if (!a) continue;
-      g.fillStyle = `rgb(${r} ${gr} ${b} / ${a / 255})`; g.fillRect(x * T, y * T, T, T);
-      g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff0d' : '#00000014'; g.fillRect(x * T, y * T, T, T);
-      d.data.set([r, gr, b, a], (y * s.w + x) * 4);
+    // Layer by layer: the tile where there is a picture of it, and otherwise its average color.
+    const kinds = (s.tiles || []).map(([name, n, r, gr, b, a]) => ({ at: art.at(name, n), rgb: [r, gr, b], a }));
+    const bare = new Uint8Array(s.w * s.h).fill(1); // where walls are not to be seen in a picture
+    for (const layer of (s.layers || []).map(l => Uint8Array.from(atob(l), x => x.charCodeAt(0)))) {
+      for (let i = 0; i < s.w * s.h; i++) {
+        const v = layer[2 * i] | layer[2 * i + 1] << 8, k = kinds[(v & 0x1fff) - 1], x = i % s.w, y = Math.floor(i / s.w);
+        if (!k) continue;
+        if (k.at) {
+          g.save();
+          g.translate(x * T + T / 2, y * T + T / 2);
+          if (v & 0x8000) g.scale(-1, 1);
+          if (v & 0x4000) g.scale(1, -1);
+          if (v & 0x2000) g.transform(0, 1, 1, 0, 0, 0);
+          g.drawImage(art.image, ...k.at, T, T, -T / 2, -T / 2, T, T);
+          g.restore();
+          bare[i] = 0;
+        } else {
+          g.fillStyle = `rgb(${k.rgb.join(' ')} / ${k.a / 255})`; g.fillRect(x * T, y * T, T, T);
+          if (k.a > 200 && !art.image) { g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff0d' : '#00000014'; g.fillRect(x * T, y * T, T, T); }
+          if (k.a > 60) bare[i] = 1;
+        }
+        const o = d.data.subarray(4 * i, 4 * i + 4);
+        for (let j = 0; j < 3; j++) o[j] = (k.rgb[j] * k.a + o[j] * (255 - k.a)) / 255;
+        o[3] = Math.max(o[3], k.a);
+      }
     }
+    g.save();
+    g.beginPath();
+    for (let i = 0; i < bare.length; i++) if (bare[i]) g.rect(i % s.w * T, Math.floor(i / s.w) * T, T, T);
+    g.clip();
     g.fillStyle = '#0b0d12a8';
     g.beginPath();
     for (const r of s.walls || []) g.rect(...r.map(v => v / 10));
@@ -64,6 +86,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     // A lighter edge on top of each wall, where there is ground above it.
     g.fillStyle = '#ffffff2e';
     for (const r of s.walls || []) { const [x, y, w] = r.map(v => v / 10); for (let i = 0; i < w; i += 2) if (!wall(x + i, y - 2, 2, 1)) g.fillRect(x + i, y, 2, 1); }
+    g.restore();
     l.putImageData(d, 0, 0);
     l.fillStyle = '#0b0d1299';
     l.beginPath();
@@ -98,7 +121,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     life.textContent = `${s.life}/${s.max}`; gold.textContent = s.gold; shards.textContent = s.shards || 0;
     knacks.replaceChildren(...(info.knacks || []).map((k, i) => h('button', { type: 'button', title: k.text, disabled: k.shards > (s.shards || 0), onclick: () => use(k) }, `${k.name} · ${k.shards} (${i + 1})`)));
     if (!out.scene) return;
-    if (out.scene.look || !floor) { build(out.scene); place = true; }
+    if (out.scene.layers || !floor) { build(out.scene); place = true; }
     people(out.scene);
     inn.hidden = !floor.town || !out.scene.things.some(t => t.kind === 'inn');
     if (place) {
@@ -327,7 +350,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
         if (info.sight) [...(t.color || 'C')].forEach((l, i, a) => { c.fillStyle = DYE[l] || '#b9b4ad'; c.beginPath(); c.arc(t.px + (i - (a.length - 1) / 2) * 5, t.py + 12, 2, 0, 7); c.fill(); });
       }
     } }));
-    all.push({ y: hero.y, f: () => { c.globalAlpha = under('hide') ? 0.45 : 1; figure(c, save.hero, (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y - 3, time); c.globalAlpha = 1; } });
+    all.push({ y: hero.y, f: () => { c.globalAlpha = under('hide') ? 0.45 : 1; figure(c, guise(save.hero), (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y - 3, time); c.globalAlpha = 1; } });
     all.sort((a, b) => a.y - b.y).forEach(t => t.f());
     // What the closest door leads to.
     const at = [...things.values()].filter(t => SIGNS[t.kind]).map(t => [Math.hypot(t.x + t.w / 2 - hero.x, t.y + t.h / 2 - hero.y), t]).filter(([d]) => d < 45).sort((a, b) => a[0] - b[0])[0]?.[1];

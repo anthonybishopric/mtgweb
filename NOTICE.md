@@ -13,16 +13,16 @@ licensed, like Forge, under the GNU General Public License v3 (see `LICENSE`).
 - **Sprites** are not in this repository, because their licenses do not allow
   passing them on by themselves. The build fetches from Forge only those that
   `data/art.json` clears, and puts them into the game (`cmd/sprites`). It lists
-  where each one is from. All of them are pixel art by Aleksandr Makarov
-  (IKnowKingRabbit), https://iknowkingrabbit.itch.io/, whose licenses allow use in
-  any project, and changes, with credit. Some were recolored or edited for Forge;
-  at least 80 % of each picture is as in the original. The credit is on the
-  page `/credits` as well.
-  Forge has more sprites: by Makarov with other changes, by wampastompah, Elthen,
-  DeepDiveGameStudio, Krishna Palacio and artists from opengameart.org. Those are
-  not used here. `make import` copies all of them into `forge-art/`, which is never
-  committed or published. Before clearing any, read its license, and add its source
-  to `data/art.json`.
+  where each one is from, with the terms: pixel art by Aleksandr Makarov
+  (IKnowKingRabbit), https://iknowkingrabbit.itch.io/, by Elthen,
+  https://elthen.itch.io/, and by artists of https://opengameart.org, foremost
+  Kenney, https://kenney.nl. All of them allow use in any project and ask for no
+  more than credit. Some pictures were recolored or edited for Forge; at least 80 %
+  of each is as in the original. The credits are on the page `/credits` as well.
+  Forge has more sprites: by wampastompah, DeepDiveGameStudio and Krishna Palacio,
+  and those whose source is not known. They are not used here. `make import` copies
+  all of them into `forge-art/`, which is never committed or published. Before
+  clearing any, read its license, and add its source to `data/art.json`.
 - **Card art** is loaded by the player's browser from [Scryfall](https://scryfall.com).
   Only the pictures' ids are stored here. Players can switch it off.
 

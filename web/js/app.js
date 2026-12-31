@@ -105,7 +105,7 @@ function credits({ screen }) {
   screen(h('div.sheet', null, h('h1', null, 'Credits'),
     h('p', null, 'Darksteel Forge is a port of parts of ', out('https://github.com/Card-Forge/forge', 'Forge'), ', by its many contributors, and is free software under the same license, the GNU GPL 3. ', out('https://github.com/anthonybishopric/mtgweb', 'The source is here'), '.'),
     h('h2', null, 'Pictures in the adventure'),
-    h('p', null, 'Pixel art by ', out('https://iknowkingrabbit.itch.io/', 'Aleksandr Makarov (IKnowKingRabbit)'), ', from his Heroic Asset Series, with some pictures recolored or edited for Forge.'),
+    h('p', null, 'Pixel art by ', out('https://iknowkingrabbit.itch.io/', 'Aleksandr Makarov (IKnowKingRabbit)'), ', from his Heroic Asset Series, by ', out('https://elthen.itch.io/', 'Elthen'), ', and by ', out('https://kenney.nl', 'Kenney'), ' and other artists of ', out('https://opengameart.org', 'OpenGameArt'), '. Some pictures were recolored or edited for Forge. ', out('https://github.com/anthonybishopric/mtgweb/blob/main/data/art.json', 'This list'), ' has the source of each.'),
     h('h2', null, 'Cards'),
     h('p', null, 'Card pictures come from ', out('https://scryfall.com', 'Scryfall'), '. Magic: The Gathering, its card names, rules text and art belong to Wizards of the Coast. This is an unofficial fan project, not affiliated with or endorsed by them.'),
     h('div.buttons', null, btn('Back', () => leave('/'), '.quiet'))));

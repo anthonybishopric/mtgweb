@@ -1,6 +1,162 @@
 {
  "forge": "e13175b6b7ea8a11a4c34b7d9e69b922d3181498",
  "packs": {
+  "elthen__2d-pixel-art-archaeologist": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Archaeologist Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-archaeologist",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-armadillo-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Armadillo Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-armadillo-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-brain-mole-monarch-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Brain Mole Monarch Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-brain-mole-monarch-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-cobra-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Cobra Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-cobra-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-crab-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Crab Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-crab-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-cyclops-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Cyclops Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-cyclops-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-dragonfly-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Dragonfly Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-dragonfly-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-fire-elemental": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Fire Elemental Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-fire-elemental",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-flying-eye-monster": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Flying Eye Monster",
+   "url": "https://elthen.itch.io/2d-pixel-art-flying-eye-monster",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-fox-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Fox Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-fox-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-ghoul-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Ghoul Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-ghoul-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-goblin-king-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Goblin King Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-goblin-king-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-hedgehog-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Hedgehog Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-hedgehog-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-imp-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Imp Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-imp-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-jellyfish-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Jellyfish Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-jellyfish-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-minotaur-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Minotaur Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-minotaur-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-octopus-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Octopus (Small) Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-octopus-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-porcupine-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Porcupine Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-porcupine-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-shardsoul-slayer-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Shardsoul Slayer Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-shardsoul-slayer-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-small-slime-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Small Slime Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-small-slime-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-squirrel-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Squirrel Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-squirrel-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__2d-pixel-art-witch-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Witch Sprites",
+   "url": "https://elthen.itch.io/2d-pixel-art-witch-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__bat-sprite-pack": {
+   "artist": "Elthen",
+   "name": "Bat Sprite Pack",
+   "url": "https://elthen.itch.io/bat-sprite-pack",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__intellect-devourer": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Intellect Devourer",
+   "url": "https://elthen.itch.io/intellect-devourer",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__pixel-art-dwarf-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Dwarf Sprites",
+   "url": "https://elthen.itch.io/pixel-art-dwarf-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
+  "elthen__pixel-art-worm-monster-sprites": {
+   "artist": "Elthen",
+   "name": "2D Pixel Art Worm Monster Sprites",
+   "url": "https://elthen.itch.io/pixel-art-worm-monster-sprites",
+   "license": "Any project; not to be passed on by itself; credit is welcome"
+  },
   "iknowkingrabbit__has-dungeon": {
    "artist": "Aleksandr Makarov (IKnowKingRabbit)",
    "name": "Heroic Asset Series: Dungeon",
@@ -54,6 +210,42 @@
    "name": "Heroic Asset Series: Overworld",
    "url": "https://iknowkingrabbit.itch.io/heroic-overworld",
    "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "opengameart__buddha-statues-16x16": {
+   "artist": "MoikMellah",
+   "name": "Buddha Statues 16x16",
+   "url": "https://opengameart.org/content/buddha-statues-16x16",
+   "license": "CC0"
+  },
+  "opengameart__dungeon-tileset": {
+   "artist": "Buch",
+   "name": "Dungeon tileset",
+   "url": "https://opengameart.org/content/dungeon-tileset",
+   "license": "CC0"
+  },
+  "opengameart__gold-treasure-icons-16x16": {
+   "artist": "Bonsaiheldin",
+   "name": "Gold treasure icons",
+   "url": "https://opengameart.org/content/gold-treasure-icons-16x16",
+   "license": "CC0"
+  },
+  "opengameart__roguelike-indoor-pack": {
+   "artist": "Kenney",
+   "name": "Roguelike Indoor pack",
+   "url": "https://opengameart.org/content/roguelike-indoor-pack",
+   "license": "CC0"
+  },
+  "opengameart__roguelikerpg-pack-1700-tiles": {
+   "artist": "Kenney",
+   "name": "Roguelike/RPG pack",
+   "url": "https://opengameart.org/content/roguelikerpg-pack-1700-tiles",
+   "license": "CC0"
+  },
+  "opengameart__tiny-16-basic": {
+   "artist": "Lanea Zimmerman (Sharm)",
+   "name": "Tiny 16: Basic",
+   "url": "https://opengameart.org/content/tiny-16-basic",
+   "license": "CC BY 4.0"
   }
  },
  "sheets": {
@@ -93,6 +285,15 @@
     "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
    }
   },
+  "archaeologist": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/artificer/archaeologist.png",
+   "sha256": "5101aac2b2112bd6c557a4c77fdfc42438cd53cb5edc8c57e5b3325be471749a",
+   "packs": ["elthen__2d-pixel-art-archaeologist"],
+   "frames": {
+    "Idle": [[20,8,25,24],[84,8,25,24],[148,8,25,24],[212,8,25,24],[276,8,25,24],[340,8,25,24],[404,8,25,24],[468,8,25,24]],
+    "Walk": [[20,38,25,26],[84,38,25,26],[148,38,25,26],[212,38,25,26],[276,38,25,26],[340,38,25,26],[404,38,25,26],[468,38,25,26]]
+   }
+  },
   "archer_2": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/archer/archer_2.png",
    "sha256": "0ba1f93d044703ea32bc37319654d236b3e043e9e31eef6b505be7c051ea45be",
@@ -100,6 +301,15 @@
    "frames": {
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "armadillo": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/smallmammals/armadillo.png",
+   "sha256": "2ac1f8b3aa75658a15ea30dbb45f59fe071388aea579aaf6da0153f4886291a1",
+   "packs": ["elthen__2d-pixel-art-armadillo-sprites"],
+   "frames": {
+    "Idle": [[2,16,28,16],[34,16,28,16],[66,16,28,16],[98,16,28,16],[130,16,28,16],[162,16,28,16],[194,16,28,16],[226,16,28,16]],
+    "Walk": [[2,48,28,16],[34,48,28,16],[66,48,28,16],[98,48,28,16]]
    }
   },
   "basilisk_2": {
@@ -117,6 +327,14 @@
    "packs": ["iknowkingrabbit__has-lizardmen"],
    "frames": {
     "Walk": [[16,32,16,16]]
+   }
+  },
+  "bat": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/smallmammals/bat.png",
+   "sha256": "06daeb0bfe28b76e3db058895f1e8c9b566665cbb8310e07d7de460316578c08",
+   "packs": ["elthen__bat-sprite-pack"],
+   "frames": {
+    "Idle": [[48,0,16,16]]
    }
   },
   "battler": {
@@ -161,6 +379,15 @@
    "frames": {
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "brainmole": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/monstrosity/brainmole.png",
+   "sha256": "ccd131eb2f78f13eb55f149ccd78841689266c65219d5516fbbd9740b7494e82",
+   "packs": ["elthen__2d-pixel-art-brain-mole-monarch-sprites"],
+   "frames": {
+    "Idle": [[0,0,32,32],[32,0,32,32],[64,0,32,32],[96,0,32,32]],
+    "Walk": [[0,32,32,32],[32,32,32,32],[64,32,32,32],[96,32,32,32]]
    }
   },
   "buildings": {
@@ -251,6 +478,15 @@
     "Idle": [[48,16,16,16]]
    }
   },
+  "crab": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/ocean/crab.png",
+   "sha256": "0f9b59ecd677f7bd61f74ed8eca499cf08ab898d066d6a10344bdc31784e5408",
+   "packs": ["elthen__2d-pixel-art-crab-sprites"],
+   "frames": {
+    "Idle": [[5,16,20,16],[37,16,20,16],[69,16,20,16],[101,16,20,16]],
+    "Walk": [[5,48,21,16],[37,48,21,16],[69,48,21,16],[101,48,21,16]]
+   }
+  },
   "crystalelemental": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/elemental/crystalelemental.png",
    "sha256": "8c6d798794544365ea2b7e039a98de54e9000b41a2cd1bf26be6333961b4b61d",
@@ -267,6 +503,15 @@
    "frames": {
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "cyclops_large": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/giant/cyclops_large.png",
+   "sha256": "8eb99c9f981c5c30a812170ed8b1146032c2d7f96d7e1f1a5a99c19e3e0a09e9",
+   "packs": ["elthen__2d-pixel-art-cyclops-sprites"],
+   "frames": {
+    "Idle": [[0,0,64,64],[64,0,64,64],[128,0,64,64],[192,0,64,64],[256,0,64,64],[320,0,64,64],[384,0,64,64],[448,0,64,64],[512,0,64,64],[576,0,64,64],[640,0,64,64],[704,0,64,64],[768,0,64,64],[832,0,64,64],[896,0,64,64],[0,128,64,64],[64,128,64,64],[128,128,64,64],[192,128,64,64],[256,128,64,64],[320,128,64,64],[384,128,64,64]],
+    "Walk": [[0,64,64,64],[64,64,64,64],[128,64,64,64],[192,64,64,64],[256,64,64,64],[320,64,64,64],[384,64,64,64],[448,64,64,64],[512,64,64,64],[576,64,64,64],[640,64,64,64],[704,64,64,64]]
    }
   },
   "death_knight": {
@@ -433,6 +678,15 @@
     "Walk": [[16,32,16,16],[32,32,16,16],[48,32,16,16]]
    }
   },
+  "dragonfly": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/insect/dragonfly.png",
+   "sha256": "6cc372572eadc8d319b9a7a896ada2bcf70c2309086c91f4030461497f4f13fe",
+   "packs": ["elthen__2d-pixel-art-dragonfly-sprites"],
+   "frames": {
+    "Idle": [[39,8,22,20],[71,8,22,20],[103,8,22,20]],
+    "Walk": [[71,40,22,20],[103,40,22,20]]
+   }
+  },
   "dreamwalker": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/viashino/dreamwalker.png",
    "sha256": "3bb2afb1df1abc2d6e151459721c035dc23dc48eab4aa8cb17048731df348191",
@@ -524,6 +778,15 @@
     "WalkUp": [[384,16,16,16],[400,16,16,16],[416,16,16,16],[432,16,16,16]]
    }
   },
+  "dwarflarge": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/dwarf/dwarflarge.png",
+   "sha256": "f73d5147ee4e38c963a6d89a345a1edd94671dbe2750643ad7ef0b0ebf735302",
+   "packs": ["elthen__pixel-art-dwarf-sprites"],
+   "frames": {
+    "Idle": [[4,0,28,21],[36,0,28,21],[68,0,28,21],[100,0,28,21],[132,0,28,21]],
+    "Walk": [[5,32,27,20],[37,32,27,20],[69,32,27,20],[101,32,27,20],[133,32,27,20],[165,32,27,20],[197,32,27,20],[229,32,27,20]]
+   }
+  },
   "efreet_2": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/elemental/efreet_2.png",
    "sha256": "3d62e04a21f6de50401af86c52b3251e52e4d9316c8e6ade1536521f20e3ead7",
@@ -598,6 +861,14 @@
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
    }
   },
+  "eye": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/aberration/eye.png",
+   "sha256": "1ce5fdf567257731bedcfc2d58e7956bb48a562224cdac840ffa3d14cd0ac383",
+   "packs": ["elthen__2d-pixel-art-flying-eye-monster"],
+   "frames": {
+    "Idle": [[8,7,17,17],[40,7,17,17],[72,7,17,17],[104,7,17,17],[136,7,17,17],[168,7,17,17],[200,7,17,17],[232,7,17,17]]
+   }
+  },
   "false_knight": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/knight/false_knight.png",
    "sha256": "0938445f03d88aae8bbe97c92bd64e0211c39f22ebe04cf51f22bde10a81b9aa",
@@ -631,6 +902,33 @@
    "frames": {
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "flyingwitch": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/warlock/witchlarge.png",
+   "sha256": "fdc1495dca75c39adb372366a3fb5981c73aa2ab9dd06df8cdfe2f56fc401b34",
+   "packs": ["elthen__2d-pixel-art-witch-sprites"],
+   "frames": {
+    "Idle": [[4,7,25,25],[36,7,25,25],[68,7,25,25],[100,7,25,25]],
+    "Walk": [[0,160,32,32],[32,160,32,32],[64,160,32,32],[96,160,32,32]]
+   }
+  },
+  "fox": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/smallmammals/fox.png",
+   "sha256": "0a3c7708c76f42c664e63d076783da75c087933201bbdc463404dae524f86921",
+   "packs": ["elthen__2d-pixel-art-fox-sprites"],
+   "frames": {
+    "Idle": [[2,16,30,16],[34,16,30,16],[66,16,30,16],[98,16,30,16],[2,16,30,16],[34,48,30,16],[66,48,30,16],[98,48,30,16],[130,48,30,16],[162,48,30,16],[194,48,30,16],[226,48,30,16],[258,48,30,16],[290,48,30,16],[322,48,30,16],[354,48,30,16],[386,48,30,16],[418,48,30,16],[386,48,30,16]],
+    "Walk": [[2,78,30,18],[34,78,30,18],[66,78,30,18],[98,78,30,18],[130,78,30,18],[162,78,30,18],[194,78,30,18],[226,78,30,18]]
+   }
+  },
+  "frog": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/amphibian/frog.png",
+   "sha256": "4e7940ca5de72e15bc3e49f0b9c5b8ab916d9745e011094b806f3d6c9a387776",
+   "packs": ["elthen__2d-pixel-art-witch-sprites"],
+   "frames": {
+    "Idle": [[6,50,20,16],[38,50,20,16],[70,50,20,16],[102,50,20,16],[134,50,20,16],[166,50,20,16]],
+    "Walk": [[6,80,20,16],[38,80,20,16],[70,80,20,16],[102,80,20,16]]
    }
   },
   "gargoyle": {
@@ -668,6 +966,15 @@
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
    }
   },
+  "ghoullarge": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/undead/ghoullarge.png",
+   "sha256": "6604ef27329e09babd7f6bac43ae09479a7b1260a34f7c99a1bb3380987906ca",
+   "packs": ["elthen__2d-pixel-art-ghoul-sprites"],
+   "frames": {
+    "Idle": [[0,8,32,24],[32,8,32,24],[64,8,32,24],[96,8,32,24]],
+    "Walk": [[0,38,32,26],[32,38,32,26],[64,38,32,26],[96,38,32,26],[128,38,32,26],[160,38,32,26],[192,38,32,26],[224,38,32,26]]
+   }
+  },
   "goblin": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/goblin/goblin.png",
    "sha256": "afd601f0e0fec73b9b859a64bc5cc0ef318d9017414012e9a10a2d9ebc7944bc",
@@ -693,6 +1000,15 @@
    "frames": {
     "Idle": [[0,16,16,16],[32,16,16,16]],
     "Walk": [[0,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "goblinking": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/goblin/goblinking.png",
+   "sha256": "34395044a9af15193cd27c16e11c723ceb618cfe4822be713c5015c4b2f4e2b1",
+   "packs": ["elthen__2d-pixel-art-goblin-king-sprites"],
+   "frames": {
+    "Idle": [[11,340,53,43],[11,340,53,43],[75,342,53,43],[139,342,53,43],[203,342,53,43],[267,342,53,43],[331,342,53,43],[395,342,53,43],[459,342,53,43],[523,342,53,43],[587,342,53,43],[651,342,53,43],[715,342,53,43],[779,342,53,43],[843,342,53,43],[907,342,53,43],[971,342,53,43],[11,21,53,43],[75,21,53,43],[139,21,53,43],[203,21,53,43]],
+    "Walk": [[11,78,43,50],[75,78,43,50],[139,78,43,50],[203,78,43,50],[267,78,43,50],[331,78,43,50]]
    }
   },
   "golem": {
@@ -790,6 +1106,15 @@
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16]]
    }
   },
+  "hedgehog": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/smallmammals/hedgehog.png",
+   "sha256": "58b064e49377b145cf47defb4489d9e75118412db90371ae5328afbe99c62686",
+   "packs": ["elthen__2d-pixel-art-hedgehog-sprites"],
+   "frames": {
+    "Idle": [[0,0,32,32],[32,0,32,32],[64,0,32,32],[96,0,32,32]],
+    "Walk": [[0,32,32,32],[32,32,32,32],[64,32,32,32],[96,32,32,32]]
+   }
+  },
   "hellhound_2": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/hellhound_2.png",
    "sha256": "9eead9d5ddc14f28206ce37e529533bcf2664ac079af2bba3ef9c1d9ce327ab8",
@@ -865,6 +1190,24 @@
    "frames": {
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "implarge": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/implarge.png",
+   "sha256": "03fb742c389454352f49884981d9e464c19aabc29c803fab9cfc26139fa28fdd",
+   "packs": ["elthen__2d-pixel-art-imp-sprites"],
+   "frames": {
+    "Idle": [[7,16,16,16],[39,16,16,16],[71,16,16,16],[103,16,16,16],[135,16,16,16],[167,16,16,16],[199,16,16,16]],
+    "Walk": [[6,46,18,18],[38,46,18,18],[70,46,18,18],[102,46,18,18],[134,46,18,18],[166,46,18,18],[198,46,18,18],[230,46,18,18]]
+   }
+  },
+  "jellyfish": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/ocean/jellyfish.png",
+   "sha256": "57bccc11f5af6c9c8699fa33f83fd0cda480a4b103954c347cc6099fb03b2b29",
+   "packs": ["elthen__2d-pixel-art-jellyfish-sprites"],
+   "frames": {
+    "Idle": [[10,9,13,20],[42,9,13,20],[74,9,13,20],[106,9,13,20],[138,9,13,20]],
+    "Walk": [[10,40,15,20],[42,40,15,20],[74,40,15,20],[106,40,15,20],[138,40,15,20]]
    }
   },
   "juggler": {
@@ -965,6 +1308,15 @@
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
    }
   },
+  "magmafireelemental": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/elemental/magmafireelemental.png",
+   "sha256": "cf10f81134c58be181793f3557794ecff481661e427e21e8c2d55a693663cde4",
+   "packs": ["elthen__2d-pixel-art-fire-elemental"],
+   "frames": {
+    "Idle": [[6,45,20,20],[38,45,20,20],[70,45,20,20],[102,45,20,20],[134,45,20,20],[166,45,20,20]],
+    "Walk": [[4,17,24,20],[36,17,24,20],[68,17,24,20],[100,17,24,20],[132,17,24,20],[164,17,24,20],[196,17,24,20],[228,17,24,20]]
+   }
+  },
   "metathran_f": {
    "path": "forge-gui/res/adventure/common/sprites/heroes/metathran_f.png",
    "sha256": "3e103c10f44b8abd2429124db0ee892e7719ff58a2775cdcc33690fac5ed4214",
@@ -1016,6 +1368,15 @@
     "Walk": [[0,32,16,16],[32,32,16,16]]
    }
   },
+  "minotaurlarge": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/minotaur/minotaurlarge.png",
+   "sha256": "b39d00038b3de695ed1cd6a4a4e0e891a3ef95f1daa3d351298300c0d6edf38a",
+   "packs": ["elthen__2d-pixel-art-minotaur-sprites"],
+   "frames": {
+    "Idle": [[26,21,54,43],[122,21,54,43],[218,21,54,43],[314,21,54,43],[410,21,54,43]],
+    "Walk": [[22,115,58,43],[118,115,58,43],[214,115,58,43],[310,115,58,43],[406,115,58,43],[502,115,58,43],[598,115,58,43],[694,115,58,43]]
+   }
+  },
   "monk": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/cleric/monk.png",
    "sha256": "e7b27184d90e050548a49083d47649a27569b8c253e4fd973381e72c65cf7cc0",
@@ -1031,6 +1392,24 @@
    "frames": {
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
     "Walk": [[0,32,16,16],[32,32,16,16]]
+   }
+  },
+  "octopus": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/ocean/octopus.png",
+   "sha256": "12ef324671ffccacf63f43ffd27243c3b9af82619170219ba18797f6af735118",
+   "packs": ["elthen__2d-pixel-art-octopus-sprites"],
+   "frames": {
+    "Idle": [[8,166,16,16],[40,166,16,16],[72,166,16,16],[104,166,16,16]],
+    "Walk": [[8,38,16,16],[40,38,16,16],[72,38,16,16],[104,38,16,16]]
+   }
+  },
+  "ooze": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/ooze/ooze.png",
+   "sha256": "79e7e5cbae9208782260ae61f869408245b9503cfc054424e4e06fb8e5595b89",
+   "packs": ["elthen__2d-pixel-art-small-slime-sprites"],
+   "frames": {
+    "Idle": [[8,20,16,12],[40,20,16,12],[72,20,16,12],[104,20,16,12]],
+    "Walk": [[8,48,16,16],[40,48,16,16],[72,48,16,16],[104,48,16,16],[136,48,16,16],[168,48,16,16],[200,48,16,16],[232,48,16,16]]
    }
   },
   "paladin": {
@@ -1087,6 +1466,15 @@
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
    }
   },
+  "porcupine": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/smallmammals/porcupine.png",
+   "sha256": "ceab9eb2c5cfb3a40ec6bcae2d0e9bb1632b14eb6fc9af4681f4d1b67b7c657c",
+   "packs": ["elthen__2d-pixel-art-porcupine-sprites"],
+   "frames": {
+    "Idle": [[0,0,32,32],[32,0,32,32],[64,0,32,32],[96,0,32,32],[128,0,32,32]],
+    "Walk": [[0,32,32,32],[32,32,32,32],[64,32,32,32],[96,32,32,32],[128,32,32,32]]
+   }
+  },
   "red_wiz2": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/wizard/red_wiz2.png",
    "sha256": "b97d3adc5b8ffa7a5ff619375d4716440ea13a9dd847d092a67f17ace696a94b",
@@ -1103,6 +1491,14 @@
    "frames": {
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "sandwurm": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/monstrosity/sandwurm.png",
+   "sha256": "990df8f7790607e9d1422893891848a7ece8dadaa6dbce6af74a1e4adeb72435",
+   "packs": ["elthen__pixel-art-worm-monster-sprites"],
+   "frames": {
+    "Walk": [[96,39,32,25]]
    }
   },
   "satyr": {
@@ -1132,6 +1528,15 @@
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
    }
   },
+  "shardsoul_slayer": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/monstrosity/shardsoul_slayer.png",
+   "sha256": "2b272d50c982ec2f4bcb0ff6a0806edae16e6973b403305e8133ec2f8eecb67f",
+   "packs": ["elthen__2d-pixel-art-shardsoul-slayer-sprites"],
+   "frames": {
+    "Idle": [[14,28,34,36],[78,28,34,36],[142,28,34,36],[206,28,34,36],[270,28,34,36],[334,28,34,36],[398,28,34,36]],
+    "Walk": [[8,90,44,38],[72,90,44,38],[136,90,44,38],[200,90,44,38],[264,90,44,38],[328,90,44,38],[392,90,44,38],[456,90,44,38]]
+   }
+  },
   "skeleton": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/undead/skeleton.png",
    "sha256": "fa287b3369ec1ecbcde7764b0a0f0c05deae4c59dc9d1f10deb665adcc7f8b24",
@@ -1149,6 +1554,15 @@
     "Walk": [[16,32,16,16]]
    }
   },
+  "snake_cobra": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/reptile/snake_cobra.png",
+   "sha256": "aea5f2fb4a21de0f279866219ca70fa5108b7cc057ecf79c41f0e0fafd422c41",
+   "packs": ["elthen__2d-pixel-art-cobra-sprites"],
+   "frames": {
+    "Idle": [[2,16,20,16],[34,16,20,16],[66,16,20,16],[98,16,20,16],[130,16,20,16],[162,16,20,16],[194,16,20,16],[226,16,20,16]],
+    "Walk": [[2,48,22,16],[34,48,22,16],[66,48,22,16],[98,48,22,16],[130,48,22,16],[162,48,22,16],[194,48,22,16],[226,48,22,16]]
+   }
+  },
   "spider_purple": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/beast/arachnid/spider_purple.png",
    "sha256": "a47540f73796300434e6bbf006246d43ecc5d62c30058b268bd7ba0f20a3525e",
@@ -1156,6 +1570,15 @@
    "frames": {
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
+   }
+  },
+  "squirrel": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/beast/smallmammals/squirrel.png",
+   "sha256": "a84e158c428ef9e9cdcb049dd73d8139f41ca5789f70bf461cbf54263b5bfc01",
+   "packs": ["elthen__2d-pixel-art-squirrel-sprites"],
+   "frames": {
+    "Idle": [[0,0,32,32],[32,0,32,32],[64,0,32,32],[96,0,32,32],[128,0,32,32],[160,0,32,32]],
+    "Walk": [[0,64,32,32],[32,64,32,32],[64,64,32,32],[96,64,32,32],[128,64,32,32],[160,64,32,32],[192,64,32,32],[224,64,32,32]]
    }
   },
   "swordsman": {
@@ -1300,6 +1723,15 @@
     "Walk": [[0,32,16,16],[32,32,16,16],[48,32,16,16]]
    }
   },
+  "walkingbrain": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/aberration/walkingbrain.png",
+   "sha256": "ba54bf23594a0b93a7a366960ddd80dda487055dd71d1281945a46724ab305c4",
+   "packs": ["elthen__intellect-devourer"],
+   "frames": {
+    "Idle": [[0,12,32,20],[32,12,32,20],[64,12,32,20],[96,12,32,20]],
+    "Walk": [[0,44,32,20],[32,44,32,20],[64,44,32,20],[96,44,32,20],[128,44,32,20],[160,44,32,20],[192,44,32,20],[224,44,32,20]]
+   }
+  },
   "warden_2": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/fiend/warden_2.png",
    "sha256": "3009c39469dd8ad0434734d9879a5202a361e24d5f4065d2caa41ef15ce74a8d",
@@ -1315,6 +1747,15 @@
    "packs": ["iknowkingrabbit__heroic-creature-pack"],
    "frames": {
     "Walk": [[16,32,16,16],[48,32,16,16]]
+   }
+  },
+  "witchlarge": {
+   "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/warlock/witchlarge.png",
+   "sha256": "fdc1495dca75c39adb372366a3fb5981c73aa2ab9dd06df8cdfe2f56fc401b34",
+   "packs": ["elthen__2d-pixel-art-witch-sprites"],
+   "frames": {
+    "Idle": [[4,7,25,25],[36,7,25,25],[68,7,25,25],[100,7,25,25]],
+    "Walk": [[4,36,25,28],[36,36,25,28],[68,36,25,28],[100,36,25,28],[132,36,25,28],[164,36,25,28],[196,36,25,28],[228,36,25,28]]
    }
   },
   "wolf_rider": {
@@ -1361,6 +1802,68 @@
     "Idle": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]],
     "Walk": [[0,32,16,16],[16,32,16,16],[32,32,16,16],[48,32,16,16]]
    }
+  }
+ },
+ "tiles": {
+  "FarmFood.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/FarmFood.png",
+   "sha256": "8eac50689e00a09fa42530765013e30c29a421f183141e99c51b54cbb0a087f1",
+   "packs": ["iknowkingrabbit__has-starter-pack"],
+   "cells": [645,646,647]
+  },
+  "FurnaceTiles.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/phyrexia/FurnaceTiles.png",
+   "sha256": "176b8288b987d6d950ca2141a151da276bc8f8293a4de3bacb3ccc456850838d",
+   "packs": ["opengameart__roguelike-indoor-pack"],
+   "cells": [19]
+  },
+  "animatedtiles.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/dungeon/animatedtiles.png",
+   "sha256": "b2719994a9d66df3504464d933c692c7135537efaead6350d8d618abac2d7b9d",
+   "packs": ["iknowkingrabbit__has-dungeon","iknowkingrabbit__has-dwarves","iknowkingrabbit__has-starter-pack","iknowkingrabbit__heroic-overworld"],
+   "cells": [8,128,136,256,264,361,512,520,648,904,1024,1152,1160,1169,1257,1280,1288,1297,1416,1536,1553,1641,1664,1681,1937,2065,2153,2176,2241,2321,2369,2409,2497,2577,2625,2705,2753,2793,2881,2952,3009,3080,3137,3265,3271,3336,3393,3397,3464,3521,3525,3649,3653,3777,3781,3905,3909,4033,4037,4104,4161,4165,4289,4293,4417,4421,4545,4549,4673,4677,4805,4933,5061,5189,5445,5573,5701,5829]
+  },
+  "buildings.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/buildings.png",
+   "sha256": "f66e2d8b35d685f3249f9f562eb0d474190bfb7ab62c38b8680bbe8c6119625e",
+   "packs": ["iknowkingrabbit__has-dwarves","iknowkingrabbit__has-hero-pack","iknowkingrabbit__has-lizardmen","iknowkingrabbit__has-starter-pack","iknowkingrabbit__heroic-building-pack","iknowkingrabbit__heroic-overworld"],
+   "cells": [19,23,46,47,83,84,85,86,87,89,92,93,94,95,96,97,112,114,116,120,122,124,142,143,144,146,147,170,171,172,182,183,184,188,198,199,200,201,202,205,207,211,226,227,228,229,230,232,234,239,253,255,256,257,258,259,261,262,263,264,265,266,267,268,280,281,282,283,287,289,290,294,295,310,311,312,315,318,320,321,322,323,324,326,330,331,332,333,334,335,338,343,348,349,352,368,369,372,376,377,396,397,400,404,422,423,424,425,426,427,428,429,432,433,435,436,440,452,454,460,476,477,480,481,484,485,486,488,489,494,504,508,519,532,533,534,535,536,537,538,539,544,545,560,562,566,568,572,573,590,591,592,593,594,595,618,619,620,622,623,716,717,718,719,722,723,724,726,727,744,746,748,750,752,754,821,822,924,925,926,927,938,939,940,941,947,952,953,954,955,967,968,969,970,971,972,973,974,975,980,981,982,983,995,996,999,1009,1010,1037,1038,1045,1046,1064,1065,1066,1067,1073,1074,1092,1093,1094,1095,1100,1101,1102,1103,1120,1121,1122,1129,1130,1174,1202,1245,1246,1247,1248,1249,1273,1274,1275,1302,1303,1304,1305,1330,1332,1333,1357,1359,1386,1387,1493,1494]
+  },
+  "desertbuildingtiles.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/desertbuildingtiles.png",
+   "sha256": "57dc65e882ca316177da6785ce996883fb62f1a1de9578128890f9928b8a28ca",
+   "packs": ["iknowkingrabbit__has-dungeon","opengameart__buddha-statues-16x16"],
+   "cells": [813,814,818,819,872]
+  },
+  "dungeon.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/dungeon.png",
+   "sha256": "b87a825f5f6e92cfb918edf7368b50263f2d7781d5aaa945c45a3e43fce39a50",
+   "packs": ["opengameart__roguelike-indoor-pack","opengameart__roguelikerpg-pack-1700-tiles"],
+   "cells": [3358,3545,3546,3547,3609,3610,3611,3615,3728,3732,3733,3792,3794,3796,3798]
+  },
+  "dungeon_bis.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/dungeon/dungeon_bis.png",
+   "sha256": "9ca4cbcb5747fafe818e5bd3ddb0aa89b72065a76b1fe36529c86545e73dfdcc",
+   "packs": ["iknowkingrabbit__heroic-overworld","opengameart__roguelike-indoor-pack","opengameart__roguelikerpg-pack-1700-tiles"],
+   "cells": [981,4146,4147,4271,4273,7066,7081,7082,7209,7210,7343,15815]
+  },
+  "large_buildings.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/large_buildings.png",
+   "sha256": "94fd2504690a13357f9e5a1d61d5346892f8e709fd9c2c01497d57dd2ded200f",
+   "packs": ["opengameart__roguelike-indoor-pack"],
+   "cells": [18]
+  },
+  "main.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/main.png",
+   "sha256": "86960714d0109a646d9317b4b93a25f422f3a0b4e54f687b1a70f9f8a0639815",
+   "packs": ["iknowkingrabbit__has-dungeon","iknowkingrabbit__has-dwarves","iknowkingrabbit__has-hero-pack","iknowkingrabbit__has-lizardmen","iknowkingrabbit__has-starter-pack","iknowkingrabbit__heroic-building-pack","iknowkingrabbit__heroic-overworld","opengameart__roguelike-indoor-pack","opengameart__roguelikerpg-pack-1700-tiles"],
+   "cells": [50,91,97,105,106,107,108,109,110,112,114,116,118,119,120,121,122,123,125,127,129,130,131,132,156,157,171,187,191,203,209,229,235,239,241,248,249,251,262,263,264,265,266,267,268,269,271,273,275,276,277,278,279,280,281,282,283,284,285,286,287,288,290,291,292,301,313,314,315,323,354,355,368,369,370,371,372,384,385,387,400,420,421,422,423,424,425,426,428,430,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,514,523,539,544,546,557,559,560,567,568,579,580,581,582,583,584,586,588,590,592,593,594,595,596,597,599,601,603,604,605,606,607,608,609,610,612,614,682,683,722,736,737,738,739,740,741,742,743,745,747,749,750,751,752,753,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,769,797,823,829,842,843,845,846,858,859,860,861,871,874,877,881,883,884,894,895,896,897,898,899,900,902,904,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920,921,922,923,924,926,927,931,958,981,985,986,988,997,1016,1017,1018,1020,1031,1034,1053,1054,1055,1056,1057,1058,1060,1062,1064,1067,1068,1069,1070,1071,1072,1074,1075,1076,1077,1079,1081,1082,1084,1085,1089,1101,1133,1135,1136,1141,1156,1157,1158,1159,1183,1188,1195,1197,1210,1211,1212,1213,1214,1215,1216,1217,1219,1221,1224,1225,1226,1227,1228,1229,1230,1231,1232,1234,1235,1238,1239,1243,1244,1265,1266,1267,1268,1269,1270,1271,1272,1289,1290,1291,1299,1303,1304,1313,1314,1315,1316,1317,1318,1319,1320,1329,1330,1331,1332,1333,1335,1336,1345,1346,1347,1348,1349,1350,1351,1352,1353,1354,1355,1368,1369,1370,1371,1372,1373,1374,1376,1378,1380,1381,1382,1383,1384,1385,1386,1387,1388,1391,1392,1396,1403,1404,1408,1410,1411,1414,1423,1424,1425,1426,1427,1428,1430,1446,1456,1457,1460,1462,1471,1472,1473,1474,1475,1476,1478,1487,1488,1489,1490,1491,1492,1494,1503,1504,1505,1506,1507,1508,1510,1513,1527,1528,1529,1530,1531,1532,1534,1536,1538,1539,1541,1542,1544,1545,1546,1550,1554,1555,1556,1557,1558,1559,1562,1566,1567,1568,1569,1572,1580,1581,1582,1583,1584,1585,1586,1587,1588,1589,1590,1591,1604,1605,1606,1607,1609,1610,1618,1619,1620,1621,1622,1623,1627,1628,1629,1631,1632,1633,1634,1635,1636,1637,1638,1639,1650,1651,1652,1653,1654,1655,1660,1661,1662,1665,1666,1667,1668,1669,1670,1671,1677,1678,1679,1681,1682,1684,1685,1686,1687,1688,1689,1690,1691,1693,1695,1699,1700,1701,1702,1703,1704,1710,1711,1712,1713,1714,1717,1719,1720,1721,1729,1730,1740,1744,1745,1748,1751,1752,1758,1759,1761,1762,1763,1765,1766,1767,1768,1769,1771,1772,1773,1774,1775,1776,1777,1778,1779,1780,1781,1783,1784,1787,1788,1789,1790,1791,1792,1793,1794,1795,1797,1799,1800,1803,1804,1805,1806,1807,1808,1809,1810,1811,1813,1814,1815,1816,1820,1821,1822,1823,1824,1825,1826,1827,1828,1829,1831,1832,1833,1834,1835,1836,1837,1838,1839,1841,1842,1843,1844,1845,1846,1847,1848,1850,1852,1854,1857,1858,1860,1861,1862,1868,1869,1870,1872,1873,1874,1875,1876,1877,1878,1879,1890,1898,1899,1902,1904,1905,1906,1907,1909,1910,1916,1917,1918,1920,1921,1922,1923,1924,1925,1926,1927,1929,1930,1931,1932,1933,1934,1936,1937,1938,1939,1941,1942,1943,1945,1946,1947,1948,1949,1950,1952,1953,1954,1955,1957,1958,1961,1962,1963,1964,1965,1966,1968,1969,1970,1971,1973,1974,1977,1978,1979,1980,1981,1982,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1998,1999,2015,2016,2017,2018,2020,2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2055,2060,2076,2077,2078,2086,2087,2088,2089,2091,2092,2093,2094,2098,2099,2100,2101,2102,2103,2104,2105,2106,2107,2108,2109,2110,2118,2119,2120,2121,2122,2124,2125,2126,2130,2135,2136,2137,2138,2140,2141,2142,2144,2145,2146,2147,2148,2149,2150,2151,2152,2153,2157,2172,2173,2175,2176,2177,2178,2184,2185,2186,2187,2189,2190,2192,2193,2217,2218,2219,2222,2223,2224,2225,2226,2227,2245,2246,2247,2248,2249,2250,2251,2255,2256,2257,2258,2259,2294,2296,2297,2298,2299,2302,2303,2304,2305,2306,2307,2312,2313,2314,2331,2332,2334,2335,2336,2341,2342,2343,2344,2346,2347,2348,2350,2351,2352,2356,2357,2358,2359,2360,2361,2371,2380,2381,2382,2383,2385,2402,2403,2404,2405,2406,2407,2409,2410,2412,2413,2414,2415,2417,2450,2451,2452,2453,2454,2455,2457,2459,2460,2461,2462,2463,2465,2468,2470,2472,2489,2490,2491,2493,2494,2497,2498,2499,2500,2501,2502,2510,2514,2515,2516,2517,2519,2528,2529,2531,2538,2539,2540,2541,2542,2543,2560,2561,2562,2563,2564,2565,2566,2567,2571,2573,2574,2575,2608,2609,2610,2611,2612,2613,2614,2615,2618,2619,2620,2621,2622,2623,2624,2625,2627,2628,2629,2630,2655,2656,2657,2658,2659,2660,2667,2672,2673,2674,2675,2676,2677,2782,2783,2784,2785,2786,2787,2788,2811,2812,2813,2814,2815,2816,2817,2818,2820,2825,2943,2944,2945,2946,2949,2950,2951,2952,2953,2954,2956,2958,2960,2969,2970,2971,2972,2973,2974,2975,2976,2977,2978,2979,2980,2981,2983,3101,3102,3103,3104,3106,3107,3108,3109,3110,3111,3112,3113,3115,3117,3127,3128,3129,3130,3133,3134,3135,3136,3137,3138,3139,3171,3200,3201,3232,3233,3241,3242,3243,3244,3245,3247,3248,3250,3251,3252,3253,3254,3257,3259,3260,3264,3265,3266,3267,3268,3269,3270,3272,3274,3276,3290,3291,3292,3294,3295,3296,3297,3321,3325,3329,3351,3358,3359,3367,3368,3390,3417,3418,3446,3449,3450,3452,3455,3456,3457,3479,3480,3484,3489,3490,3494,3495,3560,3567,3610,3611,3614,3615,3637,3638,3642,3643,3647,3648,3652,3653,3656,3700,3728,3793,3795,3798,3803,3808,3810,3853,3923,3924,3925,3926,3953,3954,3958,3959,3963,3964,3967,4028,4029,4030,4080,4081,4082,4083,4084,4111,4112,4116,4117,4121,4122,4159,4160,4161,4171,4185,4186,4189,4193,4238,4239,4240,4241,4242,4267,4272,4277,4279,4317,4319,4347,4372,4373,4374,4375,4376,4378,4380,4382,4445,4446,4447,4448,4449,4478,4479,4480,4481,4483,4484,4485,4486,4487,4489,4495,4515,4516,4517,4518,4522,4524,4526,4530,4531,4532,4533,4534,4535,4602,4603,4604,4605,4606,4607,4641,4642,4643,4644,4645,4646,4648,4672,4673,4674,4675,4676,4679,4680,4681,4682,4683,4684,4688,4689,4690,4696,4698,4760,4761,4762,4763,4764,4765,4800,4805,4809,4810,4830,4832,4833,4834,4837,4838,4839,4840,4841,4842,4846,4847,4848,4849,4850,4852,4854,4856,4871,4872,4873,4874,4875,4876,4878,4880,4882,4895,4897,4918,4919,4922,4923,4966,5002,5003,5004,5006,5008,5009,5028,5029,5030,5031,5032,5033,5034,5035,5037,5039,5058,5062,5063,5064,5070,5071,5076,5077,5079,5080,5081,5160,5161,5162,5163,5164,5166,5167,5168,5170,5171,5172,5186,5187,5188,5189,5190,5191,5192,5194,5196,5198,5214,5216,5218,5219,5220,5226,5227,5228,5229,5234,5235,5238,5239,5279,5281,5282,5283,5284,5319,5332,5333,5334,5335,5336,5337,5372,5373,5374,5375,5376,5377,5378,5385,5386,5387,5393,5394,5395,5396,5397,5432,5434,5435,5436,5437,5440,5441,5442,5443,5444,5445,5490,5491,5492,5493,5494,5495,5498,5530,5531,5532,5533,5534,5536,5537,5538,5539,5540,5541,5542,5543,5544,5545,5552,5553,5554,5555,5591,5592,5597,5598,5599,5600,5601,5603,5649,5650,5651,5659,5688,5689,5690,5691,5692,5693,5694,5695,5696,5697,5699,5701,5702,5710,5748,5750,5751,5752,5753,5755,5756,5757,5758,5759,5760,5761,5793,5807,5808,5809,5847,5848,5849,5850,5851,5852,5853,5855,5857,5858,5861,5965,5966,5967,5977,5978,5979,6004,6005,6006,6016,6017,6018,6019,6122,6123,6125,6162,6163,6164,6168,6170,6171,6172,6281,6282,6283,6293,6295,6320,6321,6322,6323,6325,6326,6327,6328,6453,6479,6480,6483,6486,6611,6636,6638,6640,6649,6769,6953,6960,7116,7117,7118,7169,7172,7173,7174,7325,7326,7328,7329,7330,7332,7426,7427,7429,7430,7431,7435,7436,7437,7441,7483,7487,7587,7589,7593,7595,7641,7642,7644,7646,7648,7745,7746,7747,7749,7750,7751,7752,7753,7754,7755,7904,7906,7907,7908,7910,7911,8061,8064,8065,8066,8068,8069,8222,8223,8229,8232,8278,8381,8382,8385,8387,8432,8433,8434,8436,8437,8438,8537,8539,8540,8546,8703,8704,9250]
+  },
+  "rivers.png": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/rivers.png",
+   "sha256": "255bc15d09a9845493484d394fdfb3a015d1ae2cb9ae2acd5748e3033fae50da",
+   "packs": ["iknowkingrabbit__heroic-overworld"],
+   "cells": [505,506,509,510]
   }
  }
 }

@@ -2,6 +2,7 @@ package adventure
 
 import (
 	"cmp"
+	"encoding/binary"
 	"errors"
 	"math"
 	"math/rand/v2"
@@ -673,8 +674,9 @@ type (
 		Name    string   `json:"name"`
 		W       int      `json:"w"`
 		H       int      `json:"h"`
-		Look    []byte   `json:"look,omitempty"`
-		Walls   [][4]int `json:"walls,omitempty"` // in tenths of a unit
+		Tiles   [][6]any `json:"tiles,omitempty"`  // picture, number in it, and the average color
+		Layers  [][]byte `json:"layers,omitempty"` // two bytes for each cell, the lower first; see forge.Flipped
+		Walls   [][4]int `json:"walls,omitempty"`  // in tenths of a unit
 		Things  []Actor  `json:"things"`
 		Talk    *Speech  `json:"talk,omitempty"`
 		Fight   int      `json:"fight,omitempty"`
@@ -722,7 +724,16 @@ func (s *Save) Scene(d *Data, w *World, k *Kit, all bool) (*Scene, error) {
 		c.Name, c.Town = p.Name, p.town()
 	}
 	if all {
-		c.Look = f.Look
+		for _, t := range f.Tiles {
+			c.Tiles = append(c.Tiles, [6]any{t.Picture, t.N, t.Tint[0], t.Tint[1], t.Tint[2], t.Tint[3]})
+		}
+		for _, l := range f.Layers {
+			b := make([]byte, 0, 2*len(l))
+			for _, n := range l {
+				b = binary.LittleEndian.AppendUint16(b, n)
+			}
+			c.Layers = append(c.Layers, b)
+		}
 		for _, r := range f.Walls {
 			c.Walls = append(c.Walls, [4]int{int(math.Round(r.X * 10)), int(math.Round(r.Y * 10)), int(math.Round(r.W * 10)), int(math.Round(r.H * 10))})
 		}

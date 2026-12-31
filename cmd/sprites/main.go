@@ -25,6 +25,7 @@ import (
 	"io"
 	"io/fs"
 	"log"
+	"maps"
 	"net/http"
 	"os"
 	"os/exec"
@@ -50,13 +51,15 @@ type list struct {
 	Forge  string             `json:"forge"` // the commit that the pictures are from
 	Packs  map[string]pack    `json:"packs"`
 	Sheets map[string]cleared `json:"sheets"`
+	Tiles  map[string]cleared `json:"tiles"` // what floors are made of, by the name of the picture
 }
 
 type cleared struct {
 	Path   string   `json:"path"` // in Forge
 	Sum    string   `json:"sha256"`
 	Packs  []string `json:"packs"`
-	Frames frames   `json:"frames"`
+	Frames frames   `json:"frames,omitempty"`
+	Cells  []int    `json:"cells,omitempty"` // tiles, counted from the left and then downwards
 }
 
 // A sheet is an entry of atlas.json, which the page reads.
@@ -173,6 +176,10 @@ func (l *list) clear(packs, forge string, least float64) error {
 			}
 		}
 	}
+	floors, err := l.floors(forge, f)
+	if err != nil {
+		return err
+	}
 	if err := f.packs(packs, func(n string) bool { _, ok := l.Packs[n]; return ok }); err != nil {
 		return err
 	}
@@ -197,6 +204,7 @@ func (l *list) clear(packs, forge string, least float64) error {
 			delete(l.Sheets, n)
 		}
 	}
+	floors(least)
 	log.Printf("cleared %d of %d pictures, in %d of %d sheets", ours, pics, len(l.Sheets), len(all))
 	return nil
 }
@@ -248,13 +256,7 @@ func (l *list) fetch(dir string) error {
 		}
 		s := sheet{Img: "sprites.png", Frames: frames{}}
 		at := map[[4]int][4]int{} // the same picture may stand in several animations
-		for _, a := range slices.Sorted(func(yield func(string) bool) {
-			for a := range l.Sheets[n].Frames {
-				if !yield(a) {
-					return
-				}
-			}
-		}) {
+		for _, a := range slices.Sorted(maps.Keys(l.Sheets[n].Frames)) {
 			for _, r := range l.Sheets[n].Frames[a] {
 				t, ok := at[r]
 				if !ok {
@@ -293,7 +295,10 @@ func (l *list) fetch(dir string) error {
 		return err
 	}
 	log.Printf("sprites: %d sheets, %d pictures, %d KB", len(atlas), len(places), b.Len()/1024)
-	return os.WriteFile(filepath.Join(dir, "atlas.json"), j, 0o644)
+	if err := os.WriteFile(filepath.Join(dir, "atlas.json"), j, 0o644); err != nil {
+		return err
+	}
+	return l.fetchTiles(dir)
 }
 
 var client = &http.Client{Timeout: 30 * time.Second}

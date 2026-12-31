@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"image"
 	"image/color"
+	"maps"
 	"os"
 	"testing"
 )
@@ -21,8 +22,13 @@ func TestList(t *testing.T) {
 	if len(l.Sheets) < 100 || len(l.Forge) != 40 {
 		t.Fatalf("%d sheets of Forge %q", len(l.Sheets), l.Forge)
 	}
-	for n, s := range l.Sheets {
-		if len(s.Packs) == 0 || len(s.Frames) == 0 || len(s.Sum) != 64 {
+	if len(l.Tiles) < 5 {
+		t.Errorf("tiles of %d pictures", len(l.Tiles))
+	}
+	all := maps.Clone(l.Sheets)
+	maps.Copy(all, l.Tiles)
+	for n, s := range all {
+		if len(s.Packs) == 0 || len(s.Frames)+len(s.Cells) == 0 || len(s.Sum) != 64 {
 			t.Errorf("%s: %d packs, %d animations, sum %q", n, len(s.Packs), len(s.Frames), s.Sum)
 		}
 		for _, p := range s.Packs {
