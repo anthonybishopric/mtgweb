@@ -20,6 +20,7 @@ type Cards interface {
 // Save is one player's adventure.
 type Save struct {
 	Seed   uint64         `json:"seed"`
+	Own    bool           `json:"own,omitempty"` // the world is from Forge, and not made from the seed
 	Hero   string         `json:"hero"`
 	Name   string         `json:"name,omitempty"` // the character's, if it has one of its own
 	X      float64        `json:"x"`
@@ -122,7 +123,7 @@ func (s *Save) populate(d *Data, w *World, r *rand.Rand) {
 	for try := 0; len(s.Roam) < roamers && try < 200; try++ {
 		a, dist := r.Float64()*2*math.Pi, near+r.Float64()*(far-near)
 		x, y := s.X+math.Cos(a)*dist, s.Y+math.Sin(a)*dist
-		b := w.At(int(x)/Tile, int(y)/Tile)
+		b := w.Land(int(x)/Tile, int(y)/Tile)
 		if b == ocean || !w.Walkable(x, y) {
 			continue
 		}
@@ -130,7 +131,7 @@ func (s *Save) populate(d *Data, w *World, r *rand.Rand) {
 		n := names[r.IntN(len(names))]
 		e := d.Enemies[n]
 		// Difficulty is roughly 0.1 to 1 in Forge's data, and life says how tough it is.
-		from := math.Hypot(x-w.StartX, y-w.StartY) / (Size * Tile / 2)
+		from := math.Hypot(x-w.StartX, y-w.StartY) / float64(w.Size*Tile/2)
 		if r.Float64() > e.Rate || float64(e.Life) > 12+from*30+float64(s.Wins)/2 {
 			continue
 		}
@@ -169,6 +170,9 @@ func (s *Save) Challenge(d *Data, w *World, roam int, x, y float64) (name string
 func (s *Save) here(w *World) *Place {
 	for i := range w.Places {
 		p := &w.Places[i]
+		if p.Hidden || p.Kind == "dungeon" {
+			continue // there is no way in yet
+		}
 		if math.Hypot((float64(p.X)+.5)*Tile-s.X, (float64(p.Y)+.5)*Tile-s.Y) < sight*1.5 {
 			return p
 		}
@@ -178,7 +182,7 @@ func (s *Save) here(w *World) *Place {
 
 // Town returns the town the player is in.
 func (s *Save) Town(w *World) (*Place, error) {
-	if p := s.here(w); p != nil && p.Kind != "castle" {
+	if p := s.here(w); p != nil && (p.Kind == "town" || p.Kind == "capital") {
 		return p, nil
 	}
 	return nil, errors.New("you are not in a town")
@@ -206,7 +210,7 @@ func (s *Save) Finish(d *Data, w *World, cards Cards, won bool, life int) {
 		x, y := w.StartX, w.StartY
 		for _, p := range w.Places {
 			px, py := (float64(p.X)+.5)*Tile, (float64(p.Y)+1.5)*Tile
-			if h := math.Hypot(px-s.X, py-s.Y); p.Kind != "castle" && h < best && w.Walkable(px, py) {
+			if h := math.Hypot(px-s.X, py-s.Y); (p.Kind == "town" || p.Kind == "capital") && h < best && w.Walkable(px, py) {
 				best, x, y = h, px, py
 			}
 		}

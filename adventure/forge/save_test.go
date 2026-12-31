@@ -53,6 +53,23 @@ func TestSave(t *testing.T) {
 	}
 }
 
+func TestWorld(t *testing.T) {
+	b := forgetest.Save("s", map[string]any{"name": "P", "cards": []string{"1 Shock"}, "worldPosX": []float32{160}, "worldPosY": []float32{16 * 30}},
+		forgetest.World(40, forgetest.Place{Name: "Plains Town", Label: "Ox", X: 160, Y: 16 * 30}))
+	s, err := ReadSave(b)
+	if err != nil || s.World == nil {
+		t.Fatalf("no world: %v", err)
+	}
+	w := s.World
+	at := func(x, y int) byte { return w.Tiles[y*w.W+x] }
+	if w.W != 40 || w.Seed != 77 || at(0, 0) != Solid || at(5, 5) != 2|Solid|Built || at(10, 10) != 2 || at(10, 20) != 6|Road || at(10, 30) != 6 {
+		t.Errorf("tiles are %d %d %d %d %d", at(0, 0), at(5, 5), at(10, 10), at(10, 20), at(10, 30))
+	}
+	if len(w.Places) != 1 || w.Places[0].Label != "Ox" || w.Places[0].Y != 160 || w.X != 160 || w.Y != 160 {
+		t.Errorf("places are %+v, and the player at %.0f, %.0f", w.Places, w.X, w.Y)
+	}
+}
+
 // All of Forge's data can be read, and the world has what it needs.
 func TestPlane(t *testing.T) {
 	files := data.Adventure()

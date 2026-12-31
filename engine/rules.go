@@ -1462,7 +1462,7 @@ func sortedKeys[V any](m map[string]V) []string {
 // costVerbs say what the parts of a cost are: $n is how many and $x is of what.
 var costVerbs = map[string]string{
 	"Sac": "sacrifice $n $x", "SubCounter": "remove $n $x counter", "Discard": "discard $n $x", "AddCounter": "put $n $x counter on it",
-	"PayLife": "pay $n life", "tapXType": "tap $n $x", "ExileFromGrave": "exile $n $x from your graveyard", "PayEnergy": "pay $n energy",
+	"PayLife": "pay $n life", "tapXType": "tap $n $x", "ExileFromGrave": "exile $n $x from your graveyard", "PayEnergy": "pay $n energy", "PayShards": "pay $n mana shard",
 	"Return": "return $n $x to hand", "Exile": "exile $n $x", "Reveal": "reveal $n $x", "Draw": "draw $n card", "RemoveAnyCounter": "remove $n counter",
 	"ExileFromHand": "exile $n $x from your hand", "Exert": "exert it", "Waterbend": "waterbend $n", "Blight": "blight $n", "DamageYou": "take $n damage",
 	"ExileAnyGrave": "exile $n $x from a graveyard", "CollectEvidence": "collect evidence $n", "Unattach": "unattach it", "Mill": "mill $n card",

@@ -26,6 +26,7 @@ type Save struct {
 	Deck   int // the one in use
 	Items  []Item
 	Quests int
+	World  *World
 	Raw    []byte // all of the player's part, as in the file
 }
 
@@ -80,7 +81,13 @@ func ReadSave(b []byte) (*Save, error) {
 	if d == nil || d["player"] == nil {
 		return nil, ErrSave
 	}
-	return s, s.readPlayer(d["player"])
+	if err := s.readPlayer(d["player"]); err != nil {
+		return nil, err
+	}
+	if l, err := readJava(d["player"]); err == nil {
+		s.World = readWorld(d["world"], d["pointOfInterestChanges"], saveData(l[0]))
+	}
+	return s, nil
 }
 
 // title is a string at the start, or nothing if there is none.

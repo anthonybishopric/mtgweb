@@ -8,6 +8,8 @@ import (
 	"encoding/base64"
 	"math"
 	"math/rand/v2"
+
+	"github.com/anthonybishopric/mtgweb/adventure/forge"
 )
 
 // Data is what cmd/forge-import extracts from Forge.
@@ -33,7 +35,7 @@ type Enemy struct {
 }
 
 const (
-	Size  = 160 // tiles along each side
+	Size  = 160 // tiles along each side of a generated world
 	Tile  = 16  // units per tile; positions are in units
 	ocean = 0
 )
@@ -41,17 +43,24 @@ const (
 // Place is somewhere to go on the map.
 type Place struct {
 	ID    int    `json:"id"`
-	Kind  string `json:"kind"` // town, capital or castle
+	Kind  string `json:"kind"` // town, capital, castle or dungeon
 	Name  string `json:"name"`
 	Biome int    `json:"biome"`
 	X     int    `json:"x"` // tile
 	Y     int    `json:"y"`
 	Boss  string `json:"boss,omitempty"`
+	// In a world from Forge: what the place is in its files, which picture it has, and
+	// whether it is still to be found.
+	Type   string `json:"type,omitempty"`
+	Sprite int    `json:"sprite,omitempty"`
+	Hidden bool   `json:"hidden,omitempty"`
 }
 
-// World is generated from a seed and is never stored.
+// World is generated from a seed and never stored, or brought from Forge and stored once.
 type World struct {
-	Tiles  []byte // 0 is ocean, otherwise the biome's index plus one
+	Size   int    // tiles along each side
+	Tiles  []byte // 0 is ocean, otherwise the biome's index plus one, with the marks of package forge
+	Forge  int    `json:",omitempty"` // its seed there
 	Places []Place
 	StartX float64
 	StartY float64
@@ -60,15 +69,19 @@ type World struct {
 func (w *World) Map() string { return base64.StdEncoding.EncodeToString(w.Tiles) }
 
 func (w *World) At(x, y int) byte {
-	if x < 0 || y < 0 || x >= Size || y >= Size {
+	if x < 0 || y < 0 || x >= w.Size || y >= w.Size {
 		return ocean
 	}
-	return w.Tiles[y*Size+x]
+	return w.Tiles[y*w.Size+x]
 }
+
+// Land is the biome's index plus one, or 0 for the ocean.
+func (w *World) Land(x, y int) int { return int(w.At(x, y) & forge.Land) }
 
 // Walkable tests a position in units.
 func (w *World) Walkable(x, y float64) bool {
-	return w.At(int(math.Floor(x/Tile)), int(math.Floor(y/Tile))) != ocean
+	t := w.At(int(math.Floor(x/Tile)), int(math.Floor(y/Tile)))
+	return t&forge.Land != ocean && t&forge.Solid == 0
 }
 
 // noise is smooth value noise in 0..1 with a few octaves.
@@ -101,7 +114,7 @@ func (n noise) at(x, y float64) float64 {
 // Generate makes the world for a seed. As in Forge, each land is strongest near
 // its own centre and noise bends the borders.
 func Generate(d *Data, seed uint64) *World {
-	w := &World{Tiles: make([]byte, Size*Size)}
+	w := &World{Size: Size, Tiles: make([]byte, Size*Size)}
 	r := rand.New(rand.NewPCG(seed, 1))
 	coast := noise{r.Uint64()}
 	ns := make([]noise, len(d.Biomes))

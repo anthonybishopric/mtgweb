@@ -55,3 +55,83 @@ func (h Hero) Sheet(female bool) string {
 	}
 	return strings.TrimSuffix(path.Base(f), ".atlas")
 }
+
+// ItemData is what something in the inventory does. The names are Forge's.
+type ItemData struct {
+	Name, Description, IconName string
+	EquipmentSlot               string // Left, Right, Neck, Body, Boots, Ability1 or Ability2
+	Cost                        int
+	QuestItem, Unique           bool
+	UsableOnWorldMap            bool
+	UsableInPoi                 bool
+	CommandOnUse                string // for Forge's console, such as "heal percent 0.5"
+	ShardsNeeded                int
+	Effect                      *Effect
+}
+
+// Effect is what an item, a blessing or a place does to a duel and on the way there.
+type Effect struct {
+	Name, Description                string
+	LifeModifier                     int
+	ChangeStartCards                 int
+	StartBattleWithCard              []string
+	StartBattleWithCardInCommandZone []string
+	StartBattleScript                []string
+	ColorView                        bool
+	MoveSpeed, GoldModifier          float64 // factors, if above 0
+	CardRewardBonus                  int
+	ExtraManaShards                  int
+	Opponent                         *Effect
+}
+
+// Items are all there are, by name.
+func (p *Plane) Items() (map[string]*ItemData, error) {
+	var l []*ItemData
+	err := p.JSON("world/items.json", &l)
+	out := map[string]*ItemData{}
+	for _, x := range l {
+		if x.Cost == 0 {
+			x.Cost = 1000 // as Forge has it
+		}
+		out[x.Name] = x
+	}
+	return out, err
+}
+
+// Reward is something to win or to buy.
+type Reward struct {
+	Type               string
+	Probability        float64
+	Count, AddMaxCount int
+	ItemName, CardName string
+	ItemNames          []string
+	Colors, Rarity     []string
+}
+
+// Shops are what each kind of shop sells.
+func (p *Plane) Shops() (map[string][]Reward, error) {
+	var l []struct {
+		Name    string
+		Rewards []Reward
+	}
+	err := p.JSON("world/shops.json", &l)
+	out := map[string][]Reward{}
+	for _, x := range l {
+		out[x.Name] = x.Rewards
+	}
+	return out, err
+}
+
+// Spoils are what can be won from each enemy.
+func (p *Plane) Spoils() (map[string][]Reward, error) {
+	var l []struct {
+		Name    string
+		Rewards []Reward
+	}
+	err := p.JSON("world/enemies.json", &l)
+	out := map[string][]Reward{}
+	for _, x := range l {
+		out[x.Name] = x.Rewards
+	}
+	return out, err
+}

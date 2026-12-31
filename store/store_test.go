@@ -65,8 +65,11 @@ func TestStore(t *testing.T) {
 		if _, err := s.Brought("a"); err != ErrNotFound {
 			t.Errorf("before anything was brought: %v", err)
 		}
-		ok(t, s.Bring("a", []byte("x"), []byte("old")))
-		ok(t, s.Bring("a", []byte("y"), []byte{9, 0, 255}))
+		ok(t, s.Bring("a", []byte("x"), []byte("old"), nil, nil))
+		ok(t, s.Bring("a", []byte("y"), []byte{9, 0, 255}, []byte("land"), nil))
+		if b, err := s.Land("a"); err != nil || string(b) != "land" {
+			t.Errorf("land %q, %v", b, err)
+		}
 		if b, err := s.Brought("a"); err != nil || string(b) != "\x09\x00\xff" {
 			t.Errorf("brought %v, %v", b, err)
 		}

@@ -11,6 +11,9 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"path"
+	"regexp"
+	"slices"
 	"strings"
 	"sync"
 
@@ -130,6 +133,42 @@ type Cards struct {
 	DB     *engine.DB
 	Rarity map[string]string // C, U, R, M, or L for basic lands
 	Names  []string          // every card, sorted as in the file
+	Lacks  map[string]string // cards of the adventure that cannot be played yet, and why
+}
+
+// notes are lines of a script that only help Forge itself.
+var notes = regexp.MustCompile(`(?m)^(#.*|AI:.*|SVar:(PlayMain1|RemAIDeck|RemRandomDeck|AIEvaluationModifier|NonStackingEffect):.*)\n?`)
+
+// addExtras adds the cards that Forge made for its adventure, straight from its files.
+func addExtras(db *engine.DB) map[string]string {
+	lacks := map[string]string{}
+	files, err := fs.Glob(Adventure(), "*/custom_cards/*.txt")
+	if err != nil {
+		panic(err)
+	}
+	for _, f := range files {
+		b, err := fs.ReadFile(Adventure(), f)
+		if err != nil {
+			panic(err)
+		}
+		d, err := engine.ParseCard(strings.TrimSpace(notes.ReplaceAllString(strings.ReplaceAll(string(b), "\r", ""), "")))
+		if err != nil {
+			lacks[path.Base(f)] = err.Error()
+			continue
+		}
+		why := db.Validate(d)
+		for _, l := range d.Books() {
+			if !slices.ContainsFunc(l, db.Has) {
+				why = append(why, "makes "+l[0])
+			}
+		}
+		if len(why) > 0 {
+			lacks[d.Name] = strings.Join(why, "; ")
+			continue
+		}
+		db.Add(engine.ExtraKey(d.Name), d)
+	}
+	return lacks
 }
 
 // Load parses the embedded cards once.
@@ -151,5 +190,6 @@ var Load = sync.OnceValue(func() *Cards {
 		c.Rarity[d.Name] = arg
 		c.Names = append(c.Names, d.Name)
 	}
+	c.Lacks = addExtras(c.DB)
 	return c
 })

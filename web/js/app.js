@@ -177,6 +177,7 @@ async function importAdventure({ screen }) {
     result.replaceChildren(h('h2', null, r.name || 'Your character'),
       h('p', null, `${r.life} life, ${r.gold.toLocaleString('en')} gold, ${r.shards} shards and ${cards(r.cards)}.`),
       h('ul', null, ...r.decks.map(d => h('li', null, `${d.name}: ${cards(d.cards)}`, d.lacks ? h('span.dear', null, `, ${d.lacks} missing`) : '', d.cards < 40 ? h('span.dear', null, ' (add some: a deck needs 40)') : ''))),
+      h('p', null, r.places ? `Their world comes too, with ${r.places.toLocaleString('en')} places on the map.` : 'Their world could not be read, so they set out in a new one.'),
       ...(n ? [h('details', null, h('summary', null, `${cards(n)} not here yet`), h('p.muted', null, 'They are kept for you, and join your collection when they arrive.'), h('p', null, lacks.map(([c, k]) => k > 1 ? `${k} ${c}` : c).join(', ')))] : []),
       ...(idle ? [h('p.muted', null, `Kept as well, but without effect yet: ${idle}.`)] : []),
       h('div.buttons', null, btn('Play on with this character', async () => {
@@ -193,7 +194,7 @@ async function importAdventure({ screen }) {
   } });
   const path = (os, p) => [h('dt', null, os), h('dd', null, h('code', null, p))];
   screen(h('div.sheet', null, h('h1', null, 'Bring your adventure from Forge'),
-    h('p', null, 'Your character comes along with their life, gold, shards, cards and decks, and goes on in a new world here. Dungeons, items and quests are still to come. Your game in Forge stays as it is.'),
+    h('p', null, 'Your character comes along with their life, gold, shards, cards and decks, and goes on where they stood, in the same world. Dungeons, items and quests are still to come. Your game in Forge stays as it is.'),
     h('label', { htmlFor: 'save' }, 'A saved game (.sav)'), input,
     h('details', null, h('summary', null, 'Where Forge keeps them'), h('dl', null, ...path('Mac', '~/Library/Application Support/Forge/adventure'), ...path('Windows', '%APPDATA%\\Forge\\adventure'), ...path('Linux', '~/.forge/adventure')),
       h('p.muted', null, 'There is a folder for each world, such as Shandalar. On a Mac, press Shift-Command-G in the file dialog to go there.')),

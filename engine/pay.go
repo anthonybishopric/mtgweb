@@ -975,6 +975,7 @@ func init() {
 		"Unattach":           {"cards", []Zone{Battlefield}, "Unattach", func(g *Game, _, _ int, r Ref) { g.detach(r.I) }},
 		"PayLife":            {kind: "num"},
 		"PayEnergy":          {kind: "num"},
+		"PayShards":          {kind: "num"},
 		"SubCounter":         {kind: "counter"},
 		"AddCounter":         {kind: "counter"},
 		"Draw":               {kind: "num"},
@@ -1126,6 +1127,10 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 			}
 		case "PayEnergy":
 			if pl.Counters["ENERGY"] < n {
+				return false
+			}
+		case "PayShards":
+			if pl.Shards < n {
 				return false
 			}
 		case "SubCounter":
@@ -1292,6 +1297,8 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			g.loseLife(p, n)
 		case "PayEnergy":
 			g.playerCounters(p, "ENERGY", -n)
+		case "PayShards":
+			g.S.Players[p].Shards -= n
 		case "SubCounter":
 			g.addCounters(src, part.Filter, -n)
 		case "AddCounter":

@@ -207,16 +207,25 @@ func (s *Store) SaveAdventure(player string, b []byte) error {
 }
 
 // Bring replaces a player's adventure with one brought from Forge, and keeps what it was made of.
-func (s *Store) Bring(player string, adventure, from []byte) error {
+func (s *Store) Bring(player string, adventure, from, world, extra []byte) error {
 	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
 		if err := exec(`DELETE FROM brought WHERE player = ?`, player); err != nil {
 			return err
 		}
-		if err := exec(`INSERT INTO brought (player, data) VALUES (?, ?)`, player, from); err != nil {
+		if err := exec(`INSERT INTO brought (player, data, world, extra) VALUES (?, ?, ?, ?)`, player, from, world, extra); err != nil {
 			return err
 		}
 		return exec(`UPDATE players SET adventure = ? WHERE id = ?`, adventure, player)
 	})
+}
+
+// Land is the world that a player has brought from Forge.
+func (s *Store) Land(player string) (b []byte, err error) {
+	err = s.db.QueryRow(s.q(`SELECT world FROM brought WHERE player = ?`), player).Scan(&b)
+	if errors.Is(err, sql.ErrNoRows) || err == nil && b == nil {
+		err = ErrNotFound
+	}
+	return
 }
 
 // Brought is what a player has brought from Forge, as it was.

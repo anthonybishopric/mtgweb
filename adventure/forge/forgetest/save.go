@@ -6,6 +6,8 @@ import (
 	"bytes"
 	"compress/zlib"
 	"encoding/binary"
+	"math"
+	"strconv"
 )
 
 type out struct{ bytes.Buffer }
@@ -58,6 +60,26 @@ func value(v any) []byte {
 		return block([]byte{map[bool]byte{true: 1}[v]})
 	case string:
 		return block(new(out).put(v).Bytes())
+	case []byte: // a stream that is ready
+		return v
+	case [][]int64: // as Forge has its maps, of long or, with the first number -1, of int
+		return grid(v, 'J')
+	case [][]int32:
+		w := make([][]int64, len(v))
+		for i := range v {
+			for _, n := range v[i] {
+				w[i] = append(w[i], int64(n))
+			}
+		}
+		return grid(w, 'I')
+	case []float32:
+		var b []byte
+		for _, f := range v {
+			b = binary.BigEndian.AppendUint32(b, math.Float32bits(f))
+		}
+		return block(b)
+	case int64:
+		return block(binary.BigEndian.AppendUint64(nil, uint64(v)))
 	case []string:
 		o := stream().put(byte(0x75)).class("[Ljava.lang.String;", 2).put(none, uint32(len(v)))
 		for _, s := range v {
@@ -83,6 +105,63 @@ func value(v any) []byte {
 	panic("no such value")
 }
 
+func grid(v [][]int64, kind byte) []byte {
+	o := stream().put(byte(0x75)).class("[["+string(kind), 2).put(none, uint32(len(v)))
+	for _, row := range v {
+		o.put(byte(0x75)).class("["+string(kind), 2).put(none, uint32(len(row)))
+		for _, n := range row {
+			if kind == 'J' {
+				o.put(uint64(n))
+			} else {
+				o.put(uint32(n))
+			}
+		}
+	}
+	return o.Bytes()
+}
+
+// Values is a map of values, to be one of another.
+func Values(m map[string]any) []byte {
+	p := map[string][]byte{}
+	for k, v := range m {
+		p[k] = value(v)
+	}
+	return stream().saveData(p).Bytes()
+}
+
+// Place is a point of interest for World.
+type Place struct {
+	Name, Label string
+	X, Y        float32 // from the south-west, in units
+}
+
+// World is a small square world: the sea around, plains to the north and forest to the
+// south, with a road between them and a mountain nobody can climb at 5, 5.
+func World(size int, places ...Place) []byte {
+	lands, terrain := make([][]int64, size), make([][]int32, size)
+	for x := range size {
+		lands[x], terrain[x] = make([]int64, size), make([]int32, size)
+		for y := range size {
+			switch {
+			case x < 3 || y < 3 || x >= size-3 || y >= size-3:
+				lands[x][y], terrain[x][y] = 1, math.MinInt32
+			case y == size/2:
+				lands[x][y] = 1 | 4 | 64 | 128
+			case y < size/2:
+				lands[x][y] = 1 | 4
+			default:
+				lands[x][y] = 1 | 64
+			}
+		}
+	}
+	terrain[5][5] = math.MinInt32 | 1<<30 | 3
+	pois := map[string]any{"numberOfChunksX": 1, "numberOfChunksY": 1, "mapObjects[0][0]": len(places)}
+	for i, p := range places {
+		pois["mapObjects[0][0]["+strconv.Itoa(i)+"]"] = Values(map[string]any{"name": p.Name, "displayName": p.Label, "rectangle": []float32{p.X, p.Y, 48, 48}, "spriteIndex": 0, "active": true})
+	}
+	return Values(map[string]any{"width": size, "height": size, "seed": int64(77), "biomeMap": lands, "terrainMap": terrain, "mapPoiIds": Values(pois)})
+}
+
 // class2 is a class above the last one, with nothing in it and nothing above.
 func (o *out) class2(name string) *out { return o.class(name, 2).put(none) }
 
@@ -98,14 +177,18 @@ func (o *out) saveData(m map[string][]byte) *out {
 }
 
 // Save is a file with the player's values by the names that Forge uses.
-func Save(title string, player map[string]any) []byte {
+func Save(title string, player map[string]any, world ...[]byte) []byte {
 	p := map[string][]byte{}
 	for k, v := range player {
 		p[k] = value(v)
 	}
 	o := stream().put(byte(0x73)).class("forge.adventure.world.WorldSaveHeader", 3, "Lname", "Lpreview", "LsaveDate").put(none)
 	o.put(byte(0x77), byte(len(title)+2), title, none, end) // which leaves its fields out
-	o.saveData(map[string][]byte{"player": stream().saveData(p).Bytes()})
+	all := map[string][]byte{"player": stream().saveData(p).Bytes()}
+	if len(world) > 0 {
+		all["world"] = world[0]
+	}
+	o.saveData(all)
 	var b bytes.Buffer
 	z := zlib.NewWriter(&b)
 	z.Write(o.Bytes())

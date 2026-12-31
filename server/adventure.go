@@ -1,9 +1,7 @@
 package server
 
 import (
-	"bytes"
 	"cmp"
-	"compress/gzip"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -63,19 +61,30 @@ func (s *Server) handleBring(w http.ResponseWriter, r *http.Request, p *store.Pl
 		reply(w, nil, err)
 		return
 	}
-	sv, out := adventure.Bring(s.world, newSeed()>>12, f, heroes, s.forgeCard)
+	kinds, err := s.plane.Kinds()
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
+	sv, land, out := adventure.Bring(s.world, newSeed()>>12, f, heroes, kinds, s.forgeCard)
 	if r.URL.Query().Get("keep") == "" {
 		reply(w, out, nil)
 		return
 	}
 	defer s.lockUser(p.ID)()
-	var z bytes.Buffer
-	g := gzip.NewWriter(&z)
-	g.Write(f.Raw)
-	g.Close()
-	b, err = json.Marshal(sv)
+	var world, extra []byte
+	if sv.Own {
+		if b, err = json.Marshal(land); err == nil {
+			world = pack(b)
+			b, err = json.Marshal(map[string][]byte{"changes": f.World.Changes, "objects": f.World.Objects})
+			extra = pack(b)
+		}
+	}
 	if err == nil {
-		err = s.store.Bring(p.ID, b, z.Bytes())
+		b, err = json.Marshal(sv)
+	}
+	if err == nil {
+		err = s.store.Bring(p.ID, b, pack(f.Raw), world, extra)
 	}
 	reply(w, out, err)
 }
@@ -117,7 +126,11 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 			return
 		}
 	}
-	wd := s.worldFor(sv.Seed)
+	wd, err := s.worldOf(p.ID, &sv)
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
 	type biome struct {
 		Name    string   `json:"name"`
 		Color   string   `json:"color"`
@@ -128,7 +141,20 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 	for _, b := range s.world.Biomes {
 		bs = append(bs, biome{b.Name, b.Color, b.Tileset, b.Decor})
 	}
-	reply(w, map[string]any{"save": sv, "size": adventure.Size, "tile": adventure.Tile, "speed": adventure.Speed, "map": wd.Map(), "places": wd.Places, "biomes": bs, "inn": adventure.InnPrice}, nil)
+	out := map[string]any{"save": sv, "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "map": wd.Map(), "places": wd.Places, "biomes": bs, "inn": adventure.InnPrice}
+	if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		reply(w, out, nil)
+		return
+	}
+	b, err := json.Marshal(out)
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Content-Encoding", "gzip")
+	w.Header().Set("Cache-Control", "no-store")
+	w.Write(pack(b)) // a world from Forge is large
 }
 
 // acting is one player's adventure, locked while a request changes it.
@@ -179,7 +205,9 @@ func (s *Server) load(id string) (*acting, error) {
 	if err := json.Unmarshal(p.Adventure, a.save); err != nil {
 		return nil, err
 	}
-	a.world = s.worldFor(a.save.Seed)
+	if a.world, err = s.worldOf(id, a.save); err != nil {
+		return nil, err
+	}
 	a.save.Settle(s.forgeCard) // it is saved with whatever is done next
 	return a, nil
 }

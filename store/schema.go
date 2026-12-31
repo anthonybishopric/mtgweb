@@ -88,6 +88,9 @@ CREATE TABLE brought (
 	data    BLOB NOT NULL, -- the player's part of a saved game of Forge as it was, compressed
 	created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+`, `
+ALTER TABLE brought ADD COLUMN world BLOB; -- the adventure.World of it, compressed
+ALTER TABLE brought ADD COLUMN extra BLOB; -- what was done there and the scenery, as it was, compressed
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

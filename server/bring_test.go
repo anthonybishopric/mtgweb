@@ -90,6 +90,30 @@ func TestBring(t *testing.T) {
 	if c := ann.do("POST", "/api/adventure/deck", map[string]any{"pick": 9}, nil); c != 422 {
 		t.Errorf("a deck that is none: %d", c)
 	}
+	// Their own world, where they were, with its places; also after the server forgot it.
+	own := forgetest.Save("s", map[string]any{"name": "P", "maxLife": 12, "life": 12, "gold": 100, "cards": []string{"4 Shock|FDN|[12]"}, "deckCount": 1, "deckName": "Forty", "deckCards": []string{"40 Mountain"}, "worldPosX": []float32{160}, "worldPosY": []float32{16 * 30}},
+		forgetest.World(40, forgetest.Place{Name: "Plains Town", Label: "Ox", X: 160, Y: 16 * 30}, forgetest.Place{Name: "Aerie", Label: "Nest", X: 400, Y: 400}, forgetest.Place{Name: "Spawn", Label: "Start", X: 300, Y: 300}))
+	ann.upload("/api/adventure/bring?keep=1", own, &r)
+	if r.Places != 3 {
+		t.Errorf("brought %d places", r.Places)
+	}
+	clear(h.s.lands)
+	var o struct {
+		Save   adventure.Save
+		Size   int
+		Map    []byte
+		Places []adventure.Place
+	}
+	ann.must("GET", "/api/adventure", nil, &o)
+	if o.Size != 40 || len(o.Map) != 1600 || len(o.Places) != 3 || o.Places[0].Kind != "town" || o.Places[0].Biome != 1 || o.Places[1].Kind != "dungeon" || !o.Save.Own || o.Save.X < 160 || o.Save.X > 176 || len(o.Save.Roam) == 0 {
+		t.Errorf("a world of %d with %+v; %+v", o.Size, o.Places, o.Save)
+	}
+	var town struct {
+		Out struct{ Place adventure.Place }
+	}
+	if c := ann.do("POST", "/api/adventure/town", map[string]any{"do": "look"}, &town); c != 200 || town.Out.Place.Name != "Ox" {
+		t.Errorf("the town is %d %+v", c, town)
+	}
 	// Too small a deck starts no duel.
 	small := forgetest.Save("s", map[string]any{"name": "P", "maxLife": 12, "life": 12, "cards": []string{"4 Shock|FDN|[12]"}, "deckCount": 1, "deckName": "Small", "deckCards": []string{"4 Shock|FDN|[12]"}})
 	ann.upload("/api/adventure/bring?keep=1", small, &r)
@@ -143,7 +167,14 @@ func TestBringReal(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		_, r := adventure.Bring(h.s.world, 1, x, heroes, h.s.forgeCard)
+		kinds, _ := h.s.plane.Kinds()
+		_, w, r := adventure.Bring(h.s.world, 1, x, heroes, kinds, h.s.forgeCard)
+		k := map[string]int{}
+		for _, p := range w.Places {
+			k[p.Kind]++
+		}
+		j, _ := json.Marshal(w)
+		t.Logf("a world of %d with %v, %d kB, starting at %.0f %.0f", w.Size, k, len(pack(j))/1000, w.StartX/adventure.Tile, w.StartY/adventure.Tile)
 		t.Logf("%s: %+v", filepath.Base(f), *r)
 	}
 }

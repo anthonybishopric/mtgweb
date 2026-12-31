@@ -120,6 +120,10 @@ type Seat struct {
 	// Art is the pictures of the copies of a card, taken in turn, and under its
 	// key that of a token. Without any it has the usual one.
 	Art map[string][]string
+	// What an adventure adds: cards that begin on the battlefield or in the command
+	// zone, more cards in the opening hand or fewer, and mana shards.
+	Field, Command []string
+	More, Shards   int
 }
 
 // picture is that of the next copy of a card.
@@ -162,8 +166,15 @@ func NewGame(db *DB, seed uint64, seats []Seat, options ...func(*State)) *Game {
 		for _, id := range s.Players[p].Command {
 			s.Cards[id].Art = seat.picture(s.Cards[id].Def, used)
 		}
+		for _, n := range seat.Field {
+			g.begin(p, n, Battlefield)
+		}
+		for _, n := range seat.Command {
+			g.begin(p, n, CommandZone)
+		}
+		s.Players[p].Shards, s.Players[p].Open = seat.Shards, seat.More
 		g.shuffle(p)
-		g.draw(p, 7)
+		g.draw(p, s.Players[p].opening())
 	}
 	s.Events, s.Waiting = nil, nil
 	s.Active = s.rand(len(seats))
@@ -174,6 +185,23 @@ func NewGame(db *DB, seed uint64, seats []Seat, options ...func(*State)) *Game {
 	s.Priority = s.Active
 	g.advance()
 	return g
+}
+
+// opening is the size of an opening hand.
+func (p *Player) opening() int { return max(0, 7+p.Open) }
+
+// begin puts a card that is in no deck where it is when the game begins. It does not
+// enter, so nothing triggers and it comes with no counters but its loyalty or defense.
+func (g *Game) begin(p int, name string, z Zone) {
+	s := g.S
+	id, d := len(s.Cards), g.DB.Get(name)
+	s.Cards = append(s.Cards, Card{ID: id, Def: name, Owner: p, Ctrl: p, Base: p, Zone: z, Token: d.Token})
+	if z == CommandZone {
+		s.Players[p].Command = append(s.Players[p].Command, id)
+		return
+	}
+	s.Field = append(s.Field, id)
+	g.fresh = false
 }
 
 // Friendly is an option of a game in which the first mulligan is free for everybody.
@@ -523,7 +551,7 @@ func (g *Game) openingHand() {
 				g.put(pl.Hand[0], Library, false)
 			}
 			g.shuffle(p)
-			g.draw(p, 7)
+			g.draw(p, pl.opening())
 			return
 		}
 	}

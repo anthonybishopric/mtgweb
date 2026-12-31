@@ -48,8 +48,12 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
       h('button', { type: 'button', onclick: () => leave(onDeck) }, 'Deck'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu')),
     mini, enter));
   const c = canvas.getContext('2d');
-  const at = (x, y) => x < 0 || y < 0 || x >= N || y >= N ? 0 : tiles[y * N + x];
-  const walk = (x, y) => at(Math.floor(x / T), Math.floor(y / T)) !== 0;
+  // A tile is the number of its land, with marks if the world is from Forge; see adventure/forge/world.go.
+  const LAND = 7, ROAD = 8, SOLID = 16;
+  const raw = (x, y) => x < 0 || y < 0 || x >= N || y >= N ? 0 : tiles[y * N + x];
+  const at = (x, y) => raw(x, y) & LAND;
+  const walk = (x, y) => { const t = raw(Math.floor(x / T), Math.floor(y / T)); return (t & LAND) !== 0 && !(t & SOLID); };
+  const shown = world.places.filter(p => !p.hidden);
 
   // The land never changes, so it is painted once in blocks as they come into view.
   const BLOCK = 16, blocks = new Map();
@@ -57,6 +61,7 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
     const k = by * 1000 + bx;
     let b = blocks.get(k);
     if (b && b.done) return b;
+    if (!b && blocks.size > 150) blocks.delete(blocks.keys().next().value); // a world from Forge has 2000
     b = b || Object.assign(document.createElement('canvas'), { width: BLOCK * T, height: BLOCK * T });
     const g = b.getContext('2d');
     const terrain = image('terrain'), decor = image('decor');
@@ -86,7 +91,11 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
     if (!terrain) {
       g.fillStyle = t ? '#' + world.biomes[t - 1].color : '#0054a2';
       g.fillRect(px, py, T, T);
-      if (t) { g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff10' : '#00000014'; g.fillRect(px, py, T, T); }
+      if (!t) return;
+      const f = raw(x, y);
+      if (f & ROAD) { g.fillStyle = '#c9b48a'; g.fillRect(px, py, T, T); return; }
+      g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff10' : '#00000014'; g.fillRect(px, py, T, T);
+      if (f & SOLID) { g.fillStyle = '#00000059'; g.fillRect(px, py, T, T); g.fillStyle = '#ffffff26'; g.beginPath(); g.moveTo(px + 3, py + 13); g.lineTo(px + 8, py + 3); g.lineTo(px + 13, py + 13); g.fill(); }
       return;
     }
     const F = sheets.terrain.f;
@@ -96,11 +105,12 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
     const under = Math.min(...[-1, 0, 1].flatMap(dy => [-1, 0, 1].map(dx => at(x + dx, y + dy) || 99)));
     if (under < t) auto(g, terrain, F[world.biomes[under - 1].tileset][0], (dx, dy) => at(x + dx, y + dy) !== 0, px, py);
     auto(g, terrain, F[world.biomes[t - 1].tileset][0], (dx, dy) => { const n = at(x + dx, y + dy); return n >= t; }, px, py);
-    const inside = [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => at(x + dx, y + dy) === t);
+    if (raw(x, y) & ROAD) { if (F.Road) auto(g, terrain, F.Road[0], (dx, dy) => (raw(x + dx, y + dy) & ROAD) !== 0, px, py); return; }
+    const inside = raw(x, y) & SOLID || [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => at(x + dx, y + dy) === t);
     if (!inside || !decor) return;
     const r = mix(x, y, 7), patch = mix(x >> 3, y >> 3, 3);
     let name = null;
-    if (r < 0.03 + patch * 0.16) name = TREES[t - 1];
+    if (raw(x, y) & SOLID || !world.save.own && r < 0.03 + patch * 0.16) name = TREES[t - 1];
     else if (r > 0.95) { const l = world.biomes[t - 1].decor; name = l[Math.floor(mix(x, y, 9) * l.length)]; }
     const fr = name && sheets.decor.f[name];
     if (fr) { const [sx, sy, sw, sh] = fr[Math.floor(mix(x, y, 11) * fr.length)]; g.drawImage(decor, sx, sy, sw, sh, px + (T - sw) / 2, py + T - sh, sw, sh); }
@@ -143,7 +153,8 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
       }
     }
     if (goal) { c.strokeStyle = '#ffffffb0'; c.lineWidth = 1; c.beginPath(); c.arc(goal.x, goal.y, 3 + Math.sin(time / 120), 0, 7); c.stroke(); }
-    const things = world.places.map(p => { const [x, y] = spot(p); return { y, f: () => place(p, x, y) }; });
+    const things = shown.map(p => [p, ...spot(p)]).filter(([, x, y]) => x > cam.x - 60 && x < cam.x + vw + 60 && y > cam.y - 40 && y < cam.y + vh + 90)
+      .map(([p, x, y]) => ({ y, f: () => place(p, x, y) }));
     for (const r of roam.values()) things.push({ y: r.y, f: () => sprite(r.sheet, r.moving ? 'Walk' : 'Idle', r.x, r.y, time + r.id * 77, { flip: r.left, color: '#e4572e' }) });
     things.push({ y: hero.y, f: () => sprite(save.hero, (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y, time) });
     things.sort((a, b) => a.y - b.y).forEach(t => t.f());
@@ -156,10 +167,10 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
   function place(p, x, y) {
     const img = image('buildings');
     const name = p.kind === 'castle' ? 'Castle' : (p.kind === 'capital' ? CAPITALS : TOWNS)[p.biome];
-    const fr = sheets.buildings?.f[name];
+    const fr = sheets.buildings?.f[name] || p.kind === 'dungeon' && sheets.buildings?.f.Cave;
     const cleared = p.boss && save.beaten?.includes(p.boss);
     if (img && fr) { const [sx, sy, w, ht] = fr[p.id % fr.length]; c.globalAlpha = cleared ? 0.45 : 1; c.drawImage(img, sx, sy, w, ht, x - w / 2, y - ht + 12, w, ht); c.globalAlpha = 1; }
-    else { c.fillStyle = p.kind === 'castle' ? '#7a1f3d' : '#f3e3bd'; c.fillRect(x - 12, y - 16, 24, 20); }
+    else { c.fillStyle = { castle: '#7a1f3d', dungeon: '#3a3a44' }[p.kind] || '#f3e3bd'; c.fillRect(x - 12, y - 16, 24, 20); }
     c.font = '6px system-ui, sans-serif'; c.textAlign = 'center';
     const w = c.measureText(p.name).width + 6;
     c.fillStyle = '#16242bd0'; c.fillRect(x - w / 2, y + 13, w, 9);
@@ -170,12 +181,16 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
   let land = null;
   function map(time) {
     if (!land) {
-      land = m.createImageData(N, N);
-      tiles.forEach((t, i) => { const v = parseInt(t ? world.biomes[t - 1].color : '16405f', 16); land.data.set([v >> 16, v >> 8 & 255, v & 255, 255], i * 4); });
+      land = Object.assign(document.createElement('canvas'), { width: N, height: N });
+      const l = land.getContext('2d'), d = l.createImageData(N, N), hue = ['16405f', ...world.biomes.map(b => b.color)].map(v => parseInt(v, 16));
+      tiles.forEach((t, i) => { const v = t & ROAD ? 0xd8c8a0 : hue[t & LAND]; d.data.set([v >> 16, v >> 8 & 255, v & 255, 255], i * 4); });
+      l.putImageData(d, 0, 0);
+      const k = N / 160;
+      for (const p of shown) { if (p.kind === 'dungeon' || p.kind === 'town' && N > 160) continue; l.fillStyle = p.kind === 'castle' ? '#ff3b6b' : '#ffffff'; const s = (p.kind === 'town' ? 3 : 5) * k; l.fillRect(p.x - k, p.y - k, s, s); }
     }
-    m.putImageData(land, 0, 0);
-    for (const p of world.places) { m.fillStyle = p.kind === 'castle' ? '#ff3b6b' : '#ffffff'; const s = p.kind === 'town' ? 3 : 5; m.fillRect(p.x - 1, p.y - 1, s, s); }
-    if (Math.floor(time / 300) % 3) { m.fillStyle = '#ffd75e'; m.fillRect(hero.x / T - 3, hero.y / T - 3, 6, 6); }
+    m.drawImage(land, 0, 0);
+    const k = N / 160;
+    if (Math.floor(time / 300) % 3) { m.fillStyle = '#ffd75e'; m.fillRect(hero.x / T - 3 * k, hero.y / T - 3 * k, 6 * k, 6 * k); }
   }
 
   /** Moves something, sliding along the shore when the way is blocked. */
@@ -208,11 +223,12 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
       if (vx) r.left = vx < 0;
       if (e < 11 && time > r.awake && !busy) { fight(r.id, r); return; }
     }
-    const p = world.places.find(p => { const [x, y] = spot(p); return Math.hypot(x - hero.x, y - hero.y) < 30; }) || null;
+    const p = shown.find(p => { const [x, y] = spot(p); return Math.hypot(x - hero.x, y - hero.y) < 30; }) || null;
     if (p !== near) {
       near = p;
       enter.hidden = !p || !!(p.boss && save.beaten?.includes(p.boss));
-      if (p) enter.textContent = p.boss ? `Challenge ${p.boss} (E)` : `Enter ${p.name} (E)`;
+      enter.disabled = p?.kind === 'dungeon';
+      if (p) enter.textContent = enter.disabled ? `${p.name} is still closed` : p.boss ? `Challenge ${p.boss} (E)` : `Enter ${p.name} (E)`;
     }
   }
 
@@ -239,7 +255,7 @@ export async function overworld(root, { onDuel, onTown, onDeck, onMenu }) {
   });
 
   const visit = guard(async () => {
-    if (!near || busy || enter.hidden) return;
+    if (!near || busy || enter.hidden || enter.disabled) return;
     busy = true;
     try {
       const s = (await api('adventure/move', { x: hero.x, y: hero.y })).save;

@@ -176,10 +176,12 @@ type Player struct {
 	Life      int            `json:"life"`
 	Start     int            `json:"start,omitempty"` // starting life
 	Poison    int            `json:"poison,omitempty"`
-	Counters  map[string]int `json:"cnt,omitempty"`   // energy and the like; replaced, never written in place
-	Cast      []Ref          `json:"cast,omitempty"`  // spells cast this turn
-	Sides     []int          `json:"sides,omitempty"` // which face of each
-	Library   []int          `json:"lib"`             // the last element is the top
+	Shards    int            `json:"shards,omitempty"` // mana shards of an adventure, which pay for its items
+	Open      int            `json:"open,omitempty"`   // how many cards more than seven it begins with
+	Counters  map[string]int `json:"cnt,omitempty"`    // energy and the like; replaced, never written in place
+	Cast      []Ref          `json:"cast,omitempty"`   // spells cast this turn
+	Sides     []int          `json:"sides,omitempty"`  // which face of each
+	Library   []int          `json:"lib"`              // the last element is the top
 	Hand      []int          `json:"hand"`
 	Grave     []int          `json:"grave"`
 	Exile     []int          `json:"exile"`

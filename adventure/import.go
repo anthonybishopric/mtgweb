@@ -37,6 +37,7 @@ type Brought struct {
 	Items  int            `json:"items"`
 	Lacks  map[string]int `json:"lacks"` // cards that are not here yet
 	Quests int            `json:"quests"`
+	Places int            `json:"places"` // of their own world, or 0 if it could not be read
 }
 
 type BroughtDeck struct {
@@ -46,17 +47,30 @@ type BroughtDeck struct {
 }
 
 // Bring makes an adventure of a game saved by Forge: the character, with everything
-// that they have, in a world of our own. find gives the name of a card as it is here,
+// that they have, in the world they were in. find gives the name of a card as it is here,
 // or "". Cards that are not here yet are kept apart, see Settle.
-func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, find func(string) string) (*Save, *Brought) {
-	w := Generate(d, seed)
+func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[string]string, find func(string) string) (*Save, *World, *Brought) {
+	var w *World
+	if f.World != nil {
+		w = FromForge(d, f.World, kinds)
+	} else {
+		w = Generate(d, seed)
+	}
 	s := &Save{Seed: seed, Hero: "human_f", Name: f.Name, X: w.StartX, Y: w.StartY, Life: max(1, f.Life), Max: max(1, f.Max), Gold: max(0, f.Gold), Shards: max(0, f.Shards),
-		Cards: map[string]int{}, Lacks: map[string]int{}, Moved: time.Now()}
+		Cards: map[string]int{}, Lacks: map[string]int{}, Moved: time.Now(), Own: f.World != nil}
+	if s.Own {
+		s.X, s.Y = w.near(f.World.X+Tile/2, f.World.Y-Tile/4) // where they were
+	}
 	s.Life = min(s.Life, s.Max)
 	if f.Race >= 0 && f.Race < len(heroes) {
 		s.Hero = heroes[f.Race].Sheet(f.Female) // dragons and Phyrexians too, which a new adventure does not offer
 	}
 	r := &Brought{Name: f.Name, Hero: s.Hero, Gold: s.Gold, Shards: s.Shards, Life: s.Max, Decks: []BroughtDeck{}, Items: len(f.Items), Quests: f.Quests}
+	for _, p := range w.Places {
+		if s.Own && !p.Hidden {
+			r.Places++
+		}
+	}
 	for _, l := range f.Cards {
 		if n := find(l.Name); n != "" {
 			s.Cards[n] += l.N
@@ -102,7 +116,7 @@ func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, find func(s
 	}
 	s.Deck = slices.Clone(s.Decks[s.Pick].Deck)
 	s.populate(d, w, rand.New(rand.NewPCG(seed, 2)))
-	return s, r
+	return s, w, r
 }
 
 // itemID is written out because a browser cannot tell such large numbers apart.

@@ -15,6 +15,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"io"
 	"io/fs"
 	"log"
 	"maps"
@@ -54,6 +55,7 @@ type Server struct {
 	quiet    chan struct{}        // held by a game that nobody watches
 	users    map[string]*sync.Mutex
 	worlds   map[uint64]*adventure.World
+	lands    map[uint64]*adventure.World // brought from Forge, which are larger
 	zipped   sync.Map
 	names    *limited.Names
 	search   func() map[string][]*find.Card
@@ -75,7 +77,7 @@ type Options struct {
 
 func New(o Options) (*Server, error) {
 	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), admin: strings.TrimSpace(o.Admin), cards: data.Load(), world: &adventure.Data{}, plane: forge.Open(data.Adventure(), "Shandalar"), pools: map[string][]string{},
-		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, started: time.Now(), pods: map[string]*pod{}, seen: map[string]time.Time{}, quiet: make(chan struct{}, 1), users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
+		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, started: time.Now(), pods: map[string]*pod{}, seen: map[string]time.Time{}, quiet: make(chan struct{}, 1), users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}, lands: map[uint64]*adventure.World{}}
 	if err := json.Unmarshal(data.World, s.world); err != nil {
 		return nil, err
 	}
@@ -347,6 +349,53 @@ func (s *Server) lockUser(id string) func() {
 	s.mu.Unlock()
 	m.Lock()
 	return m.Unlock
+}
+
+// worldOf is the world that somebody's adventure is in.
+func (s *Server) worldOf(player string, sv *adventure.Save) (*adventure.World, error) {
+	if !sv.Own {
+		return s.worldFor(sv.Seed), nil
+	}
+	s.mu.Lock()
+	w := s.lands[sv.Seed]
+	s.mu.Unlock()
+	if w != nil {
+		return w, nil
+	}
+	b, err := s.store.Land(player)
+	if err != nil {
+		return nil, err
+	}
+	if b, err = unpack(b); err != nil {
+		return nil, err
+	}
+	w = &adventure.World{}
+	if err := json.Unmarshal(b, w); err != nil {
+		return nil, err
+	}
+	s.mu.Lock()
+	if len(s.lands) >= 40 {
+		clear(s.lands)
+	}
+	s.lands[sv.Seed] = w
+	s.mu.Unlock()
+	return w, nil
+}
+
+func pack(b []byte) []byte {
+	var z bytes.Buffer
+	g := gzip.NewWriter(&z)
+	g.Write(b)
+	g.Close()
+	return z.Bytes()
+}
+
+func unpack(b []byte) ([]byte, error) {
+	g, err := gzip.NewReader(bytes.NewReader(b))
+	if err != nil {
+		return nil, err
+	}
+	return io.ReadAll(g)
 }
 
 func (s *Server) worldFor(seed uint64) *adventure.World {
