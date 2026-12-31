@@ -5,11 +5,14 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/anthonybishopric/mtgweb/adventure"
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
+	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
 	"github.com/anthonybishopric/mtgweb/store"
 )
@@ -67,6 +70,9 @@ func (s *Server) handleBring(w http.ResponseWriter, r *http.Request, p *store.Pl
 		return
 	}
 	sv, land, out := adventure.Bring(s.world, newSeed()>>12, f, heroes, kinds, s.forgeCard)
+	if f.World != nil {
+		sv.CatchUp(s.world, s.kit, f.World.Done(s.plane, s.kit.Sites))
+	}
 	if r.URL.Query().Get("keep") == "" {
 		reply(w, out, nil)
 		return
@@ -234,8 +240,9 @@ func (s *Server) doMove(a *acting, in json.RawMessage) (any, error) {
 
 func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 	var m struct {
-		Roam int
-		X, Y float64
+		Roam  int
+		Thing int // somebody in a dungeon
+		X, Y  float64
 	}
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
@@ -243,19 +250,30 @@ func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 	if a.save.Duel != nil {
 		return map[string]string{"game": a.save.Duel.Game}, nil
 	}
-	a.save.Move(s.world, a.world, s.kit, m.X, m.Y, time.Now())
-	name, e, err := a.save.Challenge(s.world, a.world, m.Roam, m.X, m.Y)
+	var name string
+	var e adventure.Enemy
+	var me, foe adventure.Side
+	var err error
+	var who *adventure.Foe
+	if a.save.Inside != nil {
+		if name, e, me, foe, err = a.save.Opponent(s.world, a.world, s.kit, m.Thing); err == nil {
+			who, m.Roam = &adventure.Foe{Thing: m.Thing, Name: e.Name}, -1
+		}
+	} else {
+		a.save.Move(s.world, a.world, s.kit, m.X, m.Y, time.Now())
+		name, e, err = a.save.Challenge(s.world, m.Roam)
+		me, foe = a.save.Sides(s.kit)
+	}
 	if err != nil {
 		return nil, userError{err}
 	}
-	me, foe := a.save.Sides(s.kit)
 	id, err := s.newGame(meta{Player: []string{a.p.ID, a.p.ID}, AI: 1, For: "adventure"},
 		[]engine.Seat{{Name: cmp.Or(a.save.Name, a.p.Name), Deck: a.save.Deck, Life: max(1, a.save.Life+me.Life), Field: me.Field, Command: me.Command, More: me.More, Shards: me.Shards},
 			{Name: e.Name, Deck: e.Deck, Life: max(1, e.Life+foe.Life), Field: foe.Field, Command: foe.Command, More: foe.More, Shards: foe.Shards}})
 	if err != nil {
 		return nil, err
 	}
-	a.save.Duel = &adventure.Duel{Game: id, Enemy: name, Roam: m.Roam}
+	a.save.Duel = &adventure.Duel{Game: id, Enemy: name, Roam: m.Roam, Foe: who}
 	return map[string]string{"game": id}, nil
 }
 
@@ -325,6 +343,42 @@ func (s *Server) doTown(a *acting, in json.RawMessage) (any, error) {
 // outfit reads Forge's items, their shops and who has them.
 func (s *Server) outfit() (err error) {
 	k := &adventure.Kit{Card: s.thing}
+	if k.Sites, err = s.plane.Sites(); err != nil {
+		return
+	}
+	// Floors are read when somebody comes to them, and kept.
+	var floors sync.Map
+	tints := sync.OnceValue(data.Tints)
+	k.Floor = func(name string) (*forge.Floor, error) {
+		name = s.plane.MapName(name)
+		if f, ok := floors.Load(name); ok {
+			return f.(*forge.Floor), nil
+		}
+		f, err := s.plane.Floor(name, tints())
+		if err != nil {
+			return nil, err
+		}
+		floors.Store(name, f)
+		return f, nil
+	}
+	s.world.Sites = nil
+	for _, b := range s.world.Biomes {
+		names, err := s.plane.SitesOf(b.Name)
+		if err != nil {
+			return err
+		}
+		var l []adventure.Site
+		for _, n := range names {
+			switch x := k.Sites[n]; x.Type {
+			case "", "town", "capital", "castle":
+			default:
+				if _, err := s.plane.File(x.Map); err == nil {
+					l = append(l, adventure.Site{Type: n, Name: cmp.Or(x.DisplayName, n)})
+				}
+			}
+		}
+		s.world.Sites = append(s.world.Sites, l)
+	}
 	if k.Items, err = s.plane.Items(); err != nil {
 		return
 	}
@@ -355,6 +409,64 @@ func (s *Server) thing(name string) string {
 	return s.forgeCard(name)
 }
 
+// doDungeon is everything that happens in a dungeon but duels. It answers with what came
+// of it and what is on the floor now; whoever comes to a floor asks for all of it.
+func (s *Server) doDungeon(a *acting, in json.RawMessage) (any, error) {
+	var m struct {
+		Do     string
+		ID     int
+		Answer int
+		X, Y   *float64
+	}
+	if json.Unmarshal(in, &m) != nil {
+		return nil, fail("bad request")
+	}
+	if a.save.Duel != nil {
+		return nil, fail("you are in a duel")
+	}
+	k := s.kit
+	if m.X != nil && m.Y != nil {
+		if a.save.Inside != nil {
+			a.save.Walk(k, *m.X, *m.Y, time.Now())
+		} else {
+			a.save.Move(s.world, a.world, k, *m.X, *m.Y, time.Now())
+		}
+	}
+	turn, err := &adventure.Turn{}, error(nil)
+	all := false
+	switch m.Do {
+	case "walk":
+		return nil, nil
+	case "look":
+		all = true
+	case "enter":
+		err, all = a.save.Enter(a.world, k), true
+	case "touch":
+		turn, err = a.save.Touch(k, cardInfo{s}, m.ID)
+	case "answer":
+		turn, err = a.save.Answer(k, cardInfo{s}, m.Answer)
+	case "leave":
+		if a.save.Inside != nil {
+			a.save.Leave()
+		}
+		turn.Left = true
+	default:
+		err = fail("bad request")
+	}
+	if err != nil {
+		return nil, userError{err}
+	}
+	out := map[string]any{"turn": turn, "pace": a.save.Pace(k), "sight": a.save.Sight(k), "knacks": a.save.Knacks(k), "speed": adventure.Speed}
+	if a.save.Inside != nil {
+		c, err := a.save.Scene(s.world, a.world, k, all || turn.Floor)
+		if err != nil {
+			return nil, err
+		}
+		out["scene"] = c
+	}
+	return out, nil
+}
+
 func (s *Server) doItems(a *acting, in json.RawMessage) (any, error) {
 	var m struct {
 		Do, ID string
@@ -376,7 +488,11 @@ func (s *Server) doItems(a *acting, in json.RawMessage) (any, error) {
 		err = a.save.Repair(s.kit, m.ID)
 	case "use":
 		if m.X != nil && m.Y != nil {
-			a.save.Move(s.world, a.world, s.kit, *m.X, *m.Y, time.Now())
+			if a.save.Inside != nil {
+				a.save.Walk(s.kit, *m.X, *m.Y, time.Now())
+			} else {
+				a.save.Move(s.world, a.world, s.kit, *m.X, *m.Y, time.Now())
+			}
 		}
 		used, err = a.save.Use(s.world, a.world, s.kit, m.ID, time.Now())
 	default:
@@ -411,4 +527,68 @@ func (s *Server) doDeck(a *acting, in json.RawMessage) (any, error) {
 		return nil, userError{err}
 	}
 	return nil, nil
+}
+
+// Find lists the cards that a reward of Forge can be. One that asks for a set that is
+// not here can be from any.
+func (c cardInfo) Find(r forge.Reward) (out []string) {
+	want := ""
+	for _, x := range r.Rarity {
+		switch strings.ToLower(strings.ReplaceAll(x, " ", "")) {
+		case "common":
+			want += "C"
+		case "uncommon":
+			want += "U"
+		case "rare":
+			want += "R"
+		case "mythic", "mythicrare":
+			want += "M"
+		}
+	}
+	var cols uint8
+	none := false
+	for _, x := range r.Colors {
+		if x = strings.ToLower(x); x == "colorless" {
+			none = true
+		}
+		if i := slices.Index([]string{"white", "blue", "black", "red", "green"}, x); i >= 0 {
+			cols |= 1 << i
+		}
+	}
+	db := c.s.cards.DB
+	fits := func(n, rarity string) bool {
+		if rarity == "L" || want != "" && !strings.Contains(want, rarity) {
+			return false
+		}
+		d := db.Get(n)
+		if (cols != 0 || none) && d.Colors&cols == 0 && !(none && d.Colors == 0) {
+			return false
+		}
+		for _, l := range [][]string{r.SubTypes, r.CardTypes, r.SuperTypes} {
+			if len(l) > 0 && !slices.ContainsFunc(l, d.Is) {
+				return false
+			}
+		}
+		return true
+	}
+	for _, code := range r.Editions {
+		if x := c.s.sets[strings.ToUpper(code)]; x != nil {
+			for rarity, l := range x.Cards {
+				for _, n := range l {
+					if fits(n, rarity) {
+						out = append(out, n)
+					}
+				}
+			}
+		}
+	}
+	if len(out) > 0 {
+		return
+	}
+	for _, n := range c.s.cards.Names {
+		if fits(n, c.s.cards.Rarity[n]) {
+			out = append(out, n)
+		}
+	}
+	return
 }

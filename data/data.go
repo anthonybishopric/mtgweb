@@ -27,6 +27,22 @@ var cards []byte
 //go:embed world.json
 var World []byte
 
+//go:embed tints.json.gz
+var tints []byte
+
+// Tints are the average colours of the tiles of Forge's dungeons, by picture: red, green,
+// blue and how much there is of each.
+func Tints() (out map[string][]byte) {
+	z, err := gzip.NewReader(bytes.NewReader(tints))
+	if err == nil {
+		err = json.NewDecoder(z).Decode(&out)
+	}
+	if err != nil {
+		panic(err)
+	}
+	return
+}
+
 //go:embed adventure.zip
 var adventure []byte
 

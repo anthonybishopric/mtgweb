@@ -599,8 +599,81 @@ func adventure(where string) {
 	click("Close without saving")
 	at("/adventure", `document.querySelector('.world')`)
 	broughtOver()
+	inside()
 	click("Menu")
 	at("/", `document.querySelector('.home .menu')`)
+}
+
+// inside brings a character over who stands before a dungeon, walks in, talks to somebody,
+// fights, and comes out again.
+func inside() {
+	click("Menu")
+	at("/", `document.querySelector('.home')?.textContent.includes('Import from Forge')`)
+	click("Import from Forge")
+	wait(`document.querySelector('#save')`)
+	bring(forgetest.Save("quick save", map[string]any{
+		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 7, "isFemale": false, "gold": 1234, "shards": 56, "life": 20, "maxLife": 20,
+		"cards": []string{"4 Shock|FDN|[12]"}, "deckCount": 1, "selectedDeckIndex": 0, "deckName": "Burn", "deckCards": []string{"4 Shock|FDN|[12]", "40 Mountain|FDN|[280]"},
+		"worldPosX": []float32{160}, "worldPosY": []float32{16 * 180},
+	}, forgetest.World(200, forgetest.Place{Name: "Fort2", Label: "Fort of Wizards", X: 160, Y: 16 * 180}, forgetest.Place{Name: "Plains Town", Label: "Ox", X: 460, Y: 16 * 178}, forgetest.Place{Name: "White Castle", Label: "White Castle", X: 100, Y: 16 * 170})))
+	wait(`/1,234 gold/.test(document.querySelector('[role=status]').textContent)`)
+	js(`window.confirm=()=>true`)
+	click("Play on with this character")
+	at("/adventure", `document.querySelector('.world')`)
+	wait(`/Enter Fort of Wizards/.test(document.querySelector('.enter').textContent)`)
+	js(`document.querySelector('.enter').click()`)
+	wait(`document.querySelector('.under .floorname')`)
+	time.Sleep(time.Second)
+	shot("dungeon")
+	// Up the hall to whoever has something to say, as the pages would tell the server.
+	js(`(async()=>{const p=b=>fetch('/api/adventure/dungeon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+		const a=await p({do:'look'}),d=a.out.scene.things.find(t=>t.kind==='dialog');for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,1000));await p({do:'walk',x:234,y:d.y+d.h+4})}
+		const b=await p({do:'touch',id:d.id,x:234,y:d.y+d.h+4});window.said=JSON.stringify(b)})();1`)
+	wait(`window.said`)
+	reload()
+	wait(`document.querySelector('.speech:not([hidden]) button')`)
+	time.Sleep(500 * time.Millisecond)
+	shot("dungeon-speech")
+	for range 8 {
+		if js(`!!document.querySelector('.speech:not([hidden]) button')`) != "true" {
+			break
+		}
+		js(`document.querySelector('.speech button').click()`)
+		time.Sleep(500 * time.Millisecond)
+	}
+	js(`(()=>{const f=t=>dispatchEvent(new KeyboardEvent(t,{key:'ArrowUp'}));f('keydown');window.walking=setInterval(()=>f('keydown'),200);return 1})()`)
+	wait(`document.querySelector('.speech:not([hidden])')||location.pathname.startsWith('/game/')`)
+	js(`clearInterval(window.walking);dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowUp'}));1`)
+	time.Sleep(500 * time.Millisecond)
+	shot("dungeon-talk")
+	fmt.Println("met in the dungeon:", js(`document.querySelector('.speech')?.textContent||location.pathname`))
+	// Whoever is talking gets the first answer; then the closest enemy is looked for.
+	for range 8 {
+		if js(`!!document.querySelector('.speech:not([hidden]) button')`) != "true" {
+			break
+		}
+		js(`document.querySelector('.speech button').click()`)
+		time.Sleep(500 * time.Millisecond)
+	}
+	js(`fetch('/api/adventure/dungeon',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"do":"look"}'}).then(r=>r.json()).then(async a=>{const f=a.out?.scene?.things.find(t=>t.kind==='enemy'&&!t.still);const p=(u,b)=>fetch('/api/adventure/'+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});if(f){await p('dungeon',{do:'touch',id:f.id});await p('duel',{thing:f.id})}window.set=1});1`)
+	wait(`window.set||location.pathname.startsWith('/game/')`)
+	reload()
+	at("/game/", `document.querySelector('.prompt')`)
+	duel("dungeon-duel")
+	wait(`document.querySelector('.world')`)
+	time.Sleep(time.Second)
+	shot("dungeon-after")
+	js(`document.querySelector('dialog')?.close()`)
+	if js(`!!document.querySelector('.under')`) == "true" {
+		click("Leave")
+		wait(`document.querySelector('.world')&&!document.querySelector('.under')`)
+	}
+	shot("dungeon-left")
+}
+
+// bring picks a file on the page for a saved game of Forge.
+func bring(file []byte) {
+	js(fmt.Sprintf(`(()=>{const d=new DataTransfer();d.items.add(new File([Uint8Array.from(atob('%s'),c=>c.charCodeAt(0))],'1.sav'));const i=document.querySelector('#save');i.files=d.files;i.dispatchEvent(new Event('change'));return 1})()`, base64.StdEncoding.EncodeToString(file)))
 }
 
 // broughtOver replaces the adventure with a saved game of Forge, and turns to another of its decks.
@@ -609,12 +682,9 @@ func broughtOver() {
 	at("/", `document.querySelector('.home')?.textContent.includes('Continue your adventure')`)
 	click("Import from Forge")
 	wait(`document.querySelector('#save')`)
-	send := func(file []byte) {
-		js(fmt.Sprintf(`(()=>{const d=new DataTransfer();d.items.add(new File([Uint8Array.from(atob('%s'),c=>c.charCodeAt(0))],'1.sav'));const i=document.querySelector('#save');i.files=d.files;i.dispatchEvent(new Event('change'));return 1})()`, base64.StdEncoding.EncodeToString(file)))
-	}
-	send([]byte("not a save"))
+	bring([]byte("not a save"))
 	wait(`/not a saved game/.test(document.querySelector('[role=status]').textContent)`)
-	send(forgetest.Save("quick save", map[string]any{
+	bring(forgetest.Save("quick save", map[string]any{
 		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 7, "isFemale": false, "gold": 1234, "shards": 56, "life": 9, "maxLife": 12,
 		"cards":     []string{"4 Shock|FDN|[12]", "2 Lightning Bolt|A25|[141]", "2 No Such Card|XXX|[1]"},
 		"deckCount": 2, "selectedDeckIndex": 1, "deckName": "Burn", "deckCards": []string{"4 Shock|FDN|[12]", "2 No Such Card|XXX|[1]", "40 Mountain|FDN|[280]"},

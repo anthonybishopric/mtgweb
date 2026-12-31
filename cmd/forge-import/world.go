@@ -263,6 +263,8 @@ func importWorld(res, out string, names map[string]bool) {
 		w.Enemies[name] = x
 		return true
 	}
+	dungeonFolk(res, adv, k, &w, add)
+	tints(out, adv)
 	for i, c := range []string{"colorless", "white", "blue", "black", "red", "green"} {
 		var b struct {
 			StartPointX, StartPointY, NoiseWeight, DistWeight, Width, Height float64

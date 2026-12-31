@@ -4,7 +4,7 @@
 import { h, api, guard, toast, dialog, calm } from './util.js';
 
 let sheets = null; // Forge's sprites, if they have been imported
-async function loadArt() {
+export async function loadArt() {
   if (sheets) return sheets;
   sheets = {};
   try {
@@ -13,7 +13,7 @@ async function loadArt() {
   } catch { /* the map is drawn with plain shapes instead */ }
   return sheets;
 }
-function image(sheet) {
+export function image(sheet) {
   const s = sheets[sheet];
   if (!s) return null;
   if (!s.image) { s.image = new Image(); s.image.src = '/forge-art/' + s.img; }
@@ -26,9 +26,9 @@ const TREES = ['WasteTree', 'PlainsTree', 'IslandTree', 'SwampTree', 'MountainTr
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
 /** Mixes tile coordinates into a repeatable number, so scenery needs no storage. */
-const mix = (x, y, s) => { let n = Math.imul(x * 73856093 ^ y * 19349663 ^ s * 83492791, 0x5bd1e995); n ^= n >>> 15; return (Math.imul(n, 0x27d4eb2d) >>> 0) / 4294967296; };
+export const mix = (x, y, s) => { let n = Math.imul(x * 73856093 ^ y * 19349663 ^ s * 83492791, 0x5bd1e995); n ^= n >>> 15; return (Math.imul(n, 0x27d4eb2d) >>> 0) / 4294967296; };
 
-export async function overworld(root, { onDuel, onTown, onDeck, onItems, onMenu }) {
+export async function overworld(root, { onDuel, onTown, onDungeon, onDeck, onItems, onMenu }) {
   await loadArt();
   const world = await api('adventure');
   const T = world.tile, N = world.size;
@@ -119,21 +119,7 @@ export async function overworld(root, { onDuel, onTown, onDeck, onItems, onMenu 
     if (fr) { const [sx, sy, sw, sh] = fr[Math.floor(mix(x, y, 11) * fr.length)]; g.drawImage(decor, sx, sy, sw, sh, px + (T - sw) / 2, py + T - sh, sw, sh); }
   }
 
-  function sprite(sheet, anim, x, y, time, opts = {}) {
-    const img = image(sheet), f = sheets[sheet]?.f;
-    const fr = f && (f[anim] || f[anim.replace(/^(Walk|Idle).*/, '$1')] || f.Idle || Object.values(f)[0]);
-    if (!img || !fr) {
-      c.fillStyle = opts.color || '#f2b632';
-      c.beginPath(); c.arc(x, y - 5, 6, 0, 7); c.fill();
-      return;
-    }
-    const [sx, sy, w, ht] = fr[Math.floor(time / 160) % fr.length];
-    c.save();
-    c.translate(Math.round(x), Math.round(y));
-    if (opts.flip) c.scale(-1, 1);
-    c.drawImage(img, sx, sy, w, ht, -w / 2, -ht + 3, w, ht);
-    c.restore();
-  }
+  const sprite = (...a) => figure(c, ...a);
 
   const spot = p => [(p.x + 0.5) * T, (p.y + 0.5) * T];
 
@@ -165,7 +151,6 @@ export async function overworld(root, { onDuel, onTown, onDeck, onItems, onMenu 
     c.font = 'bold 9px ui-monospace, monospace'; c.textAlign = 'center';
     for (const r of roam.values()) if (r.chase) { c.fillStyle = '#16242b'; c.fillRect(r.x - 3, r.y - 27, 6, 10); c.fillStyle = '#ffd75e'; c.fillText('!', r.x, r.y - 19); }
     // With the right amulet, what each enemy plays.
-    const DYE = { W: '#f8f3d6', U: '#3b8fd9', B: '#3a3340', R: '#d9442f', G: '#3a9a4f' };
     if (world.sight) for (const r of roam.values()) [...(r.color || 'C')].forEach((l, i, a) => {
       c.fillStyle = DYE[l] || '#b9b4ad'; c.strokeStyle = '#16242b'; c.lineWidth = 0.6;
       c.beginPath(); c.arc(r.x + (i - (a.length - 1) / 2) * 5, r.y + 7, 2, 0, 7); c.fill(); c.stroke();
@@ -235,9 +220,8 @@ export async function overworld(root, { onDuel, onTown, onDeck, onItems, onMenu 
     const p = shown.find(p => { const [x, y] = spot(p); return Math.hypot(x - hero.x, y - hero.y) < 30; }) || null;
     if (p !== near) {
       near = p;
-      enter.hidden = !p || !!(p.boss && save.beaten?.includes(p.boss));
-      enter.disabled = p?.kind === 'dungeon';
-      if (p) enter.textContent = enter.disabled ? `${p.name} is still closed` : p.boss ? `Challenge ${p.boss} (E)` : `Enter ${p.name} (E)`;
+      enter.hidden = !p;
+      if (p) enter.textContent = `Enter ${p.name} (E)`;
     }
   }
 
@@ -292,15 +276,15 @@ export async function overworld(root, { onDuel, onTown, onDeck, onItems, onMenu 
   }
 
   const visit = guard(async () => {
-    if (!near || busy || enter.hidden || enter.disabled) return;
+    if (!near || busy || enter.hidden) return;
     busy = true;
     try {
       const s = (await api('adventure/move', { x: hero.x, y: hero.y })).save;
-      if (!near.boss) { const p = near; leave(() => onTown(p)); return; }
-      take(s);
       const p = near;
-      const d = dialog(h('h2', null, p.name), h('p', null, `${p.boss} rules this land. Win here and the castle is cleared for good, with the best rewards in the region. Expect a much harder fight than anything on the road.`),
-        h('div.buttons', null, h('button.main', { type: 'button', onclick: () => { d.close(); fight(-1); } }, 'Challenge'), h('button.quiet', { type: 'button', onclick: () => d.close() }, 'Not yet')));
+      if (p.kind === 'town' || p.kind === 'capital') { leave(() => onTown(p)); return; }
+      take(s);
+      await api('adventure/dungeon', { do: 'enter' });
+      leave(onDungeon);
     } finally { busy = false; }
   });
 
@@ -342,18 +326,43 @@ export async function overworld(root, { onDuel, onTown, onDeck, onItems, onMenu 
 
   take(save);
   requestAnimationFrame(frame);
-  if (save.reward) reward(save.reward);
+  if (save.reward) spoils(save.reward).then(() => api('adventure/seen', {})).catch(() => {});
 
-  async function reward(r) {
-    const { fetchFaces, cardButton } = await import('./cards.js');
-    await fetchFaces(r.cards || []);
-    const d = dialog(h('h2', null, r.won ? `You beat ${r.enemy}` : `${r.enemy} won`),
-      h('p', null, r.won ? `You take ${r.gold} gold${r.cards ? ' and these cards' : ''}.${r.boss ? ' Your life total grows by 5.' : ''}` : `You lose ${-r.gold} gold and wake up in town, rested.`),
-      (r.shards > 0 || r.life > 0 || r.items) && h('p', null, 'You also get ' + new Intl.ListFormat('en').format([r.shards > 0 && `${r.shards} mana shard${r.shards > 1 ? 's' : ''}`, r.life > 0 && `${r.life} more life for good`, ...(r.items || [])].filter(Boolean)) + '.'),
+  return stop;
+}
+
+/** Draws somebody, or a dot while there are no pictures of them. */
+export function figure(c, sheet, anim, x, y, time, opts = {}) {
+  const img = image(sheet), f = sheets[sheet]?.f;
+  const fr = f && (f[anim] || f[anim.replace(/^(Walk|Idle).*/, '$1')] || f.Idle || Object.values(f)[0]);
+  if (!img || !fr) {
+    c.fillStyle = opts.color || '#f2b632';
+    c.beginPath(); c.arc(x, y - 5, 6, 0, 7); c.fill();
+    return;
+  }
+  const [sx, sy, w, ht] = fr[Math.floor(time / 160) % fr.length];
+  c.save();
+  c.translate(Math.round(x), Math.round(y));
+  if (opts.flip) c.scale(-1, 1);
+  c.drawImage(img, sx, sy, w, ht, -w / 2, -ht + 3, w, ht);
+  c.restore();
+}
+
+export const DYE = { W: '#f8f3d6', U: '#3b8fd9', B: '#3a3340', R: '#d9442f', G: '#3a9a4f' };
+
+/** Shows what a duel or a find has brought, until the player has seen it. */
+export async function spoils(r, title) {
+  const { fetchFaces, cardButton } = await import('./cards.js');
+  await fetchFaces(r.cards || []);
+  const list = l => new Intl.ListFormat('en').format(l.filter(Boolean));
+  const more = [title && r.gold > 0 && `${r.gold} gold`, r.shards > 0 && `${r.shards} mana shard${r.shards > 1 ? 's' : ''}`, r.life > 0 && `${r.life} more life for good`, ...(r.items || [])];
+  await new Promise(done => {
+    const d = dialog(h('h2', null, title || (r.won ? `You beat ${r.enemy}` : `${r.enemy} won`)),
+      !title && h('p', null, r.won ? `You take ${r.gold} gold${r.cards ? ' and these cards' : ''}.${r.boss ? ' Your life total grows by 5.' : ''}` : `You lose ${-r.gold} gold and wake up in town, rested.`),
+      more.some(Boolean) && h('p', null, (title ? 'You get ' : 'You also get ') + list(more) + '.'),
       r.broke && h('p', null, `Your ${r.broke} cracked. It does nothing until you repair it, under Items.`),
       h('div.grid', null, ...(r.cards || []).map(n => cardButton(n))),
       h('div.buttons', null, h('button.main', { type: 'button', onclick: () => d.close() }, 'Continue')));
-    api('adventure/seen', {}).catch(() => {});
-  }
-  return stop;
+    d.addEventListener('close', done);
+  });
 }

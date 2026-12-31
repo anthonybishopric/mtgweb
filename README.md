@@ -201,7 +201,7 @@ Companions are not supported. To add another cube, or bring one up to date:
   determined player can read its hand or make it play badly. The server only
   guarantees that its moves are legal. Do not rank results against it.
 - A guest is a browser cookie, and cannot be recovered.
-- Forge's dungeons, quests and items are not ported.
+- Forge's quests are not ported. Its dungeons are read from Forge's own maps; a text in one that is not valid JSON is left out, and `cmd/forge-import` names it.
 
 ## Test
 

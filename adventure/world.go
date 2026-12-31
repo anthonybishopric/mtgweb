@@ -18,7 +18,12 @@ type Data struct {
 	Enemies  map[string]Enemy
 	Starters map[string][]string
 	Heroes   []string
+	Decks    map[string][]string // of enemies in dungeons that have another one there, by Forge's file
+	Sites    [][]Site            `json:"-"` // the dungeons that each biome can have
 }
+
+// Site is a kind of dungeon.
+type Site struct{ Type, Name string }
 
 type Biome struct {
 	Name, Color, Tileset, Boss string
@@ -209,6 +214,20 @@ func Generate(d *Data, seed uint64) *World {
 		}
 		for range 5 {
 			place("town", i, 9, false)
+		}
+	}
+	// Dungeons come last, with luck of their own: worlds that were made before there were any keep the rest.
+	r = rand.New(rand.NewPCG(seed, 8))
+	for i, sites := range d.Sites {
+		for n, k := range r.Perm(len(sites)) {
+			if n == 7 {
+				break
+			}
+			had := len(w.Places)
+			if place("dungeon", i, 6, false); len(w.Places) > had {
+				p := &w.Places[had]
+				p.Type, p.Name = sites[k].Type, sites[k].Name
+			}
 		}
 	}
 	return w

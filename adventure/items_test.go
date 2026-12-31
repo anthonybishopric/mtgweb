@@ -50,6 +50,8 @@ func flat() (*Data, *World, *Kit) {
 
 type noCards struct{}
 
+func (noCards) Find(forge.Reward) []string { return []string{"Bear"} }
+
 func (noCards) Rarity(string) string { return "C" }
 func (noCards) Pool(string) []string { return []string{"Bear"} }
 func hero(names ...string) *Save {

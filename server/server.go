@@ -158,6 +158,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/adventure/town", s.adventure(s.doTown))
 	m.HandleFunc("POST /api/adventure/deck", s.adventure(s.doDeck))
 	m.HandleFunc("POST /api/adventure/items", s.adventure(s.doItems))
+	m.HandleFunc("POST /api/adventure/dungeon", s.adventure(s.doDungeon))
 	m.HandleFunc("POST /api/adventure/seen", s.adventure(func(a *acting, _ json.RawMessage) (any, error) { a.save.Reward = nil; return nil, nil }))
 	m.HandleFunc("GET /api/sets", s.user(s.handleSets))
 	m.HandleFunc("GET /api/cubes", s.user(s.handleCubes))

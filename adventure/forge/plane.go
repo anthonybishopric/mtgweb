@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"path"
 	"strings"
+	"sync"
 )
 
 // Plane is a world of the adventure mode: a folder of Forge's files, with one that
@@ -13,9 +14,11 @@ import (
 type Plane struct {
 	fs   fs.FS
 	Name string
+	// What many maps share: sets of tiles and templates, by name.
+	shared sync.Map
 }
 
-func Open(files fs.FS, name string) *Plane { return &Plane{files, name} }
+func Open(files fs.FS, name string) *Plane { return &Plane{fs: files, Name: name} }
 
 // File reads a file by the path that Forge's own files use for it.
 func (p *Plane) File(name string) ([]byte, error) {
@@ -106,6 +109,9 @@ type Reward struct {
 	ItemName, CardName string
 	ItemNames          []string
 	Colors, Rarity     []string
+	// Which cards, of a random one.
+	Editions, SubTypes, SuperTypes, CardTypes []string
+	CardUnion                                 []Reward // any of these
 }
 
 // Shops are what each kind of shop sells.

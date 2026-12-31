@@ -13,6 +13,7 @@ import { admin, adminDraft, adminBrew } from './admin.js';
 import { quitGame, quitLobby, quitPod, withQuit } from './quit.js';
 import { duel } from './duel.js';
 import { overworld } from './map.js';
+import { dungeon } from './dungeon.js';
 import { start, render, go, leave, here } from './router.js';
 
 let config = {};
@@ -206,7 +207,9 @@ async function map({ screen, onLeave }) {
   screen(box);
   const { save } = await api('adventure');
   if (save.duel) { await go('/game/' + save.duel.game, { replace: true, back: '/adventure' }); return; } // it has to be finished first
-  onLeave(await overworld(box, { onDuel: id => go('/game/' + id, { back: '/adventure' }), onTown: () => go('/adventure/town'), onDeck: () => go('/adventure/deck'), onItems: () => go('/adventure/items'), onMenu: () => leave('/') }));
+  const again = () => go('/adventure', { replace: true });
+  const to = { onDuel: id => go('/game/' + id, { back: '/adventure' }), onDeck: () => go('/adventure/deck'), onItems: () => go('/adventure/items'), onMenu: () => leave('/') };
+  onLeave(save.inside ? await dungeon(box, { ...to, onWorld: again }) : await overworld(box, { ...to, onTown: () => go('/adventure/town'), onDungeon: again }));
 }
 
 function game({ screen, onLeave }, id) {

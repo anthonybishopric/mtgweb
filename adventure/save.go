@@ -1,6 +1,7 @@
 package adventure
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"hash/fnv"
@@ -9,42 +10,49 @@ import (
 	"slices"
 	"strings"
 	"time"
+
+	"github.com/anthonybishopric/mtgweb/adventure/forge"
 )
 
 // Cards is what the adventure needs to know about cards.
 type Cards interface {
 	Rarity(name string) string   // C, U, R, M, or L for a basic land
 	Pool(colors string) []string // cards of those colours, for shops and rewards
+	Find(forge.Reward) []string  // all cards that a reward can be
 }
 
 // Save is one player's adventure.
 type Save struct {
-	Seed   uint64         `json:"seed"`
-	Own    bool           `json:"own,omitempty"` // the world is from Forge, and not made from the seed
-	Hero   string         `json:"hero"`
-	Name   string         `json:"name,omitempty"` // the character's, if it has one of its own
-	X      float64        `json:"x"`
-	Y      float64        `json:"y"`
-	Life   int            `json:"life"`
-	Max    int            `json:"max"`
-	Gold   int            `json:"gold"`
-	Shards int            `json:"shards,omitempty"`
-	Cards  map[string]int `json:"cards"` // everything owned, the deck included
-	Deck   []string       `json:"deck"`  // the one in use
-	Decks  []Deck         `json:"decks,omitempty"`
-	Pick   int            `json:"pick,omitempty"` // which of Decks that is
-	Items  []Item         `json:"items,omitempty"`
-	Magic  []Magic        `json:"magic,omitempty"`
-	Lacks  map[string]int `json:"lacks,omitempty"` // cards brought from Forge that are not here yet
-	Roam   []Roamer       `json:"roam"`
-	NextID int            `json:"next"`
-	Beaten []string       `json:"beaten"` // bosses
-	Wins   int            `json:"wins"`
-	Losses int            `json:"losses"`
-	Bought map[string]int `json:"bought,omitempty"` // shop slots already taken
-	Moved  time.Time      `json:"moved"`
-	Duel   *Duel          `json:"duel,omitempty"`
-	Reward *Reward        `json:"reward,omitempty"` // of the last duel, until it is seen
+	Seed     uint64           `json:"seed"`
+	Own      bool             `json:"own,omitempty"` // the world is from Forge, and not made from the seed
+	Hero     string           `json:"hero"`
+	Name     string           `json:"name,omitempty"` // the character's, if it has one of its own
+	X        float64          `json:"x"`
+	Y        float64          `json:"y"`
+	Life     int              `json:"life"`
+	Max      int              `json:"max"`
+	Gold     int              `json:"gold"`
+	Shards   int              `json:"shards,omitempty"`
+	Cards    map[string]int   `json:"cards"` // everything owned, the deck included
+	Deck     []string         `json:"deck"`  // the one in use
+	Decks    []Deck           `json:"decks,omitempty"`
+	Pick     int              `json:"pick,omitempty"` // which of Decks that is
+	Items    []Item           `json:"items,omitempty"`
+	Magic    []Magic          `json:"magic,omitempty"`
+	Inside   *Inside          `json:"inside,omitempty"`
+	Done     map[string]*Done `json:"done,omitempty"`     // by place and map
+	Flags    map[string]int   `json:"flags,omitempty"`    // of quests
+	Blessing *forge.Effect    `json:"blessing,omitempty"` // for the next duel
+	Lacks    map[string]int   `json:"lacks,omitempty"`    // cards brought from Forge that are not here yet
+	Roam     []Roamer         `json:"roam"`
+	NextID   int              `json:"next"`
+	Beaten   []string         `json:"beaten"` // bosses
+	Wins     int              `json:"wins"`
+	Losses   int              `json:"losses"`
+	Bought   map[string]int   `json:"bought,omitempty"` // shop slots already taken
+	Moved    time.Time        `json:"moved"`
+	Duel     *Duel            `json:"duel,omitempty"`
+	Reward   *Reward          `json:"reward,omitempty"` // of the last duel, until it is seen
 }
 
 // Roamer is an enemy walking the map.
@@ -64,7 +72,8 @@ type Roamer struct {
 type Duel struct {
 	Game  string `json:"game"`
 	Enemy string `json:"enemy"`
-	Roam  int    `json:"roam"` // -1 for a boss
+	Roam  int    `json:"roam"`
+	Foe   *Foe   `json:"foe,omitempty"` // somebody in a dungeon
 }
 
 type Reward struct {
@@ -78,6 +87,7 @@ type Reward struct {
 	Life   int      `json:"life,omitempty"`
 	Items  []string `json:"items,omitempty"`
 	Broke  string   `json:"broke,omitempty"`
+	kept   int      // how many of Cards the player has got already
 }
 
 const (
@@ -108,7 +118,7 @@ func New(d *Data, seed uint64, starter, hero string) (*Save, error) {
 // Move walks the player towards x, y. The browser moves the hero itself and
 // reports where it got to; this holds it to the walking speed and dry land.
 func (s *Save) Move(d *Data, w *World, k *Kit, x, y float64, now time.Time) {
-	if s.Duel != nil || math.IsNaN(x) || math.IsNaN(y) {
+	if s.Duel != nil || s.Inside != nil || math.IsNaN(x) || math.IsNaN(y) {
 		return
 	}
 	dt := min(max(now.Sub(s.Moved).Seconds(), 0)+.35, 6)
@@ -155,44 +165,36 @@ func (s *Save) populate(d *Data, w *World, r *rand.Rand) {
 	}
 }
 
-// Challenge picks who the player is fighting: a roaming enemy, or with roam -1
-// the boss of the castle they are standing at.
-func (s *Save) Challenge(d *Data, w *World, roam int, x, y float64) (name string, e Enemy, err error) {
-	if s.Duel != nil {
+// Challenge picks the roaming enemy that the player is fighting. Those in dungeons
+// have Opponent.
+func (s *Save) Challenge(d *Data, roam int) (name string, e Enemy, err error) {
+	if s.Duel != nil || s.Inside != nil {
 		return "", e, errors.New("you are already in a duel")
 	}
 	if len(s.Deck) < minDeck {
 		return "", e, fmt.Errorf("your deck needs at least %d cards", minDeck)
 	}
-	if roam >= 0 {
-		i := slices.IndexFunc(s.Roam, func(r Roamer) bool { return r.ID == roam })
-		if i < 0 {
-			return "", e, errors.New("that enemy is gone")
-		}
-		name = s.Roam[i].Enemy
-		return name, d.Enemies[name], nil
+	i := slices.IndexFunc(s.Roam, func(r Roamer) bool { return r.ID == roam })
+	if i < 0 {
+		return "", e, errors.New("that enemy is gone")
 	}
-	p := s.here(w)
-	if p == nil || p.Boss == "" {
-		return "", e, errors.New("there is no castle here")
-	}
-	if slices.Contains(s.Beaten, p.Boss) {
-		return "", e, errors.New("this castle has been cleared")
-	}
-	return p.Boss, d.Enemies[p.Boss], nil
+	name = s.Roam[i].Enemy
+	return name, d.Enemies[name], nil
 }
 
-func (s *Save) here(w *World) *Place {
+// here is the closest place within reach.
+func (s *Save) here(w *World) (best *Place) {
+	reach := sight * 1.5
 	for i := range w.Places {
 		p := &w.Places[i]
-		if p.Hidden || p.Kind == "dungeon" {
-			continue // there is no way in yet
+		if p.Hidden {
+			continue
 		}
-		if math.Hypot((float64(p.X)+.5)*Tile-s.X, (float64(p.Y)+.5)*Tile-s.Y) < sight*1.5 {
-			return p
+		if h := math.Hypot((float64(p.X)+.5)*Tile-s.X, (float64(p.Y)+.5)*Tile-s.Y); h < reach {
+			best, reach = p, h
 		}
 	}
-	return nil
+	return
 }
 
 // Town returns the town the player is in.
@@ -212,14 +214,18 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 	}
 	du := *s.Duel
 	e := d.Enemies[du.Enemy]
-	s.Duel = nil
+	s.Duel, s.Blessing = nil, nil
 	s.Roam = slices.DeleteFunc(s.Roam, func(r Roamer) bool { return r.ID == du.Roam })
-	r := &Reward{Won: won, Enemy: e.Name, Boss: du.Roam < 0}
+	r := &Reward{Won: won, Enemy: e.Name, Boss: d.rules(du.Enemy) && !slices.Contains(s.Beaten, du.Enemy)}
+	if du.Foe != nil {
+		r.Enemy = cmp.Or(du.Foe.Name, r.Enemy)
+	}
 	s.Reward = r
 	s.Shards, s.Magic = shards, nil
 	s.Moved = time.Now()
 	if !won {
 		s.Losses++
+		s.Leave()
 		r.Broke = s.crack(k, rand.IntN)
 		r.Gold = -s.Gold / 5
 		s.Gold += r.Gold
@@ -272,6 +278,9 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 	}
 	for _, c := range r.Cards {
 		s.Cards[c]++
+	}
+	if r.kept = len(r.Cards); du.Foe != nil {
+		s.beat(d, k, cards, du.Foe, r)
 	}
 }
 

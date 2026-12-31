@@ -181,6 +181,12 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .brings { display: flex; flex-wrap: wrap; gap: .4rem; }
 .enter { position: absolute; left: 50%; bottom: 2rem; translate: -50% 0; font-size: 1.05rem; padding: .7rem 1.2rem; }
 
+.under { background: #0b0d12; }
+.floorname { position: absolute; left: 10px; bottom: 1rem; max-width: min(24rem, 60vw); display: grid; gap: .15rem; background: var(--deep); padding: .5rem .8rem; pointer-events: none; } .floorname span { color: var(--dim); font-size: .85rem; }
+.under .knacks { bottom: auto; top: 5.5rem; }
+@media (max-width: 700px) { .under .knacks { top: 10rem; } }
+.speech { position: absolute; left: 50%; bottom: 1rem; translate: -50% 0; width: min(40rem, calc(100% - 20px)); max-height: 60%; overflow: auto; background: var(--deep); color: var(--text); padding: 1rem 1.2rem; } .speech h2 { margin: 0 0 .4rem; } .speech p { margin: 0 0 .8rem; white-space: pre-line; } .speech[hidden] { display: none; }
+
 /* decks */
 .decks { height: 100%; grid-template-rows: auto 1fr; } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; min-height: 0; } .cols section { display: flex; flex-direction: column; gap: .5rem; min-height: 0; } .cols h2 { margin: 0; } .decks section { overflow: auto; } .decks section > .cards { min-height: 12rem; }
 .cards { list-style: none; padding: 0; overflow: auto; display: grid; gap: 2px; align-content: start; } .cards li { display: flex; gap: 4px; } .cards li > button:first-child { flex: 1; display: grid; grid-template-columns: 2ch 1fr auto auto; gap: .6rem; text-align: left; background: var(--panel); padding: .35rem .6rem; box-shadow: none; border-left: 4px solid var(--k, #89979b); min-width: 0; }

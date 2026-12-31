@@ -21,7 +21,9 @@ type Kit struct {
 	Items  map[string]*forge.ItemData
 	Shops  map[string][]forge.Reward
 	Spoils map[string][]forge.Reward // of each enemy
-	Card   func(string) string       // the key of a card or token in Forge's data, or "" if it is not here
+	Sites  map[string]forge.Site
+	Floor  func(string) (*forge.Floor, error) // a map of a dungeon
+	Card   func(string) string                // the key of a card or token in Forge's data, or "" if it is not here
 }
 
 // Magic is something that wears off.
@@ -130,6 +132,9 @@ func (s *Save) working(k *Kit) (out []*forge.ItemData) {
 }
 
 func (s *Save) effects(k *Kit) (out []*forge.Effect) {
+	if s.Blessing != nil {
+		out = append(out, s.Blessing)
+	}
 	for _, d := range s.working(k) {
 		if d.Effect != nil {
 			out = append(out, d.Effect)
@@ -203,7 +208,7 @@ func (s *Save) under(kind string, now time.Time) bool {
 	return slices.ContainsFunc(s.Magic, func(m Magic) bool { return m.Kind == kind && now.Before(m.Until.Add(grace)) })
 }
 
-// Knack is something worn that can be used on the map.
+// Knack is something worn that can be used on the map, or in a dungeon.
 type Knack struct {
 	ID     string `json:"id"`
 	Name   string `json:"name"`
@@ -216,7 +221,7 @@ func (s *Save) Knacks(k *Kit) []Knack {
 	for _, slot := range Slots {
 		id := s.worn()[slot]
 		if x := s.item(id); x != nil && !x.Broken {
-			if d := k.Items[x.Name]; d != nil && d.UsableOnWorldMap && d.CommandOnUse != "" {
+			if d := k.Items[x.Name]; d != nil && (d.UsableOnWorldMap && s.Inside == nil || d.UsableInPoi && s.Inside != nil) && d.CommandOnUse != "" {
 				out = append(out, Knack{id, d.Name, d.Description, d.ShardsNeeded})
 			}
 		}
@@ -266,7 +271,7 @@ func (s *Save) Use(d *Data, w *World, k *Kit, id string, now time.Time) (*Used, 
 		if !ok {
 			return nil, fmt.Errorf("there is no %s in this world", to)
 		}
-		s.X, s.Y, s.Moved, s.Roam, s.Magic = x, y, now, nil, nil
+		s.Inside, s.X, s.Y, s.Moved, s.Roam, s.Magic = nil, x, y, now, nil, nil
 		s.populate(d, w, rand.New(rand.NewPCG(rand.Uint64(), 6)))
 		out.Text = "You are in " + name
 	case it.CommandOnUse == "remove enemy nearest":
@@ -425,29 +430,34 @@ func (s *Save) loot(k *Kit, enemy string, r *Reward) {
 		if x.AddMaxCount > 0 {
 			n += rand.IntN(x.AddMaxCount + 1)
 		}
-		switch x.Type {
-		case "shards":
-			r.Shards += n
-		case "life":
-			r.Life += n
-		case "item":
-			names := x.ItemNames
-			if len(names) == 0 {
-				names = []string{x.ItemName}
-			}
-			for range max(n, 1) {
-				name := names[rand.IntN(len(names))]
-				if d := k.Items[name]; d == nil || d.Unique && s.has(name) {
-					continue
-				}
-				s.Gain(name)
-				r.Items = append(r.Items, name)
-			}
-		}
+		s.take(k, x, n, r)
 	}
 	s.Shards += r.Shards
 	s.Max += r.Life
 	s.Life += r.Life
+}
+
+// take writes down n of a reward that is no card. Items go into the inventory at once.
+func (s *Save) take(k *Kit, x forge.Reward, n int, r *Reward) {
+	switch x.Type {
+	case "shards":
+		r.Shards += n
+	case "life":
+		r.Life += n
+	case "item":
+		names := x.ItemNames
+		if len(names) == 0 {
+			names = []string{x.ItemName}
+		}
+		for range max(n, 1) {
+			name := names[rand.IntN(len(names))]
+			if d := k.Items[name]; d == nil || d.Unique && s.has(name) {
+				continue
+			}
+			s.Gain(name)
+			r.Items = append(r.Items, name)
+		}
+	}
 }
 
 // About is an item as the pages show it.
