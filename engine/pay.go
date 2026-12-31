@@ -988,7 +988,7 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 			case "untapYType":
 				mine = mine && c.Tapped
 			}
-			if mine && (part.Filter == "Random" || part.Filter == "Hand" || part.Filter == "" || fl.card(g, id, rc)) {
+			if mine && !(z == Hand && id == g.lifting-1) && (part.Filter == "Random" || part.Filter == "Hand" || part.Filter == "" || fl.card(g, id, rc)) {
 				out = append(out, id)
 			}
 		}
@@ -1106,6 +1106,10 @@ func (c Cost) free() bool { return c.Mana.CMC() == 0 && c.Mana.X == 0 }
 
 // canPay tests a whole cost.
 func (g *Game) canPay(p, src int, c Cost, sp *spend) bool {
+	if sp != nil && sp.a == nil && g.S.Cards[src].Zone == Hand { // it will be on the stack
+		defer func(was int) { g.lifting = was }(g.lifting)
+		g.lifting = src + 1
+	}
 	if !g.canPayParts(p, src, c) {
 		return false
 	}
@@ -1139,8 +1143,8 @@ func (g *Game) pay(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref) {
 func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r receipt) {
 	rc := &rctx{src: g.ref(src), you: p}
 	name := g.name(src)
-	defer func(was int) { g.actor = was }(g.actor)
-	g.actor = p
+	defer func(was int, paying bool) { g.actor, g.paying = was, paying }(g.actor, g.paying)
+	g.actor, g.paying = p, true
 	r = g.payFor(p, src, c, cancel, sp)
 	if c.Tap {
 		g.tap(src)

@@ -123,7 +123,7 @@ Feed the Swarm; foe field Hangarback Walker; foe field Glorious Anthem; do > Han
 Frantic Search; me lib Shock*2; me field Forest; foe field Island; do; me grave Shock 2; me hand 0
 # Protection from everything prevents damage and forbids targets, not attacks or effects without a target.
 The One Ring; me field Command Tower; foe field Command Tower; foe hand Price of Progress; do The One Ring; foe do Price of Progress; me life 20; foe life 18
-The One Ring; me hand Shock; do The One Ring; cannot Shock > Ann
+The One Ring; foe hand Bump in the Night; do The One Ring; to foe main; cannot Bump in the Night
 # It is exiled however it leaves the stack.
 Faithless Looting; me grave Faithless Looting; me lib Shock*2; do Faithless Looting; me exile Faithless Looting
 Faithless Looting; me grave Faithless Looting; me hand Counterspell; push Faithless Looting; do Counterspell > Faithless Looting; me exile Faithless Looting
@@ -174,3 +174,141 @@ Polar Kraken; me field Polar Kraken + Forest*2; to upkeep ~ Pay; me field Forest
 Sheltering Ancient; me field Sheltering Ancient; foe field Grizzly Bears; to upkeep ~ Pay; Grizzly Bears is 3/3; to foe main; to upkeep ~ Pay; Grizzly Bears is 5/5; me field Sheltering Ancient
 Elephant Grass; me field Elephant Grass; to upkeep ~ Pay; me field Elephant Grass 0
 Jötun Owl Keeper; me field Jötun Owl Keeper + Savannah*3; to upkeep ~ Pay; to foe main; to upkeep ~ Pay; Jötun Owl Keeper counters AGE 2
+# With no card or a colorless one exiled, it makes no mana.
+Chrome Mox; poor; me hand Chrome Mox + Sol Ring + Savannah Lions; do Chrome Mox ~ No; cannot Savannah Lions
+# Any one color of a card with several, each time.
+Chrome Mox; poor; me hand Chrome Mox + Watchwolf + Savannah Lions + Llanowar Elves; do Chrome Mox ~ Yes ~ Watchwolf; can Savannah Lions; can Llanowar Elves; me exile Watchwolf
+# It only takes from generic mana.
+Herald's Horn; poor; me field Mountain + Sol Ring + Wastes; me hand Herald's Horn + Raging Goblin; do Herald's Horn ~ Goblin; can Raging Goblin
+Herald's Horn; poor; me field Mountain*2 + Sol Ring; me hand Herald's Horn + Goblin Piker; do Herald's Horn ~ Goblin; can Goblin Piker
+Herald's Horn; poor; me field Forest*2 + Sol Ring; me hand Herald's Horn + Grizzly Bears; do Herald's Horn ~ Goblin; cannot Grizzly Bears
+# Hybrid symbols count towards devotion, numbers and symbols in the text do not.
+Nykthos, Shrine to Nyx; poor; me field Nykthos, Shrine to Nyx + Boggart Ram-Gang + Mountain*2; do Nykthos, Shrine to Nyx: {2} ~ red; me pool RRR
+# The modes happen one after another.
+Austere Command; me field Grizzly Bears; foe field Air Elemental + Sol Ring; do > artifacts & 3 or less; me field Grizzly Bears 0; foe field Sol Ring 0; foe field Air Elemental
+# Permanents that come later do not gain indestructible.
+Boros Charm; me field Hill Giant; me hand Grizzly Bears; do > indestructible; do Grizzly Bears; Hill Giant has Indestructible; Grizzly Bears lacks Indestructible
+# From the hand, a commander costs no tax, and adds none.
+Command Beacon; poor; me commander Isamaru, Hound of Konda; me field Command Beacon + Plains; do Command Beacon: {T}, ; me hand Isamaru, Hound of Konda; can Isamaru
+# Without a commander there, nothing happens.
+Command Beacon; me field Command Beacon; do Command Beacon: {T}, ; me grave Command Beacon; me hand 0
+# Each color, but not colorless.
+Akroma's Will; me field Hill Giant; me hand Murder + Scour from Existence; do > protection; cannot Murder; can Scour from Existence
+# The modes happen in the order written.
+Farewell; me field Hill Giant + Sol Ring; foe grave Shock; do > artifacts & creatures & graveyards; me field Hill Giant 0; me field Sol Ring 0; foe exile Shock
+# Two of them make four of one.
+Doubling Season; me field Doubling Season*2; me hand Raise the Alarm; do Raise the Alarm; me tokens 8
+# What enters with counters enters with twice as many, but loyalty paid as a cost is not doubled.
+Doubling Season; me field Doubling Season; me hand Jace Beleren; do Jace Beleren; Jace Beleren counters LOYALTY 6; do Jace Beleren: [+2]; Jace Beleren counters LOYALTY 8
+Doubling Season; me field Doubling Season; me hand Walking Ballista; do Walking Ballista > 2; Walking Ballista is 4/4
+# Tokens that enter attacking are doubled as such.
+Doubling Season; me field Doubling Season + Hero of Bladehold; attack; foe life 13
+# Each one adds one, also as a creature enters.
+Hardened Scales; me field Hardened Scales*2; me hand Walking Ballista; do Walking Ballista > 1; Walking Ballista is 3/3
+Hardened Scales; me field Hardened Scales + Grizzly Bears; me hand Battlegrowth; do Battlegrowth > Grizzly Bears; Grizzly Bears is 4/4
+# The controller of the creature chooses the order.
+Hardened Scales; me field Hardened Scales + Doubling Season; me hand Walking Ballista; do Walking Ballista > 1 ~ Hardened; Walking Ballista is 4/4
+# The token may be older than it, and be gone.
+Idol of Oblivion; me hand Idol of Oblivion + Raise the Alarm; do Raise the Alarm; do Idol of Oblivion; can Idol of Oblivion: {T}: Draw
+Idol of Oblivion; me field Idol of Oblivion; cannot Idol of Oblivion: {T}: Draw
+# A copy of a spell counts as well.
+Storm-Kiln Artist; me field Storm-Kiln Artist; me hand Shock + Twincast; push Shock > Bob; do Twincast > Shock ~ No; me tokens 3; foe life 16
+# There is a token for a creature that is not destroyed, and none without a legal target.
+Stroke of Midnight; foe field Darksteel Myr; do > Darksteel Myr; foe tokens 1; foe field Darksteel Myr
+Stroke of Midnight; foe field Grizzly Bears; me hand Swords to Plowshares; push Stroke of Midnight > Grizzly Bears; do Swords > Grizzly Bears; foe tokens 0
+Rapid Hybridization; foe field Darksteel Myr; do > Darksteel Myr; foe tokens 1; foe field Darksteel Myr
+Rapid Hybridization; foe field Grizzly Bears; me hand Swords to Plowshares; push Rapid Hybridization > Grizzly Bears; do Swords > Grizzly Bears; foe tokens 0
+Pongify; foe field Darksteel Myr; do > Darksteel Myr; foe tokens 1; foe field Darksteel Myr
+Pongify; foe field Grizzly Bears; me hand Swords to Plowshares; push Pongify > Grizzly Bears; do Swords > Grizzly Bears; foe tokens 0
+# Exactly one creature is sacrificed.
+Village Rites; cannot Village Rites
+Village Rites; me field Grizzly Bears*2; do > Grizzly Bears; me field Grizzly Bears 1; me hand 2
+# Every land with the type counts.
+Cabal Coffers; poor; me field Cabal Coffers + Watery Grave + Swamp + Sol Ring + Urborg, Tomb of Yawgmoth; do Cabal Coffers: {2}; me pool BBBB
+# One color of the legendary creatures, not all, and nothing without one.
+Mox Amber; poor; me field Mox Amber + Thrasios, Triton Hero; me hand Llanowar Elves + Savannah Lions; can Llanowar Elves; cannot Savannah Lions
+Mox Amber; poor; me field Mox Amber + Grizzly Bears; me hand Llanowar Elves; cannot Llanowar Elves
+Mox Amber; poor; me field Mox Amber + Kozilek, Butcher of Truth; me hand Sol Ring; cannot Sol Ring
+# Once for each creature.
+Impact Tremors; me field Impact Tremors; me hand Raise the Alarm; do Raise the Alarm; foe life 18
+# Counters of both kinds go in pairs.
+Karn's Bastion; me field Grizzly Bears; me hand Battlegrowth + Puncture Bolt; do Battlegrowth > Grizzly Bears; do Puncture Bolt > Grizzly Bears; Grizzly Bears is 2/2; Grizzly Bears damage 1; Grizzly Bears counters P1P1 0
+# Discarding to pay a cost is no effect.
+Library of Leng; me field Library of Leng; me hand Thrill of Possibility + Forest; do Thrill; me grave Forest
+Library of Leng; me field Library of Leng; me lib Island*2; me hand Faithless Looting + Forest; do Faithless ~ Yes ~ Forest; me grave Forest 0
+# The counter that a Saga gets each turn is from the rules, not an effect.
+Doubling Season; me field Doubling Season; me hand The Eldest Reborn; do The Eldest Reborn; The Eldest Reborn counters LORE 2; to foe main; me tokens 0
+Doubling Season; me field Doubling Season; me hand Rite of Belzenlok; me lib Swamp*5; do Rite of Belzenlok; Rite of Belzenlok counters LORE 2; me tokens 8
+Doubling Season; me field Doubling Season; me hand Song of Freyalise; do Song of Freyalise; Song of Freyalise counters LORE 2
+Doubling Season; me field Doubling Season; me hand Medomai's Prophecy; do Medomai's Prophecy ~ Forest; Medomai's Prophecy counters LORE 2; to main ~ Forest; Medomai's Prophecy counters LORE 3
+# Without protection's leave it cannot stay on the creature, which is sacrificed.
+Animate Dead; me grave White Knight; do > White Knight; me grave White Knight; me grave Animate Dead
+# It finds the card in any graveyard, also one with shroud, and the creature goes when it does.
+Animate Dead; foe grave Hill Giant; me hand Disenchant; do > Hill Giant; me field Hill Giant; Hill Giant is 2/3; do Disenchant > Animate Dead; foe grave Hill Giant
+Animate Dead; foe grave Argothian Enchantress; do > Argothian Enchantress; me field Argothian Enchantress
+# If it is gone as its ability resolves, the creature does not come.
+Animate Dead; foe grave Hill Giant; me hand Disenchant; push Animate Dead > Hill Giant; wait; wait; do Disenchant > Animate Dead; foe grave Hill Giant; me field Hill Giant 0
+# It can be the target of a spell that would counter it, whose other effects still happen.
+Dovin's Veto; me hand Dovin's Veto + Shock + Swan Song; push Shock > Bob; push Dovin's Veto > Shock; do Swan Song > Dovin's Veto; foe life 20; me tokens 1
+# A land must be sacrificed.
+Crop Rotation; cannot Crop Rotation
+Crop Rotation; me field Forest*2; me lib Cabal Coffers; do > Forest ~ Cabal Coffers; me field Forest 1; Cabal Coffers untapped
+# It resolves before the spell, and also if that is countered.
+Beast Whisperer; me field Beast Whisperer; me hand Grizzly Bears + Counterspell; push Grizzly Bears; do Counterspell > Grizzly Bears; me grave Grizzly Bears; me hand 1
+# The additional mana is nothing the land could make.
+Wild Growth; poor; me field Forest + Reflecting Pool; me hand Wild Growth; do Wild Growth > Forest; Reflecting Pool untapped
+# A card must be discarded.
+Thrill of Possibility; cannot Thrill of Possibility
+# For each other creature that dies at the same time.
+Pitiless Plunderer; me field Pitiless Plunderer + Grizzly Bears*2; me hand Damnation; do Damnation; me tokens 2
+Zulaport Cutthroat; me field Zulaport Cutthroat + Grizzly Bears*2; me hand Damnation; do Damnation; foe life 17; me life 23
+Blood Artist; me field Blood Artist + Grizzly Bears; foe field Hill Giant; me hand Damnation; do Damnation ~ Bob; foe life 17; me life 23
+Morbid Opportunist; me field Morbid Opportunist + Grizzly Bears*2; me hand Damnation; do Damnation; me hand 1
+# In response to looking, one can draw a card with it.
+Sensei's Divining Top; me field Sensei's Divining Top; me lib Forest + Island; do Sensei's Divining Top: {T}; me hand 1; me hand Island; me field Sensei's Divining Top 0
+# It leaves the colored mana to be paid.
+The Great Henge; poor; me field Forest*2 + Ghalta, Primal Hunger; can The Great Henge
+The Great Henge; poor; me field Plains*2 + Ghalta, Primal Hunger; cannot The Great Henge
+# A card is drawn also if the counter cannot be put on.
+The Great Henge; me field The Great Henge; me hand Grizzly Bears + Murder; push Grizzly Bears; pass; me hand 2; Grizzly Bears is 3/3
+# Riot twice gives two counters, or one and haste.
+Rhythm of the Wild; me field Rhythm of the Wild*2; me hand Hill Giant; do Hill Giant ~ counter; Hill Giant is 5/5
+Rhythm of the Wild; me field Rhythm of the Wild; me hand Hill Giant + Disenchant; do Hill Giant ~ haste; do Disenchant > Rhythm of the Wild; Hill Giant has Haste; Hill Giant is 3/3
+# A token is not affected.
+Rhythm of the Wild; me field Rhythm of the Wild; me hand Raise the Alarm; do Raise the Alarm; me tokens 2
+# The life gained is all that was lost, and hybrid symbols count, numbers do not.
+Gray Merchant of Asphodel; do; foe life 18; me life 22
+Gray Merchant of Asphodel; me field Sol Ring + Nightveil Specter; do; foe life 15; me life 25
+# It is not attached if there is no creature, and stays.
+Mithril Coat; do; me field Mithril Coat
+# The number of cards is settled as it resolves, and one of them can be cast for nothing.
+Rishkar's Expertise; me field Hill Giant; me lib Air Elemental + Forest*2; do ~ Yes ~ Air Elemental; me field Air Elemental; me hand 2
+Rishkar's Expertise; me hand Grizzly Bears + Rishkar's Expertise; do Rishkar's Expertise ~ Yes ~ Grizzly; me field Grizzly Bears; me hand 0
+# X is 0 in a card cast for nothing.
+Rishkar's Expertise; me field Grizzly Bears; me lib Blaze + Forest; me hand Hangarback Walker + Rishkar's Expertise; do Rishkar's Expertise ~ Yes ~ Hangarback; me grave Hangarback Walker
+# What it mills can be returned.
+Takenuma, Abandoned Mire; me lib Hill Giant + Forest*2; do Takenuma, Abandoned Mire: ~ Hill Giant; me hand Hill Giant; me hand 1; me grave Forest 2
+# One mana of each color among the permanents, and none for colorless ones.
+Bloom Tender; poor; me field Bloom Tender + Deathrite Shaman + Sol Ring; do Bloom Tender; me pool BG
+Bloom Tender; poor; me field Bloom Tender + Vindicate + Watchwolf + Savannah; do Bloom Tender; me pool WG
+# With six lands, a copy that can copy itself, without the counters.
+Scute Swarm; me field Scute Swarm + Forest*5; me hand Battlegrowth + Forest + Rampant Growth; me lib Forest; do Battlegrowth > Scute Swarm; do Forest; me tokens 1; do Rampant Growth ~ Forest; me tokens 3
+Scute Swarm; me field Scute Swarm + Forest*4; me hand Forest*1; do Forest; me tokens 1; me field Scute Swarm 1
+# The copy comes also if the original has left.
+Scute Swarm; me field Scute Swarm + Forest*5; me hand Forest + Swords to Plowshares; push Forest; do Swords to Plowshares > Scute Swarm; me tokens 1
+# More than one can be added up.
+Explore; me hand Explore*2 + Forest*3 + Island; do Explore; do Explore; can Island; do Forest; do Forest; do Forest; cannot Island
+# The reduction comes after X is chosen.
+Foundry Inspector; poor; me field Foundry Inspector + Wastes*3; me hand Hangarback Walker; do Hangarback Walker > 2; Hangarback Walker is 2/2; me field Wastes 3
+# It does not count as playing a land.
+Growth Spiral; me hand Growth Spiral + Forest*2 + Island; do Forest; do Growth Spiral ~ Yes ~ Forest; me field Forest 2; cannot Island
+# Without a land card to discard it never enters.
+Mox Diamond; do; me grave Mox Diamond
+Mox Diamond; me hand Mox Diamond + Forest; me field Impact Tremors; do ~ Yes ~ Forest; me field Mox Diamond; me grave Forest
+# The legend rule comes before there is a chance to use it.
+Mox Opal; me field Mox Opal + Sol Ring; me hand Mox Opal; do Mox Opal; me field Mox Opal 1
+Rhythm of the Wild; me field Rhythm of the Wild; me hand Zhur-Taa Goblin; do Zhur-Taa Goblin ~ counter; Zhur-Taa Goblin is 4/4
+# The one who gets the counters chooses the best order, whichever effect is older.
+Hardened Scales; me field Doubling Season + Hardened Scales; me hand Walking Ballista; do Walking Ballista > 1; Walking Ballista is 4/4
+# The one who is dealt damage chooses to double it first.
+Torbran, Thane of Red Fell; me field Torbran, Thane of Red Fell + Furnace of Rath; me hand Shock; do Shock > Bob; foe life 14

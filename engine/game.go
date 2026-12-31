@@ -84,6 +84,8 @@ type Game struct {
 	leaving  []Ref           // permanents leaving at the same time, which see each other go
 	once     map[string]bool // triggers already set off by this batch of events
 	actor    int             // who is putting counters on things
+	lifting  int             // one more than the card in hand that is about to be cast
+	paying   bool            // a cost, which is not an effect
 	busy     map[string]bool // the replacement effects being applied
 	now      *Item           // what is resolving
 	asking   *rctx           // the part of a spell or ability that is being chosen for or carried out

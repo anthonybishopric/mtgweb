@@ -295,7 +295,10 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 				ok = (e.From == StackZone && c.Cast != nil && c.Cast.By != rc.you) || e.From == Hand && by == nil && e.Player != rc.you
 			}
 		case "effect": // and not a cost or the rules
-			ok = e.Mode != "Moved" || g.now != nil
+			if g.now != nil && len(g.now.Parts) == 1 && g.now.Parts[0].Key == "V:KwLore" {
+				return false // a Saga's counter for the turn
+			}
+			ok = !g.paying && (e.Mode != "Moved" || g.now != nil)
 		case "stays": // a spell that is done, not one that was countered or whose targets are gone
 			ok = e.Text == "resolve"
 		case "wasspell":
@@ -780,22 +783,33 @@ func phaseIs(name string, ph Phase) bool {
 
 type foundRepl struct {
 	*Repl
-	rc rctx
-	l  *Lasting
+	rc  rctx
+	l   *Lasting
+	key string // which one it is
 }
 
 // replacements finds the effects that would change an event, copy effects first.
 func (g *Game) replacements(e *Event, used map[string]bool) (out []foundRepl) {
 	s := g.S
+	seen := map[string]int{}
 	try := func(r *Repl, rc rctx, l *Lasting) {
-		if r.Event != e.Mode || used[replKey(r, rc)] {
+		if r.Event != e.Mode {
+			return
+		}
+		key := replKey(r, rc)
+		if l == nil { // a permanent can have the same keyword twice
+			if seen[key]++; seen[key] > 1 {
+				key += "+" + strconv.Itoa(seen[key])
+			}
+		}
+		if used[key] {
 			return
 		}
 		if r.P.is("Prevent") && g.unpreventable(e) {
 			return
 		}
 		if g.eventOK(replaceEvents[r.Event].spec, r.P, &rc, e) && g.presentOK(&rc, r.P) {
-			out = append(out, foundRepl{r, rc, l})
+			out = append(out, foundRepl{r, rc, l, key})
 		}
 	}
 	from := func(id int) {
@@ -830,15 +844,63 @@ func (g *Game) replacements(e *Event, used map[string]bool) (out []foundRepl) {
 	slices.SortStableFunc(out, func(a, b foundRepl) int {
 		return ternary(b.P["Layer"] == "Copy", 1, 0) - ternary(a.P["Layer"] == "Copy", 1, 0)
 	})
-	return
+	return g.inBestOrder(e, out)
+}
+
+// inBestOrder puts effects that change the same number into the order that the
+// player who may choose it would like: those who get counters, tokens or life
+// have one added before they are doubled, and those who are dealt damage after.
+func (g *Game) inBestOrder(e *Event, rs []foundRepl) []foundRepl {
+	order := "+*/-"
+	switch e.Mode {
+	case "AddCounter":
+		if e.Text == "M1M1" || e.Text == "POISON" || e.Text == "RAD" || e.Text == "STUN" {
+			order = "-*+/"
+		} else if e.N > 1 {
+			order = "/+*-"
+		}
+	case "CreateToken", "GainLife":
+	case "DamageDone", "LifeReduced":
+		order = "-*+/"
+	default:
+		return rs
+	}
+	var at []int
+	var some []foundRepl
+	rank := func(r foundRepl) int {
+		if r.Body == nil || r.P["Layer"] == "Copy" {
+			return -1
+		}
+		_, how, _ := strings.Cut(r.Def.SVars[r.Body.P.or("Amount", r.Body.P["VarValue"])], "/")
+		switch {
+		case strings.HasPrefix(how, "Plus"):
+			return strings.Index(order, "+")
+		case strings.HasPrefix(how, "Minus"):
+			return strings.Index(order, "-")
+		case strings.HasPrefix(how, "Half"):
+			return strings.Index(order, "/")
+		case how == "Twice" || how == "Thrice" || r.Body.API == "ReplaceToken" && r.Body.P["Type"] == "Amount" && !r.Body.P.has("Amount"):
+			return strings.Index(order, "*")
+		}
+		return -1
+	}
+	for i, r := range rs {
+		if rank(r) >= 0 {
+			at, some = append(at, i), append(some, r)
+		}
+	}
+	slices.SortStableFunc(some, func(a, b foundRepl) int { return rank(a) - rank(b) })
+	for i, k := range at {
+		rs[k] = some[i]
+	}
+	return rs
 }
 
 func replKey(r *Repl, rc rctx) string { return r.Def.Key + "/" + r.Key + "/" + strconv.Itoa(rc.src.I) }
 
 // replace lets replacement and prevention effects act on an event before it
 // happens. They may change it. It reports whether the event still happens.
-// When several apply, they do so in the order they arrived; players are not
-// asked to order them.
+// When several apply, inBestOrder orders them; players are not asked.
 func (g *Game) replace(e *Event) bool {
 	used := maps.Clone(g.busy) // what a replacement effect makes happen is still the same event to it
 	if used == nil {
@@ -850,7 +912,7 @@ func (g *Game) replace(e *Event) bool {
 			return true
 		}
 		r := rs[0]
-		used[replKey(r.Repl, r.rc)] = true
+		used[r.key] = true
 		if r.l != nil && r.l.Once {
 			id := r.l.ID
 			g.S.Lasting = slices.DeleteFunc(g.S.Lasting, func(x Lasting) bool { return x.ID == id })
@@ -881,7 +943,7 @@ func (g *Game) replace(e *Event) bool {
 			if g.busy == nil {
 				g.busy = map[string]bool{}
 			}
-			g.busy[replKey(r.Repl, r.rc)] = true
+			g.busy[r.key] = true
 			g.runParts(&it, 0)
 			g.busy = was
 			if !e.upd && r.P["ReplacementResult"] != "Updated" {

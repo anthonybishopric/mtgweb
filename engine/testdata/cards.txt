@@ -582,3 +582,6 @@ Tato Farmer; me field Tato Farmer + Raul, Trouble Shooter; foe lib Forest; me gr
 The Master, Transcendent; me field The Master, Transcendent + Raul, Trouble Shooter; foe lib Hill Giant; me grave Air Elemental; cannot The Master; do Raul; do The Master, > Hill Giant; me field Hill Giant; Hill Giant is 3/3
 The Master, Transcendent; me field The Master, Transcendent + Raul, Trouble Shooter; foe lib Air Elemental; do Raul; do The Master, > Air Elemental; Air Elemental is 3/3; Air Elemental has Flying
 Glowing One; me field Glowing One + Raul, Trouble Shooter; me lib Shock; foe lib Shock; do Raul; me life 22
+Champion of the Clachan; me field Hill Giant; cannot Champion of the Clachan
+Champion of the Clachan; me hand Champion of the Clachan + Goldmeadow Harrier + Murder; do Champion of the Clachan; me exile Goldmeadow Harrier; do Murder > Champion of the Clachan; me hand Goldmeadow Harrier
+Champion of the Clachan; me field Goldmeadow Harrier; to foe main; wait; rich; can Champion of the Clachan
