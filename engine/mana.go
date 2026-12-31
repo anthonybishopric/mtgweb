@@ -148,6 +148,7 @@ type manaSource struct {
 	units []uint8
 	rank  int      // lower is spent first
 	need  ManaCost // what using it costs, for a signet or filter land
+	of    uint8    // the colours it could be instead, when all of it has to be the same one
 	keep  int      // among those of a rank, lower is spent first; see bestPlan
 	via   string   // how something that is not a mana ability pays: tap or exile it
 }
@@ -155,7 +156,7 @@ type manaSource struct {
 // flex is how many colours the source could make, for all of its mana.
 func (s manaSource) flex() (n int) {
 	for _, u := range s.units {
-		n += bits.OnesCount8(u & AnyColor)
+		n += bits.OnesCount8((u | s.of) & AnyColor)
 	}
 	return
 }

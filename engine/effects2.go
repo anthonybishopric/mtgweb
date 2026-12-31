@@ -598,6 +598,9 @@ func init() {
 	api("ManaReflected", "ColorOrType:Color|Type Valid:text ReflectProperty:Is|Produce|Produced Amount:num RestrictValid:restrict", func(g *Game, rc *rctx, a *Ability) {
 		units := g.makes(rc, a)
 		for _, p := range g.players(rc, a, "You") {
+			if oneColor(a, nil, units) {
+				units = g.sameColor(p, rc.src, units)
+			}
 			g.addUnits(p, rc.src, units)
 		}
 	})

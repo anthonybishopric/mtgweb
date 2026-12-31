@@ -499,7 +499,7 @@ func init() {
 		definedNames[n] = f
 	}
 	for alias, n := range map[string]string{"Player.You": "You", "Player.Opponent": "Opponent", "Player.Other": "Opponent", "OpponentYouCtrl": "Opponent", "Each": "Player",
-		"CardSource": "Self", "ExiledCards": "Sacrificed", "EnchantedPlayer": "Enchanted", "TriggeredOriginalController": "TriggeredPlayer", "ExiledWithSource": "ExiledWith", "CorrectedSelf": "Self", "Parent": "Targeted", "ThisTargetedPlayer": "TargetedPlayer",
+		"CardSource": "Self", "ExiledCards": "Sacrificed", "EnchantedPlayer": "Enchanted", "TriggeredOriginalController": "TriggeredPlayer", "ExiledWithSource": "ExiledWith", "CorrectedSelf": "Self", "Parent": "Self", "ThisTargetedPlayer": "TargetedPlayer",
 		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
 		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
 		"EffectSource": "Self", "DirectRemembered": "Remembered", "Exiled": "Sacrificed", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",

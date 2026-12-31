@@ -615,6 +615,9 @@ func (g *Game) castBy(p int, fl *Filter, rc *rctx) (k int) {
 
 // pull tests one trigger against an event and, if it matches, sets it off.
 func (g *Game) pull(t *Trigger, rc rctx, e Event, l *Lasting) bool {
+	if addsMana(t) { // see bonus, which has counted it
+		return false
+	}
 	e = g.narrow(t, &rc, e)
 	if !g.eventOK(triggerModes[t.Mode].spec, t.P, &rc, &e) || !g.presentOK(&rc, t.P) {
 		return false
@@ -1014,6 +1017,7 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	if to == Graveyard && c.Zone == Battlefield && c.Counters["FINALITY"] > 0 {
 		to = Exile
 	}
+	var with map[string]int
 	if to != StackZone {
 		e := Event{Mode: "Moved", Card: refp(g.ref(id)), Player: c.Owner, From: c.Zone, To: to, Text: why}
 		if !g.replace(&e) {
@@ -1023,6 +1027,7 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 			g.enter(id, s.Cards[id].Owner, enterOpts{})
 			return
 		}
+		with = e.with
 		c = &s.Cards[id] // a replacement may have made tokens
 		if (to == Hand || to == Library) && g.commander(id) != nil && c.Zone != CommandZone && c.Zone != to {
 			if g.toCommand(id, ternary(to == Hand, "commander to hand", "commander"), "instead of your "+ternary(to == Hand, "hand", "library")) {
@@ -1059,6 +1064,10 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	}
 	if to != StackZone {
 		c.X, c.Cast = 0, nil
+	}
+	for _, k := range sortedKeys(with) {
+		g.addCounters(id, k, with[k])
+		c = &s.Cards[id]
 	}
 	e := Event{Mode: "ChangesZone", Card: refp(g.ref(id)), Player: c.Owner, From: from, To: to, Alone: c.Token, Text: why}
 	if from == Battlefield {

@@ -67,13 +67,12 @@ func TestCards(t *testing.T) {
 		t.Run(strconv.Itoa(i+1)+" "+name, func(t *testing.T) { play(t, name, parts[1:]) })
 	}
 	top := 0
-	for i, n := range data.Commander().Popular {
-		if !seen[n] {
-			top = i
-			break
+	for _, n := range data.Commander().Popular[:500] {
+		if seen[n] {
+			top++
 		}
 	}
-	t.Logf("%d cards, and the %d most popular among them", len(seen), top)
+	t.Logf("%d cards, %d of them among the 500 most popular", len(seen), top)
 }
 
 // filler is a card at the bottom of the libraries that nothing much looks for.

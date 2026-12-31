@@ -127,6 +127,14 @@ func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
 	return
 }
 
+// oneColor reports whether the units an ability makes, now or before something
+// multiplied them, are of one colour that is chosen for all: "three mana of any
+// one color" and not "in any combination of colors".
+func oneColor(a *Ability, made, now []uint8) bool {
+	return len(now) > 1 && now[0]&(now[0]-1)&^snowMana != 0 && !slices.ContainsFunc(now, func(u uint8) bool { return u != now[0] }) &&
+		(len(made) == 1 || a.P["Produced"] == "Any" || a.API == "ManaReflected")
+}
+
 // reflected is the colours of "any colour that a land you control could produce" and the like.
 func (g *Game) reflected(rc *rctx, a *Ability) (c uint8) {
 	mask := uint8(AnyColor)
@@ -229,9 +237,13 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			if !g.maySpend(a.P["RestrictValid"], sp, rc) {
 				continue
 			}
-			units := g.makes(rc, a)
+			made := g.makes(rc, a)
+			units := made
 			if a.Cost.Tap {
-				units = g.produced(p, id, a, units)
+				units = g.produced(p, id, a, made)
+			}
+			own, one := len(units), oneColor(a, made, units)
+			if a.Cost.Tap {
 				units = append(slices.Clip(units), g.bonus(p, id, units)...)
 			}
 			if len(units) == 0 || len(a.Cost.Parts) > 0 && !g.canPayParts(p, id, a.Cost) {
@@ -260,15 +272,36 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 				rank = -1 // it is no use for much else
 			}
 			need := a.Cost.Mana
-			// Free abilities that make as much mana as each other are one source
-			// with more colours. Others are alternatives that solveMana picks between.
-			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(a.Cost.Parts) == 0 && len(out[n].units) == len(units) && !a.P.has("TriggersWhenSpent") && !a.P.has("AddsCounters") && !out[n].abil.P.has("TriggersWhenSpent") {
-				for i := range units {
-					out[n].units[i] |= units[i]
+			if one { // each colour is an alternative
+				for of := units[0] & (AnyColor | Colorless); of != 0; of &= of - 1 {
+					us := slices.Clone(units)
+					for i := range own {
+						us[i] = us[i]&^(AnyColor|Colorless) | of&-of
+					}
+					out = append(out, manaSource{card: id, abil: a, units: us, rank: rank, need: need, of: units[0] & AnyColor})
 				}
 				continue
 			}
-			out = append(out, manaSource{card: id, abil: a, units: units, rank: rank, need: need})
+			of := uint8(0)
+			// Free abilities that make as much mana as each other are one source
+			// with more colours. Others are alternatives that solveMana picks between.
+			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(a.Cost.Parts) == 0 && len(out[n].units) == len(units) && !a.P.has("TriggersWhenSpent") && !a.P.has("AddsCounters") && !out[n].abil.P.has("TriggersWhenSpent") {
+				differ, all := 0, uint8(0)
+				for i := range units {
+					if all |= units[i] | out[n].units[i]; units[i] != out[n].units[i] {
+						differ++
+					}
+				}
+				if differ < 2 {
+					for i := range units {
+						out[n].units[i] |= units[i]
+					}
+					continue
+				}
+				of = all & AnyColor // three of one or three of the other, and no mixture
+				out[n].of = of
+			}
+			out = append(out, manaSource{card: id, abil: a, units: units, rank: rank, need: need, of: of})
 		}
 	}
 	if sp != nil {
@@ -617,7 +650,12 @@ func (g *Game) wants(p int, sp *spend) (out []want) {
 func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPlan {
 	pool := g.S.Players[p].Pool
 	best, _ := planMana(m, pool, srcs)
-	kind := func(s manaSource) string { return s.via + string(rune(s.rank+100)) + string(s.units) }
+	kind := func(s manaSource) string {
+		if s.of != 0 {
+			return s.via + string(rune(s.rank+100)) + "=" + string(s.of) + strconv.Itoa(len(s.units))
+		}
+		return s.via + string(rune(s.rank+100)) + string(s.units)
+	}
 	kinds := map[string]bool{}
 	for _, s := range srcs {
 		kinds[kind(s)] = true
@@ -634,11 +672,17 @@ func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPla
 			v.price += max(0, srcs[k].rank)
 		}
 		var rest []manaSource
+		one := -1 // the card whose colours have been counted
 		for _, s := range srcs {
 			// What only pays for this is of no use for anything else.
 			if !used[s.card] && s.via == "" && s.rank >= 0 {
 				rest = append(rest, s)
-				v.mana, v.colors = v.mana+len(s.units), v.colors+s.flex()
+				if s.of == 0 || s.card != one {
+					v.mana, v.colors = v.mana+len(s.units), v.colors+s.flex()
+				}
+				if s.of != 0 {
+					one = s.card
+				}
 			}
 		}
 		for _, w := range wants {
@@ -727,6 +771,9 @@ func (g *Game) tapForMana(p, id int, a *Ability) {
 	if cost.Tap {
 		units := g.makes(&rctx{src: it.Src, you: p, it: it, def: a.Def}, a)
 		if now := g.produced(p, id, a, units); !slices.Equal(now, units) {
+			if oneColor(a, units, now) {
+				now = g.sameColor(p, it.Src, now)
+			}
 			units = now
 			g.addUnits(p, it.Src, units)
 			it.Parts = it.Parts[1:]
@@ -763,7 +810,7 @@ func (g *Game) taps(p int) (out []Option) {
 			how, text := "use", g.abilityText(id, a) // it costs or does something else as well
 			if len(a.Cost.Parts) == 0 && a.Sub == nil {
 				how = "tap"
-				if units := g.makes(&rctx{src: g.ref(id), you: p, def: a.Def}, a); len(units) > 0 && len(units) < 5 {
+				if units := g.makes(&rctx{src: g.ref(id), you: p, def: a.Def}, a); len(units) > 0 && len(units) < 5 && !oneColor(a, nil, units) {
 					text = "Add "
 					for _, u := range units {
 						var l []string
@@ -806,6 +853,12 @@ func (g *Game) untapByHand(p int, o Option) {
 	c.Tapped = false
 	c.Used[t.Key]--
 	g.touch()
+}
+
+// sameColor is units with one colour chosen for them all.
+func (g *Game) sameColor(p int, src Ref, units []uint8) []uint8 {
+	c := g.chooseColor(p, src, units[0]&^snowMana)
+	return slices.Repeat([]uint8{c}, len(units))
 }
 
 // addUnits puts mana in a pool, asking for the colour of any that could be several.

@@ -991,6 +991,10 @@ func init() {
 		n := g.amount(rc, a.P.or("Amount", "1"))
 		for _, r := range g.subjects(rc, a, "TriggeredSpellAbility") {
 			it := g.item(r)
+			if a.P["Defined"] == "Parent" { // the spell copies itself as it resolves
+				x := *rc.it
+				it = &x
+			}
 			if it == nil || !g.optional(rc, a, rc.you) {
 				continue
 			}
@@ -2224,9 +2228,10 @@ func (g *Game) addMana(p int, src Ref, a *Ability, n int) {
 	if v := a.P["Produced"]; strings.Contains(v, "Chosen") || v == colorIdentity || strings.HasPrefix(v, eachColor) {
 		u = g.makes(&rctx{src: src, you: p, def: a.Def}, a.cloneWith("Amount", ""))
 	}
-	for ; n > 0; n-- {
-		g.addUnits(p, src, u)
+	if u = slices.Repeat(u, max(0, n)); a.P["Produced"] == "Any" && oneColor(a, nil, u) {
+		u = g.sameColor(p, src, u)
 	}
+	g.addUnits(p, src, u)
 }
 
 // transform turns a double-faced or flip permanent over.
@@ -2600,7 +2605,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			}
 			c := &s.Cards[r.I]
 			if e := rc.it.rep; e != nil && e.Mode == "Moved" && e.Card.I == r.I && to != Battlefield {
-				e.To, e.upd = to, true // it goes there instead
+				e.To, e.upd, e.with = to, true, o.counters // it goes there instead
 				continue
 			}
 			// A dies trigger's card is one zone change on from the event's permanent.

@@ -329,10 +329,11 @@ type Event struct {
 	Text   string   `json:"text,omitempty"`
 	Aims   []Ref    `json:"aims,omitempty"` // the targets of a spell or trigger, for the log; the rules do not read it
 
-	tokens []string // a replacement effect adds these tokens to those made
-	each   []int    // how much damage came from, or went to, each of the Cards
-	cause  *Item    // the spell or ability whose effect did it
-	upd    bool     // a replacement effect changed it, and it still happens
+	tokens []string       // a replacement effect adds these tokens to those made
+	each   []int          // how much damage came from, or went to, each of the Cards
+	cause  *Item          // the spell or ability whose effect did it
+	upd    bool           // a replacement effect changed it, and it still happens
+	with   map[string]int // counters that the card goes there with
 }
 
 type State struct {
