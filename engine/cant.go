@@ -29,7 +29,8 @@ func modeText(g *Game, it *Item, m *Ability) string {
 // Beside lists what else is on the cards that a player with priority can use, by
 // card, for the page to show when it asks what to do with one. If there is only
 // one thing to do, and it leaves a chance to think again, there is no need to ask,
-// and the card is not in it. It is only for people, as it plays such options out.
+// and the card is not in it. One that costs a creature at once is, even if there is
+// nothing else to list. It is only for people, as it plays such options out.
 func (g *Game) Beside() map[int][]Cant {
 	if g.D == nil || g.D.Kind != "priority" {
 		return nil
@@ -51,7 +52,8 @@ func (g *Game) Beside() map[int][]Cant {
 			continue // which can be undone
 		}
 		no := g.beside(p, id, opts)
-		if len(no) == 0 {
+		dear := len(l) == 1 && opts[0].Act == "ability" && g.sacrifices(id, opts[0].Key)
+		if len(no) == 0 && !dear {
 			continue
 		}
 		if len(l) == 1 && opts[0].How != "use" {
@@ -59,10 +61,22 @@ func (g *Game) Beside() map[int][]Cant {
 			if err := f.Submit(p, Answer{Picks: l}); err != nil || f.D != nil && f.D.Cancel {
 				continue
 			}
+			if dear && !slices.ContainsFunc(g.S.Field, func(x int) bool {
+				return g.S.Cards[x].Ctrl == p && g.Chars(x).Is("Creature") && f.S.Cards[x].Z != g.S.Cards[x].Z
+			}) && len(no) == 0 {
+				continue
+			}
 		}
-		out[id] = no
+		out[id] = append([]Cant{}, no...) // for the page this is not nothing
 	}
 	return out
+}
+
+// sacrifices reports whether something is sacrificed for an ability of a permanent.
+func (g *Game) sacrifices(id int, key string) bool {
+	return slices.ContainsFunc(g.Abils(g.Chars(id)), func(a *Ability) bool {
+		return g.abilityKey(id, a) == key && slices.ContainsFunc(a.Cost.Parts, func(x CostPart) bool { return x.Kind == "Sac" })
+	})
 }
 
 func (g *Game) beside(p, id int, opts []Option) (out []Cant) {

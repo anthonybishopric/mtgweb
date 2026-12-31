@@ -31,6 +31,19 @@ func TestUnavailableModes(t *testing.T) {
 }
 
 // A card that can be used in one way only, at once, tells what else is on it.
+// A tap that costs a creature at once is questioned, but not one that can be taken back.
+func TestDearTap(t *testing.T) {
+	for _, x := range []struct {
+		field []string
+		ask   bool
+	}{{[]string{"Selfless Spirit"}, true}, {[]string{"Viscera Seer"}, true}, {[]string{"Viscera Seer", "Grizzly Bears"}, false}, {[]string{"Evolving Wilds"}, false}, {[]string{"Mogg Fanatic"}, false}} {
+		g := table(t, side{field: x.field}, side{})
+		if l, ok := g.Beside()[find(t, g, x.field[0])]; ok != x.ask || ok && l == nil {
+			t.Errorf("one tap on %v is questioned: %v", x.field, ok)
+		}
+	}
+}
+
 func TestBeside(t *testing.T) {
 	at := func(g *Game, name string) string {
 		for id, l := range g.Beside() {

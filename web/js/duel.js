@@ -762,7 +762,7 @@ export function duel(root, gameId, { onLeave }) {
     if (d) els.forEach(e => e.classList.remove('going')); // without a question they wait for what the server says
     els.forEach(e => e.classList.remove('asker'));
     $.table.classList.remove('choosing');
-    els.forEach(e => e.classList.remove('can', 'picked', 'harm', 'tap'));
+    els.forEach(e => e.classList.remove('can', 'picked', 'harm', 'tap', 'use'));
     [$.me, ...theirs.values()].forEach(r => r.bar.classList.remove('can', 'picked'));
     document.querySelectorAll('.stack .can').forEach(e => e.classList.remove('can', 'picked'));
     $.buttons.replaceChildren();
@@ -794,6 +794,8 @@ export function duel(root, gameId, { onLeave }) {
     }
     if (d.kind === 'priority') {
       d.options.forEach(o => o.ref && (byHand(o) ? els.get(o.ref.i)?.classList.add('tap') : mark(o.ref)));
+      // Using a permanent looks different from attacking with it.
+      d.options.forEach(o => { if ((o.act === 'ability' || o.act === 'mana') && !byHand(o) && view.state.cards[o.ref?.i]?.zone === Z.FIELD) els.get(o.ref.i)?.classList.add('use'); });
       const s = view.state;
       // What can be played from somewhere that is not in sight.
       d.options.forEach((o, i) => {
@@ -974,7 +976,7 @@ export function duel(root, gameId, { onLeave }) {
       if (c.zone === Z.GRAVE) showPile(c.own);
       return;
     }
-    // What a card can do beside this is shown if there would be no way back.
+    // What a card can do beside this is shown if there would be no way back, or a creature would be lost.
     const cant = view.beside?.[id];
     if (opts.length === 1 && opts[0][0].how !== 'use' && !cant) { pick(opts[0][1]); return; }
     const m = dialog(h('h2', null, face(defOf(c)).name), h('div.buttons.tall', null, ...among(opts.map(([o, i]) => button(o.label, () => { m.close(); pick(i); })), cant), button('Never mind', () => m.close(), '.quiet')));
