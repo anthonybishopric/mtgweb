@@ -1001,6 +1001,9 @@ func init() {
 		n := g.amount(rc, a.P.or("Amount", "1"))
 		for _, r := range g.subjects(rc, a, "TriggeredSpellAbility") {
 			it := g.item(r)
+			if i := slices.IndexFunc(g.S.Gone, func(x Item) bool { return r.K == "s" && x.ID == r.I }); it == nil && i >= 0 {
+				it = &g.S.Gone[i] // countered by now, but what it was is known
+			}
 			if a.P["Defined"] == "Parent" { // the spell copies itself as it resolves
 				x := *rc.it
 				it = &x
@@ -1299,6 +1302,7 @@ func init() {
 				}
 				continue
 			}
+			g.gone(it)
 			g.S.Stack = slices.Delete(slices.Clone(g.S.Stack), i, i+1)
 			g.fire(Event{Mode: "Countered", Card: &it.Src, Player: it.Ctrl, Item: it.ID, Text: it.Text, Combat: it.Kind == "spell"})
 			if a.P.is("DestroyPermanent") && it.Kind != "spell" && g.onField(it.Src) {
@@ -2651,6 +2655,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			if r.K == "s" { // a spell put somewhere without countering it
 				if i := slices.IndexFunc(s.Stack, func(it Item) bool { return it.ID == r.I && it.Kind == "spell" }); i >= 0 {
 					r = s.Stack[i].Src
+					g.gone(s.Stack[i])
 					s.Stack = slices.Delete(slices.Clone(s.Stack), i, i+1)
 				}
 			}
@@ -3119,6 +3124,20 @@ func (g *Game) item(r Ref) *Item {
 	return nil
 }
 
+// gone keeps what leaves the stack without resolving, for whatever it set off
+// and is still to come, such as an ability that copies it.
+func (g *Game) gone(it Item) {
+	s := g.S
+	about := func(x Item) bool { return x.Trig != nil && x.Trig.Item == it.ID }
+	if slices.ContainsFunc(s.Stack, about) || slices.ContainsFunc(s.Waiting, about) {
+		if it.Kind == "spell" {
+			c := &s.Cards[it.Src.I]
+			it.X, it.Cast = c.X, c.Cast
+		}
+		s.Gone = append(s.Gone, it)
+	}
+}
+
 // copyItem puts a copy of a spell or ability on the stack.
 func (g *Game) copyItem(it Item, ctrl int, retarget bool) {
 	if g.restricted("CantBeCopied", it.Src.I) {
@@ -3129,7 +3148,9 @@ func (g *Game) copyItem(it Item, ctrl int, retarget bool) {
 		old := g.S.Cards[it.Src.I]
 		id := g.newToken(it.Def, ctrl, StackZone)
 		c := &g.S.Cards[id]
-		c.X, c.Cast = old.X, nil
+		if c.X, c.Cast = old.X, nil; old.Zone != StackZone && it.Cast != nil {
+			c.X, old.Cast = it.X, it.Cast
+		}
 		if old.Cast != nil {
 			n := *old.Cast
 			n.By, n.From = ctrl, NoZone // a copy was not cast

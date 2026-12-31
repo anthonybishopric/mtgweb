@@ -3,6 +3,7 @@ package engine
 import (
 	"fmt"
 	"maps"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -727,11 +728,23 @@ func (g *Game) causeFits(l *live, t *Trigger, rc *rctx, e *Event) bool {
 
 // echoes is how many extra times a trigger goes off.
 func (g *Game) echoes(t *Trigger, rc *rctx, e *Event) (n int) {
-	g.eachStatic("Panharmonicon", func(l *live) {
+	test := func(l *live) {
 		if (l.P.has("ValidCard") || rc.you == l.rc.you) && g.causeFits(l, t, rc, e) {
 			n++
 		}
-	})
+	}
+	g.eachStatic("Panharmonicon", test)
+	if e.From == Battlefield { // what left at the same moment still counts
+		for _, r := range g.leaving {
+			if x := g.lastOf(r); x != nil {
+				for _, st := range g.statics(&x.Chars) {
+					if st.Mode == "Panharmonicon" {
+						test(&live{st, rctx{src: r, you: x.Ctrl, def: st.Def}, 0, r.I})
+					}
+				}
+			}
+		}
+	}
 	return min(n, 8)
 }
 
@@ -1069,6 +1082,9 @@ func (g *Game) lift(id int) (from Zone) {
 		g.leaveCombat(id)
 	}
 	if from == StackZone { // a spell taken off the stack in any way is gone from it
+		if it := g.item(g.ref(id)); it != nil {
+			g.gone(*it)
+		}
 		s.Stack = slices.DeleteFunc(slices.Clone(s.Stack), func(it Item) bool { return it.Kind == "spell" && it.Src.I == id })
 	}
 	c.Z++
@@ -1433,7 +1449,38 @@ var costVerbs = map[string]string{
 	"ExileFromHand": "exile $n $x from your hand", "Exert": "exert it", "Waterbend": "waterbend $n", "Blight": "blight $n", "DamageYou": "take $n damage",
 	"ExileAnyGrave": "exile $n $x from a graveyard", "CollectEvidence": "collect evidence $n", "Unattach": "unattach it", "Mill": "mill $n card",
 	"ExileFromTop": "exile the top $n card of your library", "untapYType": "untap $n $x", "Behold": "behold $n $x", "BeholdExile": "behold $n $x and exile it",
-	"GainLife": "an opponent gains $n life", "Forage": "forage",
+	"GainLife": "an opponent gains $n life", "Forage": "forage", "ExiledMoveToGrave": "put $n $x from exile into its owner's graveyard",
+	"PutCardToLibFromGrave": "put $n $x from your graveyard on the bottom of your library", "PutCardToLibFromHand": "put $n $x from your hand on top of your library",
+	"ExileCtrlOrGrave": "exile $n $x you control or from your graveyard",
+}
+
+var cardTypeWord = regexp.MustCompile(`\b(Artifact|Battle|Card|Creature|Enchantment|Instant|Land|Permanent|Planeswalker|Sorcery)\b`)
+
+// plural is for the short phrases in costs: a word or two, or already a plural.
+func plural(s string) string {
+	for _, w := range []string{" and", " or ", " with", " you", " that", " of ", " named "} {
+		if strings.Contains(s, w) {
+			return s
+		}
+	}
+	switch {
+	case s == "" || strings.HasSuffix(s, "s") || strings.HasSuffix(s, "folk"):
+		return s
+	case strings.HasSuffix(s, "lf") || strings.HasSuffix(s, "arf"):
+		return s[:len(s)-1] + "ves"
+	case strings.HasSuffix(s, "ry"):
+		return s[:len(s)-1] + "ies"
+	}
+	return s + "s"
+}
+
+// payText is a cost as something to do: "pay {2}", "sacrifice a creature".
+func payText(s string) string {
+	if t := costText(s); !strings.HasPrefix(t, "{") {
+		return t
+	} else {
+		return "pay " + t
+	}
 }
 
 // costText puts a cost into words, with mana symbols in braces.
@@ -1446,15 +1493,24 @@ func costText(s string) string {
 		verb := costVerbs[name]
 		switch {
 		case p == "T" || p == "Q":
-			mana += "{" + p + "}"
+			mana += ternary(mana == "", "{", ", {") + p + "}"
+		case p == "Mandatory":
 		case p == "Untap":
-			mana += "{Q}"
+			mana += ternary(mana == "", "{Q}", ", {Q}")
 		case verb == "" && !called:
 			mana += "{" + p + "}"
 		case verb == "":
 			out = append(out, strings.ToLower(name)+" "+rest)
 		default:
 			n, x := f[0], ""
+			if strings.HasPrefix(name, "PutCardToLib") && len(f) > 1 { // the second number is the place in the library
+				f = append(f[:1:1], strings.SplitN(strings.Join(f[1:], "/"), "/", 3)[1:]...)
+			}
+			if name == "Discard" && len(f) > 1 && f[1] == "Hand" {
+				verb = "discard your hand"
+			} else if name == "Discard" && len(f) > 1 && f[1] == "Random" {
+				f[1], verb = "card", verb+" at random"
+			}
 			if name == "SubCounter" && len(f) > 2 && strings.Contains(f[2], "/") {
 				_, who, _ := strings.Cut(f[2], "/")
 				verb += " from " + ternary(strings.HasPrefix(who, "a "), who, "a "+who)
@@ -1462,8 +1518,10 @@ func costText(s string) string {
 			if len(f) > 1 {
 				x, _, _ = strings.Cut(f[1], ".")
 				x = strings.ReplaceAll(strings.ReplaceAll(x, ";", " or "), "P1P1", "+1/+1")
-				if x = strings.ReplaceAll(x, "M1M1", "-1/-1"); name == "SubCounter" || name == "AddCounter" || name == "Sac" || name == "Discard" {
+				if x = strings.ReplaceAll(x, "M1M1", "-1/-1"); name == "SubCounter" || name == "AddCounter" {
 					x = strings.ToLower(x)
+				} else {
+					x = cardTypeWord.ReplaceAllStringFunc(x, strings.ToLower)
 				}
 				if x == "cardname" || x == "CARDNAME" || x == "nickname" || x == "NICKNAME" {
 					n, x = "", "this"
@@ -1474,9 +1532,14 @@ func costText(s string) string {
 			if strings.HasPrefix(n, "Any") {
 				n = "any number of"
 			}
+			x = strings.TrimPrefix(x, "an ")
+			if k, err := strconv.Atoi(n); (err == nil && k > 1 || n == "X") && name != "SubCounter" && name != "AddCounter" {
+				x = plural(x)
+			}
 			t := strings.ReplaceAll(strings.ReplaceAll(verb, "$n", n), "$x", x)
 			if _, err := strconv.Atoi(n); err == nil && n != "1" || strings.HasPrefix(n, "any") {
 				t = strings.ReplaceAll(strings.ReplaceAll(t, " counter", " counters"), " card", " cards")
+				t = strings.ReplaceAll(strings.ReplaceAll(t, "counterss", "counters"), "cardss", "cards")
 			} else if n == "1" && !strings.Contains(verb, "life") && !strings.Contains(verb, "damage") {
 				t = strings.Replace(t, " 1 ", ternary(x != "" && strings.ContainsRune("aeiouAEIOU", rune(x[0])), " an ", " a "), 1)
 			}

@@ -1974,3 +1974,139 @@ Guildless Commons; do; me hand Guildless Commons
 Guildless Commons; me field Forest; do ~ Forest; me hand Forest; Guildless Commons tapped
 # What leaves together is remembered as it was while the others were there.
 Glorious Anthem; me field Glorious Anthem + Elenda, the Dusk Rose; me hand Planar Cleansing; do Planar Cleansing; me tokens 2
+# Counters it enters with count; the last ability looks at its counters in the upkeep.
+Simic Ascendancy; me field Simic Ascendancy; me hand Walking Ballista; do Walking Ballista > 3; Simic Ascendancy counters GROWTH 3
+Simic Ascendancy; me field Simic Ascendancy; to upkeep; Simic Ascendancy counters GROWTH 0
+# It is exiled at the end step, or when it would go anywhere else.
+Molten Gatekeeper; me grave Molten Gatekeeper; me hand Murder; do Unearth; Molten Gatekeeper has Haste; do Murder > Molten; me exile Molten Gatekeeper
+Molten Gatekeeper; me grave Molten Gatekeeper; do Unearth; to foe upkeep; me exile Molten Gatekeeper
+# One more card at a time, as often as wanted; the life may go below zero.
+Ad Nauseam; me lib Craw Wurm + Grizzly Bears*2; do ~ No; me hand 1; me life 18
+Ad Nauseam; me lib Craw Wurm*15; do ~ Yes; me hand 30; foe won
+# It is a copy till the end of the turn; a copied legend leaves only one.
+Mirage Mirror; me field Mirage Mirror + Grizzly Bears; do Mirage Mirror: > Grizzly; Mirage Mirror is 2/2; to upkeep; rich; can Mirage Mirror
+Mirage Mirror; me field Mirage Mirror + Thassa, Deep-Dwelling; do Mirage Mirror: > Thassa ~ Thassa; me grave Thassa, Deep-Dwelling
+Mirage Mirror; me field Mirage Mirror; foe field Glorious Anthem; do Mirage Mirror: > Glorious; cannot Mirage Mirror
+# Only the generic part gets cheaper, but another price does as well.
+Dragonlord's Servant; poor; me field Dragonlord's Servant + Mountain*5; me hand Shivan Dragon; can Shivan Dragon
+Dragonlord's Servant; poor; me field Dragonlord's Servant + Mountain*4; me hand Shivan Dragon; cannot Shivan Dragon
+# A mana ability: the life comes at once.
+Pristine Talisman; do; do Pristine Talisman:; me life 21
+# It compares power and toughness as it triggers; the last ability is before the spell.
+Pollywog Prodigy; me field Pollywog Prodigy; me hand Grizzly Bears; do Grizzly Bears; Pollywog Prodigy counters P1P1 1
+Pollywog Prodigy; me field Pollywog Prodigy; me hand Wall of Wood; do Wall of Wood; Pollywog Prodigy counters P1P1 0
+Pollywog Prodigy; me field Pollywog Prodigy; me hand Llanowar Elves; do Llanowar Elves; Pollywog Prodigy counters P1P1 0
+# Creatures that have just come can be tapped for it.
+Sephara, Sky's Blade; poor; me field Plains; me hand Ornithopter*4; do Ornithopter; do Ornithopter; do Ornithopter; cannot Sephara, Sky's Blade; do Ornithopter; can Sephara, Sky's Blade
+# Only spells get flash.
+Shimmer Myr; me field Shimmer Myr; me hand Ornithopter + Darksteel Citadel; to foe main; wait; rich; can Ornithopter; cannot Darksteel Citadel
+# Four more cards for each of them, when it is milling.
+The Water Crystal; me field The Water Crystal; me hand Glimpse the Unthinkable; do Glimpse the Unthinkable > Bob; foe lib 1
+# Any card that is exiled from the library or graveyard counts, once for each time.
+Laelia, the Blade Reforged; me field Laelia, the Blade Reforged; me lib Shock; attack; Laelia, the Blade Reforged is 3/3; me exile Shock
+Laelia, the Blade Reforged; poor; me field Laelia, the Blade Reforged + Swamp + Island; me grave Shock*6; me hand Treasure Cruise; do Treasure Cruise; Laelia, the Blade Reforged counters P1P1 1
+# No card if the target has gone.
+Enter the Enigma; me field Grizzly Bears; me hand Shock; push > Grizzly; do Shock > Grizzly; me hand 0
+Enter the Enigma; me field Grizzly Bears; foe field Hill Giant; do; me hand 1; clash; foe life 18
+# X is the power as it resolves.
+Bulk Up; me field Grizzly Bears; me hand Giant Growth; push Bulk Up > Grizzly; do Giant Growth > Grizzly; Grizzly Bears is 10/5
+# The added mana may be spent on anything.
+Kinnan, Bonder Prodigy; poor; me field Kinnan, Bonder Prodigy + Llanowar Elves; me hand Grizzly Bears; do Llanowar Elves:; do Grizzly Bears; me field Grizzly Bears
+# They see each other come; lands count as 0; one may stay behind.
+Genesis Wave; me lib Soul Warden + Grizzly Bears + Forest + Shock; push > 4; do Pass > Pass > Forest & Grizzly & Soul; me field Forest; me life 21; me grave Shock
+# Things that come of a creature's death happen twice, its own included, Teysa's too, but not "whenever you sacrifice".
+Teysa Karlov; me field Teysa Karlov + Doomed Traveler; me hand Murder; do Murder > Doomed; me tokens 2
+Teysa Karlov; me field Teysa Karlov + Blood Artist; me hand Wrath of God; do Wrath of God ~ Bob; me life 24
+Teysa Karlov; me field Teysa Karlov + Mortician Beetle + Ashnod's Altar + Grizzly Bears; do Ashnod's Altar: > Grizzly; Mortician Beetle is 2/2
+# It can sacrifice itself.
+Skirk Prospector; me field Skirk Prospector; do Skirk Prospector:; me grave Skirk Prospector
+# Any counters, on anything, by you.
+All Will Be One; me field All Will Be One; me hand Walking Ballista; do Walking Ballista > 3 ~ Bob; foe life 17
+All Will Be One; me field All Will Be One; me hand Teferi, Time Raveler; do Teferi, Time Raveler ~ Bob; foe life 16
+# What it returns stays with its controller.
+Restoration Angel; me field Elvish Visionary; do ~ Yes; me hand 1; me field Elvish Visionary
+Restoration Angel; foe field Hill Giant; me hand Threaten; do Threaten > Hill; do ~ Yes; to foe upkeep; me field Hill Giant
+# With seven artifacts or more it costs two red mana.
+Cavern-Hoard Dragon; poor; me field Mountain*2; foe field Sol Ring*7; can Cavern-Hoard Dragon
+Cavern-Hoard Dragon; poor; me field Mountain*2; foe field Sol Ring*6; cannot Cavern-Hoard Dragon
+Cavern-Hoard Dragon; me field Cavern-Hoard Dragon; foe field Sol Ring*3; attack; me tokens 3
+# X is counted once.
+Ouroboroid; me field Ouroboroid + Grizzly Bears; to combat; Ouroboroid is 2/4; Grizzly Bears is 3/3
+Ouroboroid; me field Ouroboroid + Grizzly Bears; me hand Giant Growth; do Giant Growth > Ouroboroid; to combat; Grizzly Bears is 6/6
+# Without targets there are still the mana and the card.
+Priest of Forgotten Gods; me field Priest of Forgotten Gods + Grizzly Bears*2; do Priest of Forgotten Gods: ~ Bob ~ Grizzly ~ Grizzly; me hand 1; foe life 18
+Priest of Forgotten Gods; me field Priest of Forgotten Gods + Grizzly Bears*2; do Priest of Forgotten Gods: ~ Done ~ Grizzly & Grizzly; me hand 1; foe life 20
+# Its permission goes for both a land and a permanent spell, at their usual times.
+Exploration Broodship; me field Exploration Broodship; Exploration Broodship lacks Creature
+# Any creature can be regenerated, but only one's own have hexproof.
+Asceticism; me field Asceticism; foe field Grizzly Bears; me hand Murder; do Asceticism: > Grizzly; do Murder > Grizzly; foe field Grizzly Bears; Grizzly Bears tapped
+Asceticism; me field Asceticism + Grizzly Bears; foe hand Shock; Grizzly Bears has Hexproof; wait; cannot Shock > Grizzly
+# The new token is there when the others become indestructible.
+Rootborn Defenses; me hand Dragon Fodder + Wrath of God; do Dragon Fodder; do ~ Goblin; me tokens 3; do Wrath of God; me tokens 3
+Rootborn Defenses; me field Grizzly Bears; do; me tokens 0; Grizzly Bears has Indestructible
+# Any three counters or fewer, of any kinds.
+Glissa Sunslayer; me field Glissa Sunslayer; foe field Walking Ballista; attack ~ card; me hand 1; me life 19
+# The ability is there though the spell is countered; destruction does nothing.
+Ulamog, the Infinite Gyre; foe field Hill Giant; foe hand Counterspell; push ~ Hill; foe do Counterspell; foe grave Hill Giant; me field Ulamog, the Infinite Gyre 0; me lib Ulamog, the Infinite Gyre
+Ulamog, the Infinite Gyre; me field Ulamog, the Infinite Gyre; me hand Wrath of God; do Wrath of God; me field Ulamog, the Infinite Gyre
+# It checks in the upkeep and again as it resolves.
+Colossal Majesty; me field Colossal Majesty + Craw Wurm*2; to upkeep; me hand 1
+Colossal Majesty; me field Colossal Majesty + Grizzly Bears; to upkeep; me hand 0
+# Cast as it resolves, whatever its type; the target is still there, and lands can't be played.
+Electrodominance; foe field Grizzly Bears; me hand Hill Giant; do > 4 > Grizzly ~ Yes ~ Hill; me field Hill Giant; foe grave Grizzly Bears
+Electrodominance; foe field Grizzly Bears; me hand Hill Giant; do > 3 > Grizzly; me hand Hill Giant; foe grave Grizzly Bears
+Electrodominance; me hand Forest; do > 4 > Bob; me hand Forest; foe life 16
+# Activated abilities only, cycling and such included, and only with a +1/+1 counter.
+Agatha's Soul Cauldron; me field Agatha's Soul Cauldron + Grizzly Bears; me grave Prodigal Sorcerer; do Agatha's Soul Cauldron: > Prodigal ~ Grizzly; me exile Prodigal Sorcerer; Grizzly Bears is 3/3; can Grizzly Bears: {T}
+Agatha's Soul Cauldron; me field Agatha's Soul Cauldron + Grizzly Bears; me grave Serra Angel; do Agatha's Soul Cauldron: > Serra ~ Grizzly; Grizzly Bears is 3/3; Grizzly Bears lacks Flying
+# A land can't be cast: two damage; the spell is paid for, at once or never.
+Chandra, Torch of Defiance; me field Chandra, Torch of Defiance; me lib Forest; do Chandra, Torch of Defiance: [+1] Exile; foe life 18; me exile Forest; cannot Forest
+Chandra, Torch of Defiance; me field Chandra, Torch of Defiance; me lib Hill Giant; do Chandra, Torch of Defiance: [+1] Exile ~ Giant; foe life 20; me field Hill Giant
+Chandra, Torch of Defiance; me field Chandra, Torch of Defiance; me lib Hill Giant; do Chandra, Torch of Defiance: [+1] Exile; foe life 18; cannot Hill Giant
+# Its owner may cast it for {2}, but lands stay, and tokens are gone.
+Avatar's Wrath; me field Craw Wurm + Grizzly Bears; foe field Hill Giant; do ~ Craw; me field Craw Wurm; me exile Grizzly Bears; foe exile Hill Giant
+# Once for each time life is gained; the toughness is the one it had on the battlefield.
+Cleric Class; me field Cleric Class; me hand Healing Salve; do Healing Salve > gain > Ann; me life 24
+# Planeswalkers may be attacked by any number.
+Crawlspace; foe field Crawlspace; me field Grizzly Bears*3; attack; foe life 16
+# Outlast needs a creature that has been there; any +1/+1 counter counts.
+Abzan Falconer; do; cannot Outlast
+Abzan Falconer; me field Abzan Falconer + Grizzly Bears; me hand Travel Preparations; do Travel Preparations > Grizzly; Grizzly Bears has Flying; Abzan Falconer lacks Flying
+# It uses the stack: a triggered ability in each main phase, for one opponent's Islands, once a turn.
+Carpet of Flowers; me field Carpet of Flowers; foe field Island*3; to foe upkeep; to main ~ Yes ~ Bob ~ green ~ 3; me pool GGG
+# Without its target nobody searches.
+Erode; foe field Hill Giant; foe lib Forest; me hand Murder; push > Hill; do Murder > Hill; foe field Forest 0
+Erode; foe field Hill Giant; foe lib Forest; do > Hill; foe grave Hill Giant
+# Only one's own main phase, one land a turn, and the next card shows after that.
+Courser of Kruphix; me field Courser of Kruphix; me lib Forest*2; do Forest; me life 21; me field Forest; me lib Forest
+Courser of Kruphix; me field Courser of Kruphix; me lib Forest; to upkeep; cannot Forest
+# One Thopter more for each time, whatever the other tokens are; not for a copied permanent spell.
+Stridehangar Automaton; me field Stridehangar Automaton; me hand Thraben Inspector; do Thraben Inspector; me tokens 2; Thopter Token is 2/2
+Stridehangar Automaton; me field Stridehangar Automaton + Anointed Procession; me hand Thraben Inspector; do Thraben Inspector; me tokens 4
+# The first chapter comes with it, the others after the draw.
+Binding the Old Gods; foe field Hill Giant; me lib Swamp; do ~ Hill; foe grave Hill Giant; Binding the Old Gods counters LORE 1
+# It sees what comes with it.
+Altar of the Brood; me field Altar of the Brood; me hand Dragon Fodder; do Dragon Fodder; foe lib 13
+Altar of the Brood; me lib Altar of the Brood + Grizzly Bears + Forest; me hand Genesis Wave; push Genesis Wave > 3; do Pass > Pass > Altar & Grizzly & Forest; foe lib 13
+# A spell can't be turned on itself.
+Misdirection; me hand Shock; push Shock > Bob; do Misdirection > Shock ~ Ann; me life 18; foe life 20
+# Every spell before counts, the copies don't; X and modes stay.
+Thousand-Year Storm; me field Thousand-Year Storm; me hand Shock*3; do Shock > Bob; foe life 18; do Shock > Bob ~ No; foe life 14; do Shock > Bob ~ No; foe life 8
+Thousand-Year Storm; me field Thousand-Year Storm; me hand Shock + Blaze; do Shock > Bob; do Blaze > 3 > Bob ~ No; foe life 12
+Thousand-Year Storm; me field Thousand-Year Storm; me hand Shock*2; foe hand Counterspell; do Shock > Bob; push Shock > Bob; pass ~ No; foe life 14
+# A Dinosaur for the land and a Treasure for the other; one of a kind for two.
+Bonehoard Dracosaur; me field Bonehoard Dracosaur; me lib Forest + Shock; to upkeep; me tokens 2; can Shock; cannot Forest
+Bonehoard Dracosaur; me field Bonehoard Dracosaur; me lib Forest*2; to upkeep; me tokens 1
+# The Aura's controller gets the Treasure.
+Shiny Impetus; foe field Hill Giant; do > Hill; Hill Giant is 5/5; to foe main; to foe end; me tokens 1; me life 15
+Shiny Impetus; me field Grizzly Bears; do > Grizzly; attack; me tokens 1; foe life 16
+# It must have a target, one's own if there is no other.
+Contagion Clasp; me field Llanowar Elves; do; me grave Llanowar Elves
+Contagion Clasp; me field Contagion Clasp + Simic Ascendancy; do Contagion Clasp: ~ Simic; Simic Ascendancy counters GROWTH 0
+# It has the abilities while there are counters enough; the power as it resolves counts.
+Adagia, Windswept Bastion; me field Adagia, Windswept Bastion + Craw Wurm*2 + Glorious Anthem; do Station; Adagia, Windswept Bastion counters CHARGE 7; cannot Adagia, Windswept Bastion: {3}
+Adagia, Windswept Bastion; me field Adagia, Windswept Bastion + Craw Wurm*2 + Glorious Anthem; do Station; do Station; to upkeep; to main; rich; do Adagia, Windswept Bastion: {3} ~ Glorious; me tokens 1; Craw Wurm is 8/6; me field Glorious Anthem 2
+# Countered or not, it is copied as it was.
+Thousand-Year Storm; me field Thousand-Year Storm; me hand Shock*2; foe hand Counterspell; do Shock > Bob; push Shock > Bob; foe do Counterspell ~ No; foe life 16
+Thousand-Year Storm; me field Thousand-Year Storm; me hand Shock + Blaze; foe hand Counterspell; do Shock > Bob; push Blaze > 5 > Bob; foe do Counterspell ~ No; foe life 13
+Thousand-Year Storm; me field Thousand-Year Storm; me hand Shock + Blaze; foe hand Remand; do Shock > Bob; push Blaze > 5 > Bob; foe do Remand ~ No; foe life 13; me hand Blaze

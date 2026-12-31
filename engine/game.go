@@ -1421,6 +1421,9 @@ func (g *Game) expend(p, n int) {
 }
 
 func (g *Game) push(it Item) {
+	if len(g.S.Stack) == 0 {
+		g.S.Gone = nil
+	}
 	it.ID = g.S.NextItem
 	g.S.NextItem++
 	g.S.Stack = append(g.S.Stack, it)

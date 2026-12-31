@@ -277,7 +277,7 @@ func init() {
 		if s.Cards[rc.src.I].Zone == StackZone {
 			g.put(rc.src.I, Exile, false)
 		}
-		s.Stack, s.Waiting, s.Attacks, s.Fell, s.More, s.Queue, s.Lead = nil, nil, nil, nil, nil, nil, nil
+		s.Stack, s.Gone, s.Waiting, s.Attacks, s.Fell, s.More, s.Queue, s.Lead = nil, nil, nil, nil, nil, nil, nil, nil
 		s.Phase, s.Began = Cleanup, false
 	})
 	api("EndCombatPhase", "Optional:optional", func(g *Game, rc *rctx, a *Ability) {

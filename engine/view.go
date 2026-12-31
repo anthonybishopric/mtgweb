@@ -122,7 +122,7 @@ func (g *Game) ViewFor(p int, known map[string]bool) *View {
 				need(l.Chars.Def)
 			}
 		}
-		for _, l := range [][]Item{s.Stack, s.Waiting} {
+		for _, l := range [][]Item{s.Stack, s.Gone, s.Waiting} {
 			for _, it := range l {
 				need(it.Def)
 			}

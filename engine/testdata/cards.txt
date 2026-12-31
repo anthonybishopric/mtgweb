@@ -157,7 +157,7 @@ Idol of Oblivion; me field Idol of Oblivion; do Idol of Oblivion: {8}; me field 
 Thran Dynamo; poor; me field Thran Dynamo; do Thran Dynamo: ; me pool CCC
 Storm-Kiln Artist; me field Storm-Kiln Artist + Sol Ring; me hand Shock; Storm-Kiln Artist is 3/2; do Shock > Bob; me field Treasure Token; Storm-Kiln Artist is 4/2
 Fell the Profane; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
-Professional Face-Breaker; me field Professional Face-Breaker + Hill Giant; me lib Shock; attack; foe life 15; me tokens 1; do Sacrifice a treasure ~ Treasure; me exile Shock; can Shock
+Professional Face-Breaker; me field Professional Face-Breaker + Hill Giant; me lib Shock; attack; foe life 15; me tokens 1; do Sacrifice a Treasure ~ Treasure; me exile Shock; can Shock
 Stroke of Midnight; foe field Sol Ring + Forest; push Stroke of Midnight; cannot Forest; do Sol Ring; foe grave Sol Ring; foe tokens 1; Human Token is 1/1
 Village Rites; me field Memnite; do ~ Memnite; me hand 2; me grave Memnite
 Force of Will; poor; me hand Divination; foe hand Force of Will + Opt; me field Island*3; push Divination; foe do Force of Will ~ Opt; me grave Divination; foe life 19; foe exile Opt

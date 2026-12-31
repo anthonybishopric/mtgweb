@@ -155,7 +155,7 @@ func (g *Game) resolveTop() {
 	if len(it.Parts) > 0 && it.Kind == "trigger" {
 		if a := d.Ability(it.Parts[0].Key); a.Kind == "AB" && a.P.has("Cost") && a.P["Cost"] != "0" {
 			g.owed = &it
-			prompt := d.Name + ": pay " + costText(a.P["Cost"]) + "?"
+			prompt := d.Name + ": " + payText(a.P["Cost"]) + "?"
 			var ok bool
 			var paid []Ref
 			if a.Cost.hasX(d) && g.S.Cards[it.Src.I].X == 0 { // X is chosen now
@@ -312,7 +312,7 @@ func (g *Game) runParts(it *Item, from int) {
 						u = fmt.Sprint(g.amount(rc, u))
 					}
 					g.owed = it
-					ok, gave := g.offer(r.I, it.Src.I, u, g.name(it.Src.I)+": pay "+costText(u)+"?")
+					ok, gave := g.offer(r.I, it.Src.I, u, g.name(it.Src.I)+": "+payText(u)+"?")
 					g.owed = nil
 					if paid = ok; len(gave) > 0 {
 						it.Paid = gave

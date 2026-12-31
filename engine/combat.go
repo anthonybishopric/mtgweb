@@ -175,7 +175,7 @@ func (g *Game) toll(mode string, p, id int, at Ref) bool {
 			if _, isVar := g.rcDef(&l.rc).SVars[cost]; isVar {
 				cost = strconv.Itoa(g.amount(&l.rc, cost))
 			}
-			ok = g.offerCost(p, id, cost, g.name(id)+": pay "+costText(cost)+ternary(mode == "CantAttackUnless", " to attack?", " to block?"))
+			ok = g.offerCost(p, id, cost, g.name(id)+": "+payText(cost)+ternary(mode == "CantAttackUnless", " to attack?", " to block?"))
 		}
 	})
 	return ok
