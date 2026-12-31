@@ -62,7 +62,11 @@ func (g *Game) amount(rc *rctx, s string) int {
 	n, err := strconv.Atoi(s)
 	if err != nil {
 		if d := g.rcDef(rc); d.vars[s] {
-			if v, ok := g.notes(rc.src).Vars[s]; ok {
+			vars := g.notes(rc.src).Vars
+			if _, ok := vars[s]; rc.it != nil && rc.it.Kept != nil && (!ok || rc.it.Kind != "trigger") {
+				vars = rc.it.Kept.Vars
+			}
+			if v, ok := vars[s]; ok {
 				return ternary(neg, -v, v)
 			}
 		}

@@ -655,7 +655,13 @@ func (d *CardDef) name(key string) {
 	}
 }
 
+// respelled are cards whose names Forge has corrected, as decks saved before that have them.
+var respelled = map[string]string{"Kharis & The Beholder": "Kharis & the Beholder"}
+
 func (db *DB) Get(key string) *CardDef {
+	if now, ok := respelled[key]; ok {
+		key = now
+	}
 	db.mu.RLock()
 	d := db.Cards[key]
 	db.mu.RUnlock()

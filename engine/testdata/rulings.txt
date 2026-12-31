@@ -5259,3 +5259,33 @@ Jinnie Fay, Jetmir's Second; me field Jinnie Fay, Jetmir's Second; me hand Raise
 Luxior, Giada's Gift; me field Luxior, Giada's Gift; me field Ajani, Caller of the Pride; do Equip {1} > Ajani; Ajani, Caller of the Pride is 4/4; do [+1]; Ajani, Caller of the Pride is 5/5
 Neyith of the Dire Hunt; me field Neyith of the Dire Hunt; me field Hill Giant; foe field Grizzly Bears; me hand Prey Upon; do Prey Upon > Hill Giant > Grizzly Bears; me hand 1
 Helix Pinnacle; me field Helix Pinnacle; do {X} > 3; Helix Pinnacle counters TOWER 3
+# From a graveyard of anybody, and it is exiled afterwards.
+Spectral Arcanist; foe grave Shock; do ~ Shock ~ Bob; foe life 18; foe exile Shock
+Spectral Arcanist; me grave Shock; do ~ Shock ~ Bob; foe life 18; me exile Shock
+Spectral Arcanist; foe grave Divination; do; foe grave Divination
+# A spell that was cast, not a storm trigger, is a target.
+Reprieve; me hand Grapeshot + Shock; do Shock > Bob; push Grapeshot > Bob; cannot Reprieve > Storm
+# Counters do not move from what has left.
+Simic Fluxmage; me field Simic Fluxmage + Grizzly Bears; me hand Unsummon + Plains; push Simic Fluxmage: > Grizzly Bears; do Unsummon > Simic Fluxmage; Grizzly Bears is 2/2
+# With all abilities lost, a land can still be played from the graveyard.
+Crucible of Worlds; me field Crucible of Worlds + Yixlid Jailer; me grave Forest; do Forest; me field Forest
+# Each shield is for the next damage only, and two of them for twice as much.
+Nomads en-Kor; me field Nomads en-Kor + Hill Giant; me hand Shock; do Nomads en-Kor: > Hill Giant; do Nomads en-Kor: > Hill Giant; do Shock > Nomads; Hill Giant damage 2; Nomads en-Kor damage 0
+Nomads en-Kor; me field Nomads en-Kor + Hill Giant; me hand Shock*2 + Giant Growth; do Giant Growth > Nomads; do Nomads en-Kor: > Hill Giant; do Shock > Nomads; do Shock > Nomads; Hill Giant damage 1; Nomads en-Kor damage 3
+Nomads en-Kor; me field Nomads en-Kor; me hand Giant Growth + Lightning Bolt; do Giant Growth > Nomads; do Nomads en-Kor: > Nomads; do Nomads en-Kor: > Nomads; do Lightning Bolt > Nomads; Nomads en-Kor damage 3
+Razia, Boros Archangel; me field Razia, Boros Archangel + Hill Giant; foe field Air Elemental; me hand Shock*2; do Razia, Boros Archangel: > Hill Giant > Air Elemental; do Shock > Hill Giant; do Shock > Hill Giant; Air Elemental damage 3; Hill Giant damage 1
+Captain's Maneuver; me hand Captain's Maneuver + Lightning Bolt*2; do Captain's Maneuver > 4 > Ann > Bob; do Lightning Bolt > Ann; do Lightning Bolt > Ann; foe life 16; me life 18
+Hazduhr the Abbot; me field Hazduhr the Abbot + Savannah Lions; me hand Shock; do Hazduhr the Abbot: > 2 > Savannah Lions; do Shock > Savannah Lions; Hazduhr the Abbot damage 2
+Healing Grace; me hand Healing Grace + Lightning Bolt*2; me field Hill Giant; push Lightning Bolt > Ann; do Healing Grace > Ann ~ Lightning Bolt; me life 23; do Lightning Bolt > Ann; me life 20
+# The source that was chosen, and no other.
+Circle of Protection: Red; me field Circle of Protection: Red; me hand Lightning Bolt + Shock; push Lightning Bolt > Ann; push Shock > Ann; do Circle of Protection: Red: ~ Lightning Bolt; me life 18
+Burrenton Forge-Tender; me field Burrenton Forge-Tender; me hand Shock; push Shock > Ann; do Burrenton Forge-Tender: ~ Shock; me life 20
+Circle of Protection: Red; me field Circle of Protection: Red + Prodigal Pyromancer + Vulshok Sorcerer; do Circle of Protection: Red: ~ Prodigal Pyromancer; do Circle of Protection: Red: ~ Vulshok Sorcerer; do Prodigal Pyromancer: > Ann; do Vulshok Sorcerer: > Ann; me life 20
+Skyclave Apparition; foe field Hill Giant; me hand Skyclave Apparition + Unsummon; do ~ Hill Giant; do Unsummon > Skyclave Apparition; foe tokens 1; foe exile Hill Giant
+Severance Priest; me hand Severance Priest + Unsummon; foe hand Hill Giant; do ~ Bob ~ Hill Giant ~ Yes; foe exile Hill Giant; do Unsummon > Severance Priest; foe tokens 1
+Deflection; me hand Deflection + Shock; foe field Grizzly Bears; push Shock > Grizzly Bears; do > Shock ~ Bob; foe life 18; foe field Grizzly Bears
+Dawn Charm; me hand Dawn Charm + Shock; me field Hill Giant; push Shock > Hill Giant; cannot Dawn Charm > Counter
+Dawn Charm; me hand Dawn Charm + Shock; push Shock > Ann; do Dawn Charm > Counter > Shock; me life 20
+Claim Jumper; me hand Claim Jumper; me lib Plains + Forest + Plains; foe field Wastes*3; do ~ Yes ~ Plains; me field Plains 2
+A Good Day to Die; foe field Grizzly Bears; do > Grizzly Bears; Grizzly Bears is 4/2
+Triskelion; me field Dress Down; me hand Triskelion; do Triskelion; me field Triskelion; Triskelion counters P1P1 0

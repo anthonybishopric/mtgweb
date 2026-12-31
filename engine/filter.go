@@ -102,7 +102,7 @@ func compileFilter(s string) *Filter {
 			f.players = append(f.players, func(*Game, int, *rctx) bool { return true })
 			continue
 		case "NonChosenPlayer":
-			f.players = append(f.players, func(g *Game, p int, rc *rctx) bool { return g.notes(rc.src).Player != p+1 })
+			f.players = append(f.players, func(g *Game, p int, rc *rctx) bool { return g.picked(rc).Player != p+1 })
 			continue
 		case "OppNonTriggeredTarget":
 			f.players = append(f.players, func(g *Game, p int, rc *rctx) bool {
@@ -204,7 +204,7 @@ func (f *Filter) playerProp(p string) playerAlt {
 	case "NonActive":
 		return func(g *Game, p int, _ *rctx) bool { return p != g.S.Active }
 	case "Chosen":
-		return func(g *Game, p int, rc *rctx) bool { return g.notes(rc.src).Player == p+1 }
+		return func(g *Game, p int, rc *rctx) bool { return g.picked(rc).Player == p+1 }
 	case "IsRemembered":
 		return func(g *Game, p int, rc *rctx) bool { return slices.Contains(g.defined(rc, "Remembered"), PlayerRef(p)) }
 	case "targetedBy":

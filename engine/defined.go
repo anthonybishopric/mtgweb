@@ -401,13 +401,14 @@ func init() {
 			return g.notes(rc.src).Imp
 		},
 		"ExiledWith": note(func(n *Notes) []Ref { return n.With }),
-		"ChosenCard": note(func(n *Notes) []Ref { return n.Cards }),
-		"ChosenPlayer": note(func(n *Notes) []Ref {
+		"ChosenCard": func(g *Game, rc *rctx) []Ref { return g.picked(rc).Cards },
+		"ChosenPlayer": func(g *Game, rc *rctx) []Ref {
+			n := g.picked(rc)
 			if n.Player == 0 {
 				return nil
 			}
 			return []Ref{PlayerRef(n.Player - 1)}
-		}),
+		},
 		"Sacrificed": func(_ *Game, rc *rctx) []Ref {
 			if rc.it != nil {
 				return rc.it.Paid
@@ -561,6 +562,16 @@ func (g *Game) notes(r Ref) *Notes {
 		return noNotes
 	}
 	return n
+}
+
+// picked reads what has been chosen for an ability. A lasting effect goes by what was
+// chosen as it began: its source may be used again, or forget it at once.
+func (g *Game) picked(rc *rctx) *Notes {
+	n := g.notes(rc.src)
+	if rc.it == nil || rc.it.Kept == nil || rc.it.Kind == "trigger" && (len(n.Cards) > 0 || n.Player > 0) {
+		return n
+	}
+	return rc.it.Kept
 }
 
 // note returns a card's notes to be changed. A card that has left keeps its last ones.

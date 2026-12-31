@@ -249,6 +249,7 @@ type Item struct {
 	Hue   uint8  `json:"hue,omitempty"`  // the color that had been chosen then
 	Eff   int    `json:"eff,omitempty"`  // the lasting effect it belongs to, rather than its source card
 	Text  string `json:"text,omitempty"`
+	Kept  *Notes `json:"kept,omitempty"` // for a lasting effect, what its source had chosen when it began
 
 	rep *Event // the event being replaced, while a replacement effect runs
 }
@@ -327,6 +328,7 @@ type Lasting struct {
 	Need   string   `json:"need,omitempty"`   // it ends when Item.Own has none of these counters
 	Follow bool     `json:"fol,omitempty"`    // it goes on being about a card of Item.Own that is cast
 	TS     int      `json:"ts"`
+	Used   int      `json:"used,omitempty"` // how much of "the next N damage" there has been
 }
 
 // Event is something that happened. Triggers match on it, and the page animates it.

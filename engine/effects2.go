@@ -681,10 +681,12 @@ func init() {
 			return
 		}
 		for _, r := range g.defined(rc, a.P["DamageTarget"]) {
-			n := min(e.N, g.amount(rc, a.P.or("VarName", "1")))
+			n := g.nextDamage(rc, g.amount(rc, a.P.or("VarName", "1")))
+			n = min(e.N, n)
 			if n <= 0 || r.K == "c" && !g.onField(r) || r == *e.Target {
 				continue
 			}
+			g.useUp(rc, g.amount(rc, a.P.or("VarName", "1")), n)
 			e.N -= n
 			e.upd = e.N > 0
 			g.damage(*e.Source, r, n, e.Combat)
@@ -709,6 +711,28 @@ func init() {
 	})
 	api("Cascade", "", func(g *Game, rc *rctx, a *Ability) { g.discover(rc, a) })
 	delete(effects, "Cascade")
+}
+
+// nextDamage is what is left of a lasting effect about the next n damage.
+func (g *Game) nextDamage(rc *rctx, n int) int {
+	for _, l := range g.S.Lasting {
+		if rc.it.Eff != 0 && l.ID == rc.it.Eff {
+			return max(0, n-l.Used)
+		}
+	}
+	return n
+}
+
+// useUp takes k away from it. When nothing is left, the effect is over.
+func (g *Game) useUp(rc *rctx, n, k int) {
+	for i := range g.S.Lasting {
+		if l := &g.S.Lasting[i]; rc.it.Eff != 0 && l.ID == rc.it.Eff {
+			if l.Used += k; l.Used >= n {
+				g.S.Lasting = slices.Delete(slices.Clone(g.S.Lasting), i, i+1)
+			}
+			return
+		}
+	}
 }
 
 func (g *Game) rollDice(rc *rctx, a *Ability) {

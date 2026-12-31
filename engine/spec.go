@@ -298,7 +298,7 @@ func (c *checker) value(kind, v string) {
 			c.value("num", v[2:])
 		}
 	case "valid":
-		f := getFilter(strings.ReplaceAll(v, ";", ","))
+		f := getFilter(strings.ReplaceAll(strings.ReplaceAll(v, "; ", "\x00"), ";", ","))
 		if f.err != nil {
 			c.bad("%v", f.err)
 		}

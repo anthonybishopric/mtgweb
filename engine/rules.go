@@ -822,6 +822,9 @@ func (g *Game) replacements(e *Event, used map[string]bool) (out []foundRepl) {
 			return
 		}
 		key := replKey(r, rc)
+		if l != nil && r.Def.SVars["NonStackingEffect"] != "True" { // two shields of the same card are two
+			key += "#" + strconv.Itoa(l.ID)
+		}
 		if l == nil { // a permanent can have the same keyword twice
 			if seen[key]++; seen[key] > 1 {
 				key += "+" + strconv.Itoa(seen[key])

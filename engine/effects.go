@@ -354,6 +354,9 @@ func init() {
 		it := *rc.it
 		it.Kind, it.Src, it.Def, it.Eff, it.Own, it.Imp, it.Parts, it.rep = "effect", rc.src, a.Def.Key, 1, nil, imp, nil, nil
 		it.X, it.Hue = g.amount(rc, "Count$xPaid"), g.hue(rc)
+		if n := g.picked(rc); len(n.Cards) > 0 || n.Player > 0 || len(n.Vars) > 0 {
+			it.Kept = &Notes{Cards: slices.Clone(n.Cards), Player: n.Player, Vars: n.Vars}
+		}
 		if d, ok := a.P["RememberObjects"]; ok {
 			if it.Own = slices.Clone(g.defined(rc, d)); len(it.Own) == 0 {
 				return
@@ -1910,7 +1913,14 @@ func init() {
 	})
 	api("ReplaceDamage", "Amount:num", func(g *Game, rc *rctx, a *Ability) {
 		if e := rc.it.rep; e != nil {
-			e.N, e.upd = max(0, e.N-g.amount(rc, a.P["Amount"])), true
+			n := g.amount(rc, a.P["Amount"])
+			// A plain number that has a name is how much there is in all, as in "the next 3 damage".
+			if v := g.rcDef(rc).SVars[a.P["Amount"]]; strings.HasPrefix(v, "Number$") {
+				k := min(e.N, g.nextDamage(rc, n))
+				g.useUp(rc, n, k)
+				n = k
+			}
+			e.N, e.upd = max(0, e.N-n), true
 		}
 	})
 	api("ReplaceCounter", "Amount:num ValidCounterType:counter ValidSource,ChooseCounter:text", func(g *Game, rc *rctx, a *Ability) {
