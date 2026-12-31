@@ -165,6 +165,7 @@ type Player struct {
 	Email     string // from the identity they signed up with, empty for guests
 	Adventure []byte
 	Avatar    string // such as dragon-1e2050-2864d2-facd50, or empty
+	Speed     string // of the animations in games: slow, or empty for normal
 }
 
 // Guest reports whether the player has no way to sign in on another device.
@@ -174,11 +175,11 @@ func (s *Store) AddPlayer(id, name, avatar string) error {
 	return s.exec(`INSERT INTO players (id, name, avatar) VALUES (?, ?, ?)`, id, name, avatar)
 }
 
-const playerColumns = `p.id, p.name, COALESCE((SELECT MAX(i.email) FROM identities i WHERE i.player = p.id), ''), p.adventure, p.avatar`
+const playerColumns = `p.id, p.name, COALESCE((SELECT MAX(i.email) FROM identities i WHERE i.player = p.id), ''), p.adventure, p.avatar, p.speed`
 
 func scanPlayer(r *sql.Row) (*Player, error) {
 	p := &Player{}
-	err := r.Scan(&p.ID, &p.Name, &p.Email, &p.Adventure, &p.Avatar)
+	err := r.Scan(&p.ID, &p.Name, &p.Email, &p.Adventure, &p.Avatar, &p.Speed)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}
@@ -195,6 +196,10 @@ func (s *Store) Rename(player, name string) error {
 
 func (s *Store) SetAvatar(player, avatar string) error {
 	return s.exec(`UPDATE players SET avatar = ? WHERE id = ?`, avatar, player)
+}
+
+func (s *Store) SetSpeed(player, speed string) error {
+	return s.exec(`UPDATE players SET speed = ? WHERE id = ?`, speed, player)
 }
 
 func (s *Store) SaveAdventure(player string, b []byte) error {

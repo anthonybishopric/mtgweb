@@ -157,7 +157,10 @@ func (s *Server) handleName(w http.ResponseWriter, r *http.Request, p *store.Pla
 }
 
 func (s *Server) handleAccount(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	var in struct{ Name, Avatar string }
+	var in struct {
+		Name, Avatar string
+		Speed        *string // a page from before there was a choice says nothing about it
+	}
 	err := read(w, r, &in)
 	if err == nil {
 		in.Name, err = cleanName(in.Name)
@@ -165,15 +168,21 @@ func (s *Server) handleAccount(w http.ResponseWriter, r *http.Request, p *store.
 	if err == nil && !goodAvatar.MatchString(in.Avatar) {
 		err = fail("that is no picture")
 	}
+	if err == nil && in.Speed != nil && *in.Speed != "" && *in.Speed != "slow" {
+		err = fail("that is no speed")
+	}
 	if err == nil {
 		err = errors.Join(s.store.Rename(p.ID, in.Name), s.store.SetAvatar(p.ID, in.Avatar))
+	}
+	if err == nil && in.Speed != nil {
+		err = s.store.SetSpeed(p.ID, *in.Speed)
 	}
 	reply(w, map[string]string{"name": in.Name, "avatar": in.Avatar}, err)
 }
 
 func (s *Server) handleMe(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	games, err := s.store.OpenGames(p.ID)
-	reply(w, map[string]any{"id": p.ID, "name": p.Name, "avatar": p.Avatar, "guest": p.Guest(), "email": p.Email, "adventure": p.Adventure != nil, "games": games}, err)
+	reply(w, map[string]any{"id": p.ID, "name": p.Name, "avatar": p.Avatar, "speed": p.Speed, "guest": p.Guest(), "email": p.Email, "adventure": p.Adventure != nil, "games": games}, err)
 }
 
 // ---- Google

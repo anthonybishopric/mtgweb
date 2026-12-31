@@ -136,6 +136,7 @@ type toBrowser struct {
 	View  *engine.View `json:"view,omitempty"`
 	Error string       `json:"error,omitempty"`
 	Faces []string     `json:"faces,omitempty"` // the avatars of all seats; empty for the computer
+	Slow  bool         `json:"slow,omitempty"`  // with faces: this person wants slow animations
 	Long  bool         `json:"long,omitempty"`  // with away: the game waits for somebody who is not here, for as long as it takes
 	Clock bool         `json:"clock,omitempty"` // with away: the others can go on without somebody who is away too long
 	Left  *int64       `json:"left,omitempty"`  // with away: milliseconds until one can go on without them
@@ -196,7 +197,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	}
 	rm.conns[c] = true
 	s.settle(rm) // in case the server stopped before it could
-	c.push(toBrowser{T: "faces", Faces: faces})
+	c.push(toBrowser{T: "faces", Faces: faces, Slow: p.Speed == "slow"})
 	rm.show(c)
 	rm.tellAway()
 	rm.mu.Unlock()

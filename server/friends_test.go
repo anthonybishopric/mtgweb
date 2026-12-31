@@ -322,3 +322,39 @@ func TestAvatar(t *testing.T) {
 		t.Errorf("the game begins with %s, %v", raw, err)
 	}
 }
+
+func TestSpeed(t *testing.T) {
+	h := newHost(t)
+	defer h.ts.CloseClientConnections()
+	ann, bob := h.browser("Ann"), h.browser("Bob")
+	const look = "dragon-1e2050-2864d2-facd50"
+	game := meet(ann, bob, "Red", "Blue")
+	is := func(b *browser, want string) {
+		t.Helper()
+		var me struct{ Speed string }
+		if b.must("GET", "/api/me", nil, &me); me.Speed != want {
+			t.Errorf("the speed is %q, want %q", me.Speed, want)
+		}
+		ws, err := b.dial(game)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer ws.CloseNow()
+		_, raw, err := ws.Read(t.Context())
+		var m toBrowser
+		if json.Unmarshal(raw, &m); err != nil || m.T != "faces" || m.Slow != (want == "slow") {
+			t.Errorf("the game begins with %s, %v", raw, err)
+		}
+	}
+	is(ann, "")
+	ann.must("POST", "/api/account", map[string]string{"name": "Ann", "avatar": look, "speed": "slow"}, nil)
+	is(ann, "slow")
+	is(bob, "") // it is only for the one who asked
+	ann.must("POST", "/api/account", map[string]string{"name": "Ann", "avatar": look}, nil)
+	is(ann, "slow") // an old page does not know of it
+	if c := ann.do("POST", "/api/account", map[string]string{"name": "Ann", "avatar": look, "speed": "warp"}, nil); c != 422 {
+		t.Errorf("warp is taken for a speed: %d", c)
+	}
+	ann.must("POST", "/api/account", map[string]string{"name": "Ann", "avatar": look, "speed": ""}, nil)
+	is(ann, "")
+}

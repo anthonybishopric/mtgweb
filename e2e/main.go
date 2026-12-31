@@ -705,12 +705,18 @@ func looks() {
 	js(`document.querySelector('.creature[title=Dragon]').click()`)
 	js(`(()=>{const i=document.querySelector('#ink0');i.value='#ff00aa';i.dispatchEvent(new Event('input'))})()`)
 	seen(".portrait > img")
+	js(`(()=>{const s=document.querySelector('#speed');s.value='slow';s.dispatchEvent(new Event('change'))})()`)
 	shot("account")
 	if js(`[...document.querySelectorAll('.account *')].some(e=>e.getBoundingClientRect().right>innerWidth)`) == "true" {
 		fail("the account page is too wide")
 	}
 	click("Save")
 	wait(`document.querySelector('#toast.on')&&document.querySelector('.account .main').disabled`)
+	if js(`(async()=>(await(await fetch('/api/me')).json()).speed)()`) != "slow" {
+		fail("the speed is not saved")
+	}
+	js(`document.querySelector('#speed').scrollIntoView({block:'center'})`)
+	shot("account-speed")
 	click("Back")
 	at("/", `document.querySelector('.home')`)
 	seen(".hello img")
@@ -834,12 +840,15 @@ func people(addr string) {
 	var l struct{ Code string }
 	json.Unmarshal([]byte(post("/api/lobby", `{"kind":"regular"}`)), &l)
 	post("/api/lobby/"+l.Code, `{"ready":{"deck":"Red"}}`)
-	js(`(async()=>{const u=await import('/js/util.js'),d=await import('/js/duel.js');const at='lobby/` + l.Code + `';await u.api(at+'/enter',{});const g=await u.api(at,{ready:{deck:'Blue'}});d.duel(document.querySelector('#app'),g.game,{onLeave(){}})})()`)
+	js(`(async()=>{const u=await import('/js/util.js'),d=await import('/js/duel.js');const at='lobby/` + l.Code + `',m=await u.api('me');await u.api('account',{name:m.name,avatar:m.avatar,speed:'slow'});await u.api(at+'/enter',{});const g=await u.api(at,{ready:{deck:'Blue'}});d.duel(document.querySelector('#app'),g.game,{onLeave(){}})})()`)
 	wait(`document.querySelector('.prompt')?.textContent`)
 	if js(`!!document.querySelector('.ask .main')`) == "true" { // this one decides first
 		js(`document.querySelector('.ask .main').click()`)
 	}
 	wait(`/not connected. You can claim the win in 10 minutes/.test(document.querySelector('.prompt').textContent)`)
+	if js(`document.querySelector('.table').style.getPropertyValue('--tempo')`) != "2" {
+		fail("the game is not slow")
+	}
 	shot("absent")
 	for i, n := range []string{"Serra Angel", "Delver of Secrets", "Fuss", "Invasion of Zendikar", "Cut", "Bonecrusher Giant"} {
 		js(`(async()=>{const c=await import('/js/cards.js'),u=await import('/js/util.js');await c.fetchFaces(["` + n + `"]);window.test?.close();window.test=u.dialog(c.cardButton("` + n + `",{},"R"))})()`)

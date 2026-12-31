@@ -210,8 +210,12 @@ func TestAvatar(t *testing.T) {
 		s := open(t, where)
 		ok(t, s.AddPlayer("a", "Ann", ""))
 		ok(t, s.SetAvatar("a", "dragon-1e2050-2864d2-facd50"))
+		ok(t, s.SetSpeed("a", "slow"))
 		p, err := s.Player("a")
 		ok(t, err)
+		if p.Speed != "slow" {
+			t.Errorf("the speed is %q", p.Speed)
+		}
 		if p.Avatar != "dragon-1e2050-2864d2-facd50" {
 			t.Errorf("got %+v", p)
 		}

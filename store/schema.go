@@ -71,6 +71,8 @@ CREATE TABLE lobbies (
 	rev     INTEGER NOT NULL DEFAULT 0,
 	updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+`, `
+ALTER TABLE players ADD COLUMN speed TEXT NOT NULL DEFAULT '';
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

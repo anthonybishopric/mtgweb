@@ -10,8 +10,11 @@ export async function account({ screen }, config) {
   const me = await api('me');
   const look = parse(me.avatar) || byName(me.name);
   const name = h('input', { id: 'name', maxLength: 24, required: true, value: me.name, autocomplete: 'nickname', oninput: () => mark() });
-  let kept = me.name + write(look);
-  const dirty = () => name.value.trim() + write(look) !== kept;
+  const speed = h('select', { id: 'speed', onchange: () => mark() }, h('option', { value: '' }, 'Normal'), h('option', { value: 'slow' }, 'Slow: everything takes twice as long'));
+  speed.value = me.speed;
+  const now = () => [name.value.trim(), write(look), speed.value].join();
+  let kept = now();
+  const dirty = () => now() !== kept;
 
   const big = avatar(), save = btn('Save', store, '.main');
   const creatures = CREATURES.map(c => {
@@ -35,9 +38,9 @@ export async function account({ screen }, config) {
   }
   const mark = () => { save.disabled = !dirty(); };
   async function store() {
-    const r = await api('account', { name: name.value, avatar: write(look) });
+    const sent = speed.value, r = await api('account', { name: name.value, avatar: write(look), speed: sent });
     name.value = r.name;
-    kept = r.name + r.avatar;
+    kept = [r.name, r.avatar, sent].join();
     mark();
     toast('Saved');
   }
@@ -54,6 +57,8 @@ export async function account({ screen }, config) {
       }), btn('Swap light and dark', () => { look.colors.reverse(); draw(); })))),
     h('h2', null, 'Colors'), h('div.palettes', null, ...palettes),
     h('h2', null, 'Creature'), h('div.creatures', null, ...creatures.map(x => x.el)),
+    h('h2', null, 'Games'),
+    h('div', null, h('label', { htmlFor: 'speed' }, 'Speed of the animations'), speed),
     h('h2', null, 'Signing in'),
     h('p', null, me.guest ? 'You are a guest, known only to this browser.' : `Signed in as ${me.email}.`),
     h('div.buttons', null,
@@ -61,7 +66,7 @@ export async function account({ screen }, config) {
       btn(me.guest ? 'Leave this guest' : 'Sign out', async () => {
         if (me.guest && !confirm('Nobody can get back to a guest who leaves. Leave anyway?')) return;
         await api('signout', {});
-        kept = name.value.trim() + write(look);
+        kept = now();
         await leave('/');
       }, '.quiet')));
   sheet.unsaved = dirty;

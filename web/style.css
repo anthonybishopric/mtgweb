@@ -59,7 +59,7 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .land { --c: var(--land); }
 .w { --c: var(--w); } .u { --c: var(--u); } .b { --c: var(--b); } .r { --c: var(--r); } .g { --c: var(--g); } .gold { --c: var(--gold); } .grey { --c: var(--grey); }
 .card { position: relative; width: var(--card); aspect-ratio: 5 / 7; flex: none; padding: 3px; display: grid; grid-template-rows: auto 1fr auto; gap: 1px; text-align: left; color: #181410; background: var(--c); border-radius: 5px;
-  box-shadow: 0 0 0 2px var(--deep); transition: rotate .22s, top .18s ease-out; font-size: calc(var(--card) * .105); line-height: 1.2; }
+  box-shadow: 0 0 0 2px var(--deep); transition: rotate calc(.22s * var(--tempo, 1)), top calc(.18s * var(--tempo, 1)) ease-out; font-size: calc(var(--card) * .105); line-height: 1.2; }
 .card .top { display: flex; justify-content: space-between; gap: 2px; overflow: hidden; }
 .card .top b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .card .art { overflow: hidden; background: color-mix(in oklab, var(--c), #000 35%); min-height: 0; }
@@ -119,7 +119,7 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .row .card { top: 0; } .card.attacking { top: var(--step); } .row .card.mine:is(.going, .attacking) { top: calc(-1 * var(--step)); } .row .card.attacking:not(.mine) { top: var(--step); } .card.attacking { box-shadow: 0 0 0 3px var(--harm); }
 .row .card:is(.going, .attacking) { z-index: 1; } .row .card.going { box-shadow: 0 0 0 4px var(--harm), 0 0 18px 4px var(--harm); }
 /* while something is to be chosen: what can be is lit, and the rest steps back */
-.choosing .card, .choosing .player { transition: rotate .22s, filter .18s; }
+.choosing .card, .choosing .player { transition: rotate calc(.22s * var(--tempo, 1)), filter .18s; }
 .choosing :is(.row, .hand, .zone) .card:not(.can, .asker) { filter: brightness(.42) saturate(.6); }
 .choosing :is(.card, .player, .chip).can:not(.picked) { --ring: var(--act); animation: beckon 1.1s ease-in-out infinite alternate; } .choosing :is(.card, .player).can.harm:not(.picked), .choosing :is(.player.can, .chip.can.harm) { --ring: var(--harm); }
 .choosing .row .card.tapped.can { filter: brightness(.9); }

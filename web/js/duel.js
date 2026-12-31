@@ -47,6 +47,9 @@ export function duel(root, gameId, { onLeave }) {
   const queue = [];
   let drawing = false;
   let faces = []; // the avatars of all seats
+  let slow = false;               // whether this person wants more time to see what happens
+  let tempo = 1;                  // how many times longer than usual everything takes to show
+  const beat = ms => ms * tempo;
   let foes = [];                  // the opponents who still play, in the order they sit
   let looked = -1;                // the turn in which this person chose whom to look at
   let aims = new Map();           // attacker -> the player it is sent at, among several
@@ -183,7 +186,7 @@ export function duel(root, gameId, { onLeave }) {
       deaf = null;
       const m = JSON.parse(e.data);
       if (m.t === 'here') return;
-      if (m.t === 'faces') { faces = m.faces; return; }
+      if (m.t === 'faces') { faces = m.faces; slow = !!m.slow; return; }
       if (m.t === 'error') { toast(m.error); return; }
       if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
       if (m.t === 'away') { waits = !!m.long; pace = m.clock ? 'clock' : 'long'; away(m.left); return; }
@@ -275,12 +278,15 @@ export function duel(root, gameId, { onLeave }) {
     me = v.you;
     decision = null;
     const first = !view;
+    // Others who wait for this person should not wait for a long row of pictures too.
+    tempo = slow && !(pace === 'clock' && queue.length > 3) ? 2 : 1;
+    $.table.style.setProperty('--tempo', tempo);
     const events = (v.state.events || []).filter(e => e.seq > lastSeq);
     if (events.length) lastSeq = events.at(-1).seq;
     if (!first) await play(events.filter(e => e.m !== 'Phase'), v);
     layout(v);
     log(events, v);
-    if (!first && !calm()) await wait(queue.length ? 60 : 160);
+    if (!first && !calm()) await wait(beat(queue.length ? 60 : 160));
     if (v.state.over) { finish(v); return; }
     if (isOut(me) && !toldOut) { toldOut = true; isOver(); }
     const { m, on } = pending || {};
@@ -373,7 +379,7 @@ export function duel(root, gameId, { onLeave }) {
         scrolled.push([row, row.scrollLeft]);
         row.replaceChildren(...l);
       }
-      if (r.life.textContent !== '' && +r.life.textContent !== pl.life && !calm()) r.life.animate({ scale: [1.6, 1] }, { duration: 350, easing: 'ease-out' });
+      if (r.life.textContent !== '' && +r.life.textContent !== pl.life && !calm()) r.life.animate({ scale: [1.6, 1] }, { duration: beat(350), easing: 'ease-out' });
       r.life.textContent = pl.life;
       r.name.textContent = pl.name;
       portray(r.face, faces[p], pl.name);
@@ -408,7 +414,7 @@ export function duel(root, gameId, { onLeave }) {
       r.hand.replaceChildren(...pl.hand.map(el));
       if (!many()) continue;
       portray(r.small, faces[p], pl.name);
-      if (r.chipLife.textContent && r.chipLife.textContent !== String(pl.life) && !pl.out && !calm()) r.chipLife.animate({ scale: [1.6, 1] }, { duration: 350, easing: 'ease-out' });
+      if (r.chipLife.textContent && r.chipLife.textContent !== String(pl.life) && !pl.out && !calm()) r.chipLife.animate({ scale: [1.6, 1] }, { duration: beat(350), easing: 'ease-out' });
       r.chipLife.textContent = pl.out ? '✕' : pl.life;
       r.chipName.textContent = pl.name;
       r.chip.title = pl.out ? 'Out of the game' : r.counts.textContent;
@@ -443,7 +449,7 @@ export function duel(root, gameId, { onLeave }) {
         const flip = e.def != null && def;
         drawCard(e, f);
         e.def = def;
-        if (flip && !calm()) e.animate({ rotate: ['y 90deg', 'y 0deg'] }, { duration: 260, easing: 'ease-out' });
+        if (flip && !calm()) e.animate({ rotate: ['y 90deg', 'y 0deg'] }, { duration: beat(260), easing: 'ease-out' });
       }
       dress(id, e, c, v);
     }
@@ -459,14 +465,14 @@ export function duel(root, gameId, { onLeave }) {
         if (!from) {
           const c = s.cards[id];
           const src = old.cards[id] ? sideOf(c.own).library : null;
-          if (!src) { e.animate({ scale: [0.3, 1], opacity: [0, 1] }, { duration: 260, easing: 'ease-out' }); continue; }
+          if (!src) { e.animate({ scale: [0.3, 1], opacity: [0, 1] }, { duration: beat(260), easing: 'ease-out' }); continue; }
           from = src.getBoundingClientRect();
         }
         const dx = from.left - to.left, dy = from.top - to.top;
         if (Math.abs(dx) + Math.abs(dy) < 2 || !to.width) continue;
         const far = Math.hypot(dx, dy);
         e.animate({ translate: [`${dx}px ${dy}px`, '0 0'], scale: [Math.min(from.width / to.width, 3) || 1, 1], zIndex: [5, 5] },
-          { duration: Math.min(220 + far * 0.35, 520), easing: 'cubic-bezier(.2,.8,.25,1)' });
+          { duration: beat(Math.min(220 + far * 0.35, 520)), easing: 'cubic-bezier(.2,.8,.25,1)' });
       }
     }
     $.phases.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', PHASES[i][1].includes(s.phase)));
@@ -579,8 +585,8 @@ export function duel(root, gameId, { onLeave }) {
 
   async function play(events, v) {
     if (calm()) return;
-    let budget = 3200; // however much happened, do not keep the player waiting
-    const pause = async ms => { if (budget > 0) { budget -= ms; await wait(ms); } };
+    let budget = beat(3200); // however much happened, do not keep the player waiting
+    const pause = async ms => { if (budget > 0) { budget -= beat(ms); await wait(beat(ms)); } };
     for (let i = 0; i < events.length; i++) {
       const e = events[i];
       if (e.m === 'Turn') {
@@ -608,7 +614,7 @@ export function duel(root, gameId, { onLeave }) {
         const a = whereIs(e.c);
         if (a?.matches('.chip')) continue;
         if (a?.classList.contains('going')) continue; // it stepped forward when it was chosen
-        a?.animate({ translate: ['0 0', `0 ${e.p === me ? -14 : 14}px`] }, { duration: 160, fill: 'forwards', composite: 'add' }).finished.then(x => { setTimeout(() => x.cancel(), 500); });
+        a?.animate({ translate: ['0 0', `0 ${e.p === me ? -14 : 14}px`] }, { duration: beat(160), fill: 'forwards', composite: 'add' }).finished.then(x => { setTimeout(() => x.cancel(), beat(500)); });
         await pause(90);
       } else if (e.m === 'DamageDone') {
         // Damage dealt at the same moment is shown at the same moment.
@@ -639,7 +645,7 @@ export function duel(root, gameId, { onLeave }) {
       } else if (e.m === 'Countered') {
         toast(`${e.text} was countered`);
       } else if (e.m === 'Regenerated') {
-        whereIs(e.c)?.animate({ filter: ['none', 'hue-rotate(90deg) brightness(1.8)', 'none'] }, 400);
+        whereIs(e.c)?.animate({ filter: ['none', 'hue-rotate(90deg) brightness(1.8)', 'none'] }, beat(400));
       }
     }
   }
@@ -650,16 +656,16 @@ export function duel(root, gameId, { onLeave }) {
     const b = center(to.getBoundingClientRect());
     if (from && d.cb && !from.matches('.chip')) {
       const a = center(from.getBoundingClientRect());
-      from.animate({ translate: ['0 0', `${(b.x - a.x) * 0.55}px ${(b.y - a.y) * 0.55}px`, '0 0'], zIndex: [6, 6, 6], offset: [0, 0.4, 1] }, { duration: 400, easing: 'cubic-bezier(.5,0,.3,1)' });
+      from.animate({ translate: ['0 0', `${(b.x - a.x) * 0.55}px ${(b.y - a.y) * 0.55}px`, '0 0'], zIndex: [6, 6, 6], offset: [0, 0.4, 1] }, { duration: beat(400), easing: 'cubic-bezier(.5,0,.3,1)' });
     } else if (from) {
       const a = center(from.getBoundingClientRect());
       const bolt = h('div.bolt');
       bolt.style.left = a.x + 'px'; bolt.style.top = a.y + 'px';
       document.body.append(bolt);
-      bolt.animate({ translate: ['0 0', `${b.x - a.x}px ${b.y - a.y}px`] }, { duration: 260, easing: 'ease-in' }).finished.finally(() => bolt.remove());
+      bolt.animate({ translate: ['0 0', `${b.x - a.x}px ${b.y - a.y}px`] }, { duration: beat(260), easing: 'ease-in' }).finished.finally(() => bolt.remove());
     }
-    const delay = d.cb ? 150 : 240;
-    to.animate({ translate: ['0 0', '-5px 0', '5px 0', '-3px 0', '0 0'], filter: ['none', 'brightness(2.2) saturate(0)', 'none'] }, { duration: 240, delay });
+    const delay = beat(d.cb ? 150 : 240);
+    to.animate({ translate: ['0 0', '-5px 0', '5px 0', '-3px 0', '0 0'], filter: ['none', 'brightness(2.2) saturate(0)', 'none'] }, { duration: beat(240), delay });
     setTimeout(() => float(to, '−' + d.n, 'loss'), delay);
   }
 
@@ -668,13 +674,13 @@ export function duel(root, gameId, { onLeave }) {
     const f = h('div.float.' + cls, null, text);
     f.style.left = c.x + 'px'; f.style.top = c.y + 'px';
     document.body.append(f);
-    f.animate({ translate: ['-50% -50%', '-50% -190%'], opacity: [1, 1, 0], scale: [0.7, 1.15, 1] }, { duration: 850, easing: 'ease-out' }).finished.finally(() => f.remove());
+    f.animate({ translate: ['-50% -50%', '-50% -190%'], opacity: [1, 1, 0], scale: [0.7, 1.15, 1] }, { duration: beat(850), easing: 'ease-out' }).finished.finally(() => f.remove());
   }
 
   function banner(text) {
     const b = h('div.banner', null, text);
     $.table.append(b);
-    b.animate({ opacity: [0, 1, 1, 0], translate: ['-40px 0', '0 0', '0 0', '40px 0'], offset: [0, 0.2, 0.75, 1] }, { duration: 950 }).finished.finally(() => b.remove());
+    b.animate({ opacity: [0, 1, 1, 0], translate: ['-40px 0', '0 0', '0 0', '40px 0'], offset: [0, 0.2, 0.75, 1] }, { duration: beat(950) }).finished.finally(() => b.remove());
   }
 
   /** Shows a card in the middle of the table for a moment, with what it does if that is not all it says. */
@@ -684,7 +690,7 @@ export function duel(root, gameId, { onLeave }) {
     drawCard(c, f);
     c.classList.add('announce');
     $.table.append(c);
-    c.animate({ opacity: [0, 1], scale: [0.6, 1], translate: ['0 -120px', '0 0'] }, { duration: 200, easing: 'ease-out' });
+    c.animate({ opacity: [0, 1], scale: [0.6, 1], translate: ['0 -120px', '0 0'] }, { duration: beat(200), easing: 'ease-out' });
     if (text) c.append(h('p.does', null, ...symbols(text), at && h('b', null, '→ ' + at)));
     let held = false; // it stays for as long as it is
     previewOn(c, () => f);
@@ -698,7 +704,7 @@ export function duel(root, gameId, { onLeave }) {
     removeEventListener('pointercancel', lift);
     hidePreview();
     c.style.pointerEvents = 'none';
-    c.animate({ opacity: [1, 0], scale: [1, 0.8] }, { duration: 140, fill: 'forwards' }).finished.finally(() => c.remove());
+    c.animate({ opacity: [1, 0], scale: [1, 0.8] }, { duration: beat(140), fill: 'forwards' }).finished.finally(() => c.remove());
   }
 
   function log(events, v) {
