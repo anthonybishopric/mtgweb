@@ -708,7 +708,7 @@ func (g *Game) nextPhase() {
 		}
 		return
 	case EndCombat:
-		s.Attacks, s.FirstHit = nil, nil
+		s.Attacks, s.Fell, s.FirstHit = nil, nil, nil
 		g.endEffects(func(e *Effect) bool { return e.Until == "eoc" })
 		s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == "eoc" })
 	case Cleanup:

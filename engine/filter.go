@@ -262,17 +262,17 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	case "token":
 		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Token })
 	case "attacking":
-		return func(g *Game, id int, _ *rctx) bool { return g.attackIndex(id) >= 0 }, nil
+		return func(g *Game, id int, _ *rctx) bool { return g.attackOf(id) != nil }, nil
 	case "nonattacking", "notattacking":
-		return func(g *Game, id int, _ *rctx) bool { return g.attackIndex(id) < 0 }, nil
+		return func(g *Game, id int, _ *rctx) bool { return g.attackOf(id) == nil }, nil
 	case "blocking":
-		return func(g *Game, id int, _ *rctx) bool { return g.blocking(id) >= 0 }, nil
+		return func(g *Game, id int, _ *rctx) bool { return len(g.facing(id)) > 0 }, nil
 	case "blocked":
-		return func(g *Game, id int, _ *rctx) bool { i := g.attackIndex(id); return i >= 0 && g.S.Attacks[i].Blocked }, nil
+		return func(g *Game, id int, _ *rctx) bool { a := g.attackOf(id); return a != nil && a.Blocked }, nil
 	case "unblocked":
 		return func(g *Game, id int, _ *rctx) bool {
-			i := g.attackIndex(id)
-			return i >= 0 && !g.S.Attacks[i].Blocked && g.S.Phase >= Blockers
+			a := g.attackOf(id)
+			return a != nil && !a.Blocked && g.S.Phase >= Blockers
 		}, nil
 	case "EnchantedBy", "EquippedBy", "AttachedBy":
 		return func(g *Game, id int, rc *rctx) bool {
@@ -319,8 +319,8 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&WasDamaged != 0 })
 	case "attackingYou":
 		return func(g *Game, id int, rc *rctx) bool {
-			i := g.attackIndex(id)
-			return i >= 0 && g.S.Attacks[i].Target == PlayerRef(rc.you)
+			a := g.attackOf(id)
+			return a != nil && a.Target == PlayerRef(rc.you)
 		}, nil
 	case "blockingSource", "blockedBySource":
 		return func(g *Game, id int, rc *rctx) bool {
@@ -328,8 +328,7 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 			if p == "blockedBySource" {
 				a, b = b, a
 			}
-			i := g.attackIndex(a)
-			return i >= 0 && i == g.blocking(b)
+			return slices.Contains(g.facing(b), g.was(a))
 		}, nil
 	case "sameName":
 		return func(g *Game, id int, rc *rctx) bool { return g.name(id) == g.name(rc.src.I) }, nil

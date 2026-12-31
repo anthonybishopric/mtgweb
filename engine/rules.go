@@ -1013,6 +1013,15 @@ func remove(l []int, id int) []int {
 // leaveCombat removes a creature or planeswalker from combat.
 func (g *Game) leaveCombat(id int) {
 	s := g.S
+	for _, a := range s.Attacks {
+		if a.Card.I == id {
+			a.Blockers = slices.Clone(a.Blockers)
+			s.Fell = append(s.Fell, a)
+		} else if i := slices.IndexFunc(a.Blockers, func(r Ref) bool { return r.I == id }); i >= 0 {
+			a.Blockers = []Ref{a.Blockers[i]}
+			s.Fell = append(s.Fell, a)
+		}
+	}
 	for i := range s.Attacks {
 		s.Attacks[i].Blockers = slices.DeleteFunc(s.Attacks[i].Blockers, func(r Ref) bool { return r.I == id })
 	}

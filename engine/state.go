@@ -366,6 +366,7 @@ type State struct {
 	Effects  []Effect  `json:"fx,omitempty"`
 	Lasting  []Lasting `json:"lasting,omitempty"`
 	Attacks  []Attack  `json:"attacks,omitempty"`
+	Fell     []Attack  `json:"fell,omitempty"`     // this combat's attacks as they were when a creature left them
 	FirstHit []int     `json:"firsthit,omitempty"` // dealt first-strike damage this combat
 	Events   []Event   `json:"events,omitempty"`
 	Taps     []Tap     `json:"taps,omitempty"` // for mana, by hand, in this step
@@ -432,7 +433,7 @@ func (s *State) Clone() *State {
 	}
 	n.Field, n.Stack, n.Waiting, n.Effects = cp(s.Field), cp(s.Stack), cp(s.Waiting), cp(s.Effects)
 	n.Lasting, n.Commanders, n.Taps = cp(s.Lasting), cp(s.Commanders), cp(s.Taps)
-	n.Attacks, n.FirstHit, n.Events = cp(s.Attacks), cp(s.FirstHit), cp(s.Events)
+	n.Attacks, n.FirstHit, n.Events, n.Fell = cp(s.Attacks), cp(s.FirstHit), cp(s.Events), cp(s.Fell)
 	for i := range n.Attacks {
 		n.Attacks[i].Blockers = cp(n.Attacks[i].Blockers)
 	}

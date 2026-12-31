@@ -47,6 +47,7 @@ import (
 //	CARD is P/T    CARD has KEYWORD    CARD lacks KEYWORD
 //	CARD counters KIND N               CARD tapped|untapped     CARD damage N
 //	can LABEL      cannot LABEL        me|foe tokens N      me|foe pool WU2
+//	me|foe won
 func TestCards(t *testing.T) { playAll(t, "testdata/cards.txt") }
 
 // TestRulings does the same for the official rulings on the cards. Above each
@@ -353,6 +354,10 @@ func look(t *testing.T, g *Game, name, p string) {
 				have = append(have, o.Label)
 			}
 			t.Errorf("not so, with %q", have)
+		}
+	case who >= 0 && w[1] == "won":
+		if !g.S.Over || g.S.Winner != who {
+			t.Errorf("over %v, won by %d", g.S.Over, g.S.Winner)
 		}
 	case who >= 0 && len(w) >= 3:
 		pl := &g.S.Players[who]

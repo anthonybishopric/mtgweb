@@ -95,17 +95,20 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Used["loyalty"] > 0 })
 	case "blockingAlone":
 		return func(g *Game, id int, rc *rctx) bool {
-			i := g.blocking(id)
-			n := 0
-			for _, a := range g.S.Attacks {
-				n += len(a.Blockers)
+			all := map[Ref]bool{}
+			for _, l := range [][]Attack{g.S.Attacks, g.S.Fell} {
+				for _, a := range l {
+					for _, b := range a.Blockers {
+						all[b] = true
+					}
+				}
 			}
-			return i >= 0 && n == 1
+			return len(all) == 1 && all[g.was(id)]
 		}
 	case "blockingEquipped":
 		return func(g *Game, id int, rc *rctx) bool {
-			i, a := g.blocking(id), g.attachedTo(rc.src)
-			return i >= 0 && a != nil && g.S.Attacks[i].Card == *a
+			a := g.attachedTo(rc.src)
+			return a != nil && slices.Contains(g.facing(id), *a)
 		}
 	case "madness":
 		return cs(func(c *Cast) bool { return c.How == "Madness" })
@@ -263,8 +266,8 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 	case "blockingTriggeredAttacker":
 		return func(g *Game, id int, rc *rctx) bool {
-			i := g.blocking(id)
-			return i >= 0 && slices.Contains(g.defined(rc, "TriggeredAttacker"), g.S.Attacks[i].Card)
+			by := g.defined(rc, "TriggeredAttacker")
+			return slices.ContainsFunc(g.facing(id), func(r Ref) bool { return slices.Contains(by, r) })
 		}
 	case "blockedThisCombat":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidBlock != 0 })
@@ -318,7 +321,16 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "attackedLastTurn":
 		return cd(func(g *Game, c *Card, _ *rctx) bool { return c.Hit != 0 && c.Hit == g.S.Players[c.Ctrl].Prev })
 	case "attackingAlone":
-		return func(g *Game, id int, _ *rctx) bool { return len(g.S.Attacks) == 1 && g.S.Attacks[0].Card.I == id }
+		return func(g *Game, id int, _ *rctx) bool {
+			all := map[Ref]bool{}
+			for _, a := range g.S.Attacks {
+				all[a.Card] = true
+			}
+			for _, a := range g.S.Fell {
+				all[a.Card] = true
+			}
+			return len(all) == 1 && all[g.was(id)]
+		}
 	case "notAttackingAlone":
 		return func(g *Game, id int, _ *rctx) bool { return len(g.S.Attacks) > 1 && g.attackIndex(id) >= 0 }
 	case "NotDefinedTargeted":

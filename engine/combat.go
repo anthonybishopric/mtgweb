@@ -19,6 +19,44 @@ func (g *Game) blocking(id int) int {
 	})
 }
 
+// was is a permanent as it is, or as it was when it left the battlefield.
+func (g *Game) was(id int) Ref {
+	r := g.ref(id)
+	if c := &g.S.Cards[id]; c.Zone != Battlefield && c.Last != nil {
+		r.Z = c.Last.Z
+	}
+	return r
+}
+
+// attackOf is the attack that a creature is making, or was making when it left
+// the battlefield in this combat.
+func (g *Game) attackOf(id int) *Attack {
+	if i := g.attackIndex(id); i >= 0 {
+		return &g.S.Attacks[i]
+	}
+	if g.S.Cards[id].Zone != Battlefield {
+		r := g.was(id)
+		if i := slices.IndexFunc(g.S.Fell, func(a Attack) bool { return a.Card == r }); i >= 0 {
+			return &g.S.Fell[i]
+		}
+	}
+	return nil
+}
+
+// facing are the attackers that a creature is blocking, or was when it or they
+// left the battlefield in this combat. It is still blocking when they have left.
+func (g *Game) facing(id int) (out []Ref) {
+	r := g.was(id)
+	for _, l := range [][]Attack{g.S.Attacks, g.S.Fell} {
+		for _, a := range l {
+			if slices.Contains(a.Blockers, r) && !slices.Contains(out, a.Card) {
+				out = append(out, a.Card)
+			}
+		}
+	}
+	return
+}
+
 // CanAttack reports whether a creature may attack at all.
 func (g *Game) CanAttack(id int) bool {
 	c, ch := &g.S.Cards[id], g.Chars(id)

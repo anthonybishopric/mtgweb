@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"strconv"
 	"strings"
 	"testing"
 
@@ -38,6 +39,11 @@ func round(t *testing.T, sides ...side) *Game {
 			return
 		}
 		s.Field = append(s.Field, add(x.field, Battlefield)...)
+		for _, id := range s.Field {
+			if n, _ := strconv.Atoi(db.Get(s.Cards[id].Def).Loyalty); n > 0 {
+				s.Cards[id].Counters = map[string]int{"LOYALTY": n}
+			}
+		}
 		s.Players[p].Hand = add(x.hand, Hand)
 		s.Players[p].Library = add(append([]string{"Plains", "Plains", "Plains"}, x.lib...), Library)
 		s.Players[p].Grave = add(x.grave, Graveyard)

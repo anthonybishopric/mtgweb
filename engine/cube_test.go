@@ -201,9 +201,7 @@ func TestChangeCombatants(t *testing.T) {
 	pw := "Jace Beleren"
 	g := table(t, side{field: []string{"Hill Giant"}}, side{field: cards(many(3, "Island"), []string{pw}), hand: []string{"Misleading Signpost"}})
 	g = change(g, func(s *State) {
-		c := cardIn(t, s, pw) // it had no loyalty, so it is dead
-		c.Counters, c.Zone, s.Players[1].Grave = map[string]int{"LOYALTY": 4}, Battlefield, nil
-		s.Field = append(s.Field, c.ID)
+		cardIn(t, s, pw).Counters = map[string]int{"LOYALTY": 4}
 	})
 	attackWith(t, g, "Hill Giant")
 	for g.D.Kind != "priority" || g.D.Player != 1 {
@@ -221,9 +219,7 @@ func TestChangeCombatants(t *testing.T) {
 	}
 	g = table(t, side{field: []string{"Hill Giant"}}, side{field: cards(many(6, "Island"), []string{pw}), hand: []string{"Portal Manipulator"}})
 	g = change(g, func(s *State) {
-		c := cardIn(t, s, pw) // it had no loyalty, so it is dead
-		c.Counters, c.Zone, s.Players[1].Grave = map[string]int{"LOYALTY": 4}, Battlefield, nil
-		s.Field = append(s.Field, c.ID)
+		cardIn(t, s, pw).Counters = map[string]int{"LOYALTY": 4}
 	})
 	attackWith(t, g, "Hill Giant")
 	for g.D.Kind != "priority" || g.D.Player != 1 {

@@ -463,6 +463,7 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 	least := 0
 	for _, mode := range []string{"RaiseCost", "ReduceCost"} {
 		lower := mode == "ReduceCost"
+		full := c.Mana.CMC() + up // a cost that is less than the least a reduction leaves stays so
 		f := func(l *live) {
 			if (l.P["Type"] == "Ability") != (a != nil) && l.P["Type"] != "" || !g.about(l, "ValidCard", g.ref(id)) || !g.about(l, "Activator", PlayerRef(p)) || l.P.has("Phases") && !g.inPhases(l.P["Phases"]) {
 				return
@@ -497,7 +498,7 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 				n = g.amount(&rc, v)
 			}
 			if m, ok := l.P["MinMana"]; ok {
-				least = max(least, g.amount(&rc, m))
+				least = max(least, min(full, g.amount(&rc, m)))
 			}
 			if col, ok := l.P["Color"]; ok || l.P.has("Cost") && !lower {
 				if !ok {
