@@ -1166,6 +1166,50 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 			}
 		}
 	}
+	return g.fits(p, src, c.Tap, c.Parts, -1)
+}
+
+// fits tells whether each part of a cost can have cards of its own: a Bayou is
+// a Swamp or a Forest to sacrifice, but not both. One card can be left out.
+func (g *Game) fits(p, src int, tapping bool, parts []CostPart, without int) bool {
+	var slots [][]int
+	for i, x := range parts {
+		same := func(y CostPart) bool { return y.Kind == x.Kind }
+		if k := costKinds[x.Kind]; !k.cards() || x.Filter == "Hand" || without < 0 && !slices.ContainsFunc(parts[:i], same) && !slices.ContainsFunc(parts[i+1:], same) {
+			continue
+		}
+		n, err := strconv.Atoi(x.N)
+		if err != nil {
+			continue
+		}
+		cand := g.costCandidates(p, src, x, tapping)
+		if without >= 0 {
+			cand = slices.DeleteFunc(slices.Clone(cand), func(id int) bool { return id == without })
+		}
+		for range n {
+			slots = append(slots, cand)
+		}
+	}
+	taken := map[int]int{} // the slot each card is in
+	var place func(slot int, tried map[int]bool) bool
+	place = func(slot int, tried map[int]bool) bool {
+		for _, id := range slots[slot] {
+			if tried[id] {
+				continue
+			}
+			tried[id] = true
+			if s, ok := taken[id]; !ok || place(s, tried) {
+				taken[id] = slot
+				return true
+			}
+		}
+		return false
+	}
+	for s := range slots {
+		if !place(s, map[int]bool{}) {
+			return false
+		}
+	}
 	return true
 }
 
@@ -1237,7 +1281,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			do(id)
 		}
 	}
-	for _, part := range c.Parts {
+	for i, part := range c.Parts {
 		n := 0
 		if part.N != "Any" {
 			n = g.amount(rc, part.N)
@@ -1315,6 +1359,10 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			}
 		default:
 			cand := g.costCandidates(p, src, part, c.Tap)
+			if later := slices.DeleteFunc(slices.Clone(c.Parts[i+1:]), func(x CostPart) bool { return x.Kind != part.Kind }); len(later) > 0 {
+				// what the rest of the cost needs isn't there to be chosen
+				cand = slices.DeleteFunc(slices.Clone(cand), func(id int) bool { return !g.fits(p, src, c.Tap, later, id) })
+			}
 			lo := n
 			if part.N == "Any" {
 				lo, n = 0, len(cand)

@@ -2107,8 +2107,9 @@ func (g *Game) animate(rc *rctx, a *Ability, ids []int) {
 	if p.is("AddAllCreatureTypes") {
 		kw |= Changeling
 	}
-	lose, _, _ := splitKeywords(p["RemoveKeywords"] + " & " + p["CantHaveKeyword"])
-	e := Effect{Name: p["Name"], KW: kw, Text: text, LoseKW: lose, Types: names(p["Types"]), Color: parseColors(p["Colors"]), Paint: p.is("OverwriteColors"),
+	lose, _, _ := splitKeywords(p["RemoveKeywords"])
+	never, _, _ := splitKeywords(p["CantHaveKeyword"])
+	e := Effect{Name: p["Name"], KW: kw, Text: text, LoseKW: lose, NeverKW: never, Types: names(p["Types"]), Color: parseColors(p["Colors"]), Paint: p.is("OverwriteColors"),
 		Drop: p.is("RemoveCreatureTypes"), NoCard: p.is("RemoveCardTypes"), NoLand: p.is("RemoveLandTypes"), Lose: p.is("RemoveAllAbilities"), Gone: names(p["RemoveTypes"])}
 	if p["Colors"] == "ChosenColor" {
 		e.Color = g.hue(rc)

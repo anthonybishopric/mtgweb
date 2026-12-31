@@ -251,39 +251,40 @@ type Item struct {
 
 // Effect is a continuous effect that a resolved spell or ability made.
 type Effect struct {
-	Ref    Ref      `json:"ref"`
-	P      int      `json:"p,omitempty"`
-	T      int      `json:"t,omitempty"`
-	Set    bool     `json:"set,omitempty"` // P and T replace the base values
-	KW     KW       `json:"kw,omitempty"`
-	Text   []string `json:"text,omitempty"` // protection and landwalk
-	Types  []string `json:"types,omitempty"`
-	Color  uint8    `json:"color,omitempty"`
-	Paint  bool     `json:"paint,omitempty"`  // Color replaces the old colours, even with none
-	Ctl    int      `json:"ctl,omitempty"`    // the player who controls it, plus one
-	Regen  bool     `json:"regen,omitempty"`  // a regeneration shield
-	Shield int      `json:"shield,omitempty"` // damage still to be prevented; Ref may be a player
-	Lose   bool     `json:"lose,omitempty"`   // loses all abilities
-	LoseKW KW       `json:"losekw,omitempty"`
-	Drop   bool     `json:"drop,omitempty"`   // loses its creature types
-	NoCard bool     `json:"nocard,omitempty"` // loses its card types
-	NoLand bool     `json:"noland,omitempty"` // loses its land types
-	Name   string   `json:"name,omitempty"`   // a copy with another name
-	Gone   []string `json:"gone,omitempty"`   // types it loses
-	NoTrig string   `json:"notrig,omitempty"` // a triggered ability it does not have, as its definition and key
-	NonLeg bool     `json:"nonleg,omitempty"` // is not legendary
-	Copy   bool     `json:"copy,omitempty"`   // part of a copy effect, so it applies before anything else
-	Over   int      `json:"over,omitempty"`   // copy effects on Ref up to this time are passed over while this one lasts
-	Grants []Grant  `json:"grants,omitempty"`
-	While  *Ref     `json:"while,omitempty"` // it ends when this permanent leaves
-	Held   string   `json:"held,omitempty"`  // more ways for it to end: Untap or LoseControl of While
-	Back   Zone     `json:"back,omitempty"`  // where Ref returns to when it ends
-	Was    *string  `json:"was,omitempty"`   // what Ref was a copy of before
-	Until  string   `json:"until"`           // "eot", "eoc" (end of combat), "next" (By's next turn) or "perm"
-	By     int      `json:"by"`
-	TS     int      `json:"ts"`
-	Blk    *Ref     `json:"blk,omitempty"`    // Ref must block this if it can
-	Blocks int      `json:"blocks,omitempty"` // how many more creatures it can block
+	Ref     Ref      `json:"ref"`
+	P       int      `json:"p,omitempty"`
+	T       int      `json:"t,omitempty"`
+	Set     bool     `json:"set,omitempty"` // P and T replace the base values
+	KW      KW       `json:"kw,omitempty"`
+	Text    []string `json:"text,omitempty"` // protection and landwalk
+	Types   []string `json:"types,omitempty"`
+	Color   uint8    `json:"color,omitempty"`
+	Paint   bool     `json:"paint,omitempty"`  // Color replaces the old colours, even with none
+	Ctl     int      `json:"ctl,omitempty"`    // the player who controls it, plus one
+	Regen   bool     `json:"regen,omitempty"`  // a regeneration shield
+	Shield  int      `json:"shield,omitempty"` // damage still to be prevented; Ref may be a player
+	Lose    bool     `json:"lose,omitempty"`   // loses all abilities
+	LoseKW  KW       `json:"losekw,omitempty"`
+	NeverKW KW       `json:"neverkw,omitempty"` // it can't have or gain them
+	Drop    bool     `json:"drop,omitempty"`    // loses its creature types
+	NoCard  bool     `json:"nocard,omitempty"`  // loses its card types
+	NoLand  bool     `json:"noland,omitempty"`  // loses its land types
+	Name    string   `json:"name,omitempty"`    // a copy with another name
+	Gone    []string `json:"gone,omitempty"`    // types it loses
+	NoTrig  string   `json:"notrig,omitempty"`  // a triggered ability it does not have, as its definition and key
+	NonLeg  bool     `json:"nonleg,omitempty"`  // is not legendary
+	Copy    bool     `json:"copy,omitempty"`    // part of a copy effect, so it applies before anything else
+	Over    int      `json:"over,omitempty"`    // copy effects on Ref up to this time are passed over while this one lasts
+	Grants  []Grant  `json:"grants,omitempty"`
+	While   *Ref     `json:"while,omitempty"` // it ends when this permanent leaves
+	Held    string   `json:"held,omitempty"`  // more ways for it to end: Untap or LoseControl of While
+	Back    Zone     `json:"back,omitempty"`  // where Ref returns to when it ends
+	Was     *string  `json:"was,omitempty"`   // what Ref was a copy of before
+	Until   string   `json:"until"`           // "eot", "eoc" (end of combat), "next" (By's next turn) or "perm"
+	By      int      `json:"by"`
+	TS      int      `json:"ts"`
+	Blk     *Ref     `json:"blk,omitempty"`    // Ref must block this if it can
+	Blocks  int      `json:"blocks,omitempty"` // how many more creatures it can block
 }
 
 type Attack struct {

@@ -25,6 +25,7 @@ type Chars struct {
 	Types  []string `json:"types,omitempty"`
 	Colors uint8    `json:"col,omitempty"`
 	KW     KW       `json:"kw,omitempty"`
+	Never  KW       `json:"-"`              // keywords it can't have, whatever would give them
 	Text   []string `json:"text,omitempty"` // protection, landwalk
 	Def    string   `json:"def,omitempty"`
 	Extra  []Grant  `json:"extra,omitempty"`
@@ -310,7 +311,7 @@ func (g *Game) recompute() {
 		for k, n := range s.Cards[id].Counters {
 			if w := counterWords[k]; n > 0 && w != "" {
 				kw, _, more := splitKeywords(w)
-				g.ch[id].KW |= kw
+				g.ch[id].KW |= kw &^ g.ch[id].Never
 				g.ch[id].Extra = append(slices.Clip(g.ch[id].Extra), more...)
 			}
 		}
@@ -710,12 +711,13 @@ func (g *Game) typeNames(rc *rctx, s string) (out []string) {
 }
 
 func (g *Game) changeAbilities(x *change) {
-	apply := func(c *Chars, lose bool, loseKW, kw KW, text []string, extra []Grant) {
+	apply := func(c *Chars, lose bool, loseKW, never, kw KW, text []string, extra []Grant) {
 		if lose {
 			c.NoAbil, c.KW, c.Text = true, 0, nil
 			c.Extra = slices.DeleteFunc(slices.Clone(c.Extra), func(e Grant) bool { return !strings.HasPrefix(e.Def, "kw:Basic ") })
 		}
-		c.KW = c.KW&^loseKW | kw
+		c.Never |= never
+		c.KW = (c.KW&^loseKW | kw) &^ c.Never
 		if len(text) > 0 {
 			c.Text = union(c.Text, text)
 		}
@@ -725,7 +727,7 @@ func (g *Game) changeAbilities(x *change) {
 	}
 	if e := x.e; e != nil {
 		c := g.alter(e.Ref.I)
-		apply(c, e.Lose, e.LoseKW, e.KW, e.Text, e.Grants)
+		apply(c, e.Lose, e.LoseKW, e.NeverKW, e.KW, e.Text, e.Grants)
 		if e.NoTrig != "" {
 			c.Lost = e.NoTrig
 		}
@@ -747,7 +749,8 @@ func (g *Game) changeAbilities(x *change) {
 		add = g.sharedKeywords(&x.l.rc, add, z, p["SharedRestrictions"])
 	}
 	kw, text, extra := splitKeywords(add)
-	lose, _, _ := splitKeywords(p["RemoveKeyword"] + " & " + p["CantHaveKeyword"])
+	lose, _, _ := splitKeywords(p["RemoveKeyword"])
+	never, _, _ := splitKeywords(p["CantHaveKeyword"])
 	if p.is("Goad") {
 		kw |= Goaded
 	}
@@ -778,7 +781,7 @@ func (g *Game) changeAbilities(x *change) {
 		}
 	}
 	for _, id := range g.affected(x) {
-		apply(g.alter(id), p.is("RemoveAllAbilities"), lose, kw, text, extra)
+		apply(g.alter(id), p.is("RemoveAllAbilities"), lose, never, kw, text, extra)
 	}
 }
 
