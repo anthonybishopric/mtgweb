@@ -106,6 +106,9 @@ turns to the next. To try it alone, let the computer take the other seats of a l
 
     go run ./cmd/soak -join CODE -deck "precon:Draconic Destruction" -think 1s,1s,1s
 
+Others can watch a game through a link that a player makes in the game (`/watch/CODE`, `server/watch.go`). They see what that
+player sees, their hand included, and can do nothing. A player who plays in the game cannot watch it from another seat.
+
 A lobby can also draft together: a set or a cube, at a table of eight where the computer takes the seats that are
 left. All choose at once, against a clock, and then the packs move. With longplay there is no clock: packs line up at each seat, everybody
 picks when they have time, and the tournament's games are long ones too. People can say they are ready and leave, and somebody starts the draft

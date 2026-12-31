@@ -101,6 +101,7 @@ function signIn({ screen }) {
   screen(h('form.sheet.home', { onsubmit: guard(async e => { e.preventDefault(); await api('session', { name: name.value }); await render(); }) },
     brand(),
     location.pathname.startsWith('/friend/') && h('p', null, h('b', null, /already started/.test(invited) ? invited : invited ? 'You are invited to ' + invited : 'A friend has invited you to a game.')),
+    location.pathname.startsWith('/watch/') && h('p', null, h('b', null, 'A friend lets you watch their game.'), ' Say who you are to see it.'),
     h('p', null, 'Play Magic in your browser, with friends or against the computer.'),
     h('ul.offers', null,
       h('li', null, h('b', null, 'Draft with up to 8 players'), ' from any set or a Commander cube, then play a tournament. The computer fills empty seats.'),
@@ -162,6 +163,14 @@ function game({ screen, onLeave }, id) {
   const box = h('div.whole');
   screen(box);
   onLeave(duel(box, id, { onLeave: guard(() => leave(here().back || '/')) }));
+}
+
+/** A game that somebody lets others watch. */
+async function watch({ screen, onLeave, title }, code) {
+  await api('me'); // or the page asks for a name first
+  const box = h('div.whole');
+  screen(box);
+  onLeave(duel(box, null, { watch: code, title, onLeave: guard(() => leave('/')) }));
 }
 
 // ---- towns
@@ -229,6 +238,7 @@ guard(async () => {
     { path: /^\/constructed\/([\w-]+)$/, show: built('open'), title: 'Deck', up: '/constructed' },
     { path: /^\/constructed\/([\w-]+)\/edit$/, show: built('edit'), title: 'Edit deck', up: '/constructed' },
     { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },
+    { path: /^\/watch\/([\w-]+)$/, show: watch, title: 'Watch a game' },
     { path: /^\/account$/, show: page => account(page, config), title: 'Your account' },
     { path: /^\/admin$/, show: admin, title: 'Admin' },
     { path: /^\/admin\/player\/([\w-]+)$/, show: admin, title: 'Player', up: '/admin' },

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log"
+	"maps"
 	"net/http"
 	"slices"
 	"time"
@@ -35,7 +36,7 @@ func (s *Server) cancelGame(id string, m meta, why string) error {
 	if rm != nil {
 		if err == nil {
 			rm.gone = true
-			for c := range rm.conns {
+			for _, c := range slices.AppendSeq(slices.Collect(maps.Keys(rm.conns)), maps.Keys(rm.watchers)) {
 				c.push(toBrowser{T: "gone", Error: why})
 				time.AfterFunc(patience, c.cancel) // the page leaves by itself, but it may not hear of this
 			}

@@ -73,6 +73,13 @@ CREATE TABLE lobbies (
 );
 `, `
 ALTER TABLE players ADD COLUMN speed TEXT NOT NULL DEFAULT '';
+`, `
+CREATE TABLE shares (
+	code TEXT PRIMARY KEY, -- of the link with which others can watch
+	game TEXT NOT NULL REFERENCES games(id),
+	seat INTEGER NOT NULL,
+	UNIQUE (game, seat)
+);
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

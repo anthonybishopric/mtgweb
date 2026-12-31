@@ -11,6 +11,7 @@
 //	make e2e ARGS=pod           a draft with three others and its tournament; "-cube pod" for a cube
 //	make e2e ARGS=long          two people get ready for a longplay draft, close it, and draft in turns
 //	make e2e ARGS=pair          two browsers meet in a lobby and draft, one of them after its connection died
+//	make e2e ARGS=watch         somebody watches a game through a link
 //	make e2e ARGS=admin         the page of the person who runs the server
 //	make e2e ARGS=table         a game of four; "-others 2 table" for three
 package main
@@ -1132,6 +1133,8 @@ func main() {
 		sixty()
 	case "people":
 		people(addr)
+	case "watch":
+		watch(addr)
 	case "pair":
 		pair(addr)
 	case "pod":
@@ -1380,4 +1383,93 @@ func pair(addr string) {
 		}
 		fmt.Println("both draft; the host was deaf:", deaf)
 	}
+}
+
+// watch has somebody look at a game through a link that the player makes, until it is taken back.
+func watch(addr string) {
+	jar, _ := cookiejar.New(nil)
+	other := &http.Client{Jar: jar}
+	post := func(path, body string) string {
+		r, err := other.Post("http://"+addr+path, "application/json", strings.NewReader(body))
+		if err != nil {
+			fail("%v", err)
+		}
+		defer r.Body.Close()
+		b, _ := io.ReadAll(r.Body)
+		if r.StatusCode != 200 {
+			fail("%s: %s", path, b)
+		}
+		return string(b)
+	}
+	post("/api/session", `{"name":"Absent"}`)
+	var l struct{ Code string }
+	json.Unmarshal([]byte(post("/api/lobby", `{"kind":"regular"}`)), &l)
+	post("/api/lobby/"+l.Code, `{"ready":{"deck":"Red"}}`)
+	js(`(async()=>{const u=await import('/js/util.js'),r=await import('/js/router.js');const at='lobby/` + l.Code + `';await u.api(at+'/enter',{});const g=await u.api(at,{ready:{deck:'Blue'}});await r.go('/game/'+g.game)})()`)
+	wait(`document.querySelector('.prompt')?.textContent`)
+	name := js(`document.querySelector('.player.me .who').textContent`)
+	host := ctx
+	if *phone {
+		click("☰")
+	}
+	wait(`document.querySelector('.share summary').offsetParent`)
+	js(`document.querySelector('.share summary').click()`)
+	click("Make a link")
+	wait(`document.querySelector('.share input')`)
+	shot("watch-link")
+	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+		fail("the link is too wide")
+	}
+	url := js(`document.querySelector('.share input').value`)
+
+	guest, cancel := chromedp.NewContext(host, chromedp.WithNewBrowserContext())
+	stops = append(stops, cancel)
+	ctx = guest
+	if *phone {
+		if err := chromedp.Run(ctx, chromedp.EmulateViewport(390, 844, chromedp.EmulateMobile)); err != nil {
+			fail("%v", err)
+		}
+	}
+	if err := chromedp.Run(ctx, chromedp.Navigate(url)); err != nil {
+		fail("%v", err)
+	}
+	wait(`document.querySelector('#name')&&/lets you watch/.test(document.body.innerText)`)
+	js(`document.querySelector('#name').value='Guest'`)
+	js(`document.querySelector('form').requestSubmit()`)
+	wait(fmt.Sprintf(`document.title.startsWith('Watching %s')&&document.querySelectorAll('.hand:not(.opp) .card b').length>=7`, name))
+	if n := js(`document.querySelectorAll('.hand.opp .card b').length`); n != "0" {
+		fail("%s cards of the opponent can be seen", n)
+	}
+	if s := js(`[...document.querySelectorAll('.ask .buttons button')].map(b=>b.textContent).join()`); s != "Leave" {
+		fail("somebody who watches can press %s", s)
+	}
+	if js(`[...document.querySelectorAll('.opts .quiet,.share')].some(e=>e.offsetParent)`) == "true" {
+		fail("somebody who watches can concede or share")
+	}
+	shot("watching")
+	ctx = host
+	wait(`/1 watches your side/.test(document.querySelector('.share .who').textContent)`)
+	shot("watched")
+	if *phone {
+		js(`[...document.querySelectorAll('dialog .main')].find(b=>b.textContent==='Close').click()`)
+		wait(`!document.querySelector('dialog[open]')`)
+		time.Sleep(200 * time.Millisecond)
+	}
+	if js(`!!document.querySelector('.ask .buttons .main')`) == "true" { // it is this one's turn to decide on a hand
+		seq := js(`document.querySelector('.log').children.length`)
+		js(`document.querySelector('.ask .buttons .main').click()`)
+		wait(`!/Keep/.test(document.querySelector('.ask .buttons').textContent)`)
+		ctx = guest
+		wait(`document.querySelector('.prompt').textContent.startsWith('Absent')||document.querySelector('.log').children.length!==` + seq)
+		ctx = host
+	}
+	if *phone {
+		click("☰")
+	}
+	click("Stop sharing")
+	wait(`!document.querySelector('.share input')`)
+	ctx = guest
+	at("/", `document.querySelector('.menu')`)
+	fmt.Println("watched a game")
+	ctx = host
 }

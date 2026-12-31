@@ -58,10 +58,12 @@ type room struct {
 	rev      int // of the game in the store
 	conns    map[*conn]bool
 	used     time.Time
-	left     []time.Time // when the person in a seat was last seen, if they are not here
-	asked    time.Time   // when the decision that the game waits for came up
-	gone     bool        // dropped from memory; look it up again
-	deserter bool        // somebody did not come back, which costs them more than this game
+	left     []time.Time   // when the person in a seat was last seen, if they are not here
+	asked    time.Time     // when the decision that the game waits for came up
+	gone     bool          // dropped from memory; look it up again
+	deserter bool          // somebody did not come back, which costs them more than this game
+	shared   []string      // for each seat, the code of the link to watch from there, if there is one
+	watchers map[*conn]int // those who watch, and from which seat
 }
 
 type conn struct {
@@ -69,6 +71,7 @@ type conn struct {
 	send   chan []byte
 	known  []map[string]bool // card definitions this browser has, by seat
 	cancel context.CancelFunc
+	idle   bool // only watches, so it does not show that the player is around
 }
 
 func (s *Server) newGame(m meta, seats []engine.Seat) (string, error) {
@@ -101,7 +104,7 @@ func (s *Server) room(id string) (*room, error) {
 		return nil, err
 	}
 	now := time.Now()
-	r = &room{id: id, rev: rev, conns: map[*conn]bool{}, used: now, asked: now}
+	r = &room{id: id, rev: rev, conns: map[*conn]bool{}, watchers: map[*conn]int{}, used: now, asked: now}
 	if err := json.Unmarshal(mb, &r.meta); err != nil {
 		return nil, err
 	}
@@ -112,6 +115,9 @@ func (s *Server) room(id string) (*room, error) {
 		return nil, err
 	}
 	r.left = slices.Repeat([]time.Time{now}, len(r.meta.Player))
+	if r.shared, err = s.store.Shares(id, len(r.meta.Player)); err != nil {
+		return nil, err
+	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if old := s.rooms[id]; old != nil { // somebody else was quicker
@@ -122,7 +128,7 @@ func (s *Server) room(id string) (*room, error) {
 }
 
 type fromBrowser struct {
-	T      string        `json:"t"` // answer, full, concede, claim, here
+	T      string        `json:"t"` // answer, full, concede, claim, share, here
 	Seat   int           `json:"seat"`
 	Seq    int           `json:"seq"`
 	Answer engine.Answer `json:"answer"`
@@ -130,7 +136,7 @@ type fromBrowser struct {
 }
 
 type toBrowser struct {
-	T     string       `json:"t"` // faces, view, error, away, here, or gone if the game cannot be played on
+	T     string       `json:"t"` // faces, view, error, away, shared, here, or gone if the game cannot be played on
 	Seat  int          `json:"seat"`
 	AI    bool         `json:"ai,omitempty"`
 	View  *engine.View `json:"view,omitempty"`
@@ -140,6 +146,8 @@ type toBrowser struct {
 	Long  bool         `json:"long,omitempty"`  // with away: the game waits for somebody who is not here, for as long as it takes
 	Clock bool         `json:"clock,omitempty"` // with away: the others can go on without somebody who is away too long
 	Left  *int64       `json:"left,omitempty"`  // with away: milliseconds until one can go on without them
+	Code  string       `json:"code,omitempty"`  // with shared: of the link with which others can watch from this seat
+	Watch []int        `json:"watch,omitempty"` // with shared: how many watch from each seat
 }
 
 // A browser is pinged every so often, and has some time to take each message.
@@ -153,11 +161,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 		err = errGone
 	}
 	if errors.Is(err, engine.ErrVersion) || errors.Is(err, errGone) { // trying again will not help
-		b, _ := json.Marshal(toBrowser{T: "gone", Error: err.Error()})
-		if ws, err := websocket.Accept(w, r, nil); err == nil {
-			ws.Write(r.Context(), websocket.MessageText, b)
-			ws.Close(websocket.StatusNormalClosure, "")
-		}
+		refuse(w, r, err)
 		return
 	}
 	if err != nil || !slices.Contains(rm.meta.Player, p.ID) {
@@ -172,34 +176,17 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	ws.SetReadLimit(64 << 10)
 	ctx, cancel := context.WithCancel(r.Context())
 	defer cancel()
-	faces := make([]string, len(rm.meta.Player))
-	for i, id := range rm.meta.Player {
-		if i != rm.meta.AI {
-			if x, err := s.store.Player(id); err == nil {
-				faces[i] = x.Avatar
-			}
-		}
-	}
-	c := &conn{player: p.ID, send: make(chan []byte, 32), cancel: cancel}
-	for range rm.meta.Player {
-		c.known = append(c.known, map[string]bool{})
-	}
-
-	for {
-		rm.mu.Lock()
-		if !rm.gone {
-			break
-		}
-		rm.mu.Unlock()
-		if rm, err = s.room(rm.id); err != nil {
-			return
-		}
+	faces := s.faces(rm.meta)
+	c := newConn(p.ID, len(rm.meta.Player), cancel)
+	if rm = s.lockRoom(rm); rm == nil {
+		return
 	}
 	rm.conns[c] = true
 	s.settle(rm) // in case the server stopped before it could
 	c.push(toBrowser{T: "faces", Faces: faces, Slow: p.Speed == "slow"})
 	rm.show(c)
 	rm.tellAway()
+	rm.tellShared(c)
 	rm.mu.Unlock()
 	defer func() {
 		rm.mu.Lock()
@@ -214,32 +201,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 		rm.mu.Unlock()
 	}()
 
-	go func() {
-		ping := time.NewTicker(pingEvery)
-		defer ping.Stop()
-		defer cancel()
-		for {
-			// The time starts when there is something to say, not before.
-			say := func(f func(context.Context) error) error {
-				wc, done := context.WithTimeout(ctx, patience)
-				defer done()
-				return f(wc)
-			}
-			var err error
-			select {
-			case b := <-c.send:
-				err = say(func(wc context.Context) error { return ws.Write(wc, websocket.MessageText, b) })
-			case <-ping.C:
-				s.saw(p.ID)
-				err = say(ws.Ping)
-			case <-ctx.Done():
-				return
-			}
-			if err != nil {
-				return
-			}
-		}
-	}()
+	go s.tell(ctx, ws, c)
 	for {
 		_, b, err := ws.Read(ctx)
 		if err != nil {
@@ -254,6 +216,81 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 			continue
 		}
 		s.handleMove(rm, c, m)
+	}
+}
+
+// tell sends a browser what there is to say, until the connection breaks.
+func (s *Server) tell(ctx context.Context, ws *websocket.Conn, c *conn) {
+	ping := time.NewTicker(pingEvery)
+	defer ping.Stop()
+	defer c.cancel()
+	for {
+		// The time starts when there is something to say, not before.
+		say := func(f func(context.Context) error) error {
+			wc, done := context.WithTimeout(ctx, patience)
+			defer done()
+			return f(wc)
+		}
+		var err error
+		select {
+		case b := <-c.send:
+			err = say(func(wc context.Context) error { return ws.Write(wc, websocket.MessageText, b) })
+		case <-ping.C:
+			if !c.idle {
+				s.saw(c.player)
+			}
+			err = say(ws.Ping)
+		case <-ctx.Done():
+			return
+		}
+		if err != nil {
+			return
+		}
+	}
+}
+
+// refuse tells a browser that trying again will not help.
+func refuse(w http.ResponseWriter, r *http.Request, why error) {
+	b, _ := json.Marshal(toBrowser{T: "gone", Error: why.Error()})
+	if ws, err := websocket.Accept(w, r, nil); err == nil {
+		ws.Write(r.Context(), websocket.MessageText, b)
+		ws.Close(websocket.StatusNormalClosure, "")
+	}
+}
+
+func newConn(player string, seats int, cancel context.CancelFunc) *conn {
+	c := &conn{player: player, send: make(chan []byte, 32), cancel: cancel}
+	for range seats {
+		c.known = append(c.known, map[string]bool{})
+	}
+	return c
+}
+
+// faces are the avatars of all seats.
+func (s *Server) faces(m meta) []string {
+	out := make([]string, len(m.Player))
+	for i, id := range m.Player {
+		if i != m.AI {
+			if x, err := s.store.Player(id); err == nil {
+				out[i] = x.Avatar
+			}
+		}
+	}
+	return out
+}
+
+// lockRoom locks a room, or the one that has taken its place, or returns nil.
+func (s *Server) lockRoom(rm *room) *room {
+	for {
+		rm.mu.Lock()
+		if !rm.gone {
+			return rm
+		}
+		rm.mu.Unlock()
+		var err error
+		if rm, err = s.room(rm.id); err != nil {
+			return nil
+		}
 	}
 }
 
@@ -343,7 +380,18 @@ func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 	rm.mu.Lock()
 	defer rm.mu.Unlock()
 	rm.used = time.Now()
-	if rm.gone || rm.meta.Player[m.Seat] != c.player || rm.g.S.Over {
+	if rm.gone || rm.meta.Player[m.Seat] != c.player {
+		return
+	}
+	if m.T == "share" { // which can be ended after the game too
+		if err := s.share(rm, m.Seat, m.On && !rm.g.S.Over); err != nil {
+			log.Printf("error: sharing game %s: %v", rm.id, err)
+			c.push(toBrowser{T: "error", Seat: m.Seat, Error: "that did not work, please try again"})
+		}
+		rm.tellShared(nil)
+		return
+	}
+	if rm.g.S.Over {
 		return
 	}
 	switch m.T {
@@ -393,15 +441,26 @@ func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 	for x := range rm.conns {
 		rm.show(x)
 	}
+	for x, seat := range rm.watchers {
+		rm.showWatcher(x, seat)
+	}
 	rm.tellAway()
 }
 
-// drop forgets a locked room and disconnects its browsers.
-func (s *Server) drop(rm *room) {
+// leave disconnects everybody, who will connect again to the room that takes its place.
+func (rm *room) leave() {
 	rm.gone = true
 	for c := range rm.conns {
 		c.cancel()
 	}
+	for c := range rm.watchers {
+		c.cancel()
+	}
+}
+
+// drop forgets a locked room and disconnects its browsers.
+func (s *Server) drop(rm *room) {
+	rm.leave()
 	go func() { // the lock on all rooms comes before that on one
 		s.mu.Lock()
 		defer s.mu.Unlock()
@@ -420,10 +479,7 @@ func (s *Server) Close() {
 	s.mu.Unlock()
 	for _, r := range rooms { // each may want the lock of the server before it lets go of its own
 		r.mu.Lock()
-		r.gone = true
-		for c := range r.conns {
-			c.cancel()
-		}
+		r.leave()
 		r.mu.Unlock()
 	}
 	for _, x := range pods {

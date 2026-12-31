@@ -105,10 +105,29 @@ func TestStore(t *testing.T) {
 			t.Errorf("idle are %v %v", l, err)
 		}
 		ok(t, s.AddGame("x", []byte("{}"), []byte("x"), []string{"a"}))
+		ok(t, s.Share("code", "x", 1))
+		if g, seat, err := s.Shared("code"); err != nil || g != "x" || seat != 1 {
+			t.Errorf("the link shows seat %d of %q: %v", seat, g, err)
+		}
+		if l, err := s.Shares("x", 2); err != nil || len(l) != 2 || l[0] != "" || l[1] != "code" {
+			t.Errorf("the links are %q: %v", l, err)
+		}
+		if err := s.Share("other", "x", 1); err == nil {
+			t.Error("a seat has two links")
+		}
+		ok(t, s.Unshare("x", 1))
+		if _, _, err := s.Shared("code"); !errors.Is(err, ErrNotFound) {
+			t.Errorf("the link still works: %v", err)
+		}
+		ok(t, s.Share("code", "x", 0))
 		ok(t, s.DropGame("x"))
+		if _, _, err := s.Shared("code"); !errors.Is(err, ErrNotFound) {
+			t.Errorf("the link outlives the game: %v", err)
+		}
 		if over, err := s.GameOver("x"); err != nil || !over {
 			t.Errorf("a dropped game is still there: %v", err)
 		}
+		ok(t, s.Share("code", "g", 0))
 		ok(t, s.Prune(-time.Hour, -time.Hour))
 		if _, _, _, err := s.Game("g"); !errors.Is(err, ErrNotFound) {
 			t.Errorf("an abandoned game was kept: %v", err)

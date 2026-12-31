@@ -31,7 +31,8 @@ function trait([name, cls, dots]) {
   return h('i', { title: name }, svg);
 }
 
-export function duel(root, gameId, { onLeave }) {
+/** Shows a game: one's own, or with watch the one that a link of that code shows, in which nothing can be done. */
+export function duel(root, gameId, { onLeave, watch, title }) {
   let ws, worker, closed = false, retry = 500;
   let view = null, me = 0;        // the last view drawn
   let lit = null;               // the item of the stack whose targets are marked, if not the top one
@@ -89,6 +90,7 @@ export function duel(root, gameId, { onLeave }) {
     h('div.edge.own', null, $.me.bar, $.hand, h('div.piles', null, $.me.command, $.me.library, $.me.grave)), $.lines);
   const full = h('input', { type: 'checkbox', onchange: () => send({ t: 'full', seat: me, on: full.checked }) });
   const artBox = h('input', { type: 'checkbox', checked: setting('art', true), onchange: () => { setSetting('art', artBox.checked); els.forEach(e => { e.def = null; }); if (view) layout(view); } });
+  const mine = p => p === me && !watch; // whether this person plays there
   const many = () => view?.state.players.length > 2;
   const isOut = p => !!view?.state.players[p].out;
   const inFront = () => foes[look.front()] ?? foes[0];
@@ -136,23 +138,26 @@ export function duel(root, gameId, { onLeave }) {
   const done = () => !!view && (view.state.over || isOut(me));
   /** Goes back to where the game was opened from. The game stays as it is, but not everybody has to wait for it. */
   const pause = () => {
+    if (watch) { menu?.close(); onLeave(); return; }
     if (pace === 'clock' && !done() && !confirm('Leave for now? You can come back from the home page. But when it is up to you and you stay away for 10 minutes, the others can go on without you, and you lose.')) return;
     menu?.close();
     onLeave();
   };
   $.opts = h('div.opts', null, h('label', { title: 'Offer priority in every step, not only where it usually matters' }, full, 'Stop at every step'), h('label', null, artBox, 'Card art'),
     $.leave = h('button.leave', { type: 'button', onclick: pause }, 'Leave for now'), $.concede = h('button.quiet', { type: 'button', onclick: concede }, 'Concede'));
+  full.parentElement.hidden = !!watch;
+  $.share = watch ? h('div', { hidden: true }) : h('details.share', { hidden: true });
   $.elsewhere = h('p.muted', { hidden: true }, 'Your choice is on the table.');
   root.replaceChildren(h('div.duel', null, $.table, h('aside', null,
-    $.ask = h('div.ask', null, $.prompt, $.elsewhere, h('button.more', { type: 'button', ariaLabel: 'Menu', onclick: openMenu }, '☰'), $.buttons), h('h3', null, 'Stack'), $.stack, h('h3', null, 'Log'), $.log, $.opts)));
+    $.ask = h('div.ask', null, $.prompt, $.elsewhere, h('button.more', { type: 'button', ariaLabel: 'Menu', onclick: openMenu }, '☰'), $.buttons), h('h3', null, 'Stack'), $.stack, h('h3', null, 'Log'), $.log, $.share, $.opts)));
 
   // On a phone, a menu holds what is beside the table elsewhere.
   function openMenu() {
     if (!view || menu) return;
     // The log and the options are the same elements, so they are only lent.
-    const lent = [$.log, $.opts].map(e => { const mark = document.createComment(''); e.replaceWith(mark); return () => mark.replaceWith(e); });
+    const lent = [$.log, $.share, $.opts].map(e => { const mark = document.createComment(''); e.replaceWith(mark); return () => mark.replaceWith(e); });
     $.sides = h('div.sides2');
-    menu = dialog(h('header.bar', null, h('h2', null, 'Menu'), button(done() ? 'Leave' : 'Leave for now', pause, '.leave'), button('Close', () => menu.close(), '.main')), $.sides, h('h3', null, 'Log'), $.log, $.opts);
+    menu = dialog(h('header.bar', null, h('h2', null, 'Menu'), button(watch || done() ? 'Leave' : 'Leave for now', pause, '.leave'), button('Close', () => menu.close(), '.main')), $.sides, $.share, h('h3', null, 'Log'), $.log, $.opts);
     menu.classList.add('menu-duel');
     menu.addEventListener('close', () => { menu = null; lent.forEach(f => f()); });
     drawMenu();
@@ -169,6 +174,32 @@ export function duel(root, gameId, { onLeave }) {
     }));
   }
 
+  // ---- letting others watch
+
+  let shared = null; // the code of the link, or '' if there is none
+  function share(code, n) {
+    const name = i => view?.state.players[i].name || 'a player', all = n.reduce((a, b) => a + b, 0);
+    const watching = n.map((k, i) => k && `${k} ${k > 1 ? 'watch' : 'watches'} ${i === me ? 'your' : name(i) + '’s'} side`).filter(Boolean).join(', ');
+    if (all && !share.all) toast(watching);
+    share.all = all;
+    $.share.hidden = false;
+    const count = h('small', null, all ? ` ${all} watching` : '');
+    if ($.share.firstChild && shared === code) { // what somebody may be copying stays as it is
+      $.share.querySelector('summary small').replaceWith(count);
+      $.share.querySelector('.who').textContent = watching;
+      return;
+    }
+    shared = code;
+    const url = `${location.origin}/watch/${code}`, link = h('input', { readOnly: true, value: url, ariaLabel: 'Link to watch', onfocus: () => link.select() });
+    const copy = async () => { try { await navigator.clipboard.writeText(url); toast('Copied the link'); } catch { link.focus(); toast('Copy the selected link yourself'); } };
+    $.share.replaceChildren(...[h('summary', null, 'Let others watch', count),
+      h('p.muted', null, code ? 'Anyone with this link can watch and sees your hand, so don’t post it where your opponents read it.' : 'With a link, others can watch this game live from your side. They see your hand, but not those of your opponents.'),
+      code ? h('div.buttons', null, link, button('Copy link', copy, '.main'),
+        navigator.share && matchMedia('(pointer: coarse)').matches && button('Share', () => navigator.share({ title: 'Watch my game', url }).catch(() => {})),
+        button('Stop sharing', () => send({ t: 'share', seat: me, on: false }), '.quiet')) : !done() && button('Make a link', () => send({ t: 'share', seat: me, on: true })),
+      h('p.who.muted', null, watching)].filter(Boolean));
+  }
+
   // ---- talking to the server
 
   // The person's last answer, until the server shows what came of it. If the
@@ -179,7 +210,7 @@ export function duel(root, gameId, { onLeave }) {
   function connect() {
     clearTimeout(again);
     again = null;
-    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/game/${gameId}`);
+    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${watch ? 'watch' : 'game'}/${watch || gameId}`);
     ws.onmessage = e => {
       retry = 500;
       clearTimeout(deaf);
@@ -190,7 +221,9 @@ export function duel(root, gameId, { onLeave }) {
       if (m.t === 'error') { toast(m.error); return; }
       if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
       if (m.t === 'away') { waits = !!m.long; pace = m.clock ? 'clock' : 'long'; away(m.left); return; }
+      if (m.t === 'shared') { me = m.seat; share(m.code || '', m.watch); return; }
       if (m.ai) { think(m.view); return; }
+      if (watch) { m.view.watch = true; m.view.asked = m.view.decision; delete m.view.decision; }
       queue.push(m.view);
       drain();
     };
@@ -288,11 +321,12 @@ export function duel(root, gameId, { onLeave }) {
     log(events, v);
     if (!first && !calm()) await wait(beat(queue.length ? 60 : 160));
     if (v.state.over) { finish(v); return; }
-    if (isOut(me) && !toldOut) { toldOut = true; isOver(); }
+    if (isOut(me) && !toldOut && !watch) { toldOut = true; isOver(); }
     const { m, on } = pending || {};
     if (m && on !== ws && (m.t === 'concede' || v.decision?.seq === m.seq)) { insist(m); return; } // it did not arrive
     pending = null;
     decision = v.decision || null;
+    if (watch && first) title?.(`Watching ${v.state.players[me].name}`);
     if (decision?.kind === 'attack') aims = new Map();
     picked = []; pairs = []; blocker = null;
     if (decision && autoAnswer(v)) return;
@@ -423,8 +457,8 @@ export function duel(root, gameId, { onLeave }) {
       r.chip.disabled = !!pl.out;
       r.chip.classList.toggle('active', s.active === p);
     }
-    $.leave.textContent = done() ? 'Leave' : 'Leave for now';
-    $.concede.hidden = done();
+    $.leave.textContent = watch || done() ? 'Leave' : 'Leave for now';
+    $.concede.hidden = !!watch || done();
     const casting = s.cards.filter(c => c.zone === Z.STACK && !(s.stack || []).some(i => i.src.i === c.id));
     if ($.stack.matches(':hover')) hidePreview(); // what is under the pointer is drawn anew
     $.stack.replaceChildren(
@@ -550,7 +584,7 @@ export function duel(root, gameId, { onLeave }) {
       (pt || e.appendChild(h('span.pt'))).textContent = c.cnt.LOYALTY || c.cnt.DEFENSE;
     } else pt?.remove();
     const b = Object.entries(c.cnt || {}).filter(([k]) => k !== 'LOYALTY' && k !== 'DEFENSE').map(([k, n]) => h('i', null, `${COUNTERS[k] || k.toLowerCase()}${n > 1 ? ' ×' + n : ''}`));
-    if (attack && many()) b.push(h('i.at', null, '→ ' + (attack.at.k === 'p' && attack.at.i === me ? 'you' : refNameIn(attack.at, v))));
+    if (attack && many()) b.push(h('i.at', null, '→ ' + (attack.at.k === 'p' && mine(attack.at.i) ? 'you' : refNameIn(attack.at, v))));
     if (b.length) e.append(h('span.badges', null, ...b));
   }
 
@@ -598,13 +632,13 @@ export function duel(root, gameId, { onLeave }) {
           layout({ ...v, decision: null, state: { ...v.state, active, turn, phase } });
           await pause(queue.length > 2 ? 250 : 650);
         }
-        banner(e.p === me ? 'Your turn' : v.state.players[e.p].name + "'s turn");
+        banner(mine(e.p) ? 'Your turn' : v.state.players[e.p].name + "'s turn");
         looked = -1;
         turnTo(e.p, true);
         await pause(500);
-      } else if (e.m === 'SpellCast' && e.p !== me) {
+      } else if (e.m === 'SpellCast' && !mine(e.p)) {
         await announce(faceOf(v.state.cards[e.c.i]), pause);
-      } else if (e.m === 'Ability' && e.p !== me) {
+      } else if (e.m === 'Ability' && !mine(e.p)) {
         // What a planeswalker does is as good as a spell. Of others it is enough to see who does it to whom.
         const lit = [e.c, ...(e.cs || [])].map(whereIs).filter(Boolean);
         lit.forEach(x => x.classList.add('struck'));
@@ -636,7 +670,7 @@ export function duel(root, gameId, { onLeave }) {
       } else if (e.m === 'LifeLost' && events[i + 1]?.m !== 'DamageDone') {
         float(whereIs({ k: 'p', i: e.p }), '−' + e.n, 'loss');
         await pause(150);
-      } else if (e.m === 'Reveal' && e.p !== me) {
+      } else if (e.m === 'Reveal' && !mine(e.p)) {
         for (const [i, def] of (e.defs || []).slice(0, 4).entries()) {
           const c = v.state.cards[e.cards?.[i]?.i]; // which may be another card by now
           await announce(printed(face(def), c?.def === def ? c.art : ''), pause);
@@ -796,7 +830,11 @@ export function duel(root, gameId, { onLeave }) {
         if (min <= 0) $.buttons.append(button(win ? 'Claim the win' : `Go on without ${who}`, () => send({ t: 'claim', seat: me })));
       } else if (view && !view.state.over && waits && view.waiting !== me) $.prompt.textContent = `${who} is away. The game is saved, so you can leave too and come back from the home page.`;
       else if (view && !view.state.over) $.prompt.textContent = view.waiting === me ? '' : (isOut(me) ? 'You are out of the game. ' : '') + `${who} is thinking…`;
-      if (view && !view.state.over && isOut(me)) $.buttons.append(button('Leave', onLeave));
+      if (watch) {
+        if (!view || view.state.over) return;
+        $.prompt.replaceChildren(`${who} is thinking…`, ...(view.asked && view.asked.kind !== 'priority' ? [h('small.reason', null, ...symbols(view.asked.prompt))] : []));
+        $.buttons.append(button('Leave', onLeave));
+      } else if (view && !view.state.over && isOut(me)) $.buttons.append(button('Leave', onLeave));
       else if (view && !view.state.over && pace === 'long' && view.waiting !== me) $.buttons.append(button('Leave for now', pause, '.leave'));
       return;
     }
@@ -1074,7 +1112,7 @@ export function duel(root, gameId, { onLeave }) {
     if (ended) return;
     ended = true;
     const won = v.state.winner === me;
-    const d = dialog(h('h2', null, v.state.winner < 0 ? 'A draw' : won ? 'Victory' : 'Defeat'), many() && !won && v.state.winner >= 0 && h('p', null, `${v.state.players[v.state.winner].name} wins.`), h('p', null, (v.state.events || []).findLast(e => e.m === 'GameOver')?.text || ''),
+    const d = dialog(h('h2', null, v.state.winner < 0 ? 'A draw' : watch ? `${v.state.players[v.state.winner].name} wins` : won ? 'Victory' : 'Defeat'), !watch && many() && !won && v.state.winner >= 0 && h('p', null, `${v.state.players[v.state.winner].name} wins.`), h('p', null, (v.state.events || []).findLast(e => e.m === 'GameOver')?.text || ''),
       h('div.buttons', null, button('Continue', () => { d.close(); onLeave(); }, '.main'), button('Look at the table', () => d.close(), '.quiet')));
   }
 

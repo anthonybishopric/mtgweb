@@ -9,12 +9,12 @@ const cards = n => n === 1 ? 'a card' : `${n} cards`;
 
 /** What something is called, and whose it is: always, or only if there are others like it. */
 export function named(r, v, always) {
-  if (r.k === 'p') return always && r.i === v.you ? 'you' : v.state.players[r.i].name;
+  if (r.k === 'p') return always && r.i === v.you && !v.watch ? 'you' : v.state.players[r.i].name;
   if (r.k === 's') return v.state.stack?.find(i => i.id === r.i)?.text || 'a spell';
   const c = v.state.cards[r.i], n = face(defOf(c))?.name;
   if (!n) return 'a card';
   const twin = always || c.tok || v.state.field.some(i => i !== r.i && defOf(v.state.cards[i]) === defOf(c)), p = c.zone === FIELD ? c.ctl : c.own;
-  return !twin ? n : always && p === v.you ? `your ${n}` : `${v.state.players[p].name}’s ${n}`;
+  return !twin ? n : always && p === v.you && !v.watch ? `your ${n}` : `${v.state.players[p].name}’s ${n}`;
 }
 
 /** The lines for some events that came with a view: [{ text, turn }]. */

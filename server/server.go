@@ -177,6 +177,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("GET /ws/pod/{id}", s.user(s.handlePodSocket))
 	m.HandleFunc("GET /ws/lobby/{code}", s.user(s.handleLobbySocket))
 	m.HandleFunc("GET /ws/game/{id}", s.user(s.handleSocket))
+	m.HandleFunc("GET /ws/watch/{code}", s.user(s.handleWatch))
 	m.HandleFunc("GET /api/admin", s.onlyAdmin(s.adminLook))
 	m.HandleFunc("GET /api/admin/player/{id}", s.onlyAdmin(s.adminLook))
 	m.HandleFunc("GET /api/admin/event/{id}", s.onlyAdmin(s.adminDraft))
@@ -357,7 +358,6 @@ func (s *Server) worldFor(seed uint64) *adventure.World {
 	return w
 }
 
-// Sweep drops idle games from memory. They are all in the store already.
 // saw notes that a player is around.
 func (s *Server) saw(player string) {
 	s.mu.Lock()
@@ -365,6 +365,7 @@ func (s *Server) saw(player string) {
 	s.seen[player] = time.Now()
 }
 
+// Sweep drops idle games from memory. They are all in the store already.
 func (s *Server) Sweep(idle time.Duration) {
 	s.sweepGames()
 	s.sweepLobbies()
@@ -377,7 +378,7 @@ func (s *Server) Sweep(idle time.Duration) {
 			continue // it is in use, and may want the lock of the server
 		}
 		if len(r.conns) == 0 && time.Since(r.used) > idle {
-			r.gone = true
+			r.leave() // those who watch connect again
 			delete(s.rooms, id)
 		}
 		r.mu.Unlock()

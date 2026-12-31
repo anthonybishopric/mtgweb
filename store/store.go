@@ -393,8 +393,10 @@ func (s *Store) IdleGames(idle time.Duration) (out []OpenGame, err error) {
 // DropGame deletes an unfinished game.
 func (s *Store) DropGame(id string) error {
 	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
-		if err := exec(`DELETE FROM seats WHERE game IN (SELECT id FROM games WHERE id = ? AND over = 0)`, id); err != nil {
-			return err
+		for _, t := range []string{"seats", "shares"} {
+			if err := exec(`DELETE FROM `+t+` WHERE game IN (SELECT id FROM games WHERE id = ? AND over = 0)`, id); err != nil {
+				return err
+			}
 		}
 		return exec(`DELETE FROM games WHERE id = ? AND over = 0`, id)
 	})
@@ -407,11 +409,53 @@ func (s *Store) Prune(over, open time.Duration) error {
 	now := time.Now().UTC()
 	a, b := now.Add(-over), now.Add(-open)
 	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
-		if err := exec(`DELETE FROM seats WHERE game IN (SELECT id FROM games WHERE `+which+`)`, a, b); err != nil {
-			return err
+		for _, t := range []string{"seats", "shares"} {
+			if err := exec(`DELETE FROM `+t+` WHERE game IN (SELECT id FROM games WHERE `+which+`)`, a, b); err != nil {
+				return err
+			}
 		}
 		return exec(`DELETE FROM games WHERE `+which, a, b)
 	})
+}
+
+// Share makes a link with which others can watch a game from a seat.
+func (s *Store) Share(code, game string, seat int) error {
+	return s.exec(`INSERT INTO shares (code, game, seat) VALUES (?, ?, ?)`, code, game, seat)
+}
+
+// Unshare takes it back.
+func (s *Store) Unshare(game string, seat int) error {
+	return s.exec(`DELETE FROM shares WHERE game = ? AND seat = ?`, game, seat)
+}
+
+// Shared finds what a link shows.
+func (s *Store) Shared(code string) (game string, seat int, err error) {
+	err = s.db.QueryRow(s.q(`SELECT game, seat FROM shares WHERE code = ?`), code).Scan(&game, &seat)
+	if errors.Is(err, sql.ErrNoRows) {
+		err = ErrNotFound
+	}
+	return
+}
+
+// Shares lists the codes of a game's links by seat, empty where there is none.
+func (s *Store) Shares(game string, seats int) ([]string, error) {
+	out := make([]string, seats)
+	rows, err := s.db.Query(s.q(`SELECT code, seat FROM shares WHERE game = ?`), game)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var code string
+		var seat int
+		if err := rows.Scan(&code, &seat); err != nil {
+			return nil, err
+		}
+		if seat >= 0 && seat < seats {
+			out[seat] = code
+		}
+	}
+	return out, rows.Err()
 }
 
 // ---- events: drafts and the matches that follow
