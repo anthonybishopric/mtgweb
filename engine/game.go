@@ -984,7 +984,11 @@ func (g *Game) Actions(p int) (out []Option) {
 				continue
 			}
 			cost, sp := g.adjust(p, id, g.def(id), a, a.Cost, nil), &spend{id: id, d: g.def(id), a: a}
-			if !g.canPay(p, id, cost, sp) && len(g.insteadOf(p, id, a, nil, sp)) == 0 || !g.targetable(p, id, a, true) {
+			if a.byTarget() {
+				if len(g.withinReach(p, id, a, g.legalTargets(&rctx{src: g.ref(id), you: p, def: a.Def}, a))) == 0 {
+					continue
+				}
+			} else if !g.canPay(p, id, cost, sp) && len(g.insteadOf(p, id, a, nil, sp)) == 0 || !g.targetable(p, id, a, true) {
 				continue
 			}
 			k := g.abilityKey(id, a)
@@ -1229,6 +1233,32 @@ func (g *Game) inPhases(list string) bool {
 	return false
 }
 
+// byTarget reports whether what has to be given up depends on the target, as in
+// "discard a card with mana value X" where X is the target's.
+func (a *Ability) byTarget() bool {
+	return strings.HasPrefix(a.Def.SVars["X"], "Targeted$") && slices.ContainsFunc(a.Cost.Parts, func(p CostPart) bool { return strings.Contains(p.Filter, "cmcEQX") })
+}
+
+// costFor is the cost of such an ability with a target.
+func (g *Game) costFor(p, id int, a *Ability, r Ref) Cost {
+	it := Item{Def: a.Def.Key, Src: g.ref(id), Ctrl: p, Parts: []Part{{Key: a.Key, Targets: []Ref{r}}}}
+	x := g.amount(&rctx{src: it.Src, you: p, def: a.Def, it: &it}, "X")
+	c := a.Cost
+	c.Parts = slices.Clone(c.Parts)
+	for i := range c.Parts {
+		c.Parts[i].Filter = strings.ReplaceAll(c.Parts[i].Filter, "cmcEQX", "cmcEQ"+strconv.Itoa(x))
+	}
+	return c
+}
+
+// withinReach are the targets for which such a cost can be paid.
+func (g *Game) withinReach(p, id int, a *Ability, rs []Ref) []Ref {
+	sp := &spend{id: id, d: g.def(id), a: a}
+	return slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool {
+		return !g.canPay(p, id, g.adjust(p, id, sp.d, a, g.costFor(p, id, a, r), nil), sp)
+	})
+}
+
 // aimedByX finds comparisons with X in what an ability may target.
 var aimedByX = regexp.MustCompile(`(EQ|LE|GE|LT|GT)X\b`)
 
@@ -1346,6 +1376,9 @@ func (g *Game) activate(p, id int, key string) {
 		cost = cost.withX(it.X)
 	}
 	g.buildParts(&it, a, true)
+	if a.byTarget() && len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 {
+		cost = g.costFor(p, id, a, it.Parts[0].Targets[0])
+	}
 	c := &s.Cards[id]
 	c.Used = bump(c.Used, key)
 	if a.P.is("Planeswalker") {
@@ -1568,6 +1601,9 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		g.asking = rc
 		lo, hi := g.amount(rc, a.P.or("TargetMin", "1")), g.amount(rc, a.P.or("TargetMax", "1"))
 		cand := g.legalTargets(rc, a)
+		if a.byTarget() && it.Kind == "ability" {
+			cand = g.withinReach(it.Ctrl, it.Src.I, a, cand)
+		}
 		who := it.Ctrl
 		for _, r := range g.single(rc, g.defined(rc, a.P["TargetingPlayer"]), "Which player chooses the target?") {
 			who = r.I

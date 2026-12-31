@@ -666,6 +666,13 @@ func compileCount(arg string) *number {
 			if rc.it != nil && rc.it.Trig != nil && rc.it.Trig.Mode == "Cycled" && rc.it.Trig.Card.I == rc.src.I {
 				return rc.it.Trig.N
 			}
+			if rc.it != nil && rc.it.Trig != nil && rc.it.Trig.Mode == "SpellCast" {
+				for i := range g.S.Gone { // countered since
+					if x := &g.S.Gone[i]; x.ID == rc.it.Trig.Item && x.Src.I == rc.src.I {
+						return x.X
+					}
+				}
+			}
 			return g.S.Cards[rc.src.I].X
 		})
 	case "YourLifeTotal":
@@ -860,7 +867,13 @@ func (g *Game) countValid(rc *rctx, f string, z Zone) (n int) {
 // arriving reports whether a card is one that counts what matches f as it enters
 // the battlefield, tapped or with counters, and so does not count itself yet.
 func (g *Game) arriving(id int, rc *rctx, f string) bool {
-	return g.entering == id+1 && rc.src.K == "c" && rc.src.I == id && !strings.Contains(f, "Self")
+	if g.entering != id+1 {
+		return false
+	}
+	if rc.it != nil && rc.it.rep != nil && rc.src.I != id { // another card's effect on how it enters, like Giada's
+		return rc.it.rep.Card != nil && rc.it.rep.Card.I == id
+	}
+	return rc.src.K == "c" && rc.src.I == id && !strings.Contains(f, "Self")
 }
 
 // conditions are named states of the game that abilities check.
