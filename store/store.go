@@ -206,6 +206,28 @@ func (s *Store) SaveAdventure(player string, b []byte) error {
 	return s.exec(`UPDATE players SET adventure = ? WHERE id = ?`, b, player)
 }
 
+// Bring replaces a player's adventure with one brought from Forge, and keeps what it was made of.
+func (s *Store) Bring(player string, adventure, from []byte) error {
+	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
+		if err := exec(`DELETE FROM brought WHERE player = ?`, player); err != nil {
+			return err
+		}
+		if err := exec(`INSERT INTO brought (player, data) VALUES (?, ?)`, player, from); err != nil {
+			return err
+		}
+		return exec(`UPDATE players SET adventure = ? WHERE id = ?`, adventure, player)
+	})
+}
+
+// Brought is what a player has brought from Forge, as it was.
+func (s *Store) Brought(player string) (b []byte, err error) {
+	err = s.db.QueryRow(s.q(`SELECT data FROM brought WHERE player = ?`), player).Scan(&b)
+	if errors.Is(err, sql.ErrNoRows) {
+		err = ErrNotFound
+	}
+	return
+}
+
 // ---- signing in
 
 // SessionLife is how long a browser stays signed in without coming back.

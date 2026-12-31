@@ -62,6 +62,14 @@ func TestStore(t *testing.T) {
 		if _, err := s.PlayerByToken("other"); !errors.Is(err, ErrNotFound) {
 			t.Errorf("a wrong cookie gave %v", err)
 		}
+		if _, err := s.Brought("a"); err != ErrNotFound {
+			t.Errorf("before anything was brought: %v", err)
+		}
+		ok(t, s.Bring("a", []byte("x"), []byte("old")))
+		ok(t, s.Bring("a", []byte("y"), []byte{9, 0, 255}))
+		if b, err := s.Brought("a"); err != nil || string(b) != "\x09\x00\xff" {
+			t.Errorf("brought %v, %v", b, err)
+		}
 		ok(t, s.SaveAdventure("a", []byte{0, 1, 255}))
 		ok(t, s.AddGame("g", []byte("meta"), []byte("one"), nil, []string{"a", "a"}))
 		ok(t, s.AddGame("h", []byte("meta"), []byte("one"), nil, []string{"a", "b"}))

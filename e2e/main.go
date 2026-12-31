@@ -3,7 +3,7 @@
 // and blocks nothing. It fails on any error on the page.
 //
 //	make e2e                    a draft, then two games of its first match
-//	make e2e ARGS=adventure     an adventure's first duel
+//	make e2e ARGS=adventure     an adventure's first duel, and a character brought over from Forge
 //	make e2e ARGS=commander     a draft of the Commander cube, then one game
 //	make e2e ARGS="-phone commander"
 //	make e2e ARGS=constructed   an imported Commander deck: fixing it, and a game against a precon
@@ -18,6 +18,7 @@ package main
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -32,6 +33,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/anthonybishopric/mtgweb/adventure/forge/forgetest"
 	"github.com/chromedp/cdproto/emulation"
 	"github.com/chromedp/cdproto/input"
 	"github.com/chromedp/cdproto/page"
@@ -589,8 +591,39 @@ func adventure() {
 	at("/adventure/deck", `document.querySelector('.decks')`)
 	click("Close without saving")
 	at("/adventure", `document.querySelector('.world')`)
+	broughtOver()
 	click("Menu")
 	at("/", `document.querySelector('.home .menu')`)
+}
+
+// broughtOver replaces the adventure with a saved game of Forge, and turns to another of its decks.
+func broughtOver() {
+	js(`location.href='/adventure/import'`)
+	wait(`document.querySelector('#save')`)
+	send := func(file []byte) {
+		js(fmt.Sprintf(`(()=>{const d=new DataTransfer();d.items.add(new File([Uint8Array.from(atob('%s'),c=>c.charCodeAt(0))],'1.sav'));const i=document.querySelector('#save');i.files=d.files;i.dispatchEvent(new Event('change'));return 1})()`, base64.StdEncoding.EncodeToString(file)))
+	}
+	send([]byte("not a save"))
+	wait(`/not a saved game/.test(document.querySelector('[role=status]').textContent)`)
+	send(forgetest.Save("quick save", map[string]any{
+		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 7, "isFemale": false, "gold": 1234, "shards": 56, "life": 9, "maxLife": 12,
+		"cards":     []string{"4 Shock|FDN|[12]", "2 Lightning Bolt|A25|[141]", "2 No Such Card|XXX|[1]"},
+		"deckCount": 2, "selectedDeckIndex": 1, "deckName": "Burn", "deckCards": []string{"4 Shock|FDN|[12]", "2 No Such Card|XXX|[1]", "40 Mountain|FDN|[280]"},
+		"deck_name_0": "Trees", "deck_0": []string{"50 Forest|FDN|[281]"},
+		"inventory": []forgetest.Item{{ID: 5, Name: "Leather Boots", Slot: "Boots"}},
+	}))
+	wait(`/1,234 gold/.test(document.querySelector('[role=status]').textContent)`)
+	shot("bring")
+	js(`window.confirm=()=>true`)
+	click("Play on with this character")
+	at("/adventure", `document.querySelector('.world')`)
+	click("Deck")
+	at("/adventure/deck", `document.querySelector('.decks h1')?.textContent==='Burn'`)
+	js(`(()=>{const s=document.querySelector('select[aria-label="Deck in use"]');s.value=0;s.dispatchEvent(new Event('change'));return 1})()`)
+	wait(`document.querySelector('.decks h1')?.textContent==='Trees'`)
+	shot("bring-deck")
+	click("Close without saving")
+	at("/adventure", `document.querySelector('.world')`)
 }
 
 // constructed brings a deck that needs fixing, and plays it.

@@ -84,7 +84,8 @@ A guest who signs up keeps their games, drafts and adventure.
 | `engine/` | Rules, card script parser, redacted views. Standard library only |
 | `ai/` | The computer opponent |
 | `limited/` | Boosters, drafts, sealed, the drafting and deck building AI |
-| `adventure/` | World generation, travel, shops, rewards |
+| `adventure/` | World generation, travel, shops, rewards, and characters brought over from Forge |
+| `adventure/forge/` | Reads Forge's saved games, and its own data files, which are in `data/adventure.zip` as they are |
 | `store/`, `server/` | Database, sign-in, HTTP and websockets |
 | `web/` | The page: plain ES modules, canvas and Web Animations |
 | `cmd/cube-import` | Adds a cube from CubeCobra to `data/cubes.json` |

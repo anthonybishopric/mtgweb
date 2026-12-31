@@ -3,12 +3,14 @@
 package data
 
 import (
+	"archive/zip"
 	"bytes"
 	"compress/gzip"
 	_ "embed"
 	"encoding/json"
 	"fmt"
 	"io"
+	"io/fs"
 	"strings"
 	"sync"
 
@@ -21,6 +23,18 @@ var cards []byte
 
 //go:embed world.json
 var World []byte
+
+//go:embed adventure.zip
+var adventure []byte
+
+// Adventure is Forge's own files for its adventure mode; see package adventure/forge.
+var Adventure = sync.OnceValue(func() fs.FS {
+	z, err := zip.NewReader(bytes.NewReader(adventure), int64(len(adventure)))
+	if err != nil {
+		panic(err)
+	}
+	return z
+})
 
 //go:embed sets.json
 var sets []byte

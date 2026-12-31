@@ -151,7 +151,49 @@ async function newAdventure({ screen }) {
       if (me.adventure && !confirm('This replaces your current adventure. Continue?')) return;
       await api('adventure/new', { starter, hero });
       await go('/adventure', { replace: true });
-    }, '.main'), btn('Back', () => leave('/'), '.quiet'))));
+    }, '.main'), btn('Bring one from Forge', () => go('/adventure/import')), btn('Back', () => leave('/'), '.quiet'))));
+}
+
+/** Sends a saved game of Forge. With keep, it becomes the player's adventure; without, this only tells what would come of it. */
+async function sendSave(file, keep) {
+  const res = await fetch('/api/adventure/bring' + (keep ? '?keep=1' : ''), { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: file })
+    .catch(() => { throw new Error('the file could not be sent, so try again'); });
+  const out = await res.json().catch(() => ({ error: 'the server sent something unreadable' }));
+  if (!res.ok) throw new Error(out.error || 'the request failed');
+  return out;
+}
+
+async function importAdventure({ screen }) {
+  const me = await api('me');
+  const result = h('div', { role: 'status' });
+  const cards = n => `${n.toLocaleString('en')} card${n === 1 ? '' : 's'}`, some = (n, what) => n > 0 && `${n} ${what}${n > 1 ? 's' : ''}`;
+  const show = (file, r) => {
+    const lacks = Object.entries(r.lacks).sort(([a], [b]) => a.localeCompare(b)), n = lacks.reduce((s, [, k]) => s + k, 0);
+    const idle = [some(r.items, 'item'), some(r.quests, 'quest')].filter(Boolean).join(' and ');
+    result.replaceChildren(h('h2', null, r.name || 'Your character'),
+      h('p', null, `${r.life} life, ${r.gold.toLocaleString('en')} gold, ${r.shards} shards and ${cards(r.cards)}.`),
+      h('ul', null, ...r.decks.map(d => h('li', null, `${d.name}: ${cards(d.cards)}`, d.lacks ? h('span.dear', null, `, ${d.lacks} missing`) : '', d.cards < 40 ? h('span.dear', null, ' (add some: a deck needs 40)') : ''))),
+      ...(n ? [h('details', null, h('summary', null, `${cards(n)} not here yet`), h('p.muted', null, 'They are kept for you, and join your collection when they arrive.'), h('p', null, lacks.map(([c, k]) => k > 1 ? `${k} ${c}` : c).join(', ')))] : []),
+      ...(idle ? [h('p.muted', null, `Kept as well, but without effect yet: ${idle}.`)] : []),
+      h('div.buttons', null, btn('Play on with this character', async () => {
+        if (me.adventure && !confirm('This replaces your current adventure. Continue?')) return;
+        await sendSave(file, true);
+        await go('/adventure', { replace: true });
+      }, '.main')));
+  };
+  const input = h('input', { type: 'file', id: 'save', onchange: async () => {
+    const file = input.files[0];
+    if (!file) return;
+    result.replaceChildren(h('p.muted', null, 'Reading it…'));
+    try { show(file, await sendSave(file)); } catch (e) { result.replaceChildren(h('p.dear', null, e.message[0].toUpperCase() + e.message.slice(1) + '.')); }
+  } });
+  const path = (os, p) => [h('dt', null, os), h('dd', null, h('code', null, p))];
+  screen(h('div.sheet', null, h('h1', null, 'Bring your adventure from Forge'),
+    h('p', null, 'Your character comes along with their life, gold, shards, cards and decks, and goes on in a new world here. Dungeons, items and quests are still to come. Your game in Forge stays as it is.'),
+    h('label', { htmlFor: 'save' }, 'A saved game (.sav)'), input,
+    h('details', null, h('summary', null, 'Where Forge keeps them'), h('dl', null, ...path('Mac', '~/Library/Application Support/Forge/adventure'), ...path('Windows', '%APPDATA%\\Forge\\adventure'), ...path('Linux', '~/.forge/adventure')),
+      h('p.muted', null, 'There is a folder for each world, such as Shandalar. On a Mac, press Shift-Command-G in the file dialog to go there.')),
+    result, h('div.buttons', null, btn('Back', () => leave('/adventure/new'), '.quiet'))));
 }
 
 async function map({ screen, onLeave }) {
@@ -227,7 +269,15 @@ const PRICE = { L: 0, C: 4, U: 13, R: 46, M: 106 };
 async function deckScreen({ screen }, up, selling) {
   let { save } = await api('adventure');
   screen(await deckEditor({
-    title: 'Deck', owned: save.cards, deck: save.deck, back: () => leave(up),
+    title: save.decks ? save.decks[save.pick || 0].name : 'Deck', owned: save.cards, deck: save.deck, back: () => leave(up),
+    tools: ed => {
+      const decks = save.decks || [{ name: 'First deck' }], at = save.pick || 0;
+      const turn = async body => { await ed.store(); await api('adventure/deck', body); await render(); };
+      const sel = h('select', { 'aria-label': 'Deck in use', onchange: guard(async () => {
+        try { await turn({ pick: +sel.value }); } catch (e) { sel.value = at; throw e; }
+      }) }, ...decks.map((d, i) => h('option', { value: i, selected: i === at }, d.name)), ...(decks.length < 20 ? [h('option', { value: decks.length }, 'New deck (a copy)')] : []));
+      return [sel, btn('Rename', async () => { const name = prompt('Name of the deck', decks[at].name); if (name?.trim()) await turn({ name }); }, '.quiet')];
+    },
     save: async deck => { save = (await api('adventure/deck', { deck })).save; },
     extra: selling && ((n, ed) => btn(`Sell ${PRICE[face(n).rarity]}`, async () => {
       await ed.store();
@@ -274,6 +324,7 @@ guard(async () => {
     { path: /^\/friend\/(\w+)$/, show: friend, title: 'Play with friends' },
     { path: /^\/adventure$/, show: map, title: 'Adventure' },
     { path: /^\/adventure\/new$/, show: newAdventure, title: 'New adventure' },
+    { path: /^\/adventure\/import$/, show: importAdventure, title: 'Bring your adventure from Forge', up: '/adventure/new' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
     { path: /^\/adventure\/town$/, show: town, title: 'Town', up: '/adventure' },
     { path: /^\/adventure\/town\/deck$/, show: page => deckScreen(page, '/adventure/town', true), title: 'Deck', up: '/adventure' },

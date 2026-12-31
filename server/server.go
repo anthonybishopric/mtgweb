@@ -26,6 +26,7 @@ import (
 	"time"
 
 	"github.com/anthonybishopric/mtgweb/adventure"
+	"github.com/anthonybishopric/mtgweb/adventure/forge"
 	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
 	"github.com/anthonybishopric/mtgweb/find"
@@ -44,22 +45,24 @@ type Server struct {
 	cubes  map[string]*limited.Cube
 	scored sync.Map // limited.Picked to *limited.Card
 
-	mu      sync.Mutex
-	rooms   map[string]*room
-	lobbies map[string]*lobby // by code, those that somebody has used here
-	started time.Time
-	pods    map[string]*pod
-	seen    map[string]time.Time // when players last did something, or had a page open that is connected
-	quiet   chan struct{}        // held by a game that nobody watches
-	users   map[string]*sync.Mutex
-	worlds  map[uint64]*adventure.World
-	zipped  sync.Map
-	names   *limited.Names
-	search  func() map[string][]*find.Card
-	google  Google
-	admin   string // the address of whoever may see the admin page, or empty
-	secure  bool
-	base    string
+	mu       sync.Mutex
+	rooms    map[string]*room
+	lobbies  map[string]*lobby // by code, those that somebody has used here
+	started  time.Time
+	pods     map[string]*pod
+	seen     map[string]time.Time // when players last did something, or had a page open that is connected
+	quiet    chan struct{}        // held by a game that nobody watches
+	users    map[string]*sync.Mutex
+	worlds   map[uint64]*adventure.World
+	zipped   sync.Map
+	names    *limited.Names
+	search   func() map[string][]*find.Card
+	google   Google
+	admin    string       // the address of whoever may see the admin page, or empty
+	plane    *forge.Plane // Forge's own data for the adventure
+	bringing sync.Mutex
+	secure   bool
+	base     string
 }
 
 type Options struct {
@@ -71,7 +74,7 @@ type Options struct {
 }
 
 func New(o Options) (*Server, error) {
-	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), admin: strings.TrimSpace(o.Admin), cards: data.Load(), world: &adventure.Data{}, pools: map[string][]string{},
+	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), admin: strings.TrimSpace(o.Admin), cards: data.Load(), world: &adventure.Data{}, plane: forge.Open(data.Adventure(), "Shandalar"), pools: map[string][]string{},
 		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, started: time.Now(), pods: map[string]*pod{}, seen: map[string]time.Time{}, quiet: make(chan struct{}, 1), users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}}
 	if err := json.Unmarshal(data.World, s.world); err != nil {
 		return nil, err
@@ -141,6 +144,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("GET /api/starters", s.user(s.handleStarters))
 	m.HandleFunc("POST /api/faces", s.user(s.handleFaces))
 	m.HandleFunc("POST /api/adventure/new", s.user(s.handleNew))
+	m.HandleFunc("POST /api/adventure/bring", s.user(s.handleBring))
 	m.HandleFunc("GET /api/adventure", s.user(s.handleAdventure))
 	m.HandleFunc("POST /api/adventure/move", s.adventure(s.doMove))
 	m.HandleFunc("POST /api/adventure/duel", s.adventure(s.doDuel))

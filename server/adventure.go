@@ -1,11 +1,17 @@
 package server
 
 import (
+	"bytes"
+	"cmp"
+	"compress/gzip"
 	"encoding/json"
+	"io"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/anthonybishopric/mtgweb/adventure"
+	"github.com/anthonybishopric/mtgweb/adventure/forge"
 	"github.com/anthonybishopric/mtgweb/engine"
 	"github.com/anthonybishopric/mtgweb/store"
 )
@@ -29,6 +35,63 @@ func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Play
 	reply(w, nil, err)
 }
 
+// maxSave is how large a saved game of Forge may be. Real ones have 3 MB.
+const maxSave = 16 << 20
+
+// handleBring makes an adventure of a saved game of Forge. Without ?keep=1 it only says
+// what would come of it. The file is read in a moment and never kept whole.
+func (s *Server) handleBring(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	// This type makes a cross-site form post impossible.
+	if r.Header.Get("Content-Type") != "application/octet-stream" {
+		reply(w, nil, fail("expected a file"))
+		return
+	}
+	b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxSave))
+	if err != nil {
+		reply(w, nil, fail("that file is too large"))
+		return
+	}
+	s.bringing.Lock() // each needs a lot of memory for a moment
+	f, err := forge.ReadSave(b)
+	s.bringing.Unlock()
+	if err != nil {
+		reply(w, nil, userError{err})
+		return
+	}
+	heroes, err := s.plane.Heroes()
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
+	sv, out := adventure.Bring(s.world, newSeed()>>12, f, heroes, s.forgeCard)
+	if r.URL.Query().Get("keep") == "" {
+		reply(w, out, nil)
+		return
+	}
+	defer s.lockUser(p.ID)()
+	var z bytes.Buffer
+	g := gzip.NewWriter(&z)
+	g.Write(f.Raw)
+	g.Close()
+	b, err = json.Marshal(sv)
+	if err == nil {
+		err = s.store.Bring(p.ID, b, z.Bytes())
+	}
+	reply(w, out, err)
+}
+
+// forgeCard is the name here of a card in Forge, or "". Forge has the cards that were
+// changed for Arena under names of their own, which stand for the printed ones here.
+func (s *Server) forgeCard(name string) string {
+	if n := s.names.Find(name); n != "" {
+		return n
+	}
+	if n, ok := strings.CutPrefix(name, "A-"); ok {
+		return s.names.Find(n)
+	}
+	return ""
+}
+
 // handleAdventure sends everything the map page needs, the map included.
 func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	if p.Adventure == nil {
@@ -40,6 +103,7 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 		reply(w, nil, err)
 		return
 	}
+	sv.Settle(s.forgeCard)
 	if sv.Duel != nil && !s.playable(sv.Duel.Game) {
 		defer s.lockUser(p.ID)()
 		a, err := s.load(p.ID)
@@ -116,6 +180,7 @@ func (s *Server) load(id string) (*acting, error) {
 		return nil, err
 	}
 	a.world = s.worldFor(a.save.Seed)
+	a.save.Settle(s.forgeCard) // it is saved with whatever is done next
 	return a, nil
 }
 
@@ -153,7 +218,7 @@ func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 		return nil, userError{err}
 	}
 	id, err := s.newGame(meta{Player: []string{a.p.ID, a.p.ID}, AI: 1, For: "adventure"},
-		[]engine.Seat{{Name: a.p.Name, Deck: a.save.Deck, Life: a.save.Life}, {Name: e.Name, Deck: e.Deck, Life: e.Life}})
+		[]engine.Seat{{Name: cmp.Or(a.save.Name, a.p.Name), Deck: a.save.Deck, Life: a.save.Life}, {Name: e.Name, Deck: e.Deck, Life: e.Life}})
 	if err != nil {
 		return nil, err
 	}
@@ -214,11 +279,25 @@ func (s *Server) doTown(a *acting, in json.RawMessage) (any, error) {
 }
 
 func (s *Server) doDeck(a *acting, in json.RawMessage) (any, error) {
-	var m struct{ Deck []string }
+	var m struct {
+		Deck []string
+		Pick *int    // another deck to turn to
+		Name *string // for the one in use
+	}
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
 	}
-	if err := a.save.SetDeck(cardInfo{s}, m.Deck); err != nil {
+	var err error
+	if m.Deck != nil {
+		err = a.save.SetDeck(cardInfo{s}, m.Deck)
+	}
+	if m.Name != nil && err == nil {
+		err = a.save.NameDeck(*m.Name)
+	}
+	if m.Pick != nil && err == nil {
+		err = a.save.PickDeck(*m.Pick)
+	}
+	if err != nil {
 		return nil, userError{err}
 	}
 	return nil, nil

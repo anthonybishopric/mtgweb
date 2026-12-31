@@ -82,6 +82,12 @@ CREATE TABLE shares (
 );
 `, `
 ALTER TABLE games ADD COLUMN log BLOB; -- engine.Tape, or nothing if it began before there were any
+`, `
+CREATE TABLE brought (
+	player  TEXT PRIMARY KEY REFERENCES players(id),
+	data    BLOB NOT NULL, -- the player's part of a saved game of Forge as it was, compressed
+	created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

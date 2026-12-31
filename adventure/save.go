@@ -7,6 +7,7 @@ import (
 	"math"
 	"math/rand/v2"
 	"slices"
+	"strings"
 	"time"
 )
 
@@ -20,13 +21,19 @@ type Cards interface {
 type Save struct {
 	Seed   uint64         `json:"seed"`
 	Hero   string         `json:"hero"`
+	Name   string         `json:"name,omitempty"` // the character's, if it has one of its own
 	X      float64        `json:"x"`
 	Y      float64        `json:"y"`
 	Life   int            `json:"life"`
 	Max    int            `json:"max"`
 	Gold   int            `json:"gold"`
+	Shards int            `json:"shards,omitempty"`
 	Cards  map[string]int `json:"cards"` // everything owned, the deck included
-	Deck   []string       `json:"deck"`
+	Deck   []string       `json:"deck"`  // the one in use
+	Decks  []Deck         `json:"decks,omitempty"`
+	Pick   int            `json:"pick,omitempty"` // which of Decks that is
+	Items  []Item         `json:"items,omitempty"`
+	Lacks  map[string]int `json:"lacks,omitempty"` // cards brought from Forge that are not here yet
 	Roam   []Roamer       `json:"roam"`
 	NextID int            `json:"next"`
 	Beaten []string       `json:"beaten"` // bosses
@@ -350,6 +357,37 @@ func (s *Save) SetDeck(cards Cards, deck []string) error {
 		}
 	}
 	s.Deck = slices.Sorted(slices.Values(deck))
+	return nil
+}
+
+// PickDeck turns to another deck, or with the number after the last one to a new one,
+// which begins as a copy.
+func (s *Save) PickDeck(i int) error {
+	if len(s.Decks) == 0 {
+		s.Decks, s.Pick = []Deck{{Name: "First deck"}}, 0
+	}
+	if i < 0 || i > len(s.Decks) || i >= MaxDecks {
+		return errors.New("there is no such deck")
+	}
+	s.Decks[s.Pick].Deck = s.Deck
+	if i == len(s.Decks) {
+		s.Decks = append(s.Decks, Deck{Name: fmt.Sprintf("Deck %d", i+1), Deck: slices.Clone(s.Deck), Worn: s.Decks[s.Pick].Worn})
+	}
+	s.Pick, s.Deck = i, slices.Clone(s.Decks[i].Deck)
+	return nil
+}
+
+// NameDeck names the deck in use.
+func (s *Save) NameDeck(name string) error {
+	if len(s.Decks) == 0 {
+		if err := s.PickDeck(0); err != nil {
+			return err
+		}
+	}
+	if name = strings.TrimSpace(name); name == "" || len(name) > 120 {
+		return errors.New("the deck needs a name")
+	}
+	s.Decks[s.Pick].Name = name
 	return nil
 }
 

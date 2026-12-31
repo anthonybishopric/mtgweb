@@ -297,9 +297,11 @@ func importWorld(res, out string, names map[string]bool) {
 		fmt.Printf("starter %-6s %d cards, %.0f%% as printed\n", c, len(d), kept*100)
 		w.Starters[c] = d
 	}
-	heroes, _ := filepath.Glob(filepath.Join(adv, "sprites", "heroes", "*_[mf].atlas"))
+	heroes, _ := filepath.Glob(filepath.Join(adv, "sprites", "heroes", "*_*.atlas"))
 	for _, h := range heroes {
-		w.Heroes = append(w.Heroes, art.add(h))
+		if n := art.add(h); strings.HasSuffix(n, "_f") || strings.HasSuffix(n, "_m") { // the others can only be brought along
+			w.Heroes = append(w.Heroes, n)
+		}
 	}
 	art.addNamed("terrain", filepath.Join(adv, "world", "tilesets", "terrain.atlas"))
 	art.addNamed("decor", filepath.Join(adv, "world", "sprites", "map_sprites.atlas"))
