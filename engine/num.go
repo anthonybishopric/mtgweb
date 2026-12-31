@@ -781,16 +781,18 @@ func compileCount(arg string) *number {
 		}
 		fl := getFilter(r)
 		n.err, n.uses = fl.err, fl.uses
+		cardsOnly := from == NoZone && to != Battlefield && strings.HasPrefix(r, "Card") // a token is no card
 		return set(func(g *Game, rc *rctx, _ *Player) int {
-			n := 0
-			x := *rc
-			x.last = from == Battlefield
-			for _, id := range g.zoneCards(to) {
-				if c := &g.S.Cards[id]; c.Since == g.S.Turn && (from == NoZone || c.From == from) && fl.card(g, id, &x) {
-					n++
+			// It does not matter where they are by now.
+			return g.past("ChangesZone", func(e *Event) bool {
+				if e.To != to || from != NoZone && e.From != from || e.Alone && cardsOnly {
+					return false
 				}
-			}
-			return n
+				x := *rc
+				c := &g.S.Cards[e.Card.I]
+				x.last = from == Battlefield || to == Battlefield && c.Z != e.Card.Z
+				return fl.card(g, e.Card.I, &x)
+			})
 		})
 	}
 	// "Valid Creature.YouCtrl" and "ValidGraveyard Card.YouOwn$GreatestCardPower"

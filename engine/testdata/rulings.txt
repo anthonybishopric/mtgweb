@@ -4697,3 +4697,142 @@ Aggravate; me field Hill Giant; foe field Grizzly Bears; do > Bob; Grizzly Bears
 Primeval Light; me field Rule of Law; foe field Fervor; do > Bob; me field Rule of Law; foe grave Fervor
 Bojuka Bog; me grave Hill Giant; foe grave Grizzly Bears; do ~ Bob; me grave Hill Giant; foe exile Grizzly Bears
 Sleep; me field Hill Giant; foe field Grizzly Bears; do > Bob; Grizzly Bears tapped; Hill Giant untapped
+Patron of the Vein; foe field Hill Giant; do; foe exile Hill Giant; Patron of the Vein is 5/5
+Commissar Severina Raine; me field Commissar Severina Raine + Hill Giant*2; attack; foe life 10
+Commissar Severina Raine; me field Commissar Severina Raine + Hill Giant; do Commissar Severina Raine:; me life 22; me hand 1; me grave Hill Giant
+# Only a creature that attacks by itself.
+Idolized; me field Hill Giant + Sol Ring; do > Hill; attack; foe life 14
+Mind's Desire; do; do Darksteel Relic (free); me field Darksteel Relic
+# Before the spell that caused it.
+Papalymo Totolymo; me field Papalymo Totolymo; me hand Shock; do Shock > Bob; foe life 17; me life 21
+Papalymo Totolymo; me field Papalymo Totolymo; foe field Hill Giant + Craw Wurm; me hand Shock; do Shock > Bob; do Papalymo Totolymo:; foe grave Craw Wurm; foe field Hill Giant
+Sharding Sphinx; me field Sharding Sphinx; attack ~ Yes; me tokens 1; foe life 16
+Captivating Crew; me field Captivating Crew; foe field Hill Giant; do Captivating Crew: > Hill; me field Hill Giant; Hill Giant has Haste; to foe upkeep; foe field Hill Giant
+Screaming Nemesis; me field Screaming Nemesis; me hand Shock + Healing Salve; do Shock > Screaming ~ Bob; foe life 18; do Healing Salve > gain > Bob; foe life 18
+# Its power as it last was.
+Rakdos Joins Up; me grave Isamaru, Hound of Konda; me hand Murder; do ~ Isamaru; Isamaru, Hound of Konda is 4/4; do Murder > Isamaru ~ Bob; foe life 16
+Clone Legion; foe field Hill Giant + Grizzly Bears; do > Bob; me tokens 2
+Champions of the Perfect; me field Llanowar Elves; me hand Murder; do ~ Llanowar; me exile Llanowar Elves; do Murder > Champions; me hand Llanowar Elves
+Champions of the Perfect; me field Hill Giant; cannot Champions of the Perfect
+Kefka, Dancing Mad; me field Kefka, Dancing Mad; foe grave Hill Giant; Kefka, Dancing Mad has Indestructible; to foe upkeep ~ Hill; me field Hill Giant; foe life 16; Kefka, Dancing Mad lacks Indestructible
+The Ooze; me field The Ooze + Hill Giant; me hand Battlegrowth*2 + Murder; do Battlegrowth > Hill; do Battlegrowth > Hill; do Murder > Hill; me tokens 2
+Amphin Mutineer; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; foe tokens 1; me tokens 0
+Charix, the Raging Isle; me field Charix, the Raging Isle + Island*2; do Charix, the Raging Isle:; Charix, the Raging Isle is 2/15
+Relm's Sketching; foe field Mishra's Factory; do > Mishra; me tokens 1
+Minds Aglow; do ~ 3; me hand 3; foe hand 3
+Nylea, Keen-Eyed; me field Nylea, Keen-Eyed; me lib Hill Giant; do Nylea, Keen-Eyed:; me hand Hill Giant
+# Not for generic costs.
+Jegantha, the Wellspring; poor; me field Jegantha, the Wellspring; me hand Hill Giant + Shock; cannot Hill Giant; do Shock > Bob; foe life 18
+Transmute Artifact; me field Sol Ring; me lib Mox Opal; do ~ Sol ~ Mox; me field Mox Opal; me grave Sol Ring
+Transmute Artifact; me field Sol Ring; me lib Mind Stone; do ~ Sol ~ Mind ~ No; me grave Mind Stone
+Reveillark; me field Reveillark; me grave Grizzly Bears + Hill Giant; me hand Murder; do Murder > Reveillark ~ Grizzly; me field Grizzly Bears; me grave Hill Giant
+Reveillark; me grave Grizzly Bears; do Reveillark (evoke) ~ Grizzly; me field Grizzly Bears; me grave Reveillark
+Elanor Gardner; me lib Forest; do; do Food Token:; to foe upkeep ~ Yes ~ Forest; me field Forest; Forest tapped
+Orb of Dragonkind; me field Orb of Dragonkind; me lib Shivan Dragon; do Orb of Dragonkind: {R} ~ Shivan; me hand Shivan Dragon
+Rabble Rousing; me field Rabble Rousing + Hill Giant*2; attack; me tokens 2
+# Once however many leave.
+Tormod, the Desecrator; me field Tormod, the Desecrator; me grave Think Twice; do Think Twice; me tokens 1
+Polyraptor; me field Polyraptor; me hand Shock; do Shock > Polyraptor; me tokens 1; Polyraptor damage 2
+Ninja of the Deep Hours; me field Ninja of the Deep Hours; attack ~ Yes; me hand 1
+Shadow in the Warp; poor; me field Shadow in the Warp + Mountain*2; me hand Hill Giant*2; do Hill Giant; cannot Hill Giant
+Shadow in the Warp; me field Shadow in the Warp; foe hand Shock*2; me hand Hill Giant; push Hill Giant; foe do Shock > Bob; foe life 16
+Brave the Elements; me field Serra Angel + Hill Giant; me hand Shock; do ~ red; cannot Shock > Serra; do Shock > Hill; Hill Giant damage 2
+Mnemonic Deluge; me grave Lightning Bolt; do ~ Lightning ~ Bob; me exile Mnemonic Deluge; me exile Lightning Bolt
+Sakashima's Student; foe field Hill Giant; do ~ Yes ~ Hill; Sakashima's Student is 3/3; Sakashima's Student is Ninja; Sakashima's Student is Giant
+Bonny Pall, Clearcutter; me field Forest*3; do; Beau is 3/3
+Blossoming Bogbeast; me field Blossoming Bogbeast + Hill Giant; me hand Healing Salve; do Healing Salve > gain > Ann; attack; foe life 4
+Depthshaker Titan; me field Sol Ring; do ~ Sol; Sol Ring is 3/3; Sol Ring has Haste; to foe upkeep; me grave Sol Ring
+Baloth Prime; me field Forest; do; Baloth Prime counters STUN 6; do Baloth Prime:; me life 22; me tokens 1; Baloth Prime counters STUN 5
+Hapatra, Vizier of Poisons; me field Hapatra, Vizier of Poisons; me hand Scar; foe field Craw Wurm; do Scar > Craw; me tokens 1; attack ~ Yes ~ Craw; me tokens 2
+Sanctum of Eternity; me field Sanctum of Eternity; me commander Isamaru, Hound of Konda; do Isamaru; do Sanctum of Eternity: {2} ~ No; me hand Isamaru, Hound of Konda
+Dread Summons; me lib Hill Giant*2; foe lib Hill Giant*2; do > 2; me tokens 4
+Crossway Troublemakers; me field Crossway Troublemakers; me hand Murder; do Murder > Crossway ~ Yes; me life 18; me hand 1
+Aether Gale; foe field Hill Giant*5; cannot Aether Gale
+Rashmi, Eternities Crafter; me field Rashmi, Eternities Crafter; me lib Grizzly Bears; me hand Hill Giant; do Hill Giant ~ Grizzly; me field Grizzly Bears
+Rashmi, Eternities Crafter; me field Rashmi, Eternities Crafter; me lib Forest; me hand Hill Giant; do Hill Giant; me hand Forest
+Baldin, Century Herdmaster; me field Baldin, Century Herdmaster; attack; foe life 13
+Florian, Voldaren Scion; me field Florian, Voldaren Scion; me lib Hill Giant*3; attack ~ Hill; me exile Hill Giant; rich; do Hill Giant; me field Hill Giant
+Stunt Double; foe field Hill Giant; do ~ Yes ~ Hill; Stunt Double is 3/3
+Secrets of the Dead; me field Secrets of the Dead; me grave Think Twice; do Think Twice; me hand 2
+Blood for the Blood God!; me hand Forest; do; me hand 8; foe life 12; me exile Blood for the Blood God!
+Metalworker; me field Metalworker; me hand Sol Ring*2; do Metalworker:; me hand 2
+Curtains' Call; foe field Hill Giant*2; do; foe grave Hill Giant 2
+Markov Baron; me field Markov Baron + Crossway Troublemakers; Crossway Troublemakers is 6/6; Markov Baron is 2/2
+Armorcraft Judge; me field Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill; do; me hand 1
+Phyresis Outbreak; foe field Hill Giant + Llanowar Elves; me field Grizzly Bears; do; foe poison 1; Hill Giant is 2/2; foe grave Llanowar Elves; Grizzly Bears is 2/2
+Karlov of the Ghost Council; me field Karlov of the Ghost Council; me hand Healing Salve; do Healing Salve > gain > Ann; Karlov of the Ghost Council is 4/4
+# Even what was cast before it came.
+Storm of Saruman; me hand Shock*2; do Shock > Bob; do Storm of Saruman; do Shock > Bob; foe life 16
+Scaled Nurturer; poor; me field Scaled Nurturer + Mountain*5; me hand Shivan Dragon; do Shivan Dragon; me life 22
+Tromell, Seymour's Butler; me field Tromell, Seymour's Butler; me hand Hill Giant*2; do Hill Giant; Hill Giant is 4/4; do Tromell, Seymour's Butler: ~ Hill; Hill Giant is 5/5
+MacCready, Lamplight Mayor; me field MacCready, Lamplight Mayor; attack; MacCready, Lamplight Mayor has Skulk; foe life 19
+Ghyrson Starn, Kelermorph; me field Ghyrson Starn, Kelermorph + Prodigal Sorcerer; do Prodigal Sorcerer: > Bob; foe life 17
+Bello, Bard of the Brambles; me field Bello, Bard of the Brambles + Parhelion II + Sol Ring; me hand Hedron Archive; do Hedron Archive; Hedron Archive is 4/4; Hedron Archive has Haste; to foe upkeep; me field Hedron Archive
+Bureau Headmaster; poor; me field Bureau Headmaster + Bonesplitter + Hill Giant; do Bonesplitter: > Hill; Hill Giant is 5/3
+Avenger of the Fallen; me field Avenger of the Fallen; me grave Hill Giant*2; attack; foe life 16; to foe upkeep; me tokens 0
+Warden of Evos Isle; poor; me field Warden of Evos Isle + Plains*4; me hand Serra Angel + Hill Giant; do Serra Angel; me field Serra Angel
+Calix, Guided by Fate; me field Rule of Law; do ~ Calix; Calix, Guided by Fate is 3/3
+Calix, Guided by Fate; me field Calix, Guided by Fate + Fervor; attack ~ Yes ~ Fervor; me tokens 1
+# Goblins that entered this turn, also gone ones.
+Hobgoblin Bandit Lord; me field Hobgoblin Bandit Lord; me hand Raging Goblin + Shock; do Raging Goblin; Raging Goblin is 2/2; do Shock > Raging; do Hobgoblin Bandit Lord: > Bob; foe life 19
+Goldnight Commander; me field Goldnight Commander; me hand Hill Giant; do Hill Giant; Hill Giant is 4/4; Goldnight Commander is 3/3
+Angelic Gift; me field Hill Giant; do > Hill; Hill Giant has Flying; me hand 1
+Pack Rat; me field Pack Rat; me hand Forest; do Pack Rat:; me tokens 1; Pack Rat is 2/2; me grave Forest
+Communal Brewing; me hand Hill Giant; do ~ Bob; foe hand 1; Communal Brewing counters INGREDIENT 2; do Hill Giant; Hill Giant is 5/5
+# All of that name, on both sides.
+Maelstrom Pulse; me field Hill Giant; foe field Hill Giant*2 + Grizzly Bears; do ~ Hill; me grave Hill Giant; foe grave Hill Giant 2; foe field Grizzly Bears
+Prowling Serpopard; me field Prowling Serpopard; me hand Hill Giant; foe hand Counterspell; push Hill Giant; foe do Counterspell; me field Hill Giant
+Wildwood Scourge; me field Hill Giant; me hand Battlegrowth; do > 2; Wildwood Scourge is 2/2; do Battlegrowth > Hill; Wildwood Scourge is 3/3
+Garruk, Cursed Huntsman; me field Garruk, Cursed Huntsman; me hand Murder; do Garruk, Cursed Huntsman: [0]; me tokens 2; do Murder > Wolf; Garruk, Cursed Huntsman counters LOYALTY 6
+Lightning Helix; me field Hill Giant; me hand Murder; push > Hill; do Murder > Hill; me life 20
+Teferi, Temporal Archmage; me field Teferi, Temporal Archmage + Hill Giant*2; me lib Shock + Forest; do Teferi, Temporal Archmage: [+1] ~ Shock; me hand Shock; me lib 16
+# Without the one there is no damage.
+Hunter's Talent; me field Hill Giant; foe field Grizzly Bears; do ~ Hill ~ Grizzly; foe grave Grizzly Bears; do Hunter's Talent: Level 2; attack ~ Hill; foe life 16
+Wildsear, Scouring Maw; me field Wildsear, Scouring Maw; me lib Grizzly Bears; me hand Fervor; do Fervor ~ Grizzly; me field Grizzly Bears
+The Spear of Leonidas; me field The Spear of Leonidas + Hill Giant; do The Spear of Leonidas: > Hill; attack ~ Bull; foe life 14
+The Spear of Leonidas; me field The Spear of Leonidas + Hill Giant; me hand Forest; do The Spear of Leonidas: > Hill; attack ~ Revelation; me hand 2; me grave Forest
+Turbulent Wetlands; do; Turbulent Wetlands tapped; Turbulent Wetlands is Island
+Turbulent Wetlands; foe field Forest*8; do; Turbulent Wetlands untapped
+Astarion, the Decadent; me field Astarion, the Decadent; attack; foe life 16; me life 24; to end ~ Feed; foe life 12
+# Both with a commander.
+Will of the Temur; me field Hill Giant; do ~ token ~ Hill; me tokens 1
+Kolaghan's Command; me grave Hill Giant; foe hand Forest; do > card from your graveyard & discards > Hill > Bob; me hand Hill Giant; foe hand 0
+# Tapped ones of mine too.
+Sunblast Angel; me field Hill Giant; foe field Grizzly Bears; attack; rich; do; me grave Hill Giant; foe field Grizzly Bears
+Yes Man, Personal Securitron; me field Yes Man, Personal Securitron; me hand Murder; do Yes Man, Personal Securitron:; foe field Yes Man, Personal Securitron; me hand 3; do Murder > Yes; me tokens 1
+# The ones from before it count.
+Alphinaud Leveilleur; me hand Shock; do ~ Ann; do Shock > Bob; me hand 1
+Diluvian Primordial; foe grave Shock; do ~ Shock ~ Yes ~ Bob; foe life 18; foe exile Shock
+Oltec Matterweaver; me field Oltec Matterweaver; me hand Hill Giant*2; do Hill Giant ~ Gnome; me tokens 1; do Hill Giant ~ copy; me tokens 2
+Seal of Primordium; me field Seal of Primordium; do Seal of Primordium: > Seal; me grave Seal of Primordium
+Squee, Goblin Nabob; me grave Squee, Goblin Nabob; to foe upkeep; to upkeep ~ Yes; me hand Squee, Goblin Nabob
+Argothian Enchantress; me field Argothian Enchantress; me hand Fervor; foe hand Counterspell; push Fervor; foe do Counterspell > Fervor; me hand 1
+Golbez, Crystal Collector; me field Golbez, Crystal Collector + Sol Ring*8; me grave Hill Giant; to foe upkeep ~ Hill; me hand Hill Giant; foe life 17
+Fortune Teller's Talent; me field Fortune Teller's Talent; me lib Hill Giant; me hand Shock; do Fortune Teller's Talent: Level 2; cannot Hill Giant; do Shock > Bob; do Hill Giant; me field Hill Giant
+Evendo Brushrazer; me field Evendo Brushrazer + Forest; me lib Hill Giant; do Evendo Brushrazer:; me exile Hill Giant; do Hill Giant; me field Hill Giant
+# Not below one, nor the coloured part.
+Heartstone; poor; me field Heartstone + Captivating Crew + Mountain*3; foe field Hill Giant; do Captivating Crew: > Hill; me field Hill Giant
+Coercive Recruiter; foe field Hill Giant; do ~ Hill; me field Hill Giant; Hill Giant is Pirate; to foe upkeep; foe field Hill Giant
+Hour of Revelation; poor; me field Plains*3 + Sol Ring*10; do; me grave Sol Ring 10; me field Plains 3
+Tegwyll, Duke of Splendor; me field Tegwyll, Duke of Splendor + Oona's Blackguard; me hand Murder; do Murder > Oona; me life 19; me hand 1
+Vincent, Vengeful Atoner; me field Vincent, Vengeful Atoner; attack; Vincent, Vengeful Atoner is 4/4; foe life 17
+Hexplate Wallbreaker; me field Hill Giant; do; me tokens 1; Rebel Token is 4/4; do Hexplate Wallbreaker: > Hill; attack; foe life 10
+Sporemound; me field Sporemound; me hand Forest; do Forest; me tokens 1
+Count on Luck; me field Count on Luck; me lib Hill Giant*3; to foe upkeep; to upkeep; me exile Hill Giant; to main; rich; do Hill Giant; me field Hill Giant
+Laughing Jasper Flint; me field Laughing Jasper Flint; foe lib Hill Giant*3; to foe upkeep; to upkeep ~ Bob; foe exile Hill Giant; to main; rich; do Hill Giant; me field Hill Giant; Hill Giant is Mercenary
+Blessed Respite; me field Hill Giant; me grave Forest*3; do > Ann; me lib 18; attack; foe life 20
+Herald of Eternal Dawn; me field Herald of Eternal Dawn; me hand Lightning Bolt*7; do Lightning Bolt > Ann; me life 17
+Infiltration Lens; me field Infiltration Lens + Hill Giant; foe field Craw Wurm; do Infiltration Lens: > Hill; clash ~ Yes; me hand 2
+Svyelun of Sea and Sky; me field Svyelun of Sea and Sky; Svyelun of Sea and Sky lacks Indestructible; attack; me hand 1
+Svyelun of Sea and Sky; me field Svyelun of Sea and Sky + Merfolk of the Pearl Trident*2; Svyelun of Sea and Sky has Indestructible
+Rootcast Apprenticeship; me field Hill Giant; do ~ counters ~ Hill; Hill Giant is 9/9
+Echoing Assault; me field Echoing Assault + Hill Giant; attack ~ Hill; me tokens 1; foe life 16; to foe upkeep; me tokens 0
+Glorious Sunrise; me field Glorious Sunrise + Hill Giant; to combat ~ Draw; me hand 1
+Absolute Virtue; me field Absolute Virtue; foe hand Shock; to foe main; me life 20
+Primal Might; me field Hill Giant; foe field Craw Wurm; do ~ 3 ~ Hill ~ Craw; foe grave Craw Wurm; me grave Hill Giant
+Fear of Sleep Paralysis; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1; to foe main; Hill Giant tapped; Hill Giant counters STUN 1
+Palani's Hatcher; do; me tokens 2; to combat; me tokens 2
+Shoot the Sheriff; foe field Laughing Jasper Flint; cannot Shoot the Sheriff
+# Tokens count, and ones that have left the graveyard again.
+Structural Assault; me field Sol Ring; me hand Gnome-Made Engine; foe field Craw Wurm; do; Craw Wurm damage 1
+Khabál Ghoul; me field Khabál Ghoul; me hand Raise the Alarm + Shock*2; do Raise the Alarm; do Shock > Soldier; do Shock > Soldier; to end; Khabál Ghoul counters P1P1 2

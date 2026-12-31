@@ -300,7 +300,9 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "hasABasicLandType":
 		return func(g *Game, id int, rc *rctx) bool { return slices.ContainsFunc(basicTypes, g.look(id, rc).Is) }
 	case "Outlaw":
-		return nil
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc([]string{"Assassin", "Mercenary", "Pirate", "Rogue", "Warlock"}, g.look(id, rc).Is)
+		}
 	case "hasNonManaActivatedAbility":
 		return func(g *Game, id int, rc *rctx) bool {
 			return slices.ContainsFunc(g.Abils(g.look(id, rc)), func(a *Ability) bool { return !isMana(a) })
