@@ -115,7 +115,8 @@ type Seat struct {
 	Life int
 	// Leads are the commanders, which are not in the deck.
 	Leads []Lead
-	// Art is the pictures of the copies of a card, taken in turn. Without any it has the usual one.
+	// Art is the pictures of the copies of a card, taken in turn, and under its
+	// key that of a token. Without any it has the usual one.
 	Art map[string][]string
 }
 
@@ -140,6 +141,14 @@ func NewGame(db *DB, seed uint64, seats []Seat, options ...func(*State)) *Game {
 			seat.Life = 20
 		}
 		s.Players[p] = Player{Name: seat.Name, Life: seat.Life, Start: seat.Life}
+		for n, l := range seat.Art {
+			if strings.HasPrefix(n, "token:") && len(l) > 0 {
+				if s.Players[p].Tokens == nil {
+					s.Players[p].Tokens = map[string]string{}
+				}
+				s.Players[p].Tokens[n] = l[0]
+			}
+		}
 		used := map[string]int{}
 		for _, n := range seat.Deck {
 			id := len(s.Cards)

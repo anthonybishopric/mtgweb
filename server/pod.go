@@ -15,7 +15,6 @@ import (
 	"github.com/coder/websocket"
 
 	"github.com/anthonybishopric/mtgweb/ai"
-	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
 	"github.com/anthonybishopric/mtgweb/limited"
 	"github.com/anthonybishopric/mtgweb/store"
@@ -336,7 +335,7 @@ func (s *Server) ready(x *pod, seat int, on, alone bool) error {
 			x.p.Deck(i, e.Seats[0].Deck, e.Seats[0].Leads)
 		}
 		y := x.p.Seats[i]
-		seats[k] = engine.Seat{Name: y.Name, Deck: y.Deck, Leads: y.Leads, Life: x.p.Format().Life, Art: x.p.Pictures(i, data.Pictures())}
+		seats[k] = engine.Seat{Name: y.Name, Deck: y.Deck, Leads: y.Leads, Life: x.p.Format().Life, Art: eventPictures(&x.p.Event, i)}
 	}
 	t := meta{Player: who, AI: -1, For: "pod", Ref: x.id, Long: x.p.Long, Friendly: x.p.Friendly}
 	if foe == "" { // who always comes second

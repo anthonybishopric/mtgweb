@@ -31,6 +31,26 @@ func TestPictures(t *testing.T) {
 	}
 }
 
+// A token has the picture from the set of the card that makes it, whoever gets it.
+func TestTokenPictures(t *testing.T) {
+	deck := many(40, "Plains")
+	art := map[string][]string{"token:w_1_1_soldier": {"mine"}}
+	g := NewGame(data.Load().DB, 7, []Seat{{Name: "Ann", Deck: append(many(20, "Plains"), many(20, "Raise the Alarm")...), Art: art}, {Name: "Bob", Deck: deck}})
+	if got := g.S.Players[0].Tokens["token:w_1_1_soldier"]; got != "mine" {
+		t.Errorf("the picture is %q", got)
+	}
+	for p := range 2 {
+		if g.ViewFor(p, nil).State.Players[0].Tokens != nil {
+			t.Errorf("player %d is told which tokens a deck makes", p)
+		}
+	}
+	for _, p := range []int{0, 1} {
+		if id := g.NewToken("token:w_1_1_soldier", p); g.S.Cards[id].Art != "mine" {
+			t.Errorf("player %d's token has the picture %q", p, g.S.Cards[id].Art)
+		}
+	}
+}
+
 func TestEverySetHasPictures(t *testing.T) {
 	for _, s := range data.Sets() {
 		in := data.Pictures()[s.Code]

@@ -684,6 +684,9 @@ var unknownCard = func() *CardDef {
 	return d
 }()
 
+// Tokens lists the keys of the tokens that a card can make.
+func (d *CardDef) Tokens() []string { return d.tokensOf() }
+
 // tokensOf lists the token scripts a card can make.
 func (d *CardDef) tokensOf() (out []string) {
 	if d.Alt != nil && !d.Back {

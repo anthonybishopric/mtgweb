@@ -1679,7 +1679,11 @@ func (g *Game) offer(p, src int, cost, prompt string) (bool, []Ref) {
 func (g *Game) newToken(def string, ctrl int, z Zone) int {
 	s := g.S
 	id := len(s.Cards)
-	s.Cards = append(s.Cards, Card{ID: id, Def: def, Owner: ctrl, Ctrl: ctrl, Base: ctrl, Zone: z, Token: true})
+	art := s.Players[ctrl].Tokens[def]
+	for p := 0; art == "" && p < len(s.Players); p++ { // somebody else's card makes it
+		art = s.Players[p].Tokens[def]
+	}
+	s.Cards = append(s.Cards, Card{ID: id, Def: def, Art: art, Owner: ctrl, Ctrl: ctrl, Base: ctrl, Zone: z, Token: true})
 	g.touch()
 	return id
 }

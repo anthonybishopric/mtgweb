@@ -214,6 +214,8 @@ type Player struct {
 	Spent     int            `json:"spent,omitempty"`  // mana spent this turn
 	Dungeon   string         `json:"dungeon,omitempty"`
 	Room      string         `json:"room,omitempty"`
+	// Tokens are the pictures of tokens, from the sets of the cards that make them.
+	Tokens map[string]string `json:"tokens,omitempty"`
 }
 
 // Part is one node of a stack item's effect chain with the targets chosen for it.

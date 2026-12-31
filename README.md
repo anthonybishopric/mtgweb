@@ -175,7 +175,9 @@ Companions are not supported. To add another cube, or bring one up to date:
 - Games are for two players, and a player can have at most 250 tokens.
 - Cards are shown as printed in the set they were drafted from; the ids of the pictures are in
   `data/pictures.txt.gz`, which `go run ./cmd/art-import -scryfall default-cards.jsonl.gz` makes again after
-  sets are added. Cards of a cube, and tokens, have one picture each.
+  sets are added. Tokens are
+  shown as printed in the set of the card that makes them, if they were, and are told apart by all that is
+  printed on them (`cmd/internal/scry`). Cards of a cube have one picture each.
 - Mana is paid for you, unless you click lands first; that mana is spent before the rest. Mana that is only for some things, and snow mana, is left to the automatic payment. The order of simultaneous triggers is mostly automatic.
 - **The AI can be tampered with.** It runs on the player's machine, so a
   determined player can read its hand or make it play badly. The server only

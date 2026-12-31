@@ -62,7 +62,7 @@ export const face = key => faces.get(key);
 /** A face as it is on a certain printing: art is one of Scryfall's pictures. */
 const printings = new WeakMap(); // by face, then by picture
 export function printed(f, art) {
-  if (!f || !art || f.token || f.art === art) return f;
+  if (!f || !art || f.art === art) return f;
   let all = printings.get(f);
   if (!all) printings.set(f, all = new Map());
   if (!all.has(art)) all.set(art, { ...f, art, other: f.other && { ...f.other, art } });

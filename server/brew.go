@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"maps"
 	"math/rand/v2"
 	"net/http"
 	"regexp"
@@ -129,6 +130,28 @@ func pictures(b *limited.Brew) map[string][]string {
 		if l := data.Pictures()[set][n]; len(l) > 0 {
 			out[n] = l
 		}
+	}
+	for _, n := range slices.Sorted(maps.Keys(b.Sets)) {
+		tokenPictures(out, n, b.Sets[n])
+	}
+	return out
+}
+
+// tokenPictures adds those of the tokens that a card makes, in the set that it is from.
+func tokenPictures(out map[string][]string, name, set string) {
+	in := data.Pictures()[set]
+	for _, t := range data.Load().DB.Get(name).Tokens() {
+		if l := in[t]; len(l) > 0 && out[t] == nil {
+			out[t] = l
+		}
+	}
+}
+
+// eventPictures are those of what somebody drafted.
+func eventPictures(e *limited.Event, seat int) map[string][]string {
+	out := e.Pictures(seat, data.Pictures())
+	for _, p := range e.Seats[seat].Pool {
+		tokenPictures(out, p.Name, p.Set)
 	}
 	return out
 }

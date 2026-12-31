@@ -24,6 +24,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/anthonybishopric/mtgweb/cmd/internal/scry"
 	"github.com/anthonybishopric/mtgweb/engine"
 )
 
@@ -41,7 +42,8 @@ func main() {
 	}
 	res := filepath.Join(*forge, "forge-gui", "res")
 	list, _ := os.ReadFile(whyNot)
-	names, why := importCards(res, *out, readPictures(*scryfall), *top)
+	art, printed := readPictures(*scryfall)
+	names, why := importCards(res, *out, art, printed, *top)
 	for _, l := range strings.Split(string(list), "\n") {
 		if n := cardName(l); n != "" && n[0] != '#' && !names[n] {
 			r := strings.Join(why[n], "; ")
@@ -112,7 +114,7 @@ var noise = regexp.MustCompile(`(?m)^(#.*|(AI:RemoveDeck:NonCommander|SVar:(Play
 // whyNot is the set whose missing cards are explained.
 var whyNot string
 
-func importCards(res, out string, art pictures, top int) (map[string]bool, map[string][]string) {
+func importCards(res, out string, art pictures, printed *scry.Tokens, top int) (map[string]bool, map[string][]string) {
 	db := engine.NewDB()
 	parse := func(src string) *engine.CardDef {
 		d, err := engine.ParseCard(strings.TrimSpace(noise.ReplaceAllString(strings.ReplaceAll(src, "\r", ""), "")))
@@ -173,10 +175,13 @@ func importCards(res, out string, art pictures, top int) (map[string]bool, map[s
 	names := map[string]bool{}
 	reasons := map[string][]string{}
 	var buf bytes.Buffer
+	if printed != nil {
+		tokenPictures(art, printed, db)
+	}
 	for _, n := range sortedKeys(db.Cards) {
 		if t, ok := strings.CutPrefix(n, "token:"); ok && !strings.HasSuffix(n, "//2") {
 			count++
-			fmt.Fprintf(&buf, "#token %s\n%s%s\n", t, art.line(tokenPicture(db.Cards[n].Name)), db.Cards[n].Raw)
+			fmt.Fprintf(&buf, "#token %s\n%s%s\n", t, art.line(n), db.Cards[n].Raw)
 		}
 	}
 	bad := map[string][]string{}

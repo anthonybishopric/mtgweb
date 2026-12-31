@@ -18,7 +18,6 @@ import (
 	"github.com/coder/websocket"
 
 	"github.com/anthonybishopric/mtgweb/adventure"
-	"github.com/anthonybishopric/mtgweb/data"
 	"github.com/anthonybishopric/mtgweb/engine"
 	"github.com/anthonybishopric/mtgweb/limited"
 	"github.com/anthonybishopric/mtgweb/store"
@@ -81,7 +80,7 @@ func (s *Server) seatFor(p *store.Player, name string) (seat engine.Seat, kind s
 		if e.Format().Leads {
 			kind = kindCube
 		}
-		seat.Deck, seat.Leads, seat.Life, seat.Art = me.Deck, me.Leads, e.Format().Life, e.Pictures(0, data.Pictures())
+		seat.Deck, seat.Leads, seat.Life, seat.Art = me.Deck, me.Leads, e.Format().Life, eventPictures(e, 0)
 		return seat, kind, nil
 	case name == "adventure":
 		if p.Adventure == nil {

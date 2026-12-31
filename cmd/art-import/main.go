@@ -1,16 +1,13 @@
-// Command art-import finds the picture of each card in each set, in Scryfall's
-// "Default Cards" bulk file (JSON lines, gzipped; see
-// https://scryfall.com/docs/api/bulk-data), and writes data/pictures.txt.gz.
+// Command art-import finds the picture of each card in each set, and of the
+// tokens it makes, in Scryfall's "Default Cards" bulk file (JSON lines, gzipped;
+// see https://scryfall.com/docs/api/bulk-data), and writes data/pictures.txt.gz.
 package main
 
 import (
-	"bufio"
 	"bytes"
 	"compress/gzip"
-	"encoding/json"
 	"flag"
 	"fmt"
-	"io"
 	"log"
 	"os"
 	"path/filepath"
@@ -19,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/anthonybishopric/mtgweb/cmd/internal/scry"
 	"github.com/anthonybishopric/mtgweb/data"
 )
 
@@ -28,27 +26,11 @@ var codes = map[string]string{"CFX": "CON", "NMS": "NEM", "PO2": "P02"}
 // lands is how many pictures of a basic land are kept for a set.
 const lands = 8
 
-type printing struct {
-	ID      string
-	Name    string
-	Set     string
-	Lang    string
-	Layout  string
-	Number  string `json:"collector_number"`
-	Border  string `json:"border_color"`
-	Status  string `json:"image_status"`
-	Full    bool   `json:"full_art"`
-	Promo   bool
-	Digital bool
-	Effects []string `json:"frame_effects"`
-	Promos  []string `json:"promo_types"`
-}
-
 var digits = regexp.MustCompile(`\d+`)
 
 // rank puts the ordinary version of a card first: a plain frame, and then the
 // lowest number, as special versions come at the end of a set.
-func (p *printing) rank() int {
+func rank(p *scry.Card) int {
 	n, _ := strconv.Atoi(digits.FindString(p.Number))
 	for i, odd := range []bool{
 		p.Status == "missing" || p.Status == "placeholder", p.Lang != "en", p.Promo,
@@ -69,32 +51,28 @@ func main() {
 	file := flag.String("scryfall", "", "Scryfall's default cards file (.jsonl.gz)")
 	out := flag.String("out", ".", "path to this repository")
 	flag.Parse()
-	f, err := os.Open(*file)
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer f.Close()
-	z, err := gzip.NewReader(f)
-	if err != nil {
-		log.Fatal(err)
-	}
-	all := map[[2]string][]*printing{}
-	for r := bufio.NewReader(z); ; {
-		l, err := r.ReadBytes('\n')
-		p := &printing{}
-		if json.Unmarshal(bytes.TrimRight(l, ",\r\n"), p) == nil && p.ID != "" && p.Layout != "art_series" && !strings.Contains(p.Layout, "token") {
+	all := map[[2]string][]*scry.Card{}
+	tokens := map[string]*scry.Tokens{} // by set
+	err := scry.Read(*file, func(p *scry.Card) {
+		set := strings.ToUpper(p.Set)
+		if p.Token() != "" {
+			if tokens[set] == nil {
+				tokens[set] = &scry.Tokens{}
+			}
+			tokens[set].Add(p)
+		} else if p.Layout != "art_series" {
 			n, _, _ := strings.Cut(p.Name, " // ")
-			k := [2]string{strings.ToUpper(p.Set), plain(n)}
+			k := [2]string{set, plain(n)}
 			all[k] = append(all[k], p)
 		}
-		if err == io.EOF {
-			break
-		} else if err != nil {
-			log.Fatal(err)
-		}
+	})
+	if err != nil {
+		log.Fatal(err)
 	}
+	db := data.Load().DB
+	alone := scry.Alone(db)
 	var b bytes.Buffer
-	want, have := 0, 0
+	want, have, made := 0, 0, 0
 	for _, s := range data.Sets() {
 		fmt.Fprintf(&b, "#%s\n", s.Code)
 		code := s.Code
@@ -115,7 +93,7 @@ func main() {
 					continue
 				}
 				have++
-				slices.SortStableFunc(ps, func(a, b *printing) int { return a.rank() - b.rank() })
+				slices.SortStableFunc(ps, func(a, b *scry.Card) int { return rank(a) - rank(b) })
 				k := 1
 				if r == "L" {
 					k = lands
@@ -125,6 +103,17 @@ func main() {
 					b.WriteString("\t" + p.ID)
 				}
 				b.WriteByte('\n')
+				if t := tokens["T"+code]; t != nil {
+					for _, k := range db.Get(n).Tokens() {
+						if d := db.Cards[k]; d != nil && !seen[k] {
+							seen[k] = true
+							if ps := t.Of(d, alone); len(ps) > 0 {
+								made++
+								fmt.Fprintf(&b, "%s\t%s\n", k, slices.MinFunc(ps, func(a, b *scry.Card) int { return rank(a) - rank(b) }).ID)
+							}
+						}
+					}
+				}
 			}
 		}
 	}
@@ -135,5 +124,5 @@ func main() {
 	if err := os.WriteFile(filepath.Join(*out, "data", "pictures.txt.gz"), g.Bytes(), 0o644); err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("%d of %d cards have a picture from their set, %d KB\n", have, want, g.Len()/1024)
+	fmt.Printf("%d of %d cards have a picture from their set, and %d tokens, %d KB\n", have, want, made, g.Len()/1024)
 }
