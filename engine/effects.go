@@ -2054,6 +2054,13 @@ func (g *Game) destroyed(rc *rctx, a *Ability, ids []int) {
 
 func (g *Game) pump(rc *rctx, a *Ability, ids []int) {
 	kw, text, extra := splitKeywords(g.fillKeyword(rc, a.P["KW"]))
+	// How much it is, is settled before the first of them has got it.
+	fixed := map[string]int{}
+	for _, k := range []string{"NumAtt", "NumDef"} {
+		if v := strings.TrimPrefix(a.P.or(k, "0"), "+"); v != "Double" && v != "Triple" {
+			fixed[k] = g.amount(rc, a.P.or(k, "0"))
+		}
+	}
 	size := func(k string, now int) int {
 		switch v := a.P.or(k, "0"); strings.TrimPrefix(v, "+") {
 		case "Double":
@@ -2061,7 +2068,7 @@ func (g *Game) pump(rc *rctx, a *Ability, ids []int) {
 		case "Triple":
 			return 2 * now
 		default:
-			return g.amount(rc, v)
+			return fixed[k]
 		}
 	}
 	blocks := g.amount(rc, a.P.or("CanBlockAmount", "0"))

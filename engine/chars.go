@@ -481,6 +481,14 @@ func (g *Game) affected(x *change) []int {
 				}
 				continue
 			}
+			if z == "All" {
+				for i := range g.S.Cards {
+					if z := g.S.Cards[i].Zone; z != NoZone && z != Phased {
+						in = append(in, i)
+					}
+				}
+				continue
+			}
 			in = append(in, g.zoneCards(zoneNames[z])...)
 		}
 	}

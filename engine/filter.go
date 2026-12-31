@@ -130,10 +130,7 @@ func compileFilter(s string) *Filter {
 		case base == "Time Lord": // one creature type, whose words are kept apart
 			a = append(a, typeTest("Lord"))
 		case base == "Permanent":
-			a = append(a, func(g *Game, id int, rc *rctx) bool {
-				c := g.look(id, rc)
-				return !c.Is("Instant") && !c.Is("Sorcery")
-			})
+			a = append(a, typeTest(base))
 		case base != "" && base[0] >= 'A' && base[0] <= 'Z' && !strings.ContainsAny(base, " _$"):
 			a = append(a, typeTest(base))
 		default:
@@ -155,6 +152,12 @@ func compileFilter(s string) *Filter {
 }
 
 func typeTest(t string) func(*Game, int, *rctx) bool {
+	if t == "Permanent" {
+		return func(g *Game, id int, rc *rctx) bool {
+			c := g.look(id, rc)
+			return !c.Is("Instant") && !c.Is("Sorcery")
+		}
+	}
 	return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Is(t) }
 }
 

@@ -338,6 +338,192 @@ Gilded Lotus; poor; me field Gilded Lotus; do Gilded Lotus: > red; me pool RRR
 Cabal Ritual; poor; me field Swamp*2; do; me pool BBB
 Cabal Ritual; poor; me field Swamp*2; me grave Shock*7; do; me pool BBBBB
 
+Ephemerate; me field Elvish Visionary; do > Elvish Visionary; me hand 1; me exile Ephemerate; to upkeep ~ Ephemerate ~ Elvish Visionary; me hand 2; me grave Ephemerate
+Snakeskin Veil; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Hexproof
+Demand Answers; me field Sol Ring; do ~ Sol Ring; me hand 2; me grave Sol Ring
+Pearl Medallion; poor; me field Pearl Medallion + Plains; me hand Disenchant; can Disenchant
+Welcoming Vampire; me field Welcoming Vampire; me hand Memnite*2 + Hill Giant; do Hill Giant; me hand 2; do Memnite; me hand 2; do Memnite; me hand 1
+Simian Spirit Guide; poor; do Simian Spirit Guide: ; me pool R; me exile Simian Spirit Guide
+Tamiyo's Safekeeping; me field Forest; do > Forest; Forest has Hexproof; Forest has Indestructible; me life 22
+Living Death; me field Hill Giant; me grave Serra Angel; foe field Grizzly Bears; foe grave Air Elemental; do; me field Serra Angel; foe field Air Elemental; me grave Hill Giant; foe grave Grizzly Bears
+Sheoldred, the Apocalypse; me field Sheoldred, the Apocalypse; me hand Divination + Sign in Blood; do Divination; me life 24; do Sign in Blood > Bob; foe life 14
+Unnatural Growth; me field Unnatural Growth + Hill Giant; attack; foe life 14; Hill Giant is 6/6
+Enduring Vitality; poor; me field Enduring Vitality + Hill Giant; do Hill Giant: ~ red; me pool R
+Enduring Vitality; me field Enduring Vitality; me hand Murder; do Murder > Enduring Vitality; me field Enduring Vitality; Enduring Vitality is Enchantment
+Mondrak, Glory Dominus; me field Mondrak, Glory Dominus + Memnite*2; me hand Raise the Alarm; do Raise the Alarm; me tokens 4; do Mondrak, Glory Dominus: ~ Memnite ~ Memnite; Mondrak, Glory Dominus has Indestructible
+Soul Warden; me field Soul Warden; me hand Hill Giant; do Hill Giant; me life 21
+Sram, Senior Edificer; me field Sram, Senior Edificer; me hand Short Sword; do Short Sword; me hand 1
+Plaza of Heroes; poor; me field Plaza of Heroes; me hand Isamaru, Hound of Konda + Savannah Lions; can Isamaru, Hound of Konda; cannot Savannah Lions
+Disciple of Freyalise; me field Serra Angel; do Disciple ~ Yes ~ Serra Angel; me life 24; me hand 4
+Conjurer's Closet; me field Conjurer's Closet + Elvish Visionary; to end ~ Yes ~ Elvish Visionary; me hand 1
+Ghalta, Primal Hunger; poor; me field Autochthon Wurm + Forest*3; can Ghalta
+Ohran Frostfang; me field Ohran Frostfang + Hill Giant; attack; me hand 2; foe life 15
+Redirect Lightning; me hand Shock; push Shock > Bob; do Redirect Lightning > {2} > Shock ~ Ann; foe life 20; me life 18
+Expedition Map; me field Expedition Map; me lib Ancient Tomb; do Expedition Map: ~ Ancient Tomb; me hand Ancient Tomb
+Bident of Thassa; me field Bident of Thassa + Hill Giant; attack ~ Yes; me hand 1
+Red Elemental Blast; foe field Air Elemental + Hill Giant; push Red Elemental Blast > estroy; cannot Hill Giant; do Air Elemental; foe grave Air Elemental
+Pyroblast; foe field Air Elemental; do > estroy > Air Elemental; foe grave Air Elemental
+Pyroblast; foe field Hill Giant; do > estroy > Hill Giant; foe field Hill Giant
+Fabricate; me lib Mind Stone; do ~ Mind Stone; me hand Mind Stone
+Bender's Waterskin; me field Bender's Waterskin; do Bender's Waterskin: ~ red; to foe upkeep; Bender's Waterskin untapped
+Goblin Bombardment; me field Goblin Bombardment + Memnite; do Goblin Bombardment: > Bob ~ Memnite; foe life 19; me grave Memnite
+Supreme Verdict; me field Memnite; foe field Hill Giant; do; me grave Memnite; foe grave Hill Giant
+Thassa's Oracle; do; me field Thassa's Oracle
+Voice of Victory; me field Voice of Victory; attack; me tokens 2; foe life 17; to foe upkeep; me tokens 0
+Chandra's Ignition; me field Hill Giant + Serra Angel; foe field Grizzly Bears; do > Hill Giant; foe life 17; foe grave Grizzly Bears; Hill Giant damage 0; Serra Angel damage 3; me life 20
+Entish Restoration; me field Taiga; me lib Forest + Island + Swamp; do ~ Taiga ~ Forest ~ Island ~ Swamp; me field Forest; me field Island; me field Swamp 0; Forest tapped
+Entish Restoration; me field Taiga + Serra Angel; me lib Forest + Island + Swamp; do ~ Taiga ~ Forest ~ Island ~ Swamp; me field Swamp
+Mental Misstep; me hand Divination + Opt; foe hand Mental Misstep; push Opt; foe do Mental Misstep > Opt; me grave Opt; me hand 1
+Rise of the Dark Realms; me grave Hill Giant; foe grave Serra Angel; do; me field Hill Giant; me field Serra Angel
+Accursed Marauder; me field Hill Giant; foe field Grizzly Bears; do ~ Hill Giant ~ Grizzly Bears; me grave Hill Giant; foe grave Grizzly Bears; me field Accursed Marauder
+Culling the Weak; poor; me field Memnite + Swamp; do ~ Memnite; me pool BBBB
+Hexing Squelcher; me field Hexing Squelcher; me hand Divination; foe hand Counterspell; push Divination; foe do Counterspell > Divination; me hand 2
+Tatyova, Benthic Druid; me field Tatyova, Benthic Druid; me hand Forest; do Forest; me life 21; me hand 1
+Faeburrow Elder; poor; me field Faeburrow Elder; Faeburrow Elder is 2/2; do Faeburrow Elder: ; me pool WG
+Vito, Thorn of the Dusk Rose; me field Vito, Thorn of the Dusk Rose + Hill Giant; me hand Healing Salve; do Healing Salve > gain > Ann; foe life 17; do Vito; Hill Giant has Lifelink
+Adeline, Resplendent Cathar; me field Adeline, Resplendent Cathar + Memnite; Adeline, Resplendent Cathar is 2/4; attack; foe life 15; me tokens 1
+Avacyn's Pilgrim; poor; me field Avacyn's Pilgrim; do Avacyn's Pilgrim: ; me pool W
+Maskwood Nexus; me field Maskwood Nexus + Hill Giant + Elvish Archdruid; Hill Giant is 4/4; do Maskwood Nexus: ; me tokens 1; Shapeshifter Token is 3/3
+Bolt Bend; poor; me field Serra Angel + Mountain*2; me hand Shock; foe hand Opt; push Shock > Bob; can Bolt Bend
+Clever Concealment; me field Sol Ring + Hill Giant; do Clever Concealment > Sol Ring & Hill Giant; me field Sol Ring 0; to foe upkeep; to main; me field Sol Ring; me field Hill Giant
+Bedevil; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring
+Diabolic Tutor; me lib Shock; do ~ Shock; me hand Shock
+Overwhelming Stampede; me field Serra Angel + Memnite; do; Serra Angel is 8/8; Memnite is 5/5; Memnite has Trample
+Mother of Runes; me field Mother of Runes + Hill Giant; foe hand Shock; do Mother of Runes: > Hill Giant ~ red; to foe upkeep
+Veil of Summer; do; me hand 0
+Veil of Summer; me field Hill Giant; foe hand Opt + Cruel Edict; do Veil of Summer; me hand 0
+Crypt Ghast; poor; me field Crypt Ghast + Swamp; do Swamp: ; me pool BB
+Crypt Ghast; me field Crypt Ghast; me hand Shock; do Shock > Bob ~ Yes; foe life 17; me life 21
+Unwinding Clock; me field Unwinding Clock + Sol Ring; do Sol Ring: ; to foe upkeep; Sol Ring untapped
+Chord of Calling; me lib Hill Giant; do > 4 ~ Hill Giant; me field Hill Giant
+Terror of the Peaks; me field Terror of the Peaks; me hand Hill Giant; do Hill Giant ~ Bob; foe life 17
+Ramunap Excavator; me field Ramunap Excavator; me grave Forest; do Forest; me field Forest
+Crucible of Worlds; me field Crucible of Worlds; me grave Forest; do Forest; me field Forest
+Conduit of Worlds; me field Conduit of Worlds; me grave Forest; do Forest; me field Forest
+Conduit of Worlds; me field Conduit of Worlds; me grave Hill Giant; me hand Shock; do Conduit of Worlds: > Hill Giant ~ Hill Giant; me field Hill Giant; cannot Shock
+Icetill Explorer; me field Icetill Explorer; me grave Forest; me hand Island; do Forest; do Island; me field Forest; me field Island; me lib 13
+Oracle of Mul Daya; me field Oracle of Mul Daya; me lib Island + Forest; do Forest; do Island; me field Forest; me field Island
+Read the Bones; do; me hand 2; me life 18
+Relic of Legends; poor; me field Relic of Legends + Isamaru, Hound of Konda; do Relic of Legends: Tap ~ Isamaru ~ red; me pool R; Isamaru, Hound of Konda tapped; Relic of Legends untapped
+Sanguine Bond; me field Sanguine Bond; me hand Healing Salve; do Healing Salve > gain > Ann; foe life 17
+Massacre Wurm; foe field Grizzly Bears*2 + Hill Giant; do; foe grave Grizzly Bears 2; foe life 16; Hill Giant is 1/1
+Liquimetal Torque; me field Liquimetal Torque; foe field Hill Giant; do Liquimetal Torque: > Hill Giant; Hill Giant is Artifact
+Birgi, God of Storytelling; poor; me field Birgi, God of Storytelling + Forest; me hand Llanowar Elves; do Llanowar Elves; me pool R; pass; me pool R
+The Meathook Massacre; me field Memnite; foe field Grizzly Bears*2; do > 2; foe grave Grizzly Bears 2; me grave Memnite; foe life 19; me life 22
+Necropotence; me field Necropotence; me lib Shock; do Necropotence: ; me life 19; me exile Shock; to end; me hand Shock
+Necropotence; me field Necropotence; to main; me hand 0
+Valakut Awakening; me hand Shock + Opt; do Valakut Awakening ~ Shock ~ Opt; me hand 3; me lib Shock
+Green Sun's Zenith; me lib Hill Giant + Grizzly Bears; do > 4 ~ Grizzly Bears; me field Grizzly Bears; me lib Green Sun's Zenith
+Blind Obedience; foe field Blind Obedience; me hand Hill Giant + Sol Ring; do Hill Giant; Hill Giant tapped; do Sol Ring; Sol Ring tapped
+Wishclaw Talisman; me lib Shock; do; Wishclaw Talisman counters WISH 3; do Wishclaw Talisman: ~ Shock; me hand Shock; foe field Wishclaw Talisman; Wishclaw Talisman counters WISH 2
+Exquisite Blood; me field Exquisite Blood; me hand Shock; do Shock > Bob; me life 22
+Ignoble Hierarch; me field Ignoble Hierarch + Hill Giant; foe field Wall of Stone; Ignoble Hierarch is 0/1; do Ignoble Hierarch: 
+Gitaxian Probe; foe hand Shock; do > Bob; me hand 1
+Felidar Retreat; me field Felidar Retreat; me hand Forest; do Forest ~ 2/2; me tokens 1
+Felidar Retreat; me field Felidar Retreat + Hill Giant; me hand Forest; do Forest ~ Put a; Hill Giant is 4/4; Hill Giant has Vigilance
+Pinnacle Monk; me grave Shock; do ~ Shock; me hand Shock
+The Reaver Cleaver; me field The Reaver Cleaver + Hill Giant; do The Reaver Cleaver: > Hill Giant; attack; foe life 16; me field Treasure Token 4
+Elemental Bond; me field Elemental Bond; me hand Hill Giant + Grizzly Bears; do Hill Giant; me hand 2; do Grizzly Bears; me hand 1
+Blasphemous Edict; poor; me field Swamp + Memnite*12; foe field Hill Giant; do; me field Memnite 0; foe field Hill Giant 0
+Blasphemous Edict; poor; me field Swamp + Memnite*12; cannot Blasphemous Edict
+Dread Return; me grave Dread Return + Serra Angel; me field Memnite*3; poor; do Dread Return > Serra Angel ~ Memnite ~ Memnite ~ Memnite; me field Serra Angel; me exile Dread Return; me grave Memnite 3
+Imperial Seal; me lib Shock; do ~ Shock; me life 18; to draw; me hand Shock
+Hedron Archive; me field Hedron Archive; do Hedron Archive: {2}; me hand 2; me grave Hedron Archive
+Displacer Kitten; me field Displacer Kitten + Elvish Visionary; me hand Shock; do Shock > Bob ~ Elvish Visionary; me hand 1
+Burnished Hart; me field Burnished Hart; me lib Forest + Island; do Burnished Hart: ~ Forest ~ Island; me field Forest; me field Island; Island tapped; me grave Burnished Hart
+Springleaf Drum; poor; me field Springleaf Drum + Memnite; do Springleaf Drum: ~ Memnite ~ red; me pool R; Memnite tapped
+Sword of Feast and Famine; me field Sword of Feast and Famine + Hill Giant + Forest; foe hand Shock; do Sword of Feast and Famine: > Hill Giant; Hill Giant is 5/5; do Forest: ; attack; foe life 15; foe grave Shock; Forest untapped
+Scrawling Crawler; me field Scrawling Crawler; to upkeep; me hand 1; foe hand 2; foe life 18
+Second Harvest; me hand Raise the Alarm; do Raise the Alarm; do Second Harvest; me tokens 4
+Cathars' Crusade; me field Cathars' Crusade + Hill Giant; me hand Memnite; do Memnite; Hill Giant is 4/4; Memnite is 2/2
+Saw in Half; foe field Colossal Dreadmaw; do > Colossal Dreadmaw; foe tokens 2; Colossal Dreadmaw is 3/3; Colossal Dreadmaw has Trample
+Basalt Monolith; poor; me field Basalt Monolith; do Basalt Monolith: Add; me pool CCC; do Basalt Monolith: {3}; Basalt Monolith untapped
+Mayhem Devil; me field Mayhem Devil + Memnite + Viscera Seer; do Viscera Seer: ~ Memnite ~ Bob; foe life 19
+Marionette Apprentice; me field Marionette Apprentice + Memnite; me hand Shock; do Shock > Memnite; foe life 19
+Goblin Anarchomancer; poor; me field Goblin Anarchomancer + Mountain*3; me hand Hill Giant; can Hill Giant
+Curiosity; me field Hill Giant; do > Hill Giant; attack ~ Yes; me hand 1
+Worn Powerstone; poor; me field Worn Powerstone; do Worn Powerstone: ; me pool CC
+Brotherhood Regalia; me field Brotherhood Regalia + Isamaru, Hound of Konda; foe field Hill Giant; do Brotherhood Regalia: Equip > Isamaru; Isamaru, Hound of Konda is Assassin; clash; foe life 18
+Grave Pact; me field Grave Pact + Memnite; foe field Hill Giant; me hand Shock; do Shock > Memnite; foe grave Hill Giant
+Reprieve; me hand Divination; foe hand Reprieve; push Divination; foe do Reprieve > Divination; me hand Divination; foe hand 1
+Beastmaster Ascension; me field Beastmaster Ascension + Memnite*7; attack ~ Yes; Beastmaster Ascension counters QUEST 7; foe life -22
+Wheel of Fortune; me hand Shock; foe hand Opt*2; do; me hand 7; foe hand 7; foe grave Opt 2
+Unbreakable Formation; me field Hill Giant; do; Hill Giant is 4/4; Hill Giant has Indestructible; Hill Giant has Vigilance
+Teferi's Ageless Insight; me field Teferi's Ageless Insight; me hand Divination; do Divination; me hand 4; to main; me hand 5
+Emerald Medallion; poor; me field Emerald Medallion + Forest*2; me hand Harmonize + Beast Whisperer + Rampant Growth; can Rampant Growth; cannot Harmonize
+Selfless Spirit; me field Selfless Spirit + Hill Giant; do Selfless Spirit: ; Hill Giant has Indestructible; me grave Selfless Spirit
+Six; me field Six; me lib Forest; attack ~ Yes ~ Forest; me hand Forest
+Six; me field Six; me hand Forest; me grave Hill Giant; do Hill Giant ~ Forest; me field Hill Giant; me grave Forest
+Puresteel Paladin; me field Puresteel Paladin; me hand Short Sword; do Short Sword ~ Yes; me hand 1
+Puresteel Paladin; poor; me field Puresteel Paladin + Colossus Hammer + Memnite*2; do Colossus Hammer: > Puresteel Paladin; Puresteel Paladin is 12/12
+Mortify; foe field Glorious Anthem; do > Glorious Anthem; foe grave Glorious Anthem
+Darksteel Mutation; foe field Serra Angel; do > Serra Angel; Serra Angel is 0/1; Serra Angel has Indestructible; Serra Angel lacks Flying; Serra Angel is Insect; Serra Angel is Artifact
+Cloud Key; poor; me field Wastes*3 + Mountain*3; me hand Hill Giant; do ~ reature; can Hill Giant
+Ghostly Flicker; me field Elvish Visionary + Sun Titan; me grave Sol Ring; do > Elvish Visionary & Sun Titan ~ Yes ~ Sol Ring; me hand 1; me field Sol Ring
+Carrion Feeder; me field Carrion Feeder + Memnite; do Carrion Feeder: ~ Memnite; Carrion Feeder is 2/2
+Growing Rites of Itlimoc; me lib Hill Giant; me field Memnite*4; do ~ Hill Giant; me hand Hill Giant; to end; Growing Rites of Itlimoc is Land
+Emry, Lurker of the Loch; me field Emry, Lurker of the Loch; me grave Sol Ring; do Emry, Lurker of the Loch: > Sol Ring; do Sol Ring; me field Sol Ring
+Emry, Lurker of the Loch; poor; me field Island + Memnite*2; do; me grave Darksteel Relic 4
+Tibalt's Trickery; me hand Divination; me lib Hill Giant; foe hand Tibalt's Trickery; push Divination; foe do Tibalt's Trickery > Divination; me grave Divination
+Culling Ritual; poor; me field Swamp*2 + Forest*2 + Memnite; foe field Sol Ring + Hill Giant; do ~ black; me pool BB; foe grave Sol Ring; foe field Hill Giant
+Champion of Lambholt; me field Champion of Lambholt; me hand Memnite; do Memnite; Champion of Lambholt is 2/2
+Champion of Lambholt; me field Champion of Lambholt; foe field Wall of Wood; clash; foe life 19
+Stitcher's Supplier; me hand Shock; do; me grave Darksteel Relic 3; do Shock > Stitcher's Supplier; me grave Darksteel Relic 6
+Arbor Elf; me field Arbor Elf + Forest; do Forest: ; do Arbor Elf: > Forest; Forest untapped
+Corrupted Conviction; me field Memnite; do ~ Memnite; me hand 2
+Mulldrifter; do; me hand 2; me field Mulldrifter
+Mulldrifter; do Mulldrifter (evoke); me hand 2; me grave Mulldrifter
+Bitterblossom; me field Bitterblossom; to upkeep; me life 19; me tokens 1; Faerie Rogue Token is 1/1; Faerie Rogue Token has Flying
+Elspeth, Storm Slayer; do; Elspeth, Storm Slayer counters LOYALTY 5; do Elspeth, Storm Slayer: [+1]; me tokens 2
+Aftermath Analyst; me field Aftermath Analyst; me grave Forest*2; do Aftermath Analyst: ; me field Forest 2; Forest tapped
+Ophiomancer; me field Ophiomancer; to foe upkeep; me tokens 1; Snake Token has Deathtouch; to upkeep; me tokens 1
+Strionic Resonator; me field Strionic Resonator; me hand Elvish Visionary; push Elvish Visionary; wait; wait; do Strionic Resonator: > Elvish Visionary; me hand 2
+Realmwalker; me lib Llanowar Elves; do ~ Elf; do Llanowar Elves; me field Llanowar Elves
+Elas il-Kor, Sadistic Pilgrim; me field Elas il-Kor, Sadistic Pilgrim; me hand Memnite + Shock; do Memnite; me life 21; do Shock > Memnite; foe life 19
+Boggart Trawler; foe grave Shock; do ~ Bob; foe exile Shock
+Greater Good; me field Greater Good + Serra Angel; do Greater Good: ~ Serra Angel; me hand 1; me grave Serra Angel
+Gravecrawler; me grave Gravecrawler; cannot Gravecrawler
+Gravecrawler; me grave Gravecrawler; me field Walking Corpse; do Gravecrawler; me field Gravecrawler
+Deathrite Shaman; poor; me field Deathrite Shaman; foe grave Forest; do Deathrite Shaman: > Forest ~ red; foe exile Forest; me pool R
+Deathrite Shaman; me field Deathrite Shaman; foe grave Shock; do Deathrite Shaman: {B} > Shock; foe exile Shock; foe life 18
+Goreclaw, Terror of Qal Sisma; poor; me field Goreclaw, Terror of Qal Sisma + Forest*4; me hand Colossal Dreadmaw; can Colossal Dreadmaw
+Goreclaw, Terror of Qal Sisma; me field Goreclaw, Terror of Qal Sisma + Memnite; attack; foe life 14; Goreclaw, Terror of Qal Sisma has Trample
+The Earth Crystal; me field The Earth Crystal + Hill Giant + Memnite; do The Earth Crystal: > Hill Giant & Memnite; Hill Giant counters P1P1 2; Memnite counters P1P1 2
+Harmonic Prodigy; me field Harmonic Prodigy + Snapcaster Mage + Young Pyromancer; me hand Shock; do Shock > Bob; me tokens 2; Harmonic Prodigy is 2/4
+Torment of Hailfire; do > 3; foe life 11
+Imp's Mischief; me hand Lightning Bolt; push Lightning Bolt > Bob; do Imp's Mischief > Lightning Bolt ~ Ann; foe life 20; me life 16
+Archdruid's Charm; me lib Forest; do > earch ~ Forest; me field Forest; Forest tapped
+Archdruid's Charm; me field Hill Giant; foe field Serra Angel; do > +1/+1 > Hill Giant > Serra Angel; foe grave Serra Angel; Hill Giant is 4/4
+Banner of Kinship; me field Llanowar Elves*2; do ~ Elf; Banner of Kinship counters FELLOWSHIP 2; Llanowar Elves is 3/3
+Snuff Out; poor; me field Swamp; foe field Serra Angel; do > Serra Angel; foe grave Serra Angel; me life 16
+Cryptolith Rite; poor; me field Cryptolith Rite + Memnite; do Memnite: ~ red; me pool R
+Dig Through Time; me lib Shock + Opt; do ~ Shock ~ Opt; me hand Shock; me hand Opt; me hand 2
+Dig Through Time; poor; me field Island*2; me grave Shock*6; do; me hand 2; me exile Shock 6
+Treasure Cruise; poor; me field Island; me grave Shock*7; do; me hand 3; me exile Shock 7
+Tribute to the World Tree; me field Tribute to the World Tree; me hand Hill Giant + Grizzly Bears; do Hill Giant; me hand 2; do Grizzly Bears; Grizzly Bears is 4/4; me hand 1
+Rite of Flame; poor; me field Mountain; me hand Rite of Flame; foe grave Rite of Flame; do; me pool RRR
+Fog; me hand Fog; me field Hill Giant; do Fog; attack; foe life 20
+Borne Upon a Wind; me hand Hill Giant + Borne Upon a Wind; me field Island; do Borne Upon a Wind; me hand 2; to combat
+Noxious Revival; foe grave Shock; do > Shock; foe lib Shock; to foe draw; foe hand Shock
+Archaeomancer's Map; me lib Plains*2; do ~ Plains ~ Plains; me hand Plains 2
+Caretaker's Talent; me field Caretaker's Talent; me hand Raise the Alarm; do Raise the Alarm; me hand 1; do Caretaker's Talent: ~ Soldier; me tokens 3; do Caretaker's Talent: ; Soldier Token is 3/3
+Bontu's Monument; me field Bontu's Monument; me hand Hill Giant; do Hill Giant; foe life 19; me life 21
+Wizard Class; me field Wizard Class + Hill Giant; do Wizard Class: ; me hand 2; do Wizard Class: ; me hand 2; to draw ~ Hill Giant; Hill Giant counters P1P1 1
+Open the Armory; me lib Short Sword; do ~ Short Sword; me hand Short Sword
+Consecrated Sphinx; me field Consecrated Sphinx; me hand Sign in Blood; do Sign in Blood > Bob ~ Yes; me hand 4
+Plaguecrafter; foe hand Shock; do ~ Plaguecrafter; me grave Plaguecrafter; foe grave Shock
+Into the Flood Maw; foe field Hill Giant; do ~ No > Hill Giant
+Altar of Dementia; me field Altar of Dementia + Serra Angel; do Altar of Dementia: > Bob ~ Serra Angel; foe grave Darksteel Relic 4
+Reckless Fireweaver; me field Reckless Fireweaver; me hand Sol Ring; do Sol Ring; foe life 19
+Incubation Druid; poor; me field Incubation Druid + Plateau; do Incubation Druid: ~ red; me pool R
+Incubation Druid; me field Incubation Druid + Plateau; me hand Battlegrowth; do Battlegrowth > Incubation Druid; to foe upkeep; to main; do Incubation Druid: ~ red; me pool RRR
+Trailblazer's Boots; me field Trailblazer's Boots + Hill Giant; foe field Wall of Stone + Taiga; do Trailblazer's Boots: > Hill Giant; clash; foe life 17
+Ruinous Ultimatum; me field Sol Ring; foe field Sol Ring + Hill Giant + Forest; do; foe grave Sol Ring; foe grave Hill Giant; foe field Forest; me field Sol Ring
+All That Glitters; me field Hill Giant + Sol Ring; do > Hill Giant; Hill Giant is 5/5
+Sea Gate Restoration; me hand Shock*2; do Sea Gate Restoration; me hand 5
+Ozolith, the Shattered Spire; me field Ozolith, the Shattered Spire + Hill Giant; do Ozolith, the Shattered Spire: > Hill Giant; Hill Giant counters P1P1 2
+Distant Melody; me field Llanowar Elves*3; do ~ Elf; me hand 3
+
 # Cards of which something was wrong.
 Anger of the Gods; me field Hill Giant; foe field Grizzly Bears; do; me exile Hill Giant; foe exile Grizzly Bears
 Double Major; me hand Isamaru, Hound of Konda; push Isamaru, Hound of Konda; do > Isamaru, Hound of Konda; me field Isamaru, Hound of Konda 2
@@ -362,3 +548,6 @@ Overgrowth; me field Forest + Wastes; do > Forest; to foe upkeep; to main; do Fo
 Leyline of Abundance; me field Leyline of Abundance + Llanowar Elves; poor; do Llanowar Elves: ; me pool GG
 Mana Flare; me field Mana Flare + Forest; poor; do Forest: ; me pool GG
 Mirari's Wake; poor; me field Mirari's Wake + Forest + Grizzly Bears; Grizzly Bears is 3/3; do Forest: ; me pool GG
+Overwhelming Stampede; me field Memnite + Serra Angel; do; Memnite is 5/5; Serra Angel is 8/8
+At Knifepoint; me field At Knifepoint + Goblin Piker + Hill Giant; Hill Giant lacks First Strike
+Maskwood Nexus; poor; me field Maskwood Nexus + Goblin Warchief + Mountain*3; me hand Hill Giant; can Hill Giant
