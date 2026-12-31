@@ -70,7 +70,7 @@ func main() {
 	log.SetFlags(0)
 	packs := flag.String("clear", "", "folder with the artists' packs: find out which pictures are theirs")
 	forge := flag.String("forge", "", "path to a Forge checkout, with -clear")
-	least := flag.Float64("share", 1, "with -clear, how much of a picture has to be the artist's")
+	least := flag.Float64("share", 0.8, "with -clear, how much of a picture has to be the artist's; the licenses allow changes")
 	flag.Parse()
 	const file = "data/art.json"
 	var l list

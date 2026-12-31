@@ -15,7 +15,8 @@ licensed, like Forge, under the GNU General Public License v3 (see `LICENSE`).
   `data/art.json` clears, and puts them into the game (`cmd/sprites`). It lists
   where each one is from. All of them are pixel art by Aleksandr Makarov
   (IKnowKingRabbit), https://iknowkingrabbit.itch.io/, whose licenses allow use in
-  any project with credit. Some were recolored for Forge. The credit is on the
+  any project, and changes, with credit. Some were recolored or edited for Forge;
+  at least 80 % of each picture is as in the original. The credit is on the
   page `/credits` as well.
   Forge has more sprites: by Makarov with other changes, by wampastompah, Elthen,
   DeepDiveGameStudio, Krishna Palacio and artists from opengameart.org. Those are

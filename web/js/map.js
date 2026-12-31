@@ -172,7 +172,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
   function place(p, x, y) {
     const img = image('buildings');
     const name = p.kind === 'castle' ? 'Castle' : (p.kind === 'capital' ? CAPITALS : TOWNS)[p.biome];
-    const fr = sheets.buildings?.f[name] || p.kind === 'dungeon' && sheets.buildings?.f.Cave;
+    const f = sheets.buildings?.f || {}, fr = f[name] || f[{ dungeon: 'Cave', town: 'WasteTown', capital: 'WasteTown' }[p.kind]];
     const cleared = p.boss && save.beaten?.includes(p.boss);
     if (img && fr) { const [sx, sy, w, ht] = fr[p.id % fr.length]; c.globalAlpha = cleared ? 0.45 : 1; c.drawImage(img, sx, sy, w, ht, x - w / 2, y - ht + 12, w, ht); c.globalAlpha = 1; }
     else { c.fillStyle = { castle: '#7a1f3d', dungeon: '#3a3a44' }[p.kind] || '#f3e3bd'; c.fillRect(x - 12, y - 16, 24, 20); }
@@ -343,7 +343,11 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
 /** Draws somebody, or a dot while there are no pictures of them. */
 export function figure(c, sheet, anim, x, y, time, opts = {}) {
   const img = image(sheet), f = sheets[sheet]?.f;
-  const fr = f && (f[anim] || f[anim.replace(/^(Walk|Idle).*/, '$1')] || f.Idle || Object.values(f)[0]);
+  // Not every way of looking may have a picture: then it is the other pace, the mirror image, or the closest there is.
+  const [, pace, dir] = /^(Walk|Idle)(.*)/.exec(anim), other = pace === 'Walk' ? 'Idle' : 'Walk';
+  const turned = dir.replace(/Left|Right/, d => d === 'Left' ? 'Right' : 'Left'), side = dir.replace(/(Left|Right)(Up|Down)/, '$1');
+  const pick = f && [[pace + dir], [other + dir], [pace + turned, 1], [other + turned, 1], [pace + side], [other + side], [pace], [other], [Object.keys(f)[0]]].find(([k]) => f[k]);
+  const fr = pick && f[pick[0]];
   if (!img || !fr) {
     c.fillStyle = opts.color || '#f2b632';
     c.beginPath(); c.arc(x, y - 5, 6, 0, 7); c.fill();
@@ -352,7 +356,7 @@ export function figure(c, sheet, anim, x, y, time, opts = {}) {
   const [sx, sy, w, ht] = fr[Math.floor(time / 160) % fr.length];
   c.save();
   c.translate(Math.round(x), Math.round(y));
-  if (opts.flip) c.scale(-1, 1);
+  if (!opts.flip !== !pick[1]) c.scale(-1, 1);
   c.drawImage(img, sx, sy, w, ht, -w / 2, -ht + 3, w, ht);
   c.restore();
 }
