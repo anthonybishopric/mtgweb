@@ -855,6 +855,10 @@ func (g *Game) replacements(e *Event, used map[string]bool) (out []foundRepl) {
 func (g *Game) inBestOrder(e *Event, rs []foundRepl) []foundRepl {
 	order := "+*/-"
 	switch e.Mode {
+	case "Moved": // entering untapped after having been tapped, for whoever wants that
+		last := func(r foundRepl) int { return ternary(r.Body != nil && r.Body.API == "Untap", 1, 0) }
+		slices.SortStableFunc(rs, func(a, b foundRepl) int { return last(a) - last(b) })
+		return rs
 	case "AddCounter":
 		if e.Text == "M1M1" || e.Text == "POISON" || e.Text == "RAD" || e.Text == "STUN" {
 			order = "-*+/"

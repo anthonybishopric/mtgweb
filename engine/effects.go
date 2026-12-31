@@ -975,7 +975,9 @@ func init() {
 				*e.Was = c.As
 			}
 			if from != r {
-				c.As, e.Over = def, g.S.Clock
+				if c.As, e.Over = def, g.S.Clock; rc.it.rep != nil {
+					c.X = 0 // what was paid for X was not for this one
+				}
 			}
 			dur := a.cloneWith("Duration", a.P.or("Duration", "Permanent"))
 			for _, x := range fx {
@@ -2244,7 +2246,9 @@ func (g *Game) addMana(p int, src Ref, a *Ability, n int) {
 	if u = slices.Repeat(u, max(0, n)); a.P["Produced"] == "Any" && oneColor(a, nil, u) {
 		u = g.sameColor(p, src, u)
 	}
+	had := g.S.Players[p].Pool
 	g.addUnits(p, src, u)
+	g.setAside(p, had, src, a)
 }
 
 // transform turns a double-faced or flip permanent over.

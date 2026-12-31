@@ -150,7 +150,8 @@ type manaSource struct {
 	need  ManaCost // what using it costs, for a signet or filter land
 	of    uint8    // the colours it could be instead, when all of it has to be the same one
 	keep  int      // among those of a rank, lower is spent first; see bestPlan
-	via   string   // how something that is not a mana ability pays: tap or exile it
+	via   string   // how something that is not a mana ability pays: tap or exile it, or it is held in the pool
+	held  int      // where in Player.Held, for the last
 }
 
 // flex is how many colours the source could make, for all of its mana.

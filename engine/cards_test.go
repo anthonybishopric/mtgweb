@@ -392,6 +392,9 @@ func look(t *testing.T, g *Game, name, p string) {
 			for i, c := range "WUBRGC" {
 				got += strings.Repeat(string(c), pl.Pool[i])
 			}
+			for _, h := range pl.Held {
+				got += "+" + strings.Repeat("WUBRGC"[h.C:h.C+1], h.N)
+			}
 			if got != w[2] && (got != "" || w[2] != "none") {
 				t.Errorf("there is %q", got)
 			}

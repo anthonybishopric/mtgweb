@@ -304,10 +304,48 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			out = append(out, manaSource{card: id, abil: a, units: units, rank: rank, need: need, of: of})
 		}
 	}
+	for i, h := range g.S.Players[p].Held {
+		a := g.DB.Get(h.Def).Ability(h.Key)
+		if a == nil || !g.maySpend(a.P["RestrictValid"], sp, &rctx{src: h.Src, you: p, def: a.Def}) {
+			continue
+		}
+		u := uint8(1) << h.C
+		if a.P["RestrictValid"] == "CantPayGenericCosts" {
+			u |= onlyPips
+		}
+		for k := range h.N { // each a source of its own, that no other goes with
+			out = append(out, manaSource{card: -2 - 64*i - k, abil: a, units: []uint8{u}, rank: -2, via: "held", held: i})
+		}
+	}
 	if sp != nil {
 		out = append(out, g.standIns(p, sp, out)...)
 	}
 	return
+}
+
+// setAside holds what a player's pool has got since it was as given, if the
+// ability that made it says what it may be spent on.
+func (g *Game) setAside(p int, had [6]int, src Ref, a *Ability) {
+	if !a.P.has("RestrictValid") {
+		return
+	}
+	pl := &g.S.Players[p]
+	text := ""
+	if _, s, ok := strings.Cut(a.P["SpellDescription"], "Spend this mana only "); ok {
+		text, _, _ = strings.Cut(s, ".")
+	}
+	for c := range pl.Pool {
+		if n := pl.Pool[c] - had[c]; n > 0 {
+			pl.Pool[c] = had[c]
+			h := Held{C: c, Src: src, Def: a.Def.Key, Key: a.Key, Keep: a.P.is("PersistentMana") || a.P.is("CombatMana"), Text: text}
+			i := slices.IndexFunc(pl.Held, func(x Held) bool { h.N = x.N; return x == h })
+			if i < 0 {
+				h.N = 0
+				i, pl.Held = len(pl.Held), append(pl.Held, h)
+			}
+			pl.Held[i].N += min(n, 64-pl.Held[i].N)
+		}
+	}
 }
 
 // standIns are things that pay for mana without being mana: creatures for
@@ -483,7 +521,7 @@ func (g *Game) affordable(p int, m ManaCost, srcs []manaSource) (out []form) {
 		return nil
 	}
 	for _, f := range m.forms() {
-		if len(out) > 0 && out[len(out)-1].life == f.life || f.life > g.S.Players[p].Life {
+		if len(out) > 0 && out[len(out)-1].life == f.life || f.life > g.S.Players[p].Life || f.life > 0 && g.lifeLocked(p) {
 			continue
 		}
 		if _, ok := planMana(f.mana, pool, srcs); ok {
@@ -534,6 +572,12 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 	plan := g.bestPlan(p, f.mana, srcs, sp)
 	pl.Pool = plan.left
 	r.n, r.life = f.mana.CMC(), f.life/2
+	from := func(k int) Ref {
+		if srcs[k].via == "held" {
+			return pl.Held[srcs[k].held].Src
+		}
+		return g.ref(srcs[k].card)
+	}
 	var units []uint8
 	for i, n := range before {
 		if n > plan.left[i] {
@@ -544,7 +588,7 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		for _, u := range srcs[k].units {
 			units = append(units, u&^onlyPips)
 		}
-		r.from = append(r.from, g.ref(srcs[k].card))
+		r.from = append(r.from, from(k))
 	}
 	slices.SortFunc(units, func(a, b uint8) int { return bits.OnesCount8(a) - bits.OnesCount8(b) })
 	for i, u := range units { // a unit that could be several colours is a new one if it can
@@ -567,9 +611,9 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		}
 	}
 	for _, k := range plan.use {
-		if srcs[k].via == "" {
+		if srcs[k].via == "" || srcs[k].via == "held" {
 			for range srcs[k].units {
-				r.srcs = append(r.srcs, strings.Join(g.Chars(srcs[k].card).Types, " "))
+				r.srcs = append(r.srcs, strings.Join(g.Chars(from(k).I).Types, " "))
 			}
 		}
 		if srcs[k].via == "tap" {
@@ -577,17 +621,25 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		}
 		if a := srcs[k].abil; a != nil && a.P.has("TriggersWhenSpent") {
 			for _, n := range names(a.P["TriggersWhenSpent"]) {
-				r.then = append(r.then, spentTrigger{"V:" + n, a.Def, g.ref(srcs[k].card)})
+				r.then = append(r.then, spentTrigger{"V:" + n, a.Def, from(k)})
 			}
 		}
 		if a := srcs[k].abil; a != nil && a.P.has("AddsCounters") {
-			r.plus = append(r.plus, spentTrigger{a.P["AddsCounters"], a.Def, g.ref(srcs[k].card)})
+			r.plus = append(r.plus, spentTrigger{a.P["AddsCounters"], a.Def, from(k)})
 		}
 		if a := srcs[k].abil; a != nil && a.P.has("AddsNoCounter") {
-			r.sure = append(r.sure, spentTrigger{a.P["AddsNoCounter"], a.Def, g.ref(srcs[k].card)})
+			r.sure = append(r.sure, spentTrigger{a.P["AddsNoCounter"], a.Def, from(k)})
+		}
+		if a := srcs[k].abil; a != nil && srcs[k].via == "" && len(srcs[k].units) > 1 { // what is left of it is for the same things
+			had := pl.Pool
+			for c := range had {
+				had[c] -= min(max(0, had[c]-before[c]), len(srcs[k].units))
+			}
+			g.setAside(p, had, from(k), a)
 		}
 		g.useMana(p, srcs[k])
 	}
+	pl.Held = slices.DeleteFunc(pl.Held, func(h Held) bool { return h.N <= 0 })
 	for i := range g.S.Taps { // the same for what was tapped by hand
 		t := &g.S.Taps[i]
 		if t.Player != p || !slices.ContainsFunc([]int{0, 1, 2, 3, 4, 5}, func(c int) bool { return t.Mana[c] > 0 && before[c] > plan.left[c] }) {
@@ -727,6 +779,9 @@ func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPla
 
 func (g *Game) useMana(p int, src manaSource) {
 	switch src.via {
+	case "held":
+		g.S.Players[p].Held[src.held].N--
+		return
 	case "tap":
 		g.tap(src.card)
 		return
@@ -775,7 +830,9 @@ func (g *Game) tapForMana(p, id int, a *Ability) {
 				now = g.sameColor(p, it.Src, now)
 			}
 			units = now
+			had := g.S.Players[p].Pool
 			g.addUnits(p, it.Src, units)
+			g.setAside(p, had, it.Src, a)
 			it.Parts = it.Parts[1:]
 		}
 		g.addUnits(p, it.Src, g.bonus(p, id, units))
@@ -1054,7 +1111,7 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 		n := g.amount(rc, part.N)
 		switch part.Kind {
 		case "PayLife":
-			if pl.Life < n || n > 0 && g.anyStatic("CantPayLife", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) }) {
+			if pl.Life < n || n > 0 && g.lifeLocked(p) || n > 0 && g.anyStatic("CantPayLife", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) }) {
 				return false
 			}
 		case "PayEnergy":

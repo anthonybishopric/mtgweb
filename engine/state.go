@@ -160,6 +160,17 @@ type Last struct {
 	Mark     string         `json:"mark,omitempty"`
 }
 
+// Held is mana in a pool that may be spent only on some things.
+type Held struct {
+	C    int    `json:"c"` // its place in a pool
+	N    int    `json:"n"`
+	Src  Ref    `json:"src"`
+	Def  string `json:"def"` // the ability that made it
+	Key  string `json:"key"`
+	Keep bool   `json:"keep,omitempty"` // it lasts until the turn ends
+	Text string `json:"text,omitempty"` // what it is for
+}
+
 type Player struct {
 	Name      string         `json:"name"`
 	Life      int            `json:"life"`
@@ -184,6 +195,7 @@ type Player struct {
 	LostWas   int            `json:"lostWas,omitempty"`   // life lost in the turn before this one
 	Pool      [6]int         `json:"pool"`
 	Keep      [6]int         `json:"keep"` // how much of it lasts until the turn ends
+	Held      []Held         `json:"held,omitempty"`
 	LandsLeft int            `json:"lands"`
 	Mulligans int            `json:"mull,omitempty"`
 	Full      bool           `json:"full,omitempty"` // stop at every priority
@@ -405,6 +417,7 @@ func (s *State) Clone() *State {
 	for i := range n.Players {
 		p := &n.Players[i]
 		p.Library, p.Hand, p.Grave, p.Exile, p.Side, p.Command = cp(p.Library), cp(p.Hand), cp(p.Grave), cp(p.Exile), cp(p.Side), cp(p.Command)
+		p.Held = cp(p.Held)
 	}
 	n.Past, n.More = cp(s.Past), cp(s.More)
 	n.Cards = cp(s.Cards)

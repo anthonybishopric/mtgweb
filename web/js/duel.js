@@ -389,8 +389,10 @@ export function duel(root, gameId, { onLeave }) {
         pl.dungeon && face(pl.dungeon)?.name].filter(Boolean).join(' · ');
       r.bar.title = r.counts.textContent;
       const pool = [...'WUBRGC'].map((c, i) => [c, pl.pool?.[i] || 0]).filter(([, n]) => n);
-      r.mana.hidden = !pool.length;
-      r.mana.replaceChildren(h('b', null, 'Mana'), ...pool.map(([c, n]) => h('span', null, ...(n > (pool.length > 1 ? 2 : 4) ? [`${n}×`, pip(c)] : Array.from({ length: n }, () => pip(c))))));
+      const held = pl.held || []; // may be spent only on some things
+      r.mana.hidden = !pool.length && !held.length;
+      r.mana.replaceChildren(h('b', null, 'Mana'), ...pool.map(([c, n]) => h('span', null, ...(n > (pool.length > 1 ? 2 : 4) ? [`${n}×`, pip(c)] : Array.from({ length: n }, () => pip(c))))),
+        ...held.map(m => h('span.held', { title: m.text ? `Only ${m.text}` : '' }, ...(m.n > 2 ? [`${m.n}×`, pip('WUBRGC'[m.c])] : Array.from({ length: m.n }, () => pip('WUBRGC'[m.c]))), h('small', null, m.text ? `only ${m.text}` : 'restricted'))));
       const hurt = Math.max(0, ...(s.commanders || []).map(m => m.dmg[p]));
       r.brief.replaceChildren(...[`Grave ${pl.grave.length}`, pl.exile.length && `Exile ${pl.exile.length}`, `Library ${pl.lib.length}`, pl.poison && `Poison ${pl.poison}`, hurt && `Cmdr ${hurt}/21`].filter(Boolean).map(t => h('span', null, t)));
       r.bar.classList.toggle('active', s.active === p);

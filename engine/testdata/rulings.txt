@@ -936,3 +936,85 @@ Whip of Erebos; me field Whip of Erebos; me grave Hill Giant; do Whip of Erebos:
 Whip of Erebos; me field Whip of Erebos; me grave Hill Giant; me hand Murder; do Whip of Erebos: {2} > Hill Giant; do Murder > Hill Giant; me exile Hill Giant
 # The whole hand for three mana, only when an instant could be cast.
 Lion's Eye Diamond; poor; me field Lion's Eye Diamond; me hand Forest*2; do Lion's Eye Diamond: ~ red ~ red ~ red; me hand 0; me grave Forest 2; me pool RRR
+# With * for its power it is what the ability says in the library too.
+Imperial Recruiter; me lib Tarmogoyf + Hill Giant; me grave Shock + Forest + Sol Ring; do ~ zz; me hand 0
+Imperial Recruiter; me lib Tarmogoyf + Hill Giant; me grave Shock + Forest; do ~ Tarmogoyf; me hand Tarmogoyf
+# It has a basic land type to look for, and gives mana for creatures only.
+Castle Garenbrig; poor; me field Castle Garenbrig + Forest*4; me hand Craw Wurm + Overrun; do Castle Garenbrig: {2}{G}{G}; can Craw Wurm; cannot Overrun
+Castle Garenbrig; do; Castle Garenbrig tapped
+# It cannot be countered.
+Void Rend; foe field Sol Ring; me hand Void Rend + Counterspell; push Void Rend > Sol Ring; do Counterspell > Void Rend; foe grave Sol Ring
+# At one's own upkeep one comes back, and at the opponent's they sacrifice.
+Sheoldred, Whispering One; me field Sheoldred, Whispering One; me grave Hill Giant; foe field Grizzly Bears; to foe upkeep; foe grave Grizzly Bears; to upkeep; me field Hill Giant
+# A new object, which stays with whoever flickered it.
+Cloudshift; foe field Hill Giant; me hand Act of Treason + Cloudshift; do Act of Treason > Hill Giant; do Cloudshift > Hill Giant; to foe main; me field Hill Giant
+# The power counts as they enter. A token of it does not come back.
+Enduring Innocence; me field Enduring Innocence; me hand Walking Ballista; do Walking Ballista > 3; me hand 0
+Enduring Innocence; me field Enduring Innocence; me hand Murder; do Murder > Enduring; me field Enduring Innocence
+# X is 0 for the copy, and only what was paid for counts.
+Mockingbird; me field Elvish Visionary; do > 2 ~ Yes ~ Elvish; Mockingbird has Flying; Mockingbird is 1/1; me hand 1
+Mockingbird; me field Craw Wurm; do > 2 ~ Yes; Mockingbird is 1/1; Mockingbird has Flying
+Mockingbird; me field Hangarback Walker + Glorious Anthem; do > 2 ~ Yes ~ Hangarback; Hangarback Walker is 1/1
+# As many again.
+Mossborn Hydra; me field Doubling Season; me hand Mossborn Hydra + Forest; do Mossborn Hydra; Mossborn Hydra is 2/2; do Forest; Mossborn Hydra is 6/6
+Mossborn Hydra; me hand Mossborn Hydra + Forest; do Mossborn Hydra; do Forest; Mossborn Hydra is 2/2
+# Lands that would enter tapped do not.
+Spelunking; me field Spelunking; me hand Temple of Mystery; do Temple of Mystery; Temple of Mystery untapped
+# Damage is dealt, but the life stays, also for payments.
+Flare of Fortitude; me hand Flare of Fortitude + Shock + Healing Salve; do Flare of Fortitude; do Shock > Ann; me life 20; do Healing Salve ~ gain > Ann; me life 20
+Flare of Fortitude; poor; me field Plains*4; me hand Flare of Fortitude + Gitaxian Probe; do Flare of Fortitude; cannot Gitaxian Probe
+# Until harnessed it does nothing at the upkeep.
+The Soul Stone; me field The Soul Stone; me grave Hill Giant; to upkeep; me grave Hill Giant
+# Each mode once, for one mana more each.
+Collective Resistance; poor; me field Forest*3; foe field Sol Ring + Glorious Anthem; do ~ artifact ~ enchantment; foe grave Sol Ring; foe grave Glorious Anthem
+# The creature is the source.
+Warstorm Surge; me field Warstorm Surge; me hand Hill Giant + Giant Growth; do Hill Giant ~ Bob; foe life 17
+# One more of a type that the land made.
+Mirari's Wake; poor; me field Mirari's Wake + Forest; do Forest: ; me pool GG
+Mirari's Wake; poor; me field Mirari's Wake + Ancient Tomb; do Ancient Tomb: ; me pool CCC
+Mirari's Wake; poor; me field Mirari's Wake + Llanowar Elves; do Llanowar Elves: ; me pool G; Llanowar Elves is 2/2
+# Only with one's commander.
+Loyal Apprentice; me field Loyal Apprentice; to combat; me tokens 0
+Loyal Apprentice; me field Loyal Apprentice; me commander Isamaru, Hound of Konda; do Isamaru; to combat; me tokens 1
+# Itself too.
+Steel Overseer; me field Steel Overseer + Darksteel Myr + Grizzly Bears; do Steel Overseer: ; Steel Overseer is 2/2; Darksteel Myr is 1/2; Grizzly Bears is 2/2
+# A land that gives {C} and nothing else, also when it was a planeswalker.
+Imprisoned in the Moon; foe field Air Elemental; do > Air; Air Elemental lacks Flying; me life 20
+Imprisoned in the Moon; me field Forest; do > Forest; can Forest: Add {C}; cannot Forest: Add {G}
+# Exactly one attacker.
+Noble Hierarch; me field Noble Hierarch*3 + Hill Giant; Noble Hierarch is 0/1; attack; foe life 17
+# The power as it resolves.
+Escape Tunnel; me field Escape Tunnel + Grizzly Bears; foe field Hill Giant; me hand Giant Growth; push Escape Tunnel: {T}, sacrifice this: Target > Grizzly; do Giant Growth > Grizzly; clash; foe life 20
+# Divided first, then doubled.
+Twinflame Tyrant; me field Twinflame Tyrant; me hand Shock; do Shock > Bob; foe life 16
+Twinflame Tyrant; me field Twinflame Tyrant*2; me hand Shock; do Shock > Bob; foe life 12
+Twinflame Tyrant; me field Twinflame Tyrant; me hand Shock; do Shock > Ann; me life 18
+# It comes back under one's control, from exile too, but not a token.
+Kaya's Ghostform; me field Hill Giant; me hand Kaya's Ghostform + Murder; do Kaya's Ghostform > Hill; do Murder > Hill; me field Hill Giant; me grave Kaya's Ghostform
+Kaya's Ghostform; me field Hill Giant; me hand Kaya's Ghostform + Swords to Plowshares; do Kaya's Ghostform > Hill; do Swords > Hill; me field Hill Giant
+Kaya's Ghostform; me hand Raise the Alarm + Kaya's Ghostform + Zealous Persecution*0 + Murder; do Raise the Alarm; do Kaya's Ghostform > Soldier; do Murder > Soldier; me tokens 1
+Kaya's Ghostform; me field Hill Giant; me hand Kaya's Ghostform + Damnation; do Kaya's Ghostform > Hill; do Damnation; me field Hill Giant
+# Two life lost, whatever was gained, and once a turn.
+Bloodchief Ascension; me field Bloodchief Ascension; me hand Shock; do Shock > Bob; to end; Bloodchief Ascension counters QUEST 1
+Bloodchief Ascension; me field Bloodchief Ascension; me hand Shock + Healing Salve; do Shock > Bob; do Healing Salve ~ gain > Bob; to end; Bloodchief Ascension counters QUEST 1
+Bloodchief Ascension; me field Bloodchief Ascension; me hand Shock; to end; Bloodchief Ascension counters QUEST 0
+# A green Elk 3/3 without abilities, which keeps its bonuses.
+Kenrith's Transformation; foe field Air Elemental; me hand Kenrith's Transformation + Giant Growth; do Kenrith's Transformation > Air; Air Elemental is 3/3; Air Elemental lacks Flying; me hand 2; do Giant Growth > Air; Air Elemental is 6/6
+# Green creatures that came this turn, whoever has them.
+Oran-Rief, the Vastwood; me field Oran-Rief, the Vastwood + Llanowar Elves; me hand Grizzly Bears + Hill Giant; do Grizzly Bears; do Hill Giant; do Oran-Rief, the Vastwood: {T}: Put; Grizzly Bears is 3/3; Hill Giant is 3/3; Llanowar Elves is 1/1
+# Noncreature cards wherever they can be cast, but no abilities.
+Valley Floodcaller; me field Valley Floodcaller + Blackblade Reforged; me hand Divination + Grizzly Bears; me grave Faithless Looting; to combat; rich; can Divination; can Faithless Looting; cannot Grizzly Bears; cannot Blackblade Reforged:
+# It can go itself.
+Fleshbag Marauder; foe field Hill Giant; do; me grave Fleshbag Marauder; foe grave Hill Giant
+# A creature must be sacrificed, and X is 0.
+Eldritch Evolution; me hand Eldritch Evolution; cannot Eldritch Evolution
+Eldritch Evolution; me field Grizzly Bears; me lib Hill Giant + Craw Wurm; do ~ Hill Giant; me field Hill Giant; me exile Eldritch Evolution
+Eldritch Evolution; me hand Raise the Alarm + Eldritch Evolution; me lib Grizzly Bears + Hill Giant; do Raise the Alarm; do Eldritch Evolution ~ Grizzly; me field Grizzly Bears; me tokens 1
+# The copy is cast at once or not at all, also when the Scepter is gone.
+Isochron Scepter; me hand Isochron Scepter + Shock; do Isochron Scepter ~ Shock; do Isochron Scepter: ~ Shock ~ Bob; foe life 18; me exile Shock
+# With what died at the same time.
+Liliana, Dreadhorde General; me hand Liliana, Dreadhorde General; foe field Grizzly Bears*2 + Hill Giant; do; do Liliana, Dreadhorde General: [−4]; me life 20
+Castle Garenbrig; poor; me field Castle Garenbrig + Forest*4; me hand Grizzly Bears + Overrun + Craw Wurm; do Castle Garenbrig: {2}{G}{G}; me pool +GGGGGG; do Craw Wurm; me pool none; me field Craw Wurm
+Castle Garenbrig; poor; me field Castle Garenbrig + Forest*4; me hand Grizzly Bears + Giant Growth; do Castle Garenbrig: {2}{G}{G}; do Grizzly Bears; me pool +GGGG; cannot Giant Growth
+Food Chain; poor; me field Food Chain + Hill Giant; me hand Divination + Air Elemental; do Food Chain: ~ blue ~ blue ~ blue ~ blue ~ blue; me pool +UUUUU; cannot Divination; do Air Elemental; me field Air Elemental
+Geosurge; poor; me field Mountain*4; me hand Geosurge + Shock + Hill Giant; do Geosurge; cannot Shock; can Hill Giant; to combat; me pool none

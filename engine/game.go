@@ -676,6 +676,12 @@ func (g *Game) nextPhase() {
 			}
 		}
 	}
+	for i := range s.Players {
+		p := &s.Players[i]
+		p.Held = slices.DeleteFunc(p.Held, func(h Held) bool {
+			return !(h.Keep && s.Phase != Cleanup) && !g.keepsMana(i, 1<<h.C)
+		})
+	}
 	s.Began, s.Taps, s.Added = false, nil, 0
 	g.touch()
 	was := s.Phase
