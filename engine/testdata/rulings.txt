@@ -3597,3 +3597,130 @@ Lair of the Hydra; me field Forest; do; Lair of the Hydra untapped
 Lair of the Hydra; do; do Lair of the Hydra: {X} > 3; Lair of the Hydra is 3/3; cannot Lair of the Hydra: Add
 # Any number with a total of 6 or less.
 Protean Hulk; me field Protean Hulk; me hand Murder; me lib Ornithopter*2 + Hill Giant + Grizzly Bears; do Murder > Protean ~ Hill ~ Grizzly; me field Hill Giant
+# Without ten permanents one counter each.
+Andúril, Narsil Reforged; me field Andúril, Narsil Reforged + Grizzly Bears + Hill Giant; do Andúril, Narsil Reforged: > Grizzly; attack; Hill Giant is 4/4
+Andúril, Narsil Reforged; me field Andúril, Narsil Reforged + Grizzly Bears + Hill Giant + Sol Ring*8; do Andúril, Narsil Reforged: > Grizzly; attack; Hill Giant is 5/5
+# It can be the creature sacrificed itself.
+Indulgent Aristocrat; me field Indulgent Aristocrat + Vampire of the Dire Moon; do Indulgent Aristocrat: > Indulgent; Vampire of the Dire Moon is 2/2; me grave Indulgent Aristocrat
+# Spells of 6 or more cascade.
+Imoti, Celebrant of Bounty; me field Imoti, Celebrant of Bounty; me hand Craw Wurm; me lib Hill Giant + Forest; do Craw Wurm ~ Yes ~ Hill; me field Hill Giant; me field Craw Wurm
+Imoti, Celebrant of Bounty; me field Imoti, Celebrant of Bounty; me hand Hill Giant; me lib Grizzly Bears + Forest; do Hill Giant ~ Yes ~ Grizzly; me field Grizzly Bears 0
+# With no target too, it is shuffled in and a card drawn.
+Kogla and Yidaro; foe field Sol Ring; do Kogla and Yidaro: > Sol; foe grave Sol Ring; me hand 1; me grave Kogla and Yidaro 0
+Kogla and Yidaro; do Kogla and Yidaro:; me hand 1; me grave Kogla and Yidaro 0
+# Theirs tapped, one's own untapped, each time damage is dealt.
+Nature's Will; me field Nature's Will + Grizzly Bears + Forest; foe field Island; attack; Island tapped; Forest untapped
+# Only when tapped as the second main phase begins.
+Kona, Rescue Beastie; me field Kona, Rescue Beastie; me hand Hill Giant; attack ~ Hill; me field Hill Giant
+Kona, Rescue Beastie; me field Kona, Rescue Beastie; me hand Hill Giant; to main2 ~ Hill; me field Hill Giant 0
+# X counts; the other player only.
+The Lord of Pain; me field The Lord of Pain; me hand Blaze; do Blaze > 3 > Bob; foe life 13
+The Lord of Pain; me field The Lord of Pain; foe hand Healing Salve; me hand Shock*2; do Shock > Bob; do Shock > Bob; foe life 15
+# Its last power and toughness.
+Momentous Fall; me field Hill Giant; me hand Giant Growth; do Giant Growth > Hill; do; me hand 6; me life 26
+# Power from elsewhere counts on top.
+Firdoch Core; me field Firdoch Core + Glorious Anthem; do Firdoch Core: {4}; Firdoch Core is 5/5
+# At any time; the attached ones move.
+Brass Squire; me field Brass Squire + Bonesplitter + Hill Giant; do Brass Squire: > Bonesplitter > Hill; Hill Giant is 5/3
+# Two of them make it four times as much; what tramples over is worked out first.
+Angrath's Marauders; me field Angrath's Marauders; me hand Shock; do Shock > Bob; foe life 16
+Angrath's Marauders; me field Angrath's Marauders*2; me hand Shock; do Shock > Bob; foe life 12
+# Each upkeep; free spells; life gained before stays.
+Roiling Vortex; me field Roiling Vortex; me hand Ornithopter; do Ornithopter; me life 15; to foe upkeep; to foe main; foe life 19
+Roiling Vortex; me field Roiling Vortex; me hand Healing Salve; do Roiling Vortex:; do Healing Salve > life > Ann; me life 23
+# Not even for mana, but from other zones.
+Cursed Totem; me field Cursed Totem + Llanowar Elves + Prodigal Sorcerer; cannot Llanowar Elves; cannot Prodigal Sorcerer
+Cursed Totem; me field Cursed Totem; me grave Hellspark Elemental; can Hellspark
+# Only those of the opponents.
+Linvala, Keeper of Silence; me field Linvala, Keeper of Silence + Prodigal Sorcerer; can Prodigal Sorcerer
+Linvala, Keeper of Silence; foe field Linvala, Keeper of Silence; me field Llanowar Elves + Prodigal Sorcerer; cannot Llanowar Elves; cannot Prodigal Sorcerer
+# Paid once, a counter, two on a Unicorn.
+Emiel the Blessed; me field Emiel the Blessed + Hill Giant; do Emiel the Blessed: > Hill ~ Yes; Hill Giant counters P1P1 1
+Emiel the Blessed; me field Emiel the Blessed; me hand Capashen Unicorn; do Capashen Unicorn ~ Yes; Capashen Unicorn counters P1P1 2
+# Also when it dies of it.
+Wrathful Raptors; me field Wrathful Raptors; me hand Blaze; do Blaze > 5 > Wrathful ~ Bob; foe life 15; me grave Wrathful Raptors
+# {2} more for whoever targets it.
+Gold-Forged Thopteryx; poor; foe field Gold-Forged Thopteryx + Isamaru, Hound of Konda; me field Mountain; me hand Shock; do Shock > Isamaru; foe field Isamaru, Hound of Konda; me grave Shock
+Gold-Forged Thopteryx; foe field Gold-Forged Thopteryx + Isamaru, Hound of Konda; me hand Shock; do Shock > Isamaru ~ Yes; foe grave Isamaru, Hound of Konda
+# As many as are tapped then.
+Throne of the God-Pharaoh; me field Throne of the God-Pharaoh + Hill Giant*2; attack; foe life 14; to foe upkeep; foe life 12
+# Any Dragon.
+Dragonstorm Globe; me field Dragonstorm Globe; me hand Shivan Dragon + Hill Giant; do Shivan Dragon; Shivan Dragon is 6/6; do Hill Giant; Hill Giant is 3/3
+# A 1/1 Balloon that does all the rest.
+The Jolly Balloon Man; me field The Jolly Balloon Man + Elvish Visionary; do The Jolly Balloon Man: > Elvish; me hand 1; me tokens 1; to foe upkeep; me tokens 0
+# It can be one of the three.
+Kuldotha Forgemaster; me field Kuldotha Forgemaster + Ornithopter*2; me lib Darksteel Colossus + Forest; do Kuldotha Forgemaster: ~ Colossus; me field Darksteel Colossus; me grave Kuldotha Forgemaster
+# More for each source and each it is dealt to.
+Fated Firepower; me hand Shock; do > 3; do Shock > Bob; foe life 15
+Fated Firepower; me hand Shock; do > 3; do Shock > Ann; me life 18
+# At once, for free, exiled afterwards.
+Torrential Gearhulk; me grave Shock; do ~ Shock ~ Bob; foe life 18; me exile Shock
+# First strike and then again.
+Blade Historian; me field Blade Historian + Hill Giant; attack; foe life 10
+# Poison for players, counters for creatures; regenerated it stays, tapped.
+Skithiryx, the Blight Dragon; me field Skithiryx, the Blight Dragon; attack; foe life 20
+Skithiryx, the Blight Dragon; me field Skithiryx, the Blight Dragon; me hand Wrath of God + Murder; do Skithiryx, the Blight Dragon: {B}{B}; do Murder > Skithiryx; me field Skithiryx, the Blight Dragon; Skithiryx, the Blight Dragon tapped
+# With one target gone nothing happens.
+Bite Down; me field Hill Giant; foe field Grizzly Bears; do > Hill > Grizzly; foe grave Grizzly Bears; me field Hill Giant
+Bite Down; me field Hill Giant; foe field Grizzly Bears; foe hand Murder; push Bite Down > Hill > Grizzly; foe do Murder > Hill; foe field Grizzly Bears
+# With the counter as the damage is dealt.
+Bred for the Hunt; me field Bred for the Hunt + Grizzly Bears + Hill Giant; me hand Battlegrowth; do Battlegrowth > Grizzly; attack ~ Yes; me hand 1
+# A token that does the same.
+Giant Adephage; me field Giant Adephage; attack; me tokens 1; foe life 13
+# Still basic; {C} and one more.
+Ultima, Origin of Oblivion; poor; me field Ultima, Origin of Oblivion + Wastes; me hand Sol Ring + Mind Stone; do Mind Stone; me field Mind Stone
+# With one target gone nothing happens.
+Soul's Fire; me field Hill Giant; foe hand Murder; push Soul's Fire > Hill > Bob; foe do Murder > Hill; foe life 20
+# {C}{C} with a card; back to the hand.
+Ugin's Labyrinth; poor; me hand Darksteel Colossus + Mind Stone; do ~ Yes ~ Colossus; do Mind Stone; me field Mind Stone; me exile Darksteel Colossus
+Ugin's Labyrinth; me hand Darksteel Colossus; do ~ Yes ~ Colossus; do Ugin's Labyrinth: {T}: Return; me hand Darksteel Colossus
+# Nothing when the artifact is gone.
+Artifact Mutation; foe field Mind Stone; do > Mind; me tokens 2
+# Any untapped creature, one that has just come too.
+Survivors' Encampment; poor; me field Survivors' Encampment + Forest; me hand Llanowar Elves + Shock; do Llanowar Elves; do Survivors' Encampment: {T}, tap ~ red; do Shock > Bob; foe life 18; Llanowar Elves tapped
+# At once, before their own spell; a land stays in exile.
+Mind's Dilation; me field Mind's Dilation; foe hand Shock; foe lib Hill Giant + Swamp; to foe main; rich; foe do Shock > Ann ~ Hill; me field Hill Giant
+Mind's Dilation; me field Mind's Dilation; foe hand Shock; foe lib Forest + Swamp; to foe main; rich; foe do Shock > Ann; foe exile Forest
+# All of them, at once.
+Primevals' Glorious Rebirth; me field Isamaru, Hound of Konda; me grave Thalia, Guardian of Thraben + Mox Amber + Hill Giant; do; me field Thalia, Guardian of Thraben; me field Mox Amber; me grave Hill Giant
+Primevals' Glorious Rebirth; me grave Thalia, Guardian of Thraben; cannot Primevals' Glorious Rebirth
+# Even when it is countered; no land for the turn is used.
+Chulane, Teller of Tales; me field Chulane, Teller of Tales; me hand Hill Giant + Forest + Plains; foe hand Counterspell; push Hill Giant; foe do Counterspell ~ Forest; me field Forest 1; do Plains; me field Plains
+# Only after an opponent lost life; the total lost is off creature spells, not off itself.
+Rakdos, Lord of Riots; cannot Rakdos, Lord of Riots
+Rakdos, Lord of Riots; me hand Shock; do Shock > Bob; can Rakdos, Lord of Riots
+Rakdos, Lord of Riots; poor; me field Rakdos, Lord of Riots + Mountain*2; me hand Lava Spike + Hill Giant; do Lava Spike > Bob; do Hill Giant; me field Hill Giant
+# Of the chosen type.
+Collective Inferno; me field Hill Giant + Grizzly Bears; do ~ Giant; attack; foe life 12
+# One for each card.
+Niv-Mizzet, the Firemind; me field Niv-Mizzet, the Firemind; me hand Divination; do Divination ~ Bob; foe life 18; do Niv-Mizzet, the Firemind: ~ Bob; foe life 17
+# Not prevented.
+Questing Beast; me field Questing Beast; foe hand Holy Day; to combat; attack; foe life 16
+# At least one each, divided as it is cast; X life.
+Fire Covenant; foe field Hill Giant + Grizzly Bears; do > 5 ~ Hill ~ Grizzly; me life 15
+# One for each.
+Hinterland Sanctifier; me field Hinterland Sanctifier; me hand Dragon Fodder; do Dragon Fodder; me life 22
+# Colours from every land; a permanent card of those milled.
+Wrenn and Realmbreaker; poor; me field Wrenn and Realmbreaker + Forest; me hand Shock; do Shock > Bob; foe life 18
+Wrenn and Realmbreaker; me field Wrenn and Realmbreaker; me lib Hill Giant + Shock*2; do Wrenn and Realmbreaker: [−2] ~ Hill; me hand Hill Giant; me grave Shock 2
+# Once however many block, and another combat.
+Anzrag, the Quake-Mole; me field Anzrag, the Quake-Mole; foe field Hill Giant; do Anzrag, the Quake-Mole:; attack; foe grave Hill Giant; foe life 12
+# One for each that dies with it.
+Pashalik Mons; me field Pashalik Mons + Raging Goblin; me hand Wrath of God; do Wrath of God ~ Bob; foe life 18
+Pashalik Mons; me field Pashalik Mons; do Pashalik Mons: ~ Bob; me tokens 2; me grave Pashalik Mons; foe life 19
+# The Elves that attack then, itself too.
+Dwynen, Gilt-Leaf Daen; me field Dwynen, Gilt-Leaf Daen + Llanowar Elves*2 + Hill Giant; attack; me life 23; foe life 10
+# At the next end, with a counter if it is a creature; a token stays away.
+Teferi's Time Twist; me field Hill Giant; do > Hill; me exile Hill Giant; to foe upkeep; Hill Giant is 4/4; Hill Giant untapped
+Teferi's Time Twist; me field Forest; do > Forest; to foe upkeep; me field Forest; Forest counters P1P1 0
+# Its own and others' triggers, twice, as they come and as they go.
+Gandalf the White; me field Gandalf the White; me hand Solemn Simulacrum + Murder; me lib Forest*4; do Solemn Simulacrum ~ Yes ~ Forest; me field Forest 2; do Murder > Solemn ~ Yes; me hand 2
+Gandalf the White; me field Gandalf the White; me hand Elvish Visionary; do Elvish Visionary; me hand 1
+Gandalf the White; me field Gandalf the White; me hand Mind Stone + Isamaru, Hound of Konda + Hill Giant; to foe main; rich; wait; can Mind Stone; can Isamaru; cannot Hill Giant
+# A card for each that deals damage; free spells from the hand.
+Tamiyo, Field Researcher; me field Tamiyo, Field Researcher + Hill Giant + Grizzly Bears; do Tamiyo, Field Researcher: [+1] > Hill & Grizzly; attack; me hand 2
+Tamiyo, Field Researcher; foe field Hill Giant; do; do Tamiyo, Field Researcher: [−2] > Hill; to foe main; Hill Giant tapped
+# Commanders only, whoever's they are.
+Guardian Augmenter; me commander Isamaru, Hound of Konda; me field Guardian Augmenter + Hill Giant; do Isamaru; Isamaru, Hound of Konda is 4/4; Hill Giant is 3/3
+# One more for every instant and sorcery so far.
+Rionya, Fire Dancer; me field Rionya, Fire Dancer + Hill Giant; me hand Shock; do Shock > Bob; to combat ~ Hill; me tokens 2; to foe upkeep; me tokens 0
