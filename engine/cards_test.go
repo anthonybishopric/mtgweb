@@ -47,8 +47,14 @@ import (
 //	CARD is P/T    CARD has KEYWORD    CARD lacks KEYWORD
 //	CARD counters KIND N               CARD tapped|untapped     CARD damage N
 //	can LABEL      cannot LABEL        me|foe tokens N      me|foe pool WU2
-func TestCards(t *testing.T) {
-	b, err := os.ReadFile("testdata/cards.txt")
+func TestCards(t *testing.T) { playAll(t, "testdata/cards.txt") }
+
+// TestRulings does the same for the official rulings on the cards. Above each
+// line stands what the ruling says, shortened.
+func TestRulings(t *testing.T) { playAll(t, "testdata/rulings.txt") }
+
+func playAll(t *testing.T, file string) {
+	b, err := os.ReadFile(file)
 	if err != nil {
 		t.Fatal(err)
 	}

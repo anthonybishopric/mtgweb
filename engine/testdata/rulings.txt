@@ -1,0 +1,60 @@
+# Without a commander it makes no mana.
+Command Tower; poor; me field Command Tower; me hand Savannah Lions; cannot Savannah Lions
+Arcane Signet; poor; me field Arcane Signet; me hand Savannah Lions; cannot Savannah Lions
+Commander's Sphere; poor; me field Commander's Sphere; me hand Savannah Lions; cannot Savannah Lions
+Path of Ancestry; poor; me field Path of Ancestry; me hand Savannah Lions; cannot Savannah Lions
+# With a commander of no colors it makes no mana, not even {C}.
+Command Tower; poor; me commander Kozilek, Butcher of Truth; me field Command Tower; me hand Sol Ring; cannot Sol Ring
+Arcane Signet; poor; me commander Kozilek, Butcher of Truth; me field Arcane Signet; me hand Sol Ring; cannot Sol Ring
+Commander's Sphere; poor; me commander Kozilek, Butcher of Truth; me field Commander's Sphere; me hand Sol Ring; cannot Sol Ring
+# With two commanders it makes the colors of both.
+Command Tower; poor; me commander Thrasios, Triton Hero; me commander Tymna the Weaver; me field Command Tower; me hand Savannah Lions + Llanowar Elves + Raging Goblin; can Savannah Lions; can Llanowar Elves; cannot Raging Goblin
+# It does not check the costs of the lands' abilities.
+Exotic Orchard; poor; me field Exotic Orchard; foe field Vivid Crag; me hand Savannah Lions; can Savannah Lions
+Fellwar Stone; poor; me field Fellwar Stone; foe field Vivid Crag; me hand Savannah Lions; can Savannah Lions
+# Tapped lands count.
+Fellwar Stone; poor; me field Fellwar Stone; foe field Evolving Wilds; me hand Savannah Lions; cannot Savannah Lions
+# It cannot make colorless mana.
+Exotic Orchard; poor; me field Exotic Orchard; foe field Wastes; me hand Sol Ring; cannot Sol Ring
+Fellwar Stone; poor; me field Fellwar Stone; foe field Wastes; me hand Sol Ring; cannot Sol Ring
+# Lands that only look at others do not help each other.
+Exotic Orchard; poor; me field Exotic Orchard; foe field Exotic Orchard + Reflecting Pool; me hand Savannah Lions; cannot Savannah Lions
+# The power that the creature last had counts.
+Swords to Plowshares; foe field Grizzly Bears; me hand Giant Growth; do Giant Growth > Grizzly Bears; do Swords > Grizzly Bears; foe life 25
+# If the target is illegal, nothing is searched for.
+Path to Exile; foe field Grizzly Bears; foe lib Forest; me hand Swords to Plowshares; push Path to Exile > Grizzly Bears; do Swords > Grizzly Bears; foe field Forest 0; foe life 22
+# With only one card found, it goes onto the battlefield tapped.
+Cultivate; me lib Forest; do ~ Forest; Forest tapped
+Kodama's Reach; me lib Forest; do ~ Forest; Forest tapped
+# It does not reduce the cost below {R}.
+Blasphemous Act; poor; me field Mountain; foe field Grizzly Bears*13; can Blasphemous Act
+Blasphemous Act; poor; me field Plains; foe field Grizzly Bears*13; cannot Blasphemous Act
+Blasphemous Act; poor; me field Mountain; foe field Grizzly Bears*7; cannot Blasphemous Act
+# It finds any land with one of the types.
+Farseek; me lib Watery Grave; do ~ Watery Grave ~ No; Watery Grave tapped; me life 20
+Nature's Lore; me lib Breeding Pool; do ~ Breeding Pool ~ Yes; Breeding Pool untapped; me life 18
+Three Visits; me lib Breeding Pool; do ~ Breeding Pool ~ No; Breeding Pool tapped; me life 20
+# If an effect puts it onto the battlefield tapped, 2 life may be paid, but it is tapped.
+Watery Grave; me lib Watery Grave; me hand Farseek; do Farseek ~ Watery Grave ~ Yes; Watery Grave tapped; me life 18
+# Without a legal target there is no token, but for one that is not destroyed there is.
+Beast Within; foe field Grizzly Bears; me hand Swords to Plowshares; push Beast Within > Grizzly Bears; do Swords > Grizzly Bears; foe tokens 0
+Beast Within; foe field Darksteel Ingot; do > Darksteel Ingot; foe field Darksteel Ingot; foe tokens 1
+Generous Gift; foe field Darksteel Ingot; do > Darksteel Ingot; foe field Darksteel Ingot; foe tokens 1
+# Permanents that come later in the turn gain nothing.
+Heroic Intervention; me field Hill Giant; me hand Grizzly Bears; do; do Grizzly Bears; Hill Giant has Indestructible; Hill Giant has Hexproof; Grizzly Bears lacks Indestructible
+# A planeswalker with indestructible still goes at 0 loyalty.
+Heroic Intervention; me field Grizzly Bears; me hand Jace Beleren; do Jace Beleren; do Heroic; do Jace Beleren: [−1 > Ann; Jace Beleren counters LOYALTY 2
+# A spell that cannot be countered still brings its controller the tokens.
+An Offer You Can't Refuse; foe field Grizzly Bears; me hand Abrupt Decay; push Abrupt Decay > Grizzly Bears; do An Offer > Abrupt Decay; me tokens 2; foe grave Grizzly Bears
+Swan Song; foe field Grizzly Bears; me hand Abrupt Decay; push Abrupt Decay > Grizzly Bears; do Swan Song > Abrupt Decay; me tokens 1; foe grave Grizzly Bears
+# The land it finds counts towards the four, and Fabled Passage does not.
+Fabled Passage; me field Fabled Passage + Plains*3; me lib Forest; do Fabled ~ Forest; Forest untapped
+Fabled Passage; me field Fabled Passage + Plains*2; me lib Forest; do Fabled ~ Forest; Forest tapped
+# The life lost is the mana value of the card in the graveyard, where X is 0.
+Reanimate; foe grave Hill Giant; do > Hill Giant; me field Hill Giant; me life 16
+Reanimate; foe grave Walking Ballista; do > Walking Ballista; me life 20; foe grave Walking Ballista
+Reanimate; me grave Clone; foe field Hill Giant; do > Clone ~ Yes ~ Hill Giant; Clone is 3/3; me life 16
+# With overload it has no targets, and so finds permanents with hexproof.
+Cyclonic Rift; foe field Slippery Bogle; me field Grizzly Bears; do overload; foe field Slippery Bogle 0; me field Grizzly Bears
+# Creatures that come later are not affected.
+Toxic Deluge; me field Hill Giant; me hand Grizzly Bears; do > 2; do Grizzly Bears; Hill Giant is 1/1; Grizzly Bears is 2/2; me life 18
