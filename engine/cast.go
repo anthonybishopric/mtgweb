@@ -670,6 +670,9 @@ func (g *Game) castableNow(p, id int, w way) bool {
 	}) {
 		return false
 	}
+	if d.Is("Legendary") && (d.Is("Sorcery") || d.Is("Instant")) && len(g.matching(&rctx{you: p}, "Creature.Legendary+YouCtrl,Planeswalker.Legendary+YouCtrl", Battlefield)) == 0 {
+		return false // only those who control a legendary creature or planeswalker can cast it
+	}
 	c, ok := g.castCost(p, id, w)
 	if !ok {
 		return false

@@ -61,7 +61,12 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 		} else {
 			who := g.defined(rc, p["PresentPlayer"])
 			for _, z := range strings.Split(p.or("ConditionZone", "Battlefield"), ",") {
-				for _, id := range g.matching(rc, f, zoneNames[z]) {
+				ids := g.matching(rc, f, zoneNames[z])
+				if z == "Stack" && rc.it != nil && rc.it.Kind == "spell" && rc.src.K == "c" && g.S.Cards[rc.src.I].Zone == StackZone &&
+					!slices.Contains(ids, rc.src.I) && getFilter(f).card(g, rc.src.I, rc) { // the spell that is resolving is still there
+					ids = append(slices.Clone(ids), rc.src.I)
+				}
+				for _, id := range ids {
 					if c := &g.S.Cards[id]; !g.arriving(id, rc, f) && (who == nil || slices.Contains(who, PlayerRef(ternary(c.Zone == Battlefield, c.Ctrl, c.Owner)))) {
 						n++
 					}

@@ -1299,6 +1299,9 @@ func (g *Game) targetable(p, id int, a *Ability, required bool) bool {
 				n++
 			}
 		}
+		if a.P.is("CanRepeatModes") && n > 0 {
+			return true
+		}
 		return n >= g.amount(rc, a.P.or("MinCharmNum", a.P.or("CharmNum", "1")))
 	}
 	for ; a != nil; a = a.Sub {
@@ -1539,7 +1542,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		if it.Cast.times("Entwine") > 0 {
 			lo, hi = len(modes), len(modes)
 		}
-		if len(modes) < lo {
+		if len(modes) < lo && !(a.P.is("CanRepeatModes") && len(modes) > 0) {
 			panic(undo{ErrIllegal})
 		}
 		cant := g.noMode(it, a.Modes, modes, "no legal target")

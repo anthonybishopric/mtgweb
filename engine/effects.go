@@ -2640,7 +2640,8 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		}
 	}()
 
-	hidden := a.P.is("Hidden") || from != "Battlefield" && from != "Stack" && !a.P.has("Defined")
+	// Where everyone sees the cards, it is this card unless something else is said.
+	hidden := a.P.is("Hidden") || (zoneIn(from, Library) || zoneIn(from, Hand)) && !a.P.has("Defined")
 	// With a ChangeType, cards are looked for, and a target is the player to whom they belong.
 	if !a.P.has("ChangeType") && (a.P.has("ValidTgts") || a.P.has("Defined") || !hidden) {
 		if !g.optional(rc, a, rc.you) {
@@ -2989,13 +2990,17 @@ func (g *Game) digUntil(rc *rctx, a *Ability) {
 			rest, found = append(rest, found...), nil
 		}
 		place(found, a.P["FoundDestination"], a.P["FoundLibraryPosition"])
+		all := rest
+		if !a.P.has("FoundDestination") { // what was found goes where the others do
+			all = slices.Concat(rest, found)
+		}
 		if a.P.is("RevealRandomOrder") {
-			rest = g.random(rest, len(rest))
+			all = g.random(all, len(all))
 		}
 		if !a.P.is("NoMoveRevealed") {
-			place(rest, a.P["RevealedDestination"], a.P["RevealedLibraryPosition"])
+			place(all, a.P["RevealedDestination"], a.P["RevealedLibraryPosition"])
 			if a.P.is("RevealRandomOrder") {
-				g.forget(rest)
+				g.forget(all)
 			}
 		}
 		if a.P.is("Shuffle") {
