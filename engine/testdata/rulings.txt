@@ -3724,3 +3724,119 @@ Tamiyo, Field Researcher; foe field Hill Giant; do; do Tamiyo, Field Researcher:
 Guardian Augmenter; me commander Isamaru, Hound of Konda; me field Guardian Augmenter + Hill Giant; do Isamaru; Isamaru, Hound of Konda is 4/4; Hill Giant is 3/3
 # One more for every instant and sorcery so far.
 Rionya, Fire Dancer; me field Rionya, Fire Dancer + Hill Giant; me hand Shock; do Shock > Bob; to combat ~ Hill; me tokens 2; to foe upkeep; me tokens 0
+# One more of the colour chosen, from basic lands only.
+Gauntlet of Power; poor; me field Forest*2; me hand Trained Armodon; rich; do ~ green; do Trained Armodon; Trained Armodon is 4/4
+Gauntlet of Power; me field Hill Giant; do ~ red; Hill Giant is 4/4
+# Back to the hand however it got to the graveyard.
+Spine of Ish Sah; foe field Hill Giant; me field Ashnod's Altar; do ~ Hill; foe grave Hill Giant
+Spine of Ish Sah; me field Spine of Ish Sah; me hand Disenchant; do Disenchant > Spine; me hand Spine of Ish Sah; me grave Spine of Ish Sah 0
+# Once for each card drawn.
+Nadir Kraken; me field Nadir Kraken; me hand Divination; do Divination ~ Yes; me tokens 2; Nadir Kraken is 4/5
+# Once for each gain, however much; each lifelinker on its own; the last power.
+Dina, Soul Steeper; me field Dina, Soul Steeper + Vampire of the Dire Moon*2; attack; foe life 15
+Dina, Soul Steeper; me field Dina, Soul Steeper + Hill Giant; me hand Giant Growth; do Giant Growth > Hill; do Dina, Soul Steeper:; Dina, Soul Steeper is 7/3
+# One card for each Dragon, then one permanent; cheaper from the command zone too.
+The Ur-Dragon; me field The Ur-Dragon + Shivan Dragon; me lib Hill Giant*2; attack ~ Hill; me field Hill Giant; me hand 1
+The Ur-Dragon; poor; me commander The Ur-Dragon; me field Mountain*5; me hand Shivan Dragon; do Shivan Dragon; me field Shivan Dragon
+# What it copies does what it does as it comes; at the upkeep it can copy something else.
+Estrid's Invocation; me field Omen of the Sea; me lib Forest*4; do ~ Yes ~ Omen; me hand 1
+# Two white permanents; to the bottom.
+Mistveil Plains; me field Mistveil Plains + Savannah Lions; me grave Shock; cannot Mistveil Plains: {W}
+Mistveil Plains; me field Mistveil Plains + Savannah Lions*2; me grave Shock; do Mistveil Plains: {W} > Shock; me grave Shock 0; me lib 16
+# X twice.
+Folio of Fancies; me field Folio of Fancies; do Folio of Fancies: {X} > 2; me hand 2; foe hand 2
+Folio of Fancies; me field Folio of Fancies; foe hand Shock*3; do Folio of Fancies: {2}; foe lib 12
+# At random, even if nothing was found.
+Reckless Handling; me lib Mind Stone + Forest; do ~ Mind; me hand 0; me grave Mind Stone; foe life 18
+# Whoever's creature; nobody gains life.
+Rampaging Ferocidon; me field Rampaging Ferocidon; me hand Hill Giant + Healing Salve; do Hill Giant; me life 19; do Healing Salve > life > Ann; me life 19
+# Its mana value in mana.
+Sacrifice; poor; me field Hill Giant + Swamp; do; me pool BBBB
+# All the tokens of the turn, not only creatures, each end step.
+Thalisse, Reverent Medium; me field Thalisse, Reverent Medium; me hand Dragon Fodder; do Dragon Fodder; to foe upkeep; me tokens 4; to foe end; to upkeep; me tokens 4
+# Double, or a fight.
+Voracious Hydra; do > 3 ~ Double; Voracious Hydra is 6/7
+Voracious Hydra; foe field Hill Giant; do > 3 ~ fights; foe grave Hill Giant; me field Voracious Hydra
+# Not for itself.
+Heroes' Podium; me field Heroes' Podium + Isamaru, Hound of Konda + Thalia, Guardian of Thraben + Hill Giant; Isamaru, Hound of Konda is 3/3; Hill Giant is 3/3
+Heroes' Podium; me field Heroes' Podium; me lib Isamaru, Hound of Konda + Forest*2; do Heroes' Podium: > 3 ~ Isamaru; me hand Isamaru, Hound of Konda
+# The next instant or sorcery only; X and the rest are copied.
+Twinferno; me hand Blaze + Shock; do > copy; do Blaze > 3 > Bob ~ No; foe life 14; do Shock > Bob; foe life 12
+# Rounded down.
+Traumatize; do > Bob; foe lib 8
+# First life, then a card, then counters, then nothing.
+Belladonna Took; me field Belladonna Took; me hand Dragon Fodder*2; do Dragon Fodder; me life 21; me hand 2; do Dragon Fodder; Belladonna Took is 3/3; me life 21; me hand 1
+# Everything on the stack is exiled; "until end of turn" ends.
+Sundial of the Infinite; me field Sundial of the Infinite; me hand Hill Giant; push Hill Giant; do Sundial of the Infinite:; me exile Hill Giant; me field Hill Giant 0
+Sundial of the Infinite; foe field Sundial of the Infinite; me field Sundial of the Infinite; to foe main; rich; wait; cannot Sundial of the Infinite
+# Not countered with its mana.
+Boseiju, Who Shelters All; poor; me field Boseiju, Who Shelters All + Mountain; me hand Volcanic Hammer; foe field Island*2; foe hand Counterspell; push Volcanic Hammer > Bob; me life 18; foe do Counterspell; foe life 17
+# The mana value whatever was paid.
+Kaervek the Merciless; me field Kaervek the Merciless; foe hand Craw Wurm; to foe main; rich; foe do Craw Wurm ~ Bob; foe life 14
+# During the untap step of the others; both bonuses.
+Murkfiend Liege; me field Murkfiend Liege + Coiling Oracle + Grizzly Bears + Hill Giant; Coiling Oracle is 3/3; Grizzly Bears is 3/3; attack; Hill Giant tapped; to foe upkeep; Grizzly Bears untapped; Hill Giant tapped
+# Besides the land for the turn.
+Walking Atlas; me field Walking Atlas; me hand Forest + Plains; do Forest; do Walking Atlas: ~ Plains; me field Plains
+# Discarding for mana while paying.
+Skirge Familiar; poor; me field Skirge Familiar + Swamp; me hand Vampire of the Dire Moon*2 + Hill Giant; do Skirge Familiar: ~ Hill; me pool B; me grave Hill Giant
+# One card however much, combat or not.
+Keen Sense; me field Prodigal Sorcerer; do > Prodigal; do Prodigal Sorcerer: > Bob ~ Yes; me hand 1
+# Its cycling triggers both.
+Magmakin Artillerist; me field Magmakin Artillerist; me hand Magmakin Artillerist; do Magmakin Artillerist: Cycling; foe life 18; me hand 1
+Magmakin Artillerist; do Magmakin Artillerist: Cycling; foe life 19; me hand 1
+# One of each kind for each player; an artifact creature can be both.
+Tragic Arrogance; me field Hill Giant + Grizzly Bears + Mind Stone; foe field Craw Wurm + Llanowar Elves + Forest; do ~ Hill ~ Mind ~ Llanowar; me field Hill Giant; me grave Grizzly Bears; me field Mind Stone; foe grave Craw Wurm; foe field Forest
+# Ten and it is over.
+Fynn, the Fangbearer; me field Fynn, the Fangbearer + Vampire of the Dire Moon + Typhoid Rats*3; attack; me won
+# Only when an opponent is the monarch as the upkeep begins.
+Queen Marchesa; do; to foe upkeep; to upkeep; to main; me tokens 0
+# The reflexive ability after the sacrifice; its tokens attack too.
+Caesar, Legion's Emperor; me field Caesar, Legion's Emperor + Grizzly Bears; to combat; attack ~ Yes ~ Grizzly ~ Soldier ~ draw; me tokens 2; me life 19
+# {C} for what was spent, at the next main phase, with a Wizard.
+# One that isn't an artifact, those before it counted.
+Ethersworn Canonist; me hand Shock + Ornithopter; do; cannot Shock; can Ornithopter
+Ethersworn Canonist; me field Ethersworn Canonist; me hand Shock*2; do Shock > Bob; cannot Shock
+# Tokens that have just come too.
+Baylen, the Haymaker; me field Baylen, the Haymaker; me hand Dragon Fodder*2; do Dragon Fodder; do Dragon Fodder; do Baylen, the Haymaker: Tap 4; Baylen, the Haymaker is 7/6
+# X stays.
+Mirrorpool; me field Mirrorpool; me hand Blaze; push Blaze > 3 > Bob; do Mirrorpool: {2}{C} ~ No; foe life 14
+Mirrorpool; me field Mirrorpool + Elvish Visionary; do Mirrorpool: {4}{C} > Elvish; me tokens 1; me hand 1
+# Lethal or not, once for each time.
+Ripjaw Raptor; me field Ripjaw Raptor; me hand Blaze; do Blaze > 5 > Ripjaw; me hand 1; me grave Ripjaw Raptor
+# Life lost, for the opponents' only.
+Blood Seeker; foe field Blood Seeker; me hand Hill Giant; do Hill Giant ~ Yes; me life 19
+# Tapped without a Treefolk; 1 damage for the others.
+Murmuring Bosk; me hand Treefolk Harbinger; do ~ Yes; Murmuring Bosk untapped
+Murmuring Bosk; me hand Hill Giant; do; Murmuring Bosk tapped
+Murmuring Bosk; poor; me field Murmuring Bosk; me hand Savannah Lions; do Savannah Lions; me life 19
+# Compared as it resolves.
+Cosmos Elixir; me field Cosmos Elixir; to foe upkeep; me life 22; to foe end; me hand 0
+# Before the Hydra, whatever becomes of it.
+Genesis Hydra; me lib Hill Giant + Forest*2; foe hand Counterspell; push Genesis Hydra > 4; foe do Counterspell ~ Hill; me field Hill Giant; me grave Genesis Hydra; me lib 17
+# The search also when nothing was destroyed.
+Volatile Fault; me field Volatile Fault; foe field Darksteel Citadel; foe lib Forest*4; do Volatile Fault: {1} > Darksteel; me tokens 1; foe field Darksteel Citadel
+# As much as was dealt, lethal or not.
+Hornet Nest; me field Hornet Nest; me hand Blaze; do Blaze > 7 > Hornet; me tokens 7
+# Neither dealt to nor by it, in combat.
+Fog Bank; foe field Fog Bank; me field Hill Giant; clash; foe field Fog Bank; foe life 20
+Fog Bank; foe field Fog Bank; me hand Shock; do Shock > Fog; foe grave Fog Bank
+# Lands too; until the end of the next turn, at their cost.
+Inspired Tinkering; me lib Forest + Shock*2; do; do Forest; me tokens 3; to foe upkeep; to upkeep; to main; rich; do Shock > Bob; foe life 18
+# Right then, once a turn; exiled afterwards.
+Emet-Selch of the Third Seat; me field Emet-Selch of the Third Seat; me grave Lava Spike*2; me hand Shock; do Shock > Bob ~ Lava ~ Yes ~ Bob; foe life 15; me exile Lava Spike 1
+# X as it resolves; both with a commander, lands first.
+# One Angel at any end step, though it came later.
+Valkyrie Harbinger; me hand Healing Salve*2; do Healing Salve > life > Ann; do Healing Salve > life > Ann; do; to foe upkeep; me tokens 1
+Valkyrie Harbinger; me hand Healing Salve; do Healing Salve > life > Ann; do; to foe upkeep; me tokens 0
+# The first land, tapped.
+Clifftop Lookout; me lib Forest + Hill Giant + Shock; do; Forest tapped; me lib 17
+# One for each.
+Dazzling Angel; me field Dazzling Angel; me hand Dragon Fodder; do Dragon Fodder; me life 22
+# Everything else is Food, as it dies too.
+Ygra, Eater of All; me field Ygra, Eater of All; foe field Hill Giant; me hand Murder; do Murder > Hill; Ygra, Eater of All is 8/8
+Ygra, Eater of All; me field Ygra, Eater of All + Hill Giant; do Hill Giant: {2}; me life 23; Ygra, Eater of All is 8/8
+# Face up; two cards for one's own hand.
+Sire of Stagnation; me field Sire of Stagnation; foe hand Forest; to foe main; foe do Forest; me hand 2; foe lib 12
+# The colours spent.
+# The value of {C} at the next main phase.
+Mana Sculpt; poor; me field Prodigal Sorcerer + Island*3 + Mountain; me hand Shock; push Shock > Bob; do > Shock; me grave Shock; to main2; me pool C
