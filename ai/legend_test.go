@@ -1,6 +1,7 @@
 package ai
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/anthonybishopric/mtgweb/data"
@@ -24,5 +25,14 @@ func TestKeepsLegend(t *testing.T) {
 		if a := instinct(g, g.D); a.Picks[0] != old {
 			t.Errorf("keeps number %d and not %d", a.Picks[0], old)
 		}
+	}
+}
+
+// The computer keeps the order of its abilities, which costs it no time.
+func TestKeepsOrder(t *testing.T) {
+	d := &engine.Decision{Kind: "choose", Why: "order", Min: 2, Max: 2, Options: []engine.Option{{Label: "One"}, {Label: "Two"}}}
+	a := (&Player{}).Decide(&engine.Game{S: &engine.State{}, D: d}, true)
+	if !slices.Equal(a.Picks, []int{0, 1}) {
+		t.Fatalf("it answers %v", a.Picks)
 	}
 }

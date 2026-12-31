@@ -3949,7 +3949,7 @@ Raise the Past; me grave Grizzly Bears + Genesis Hydra + Hill Giant + Walking Ba
 Celestine, the Living Saint; me field Celestine, the Living Saint; me grave Grizzly Bears + Hill Giant; me hand Healing Salve + Shock; do Healing Salve > life > Ann; do Shock > Ann; to foe upkeep ~ Grizzly; me field Grizzly Bears
 # With X as it was chosen, before the spell.
 Kozilek's Unsealing; me field Kozilek's Unsealing; me hand Hill Giant; do Hill Giant; me tokens 2
-Kozilek's Unsealing; me field Kozilek's Unsealing; me hand Genesis Hydra; foe hand Counterspell; push Genesis Hydra > 5; foe do Counterspell; me hand 3
+Kozilek's Unsealing; me field Kozilek's Unsealing; me hand Genesis Hydra; foe hand Counterspell; push Genesis Hydra > 5 > Genesis & Kozilek; foe do Counterspell; me hand 3
 # None is fine; one of the sacrificed can be among those returned.
 Lich-Knights' Conquest; me field Mind Stone + Ornithopter; me grave Hill Giant; do ~ Ornithopter ~ Hill; me field Ornithopter; me field Mind Stone
 Lich-Knights' Conquest; me field Mind Stone; me grave Hill Giant; do; me field Mind Stone; me grave Hill Giant

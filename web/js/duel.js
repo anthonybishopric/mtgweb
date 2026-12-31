@@ -872,10 +872,9 @@ export function duel(root, gameId, { onLeave, watch, title }) {
     const same = new Set(d.options.map(o => o.ref && o.ref.k + o.ref.i)).size < d.options.length; // such as how much of the damage one target gets
     const onTable = !same && d.options.every(o => o.ref && (o.ref.k !== 'c' || shown(o.ref.i)));
     if (d.why === 'order') {
-      d.options.forEach((o, i) => $.buttons.append(button((picked.includes(i) ? picked.indexOf(i) + 1 + '. ' : '') + o.label, () => pick(i), picked.includes(i) ? '.main' : '')));
-      const b = button('Done', () => answer({ picks: picked }), '.main');
-      b.disabled = picked.length < d.min;
-      $.buttons.append(b);
+      d.options.forEach((o, i) => $.buttons.append(button((picked.includes(i) ? picked.indexOf(i) + 1 + '. ' : '') + o.label, () => pick(i), (picked.includes(i) ? '.main' : '') + (o.ref ? '' : '.rank'))));
+      // Those not picked follow as they are listed.
+      $.buttons.append(button(picked.length ? 'Done' : 'Keep this order', () => answer({ picks: [...picked, ...d.options.map((_, i) => i).filter(i => !picked.includes(i))] }), '.main'));
     } else if (onTable && d.options.length) {
       d.options.forEach((o, i) => mark(o.ref, picked.includes(i) || d.kind === 'attack' && o.n === 1, d.harm && d.why === 'target'));
       if (d.kind !== 'attack') {
@@ -970,6 +969,10 @@ export function duel(root, gameId, { onLeave, watch, title }) {
     }
     if (picked.includes(i)) picked = picked.filter(x => x !== i);
     else if (picked.length < d.max) picked = [...picked, i];
+    if (d.why === 'order' && !d.options[i].ref && picked.length === d.max - 1) { // abilities, and only one is left
+      answer({ picks: [...picked, ...d.options.map((_, i) => i).filter(i => !picked.includes(i))] });
+      return;
+    }
     ask();
   }
 

@@ -1985,6 +1985,71 @@ func (it *Item) aims() (out []Ref) {
 	return
 }
 
+// does is the ability that a waiting trigger runs, if it is one of a card.
+func (g *Game) does(it *Item) *Ability {
+	d, exec := g.DB.Get(it.Def), it.Exec
+	if it.TKey != "" {
+		exec = d.trigger(it.TKey).Exec
+	}
+	if exec == "" {
+		return nil
+	}
+	return d.Ability(exec)
+}
+
+// orderTriggers lets a player choose how their triggers go on the stack, if there
+// are different ones. The question lists them the way they will resolve, which is
+// the other way round. Several of the same ability stay together.
+func (g *Game) orderTriggers(w []Item) {
+	if len(w) < 2 || g.Agent != nil && g.pos >= len(g.ans) { // a simulation keeps them as they are
+		return
+	}
+	type kind struct{ def, key, exec, text string }
+	var kinds []kind
+	group := map[kind][]Item{}
+	var rest []Item // what has no legal target will not get there
+	for _, it := range slices.Backward(w) {
+		if a := g.does(&it); a != nil && !g.aimable(it.Ctrl, it.Src.I, a, &it) {
+			rest = append(rest, it)
+			continue
+		}
+		k := kind{it.Def, it.TKey, it.Exec, it.Text}
+		if group[k] == nil {
+			kinds = append(kinds, k)
+		}
+		group[k] = append(group[k], it)
+	}
+	n := len(kinds)
+	if n < 2 || g.pos < len(g.ans) && len(g.ans[g.pos].Picks) != n { // the latter in a game saved before this was asked
+		return
+	}
+	d := Decision{Player: w[0].Ctrl, Kind: "choose", Why: "order", Prompt: "Which of your abilities should resolve first?", Min: n, Max: n}
+	for _, k := range kinds {
+		it := group[k][0]
+		name := g.name(it.Src.I)
+		l := g.saying(&rctx{src: it.Src, you: it.Ctrl, def: g.DB.Get(it.Def), it: &it})
+		if l == "" {
+			l = it.Text
+		} else if !strings.Contains(l, name) {
+			l = name + ": " + l
+		}
+		if m := len(group[k]); m > 1 {
+			l += fmt.Sprintf(" (%d times)", m)
+		}
+		d.Options = append(d.Options, Option{Label: l})
+	}
+	picks := g.ask(d).Picks
+	if slices.IsSorted(picks) {
+		return // as they were
+	}
+	var out []Item
+	for _, i := range picks {
+		out = append(out, group[kinds[i]]...)
+	}
+	slices.Reverse(out)
+	copy(w, append(rest, out...))
+}
+
 // stackTriggers puts waiting triggers on the stack, the active player's first.
 func (g *Game) stackTriggers() {
 	s := g.S
@@ -2006,12 +2071,16 @@ func (g *Game) stackTriggers() {
 	slices.SortStableFunc(w, func(a, b Item) int {
 		return cmp.Or((a.Ctrl-s.Active+n)%n-(b.Ctrl-s.Active+n)%n, late(a)-late(b))
 	})
-	for _, it := range w {
-		exec := it.Exec
-		if it.TKey != "" {
-			exec = g.DB.Get(it.Def).trigger(it.TKey).Exec
+	for i := 0; i < len(w); {
+		j := i + 1
+		for j < len(w) && w[j].Ctrl == w[i].Ctrl {
+			j++
 		}
-		if exec != "" && !g.tryParts(&it, g.DB.Get(it.Def).Ability(exec)) {
+		g.orderTriggers(w[i:j])
+		i = j
+	}
+	for _, it := range w {
+		if a := g.does(&it); a != nil && !g.tryParts(&it, a) {
 			continue // no legal target
 		}
 		g.push(it)

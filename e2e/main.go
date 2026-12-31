@@ -851,6 +851,7 @@ func people(addr string) {
 		fail("the game is not slow")
 	}
 	shot("absent")
+	order()
 	for i, n := range []string{"Serra Angel", "Delver of Secrets", "Fuss", "Invasion of Zendikar", "Cut", "Bonecrusher Giant"} {
 		js(`(async()=>{const c=await import('/js/cards.js'),u=await import('/js/util.js');await c.fetchFaces(["` + n + `"]);window.test?.close();window.test=u.dialog(c.cardButton("` + n + `",{},"R"))})()`)
 		wait(`document.querySelector('dialog .card b')?.textContent==="` + n + `"`)
@@ -860,6 +861,30 @@ func people(addr string) {
 	}
 	js(`window.test.close()`)
 	wording()
+}
+
+// order looks at a question that takes much setting up in a game: which of several
+// abilities goes first.
+func order() {
+	js(`(()=>{const s=sockets.findLast(s=>s.readyState===1&&s.url.includes('/game/'));
+		s.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.t!=='view'||window.sent)return;window.sent=[];s.send=x=>window.sent.push(JSON.parse(x));
+			const again=()=>{m.view.decision={seq:9999,player:m.view.you,kind:'choose',why:'order',prompt:'Which of your abilities should resolve first?',min:3,max:3,options:[
+				{label:'Impact Tremors: Whenever a creature you control enters, Impact Tremors deals 1 damage to each opponent. (2 times)'},{label:'Whenever another creature enters, Soul Warden gives you 1 life.'},{label:'Elemental Bond: Whenever a creature you control with power 3 or greater enters, draw a card.'}]};
+				s.onmessage({data:JSON.stringify(m)})};setTimeout(again,300)});
+		s.send(JSON.stringify({t:'full',seat:+(document.querySelector('.player.me')?.dataset.p||0),on:false}));s.send(JSON.stringify({t:'full',seat:1,on:false}))})()`)
+	wait(`/resolve first/.test(document.querySelector('.prompt').textContent)&&document.querySelectorAll('.rank').length===3`)
+	shot("order")
+	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+		fail("the abilities are too wide")
+	}
+	click("Elemental Bond")
+	wait(`/^1. Elemental/.test(document.querySelector('.rank.main').textContent)`)
+	click("Soul Warden") // the last goes by itself
+	wait(`window.sent.some(m=>m.t==='answer')`)
+	if got := js(`JSON.stringify(window.sent.find(m=>m.t==='answer').answer.picks)`); got != "[2,1,0]" {
+		fail("the order is %s", got)
+	}
+	js(`sockets.forEach(s=>delete s.send)`)
 }
 
 // tournament drafts with others, who are played by the computer, and plays until it is over.

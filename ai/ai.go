@@ -27,6 +27,9 @@ func (a *Player) Decide(g *engine.Game, simulate bool) engine.Answer {
 	if d.Kind == "priority" && len(g.S.Stack) > deep {
 		return engine.Answer{Picks: []int{0}}
 	}
+	if d.Why == "order" && d.Options[0].Ref == nil { // abilities, which are listed in a good order
+		return instinct(g, d)
+	}
 	if len(a.plan) > 0 {
 		next := a.plan[0]
 		a.plan = a.plan[1:]
