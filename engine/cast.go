@@ -221,7 +221,7 @@ func (g *Game) permissions(p, id int) (out []permission) {
 		if n, ok := l.P["MayPlayLimit"]; ok && m.src >= 0 && g.S.Cards[m.src].Used[m.key] >= g.amount(&l.rc, n) {
 			return false
 		}
-		if l.P.is("MayPlayWithoutManaCost") {
+		if l.P.is("MayPlayWithoutManaCost") && !g.def(id).Is("Land") {
 			m.cost = "free"
 		} else if v, ok := l.P["MayPlayAltManaCost"]; ok {
 			m.cost = v

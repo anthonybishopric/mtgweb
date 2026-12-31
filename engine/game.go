@@ -913,9 +913,10 @@ func (g *Game) sorceryTime(p int) bool {
 }
 
 func (g *Game) playLand(p, id, side int) {
+	from := g.S.Cards[id].Zone
 	g.S.Players[p].LandsLeft--
 	g.enter(id, p, enterOpts{side: side})
-	g.fire(Event{Mode: "LandPlayed", Card: refp(g.ref(id)), Player: p})
+	g.fire(Event{Mode: "LandPlayed", Card: refp(g.ref(id)), Player: p, From: from})
 }
 
 // side is the definition of one face of a card.
