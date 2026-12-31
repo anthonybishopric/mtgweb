@@ -1465,7 +1465,7 @@ func (g *Game) abilityText(id int, a *Ability) string {
 				cost = "[−" + n + "] "
 			}
 		}
-	} else if cost = costText(a.P["Cost"]); strings.Count(l, " ") < 2 { // a keyword, such as Equip
+	} else if cost = costText(a.P["Cost"]); strings.Count(l, " ") < 2 && !strings.HasSuffix(l, ".") { // a keyword, such as Equip
 		if cost, _, _ = strings.Cut(cost, ", "); strings.HasPrefix(cost, "{") && !strings.ContainsAny(l, "0123456789") {
 			return l + " " + cost
 		}

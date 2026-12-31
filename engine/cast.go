@@ -154,7 +154,33 @@ func (g *Game) kwArg(id int, d *CardDef, name string) (string, bool) {
 			return a, true
 		}
 	}
-	return "", false
+	return g.lent(id, name)
+}
+
+// lent looks for a keyword that a card would have as a spell, which has to be
+// known before it is one: with convoke, for example, more can be cast.
+func (g *Game) lent(id int, name string) (arg string, ok bool) {
+	c := &g.S.Cards[id]
+	if c.Zone == Battlefield || c.Zone == StackZone || c.Zone == NoZone {
+		return "", false
+	}
+	defer func(was *Cast, by int) { c.Cast, c.Ctrl = was, by }(c.Cast, c.Ctrl)
+	g.anyStatic("Continuous", func(l *live) bool {
+		add := l.P["AddKeyword"]
+		if !strings.Contains(add, name) || !zoneIn(l.P["AffectedZone"], StackZone) || zoneIn(l.P["AffectedZone"], c.Zone) {
+			return false
+		}
+		if c.Cast = (&Cast{By: c.Ctrl, From: c.Zone}); !g.about(l, "Affected", g.ref(id)) {
+			return false
+		}
+		for _, k := range splitKW(add) {
+			if n, a, _ := strings.Cut(k, ":"); n == name {
+				arg, ok = a, true
+			}
+		}
+		return ok
+	})
+	return
 }
 
 // costOf reads a cost that may say "its mana cost".
@@ -310,6 +336,14 @@ func altNames(g *Game, id int, d *CardDef) (out []string) {
 	for _, e := range g.Chars(id).Extra {
 		if n, _, _ := strings.Cut(strings.TrimPrefix(e.Def, "kw:"), ":"); e.K == "K" && hasAlt(n) && !slices.Contains(out, n) {
 			out = append(out, n)
+		}
+	}
+	for _, n := range []string{"Blitz", "Emerge", "Freerunning", "Prowl"} { // those that other cards give to spells
+		if arg, ok := g.lent(id, n); ok && !slices.Contains(out, n) {
+			_, of, _ := strings.Cut(arg, ":")
+			if of == "" || g.actOK(of, act{id: id, d: d, kind: "Spell", by: g.S.Cards[id].Owner}, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner}) {
+				out = append(out, n)
+			}
 		}
 	}
 	return
@@ -685,7 +719,26 @@ func (g *Game) castableNow(p, id int, w way) bool {
 	if w.How == "Overload" || w.How == "Bestow" || strings.HasPrefix(d.Key, "facedown") {
 		return true
 	}
-	return d.Spell == nil || g.targetable(p, id, d.Spell, d.Is("Instant") || d.Is("Sorcery"))
+	if d.Spell == nil || g.targetable(p, id, d.Spell, d.Is("Instant") || d.Is("Sorcery")) {
+		return true
+	}
+	card := &g.S.Cards[id]
+	defer func(was *Cast) { card.Cast = was }(card.Cast)
+	for _, o := range g.optCosts(p, id, d) { // it may have other targets if more is paid
+		text, _, _ := strings.Cut(o.cost, "|")
+		var x Cost
+		if o.cost != "" {
+			var err error
+			if x, err = d.costOf(text); err != nil {
+				continue
+			}
+		}
+		card.Cast = &Cast{Opts: []string{o.name}}
+		if g.canPay(p, id, c.plus(x), &spend{id: id, d: d, w: w}) && g.targetable(p, id, d.Spell, true) {
+			return true
+		}
+	}
+	return false
 }
 
 // alternates lists the affordable choices of "as an additional cost, do this or

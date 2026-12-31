@@ -150,7 +150,7 @@ Doubling Season; me field Doubling Season; me hand Raise the Alarm + Ajani Goldm
 Hardened Scales; me field Hardened Scales + Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill Giant; Hill Giant counters P1P1 2
 Tireless Provisioner; me field Tireless Provisioner; me hand Forest; do Forest ~ Treasure; me field Treasure Token
 Tireless Provisioner; me field Tireless Provisioner; me hand Forest; do Forest ~ Food; me field Food Token
-Phyrexian Tower; poor; me field Phyrexian Tower + Memnite; do Phyrexian Tower: Add {B} ~ Memnite; me pool BB; me grave Memnite
+Phyrexian Tower; poor; me field Phyrexian Tower + Memnite; do Phyrexian Tower: {T}, sacrifice ~ Memnite; me pool BB; me grave Memnite
 Buried Ruin; me field Buried Ruin; me grave Sol Ring + Shock; do Buried Ruin: {2} > Sol Ring; me hand Sol Ring; me grave Buried Ruin
 Idol of Oblivion; me field Idol of Oblivion; me hand Raise the Alarm; cannot Idol of Oblivion: {T}: Draw; do Raise the Alarm; do Idol of Oblivion: {T}; me hand 1
 Idol of Oblivion; me field Idol of Oblivion; do Idol of Oblivion: {8}; me field Eldrazi Token; Eldrazi Token is 10/10

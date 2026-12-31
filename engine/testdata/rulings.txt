@@ -1018,3 +1018,246 @@ Castle Garenbrig; poor; me field Castle Garenbrig + Forest*4; me hand Grizzly Be
 Castle Garenbrig; poor; me field Castle Garenbrig + Forest*4; me hand Grizzly Bears + Giant Growth; do Castle Garenbrig: {2}{G}{G}; do Grizzly Bears; me pool +GGGG; cannot Giant Growth
 Food Chain; poor; me field Food Chain + Hill Giant; me hand Divination + Air Elemental; do Food Chain: ~ blue ~ blue ~ blue ~ blue ~ blue; me pool +UUUUU; cannot Divination; do Air Elemental; me field Air Elemental
 Geosurge; poor; me field Mountain*4; me hand Geosurge + Shock + Hill Giant; do Geosurge; cannot Shock; can Hill Giant; to combat; me pool none
+# The two sacrifices, and a card for each creature that died with it.
+Liliana, Dreadhorde General; foe field Grizzly Bears*2 + Hill Giant; do; do Liliana, Dreadhorde General: [−4] ~ Grizzly ~ Bears; foe field Hill Giant
+Liliana, Dreadhorde General; me hand Liliana, Dreadhorde General + Murder; me field Hill Giant; do Liliana; do Murder > Hill Giant; me hand 1
+# It resolves also if the artifact is countered.
+Sai, Master Thopterist; me field Sai, Master Thopterist; me hand Sol Ring + Counterspell; push Sol Ring; do Counterspell > Sol Ring; me tokens 1
+# All damage of the combat, and as many Inklings.
+Inkshield; me hand Inkshield; foe field Hill Giant; to foe main; wait; rich; do Inkshield; clash; me life 20; me tokens 3
+# Every Elf, whoever has it.
+Priest of Titania; poor; me field Priest of Titania + Llanowar Elves; foe field Llanowar Elves; do Priest of Titania: ; me pool GGG
+# An artifact that has just come can be tapped, and the Construct counts itself.
+Urza, Lord High Artificer; do; me tokens 1; Construct Token is 1/1
+Urza, Lord High Artificer; me field Urza, Lord High Artificer; me hand Darksteel Myr; do Darksteel Myr; do Urza, Lord High Artificer: Tap an; Darksteel Myr tapped
+# It returns as an enchantment, and each lifelinker counts by itself.
+Enduring Tenacity; me field Enduring Tenacity; me hand Murder; do Murder > Enduring; me field Enduring Tenacity
+Enduring Tenacity; me field Enduring Tenacity + Soul Warden; me hand Raise the Alarm; do Raise the Alarm; foe life 18
+Enduring Curiosity; me field Enduring Curiosity + Grizzly Bears; attack; me hand 2
+Enduring Curiosity; me field Enduring Curiosity; me hand Murder; do Murder > Enduring; me field Enduring Curiosity
+# No spells from elsewhere, but lands and abilities.
+Drannith Magistrate; foe field Drannith Magistrate; me field Crucible of Worlds; me grave Faithless Looting + Forest; cannot Faithless Looting; can Forest
+# A land and a creature, green, and no spell. Blood Moon leaves it a creature.
+Dryad Arbor; me hand Dryad Arbor + Island; do Dryad Arbor; cannot Island; Dryad Arbor is 1/1
+Dryad Arbor; me field Dryad Arbor + Glorious Anthem + Blood Moon; Dryad Arbor is 2/2
+# Islands that come later too, and those that are only called so by their type.
+High Tide; poor; me field Island; me hand High Tide + Tropical Island; do High Tide; do Tropical Island; do Tropical Island: Add {U}; me pool UU
+# One land at most.
+Springbloom Druid; me field Forest*3; me lib Island*4; do ~ Yes ~ Forest ~ Island ~ Island; me field Island 2; me grave Forest 1
+# One more combat, and only the first time.
+Aurelia, the Warleader; me field Aurelia, the Warleader; attack; foe life 14
+# Flying that comes later stays.
+Colossus Hammer; me field Colossus Hammer + Air Elemental; me hand Jump; do Colossus Hammer: > Air; Air Elemental lacks Flying; Air Elemental is 14/14; do Jump > Air; Air Elemental has Flying
+# Loss of life by an opponent, damage included.
+Bloodthirsty Conqueror; me field Bloodthirsty Conqueror; me hand Shock; do Shock > Bob; me life 22
+# One Food more, whatever kind the tokens are, and however many.
+Peregrin Took; me field Peregrin Took; me hand Raise the Alarm; do Raise the Alarm; me tokens 3
+Peregrin Took; me field Peregrin Took; me hand Tireless Tracker + Forest; do Tireless Tracker; do Forest; me tokens 2
+Peregrin Took; me field Peregrin Took + Sol Ring; me hand Raise the Alarm*2; do Raise the Alarm; do Raise the Alarm; cannot Food Token: Sacrifice three
+# Twice for each of them.
+The Wind Crystal; me field The Wind Crystal; me hand Healing Salve; do Healing Salve ~ gain > Ann; me life 26
+# Spells already cast are safe, and creatures can still be cast.
+Ranger-Captain of Eos; me field Ranger-Captain of Eos; foe hand Shock + Memnite; to foe main; wait; rich; do Ranger-Captain of Eos: ; cannot Shock
+Ranger-Captain of Eos; me lib Hangarback Walker*0 + Llanowar Elves + Hill Giant; do ~ Yes ~ Llanowar; me hand Llanowar Elves
+# A 1/1 token if it was paid for, also if the first is gone, and none if it was countered.
+Coruscation Mage; do ~ Yes; me tokens 1; me field Coruscation Mage 2
+Coruscation Mage; do ~ No; me tokens 0
+Coruscation Mage; me hand Coruscation Mage + Counterspell; push Coruscation Mage > Yes; do Counterspell > Coruscation; me tokens 0
+Coruscation Mage; me field Coruscation Mage; me hand Shock + Counterspell; push Shock > Bob; do Counterspell > Shock; foe life 18
+# With six lands any color, and the lands keep what they had.
+The World Tree; poor; me field The World Tree + Forest*5; me hand Divination; can Divination
+The World Tree; poor; me field The World Tree + Forest*4; me hand Divination; cannot Divination
+# The copies are cast at once, and the cards stay in exile.
+Mizzix's Mastery; me grave Shock; do > Shock ~ Shock ~ Bob; foe life 18; me exile Shock; me exile Mizzix's Mastery
+# A card also without a target.
+Yawgmoth, Thran Physician; me field Yawgmoth, Thran Physician + Grizzly Bears; foe field Hill Giant; do Yawgmoth, Thran Physician: Pay 1 > Hill; me hand 1; me life 19; Hill Giant is 2/2
+Yawgmoth, Thran Physician; me field Yawgmoth, Thran Physician + Grizzly Bears; do Yawgmoth, Thran Physician: Pay 1; me hand 1
+# It resolves also if the spell is countered.
+Talrand, Sky Summoner; me field Talrand, Sky Summoner; me hand Shock + Counterspell; push Shock > Bob; do Counterspell > Shock; me tokens 2
+# Spells at any time, but no abilities.
+High Fae Trickster; me field High Fae Trickster + Blackblade Reforged; me hand Hill Giant; to combat; rich; can Hill Giant; cannot Blackblade Reforged:
+# One more {C} however many, and lands are colorless creatures.
+Forsaken Monument; poor; me field Forsaken Monument + Sol Ring; do Sol Ring: ; me pool CCC
+Forsaken Monument; me field Forsaken Monument + Darksteel Myr; me hand Sol Ring; Darksteel Myr is 2/3; do Sol Ring; me life 22
+# Once for each card drawn, and the card comes also if the spell is countered.
+Niv-Mizzet, Parun; me field Niv-Mizzet, Parun; me hand Divination; do Divination ~ Bob ~ Bob ~ Bob; foe life 17; me hand 3
+Niv-Mizzet, Parun; me hand Niv-Mizzet, Parun + Counterspell; push Niv-Mizzet, Parun; do Counterspell > Niv; me field Niv-Mizzet, Parun
+# As much as it was dealt.
+Brash Taunter; me field Brash Taunter; me hand Lightning Bolt; do Lightning Bolt > Brash; foe life 17
+Brash Taunter; me field Brash Taunter; foe field Hill Giant; do Brash Taunter: > Hill; foe life 17; Hill Giant damage 1
+# By type, not by name.
+Urza's Tower; poor; me field Urza's Tower + Urza's Mine + Urza's Power Plant; do Urza's Tower: ; me pool CCC
+Urza's Tower; poor; me field Urza's Tower + Urza's Mine; do Urza's Tower: ; me pool C
+# They come tapped, whatever they say.
+Splendid Reclamation; me grave Sacred Foundry + Forest + Grizzly Bears; do ~ No; Sacred Foundry tapped; Forest tapped; me grave Grizzly Bears; me life 20
+# The second spell of the turn, and a counter only for a nonland card.
+Ledger Shredder; me hand Ledger Shredder + Shock; me lib Forest*0 + Hill Giant; do Ledger Shredder; do Shock > Bob; me grave Hill Giant; Ledger Shredder is 2/4
+Ledger Shredder; me hand Ledger Shredder + Shock; me lib Forest; do Ledger Shredder; do Shock > Bob; me grave Forest; Ledger Shredder is 1/3
+# As many as there are Dragons as it resolves.
+Dragon Tempest; me field Dragon Tempest + Dragon Hatchling; me hand Shivan Dragon; do Shivan Dragon ~ Bob; foe life 18; Shivan Dragon has Haste
+# Bargained, a cheap one is cast at once.
+Beseech the Mirror; me field Sol Ring; me lib Hill Giant; do ~ Yes ~ Hill ~ Yes; me grave Sol Ring; me field Hill Giant
+Beseech the Mirror; me lib Hill Giant; do ~ Hill; me hand Hill Giant
+# All lands go if there are fewer than two others.
+Lotus Field; me field Forest; do; me field Lotus Field 0; me field Forest 0
+Lotus Field; me field Forest*2; do ~ Forest ~ Forest; me field Lotus Field; me grave Forest 2; Lotus Field tapped
+# Kicked it takes any nonland permanent.
+Tear Asunder; foe field Hill Giant; do > Yes > Hill Giant; foe exile Hill Giant
+Tear Asunder; poor; me field Forest*2; foe field Hill Giant; cannot Tear Asunder
+# A copy of an artifact with X, or of a copy.
+The Mycosynth Gardens; me field The Mycosynth Gardens + Sol Ring; do The Mycosynth Gardens: {X} > 1; cannot The Mycosynth Gardens:
+# Each neither greater nor equal does not evolve, and counters count.
+Gyre Sage; me field Gyre Sage; me hand Walking Ballista*2; do Walking Ballista > 2; Gyre Sage counters P1P1 1; do Walking Ballista > 1; Gyre Sage counters P1P1 1
+Gyre Sage; me field Gyre Sage; me hand Raise the Alarm + Hill Giant + Murder; do Raise the Alarm; Gyre Sage counters P1P1 0; do Hill Giant; Gyre Sage counters P1P1 1
+# Abilities, but no attacks.
+Thousand-Year Elixir; me field Thousand-Year Elixir; me hand Llanowar Elves; do Llanowar Elves; can Llanowar Elves: Add; attack; foe life 20
+# Twice the loss, but not twice the damage.
+Bloodletter of Aclazotz; me field Bloodletter of Aclazotz; me hand Shock; do Shock > Bob; foe life 16
+Bloodletter of Aclazotz; me field Bloodletter of Aclazotz; me hand Lightning Helix; do Lightning Helix > Bob; foe life 14; me life 23
+# The top three: one to hand, one on the bottom, one to play this turn.
+Expressive Iteration; me lib Forest + Island + Swamp; do ~ Forest ~ Island; me hand Forest; me lib Swamp 0
+# An additional time for small creatures, but not for large ones.
+Delney, Streetwise Lookout; me field Delney, Streetwise Lookout; me hand Elvish Visionary; do Elvish Visionary; me hand 2
+Delney, Streetwise Lookout; me field Delney, Streetwise Lookout + Glorious Anthem*2; me hand Elvish Visionary; do Elvish Visionary; me hand 1
+Delney, Streetwise Lookout; me field Delney, Streetwise Lookout; foe field Hill Giant; clash; foe life 18
+# Three times as much, and nine times with two of them.
+Fiery Emancipation; me field Fiery Emancipation*2; me hand Shock; do Shock > Bob; foe life 2
+City on Fire; me field City on Fire; me hand Shock; do Shock > Bob; foe life 14
+# The search comes also if the land stays, but not if the land is its own target.
+Ghost Quarter; me field Ghost Quarter; foe field Darksteel Citadel; foe lib Forest; do Ghost Quarter: {T}, > Darksteel Citadel ~ Yes ~ Forest; foe field Forest; foe field Darksteel Citadel
+# Without another opponent there are no tokens.
+Blade of Selves; me field Blade of Selves + Hill Giant; do Blade of Selves: > Hill; attack; me tokens 0; foe life 17
+# The highest among artifacts only.
+Padeem, Consul of Innovation; me field Padeem, Consul of Innovation + Sol Ring; foe field Craw Wurm; to upkeep; me hand 1
+Padeem, Consul of Innovation; me field Padeem, Consul of Innovation + Sol Ring; foe field Mind Stone; to upkeep; me hand 0
+# Five of them if kicked, which do what the creature does.
+Rite of Replication; me field Elvish Visionary; do > Yes > Elvish; me tokens 5; me hand 5
+Rite of Replication; me field Elvish Visionary; do > No > Elvish; me tokens 1
+# A Spirit gets a counter once it is back.
+Essence Flux; me field Selfless Spirit; do > Selfless; Selfless Spirit counters P1P1 1
+Essence Flux; me field Grizzly Bears; do > Grizzly; Grizzly Bears counters P1P1 0
+# Any counter, one's own Aura or any Equipment.
+Kodama of the West Tree; me field Kodama of the West Tree + Grizzly Bears; me hand Battlegrowth; Grizzly Bears lacks Trample; do Battlegrowth > Grizzly; Grizzly Bears has Trample
+# Another artifact that died with it can come back.
+Myr Retriever; me field Myr Retriever + Darksteel Relic*0 + Steel Overseer; me hand Damnation; do Damnation ~ Steel; me hand Steel Overseer
+# It comes back only once it was there.
+Rancor; me field Grizzly Bears; me hand Rancor + Murder; push Rancor > Grizzly; do Murder > Grizzly; me grave Rancor
+Rancor; me field Grizzly Bears; me hand Rancor + Murder; do Rancor > Grizzly; do Murder > Grizzly; me hand Rancor
+# Only for a land that is played.
+Burgeoning; me field Burgeoning; me hand Plains*2; foe hand Forest; to foe main; foe do Forest ~ Yes ~ Plains; me field Plains 1
+# Seven Plains, itself not among them.
+Emeria, the Sky Ruin; me field Emeria, the Sky Ruin + Plains*7; me grave Hill Giant; to upkeep ~ Yes; me field Hill Giant
+Emeria, the Sky Ruin; me field Emeria, the Sky Ruin + Plains*6; me grave Hill Giant; to upkeep; me grave Hill Giant
+# With mana, life or both.
+Dismember; poor; me field Swamp; foe field Hill Giant; do > Hill; me life 16; foe grave Hill Giant
+# The card comes also if the enchantment is countered.
+Mesa Enchantress; me field Mesa Enchantress; me hand Glorious Anthem + Counterspell; push Glorious Anthem ~ Yes; do Counterspell > Glorious ~ Yes; me hand 1
+# Other Elves get the bonus, and all are counted.
+Elvish Archdruid; poor; me field Elvish Archdruid + Llanowar Elves; Elvish Archdruid is 2/2; Llanowar Elves is 2/2; do Elvish Archdruid: ; me pool GG
+# In the order of the text.
+Archon of Cruelty; foe field Hill Giant; foe hand Shock; do; foe grave Hill Giant; foe grave Shock; foe life 17; me life 23; me hand 1
+# Once, however many lands went.
+The Gitrog Monster; me field The Gitrog Monster; me hand Faithless Looting; me lib Forest*4; do Faithless Looting ~ Forest ~ Forest; me hand 1
+# Everyone keeps one creature with a counter.
+Promise of Loyalty; me field Hill Giant; foe field Grizzly Bears*2; do; me field Hill Giant; foe field Grizzly Bears; foe grave Grizzly Bears; Hill Giant counters VOW 1
+# Each artifact that dies with it, for one that costs less.
+Scrap Trawler; me field Scrap Trawler + Steel Overseer; me grave Memnite; me hand Damnation; do Damnation ~ Steel ~ Memnite; me hand 2
+# Spells without mana are countered.
+Boromir, Warden of the Tower; me field Boromir, Warden of the Tower; foe hand Memnite; to foe main; foe do Memnite; foe grave Memnite
+# Any counter gives the ability.
+Rishkar, Peema Renegade; me field Grizzly Bears; do ~ Grizzly ~ Rishkar; Rishkar, Peema Renegade is 3/3; Grizzly Bears is 3/3; can Grizzly Bears: Add
+# One card for each creature that hits.
+Reconnaissance Mission; me field Reconnaissance Mission + Grizzly Bears*2; attack ~ Yes; me hand 2
+# The power as it enters.
+Temur Ascendancy; me field Temur Ascendancy + Glorious Anthem; me hand Hill Giant; do Hill Giant ~ Yes; me hand 1; Hill Giant has Haste
+# Once for each combat.
+Thopter Spy Network; me field Thopter Spy Network + Steel Overseer*2; attack; me hand 1; to upkeep; me tokens 1
+# Not for itself, and not for what comes with it.
+Metallic Mimic; me hand Metallic Mimic + Grizzly Bears; do Metallic Mimic ~ Bear; do Grizzly Bears; Grizzly Bears is 3/3; Metallic Mimic is 2/1
+# For each of the Elementals and for itself.
+Omnath, Locus of Rage; me field Omnath, Locus of Rage; me hand Forest + Damnation; do Forest; me tokens 1; do Damnation ~ Bob ~ Bob; foe life 14
+# X is chosen for the target there is.
+Disembowel; foe field Hill Giant; do > 4 > Hill Giant; foe grave Hill Giant
+Disembowel; poor; me field Swamp*4; foe field Hill Giant; cannot Disembowel
+Disembowel; poor; me field Swamp*5; foe field Hill Giant; can Disembowel
+Deepfire Elemental; me field Deepfire Elemental; foe field Hill Giant; do Deepfire Elemental: > 4 > Hill Giant; foe grave Hill Giant
+Detonate; foe field Mind Stone; do > 2 > Mind; foe grave Mind Stone; foe life 18
+Justiciar's Portal; me field Grizzly Bears; do > Grizzly; Grizzly Bears has First Strike
+# With at least one of each the tower and the mine give more.
+Urza's Mine; poor; me field Urza's Tower + Urza's Mine + Urza's Power Plant; do Urza's Mine: ; me pool CC
+# If the offer is taken the opponent searches too, and one more for each who did.
+Tempt with Discovery; me lib Forest*3; foe lib Island*3; do ~ Yes ~ Forest ~ Island; me field Forest 2; foe field Island 1
+Tempt with Discovery; me lib Forest*3; foe lib Island*3; do ~ No ~ Forest; me field Forest 1; foe field Island 0
+# A copy of a land, with what it does as it enters, or itself untapped without any mana.
+Vesuva; me field Temple of Mystery; do ~ Yes ~ Temple; me field Temple of Mystery; Vesuva tapped
+Vesuva; me field Forest; do ~ No; Vesuva untapped; cannot Vesuva:
+# Generic mana only, and the card comes also if the spell is countered.
+Archmage of Runes; me field Archmage of Runes; me hand Shock + Counterspell; push Shock > Bob; do Counterspell > Shock; me hand 2
+# One card for each opponent who drew.
+Cut a Deal; do; foe hand 1; me hand 1
+# The cost that splices is paid, and the text is added, but the card stays in hand.
+Desperate Ritual; poor; me field Mountain*2; me hand Desperate Ritual*2; do; me pool RRR; me hand Desperate Ritual
+Desperate Ritual; poor; me field Mountain*4; me hand Desperate Ritual*2; do ~ Desperate; me pool RRRRRR; me hand Desperate Ritual
+# Twice as much of each, and four times with two of them.
+Alhammarret's Archive; me field Alhammarret's Archive; me hand Healing Salve + Divination; do Healing Salve ~ gain > Ann; me life 26; do Divination; me hand 4
+Alhammarret's Archive; me field Alhammarret's Archive; to foe main; to main; me hand 1
+# Improvise, once for each artifact.
+Archway of Innovation; poor; me field Archway of Innovation + Island*2 + Darksteel Myr*2; me hand Divination; do Archway of Innovation: {U}; can Divination
+# A name is chosen as it resolves, and six cards go first.
+Demonic Consultation; me lib Forest*3 + Swamp*6; do ~ Forest; me hand Forest; me exile Swamp 6
+# Commanders that are creatures.
+Bastion Protector; me field Bastion Protector; me commander Isamaru, Hound of Konda; do Isamaru; Isamaru, Hound of Konda is 4/4; Isamaru, Hound of Konda has Indestructible
+Bastion Protector; me field Bastion Protector + Grizzly Bears; Grizzly Bears is 2/2
+# Any untapped Myr, those that have just come too.
+Myr Battlesphere; me field Myr Battlesphere; me hand Alpha Myr; do Alpha Myr; attack ~ Yes ~ 1; Alpha Myr tapped; foe life 14
+Myr Battlesphere; do; me tokens 4
+# Poison instead of life lost, and counters on creatures.
+Blightsteel Colossus; me field Blightsteel Colossus; attack; foe life 20
+Blightsteel Colossus; me hand Blightsteel Colossus*0 + Faithless Looting; me lib Blightsteel Colossus*2; do Faithless Looting ~ Blightsteel; me grave Blightsteel Colossus 0
+# Life the first time, seventh from the top. The second wins, also when the first was countered.
+Approach of the Second Sun; me lib Forest*9; do; me life 27; me lib Approach of the Second Sun
+Approach of the Second Sun; me lib Forest*3; do; me life 27
+# The first time it attacks it gets one, too.
+Moraug, Fury of Akoum; me field Moraug, Fury of Akoum; attack; foe life 13
+Moraug, Fury of Akoum; me field Moraug, Fury of Akoum; me hand Forest; do Forest; to combat; foe life 20; attack; foe life 13
+# Any lands, up to five.
+Peregrine Drake; me field Forest*3; do Forest: ; do Forest: ; do Peregrine Drake ~ Forest ~ Forest ~ Forest; Forest untapped
+# The Aura goes instead of the creature, which keeps no damage.
+Bear Umbra; me field Hill Giant; me hand Bear Umbra + Murder; do Bear Umbra > Hill; do Murder > Hill; me field Hill Giant; me grave Bear Umbra; Hill Giant is 3/3
+Bear Umbra; me field Hill Giant; me hand Bear Umbra + Damnation; do Bear Umbra > Hill; do Damnation; me field Hill Giant; me grave Bear Umbra
+Bear Umbra; me field Hill Giant + Forest; do > Hill; do Forest: ; attack; Forest untapped; foe life 15
+# X is 0, and three is the most.
+Unearth; me grave Hangarback Walker + Air Elemental + Grizzly Bears; do > Grizzly; me field Grizzly Bears
+Unearth; me grave Air Elemental; cannot Unearth (
+# Everyone finds a land, and not without the target.
+Field of Ruin; me field Field of Ruin; foe field Ancient Tomb; me lib Forest; foe lib Island; do Field of Ruin: {2} > Ancient Tomb ~ Yes ~ Forest ~ Island; me field Forest; foe field Island; foe grave Ancient Tomb
+# Its power once the counter is on it, and the tokens do not attack.
+Krenko, Tin Street Kingpin; me field Krenko, Tin Street Kingpin; attack; me tokens 2; foe life 18
+# It costs less for artifacts, legends and Sagas, but once for each.
+Excalibur, Sword of Eden; poor; me field Mind Stone + Isamaru, Hound of Konda + Forest*9; me hand Excalibur, Sword of Eden; can Excalibur
+Excalibur, Sword of Eden; poor; me field Mind Stone + Isamaru, Hound of Konda + Forest*7; me hand Excalibur, Sword of Eden; cannot Excalibur
+# Lands and artifacts stay, and nothing saves the rest.
+All Is Dust; me field Forest + Sol Ring + Hill Giant; foe field Darksteel Myr + Air Elemental + Glorious Anthem; do; me field Forest; me field Sol Ring; me grave Hill Giant; foe field Darksteel Myr; foe grave Air Elemental; foe grave Glorious Anthem
+# The counter is a cost.
+Devoted Druid; me field Devoted Druid; do Devoted Druid: Add; do Devoted Druid: Put a; do Devoted Druid: Add; do Devoted Druid: Put a; me grave Devoted Druid
+Devoted Druid; me field Devoted Druid + Glorious Anthem; do Devoted Druid: Add; do Devoted Druid: Put a; Devoted Druid is 0/2; Devoted Druid untapped
+# An artifact or a creature.
+Teleportation Circle; me field Teleportation Circle + Elvish Visionary; to end ~ Elvish; me hand 1
+# Exactly one of the three.
+Restoration Magic; poor; me field Plains + Hill Giant; do > hexproof > Hill; Hill Giant has Hexproof
+# With two basic lands it comes untapped.
+Abandoned Air Temple; me field Plains; do; Abandoned Air Temple untapped
+Abandoned Air Temple; me field Sacred Foundry; do; Abandoned Air Temple tapped
+# Convoke, improvise, affinity, delve and blitz that other cards give count before the spell is cast.
+Chief Engineer; poor; me field Chief Engineer + Hill Giant*3; me hand Darksteel Ingot; do Darksteel Ingot; me field Darksteel Ingot; Hill Giant tapped
+Chief Engineer; poor; me field Chief Engineer + Hill Giant*3; me hand Divination; cannot Divination
+Mycosynth Golem; poor; me field Mycosynth Golem + Darksteel Relic*3 + Forest; me hand Steel Overseer; can Steel Overseer
+Teval, Arbiter of Virtue; poor; me field Teval, Arbiter of Virtue + Island; me grave Shock*2; me hand Divination; do Divination; me hand 2; me life 17
+Inspiring Statuary; poor; me field Inspiring Statuary + Island + Darksteel Relic*2; me hand Divination; can Divination
+Henzie "Toolbox" Torre; poor; me field Henzie "Toolbox" Torre + Mountain*5; me hand Hill Giant; do blitz; to end; me grave Hill Giant; me hand 1
+Hunting Velociraptor; me field Hunting Velociraptor; me hand Hunting Velociraptor; attack; do prowl
+# X in what a trigger asks for is chosen as it resolves.
+Flameblast Dragon; me field Flameblast Dragon; attack ~ Bob ~ Yes ~ 4; foe life 11
+Hero of Leina Tower; me field Hero of Leina Tower; me hand Giant Growth; do Giant Growth > Hero ~ Yes ~ 3; Hero of Leina Tower counters P1P1 3
+Halo Forager; me grave Shock; do ~ Yes ~ 1 ~ Shock ~ Bob; foe life 18
+Numa, Joraga Chieftain; poor; me field Numa, Joraga Chieftain + Forest*4; to combat ~ Yes ~ 2 ~ Numa; Numa, Joraga Chieftain is 4/4

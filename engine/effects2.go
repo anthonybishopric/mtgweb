@@ -88,7 +88,7 @@ func init() {
 		}
 		for _, p := range g.players(rc, a, "You") {
 			opts := names(a.P["ChooseFromList"])
-			if opts == nil {
+			if len(opts) == 0 {
 				opts = g.cardNames(p, a.P.or("ValidCards", "Card"), rc)
 			}
 			if len(opts) > 0 {

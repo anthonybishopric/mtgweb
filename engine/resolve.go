@@ -154,7 +154,18 @@ func (g *Game) resolveTop() {
 	}
 	if len(it.Parts) > 0 && it.Kind == "trigger" {
 		if a := d.Ability(it.Parts[0].Key); a.Kind == "AB" && a.P.has("Cost") && a.P["Cost"] != "0" {
-			ok, paid := g.offer(it.Ctrl, it.Src.I, a.P["Cost"], d.Name+": pay "+costText(a.P["Cost"])+"?")
+			prompt := d.Name + ": pay " + costText(a.P["Cost"]) + "?"
+			var ok bool
+			var paid []Ref
+			if a.Cost.hasX(d) && g.S.Cards[it.Src.I].X == 0 { // X is chosen now
+				sp := &spend{id: it.Src.I, d: g.def(it.Src.I), a: a}
+				if ok = g.canPay(it.Ctrl, it.Src.I, a.Cost.withX(0), sp) && g.yes(it.Ctrl, "pay", prompt, it.Src, false); ok {
+					it.X = g.chooseX(it.Ctrl, it.Src, a.Cost, sp, false, func(c Cost) Cost { return c })
+					paid = g.pay(it.Ctrl, it.Src.I, a.Cost.withX(it.X), false, sp)
+				}
+			} else {
+				ok, paid = g.offer(it.Ctrl, it.Src.I, a.P["Cost"], prompt)
+			}
 			if !ok {
 				return
 			}
@@ -194,6 +205,10 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		o := enterOpts{side: c.Side, as: c.As, down: c.Down, tapped: it.Cast != nil && it.Cast.How == "Sneak"}
 		if _, own := d.kwArg("Suspend"); it.Cast != nil && it.Cast.How == "Suspend" && !own { // it was only given suspend
 			o.fx = append(o.fx, Effect{Until: "perm", By: it.Ctrl, KW: Haste})
+		}
+		if _, own := d.kwArg("Blitz"); it.Cast != nil && it.Cast.How == "Blitz" && !own { // another card gave it that
+			_, text, extra := splitKeywords("Blitz:0")
+			o.fx = append(o.fx, Effect{Until: "perm", By: it.Ctrl, Text: text, Grants: extra})
 		}
 		for _, x := range it.Paid { // what was exiled to cast it is "the exiled card"
 			if x.K == "c" && g.S.Cards[x.I].Zone == Exile && g.S.Cards[x.I].Z == x.Z+1 {

@@ -2590,6 +2590,17 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 				}
 				got = append(got, g.ref(id))
 				g.moved(rc, a, g.ref(id), was[i])
+				if to == Battlefield && a.P["Defined"] == "Remembered" && !a.P.is("RememberChanged") { // what follows is about the card as it is now
+					g.memo(rc, func(m []Ref) []Ref {
+						m = slices.Clone(m)
+						for k := range m {
+							if m[k].K == "c" && m[k].I == id {
+								m[k] = g.ref(id)
+							}
+						}
+						return m
+					})
+				}
 			}
 		}
 	}

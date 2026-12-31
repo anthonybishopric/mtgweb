@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"regexp"
 	"runtime/debug"
 	"slices"
 	"strconv"
@@ -1225,6 +1226,36 @@ func (g *Game) inPhases(list string) bool {
 	return false
 }
 
+// aimedByX finds comparisons with X in what an ability may target.
+var aimedByX = regexp.MustCompile(`(EQ|LE|GE|LT|GT)X\b`)
+
+// xCost is the cost that an X in an ability's text is chosen for.
+func xCost(a *Ability) Cost {
+	if a.Kind == "SP" {
+		return Cost{Mana: a.Def.Cost, Parts: a.Cost.Parts}
+	}
+	return a.Cost
+}
+
+// targetableX reports whether there is an X that can be paid for and gives an
+// ability something to target, as with "target creature with mana value X".
+func (g *Game) targetableX(p, id int, a *Ability, c Cost, need string) bool {
+	sp := &spend{id: id, d: g.def(id)}
+	if a.Kind != "SP" {
+		sp.a = a
+	}
+	for x := range 30 {
+		if !g.canPay(p, id, g.adjust(p, id, sp.d, sp.a, c.withX(x), nil), sp) {
+			break
+		}
+		rc := &rctx{src: g.ref(id), you: p, def: a.Def, it: &Item{Src: g.ref(id), Ctrl: p, X: x}}
+		if len(g.legalTargets(rc, a)) >= g.amount(rc, need) {
+			return true
+		}
+	}
+	return false
+}
+
 // targetable reports whether every required target of an ability has a candidate.
 func (g *Game) targetable(p, id int, a *Ability, required bool) bool {
 	rc := &rctx{src: g.ref(id), you: p, def: a.Def}
@@ -1243,7 +1274,14 @@ func (g *Game) targetable(p, id int, a *Ability, required bool) bool {
 			if _, err := strconv.Atoi(need); err != nil && a.Cost.hasX(a.Def) {
 				continue
 			}
-			if need != "0" && len(g.legalTargets(rc, a)) < g.amount(rc, need) {
+			if need == "0" {
+				continue
+			}
+			if c := xCost(a); aimedByX.MatchString(a.P["ValidTgts"]) && c.hasX(a.Def) { // what it can target depends on X
+				if !g.targetableX(p, id, a, c, need) {
+					return false
+				}
+			} else if len(g.legalTargets(rc, a)) < g.amount(rc, need) {
 				return false
 			}
 		}
