@@ -584,6 +584,12 @@ export function duel(root, gameId, { onLeave }) {
     for (let i = 0; i < events.length; i++) {
       const e = events[i];
       if (e.m === 'Turn') {
+        // What was done last, such as playing a land, is seen before the next turn begins.
+        if (view && events.slice(0, i).some(x => x.m === 'ChangesZone')) {
+          const { active, turn, phase } = view.state;
+          layout({ ...v, decision: null, state: { ...v.state, active, turn, phase } });
+          await pause(queue.length > 2 ? 250 : 650);
+        }
         banner(e.p === me ? 'Your turn' : v.state.players[e.p].name + "'s turn");
         looked = -1;
         turnTo(e.p, true);
@@ -743,7 +749,7 @@ export function duel(root, gameId, { onLeave }) {
     $.elsewhere.hidden = !here;
     $.middle.classList.toggle('asking', here);
     // More than fits in a line lies over the table instead of pushing the cards aside.
-    $.strip.classList.toggle('tall', here && ($.prompt.textContent + $.buttons.textContent).length > 110);
+    $.strip.classList.toggle('tall', here && ($.prompt.textContent + $.buttons.textContent).length - (decision.text?.length || 0) > 110);
   }
 
   /** Marks the names of opponents out of sight who have something that can be chosen. */
@@ -755,6 +761,14 @@ export function duel(root, gameId, { onLeave }) {
       r.chip.classList.toggle('harm', !!can && (can === r.bar || can.classList.contains('harm')));
       r.chip.setAttribute('aria-pressed', p === inFront());
     }
+  }
+
+  /** What the ability that asks says, for a question that does not say so itself. All of it shows at a tap, and its card when held. */
+  function reason(d) {
+    if (!d.text) return [];
+    const e = h('small.reason', { title: d.text, onclick: () => { e.classList.toggle('open'); drawLines(); } }, ...symbols(d.text));
+    previewOn(e, () => faceOf(view?.state.cards[d.src?.i]));
+    return [e];
   }
 
   function question() {
@@ -778,7 +792,7 @@ export function duel(root, gameId, { onLeave }) {
       else if (view && !view.state.over && pace === 'long' && view.waiting !== me) $.buttons.append(button('Leave for now', pause, '.leave'));
       return;
     }
-    $.prompt.replaceChildren(...symbols(d.prompt));
+    $.prompt.replaceChildren(...symbols(d.prompt), ...reason(d));
     if (d.kind === 'mulligan') {
       $.buttons.append(button('Keep', () => answer({ picks: [0] }), '.main'), button(d.options[1].label, () => answer({ picks: [1] })));
       return;

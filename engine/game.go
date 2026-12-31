@@ -31,6 +31,7 @@ type Decision struct {
 	Why     string   `json:"why,omitempty"`
 	Prompt  string   `json:"prompt"`
 	Source  *Ref     `json:"src,omitempty"`
+	Text    string   `json:"text,omitempty"` // the ability that asks, for a person
 	Options []Option `json:"options"`
 	Cant    []Cant   `json:"cant,omitempty"` // what there would be to choose besides, for the player to see
 	Min     int      `json:"min"`
@@ -85,6 +86,7 @@ type Game struct {
 	actor    int             // who is putting counters on things
 	busy     map[string]bool // the replacement effects being applied
 	now      *Item           // what is resolving
+	asking   *rctx           // the part of a spell or ability that is being chosen for or carried out
 	asked    int             // who made the last choice while it did, plus one
 	bared    map[int]bool    // the cards that it has revealed to both players
 	found    bool            // what is moving was found by searching its owner's library
@@ -247,6 +249,7 @@ func (g *Game) ask(d Decision) Answer {
 		}
 		return a
 	}
+	g.explain(&d)
 	g.D = &d
 	panic(needAnswer{})
 }
@@ -441,7 +444,7 @@ func (g *Game) SetFull(p int, on bool) {
 // step does one indivisible piece of the game.
 func (g *Game) step() {
 	s := g.S
-	g.now, g.busy = nil, nil
+	g.now, g.busy, g.asking = nil, nil, nil
 	if s.Setup > 0 {
 		g.openingHand()
 		return
@@ -1457,6 +1460,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		}
 		return
 	}
+	defer func(was *rctx) { g.asking = was }(g.asking)
 	for ; a != nil; a = a.Sub {
 		part := Part{Key: a.Key}
 		it.Parts = append(it.Parts, part)
@@ -1464,6 +1468,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 			continue
 		}
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: it, part: len(it.Parts) - 1}
+		g.asking = rc
 		lo, hi := g.amount(rc, a.P.or("TargetMin", "1")), g.amount(rc, a.P.or("TargetMax", "1"))
 		cand := g.legalTargets(rc, a)
 		who := it.Ctrl
