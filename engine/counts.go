@@ -15,7 +15,7 @@ var kept = map[string]bool{}
 func init() {
 	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget
 		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime Investigated DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
-		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks TurnFaceUp`) {
+		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks TurnFaceUp Equip MilledOnce`) {
 		kept[m] = true
 	}
 }

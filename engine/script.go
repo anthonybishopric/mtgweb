@@ -123,6 +123,12 @@ func parseCost(s string) (Cost, error) {
 			if (k == "RemoveAnyCounter" || strings.HasPrefix(k, "PutCardToLib")) && len(f) > 2 {
 				part.Filter += "/" + f[2] // the last field is what it is removed from
 			}
+			if k == "SubCounter" && len(f) > 2 && !isSelf(f[2]) && len(f) < 5 {
+				part.Kind, part.Filter = "RemoveAnyCounter", part.Filter+"/"+f[2]
+			}
+			if k == "AddCounter" && len(f) > 2 && !isSelf(f[2]) {
+				part.Filter += "/" + f[2] // or put on
+			}
 			if part.N == "OriginalHost" {
 				part.N, part.Filter = "1", "OriginalHost"
 			} else if k == "Exert" || k == "Unattach" {

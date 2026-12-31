@@ -280,25 +280,22 @@ func (g *Game) runParts(it *Item, from int) {
 			}
 		}
 		if u, ok := a.P["UnlessCost"]; ok {
-			times, paid := 1, 0
-			if t, ok := a.P["UnlessTimes"]; ok {
-				times = g.amount(rc, t)
+			paid := false
+			if t, ok := a.P["UnlessTimes"]; ok { // all of it at once, since a part of it does not help
+				u = timesCost(u, g.amount(rc, t))
 			}
 			for _, r := range g.defined(rc, a.P.or("UnlessPayer", ternary(a.API == "Counter", "TargetedController", "You"))) {
-				for r.K == "p" && paid < times {
+				if r.K == "p" && !paid {
 					if _, isVar := g.rcDef(rc).SVars[u]; isVar || u == "X" {
 						u = fmt.Sprint(g.amount(rc, u))
 					}
 					ok, gave := g.offer(r.I, it.Src.I, u, g.name(it.Src.I)+": pay "+costText(u)+"?")
-					if !ok {
-						break
-					}
-					if paid++; len(gave) > 0 {
+					if paid = ok; len(gave) > 0 {
 						it.Paid = gave
 					}
 				}
 			}
-			ok := paid > 0
+			ok := paid
 			if ok != a.P.is("UnlessSwitched") {
 				if w := a.P["UnlessResolveSubs"]; w == "WhenPaid" && !ok || w == "WhenNotPaid" && ok {
 					return // the rest of the chain depends on it
@@ -310,12 +307,6 @@ func (g *Game) runParts(it *Item, from int) {
 					e.run(g, rc, a)
 				}
 				return
-			}
-			if times > 1 { // once for each time it was not paid, or was
-				n := ternary(a.P.is("UnlessSwitched"), paid, times)
-				for range max(0, n-1) {
-					e.run(g, rc, a)
-				}
 			}
 		}
 		if a.P.is("ForgetOtherTargets") {

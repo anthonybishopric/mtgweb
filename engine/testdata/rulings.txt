@@ -58,3 +58,119 @@ Reanimate; me grave Clone; foe field Hill Giant; do > Clone ~ Yes ~ Hill Giant; 
 Cyclonic Rift; foe field Slippery Bogle; me field Grizzly Bears; do overload; foe field Slippery Bogle 0; me field Grizzly Bears
 # Creatures that come later are not affected.
 Toxic Deluge; me field Hill Giant; me hand Grizzly Bears; do > 2; do Grizzly Bears; Hill Giant is 1/1; Grizzly Bears is 2/2; me life 18
+# Haste is gone as soon as the boots are elsewhere.
+Swiftfoot Boots; me field Swiftfoot Boots + Hill Giant + Air Elemental; do Equip > Hill Giant; Hill Giant has Haste; do Equip > Air Elemental; Hill Giant lacks Haste; Air Elemental has Hexproof
+# The search may be declined.
+Path to Exile; foe field Grizzly Bears; foe lib Forest; do > Grizzly Bears ~ No; foe field Forest 0; foe exile Grizzly Bears
+# The life is lost before what triggers as the creature comes.
+Reanimate; foe grave Soul Warden; me field Soul Warden; do > Soul Warden; me life 20
+# Any commander will do, also somebody else's.
+Deflecting Swat; poor; me field Mountain; foe commander Isamaru, Hound of Konda; cannot Deflecting Swat
+# If new targets are chosen, they must be legal.
+Deflecting Swat; me field Hill Giant; foe field Grizzly Bears; me hand Murder; push Murder > Grizzly Bears; do Deflecting Swat > Murder ~ Hill Giant; me grave Hill Giant; foe field Grizzly Bears
+# Each land is a Swamp and makes {B}, and keeps its other abilities.
+Urborg, Tomb of Yawgmoth; poor; me field Urborg, Tomb of Yawgmoth + Forest; me hand Vampire Lacerator + Llanowar Elves; can Vampire Lacerator; can Llanowar Elves
+Urborg, Tomb of Yawgmoth; poor; foe field Urborg, Tomb of Yawgmoth; me field Wastes; me hand Vampire Lacerator; can Vampire Lacerator
+Yavimaya, Cradle of Growth; poor; me field Yavimaya, Cradle of Growth + Swamp; me hand Vampire Lacerator + Llanowar Elves; can Vampire Lacerator; can Llanowar Elves
+# Under Magus of the Moon it is a Mountain that turns nothing into Swamps, whichever came first.
+Urborg, Tomb of Yawgmoth; poor; me field Urborg, Tomb of Yawgmoth + Magus of the Moon + Forest; me hand Vampire Lacerator + Raging Goblin; cannot Vampire Lacerator; can Raging Goblin
+Urborg, Tomb of Yawgmoth; poor; me field Magus of the Moon + Urborg, Tomb of Yawgmoth + Forest; me hand Vampire Lacerator + Raging Goblin; cannot Vampire Lacerator; can Raging Goblin
+# Land cards elsewhere are no Swamps, nor Forests.
+Urborg, Tomb of Yawgmoth; me field Urborg, Tomb of Yawgmoth; me lib Wastes; me hand Farseek; do Farseek; me field Wastes 0
+Yavimaya, Cradle of Growth; me field Yavimaya, Cradle of Growth; me lib Wastes; me hand Nature's Lore; do Nature's Lore; me field Wastes 0
+# Without a target it cannot be discarded.
+Boseiju, Who Endures; foe field Forest; cannot discard this
+Boseiju, Who Endures; foe field Sol Ring; push discard this > Sol Ring; me grave Boseiju, Who Endures
+# It is not basic, but it is a Forest and a Plains.
+Temple Garden; me lib Temple Garden; me hand Rampant Growth; do Rampant Growth; me field Temple Garden 0
+Temple Garden; me lib Temple Garden; me hand Farseek; do Farseek ~ Temple Garden ~ No; Temple Garden tapped
+# The power counts as it resolves, the last one if it is gone.
+Esper Sentinel; poor; me field Esper Sentinel; foe hand Lightning Bolt; foe field Mountain*2; me lib Forest; foe do Bolt > Ann ~ No; me hand 1
+# It looks for a land type, on lands that are not basic too.
+Dragonskull Summit; me field Stomping Ground; do; Dragonskull Summit untapped
+Dragonskull Summit; me field Breeding Pool; do; Dragonskull Summit tapped
+Glacial Fortress; me field Watery Grave; do; Glacial Fortress untapped
+Glacial Fortress; me field Blood Crypt; do; Glacial Fortress tapped
+Drowned Catacomb; me field Blood Crypt; do; Drowned Catacomb untapped
+Drowned Catacomb; me field Temple Garden; do; Drowned Catacomb tapped
+Rootbound Crag; me field Temple Garden; do; Rootbound Crag untapped
+Rootbound Crag; me field Watery Grave; do; Rootbound Crag tapped
+Sunpetal Grove; me field Hallowed Fountain; do; Sunpetal Grove untapped
+Sunpetal Grove; me field Steam Vents; do; Sunpetal Grove tapped
+# Lands gain no types from it.
+Chromatic Lantern; poor; me field Chromatic Lantern + Wastes; me hand Savannah Lions; can Savannah Lions
+Chromatic Lantern; me field Chromatic Lantern + Wastes; me hand Dragonskull Summit; do Dragonskull Summit; Dragonskull Summit tapped
+# These lands are not basic, so they do not help each other.
+Sunken Hollow; me field Sunken Hollow + Smoldering Marsh; do; Sunken Hollow tapped
+Sunken Hollow; me field Island + Swamp; do; Sunken Hollow untapped
+# It triggers however the land becomes tapped.
+City of Brass; me field City of Brass; me hand Icy Manipulator; do Icy; do Icy > City of Brass; me life 19
+City of Brass; poor; me field City of Brass; me hand Savannah Lions; do Savannah Lions; me life 19
+# The first ability draws one card, and needs a creature with power 4 or greater.
+Garruk's Uprising; me field Air Elemental*3; do; me hand 1
+Garruk's Uprising; me field Hill Giant; do; me hand 0
+# What changes the power of a creature that enters counts for the last ability.
+Garruk's Uprising; me field Garruk's Uprising + Glorious Anthem; me hand Hill Giant; do Hill Giant; me hand 1
+Garruk's Uprising; me field Garruk's Uprising + Air Elemental; me hand Clone; do Clone ~ Yes ~ Air Elemental; me hand 1
+# Once it has triggered, removing the creature does not stop the draw.
+Garruk's Uprising; me field Garruk's Uprising; me hand Air Elemental + Murder; push Air Elemental; pass; do Murder > Air Elemental; me hand 1
+# Without a legal target no life is lost, but for one with indestructible it is.
+Feed the Swarm; foe field Grizzly Bears; me hand Swords to Plowshares; push Feed the Swarm > Grizzly Bears; do Swords > Grizzly Bears; me life 20
+Feed the Swarm; foe field Darksteel Myr; do > Darksteel Myr; me life 17; foe field Darksteel Myr
+# X is 0 on the battlefield.
+Feed the Swarm; foe field Hangarback Walker; foe field Glorious Anthem; do > Hangarback Walker; me life 20
+# The lands need not be one's own.
+Frantic Search; me lib Shock*2; me field Forest; foe field Island; do; me grave Shock 2; me hand 0
+# Protection from everything prevents damage and forbids targets, not attacks or effects without a target.
+The One Ring; me field Command Tower; foe field Command Tower; foe hand Price of Progress; do The One Ring; foe do Price of Progress; me life 20; foe life 18
+The One Ring; me hand Shock; do The One Ring; cannot Shock > Ann
+# It is exiled however it leaves the stack.
+Faithless Looting; me grave Faithless Looting; me lib Shock*2; do Faithless Looting; me exile Faithless Looting
+Faithless Looting; me grave Faithless Looting; me hand Counterspell; push Faithless Looting; do Counterspell > Faithless Looting; me exile Faithless Looting
+# It must keep to the time a sorcery may be cast.
+Faithless Looting; me grave Faithless Looting; me hand Shock; push Shock > Bob; cannot Faithless Looting
+Mystic Remora; me field Mystic Remora; to upkeep ~ No; me field Mystic Remora 0
+# The cards in hand count as it resolves.
+Jeska's Will; poor; me field Mountain*3; foe hand Shock*4; do > Add {R} > Bob; me pool RRRR
+# With any commander, both.
+Jeska's Will; me commander Isamaru, Hound of Konda; foe hand Shock; me lib Shock*2; do Isamaru; do Jeska > Add {R} & Exile > Bob; me exile Shock 2
+# Each attacking creature costs, and two of them add up.
+Propaganda; poor; foe field Propaganda; me field Grizzly Bears + Plains; attack; foe life 20
+Propaganda; poor; foe field Propaganda; me field Grizzly Bears + Plains*2; attack ~ Yes; foe life 18
+Propaganda; poor; foe field Propaganda*2; me field Grizzly Bears + Plains*3; attack; foe life 20
+# The damage is part of the ability for mana, and dealt by a colorless source.
+Shivan Reef; poor; me field Shivan Reef; me hand Raging Goblin; push Raging Goblin; me life 19
+Shivan Reef; poor; me field Shivan Reef; me hand Sol Ring; push Sol Ring; me life 20
+# A nonbasic land becomes a Mountain that can only make {R}, without its other abilities.
+Blood Moon; poor; me field Blood Moon + Savannah; me hand Savannah Lions + Raging Goblin; cannot Savannah Lions; can Raging Goblin
+Blood Moon; poor; me field Blood Moon + City of Brass; me hand Savannah Lions + Raging Goblin; cannot Savannah Lions; do Raging Goblin; me life 20
+Blood Moon; me field Blood Moon + Mutavault; cannot Mutavault: {1}
+Spreading Seas; poor; me field Spreading Seas + Island*2 + City of Brass; me hand Savannah Lions + Spreading Seas; do Spreading Seas > City of Brass; cannot City of Brass: Add {W}
+# It keeps the abilities that other effects give it.
+Blood Moon; poor; me field Blood Moon + Chromatic Lantern + City of Brass; me hand Savannah Lions; can Savannah Lions
+# What it does as it enters is lost before that, too.
+Blood Moon; me field Blood Moon; me hand Temple of Malice; do Temple of Malice; Temple of Malice untapped
+Blood Moon; me field Blood Moon; me hand Blood Crypt; do Blood Crypt; Blood Crypt untapped; me life 20
+# A Saga without chapters is not sacrificed.
+Blood Moon; me field Urza's Saga; do; to main; to foe main; to main; to foe main; me field Urza's Saga
+# The enchanted permanent loses all its abilities.
+Song of the Dryads; me field Prodigal Sorcerer; do > Prodigal Sorcerer; cannot Prodigal Sorcerer: {T}
+Song of the Dryads; me field Hill Giant + Glorious Anthem; Hill Giant is 4/4; do > Glorious Anthem; Hill Giant is 3/3
+Song of the Dryads; me field Hill Giant + Fervor; Hill Giant has Haste; do > Fervor; Hill Giant lacks Haste
+# What makes lands of creatures comes first, whichever is older.
+Ashaya, Soul of the Wild; poor; me field Blood Moon + Glorious Anthem + Ashaya, Soul of the Wild + Llanowar Elves; can Llanowar Elves: Add {R}; cannot Llanowar Elves: Add {G}
+Ashaya, Soul of the Wild; poor; me field Glorious Anthem + Ashaya, Soul of the Wild + Llanowar Elves + Blood Moon; can Llanowar Elves: Add {R}; cannot Llanowar Elves: Add {G}
+# Mountains are Plains also if something else makes Mountains of them.
+Conversion; poor; me field Conversion + Blood Moon + Mutavault; me hand Savannah Lions; can Savannah Lions
+Life and Limb; me field Life and Limb + Yavimaya, Cradle of Growth + Wastes; Wastes is 1/1
+# With Blood Moon, lands keep every type that a creature gives them.
+Dryad of the Ilysian Grove; poor; me field Blood Moon + Dryad of the Ilysian Grove + Mutavault; me hand Savannah Lions; can Savannah Lions; cannot Mutavault: {1}
+# The cost is paid for each counter or not at all, and never in part.
+Mystic Remora; me field Mystic Remora + Island*3; to upkeep ~ Pay; Mystic Remora counters AGE 1; to foe main; to upkeep ~ Pay; Mystic Remora counters AGE 2
+Mystic Remora; me field Mystic Remora + Island; to upkeep ~ Pay; to foe main; to upkeep ~ Pay; me field Mystic Remora 0; Island untapped
+Glacial Chasm; me field Glacial Chasm; to upkeep ~ Pay; me life 18; to foe main; to upkeep ~ Pay; me life 14; me field Glacial Chasm
+Infernal Darkness; me field Infernal Darkness + Swamp*3; to upkeep ~ Pay; me life 19; to foe main; to upkeep ~ Pay; me life 17; me field Infernal Darkness
+Polar Kraken; me field Polar Kraken + Forest*2; to upkeep ~ Pay; me field Forest 1; to foe main; to upkeep ~ Pay; me field Polar Kraken 0; me field Forest 1
+Sheltering Ancient; me field Sheltering Ancient; foe field Grizzly Bears; to upkeep ~ Pay; Grizzly Bears is 3/3; to foe main; to upkeep ~ Pay; Grizzly Bears is 5/5; me field Sheltering Ancient
+Elephant Grass; me field Elephant Grass; to upkeep ~ Pay; me field Elephant Grass 0
+Jötun Owl Keeper; me field Jötun Owl Keeper + Savannah*3; to upkeep ~ Pay; to foe main; to upkeep ~ Pay; Jötun Owl Keeper counters AGE 2

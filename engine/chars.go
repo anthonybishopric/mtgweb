@@ -230,8 +230,8 @@ func (g *Game) lastingCtx(l *Lasting) rctx {
 
 // recompute applies continuous effects in layer order: copies, types, colours,
 // abilities, then power and toughness (characteristic-defining, set, modify and
-// counters). Dependencies between effects inside one layer are not worked out;
-// timestamps decide. Control is not a layer here: see control.
+// counters). Dependencies between effects are only worked out for types; in the
+// other layers, timestamps decide. Control is not a layer here: see control.
 func (g *Game) recompute() {
 	s := g.S
 	if len(g.ch) < len(s.Cards) {
@@ -301,9 +301,8 @@ func (g *Game) recompute() {
 	}
 	order := func() { slices.SortStableFunc(cs, func(a, b change) int { return a.ts - b.ts }) }
 	order()
-	for i := range cs {
-		g.changeTypes(&cs[i])
-	}
+	g.allTypes(cs)
+	cs = slices.DeleteFunc(cs, func(x change) bool { return !x.ready && g.silenced(&x) })
 	for i := range cs {
 		g.changeAbilities(&cs[i])
 	}
@@ -540,6 +539,93 @@ func dropCreatureTypes(l []string) []string {
 	return slices.DeleteFunc(slices.Clone(l), creatureType)
 }
 
+// silenced reports whether the permanent that an effect comes from has lost its abilities.
+func (g *Game) silenced(x *change) bool {
+	return x.l != nil && x.l.src >= 0 && g.S.Cards[x.l.src].Zone == Battlefield && g.ch[x.l.src].NoAbil
+}
+
+// typing reports whether an effect changes types or colors.
+func (x *change) typing() bool {
+	if e := x.e; e != nil {
+		return e.Gone != nil || e.Drop || e.NoLand || e.NoCard || e.NonLeg || len(e.Types) > 0 || e.Color != 0 || e.Paint
+	}
+	p := x.l.P
+	return p.has("AddType") || p.has("AddColor") || p.has("SetColor") || p.has("RemoveCreatureTypes") || p.has("RemoveLandTypes") || p.has("RemoveCardTypes") || p.has("RemoveType")
+}
+
+// allTypes applies what changes types, by timestamp, but an effect waits for
+// those that change what it applies to or whether there is such an effect
+// (rule 613.8): Blood Moon comes before a land that makes others Swamps.
+func (g *Game) allTypes(cs []change) {
+	var todo []*change
+	wide := false
+	for i := range cs {
+		if x := &cs[i]; x.typing() {
+			todo = append(todo, x)
+			wide = wide || x.l != nil && x.l.P.or("Affected", "Card.Self") != "Card.Self"
+		}
+	}
+	if len(todo) < 2 || !wide {
+		for _, x := range todo {
+			g.changeTypes(x)
+		}
+		return
+	}
+	hits := func(x change) []int { // x is a copy, for which nothing is settled
+		if g.silenced(&x) {
+			return nil
+		}
+		return g.affected(&x)
+	}
+	waits := map[*change]*change{}
+	depends := func(x, y *change) bool {
+		before, try := hits(*x), *y
+		if g.silenced(y) {
+			return false
+		}
+		type was struct {
+			id  int
+			c   Chars
+			off bool
+		}
+		var old []was
+		for _, id := range g.affected(&try) {
+			old = append(old, was{id, g.ch[id], g.off[id]})
+		}
+		g.changeTypes(&try)
+		after := hits(*x)
+		for _, o := range old {
+			if g.ch[o.id] = o.c; !o.off {
+				delete(g.off, o.id)
+			}
+		}
+		return !slices.Equal(before, after)
+	}
+	for len(todo) > 0 {
+		next := slices.IndexFunc(todo, func(x *change) bool {
+			if x.e != nil {
+				return true
+			}
+			if y := waits[x]; y != nil && slices.Contains(todo, y) {
+				return false
+			}
+			delete(waits, x)
+			for _, y := range todo {
+				if x != y && depends(x, y) {
+					waits[x] = y
+					return false
+				}
+			}
+			return true
+		})
+		x := todo[max(next, 0)] // in a circle, timestamps decide
+		todo = slices.Delete(todo, max(next, 0), max(next, 0)+1)
+		if !g.silenced(x) {
+			g.changeTypes(x)
+		}
+	}
+}
+
 func (g *Game) changeTypes(x *change) {
 	apply := func(c *Chars, drop, noCard, noLand, nonLeg bool, add []string, color uint8, paint bool) {
 		if nonLeg {
@@ -554,7 +640,11 @@ func (g *Game) changeTypes(x *change) {
 			})
 		}
 		if noLand {
-			c.Types = slices.DeleteFunc(slices.Clone(c.Types), func(t string) bool { return slices.Contains(basicTypes, t) })
+			c.Types = slices.DeleteFunc(slices.Clone(c.Types), landType)
+			if slices.ContainsFunc(add, func(t string) bool { return slices.Contains(basicTypes, t) }) {
+				// The land has the ability of its new type, and none that are printed on it (rule 305.7).
+				c.NoAbil, c.KW, c.Text, c.Extra = true, 0, nil, nil
+			}
 		}
 		for _, t := range add {
 			if slices.Contains(basicTypes, t) && !slices.Contains(c.Types, t) { // it comes with the land's ability
@@ -573,13 +663,13 @@ func (g *Game) changeTypes(x *change) {
 			c := g.alter(e.Ref.I)
 			c.Types = slices.DeleteFunc(slices.Clone(c.Types), func(t string) bool { return slices.Contains(e.Gone, t) })
 		}
-		if e.Drop || e.NoLand || e.NoCard || e.NonLeg || len(e.Types) > 0 || e.Color != 0 || e.Paint {
+		if x.typing() {
 			apply(g.alter(e.Ref.I), e.Drop, e.NoCard, e.NoLand, e.NonLeg, e.Types, e.Color, e.Paint)
 		}
 		return
 	}
 	p := x.l.P
-	if !p.has("AddType") && !p.has("AddColor") && !p.has("SetColor") && !p.has("RemoveCreatureTypes") && !p.has("RemoveLandTypes") && !p.has("RemoveCardTypes") && !p.has("RemoveType") {
+	if !x.typing() {
 		return
 	}
 	add := g.typeNames(&x.l.rc, p["AddType"])

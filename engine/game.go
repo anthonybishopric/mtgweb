@@ -971,8 +971,8 @@ func (g *Game) Actions(p int) (out []Option) {
 			if auto && a.Cost.Mana.CMC() == 0 || !zoneIn(a.P.or("ActivationZone", "Battlefield"), z) || !g.canActivate(p, id, a, slow) {
 				continue
 			}
-			cost := g.adjust(p, id, g.def(id), a, a.Cost, nil)
-			if !g.canPay(p, id, cost, &spend{id: id, d: g.def(id), a: a}) || !g.targetable(p, id, a, true) {
+			cost, sp := g.adjust(p, id, g.def(id), a, a.Cost, nil), &spend{id: id, d: g.def(id), a: a}
+			if !g.canPay(p, id, cost, sp) && len(g.insteadOf(p, id, a, nil, sp)) == 0 || !g.targetable(p, id, a, true) {
 				continue
 			}
 			k := g.abilityKey(id, a)
@@ -1254,6 +1254,33 @@ func flatten(a *Ability) (out []Part) {
 	return
 }
 
+// instead is a cost that can be paid in place of an ability's own.
+type instead struct {
+	Cost
+	text string
+}
+
+// insteadOf lists what a player can pay now rather than the cost of an ability.
+func (g *Game) insteadOf(p, id int, a *Ability, it *Item, sp *spend) (out []instead) {
+	if a.Cost.hasX(a.Def) {
+		return
+	}
+	g.eachStatic("AlternativeCost", func(l *live) {
+		if !l.P.has("ValidSA") || !g.about(l, "ValidCard", g.ref(id)) || !g.about(l, "ValidPlayer", PlayerRef(p)) ||
+			!g.actOK(l.P["ValidSA"], act{id: id, d: a.Def, a: a, kind: "Activated", by: p}, &l.rc) {
+			return
+		}
+		c, err := l.Def.costOf(l.P["Cost"])
+		if c = g.adjust(p, id, g.def(id), a, c, it); err == nil && g.canPay(p, id, c, sp) {
+			out = append(out, instead{c, "{" + l.P.or("CostDesc", l.P["Cost"]) + "}"})
+			if len(c.Parts) > 0 && !l.P.has("CostDesc") {
+				out[len(out)-1].text = costText(l.P["Cost"])
+			}
+		}
+	})
+	return
+}
+
 func (g *Game) activate(p, id int, key string) {
 	s := g.S
 	a := g.AbilityOf(id, key)
@@ -1275,6 +1302,20 @@ func (g *Game) activate(p, id int, key string) {
 		c.Used = bump(c.Used, "once:"+key)
 	}
 	cost = g.adjust(p, id, d, a, cost, &it)
+	if other := g.insteadOf(p, id, a, &it, sp); len(other) > 0 {
+		i := slices.IndexFunc(other, func(x instead) bool { return x.text == "{0}" })
+		if i < 0 && g.canPay(p, id, cost, sp) {
+			labels := []string{g.abilityText(id, a)}
+			for _, x := range other {
+				labels = append(labels, capital(x.text)+" instead")
+			}
+			if i = g.chooseN(p, "cost", d.Name+": how do you pay?", it.Src, labels); i > 0 {
+				cost = other[i-1].Cost
+			}
+		} else {
+			cost = other[max(i, 0)].Cost
+		}
+	}
 	var r receipt
 	it.Paid, r = g.payAll(p, id, cost, true, sp)
 	it.Mana = r.n

@@ -410,6 +410,29 @@ func (g *Game) flush() {
 	g.batch = nil
 	done := make([]bool, len(b))
 	for i, e := range b {
+		if e.Mode == "ChangesZone" && e.From == Library && e.To == Graveyard {
+			mill := e
+			mill.Mode, mill.Cards = "MilledAll", nil
+			for _, x := range b[i:] {
+				if x.Mode == e.Mode && x.From == e.From && x.To == e.To && x.Player == e.Player {
+					mill.Cards = append(mill.Cards, *x.Card)
+				}
+			}
+			if !slices.ContainsFunc(b[:i], func(x Event) bool {
+				return x.Mode == e.Mode && x.From == e.From && x.To == e.To && x.Player == e.Player
+			}) {
+				g.trigger(mill)
+				if mill.Text == "mill" {
+					mill.Mode = "MilledOnce"
+					g.trigger(mill)
+					for _, r := range mill.Cards {
+						x := mill
+						x.Mode, x.Card, x.Cards = "Milled", &r, nil
+						g.trigger(x)
+					}
+				}
+			}
+		}
 		if done[i] {
 			continue
 		}
@@ -434,29 +457,6 @@ func (g *Game) flush() {
 			continue
 		}
 		if e.Mode == "ChangesZone" {
-			if e.From == Library && e.To == Graveyard {
-				mill := e
-				mill.Mode, mill.Cards = "MilledAll", nil
-				for _, x := range b[i:] {
-					if x.Mode == e.Mode && x.From == e.From && x.To == e.To && x.Player == e.Player {
-						mill.Cards = append(mill.Cards, *x.Card)
-					}
-				}
-				if !slices.ContainsFunc(b[:i], func(x Event) bool {
-					return x.Mode == e.Mode && x.From == e.From && x.To == e.To && x.Player == e.Player
-				}) {
-					g.trigger(mill)
-					if mill.Text == "mill" {
-						mill.Mode = "MilledOnce"
-						g.trigger(mill)
-						for _, r := range mill.Cards {
-							x := mill
-							x.Mode, x.Card, x.Cards = "Milled", &r, nil
-							g.trigger(x)
-						}
-					}
-				}
-			}
 			group("ChangesZoneAll", func(x Event) bool { return x.From == e.From && x.To == e.To }, func(x Event) *Ref { return x.Card })
 			continue
 		}
@@ -1312,6 +1312,10 @@ func costText(s string) string {
 			out = append(out, strings.ToLower(name)+" "+rest)
 		default:
 			n, x := f[0], ""
+			if name == "SubCounter" && len(f) > 2 && strings.Contains(f[2], "/") {
+				_, who, _ := strings.Cut(f[2], "/")
+				verb += " from " + ternary(strings.HasPrefix(who, "a "), who, "a "+who)
+			}
 			if len(f) > 1 {
 				x, _, _ = strings.Cut(f[1], ".")
 				x = strings.ReplaceAll(strings.ReplaceAll(x, ";", " or "), "P1P1", "+1/+1")
@@ -1332,6 +1336,14 @@ func costText(s string) string {
 				t = strings.ReplaceAll(strings.ReplaceAll(t, " counter", " counters"), " card", " cards")
 			} else if n == "1" && !strings.Contains(verb, "life") && !strings.Contains(verb, "damage") {
 				t = strings.Replace(t, " 1 ", ternary(x != "" && strings.ContainsRune("aeiouAEIOU", rune(x[0])), " an ", " a "), 1)
+			}
+			if name == "AddCounter" && len(f) > 2 {
+				if _, who, ok := strings.Cut(f[2], "/"); ok {
+					if !strings.HasPrefix(who, "a") {
+						who = "a " + who
+					}
+					t = strings.TrimSuffix(t, "it") + who
+				}
 			}
 			out = append(out, strings.Replace(strings.Join(strings.Fields(t), " "), " an another ", " another ", 1))
 		}
@@ -1394,6 +1406,25 @@ func (g *Game) abilityText(id int, a *Ability) string {
 		cost = capital(cost) + ": "
 	}
 	return cost + strings.ReplaceAll(l, "CARDNAME", g.name(id))
+}
+
+// timesCost is a cost to be paid n times.
+func timesCost(s string, n int) string {
+	var out []string
+	for _, p := range costParts(s) {
+		kind, rest, called := strings.Cut(p, "<")
+		num, of, _ := strings.Cut(rest, "/")
+		if k, err := strconv.Atoi(p); err == nil {
+			out = append(out, strconv.Itoa(k*n))
+		} else if k, err := strconv.Atoi(strings.TrimSuffix(num, ">")); called && err == nil && !(kind == "AddCounter" && strings.Count(of, "/") > 0) {
+			out = append(out, kind+"<"+strconv.Itoa(k*n)+strings.TrimPrefix(rest, strings.TrimSuffix(num, ">")))
+		} else { // each counter can go on another permanent
+			for range n {
+				out = append(out, p)
+			}
+		}
+	}
+	return strings.Join(out, " ")
 }
 
 // offerCost asks a player to pay an optional cost and pays it.

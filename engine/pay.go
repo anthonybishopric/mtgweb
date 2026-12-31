@@ -1081,6 +1081,10 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 			if g.cmcOf(pl.Grave) < n {
 				return false
 			}
+		case "AddCounter":
+			if _, f, ok := strings.Cut(part.Filter, "/"); ok && g.countValid(rc, f, Battlefield) == 0 {
+				return false
+			}
 		case "Blight":
 			if g.countValid(rc, "Creature.YouCtrl", Battlefield) == 0 {
 				return false
@@ -1176,7 +1180,17 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 		case "SubCounter":
 			g.addCounters(src, part.Filter, -n)
 		case "AddCounter":
-			g.addCounters(src, part.Filter, n)
+			kind, f, ok := strings.Cut(part.Filter, "/")
+			if !ok {
+				g.addCounters(src, kind, n)
+				break
+			}
+			_, _, sizes := sizeCounter(kind)
+			what := ternary(sizes, strings.NewReplacer("P", "+", "M", "-").Replace(kind[:2])+"/"+strings.NewReplacer("P", "+", "M", "-").Replace(kind[2:]), strings.ToLower(kind))
+			for _, id := range pick("counter", "put a "+what+" counter on", 1, 1, kind[0] == 'M', g.matching(rc, f, Battlefield)) {
+				g.addCounters(id, kind, n)
+				paid = append(paid, g.ref(id))
+			}
 		case "Draw":
 			g.draw(p, n)
 		case "GainLife":

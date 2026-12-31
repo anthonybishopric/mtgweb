@@ -522,8 +522,12 @@ func (c *checker) cost(k Cost) {
 				c.value("valid", f)
 			}
 		case "counter":
-			if !knowsCounter(p.Filter) {
+			kind, f, ok := strings.Cut(p.Filter, "/")
+			if !knowsCounter(kind) {
 				c.bad("cost counters")
+			}
+			if ok {
+				c.value("valid", f)
 			}
 		case "anycounter":
 			if _, f, _ := strings.Cut(p.Filter, "/"); !isSelf(f) {

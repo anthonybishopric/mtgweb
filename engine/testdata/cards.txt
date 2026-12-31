@@ -560,3 +560,25 @@ Sakashima of a Thousand Faces; me field Elvish Visionary; do ~ Yes ~ Elvish; Sak
 Sakashima of a Thousand Faces; me field Hill Giant + Oran-Rief, the Vastwood; me hand Clone; do Clone ~ Yes ~ Hill Giant; do Sakashima ~ Yes ~ Clone; Sakashima of a Thousand Faces is 3/3
 Sakashima of a Thousand Faces; me field Walking Ballista; me hand Hangarback Walker; do Hangarback Walker > 2; do Sakashima ~ Yes ~ Hangarback; me grave Sakashima of a Thousand Faces
 Sakashima of a Thousand Faces; me field Grizzly Bears; me hand Giant Growth; do Giant Growth > Grizzly Bears; do Sakashima ~ Yes ~ Grizzly; Grizzly Bears is 5/5; Sakashima of a Thousand Faces is 2/2
+Ghave, Guru of Spores; me hand Ghave, Guru of Spores + Battlegrowth; me field Hill Giant; do; do Battlegrowth > Hill Giant; Hill Giant is 4/4; do Ghave, Guru of Spores: {1}, remove > Hill Giant; Hill Giant is 3/3; Ghave, Guru of Spores is 5/5; me tokens 1
+Ghave, Guru of Spores; me hand Ghave, Guru of Spores + Murder; me field Glorious Anthem + Hill Giant; do; do Ghave, Guru of Spores: {1}, remove > Ghave; me tokens 1; Ghave, Guru of Spores is 5/5
+Zameck Guildmage; me field Zameck Guildmage + Hill Giant; me hand Battlegrowth; cannot Zameck Guildmage: {G}{U}, ; do Battlegrowth > Hill Giant; Hill Giant is 4/4; do Zameck Guildmage: {G}{U}, > Hill Giant; Hill Giant is 3/3; me hand 1
+Heart of Kiran; me field Heart of Kiran; me hand Jace Beleren; do Jace Beleren; do Heart of Kiran: > Jace Beleren; Jace Beleren counters LOYALTY 2; Heart of Kiran is 4/4
+Lethal Sting; foe field Hill Giant; cannot Lethal Sting
+Lethal Sting; me field Air Elemental; foe field Hill Giant; do > Hill Giant > Air Elemental; Air Elemental is 3/3; foe grave Hill Giant
+Scarscale Ritual; me field Air Elemental; do > Air Elemental; Air Elemental is 3/3; me hand 2
+Sheltering Ancient; me field Sheltering Ancient; to upkeep ~ Pay; me field Sheltering Ancient 0
+Hatchet Bully; me field Hatchet Bully + Air Elemental; do Hatchet Bully: > Bob > Air Elemental; Air Elemental is 3/3; Hatchet Bully is 3/3; foe life 18
+Heart of Kiran; me field Heart of Kiran + Air Elemental; me hand Jace Beleren; do Jace Beleren; do Heart of Kiran: > Remove; Jace Beleren counters LOYALTY 2; Air Elemental untapped
+Heart of Kiran; me field Heart of Kiran + Air Elemental; me hand Jace Beleren; do Jace Beleren; do Heart of Kiran: > Crew > Air Elemental; Jace Beleren counters LOYALTY 3; Air Elemental tapped
+Bruenor Battlehammer; poor; me field Bruenor Battlehammer + Colossus Hammer; do Colossus Hammer: > Bruenor; Bruenor Battlehammer is 17/13; cannot Colossus Hammer:
+Forge Anew; poor; me field Forge Anew + Grizzly Bears + Colossus Hammer; to combat; do Colossus Hammer: > Grizzly Bears; Grizzly Bears is 12/12; cannot Colossus Hammer:
+Forge Anew; me grave Colossus Hammer; do; me field Colossus Hammer
+New Perspectives; poor; me field New Perspectives; me hand Forsake the Worldly*7; do Forsake the Worldly: ; me hand 7; do Forsake the Worldly: ; me hand 7
+New Perspectives; poor; me field New Perspectives; me hand Forsake the Worldly*6; cannot Forsake the Worldly:
+Raul, Trouble Shooter; me field Raul, Trouble Shooter; me lib Lava Spike; me grave Shock; do Raul; cannot Shock; do Lava Spike > Bob; foe life 17
+Raul, Trouble Shooter; me field Raul, Trouble Shooter; me lib Lava Spike; me hand Ancestral Recall; me grave Shock; do Raul; do Lava Spike > Bob; foe life 17; cannot Shock
+Tato Farmer; me field Tato Farmer + Raul, Trouble Shooter; foe lib Forest; me grave Island; do Raul; do Tato Farmer: > Forest; me field Forest; Forest tapped
+The Master, Transcendent; me field The Master, Transcendent + Raul, Trouble Shooter; foe lib Hill Giant; me grave Air Elemental; cannot The Master; do Raul; do The Master, > Hill Giant; me field Hill Giant; Hill Giant is 3/3
+The Master, Transcendent; me field The Master, Transcendent + Raul, Trouble Shooter; foe lib Air Elemental; do Raul; do The Master, > Air Elemental; Air Elemental is 3/3; Air Elemental has Flying
+Glowing One; me field Glowing One + Raul, Trouble Shooter; me lib Shock; foe lib Shock; do Raul; me life 22

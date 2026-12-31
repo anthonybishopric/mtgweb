@@ -127,7 +127,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 	case "milledThisTurn":
 		return func(g *Game, id int, _ *rctx) bool {
-			return g.past("MilledAll", func(e *Event) bool { return slices.Contains(e.Cards, g.ref(id)) }) > 0
+			return g.past("MilledOnce", func(e *Event) bool { return slices.Contains(e.Cards, g.ref(id)) }) > 0
 		}
 	case "greatestPowerControlledByCardController":
 		return func(g *Game, id int, rc *rctx) bool {
