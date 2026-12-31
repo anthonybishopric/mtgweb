@@ -88,8 +88,21 @@ A guest who signs up keeps their games, drafts and adventure.
 | `store/`, `server/` | Database, sign-in, HTTP and websockets |
 | `web/` | The page: plain ES modules, canvas and Web Animations |
 | `cmd/cube-import` | Adds a cube from CubeCobra to `data/cubes.json` |
+| `cmd/replay` | Plays logged games again to see what a change to the rules does to them |
 | `cmd/forge-import` | Turns a Forge checkout into `data/` and `web/forge-art/` |
 | `e2e/` | Plays the game in a real browser |
+
+### Logs and replays
+
+Every game keeps a log beside its state (`engine/record.go`): how it stood once the cards were dealt, with the seed of
+what is random, and every move since. A finished game can be watched again at `/replay/ID`, from **Past games** or the
+end of the game; the server plays it from the log as far as the page asks. Since cards get corrected, the same moves can
+lead elsewhere later. Each move has a checksum by which that is noticed, and about every 60 moves the whole state is
+in the log, too, from which the replay goes on. Those who played see their own side, and all sides unless the tournament
+that the game belongs to still goes on.
+
+`go run ./cmd/replay DIR` plays logs again with the engine as it is, and says which games go another way, and from which
+move. `-play 50 DIR` has the computer play some first. The admin page has the logs of the site's games.
 
 ## Constructed Commander
 
@@ -194,4 +207,5 @@ Companions are not supported. To add another cube, or bring one up to date:
     make test
     make e2e                               # a draft in Chrome; ARGS=commander for a cube, constructed, sixty, adventure, people, table, pod or pair
     GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set, SET=commander, or SET=precon
+    go run ./cmd/replay -play 50 DIR       # before a change to the rules, and without -play after it
     TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite

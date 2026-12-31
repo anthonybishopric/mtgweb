@@ -80,6 +80,8 @@ CREATE TABLE shares (
 	seat INTEGER NOT NULL,
 	UNIQUE (game, seat)
 );
+`, `
+ALTER TABLE games ADD COLUMN log BLOB; -- engine.Tape, or nothing if it began before there were any
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

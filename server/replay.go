@@ -1,0 +1,175 @@
+package server
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"log"
+	"net/http"
+	"slices"
+
+	"github.com/coder/websocket"
+
+	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/store"
+)
+
+// Replays: a finished game can be watched again by those who played it. The server
+// plays it from its log, as far as the page asks for, and shows what one side saw.
+
+// pastGame is a finished game to watch again.
+type pastGame struct {
+	openGame
+	Result string `json:"result"` // won, lost or drawn
+}
+
+// handleReplays lists a player's finished games, the latest first.
+func (s *Server) handleReplays(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	l, err := s.store.PastGames(p.ID, 40)
+	out := []pastGame{}
+	for _, x := range l {
+		var m meta
+		g, err := s.openGame(p, x)
+		if err == nil {
+			err = json.Unmarshal(x.Meta, &m)
+		}
+		if err != nil {
+			if !errors.Is(err, engine.ErrVersion) {
+				log.Printf("error: past game %s: %v", x.ID, err)
+			}
+			continue
+		}
+		var sv engine.Saved
+		json.Unmarshal(x.State, &sv)
+		v := pastGame{g, "lost"}
+		if w := sv.Base.Winner; w < 0 {
+			v.Result = "drawn"
+		} else if w == slices.Index(m.Player, p.ID) {
+			v.Result = "won"
+		}
+		out = append(out, v)
+	}
+	reply(w, out, err)
+}
+
+// open reports whether somebody may see a finished game from every side. In a
+// tournament that still goes on, others may have to play against those decks.
+func (s *Server) open(m meta) bool {
+	if m.For != "pod" || m.AI >= 0 {
+		return true
+	}
+	over := false
+	s.withPod(m.Ref, func(x *pod) (bool, error) {
+		over = x.p.Stage == "over"
+		return false, nil
+	})
+	return over
+}
+
+// adminLog is the log of a finished game as a file, for cmd/replay.
+func (s *Server) adminLog(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	id := r.PathValue("id")
+	_, _, tape, _, err := s.store.Game(id)
+	if over, e := s.store.GameOver(id); !s.isAdmin(p) || err != nil || e != nil || !over || tape == nil {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Content-Type", "application/octet-stream")
+	w.Header().Set("Content-Disposition", `attachment; filename="`+id+`.mtglog"`)
+	w.Header().Set("Cache-Control", "no-store")
+	w.Write(tape)
+}
+
+// replayMove is what the page needs to know of a move to find its way.
+type replayMove struct {
+	Turn  int  `json:"t,omitempty"` // which begins with it
+	Quiet bool `json:"q,omitempty"`
+}
+
+func (s *Server) handleReplay(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	mb, _, tape, _, err := s.store.Game(r.PathValue("id"))
+	if errors.Is(err, store.ErrNotFound) {
+		refuse(w, r, errGone)
+		return
+	}
+	var m meta
+	if err == nil {
+		err = json.Unmarshal(mb, &m)
+	}
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
+	me := slices.Index(m.Player, p.ID)
+	over, err := s.store.GameOver(r.PathValue("id"))
+	if err != nil || me < 0 {
+		http.NotFound(w, r)
+		return
+	}
+	var l *engine.Log
+	switch {
+	case !over:
+		err = errors.New("this game is not over yet")
+	case tape == nil:
+		err = errors.New("this game was not recorded")
+	default:
+		l, err = engine.ReadLog(tape)
+	}
+	if err != nil {
+		refuse(w, r, err)
+		return
+	}
+	ws, err := websocket.Accept(w, r, &websocket.AcceptOptions{CompressionMode: websocket.CompressionContextTakeover})
+	if err != nil {
+		return
+	}
+	defer ws.CloseNow()
+	ws.SetReadLimit(4 << 10)
+	ctx, cancel := context.WithCancel(r.Context())
+	defer cancel()
+	c := newConn(p.ID, len(m.Player), cancel)
+	c.idle = true
+	go s.tell(ctx, ws, c)
+
+	open := s.open(m)
+	moves := make([]replayMove, len(l.Moves))
+	for i, x := range l.Moves {
+		moves[i] = replayMove{x.Turn, x.Quiet}
+	}
+	c.push(toBrowser{T: "faces", Faces: s.faces(m), Slow: p.Speed == "slow"})
+	c.push(toBrowser{T: "replay", Seat: me, Moves: moves, Open: open})
+	g := engine.NewReplay(s.cards.DB, l)
+	seat, all := me, false
+	for {
+		_, b, err := ws.Read(ctx)
+		if err != nil {
+			return
+		}
+		var q fromBrowser
+		if json.Unmarshal(b, &q) != nil || q.Seat < 0 || q.Seat >= len(m.Player) {
+			return
+		}
+		switch q.T {
+		case "here":
+			c.push(toBrowser{T: "here"})
+		case "go":
+			if !open {
+				q.Seat, q.On = me, false
+			}
+			// What comes next is shown as it happens, and anything else as it is then.
+			next := q.Seat == seat && q.On == all && q.Seq > g.At && !slices.ContainsFunc(l.Moves[min(g.At, len(l.Moves)):max(0, min(q.Seq-1, len(l.Moves)))], func(x engine.Move) bool { return !x.Quiet })
+			seat, all = q.Seat, q.On
+			g.Go(q.Seq)
+			view := g.ViewFor
+			if all {
+				view = g.ViewOpen
+			}
+			v := view(seat, c.known[seat])
+			v.Base, v.Ans, v.Beside = nil, nil, nil
+			if d := v.Decision; d != nil {
+				v.Decision = &engine.Decision{Player: d.Player, Seq: d.Seq, Kind: d.Kind, Prompt: d.Prompt, Text: d.Text, Source: d.Source}
+			}
+			c.push(toBrowser{T: "view", Seat: seat, View: v, At: &g.At, Jump: !next, Stray: g.Stray})
+		}
+	}
+}

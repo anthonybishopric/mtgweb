@@ -272,9 +272,10 @@ func (s *Store) SignIn(who Identity, guest, id, name, avatar string) (player str
 
 // ---- games
 
-func (s *Store) AddGame(id string, meta, state []byte, players []string) error {
+// AddGame begins a game. Its log may be nil.
+func (s *Store) AddGame(id string, meta, state, log []byte, players []string) error {
 	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
-		if err := exec(`INSERT INTO games (id, meta, state) VALUES (?, ?, ?)`, id, meta, state); err != nil {
+		if err := exec(`INSERT INTO games (id, meta, state, log) VALUES (?, ?, ?, ?)`, id, meta, state, log); err != nil {
 			return err
 		}
 		for _, p := range players {
@@ -291,7 +292,7 @@ var ErrStale = errors.New("the game has moved on")
 
 // SaveGame replaces revision rev of a game, making it rev+1. While one server
 // takes over from another, both may hold the same game; only one can win.
-func (s *Store) SaveGame(id string, rev int, state []byte, over bool) error {
+func (s *Store) SaveGame(id string, rev int, state, log []byte, over bool) error {
 	n := 0
 	if over {
 		n = 1
@@ -299,7 +300,7 @@ func (s *Store) SaveGame(id string, rev int, state []byte, over bool) error {
 	// Somebody waits for this, so a database that does not answer is an error.
 	ctx, done := context.WithTimeout(context.Background(), 10*time.Second)
 	defer done()
-	res, err := s.db.ExecContext(ctx, s.q(`UPDATE games SET state = ?, over = ?, rev = rev + 1, updated = CURRENT_TIMESTAMP WHERE id = ? AND rev = ?`), state, n, id, rev)
+	res, err := s.db.ExecContext(ctx, s.q(`UPDATE games SET state = ?, log = ?, over = ?, rev = rev + 1, updated = CURRENT_TIMESTAMP WHERE id = ? AND rev = ?`), state, log, n, id, rev)
 	if err != nil {
 		return err
 	}
@@ -314,8 +315,8 @@ func (s *Store) EndGame(id string) error {
 	return s.exec(`UPDATE games SET over = 1 WHERE id = ?`, id)
 }
 
-func (s *Store) Game(id string) (meta, state []byte, rev int, err error) {
-	err = s.db.QueryRow(s.q(`SELECT meta, state, rev FROM games WHERE id = ?`), id).Scan(&meta, &state, &rev)
+func (s *Store) Game(id string) (meta, state, log []byte, rev int, err error) {
+	err = s.db.QueryRow(s.q(`SELECT meta, state, log, rev FROM games WHERE id = ?`), id).Scan(&meta, &state, &log, &rev)
 	if errors.Is(err, sql.ErrNoRows) {
 		err = ErrNotFound
 	}
@@ -359,6 +360,23 @@ type OpenGame struct {
 // LastGames is OpenGames with the games themselves.
 func (s *Store) LastGames(player string, limit int) (out []OpenGame, err error) {
 	rows, err := s.db.Query(s.q(`SELECT g.id, g.meta, g.state, g.updated FROM games g JOIN seats s ON s.game = g.id WHERE s.player = ? AND g.over = 0 ORDER BY g.updated DESC LIMIT ?`), player, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var g OpenGame
+		if err := rows.Scan(&g.ID, &g.Meta, &g.State, &g.Updated); err != nil {
+			return nil, err
+		}
+		out = append(out, g)
+	}
+	return out, rows.Err()
+}
+
+// PastGames lists a player's finished games that have a log, the latest first.
+func (s *Store) PastGames(player string, limit int) (out []OpenGame, err error) {
+	rows, err := s.db.Query(s.q(`SELECT g.id, g.meta, g.state, g.updated FROM games g JOIN seats s ON s.game = g.id WHERE s.player = ? AND g.over = 1 AND g.log IS NOT NULL ORDER BY g.updated DESC LIMIT ?`), player, limit)
 	if err != nil {
 		return nil, err
 	}

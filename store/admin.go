@@ -93,6 +93,7 @@ type GameLine struct {
 	ID      string
 	Meta    []byte
 	Over    bool
+	Taped   bool // there is a log of it
 	Updated time.Time
 	Names   map[string]string // of the people in it, by id
 }
@@ -106,11 +107,11 @@ func (s *Store) Games(player string, limit int) ([]*GameLine, error) {
 	out, by := []*GameLine{}, map[string]*GameLine{}
 	err := s.each(func(scan func(...any) error) error {
 		g, over := &GameLine{Names: map[string]string{}}, 0
-		err := scan(&g.ID, &g.Meta, &over, &g.Updated)
+		err := scan(&g.ID, &g.Meta, &over, &g.Taped, &g.Updated)
 		g.Over = over != 0
 		out, by[g.ID] = append(out, g), g
 		return err
-	}, `SELECT id, meta, over, updated FROM games WHERE id IN (`+which+`) ORDER BY updated DESC`, args...)
+	}, `SELECT id, meta, over, log IS NOT NULL, updated FROM games WHERE id IN (`+which+`) ORDER BY updated DESC`, args...)
 	if err != nil {
 		return nil, err
 	}

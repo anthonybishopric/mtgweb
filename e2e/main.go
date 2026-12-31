@@ -501,6 +501,69 @@ func limited() {
 	wait(`document.querySelector('.next h2')`)
 	fmt.Println(js(`document.querySelector('.next').innerText`))
 	past()
+	replay()
+}
+
+// replay watches the last finished game again, to and fro.
+func replay() {
+	js(`location.href='/'`)
+	at("/", `document.querySelector('.menu')`)
+	click("Past games")
+	at("/games", `document.querySelector('.menu button')`)
+	shot("past-games")
+	fmt.Println(js(`document.querySelector('.menu button').innerText`))
+	js(`document.querySelector('.menu button').click()`)
+	const now, title = `+document.querySelector('.reel input')?.value`, `document.querySelector('.prompt').textContent`
+	at("/replay/", `document.querySelector('.reel')&&`+title+`==='Opening hands'`)
+	press := func(name string) { js(fmt.Sprintf(`document.querySelector('.reel [title="%s"]').click()`, name)) }
+	press("Next turn")
+	wait(`/^Turn 1:/.test(` + title + `)`)
+	press("Next turn")
+	wait(`/^Turn 2:/.test(` + title + `)`)
+	two := js(now)
+	press("Next move")
+	wait(now + `>` + two)
+	press("Back a move")
+	wait(now + `==` + two)
+	press("Play")
+	wait(now + `>` + two + `+3`)
+	press("Pause")
+	time.Sleep(1500 * time.Millisecond)
+	still := js(now)
+	time.Sleep(1500 * time.Millisecond)
+	if js(now) != still {
+		fail("it does not pause")
+	}
+	js(`(()=>{const r=document.querySelector('.reel input');r.value=Math.floor(r.max*.6);r.dispatchEvent(new Event('input'))})()`)
+	wait(now + `>` + still + `&&document.querySelectorAll('.table .card').length>8`)
+	time.Sleep(700 * time.Millisecond)
+	shot("replay")
+	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+		fail("the replay is too wide")
+	}
+	backs := `[...document.querySelectorAll('.hand.opp .card')].filter(c=>c.textContent).length`
+	if n := js(backs); n != "0" {
+		fail("%s cards of the opponent are open", n)
+	}
+	if *phone {
+		js(`document.querySelector('.more').click()`)
+		wait(`document.querySelector('.menu-duel select')`)
+		shot("replay-menu")
+	}
+	js(`[...document.querySelectorAll('label')].find(l=>/All hands open/.test(l.textContent)).querySelector('input').click()`)
+	wait(`!document.querySelector('.hand.opp .card')||` + backs + `>0`)
+	mine := js(`document.querySelector('.edge.own .who').textContent`)
+	js(`(()=>{const s=document.querySelector('.opts select');s.value='1';s.dispatchEvent(new Event('change'))})()`)
+	wait(fmt.Sprintf(`document.querySelector('.edge.own .who').textContent!==%q`, mine))
+	if *phone {
+		js(`document.querySelector('.menu-duel').close()`)
+	}
+	time.Sleep(500 * time.Millisecond)
+	shot("replay-other")
+	js(`(()=>{const r=document.querySelector('.reel input');r.value=r.max;r.dispatchEvent(new Event('input'))})()`)
+	wait(`/wins|draw/.test(` + title + `)&&!document.querySelector('dialog')`)
+	shot("replay-end")
+	fmt.Println("watched a replay:", js(title))
 }
 
 func adventure() {

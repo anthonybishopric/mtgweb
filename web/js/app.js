@@ -88,7 +88,8 @@ async function home({ screen }) {
       item('60-card constructed', 'Your own and tournament decks, against the computer.', () => go('/sixty'))),
     h('h2', null, 'Look back'),
     h('div.menu', null,
-      item('Past drafts', 'See how your old decks did, and play with them again.', () => go('/decks'))),
+      item('Past drafts', 'See how your old decks did, and play with them again.', () => go('/decks')),
+      item('Past games', 'Watch a finished game again, move by move.', () => go('/games'))),
   ));
 }
 
@@ -164,7 +165,7 @@ async function map({ screen, onLeave }) {
 function game({ screen, onLeave }, id) {
   const box = h('div.whole');
   screen(box);
-  onLeave(duel(box, id, { onLeave: guard(() => leave(here().back || '/')) }));
+  onLeave(duel(box, id, { onLeave: guard(() => leave(here().back || '/')), onReplay: guard(() => go('/replay/' + id, { replace: true, back: here().back })) }));
 }
 
 /** A game that somebody lets others watch. */
@@ -173,6 +174,27 @@ async function watch({ screen, onLeave, title }, code) {
   const box = h('div.whole');
   screen(box);
   onLeave(duel(box, null, { watch: code, title, onLeave: guard(() => leave('/')) }));
+}
+
+/** A finished game, to watch again. */
+function replay({ screen, onLeave, title }, id) {
+  const box = h('div.whole');
+  screen(box);
+  onLeave(duel(box, id, { replay: true, title, onLeave: guard(() => leave(here().back || '/games')) }));
+}
+
+/** Finished games. */
+async function pastGames({ screen }) {
+  const all = await api('replays'), l = new Intl.ListFormat('en');
+  const RESULT = { won: 'Won', lost: 'Lost', drawn: 'Drawn' };
+  const foe = f => f.name + (f.leads ? ` (${shortly(f.leads)})` : '');
+  screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Past games'), btn('Back', () => leave('/'), '.quiet')),
+    h('p.muted', null, 'Watch your games again, move by move. They are kept for 30 days.'),
+    all.length ? h('div.menu', null, ...all.map(g => {
+      const b = btn(`${g.what} ${g.computer ? 'against' : 'with'} ${l.format(g.foes.map(foe))}`, () => go('/replay/' + g.id));
+      b.append(h('small', null, [RESULT[g.result], g.for === 'pod' && 'Tournament', g.leads && `You played ${shortly(g.leads)}`, `${g.turn} turns`, ago(g.updated)].filter(Boolean).join(' · ')));
+      return b;
+    })) : h('p', null, 'Nothing yet. Games show up here once they are over.')));
 }
 
 // ---- towns
@@ -240,6 +262,8 @@ guard(async () => {
     { path: /^\/constructed\/([\w-]+)$/, show: built('open'), title: 'Deck', up: '/constructed' },
     { path: /^\/constructed\/([\w-]+)\/edit$/, show: built('edit'), title: 'Edit deck', up: '/constructed' },
     { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },
+    { path: /^\/games$/, show: pastGames, title: 'Past games' },
+    { path: /^\/replay\/([\w-]+)$/, show: replay, title: 'Replay', up: '/games' },
     { path: /^\/watch\/([\w-]+)$/, show: watch, title: 'Watch a game' },
     { path: /^\/account$/, show: page => account(page, config), title: 'Your account' },
     { path: /^\/admin$/, show: admin, title: 'Admin' },

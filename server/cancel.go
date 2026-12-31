@@ -91,7 +91,7 @@ func (s *Server) cancelGame(id string, m meta, why string) error {
 func (s *Server) handleCancel(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	id := r.PathValue("id")
 	reply(w, nil, func() error {
-		b, _, _, err := s.store.Game(id)
+		b, _, _, _, err := s.store.Game(id)
 		if err == store.ErrNotFound {
 			return nil // somebody was quicker
 		} else if err != nil {

@@ -85,6 +85,19 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 	return n
 }
 
+// ViewOpen is ViewFor with everybody's hand open, for a game that is over.
+func (g *Game) ViewOpen(p int, known map[string]bool) *View {
+	n := *g
+	n.S = g.S.Clone()
+	for i := range n.S.Players {
+		for _, id := range n.S.Players[i].Hand {
+			n.S.Cards[id].Seen |= 1 << p
+		}
+	}
+	n.fresh = false
+	return n.ViewFor(p, known)
+}
+
 // ViewFor describes the game to player p. known is the set of card definitions
 // their browser already has; it is updated with the ones sent.
 func (g *Game) ViewFor(p int, known map[string]bool) *View {

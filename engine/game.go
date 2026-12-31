@@ -75,6 +75,8 @@ type Game struct {
 	// Agent, if set, answers every decision at once. Simulations use it to
 	// avoid unwinding and copying.
 	Agent func(*Decision) Answer
+	// Tape, if there is one, is told of everything that players do. See Record.
+	Tape *Tape
 	// Skip makes both players pass whenever they get priority.
 	Skip bool
 
@@ -322,7 +324,9 @@ func (g *Game) Submit(player int, a Answer) error {
 	g.S = g.base.Clone() // the step may have changed things before it asked
 	a.By = player
 	g.ans = append(slices.Clone(g.ans), a)
-	return g.advance()
+	err := g.advance()
+	g.record(Move{Player: player, Answer: &a})
+	return err
 }
 
 // advance runs steps until a decision is needed, starting with the current step
@@ -437,12 +441,12 @@ func (g *Game) finish(winner int, why string) {
 	g.event(Event{Mode: "GameOver", Player: winner, Text: why})
 }
 
-func (g *Game) Concede(p int) { g.quit(p, "conceded") }
+func (g *Game) Concede(p int) { g.quit(p, "concede", "conceded") }
 
 // Abandon ends the game for a player who does not come back.
-func (g *Game) Abandon(p int) { g.quit(p, "left the game") }
+func (g *Game) Abandon(p int) { g.quit(p, "abandon", "left the game") }
 
-func (g *Game) quit(p int, how string) {
+func (g *Game) quit(p int, kind, how string) {
 	if g.S.Over || g.S.Players[p].Out {
 		return
 	}
@@ -454,11 +458,13 @@ func (g *Game) quit(p int, how string) {
 		g.fresh = false
 		g.advance()
 	}
+	g.record(Move{Kind: kind, Player: p})
 }
 
 // SetFull turns stopping at every priority on or off for a player.
 func (g *Game) SetFull(p int, on bool) {
 	g.base.Players[p].Full, g.S.Players[p].Full = on, on
+	g.record(Move{Kind: map[bool]string{true: "full", false: "rest"}[on], Player: p})
 }
 
 // step does one indivisible piece of the game.

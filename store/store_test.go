@@ -63,13 +63,13 @@ func TestStore(t *testing.T) {
 			t.Errorf("a wrong cookie gave %v", err)
 		}
 		ok(t, s.SaveAdventure("a", []byte{0, 1, 255}))
-		ok(t, s.AddGame("g", []byte("meta"), []byte("one"), []string{"a", "a"}))
-		ok(t, s.AddGame("h", []byte("meta"), []byte("one"), []string{"a", "b"}))
-		ok(t, s.SaveGame("g", 0, []byte{0, 200}, false))
-		if err := s.SaveGame("g", 0, []byte("late"), false); err != ErrStale {
+		ok(t, s.AddGame("g", []byte("meta"), []byte("one"), nil, []string{"a", "a"}))
+		ok(t, s.AddGame("h", []byte("meta"), []byte("one"), nil, []string{"a", "b"}))
+		ok(t, s.SaveGame("g", 0, []byte{0, 200}, []byte("log"), false))
+		if err := s.SaveGame("g", 0, []byte("late"), []byte("log"), false); err != ErrStale {
 			t.Errorf("a stale save gave %v", err)
 		}
-		ok(t, s.SaveGame("h", 0, []byte("two"), true))
+		ok(t, s.SaveGame("h", 0, []byte("two"), []byte("log"), true))
 		s.Close()
 
 		s = open(t, where) // everything is still there
@@ -78,9 +78,9 @@ func TestStore(t *testing.T) {
 		if string(p.Adventure) != "\x00\x01\xff" {
 			t.Errorf("the adventure is %v", p.Adventure)
 		}
-		_, state, rev, err := s.Game("g")
+		_, state, tape, rev, err := s.Game("g")
 		ok(t, err)
-		if string(state) != "\x00\xc8" || rev != 1 {
+		if string(state) != "\x00\xc8" || string(tape) != "log" || rev != 1 {
 			t.Errorf("the state is %v", state)
 		}
 		if last, err := s.LastGames("a", 5); err != nil || len(last) == 0 || len(last[0].State) == 0 || last[0].Updated.IsZero() {
@@ -91,11 +91,17 @@ func TestStore(t *testing.T) {
 		if len(games) != 1 || games[0] != "g" {
 			t.Errorf("open games are %v", games)
 		}
+		if l, err := s.PastGames("b", 5); err != nil || len(l) != 1 || l[0].ID != "h" || string(l[0].State) != "two" {
+			t.Errorf("past games: %+v %v", l, err)
+		}
+		if l, err := s.PastGames("a", 5); err != nil || len(l) != 1 {
+			t.Errorf("past games: %+v %v", l, err)
+		}
 		ok(t, s.Prune(-time.Hour, time.Hour))
-		if _, _, _, err := s.Game("h"); !errors.Is(err, ErrNotFound) {
+		if _, _, _, _, err := s.Game("h"); !errors.Is(err, ErrNotFound) {
 			t.Errorf("a finished game was kept: %v", err)
 		}
-		if _, _, _, err := s.Game("g"); err != nil {
+		if _, _, _, _, err := s.Game("g"); err != nil {
 			t.Errorf("an open game was lost: %v", err)
 		}
 		if l, err := s.IdleGames(time.Hour); err != nil || len(l) != 0 {
@@ -104,7 +110,7 @@ func TestStore(t *testing.T) {
 		if l, err := s.IdleGames(-time.Hour); err != nil || len(l) != 1 || l[0].ID != "g" || len(l[0].Meta) == 0 {
 			t.Errorf("idle are %v %v", l, err)
 		}
-		ok(t, s.AddGame("x", []byte("{}"), []byte("x"), []string{"a"}))
+		ok(t, s.AddGame("x", []byte("{}"), []byte("x"), nil, []string{"a"}))
 		ok(t, s.Share("code", "x", 1))
 		if g, seat, err := s.Shared("code"); err != nil || g != "x" || seat != 1 {
 			t.Errorf("the link shows seat %d of %q: %v", seat, g, err)
@@ -129,7 +135,7 @@ func TestStore(t *testing.T) {
 		}
 		ok(t, s.Share("code", "g", 0))
 		ok(t, s.Prune(-time.Hour, -time.Hour))
-		if _, _, _, err := s.Game("g"); !errors.Is(err, ErrNotFound) {
+		if _, _, _, _, err := s.Game("g"); !errors.Is(err, ErrNotFound) {
 			t.Errorf("an abandoned game was kept: %v", err)
 		}
 
@@ -249,9 +255,9 @@ func TestLists(t *testing.T) {
 		_, _, err := s.SignIn(Identity{"google", "1", "ann@example.com"}, "a", "", "", "")
 		ok(t, err)
 		ok(t, s.AddSession("hash", "a"))
-		ok(t, s.AddGame("g", []byte("meta"), []byte("one"), []string{"a", "b"}))
-		ok(t, s.AddGame("h", []byte("meta"), []byte("one"), []string{"b"}))
-		ok(t, s.SaveGame("h", 0, []byte("two"), true))
+		ok(t, s.AddGame("g", []byte("meta"), []byte("one"), nil, []string{"a", "b"}))
+		ok(t, s.AddGame("h", []byte("meta"), []byte("one"), nil, []string{"b"}))
+		ok(t, s.SaveGame("h", 0, []byte("two"), []byte("log"), true))
 		ok(t, s.AddEvent("e", "a", []byte("event")))
 		ok(t, s.AddBrew("x", "b", []byte("brew")))
 

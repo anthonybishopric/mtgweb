@@ -31,8 +31,13 @@ function trait([name, cls, dots]) {
   return h('i', { title: name }, svg);
 }
 
-/** Shows a game: one's own, or with watch the one that a link of that code shows, in which nothing can be done. */
-export function duel(root, gameId, { onLeave, watch, title }) {
+/**
+ * Shows a game: one's own, or with watch the one that a link of that code shows, in which nothing can be done.
+ * With replay it is a finished game of one's own, to go to and fro in.
+ */
+export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) {
+  if (replay) watch = 'replay'; // nothing can be done in that either
+  const reel = replay && { at: 0, moves: [], side: null, open: false, playing: false, busy: false, jump: false };
   let ws, worker, closed = false, retry = 500;
   let view = null, me = 0;        // the last view drawn
   let lit = null;               // the item of the stack whose targets are marked, if not the top one
@@ -55,6 +60,7 @@ export function duel(root, gameId, { onLeave, watch, title }) {
   let looked = -1;                // the turn in which this person chose whom to look at
   let aims = new Map();           // attacker -> the player it is sent at, among several
   let toldOut = false;
+  let taped = false;              // whether the game can be watched again when it is over
 
   const $ = {};
   const side = (who, seat) => { // seat is a function, because one's own is not known yet
@@ -147,6 +153,7 @@ export function duel(root, gameId, { onLeave, watch, title }) {
     $.leave = h('button.leave', { type: 'button', onclick: pause }, 'Leave for now'), $.concede = h('button.quiet', { type: 'button', onclick: concede }, 'Concede'));
   full.parentElement.hidden = !!watch;
   $.share = watch ? h('div', { hidden: true }) : h('details.share', { hidden: true });
+  if (reel) $.opts.prepend($.sides3 = h('div.opts'));
   $.elsewhere = h('p.muted', { hidden: true }, 'Your choice is on the table.');
   root.replaceChildren(h('div.duel', null, $.table, h('aside', null,
     $.ask = h('div.ask', null, $.prompt, $.elsewhere, h('button.more', { type: 'button', ariaLabel: 'Menu', onclick: openMenu }, '☰'), $.buttons), h('h3', null, 'Stack'), $.stack, h('h3', null, 'Log'), $.log, $.share, $.opts)));
@@ -210,20 +217,22 @@ export function duel(root, gameId, { onLeave, watch, title }) {
   function connect() {
     clearTimeout(again);
     again = null;
-    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${watch ? 'watch' : 'game'}/${watch || gameId}`);
+    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${reel ? 'replay' : watch ? 'watch' : 'game'}/${reel ? gameId : watch || gameId}`);
     ws.onmessage = e => {
       retry = 500;
       clearTimeout(deaf);
       deaf = null;
       const m = JSON.parse(e.data);
       if (m.t === 'here') return;
-      if (m.t === 'faces') { faces = m.faces; slow = !!m.slow; return; }
+      if (m.t === 'faces') { faces = m.faces; slow = !!m.slow; taped = !!m.taped; return; }
+      if (m.t === 'replay') { roll(m); return; }
       if (m.t === 'error') { toast(m.error); return; }
       if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
       if (m.t === 'away') { waits = !!m.long; pace = m.clock ? 'clock' : 'long'; away(m.left); return; }
       if (m.t === 'shared') { me = m.seat; share(m.code || '', m.watch); return; }
       if (m.ai) { think(m.view); return; }
       if (watch) { m.view.watch = true; m.view.asked = m.view.decision; delete m.view.decision; }
+      if (reel) Object.assign(m.view, { at: m.at, jump: m.jump, stray: m.stray });
       queue.push(m.view);
       drain();
     };
@@ -294,6 +303,75 @@ export function duel(root, gameId, { onLeave, watch, title }) {
     insist({ t: 'answer', seat: me, seq: d.seq, answer: a });
   }
 
+  // ---- going to and fro in a replay
+
+  function roll(m) {
+    reel.moves = m.moves || [];
+    reel.side ??= m.seat;
+    reel.can = m.open;
+    reel.busy = false;
+    goTo(reel.at, true);
+  }
+
+  /** Asks for the game as it was after some moves. The page shows it when it comes. */
+  function goTo(n, anyway) {
+    n = Math.max(0, Math.min(n, reel.moves.length));
+    if (reel.busy && !anyway) { reel.next = n; return; } // only the last wish counts
+    reel.busy = true;
+    reel.next = null;
+    if (!send({ t: 'go', seat: reel.side, seq: n, on: reel.open })) reel.busy = false;
+  }
+  const stop = () => { reel.playing = false; };
+  const steps = () => reel.moves.length;
+  /** The number of moves at which something can be seen to have happened next, or before. */
+  const nextStep = () => { let n = reel.at + 1; while (n < steps() && reel.moves[n - 1].q) n++; return Math.min(n, steps()); };
+  const lastStep = () => { let n = reel.at - 1; while (n > 0 && reel.moves[n - 1].q) n--; return Math.max(n, 0); };
+  const turns = () => reel.moves.flatMap((m, i) => m.t ? [i + 1] : []);
+  const nextTurn = () => turns().find(n => n > reel.at) ?? steps();
+  const lastTurn = () => turns().findLast(n => n < reel.at - 1) ?? 0; // from the middle of a turn, to its beginning
+  const step = to => { stop(); goTo(to()); };
+
+  function playOn() {
+    reel.playing = !reel.playing;
+    if (reel.playing) goTo(reel.at >= steps() ? 0 : nextStep());
+    controls();
+  }
+
+  /** What follows once a view has been drawn. */
+  async function rolled(v) {
+    reel.at = v.at;
+    reel.busy = false;
+    reel.stray = v.stray;
+    controls();
+    if (reel.next != null) { goTo(reel.next); return; }
+    if (!reel.playing) return;
+    if (reel.at >= steps()) { stop(); controls(); return; }
+    await new Promise(f => setTimeout(f, beat(700)));
+    if (reel.playing && !reel.busy && !closed) goTo(nextStep());
+  }
+
+  function controls() {
+    if (!view) return;
+    const s = view.state, l = s.players;
+    $.prompt.replaceChildren(s.over ? (s.winner < 0 ? 'The game ends in a draw' : `${l[s.winner].name} wins`) : s.setup ? 'Opening hands' : `Turn ${s.turn}: ${l[s.active].name}`,
+      ...(reel.stray ? [h('small.reason', null, 'Cards have been corrected since, so this part may differ from what happened.')] : []));
+    if (!$.reel) {
+      const b = (sign, name, f, cls = '') => h('button' + cls, { type: 'button', title: name, ariaLabel: name, onclick: f }, sign);
+      $.reel = h('div.reel', null,
+        $.slide = h('input', { type: 'range', min: 0, ariaLabel: 'Move', oninput: () => { stop(); goTo(+$.slide.value); } }),
+        h('div.buttons', null, b('«', 'Back a turn', () => step(lastTurn)), b('‹', 'Back a move', () => step(lastStep)), $.play = b('', '', playOn, '.main'), b('›', 'Next move', () => step(nextStep)), b('»', 'Next turn', () => step(nextTurn))));
+      $.sides3.replaceChildren(...(reel.can ? [
+        h('label', null, 'Seen by ', h('select', { onchange: e => { reel.side = +e.target.value; goTo(reel.at); } }, ...l.map((p, i) => h('option', { value: i, selected: i === reel.side }, p.name)))),
+        h('label', null, h('input', { type: 'checkbox', checked: reel.open, onchange: e => { reel.open = e.target.checked; goTo(reel.at); } }), 'All hands open'),
+      ] : [h('p.muted', null, 'You see your own side until the tournament is over.')]));
+    }
+    $.slide.max = steps();
+    if (document.activeElement !== $.slide || reel.next == null) $.slide.value = reel.at;
+    $.play.textContent = reel.playing ? 'Pause' : 'Play';
+    $.play.title = $.play.ariaLabel = reel.playing ? 'Pause' : 'Play';
+    if ($.reel.parentElement !== $.buttons) $.buttons.replaceChildren($.reel);
+  }
+
   // ---- showing views, one at a time
 
   async function drain() {
@@ -308,6 +386,12 @@ export function duel(root, gameId, { onLeave, watch, title }) {
 
   async function show(v) {
     learn(v.defs);
+    if (v.jump) { // nothing leads from what is on the table to this
+      if (me !== v.you) { theirs.clear(); foes = []; }
+      view = null;
+      lastSeq = -1;
+      $.log.replaceChildren();
+    }
     me = v.you;
     decision = null;
     const first = !view;
@@ -320,6 +404,7 @@ export function duel(root, gameId, { onLeave, watch, title }) {
     layout(v);
     log(events, v);
     if (!first && !calm()) await wait(beat(queue.length ? 60 : 160));
+    if (reel) { if (first) title?.(`Replay: ${v.state.players.map(p => p.name).join(' against ')}`); if (many()) turnTo(v.state.active); ask(); rolled(v); return; }
     if (v.state.over) { finish(v); return; }
     if (isOut(me) && !toldOut && !watch) { toldOut = true; isOver(); }
     const { m, on } = pending || {};
@@ -821,6 +906,7 @@ export function duel(root, gameId, { onLeave, watch, title }) {
     els.forEach(e => e.classList.remove('can', 'picked', 'harm', 'tap', 'use'));
     [$.me, ...theirs.values()].forEach(r => r.bar.classList.remove('can', 'picked'));
     document.querySelectorAll('.stack .can').forEach(e => e.classList.remove('can', 'picked'));
+    if (reel) { controls(); return; }
     $.buttons.replaceChildren();
     if (!d) {
       const who = view?.state.players[view.waiting]?.name;
@@ -1116,14 +1202,16 @@ export function duel(root, gameId, { onLeave, watch, title }) {
     ended = true;
     const won = v.state.winner === me;
     const d = dialog(h('h2', null, v.state.winner < 0 ? 'A draw' : watch ? `${v.state.players[v.state.winner].name} wins` : won ? 'Victory' : 'Defeat'), !watch && many() && !won && v.state.winner >= 0 && h('p', null, `${v.state.players[v.state.winner].name} wins.`), h('p', null, (v.state.events || []).findLast(e => e.m === 'GameOver')?.text || ''),
-      h('div.buttons', null, button('Continue', () => { d.close(); onLeave(); }, '.main'), button('Look at the table', () => d.close(), '.quiet')));
+      h('div.buttons', null, button('Continue', () => { d.close(); onLeave(); }, '.main'), taped && onReplay && button('Watch the replay', () => { d.close(); onReplay(); }), button('Look at the table', () => d.close(), '.quiet')));
   }
 
   const keys = e => {
     if (e.target.closest('dialog, input, textarea') || document.querySelector('dialog[open]')) return;
     if (e.key === ' ' && !e.repeat) {
       e.preventDefault(); // or the focused card would be clicked as well
-      $.buttons.querySelector('.main:not(:disabled)')?.click();
+      if (!reel || !e.target.closest('button')) $.buttons.querySelector('.main:not(:disabled)')?.click();
+    } else if (reel && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      step(e.key === 'ArrowLeft' ? (e.shiftKey ? lastTurn : lastStep) : e.shiftKey ? nextTurn : nextStep);
     } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && many()) {
       looked = view.state.turn;
       look.turn(e.key === 'ArrowLeft' ? -1 : 1);

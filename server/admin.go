@@ -61,7 +61,8 @@ type adminGame struct {
 	For     string    `json:"for"`
 	Players []string  `json:"players"` // names by seat, empty for the computer
 	Over    bool      `json:"over"`
-	Live    bool      `json:"live"` // somebody is connected
+	Taped   bool      `json:"taped"` // it is over and there is a log of it
+	Live    bool      `json:"live"`  // somebody is connected
 	Updated time.Time `json:"updated"`
 }
 
@@ -263,7 +264,7 @@ func (s *Server) adminLook(r *http.Request) (any, error) {
 		if err := json.Unmarshal(g.Meta, &m); err != nil {
 			continue
 		}
-		l := adminGame{ID: g.ID, For: m.For, Over: g.Over, Updated: g.Updated}
+		l := adminGame{ID: g.ID, For: m.For, Over: g.Over, Taped: g.Over && g.Taped, Updated: g.Updated}
 		for i, p := range m.Player {
 			name := g.Names[p]
 			if i == m.AI {

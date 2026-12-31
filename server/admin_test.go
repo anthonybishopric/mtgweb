@@ -38,7 +38,7 @@ func TestAdmin(t *testing.T) {
 		t.Fatal("no event")
 	}
 	if err := errors.Join(h.st.AddBrew("brew1", me.ID, []byte(`{"name":"Bolts","format":"sixty","deck":["Mountain"]}`)),
-		h.st.AddGame("game1", []byte(`{"player":["`+me.ID+`","`+me.ID+`"],"ai":1,"for":"brew"}`), []byte("x"), []string{me.ID, me.ID})); err != nil {
+		h.st.AddGame("game1", []byte(`{"player":["`+me.ID+`","`+me.ID+`"],"ai":1,"for":"brew"}`), []byte("x"), nil, []string{me.ID, me.ID})); err != nil {
 		t.Fatal(err)
 	}
 

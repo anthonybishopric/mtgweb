@@ -61,6 +61,7 @@ type room struct {
 	left     []time.Time   // when the person in a seat was last seen, if they are not here
 	asked    time.Time     // when the decision that the game waits for came up
 	gone     bool          // dropped from memory; look it up again
+	taped    bool          // there is a log of it
 	deserter bool          // somebody did not come back, which costs them more than this game
 	shared   []string      // for each seat, the code of the link to watch from there, if there is one
 	watchers map[*conn]int // those who watch, and from which seat
@@ -80,7 +81,14 @@ func (s *Server) newGame(m meta, seats []engine.Seat) (string, error) {
 		options = append(options, engine.Friendly)
 	}
 	g := engine.NewGame(s.cards.DB, newSeed(), seats, options...)
+	if err := g.Record(); err != nil {
+		return "", err
+	}
 	b, err := g.Save()
+	if err != nil {
+		return "", err
+	}
+	tape, err := g.Tape.Pack()
 	if err != nil {
 		return "", err
 	}
@@ -89,7 +97,7 @@ func (s *Server) newGame(m meta, seats []engine.Seat) (string, error) {
 		return "", err
 	}
 	id := newID(9)
-	return id, s.store.AddGame(id, mb, b, m.Player)
+	return id, s.store.AddGame(id, mb, b, tape, m.Player)
 }
 
 func (s *Server) room(id string) (*room, error) {
@@ -99,7 +107,7 @@ func (s *Server) room(id string) (*room, error) {
 	if r != nil {
 		return r, nil
 	}
-	mb, b, rev, err := s.store.Game(id)
+	mb, b, tape, rev, err := s.store.Game(id)
 	if err != nil {
 		return nil, err
 	}
@@ -114,6 +122,14 @@ func (s *Server) room(id string) (*room, error) {
 		}
 		return nil, err
 	}
+	if tape != nil && !r.g.S.Over {
+		if err := r.g.RecordOn(tape); err != nil {
+			log.Printf("error: the log of game %s: %v", id, err)
+		} else if len(r.g.Tape.Moves) < rev { // a server that keeps no logs has gone on with it
+			r.g.Tape, tape = nil, nil
+		}
+	}
+	r.taped = tape != nil
 	r.left = slices.Repeat([]time.Time{now}, len(r.meta.Player))
 	if r.shared, err = s.store.Shares(id, len(r.meta.Player)); err != nil {
 		return nil, err
@@ -128,7 +144,7 @@ func (s *Server) room(id string) (*room, error) {
 }
 
 type fromBrowser struct {
-	T      string        `json:"t"` // answer, full, concede, claim, share, here
+	T      string        `json:"t"` // answer, full, concede, claim, share, here, or go in a replay
 	Seat   int           `json:"seat"`
 	Seq    int           `json:"seq"`
 	Answer engine.Answer `json:"answer"`
@@ -136,7 +152,7 @@ type fromBrowser struct {
 }
 
 type toBrowser struct {
-	T     string       `json:"t"` // faces, view, error, away, shared, here, or gone if the game cannot be played on
+	T     string       `json:"t"` // faces, view, error, away, shared, replay, here, or gone if the game cannot be played on
 	Seat  int          `json:"seat"`
 	AI    bool         `json:"ai,omitempty"`
 	View  *engine.View `json:"view,omitempty"`
@@ -148,6 +164,15 @@ type toBrowser struct {
 	Left  *int64       `json:"left,omitempty"`  // with away: milliseconds until one can go on without them
 	Code  string       `json:"code,omitempty"`  // with shared: of the link with which others can watch from this seat
 	Watch []int        `json:"watch,omitempty"` // with shared: how many watch from each seat
+	Taped bool         `json:"taped,omitempty"` // with faces: the game can be watched again once it is over
+	// For a replay: what moves there are and whether every side can be seen; and with
+	// a view, how many moves have been made, whether it does not follow on the one
+	// before, and whether it has strayed from how it was.
+	Moves []replayMove `json:"moves,omitempty"`
+	Open  bool         `json:"open,omitempty"`
+	At    *int         `json:"at,omitempty"`
+	Jump  bool         `json:"jump,omitempty"`
+	Stray bool         `json:"stray,omitempty"`
 }
 
 // A browser is pinged every so often, and has some time to take each message.
@@ -183,7 +208,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	}
 	rm.conns[c] = true
 	s.settle(rm) // in case the server stopped before it could
-	c.push(toBrowser{T: "faces", Faces: faces, Slow: p.Speed == "slow"})
+	c.push(toBrowser{T: "faces", Faces: faces, Slow: p.Speed == "slow", Taped: rm.taped})
 	rm.show(c)
 	rm.tellAway()
 	rm.tellShared(c)
@@ -379,6 +404,7 @@ func (rm *room) tellAway() {
 func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 	rm.mu.Lock()
 	defer rm.mu.Unlock()
+	before := rm.used
 	rm.used = time.Now()
 	if rm.gone || rm.meta.Player[m.Seat] != c.player {
 		return
@@ -427,8 +453,13 @@ func (s *Server) handleMove(rm *room, c *conn, m fromBrowser) {
 		return
 	}
 	b, err := rm.g.Save()
+	var tape []byte
+	if t := rm.g.Tape; t != nil && err == nil {
+		t.Moves[len(t.Moves)-1].After = int(rm.used.Sub(before).Seconds())
+		tape, err = t.Pack()
+	}
 	if err == nil {
-		err = s.store.SaveGame(rm.id, rm.rev, b, rm.g.S.Over)
+		err = s.store.SaveGame(rm.id, rm.rev, b, tape, rm.g.S.Over)
 	}
 	if err != nil {
 		// What is in the store is what counts: everybody connects again and gets that.
