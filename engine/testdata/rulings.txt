@@ -312,3 +312,145 @@ Rhythm of the Wild; me field Rhythm of the Wild; me hand Zhur-Taa Goblin; do Zhu
 Hardened Scales; me field Doubling Season + Hardened Scales; me hand Walking Ballista; do Walking Ballista > 1; Walking Ballista is 4/4
 # The one who is dealt damage chooses to double it first.
 Torbran, Thane of Red Fell; me field Torbran, Thane of Red Fell + Furnace of Rath; me hand Shock; do Shock > Bob; foe life 14
+# Unkicked it has no counters and makes no mana, and each kick is paid once.
+Everflowing Chalice; poor; me hand Everflowing Chalice + Sol Ring; do Everflowing Chalice; cannot Sol Ring; me field Everflowing Chalice
+Everflowing Chalice; do > Yes > Yes > No; Everflowing Chalice counters CHARGE 2
+# A copy is not kicked.
+Phyrexian Metamorph; me hand Phyrexian Metamorph + Everflowing Chalice; do Everflowing Chalice > Yes > Yes > No; do Phyrexian Metamorph ~ Yes ~ Chalice; Phyrexian Metamorph counters CHARGE 0
+# Its triggered abilities still work, and so do abilities of cards elsewhere.
+Grand Abolisher; me field Grand Abolisher; foe field Soul Warden; me hand Grizzly Bears; do Grizzly Bears; foe life 21
+Grand Abolisher; me field Grand Abolisher; foe field Prodigal Sorcerer; foe hand Shock + Forsake the Worldly; wait; cannot Prodigal; cannot Shock; can Forsake the Worldly:
+# It can sacrifice itself.
+Viscera Seer; me field Viscera Seer; do Viscera Seer: ; me grave Viscera Seer
+# One land is sacrificed, and the two found do not count as played.
+Harrow; me field Forest; me lib Island + Swamp; me hand Harrow + Plains; do ~ Island ~ Swamp; me grave Forest; Island untapped; Swamp untapped; can Plains
+# With fewer than two cards drawn this turn, that one is put back or paid for.
+Sylvan Library; me field Sylvan Library; to main ~ Yes; me life 12; me hand 3
+Sylvan Library; me field Sylvan Library; to main ~ No; me hand 1; me life 20
+# Three artifacts are needed as it triggers and as it resolves.
+Inventors' Fair; me field Inventors' Fair + Sol Ring*3; to upkeep; me life 21
+Inventors' Fair; me field Inventors' Fair + Sol Ring*2; to upkeep; me life 20
+# Without a legal target no life is lost.
+Withering Torment; foe field Grizzly Bears; me hand Swords to Plowshares; push Withering Torment > Grizzly Bears; do Swords > Grizzly Bears; me life 20
+# One makes one of each, two make three of each.
+Academy Manufactor; me field Academy Manufactor; me hand Tireless Provisioner + Forest; do Tireless Provisioner; do Forest ~ Treasure; me tokens 3
+Academy Manufactor; me field Academy Manufactor*2; me hand Tireless Provisioner + Forest; do Tireless Provisioner; do Forest ~ Treasure; me tokens 9
+# An Army of another kind becomes an Orc as well.
+Orcish Bowmasters; me hand Orcish Bowmasters + Dreadhorde Invasion; me field Dreadhorde Invasion; to upkeep; me tokens 1; to main; rich; do Orcish Bowmasters ~ Bob; me tokens 1; foe life 19
+# A creature that dies with it still sets it off, and itself does not.
+Syr Konrad, the Grim; me field Syr Konrad, the Grim + Grizzly Bears*2; me hand Damnation; do Damnation; foe life 18
+# Only generic mana is reduced, additional costs included.
+Jet Medallion; poor; me field Jet Medallion + Swamp; me hand Vampire Lacerator + Dread Shade; can Vampire Lacerator; cannot Dread Shade
+Jet Medallion; poor; me field Jet Medallion + Swamp + Wastes; me hand Blood Artist; can Blood Artist
+Jet Medallion; poor; me field Jet Medallion + Swamp; me hand Blood Artist; can Blood Artist
+# Twice for each permanent that enters, itself among them, and three times with two of them.
+Panharmonicon; me field Panharmonicon + Soul Warden; me hand Grizzly Bears; do Grizzly Bears; me life 22
+Panharmonicon; me field Panharmonicon*2 + Soul Warden; me hand Grizzly Bears; do Grizzly Bears; me life 23
+Panharmonicon; me field Panharmonicon; me hand Elvish Visionary; do Elvish Visionary; me hand 2
+Panharmonicon; me field Soul Warden + Impact Tremors; foe field Panharmonicon; me hand Grizzly Bears; do Grizzly Bears; me life 21
+# What a creature enters with is not doubled, and a land that enters does not count.
+Panharmonicon; me field Panharmonicon; me hand Walking Ballista; do Walking Ballista > 2; Walking Ballista is 2/2
+Panharmonicon; me field Panharmonicon + Lotus Cobra; me hand Forest; do Forest ~ green; me hand 0
+# The top card can be played only within the land limit, and X is 0.
+Bolas's Citadel; me field Bolas's Citadel; me lib Forest + Island; me hand Plains; do Plains; cannot Island
+Bolas's Citadel; me field Bolas's Citadel; me lib Air Elemental; do Air Elemental (for 5 life); me life 15; me field Air Elemental
+Bolas's Citadel; me field Bolas's Citadel; me lib Hangarback Walker; do Hangarback Walker; me life 20; me grave Hangarback Walker
+# It can be one of the ten.
+Bolas's Citadel; me field Bolas's Citadel + Sol Ring*9; do Bolas's Citadel: ; foe life 10; me field Bolas's Citadel 0
+# It is a land and no spell.
+Darksteel Citadel; me hand Darksteel Citadel + Forest; do Darksteel Citadel; cannot Forest; Darksteel Citadel has Indestructible
+Academy Manufactor; me field Academy Manufactor + Doubling Season; me hand Tireless Provisioner + Forest; do Tireless Provisioner; do Forest ~ Treasure; me tokens 6
+Chatterfang, Squirrel General; me field Chatterfang, Squirrel General; me hand Raise the Alarm; do Raise the Alarm; me tokens 4
+Chatterfang, Squirrel General; me field Chatterfang, Squirrel General + Doubling Season; me hand Raise the Alarm; do Raise the Alarm; me tokens 8
+Xorn; me field Xorn + Academy Manufactor; me hand Tireless Provisioner + Forest; do Tireless Provisioner; do Forest ~ Treasure; me tokens 6
+Divine Visitation; me field Divine Visitation + Doubling Season; me hand Raise the Alarm; do Raise the Alarm; me tokens 4; foe life 20; me field Angel Token 4
+# It hits creatures that attack, wherever they came from.
+Aetherize; foe field Hill Giant; me field Grizzly Bears; do; foe field Hill Giant; me hand 0
+# What gets a counter later does not become indestructible, and what loses them keeps it.
+Inspiring Call; me hand Inspiring Call + Battlegrowth*2; me field Grizzly Bears + Hill Giant; do Battlegrowth > Grizzly Bears; do Inspiring Call; do Battlegrowth > Hill Giant; Grizzly Bears has Indestructible; Hill Giant lacks Indestructible; me hand 1
+# There is a Treasure also if there is no card.
+Ragavan, Nimble Pilferer; me field Ragavan, Nimble Pilferer; attack; me tokens 1; foe exile Darksteel Relic
+# Dash: it comes back, but not from the graveyard.
+Ragavan, Nimble Pilferer; do dash; Ragavan, Nimble Pilferer has Haste; to end; me hand Ragavan, Nimble Pilferer
+Ragavan, Nimble Pilferer; me hand Ragavan, Nimble Pilferer + Murder; do dash; do Murder > Ragavan; to end; me grave Ragavan, Nimble Pilferer
+# Cards that are not cast stay in exile.
+Etali, Primal Storm; me field Etali, Primal Storm; me lib Forest; foe lib Hill Giant; attack ~ Yes ~ Hill Giant; me field Hill Giant; me exile Forest
+# X is 0.
+Etali, Primal Storm; me field Etali, Primal Storm; me lib Hangarback Walker; foe lib Forest; attack ~ Yes ~ Hangarback; me grave Hangarback Walker
+# A 2/2 without a name or a type, which can be turned up for its mana cost if it is a creature.
+Reality Shift; foe field Hill Giant; foe lib Air Elemental; do > Hill Giant; foe exile Hill Giant; to foe main; rich; can Turn
+Reality Shift; foe field Hill Giant; foe lib Forest; do > Hill Giant; foe exile Hill Giant; to foe main; rich; cannot Turn
+# The sacrificed Desert is exiled too.
+Scavenger Grounds; me field Scavenger Grounds; foe grave Shock; do Scavenger Grounds: {2}; me exile Scavenger Grounds; foe exile Shock
+# X is settled once, for the creatures that are there.
+Craterhoof Behemoth; me field Grizzly Bears; me hand Craterhoof Behemoth + Hill Giant; do; do Hill Giant; Grizzly Bears is 4/4; Craterhoof Behemoth is 7/7; Hill Giant is 3/3; Hill Giant lacks Trample
+# Everything untaps in the other's untap step, also what does not in one's own.
+Seedborn Muse; me field Seedborn Muse + Basalt Monolith; do Basalt Monolith: Add; to foe main; Basalt Monolith untapped
+Seedborn Muse; me field Basalt Monolith; do Basalt Monolith: Add; to foe main; to main; Basalt Monolith tapped
+# A land with the type can be shown, basic or not, but not another of these.
+Choked Estuary; me hand Choked Estuary + Prairie Stream; do ~ Yes ~ Prairie; Choked Estuary untapped
+Choked Estuary; me hand Choked Estuary + Port Town; do ~ Yes; Choked Estuary tapped
+Foreboding Ruins; me hand Foreboding Ruins + Sunken Hollow; do ~ Yes ~ Sunken; Foreboding Ruins untapped
+Port Town; me hand Port Town + Canopy Vista; do ~ Yes ~ Canopy; Port Town untapped
+Fortified Village; me hand Fortified Village + Prairie Stream; do ~ Yes ~ Prairie; Fortified Village untapped
+Frostboil Snarl; me hand Frostboil Snarl + Steam Vents; do ~ Yes ~ Steam; Frostboil Snarl untapped
+Frostboil Snarl; me hand Frostboil Snarl + Shivan Reef; do ~ Yes; Frostboil Snarl tapped
+# Put onto the battlefield tapped, it stays so.
+Choked Estuary; me hand Choked Estuary + Prairie Stream + Growth Spiral; me field Archelos, Lagoon Mystic; do Choked Estuary ~ Yes ~ Prairie; Choked Estuary untapped
+# With X of 10 or more the found creature grows too, and the others also if none is found.
+Finale of Devastation; me field Grizzly Bears; me lib Hill Giant; do > 10 ~ Hill Giant; Hill Giant is 13/13; Hill Giant has Haste; Grizzly Bears is 12/12
+Finale of Devastation; me field Grizzly Bears; do > 10; Grizzly Bears is 12/12; Grizzly Bears has Haste
+# It adds up.
+Exploration; me field Exploration*2; me hand Forest*3 + Island; do Forest; do Forest; do Forest; cannot Island
+Azusa, Lost but Seeking; me field Azusa, Lost but Seeking + Exploration; me hand Forest*4 + Island; do Forest; do Forest; do Forest; do Forest; cannot Island
+# Any type it shares will do.
+Braids, Arisen Nightmare; me field Braids, Arisen Nightmare + Walking Ballista*0 + Darksteel Myr; foe field Sol Ring; to end ~ Yes ~ Darksteel Myr ~ Sol Ring; foe grave Sol Ring; foe life 20
+Braids, Arisen Nightmare; me field Braids, Arisen Nightmare + Darksteel Myr; foe field Forest; to end ~ Yes ~ Darksteel Myr; foe life 18; me hand 1
+# What comes later, or gains it later, keeps it. Damage that was dealt before destroys.
+Shadowspear; me field Shadowspear; foe field Darksteel Myr; me hand Shock; do Shock > Darksteel Myr; foe field Darksteel Myr; do Shadowspear: {1}; foe grave Darksteel Myr
+# Each copy can have another target, and they are not cast.
+Flusterstorm; me hand Flusterstorm + Shock*2; push Shock > Bob; push Shock > Bob; do > Shock ~ No; foe life 18
+# It gets the same counters, and moves all of them or none.
+The Ozolith; me field The Ozolith + Grizzly Bears + Hill Giant; me hand Battlegrowth + Murder; do Battlegrowth > Grizzly Bears; do Murder > Grizzly Bears; The Ozolith counters P1P1 1; to combat ~ Yes ~ Hill Giant; Hill Giant is 4/4; The Ozolith counters P1P1 0
+The Ozolith; me field The Ozolith + Grizzly Bears + Hill Giant; me hand Battlegrowth + Murder; do Battlegrowth > Grizzly Bears; do Murder > Grizzly Bears; to combat ~ No; Hill Giant is 3/3; The Ozolith counters P1P1 1
+# A copy of a Clone is what that copied. A copied artifact that is no creature makes it none.
+Phyrexian Metamorph; me field Hill Giant + Glorious Anthem; me hand Clone + Phyrexian Metamorph; do Clone ~ Yes ~ Hill Giant; do Phyrexian Metamorph ~ Yes ~ Clone; Phyrexian Metamorph is 4/4
+Phyrexian Metamorph; me field Sol Ring + Glorious Anthem; me hand Phyrexian Metamorph + Wrath of God; do Phyrexian Metamorph ~ Yes ~ Sol Ring; do Wrath of God; me field Phyrexian Metamorph
+Phyrexian Metamorph; do ~ No; me grave Phyrexian Metamorph
+# What the copied card does as it enters happens.
+Phyrexian Metamorph; me field Elvish Visionary; do ~ Yes ~ Elvish; me hand 1
+Phyrexian Metamorph; me field Walking Ballista + Glorious Anthem; do ~ Yes ~ Walking Ballista; Phyrexian Metamorph is 1/1
+# Two of them add up, for generic mana.
+Urza's Incubator; poor; me field Sol Ring*3 + Forest; me hand Urza's Incubator*2 + Gigantosaurus + Craterhoof Behemoth; do Urza's Incubator ~ Beast; do Urza's Incubator ~ Beast; cannot Gigantosaurus
+# It is no mana ability, so there is time to respond.
+Lotus Cobra; me field Lotus Cobra; foe hand Shock; me hand Forest; push Forest; foe do Shock > Lotus Cobra; me grave Lotus Cobra
+# It shares its name with one on the battlefield or in the graveyard as it enters, or only as it resolves.
+Guardian Project; me field Guardian Project + Grizzly Bears; me hand Grizzly Bears; do Grizzly Bears; me hand 0
+Guardian Project; me field Guardian Project; me grave Grizzly Bears; me hand Grizzly Bears; do Grizzly Bears; me hand 0
+Guardian Project; me field Guardian Project; me hand Hill Giant; do Hill Giant; me hand 1
+Guardian Project; me field Guardian Project; me hand Hill Giant + Murder; push Hill Giant; wait; wait; do Murder > Hill Giant; me hand 0
+Guardian Project; me field Guardian Project; me hand Raise the Alarm; do Raise the Alarm; me hand 0
+# A land has mana value 0, and so has an X.
+Sun Titan; me grave Hangarback Walker; do ~ Yes ~ Hangarback; me grave Hangarback Walker; me field Sun Titan
+Sun Titan; me grave Cabal Coffers; do ~ Yes ~ Cabal; me field Cabal Coffers
+Sun Titan; me grave Hill Giant; do; me grave Hill Giant
+# It sees those that die with it.
+Bastion of Remembrance; me hand Bastion of Remembrance + Damnation; do Bastion of Remembrance; do Damnation; foe life 19; me life 21
+# The copy is not cast from the graveyard, so there is only one.
+Sevinne's Reclamation; me grave Sevinne's Reclamation + Sol Ring + Grizzly Bears + Forest; do Sevinne's Reclamation > Sol Ring ~ Yes ~ Grizzly; me field Sol Ring; me field Grizzly Bears; me grave Forest; me exile Sevinne's Reclamation
+Sevinne's Reclamation; me grave Sol Ring + Grizzly Bears; me hand Sevinne's Reclamation; do Sevinne's Reclamation > Sol Ring; me grave Grizzly Bears; me grave Sevinne's Reclamation
+# Without a Mountain it does nothing.
+Anger; me grave Anger; me field Mountain + Hill Giant; Hill Giant has Haste
+Anger; me grave Anger; me field Forest + Hill Giant; Hill Giant lacks Haste
+# From none to three.
+Buried Alive; me lib Grizzly Bears + Hill Giant + Air Elemental; do ~ Grizzly ~ Hill ~ Air; me grave Grizzly Bears; me grave Hill Giant; me grave Air Elemental
+# Only if an opponent has more lands, and it finds snow-covered ones.
+Land Tax; me field Land Tax + Forest; foe field Forest*2; me lib Snow-Covered Forest*3 + Plains; to upkeep ~ Yes ~ Snow-Covered Forest ~ Snow-Covered Forest ~ Snow-Covered Forest; me hand Snow-Covered Forest 3
+Land Tax; me field Land Tax + Forest; foe field Forest; me lib Plains; to upkeep ~ Yes ~ Plains; me hand 0
+# One more counter, also of loyalty, and never legendary.
+Spark Double; me field Isamaru, Hound of Konda; do ~ Yes ~ Isamaru; Spark Double is 3/3; me field Isamaru, Hound of Konda
+Spark Double; me hand Jace Beleren + Spark Double; do Jace Beleren; do Spark Double ~ Yes ~ Jace; Spark Double counters LOYALTY 4; Jace Beleren counters LOYALTY 3
+Spark Double; me field Walking Ballista + Glorious Anthem; do ~ Yes ~ Walking Ballista; Spark Double is 2/2
+# It counts every spell of the turn, also those cast before it came and in response.
+Aetherflux Reservoir; me hand Shock*2 + Aetherflux Reservoir; do Shock > Bob; do Aetherflux Reservoir; me life 20; do Shock > Bob; me life 23
+Aetherflux Reservoir; me field Aetherflux Reservoir; me hand Shock*2; push Shock > Bob; do Shock > Bob; me life 24

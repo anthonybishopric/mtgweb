@@ -1051,31 +1051,64 @@ func (g *Game) replaceToken(rc *rctx, a *Ability) {
 			}
 		}
 	}
-	switch a.P["Type"] {
-	case "AddToken":
-		for range g.amount(rc, a.P.or("Amount", "1")) {
-			e.tokens = append(e.tokens, defs...)
+	all := func(f func(def string, n int) []string) { // both the tokens it began with and those added since
+		out := f(e.Text, e.N)
+		by := map[string]int{}
+		var kinds []string
+		for _, t := range e.tokens {
+			if by[t]++; by[t] == 1 {
+				kinds = append(kinds, t)
+			}
 		}
-	case "ReplaceToken":
-		if len(defs) > 0 {
-			e.Text = defs[0]
-			for _, d := range defs[1:] { // it makes several kinds, that many of each
-				for range min(e.N, 60) {
-					e.tokens = append(e.tokens, d)
+		e.tokens = nil
+		for _, k := range kinds {
+			out = append(out, f(k, by[k])...)
+		}
+		if e.N = 0; len(out) > 0 {
+			e.Text = out[0]
+			for _, t := range out[:min(len(out), 2*maxTokens)] {
+				if t == e.Text {
+					e.N++
+				} else {
+					e.tokens = append(e.tokens, t)
 				}
 			}
 		}
-	default:
-		switch a.P.or("Amount", "Twice") {
-		case "Twice":
-			e.N *= 2
-		case "Thrice":
-			e.N *= 3
-		case "HalfDown":
-			e.N /= 2
-		case "HalfUp":
-			e.N = (e.N + 1) / 2
+	}
+	switch a.P["Type"] {
+	case "AddToken":
+		n := min(e.N+len(e.tokens), maxTokens) // that many
+		if v, ok := a.P["Amount"]; ok {
+			n = g.amount(rc, v)
 		}
+		for range n {
+			e.tokens = append(e.tokens, defs...)
+		}
+	case "ReplaceToken":
+		if len(defs) == 0 {
+			return
+		}
+		first := g.DB.Get(e.Text)
+		all(func(def string, n int) (out []string) {
+			if def != first.Key && !slices.Contains(defs, def) && !(first.Is("Creature") && g.DB.Get(def).Is("Creature")) {
+				return slices.Repeat([]string{def}, n) // it is not about these
+			}
+			return slices.Repeat(defs, n)
+		})
+	default:
+		all(func(def string, n int) []string {
+			switch a.P.or("Amount", "Twice") {
+			case "Twice":
+				n *= 2
+			case "Thrice":
+				n *= 3
+			case "HalfDown":
+				n /= 2
+			case "HalfUp":
+				n = (n + 1) / 2
+			}
+			return slices.Repeat([]string{def}, min(n, 2*maxTokens))
+		})
 	}
 }
 

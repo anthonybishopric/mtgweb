@@ -28,7 +28,7 @@ var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
-	"getter": "valid", "found": "flag", "notself": "flag",
+	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "You",
 }
 
 type eventSpec struct{ spec spec }
@@ -181,7 +181,7 @@ func init() {
 		"Attached":       "ValidCard:card ValidTarget:target",
 		"RollDice":       "ValidPlayer:player",
 		"RollPlanarDice": "ValidPlayer:player",
-		"Untap":          "ValidCard:card ValidStepTurnToController:You",
+		"Untap":          "ValidCard:card ValidStepTurnToController:ownstep",
 		"Counter":        "ValidCard:card ValidSA:act ValidCause:by",
 		"GameLoss":       "ValidPlayer:player ValidLoseReason:word",
 		"GameWin":        "ValidPlayer:player",
@@ -231,6 +231,8 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = getFilter(v).player(g, e.Player, rc)
 		case "getter": // a player gets counters, not one of their permanents
 			ok = e.Card == nil && getFilter(v).player(g, e.Player, rc)
+		case "ownstep": // the untap step of its controller
+			ok = e.Player == g.S.Cards[e.Card.I].Ctrl
 		case "found":
 			ok = g.found == (v == "True")
 		case "notself": // something else than this very ability did it
@@ -873,13 +875,13 @@ func (g *Game) inBestOrder(e *Event, rs []foundRepl) []foundRepl {
 		}
 		_, how, _ := strings.Cut(r.Def.SVars[r.Body.P.or("Amount", r.Body.P["VarValue"])], "/")
 		switch {
-		case strings.HasPrefix(how, "Plus"):
+		case strings.HasPrefix(how, "Plus") || r.Body.P["Type"] == "AddToken":
 			return strings.Index(order, "+")
 		case strings.HasPrefix(how, "Minus"):
 			return strings.Index(order, "-")
 		case strings.HasPrefix(how, "Half"):
 			return strings.Index(order, "/")
-		case how == "Twice" || how == "Thrice" || r.Body.API == "ReplaceToken" && r.Body.P["Type"] == "Amount" && !r.Body.P.has("Amount"):
+		case how == "Twice" || how == "Thrice" || r.Body.API == "ReplaceToken":
 			return strings.Index(order, "*")
 		}
 		return -1
@@ -1629,7 +1631,7 @@ func (g *Game) tapFor(id int, attack bool) {
 
 func (g *Game) untap(id int) {
 	c := &g.S.Cards[id]
-	if c.Zone != Battlefield || !c.Tapped {
+	if c.Zone != Battlefield || !c.Tapped || !g.replace(&Event{Mode: "Untap", Card: refp(g.ref(id)), Player: -1}) {
 		return
 	}
 	if c.Counters["STUN"] > 0 {

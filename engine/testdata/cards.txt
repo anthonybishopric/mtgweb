@@ -585,3 +585,5 @@ Glowing One; me field Glowing One + Raul, Trouble Shooter; me lib Shock; foe lib
 Champion of the Clachan; me field Hill Giant; cannot Champion of the Clachan
 Champion of the Clachan; me hand Champion of the Clachan + Goldmeadow Harrier + Murder; do Champion of the Clachan; me exile Goldmeadow Harrier; do Murder > Champion of the Clachan; me hand Goldmeadow Harrier
 Champion of the Clachan; me field Goldmeadow Harrier; to foe main; wait; rich; can Champion of the Clachan
+Frozen in Ice; foe field Hill Giant; me hand Frozen in Ice + Twiddle; do Frozen in Ice > Hill Giant; Hill Giant tapped; do Twiddle > Hill Giant ~ Untap; Hill Giant tapped; to foe main; Hill Giant tapped
+Basalt Monolith; me field Basalt Monolith; do Basalt Monolith: Add; do Basalt Monolith: {3}; Basalt Monolith untapped

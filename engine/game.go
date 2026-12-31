@@ -602,7 +602,7 @@ func (g *Game) beginPhase() {
 					return g.about(l, "ValidCard", g.ref(id)) && l.rc.you == c.Ctrl
 				})
 			}
-			if mine && !skip && c.Tapped && !g.Chars(id).Has(NoUntap|SkipUntap) && g.replace(&Event{Mode: "Untap", Card: refp(g.ref(id)), Player: s.Active}) {
+			if mine && !skip && c.Tapped && !(c.Ctrl == s.Active && g.Chars(id).Has(NoUntap|SkipUntap)) && g.replace(&Event{Mode: "Untap", Card: refp(g.ref(id)), Player: s.Active}) {
 				if g.Chars(id).Has(MayStay) {
 					stay = append(stay, id)
 					continue
@@ -1049,7 +1049,8 @@ func (g *Game) howLabel(p, id int, w way) string {
 		case "free":
 			return "free"
 		default:
-			return "for " + costText(c)
+			c = strings.NewReplacer("CardManaCost", g.def(id).CostStr, "ConvertedManaCost", strconv.Itoa(g.CMC(id))).Replace(c)
+			return "for " + strings.TrimPrefix(costText(c), "pay ")
 		}
 	}
 	return strings.ToLower(w.How)

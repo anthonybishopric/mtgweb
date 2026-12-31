@@ -195,6 +195,11 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		if _, own := d.kwArg("Suspend"); it.Cast != nil && it.Cast.How == "Suspend" && !own { // it was only given suspend
 			o.fx = append(o.fx, Effect{Until: "perm", By: it.Ctrl, KW: Haste})
 		}
+		for _, x := range it.Paid { // what was exiled to cast it is "the exiled card"
+			if x.K == "c" && g.S.Cards[x.I].Zone == Exile && g.S.Cards[x.I].Z == x.Z+1 {
+				o.with = append(o.with, g.ref(x.I))
+			}
+		}
 		if len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 && (d.Is("Aura") || bestowed) {
 			o.att = &it.Parts[0].Targets[0]
 		}
