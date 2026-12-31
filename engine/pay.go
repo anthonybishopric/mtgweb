@@ -1375,7 +1375,9 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			if len(cand) < lo {
 				panic(undo{ErrIllegal})
 			}
-			if len(cand) > lo {
+			if n == 0 {
+				cand = nil
+			} else if len(cand) > lo {
 				cand = pick(strings.ToLower(k.verb), fmt.Sprintf("%s %s", strings.ToLower(k.verb), ternary(lo < n, "any number", strconv.Itoa(n))), lo, n, part.Kind != "Reveal" && part.Kind != "Behold", cand)
 			}
 			for _, r := range g.refs(cand) {

@@ -1300,11 +1300,16 @@ func (g *Game) inTime(p Params) bool {
 
 // targetable reports whether every required target of an ability has a candidate.
 func (g *Game) targetable(p, id int, a *Ability, required bool) bool {
-	rc := &rctx{src: g.ref(id), you: p, def: a.Def}
+	return g.aimable(p, id, a, nil)
+}
+
+// aimable is targetable for something on the stack, whose targets may depend on what set it off.
+func (g *Game) aimable(p, id int, a *Ability, it *Item) bool {
+	rc := &rctx{src: g.ref(id), you: p, def: a.Def, it: it}
 	if a.API == "Charm" {
 		n := 0
 		for _, m := range a.Modes {
-			if g.targetable(p, id, m, true) {
+			if g.aimable(p, id, m, it) {
 				n++
 			}
 		}
@@ -1515,7 +1520,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		var opts []Option
 		var modes []*Ability
 		for _, m := range a.Modes {
-			if g.targetable(it.Ctrl, it.Src.I, m, true) {
+			if g.aimable(it.Ctrl, it.Src.I, m, it) {
 				opts = append(opts, Option{Label: modeText(g, it, m), Key: m.Key})
 				modes = append(modes, m)
 			}

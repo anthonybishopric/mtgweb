@@ -293,6 +293,9 @@ func (g *Game) ways(p, id int) (out []way) {
 		sides("")
 		normal = true
 	}
+	if _, ok := g.kwArg(id, d, "Mayhem"); ok && d.Is("Land") && mine && !normal && c.Zone == Graveyard && c.Did&WasDiscarded != 0 {
+		sides("")
+	}
 	if d.Is("Land") && d.Alt == nil {
 		return
 	}

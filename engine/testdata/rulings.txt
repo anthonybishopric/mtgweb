@@ -4279,3 +4279,93 @@ Elspeth Conquers Death; foe field Hill Giant; me grave Grizzly Bears; do ~ Hill;
 Ms. Bumbleflower; me field Ms. Bumbleflower; me hand Shock*2; do Shock > Bob; foe hand 1; Ms. Bumbleflower is 2/6; do Shock > Bob; foe hand 2; me hand 2
 Zimone, Paradox Sculptor; me field Zimone, Paradox Sculptor + Hill Giant; to combat ~ Hill; Hill Giant is 4/4
 Mutable Explorer; do; me tokens 1; Mutavault tapped
+# Three times in a turn at most, each another.
+Parapet Thrasher; me field Parapet Thrasher; foe field Sol Ring; attack ~ artifact ~ Sol; foe grave Sol Ring; foe life 16
+# From the command zone too.
+Edgar Markov; me commander Edgar Markov; me hand Vampire of the Dire Moon + Hill Giant; do Vampire of the Dire Moon; me tokens 1; do Hill Giant; me tokens 1
+Edgar Markov; me field Edgar Markov + Vampire of the Dire Moon; attack; Edgar Markov is 5/5; foe life 13
+# Not by blue or black spells.
+Autumn's Veil; me field Hill Giant; me hand Shock; foe hand Counterspell + Murder; do; push Shock > Bob; foe do Counterspell; foe life 18
+# Seven Thrulls, whatever becomes of them.
+Endrek Sahr, Master Breeder; me field Endrek Sahr, Master Breeder; me hand Hill Giant*2; do Hill Giant; me tokens 4; do Hill Giant; me tokens 8; me grave Endrek Sahr, Master Breeder
+Lord of the Undead; me field Lord of the Undead + Gravedigger; me grave Gravedigger; Lord of the Undead is 2/2; Gravedigger is 3/3; do Lord of the Undead:; me hand Gravedigger
+Memory Lapse; me hand Shock; push Shock > Bob; do > Shock; me lib 16; me grave Shock 0; foe life 20
+Gemhide Sliver; poor; me field Gemhide Sliver*2; do Gemhide Sliver: ~ red; do Gemhide Sliver: ~ green; me pool RG
+# {U} or {1} less for each, the first of each turn.
+Eluge, the Shoreless Sea; me field Forest + Island; do ~ Forest; Eluge, the Shoreless Sea is 2/2; Forest is Island; Forest is Forest
+# The colours, not the symbols; once a turn.
+Ramos, Dragon Engine; me field Ramos, Dragon Engine; me hand Hill Giant + Mind Stone; do Hill Giant; Ramos, Dragon Engine is 5/5; do Mind Stone; Ramos, Dragon Engine is 5/5
+# Both is counted once.
+Honored Dreyleader; me field Heaped Harvest; me hand Ravenous Squirrel; do; Honored Dreyleader is 2/2; do Ravenous Squirrel; Honored Dreyleader is 3/3
+Mirrorworks; me field Mirrorworks; me hand Mind Stone; do Mind Stone ~ Yes; me tokens 1
+# Those left as it resolves.
+Marrow-Gnawer; me field Marrow-Gnawer + Typhoid Rats*2; do Marrow-Gnawer: ~ Typhoid; me tokens 2; Rat Token has Fear
+# At once or it goes to the bottom.
+Gríma, Saruman's Footman; me field Gríma, Saruman's Footman; foe lib Shock + Hill Giant + Forest; attack ~ Shock ~ Bob; foe life 17; foe exile Hill Giant 0; foe grave Shock
+Goblin Trashmaster; me field Goblin Trashmaster; foe field Sol Ring; do Goblin Trashmaster: > Sol; foe grave Sol Ring; me grave Goblin Trashmaster
+# Only what got there this turn; other Nightmare tokens go.
+Abyssal Harvester; me field Abyssal Harvester; foe field Hill Giant; foe grave Craw Wurm; me hand Murder; do Murder > Hill; do Abyssal Harvester:; me tokens 1; Hill Giant is Nightmare; foe exile Hill Giant
+Oscorp Industries; me hand Tolarian Winds; do Tolarian Winds; do Oscorp Industries; me field Oscorp Industries; me life 18
+Creeping Tar Pit; me field Creeping Tar Pit; foe field Hill Giant; do Creeping Tar Pit: {1}; clash; foe life 17
+# X is 0; less than its power.
+Sisay, Weatherlight Captain; me field Sisay, Weatherlight Captain + Isamaru, Hound of Konda + Thrakkus the Butcher; me lib Thalia, Guardian of Thraben + Shivan Dragon; Sisay, Weatherlight Captain is 5/5; do Sisay, Weatherlight Captain: ~ Thalia; me field Thalia, Guardian of Thraben
+# A legend that isn't, not created.
+Double Major; me hand Isamaru, Hound of Konda; push Isamaru; do; me field Isamaru, Hound of Konda 2; me tokens 1
+Mycosynth Golem; poor; me field Mycosynth Golem + Darksteel Relic*3; me hand Ornithopter + Memnite; do Memnite; me field Memnite
+# Everyone's Elves, not itself.
+Elvish Champion; me field Elvish Champion; foe field Llanowar Elves; Elvish Champion is 2/2; Llanowar Elves is 2/2
+Overgrowth; poor; me field Forest*3; do > Forest; me field Overgrowth
+# Once a turn, however many.
+Crawling Sensation; me field Crawling Sensation; me lib Forest*3; to foe upkeep; to upkeep; to draw; me tokens 1; me grave Forest 2
+# For its foretell cost, another turn, as an instant.
+Saw It Coming; do Saw It Coming: Foretell; me exile Saw It Coming; to foe main; rich; me exile Saw It Coming
+# Counters of any kind on others' creatures.
+Generous Patron; foe field Hill Giant; me field Grizzly Bears; do ~ Hill; me hand 1; Hill Giant is 4/4
+# Before the spell, even when that is countered.
+Lurking Predators; me field Lurking Predators; me lib Hill Giant; foe hand Shock; to foe main; rich; foe do Shock > Bob; me field Hill Giant
+Yeva, Nature's Herald; me field Yeva, Nature's Herald; me hand Grizzly Bears + Hill Giant; to foe main; rich; wait; can Grizzly Bears; cannot Hill Giant
+# As the token was made; two for a Squirrel.
+Hazel of the Rootbloom; me field Hazel of the Rootbloom; me hand Chatterstorm; do Chatterstorm; to foe upkeep ~ Squirrel; me tokens 3
+# Gone only with the last through its own ability.
+Gemstone Mine; do; Gemstone Mine counters MINING 3; do Gemstone Mine: ~ red; Gemstone Mine counters MINING 2
+Diamond City; me hand Hill Giant*2; do; Diamond City counters SHIELD 1; do Hill Giant; cannot Diamond City: {T}: Move; do Hill Giant; do Diamond City: {T}: Move > Hill; Hill Giant counters SHIELD 1
+# Once ever.
+Riverchurn Monument; me field Riverchurn Monument; do Riverchurn Monument: {1} > Bob; foe lib 13
+Champions from Beyond; do > 4; me tokens 4; to foe upkeep; to upkeep; to main; attack; me hand 2; foe life 16
+# Each counter; whichever they choose.
+Rottenmouth Viper; me field Mind Stone; do ~ Mind; Rottenmouth Viper counters BLIGHT 1; foe life 16
+# Each is its own card to choose; once however often targeted.
+Tectonic Giant; foe field Tectonic Giant; me hand Shock; do Shock > Tectonic ~ 3; me life 17
+# Once a turn, exiled afterwards.
+Kess, Dissident Mage; me field Kess, Dissident Mage; me grave Shock*2; do Shock > Bob; foe life 18; me exile Shock; cannot Shock
+# Until the end of the next turn; lands by the land for the turn.
+Blazing Crescendo; me field Hill Giant; me lib Forest; do > Hill; Hill Giant is 6/4; do Forest; me field Forest
+# At least one for each.
+Inferno Titan; foe field Hill Giant + Llanowar Elves; do ~ Hill ~ 3; foe grave Hill Giant
+# Discarding by its own trigger; the upkeep of each player.
+Necrogoyf; me field Necrogoyf; me grave Hill Giant; foe grave Hill Giant; foe hand Shock; Necrogoyf is 2/4; to foe upkeep; to foe draw; foe grave Shock
+Necrogoyf; me hand Tolarian Winds; do Tolarian Winds ~ Yes ~ Necrogoyf; me field Necrogoyf
+# Any Forest or Plains.
+Karametra, God of Harvests; me field Karametra, God of Harvests; me hand Grizzly Bears; me lib Bayou; do Grizzly Bears ~ Yes ~ Bayou; Bayou tapped
+# Life gained and lost for what looks at it.
+Tree of Redemption; me field Tree of Redemption; do Tree of Redemption:; me life 13; Tree of Redemption is 0/20
+Frontier Warmonger; me field Frontier Warmonger; attack; Frontier Warmonger has Menace; foe life 16
+# Goblins only, from the top; the abilities of the top card.
+Conspicuous Snoop; me field Conspicuous Snoop; me lib Raging Goblin; do Raging Goblin; me field Raging Goblin
+Thornvault Forager; me field Thornvault Forager; me lib Ravenous Squirrel; do Thornvault Forager: {3} ~ Ravenous; me hand Ravenous Squirrel
+Naya Charm; foe grave Hill Giant; do > Return > Hill; foe hand Hill Giant
+Naya Charm; foe field Hill Giant*2; do > Tap > Bob; Hill Giant tapped
+# For what targets that creature.
+Lunar Convocation; me field Lunar Convocation; me hand Healing Salve; do Healing Salve > life > Ann; do Lunar Convocation:; me hand 1; to foe upkeep; me tokens 1; foe life 19
+Axebane Guardian; poor; me field Axebane Guardian + Wall of Wood; do Axebane Guardian: ~ red; me pool RR
+Celestial Armor; me field Hill Giant; do ~ Hill; Hill Giant is 5/3; Hill Giant has Flying; Hill Giant has Hexproof
+# Once for all of them.
+Keeper of Fables; me field Keeper of Fables + Grizzly Bears; attack; me hand 1; foe life 14
+# Once however many, with the tax paid by nobody.
+Geode Golem; me field Geode Golem; me commander Craw Wurm; attack ~ Craw; me field Craw Wurm
+# With the gift nobody casts anything any more.
+Bilbo's Gambit; me hand Shock*2; push Shock > Bob; do > Yes > Shock; me hand Shock 2; foe tokens 1; cannot Shock
+Bilbo's Gambit; me hand Shock; push Shock > Bob; do > No > Shock; me hand Shock; can Shock
+Skittering Cicada; me field Skittering Cicada; me hand Mind Stone; do Mind Stone; Skittering Cicada is 4/4; Skittering Cicada has Trample
+Dalkovan Encampment; me field Dalkovan Encampment + Hill Giant; do Dalkovan Encampment: {2}; attack; foe life 15; me tokens 2; to foe upkeep; me tokens 0
+Ichor Rats; do; me life 20; Ichor Rats is 2/1
