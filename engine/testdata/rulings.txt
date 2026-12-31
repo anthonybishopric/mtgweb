@@ -4069,3 +4069,129 @@ Berserk; me field Hill Giant; to main2; cannot Berserk
 Feast of Blood; me field Vampire of the Dire Moon; foe field Hill Giant; cannot Feast of Blood
 Feast of Blood; me field Vampire of the Dire Moon*2; foe field Hill Giant; do > Hill; me life 24
 Assassin's Blade; me field Hill Giant; foe field Hill Giant; to combat; cannot Assassin
+# Life totals stay; no prevention; 1 for each nonbasic land.
+Sunspine Lynx; me field Bayou*2; foe field Taiga + Forest; me hand Healing Salve; do; me life 18; foe life 19; do Healing Salve > life > Ann; me life 18
+Sunspine Lynx; me field Sunspine Lynx; foe field Fog Bank; me hand Shock*2; clash; foe grave Fog Bank
+# Before the spell, countered or not.
+Hermes, Overseer of Elpis; me field Hermes, Overseer of Elpis; me hand Divination; foe hand Counterspell; push Divination; foe do Counterspell; me tokens 1
+# X is 0 for one with {X}; tokens are 0.
+Rampaging Yao Guai; foe field Sol Ring + Mind Stone; do > 3 ~ Sol; foe grave Sol Ring; Rampaging Yao Guai is 5/5
+# All Cats, not itself.
+Regal Caracal; me field Savannah Lions; do; me tokens 2; Savannah Lions is 3/2; Cat Token is 2/2; Regal Caracal is 3/3
+# As it resolves.
+Earthquake; me field Serra Angel + Hill Giant; do > 3; me grave Hill Giant; me field Serra Angel; me life 17; foe life 17
+# Each upkeep; the toughness then.
+Wolverine Riders; me field Wolverine Riders; to foe upkeep; to foe draw; me tokens 1; me life 21
+# Before the spell; half of 20.
+The Endstone; me field The Endstone; me hand Forest + Shock; do Forest; do Shock > Bob; me hand 2; to foe upkeep; me life 10
+# One counter however many it had; it must be put on something.
+Blowfly Infestation; me field Blowfly Infestation + Hill Giant; foe field Grizzly Bears; me hand Scar*2; do Scar > Grizzly; do Scar > Grizzly; foe grave Grizzly Bears; Hill Giant is 2/2
+# A black 5/5 Demon with its abilities, X is 0.
+Ardyn, the Usurper; me field Ardyn, the Usurper; foe grave Elvish Visionary; to combat ~ Elvish; me tokens 1; Elvish Visionary is 5/5; Elvish Visionary is Demon; Elvish Visionary has Lifelink; foe exile Elvish Visionary; me hand 1
+# Its power then; whoever put them.
+Thickest in the Thicket; me field Hill Giant; do ~ Hill; Hill Giant is 6/6; to foe upkeep; me hand 2
+Thickest in the Thicket; me field Hill Giant; foe field Craw Wurm*2; do ~ Craw; to foe upkeep; me hand 0
+# They attack without having been declared.
+Brimaz, King of Oreskos; me field Brimaz, King of Oreskos + Hellrider; attack; foe life 11; me tokens 1
+# A Rebel that has just come can be tapped for it.
+Otharri, Suns' Glory; me field Otharri, Suns' Glory; attack; me tokens 1; foe life 15; me life 23
+# At once, whatever its timing.
+Silent-Blade Oni; me field Silent-Blade Oni; foe hand Hill Giant + Forest; attack ~ Hill; me field Hill Giant; foe life 14
+# With its counters.
+Lifeblood Hydra; me hand Murder; do > 3; do Murder > Lifeblood; me life 23; me hand 3
+# Even with nothing to discard; an empty pile costs nothing.
+Liliana of the Veil; me field Liliana of the Veil; foe hand Shock; do Liliana of the Veil: [+1]; foe hand 0; Liliana of the Veil counters LOYALTY 4
+Liliana of the Veil; me field Liliana of the Veil; foe field Hill Giant; do Liliana of the Veil: [−2] > Bob; foe grave Hill Giant
+# One's own, with what comes with it.
+Bribery; foe lib Elvish Visionary; do ~ Elvish; me field Elvish Visionary; me hand 1
+Oviya, Automech Artisan; me field Oviya, Automech Artisan; me hand Memnite; do Oviya, Automech Artisan: ~ Memnite; Memnite is 3/3
+Oviya, Automech Artisan; me field Oviya, Automech Artisan; me hand Hill Giant; do Oviya, Automech Artisan: ~ Hill; Hill Giant is 3/3
+# Two others; twice activated is two Goblins.
+Den of the Bugbear; me field Forest; do; Den of the Bugbear untapped
+Den of the Bugbear; me field Forest*2; do; Den of the Bugbear tapped
+Den of the Bugbear; me field Den of the Bugbear; do Den of the Bugbear: {3}; do Den of the Bugbear: {3}; attack; me tokens 2; foe life 15
+# Those that came this turn.
+Oakhollow Village; me field Oakhollow Village + Squirrel Mob; me hand Ravenous Squirrel; do Ravenous Squirrel; do Oakhollow Village: {G}; Ravenous Squirrel counters P1P1 1; Squirrel Mob counters P1P1 0
+# With what comes with them.
+Doppelgang; me field Elvish Visionary + Hill Giant; do > 2 > Elvish & Hill; me tokens 4; me hand 2
+Simic Charm; me field Hill Giant; do ~ hexproof; Hill Giant has Hexproof
+Simic Charm; me field Hill Giant; do ~ +3/+3; Hill Giant is 6/6
+# What died in the same combat can be had.
+Ink-Eyes, Servant of Oni; me field Ink-Eyes, Servant of Oni; foe grave Hill Giant; attack ~ Hill ~ Yes; me field Hill Giant; foe life 15
+# Two for each, or a creature.
+Fandaniel, Telophoroi Ascian; me field Fandaniel, Telophoroi Ascian; me grave Shock*2; to foe upkeep; foe life 16
+# Back to the hand as a cost; no land for the turn.
+Maze's End; me field Maze's End; me lib Simic Guildgate; me hand Forest; do Maze's End: {3}; me hand Maze's End; me field Simic Guildgate; do Forest; me field Forest
+Maze's End; me field Maze's End + Simic Guildgate + Azorius Guildgate + Boros Guildgate + Dimir Guildgate + Golgari Guildgate + Gruul Guildgate + Izzet Guildgate + Orzhov Guildgate + Rakdos Guildgate; me lib Selesnya Guildgate; do Maze's End: {3}; me won
+# Two of them copy it twice; also when it is countered.
+Galvanic Iteration; me hand Galvanic Iteration*2 + Shock; do; do Galvanic Iteration; do Shock > Bob ~ No; foe life 14
+Galvanic Iteration; me hand Shock; foe hand Counterspell; do; push Shock > Bob; foe do Counterspell > Shock ~ No; foe life 18
+# The whole turn counts.
+Radagast of Rhosgobel; poor; me field Radagast of Rhosgobel + Mountain*2; me hand Hill Giant*2; do Hill Giant; me field Hill Giant
+Radagast of Rhosgobel; poor; me field Mountain*2 + Forest*4; me hand Hill Giant; do; cannot Hill Giant
+# Tapped lands too, those there then.
+Rain of Filth; poor; me field Swamp*2; do; do Swamp: Sacrifice; do Swamp: Sacrifice; me pool BB
+# As the end step begins.
+Betor, Kin to All; me field Betor, Kin to All + Hill Giant; to foe upkeep; me hand 1
+Betor, Kin to All; me field Betor, Kin to All; to foe upkeep; me hand 0
+# The copy as the token was made.
+Esika's Chariot; do; me tokens 2; Cat Token is 2/2; to upkeep; to main; do Esika's Chariot: Crew ~ Cat; attack ~ Cat; me tokens 3; foe life 16
+# Once a turn, by its timing; exiled when it dies.
+Rivaz of the Claw; me field Rivaz of the Claw; me grave Shivan Dragon*2; me hand Murder; do Shivan Dragon; do Murder > Shivan; me exile Shivan Dragon
+Dragon Mage; me field Dragon Mage; me hand Shock; attack; me hand 7; foe hand 7
+# With what comes with it; no tokens for tokens.
+Necroduality; me field Necroduality; me hand Gravedigger; me grave Hill Giant*2; do Gravedigger ~ Yes ~ Hill; me tokens 1; me hand Hill Giant 2
+Leyline of Abundance; poor; me field Leyline of Abundance + Llanowar Elves; do Llanowar Elves:; me pool GG
+# All that was gained; none is fine.
+Lathiel, the Bounteous Dawn; me field Lathiel, the Bounteous Dawn + Hill Giant; me hand Healing Salve; do Healing Salve > life > Ann; to foe upkeep ~ Hill ~ 3; Hill Giant is 6/6
+Lathiel, the Bounteous Dawn; me field Lathiel, the Bounteous Dawn + Hill Giant; to foe upkeep ~ Hill; Hill Giant is 3/3
+# Creatures and planeswalkers.
+Ajani, Strength of the Pride; me field Ajani, Strength of the Pride + Hill Giant; do Ajani, Strength of the Pride: [+1]; me life 22
+Ajani, Strength of the Pride; me field Ajani, Strength of the Pride; me hand Healing Salve; do Ajani, Strength of the Pride: [−2]; do Healing Salve > life > Ann; Ajani's Pridemate is 3/3
+Arcanis the Omnipotent; me field Arcanis the Omnipotent; do Arcanis the Omnipotent: {T}; me hand 3; do Arcanis the Omnipotent: {2}; me hand Arcanis the Omnipotent
+# Tokens of this turn only; gone at the end.
+Redoubled Stormsinger; me field Redoubled Stormsinger; me hand Dragon Fodder; do Dragon Fodder; attack; me tokens 4; foe life 15; to foe upkeep; me tokens 2
+# X as it resolves.
+Consult the Star Charts; me field Forest*3; me lib Hill Giant + Shock + Grizzly Bears; do > No ~ Shock; me hand Shock; me lib 17
+# From the graveyard only.
+Cauldron Familiar; me grave Cauldron Familiar; me field Heaped Harvest; do Cauldron Familiar: ~ Heaped; me field Cauldron Familiar; foe life 19; me life 21
+Ulvenwald Tracker; me field Ulvenwald Tracker + Hill Giant; foe field Grizzly Bears; do Ulvenwald Tracker: > Hill > Grizzly; foe grave Grizzly Bears
+# Itself not counted.
+Tolarian Winds; me hand Shock*3; do; me hand 3; me grave Shock 3
+# Nothing for a commander without colours; none without a commander.
+Hidden Hideout; me field Hidden Hideout; cannot Hidden Hideout: Add
+Hidden Hideout; me field Hidden Hideout; me commander Isamaru, Hound of Konda; can Hidden Hideout: Add {W}
+# Each draw on its own.
+Underrealm Lich; me field Underrealm Lich; me hand Divination; do Divination; me hand 2
+Underrealm Lich; me field Underrealm Lich; me hand Murder; do Underrealm Lich:; me life 16; Underrealm Lich tapped; do Underrealm Lich:; me life 12; do Murder > Underrealm; me field Underrealm Lich
+# Any damage, for whoever controls the Aura.
+Spirit Link; me field Prodigal Sorcerer; do > Prodigal; do Prodigal Sorcerer: > Bob; me life 21
+Spirit Link; foe field Hill Giant; do > Hill; Hill Giant lacks Lifelink
+Biophagus; poor; me field Biophagus + Forest; me hand Grizzly Bears; do Grizzly Bears; Grizzly Bears is 3/3
+# A counter or haste for good, on nontokens.
+Uncivil Unrest; me field Uncivil Unrest; me hand Hill Giant; do Hill Giant ~ +1/+1; Hill Giant is 4/4; to foe upkeep; to upkeep; to main; attack; foe life 12
+Uncivil Unrest; me field Uncivil Unrest; me hand Hill Giant; do Hill Giant ~ aste; attack; foe life 17
+# {1} less, not off colours; bigger if that was a Dinosaur.
+Marauding Raptor; me field Marauding Raptor; me hand Colossal Dreadmaw; do Colossal Dreadmaw; Colossal Dreadmaw damage 2; Marauding Raptor is 4/3
+Marauding Raptor; me field Marauding Raptor; me hand Grizzly Bears; do Grizzly Bears; me grave Grizzly Bears; Marauding Raptor is 2/3
+# Not in hand; Sol Ring as a land does what it did.
+Toph, the First Metalbender; me field Toph, the First Metalbender + Sol Ring + Tireless Tracker; me hand Mind Stone; Sol Ring is Land; Sol Ring is Artifact; do Mind Stone; me tokens 1; to foe upkeep ~ Sol; Sol Ring is 2/2
+# With two players the third gets nothing.
+Gluntch, the Bestower; me field Gluntch, the Bestower; to foe upkeep ~ Ann; Gluntch, the Bestower counters P1P1 2; foe hand 1; me tokens 0
+# Fixed as it resolves; counters on top.
+Jolrael, Mwonvuli Recluse; me field Jolrael, Mwonvuli Recluse + Hill Giant; me hand Forest*5 + Battlegrowth + Shock; do Battlegrowth > Hill; do Jolrael, Mwonvuli Recluse:; Hill Giant is 7/7; do Shock > Bob; Hill Giant is 7/7
+Jolrael, Mwonvuli Recluse; me field Jolrael, Mwonvuli Recluse; me hand Divination*2; do Divination; do Divination; me tokens 1
+# Even when it is tapped already; X once.
+Tyvar, the Pummeler; me field Tyvar, the Pummeler + Hill Giant*2; me hand Murder; do Tyvar, the Pummeler: Tap ~ Hill; Tyvar, the Pummeler tapped; do Murder > Tyvar; me field Tyvar, the Pummeler
+Tyvar, the Pummeler; me field Tyvar, the Pummeler + Hill Giant; do Tyvar, the Pummeler: {3}; Hill Giant is 6/6; Tyvar, the Pummeler is 6/6
+# Anyone's.
+Auriok Champion; foe field Auriok Champion; me hand Hill Giant; do Hill Giant; foe life 21
+# Its last power.
+Syr Ginger, the Meal Ender; me field Syr Ginger, the Meal Ender + Mind Stone; do Mind Stone: {1}; Syr Ginger, the Meal Ender is 4/2; do Syr Ginger, the Meal Ender: {2}; me life 24
+# All Humans, those just returned too.
+Zombie Apocalypse; me grave Gravedigger + Hill Giant; foe field Prodigal Sorcerer; do; me field Gravedigger; Gravedigger tapped; me hand Hill Giant; foe grave Prodigal Sorcerer
+# What a spell is given stays when it is a permanent.
+Bloodlord of Vaasgoth; me field Bloodlord of Vaasgoth; me hand Shock + Vampire of the Dire Moon; do Shock > Bob; do Vampire of the Dire Moon; Vampire of the Dire Moon is 4/4
+Galea, Kindler of Hope; me field Galea, Kindler of Hope + Hill Giant; me lib Bonesplitter; do Bonesplitter ~ Yes ~ Hill; Hill Giant is 5/3
+Solar Array; poor; me field Solar Array + Island; me hand Mind Stone; do Solar Array: ~ red; do Mind Stone; Mind Stone counters CHARGE 2
+Cherished Hatchling; me field Cherished Hatchling; foe field Grizzly Bears; me hand Murder + Colossal Dreadmaw; do Murder > Cherished; do Colossal Dreadmaw ~ Yes ~ Grizzly; foe grave Grizzly Bears

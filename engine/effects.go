@@ -558,7 +558,15 @@ func init() {
 	})
 	const animate = `Name:text RemoveTypes:types Power,Toughness:num Types:types Colors:colors Keywords:kw Duration:dur OverwriteColors RemoveCreatureTypes RemoveCardTypes RemoveAllAbilities RemoveLandTypes AddAllCreatureTypes HiddenKeywords:kw
 		RememberAnimated LeaveBattlefield:Exile RemoveKeywords,CantHaveKeyword:kwbits Abilities:subs Triggers:trigs staticAbilities,StaticAbilities:stats Replacements:repls sVars:text AtEOT:Sacrifice|SacrificeCtrl|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand|SacrificeCombat|ExileCombat `
-	api("Animate", animate, func(g *Game, rc *rctx, a *Ability) { g.animate(rc, a, g.permanents(rc, a, "Self")) })
+	api("Animate", animate, func(g *Game, rc *rctx, a *Ability) {
+		ids := g.permanents(rc, a, "Self")
+		for _, r := range g.subjects(rc, a, "Self") { // a spell keeps what it is given when it becomes a permanent
+			if r.K == "c" && g.S.Cards[r.I].Zone == StackZone && g.S.Cards[r.I].Z == r.Z {
+				ids = append(ids, r.I)
+			}
+		}
+		g.animate(rc, a, ids)
+	})
 	api("AnimateAll", animate+"ValidCards:valid", func(g *Game, rc *rctx, a *Ability) {
 		g.animate(rc, a, g.matching(rc, a.P["ValidCards"], Battlefield))
 	})
