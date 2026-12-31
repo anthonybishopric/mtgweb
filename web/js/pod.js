@@ -1,7 +1,8 @@
-// A draft with other people, and the tournament after it. The server says how
+// A draft, alone or with other people, and the tournament after it. The server says how
 // things stand whenever that changes.
 import { h, api, btn, toast } from './util.js';
-import { fetchFaces, pip } from './cards.js';
+import { fetchFaces } from './cards.js';
+import { standings, round } from './standings.js';
 import { limited } from './limited.js';
 import { go, leave } from './router.js';
 import { avatar, dress } from './avatar.js';
@@ -66,7 +67,6 @@ export async function pod(page, id) {
 
   // ---- the tournament
 
-  const name = (v, i) => v.seats[i].name + (i === v.you ? ' (you)' : '');
   const face = (v, i) => { const a = avatar(); dress(a, v.seats[i].avatar || '', v.seats[i].name); return a; };
   /** Everybody else at the table, in the order that they sit in, and what they do while there is no pack for this player. */
   const others = v => h('table.standings', null, h('thead', null, h('tr', null, h('th', null, 'Player'), h('th', null, 'Status'))),
@@ -75,8 +75,8 @@ export async function pod(page, id) {
       return h('tr', null, h('td', null, h('span.one', null, face(v, i), h('span', null, x.name, h('small', null, !x.person ? ' computer' : x.here ? ' here' : ' away')))),
         h('td', null, x.packs ? h('b', null, `Picking from ${x.packs} pack${x.packs > 1 ? 's' : ''}`) : h('span.muted', null, 'Waiting for a pack')));
     })));
-  const lead = x => (x.leads || []).map(l => l.name).join(' and ');
-  const alone = h('div.buttons');
+  const alone = h('div.buttons'), practice = h('div');
+  let asked = false;
 
   function patience() {
     const left = waits - performance.now(), m = mine(now);
@@ -120,7 +120,7 @@ export async function pod(page, id) {
     if (v.seats[v.you].busy) return h('section.next', null, heading, h('p', null, 'First finish your deck. The computer has made one from your cards to begin with.'), h('div.buttons', null, btn('Build your deck', () => go('/event/' + v.event), '.main')));
     if (m.over) {
       const left = v.rounds.at(-1).filter(x => !x.over).map(x => `${v.seats[x.seats[0]].name} against ${v.seats[x.seats[1]].name}`);
-      return h('section.next', null, h('h2', null, `Round ${n} of ${v.of}: you ${m.wins[me] > m.wins[1 - me] ? 'beat' : 'lost to'} ${foe.name}${m.need > 1 ? `, ${m.wins[me]} to ${m.wins[1 - me]}` : ''}`), h('p', { role: 'status' }, left.length ? `Still playing: ${list(left)}.` : ''), goOn(v));
+      return h('section.next', null, h('h2', null, `Round ${n} of ${v.of}: you ${m.wins[me] > m.wins[1 - me] ? 'beat' : 'lost to'} ${foe.name}${m.need > 1 ? `, ${m.wins[me]} to ${m.wins[1 - me]}` : ''}`), h('p', { role: 'status' }, left.length ? `Still playing: ${list(left)}.${v.solo ? ' The computer plays these on the server, and the next round begins when they are over. You can leave this page meanwhile.' : ''}` : ''), goOn(v));
     }
     const ready = m.ready[me];
     const now = v.long && foe.person && !foe.busy; // it starts without them, since they can play later
@@ -136,14 +136,6 @@ export async function pod(page, id) {
 
   const enter = game => go('/game/' + game, { back: '/pod/' + id });
 
-  function round(v, l, i) {
-    return h('section', null, h('h3', null, `Round ${i + 1}`), h('ol.pairs', null, ...l.map(m => {
-      const won = m.over && (m.wins[0] > m.wins[1] ? 0 : 1);
-      const one = k => h('span.one' + (won === k ? '.won' : m.over ? '.lost' : ''), null, face(v, m.seats[k]), h('span', null, name(v, m.seats[k])));
-      return h('li' + (m.seats.includes(v.you) ? '.mine' : ''), null, one(0), h('b', { title: m.over ? 'Final' : m.live ? 'Playing now' : 'Not playing yet' }, m.over || m.wins[0] + m.wins[1] ? `${m.wins[0]}–${m.wins[1]}` : m.live ? 'playing' : 'vs'), one(1));
-    })));
-  }
-
   function tournament(v) {
     waits = v.wait == null ? null : performance.now() + v.wait;
     alone.replaceChildren();
@@ -155,13 +147,12 @@ export async function pod(page, id) {
       enter(m.game).catch(e => toast(e.message));
       return;
     }
-    const table = h('table.standings', null, h('thead', null, h('tr', null, h('th'), h('th', null, 'Player'), h('th', null, 'Matches'), h('th', null, 'Games'))),
-      h('tbody', null, ...v.standings.map((s, i) => {
-        const x = v.seats[s.seat];
-        return h('tr' + (s.seat === v.you ? '.mine' : ''), null, h('td', null, String(i + 1)),
-          h('td', null, h('span.one', null, face(v, s.seat), h('span', null, name(v, s.seat), ' ', ...[...(x.colors || '')].filter(c => 'WUBRG'.includes(c)).map(pip), !x.person && h('small', null, ' computer'), x.person && s.seat !== v.you && v.stage === 'play' && h('small', null, x.here ? ' here' : ' away'), lead(x) && h('small', null, ' with ' + lead(x))))),
-          h('td', null, `${s.won}–${s.lost}`), h('td', null, `${s.games[0]}–${s.games[1]}`));
-      })));
+    const place = {};
+    const rows = v.standings.map((s, i) => {
+      const x = v.seats[s.seat];
+      place[s.seat] = i;
+      return { ...x, you: s.seat === v.you, here: x.person && s.seat !== v.you && v.stage === 'play' ? !!x.here : null, won: s.won, lost: s.lost, games: s.games };
+    });
     const at = scrollY;
     draw(h('div.sheet.mid.pod', null, h('header.bar', null, h('h1', null, v.sets.join(', ')), btn('Back', () => leave('/'), '.quiet')), lost,
       next(v),
@@ -169,10 +160,15 @@ export async function pod(page, id) {
         !v.seats[v.you].busy && v.stage === 'play' && !m.game && btn('Change your deck', () => go(`/event/${v.event}/deck`)),
         !v.seats[v.you].busy && btn('See your deck', () => go('/deck/' + v.event))),
 
-      h('h2', null, 'Standings'), table,
+      h('h2', null, 'Standings'), standings(rows),
       h('p.muted', null, 'Three rounds. Each time you meet somebody who has done about as well as you. With equal wins, those with stronger opponents come first.'),
-      h('div.rounds', null, ...v.rounds.map((l, i) => round(v, l, i)).toReversed()),
-      v.stage === 'play' && h('div.buttons', null, btn('Leave or cancel the tournament', quit, '.quiet'))));
+      h('div.rounds', null, ...v.rounds.map((l, i) => round(rows, l.map(m => ({ ...m, rows: m.seats.map(s => place[s]) })), i)).toReversed()),
+      practice,
+      v.stage === 'play' && h('div.buttons', null, btn(v.solo ? 'Cancel the tournament' : 'Leave or cancel the tournament', quit, '.quiet'))));
+    if (v.solo && v.stage === 'play' && !v.seats[v.you].busy && !asked) { // other games with the deck, which the event knows of
+      asked = true;
+      api('event/' + v.event).then(e => { practice.replaceChildren(...[drafts.rivals(e)].filter(Boolean)); }).catch(x => { asked = false; console.error(x); });
+    }
     scrollTo(0, at);
   }
 

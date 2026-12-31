@@ -43,7 +43,7 @@ included (see `NOTICE.md`):
 Run one instance only: the games being played live in its memory (and are saved
 after every move, so a restart or deploy loses nothing).
 
-Drafted decks and their results are kept for good, under **Past decks**.
+Drafted decks and their results are kept for good, under **Past drafts**, marked as solo or with friends.
 Finished games are deleted after 30 days, and unfinished ones after a day
 without a move, or 90 days for longplay. Games, drafts and lobbies can also be canceled from the first page. If the game waits for a person who has not been connected for 10
 minutes, the other player can claim the win, unless they
@@ -117,7 +117,8 @@ come three rounds between players who have done about as well (Swiss), best of t
 plays its own matches on the server, one at a time. `limited/pod.go` has the rules and `server/pod.go` the rest. A
 pod is kept in the database, and each person has an event of their own for their deck and record. Who leaves is
 replaced by the computer, and who disappears for ten minutes can lose their match, but not if the clock is off.
-The page is `/pod/ID`. `cmd/soak -join CODE` drafts and plays too.
+The page is `/pod/ID`. A draft or sealed event against the computer is the same with one person in it,
+and so has no clock; those from before that was so have no `Pod` and are played to their end by `limited/event.go` alone. `cmd/soak -join CODE` drafts and plays too.
 
 `data/commander.json.gz` holds the precons and the ban list from Forge, and how popular cards are, from
 Scryfall. A similar popular card stands in for each card of a precon that is not supported. To make it again:

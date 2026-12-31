@@ -282,7 +282,7 @@ func (s *Server) adminLook(r *http.Request) (any, error) {
 }
 
 func (s *Server) adminEvent(id, player, name string, at time.Time, e *limited.Event) adminEvent {
-	l := adminEvent{ID: id, Player: player, Name: name, Kind: e.Kind, Stage: e.Stage, Friends: e.Pod != "", Leads: e.Seats[0].Leads, Games: e.Games(), Updated: at}
+	l := adminEvent{ID: id, Player: player, Name: name, Kind: e.Kind, Stage: e.Stage, Friends: !e.Alone(), Leads: e.Seats[0].Leads, Games: e.Games(), Updated: at}
 	l.Won, l.Lost = e.Record()
 	for i, c := range e.Sets {
 		if i == 0 || c != e.Sets[i-1] {

@@ -49,7 +49,8 @@ type Person struct{ ID, Name string }
 
 const podRounds = 3
 
-// NewPod seats people at random among computer players. It drafts a cube if there is one, and otherwise the sets.
+// NewPod seats people at random among computer players. It drafts a cube if there is one, and otherwise the
+// sets, of which six make it a sealed tournament.
 func NewPod(people []Person, sets []*Set, cube *Cube, r *rand.Rand, cards Cards) (*Pod, error) {
 	if len(people) == 0 || len(people) > table {
 		return nil, errors.New("one to eight people can draft together")
@@ -59,7 +60,11 @@ func NewPod(people []Person, sets []*Set, cube *Cube, r *rand.Rand, cards Cards)
 	if cube != nil {
 		e, err = NewCube("", cube, r)
 	} else {
-		e, err = NewEvent("draft", "", sets, r, cards)
+		kind := "draft"
+		if len(sets) == sealedSize {
+			kind = "sealed"
+		}
+		e, err = NewEvent(kind, "", sets, r, cards)
 	}
 	if err != nil {
 		return nil, err
@@ -72,8 +77,18 @@ func NewPod(people []Person, sets []*Set, cube *Cube, r *rand.Rand, cards Cards)
 	for i, k := range r.Perm(table)[:len(people)] {
 		p.People[k], p.Seats[k].Name, p.Seats[k].Person = people[i].ID, people[i].Name, true
 	}
+	p.Solo = len(people) == 1
+	if p.Stage == "build" { // there is nothing to choose
+		p.build(cards, 0)
+		p.Stage = "play"
+		p.pair()
+	}
 	return p, nil
 }
+
+// Slow reports whether people are expected to take their time, rather than that there
+// is only nobody to keep waiting.
+func (p *Pod) Slow() bool { return p.Long && !p.Solo }
 
 // Seat is where a player sits, or -1.
 func (p *Pod) Seat(player string) int {

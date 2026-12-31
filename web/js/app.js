@@ -6,6 +6,7 @@ import { limited } from './limited.js';
 import { brews } from './brews.js';
 import { friend, newLobby, draftFriends } from './friend.js';
 import { pod } from './pod.js';
+import { mark } from './standings.js';
 import { account } from './account.js';
 import { avatar } from './avatar.js';
 import { admin, adminDraft, adminBrew } from './admin.js';
@@ -42,12 +43,12 @@ function gameLine(g, item, cls) {
     g.out ? 'You are out' : g.computer ? '' : g.mine ? 'Your move' : `Waiting for ${g.waits}`, ago(g.updated), !g.long && fades(g.updated)].filter(Boolean).join(' · ');
   const name = `${g.what} ${g.computer ? 'against' : 'with'} ${l.format(g.foes.map(foe))}`;
   // One of a tournament is not canceled alone, but the draft it belongs to is.
-  return withQuit(item(name, what, () => go('/game/' + g.id), cls), name, () => g.for === 'pod' ? quitPod(g.pod, g.with || [], 'play') : quitGame(g.id, g.computer ? [] : g.foes.map(f => f.name)), render);
+  return withQuit(item(name, g.for === 'pod' || g.for === 'event' ? [mark(g.solo), ' · ' + what] : what, () => go('/game/' + g.id), cls), name, () => g.for === 'pod' ? quitPod(g.pod, g.with || [], 'play') : quitGame(g.id, g.computer ? [] : g.foes.map(f => f.name)), render);
 }
 
 /** A draft, or a lobby. */
 function tableLine(t, item, cls) {
-  if (t.t === 'done') return item(t.with.length ? `${t.what} with ${new Intl.ListFormat('en').format(t.with)}` : t.what, 'Complete · See the results', () => go('/deck/' + t.id), cls);
+  if (t.t === 'done') return item(t.with.length ? `${t.what} with ${new Intl.ListFormat('en').format(t.with)}` : t.what, [mark(t.solo), ' · Complete · See the results'], () => go('/deck/' + t.id), cls);
   const what = () => {
     if (t.t === 'lobby') return [t.mine ? 'Say that you are ready' : 'You are ready', `${t.ready} of ${t.with.length + 1} ready`, 'not started yet'];
     switch (t.stage) {
@@ -59,7 +60,8 @@ function tableLine(t, item, cls) {
   };
   const l = new Intl.ListFormat('en');
   const name = t.t === 'lobby' && !t.with.length ? t.what.replace(/ with Friends$/, '') : t.t === 'lobby' ? t.what.replace(/Friends$/, l.format(t.with)) : t.with.length ? `${t.what} with ${l.format(t.with)}` : t.what;
-  return withQuit(item(name, what().filter(Boolean).join(' · '), () => go((t.t === 'lobby' ? '/friend/' : '/pod/') + t.id), cls), name,
+  const text = what().filter(Boolean).join(' · ');
+  return withQuit(item(name, t.t === 'lobby' ? text : [mark(t.solo), ' · ' + text], () => go((t.t === 'lobby' ? '/friend/' : '/pod/') + t.id), cls), name,
     () => t.t === 'lobby' ? quitLobby(t.id, t.with) : quitPod(t.id, t.with, t.stage), render);
 }
 
@@ -68,7 +70,7 @@ async function home({ screen }) {
   const [games, open] = await Promise.all([me.games?.length ? api('games') : [], api('waiting')]);
   // Adventures are not ready to be shown, but those who know the address can play on.
   const adv = me.adventure ? (await api('adventure')).save : null;
-  const item = (name, what, f, cls) => { const b = btn(name, f, cls); b.append(h('small', null, what)); return b; };
+  const item = (name, what, f, cls) => { const b = btn(name, f, cls); b.append(h('small', null, ...[what].flat())); return b; };
   screen(h('div.sheet.home', null,
     brand(),
     h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
@@ -230,7 +232,7 @@ guard(async () => {
     { path: /^\/deck\/([\w-]+)$/, show: drafts('deck'), title: 'Deck', up: '/decks' },
     { path: /^\/event\/([\w-]+)$/, show: drafts('open'), title: 'Draft' },
     { path: /^\/event\/([\w-]+)\/deck$/, show: drafts('edit'), title: 'Your deck' },
-    { path: /^\/pod\/([\w-]+)$/, show: pod, title: 'Draft with friends' },
+    { path: /^\/pod\/([\w-]+)$/, show: pod, title: 'Draft' },
     { path: /^\/constructed$/, show: built('list', ''), title: 'Constructed Commander' },
     { path: /^\/sixty$/, show: built('list', 'sixty'), title: '60-card constructed' },
     { path: /^\/sixty\/import$/, show: built('add', 'sixty'), title: 'Import a deck', up: '/sixty' },

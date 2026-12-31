@@ -230,7 +230,7 @@ func TestPodTournament(t *testing.T) {
 		// Past drafts say how everybody did.
 		var past []deckLine
 		x.b.must("GET", "/api/decks", nil, &past)
-		if len(past) != 1 || !past[0].Pod {
+		if len(past) != 1 || past[0].Solo {
 			t.Fatalf("past drafts: %+v", past)
 		}
 		for i, l := range []*podTable{past[0].Table, e.Table} {

@@ -30,6 +30,7 @@ type openGame struct {
 	Updated  time.Time `json:"updated"`
 	Pod      string    `json:"pod,omitempty"`  // the draft that it belongs to
 	With     []string  `json:"with,omitempty"` // the other people in that
+	Solo     bool      `json:"solo,omitempty"` // of a draft against the computer
 }
 
 type foeLine struct {
@@ -68,7 +69,7 @@ func (s *Server) openGame(p *store.Player, x store.OpenGame) (v openGame, err er
 	if me < 0 || len(m.Player) != len(g.S.Players) {
 		return v, errors.New("it has no seat for " + p.ID)
 	}
-	v = openGame{ID: x.ID, For: m.For, Long: m.Long, Computer: m.AI >= 0, Turn: g.S.Turn, Out: g.S.Players[me].Out, Updated: x.Updated}
+	v = openGame{ID: x.ID, For: m.For, Solo: m.For == "event", Long: m.Long, Computer: m.AI >= 0, Turn: g.S.Turn, Out: g.S.Players[me].Out, Updated: x.Updated}
 	leads := make([][]string, len(g.S.Players))
 	for _, c := range g.S.Commanders {
 		if c.ID >= 0 {
@@ -91,6 +92,7 @@ func (s *Server) openGame(p *store.Player, x store.OpenGame) (v openGame, err er
 	if m.For == "pod" {
 		v.Pod = m.Ref
 		s.withPod(m.Ref, func(x *pod) (bool, error) {
+			v.Solo = x.p.Solo
 			for i, who := range x.p.People {
 				if who != "" && who != p.ID {
 					v.With = append(v.With, x.p.Seats[i].Name)
@@ -154,6 +156,7 @@ type openTable struct {
 	ID    string   `json:"id"` // for the address
 	What  string   `json:"what"`
 	Long  bool     `json:"long,omitempty"`
+	Solo  bool     `json:"solo,omitempty"` // a draft that began without other people
 	With  []string `json:"with"`
 	Mine  bool     `json:"mine,omitempty"`  // there is something for the player to do
 	Stage string   `json:"stage,omitempty"` // draft, build, play or wait, for the next round
@@ -208,7 +211,7 @@ func (s *Server) handleWaiting(w http.ResponseWriter, r *http.Request, p *store.
 			if me < 0 {
 				return false, nil
 			}
-			v := openTable{T: "pod", ID: x.id, What: s.setName(x.p.Sets[0]) + " Draft", Long: x.p.Long, With: []string{}, Stage: x.p.Stage}
+			v := openTable{T: "pod", ID: x.id, What: s.setName(x.p.Sets[0]) + map[bool]string{true: " Sealed", false: " Draft"}[x.p.Kind == "sealed"], Long: x.p.Slow(), Solo: x.p.Solo, With: []string{}, Stage: x.p.Stage}
 			for i, who := range x.p.People {
 				if who != "" && i != me {
 					v.With = append(v.With, x.p.Seats[i].Name)

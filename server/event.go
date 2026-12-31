@@ -95,13 +95,14 @@ type eventView struct {
 	Colors  []string                 `json:"colors,omitempty"` // of everybody's deck, once it is over
 	Built   bool                     `json:"built"`            // the others have decks to play against
 	Rivals  []limited.Rival          `json:"rivals"`           // those met outside the matches
-	Pod     string                   `json:"pod,omitempty"`    // the draft with others that it belongs to
+	Pod     string                   `json:"pod,omitempty"`    // the draft that it belongs to, if it is not an old one
+	Solo    bool                     `json:"solo,omitempty"`   // only the computer drafted along
 	People  []int                    `json:"people,omitempty"` // the other seats of people
 	Fresh   bool                     `json:"fresh,omitempty"`  // see limited.Event
 	Table   *podTable                `json:"table,omitempty"`  // how everybody did, for a deck that is looked at again
 }
 
-// podTable is how everybody did in the tournament of a draft with others.
+// podTable is how everybody did in the tournament of a draft.
 type podTable struct {
 	Final  bool        `json:"final"`  // it was played to the end
 	Rows   []podLine   `json:"rows"`   // the best first
@@ -128,7 +129,7 @@ type podLine struct {
 }
 
 // podTable reads how the draft that somebody's event belongs to went. There is
-// none for a draft against the computer, nor before the first match.
+// none for one against the computer from before those had tournaments, nor before the first match.
 func (s *Server) podTable(e *limited.Event, player string, full bool) (*podTable, error) {
 	if e.Pod == "" {
 		return nil, nil
@@ -179,7 +180,7 @@ func (s *Server) podTable(e *limited.Event, player string, full bool) (*podTable
 func (s *Server) viewEvent(id string, e *limited.Event) *eventView {
 	v := &eventView{ID: id, Kind: e.Kind, Stage: e.Stage, Round: e.Round, Pool: e.Seats[0].Pool, Deck: e.Seats[0].Deck,
 		Cards: map[string]*limited.Card{}, Matches: e.Matches, Rounds: e.Rounds, Format: e.Format(), Given: e.Given, Games: e.Games(),
-		Built: e.Built(), Rivals: e.Rivals, Pod: e.Pod, Fresh: e.Fresh}
+		Built: e.Built(), Rivals: e.Rivals, Pod: e.Pod, Solo: e.Alone(), Fresh: e.Fresh}
 	v.Won, v.Lost = e.Record()
 	for _, c := range e.Sets {
 		x := setInfo{Code: c, Name: s.setName(c)}
@@ -261,6 +262,7 @@ func (s *Server) handleEvents(w http.ResponseWriter, r *http.Request, p *store.P
 		Won   int      `json:"won"`
 		Lost  int      `json:"lost"`
 		Pod   string   `json:"pod,omitempty"`
+		Solo  bool     `json:"solo,omitempty"`
 	}
 	all, err := s.store.Events(p.ID, 12)
 	out := []line{}
@@ -269,7 +271,7 @@ func (s *Server) handleEvents(w http.ResponseWriter, r *http.Request, p *store.P
 		if err = json.Unmarshal(x.Data, &e); err != nil {
 			break
 		}
-		l := line{ID: x.ID, Kind: e.Kind, Stage: e.Stage, Sets: slices.Compact(slices.Clone(e.Sets)), Picks: len(e.Seats[0].Pool), Pod: e.Pod}
+		l := line{ID: x.ID, Kind: e.Kind, Stage: e.Stage, Sets: slices.Compact(slices.Clone(e.Sets)), Picks: len(e.Seats[0].Pool), Pod: e.Pod, Solo: e.Alone()}
 		l.Won, l.Lost = e.Record()
 		out = append(out, l)
 	}
@@ -287,8 +289,8 @@ type deckLine struct {
 	Leads  []engine.Lead `json:"leads,omitempty"`
 	Won    int           `json:"won"` // matches
 	Lost   int           `json:"lost"`
-	Games  [3]int        `json:"games"`         // won, lost and drawn
-	Pod    bool          `json:"pod,omitempty"` // drafted with others
+	Games  [3]int        `json:"games"`          // won, lost and drawn
+	Solo   bool          `json:"solo,omitempty"` // nobody else drafted along but the computer
 	Table  *podTable     `json:"table,omitempty"`
 }
 
@@ -309,7 +311,7 @@ func (s *Server) handleDecks(w http.ResponseWriter, r *http.Request, p *store.Pl
 		for _, n := range me.Deck {
 			cards = append(cards, s.limitedCard("", n))
 		}
-		l := deckLine{ID: x.ID, Kind: e.Kind, Over: e.Stage == "over", Date: x.Updated, Colors: limited.Colors(cards), Leads: me.Leads, Games: e.Games(), Pod: e.Pod != ""}
+		l := deckLine{ID: x.ID, Kind: e.Kind, Over: e.Stage == "over", Date: x.Updated, Colors: limited.Colors(cards), Leads: me.Leads, Games: e.Games(), Solo: e.Alone()}
 		l.Won, l.Lost = e.Record()
 		if l.Table, err = s.podTable(&e, p.ID, false); err != nil {
 			break
@@ -344,40 +346,44 @@ func (s *Server) handleNewEvent(w http.ResponseWriter, r *http.Request, p *store
 		reply(w, nil, err)
 		return
 	}
-	deal := rand.New(rand.NewPCG(newSeed(), newSeed()))
+	var cube *limited.Cube
+	var sets []*limited.Set
 	if in.Kind == limited.Commander {
 		if len(in.Sets) != 1 || s.cubes[in.Sets[0]] == nil {
 			reply(w, nil, fail("there is no such cube"))
 			return
 		}
-		e, err := limited.NewCube(p.Name, s.cubes[in.Sets[0]], deal)
-		s.addEvent(w, p, e, err)
+		cube = s.cubes[in.Sets[0]]
+	} else if len(in.Sets) != map[string]int{"draft": 3, "sealed": 6}[in.Kind] || len(in.Sets) == 0 {
+		reply(w, nil, fail("choose a set for every pack"))
 		return
 	}
-	var sets []*limited.Set
 	for _, c := range in.Sets {
-		x := s.sets[c]
-		if x == nil || !x.Draftable() {
+		if x := s.sets[c]; x != nil && x.Draftable() {
+			sets = append(sets, x)
+		} else if cube == nil {
 			reply(w, nil, fail("no packs of that set are for sale"))
 			return
 		}
-		sets = append(sets, x)
 	}
-	e, err := limited.NewEvent(in.Kind, p.Name, sets, deal, s.limitedCard)
-	s.addEvent(w, p, e, err)
-}
-
-func (s *Server) addEvent(w http.ResponseWriter, p *store.Player, e *limited.Event, err error) {
+	// The same as a draft with friends, with one person in it, so there is nobody to wait for.
+	d, err := limited.NewPod([]limited.Person{{ID: p.ID, Name: p.Name}}, sets, cube, rand.New(rand.NewPCG(newSeed(), newSeed())), s.limitedCard)
 	if err != nil {
 		reply(w, nil, userError{err})
 		return
 	}
-	id := newID(9)
-	b, err := json.Marshal(e)
-	if err == nil {
-		err = s.store.AddEvent(id, p.ID, b)
+	d.Long = true
+	d.Line(s.limitedCard)
+	id, err := s.addPod(d)
+	if err != nil {
+		reply(w, nil, err)
+		return
 	}
-	reply(w, s.viewEvent(id, e), err)
+	if d.Stage == "play" { // the others need not wait until the deck is ready
+		s.withPod(id, func(x *pod) (bool, error) { s.playBots(x); return false, nil })
+	}
+	me := d.Seat(p.ID)
+	reply(w, s.viewEvent(d.Events[me], d.Part(me, id)), nil)
 }
 
 func (s *Server) handleEvent(w http.ResponseWriter, r *http.Request, p *store.Player) {

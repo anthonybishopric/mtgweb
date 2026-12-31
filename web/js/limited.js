@@ -4,8 +4,8 @@ import { playFriend } from './friend.js';
 import { fetchFaces, face, printed, cardButton, pip } from './cards.js';
 import { deckEditor, line, curve, count } from './decks.js';
 import { go, leave, back, rename, here, render } from './router.js';
-import { avatar, dress } from './avatar.js';
-import { quitEvent, withQuit } from './quit.js';
+import { rate, RATE, standings, round, mark } from './standings.js';
+import { quitEvent, quitPod, withQuit } from './quit.js';
 
 // The drafting AI runs in a worker, in this browser. It is the same code that
 // picks for the other seats on the server.
@@ -32,28 +32,17 @@ const KINDS = { draft: ['Booster draft', 'Three packs, eight at the table'], sea
 const toLobby = e => leave(KINDS[here().from?.slice(1)] ? here().from : '/' + e.kind);
 const leadNames = l => (l || []).map(x => x.name).join(' and ');
 
-// The share of the games with a winner that were won, or nothing before the first.
-const rate = ([won, lost]) => won + lost ? Math.round(100 * won / (won + lost)) + '%' : '';
-const RATE = 'Games won, of those that somebody won';
 const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 
-/** The people of a draft with others in a line of the list: where they came, and how many of their games they won. */
+/** The people of a draft in a line of the list: where they came, and how many of their games they won. */
 function company(t) {
   if (!t) return null;
   return h('small.company', null, ...t.rows.map((r, i) => r.person && h('span' + (r.you ? '.you' : ''), null, h('b', null, nth(i + 1)), ` ${r.you ? 'You' : r.name}`, rate(r.games) && h('i', { title: RATE }, ' ' + rate(r.games)))).filter(Boolean));
 }
 
-const portrait = r => { const a = avatar(); dress(a, r.avatar || '', r.name); return a; };
-
 /** How everybody did, computer players too. */
-const placings = t => t && h('section', null, h('h2', null, t.final ? 'Final standings' : 'Standings so far'),
-  h('table.standings', null, h('thead', null, h('tr', null, h('th'), h('th', null, 'Player'), h('th', null, 'Matches'), h('th', null, 'Games'), h('th', { title: RATE }, 'Win rate'))),
-    h('tbody', null, ...t.rows.map((r, i) => h('tr' + (r.you ? '.mine' : ''), null, h('td', null, String(i + 1)), h('td', null, h('span.one', null, portrait(r), h('span', null, r.name, ' ', ...[...(r.colors || '')].filter(c => 'WUBRG'.includes(c)).map(pip), !r.person && h('small', null, ' computer'), r.leads?.length > 0 && h('small', null, ' with ' + r.leads.map(l => l.name).join(' and '))))),
-      h('td', null, `${r.won}–${r.lost}`), h('td', null, r.games.join('–')), h('td', null, rate(r.games) || '–'))))),
-  h('details', null, h('summary', null, 'All matches'), h('div.rounds', null, ...t.rounds.map((l, i) => h('section', null, h('h3', null, `Round ${i + 1}`), h('ol.pairs', null, ...l.map(m => {
-    const one = k => h('span.one' + (!m.over ? '' : m.wins[k] > m.wins[1 - k] ? '.won' : '.lost'), null, portrait(t.rows[m.rows[k]]), h('span', null, t.rows[m.rows[k]].name));
-    return h('li' + (m.rows.some(k => t.rows[k].you) ? '.mine' : ''), null, one(0), h('b', null, m.over || m.wins[0] + m.wins[1] ? m.wins.join('–') : 'vs'), one(1));
-  })))))));
+const placings = t => t && h('section', null, h('h2', null, t.final ? 'Final standings' : 'Standings so far'), standings(t.rows),
+  h('details', null, h('summary', null, 'All matches'), h('div.rounds', null, ...t.rounds.map((l, i) => round(t.rows, l, i)))));
 
 /** Who won, and where one came oneself. */
 const outcome = t => {
@@ -66,17 +55,32 @@ const outcome = t => {
 export function limited({ screen, title: setTitle }) {
   /** The decks drafted so far, and how they did. */
   async function history() {
-    const all = await api('decks');
+    const every = await api('decks');
+    // Games against the computer and against friends say different things, so one can look at either.
+    const kinds = [['all', 'All', every], ['solo', 'Solo', every.filter(d => d.solo)], ['friends', 'With friends', every.filter(d => !d.solo)]];
+    const box = h('div'), tabs = h('div.buttons.kinds', { role: 'group', 'aria-label': 'Which drafts' });
+    const won = l => rate([0, 1].map(i => l.reduce((n, d) => n + d.games[i], 0)));
+    const turn = k => {
+      setSetting('past', k);
+      tabs.replaceChildren(...kinds.map(([id, name, l]) => h('button' + (id === k ? '.main' : ''), { type: 'button', 'aria-pressed': id === k, title: won(l) && RATE, onclick: () => turn(id) }, `${name} ${l.length}`, won(l) && h('small', null, ` ${won(l)} won`))));
+      box.replaceChildren(...drafted(kinds.find(([id]) => id === k)[2]));
+    };
+    const both = kinds.every(([, , l]) => l.length);
+    if (both) turn(kinds.some(([id]) => id === setting('past')) ? setting('past') : 'all'); else box.replaceChildren(...drafted(every));
+    screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Past drafts'), btn('Back', () => back('/'), '.quiet')), both && tabs, box));
+  }
+
+  /** The lines of the list of past drafts, below what they come to. */
+  function drafted(all) {
     const sum = f => all.reduce((n, d) => n + f(d), 0);
     const total = [0, 1, 2].map(i => sum(d => d.games[i]));
-    screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Past drafts'), btn('Back', () => back('/'), '.quiet')),
-      all.length ? h('p', null, `${all.length} deck${all.length > 1 ? 's' : ''}. Matches: `, h('b', null, `${sum(d => d.won)} won, ${sum(d => d.lost)} lost`), '. Games: ', h('b', null, `${total[0]} won, ${total[1]} lost, ${total[2]} drawn`), rate(total) && `, a win rate of ${rate(total)}`, '.')
+    return [all.length ? h('p', null, `${all.length} deck${all.length > 1 ? 's' : ''}. Matches: `, h('b', null, `${sum(d => d.won)} won, ${sum(d => d.lost)} lost`), '. Games: ', h('b', null, `${total[0]} won, ${total[1]} lost, ${total[2]} drawn`), rate(total) && `, a win rate of ${rate(total)}`, '.')
         : h('p.muted', null, 'Decks appear here once you have drafted and built one.'),
       h('ul.past', null, ...all.map(d => h('li', null, h('button', { type: 'button', onclick: guard(() => go('/deck/' + d.id)) },
         h('span.what', null, h('b', null, leadNames(d.leads) || d.sets.join(', ')),
-          h('small', null, [d.leads?.length && d.sets.join(', '), d.kind === 'sealed' ? 'Sealed' : 'Draft', new Date(d.date).toLocaleDateString(undefined, { dateStyle: 'medium' }), !d.pod && 'against the computer', !d.over && 'still playing'].filter(Boolean).join(' · '))),
+          h('small', null, [d.leads?.length && d.sets.join(', '), d.kind === 'sealed' ? 'Sealed' : 'Draft', new Date(d.date).toLocaleDateString(undefined, { dateStyle: 'medium' }), !d.over && 'still playing'].filter(Boolean).join(' · ')), mark(d.solo)),
         h('span.cost', { title: 'Colors' }, ...[...d.colors].filter(c => 'WUBRG'.includes(c)).map(pip)),
-        h('span.score', { title: 'Games won, lost and drawn' }, h('b', null, d.games.join('–')), h('small', null, [d.kind !== 'commander' && `matches ${d.won}–${d.lost}`, rate(d.games)].filter(Boolean).join(' · '))), company(d.table)))))));
+        h('span.score', { title: 'Games won, lost and drawn' }, h('b', null, d.games.join('–')), h('small', null, [d.kind !== 'commander' && `matches ${d.won}–${d.lost}`, rate(d.games)].filter(Boolean).join(' · '))), company(d.table)))))];
   }
 
   /** A deck that was played, to look at. */
@@ -90,8 +94,9 @@ export function limited({ screen, title: setTitle }) {
     const leads = (e.leads?.[0] || []).map(l => l.name), art = pictures(e);
     for (const n of [...e.deck, ...leads]) if (rest[n] && !--rest[n]) delete rest[n];
     screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, leadNames(e.leads?.[0]) || title(e)), btn('Back', () => e.fresh ? leave('/') : back('/decks'), '.quiet')),
+      h('p', null, mark(e.solo)),
       outcome(e.table),
-      e.pod && e.stage === 'over' && h('div.buttons', null, btn('Play friends with it', () => playFriend(e.kind === 'commander' ? 'cube' : 'regular', 'event:' + id))),
+      !e.solo && e.stage === 'over' && h('div.buttons', null, btn('Play friends with it', () => playFriend(e.kind === 'commander' ? 'cube' : 'regular', 'event:' + id))),
       h('p', null, leads.length ? title(e) + '. ' : '', e.format.games > 1 ? `Matches: ${e.won} won, ${e.lost} lost. ` : '', `Games: ${e.games[0]} won, ${e.games[1]} lost, ${e.games[2]} drawn.`, rate(e.games) && ` Win rate: ${rate(e.games)}.`),
       e.stage === 'play' && h('div.buttons', null, btn('Continue this event', () => go('/event/' + id), '.main')),
       placings(e.table),
@@ -172,21 +177,22 @@ export function limited({ screen, title: setTitle }) {
     let together;
     const kinds = h('div.buttons', { role: 'radiogroup', 'aria-label': 'Kind of event' }, ...Object.entries(KINDS).map(([k, [n, t]]) =>
       h('label.starter', null, h('input', { type: 'radio', name: 'kind', value: k, checked: k === kind, onchange: () => pickKind(k) }), h('b', null, n), h('span', null, t))));
+    const begin = async sets => { const e = await api('events', { kind, sets }); await go(e.stage === 'draft' ? '/pod/' + e.pod : '/event/' + e.id); };
     draw();
     screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Limited'), h('div.buttons', null, btn('Past drafts', () => go('/decks')), btn('Back', () => leave('/'), '.quiet'))),
-      events.length ? h('section', null, h('h2', null, 'Your events'), h('div.menu', null, ...events.map(e => mayQuit(e, btn(`${e.sets.map(c => by[c]?.name || c).join(', ')} ${e.kind === 'commander' ? 'draft' : e.kind}: ${e.pod && e.stage === 'draft' ? 'picking' : STAGE[e.stage](e)}${e.pod ? ', with friends' : ''}`, () => go('/event/' + e.id)))))) : null,
+      events.length ? h('section', null, h('h2', null, 'Your events'), h('div.menu', null, ...events.map(e => mayQuit(e, btn(`${e.sets.map(c => by[c]?.name || c).join(', ')} ${e.kind === 'commander' ? 'draft' : e.kind}: ${e.pod && e.stage === 'draft' ? 'picking' : STAGE[e.stage](e)}${e.solo ? '' : ', with friends'}`, () => go('/event/' + e.id)))))) : null,
       h('h2', null, 'New event'), kinds, boosters, cubeList,
       h('div.buttons', null, btn('Open the first pack', async () => {
-        if (kind === 'commander') { await go('/event/' + (await api('events', { kind, sets: [cube] })).id); return; }
+        if (kind === 'commander') { await begin([cube]); return; }
         const codes = [chosen, ...Array.from({ length: kind === 'draft' ? 2 : 5 }, (_, i) => mixed[i] || chosen)];
-        await go('/event/' + (await api('events', { kind, sets: codes })).id);
+        await begin(codes);
       }, '.main'), together = btn('Draft it with friends', () => friends(kind === 'commander' ? cube : chosen)))));
     pickKind(kind);
     list.querySelector(':checked')?.scrollIntoView({ block: 'nearest' });
   }
 
   // A draft with others is ended from its own page or the first one.
-  const mayQuit = (e, to) => e.pod ? to : withQuit(to, to.textContent, () => quitEvent(e.id, e.stage), render);
+  const mayQuit = (e, to) => !e.solo ? to : withQuit(to, to.textContent, () => e.pod ? quitPod(e.pod, [], e.stage) : quitEvent(e.id, e.stage), render);
 
   const friends = async code => { const { code: at } = await api('lobby', { kind: 'draft', of: code, set: true }); await go('/friend/' + at); };
 
@@ -316,6 +322,7 @@ export function limited({ screen, title: setTitle }) {
     }));
   }
 
+  // A solo event from before those had tournaments like the others.
   function overview(e) {
     const rows = matchRows(e);
     const now = e.matches.at(-1);
@@ -337,5 +344,5 @@ export function limited({ screen, title: setTitle }) {
       rivals(e)));
   }
 
-  return { draft, idle, lobby, open, history, deck, edit };
+  return { draft, idle, lobby, open, history, deck, edit, rivals };
 }

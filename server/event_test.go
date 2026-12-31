@@ -2,6 +2,8 @@ package server
 
 import (
 	"encoding/json"
+	"math/rand/v2"
+	"slices"
 	"testing"
 	"time"
 
@@ -13,6 +15,155 @@ import (
 	"github.com/anthonybishopric/mtgweb/limited"
 )
 
+// oldEvent begins a draft as those against the computer were before they had
+// tournaments. Those that are still going on are played to the end like that.
+func (h *host) oldEvent(b *browser, kind string, sets ...string) (v eventView) {
+	h.t.Helper()
+	var me struct{ ID, Name string }
+	b.must("GET", "/api/me", nil, &me)
+	r := rand.New(rand.NewPCG(1, 2))
+	var e *limited.Event
+	var err error
+	if kind == limited.Commander {
+		e, err = limited.NewCube(me.Name, h.s.cubes[sets[0]], r)
+	} else {
+		var l []*limited.Set
+		for _, c := range sets {
+			l = append(l, h.s.sets[c])
+		}
+		e, err = limited.NewEvent(kind, me.Name, l, r, h.s.limitedCard)
+	}
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	d, _ := json.Marshal(e)
+	id := newID(9)
+	if err := h.st.AddEvent(id, me.ID, d); err != nil {
+		h.t.Fatal(err)
+	}
+	b.must("GET", "/api/event/"+id, nil, &v)
+	return v
+}
+
+// A draft against the computer is a tournament of eight like one with friends:
+// everybody meets, all matches are played, and past drafts show how it went.
+func TestSolo(t *testing.T) {
+	for _, kind := range []string{"draft", "sealed", limited.Commander} {
+		t.Run(kind, func(t *testing.T) {
+			h := newHost(t)
+			b := h.browser("Ann")
+			sets := map[string][]string{"draft": {draftable(), draftable(), draftable()}, "sealed": six(), limited.Commander: {data.Cubes()[0].Code}}[kind]
+			var e eventView
+			b.must("POST", "/api/events", map[string]any{"kind": kind, "sets": sets}, &e)
+			if e.Pod == "" || !e.Solo || kind != "sealed" && len(e.Pack) == 0 || kind == "sealed" && e.Stage != "build" {
+				t.Fatalf("it begins with %+v", e)
+			}
+			at := "/api/pod/" + e.Pod
+			look := func() (v podView) { b.must("POST", at, map[string]any{}, &v); return }
+			if c := h.browser("Eve").do("POST", at, map[string]any{}, nil); c != 422 {
+				t.Errorf("a stranger sees it: %d", c)
+			}
+			v := look()
+			for n := 0; v.Stage == "draft"; n++ {
+				if n > 60 || v.Draft == nil || len(v.Draft.Pack) == 0 || v.Left != nil || v.Long || !v.Solo {
+					t.Fatalf("after %d picks: %+v", n, v)
+				}
+				had := len(v.Draft.Pool)
+				take := map[string]any{"take": []int{0}, "have": had}
+				if kind == limited.Commander {
+					take["take"] = []int{0, 1}
+				}
+				var x podView
+				b.must("POST", at, take, &x) // the next pack is there at once
+				b.must("POST", at, take, &v) // the same click again
+				if x.Stage == "draft" && len(v.Draft.Pool) != len(x.Draft.Pool) {
+					t.Fatalf("one click took %d cards, and then %d", len(x.Draft.Pool)-had, len(v.Draft.Pool)-had)
+				}
+			}
+			var ev eventView
+			b.must("GET", "/api/event/"+e.ID, nil, &ev)
+			b.must("POST", "/api/event/"+e.ID+"/deck", map[string]any{"deck": ev.Deck, "leads": ev.Leads0()}, nil)
+			for round := 1; round <= 3; round++ {
+				for end := time.Now().Add(4 * time.Minute); ; time.Sleep(100 * time.Millisecond) {
+					if v = look(); v.Stage == "over" || len(v.Rounds) == round {
+						break
+					} else if time.Now().After(end) {
+						t.Fatalf("round %d does not begin", round)
+					}
+				}
+				for v.Stage == "play" && len(v.Rounds) == round {
+					var m podPair
+					for _, x := range v.Rounds[round-1] {
+						if slices.Contains(x.Seats[:], v.You) {
+							m = x
+						}
+					}
+					if m.Over {
+						break
+					}
+					b.must("POST", at, map[string]any{"ready": true}, &v)
+					for _, x := range v.Rounds[round-1] {
+						if slices.Contains(x.Seats[:], v.You) {
+							m = x
+						}
+					}
+					if m.Game == "" {
+						t.Fatal("no game begins")
+					}
+					var me struct{ ID string }
+					b.must("GET", "/api/me", nil, &me)
+					h.s.concede(m.Game, me.ID, 0)
+					v = look()
+				}
+				if testing.Short() {
+					return
+				}
+			}
+			for end := time.Now().Add(4 * time.Minute); v.Stage != "over"; time.Sleep(100 * time.Millisecond) {
+				if v = look(); time.Now().After(end) {
+					t.Fatal("it does not end")
+				}
+			}
+			met := map[int]bool{}
+			for _, l := range v.Rounds {
+				for _, m := range l {
+					if !m.Over {
+						t.Errorf("a match is not over: %+v", m)
+					}
+					if k := slices.Index(m.Seats[:], v.You); k >= 0 {
+						met[m.Seats[1-k]] = true
+					}
+				}
+			}
+			if len(v.Rounds) != 3 || len(met) != 3 || len(v.Standings) != 8 {
+				t.Errorf("%d rounds against %v", len(v.Rounds), met)
+			}
+			// It waits to be looked at, and then is among the past drafts with everybody's results.
+			var l []openTable
+			if b.must("GET", "/api/waiting", nil, &l); len(l) != 1 || l[0].T != "done" || !l[0].Solo {
+				t.Errorf("in progress are %+v", l)
+			}
+			var past []deckLine
+			b.must("GET", "/api/decks", nil, &past)
+			if len(past) != 1 || !past[0].Solo || !past[0].Over || past[0].Lost != 3 || past[0].Table == nil || !past[0].Table.Final || len(past[0].Table.Rows) != 8 {
+				t.Fatalf("past drafts are %+v", past)
+			}
+			var r struct{ Out struct{ Game string } }
+			if b.must("POST", "/api/event/"+e.ID+"/rival", map[string]any{"seat": 3}, &r); r.Out.Game == "" {
+				t.Error("no game against the table")
+			}
+		})
+	}
+}
+
+// Leads0 are one's own commanders.
+func (v *eventView) Leads0() []engine.Lead {
+	if len(v.Leads) == 0 {
+		return nil
+	}
+	return v.Leads[0]
+}
+
 // A person drafts the latest set with the AI's advice, builds the deck it
 // suggests, and plays every match.
 func TestEvent(t *testing.T) {
@@ -23,8 +174,7 @@ func TestEvent(t *testing.T) {
 	if len(sets) < 150 {
 		t.Fatalf("only %d sets", len(sets))
 	}
-	var e eventView
-	b.must("POST", "/api/events", map[string]any{"kind": "draft", "sets": []string{sets[0].Code, sets[0].Code, sets[1].Code}}, &e)
+	e := h.oldEvent(b, "draft", sets[0].Code, sets[0].Code, sets[1].Code)
 	cards := func(l []limited.Picked) (out []*limited.Card) {
 		for _, p := range l {
 			if e.Cards[p.Set+"|"+p.Name] == nil {
@@ -157,8 +307,7 @@ func TestCommanderEvent(t *testing.T) {
 	if c := b.do("POST", "/api/events", map[string]any{"kind": "commander", "sets": []string{"nothing"}}, nil); c != 422 {
 		t.Errorf("a cube that is not there: %d", c)
 	}
-	var e eventView
-	b.must("POST", "/api/events", map[string]any{"kind": "commander", "sets": []string{cubes[0].Code}}, &e)
+	e := h.oldEvent(b, "commander", cubes[0].Code)
 	cards := func(l []limited.Picked) (out []*limited.Card) {
 		for _, p := range l {
 			out = append(out, e.Cards[p.Set+"|"+p.Name])

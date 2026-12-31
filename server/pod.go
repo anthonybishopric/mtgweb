@@ -194,8 +194,22 @@ func (s *Server) startPod(l *lobby) error {
 	if p.Long = l.long; p.Long {
 		p.Line(s.limitedCard)
 	}
+	id, err := s.addPod(p)
+	if err != nil {
+		return err
+	}
+	l.pod, l.in = id, nil
+	for _, i := range l.taken() {
+		l.in = append(l.in, l.seats[i].player)
+	}
+	l.seats = [8]lobbySeat{} // see sent
+	return nil
+}
+
+// addPod begins a draft, with an event for each person in it.
+func (s *Server) addPod(p *limited.Pod) (id string, err error) {
 	p.Due = time.Now().Add(p.Clock() + settleIn)
-	id := newID(9)
+	id = newID(9)
 	var events []store.Event
 	for i, who := range p.People {
 		if who == "" {
@@ -206,23 +220,15 @@ func (s *Server) startPod(l *lobby) error {
 		e.Packs = nil // the pod has them
 		b, err := json.Marshal(e)
 		if err != nil {
-			return err
+			return "", err
 		}
 		events = append(events, store.Event{ID: p.Events[i], Player: who, Data: b})
 	}
 	b, err := json.Marshal(p)
 	if err != nil {
-		return err
+		return "", err
 	}
-	if err := s.store.AddPod(id, b, events); err != nil {
-		return err
-	}
-	l.pod, l.in = id, nil
-	for _, i := range l.taken() {
-		l.in = append(l.in, l.seats[i].player)
-	}
-	l.seats = [8]lobbySeat{} // see sent
-	return nil
+	return id, s.store.AddPod(id, b, events)
 }
 
 // arm sets the clock of a locked pod. It only runs while somebody looks.
@@ -337,7 +343,7 @@ func (s *Server) ready(x *pod, seat int, on, alone bool) error {
 		y := x.p.Seats[i]
 		seats[k] = engine.Seat{Name: y.Name, Deck: y.Deck, Leads: y.Leads, Life: x.p.Format().Life, Art: eventPictures(&x.p.Event, i)}
 	}
-	t := meta{Player: who, AI: -1, For: "pod", Ref: x.id, Long: x.p.Long, Friendly: x.p.Friendly}
+	t := meta{Player: who, AI: -1, For: "pod", Ref: x.id, Long: x.p.Slow(), Friendly: x.p.Friendly}
 	if foe == "" { // who always comes second
 		t.Player[1], t.AI = who[0], 1
 	}
@@ -599,6 +605,7 @@ type podView struct {
 	Kind      string             `json:"kind"`
 	Sets      []string           `json:"sets"`
 	Long      bool               `json:"long,omitempty"`
+	Solo      bool               `json:"solo,omitempty"` // nobody else but the computer drafts along
 	You       int                `json:"you"`
 	Event     string             `json:"event"` // one's own
 	Seats     []podSeat          `json:"seats"`
@@ -621,7 +628,7 @@ func (s *Server) viewPod(x *pod, player string) (*podView, error) {
 	if x.p.By != "" {
 		return &podView{T: "gone", By: x.p.By}, nil
 	}
-	v := &podView{T: "pod", ID: x.id, Stage: x.p.Stage, Kind: x.p.Kind, Long: x.p.Long, You: me, Event: x.p.Events[me], Of: 3}
+	v := &podView{T: "pod", ID: x.id, Stage: x.p.Stage, Kind: x.p.Kind, Long: x.p.Slow(), Solo: x.p.Solo, You: me, Event: x.p.Events[me], Of: 3}
 	for _, c := range x.p.Sets {
 		if n := s.setName(c); !slices.Contains(v.Sets, n) {
 			v.Sets = append(v.Sets, n)
@@ -630,7 +637,7 @@ func (s *Server) viewPod(x *pod, player string) (*podView, error) {
 	for i, y := range x.p.Seats {
 		who := x.p.People[i]
 		z := podSeat{Name: y.Name, Avatar: x.faces[i], Person: who != "", Here: who != "" && x.here(who), Busy: x.p.Choosing(i)}
-		if x.p.Lines != nil {
+		if x.p.Lines != nil && !x.p.Solo {
 			z.Packs = len(x.p.Lines[i])
 		}
 		if who != "" && x.p.Stage == "play" {

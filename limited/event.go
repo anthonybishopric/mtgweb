@@ -94,7 +94,8 @@ type Event struct {
 	Order   []int        `json:"order,omitempty"`   // the opponents to come
 	Given   int          `json:"given,omitempty"`   // how many cards everybody began with
 	Rivals  []Rival      `json:"rivals,omitempty"`  // those met outside the matches
-	Pod     string       `json:"pod,omitempty"`     // the draft with others that this is one's own part of
+	Pod     string       `json:"pod,omitempty"`     // the draft that this is one's own part of; one from before all had one has none
+	Solo    bool         `json:"solo,omitempty"`    // that draft began with one person
 	Fresh   bool         `json:"fresh,omitempty"`   // it ended, and the person has not seen how
 }
 
@@ -416,6 +417,9 @@ func (e *Event) Pictures(seat int, all map[string]map[string][]string) map[strin
 
 // Drop ends the event early.
 func (e *Event) Drop() { e.Stage, e.Packs, e.Waiting = "over", nil, nil }
+
+// Alone reports whether nobody else drafted along but the computer.
+func (e *Event) Alone() bool { return e.Pod == "" || e.Solo }
 
 // Forget takes out a game that nobody won because it was given up for all. It can be played again.
 func (e *Event) Forget(game string) {

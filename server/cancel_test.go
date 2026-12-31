@@ -66,7 +66,7 @@ func TestCancel(t *testing.T) {
 
 	// Games that nobody plays go away after a day, but not long ones or those looked at.
 	at, long := begin(true)
-	eve.must("POST", "/api/events", map[string]any{"kind": "sealed", "sets": six()}, nil)
+	h.oldEvent(eve, "sealed", six()...)
 	var evs []struct{ ID string }
 	eve.must("GET", "/api/events", nil, &evs)
 	var e eventView

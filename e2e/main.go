@@ -261,24 +261,24 @@ func reload() {
 func addresses() {
 	const pack = `document.querySelectorAll('.draft .grid .card').length`
 	n := js(pack)
-	at("/event/", pack+"==="+n)
+	at("/pod/", pack+"==="+n)
 	reload()
-	at("/event/", pack+"==="+n)
+	at("/pod/", pack+"==="+n)
 	js(`history.back()`)
-	wait(`document.querySelector('.set')&&!location.pathname.startsWith('/event')`)
+	wait(`document.querySelector('.set')&&!location.pathname.startsWith('/pod')`)
 	js(`history.back()`)
 	wait(`location.pathname==='/'&&document.querySelector('.home .menu')`)
 	js(`history.forward()`)
 	wait(`document.querySelector('.set')`)
 	js(`history.forward()`)
-	at("/event/", pack+"==="+n)
+	at("/pod/", pack+"==="+n)
 	wait(`document.querySelector('.tip')`)
-	js(`history.pushState({n:history.state.n+1,from:location.pathname},'','/event/nothing')`)
+	js(`history.pushState({n:history.state.n+1,from:location.pathname},'','/nothing/at-all')`)
 	js(`history.replaceState(null,'','/nowhere')`)
 	reload()
 	wait(`location.pathname==='/'&&document.querySelector('.home .menu')`)
 	js(`history.back()`)
-	at("/event/", pack+"==="+n)
+	at("/pod/", pack+"==="+n)
 	wait(`document.querySelector('.tip')`)
 	fmt.Println("went to and fro")
 }
@@ -289,7 +289,7 @@ func midgame() {
 	at("/game/", `document.querySelector('.ask .buttons button')`)
 	game := js(`location.pathname`)
 	js(`history.back()`)
-	at("/event/", `document.querySelector('.matches')`)
+	at("/pod/", `document.querySelector('.next')`)
 	js(`history.forward()`)
 	at(game, `document.querySelector('.ask .buttons button')`)
 	reload()
@@ -397,8 +397,11 @@ func draft(menu string, n int) {
 	time.Sleep(500 * time.Millisecond)
 	shot("deck")
 	click("Play this deck")
-	wait(`[...document.querySelectorAll('button')].some(b=>b.textContent==='Play match 1')`)
+	at("/pod/", `/Round 1 of 3/.test(document.querySelector('.next')?.textContent)&&document.querySelectorAll('.standings tbody tr').length===8&&document.querySelector('.rivals')`)
 	shot("ready")
+	if js(`document.documentElement.scrollWidth>innerWidth`) == "true" {
+		fail("the tournament is too wide")
+	}
 	// A deck that was changed is not lost without a question.
 	click("Change your deck")
 	at("/event/", `location.pathname.endsWith('/deck')&&document.querySelector('.decks .cards button')`)
@@ -407,7 +410,8 @@ func draft(menu string, n int) {
 	time.Sleep(300 * time.Millisecond)
 	js(`history.back()`)
 	wait(`window.asked===2&&!document.querySelector('.decks')`)
-	click("Play match 1")
+	at("/pod/", `document.querySelector('.next .main')`)
+	js(`document.querySelector('.next .main').click()`)
 	midgame()
 }
 
@@ -424,18 +428,25 @@ func commander() {
 		js(`window.test.close()`)
 	}
 	duel("commander")
-	wait(`document.querySelector('.matches')`)
+	const result = `document.querySelector('.next h2')?.textContent||''`
+	wait(result)
 	shot("event")
-	fmt.Println(js(`document.querySelector('.matches').innerText`))
+	fmt.Println(js(result))
 	if *phone { // where giving up is in the menu
-		click("Play match 2")
-		wait(`document.querySelector('.ask .buttons button')`)
-		js(`window.confirm=()=>true;document.querySelector('.more').click()`)
-		wait(`document.querySelector('.menu-duel .opts')`)
-		click("Concede")
-		wait(`[...document.querySelectorAll('dialog h2')].some(x=>x.textContent==='Defeat')&&!document.querySelector('.menu-duel')&&document.querySelector('aside .opts')`)
-		click("Continue")
-		wait(`document.querySelectorAll('.matches li').length===2`)
+		for n := 2; n < 4; n++ {
+			wait(fmt.Sprintf(`/^Round %d of 3: you play/.test(%s)`, n, result)) // the computer players are quick
+			js(`document.querySelector('.next .main').click()`)
+			wait(`document.querySelector('.ask .buttons button')`)
+			js(`window.confirm=()=>true;document.querySelector('.more').click()`)
+			wait(`document.querySelector('.menu-duel .opts')`)
+			click("Concede")
+			wait(`[...document.querySelectorAll('dialog h2')].some(x=>x.textContent==='Defeat')&&!document.querySelector('.menu-duel')&&document.querySelector('aside .opts')`)
+			click("Continue")
+			wait(`location.pathname.startsWith('/deck/')||` + result)
+		}
+		at("/deck/", `document.querySelector('.mark.solo')&&/won the draft/.test(document.querySelector('.next').textContent)&&document.querySelectorAll('.standings tbody tr').length===8&&document.querySelectorAll('.pairs li').length===12`)
+		shot("event-over")
+		fmt.Println(js(`document.querySelector('.standings').innerText`))
 	}
 	past()
 }
@@ -460,19 +471,19 @@ func menu(name string) {
 func past() {
 	click("Back")
 	click("Past drafts")
-	wait(`document.querySelector('.past button')`)
+	wait(`document.querySelector('.past button .mark.solo')`)
 	shot("past")
 	fmt.Println(js(`document.querySelector('.past').innerText`))
 	js(`document.querySelector('.past button').click()`)
 	wait(`document.querySelector('.cols.deck .cards button')`)
 	shot("past-deck")
 	// Another game with this deck, against somebody from the table.
-	js(`document.querySelector('details:has(.rivals)').open=true;document.querySelector('.rivals li:nth-child(4) button').click()`)
+	js(`document.querySelector('details:has(.rivals)')?.setAttribute('open','');document.querySelector('.rivals li:nth-child(4) button').click()`)
 	wait(`document.querySelector('.ask .buttons button')`)
 	reload()
 	at("/game/", `document.querySelector('.ask .buttons button')`)
 	js(`history.back()`)
-	at("/deck/", `document.querySelector('details[open] .rivals')`)
+	at("/deck/", `document.querySelector('.rivals')`)
 	shot("rivals")
 	click("Return to the game")
 	wait(`document.querySelector('.ask .buttons button')`)
@@ -482,13 +493,13 @@ func past() {
 func limited() {
 	draft("Draft and sealed", 1)
 	duel("game-1")
-	wait(`document.querySelector('.matches')`)
+	wait(`document.querySelector('.next')`)
 	shot("event")
 	js(`window.tried=[]`)
-	click("Next game")
+	js(`document.querySelector('.next .main').click()`)
 	duel("game-2")
-	wait(`document.querySelector('.matches')`)
-	fmt.Println(js(`document.querySelector('.matches').innerText`))
+	wait(`document.querySelector('.next h2')`)
+	fmt.Println(js(`document.querySelector('.next').innerText`))
 	past()
 }
 
@@ -972,6 +983,21 @@ func tournament(addr string) {
 			click("Past drafts")
 			at("/decks", `document.querySelector('.past .company .you')`)
 			fmt.Println(js(`document.querySelector('.past .company').innerText.replaceAll('\n',' ')`))
+			// With one against the computer, too, there are two kinds to choose from.
+			js(`(async()=>{const p=(u,b)=>fetch('/api/'+u,b&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+				const c=(await p('sets'))[0].code,e=await p('events',{kind:'sealed',sets:Array(6).fill(c)}),x=await p('event/'+e.id);
+				await p('event/'+e.id+'/deck',{deck:x.deck});window.made=1})()`)
+			wait(`window.made`)
+			reload()
+			at("/decks", `document.querySelectorAll('.past li').length===2&&document.querySelectorAll('.past .mark.solo').length===1`)
+			shot("past-both")
+			js(`document.querySelectorAll('.kinds button')[2].click()`)
+			wait(`document.querySelectorAll('.past li').length===1&&!document.querySelector('.past .mark.solo')`)
+			js(`document.querySelectorAll('.kinds button')[1].click()`)
+			wait(`document.querySelectorAll('.past li').length===1&&document.querySelector('.past .mark.solo')`)
+			js(`location.href='/'`)
+			at("/", `document.querySelector('.underway .mark.solo')`)
+			shot("home-solo")
 			return
 		}
 		if n := int(roundOf(s)); n > rounds {
@@ -1352,7 +1378,7 @@ func longplay(addr string) {
 	js(`location.href='/draft'`)
 	wait(`document.querySelector('.kept .end')`)
 	js(`document.querySelector('.kept .end').click()`)
-	click("Cancel the event")
+	click("Cancel the draft")
 	wait(`location.pathname==='/draft'&&document.querySelector('.set')&&!document.querySelector('.kept')`)
 	fmt.Println("canceled a draft and an event", started)
 }
