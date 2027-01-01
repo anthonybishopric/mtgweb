@@ -6176,3 +6176,116 @@ Reckless Crew; me field Bonesplitter*2; do ~ Bonesplitter ~ Bonesplitter; me tok
 Zack Fair; me field Bonesplitter + Hill Giant; do Zack Fair; do Equip > Zack; Zack Fair is 3/2; do Zack Fair: > Hill ~ Bonesplitter; Hill Giant is 6/4; Hill Giant has Indestructible
 Winter Soldier, Icy Assassin; me grave Winter Soldier, Icy Assassin; me field Bonesplitter; do Winter Soldier, Icy Assassin: ~ Bonesplitter; me field Winter Soldier, Icy Assassin; attack
 Gilgamesh, Master-at-Arms; me lib Bonesplitter; do ~ Bonesplitter ~ Gilgamesh; me field Bonesplitter
+Splinterfright; me grave Hill Giant*2; do; Splinterfright is 2/2; to foe upkeep; to upkeep; to draw; me grave Darksteel Relic 2; me grave Hill Giant 2
+Tamiyo, the Moon Sage; me field Tamiyo, the Moon Sage; foe field Hill Giant; do Tap target > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Jace, Unraveler of Secrets; me field Jace, Unraveler of Secrets; foe field Hill Giant; do Return target > Hill; foe hand 1; Jace, Unraveler of Secrets counters LOYALTY 3
+Abhorrent Oculus; me grave Shock*6; do; me exile Shock 6; to foe upkeep; to foe main; me grave Darksteel Relic 1
+Abhorrent Oculus; me grave Shock*5; cannot Abhorrent
+Dunes of the Dead; me field Dunes of the Dead + Zuran Orb; do Zuran Orb: ~ Dunes; me tokens 1; me life 22
+Éomer, Marshal of Rohan; me field Éomer, Marshal of Rohan + Isamaru, Hound of Konda; me hand Shock; attack ~ Shock; foe life 14
+Aether Vial; me field Aether Vial; me hand Elvish Mystic; to foe upkeep; to upkeep; to main ~ Yes; Aether Vial counters CHARGE 1; do Aether Vial: ~ Elvish; me field Elvish Mystic
+Serra the Benevolent; me field Serra the Benevolent + Serra Angel; do Creatures you control; Serra Angel is 5/5
+Serra the Benevolent; me field Serra the Benevolent; do Create; me tokens 1; Angel Token is 4/4; Serra the Benevolent counters LOYALTY 1
+Ezuri, Claw of Progress; me field Ezuri, Claw of Progress; me hand Elvish Mystic*2; do Elvish Mystic; do Elvish Mystic; attack ~ Elvish; foe life 17
+Carth the Lion; me field Carth the Lion + Serra the Benevolent; do Create; Serra the Benevolent counters LOYALTY 2; me tokens 1
+Carth the Lion; me lib Serra the Benevolent; do ~ Serra; me hand Serra the Benevolent
+Fractured Powerstone; me field Fractured Powerstone; do Roll the planar; Fractured Powerstone tapped; me field Fractured Powerstone
+Soulstone Sanctuary; me field Soulstone Sanctuary; do Soulstone Sanctuary: {4}; Soulstone Sanctuary is 3/3; Soulstone Sanctuary is Dragon; Soulstone Sanctuary is Land; to foe main; Soulstone Sanctuary is 3/3
+The Wandering Minstrel; me field The Wandering Minstrel; me hand Needle Spires; do Needle Spires; Needle Spires untapped
+Cavalier of Dawn; foe field Hill Giant; do ~ Hill; foe grave Hill Giant; foe tokens 1; Golem Token is 3/3
+Cavalier of Dawn; me field Cavalier of Dawn; me grave Sol Ring; me hand Murder; do Murder > Cavalier ~ Sol; me hand Sol Ring
+Sphinx of the Revelation; me field Sphinx of the Revelation; me hand Revitalize; do Revitalize; do Sphinx of the Revelation: > 3; me hand 4
+Battlemage's Bracers; me field Battlemage's Bracers + Prodigal Sorcerer; do Equip > Prodigal; do Prodigal Sorcerer: > Bob ~ Yes ~ Bob; foe life 18
+Elena, Turk Recruit; me field Elena, Turk Recruit; me hand Sol Ring; do Sol Ring; Elena, Turk Recruit is 2/5
+Elena, Turk Recruit; me grave Isamaru, Hound of Konda; do ~ Isamaru; me hand Isamaru, Hound of Konda
+Sarkhan the Masterless; me field Sarkhan the Masterless; do Until end; Sarkhan the Masterless is 4/4; Sarkhan the Masterless is Dragon; to foe main; Sarkhan the Masterless counters LOYALTY 6
+Sarkhan the Masterless; me field Sarkhan the Masterless; do Create; foe lib 15; Dragon Token is 4/4
+Thada Adel, Acquisitor; me field Thada Adel, Acquisitor; foe lib Sol Ring; attack ~ Sol; do Sol Ring; me field Sol Ring
+Enhanced Surveillance; me field Enhanced Surveillance; me lib Plains*4; me hand Notion Rain; do Notion Rain ~ Plains ~ Plains ~ Plains ~ Plains; me grave Plains 4; me life 18
+Enhanced Surveillance; me field Enhanced Surveillance; me grave Shock*3; do Enhanced Surveillance:; me grave 0; me lib 18
+Louisoix's Sacrifice; me hand Louisoix's Sacrifice; foe hand Lava Axe; to foe main; rich; foe push Lava Axe > Ann; wait; do Louisoix's Sacrifice > Lava; me life 20
+Citadel Siege; me field Hill Giant; do ~ Khans; attack ~ Hill; foe life 15
+Bring to Light; poor; me field Plains + Island + Swamp + Mountain + Forest; me lib Serra Angel; do ~ Serra ~ Yes; me field Serra Angel
+Niv-Mizzet, Ghost Counsel; me field Niv-Mizzet, Ghost Counsel; do Niv-Mizzet, Ghost Counsel: ~ Yes; foe life 19; me life 20; me hand 1
+Varina, Lich Queen; me field Varina, Lich Queen + Walking Corpse*2; me hand Shock*2; attack ~ Shock ~ Shock; me life 23; me grave Shock 2; me hand 2
+Varina, Lich Queen; me field Varina, Lich Queen; me grave Shock*2; do Varina, Lich Queen:; me tokens 1; Zombie Token tapped; me exile Shock 2
+Hall of Storm Giants; do; Hall of Storm Giants untapped; rich; do Hall of Storm Giants: {5}; Hall of Storm Giants is 7/7; Hall of Storm Giants is Giant
+Hall of Storm Giants; me field Plains*2; do; Hall of Storm Giants tapped
+Apothecary White; me field Apothecary White; attack; me tokens 1; rich; me field Food Token
+Isengard Unleashed; me hand Isengard Unleashed + Shock; do Isengard Unleashed; do Shock > Bob; foe life 14
+Isengard Unleashed; me grave Isengard Unleashed; me hand Shock; do Isengard Unleashed; do Shock > Bob; foe life 14; me exile Isengard Unleashed
+Pride Sovereign; me field Pride Sovereign; do Pride Sovereign:; me tokens 2; Pride Sovereign is 4/4; to foe upkeep; to upkeep; to main; Pride Sovereign tapped
+Sadistic Shell Game; me field Serra Angel; foe field Hill Giant*2; do ~ Hill; me field Serra Angel; foe grave Hill Giant
+Stensia Masquerade; me field Stensia Masquerade + Vampire Noble; attack; Vampire Noble is 4/3; foe life 17
+Minion's Return; me hand Minion's Return + Murder; foe field Hill Giant; do Minion's Return > Hill; do Murder > Hill; me field Hill Giant
+Copperhorn Scout; me field Copperhorn Scout + Hill Giant; attack; Hill Giant untapped; Copperhorn Scout tapped
+Jace, Memory Adept; me field Jace, Memory Adept; do Draw a card > Bob; me hand 1; foe grave Darksteel Relic
+Jace, Memory Adept; me field Jace, Memory Adept; do mills 10 > Bob; foe grave Darksteel Relic 10
+Plea for Power; do ~ Knowledge ~ Knowledge; me hand 3
+Sarkhan, Fireblood; me field Sarkhan, Fireblood; me hand Shock; do You may discard ~ Yes ~ Shock; me hand 1; me grave Shock
+Higure, the Still Wind; me field Higure, the Still Wind; me lib Ninja of the Deep Hours; attack ~ Yes ~ Ninja; me hand Ninja of the Deep Hours
+Fevered Suspicion; foe lib Serra Angel + Plains; do ~ Serra; me field Serra Angel; foe exile Plains; me exile Fevered Suspicion
+Combine Chrysalis; me field Combine Chrysalis; me hand Raise the Alarm; do Raise the Alarm; Soldier Token has Flying; do Combine Chrysalis:; me tokens 2; Beast Token is 4/4
+Fang, Fearless l'Cie; me field Fang, Fearless l'Cie; me grave Shock*2; me hand Regrowth*2; do Regrowth > Shock; me hand 3; me life 19; do Regrowth > Shock; me life 19
+Lasting Tarfire; me field Lasting Tarfire + Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill; to end; pass; foe life 18
+Lasting Tarfire; me field Lasting Tarfire + Hill Giant; to end; pass; foe life 20
+Needle Spires; me field Needle Spires; do Needle Spires: {2}; Needle Spires is 2/1; Needle Spires has Double Strike; attack; foe life 16
+Formless Genesis; me grave Plains*3; do; Shapeshifter Token is 3/3; Shapeshifter Token has Deathtouch
+Formless Genesis; me grave Formless Genesis + Plains*2; me hand Plains; do Formless Genesis; Shapeshifter Token is 3/3; me grave Formless Genesis
+Grand Warlord Radha; poor; me field Grand Warlord Radha + Hill Giant; attack ~ R ~ R; me pool RR
+Wrong Turn; me field Hill Giant; do > Bob > Hill; foe field Hill Giant
+Earth Rumble; me field Forest + Hill Giant; foe field Grizzly Bears; do > Forest ~ Hill ~ Grizzly; foe grave Grizzly Bears; Forest is 2/2
+Radiant Destiny; me field Elvish Mystic; do ~ Elf; Elvish Mystic is 2/2; Elvish Mystic lacks Vigilance
+Garruk Wildspeaker; me field Garruk Wildspeaker; do Create; Beast Token is 3/3; Garruk Wildspeaker counters LOYALTY 2
+Dinosaur Egg; me field Dinosaur Egg; me lib Hill Giant; me hand Serra Angel + Murder; do Serra Angel; Dinosaur Egg is 1/4; do Murder > Dinosaur ~ Yes ~ Hill ~ Yes; me field Hill Giant
+Finale of Promise; me grave Lightning Bolt + Lava Spike; do > 1 ~ Bolt ~ Spike ~ Bob ~ Bob; foe life 14; me exile Lightning Bolt; me exile Lava Spike
+Pollenbright Druid; me field Hill Giant; do ~ Put ~ Hill; Hill Giant is 4/4
+Condescend; poor; me field Island*3; me hand Condescend; foe hand Lava Axe; to foe main; rich; foe push Lava Axe > Ann; wait; do Condescend > 20 > Lava ~ No; me life 20
+Feather, the Redeemed; me field Feather, the Redeemed; me hand Defiant Strike; do Defiant Strike > Feather; Feather, the Redeemed is 4/4; me exile Defiant Strike; to end; pass; me hand Defiant Strike
+Defiant Strike; me field Hill Giant; do > Hill; Hill Giant is 4/3; me hand 1
+Breya, Etherium Shaper; do; me tokens 2; do Breya, Etherium Shaper: > deals ~ Bob ~ Thopter ~ Thopter; foe life 17; me tokens 0
+Breya, Etherium Shaper; me field Breya, Etherium Shaper + Sol Ring; do Breya, Etherium Shaper: > gain ~ Breya ~ Sol; me life 25; me grave Breya, Etherium Shaper
+Reckless Ransacking; me field Hill Giant; do > Hill; Hill Giant is 6/5; me tokens 1
+Steel Seraph; do; Steel Seraph is 5/4; attack ~ Seraph ~ Lifelink; Steel Seraph has Lifelink
+Fungal Sprouting; me field Hill Giant; do; me tokens 3
+Treason of Isengard; me grave Shock; do > Shock; me lib 16; me grave Shock 0; Orc Army Token is 2/2
+Jodah, Archmage Eternal; poor; me field Jodah, Archmage Eternal + Plains + Island + Swamp + Mountain + Forest; me hand Terastodon; do Terastodon; me field Terastodon
+Draconic Visitor; me field Draconic Visitor + Hill Giant; me hand Reckless Ransacking; do Reckless Ransacking > Hill; me tokens 1; Dragon Token is 5/5
+Primal Beyond; do; Primal Beyond tapped
+Primal Beyond; me hand Primal Beyond + Air Elemental; do Primal Beyond ~ Yes ~ Air; Primal Beyond untapped
+Sling-Gang Lieutenant; do; me tokens 2; do Sling-Gang Lieutenant: > Bob ~ Token; foe life 19; me life 21; me tokens 1
+Katara, Waterbending Master; me field Katara, Waterbending Master; me hand Opt; to foe main; rich; wait; do Opt; to main; attack ~ Yes ~ Relic; me grave Darksteel Relic; me hand 2
+Getaway Glamer; foe field Hill Giant; do > Exile > Hill; foe exile Hill Giant; to end; pass; foe field Hill Giant
+Getaway Glamer; foe field Hill Giant + Serra Angel; do > Destroy > Hill; foe field Hill Giant
+Getaway Glamer; foe field Hill Giant + Serra Angel; do > Destroy > Serra; foe grave Serra Angel
+Interdimensional Web Watch; me lib Hill Giant; do; me exile Hill Giant; me exile Darksteel Relic; do Hill Giant; me field Hill Giant
+Endurance Bobblehead; me field Endurance Bobblehead*2 + Hill Giant + Grizzly Bears; do Endurance Bobblehead: {3} > Hill & Grizzly; Hill Giant is 4/3; Grizzly Bears has Indestructible
+Wargate; me lib Hill Giant + Serra Angel; do > 4 ~ Hill; me field Hill Giant
+Keep Safe; me field Hill Giant; me hand Keep Safe; foe hand Shock; to foe main; rich; foe push Shock > Hill; wait; do Keep Safe > Shock; me hand 1; Hill Giant damage 0
+Reprobation; foe field Serra Angel; do > Serra; Serra Angel is 0/1; Serra Angel lacks Flying; Serra Angel is Coward
+Warren Instigator; me field Warren Instigator; me hand Goblin Piker*2; attack ~ Goblin ~ Goblin; foe life 18; me field Goblin Piker 2
+Mirrorform; me field Hill Giant + Sol Ring; foe field Serra Angel; do > Serra; Hill Giant is 4/4; Sol Ring has Flying
+Copycrook; me field Hill Giant; do ~ Yes ~ Hill; Copycrook is 3/3; to foe main; to main; attack ~ Relic; me grave Darksteel Relic
+Prowess of the Fair; me field Prowess of the Fair + Elvish Mystic; me hand Shock; do Shock > Elvish ~ Yes; me tokens 1
+Storm King's Thunder; me hand Storm King's Thunder + Shock; do Storm King's Thunder > 2; do Shock > Bob ~ Bob; foe life 14
+Umbral Expanse; do; Umbral Expanse tapped; Umbral Expanse is Plains; Umbral Expanse is Swamp
+Umbral Expanse; do Cycling; me hand 1
+Chandra, Acolyte of Flame; me field Chandra, Acolyte of Flame; do Create; me tokens 2; Elemental Token has Haste; to end; pass; me tokens 0
+Chandra, Acolyte of Flame; me field Chandra, Acolyte of Flame; me grave Shock; do You may cast > Shock ~ Shock ~ Bob; foe life 18; me exile Shock
+Chandra, Acolyte of Flame; me field Chandra, Acolyte of Flame; do Put a loyalty; Chandra, Acolyte of Flame counters LOYALTY 5
+Curator's Ward; me field Sol Ring; me hand Curator's Ward + Disenchant; do Curator's Ward > Sol; Sol Ring has Hexproof; do Disenchant > Sol; me hand 2
+Intelligence Bobblehead; me field Intelligence Bobblehead + Endurance Bobblehead; do Intelligence Bobblehead: {5}; me hand 2
+Rise of the Dread Marn; foe field Elvish Mystic*2; me hand Rise of the Dread Marn + Shock*2; do Shock > Elvish; do Shock > Elvish; do Rise of the Dread Marn; me tokens 2
+Mind Grind; foe lib Plains*2 + Shock + Plains; do > 2; foe grave Plains 2; foe grave Shock
+Jarad's Orders; me lib Hill Giant + Serra Angel; do ~ Hill ~ Serra ~ Hill; me hand Hill Giant; me grave Serra Angel
+Grimgrin, Corpse-Born; me field Grimgrin, Corpse-Born + Hill Giant; foe field Serra Angel; do Grimgrin, Corpse-Born:; Grimgrin, Corpse-Born is 6/6; attack ~ Serra; foe grave Serra Angel; foe life 13
+Ral Zarek; me field Ral Zarek; do 3 damage > Bob; foe life 17; Ral Zarek counters LOYALTY 2
+Ral Zarek; me field Ral Zarek + Hill Giant; do Tap target > Hill > Ral; Hill Giant tapped
+The Rollercrusher Ride; foe field Hill Giant + Serra Angel; do > 2 ~ Hill ~ Serra; Hill Giant damage 2
+The Rollercrusher Ride; me field The Rollercrusher Ride; me grave Forest + Hill Giant + Sol Ring + Opt; me hand Shock; do Shock > Bob; foe life 16
+Interdimensional Web Watch; poor; me lib Hill Giant; me field Darksteel Ingot*6; do; do Hill Giant; me field Hill Giant
+Interdimensional Web Watch; poor; me field Interdimensional Web Watch + Mountain*2; me hand Hill Giant; cannot Hill Giant
+Altar of the Lost; poor; me field Altar of the Lost; me grave Lingering Souls; do Lingering Souls; me tokens 2
+Altar of the Lost; poor; me field Altar of the Lost; me hand Night's Whisper; cannot Night's Whisper
+Mm'menon, the Right Hand; poor; me field Mm'menon, the Right Hand + Darksteel Relic; me hand Sol Ring; cannot Sol Ring
+Mm'menon, the Right Hand; poor; me field Mm'menon, the Right Hand + Darksteel Relic; me lib Sol Ring; do Sol Ring; me field Sol Ring

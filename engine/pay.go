@@ -43,6 +43,10 @@ func (g *Game) maySpend(restrict string, sp *spend, rc *rctx) bool {
 	if sp == nil {
 		return false
 	}
+	if z := g.S.Cards[sp.id].Zone; sp.a == nil && z != StackZone { // it would be cast from there
+		defer func(was int, as Cast) { g.priced, g.asCast = was, as }(g.priced, g.asCast)
+		g.priced, g.asCast = sp.id+1, Cast{From: z, By: rc.you}
+	}
 	for _, w := range strings.Split(restrict, ",") {
 		k, props, has := strings.Cut(w, ".")
 		switch {

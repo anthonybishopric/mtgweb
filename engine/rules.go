@@ -1745,6 +1745,13 @@ func (g *Game) offer(p, src int, cost, prompt string) (bool, []Ref) {
 	x, rc := g.S.Cards[src].X, g.payer(p, src)
 	if d := g.rcDef(rc); !d.payX() && slices.ContainsFunc(c.Parts, func(p CostPart) bool { return p.N == "X" }) {
 		x = g.amount(rc, "X") // what the card says X is
+		parts := costParts(cost)
+		for i, p := range parts {
+			if parts[i] = strings.Replace(p, "<X/", "<"+strconv.Itoa(x)+"/", 1); p == "X" {
+				parts[i] = strconv.Itoa(x)
+			}
+		}
+		prompt = strings.Replace(prompt, costText(cost), costText(strings.Join(parts, " ")), 1)
 	}
 	c = c.withX(x)
 	sp := &spend{id: src, d: g.def(src), a: &Ability{P: Params{}}}
