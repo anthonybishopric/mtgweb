@@ -8756,3 +8756,82 @@ Voice of Resurgence; me field Voice of Resurgence; foe hand Shock; rich; wait; f
 Inspiration from Beyond; me lib Shock + Forest*2; do ~ Shock; me hand Shock; me grave Forest 2; do Inspiration ~ Inspiration; me exile Inspiration from Beyond
 Crashing Tide; me field Merfolk Looter; foe field Hill Giant; me hand Crashing Tide; to foe main; rich; wait; do Crashing > Hill; foe hand Hill Giant
 Crashing Tide; me field Hill Giant; me hand Crashing Tide; to foe main; rich; wait; cannot Crashing
+Hand of Vecna; me field Hand of Vecna + Hill Giant; me hand Shock*3; do Hand of Vecna > Hill ~ Yes; to combat; Hill Giant is 6/6
+Cleopatra, Exiled Pharaoh; me field Cleopatra, Exiled Pharaoh + Isamaru, Hound of Konda; me hand Murder; to foe main ~ Isamaru; Isamaru, Hound of Konda is 3/3; to main; rich; do Murder > Isamaru; me hand 2; me life 18
+Talion's Messenger; me field Talion's Messenger; me hand Shock; attack ~ Shock ~ Talion; me grave Shock; me hand 1; Talion's Messenger is 2/4; foe life 18
+Squad Commander; me field Soul Warden + Merfolk Looter; do; me tokens 3; me life 24
+Preeminent Captain; me field Preeminent Captain; me hand Elite Vanguard; attack ~ Elite; me field Elite Vanguard; Elite Vanguard tapped; foe life 16
+Braulios of Pheres Band; me field Braulios of Pheres Band + Forest*3; me lib Forest; attack ~ Forest; foe life 16; me field Forest 4; Braulios of Pheres Band is 4/4
+Wrath of the Skies; foe field Hill Giant + Grizzly Bears + Mirror Gallery; do > 3 ~ 3; foe grave Grizzly Bears; foe field Hill Giant; foe field Mirror Gallery
+Audience with Trostani; do; me tokens 1; me hand 1
+Audience with Trostani; me hand Audience with Trostani + Raise the Alarm; do Raise; do Audience; me tokens 3; me hand 2
+Ghen, Arcanum Weaver; me field Ghen, Arcanum Weaver + High Noon; me grave Rage Reflection; do {R} > Rage ~ High; me field Rage Reflection; me grave High Noon
+Hijack; foe field Hill Giant; do > Hill; me field Hill Giant; attack; foe life 17
+Hijack; foe field Mirror Gallery; do > Mirror; me field Mirror Gallery; to foe main; foe field Mirror Gallery
+Deathcap Cultivator; me field Deathcap Cultivator; me grave Shock + Divination + Forest; Deathcap Cultivator lacks Deathtouch
+Deathcap Cultivator; me field Deathcap Cultivator; me grave Shock + Divination + Forest + Ornithopter; Deathcap Cultivator has Deathtouch
+Nissa, Worldwaker; me field Nissa, Worldwaker + Forest; do [+1] Target land > Forest; Forest is 4/4; Forest has Trample; attack; foe life 16; to foe main; Forest is 4/4
+Mobilized District; poor; me field Mobilized District + Isamaru, Hound of Konda + Forest*3; do {4}; Mobilized District is 3/3; Mobilized District has Vigilance
+Myr Propagator; me field Myr Propagator; do {3}; me field Myr Propagator 2; me tokens 1
+Savor; foe field Grizzly Bears; do > Grizzly; foe grave Grizzly Bears; me tokens 1
+Daring Fiendbonder; me field Hill Giant; me grave Daring Fiendbonder; do {1}{B} > Hill; Hill Giant has Indestructible; me exile Daring Fiendbonder
+Netherborn Altar; me commander Hill Giant; me field Netherborn Altar; do {T}; me hand Hill Giant; me life 17
+Rampage of the Valkyries; foe field Hill Giant; me hand Rampage of the Valkyries + Murder; do Rampage; me tokens 1; do Murder > Angel; foe grave Hill Giant
+Huatli, Radiant Champion; me field Huatli, Radiant Champion + Hill Giant*2; do [+1]; Huatli, Radiant Champion counters LOYALTY 6
+Huatli, Radiant Champion; me field Huatli, Radiant Champion + Hill Giant*2; do [−1] > Hill; attack; foe life 12
+Pilfered Plans; do > Bob; me hand 2; foe grave Darksteel Relic 2
+Bygone Marvels; me grave Forest*7 + Hill Giant; do > Hill ~ Yes ~ Forest; me hand Hill Giant; me hand Forest 1; me exile Bygone Marvels
+Bygone Marvels; me grave Forest*6 + Hill Giant; do > Hill; me hand 1
+Knight-Captain of Eos; foe field Hill Giant; do; me tokens 2; to foe main; rich; wait; do {W} ~ Soldier; me tokens 1; attack; me life 20
+Topplegeist; foe field Hill Giant; do ~ Hill; Hill Giant tapped
+Winds of Qal Sisma; me field Serra Angel; foe field Hill Giant; do; clash; foe life 16
+Winds of Qal Sisma; me field Hill Giant; do; attack; foe life 20
+Liliana's Devotee; me field Liliana's Devotee + Gravecrawler; me hand Murder; Gravecrawler is 3/1; do Murder > Gravecrawler; to foe main ~ Yes; me tokens 1; Zombie Token is 3/2
+Gold Rush; me field Hill Giant; do > Hill; me tokens 1; Hill Giant is 5/5
+Krang, Master Mind; me field Bonesplitter*2; me hand Krang, Master Mind + Shock; do Krang; me hand 4; Krang, Master Mind is 3/4
+Reprocess; me field Hill Giant + Forest*2; do ~ Hill ~ Forest ~ Forest; me hand 3; me grave Hill Giant
+Daxos the Returned; me field Daxos the Returned; me hand High Noon; do High; do {1}{W}{B}; Spirit Token is 1/1
+Chainweb Aracnir; me grave Chainweb Aracnir + Shock*4; foe field Serra Angel; do ~ Serra ~ Shock ~ Shock ~ Shock ~ Shock; foe grave Serra Angel; Chainweb Aracnir is 4/5
+Fire Prophecy; foe field Hill Giant; me hand Fire Prophecy + Shock; do > Hill ~ Shock; foe grave Hill Giant; me hand 1; me hand Shock 0
+Koth of the Hammer; me field Koth of the Hammer + Mountain; do [+1] > Mountain; Mountain is 4/4; attack; foe life 16
+Koth of the Hammer; poor; me field Koth of the Hammer + Mountain*3; do [−2]; me pool RRR
+Wildest Dreams; me grave Shock + Divination; do > 2 > Shock & Divination; me hand 2; me exile Wildest Dreams
+Prompto Argentum; me field Prompto Argentum; me hand Shock + Oath of Jace + Harmonize; do Shock > Bob; me tokens 0; do Harmonize; me tokens 1
+Michelangelo, Improviser; me field Michelangelo, Improviser; me hand Serra Angel + Forest; attack ~ Serra ~ Forest; me field Serra Angel; me field Forest
+Leather Armor; me field Leather Armor + Hill Giant; do Leather > Hill; Hill Giant is 3/4; cannot Leather
+Assimilation Aegis; me field Hill Giant; foe field Serra Angel; do ~ Serra; foe exile Serra Angel; do Assimilation > Hill; Hill Giant is 4/4; Hill Giant has Flying
+Hoard-Smelter Dragon; me field Hoard-Smelter Dragon; foe field Mirror Gallery; do {3}{R} > Mirror; foe grave Mirror Gallery; Hoard-Smelter Dragon is 10/5
+Rankle and Torbran; me field Rankle and Torbran; foe field Hill Giant; attack ~ reasure; me tokens 1; foe tokens 1; foe life 17
+Citanul Stalwart; poor; me field Citanul Stalwart + Ornithopter; me hand Shock; do Citanul ~ Ornithopter ~ red; do Shock > Bob; foe life 18
+Ojutai, Soul of Winter; me field Ojutai, Soul of Winter; foe field Hill Giant; attack ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Barret Wallace; me field Barret Wallace + Bonesplitter; do Bonesplitter > Barret; attack; foe life 13
+Tempest Caller; foe field Hill Giant + Serra Angel; do ~ Bob; Hill Giant tapped; Serra Angel tapped
+Seal from Existence; foe field Hill Giant; me hand Seal from Existence + Disenchant; do Seal ~ Hill; foe exile Hill Giant; do Disenchant > Seal ~ Yes; foe field Hill Giant
+Angel's Feather; me field Angel's Feather; me hand Raise the Alarm; do Raise ~ Yes; me life 21
+Falkenrath Pit Fighter; me field Falkenrath Pit Fighter; me hand Shock*2; cannot {1}{R}; do Shock > Bob; do {1}{R}; me hand 2; me grave Falkenrath Pit Fighter
+Ideas Unbound; do; me hand 3; to foe main ~ Relic; me hand 0
+Mishra, Tamer of Mak Fawa; me field Mishra, Tamer of Mak Fawa; me grave Perilous Myr; do Perilous; me field Perilous Myr; attack; foe life 15; to foe main; me exile Perilous Myr
+Connecting the Dots; me field Connecting the Dots + Hill Giant; me hand Shock; attack; me exile Darksteel Relic 1; rich; do {1}{R}; me hand 1; me grave Shock; me grave Connecting the Dots
+Jedit Ojanen of Efrava; me field Jedit Ojanen of Efrava; attack; me tokens 1; foe life 15
+Dromoka, the Eternal; me field Dromoka, the Eternal + Hill Giant; attack; Hill Giant is 5/5; foe life 10
+Moldgraf Millipede; me grave Hill Giant; me lib Serra Angel + Shock*2; do; Moldgraf Millipede is 4/4
+Kwende, Pride of Femeref; me field Kwende, Pride of Femeref + Preeminent Captain; Preeminent Captain has Double Strike; attack; foe life 12
+Merfolk Trickster; foe field Serra Angel; do ~ Serra; Serra Angel tapped; Serra Angel lacks Flying
+Sanctum Prelate; me hand Sanctum Prelate + Shock + Grizzly Bears; foe hand Shock; do Sanctum ~ 1; cannot Shock; can Grizzly
+Excava, the Risen Past; me field Excava, the Risen Past; me grave High Noon; attack ~ High; me field High Noon; High Noon is 1/1; High Noon has Flying; High Noon counters FINALITY 1
+Titans' Nest; poor; me field Titans' Nest + Mountain*3; me grave Shock; me hand Hill Giant; do Titans; do Hill; me field Hill Giant; me exile Shock
+Summon: Esper Ramuh; me grave Shock*3; foe field Hill Giant; do ~ Hill; foe grave Hill Giant; to foe main; to main; Summon: Esper Ramuh is 4/3
+Tayam, Luminous Enigma; me field Tayam, Luminous Enigma; me hand Hill Giant; do Hill; Hill Giant counters Vigilance 1; Hill Giant has Vigilance
+Counterpoint; me hand Counterpoint; me grave Shock; foe hand Hill Giant; to foe main; rich; foe push Hill; wait; do Counterpoint > Hill ~ Shock ~ Bob; foe grave Hill Giant; foe life 18
+Make Your Own Luck; me lib Shock + Forest*2; do ~ Shock; me hand 2; me exile Shock; cannot Shock; to foe main; to main; do Shock > Bob; foe life 18
+Hissing Iguanar; me field Hissing Iguanar; foe field Hill Giant; me hand Murder; do Murder > Hill ~ Bob ~ Yes; foe life 19
+Saradoc, Master of Buckland; me hand Saradoc, Master of Buckland + Grizzly Bears; do Saradoc; me tokens 1; do Grizzly; me tokens 2; do Tap; Saradoc, Master of Buckland is 4/4; Saradoc, Master of Buckland has Lifelink
+Jor Kadeen, First Goldwarden; me field Jor Kadeen, First Goldwarden + Bonesplitter; do Bonesplitter > Jor; attack; foe life 15; me hand 1
+Kethek, Crucible Goliath; me field Kethek, Crucible Goliath + Serra Angel; me lib Hill Giant; to foe main ~ Yes ~ Serra; me grave Serra Angel; me field Hill Giant
+Lightning, Security Sergeant; me field Lightning, Security Sergeant; me lib Shock; attack; me exile Shock; rich; do Shock > Bob; foe life 16
+Ghouls' Night Out; me grave Serra Angel; foe grave Hill Giant; do ~ Serra ~ Hill; me field Serra Angel; me field Hill Giant; Hill Giant is Zombie; Hill Giant is black
+Gaea's Touch; me field Gaea's Touch; me hand Forest*2; do {0} ~ Forest; me field Forest; cannot {0}
+Curse of Echoes; me hand Curse of Echoes; foe hand Divination; do > Bob; to foe main; rich; foe do Divination ~ Yes; me hand 2; foe hand 3
+Wolfcaller's Howl; me field Wolfcaller's Howl; foe hand Shock*4; to foe main; to main; me tokens 1
+Chromeshell Crab; foe field Serra Angel; do (face; do Turn ~ Chromeshell ~ Serra ~ Yes; me field Serra Angel; foe field Chromeshell Crab
+Dragon Arch; me field Dragon Arch; me hand Jedit Ojanen of Efrava + Kraum, Violent Cacophony; do {2} ~ Kraum; me field Kraum, Violent Cacophony; me hand 1
