@@ -1301,7 +1301,16 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 				return false
 			}
 		case "CollectEvidence":
-			if g.cmcOf(pl.Grave) < n {
+			left := slices.Clone(pl.Grave)
+			for _, x := range c.Parts { // not with a card that is exiled for another part
+				if x.Kind != "ExileAnyGrave" {
+					continue
+				}
+				if ids := g.costCandidates(p, src, x, c.Tap); len(ids) == g.amount(rc, x.N) {
+					left = slices.DeleteFunc(left, func(id int) bool { return slices.Contains(ids, id) })
+				}
+			}
+			if g.cmcOf(left) < n {
 				return false
 			}
 		case "AddCounter":

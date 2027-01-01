@@ -13091,3 +13091,84 @@ Thoughtweft Imbuer; me field Thoughtweft Imbuer + Kithkin Zealot; attack; foe li
 Thoughtweft Imbuer; me field Thoughtweft Imbuer; attack; foe life 19
 Preyseizer Dragon; me field Soul Warden*2; do ~ Soul ~ Soul; Preyseizer Dragon is 8/8; to foe main; to main; attack ~ Bob; foe life 8
 Invasion of the Giants; me hand Invasion of the Giants + Hill Giant; do Invasion; to foe main; to main ~ Yes ~ Hill ~ Bob; foe life 18; to foe main; to main; me grave Invasion of the Giants
+Trollhide; me field Hill Giant; me hand Trollhide + Murder; do Trollhide > Hill; Hill Giant is 5/5; do {1}{G}; do Murder > Hill; me field Hill Giant; Hill Giant tapped
+Szadek, Lord of Secrets; me field Szadek, Lord of Secrets; attack; foe life 20; Szadek, Lord of Secrets is 10/10; foe grave Darksteel Relic 5
+Galion, Elvenking's Butler; me field Galion, Elvenking's Butler + Soul Warden; attack ~ Soul; Soul Warden is 4/4
+Spoils of Evil; poor; me field Swamp*3; foe grave Ornithopter + Hill Giant + Shock; do > Bob; me pool CC; me life 22
+Renegade Doppelganger; me field Renegade Doppelganger; me hand Hill Giant; do Hill ~ Yes; Renegade Doppelganger is 3/3; attack; foe life 17; to foe main; Renegade Doppelganger is 0/1
+Fallen Ferromancer; me field Fallen Ferromancer; foe field Hill Giant; do {1}{R} > Hill; Hill Giant counters M1M1 1; Hill Giant is 2/2
+Fallen Ferromancer; me field Fallen Ferromancer; do {1}{R} > Bob; foe life 20
+Magnetic Snuffler; me grave Bonesplitter; do ~ Bonesplitter; me field Bonesplitter; Magnetic Snuffler is 6/4
+Magnetic Snuffler; me field Magnetic Snuffler + Brittle Effigy + Found Footage; do {2}, sac; Magnetic Snuffler is 5/5
+Corrupted Zendikon; me field Forest; me hand Corrupted Zendikon + Murder; do Corrupted > Forest; Forest is 3/3; Forest is black; Forest is Land; do Murder > Forest; me hand Forest
+Tajuru Paragon; me lib Hill Giant + Soul Warden; do > Yes ~ Soul; me hand Soul Warden; Tajuru Paragon is Cleric; Tajuru Paragon is Elf
+Witchstalker; me field Witchstalker; foe hand Shock + Murder; foe do Shock > Bob; Witchstalker is 3/3
+Witchstalker; me field Witchstalker + Hill Giant; foe hand Murder; foe do Murder > Hill; Witchstalker is 4/4
+Ethereal Forager; poor; me field Island*2; me grave Shock*4; do ~ Shock ~ Shock ~ Shock ~ Shock; me field Ethereal Forager; to foe main; to main; attack ~ Yes ~ Shock; me hand Shock; me exile Shock 3
+Misinformation; foe grave Shock + Hill Giant; do > Shock & Hill ~ Shock ~ Hill; foe lib Shock; foe lib 17
+Shifting Borders; me field Forest; foe field Island; do > Forest & Island; me field Island; foe field Forest
+Merfolk Spy; me field Merfolk Spy; foe field Island + Hill Giant; foe hand Shock; clash; foe life 19
+Tezzeret the Schemer; me field Tezzeret the Schemer; do [+1]; me tokens 1; Tezzeret the Schemer counters LOYALTY 6
+Tezzeret the Schemer; me field Tezzeret the Schemer + Bonesplitter + Ornithopter; foe field Hill Giant; do [−2] > Hill; Hill Giant is 5/1
+Gomazoa; me field Gomazoa; foe field Hill Giant; do {T}; me field Gomazoa 0; foe field Hill Giant 1; me lib 16
+Rohgahh, Kher Keep Overlord; me field Rohgahh, Kher Keep Overlord; me hand Kobolds of Kher Keep + Shivan Dragon; do Kobolds ~ Yes; Kobolds of Kher Keep is 2/3; me tokens 1; Dragon Token is 4/4; do Shivan; me tokens 2
+Shrivel; me field Soul Warden; foe field Hill Giant; do; me grave Soul Warden; Hill Giant is 2/2
+Flametongue Yearling; foe field Craw Wurm; do > Yes > Yes > No ~ Craw; Flametongue Yearling is 4/3; foe grave Craw Wurm
+Pillory of the Sleepless; foe field Hill Giant; do > Hill; to foe main; foe life 19; me life 20; attack; me life 20
+Dub; me field Soul Warden; do > Soul; Soul Warden is 3/3; Soul Warden has First Strike; Soul Warden is Knight; Soul Warden is Cleric
+Infernal Darkness; poor; me field Infernal Darkness + Forest + Ancient Tomb; do Forest; me pool B; do Ancient; me pool BBB
+Infernal Darkness; me field Infernal Darkness + Forest; to foe main; to main ~ Yes; me life 19; Infernal Darkness counters AGE 1
+Donatello, Turtle Techie; me field Bonesplitter; do; me hand 1
+Donatello, Turtle Techie; do; me hand 0
+Blinding Light; me field Hill Giant; foe field Soul Warden; do; Hill Giant tapped; Soul Warden untapped
+Dawn to Dusk; me grave Absolute Grace; foe field Glorious Anthem; do > Return & Destroy > Absolute > Glorious; me hand Absolute Grace; foe grave Glorious Anthem
+Floodbringer; me field Floodbringer + Forest; foe field Island; do {2} > Island ~ Forest; Island tapped; me hand Forest
+Djinn of Wishes; me hand Djinn of Wishes; me lib Craw Wurm; do Djinn; Djinn of Wishes counters WISH 3; do {2}{U}{U} ~ Craw; me field Craw Wurm; Djinn of Wishes counters WISH 2
+Djinn of Wishes; me hand Djinn of Wishes; me lib Craw Wurm; do Djinn; do {2}{U}{U} ~ No; me exile Craw Wurm
+Aleatory; cannot Aleatory
+Mine Worker; me field Mine Worker; do {T}; me life 21
+Mine Worker; me field Mine Worker + Power Plant Worker + Tower Worker; do Mine Worker: ; me life 23
+Postmortem Lunge; me grave Hill Giant; do > 4 > Hill; attack; foe life 17; to end; me exile Hill Giant
+The Raven's Warning; foe hand Shock; do; me tokens 1; me life 22; to foe main; to main; attack; foe life 19; me hand 2
+Dramatic Accusation; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped; rich; to main; rich; do {U}{U}; foe lib Hill Giant
+Brain in a Jar; me field Brain in a Jar; me hand Shock*2; do {1} ~ Shock ~ Bob; foe life 18; Brain in a Jar counters CHARGE 1
+Brain in a Jar; me field Brain in a Jar; me hand Divination; do {1}; me hand Divination; to foe main; to main; rich; do {3} > 1 ~ Darksteel; Brain in a Jar counters CHARGE 0
+Seismic Stomp; me field Hill Giant; foe field Craw Wurm; do; clash; foe life 17
+Stress Dream; foe field Hill Giant; me lib Shock + Forest; do > Hill ~ Shock; foe grave Hill Giant; me hand Shock; me lib Forest
+Heartseeker; me field Heartseeker + Hill Giant; foe field Craw Wurm; do Equip > Hill; Hill Giant is 5/4; do {T} > Craw; foe grave Craw Wurm; Hill Giant is 3/3; me field Heartseeker
+Fate Transfer; me field Triskelion + Hill Giant; me hand Fate Transfer + Gird for Battle; do Gird > Triskelion & Hill; do Fate > Hill & Triskelion; Hill Giant is 3/3; Triskelion is 3/3
+Immortal Phoenix; me field Immortal Phoenix; me hand Murder; do Murder > Immortal; me hand Immortal Phoenix
+Cloudform; me lib Hill Giant; do; me field Hill Giant; Hill Giant is 2/2; Hill Giant has Flying; Hill Giant has Hexproof; do Turn; Hill Giant is 3/3; Hill Giant has Flying
+Lethal Sting; me field Hill Giant; foe field Craw Wurm; do > Craw ~ Hill; foe grave Craw Wurm; Hill Giant is 2/2
+Lethal Sting; foe field Craw Wurm; cannot Lethal Sting
+Rofellos's Gift; me hand Rofellos's Gift + Grizzly Bears + Shock; me grave Glorious Anthem + Absolute Grace; do ~ Grizzly ~ Absolute; me hand Absolute Grace; me grave Glorious Anthem
+Infuse; me field Hill Giant; attack; do > Hill; Hill Giant untapped; to foe main; me hand 1
+Martial Law; me field Martial Law; foe field Hill Giant; to foe main; to main ~ Hill; to foe main; attack; me life 20
+Throw from the Saddle; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; foe grave Craw Wurm; Hill Giant is 4/4
+Malfunctioning Holodeck; foe field Gilded Lotus; me hand Malfunctioning Holodeck + Naturalize; do Malfunctioning ~ Gilded; foe exile Gilded Lotus; do Naturalize > Malfunctioning; foe field Gilded Lotus
+Spell Snuff; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; foe grave Hill Giant; me hand 0
+Burst of Speed; me hand Hill Giant + Burst of Speed; do Hill; do Burst; attack; foe life 17
+Runed Halo; me hand Runed Halo + Shock; foe hand Shock; do ~ Shock; foe do Shock > Bob; foe life 18; me life 20
+Tenacity; me field Hill Giant; attack; do; Hill Giant untapped; Hill Giant is 4/4; Hill Giant has Lifelink
+Harness Infinity; me grave Hill Giant*2; me hand Harness Infinity + Shock; do; me hand Hill Giant 2; me grave Shock; me exile Harness Infinity
+Throne of Empires; me field Throne of Empires; do {1}; me tokens 1
+Throne of Empires; me field Throne of Empires + Crown of Empires + Scepter of Empires; do Throne of Empires:; me tokens 5
+Jeskai Elder; me field Jeskai Elder; me hand Forest; attack ~ Yes ~ Forest; foe life 19; me grave Forest; me hand 1
+Seasoned Hallowblade; me field Seasoned Hallowblade; me hand Shock + Murder; do Discard ~ Shock; Seasoned Hallowblade tapped; do Murder > Seasoned; me field Seasoned Hallowblade
+Mimic; me field Mimic; do {2}; Mimic is 3/3; Mimic is Shapeshifter; Mimic is Treasure; attack; foe life 17
+Myth Realized; me field Myth Realized; me hand Shock; do Shock > Bob; Myth Realized counters LORE 1; do {2}{W}; do {W}: Until; Myth Realized is 2/2; Myth Realized is Monk; attack; foe life 16
+Narcolepsy; foe field Hill Giant; do > Hill; Hill Giant untapped; to foe main; Hill Giant tapped
+Jeskai Infiltrator; me field Jeskai Infiltrator; me lib Hill Giant; foe field Craw Wurm; clash; foe life 18; me field Jeskai Infiltrator; me field Hill Giant; Hill Giant is 2/2; Jeskai Infiltrator is 2/2
+Aether Tradewinds; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; me hand Hill Giant; foe hand Craw Wurm
+Blind Seer; me field Blind Seer; foe field Hill Giant; do > Hill ~ green; Hill Giant is green
+Coordinated Barrage; me field Soul Warden*3; foe field Hill Giant; to foe combat; foe field Hill Giant
+Gladehart Cavalry; me field Hill Giant + Soul Warden; me hand Gladehart Cavalry + Murder; do Gladehart ~ Hill ~ Soul; Hill Giant is 4/4; do Murder > Hill; me life 23
+Lamplight Phoenix; me field Lamplight Phoenix; me grave Craw Wurm; me hand Murder; do Murder > Lamplight ~ Yes ~ Craw; me field Lamplight Phoenix; Lamplight Phoenix tapped; me exile Craw Wurm
+Lamplight Phoenix; me field Lamplight Phoenix; me hand Murder; do Murder > Lamplight; me field Lamplight Phoenix 0
+Goblin Medics; me field Goblin Medics; attack ~ Bob; foe life 18
+Rubblebelt Raiders; me field Rubblebelt Raiders + Soul Warden*2; attack; Rubblebelt Raiders is 6/6; foe life 12
+Blood Operative; foe grave Shock; do ~ Yes ~ Shock; foe exile Shock
+Blood Operative; me lib Blood Operative + Shock; me hand Consuming Ashes; foe field Grizzly Bears; do Consuming > Grizzly ~ Blood ~ Yes; me hand Blood Operative; me life 17
+Social Snub; me field Soul Warden*2; foe field Hill Giant*3; do ~ Yes; foe grave Hill Giant 2; foe life 18; me life 22; me grave Soul Warden 2
+Social Snub; foe field Hill Giant*3; do; foe grave Hill Giant 1; foe life 19
+Izzet Guildmage; me field Izzet Guildmage; me hand Shock; push Shock > Bob; do {2}{U} > Shock ~ Bob; to end; foe life 16
