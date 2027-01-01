@@ -14846,3 +14846,72 @@ Impatience; me field Impatience; to foe main; me life 18
 Impatience; me field Impatience; me hand Shock; do Shock > Bob; to foe main; me life 20
 Sabertooth Mauler; me field Sabertooth Mauler + Soul Warden; me hand Shock; attack; do Shock > Soul; to end; Sabertooth Mauler is 4/4; Sabertooth Mauler untapped
 Enthralling Victor; foe field Grizzly Bears + Hill Giant; do ~ Grizzly; me field Grizzly Bears; attack; foe life 18
+Gastal Blockbuster; me field Soul Warden; foe field Bonesplitter; do ~ Yes ~ Soul ~ Bonesplitter; me grave Soul Warden; foe grave Bonesplitter
+Sylvok Lifestaff; me field Sylvok Lifestaff + Hill Giant; me hand Murder; do Equip > Hill; Hill Giant is 4/3; do Murder > Hill; me life 23
+Apathy; foe field Hill Giant; me field Icy Manipulator; foe hand Shock; do > Hill; do Icy Manipulator: > Hill; to foe main ~ Yes; Hill Giant untapped; foe grave Shock
+Old-Growth Educator; me hand Old-Growth Educator + Chaplain's Blessing; do Chaplain; do Old-Growth; Old-Growth Educator is 6/6
+Old-Growth Educator; do; Old-Growth Educator is 4/4
+Shield of the Realm; me field Shield of the Realm + Hill Giant; me hand Shock; do Equip > Hill; do Shock > Hill; Hill Giant damage 0
+Malicious Malfunction; foe field Hill Giant + Soul Warden; me hand Malicious Malfunction + Shock; do Malicious; foe exile Soul Warden; do Shock > Hill; foe exile Hill Giant
+Soul of Shandalar; me grave Soul of Shandalar; foe field Hill Giant; do {3}{R}{R} > Bob > Hill; foe life 17; foe grave Hill Giant; me exile Soul of Shandalar
+Knotvine Paladin; me field Knotvine Paladin + Serra Angel; attack; foe life 13; Knotvine Paladin is 3/3
+Skyshroud Blessing; foe field Forest; do; Forest has Shroud; me hand 1
+Iroas's Blessing; me field Hill Giant; foe field Ogre Resister; cannot Iroas > Ogre; do > Hill ~ Ogre; foe grave Ogre Resister; Hill Giant is 4/4
+Hesitation; me field Hesitation; me hand Shock; do Shock > Bob; foe life 20; me grave Hesitation; me grave Shock
+Kenku Artificer; me field Gilded Lotus; do ~ Gilded; Gilded Lotus is 3/3; Gilded Lotus has Flying; Gilded Lotus is Homunculus
+Frostfist Strider; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Balduvian Berserker; me field Balduvian Berserker + Hill Giant; me hand Murder; do Murder > Balduvian ~ Bob; foe life 19
+Deadly Designs; me field Deadly Designs; foe field Hill Giant + Craw Wurm; do {2}; do {2}; do {2}; do {2}; Deadly Designs counters PLOT 4; do {2} ~ Hill ~ Craw; me grave Deadly Designs; foe grave Hill Giant; foe grave Craw Wurm
+Barrel Down Sokenzan; me field Mountain*3; foe field Craw Wurm; do > Craw ~ Mountain ~ Mountain; me hand Mountain 2; foe grave Craw Wurm
+Decommission; me field Bonesplitter; do > Bonesplitter; me grave Bonesplitter; me life 23
+Decommission; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter; me life 20
+Swindler's Scheme; me field Swindler's Scheme; foe hand Hill Giant; me lib Grizzly Bears; to foe main; rich; foe do Hill Giant ~ Yes ~ Grizzly; foe grave Hill Giant; foe field Grizzly Bears
+Consecrated by Blood; me field Hill Giant + Soul Warden*2; me hand Consecrated by Blood + Murder; do Consecrated > Hill; Hill Giant is 5/5; Hill Giant has Flying; do acrifice ~ Soul; do Murder > Hill; me field Hill Giant; me grave Soul Warden 2
+Caught in the Brights; foe field Hill Giant; do > Hill; to foe main; attack; me life 20
+Caught in the Brights; me field Smuggler's Copter + Hill Giant; foe field Craw Wurm; do > Craw; do Crew ~ Hill; attack; foe exile Craw Wurm; me grave Caught in the Brights
+Brightling; me field Brightling; do vigilance; Brightling has Vigilance; do {1}; Brightling is 4/2; do Return; me hand Brightling
+Kithkeeper; me field Hill Giant; do; me tokens 2; Kithkin Token is 1/1
+Kithkeeper; me field Kithkeeper + Hill Giant*3; do Tap ~ Hill ~ Hill ~ Hill; Kithkeeper is 6/3; Kithkeeper has Flying
+Fry; foe field Serra Angel + Hill Giant; cannot Fry > Hill; do > Serra; foe grave Serra Angel
+Hellfire Mongrel; me field Hellfire Mongrel; to foe main; foe life 18
+Hellfire Mongrel; me field Hellfire Mongrel; foe hand Shock*3; to foe main; foe life 20
+Sleep Paralysis; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Death's-Head Buzzard; me field Death's-Head Buzzard; foe field Soul Warden + Hill Giant; me hand Shock; do Shock > Death; foe grave Soul Warden; Hill Giant is 2/2
+Satyr Piper; me field Satyr Piper + Hill Giant; foe field Soul Warden; do {3}{G} > Hill; attack; foe grave Soul Warden; foe life 18
+Shadows' Verdict; foe field Hill Giant + Grizzly Bears; me grave Soul Warden + Craw Wurm; do; foe exile Grizzly Bears; foe field Hill Giant; me exile Soul Warden; me grave Craw Wurm
+Goblin Vandal; me field Goblin Vandal; foe field Bonesplitter; attack ~ Yes ~ Bonesplitter; foe grave Bonesplitter; foe life 20
+Natural Balance; me field Forest*2; foe field Mountain*7; me lib Island*3; do ~ Mountain ~ Mountain ~ Mountain ~ Mountain ~ Mountain ~ Island ~ Island ~ Island; foe field Mountain 5; me field Island 3
+Lavamancer's Skill; me field Merfolk Looter; foe field Hill Giant; do > Merfolk; do 1 damage > Hill; Hill Giant damage 1
+Lavamancer's Skill; me field Fugitive Wizard; foe field Hill Giant; do > Fugitive; do 2 damage > Hill; Hill Giant damage 2
+Compulsory Rest; me field Hill Giant; do > Hill; attack; foe life 20; rich; do Hill Giant: ; me life 22; me grave Hill Giant
+Bogbrew Witch; me field Bogbrew Witch; me lib Festering Newt; do {2} ~ Festering; me field Festering Newt; Festering Newt tapped
+Gnostro, Voice of the Crags; me field Gnostro, Voice of the Crags; me hand Shock*2; do Shock > Bob; do Shock > Bob; do {T} > gain; me life 22
+Naked Singularity; poor; me field Naked Singularity + Forest; do Forest: ; me pool B
+Stone Idol Trap; do; me tokens 1; Construct Token is 6/12; to end; me tokens 0
+Stone Idol Trap; poor; me field Mountain*5; foe field Hill Giant; cannot Stone; to foe upkeep; to foe main; attack; me life 17
+Sawtooth Loon; me field Soul Warden; me lib Shock*2; do ~ Soul ~ Shock ~ Shock; me hand Soul Warden; me hand 1; me lib 17
+Nimble Larcenist; foe hand Hill Giant + Shock; do ~ Shock; foe exile Shock; foe hand Hill Giant
+Ire Shaman; me lib Shock; do (face down; do Turn; Ire Shaman is 3/2; me exile Shock; do Shock > Bob; foe life 18
+Mounted Dreadknight; me hand Mounted Dreadknight + Shock; do Shock > Bob; do Mounted; Mounted Dreadknight is 6/5
+Mounted Dreadknight; do; Mounted Dreadknight is 5/4
+Moonhold; poor; me field Mountain*3; me hand Moonhold + Forest; do > Ann; cannot Forest
+Veteran Adventurer; poor; me field Forest*5 + Elvish Warrior; do; Veteran Adventurer is Wizard; Veteran Adventurer is 5/5
+Rethink; me hand Rethink + Shock; push Shock > Bob; do > Shock ~ No; foe life 20
+Kylox's Voltstrider; me field Kylox's Voltstrider; me grave Lava Axe + Hill Giant; do evidence ~ Lava ~ Hill; Kylox's Voltstrider is 4/4; attack ~ Lava ~ Bob; foe life 11; me lib 16
+Artillerize; me field Bonesplitter; do > Bob ~ Bonesplitter; foe life 15; me grave Bonesplitter
+Bill Potts; me field Bill Potts + Hill Giant; me hand Burst of Strength; do Burst > Bill ~ Yes ~ Hill; Bill Potts is 3/5; Hill Giant is 4/4
+Tormented Thoughts; me field Hill Giant; foe hand Shock*4; do > Bob ~ Hill ~ Shock; foe hand 1
+Invasive Species; me field Bonesplitter; do ~ Bonesplitter; me hand Bonesplitter
+Aven Wind Mage; me field Aven Wind Mage; me hand Shock; do Shock > Bob; Aven Wind Mage is 3/3
+Impetuous Sunchaser; foe field Impetuous Sunchaser; to foe main; to foe main2; me life 19
+Tourach's Canticle; foe hand Hill Giant + Shock; do > Bob ~ Hill; foe grave Hill Giant; foe grave Shock
+Mogis's Warhound; foe field Hill Giant; do (bestow > Hill; Hill Giant is 5/5; to foe main; to foe main2; me life 15
+Alpine Houndmaster; me lib Alpine Watchdog + Igneous Cur; do ~ Yes ~ Alpine Watchdog ~ Igneous; me hand Alpine Watchdog; me hand Igneous Cur
+Alpine Houndmaster; me field Alpine Houndmaster + Soul Warden; attack; Alpine Houndmaster is 3/2; foe life 16
+Cry of the Carnarium; foe field Soul Warden + Hill Giant + Grizzly Bears; me hand Cry of the Carnarium + Shock; do Shock > Soul; do Cry; foe exile Soul Warden; foe exile Grizzly Bears; Hill Giant is 1/1
+Thousand Moons Infantry; me field Thousand Moons Infantry; attack; Thousand Moons Infantry tapped; to foe main; Thousand Moons Infantry untapped
+Johann's Stopgap; poor; me field Island*2 + Bonesplitter; foe field Hill Giant; do > Yes > Hill ~ Bonesplitter; foe hand Hill Giant; me hand 1
+Wirewood Guardian; me lib Taiga; do Wirewood Guardian: ~ Taiga; me hand Taiga
+Prairie Dog; me field Prairie Dog; me hand Burst of Strength; do {4}{W}; do Burst > Prairie; Prairie Dog is 4/4
+Prairie Dog; me field Prairie Dog; to end; Prairie Dog is 3/3
+Necromancer's Magemark; me field Hill Giant; me hand Necromancer's Magemark + Murder; do Necromancer > Hill; Hill Giant is 4/4; do Murder > Hill; me hand Hill Giant; me grave Necromancer's Magemark

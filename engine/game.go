@@ -1638,8 +1638,8 @@ func (g *Game) activate(p, id int, key string) {
 	}
 	g.event(e)
 	for _, x := range it.Paid {
-		if a.P.is("Craft") && x.K == "c" && x.I != id {
-			g.note(g.ref(id)).With = append(slices.Clone(g.notes(g.ref(id)).With), x)
+		if x.K == "c" && x.I != id && s.Cards[x.I].Zone == Exile { // such as for craft, or as evidence
+			g.note(g.ref(id)).With = append(slices.Clone(g.notes(g.ref(id)).With), g.ref(x.I))
 		}
 	}
 	for _, k := range []string{"Cycling", "Crew", "Saddle", "Station", "Boast", "Exhaust", "Ninjutsu", "Equip"} {
