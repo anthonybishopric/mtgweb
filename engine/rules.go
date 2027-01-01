@@ -28,7 +28,7 @@ func (g *Game) event(e Event) Event {
 var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "user": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num", "leftover": "num",
-	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
+	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "cycling": "flag", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
 	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag",
 }
 
@@ -161,7 +161,7 @@ func init() {
 	}
 	const how = " ReplaceWith:sub ReplacementResult:Updated|Replaced Layer:CantHappen|Copy|Control|Other ActiveZones:zone Prevent PreventionEffect AlwaysReplace EffectOnly:effect Skip ExecuteMode:text "
 	for m, p := range map[string]string{
-		"Moved":          "ValidCard:card ValidLKI:card Origin:from Destination:to Cause,Discard:discard ExcludeDestination:notto ValidCause:blame Fizzle:stays Adamant:adamant FoundSearchingLibrary:found",
+		"Moved":          "ValidCard:card ValidLKI:card Origin:from Destination:to Cause,Discard:discard Cycling:cycling ExcludeDestination:notto ValidCause:blame Fizzle:stays Adamant:adamant FoundSearchingLibrary:found",
 		"DamageDone":     "ValidSource:source ValidTarget:target IsCombat:combat DamageAmount:amt DamageTarget:text",
 		"LifeReduced":    "ValidPlayer:player Result:leaves IsDamage:combat",
 		"GainLife":       "ValidPlayer:player",
@@ -367,6 +367,8 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = !zoneIn(v, e.To)
 		case "discard":
 			ok = e.Text == "discard"
+		case "cycling": // discarded to pay for that
+			ok = g.cycling == (v == "True")
 		case "reach": // it is counter number v
 			c := &g.S.Cards[e.Card.I]
 			ok = e.Item == g.amount(rc, v) && // with read ahead, what it skips as it enters doesn't trigger

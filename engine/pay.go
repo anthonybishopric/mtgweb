@@ -1426,6 +1426,8 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 	name := g.name(src)
 	defer func(was int, paying bool) { g.actor, g.paying = was, paying }(g.actor, g.paying)
 	g.actor, g.paying = p, true
+	g.cycling = sp != nil && sp.a != nil && sp.a.P.is("Cycling")
+	defer func() { g.cycling = false }()
 	r = g.payFor(p, src, c, cancel, sp)
 	if c.Tap {
 		g.tap(src)

@@ -687,6 +687,8 @@ func (g *Game) players(rc *rctx, a *Ability, def string) (out []int) {
 		if who := g.defined(rc, d); slices.ContainsFunc(who, player) || !slices.ContainsFunc(rs, player) {
 			rs = who
 		}
+	} else if d == "Targeted" && len(rs) > 0 && !slices.ContainsFunc(rs, func(r Ref) bool { return r.K == "p" }) { // "… cards from target player's graveyard. That player …"
+		rs = targets(rc, rc.part, "p")
 	}
 	for _, r := range rs {
 		if r.K == "p" {

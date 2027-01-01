@@ -10667,3 +10667,80 @@ Icefall Regent; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main;
 Warren Torchmaster; me field Warren Torchmaster; me hand Hill Giant; to combat ~ Yes ~ Warren ~ Warren; Warren Torchmaster is 1/1; Warren Torchmaster has Haste
 Gary Clone; me hand Gary Clone; do > Yes > Yes > No; me tokens 2
 Gary Clone; me field Gary Clone*2; attack; foe life 14
+Aligned Hedron Network; me field Craw Wurm + Hill Giant; foe field Fire Elemental; me hand Aligned Hedron Network + Disenchant; do Aligned; me exile Craw Wurm; foe exile Fire Elemental; me field Hill Giant; do Disenchant > Aligned; me field Craw Wurm; foe field Fire Elemental
+The Cloning of Shredder; me grave Hill Giant; do ~ Hill; me exile Hill Giant; me tokens 1; Hill Giant is Mutant; to foe main; to main; me tokens 2; to foe main; to main; me tokens 3; me grave The Cloning of Shredder
+Warped Tusker; do; me tokens 1; Warped Tusker is 6/8
+Warped Tusker; do Warped Tusker: Cycling; me tokens 1; me hand 1
+Wort, the Raidmother; me hand Wort, the Raidmother + Shock; do Wort; me tokens 2; do Shock > Yes > Bob ~ Yes ~ Bob ~ Warrior ~ Warrior; foe life 16
+Fall of the Thran; me field Forest*3; foe field Forest*3; do; me field Forest 0; foe field Forest 0; to foe main; to main ~ Forest ~ Forest; me field Forest 2; foe field Forest 2
+Abandoned Sarcophagus; me field Abandoned Sarcophagus; me hand Warped Tusker*2; do Warped Tusker: Cycling; me grave Warped Tusker; do Warped ~ Yes; me field Warped Tusker
+Abandoned Sarcophagus; me field Abandoned Sarcophagus + Drownyard Lurker; me hand Murder; do Murder > Drownyard; me exile Drownyard Lurker; me grave Murder
+Boommobile; me hand Boommobile; do; do {X} > 2 > Bob; foe life 18; Boommobile counters P1P1 1; cannot {X}
+Full Steam Ahead; me field Hill Giant*2; do; attack; foe life 10; Hill Giant has Trample
+Tolarian Contempt; foe field Hill Giant; do; Hill Giant counters REJECTION 1; to end ~ Hill; foe field Hill Giant 0; foe lib 16
+Fortune Thief; me field Fortune Thief + Ornithopter; me hand Hatred; foe hand Lava Axe; do Hatred > 17 > Ornithopter; to foe main; rich; foe do Lava > Ann; me life 1
+Remembrance; me field Remembrance + Hill Giant; me hand Murder; me lib Hill Giant; do Murder > Hill ~ Yes ~ Hill; me hand Hill Giant
+Mezzio Mugger; me field Mezzio Mugger; foe lib Shock; me lib Forest; attack; do Shock > Bob; foe life 15; do Forest; me field Forest
+Mezzio Mugger; do (blitz; attack; foe life 17; to end; me grave Mezzio Mugger; me hand 1
+Cult of the Waxing Moon; me field Cult of the Waxing Moon + Aberrant Researcher; me lib Shock*2; to foe main; to main; me tokens 1
+Oblivious Bookworm; me field Oblivious Bookworm; me hand Shock; to end ~ Yes ~ Shock; me grave Shock; me hand 1
+Oblivious Bookworm; me field Oblivious Bookworm; me hand Fortune Thief; do (face; to end ~ Yes; me hand 1; me grave 0
+Varchild's War-Riders; me field Varchild's War-Riders; to foe main; to main ~ Yes; foe tokens 1; to foe main; to main ~ Yes; foe tokens 3; me field Varchild's War-Riders
+Downpour; foe field Hill Giant + Serra Angel; do > Hill & Serra; Hill Giant tapped; Serra Angel tapped
+Nessian Boar; me field Nessian Boar; foe field Soul Warden + Hill Giant; attack; foe hand 2; foe life 20; foe grave Hill Giant
+Untethered Express; me field Untethered Express + Soul Warden; do Crew ~ Soul; attack ~ Untethered; foe life 15; Untethered Express is 5/5
+Mwonvuli Beast Tracker; me lib Hill Giant + Craw Wurm + Charging Rhino; do ~ Rhino; me hand 0; me lib 18
+Drainpipe Vermin; me field Drainpipe Vermin; me hand Murder; foe hand Shock; do Murder > Drainpipe ~ Bob ~ Yes; foe hand 0
+Arcbound Fiend; me hand Arcbound Fiend; do; Arcbound Fiend is 3/3; to foe main; to main; Arcbound Fiend is 3/3
+Arcbound Fiend; me field Ornithopter; me hand Arcbound Fiend + Murder; do Arcbound; do Murder > Arcbound ~ Ornithopter ~ Yes; Ornithopter is 3/5
+Ashad, the Lone Cyberman; me field Ashad, the Lone Cyberman + Hill Giant; me hand Bonesplitter; do Bonesplitter > Yes ~ Hill ~ Yes; me field Bonesplitter 2; me tokens 1; Ashad, the Lone Cyberman is 4/4
+Mirror Mockery; me field Hill Giant; me hand Mirror Mockery; do Mirror > Hill; attack ~ Yes; foe life 17; me tokens 0
+Tenacious Dead; me field Tenacious Dead; me hand Murder; do Murder > Tenacious ~ Yes; me field Tenacious Dead; Tenacious Dead tapped
+Tempt with Immortality; me grave Hill Giant + Serra Angel; foe grave Craw Wurm; do ~ Hill ~ Craw ~ Serra; me field Hill Giant; me field Serra Angel; foe field Craw Wurm
+Tempt with Immortality; me grave Hill Giant + Serra Angel; do ~ Serra; me field Serra Angel; me grave Hill Giant
+Dragonfly Swarm; me field Dragonfly Swarm; me grave Shock*2 + Hill Giant + Forest; Dragonfly Swarm is 2/3; Dragonfly Swarm has Flying
+Dragonfly Swarm; me field Dragonfly Swarm; me grave Pest Summoning; me hand Murder; do Murder > Dragonfly; me hand 1
+Drag to the Underworld; poor; me field Swamp*2; foe field Hill Giant; cannot Drag to the Underworld
+Drag to the Underworld; poor; me field Swamp*2 + Phyrexian Arena; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Pain Magnification; me field Pain Magnification; me hand Lava Axe + Shock; foe hand Shock*2; do Shock > Bob; foe hand 2; do Lava > Bob; foe hand 1
+Wan Shi Tong, All-Knowing; foe field Hill Giant; do ~ Hill; foe field Hill Giant 0; foe lib 16; me tokens 2
+Silumgar's Scorn; me field Shivan Dragon; me hand Silumgar's Scorn; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Silumgar > Lava ~ Yes; me life 20
+Silumgar's Scorn; me hand Silumgar's Scorn; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Silumgar > Lava ~ Yes; me life 15
+Magic Missile; foe field Soul Warden*2; do > Soul & Soul & Bob; foe grave Soul Warden 2; foe life 19
+Sylvan Primordial; foe field Bonesplitter; me lib Forest; do ~ Bonesplitter ~ Forest; foe grave Bonesplitter; me field Forest; Forest tapped
+Gnawing Crescendo; me field Hill Giant; me hand Gnawing Crescendo + Murder; do Gnawing; Hill Giant is 5/3; do Murder > Hill; me tokens 1
+Savage Punch; me field Craw Wurm; foe field Fire Elemental; do > Craw > Fire; foe grave Fire Elemental; Craw Wurm is 8/6; me field Craw Wurm
+Savage Punch; me field Hill Giant; foe field Soul Warden; do > Hill > Soul; Hill Giant is 3/3; foe grave Soul Warden
+Terrain Elemental; do; Terrain Elemental is 3/2
+Case of the Crimson Pulse; me hand Case of the Crimson Pulse + Forest; do; me hand 2; me grave Forest
+Case of the Crimson Pulse; me field Case of the Crimson Pulse; to end; to foe main; to main; me hand 3; me grave 0
+Kormus Bell; me field Kormus Bell + Swamp; foe field Swamp; Swamp is 1/1; Swamp is Creature; Swamp is Land; Swamp is black; attack; foe life 19
+Dazzling Reflection; me field Hill Giant; do > Hill; me life 23; attack; foe life 20
+Draining Whelk; me hand Draining Whelk; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Draining ~ Lava; me life 20; Draining Whelk is 6/6
+Dread Cacodemon; me field Hill Giant; foe field Hill Giant*2; do; foe grave Hill Giant 2; Hill Giant tapped; Dread Cacodemon untapped
+Leyline of Lightning; me field Leyline of Lightning; me hand Shock; do Shock > Bob ~ Bob ~ Yes; foe life 17
+Magus of the Bazaar; me field Magus of the Bazaar; me hand Shock*2; do {T} ~ Shock ~ Shock ~ Darksteel; me hand 1; me grave Shock 2
+Celestial Archon; me field Hill Giant; do (bestow > Hill; Hill Giant is 7/7; Hill Giant has Flying; Hill Giant has First Strike
+Clone Shell; me hand Clone Shell + Murder; me lib Serra Angel + Shock; do Clone ~ Serra; me exile Serra Angel; do Murder > Clone; me field Serra Angel
+Snaremaster Sprite; foe field Hill Giant; do ~ Yes ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1
+Mythos of Illuna; foe field Hill Giant; do > Hill; me tokens 1
+Ancestral Katana; me field Ancestral Katana + Elite Vanguard + Kargan Dragonlord; attack; foe life 16
+Hypersonic Dragon; me field Hypersonic Dragon; me hand Lava Axe; to foe main; rich; wait; do Lava > Bob; foe life 15
+Suffer the Past; foe grave Shock*3; do > 2 > Bob > Shock & Shock; foe grave Shock 1; foe life 18; me life 22
+Oracle's Vault; me field Oracle's Vault; me lib Shock; do {2}; Oracle's Vault counters BRICK 1; do Shock > Bob; foe life 18
+Sokka, Swordmaster; poor; me field Sokka, Swordmaster; me hand Bonesplitter; do Bonesplitter; to combat ~ Bonesplitter; Sokka, Swordmaster is 5/3
+Dynaheir, Invoker Adept; me hand Dynaheir, Invoker Adept + Prodigal Sorcerer; do Dynaheir; do Prodigal; do Prodigal Sorcerer: > Bob; foe life 19
+Valley Rally; me field Hill Giant; do > Yes > Hill; foe tokens 1; Hill Giant is 5/3; Hill Giant has First Strike
+Innocuous Researcher; me field Innocuous Researcher; me lib Shock; foe lib Forest; attack; me tokens 1; me hand Shock; foe hand Forest
+Sturmgeist; me field Sturmgeist; me hand Forest*3; Sturmgeist is 3/3; attack; foe life 17; Sturmgeist is 4/4
+Hellcarver Demon; me field Hellcarver Demon + Forest; me hand Forest; me lib Lava Axe; attack ~ Lava ~ Bob; foe life 9; me hand 0; me field Forest 0; me field Hellcarver Demon
+Fateful Tempest; me lib Lava Axe*2; do ~ Past; foe life 10; me grave Lava Axe 2
+Tribute to Hunger; foe field Craw Wurm; do > Bob; foe grave Craw Wurm; me life 24
+Epic Struggle; me field Epic Struggle + Ornithopter*20; to foe main; to upkeep; me won
+Drach'Nyen; me field Soul Warden; foe field Craw Wurm; do ~ Craw; foe exile Craw Wurm; do Equip > Soul; Soul Warden is 7/1; Soul Warden has Menace
+Surgical Extraction; foe grave Shock; foe hand Shock*2; foe lib Shock; do > Shock ~ Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 4; foe hand 0
+Cindering Cutthroat; me hand Cindering Cutthroat + Shock; do Shock > Bob; do Cindering; Cindering Cutthroat is 4/3
+Luxknight Breacher; me field Soul Warden + Bonesplitter + Ornithopter; do; Luxknight Breacher is 5/5
+Ether; me field Ether; me hand Shock; do Ether; do Shock > Bob ~ Yes ~ Bob; foe life 16; me exile Ether
+Woodland Liege; me field Woodland Liege; me hand Charging Badger + Ravenous Baloth; do Ravenous; me hand 2
+Stumpsquall Hydra; do > 3 ~ Stumpsquall; Stumpsquall Hydra is 4/4

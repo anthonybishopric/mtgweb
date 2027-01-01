@@ -92,6 +92,7 @@ type Game struct {
 	priced   int             // one more than the card whose cost is being worked out before it is cast
 	asCast   Cast            // and how it would be cast
 	paying   bool            // a cost, which is not an effect
+	cycling  bool            // what is being paid for
 	busy     map[string]bool // the replacement effects being applied
 	mixed    map[int]string  // which cards these were before a library was shuffled in this step
 	now      *Item           // what is resolving
@@ -463,7 +464,7 @@ func (g *Game) guard() (stopped bool, err error) {
 	g.touch()
 	// A question breaks off whatever was going on, so nothing of it may be left.
 	g.leaving, g.before, g.batch, g.once, g.had, g.excess = nil, nil, nil, nil, nil, nil
-	g.entering, g.origin, g.exhumed, g.found = 0, NoZone, false, false
+	g.entering, g.origin, g.exhumed, g.found, g.cycling = 0, NoZone, false, false, false
 	g.step()
 	g.flush()
 	return false, nil
