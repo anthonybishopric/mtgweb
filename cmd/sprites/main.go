@@ -117,11 +117,12 @@ func main() {
 		return
 	}
 	if token := os.Getenv("ART_TOKEN"); token != "" && *from == "" {
-		if err := l.Art.download("https://raw.githubusercontent.com", token, dir); err != nil {
-			log.Fatal(err)
+		err := l.Art.download("https://raw.githubusercontent.com", token, dir)
+		if err == nil {
+			log.Printf("sprites: %d files of %s", len(l.Art.Files), l.Art.Repo)
+			return
 		}
-		log.Printf("sprites: %d files of %s", len(l.Art.Files), l.Art.Repo)
-		return
+		log.Printf("ART_TOKEN did not get the finished pictures, so they are fetched from Forge, which has fewer: %v", err)
 	}
 	if err := l.fetch(dir, *from); err != nil {
 		log.Fatal(err)
