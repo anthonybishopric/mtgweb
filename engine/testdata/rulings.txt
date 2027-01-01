@@ -13249,3 +13249,89 @@ Neurok Commando; me field Neurok Commando; me hand Murder; cannot Murder > Neuro
 Futurist Operative; me field Futurist Operative; foe field Hill Giant; clash; Futurist Operative is 1/1; Futurist Operative is Human; do {2}{U}; Futurist Operative is 3/4; foe life 19
 Glacial Grasp; foe field Hill Giant; do > Hill; Hill Giant tapped; foe grave Darksteel Relic 2; me hand 1; to foe main; Hill Giant tapped
 Archery Training; me field Hill Giant; do > Hill; to foe main; to main ~ Yes; Archery Training counters ARROW 1
+Unleash the Inferno; foe field Hill Giant + Glorious Anthem; do > Hill ~ Glorious; foe grave Hill Giant; foe grave Glorious Anthem
+Unleash the Inferno; foe field Craw Wurm + Glorious Anthem + Bonesplitter; do > Craw ~ Bonesplitter; foe grave Bonesplitter; foe field Glorious Anthem
+Bound in Silence; foe field Hill Giant; do > Hill; to foe main; attack; me life 20
+Heart-Piercer Bow; me field Heart-Piercer Bow + Hill Giant; foe field Soul Warden; do Equip > Hill; attack ~ Soul; foe grave Soul Warden; foe life 17
+Plaxmanta; poor; me field Island*2; do; me grave Plaxmanta
+Plaxmanta; poor; me field Island + Forest + Hill Giant; do; me field Plaxmanta; Hill Giant has Shroud
+Oboro Envoy; me field Oboro Envoy + Forest; me hand Shock*2; foe field Craw Wurm; do {2} > Craw ~ Forest; Craw Wurm is 3/4; to foe main; Craw Wurm is 6/4
+Reviving Melody; me grave Hill Giant + Glorious Anthem; do > creature & enchantment > Hill > Glorious; me hand 2
+Sage's Dousing; me field Fugitive Wizard; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill ~ No; foe grave Hill Giant; me hand 1
+Legacy's Allure; me field Legacy's Allure; foe field Soul Warden + Hill Giant; to foe main; to main ~ Yes; Legacy's Allure counters TREASURE 1; do acrifice > Soul; me field Soul Warden
+Agonizing Syphon; do > Bob; foe life 17; me life 23
+Betrayal at the Vault; me field Craw Wurm; foe field Hill Giant + Siege Mastodon; do > Craw > Hill & Siege; foe grave Hill Giant; foe grave Siege Mastodon
+Torrent Elemental; me field Torrent Elemental; foe field Wind Drake; attack; Wind Drake tapped; foe life 17
+Torrent Elemental; me field Torrent Elemental; foe hand Path to Exile; foe do Path > Torrent ~ No; me exile Torrent Elemental; do Torrent Elemental:; me field Torrent Elemental; Torrent Elemental tapped
+Scepter of Empires; me field Scepter of Empires; do {T} > Bob; foe life 19
+Scepter of Empires; me field Scepter of Empires + Crown of Empires + Throne of Empires; do Scepter > Bob; foe life 17
+Sunken Field; me field Forest; foe hand Hill Giant; do > Forest; to foe upkeep; to foe main; rich; foe push Hill; wait; do Counter > Hill ~ No; foe grave Hill Giant
+Defiant Salvager; me field Defiant Salvager + Bonesplitter; do acrifice ~ Bonesplitter; Defiant Salvager is 3/3
+Argent Sphinx; me field Argent Sphinx + Bonesplitter*3; do {U}; me exile Argent Sphinx; to end; me field Argent Sphinx
+Argent Sphinx; me field Argent Sphinx + Bonesplitter*2; cannot {U}
+Silverskin Armor; me field Silverskin Armor + Hill Giant; do Equip > Hill; Hill Giant is 4/4; Hill Giant is Artifact; Hill Giant is red
+Khan, Vengeful Heart; me field Bonesplitter; do ~ Yes ~ Bonesplitter; me grave Bonesplitter; me hand 2
+Khan, Vengeful Heart; me field Khan, Vengeful Heart; foe hand Path to Exile; foe do Path > Khan ~ No; do Khan; me field Khan, Vengeful Heart
+Syndicate Heavy; me field Syndicate Heavy; me hand Chaplain's Blessing; do Chaplain's ~ Yes; foe life 19; me life 26; to end; me tokens 1
+Syndicate Heavy; me field Syndicate Heavy; me hand Shock; do Shock > Bob ~ Yes; foe life 17; to end; me tokens 0
+Fugitive of the Judoon; me lib The Tenth Doctor + Shock*2; do; me tokens 2; to foe main; to main; me tokens 3; to foe main; to main ~ Yes ~ Human ~ Clue ~ The Tenth; me field The Tenth Doctor; me tokens 1
+Warmonger's Chariot; me field Warmonger's Chariot + Wall of Mourning; do Equip > Wall; attack; foe life 18
+Rubinia Soulsinger; me field Rubinia Soulsinger; foe field Craw Wurm; do {T} > Craw; me field Craw Wurm; to foe main; to main ~ Rubinia; Rubinia Soulsinger tapped; me field Craw Wurm
+Rubinia Soulsinger; me field Rubinia Soulsinger; foe field Craw Wurm; do {T} > Craw; to foe main; to main; Rubinia Soulsinger untapped; foe field Craw Wurm
+Cauldron's Gift; poor; me field Swamp*5; me lib Hill Giant; do ~ Yes ~ Hill; me field Hill Giant; Hill Giant is 4/4; me grave Darksteel Relic 3
+Cauldron's Gift; poor; me field Swamp + Forest*4; me grave Soul Warden; do ~ Yes ~ Soul; Soul Warden is 2/2; me grave Darksteel Relic 0
+Grasp of the Hieromancer; me field Hill Giant; foe field Craw Wurm; do > Hill; attack ~ Craw; Craw Wurm tapped; foe life 16
+Tester of the Tangential; me field Tester of the Tangential + Soul Warden; me hand Hill Giant; do Hill; Tester of the Tangential is 2/2; to combat ~ 1 ~ Soul; Soul Warden is 2/2; Tester of the Tangential is 1/1
+Sea Gate Stormcaller; me hand Sea Gate Stormcaller + Shock; do > No; do Shock > Bob ~ Bob; foe life 16
+Sea Gate Stormcaller; me hand Sea Gate Stormcaller + Shock; do > Yes; do Shock > Bob ~ Bob; foe life 14
+Imperial Ceratops; me field Imperial Ceratops; me hand Shock; do Shock > Imperial; me life 22
+Wandering Wolf; me field Wandering Wolf; foe field Elite Vanguard; attack; foe life 18
+Referee Squad; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1; to foe main; Hill Giant counters STUN 0; Hill Giant tapped
+Priest of the Wakening Sun; me field Priest of the Wakening Sun; me hand Imperial Ceratops; to foe main; to main ~ Yes ~ Imperial; me life 22
+Priest of the Wakening Sun; me field Priest of the Wakening Sun; me lib Imperial Ceratops; do {3}{W}{W} ~ Imperial; me hand Imperial Ceratops
+River Serpent; me field River Serpent; me grave Shock*5; attack; foe life 15
+River Serpent; do River Serpent: Cycling; me hand 1; me grave River Serpent
+Targ Nar, Demon-Fang Gnoll; me field Targ Nar, Demon-Fang Gnoll + Siege Mastodon; do {2}{R}{G}; Targ Nar, Demon-Fang Gnoll is 4/4; attack; foe life 11
+Kinetic Augur; me grave Shock; me hand Kinetic Augur + Shock + Forest; do ~ Shock ~ Forest; Kinetic Augur is 2/4; me hand 2
+Inkfathom Witch; me field Inkfathom Witch; foe field Hill Giant; Inkfathom Witch has Fear; attack; foe life 19
+Telemin Performance; foe lib Hill Giant + Shock*2; do > Bob; me field Hill Giant; foe grave Shock 2
+Somberwald Alpha; me field Somberwald Alpha; foe field Grizzly Bears; do {1}{G} > Somberwald; Somberwald Alpha has Trample; clash; Somberwald Alpha is 4/3; foe life 18
+Omnispell Adept; me field Omnispell Adept; me hand Divination; do {2}{U} ~ Divination; me hand 2
+Pyre Hound; me field Pyre Hound; me hand Shock; do Shock > Bob; Pyre Hound is 3/4
+Induced Amnesia; foe hand Shock*3; me hand Induced Amnesia + Naturalize; do Induced ~ Bob; foe exile Shock 3; foe hand 3; do Naturalize > Induced; foe hand 6
+Break Under Pressure; foe field Hill Giant + Craw Wurm; do > Bob; foe grave Craw Wurm; me life 22
+Elusive Spellfist; me field Elusive Spellfist; foe field Hill Giant; me hand Shock; do Shock > Bob; attack; foe life 16
+Tandem Takedown; me field Hill Giant + Soul Warden; foe field Craw Wurm; do > Hill & Soul > Craw; foe grave Craw Wurm
+Recumbent Bliss; foe field Hill Giant; do > Hill; to foe main; attack; me life 20; to main ~ Yes; me life 21
+Ral and the Implicit Maze; foe field Grizzly Bears; me lib Shock; me hand Ral and the Implicit Maze + Forest; do; foe grave Grizzly Bears; to foe main; to main ~ Yes ~ Forest; me exile Darksteel Relic 2; to foe main; to main; me tokens 1; Spellgorger Weird is 2/2
+Firemane Angel; me field Firemane Angel; to foe main; to main ~ Yes; me life 21
+Firemane Angel; me grave Firemane Angel; to foe main; to upkeep ~ Yes; me life 21; rich; do {6}; me field Firemane Angel
+Prophetic Titan; do ~ deals ~ Bob; foe life 16; me hand 0
+Prophetic Titan; me grave Shock + Divination + Forest + Hill Giant; me lib Murder; do ~ Murder ~ Bob; foe life 16; me hand Murder
+Sphinx Sovereign; me field Sphinx Sovereign; to end; me life 23; foe life 20
+Sphinx Sovereign; me field Sphinx Sovereign; attack; to end; me life 20; foe life 11
+Patron of the Kitsune; me field Patron of the Kitsune + Hill Giant; attack ~ Yes; me life 22
+Leyline Dowser; me field Leyline Dowser; me lib Shock; do {1} ~ Shock; me hand Shock
+Leyline Dowser; me field Leyline Dowser + Rubinia Soulsinger; do {1}; Leyline Dowser tapped; do Tap ~ Rubinia; Leyline Dowser untapped; Rubinia Soulsinger tapped
+Angel of Deliverance; me field Angel of Deliverance; me grave Shock + Divination + Forest + Hill Giant; foe field Hill Giant; attack ~ Hill; foe exile Hill Giant
+Deadlock Trap; do; Deadlock Trap tapped; to foe main; to main; foe field Hill Giant 0
+Deadlock Trap; foe field Merfolk Looter; do; to foe main; to main; rich; do {T} > Merfolk; Merfolk Looter tapped
+Distended Mindbender; foe hand Shock + Craw Wurm + Forest; do Distended ~ Bob ~ Shock ~ Craw; foe grave Shock; foe grave Craw Wurm; foe hand 1
+Into the Maw of Hell; foe field Forest + Craw Wurm; do > Forest > Craw; foe grave Forest; foe grave Craw Wurm
+Bloodbriar; me field Bloodbriar + Spicy Oatmeal Pizza; do {2}; Bloodbriar is 3/4
+Captain James T. Kirk; me field Captain James T. Kirk; me hand Forest; attack ~ Create; me tokens 1; foe life 18
+Captain James T. Kirk; do ~ Discard ~ Create ~ Creatures; me hand 1; me tokens 1; Captain James T. Kirk is 3/2
+Colfenor's Plans; me lib Shock*2; do; me exile Shock 2; cannot Shock; to foe main; to main; me hand 0; rich; do Shock > Bob; foe life 18; cannot Shock
+Illvoi Operative; me field Illvoi Operative; me hand Shock*2; do Shock > Bob; Illvoi Operative is 2/1; do Shock > Bob; Illvoi Operative is 3/2
+Depth Defiler; foe field Hill Giant; do > No ~ Return ~ Hill; foe hand Hill Giant; me hand 0
+Boltwing Marauder; me field Boltwing Marauder; me hand Hill Giant; do Hill ~ Hill; Hill Giant is 5/3
+Sphinx of Lost Truths; do > No; me hand 0
+Sphinx of Lost Truths; do > Yes; me hand 3
+Pistus Strike; foe field Wind Drake + Hill Giant; do > Wind; foe grave Wind Drake
+Tenth District Hero; me field Tenth District Hero + Hill Giant; me grave Craw Wurm*2; do {1}{W} ~ Craw; Tenth District Hero is 4/4; Tenth District Hero is Detective; Tenth District Hero has Vigilance; do {2}{W} ~ Craw; Hill Giant has Indestructible; Tenth District Hero is 5/5
+The Prima Vista; me field The Prima Vista; me hand Divination + Glorious Anthem; do Divination; attack; foe life 20
+Mighty Leap; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant has Flying
+Cannibalize; foe field Hill Giant + Craw Wurm; do > Hill > Craw ~ Craw; foe exile Craw Wurm; Hill Giant is 5/5
+Hellraiser Goblin; do; attack; foe life 18
+Sunfall; me hand Raise the Alarm + Sunfall; foe field Hill Giant; do Raise; do Sunfall; me tokens 1; Incubator Token counters P1P1 3
+Mass Polymorph; me hand Raise the Alarm + Mass Polymorph; me lib Hill Giant + Craw Wurm; do Raise; do Mass; me tokens 0; me field Hill Giant; me field Craw Wurm

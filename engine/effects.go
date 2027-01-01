@@ -2779,6 +2779,20 @@ func zoneName(z Zone) string {
 	return ""
 }
 
+// gotTo tells whether something was just put where it should go. A token was
+// there for a moment.
+func (g *Game) gotTo(id int, to Zone) bool {
+	c := &g.S.Cards[id]
+	if c.Token && c.Zone == NoZone {
+		for i := len(g.S.Events) - 1; i >= 0; i-- {
+			if e := &g.S.Events[i]; e.Mode == "ChangesZone" && e.Card != nil && e.Card.I == id {
+				return e.To == to
+			}
+		}
+	}
+	return c.Zone == to
+}
+
 // moved does what follows any effect that moves cards.
 func (g *Game) moved(rc *rctx, a *Ability, r Ref, from Zone) {
 	c := &g.S.Cards[r.I]
@@ -2807,6 +2821,9 @@ func (g *Game) moved(rc *rctx, a *Ability, r Ref, from Zone) {
 		} else {
 			g.remember(rc, r)
 		}
+	}
+	if c.Zone == NoZone { // a token is no card that could be used later
+		return
 	}
 	if a.P.is("Imprint") {
 		g.imprint(rc, r)
@@ -2966,8 +2983,8 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			}
 		}
 		for i, id := range ids {
-			if s.Cards[id].Zone == to {
-				if to != Battlefield {
+			if g.gotTo(id, to) {
+				if to != Battlefield && s.Cards[id].Zone == to {
 					for _, k := range sortedKeys(o.counters) {
 						g.addCounters(id, k, o.counters[k])
 					}
@@ -3193,7 +3210,7 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 		}
 	}
 	for i, id := range ids {
-		if g.S.Cards[id].Zone == to {
+		if g.gotTo(id, to) {
 			g.moved(rc, a, g.ref(id), was[i])
 		}
 	}
