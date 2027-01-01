@@ -458,6 +458,14 @@ func init() {
 				return
 			}
 			l.While, l.Until = refp(rc.src), ternary(d == "eothost", "eot", "perm")
+			if d == "hostctl" {
+				l.Hold = rc.you + 1
+			}
+		case "hosttap":
+			if !g.onField(rc.src) || !g.S.Cards[rc.src.I].Tapped {
+				return
+			}
+			l.While, l.Tapped, l.Until = refp(rc.src), true, "perm"
 		case "tgttap":
 			ts := g.defined(rc, "Targeted")
 			if len(ts) != 1 || !g.onField(ts[0]) || !g.S.Cards[ts[0].I].Tapped {

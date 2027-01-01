@@ -308,7 +308,13 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "greatestPower", "leastPower", "greatestToughness", "leastToughness", "greatestCMC":
 		return extreme(p, "Creature", nil)
 	case "faceDown", "faceUp":
-		return cd(func(_ *Game, c *Card, _ *rctx) bool { return (c.Down != 0) == (p == "faceDown") })
+		return func(g *Game, id int, rc *rctx) bool {
+			down := g.S.Cards[id].Down
+			if l := g.S.Cards[id].Last; rc != nil && rc.last && l != nil {
+				down = l.Down
+			}
+			return (down != 0) == (p == "faceDown")
+		}
 	case "phasedOutPermanent":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == Phased })
 	case "canBeBeamedUp": // to cast the source

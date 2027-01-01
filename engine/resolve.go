@@ -529,6 +529,11 @@ func (g *Game) addEffect(e Effect, rc *rctx, a *Ability) {
 		if d == "hostctl" {
 			e.Held = "LoseControl"
 		}
+	case "hosttap":
+		if !g.onField(rc.src) || !g.S.Cards[rc.src.I].Tapped {
+			return
+		}
+		e.While, e.Held, e.Until = refp(rc.src), "Untap", "perm"
 	case "unattached":
 		if a := g.attachedTo(rc.src); a == nil || *a != e.Ref {
 			return

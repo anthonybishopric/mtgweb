@@ -1347,7 +1347,7 @@ func (g *Game) asItIs(id int) *Last {
 			worn = append(worn, g.ref(x))
 		}
 	}
-	return &Last{Worn: worn, Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark, Mutated: c.Mutated}
+	return &Last{Worn: worn, Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark, Down: c.Down, Mutated: c.Mutated}
 }
 
 // putAll moves permanents at the same moment, so they see each other leave.
@@ -2383,7 +2383,7 @@ func (g *Game) stateBased() bool {
 		return true
 	}
 	s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool {
-		return l.While != nil && (!g.onField(*l.While) || l.Tapped && !s.Cards[l.While.I].Tapped) || l.Need != "" && !slices.ContainsFunc(l.Item.Own, func(r Ref) bool { return g.counter(r, l.Need) > 0 })
+		return l.While != nil && (!g.onField(*l.While) || l.Tapped && !s.Cards[l.While.I].Tapped || l.Hold > 0 && s.Cards[l.While.I].Ctrl != l.Hold-1) || l.Need != "" && !slices.ContainsFunc(l.Item.Own, func(r Ref) bool { return g.counter(r, l.Need) > 0 })
 	})
 	g.distinctions()
 	var die, gone []int

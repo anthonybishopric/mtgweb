@@ -165,6 +165,7 @@ type Last struct {
 	Cast     *Cast          `json:"cast,omitempty"`
 	X        int            `json:"x,omitempty"`
 	Mark     string         `json:"mark,omitempty"`
+	Down     int            `json:"down,omitempty"`
 	Worn     []Ref          `json:"worn,omitempty"` // what was attached to it
 }
 
@@ -338,6 +339,7 @@ type Lasting struct {
 	Until  string   `json:"until"`
 	While  *Ref     `json:"while,omitempty"`
 	Tapped bool     `json:"tapped,omitempty"` // and only while that stays tapped
+	Hold   int      `json:"hold,omitempty"`   // and only while this player controls that, plus one
 	Name   string   `json:"name,omitempty"`   // for an emblem
 	Extra  bool     `json:"extra,omitempty"`  // it waits for the phase that was added together with it, see State.Added
 	Late   bool     `json:"late,omitempty"`   // it is for an extra turn, which other ones may still come before

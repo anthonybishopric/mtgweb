@@ -10079,3 +10079,92 @@ Armed with Proof; me field Hill Giant; do; me tokens 2; do Equip > Hill; Hill Gi
 Silas Renn, Seeker Adept; me field Silas Renn, Seeker Adept; me grave Bonesplitter; attack ~ Bonesplitter; foe life 18; do Bonesplitter; me field Bonesplitter
 Ashcloud Phoenix; me field Ashcloud Phoenix; me hand Murder; do Murder > Ashcloud; Ashcloud Phoenix is 2/2; do Turn; foe life 18; me life 18; Ashcloud Phoenix is 4/1
 Dovescape; me field Dovescape; me hand Blaze; do Blaze > 4 > Bob; foe life 20; me tokens 5
+Chancellor of the Spires; foe grave Shock; do ~ Shock ~ Yes ~ Bob; foe life 18; foe grave Shock
+Wall of Essence; me field Wall of Essence; foe field Hill Giant; to foe main; clash; me life 23; Wall of Essence damage 3
+Oko, the Ringleader; me field Oko, the Ringleader + Hill Giant; to combat ~ Hill; me field Oko, the Ringleader; to foe main; Oko, the Ringleader is Planeswalker
+Oko, the Ringleader; me field Oko, the Ringleader; me hand Shock*3; do [+1] ~ Shock ~ Shock; me hand 3; me grave Shock 2
+Oko, the Ringleader; me field Oko, the Ringleader; me hand Shock*3; do Shock > Bob; do [+1] ~ Shock; me hand 3; me grave Shock 2
+Oko, the Ringleader; me field Oko, the Ringleader; do [−1]; me tokens 1; Elk Token is 3/3
+Exquisite Archangel; me field Exquisite Archangel + Hill Giant; me hand Hatred; foe hand Shock; do Hatred > 19 > Hill; me life 1; to foe main; rich; foe do Shock > Ann; me life 20; me exile Exquisite Archangel
+Zuko, Conflicted; me field Zuko, Conflicted; to foe main; to main ~ counter; me life 18; Zuko, Conflicted is 3/4; to foe main; to main ~ Draw; me life 16; me hand 3
+Academy Loremaster; me field Academy Loremaster; to foe main ~ Yes; foe hand 2; to main ~ No; me hand 1
+Engineered Explosives; foe field Soul Warden + Hill Giant; do > 1; Engineered Explosives counters CHARGE 1; do {2}; foe grave Soul Warden; foe field Hill Giant
+Owen Grady, Raptor Trainer; me field Owen Grady, Raptor Trainer + Ghalta, Primal Hunger; do {T} > Ghalta ~ aste; Ghalta, Primal Hunger has Haste; to foe main; Ghalta, Primal Hunger has Haste
+Widespread Thieving; me lib Hill Giant; me hand Widespread Thieving + Watchwolf; do Widespread ~ Hill; me exile Hill Giant; do Watchwolf ~ Yes ~ Hill; me tokens 1; me field Hill Giant
+Molten Disaster; foe field Hill Giant + Serra Angel; do > No > 3; foe grave Hill Giant; Serra Angel damage 0; me life 17; foe life 17
+Gauntlet of Might; poor; me field Gauntlet of Might + Mountain*2 + Raging Goblin; me hand Hill Giant; do Hill; Hill Giant is 4/4; Raging Goblin is 2/2
+Emmara Tandris; me field Emmara Tandris; me hand Raise the Alarm + Pyroclasm; do Raise; do Pyroclasm; me tokens 2; Emmara Tandris damage 2
+Protect the Negotiators; me field Hill Giant; me hand Protect the Negotiators; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Protect > Yes > Lava ~ No; me tokens 1; me life 20; foe grave Lava Axe
+Solemn Offering; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter; me life 24
+Rediscover the Way; me lib Forest*6 + Shock; me field Hill Giant; do ~ Shock; me hand Shock; to foe main; to main; to foe main; to main; rich; do Shock > Bob ~ Hill; Hill Giant has Double Strike
+Pyrotechnic Performer; me hand Pyrotechnic Performer; do (face; do Turn; foe life 17
+Old Man Willow; me field Old Man Willow + Forest*4 + Soul Warden; foe field Grizzly Bears; Old Man Willow is 4/4; attack ~ Yes ~ Soul ~ Grizzly; foe grave Grizzly Bears; foe life 16
+Lwaxana Troi, Charming Guest; me field Lwaxana Troi, Charming Guest + Soul Warden; me hand Hill Giant*2; do {2} > Soul; do Hill; me life 22; to foe main; to main ~ Lwaxana; rich; do Hill; me life 24
+Lwaxana Troi, Charming Guest; me field Lwaxana Troi, Charming Guest + Soul Warden; me hand Hill Giant; do {2} > Soul; to foe main; to main ~ Yes; rich; do Hill; me life 21
+Choice of Damnations; foe field Forest*3; do > Bob ~ 3 ~ Yes; foe life 17
+Choice of Damnations; foe field Forest*3; do > Bob ~ 1 ~ sacrifices; foe field Forest 1
+Lukka, Coppercoat Outcast; me field Lukka, Coppercoat Outcast; me lib Hill Giant + Shock + Grizzly Bears; do [+1]; cannot Shock; do Hill; me field Hill Giant
+Lukka, Coppercoat Outcast; me field Lukka, Coppercoat Outcast + Hill Giant; me lib Serra Angel + Soul Warden; do [−2] > Hill; me field Serra Angel; me exile Hill Giant
+Trollbred Guardian; me field Trollbred Guardian; do {2}{G}; Trollbred Guardian is 7/7; Trollbred Guardian has Trample; do {2}{G}; Trollbred Guardian is 7/7
+Genesis Storm; me lib Serra Angel + Shock + Forest; do ~ Yes; me field Serra Angel; me lib 17
+Scorching Dragonfire; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Goblin Tunneler; me field Goblin Tunneler + Soul Warden; foe field Hill Giant; cannot {T} > Hill; do {T} > Soul; clash; foe life 19
+Wild Defiance; me field Wild Defiance + Hill Giant; me hand Shock; do Shock > Hill; Hill Giant is 6/6; Hill Giant damage 2
+Cemetery Illuminator; foe grave Forest + Lava Axe; me lib Shock*2; do ~ Lava; foe exile Lava Axe; cannot Shock > Bob
+Cemetery Illuminator; foe grave Shock; me lib Shock*2; do ~ Shock; do Shock > Bob; foe life 18; cannot Shock > Bob
+Arlinn, Voice of the Pack; me field Arlinn, Voice of the Pack; do [−2]; Wolf Token is 3/3; me tokens 1
+Chandra's Spitfire; me field Chandra's Spitfire; me hand Shock; do Shock > Bob; Chandra's Spitfire is 4/3
+Shadowfax, Lord of Horses; me field Shadowfax, Lord of Horses; me hand Hill Giant + Serra Angel; attack ~ Hill ~ Yes; me field Hill Giant; Hill Giant tapped; foe life 13
+Laid to Rest; me field Laid to Rest + Elite Vanguard; me hand Murder; do Murder > Elite; me hand 1; me life 20
+Of One Mind; poor; me field Elite Vanguard + Hill Giant + Island; do; me hand 2
+Traitorous Blood; foe field Hill Giant; do > Hill; me field Hill Giant; Hill Giant has Trample; attack; foe life 17; to foe main; foe field Hill Giant
+Dominating Vampire; foe field Soul Warden + Hill Giant; do ~ Soul; me field Soul Warden; foe field Hill Giant
+Selesnya Eulogist; me field Selesnya Eulogist; me grave Hill Giant; me hand Raise the Alarm; do Raise; do {2}{G} > Hill; me tokens 3; me exile Hill Giant
+Precursor Golem; me hand Precursor Golem + Giant Growth; do Precursor; me tokens 2; do Giant > Precursor; Precursor Golem is 6/6; Golem Token is 6/6
+Guided Passage; me lib Hill Giant + Forest + Shock; do; me hand 3; me hand Hill Giant; me hand Forest
+Leatherhead, Swamp Stalker; me hand Leatherhead, Swamp Stalker; foe field Bonesplitter; do Leather; to foe main; to main; attack ~ Yes ~ exproof ~ Bonesplitter; foe life 15; foe grave Bonesplitter
+Marshal of the Lost; me field Marshal of the Lost + Hill Giant; attack ~ Hill; Hill Giant is 5/5; foe life 12
+Burnout; me hand Burnout; foe hand Opt; to foe upkeep; to foe main; rich; foe push Opt; wait; do Burnout > Opt; foe grave Opt; to main; me hand 2
+Kirri, Talented Sprout; me field Kirri, Talented Sprout + Bosk Banneret; me grave Forest; Bosk Banneret is 3/3; attack ~ Forest; me hand Forest
+Omnibian; me field Omnibian; foe field Serra Angel; do {T} > Serra; Serra Angel is 3/3; Serra Angel is Frog; Serra Angel has Flying; to foe main; Serra Angel is 4/4
+Despotic Scepter; me field Despotic Scepter + Hill Giant; foe field Serra Angel; cannot {T} > Serra; do {T} > Hill; me grave Hill Giant
+Gauntlets of Light; me field Wall of Essence + Hill Giant; do > Hill; Hill Giant is 3/5; attack; foe life 15; do {2}{W}; Hill Giant untapped
+High Priest of Penance; me field High Priest of Penance; foe field Serra Angel; me hand Shock; do Shock > High ~ Serra ~ Yes; foe grave Serra Angel
+Murasa Rootgrazer; me field Murasa Rootgrazer + Forest*1; me hand Island; do {T}: You ~ Island; me field Island
+Corpses of the Lost; me hand Corpses of the Lost + Hill Giant + Murder; do Corpses; me tokens 1; Skeleton Pirate Token is 3/2; Skeleton Pirate Token has Haste; do Hill; do Murder > Hill; to end ~ Yes; me life 19; me hand Corpses of the Lost
+Trygon Prime; me field Trygon Prime + Hill Giant; foe field Serra Angel; attack ~ Hill; Trygon Prime is 5/5; Hill Giant is 4/4; foe life 11
+Dihada's Ploy; me hand Dihada's Ploy + Shock*2; do ~ Shock; me hand 3; me life 21; do Dihada ~ Shock; me life 24; me exile Dihada's Ploy
+Planar Void; me field Planar Void; me hand Shock; do Shock > Bob; me exile Shock
+Kindle the Inner Flame; me field Hill Giant; do > Hill; me tokens 1; attack; foe life 14; to foe main; me tokens 0
+Crusader of Odric; me field Crusader of Odric + Hill Giant*2; Crusader of Odric is 3/3
+Soul Conduit; me field Soul Conduit; me hand Lava Axe; do Lava > Bob; do {6} > Ann & Bob; me life 15; foe life 20
+Yarus, Roar of the Old Gods; me field Yarus, Roar of the Old Gods; me hand Pyrotechnic Performer + Murder; do Pyro; do Murder > Pyro; me grave Pyrotechnic Performer
+Yarus, Roar of the Old Gods; me field Yarus, Roar of the Old Gods; me hand Brine Elemental + Murder; do (face; do Murder > Face; me field Brine Elemental; Brine Elemental is 5/4
+Voracious Greatshark; me hand Voracious Greatshark; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Voracious ~ Hill; foe grave Hill Giant
+Guided Strike; me field Hill Giant; do > Hill; Hill Giant is 4/3; Hill Giant has First Strike; me hand 1
+Harald Unites the Elves; me grave Llanowar Elves; foe field Grizzly Bears; do ~ Llanowar; me field Llanowar Elves; to foe main; to main; Llanowar Elves is 2/2; to foe main; to main; attack ~ Grizzly; Grizzly Bears is 1/1; foe life 18
+Red Sun's Zenith; foe field Hill Giant; do > 3 > Hill; foe exile Hill Giant; me lib 16; me grave 0
+Rebuild; me field Bonesplitter; foe field Ornithopter; do Rebuild; me hand Bonesplitter; foe hand Ornithopter
+Elderscale Wurm; me hand Elderscale Wurm + Hatred; me field Hill Giant; do Hatred > 16 > Hill; me life 4; do Elderscale; me life 7; to foe main
+Elderscale Wurm; me field Elderscale Wurm; foe field Craw Wurm*4; to foe main; attack; me life 7
+Bitterheart Witch; me field Bitterheart Witch; me lib Curse of Stalked Prey; me hand Murder; do Murder > Bitter ~ Bob ~ Yes ~ Curse; me field Curse of Stalked Prey
+Curse of Stalked Prey; me field Hill Giant; do > Bob; attack; Hill Giant is 4/4
+Displacement Wave; foe field Hill Giant + Serra Angel; do > 4; foe hand Hill Giant; foe field Serra Angel
+Consuming Blob; me field Consuming Blob; me grave Forest + Shock; Consuming Blob is 2/3; to end; me tokens 1; Ooze Token is 2/3
+Dollhouse of Horrors; me field Dollhouse of Horrors; me grave Serra Angel; do {1}; me tokens 1; me exile Serra Angel; attack; foe life 19
+Shortcut to Mushrooms; me field Evolving Wilds + Hill Giant; me hand Shortcut to Mushrooms; do Shortcut; do Evolving; to end ~ Hill; Hill Giant is 4/4
+Conquest Mission; me field Conquest Mission; me hand Bonesplitter; do Bonesplitter; me tokens 1; Conquest Mission counters QUEST 1
+Sinister Waltz; me grave Hill Giant*3; do > Hill & Hill & Hill; me field Hill Giant 2; me lib 16
+Cait, Cage Brawler; me field Cait, Cage Brawler; me hand Lava Axe; Cait, Cage Brawler has Indestructible; attack ~ Lava; Cait, Cage Brawler is 3/3; me grave Lava Axe; to foe main; Cait, Cage Brawler lacks Indestructible
+Boon of Boseiju; me field Hill Giant + Serra Angel; do > Hill; Hill Giant is 8/8
+Grab the Reins; foe field Serra Angel; do > Yes > gain & damage > Serra > Bob ~ Serra; foe life 16; foe grave Serra Angel
+Festival of Embers; me field Festival of Embers; me grave Shock; do Shock > Bob; me life 19; foe life 18; me exile Shock; do {1}{R}; me exile Festival of Embers
+Plunge into Darkness; me lib Shock + Forest; do > No > ay ~ 2 ~ Shock; me hand Shock; me exile Forest; me life 18
+Plunge into Darkness; me field Hill Giant + Soul Warden; do > No > acrifice ~ Hill ~ Soul; me life 26
+Yarus, Roar of the Old Gods; me field Yarus, Roar of the Old Gods; me hand Pyrotechnic Performer + Murder; do (face; do Murder > Face; me field Pyrotechnic Performer
+Ashnod's Battle Gear; me field Ashnod's Battle Gear + Hill Giant; do {2} > Hill; Hill Giant is 5/1; to foe main; Hill Giant is 5/1; to main ~ No; Hill Giant is 3/3
+Ashnod's Battle Gear; me field Ashnod's Battle Gear + Hill Giant; do {2} > Hill; to foe main; to main ~ Battle; Hill Giant is 5/1
+Thran Weaponry; me field Thran Weaponry + Hill Giant; do {2}; Hill Giant is 5/5; to foe main; Hill Giant is 5/5
+Amber Prison; me field Amber Prison; foe field Hill Giant; do {4} > Hill; to foe main; Hill Giant tapped; to main ~ Amber; to foe main; Hill Giant tapped; to main ~ No; to foe main; Hill Giant untapped
+The Blackstaff of Waterdeep; me field The Blackstaff of Waterdeep + Bonesplitter; do {1}{U} > Bonesplitter; Bonesplitter is 4/4; to foe main; to main ~ No; Bonesplitter is Artifact
+Dungeon Geists; foe field Hill Giant; me hand Dungeon Geists + Eyes Everywhere; do Dungeon ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
