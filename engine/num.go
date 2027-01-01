@@ -282,6 +282,9 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		return player(func(p *Player) int { return p.Drawn })
 	}
 	if k, ok := strings.CutPrefix(what, "CardCounters."); ok {
+		if counterWords[k] == "" {
+			k = strings.ToUpper(k) // Forge has "Time" as well as "TIME"
+		}
 		return func(g *Game, _ *rctx, r Ref) int {
 			if r = g.asCard(r); r.K == "p" {
 				return g.playerCounter(r.I, k)

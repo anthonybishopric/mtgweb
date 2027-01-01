@@ -10744,3 +10744,81 @@ Luxknight Breacher; me field Soul Warden + Bonesplitter + Ornithopter; do; Luxkn
 Ether; me field Ether; me hand Shock; do Ether; do Shock > Bob ~ Yes ~ Bob; foe life 16; me exile Ether
 Woodland Liege; me field Woodland Liege; me hand Charging Badger + Ravenous Baloth; do Ravenous; me hand 2
 Stumpsquall Hydra; do > 3 ~ Stumpsquall; Stumpsquall Hydra is 4/4
+Scythe Specter; me field Scythe Specter; foe hand Lava Axe; attack; foe life 11; foe hand 0
+Vengeful Pharaoh; me grave Vengeful Pharaoh; foe field Hill Giant*2; to foe main; attack ~ Hill; me life 14; foe grave Hill Giant; me grave Vengeful Pharaoh 0
+Wilfred Mott; me field Wilfred Mott; me lib Soul Warden; to foe main; to main ~ Soul; me field Soul Warden; Wilfred Mott counters TIME 1
+Blossombind; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Rootwire Amalgam; me field Rootwire Amalgam; do {3}{G}{G}; me tokens 1; Golem Token is 15/15; attack; foe life 5
+Rootwire Amalgam; do (prototype; Rootwire Amalgam is 2/3
+Warmonger Hellkite; me field Warmonger Hellkite; foe field Hill Giant; to foe main; rich; wait; do {1}{R}; Warmonger Hellkite is 5/5
+Nessian Hornbeetle; me field Nessian Hornbeetle + Craw Wurm; to combat; Nessian Hornbeetle is 3/3
+Nessian Hornbeetle; me field Nessian Hornbeetle + Hill Giant; to combat; Nessian Hornbeetle is 2/2
+Ashling, the Extinguisher; me field Ashling, the Extinguisher; foe field Darksteel Myr; attack ~ Darksteel; foe life 16; foe grave Darksteel Myr
+Stonecloaker; me field Hill Giant; foe grave Shock; do ~ Hill ~ Shock; me hand Hill Giant; foe exile Shock; me field Stonecloaker
+Prismatic Ending; foe field Soul Warden; do > 1 > Soul; foe exile Soul Warden
+Angelic Benediction; me field Angelic Benediction + Hill Giant; foe field Serra Angel; attack ~ Serra ~ Yes; foe life 16; Serra Angel tapped
+Geological Appraiser; me lib Shock + Forest; do ~ Yes ~ Shock ~ Bob; foe life 18
+Sudden Spinnerets; me field Hill Giant; do > Hill; Hill Giant is 4/6; Hill Giant has Reach; Hill Giant counters Reach 1
+Ruin Rat; me field Ruin Rat; me hand Murder; foe grave Shock; do Murder > Ruin ~ Shock; foe exile Shock
+Impact Resonance; foe field Craw Wurm; me hand Impact Resonance + Lava Axe; do Lava > Bob; do Impact > Craw; foe grave Craw Wurm
+Pestilent Spirit; me field Pestilent Spirit; me hand Shock; foe field Craw Wurm; do Shock > Craw; foe grave Craw Wurm
+Betrayal; foe field Hill Giant; do > Hill; to foe main; attack; me hand 1
+The Elderspell; me field Chandra, Pyromaster; foe field Jace Beleren; do > Jace; foe grave Jace Beleren; Chandra, Pyromaster counters LOYALTY 6
+Opalescence; me field Opalescence + High Noon; High Noon is 2/2; High Noon is Creature; High Noon is Enchantment
+Rooftop Percher; foe grave Shock*2; do ~ Shock ~ Shock; foe grave Shock 0; me life 23
+Stony Strength; me field Hill Giant; do > Hill; Hill Giant is 4/4
+Killian's Confidence; me field Hill Giant; me grave Killian's Confidence; attack ~ Yes; me hand Killian's Confidence
+Pounce; me field Hill Giant; foe field Grizzly Bears; do > Hill > Grizzly; foe grave Grizzly Bears; Hill Giant damage 2
+Raphael, Ninja Destroyer; poor; me field Raphael, Ninja Destroyer + Mountain; me hand Shock + Lightning Bolt*2; do Shock > Raphael; me pool RR
+Korozda Guildmage; me field Korozda Guildmage + Craw Wurm; do {2}{B}{G} ~ Craw; me tokens 4
+Pyromancer's Swath; me field Pyromancer's Swath; me hand Shock*2; do Shock > Bob; foe life 16; to end; me hand 0
+Nikara, Lair Scavenger; me field Nikara, Lair Scavenger + Hill Giant; me hand Burst of Strength + Murder; do Burst > Hill; do Murder > Hill; me hand 1; me life 19
+Intimidation Bolt; foe field Hill Giant; me field Soul Warden; do > Hill; attack; foe life 20
+Suppression Field; poor; me field Suppression Field + Prodigal Sorcerer; cannot Prodigal
+Suppression Field; poor; me field Suppression Field + Prodigal Sorcerer + Island*2; do Prodigal > Bob; foe life 19
+Phytohydra; me field Phytohydra; me hand Lava Axe + Shock; do Shock > Phytohydra; Phytohydra is 3/3
+Cogwork Assembler; me field Cogwork Assembler + Ornithopter; do {7} > Ornithopter; me tokens 1; to foe main; me tokens 0
+Repel the Abominable; me field Hill Giant + Elite Vanguard; do; attack; foe life 18
+Inquisitor Eisenhorn; me field Inquisitor Eisenhorn; me lib Shock; to foe main; to main ~ Yes; me tokens 1; attack; me tokens 3
+Vivien's Grizzly; me field Vivien's Grizzly; me lib Hill Giant; do {3}{G} ~ Hill; me hand Hill Giant
+Vivien's Grizzly; me field Vivien's Grizzly; me lib Shock; do {3}{G}; me hand 0; me lib 16
+Beamsaw Prospector; me field Beamsaw Prospector; me hand Murder; me lib Forest; do Murder > Beamsaw; me tokens 1; do Lander ~ Forest; me field Forest; Forest tapped
+Ruin Ghost; me field Ruin Ghost + Forest; do {W} > Forest; me field Forest; Forest untapped
+Escape Detection; foe field Hill Giant; do > Hill; foe hand Hill Giant; me hand 1
+Koth of the Homestead; me field Koth of the Homestead; me hand Plains; do Plains ~ Koth; me life 21; Koth of the Homestead is 3/4
+Burst of Strength; me field Hill Giant; do > Hill; Hill Giant is 4/4
+Dai Li Agents; me field Forest; do ~ Forest ~ Forest; Forest is 2/2; Forest has Haste; Forest is Land
+Unexpectedly Absent; foe field Hill Giant; do > 2 > Hill; foe field Hill Giant 0; foe lib 16
+Dwarven Hammer; do ~ Yes; me tokens 1; Dwarf Berserker Token is 5/1; Dwarf Berserker Token has Trample
+Skarrgan Hellkite; do ~ ounter; Skarrgan Hellkite is 5/5; do {3}{R} > Bob; foe life 18
+Skarrgan Hellkite; do ~ aste; attack; foe life 16; cannot {3}{R}
+Thought-Stalker Warlock; me hand Thought-Stalker Warlock + Shock; foe hand Forest + Lava Axe; do Shock > Bob; do Thought ~ Lava; foe grave Lava Axe; foe hand 1
+Thief of Existence; foe field Bonesplitter; me hand Thief of Existence + Murder; do Thief ~ Bonesplitter; foe exile Bonesplitter; do Murder > Thief; foe hand 1
+Extraction Specialist; me grave Grizzly Bears; do ~ Grizzly; me field Grizzly Bears; to foe main; to main; attack; foe life 17
+Pyretic Rebirth; me grave Hill Giant; foe field Serra Angel; do > Hill > Serra; me hand Hill Giant; foe grave Serra Angel
+Blood Speaker; me field Blood Speaker; me lib Lord of the Pit; to foe main; to main ~ Yes ~ Lord; me hand Lord of the Pit; me grave Blood Speaker; rich; do Lord; me hand Blood Speaker
+Rowan Kenrith; me field Rowan Kenrith; foe field Hill Giant; do [−2] > Bob; foe field Hill Giant; Hill Giant damage 0
+Urban Burgeoning; me field Forest; me hand Urban Burgeoning; do > Forest; Forest untapped
+Eliminate; foe field Hill Giant + Grizzly Bears; do > Grizzly; foe grave Grizzly Bears
+Illicit Masquerade; me field Hill Giant; me grave Serra Angel; me hand Illicit Masquerade + Murder; do Illicit; Hill Giant counters IMPOSTOR 1; do Murder > Hill ~ Serra; me exile Hill Giant; me field Serra Angel
+Kitesail Freebooter; foe hand Shock + Hill Giant; me hand Kitesail Freebooter + Murder; do Kitesail ~ Bob ~ Shock; foe exile Shock; do Murder > Kitesail; foe hand Shock
+Mangara of Corondor; me field Mangara of Corondor; foe field Hill Giant; do {T} > Hill; foe exile Hill Giant; me exile Mangara of Corondor
+Noctis, Heir Apparent; me field Noctis, Heir Apparent; do {3}; me exile Noctis, Heir Apparent; attack; foe life 18; Noctis, Heir Apparent tapped
+Djeru's Resolve; me field Hill Giant; me hand Djeru's Resolve + Shock; do Djeru > Hill; do Shock > Hill; Hill Giant damage 0
+Blacklance Paragon; do ~ Blacklance; Blacklance Paragon has Deathtouch; Blacklance Paragon has Lifelink
+Cauldron Dance; me grave Hill Giant; me hand Cauldron Dance + Serra Angel; to combat; do Cauldron > Hill ~ Serra; me field Hill Giant; me field Serra Angel; to end; me hand Hill Giant; me grave Serra Angel
+Skystrike Officer; me field Skystrike Officer; attack; me tokens 1; foe life 18
+Skystrike Officer; me field Skystrike Officer + Elite Vanguard*3; do Tap ~ Vanguard ~ Vanguard ~ Vanguard; me hand 1
+End Hostilities; me field Hill Giant + Bonesplitter + Forest; foe field Soul Warden; me hand End Hostilities; do Equip > Hill; do End; me field Bonesplitter 0; me field Hill Giant 0; me field Forest; foe field Soul Warden 0
+Demon of Death's Gate; poor; me field Hypnotic Specter*3; me hand Demon of Death's Gate; do Demon ~ Specter ~ Specter ~ Specter; me field Demon of Death's Gate; me life 14; me grave Hypnotic Specter 3
+Mishra, Excavation Prodigy; poor; me field Mishra, Excavation Prodigy + Mountain; me hand Bonesplitter; do {1} ~ Bonesplitter; me hand 1; me pool RR
+Gravity Well; me field Gravity Well + Serra Angel; attack; Serra Angel lacks Flying
+Duskmantle Seer; me field Duskmantle Seer; me lib Lava Axe; foe lib Shock*2; to foe main; to main; me life 15; foe life 19; me hand 2; foe hand Shock 2
+Borg Cube; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; me field Borg Cube
+Nyssa of Traken; me field Nyssa of Traken + Ornithopter*2; foe field Hill Giant; to combat; attack ~ 2 ~ Ornithopter ~ Ornithopter ~ Hill; me hand 2; Hill Giant tapped
+Ashnod the Uncaring; me field Ashnod the Uncaring + Mogg Fanatic; do Mogg > Bob ~ Yes ~ Bob; foe life 18
+Surgical Skullbomb; me field Surgical Skullbomb; foe field Hill Giant; do {2}{U} > Hill; foe hand Hill Giant; me hand 1
+Aven Heartstabber; me field Aven Heartstabber; me grave Ornithopter + Shock + Grizzly Bears + Divination + Hill Giant; Aven Heartstabber is 3/3; Aven Heartstabber has Deathtouch
+Aven Heartstabber; me field Aven Heartstabber; me hand Murder; do Murder > Aven; me hand 1; me grave Darksteel Relic 2
+Pol Jamaar, Illusionist; me field Elite Vanguard*2; do ~ Soldier; me hand 2
+Rotating Fireplace; poor; me field Mountain*3; do; to foe main; to main; do Rotating Fireplace: Add; me pool C
