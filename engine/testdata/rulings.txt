@@ -14050,3 +14050,75 @@ Harbor Serpent; me field Harbor Serpent + Island*3; foe field Island*2; attack; 
 Harbor Serpent; me field Harbor Serpent + Island*4; attack; foe life 20
 Purple Worm; poor; me field Forest*5 + Mountain; foe field Soul Warden; me hand Purple Worm + Shock; do Shock > Soul; me field Soul Warden 0
 Fungal Behemoth; me field Glorious Anthem; me hand Fungal Behemoth + Burst of Strength; do Fungal; Fungal Behemoth is 1/1; do Burst > Fungal; Fungal Behemoth is 3/3
+Deadly Grub; me hand Deadly Grub + Murder; do Deadly; do Murder > Deadly; me tokens 0
+Deadly Grub; do Deadly; to foe main; to main; to foe main; to main; Deadly Grub counters TIME 1; to foe main; to main; me grave Deadly Grub; me tokens 1; Insect Token is 6/1; Insect Token has Shroud
+Stag Beetle; me field Hill Giant; foe field Hill Giant*2; do; Stag Beetle is 3/3
+Hemlock Vial; me field Hill Giant + Bonesplitter; me hand Hemlock Vial; do Hemlock; me hand 1; me life 19; do Equip > Hill; do {B}; Hill Giant has Deathtouch; Bonesplitter has Deathtouch
+Barrage Tyrant; me field Barrage Tyrant + Ornithopter + Vile Aggregate; do {2}{R} > Bob ~ Vile; foe life 17
+Deathcoil Wurm; me field Deathcoil Wurm; foe field Hill Giant; clash ~ Yes ~ unblocked; foe life 13; foe field Hill Giant
+Nimble Hobbit; me field Nimble Hobbit; foe field Hill Giant; attack ~ pay ~ {2}{W} ~ Hill ~ Yes; Hill Giant tapped; foe life 19
+Collective Drone; me field Collective Drone + Ornithopter; Collective Drone is 2/2
+Mijae Djinn; me field Mijae Djinn; attack; Mijae Djinn tapped
+Stormrider Rig; me field Stormrider Rig; me hand Hill Giant; do Hill ~ Yes; Hill Giant is 4/4
+Spectacle Mage; poor; me field Spectacle Mage + Island*2 + Forest*2; me hand Traumatic Visions + Ancestral Memories; cannot Ancestral
+Spectacle Mage; poor; me field Spectacle Mage + Mountain*4; me hand Lava Axe; do Lava > Bob; foe life 15
+Cover of Winter; me field Cover of Winter + Snow-Covered Plains*4; foe field Hill Giant + Craw Wurm; do {S}; do {S}; to foe main; attack; me life 15
+Herald of Anafenza; me field Herald of Anafenza; do {2}{W}; me tokens 1; Herald of Anafenza is 2/3; Herald of Anafenza tapped
+Rot Farm Skeleton; me grave Rot Farm Skeleton; do {2}{B}{G}; me field Rot Farm Skeleton; me grave Darksteel Relic 4
+Moonbow Illusionist; me field Moonbow Illusionist + Forest; foe field Mountain; do {2} > Mountain ~ Island ~ Forest; Mountain is Island; me hand Forest
+Lullmage's Familiar; me field Lullmage's Familiar; me hand Gift of Growth*2; do Gift > Yes > Lullmage; me life 22; do Gift > No > Lullmage; me life 22
+Aeromoeba; me field Aeromoeba; me hand Shock; do Discard ~ Shock; Aeromoeba is 4/2
+Sudden Reclamation; me lib Hill Giant + Forest + Shock + Divination; do ~ Hill ~ Forest; me hand Hill Giant; me hand Forest; me grave Shock
+Hunter of Eyeblights; foe field Hill Giant; do ~ Hill; Hill Giant is 4/4; to foe main; to main; rich; do {2}{B} > Hill; foe grave Hill Giant
+Thran Forge; me field Thran Forge + Hill Giant; do {2} > Hill; Hill Giant is 4/3; Hill Giant is Artifact; cannot {2}
+Spirit Cairn; me field Spirit Cairn; foe hand Shock; me hand Liliana's Spoils; do Liliana > Bob ~ Shock ~ Yes; me tokens 1; Spirit Token has Flying
+Flame Spill; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 19
+Divine Smite; foe field Hill Giant + Vampire Nighthawk; do > Vampire; foe exile Vampire Nighthawk
+Divine Smite; foe field Hill Giant; do > Hill; foe field Hill Giant 0; to foe main; foe field Hill Giant
+Channel Harm; foe field Hill Giant + Siege Mastodon; to foe upkeep; to foe main; wait; rich; do > Siege; attack ~ Yes; me life 20; foe grave Siege Mastodon
+Strength of Arms; me field Hill Giant + Bonesplitter; do > Hill; Hill Giant is 5/5; me tokens 1
+Strength of Arms; me field Hill Giant; do > Hill; me tokens 0
+Extirpate; foe grave Shock; foe hand Shock; foe lib Shock*2; do > Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 4
+Planar Gate; poor; me field Planar Gate + Forest*4; me hand Craw Wurm; do Craw; me field Craw Wurm
+Eidolon of Obstruction; poor; me field Ral, Caller of Storms + Forest; foe field Eidolon of Obstruction; do [+1]; Forest tapped; me hand 1; cannot [
+Butcher of the Horde; me field Butcher of the Horde + Soul Warden; do acrifice ~ Soul ~ Lifelink; Butcher of the Horde has Lifelink; attack; me life 25
+Adverse Conditions; foe field Hill Giant; do > Hill; Hill Giant tapped; me tokens 1; to foe main; Hill Giant tapped
+Ghitu Journeymage; me field Merfolk Looter; do; foe life 20
+Ghitu Journeymage; me field Ghitu Journeymage; me hand Ghitu Journeymage; do Ghitu; foe life 18
+Shiv's Embrace; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant has Flying; do {R}; Hill Giant is 6/5
+Spellbound Dragon; me field Spellbound Dragon; me hand Craw Wurm; attack ~ Craw; foe life 11; me hand 1
+Double Negative; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; foe grave Hill Giant
+Blind Zealot; me field Blind Zealot; foe field Hill Giant; attack ~ Hill ~ Yes; foe grave Hill Giant; me grave Blind Zealot; foe life 18
+Winter, Team Player; me field Winter, Team Player + Soul Warden; me hand Shock; do Shock > Bob; Soul Warden is 2/1; Winter, Team Player is 4/3
+Unified Front; poor; me field Plains*2 + Forest + Island; do; me tokens 3
+Grenzo's Ruffians; me field Grenzo's Ruffians; attack; foe life 17
+Gloom Sower; me field Gloom Sower; foe field Hill Giant; clash; foe life 18; me life 22
+Grinning Totem; me field Grinning Totem; foe lib Shock; do {2} > Bob ~ Shock; foe exile Shock; do Shock > Bob; foe life 18; foe grave Shock
+Grinning Totem; me field Grinning Totem; foe lib Shock; do {2} > Bob ~ Shock; to foe main; to main; foe grave Shock
+Ghostly Wings; foe field Hill Giant; me hand Ghostly Wings + Shock; do Ghostly > Hill; do Discard ~ Shock; foe hand Hill Giant; me grave Ghostly Wings
+In the Eye of Chaos; poor; me field In the Eye of Chaos + Mountain; me hand Shock; do Shock > Bob; foe life 20; me grave Shock
+In the Eye of Chaos; poor; me field In the Eye of Chaos + Mountain*2; me hand Shock; do Shock > Bob ~ Yes; foe life 18
+Inscription of Ruin; foe hand Shock*2; foe field Llanowar Elves; me grave Soul Warden; do > Yes > discards & Return & Destroy > Bob > Soul > Llanowar; foe hand 0; me field Soul Warden; foe grave Llanowar Elves
+Inscription of Ruin; foe field Llanowar Elves; do > No > Destroy > Llanowar; foe grave Llanowar Elves
+Guardian Seraph; me field Guardian Seraph; foe hand Shock; foe do Shock > Ann; me life 19
+Deep Space Scan; me field Forest*2 + Island + Swamp; do; me hand 3
+Roaring Primadox; me field Roaring Primadox + Soul Warden; to foe main; to main ~ Soul; me hand Soul Warden
+Yotia Declares War; foe field Siege Mastodon; do ~ 1; me tokens 1; Ornithopter is 0/2; to foe main; to main ~ Siege ~ 1; Siege Mastodon damage 1; to foe main; to main ~ Ornithopter; Ornithopter is 4/4
+Wumpus Aberration; poor; me field Forest*4; foe hand Hill Giant; do ~ Bob ~ Hill ~ Yes; foe field Hill Giant
+Vanish from Sight; foe field Hill Giant; do > Hill ~ Top; foe lib Hill Giant; foe field Hill Giant 0
+Sparktongue Dragon; do ~ Yes ~ Bob; foe life 17
+Vampiric Fury; me field Vampire Nighthawk + Hill Giant; do; Vampire Nighthawk is 4/3; Vampire Nighthawk has First Strike; Hill Giant is 3/3
+Paragon of Gathering Mists; me field Paragon of Gathering Mists + Merfolk Looter; Merfolk Looter is 2/2; do {U} > Merfolk; Merfolk Looter has Flying
+Vampire Aristocrat; me field Vampire Aristocrat + Soul Warden; do acrifice ~ Soul; Vampire Aristocrat is 4/4
+Azorius Justiciar; foe field Hill Giant + Prodigal Pyromancer; do ~ Hill ~ Prodigal; to foe main; rich; attack; me life 20
+Pyrewild Shaman; me field Hill Giant; me grave Pyrewild Shaman; attack ~ Yes; foe life 17; me hand Pyrewild Shaman
+Rust Scarab; me field Rust Scarab; foe field Siege Mastodon + Bonesplitter; clash ~ Bonesplitter ~ Yes; foe grave Bonesplitter
+Awaken the Ancient; me field Mountain; do > Mountain; Mountain is 7/7; Mountain has Haste; attack; foe life 13
+Wolfbat; me grave Wolfbat; me hand Divination; do Divination ~ Yes; me field Wolfbat; Wolfbat counters FINALITY 1
+Predatory Urge; me field Hill Giant; foe field Siege Mastodon; do > Hill; do Hill Giant: > Siege; Siege Mastodon damage 3; me grave Hill Giant
+Carrionette; me grave Carrionette; foe field Hill Giant; do {2}{B}{B} > Hill ~ No; me exile Carrionette; foe exile Hill Giant
+Gallows at Willow Hill; me field Gallows at Willow Hill + Elite Vanguard*3; foe field Hill Giant; do {3} > Hill ~ Elite; foe grave Hill Giant; foe tokens 1
+Inspire Awe; me field Hill Giant; me hand Inspire Awe; do; attack; foe life 20
+Ironroot Warlord; me field Ironroot Warlord; Ironroot Warlord is 1/5; do {3}{G}{W}; Ironroot Warlord is 2/5
+Ghitu Lavarunner; me grave Shock*2; do; Ghitu Lavarunner is 2/2; attack; foe life 18
+Waylaying Pirates; me field Bonesplitter; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1
