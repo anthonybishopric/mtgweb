@@ -724,7 +724,9 @@ func (g *Game) subjects(rc *rctx, a *Ability, def string) []Ref {
 func (g *Game) players(rc *rctx, a *Ability, def string) (out []int) {
 	rs := g.subjects(rc, a, def)
 	if d, ok := a.P["DefinedPlayer"]; ok {
-		rs = g.defined(rc, d)
+		if rs = g.defined(rc, d); d == "Targeted" && !slices.ContainsFunc(rs, func(r Ref) bool { return r.K == "p" }) { // "target opponent and up to one target creature they control"
+			rs = targets(rc, rc.part, "p")
+		}
 	} else if d, ok := a.P["Defined"]; ok && a.P.has("ValidTgts") {
 		player := func(r Ref) bool { return r.K == "p" }
 		if who := g.defined(rc, d); slices.ContainsFunc(who, player) || !slices.ContainsFunc(rs, player) {

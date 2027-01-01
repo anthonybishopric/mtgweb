@@ -7280,3 +7280,106 @@ Boros Guildmage; me field Boros Guildmage + Hill Giant; do {1}{R} > Hill Giant; 
 Mind Bomb; me hand Mind Bomb + Shock*2; do ~ 2 ~ Shock ~ Shock; me life 19; me grave Shock 2
 Skyship Stalker; me field Skyship Stalker; do 1/+0; Skyship Stalker is 4/3; do first strike; Skyship Stalker has First Strike; do haste; Skyship Stalker has Haste
 Fractalize; me field Hill Giant; do > 4 > Hill Giant; Hill Giant is 5/5; Hill Giant is Fractal; Hill Giant is blue
+Student of Ojutai; me field Student of Ojutai; me hand Shock; do Shock > Bob; me life 22
+Teferi's Isle; poor; me field Teferi's Isle; do Teferi; me pool UU
+Teferi's Isle; do; Teferi's Isle tapped; to foe main; to main; me field Teferi's Isle 0
+Artifact Blast; foe hand Sol Ring; to foe main; rich; foe push Sol Ring; wait; do > Sol Ring; foe grave Sol Ring
+Proteus Machine; do Proteus Machine (face down); do Turn ~ Goblin; Proteus Machine is Goblin; Proteus Machine is 2/2
+The Sea Devils; do; me tokens 1; Alien Salamander Token is 2/2; to foe main; to main; me tokens 2
+Rapid Rescue; me lib Hill Giant; do ~ Hill Giant; me hand Hill Giant; me life 22
+Diplomatic Relations; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant > Siege; Hill Giant is 4/3; Siege Mastodon damage 4; Hill Giant has Vigilance
+Rend Flesh; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Returned Reveler; me field Returned Reveler; me hand Murder; do Murder > Returned; me lib 12; foe lib 12
+Belle of the Brawl; me field Belle of the Brawl + Inspiring Veteran + Hill Giant; attack; foe life 10
+Riveteers Confluence; foe field Llanowar Elves; me hand Riveteers Confluence + Forest; do > draw > each creature > land ~ Forest; me life 19; foe grave Llanowar Elves; me field Forest; me hand 1
+Fear of Immobility; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped; Hill Giant counters STUN 1
+Sea Hag; foe field Hill Giant; do; Hill Giant is -1/3
+Overwhelming Intellect; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant; foe grave Hill Giant; me hand 4
+Meltstrider's Gear; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/4; Hill Giant has Reach
+Homura, Human Ascendant; me field Homura, Human Ascendant + Hill Giant; me hand Murder; do Murder > Homura; me field Homura, Human Ascendant; Homura, Human Ascendant is Enchantment; Hill Giant is 5/5; Hill Giant has Flying
+Atlantean Cavalry; me field Atlantean Cavalry; me hand Divination; do Divination; Atlantean Cavalry is 4/3
+Casey Jones, Vigilante; do; me hand 3; to foe main; to main; me hand 1
+Arashin Foremost; me field Mardu Woe-Reaper; do ~ Mardu; Mardu Woe-Reaper has Double Strike
+Bounding Krasis; foe field Hill Giant; do ~ Hill Giant ~ Yes ~ Tap; Hill Giant tapped
+Crookclaw Elder; me field Crookclaw Elder + Spirit of the Aldergard; me life 20
+Crookclaw Elder; me field Crookclaw Elder*2; do Birds ~ Crookclaw ~ Crookclaw; me hand 1; Crookclaw Elder tapped
+Skeletal Grimace; me field Hill Giant; me hand Skeletal Grimace + Murder; do Skeletal > Hill Giant; Hill Giant is 4/4; do {B}; do Murder > Hill Giant; me field Hill Giant
+Illumination; foe hand Juggernaut; to foe main; rich; foe push Juggernaut; wait; do > Juggernaut; foe grave Juggernaut; foe life 24
+Sonorous Howlbonder; me field Sonorous Howlbonder; Sonorous Howlbonder has Menace; attack; foe life 18
+Needle Specter; me field Needle Specter; foe hand Shock; attack; foe grave Shock; foe life 19
+Feedback Bolt; me field Sol Ring*3; do > Bob; foe life 17
+Territorial Hammerskull; me field Territorial Hammerskull; foe field Hill Giant; attack ~ Hill Giant; Hill Giant tapped; foe life 18
+Data, New Life; me field Data, New Life; me hand Divination; do Divination; Data, New Life is 2/3
+Origin of Thor; me hand Origin of Thor + Shock; do ~ Yes ~ Shock; me hand 2; me grave Shock
+Rampaging Growth; me lib Forest; do ~ Forest; Forest is 4/3; attack; foe life 16
+Political Trickery; me field Forest; foe field Island; do > Forest > Island; me field Island; foe field Forest
+Donatello, Rad Scientist; foe field Hill Giant*2; do ~ Hill Giant ~ Hill Giant; Hill Giant tapped; Hill Giant counters STUN 1
+The Weaver King; me field The Weaver King; foe lib Hill Giant; attack ~ Hill Giant; foe life 17; me field Hill Giant; foe lib 13
+Commander William Riker; me field Commander William Riker; do {1} > Bob; me hand 2; foe hand 2
+Bubble Matrix; me field Bubble Matrix; foe field Grizzly Bears; me hand Shock; do Shock > Grizzly; foe field Grizzly Bears
+Sage's Row Denizen; me field Sage's Row Denizen; me hand Data, New Life; do Data ~ Bob; foe lib 13
+Temporal Spring; foe field Forest; do > Forest; foe lib 16; foe field 0
+Rangers' Refueler; me field Rangers' Refueler; do {4}; Rangers' Refueler is 4/4; me hand 1; attack; foe life 16; cannot {4}
+Smash; foe field Sol Ring; do Smash > Sol Ring; foe grave Sol Ring; me hand 1
+Crossroads Candleguide; foe grave Shock; do ~ Shock; foe exile Shock
+Knight of Wundagore; me field Knight of Wundagore + Hill Giant; me hand Burst of Strength; do Burst > Hill Giant; Knight of Wundagore is 3/2
+Aether Charge; me field Aether Charge; me hand Ravenous Baloth; do Ravenous ~ Yes ~ Bob; foe life 16
+Guiding Bolt; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Faerie Swarm; me field Faerie Swarm + Data, New Life; Faerie Swarm is 2/2
+Matsu-Tribe Sniper; me field Matsu-Tribe Sniper; foe field Serra Angel; do {T} > Serra; Serra Angel damage 1; Serra Angel tapped; to foe main; Serra Angel tapped
+Guarded Heir; do; me tokens 2
+Plow Through; me field Hill Giant; foe field Grizzly Bears; do > fights > Hill Giant > Grizzly; foe grave Grizzly Bears; Hill Giant damage 2
+Plow Through; foe field Brute Suit; do > Vehicle > Brute; foe grave Brute Suit
+Spontaneous Generation; me hand Spontaneous Generation + Shock*3; do; me tokens 3
+Sprout; do; me tokens 1
+Heroes' Reunion; do > Ann; me life 27
+Accorder Paladin; me field Accorder Paladin + Hill Giant; attack; foe life 13
+Detained by Legionnaires; me field Hill Giant; do > Hill Giant; attack; foe life 20
+Injector Crocodile; me field Injector Crocodile; me hand Murder; do Murder > Injector; Incubator Token counters P1P1 3
+Pheres-Band Warchief; me field Pheres-Band Warchief + Centaur Courser; Centaur Courser is 4/4; Centaur Courser has Trample; Centaur Courser has Vigilance
+Case the Joint; do; me hand 2
+Beetle-Headed Merchants; me field Beetle-Headed Merchants + Sol Ring; attack ~ Sol Ring; foe life 14; me hand 1
+Paleontologist's Pick-Axe; me field Paleontologist's Pick-Axe + Hill Giant; me hand Shock; do Equip > Hill Giant; attack ~ Shock; me hand 1; me grave Shock
+Castle; me field Castle + Hill Giant; Hill Giant is 3/5; attack; Hill Giant is 3/3
+Seal of Fire; me field Seal of Fire; do acrifice > Bob; foe life 18
+Surtland Frostpyre; me field Surtland Frostpyre; foe field Grizzly Bears; do {2}; foe grave Grizzly Bears
+Marwyn, the Clearcutter; me field Marwyn, the Clearcutter + Sol Ring; do {2} ~ Sol Ring; me hand 1; me grave Sol Ring
+Rending Vines; me hand Rending Vines + Shock*2; foe field Bad Moon; do > Bad Moon; foe grave Bad Moon; me hand 3
+Rending Vines; foe field Bad Moon; do > Bad Moon; foe field Bad Moon; me hand 1
+Lion Vulture; me field Lion Vulture; me hand Shock; do Shock > Bob; to end; to foe upkeep; me hand 1; Lion Vulture is 3/3
+Rescue Girl, First Responder; me field Rescue Girl, First Responder + Hill Giant; do {T} > Hill Giant; me hand Hill Giant
+Gatekeeper Gargoyle; me field Simic Guildgate*2; do; Gatekeeper Gargoyle is 5/5
+Izzet Chronarch; me grave Shock; do ~ Shock; me hand Shock
+Hulkling, Young Avenger; me field Hulkling, Young Avenger + Siege Mastodon; me hand Shock; do Shock > Bob ~ Siege; Hulkling, Young Avenger is 4/4; Hulkling, Young Avenger is Elephant; Hulkling, Young Avenger has Flying
+Last Word; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do > Shock; me life 20; foe grave Shock
+Powerful Broker; me field Powerful Broker + Hill Giant; me hand Burst of Strength; do Burst > Hill Giant; do {T} > Hill Giant; Hill Giant is 5/5
+Harvest Hand; me field Harvest Hand; me hand Murder; do Murder > Harvest; me field Harvest Hand; Harvest Hand is Equipment
+Liliana's Steward; me field Liliana's Steward; foe hand Shock; do {T} > Bob; foe grave Shock; me grave Liliana's Steward
+Sift; me hand Sift + Shock; do ~ Shock; me hand 3; me grave Shock
+Nullify; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant; foe grave Hill Giant
+Cloak and Dagger, Entwined; foe field Hill Giant; foe hand Shock; do ~ Hill Giant ~ Hill Giant; foe exile Hill Giant; foe hand Shock
+Cloak and Dagger, Entwined; foe field Hill Giant; foe hand Shock + Forest; do ~ Shock ~ Hill Giant; foe exile Shock; foe field Hill Giant
+Flash Counter; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do > Shock; me life 20; foe grave Shock
+Orzhova, the Church of Deals; me field Orzhova, the Church of Deals; do {3} > Bob; foe life 19; me life 21
+Predict; me field Hill Giant; me lib Hill Giant; do > Ann ~ Hill Giant; me hand 2; me grave Hill Giant
+Lorehold Excavation; me field Lorehold Excavation; me lib Forest; to end; to foe upkeep; me grave Forest; me life 21
+Lorehold Excavation; me field Lorehold Excavation; me grave Hill Giant; do {5} ~ Hill Giant; Spirit Token is 3/2; Spirit Token tapped; to end; to foe upkeep; foe life 19
+Devour in Shadow; foe field Siege Mastodon; do > Siege; foe grave Siege Mastodon; me life 15
+Ogre's Cleaver; me field Ogre's Cleaver + Hill Giant; do Equip > Hill Giant; Hill Giant is 8/3
+Dutiful Return; me grave Hill Giant*2; do > Hill Giant & Hill Giant; me hand 2
+Cloudgoat Ranger; do; me tokens 3
+Rescue Leopard; me field Rescue Leopard; me hand Shock; attack ~ Shock; me hand 1; me grave Shock
+Goblin War Paint; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Haste
+Galvanize; foe field Siege Mastodon; do > Siege; Siege Mastodon damage 3
+Galvanize; me hand Galvanize + Divination; foe field Siege Mastodon; do Divination; do Galvanize > Siege; foe grave Siege Mastodon
+Sparring Mummy; me field Hill Giant; attack; rich; do ~ Hill Giant; Hill Giant untapped
+Citizen V, Helmut Zemo; me field Citizen V, Helmut Zemo + Symbiote Spawn; me hand Chaplain's Blessing; do Chaplain; Citizen V, Helmut Zemo is 3/3; Symbiote Spawn is 4/3
+Glen Elendra Pranksters; me field Glen Elendra Pranksters + Hill Giant; me hand Shock; to foe main; rich; wait; do Shock > Bob ~ Hill Giant ~ Yes; me hand Hill Giant
+Kavaron Turbodrone; me field Kavaron Turbodrone + Hill Giant; do {T} > Hill Giant; Hill Giant is 4/4; Hill Giant has Haste
+Hunger of the Howlpack; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4
+Hunger of the Howlpack; me field Hill Giant; me hand Hunger of the Howlpack + Shock; foe field Grizzly Bears; do Shock > Grizzly; do Hunger > Hill Giant; Hill Giant is 6/6
+Rise from the Wreck; me grave Serra Angel + Brute Suit + Hill Giant + Trained Arynx; do > Serra > Arynx > Brute > Hill Giant; me hand 4
+Kraul Whipcracker; foe hand Sprout; to foe main; rich; foe do Sprout; to main; rich; do ~ Saproling; foe tokens 0
+Dragon Fangs; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Trample
+Neonate's Rush; foe field Llanowar Elves; do > Llanowar; foe grave Llanowar Elves; foe life 19; me hand 1
+Turtle Power!; me field Turtle Power! + Donatello, Rad Scientist + Hill Giant; Donatello, Rad Scientist is 7/8; Hill Giant is 3/3
