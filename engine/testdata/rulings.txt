@@ -11559,3 +11559,84 @@ Heliod's Punishment; foe field Serra Angel; do > Serra; Heliod's Punishment coun
 Blood Divination; me field Soul Warden; do ~ Soul; me hand 3; me grave Soul Warden
 Borrowed Time; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
 Workshop Elders; me field Workshop Elders + Gilded Lotus; to combat ~ Gilded ~ Yes; Gilded Lotus is 4/4; Gilded Lotus has Flying
+Attunement; me field Attunement; do Return ~ Darksteel ~ Darksteel ~ Darksteel ~ Attunement; me grave Darksteel Relic 3; me grave Attunement; me hand 0
+Suffocating Fumes; me field Soul Warden; foe field Soul Warden; do; foe grave Soul Warden; me field Soul Warden
+Blood Aspirant; me field Blood Aspirant + Soul Warden + Hill Giant; foe field Grizzly Bears; do {1}{R} > Grizzly ~ Soul; Blood Aspirant is 2/2; Grizzly Bears damage 1; attack; foe life 17
+Cosmic Epiphany; me grave Shock*3 + Forest; do; me hand 3
+Ringskipper; me field Ringskipper; me lib Craw Wurm; me hand Murder; do Murder > Ringskipper; me hand Ringskipper
+Stream of Thought; me grave Shock; do > No > Bob ~ Shock; foe grave Darksteel Relic 4; me grave Shock 0; me lib 16
+Jump Scare; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant has Flying; Hill Giant is Horror; Hill Giant is Enchantment; Hill Giant is Giant
+The Day of the Doctor; me lib Isamaru, Hound of Konda + Shock; do; me exile Isamaru, Hound of Konda; do Isamaru; me field Isamaru, Hound of Konda; me exile Shock 0
+Shepherd of the Clouds; me grave Hill Giant + Grizzly Bears; do ~ Grizzly; me hand Grizzly Bears
+Kaya, Ghost Assassin; me field Kaya, Ghost Assassin; do [−1]; me life 22; foe life 18
+Kaya, Ghost Assassin; me field Kaya, Ghost Assassin; foe hand Shock; do [−2]; foe hand 0; me hand 1
+Kaya, Ghost Assassin; me field Kaya, Ghost Assassin; foe field Hill Giant; do [0] > Hill ~ target; me life 18; foe exile Hill Giant; to foe main; foe exile Hill Giant; to main; foe field Hill Giant
+Titanbones, Towering Heart; me field Titanbones, Towering Heart; me hand Chaplain's Blessing; do Chaplain; Titanbones, Towering Heart is 6/5
+Titanbones, Towering Heart; me hand Titanbones, Towering Heart + Olivia's Dragoon; do Olivia; do Discard ~ Titan; me life 23
+Martyr of Sands; me field Martyr of Sands; me hand Soul Warden*3; do {1} > 3 ~ Soul ~ Soul ~ Soul; me life 29
+Me, the Immortal; me field Me, the Immortal; me hand Murder + Shock*2; to combat ~ vigilance; Me, the Immortal has Vigilance; to main2; do Murder > Me; rich; do Me ~ Shock ~ Shock; Me, the Immortal has Vigilance; me grave Shock 2
+Declaration in Stone; foe field Hill Giant*3; do > Hill; foe exile Hill Giant 3; foe tokens 3
+Atarka Monument; me field Atarka Monument; do {4}{R}{G}; Atarka Monument is 4/4; Atarka Monument has Flying; attack; foe life 16
+Knightly Valor; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant has Vigilance; me tokens 1; Knight Token has Vigilance
+Mantle of the Wolf; me field Hill Giant; me hand Mantle of the Wolf + Murder; do Mantle > Hill; Hill Giant is 7/7; do Murder > Hill; me tokens 2
+Bitter Feud; me hand Bitter Feud + Shock; do Bitter ~ Ann & Bob; do Shock > Bob; foe life 16
+Atomic Microsizer; me field Atomic Microsizer + Hill Giant; foe field Craw Wurm; do Equip > Hill; Hill Giant is 4/3; attack ~ Craw; Craw Wurm is 1/1; foe life 16
+Farsight Mask; me field Farsight Mask; foe field Hill Giant*2; to foe main; attack ~ Yes; me life 14; me hand 2
+Epochrasite; do; Epochrasite is 1/1
+Epochrasite; me grave Epochrasite; me hand Reanimate; do Reanimate > Epochrasite; Epochrasite is 4/4
+Epochrasite; me field Epochrasite; me hand Murder; do Murder > Epochrasite; me exile Epochrasite; to foe main; to main; to foe main; to main; to foe main; to main ~ Epochrasite; me field Epochrasite; Epochrasite is 4/4
+Aim High; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant has Reach
+Eidolon of Astral Winds; me field Hill Giant; do ~ Hill; Hill Giant is 4/4; Hill Giant has Flying
+Filigree Racer; me field Hill Giant; me grave Shock; me hand Filigree Racer + Forest; do Filigree; to foe main; to main; rich; do Crew ~ Hill; attack ~ Yes ~ Shock; foe life 15; do Shock > Bob ~ Forest; foe life 13; me exile Shock
+Narcomoeba; me lib Narcomoeba + Shock; me hand Thought Scour; do Thought > Ann ~ Yes; me field Narcomoeba
+View from Above; me field Soul Warden; do > Soul; Soul Warden has Flying; me hand View from Above
+View from Above; me field Hill Giant; do > Hill; Hill Giant has Flying; me grave View from Above
+Swarm Shambler; do; Swarm Shambler is 1/1; to foe main; to main; rich; do {1}; Swarm Shambler is 2/2
+Swarm Shambler; me hand Swarm Shambler; foe hand Shock; do; to foe upkeep; to foe main; rich; foe push Shock > Swarm; to foe main2; me tokens 1; me grave Swarm Shambler
+Mirari; me field Mirari; me hand Shock; do Shock > Bob ~ Yes ~ Bob; foe life 16
+Nissa, Genesis Mage; me field Nissa, Genesis Mage + Hill Giant; do [−3] > Hill; Hill Giant is 8/8; Nissa, Genesis Mage counters LOYALTY 2
+Nissa, Genesis Mage; poor; me field Nissa, Genesis Mage + Forest*2 + Hill Giant; do Forest: Add; do [+2] > Hill > Forest & Forest; Forest untapped; Nissa, Genesis Mage counters LOYALTY 7
+Apocalypse Demon; me field Apocalypse Demon + Soul Warden; me grave Forest*3; Apocalypse Demon is 3/3; to foe main; to main ~ Yes ~ Soul; Apocalypse Demon is 4/4; Apocalypse Demon untapped
+Apocalypse Demon; me field Apocalypse Demon + Soul Warden; me grave Forest*3; to foe main; to main ~ No; Apocalypse Demon tapped
+Cabal Therapy; me grave Shock; foe hand Shock*2 + Hill Giant; do > Bob ~ Shock; foe grave Shock 2; foe hand 1
+Cabal Therapy; me grave Cabal Therapy + Shock; me field Soul Warden; foe hand Shock; do > Bob ~ Shock ~ Soul; foe grave Shock; me exile Cabal Therapy; me grave Soul Warden
+Portcullis Vine; me field Portcullis Vine; do {2} ~ Portcullis; me hand 1; me grave Portcullis Vine
+Squire's Devotion; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Lifelink; me tokens 1; Vampire Token has Lifelink
+Shower of Sparks; foe field Soul Warden; do > Soul > Bob; foe life 19; foe grave Soul Warden
+Wicked Slumber; foe field Hill Giant + Craw Wurm; do > Hill & Craw ~ Hill; Hill Giant tapped; Craw Wurm tapped; Hill Giant counters STUN 2
+Greven, Predator Captain; me field Greven, Predator Captain + Craw Wurm; attack ~ Yes ~ Craw; me hand 6; me life 16; foe life 11
+Blazing Bomb; me field Blazing Bomb; foe field Hill Giant; me hand Divination + Opportunity; do Divination; Blazing Bomb is 1/1; do Opportunity > Ann; Blazing Bomb is 2/2; do {T} > Hill; Hill Giant damage 2
+Glistening Dawn; me field Forest*3; do; me tokens 2; do {2}; me tokens 2; Incubator Token is 3/3
+Vraska, Scheming Gorgon; me field Vraska, Scheming Gorgon + Hill Giant; foe field Craw Wurm; do [−3] > Craw; foe grave Craw Wurm
+Vraska, Scheming Gorgon; me field Vraska, Scheming Gorgon + Hill Giant; do [+2]; Hill Giant is 4/3; attack; foe life 16
+Fracturing Gust; me field Bonesplitter; foe field Howling Mine + Honor of the Pure; do; me life 26; foe grave Howling Mine
+Deputy of Detention; foe field Hill Giant*2; me hand Deputy of Detention + Murder; do Deputy ~ Hill; foe exile Hill Giant 2; do Murder > Deputy; foe field Hill Giant 2
+Rith, the Awakener; me field Rith, the Awakener + Forest; attack ~ Yes ~ green; foe life 14; me tokens 1
+Blood Clock; me field Blood Clock; foe field Forest; to foe main ~ No ~ Forest; foe hand Forest; to main ~ Yes; me life 18
+Trial of Agony; foe field Hill Giant + Craw Wurm; do > Hill > Craw ~ Hill; foe grave Hill Giant; foe field Craw Wurm
+Seascape Aerialist; me field Hada Freeblade; do ~ Yes; Hada Freeblade has Flying; Seascape Aerialist has Flying
+Requiting Hex; me field Hill Giant; foe field Grizzly Bears; do > Yes > Grizzly ~ Hill; foe grave Grizzly Bears; me life 22; Hill Giant is 2/2
+Requiting Hex; me field Hill Giant; foe field Grizzly Bears; do > No > Grizzly; foe grave Grizzly Bears; me life 20; Hill Giant is 3/3
+Splendid Agony; foe field Hill Giant + Grizzly Bears; do > Hill & Grizzly; Hill Giant is 2/2; Grizzly Bears is 1/1
+Armored Armadillo; me field Armored Armadillo; do {3}{W}; Armored Armadillo is 4/4; do {3}{W}; Armored Armadillo is 8/4
+Summoner's Egg; me hand Summoner's Egg + Serra Angel + Murder; do Summoner ~ Yes ~ Serra; me hand 1; do Murder > Summoner; me field Serra Angel
+Karn, Argent Defender; me field Karn, Argent Defender + Soul Warden; me hand Hill Giant + Elvish Visionary; do Hill; me life 20; do Elvish; me hand 0
+Old-Growth Troll; me field Old-Growth Troll + Forest; me hand Murder; do Murder > Old ~ Forest; me field Old-Growth Troll; Old-Growth Troll is Aura; do {1}, {T}; me tokens 1; me grave Old-Growth Troll; Troll Warrior Token tapped
+Puppeteer; me field Puppeteer; foe field Hill Giant; do {U} > Hill ~ Tap; Hill Giant tapped
+Nightwhorl Hermit; me field Nightwhorl Hermit; me grave Forest*7; foe field Hill Giant; Nightwhorl Hermit is 2/4; attack; foe life 18
+Kraken's Eye; me field Kraken's Eye; me hand Opt; do Opt ~ Yes; me life 21
+Olivia's Dragoon; me field Olivia's Dragoon; me hand Forest; do Discard ~ Forest; Olivia's Dragoon has Flying; me hand 0
+Zygon Infiltrator; me field Zygon Infiltrator; foe field Serra Angel; do {2}{U} > Serra; Serra Angel tapped; Zygon Infiltrator is 4/4; Zygon Infiltrator has Flying
+Thromok the Insatiable; me field Soul Warden*3; do ~ Soul ~ Soul ~ Soul; Thromok the Insatiable is 9/9
+Seam Rip; foe field Grizzly Bears; do ~ Grizzly; foe exile Grizzly Bears
+Midnight Mayhem; do; me tokens 3; attack; foe life 17; me life 23
+Warden of the Inner Sky; me field Warden of the Inner Sky + Soul Warden*2; do Tap ~ Soul ~ Soul ~ Inner; Warden of the Inner Sky is 2/3; Warden of the Inner Sky tapped; Warden of the Inner Sky lacks Flying
+Hazoret the Fervent; me field Hazoret the Fervent; me hand Forest*2; do {2}{R} ~ Forest; foe life 18; attack; foe life 13
+Vitalizing Wind; me field Hill Giant; do; Hill Giant is 10/10
+Demotion; foe field Prodigal Pyromancer; do > Prodigal; Prodigal Pyromancer untapped; to foe main; attack; me life 19
+Anep, Vizier of Hazoret; me field Anep, Vizier of Hazoret; me lib Shock + Forest; attack ~ Yes; foe life 16; do Shock > Bob; foe life 14; do Forest; me field Forest
+Grim Lavamancer; me field Grim Lavamancer; me grave Forest*2; do {R} > Bob ~ Forest ~ Forest; foe life 18; me exile Forest 2
+Join the Collective; me field Hill Giant + Ornithopter; foe field Grizzly Bears; do; me tokens 2; foe grave Grizzly Bears
+Seeds of Renewal; me grave Hill Giant + Shock; do > Hill & Shock; me hand 2; me exile Seeds of Renewal
+Slice in Twain; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter; me hand 1
+Sphinx-Bone Wand; me field Sphinx-Bone Wand; me hand Shock*2; do Shock > Bob ~ Yes ~ Bob; foe life 17; do Shock > Bob ~ Yes ~ Bob; foe life 13
