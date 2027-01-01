@@ -15464,3 +15464,66 @@ Skyrider Elf; do > 3; Skyrider Elf is 5/5
 Skyrider Elf; poor; me field Forest*3 + Island*2; do > 3; Skyrider Elf is 2/2
 Firespout; poor; me field Forest*2 + Mountain*2; foe field Serra Angel + Hill Giant; do; foe grave Hill Giant; Serra Angel damage 3
 Mythos of Nethroi; poor; me field Swamp*2 + Forest*2 + Plains; foe field Gilded Lotus; do > Gilded; foe grave Gilded Lotus
+Crown-Hunter Hireling; me field Mons's Goblin Raiders; do; to foe main; to main; attack; foe life 19
+Shrewd Negotiation; me field Ornithopter; foe field Hill Giant; do > Ornithopter > Hill; me field Hill Giant; foe field Ornithopter
+Lightwielder Paladin; me field Lightwielder Paladin; foe field Hill Giant + Grizzly Bears; attack ~ Yes ~ Hill; foe life 16; foe exile Hill Giant; foe field Grizzly Bears
+Amplifire; me field Amplifire; me lib Craw Wurm + Forest; to foe main; to main; Amplifire is 12/8; me lib 16
+In Oketra's Name; me field Diregraf Ghoul + Hill Giant; do; Diregraf Ghoul is 4/3; Hill Giant is 4/4
+Sentinel; me field Sentinel; cannot {0}
+Territorial Gorger; me field Territorial Gorger + Hill Giant; me hand Highspire Infusion; do Highspire > Hill; Territorial Gorger is 4/4
+Cyclops Gladiator; me field Cyclops Gladiator; foe field Hill Giant; attack ~ Yes ~ Hill; foe grave Hill Giant; foe life 16; Cyclops Gladiator damage 3
+Protocol Knight; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant untapped
+Protocol Knight; me field Knight of Meadowgrain; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Kronch Wrangler; me field Kronch Wrangler; me hand Craw Wurm + Hill Giant; do Hill; Kronch Wrangler is 2/1; do Craw; Kronch Wrangler is 3/2
+Phantasmal Terrain; foe field Forest; do > Forest ~ Swamp; Forest is Swamp; foe field Forest
+Duelcraft Trainer; me field Duelcraft Trainer + Soul Warden; attack; foe life 16; Duelcraft Trainer lacks Double Strike
+Duelcraft Trainer; me field Duelcraft Trainer + Soul Warden + Craw Wurm; attack ~ Craw; foe life 4
+Blight-Breath Catoblepas; foe field Hill Giant; me field Vampire Nighthawk; do ~ Hill; foe grave Hill Giant
+Duskmantle Operative; me field Duskmantle Operative; foe field Craw Wurm; attack ~ Craw; foe life 18
+Blue Mana Battery; poor; me field Blue Mana Battery + Island*2; do {2}; Blue Mana Battery tapped; to foe main; to main; do Blue Mana Battery: {T}, rem ~ 1; me pool UU
+Sustaining Spirit; me field Sustaining Spirit + Plains*2; foe field Craw Wurm*4; to foe main; attack; me life 1; to main ~ Yes; me field Sustaining Spirit
+Seed Guardian; me field Seed Guardian; me grave Hill Giant; me hand Murder; do Murder > Seed; me tokens 1; Elemental Token is 2/2
+Phantasmal Form; me field Soul Warden; foe field Craw Wurm; do > Soul & Craw; Soul Warden is 3/3; Craw Wurm is 3/3; Craw Wurm is Illusion; Craw Wurm is blue; Craw Wurm has Flying; me hand 1
+Gruul Beastmaster; me field Hill Giant; do ~ aste; attack ~ Hill; foe life 13
+Gruul Beastmaster; me field Hill Giant; do ~ ounter; Gruul Beastmaster is 3/3
+Historian's Wisdom; me field Hill Giant; foe field Craw Wurm; do > Hill; Hill Giant is 5/4; me hand 0
+Historian's Wisdom; me field Hill Giant; foe field Grizzly Bears; do > Hill; Hill Giant is 5/4; me hand 1
+Gatherer of Graces; me field Gatherer of Graces; me hand Holy Strength + Murder; do Holy > Gatherer; Gatherer of Graces is 3/5; do acrifice; do Murder > Gatherer; me field Gatherer of Graces; me grave Holy Strength
+Thundering Ceratok; me field Hill Giant; do; Hill Giant has Trample
+Sky Swallower; me field Hill Giant + Forest; do; foe field Hill Giant; foe field Forest; me field Sky Swallower
+Vengeful Warchief; me field Vengeful Warchief; me hand Shock*2; do Shock > Ann; Vengeful Warchief is 5/5; do Shock > Ann; Vengeful Warchief is 5/5
+Expedition Lookout; me field Expedition Lookout; attack; foe life 20
+Expedition Lookout; me field Expedition Lookout; foe grave Shock*8; foe field Hill Giant; attack ~ Hill; foe life 18
+Hollow Specter; me field Hollow Specter + Swamp*2; foe hand Shock + Forest; attack ~ Yes ~ 2 ~ Shock; foe grave Shock; foe life 18
+Shield of the Righteous; me field Shield of the Righteous + Siege Mastodon; do Equip > Siege; Siege Mastodon is 3/7; Siege Mastodon has Vigilance
+Stampeding Serow; me field Stampeding Serow + Grizzly Bears; to foe main; to main ~ Serow; me hand Stampeding Serow; me field Grizzly Bears
+Naya Soulbeast; me lib Craw Wurm; foe lib Hill Giant; do; Naya Soulbeast is 10/10
+Obscura Ascendancy; me field Obscura Ascendancy; me hand Shock*2 + Grizzly Bears; do Shock > Bob; me tokens 1; do Shock > Bob; me tokens 1; do Grizzly; me tokens 2; Obscura Ascendancy counters SOUL 2
+Swarm Surge; me field Hill Giant + Ornithopter; do; Hill Giant is 5/3; Hill Giant lacks First Strike; Ornithopter is 2/2; Ornithopter has First Strike
+Foriysian Totem; me field Foriysian Totem; do {4}{R}; Foriysian Totem is 4/4; Foriysian Totem has Trample; to foe main; Foriysian Totem is Artifact
+Guardian Kirin; me field Guardian Kirin + Hill Giant; me hand Murder; do Murder > Hill; Guardian Kirin is 3/4
+Erratic Explosion; me lib Craw Wurm + Forest; do > Bob; foe life 14; me lib 17
+Ancient Vendetta; foe hand Shock*2; foe grave Shock; foe lib Shock*2; do > Bob ~ Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 4
+Artful Takedown; foe field Ogre Resister; do > Tap & gets > Ogre > Ogre; foe grave Ogre Resister
+Artful Takedown; foe field Hill Giant; do > Tap > Hill; Hill Giant tapped
+Ember Swallower; me field Ember Swallower + Forest*3; foe field Forest*4; do {5}; Ember Swallower is 7/8; me grave Forest 3; foe grave Forest 3; foe field Forest
+Scarscale Ritual; me field Hill Giant; do ~ Hill; Hill Giant is 2/2; me hand 2
+Scarscale Ritual; foe field Hill Giant; cannot Scarscale
+Sarkhan's Rage; do > Bob; foe life 15; me life 18
+Sarkhan's Rage; me field Shivan Dragon; do > Bob; foe life 15; me life 20
+Skill Borrower; me field Skill Borrower; me lib Prodigal Sorcerer; do Skill Borrower: > Bob; foe life 19
+Stampede Driver; me field Stampede Driver + Hill Giant; me hand Shock; do {1}{G} ~ Shock; Hill Giant is 4/4; Hill Giant has Trample; me grave Shock
+Selvala's Enforcer; me lib Shock; foe lib Forest; do; Selvala's Enforcer is 3/3; me hand Shock; foe hand Forest
+Trumpeting Herd; do; me tokens 1; me exile Trumpeting Herd; to foe main; to main ~ Trumpeting; me tokens 2; me grave Trumpeting Herd
+Put Away; me hand Put Away + Hill Giant; me grave Shock; push Hill; do Put > Hill > Shock ~ Yes; me lib 16; me grave Hill Giant
+Meditate; do; me hand 4; to foe main; to foe upkeep; to foe main
+Chamber Sentry; do > 5; Chamber Sentry is 5/5
+Chamber Sentry; me grave Chamber Sentry; do {W}{U}{B}{R}{G}; me hand Chamber Sentry
+Nylea's Huntmaster; me field Hill Giant; do ~ Hill; Hill Giant is 4/3
+Essence of the Wild; me field Essence of the Wild; me hand Soul Warden; do Soul; Soul Warden is 6/6
+Wild Swing; foe field Hill Giant + Craw Wurm + Forest; do > Hill & Craw & Forest; foe life 20
+Spell Contortion; me field Forest; me hand Spell Contortion + Hill Giant; push Hill; do Spell > Yes > Yes > No > Hill ~ No; me grave Hill Giant; me hand 2
+Smogsteed Rider; me field Smogsteed Rider + Hill Giant; foe field Ogre Resister; attack ~ Ogre; Hill Giant has Fear; Smogsteed Rider lacks Fear
+Force Bubble; me field Force Bubble; me hand Shock + Lightning Bolt; do Shock > Ann; me life 20; Force Bubble counters DEPLETION 2; do Lightning > Ann; me life 20; me grave Force Bubble
+Force Bubble; me field Force Bubble; me hand Shock; do Shock > Ann; to end; Force Bubble counters DEPLETION 0
+Stuffy Doll; me field Stuffy Doll; do {T}; me life 20; Stuffy Doll damage 1

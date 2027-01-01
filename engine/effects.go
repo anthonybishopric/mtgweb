@@ -135,7 +135,7 @@ func init() {
 				src = rs[0]
 			}
 		}
-		to := g.radiant(rc, a, g.subjects(rc, a, "You"))
+		to := g.radiant(rc, a, g.subjects(rc, a, "Self"))
 		if a.P.has("DivideEvenly") && len(to) > 0 { // among the targets that are still legal
 			n /= len(to)
 		}
