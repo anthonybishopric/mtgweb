@@ -1541,6 +1541,12 @@ func (g *Game) playerCounters(p int, kind string, n int) {
 	}
 	g.touch()
 	g.fire(Event{Mode: "PlayerCounter", Player: p, N: n, Text: kind})
+	if n > 0 {
+		e := Event{Mode: "CounterAddedOnce", Player: p, N: n, Text: kind, Seq: g.S.Seq, Source: refp(PlayerRef(p))} // whoever gets them
+		g.trigger(e)
+		e.Mode, e.Source = "CounterPlayerAddedAll", refp(PlayerRef(g.actor)) // whoever gives them
+		g.trigger(e)
+	}
 }
 
 // chooseX asks for X, up to what can be paid. all adds to a cost with X chosen what

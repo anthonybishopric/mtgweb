@@ -58,7 +58,7 @@ const LETTERS = 'WUBRG';
 function colorsOf(f) {
   let c = 0;
   for (let i = 0; i < 5; i++) {
-    if (f.cost.includes(LETTERS[i]) || f.named?.toLowerCase().includes(['white', 'blue', 'black', 'red', 'green'][i])) c |= 1 << i;
+    if (f.cost.includes(LETTERS[i]) || f.named === 'all' || f.named?.toLowerCase().includes(['white', 'blue', 'black', 'red', 'green'][i])) c |= 1 << i;
   }
   return c;
 }

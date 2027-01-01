@@ -7061,3 +7061,114 @@ Mechtitan Core; me field Mechtitan Core + Howling Golem*3 + Palladium Myr; do Me
 Chitinous Crawler; me field Chitinous Crawler; me grave Hill Giant*8; do Chitinous Crawler: ~ Hill; me field Hill Giant; me grave Hill Giant 7
 Jhoira of the Ghitu; me field Jhoira of the Ghitu; me hand Emrakul, the Aeons Torn; do Jhoira of the Ghitu: ~ Emrakul; me exile Emrakul, the Aeons Torn
 Lamplight Phoenix; me field Lamplight Phoenix; me grave Hill Giant; me hand Murder; do Murder > Lamplight ~ Yes ~ Hill; me field Lamplight Phoenix; Lamplight Phoenix tapped; me exile Hill Giant
+Evil Twin; foe field Hill Giant; do ~ Yes ~ Hill; Evil Twin is 3/3; to foe main; to main; rich; do Hill Giant: > Hill; me lib 14
+The Belligerent; me field The Belligerent + Hill Giant; me lib Shock; do Crew ~ Hill; attack; me tokens 1; rich; do Shock > Bob; foe life 13
+Emergent Ultimatum; me lib Hill Giant + Serra Angel + Divination; do ~ Hill ~ Serra ~ Divination ~ Hill; me exile Emergent Ultimatum
+Epicure of Blood; me field Epicure of Blood; me hand Revitalize; do Revitalize; foe life 19
+Time Stop; foe field Hill Giant; me hand Time Stop; foe hand Serra Angel; to foe main; rich; foe push Serra Angel; wait; do Time Stop; foe exile Serra Angel; me exile Time Stop
+Bog Witch; poor; me field Bog Witch + Swamp; me hand Shock + Murder; foe field Hill Giant; do Bog Witch: ~ Shock; do Murder > Hill; me grave Shock; foe grave Hill Giant
+Adéwalé, Breaker of Chains; me lib The Belligerent + Shock; do ~ Belligerent; me hand The Belligerent; me lib 16
+Adéwalé, Breaker of Chains; me grave Adéwalé, Breaker of Chains; me field The Belligerent + Hill Giant; do Crew ~ Hill; attack ~ Yes; me hand Adéwalé, Breaker of Chains
+Magmatic Hellkite; foe field Great Arashin City; foe lib Forest; do ~ Great ~ Forest; foe grave Great Arashin City; foe field Forest; Forest tapped; Forest counters STUN 1; to foe main; Forest tapped; Forest counters STUN 0
+Lazav, Dimir Mastermind; me field Lazav, Dimir Mastermind; foe field Serra Angel; me hand Murder; do Murder > Serra ~ Yes; Lazav, Dimir Mastermind is 4/4; Lazav, Dimir Mastermind has Flying; Lazav, Dimir Mastermind has Hexproof
+Jace Reawakened; cannot Jace
+Jace Reawakened; me field Jace Reawakened; me hand Shock; do You may exile ~ Shock; me exile Shock; to foe main; to main; do Shock > Bob; foe life 18
+Jace Reawakened; me field Jace Reawakened; me hand Shock; do Draw a card ~ Shock; me grave Shock; me hand 1
+Killer Service; do; me tokens 1; to end ~ Yes ~ Food; pass; me tokens 1; Rhino Warrior Token is 4/4
+Desert Were-Worm; me field Desert Were-Worm + Mountain*6; Desert Were-Worm is 12/5; to foe main; to main; attack; foe life -4
+Scrap Mastery; me field Mind Stone; me grave Sol Ring; foe grave Howling Golem; do; me field Sol Ring; me grave Mind Stone; foe field Howling Golem
+Evie Frye; me field Evie Frye + Hill Giant; foe field Wall of Stone; me hand Grizzly Bears; do Evie Frye: ~ Grizzly ~ Hill; clash; foe life 17
+Evie Frye; me lib Jacob Frye; do ~ Ann ~ Jacob; me hand Jacob Frye
+Trystan's Command; foe field Serra Angel; me field Elvish Mystic; do > copy & Destroy > Elvish > Serra; me field Elvish Mystic 2; foe grave Serra Angel
+Trystan's Command; me grave Hill Giant + Forest; me field Grizzly Bears; do > Return & +3/+3 > Hill & Forest > Ann; me hand 2; Grizzly Bears is 5/5
+Zimone, Quandrix Prodigy; me field Zimone, Quandrix Prodigy; me hand Forest; do Zimone, Quandrix Prodigy: {1} ~ Forest; me field Forest; Forest tapped
+Zimone, Quandrix Prodigy; me field Zimone, Quandrix Prodigy + Forest*8; do Zimone, Quandrix Prodigy: {4}; me hand 2
+Zimone, Quandrix Prodigy; me field Zimone, Quandrix Prodigy + Forest*7; do Zimone, Quandrix Prodigy: {4}; me hand 1
+Primeval Protector; poor; me field Forest*8 + Hill Giant; foe field Grizzly Bears*3; do; Hill Giant is 4/4; Primeval Protector is 10/10
+Paradoxical Outcome; me field Hill Giant + Sol Ring; do > Hill & Sol; me hand 4
+Cleansing Wildfire; foe field Great Arashin City; foe lib Forest; do > Great ~ Yes ~ Forest; foe field Forest; Forest tapped; me hand 1
+Sigarda's Summons; me field Sigarda's Summons + Grizzly Bears + Hill Giant; me hand Battlegrowth; do Battlegrowth > Grizzly; Grizzly Bears is 5/5; Grizzly Bears has Flying; Grizzly Bears is Angel; Hill Giant is 3/3
+Ishkanah, Grafwidow; me grave Hill Giant + Shock + Forest + Sol Ring; do; me tokens 3; do Ishkanah, Grafwidow: > Bob; foe life 16
+Ishkanah, Grafwidow; me grave Hill Giant + Shock + Forest; do; me tokens 0
+Mardu Ascendancy; me field Mardu Ascendancy + Hill Giant*2; attack; me tokens 2; foe life 12; rich; do Mardu Ascendancy:; Hill Giant is 3/6
+Taborax, Hope's Demise; me field Taborax, Hope's Demise + Soul Warden + Hill Giant; me hand Murder*2; do Murder > Soul ~ Yes; Taborax, Hope's Demise is 3/3; me hand 2; me life 19; do Murder > Hill; me hand 1; Taborax, Hope's Demise is 4/4
+Steelburr Champion; me hand Steelburr Champion; foe hand Shock; do Steelburr Champion > Yes; me tokens 1; to foe main; rich; foe do Shock > Ann; Steelburr Champion is 2/2
+Kolaghan, the Storm's Fury; me hand Kolaghan, the Storm's Fury; me field Hill Giant; do Kolaghan, the Storm's Fury (dash; attack; foe life 11; to end; pass; me hand Kolaghan, the Storm's Fury
+Liliana, Untouched by Death; me field Liliana, Untouched by Death; me lib Gravecrawler; do Mill; me life 22; foe life 18
+Liliana, Untouched by Death; me field Liliana, Untouched by Death + Gravecrawler*2; foe field Hill Giant; do Target creature > Hill; Hill Giant is 1/1
+Liliana, Untouched by Death; me field Liliana, Untouched by Death; me grave Diregraf Ghoul; do You may cast; do Diregraf; me field Diregraf Ghoul
+Keranos, God of Storms; me field Keranos, God of Storms; me lib Shock*2; to foe main; to main ~ Bob; foe life 17; me hand 1
+Keranos, God of Storms; me field Keranos, God of Storms; me lib Shock + Forest; to foe main; to main; foe life 20; me hand 2
+Emergent Woodwurm; me field Hill Giant; me lib Serra Angel; do ~ Hill; Hill Giant is 6/6; attack ~ Serra; me field Serra Angel; foe life 14
+Aegis Angel; me field Hill Giant; me hand Aegis Angel + Murder*2; do Aegis Angel ~ Hill; do Murder > Hill; me field Hill Giant; do Murder > Aegis; Hill Giant lacks Indestructible
+Dreamdew Entrancer; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 3; me hand 0
+Dreamdew Entrancer; me field Hill Giant; do ~ Hill; Hill Giant tapped; me hand 2
+Colfenor, the Last Yew; me field Colfenor, the Last Yew + Hill Giant; me grave Grizzly Bears + Wall of Stone; me hand Murder; do Murder > Hill ~ Grizzly; me hand Grizzly Bears
+Scale Up; me field Hill Giant; do > Hill; Hill Giant is 6/4; Hill Giant is green; Hill Giant is Wurm
+Scale Up; me field Hill Giant + Grizzly Bears; do Scale Up (overload; Hill Giant is 6/4; Grizzly Bears is 6/4
+Charitable Levy; me field Charitable Levy; me hand Shock*3; me lib Plains*2 + Shock; do Shock > Bob; Charitable Levy counters COLLECTION 1; do Shock > Bob; do Shock > Bob ~ Yes ~ Plains; me grave Charitable Levy; me field Plains; Plains tapped; me hand 1
+Psychic Impetus; me field Hill Giant; do > Hill; Hill Giant is 5/5; attack; foe life 15
+Francisco, Fowl Marauder; me field Francisco, Fowl Marauder + Ramirez DePietro; me lib Shock; attack; Francisco, Fowl Marauder is 2/3; me grave Shock
+Lily Bowen, Raging Grandma; me hand Lily Bowen, Raging Grandma; do; Lily Bowen, Raging Grandma is 2/2; to foe main; to main; Lily Bowen, Raging Grandma is 4/4; to foe main; to main; to foe main; to main; to foe main; to main; Lily Bowen, Raging Grandma is 32/32; to foe main; to main; Lily Bowen, Raging Grandma is 1/1; me life 51
+Clarion Spirit; me field Clarion Spirit; me hand Shock*2; do Shock > Bob; me tokens 0; do Shock > Bob; me tokens 1
+Cat Collector; me hand Cat Collector + Revitalize*2; do Cat Collector; me tokens 1; do Revitalize; me tokens 2; do Revitalize; me tokens 2
+Scriv, the Obligator; foe field Hill Giant; do ~ Hill; me tokens 1; to foe main; attack; foe life 18; me life 17
+Nissa, Steward of Elements; do > 4; me lib 15; do Look at the top; Nissa, Steward of Elements counters LOYALTY 4
+Nissa, Steward of Elements; me hand Nissa, Steward of Elements; me lib Hill Giant; do Nissa > 4; do Look at the top ~ Hill; me field Hill Giant
+Nissa, Steward of Elements; me hand Nissa, Steward of Elements; me field Forest*2; do Nissa > 6; do Untap ~ Forest & Forest; me grave Nissa, Steward of Elements
+Planewide Celebration; do > Citizen > Citizen > gain > gain; me tokens 2; me life 28; Citizen Token is white; Citizen Token is green
+Gut, True Soul Zealot; me field Gut, True Soul Zealot + Sol Ring; attack ~ Yes ~ Sol; me tokens 1; foe life 14; me grave Sol Ring
+Liliana's Talent; me field Liliana, Untouched by Death; foe field Hill Giant; do > Liliana; to foe main; attack ~ Liliana; foe grave Hill Giant
+Homing Sliver; me field Homing Sliver; me hand Muscle Sliver; me lib Blur Sliver; do cycling ~ Blur; me hand Blur Sliver; me grave Muscle Sliver
+Buried in the Garden; me field Forest; foe field Serra Angel; do > Forest ~ Serra; foe exile Serra Angel
+Slime Against Humanity; me grave Slime Against Humanity*2; me hand Slime Against Humanity; do Slime; Ooze Token is 4/4; Ooze Token has Trample
+Spider-Verse; me field Spider-Verse; me grave Faithless Looting + Shock; do Faithless Looting ~ Yes; me hand 0; me grave Darksteel Relic 4
+Knight of New Alara; me field Knight of New Alara + Trelasarra, Moon Dancer + Hill Giant; Trelasarra, Moon Dancer is 4/4; Hill Giant is 3/3; Knight of New Alara is 2/2
+Jace, Architect of Thought; me field Jace, Architect of Thought; foe field Hill Giant; do Until your; to foe main; attack ~ Ann; me life 18
+Jace, Architect of Thought; me field Jace, Architect of Thought; do Reveal ~ Relic; me lib 14
+Oversimplify; me field Hill Giant*2; foe field Serra Angel; do; me exile Hill Giant 2; me tokens 1; foe tokens 1
+Mass Mutiny; foe field Hill Giant; do > Hill; attack; foe life 17; to foe main; foe field Hill Giant
+Shimmerwilds Growth; poor; me field Forest + Island + Plains; me hand Shimmerwilds Growth + Shock; do Shimmerwilds > Plains ~ red; do Shock > Bob; foe life 18
+Aether Revolt; me field Aether Revolt + Seal of Fire; do Seal of Fire: > Bob; foe life 16
+Aether Revolt; me field Aether Revolt; foe field Hill Giant; me hand Galvanic Discharge; do Galvanic Discharge > Hill ~ 3 ~ Bob; foe life 17; foe grave Hill Giant
+Bilbo, Birthday Celebrant; me field Bilbo, Birthday Celebrant; me hand Revitalize; do Revitalize; me life 24; cannot Bilbo, Birthday Celebrant:
+Earth King's Lieutenant; me field Earth King's Lieutenant*2; me hand Earth King's Lieutenant; do Earth King's Lieutenant; Earth King's Lieutenant is 3/3
+Old One Eye; me field Hill Giant; do; Hill Giant has Trample; me tokens 1; Tyranid Token is 5/5
+Old One Eye; me grave Old One Eye; me hand Shock*2; to foe main; to main ~ Yes ~ Shock & Shock; me hand Old One Eye
+Geralf, the Fleshwright; me field Geralf, the Fleshwright; me hand Shock*3; do Shock > Bob; me tokens 0; do Shock > Bob; Zombie Rogue Token is 2/2; do Shock > Bob; me tokens 2
+Falco Spara, Pactweaver; me hand Falco Spara, Pactweaver; me lib Hill Giant; do Falco; Falco Spara, Pactweaver counters SHIELD 1; do Hill Giant ~ Falco; me field Hill Giant; Falco Spara, Pactweaver counters SHIELD 0
+Deathmist Raptor; me grave Deathmist Raptor; me hand Den Protector; do face down; do Turn ~ Yes; me field Deathmist Raptor
+Elenda and Azor; me field Elenda and Azor; to end ~ Yes; pass; me life 16; me tokens 0
+Elenda and Azor; me field Elenda and Azor; me hand Divination; do Divination; to end ~ Yes; pass; me life 16; me tokens 2
+Wyleth, Soul of Steel; me field Wyleth, Soul of Steel + Bonesplitter*2; do Bonesplitter: > Wyleth; attack; me hand 1; foe life 16
+Qala, Ajani's Pridemate; me field Qala, Ajani's Pridemate + Hill Giant; do Qala, Ajani's Pridemate:; do Qala, Ajani's Pridemate:; Qala, Ajani's Pridemate is 5/5; attack; foe life 10; Hill Giant is 5/3
+Gandalf the Grey; me field Gandalf the Grey; me hand Shock*3; do Shock > Bob ~ deals; foe life 15; do Shock > Bob ~ Copy ~ Shock ~ No; foe life 11; do Shock > Bob ~ Put; me lib 16
+Lobelia Sackville-Baggins; foe field Hill Giant; me hand Lobelia Sackville-Baggins + Murder; do Murder > Hill; do Lobelia ~ Hill; me tokens 3; foe exile Hill Giant
+Inquisitorial Rosette; me field Inquisitorial Rosette + Hill Giant; do Equip > Hill; attack; foe life 15; Hill Giant has Menace; me tokens 1
+Blazing Archon; foe field Blazing Archon; me field Hill Giant; attack; foe life 20
+Blue Mage's Cane; do; me tokens 1; Hero Token is 1/3; Hero Token is Wizard
+Blue Mage's Cane; me field Blue Mage's Cane + Hill Giant; foe grave Lightning Bolt; do Equip > Hill; attack ~ Lightning ~ Yes ~ Bob; foe life 14; foe exile Lightning Bolt
+Smirking Spelljacker; me hand Smirking Spelljacker; foe hand Lava Axe; to foe main; rich; foe push Lava Axe > Ann; wait; do Smirking Spelljacker ~ Lava; foe exile Lava Axe; to main; attack ~ Lava ~ Bob; foe life 12; me life 20
+Barret, Avalanche Leader; me field Barret, Avalanche Leader; me hand Bonesplitter; do Bonesplitter; me tokens 1; to combat ~ Bonesplitter ~ Rebel; Rebel Token is 4/2
+Too Greedily, Too Deep; foe grave Serra Angel; me field Hill Giant; foe field Grizzly Bears; do > Serra; me field Serra Angel; me grave Hill Giant; foe grave Grizzly Bears
+Vincent's Limit Break; me field Hill Giant; me hand Vincent's Limit Break + Murder; do Vincent's > 5/2 > Hill; Hill Giant is 5/2; do Murder > Hill; me field Hill Giant; Hill Giant tapped; Hill Giant is 3/3
+Basri Ket; me field Basri Ket + Hill Giant; do Put a +1/+1 > Hill; Hill Giant is 4/4; Hill Giant has Indestructible
+Basri Ket; me field Basri Ket + Hill Giant*2; do Whenever; attack; me tokens 2; foe life 12
+Belt of Giant Strength; poor; me field Belt of Giant Strength + Colossal Dreadmaw + Forest*4; do Belt of Giant Strength: > Colossal; Colossal Dreadmaw is 10/10
+Lita, Little Orphan Amphibian; me field Lita, Little Orphan Amphibian; me hand Hill Giant*2; do Hill Giant ~ counter; Lita, Little Orphan Amphibian is 3/2; do Hill Giant ~ Food; me field Food Token
+Dragonfire Blade; poor; me field Dragonfire Blade + Trelasarra, Moon Dancer + Forest*2; do Dragonfire Blade: > Trelasarra; Trelasarra, Moon Dancer is 4/4
+Warrior's Blades; me field Warrior's Blades + Hill Giant; do Warrior's Blades: > Hill
+Fabrication Module; me field Fabrication Module + Hill Giant; do Fabrication Module: {4} ~ Hill; Hill Giant is 4/4
+Territorial Gorger; me field Territorial Gorger + Bespoke Battlewagon; do Bespoke Battlewagon: {T}: You get; Territorial Gorger is 4/4
+All Will Be One; me field All Will Be One; me hand Infectious Bite; foe field Hill Giant; me field Elvish Mystic; do Infectious Bite > Elvish > Hill ~ Bob; foe life 19
+Arm-Mounted Anchor; poor; me field Arm-Mounted Anchor + Hill Giant; do Arm-Mounted Anchor: > Hill
+Bloodthorn Flail; poor; me field Bloodthorn Flail + Hill Giant; me hand Shock; do Bloodthorn Flail: > Hill ~ Shock; me grave Shock
+Bloodthorn Flail; me field Bloodthorn Flail + Hill Giant; do Bloodthorn Flail: Equip {3} > Hill; Hill Giant is 5/4
+Dark Knight's Greatsword; me field Dark Knight's Greatsword + Hill Giant*2; do Dark Knight's Greatsword: > Hill; me life 17; cannot Dark Knight's Greatsword:
+Leather Armor; me field Leather Armor + Hill Giant*2; do Leather Armor: > Hill; cannot Leather Armor:
+Plate Armor; poor; me field Plate Armor + Bonesplitter*3 + Hill Giant; do Plate Armor: > Hill
+Crown of Gondor; poor; me field Crown of Gondor + Hill Giant + Forest*3; cannot Crown of Gondor:
+Titania, Rugged Rumbler; me field Titania, Rugged Rumbler; foe hand Murder + Shock; to foe main; rich; foe do Murder > Titania ~ Pay ~ Yes; me grave Titania, Rugged Rumbler; foe hand Shock
+Titania, Rugged Rumbler; me field Titania, Rugged Rumbler; foe hand Murder + Shock; to foe main; rich; foe do Murder > Titania ~ Discard ~ Yes; me grave Titania, Rugged Rumbler; foe grave Shock
+Titania, Rugged Rumbler; me field Titania, Rugged Rumbler; foe hand Murder + Shock; to foe main; rich; foe do Murder > Titania ~ Pay ~ No; me field Titania, Rugged Rumbler; foe grave Murder; foe hand Shock
+Razorfield Ripper; me field Razorfield Ripper + Hill Giant; do Razorfield Ripper: Reconfigure: attach {2} > Hill; attack; foe life 16

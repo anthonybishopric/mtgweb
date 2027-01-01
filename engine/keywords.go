@@ -286,6 +286,12 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 	}
 	if body, ok := keywordLines[name]; ok {
 		pre := "Kw" + nth
+		if name == "Ward" && at(1) != "" { // for the one cost or the other
+			body = append(slices.Clone(body[:1]), "SVar:@Do:DB$ GenericChoice | Defined$ TriggeredActivator | Choices$ @One,@Two")
+			for i, n := range []string{"One", "Two"} {
+				body = append(body, "SVar:@"+n+":DB$ Counter | Defined$ TriggeredSpellAbility | UnlessCost$ "+args[i]+" | UnlessPayer$ TriggeredActivator | SpellDescription$ "+ternary(i == 0, "Discard a card", "Pay {"+args[i]+"}"))
+			}
+		}
 		for _, line := range body {
 			line = orElse.ReplaceAllStringFunc(line, func(m string) string {
 				p := orElse.FindStringSubmatch(m)
@@ -303,7 +309,20 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 			k, v, _ := strings.Cut(line, ":")
 			switch k {
 			case "A":
-				l.abil = append(l.abil, v)
+				x := at(3)
+				if name != "Equip" {
+					x = ""
+				}
+				if name == "Reconfigure" && at(1) != "" {
+					x = "AlternateCost$ " + at(1)
+				}
+				if x == "" {
+					l.abil = append(l.abil, v)
+				} else if c, ok := strings.CutPrefix(x, "AlternateCost$ "); ok { // for the one cost or the other
+					l.abil = append(l.abil, v, strings.Replace(v, "Cost$ "+args[0]+" ", "Cost$ "+c+" ", 1))
+				} else { // it costs less, or can only be done once each turn
+					l.abil = append(l.abil, v+" | "+x)
+				}
 			case "T":
 				l.trig = append(l.trig, v)
 			case "S":

@@ -584,7 +584,15 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 				up += g.amount(&rctx{src: g.ref(id), you: p, def: a.Def}, a.P["RaiseCost"])
 			}
 			if a.P.has("ReduceCost") && lower {
-				down += g.amount(&rctx{src: g.ref(id), you: p, def: a.Def}, a.P["ReduceCost"])
+				rc := &rctx{src: g.ref(id), you: p, def: a.Def, it: it}
+				n := g.amount(rc, a.P["ReduceCost"])
+				if it == nil && strings.HasPrefix(a.Def.SVars[a.P["ReduceCost"]], "Targeted$") { // it could be any of them
+					for _, r := range g.legalTargets(&rctx{src: g.ref(id), you: p}, a) {
+						rc.it = &Item{Src: g.ref(id), Ctrl: p, Parts: []Part{{Key: a.Key, Targets: []Ref{r}}}}
+						n = max(n, g.amount(rc, a.P["ReduceCost"]))
+					}
+				}
+				down += n
 			}
 		}
 	}

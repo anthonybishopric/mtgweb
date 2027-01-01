@@ -461,9 +461,7 @@ func parseFace(src string) (*CardDef, error) {
 		case "Defense":
 			d.Defense = v
 		case "Colors":
-			for _, c := range strings.Split(v, ",") {
-				d.Colors |= colorNames[strings.ToLower(strings.TrimSpace(c))]
-			}
+			d.Colors |= parseColors(ternary(v == "all", "All", v))
 		case "AlternateMode":
 			d.AltMode = v
 		case "K":
