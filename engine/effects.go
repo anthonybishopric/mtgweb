@@ -997,7 +997,11 @@ func init() {
 		fights := a.P.or("TokenAttacking", "False") != "False"
 		o := enterOpts{tapped: a.P.is("TokenTapped") || fights, attacked: fights, at: g.aim(rc, a.P["TokenAttacking"])}
 		if a.P.has("TokenPower") || a.P.has("TokenToughness") {
-			x, y := a.P.or("TokenPower", "0"), a.P.or("TokenToughness", "0")
+			var is Chars // the size on the token itself, for one of the two that is not said
+			if l := names(a.P["TokenScript"]); len(l) > 0 && g.DB.Get(TokenKey(l[0])) != nil {
+				is = g.DB.Get(TokenKey(l[0])).base
+			}
+			x, y := a.P.or("TokenPower", strconv.Itoa(is.P)), a.P.or("TokenToughness", strconv.Itoa(is.T))
 			p := g.amount(rc, x)
 			o.fx = append(o.fx, Effect{Copy: true, Set: true, Until: "perm", P: p, T: ternary(x == y, p, g.amount(rc, y))}) // X may be random
 		}

@@ -11081,3 +11081,86 @@ Nyxborn Unicorn; me field Soul Warden + Hill Giant; me hand Nyxborn Unicorn + Da
 Nyxborn Unicorn; me field Hill Giant; me hand Nyxborn Unicorn + Murder; do (bestow > Hill; cannot Murder > Nyxborn; do Murder > Hill; me field Nyxborn Unicorn; Nyxborn Unicorn is Creature; Nyxborn Unicorn is Unicorn; attack; foe life 20
 Nyxborn Unicorn; me field Hill Giant + Monastery Swiftspear; me hand Nyxborn Unicorn; do (bestow > Hill; Monastery Swiftspear is 2/3
 Imprisoned in the Moon; foe field Serra Angel; do > Serra; Serra Angel is Land; Serra Angel lacks Flying
+Prized Amalgam; me grave Prized Amalgam + Hill Giant; me hand Reanimate; do Reanimate > Hill; to end; me field Prized Amalgam; Prized Amalgam tapped
+Prized Amalgam; me grave Prized Amalgam; me hand Hill Giant; do Hill; to end; me field Prized Amalgam 0
+Spoils of Victory; me lib Breeding Pool; do ~ Breeding ~ No; me field Breeding Pool; Breeding Pool tapped
+Flockchaser Phantom; poor; me field Flockchaser Phantom + Soul Warden; me hand Giant Growth + Elite Vanguard; attack ~ Flockchaser; foe life 14; do Elite ~ Soul; me field Elite Vanguard; Soul Warden tapped
+Rapier Wit; foe field Hill Giant; do > Hill; Hill Giant tapped; Hill Giant counters STUN 1; me hand 1
+Grim Bounty; foe field Hill Giant; do > Hill; foe grave Hill Giant; me tokens 1
+Cavalry Pegasus; me field Cavalry Pegasus + Elite Vanguard; attack; Elite Vanguard has Flying; foe life 17
+Familiar Ground; me field Familiar Ground + Hill Giant; attack; foe life 17
+Epistolary Librarian; me field Epistolary Librarian + Hill Giant; me hand Divination + Ancestral Recall; attack ~ Ancestral ~ Ann; me hand 4
+Mind Unbound; me field Mind Unbound; to foe main; to upkeep; me hand 1; to foe main; to upkeep; Mind Unbound counters LORE 2; me hand 4
+Triumphant Chomp; foe field Hill Giant; do > Hill; Hill Giant damage 2
+April O'Neil, Kunoichi Trainee; me field April O'Neil, Kunoichi Trainee; foe field Hill Giant; clash; foe life 18
+Bloodcrazed Paladin; me field Soul Warden; me hand Bloodcrazed Paladin + Murder; do Murder > Soul; do Bloodcrazed; Bloodcrazed Paladin is 2/2
+Felhide Spiritbinder; me field Felhide Spiritbinder + Mountain*2; foe field Serra Angel; attack; foe life 17; to foe main; to main ~ Yes ~ Serra; me tokens 1; to end; me tokens 0
+Focus Fire; foe field Craw Wurm; me field Hill Giant*2; me hand Focus Fire; to foe main; rich; to foe combat; wait; me life 20
+Shunt; me hand Shunt; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Shunt > Lava ~ Bob; foe life 15
+Kraken of the Straits; me field Kraken of the Straits + Island*4; foe field Hill Giant; clash; foe life 14
+Uncage the Menagerie; me lib Grizzly Bears + Silvercoat Lion + Hill Giant; do > 2 ~ Grizzly ~ Silvercoat; me hand 2
+Recall; me hand Recall + Forest*2; me grave Shock*2; do > 2 ~ Shock ~ Shock; me hand Shock 2; me exile Recall; me grave Forest 2
+End-Blaze Epiphany; foe field Hill Giant; me lib Shock + Forest*2; do > 3 > Hill ~ Shock; foe grave Hill Giant; me exile Forest 2; do Shock > Bob; foe life 18
+Soul Sear; foe field Darksteel Myr; do > Darksteel; foe grave Darksteel Myr
+Aspirant's Ascent; me field Hill Giant; do > Hill; Hill Giant is 4/6; Hill Giant has Flying; attack; foe life 16
+Merieke Ri Berit; me field Merieke Ri Berit; foe field Serra Angel; me hand Murder; do {T} > Serra; me field Serra Angel; do Murder > Merieke; foe grave Serra Angel
+Ajani Vengeant; me field Ajani Vengeant; do [−2] > Bob; foe life 17; me life 23
+Ajani Vengeant; me field Ajani Vengeant; foe field Hill Giant; me hand Downpour; do Downpour > Hill; do [+1] > Hill; to foe main; Hill Giant tapped; to foe main; Hill Giant untapped
+Sigrid, God-Favored; me hand Sigrid, God-Favored; foe field Hill Giant; to foe main; rich; attack ~ No; me life 17
+Murder Investigation; me field Hill Giant; me hand Murder Investigation + Murder; do Murder Investigation > Hill; do Murder > Hill; me tokens 3
+Boldwyr Intimidator; me field Boldwyr Intimidator; foe field Hill Giant; do {R} > Hill; Hill Giant is Coward; clash; foe life 15
+Righteous Confluence; do > Knight > Knight > life; me tokens 2; me life 25
+Orzhov Charm; foe field Hill Giant; do > Destroy > Hill; foe grave Hill Giant; me life 17
+Orzhov Charm; me grave Soul Warden; do > graveyard > Soul; me field Soul Warden
+Tempted by the Oriq; foe field Grizzly Bears; do > Grizzly; me field Grizzly Bears
+Sharktocrab; me field Sharktocrab; foe field Hill Giant; do {2}{G}{U} ~ Hill; Sharktocrab is 5/5; Hill Giant tapped; to foe main; Hill Giant tapped
+Honor the God-Pharaoh; me hand Honor the God-Pharaoh + Forest; do Honor ~ Forest; me hand 2; me tokens 1; me grave Forest
+Reign of the Pit; me field Hill Giant; foe field Serra Angel; do; me tokens 1; Demon Token is 7/7
+Silumgar's Command; foe field Forest + Hill Giant; do > Return & -3/-3 > Forest > Hill; foe hand Forest; foe grave Hill Giant
+Hero of Bretagard; me field Hero of Bretagard; me hand Swords to Plowshares; foe field Hill Giant; do Swords > Hill; Hero of Bretagard is 2/2
+Deadly Embrace; foe field Hill Giant; do > Hill; foe grave Hill Giant; me hand 1
+Nantuko Cultivator; me hand Nantuko Cultivator + Forest*3; do Nantuko ~ Forest ~ Forest; Nantuko Cultivator is 5/5; me hand 3
+Champion of Rhonas; me field Champion of Rhonas; me hand Serra Angel; attack ~ Yes ~ Serra; me field Serra Angel; to foe main; to main; Champion of Rhonas tapped
+Morgul-Knife Wound; foe field Hill Giant; do > Hill; Hill Giant is 0/3; to foe main ~ Yes; foe life 18; foe field Hill Giant
+Morgul-Knife Wound; foe field Hill Giant; do > Hill; to foe main ~ No; foe life 20; foe exile Hill Giant
+Campus Renovation; me grave Bonesplitter; me lib Shock*2; do > Bonesplitter; me field Bonesplitter; me exile Shock 2; do Shock > Bob; foe life 18
+Purphoros's Intervention; do > 4 > Create; me tokens 1; attack; foe life 16; to end; me tokens 0
+Purphoros's Intervention; foe field Craw Wurm; do > 2 > twice > Craw; foe grave Craw Wurm
+Constable of the Realm; me field Constable of the Realm; foe field Gilded Lotus; attack ~ Gilded; Constable of the Realm is 5/5; foe exile Gilded Lotus; foe life 17
+Ultros, Obnoxious Octopus; me field Ultros, Obnoxious Octopus; me hand Shock + Lava Axe; foe field Hill Giant; do Shock > Bob; Hill Giant untapped; do Lava > Bob ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1; Ultros, Obnoxious Octopus is 2/1
+Nevermore; me hand Nevermore + Shock; do Nevermore ~ Shock; cannot Shock
+Demonic Bargain; me lib Shock + Forest*13; do ~ Shock; me exile Forest 13; me hand Shock
+Jace's Mindseeker; foe lib Lava Axe; do ~ Lava ~ Yes ~ Bob; foe life 15
+Kaya, Spirits' Justice; me field Kaya, Spirits' Justice; do [+1]; me tokens 1; Spirit Token has Flying
+Kaya, Spirits' Justice; me field Kaya, Spirits' Justice + Hill Giant; foe field Serra Angel; do [−2] > Hill > Serra; me exile Hill Giant; foe exile Serra Angel
+Golden Ratio; me field Hill Giant*2 + Soul Warden + Craw Wurm; do; me hand 3
+Kasla, the Broken Halo; me field Kasla, the Broken Halo; me hand Stoke the Flames + Shock; do Shock > Bob; me hand 1; do Stoke > Bob; me hand 1
+Callous Dismissal; foe field Hill Giant; do > Hill; foe hand Hill Giant; me tokens 1
+Ill-Gotten Gains; me hand Ill-Gotten Gains + Shock*2; foe hand Forest; do ~ Shock ~ Shock ~ Forest; me hand Shock 2; foe hand Forest; me exile Ill-Gotten Gains
+Absorb Identity; me field Mistform Ultimus; foe field Serra Angel; do > Serra ~ Yes; foe hand Serra Angel; Mistform Ultimus is 4/4; Mistform Ultimus has Flying
+Nature's Embrace; me field Hill Giant; do > Hill; Hill Giant is 5/5
+Nature's Embrace; poor; me field Forest*4; me hand Nature's Embrace + Serra Angel; do Nature's > Forest; me field Nature's Embrace
+Judgment Bolt; me field Bonesplitter*2; foe field Craw Wurm; do > Craw; foe grave Craw Wurm; foe life 18
+Cranial Archive; me field Cranial Archive; foe grave Shock*3; do {2} > Bob; foe grave 0; me hand 1; me exile Cranial Archive
+Ichthyomorphosis; foe field Serra Angel; do > Serra; Serra Angel is 0/1; Serra Angel lacks Flying; Serra Angel is Fish; Serra Angel is blue
+Coordinated Clobbering; me field Hill Giant*2; foe field Craw Wurm; do > Hill & Hill > Craw; foe grave Craw Wurm; Hill Giant tapped
+Robe of Mirrors; me field Hill Giant; me hand Robe of Mirrors + Giant Growth; do Robe > Hill; cannot Giant Growth
+Explorer's Cache; me field Hill Giant; do; Explorer's Cache counters P1P1 2; to foe main; to main; rich; do {T} > Hill; Hill Giant is 4/4; Explorer's Cache counters P1P1 1
+Xenograft; me field Hill Giant; do ~ Goblin; Hill Giant is Goblin; Hill Giant is Giant
+Oath of Chandra; foe field Hill Giant; me hand Oath of Chandra + Jace Beleren; do Oath ~ Hill; foe grave Hill Giant; do Jace; to end; foe life 18
+Waxing Moon; me field Hill Giant; do; Hill Giant has Trample
+Dockworker Drone; me field Hill Giant; me hand Dockworker Drone + Murder; do Dockworker; Dockworker Drone is 2/2; do Murder > Dockworker; Hill Giant is 4/4
+Jolly Gerbils; me field Jolly Gerbils; foe field Hill Giant; me hand Mind Spiral; do Mind > Yes > Ann > Hill; me hand 4
+Stormplain Detainment; foe field Bonesplitter; do ~ Bonesplitter; foe exile Bonesplitter
+Countermand; me hand Countermand; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Countermand > Hill; foe grave Hill Giant; foe grave Darksteel Relic 4
+Syr Elenora, the Discerning; me hand Syr Elenora, the Discerning + Forest*2; do Syr; Syr Elenora, the Discerning is 3/4
+Bane, Lord of Darkness; me field Bane, Lord of Darkness + Hill Giant; me hand Murder + Soul Warden; do Murder > Hill ~ Yes; me hand 2
+Bane, Lord of Darkness; me field Bane, Lord of Darkness + Hill Giant; me hand Murder + Soul Warden; do Murder > Hill ~ lesser ~ Soul; me field Soul Warden
+Mirkwood Channeler; me field Mirkwood Channeler + Llanowar Elves + Forest*3; to combat ~ Llanowar; Llanowar Elves is 4/4; Llanowar Elves has Trample
+General Tazri; me field Kazandu Blademaster; me lib Hagra Diabolist; do ~ Hagra; me hand Hagra Diabolist; do {W}{U}{B}{R}{G}; Kazandu Blademaster is 3/3; General Tazri is 4/5
+Arachnus Web; foe field Prodigal Sorcerer; do > Prodigal; to foe main; attack; me life 20; me field Arachnus Web
+Arachnus Web; foe field Craw Wurm; do > Craw; to end; me grave Arachnus Web
+Jace's Projection; me field Jace's Projection + Jace Beleren; me hand Divination; do Divination; Jace's Projection is 4/4; do {3}{U} > Jace Beleren; Jace Beleren counters LOYALTY 4
+Rakdos's Return; foe hand Shock*3; do > 2 > Bob; foe life 18; foe hand 1
+Phantom Nishoba; me hand Phantom Nishoba + Shock; do Phantom; Phantom Nishoba is 7/7; do Shock > Phantom; Phantom Nishoba is 6/6; Phantom Nishoba damage 0
+Urabrask's Forge; me field Urabrask's Forge; to combat; me tokens 1; attack; foe life 19; to end; me tokens 0; to foe main; to combat; attack; foe life 17
