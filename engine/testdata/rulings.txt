@@ -16503,3 +16503,79 @@ Worms of the Earth; me field Worms of the Earth + Forest; me hand Island; cannot
 Dormant Gomazoa; me hand Dormant Gomazoa + Shock; do Dormant; Dormant Gomazoa tapped; to foe main; to main; Dormant Gomazoa tapped; rich; do Shock > Ann ~ Yes; Dormant Gomazoa untapped
 Orcish Squatters; me field Orcish Squatters; foe field Forest; attack ~ Yes ~ Forest; me field Forest; foe life 20
 Song of Blood; me lib Hill Giant*2; me field Grizzly Bears; do; me lib 13; attack; foe life 16
+Arcum's Weathervane; me field Arcum's Weathervane*2 + Snow-Covered Forest + Island + Blood Crypt + Balduvian Frostwaker; do no longer > Snow; cannot Balduvian; cannot becomes snow > Blood; do becomes snow > Island; do {U} > Island; Island is 2/2
+Square Up; foe field Craw Wurm; do > Craw; Craw Wurm is 4/4; to foe main; Craw Wurm is 6/4
+Cache Raiders; me field Cache Raiders + Forest; to foe main; to main ~ Forest; me hand Forest; me field Cache Raiders
+The Wretched; me field The Wretched; foe field Siege Mastodon; clash; me field Siege Mastodon
+Ogre Jailbreaker; me field Ogre Jailbreaker; attack; foe life 20
+Ogre Jailbreaker; me field Ogre Jailbreaker + Boros Guildgate; attack; foe life 16
+Encroach; foe hand Forest + Blood Crypt; do > Bob; foe grave Blood Crypt; foe hand Forest
+Reaper of Flight Moonsilver; me field Reaper of Flight Moonsilver + Soul Warden; cannot acrifice
+Reaper of Flight Moonsilver; me field Reaper of Flight Moonsilver + Soul Warden; me grave Forest + Shock + Ornithopter + Divination; do acrifice; Reaper of Flight Moonsilver is 5/4
+Geistcatcher's Rig; foe field Serra Angel + Hill Giant; do ~ Serra ~ Yes; foe grave Serra Angel
+Scalpelexis; me field Scalpelexis; foe lib Forest + Shock + Hill Giant + Grizzly Bears + Shock*2 + Island + Swamp; attack; foe exile Shock 3; foe lib 15
+Gang of Elk; me field Gang of Elk; foe field Hill Giant; clash; Gang of Elk is 7/6; foe grave Hill Giant
+Hysterical Blindness; foe field Hill Giant; me field Grizzly Bears; do; Hill Giant is -1/3; Grizzly Bears is 2/2
+Second Thoughts; foe field Hill Giant; cannot Second
+Barrin's Spite; foe field Hill Giant + Craw Wurm; do > Hill > Craw ~ Hill; foe grave Hill Giant; foe hand Craw Wurm
+Deep-Sea Terror; me field Deep-Sea Terror; me grave Forest*6; attack; foe life 20
+Deep-Sea Terror; me field Deep-Sea Terror; me grave Forest*7; attack; foe life 14
+Chaotic Backlash; foe field Soul Warden + Merfolk Looter + Hill Giant + Glorious Anthem; do > Bob; foe life 14
+Weigh Down; me hand Weigh Down; foe field Hill Giant; cannot Weigh
+Weigh Down; me grave Grizzly Bears; foe field Hill Giant; do > Hill; foe grave Hill Giant; me exile Grizzly Bears
+Primal Plasma; do ~ 2/2; Primal Plasma is 2/2; Primal Plasma has Flying
+Primal Plasma; do ~ 1/6; Primal Plasma is 1/6; Primal Plasma has Defender
+Killer Instinct; me field Killer Instinct; me lib Hill Giant; to foe main; to main; me field Hill Giant; attack; foe life 17; to end; me grave Hill Giant
+Killer Instinct; me field Killer Instinct; me lib Shock; to foe main; to main; me hand Shock; me field Killer Instinct
+Pith Driller; foe field Soul Warden; do ~ Soul; foe grave Soul Warden
+Pith Driller; poor; me field Island*4; do ~ Pith; me life 18; Pith Driller is 1/3
+Scotty, Chief Engineer; me field Scotty, Chief Engineer + Ornithopter + Hill Giant; do Tap > Hill; Ornithopter tapped
+Rust; me field Icy Manipulator + Hill Giant; me hand Rust; push Icy Manipulator: > Hill; do Rust > Icy; Hill Giant untapped; Icy Manipulator tapped
+Clash of Realities; me field Clash of Realities; foe field Kami of Old Stone; me hand Siege Mastodon; do Siege ~ Yes ~ Kami; Kami of Old Stone damage 3
+Heckling Fiends; me field Heckling Fiends + Siege Mastodon; foe field Hill Giant; to foe main; wait; rich; do {2}{R} > Hill; to foe main2; me life 17
+Medicine Runner; me field Hill Giant; me hand Medicine Runner + Burst of Strength; do Burst > Hill; do Medicine ~ Hill ~ Yes; Hill Giant is 3/3
+Illusory Wrappings; foe field Craw Wurm; me hand Illusory Wrappings + Burst of Strength; do Illusory > Craw; Craw Wurm is 0/2; do Burst > Craw; Craw Wurm is 1/3
+Uncontrolled Infestation; me field Icy Manipulator; foe field Blood Crypt; do > Blood; foe field Blood Crypt; do Icy Manipulator: > Blood; foe grave Blood Crypt
+Uncontrolled Infestation; foe field Forest; cannot Uncontrolled
+Dark Nourishment; do > Bob; foe life 17; me life 23
+Gargantuan Gorilla; me field Gargantuan Gorilla; to foe main; to main; me life 13; me grave Gargantuan Gorilla
+Gargantuan Gorilla; me field Gargantuan Gorilla + Snow-Covered Forest; foe field Craw Wurm; to foe main; to main ~ Snow; Gargantuan Gorilla has Trample; do {T} > Craw; foe grave Craw Wurm; Gargantuan Gorilla damage 6
+Gargantuan Gorilla; me field Gargantuan Gorilla + Forest; to foe main; to main ~ Forest; Gargantuan Gorilla lacks Trample; me life 20
+Sprinting Warbrute; do (dash; attack; foe life 15; to end; me hand Sprinting Warbrute
+Krovikan Vampire; me field Krovikan Vampire; foe field Grizzly Bears; clash; foe grave Grizzly Bears; to end; me field Grizzly Bears
+Relic Runner; me field Relic Runner; foe field Craw Wurm; me hand Ornithopter; do Ornithopter; clash; foe life 18
+Watchful Automaton; me field Watchful Automaton; me lib Shock; do {2}{U} ~ Shock; me lib 16
+Halo Hunter; foe field Serra Angel; do ~ Serra; foe grave Serra Angel
+Veiled Serpent; me field Veiled Serpent; foe hand Ornithopter; to foe main; rich; foe do Ornithopter; Veiled Serpent is 4/4; Veiled Serpent is Serpent; to main; attack; foe life 20
+Veiled Serpent; do Cycling; me hand 1
+Lightning Surge; do > Bob; foe life 16
+Lightning Surge; me grave Forest*7; do > Bob; foe life 14
+Lightning Surge; me grave Lightning Surge + Forest*7; do Lightning > Bob; foe life 14; me exile Lightning Surge
+Neurok Replica; me field Neurok Replica; foe field Hill Giant; do {1}{U} > Hill; foe hand Hill Giant; me grave Neurok Replica
+Cragganwick Cremator; me hand Cragganwick Cremator + Craw Wurm; do Cragganwick ~ Bob; foe life 14; me grave Craw Wurm
+Cragganwick Cremator; me hand Cragganwick Cremator + Shock; do Cragganwick ~ Bob; foe life 20; me grave Shock
+Ember Gale; me field Hill Giant; foe field Soul Warden + Hill Giant; do > Bob; foe grave Soul Warden; attack; foe life 17
+Dune Diviner; me field Dune Diviner + Desert; do {1}; me life 21; Desert tapped
+Kavu Monarch; me field Kavu Monarch; me hand Kavu Titan; do Kavu > No; Kavu Monarch is 4/4; Kavu Titan has Trample
+Graveyard Shovel; me field Graveyard Shovel; foe grave Hill Giant; do {2} > Bob; foe exile Hill Giant; me life 22
+Guerrilla Tactics; do > Bob; foe life 18
+Guerrilla Tactics; me hand Guerrilla Tactics; foe hand Mind Ravel; to foe main; rich; foe do Mind Ravel > Ann ~ Bob; foe life 16
+Relic Ward; me field Gilded Lotus; me hand Relic Ward + Disenchant; do Relic > Gilded; cannot Disenchant > Gilded
+Form of the Dinosaur; foe field Craw Wurm; do; me life 15; to foe main; to main ~ Craw; me life 9; foe grave Craw Wurm
+Spiteful Blow; foe field Hill Giant + Forest; do > Hill > Forest; foe grave Hill Giant; foe grave Forest
+Emissary of the Sleepless; foe field Soul Warden; me hand Emissary of the Sleepless + Shock; do Shock > Soul; do Emissary; me tokens 1
+Emissary of the Sleepless; do; me tokens 0
+Elite Headhunter; me field Elite Headhunter + Ornithopter; foe field Grizzly Bears; do {BR}{BR}{BR} > Grizzly; foe grave Grizzly Bears; me grave Ornithopter
+Forgotten Lore; me grave Shock + Forest; do > Bob ~ No; me hand 1
+Forgotten Lore; me grave Shock + Forest; do > Bob ~ Shock ~ Yes; me hand 1
+Cyclone Sire; me field Cyclone Sire + Forest; me hand Murder; do Murder > Cyclone ~ Forest ~ Yes; Forest is 3/3; Forest has Haste; Forest is Land
+Petrified Wood-Kin; me hand Petrified Wood-Kin + Shock*2; do Shock > Bob; do Petrified; Petrified Wood-Kin is 5/5; cannot Shock > Petrified
+Yarok's Wavecrasher; me field Soul Warden; do; me hand Soul Warden
+Yarok's Wavecrasher; do; me field Yarok's Wavecrasher
+Shifty Doppelganger; me field Shifty Doppelganger; me hand Craw Wurm; do {3}{U} ~ Yes ~ Craw; attack; foe life 14; to end; me grave Craw Wurm; me field Shifty Doppelganger
+Poisonbelly Ogre; me field Poisonbelly Ogre; me hand Hill Giant; do Hill; me life 19; foe life 20
+Deeproot Warrior; me field Deeproot Warrior; foe field Hill Giant; clash; foe grave Hill Giant
+Dance of the Skywise; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Flying; Hill Giant is blue; Hill Giant is Dragon; Hill Giant is Illusion; to foe main; Hill Giant is 3/3
+Psychic Theft; foe hand Shock + Hill Giant; do > Bob; foe exile Shock; do Shock > Bob; foe life 18
+Psychic Theft; foe hand Shock + Hill Giant; do > Bob; foe exile Shock; to end; foe hand 2
+Benalish Missionary; me field Benalish Missionary; foe field Hill Giant; to foe main; cannot {1}{W}
