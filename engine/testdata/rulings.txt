@@ -15833,3 +15833,85 @@ Commander Raffi Musiker; foe grave Shock; do ~ xile ~ Shock; foe exile Shock; me
 Commander Raffi Musiker; do ~ nvestigate; me tokens 1; me life 18
 Blood Age General; me field Blood Age General; do {T}; Blood Age General is 2/2
 Murk Strider; me hand Murk Strider + Swords to Plowshares; foe field Hill Giant + Soul Warden; do Swords > Soul; do Murk ~ Yes ~ Hill ~ Soul; foe grave Soul Warden; foe hand Hill Giant
+Ghitu Amplifier; foe field Hill Giant; me hand Ghitu Amplifier + Shock; do Ghitu > Yes ~ Hill; foe hand Hill Giant; do Shock > Bob; Ghitu Amplifier is 3/2
+Esper Sojourners; foe field Hill Giant; do Cycling ~ Yes ~ Hill ~ Tap; Hill Giant tapped; me hand 1
+Spirit Mirror; me field Spirit Mirror; to foe main; to main; me tokens 1; do {0} > Reflection; me tokens 0
+Runeforge Champion; poor; me field Runeforge Champion + Plains; me hand Rune of Flight; do (for > Runeforge; me field Rune of Flight; me hand 1
+Runeforge Champion; me lib Rune of Flight; do ~ Yes ~ Rune; me hand Rune of Flight
+Nobody; me field Ornithopter; do ~ Ornithopter; me hand Ornithopter
+Warped Physique; me hand Warped Physique + Shock*3; foe field Ogre Resister; do > Ogre; foe grave Ogre Resister
+Warped Physique; me hand Warped Physique + Shock*2; foe field Ogre Resister; do > Ogre; Ogre Resister is 6/1
+Primordial Ooze; me field Primordial Ooze + Forest; to foe main; to main ~ Yes; Primordial Ooze is 2/2; me life 20; Primordial Ooze untapped
+Primordial Ooze; me field Primordial Ooze; to foe main; to main; Primordial Ooze is 2/2; me life 19; Primordial Ooze tapped
+Thran Lens; me field Thran Lens + Hill Giant; foe field Forest; Hill Giant lacks Flying; foe field Forest
+Gemini Engine; me field Gemini Engine; attack; foe life 14; me tokens 0
+Basalt Golem; me field Basalt Golem; foe field Grizzly Bears; clash; foe grave Grizzly Bears; foe tokens 1; Wall Token is 0/2; Wall Token has Defender
+Goblin Grenadiers; me field Goblin Grenadiers; foe field Hill Giant + Forest; attack ~ Yes ~ Hill ~ Forest; foe grave Hill Giant; foe grave Forest; me grave Goblin Grenadiers
+Nested Ghoul; me field Nested Ghoul; me hand Shock; do Shock > Nested; me tokens 1; me grave Nested Ghoul
+Goblin Turncoat; me field Goblin Turncoat + Goblin Piker; me hand Murder; do Goblin Turncoat: ~ Piker; do Murder > Turncoat; me field Goblin Turncoat; Goblin Turncoat tapped
+Goblin Researcher; me lib Shock; do; me exile Shock; cannot Shock; to foe main; to main; attack; rich; do Shock > Bob; foe life 15
+Battering Wurm; me hand Battering Wurm + Shock; do Shock > Bob; do Battering; Battering Wurm is 5/4
+Battering Wurm; me field Battering Wurm; foe field Hill Giant; attack ~ Hill; foe life 16
+Abomination; me field Abomination; foe field Grizzly Bears; clash; foe grave Grizzly Bears
+Dubious Challenge; me lib Hill Giant + Craw Wurm; do > Bob ~ Hill ~ Craw; me field Craw Wurm; foe field Hill Giant
+Pious Interdiction; foe field Hill Giant; do > Hill; me life 22; to foe main; attack; me life 22
+Pah-Wraith; me field Pah-Wraith + Forest*2 + Island; attack; foe life 14
+Tidewalker; me field Island*3; do; Tidewalker is 3/3; to foe main; to main; Tidewalker is 2/2
+Tidewalker; do; me grave Tidewalker
+Zodiac Dragon; me field Zodiac Dragon; me hand Murder; do Murder > Zodiac ~ Yes; me hand Zodiac Dragon
+Person of Interest; do; me tokens 1; Person of Interest has Menace; Detective Token is 2/2
+Stirring Honormancer; me field Soul Warden; me lib Shock + Forest; do ~ Shock; me hand Shock; me grave Forest; me lib 15
+Brine Giant; poor; me field Glorious Anthem*2 + Island*5; do; me field Brine Giant
+Null Chamber; me hand Null Chamber + Shock; foe field Hill Giant; do ~ Shock; cannot Shock; cannot Null
+Cliffrunner Behemoth; me field Cliffrunner Behemoth; Cliffrunner Behemoth lacks Haste; Cliffrunner Behemoth lacks Lifelink
+Cliffrunner Behemoth; me field Cliffrunner Behemoth + Hill Giant + Soul Warden; Cliffrunner Behemoth has Haste; Cliffrunner Behemoth has Lifelink
+Silent Assassin; me field Silent Assassin; cannot {3}{B}
+Shapeshifter's Marrow; me field Shapeshifter's Marrow; foe lib Craw Wurm; to foe main; foe grave Craw Wurm; Shapeshifter's Marrow is 6/4
+Shapeshifter's Marrow; me field Shapeshifter's Marrow; foe lib Shock; to foe main; foe hand Shock; Shapeshifter's Marrow is Enchantment
+Corpse Traders; me field Corpse Traders; foe hand Shock + Forest; do {2}{B} ~ Shock ~ Corpse; foe grave Shock; foe hand 1
+Benjamin Sisko, Besieged; me field Benjamin Sisko, Besieged; me lib Hill Giant + Forest; do Forest; me field Forest; do Hill; me field Hill Giant
+Auriok Edgewright; me field Auriok Edgewright + Ornithopter*3; Auriok Edgewright has Double Strike; attack; foe life 16
+Phyrexian Infiltrator; me field Phyrexian Infiltrator; foe field Craw Wurm; do {2}{U}{U} > Craw; me field Craw Wurm; foe field Phyrexian Infiltrator
+Chieftain en-Dal; me field Chieftain en-Dal + Hill Giant; attack; Hill Giant has First Strike; Chieftain en-Dal has First Strike
+Peace and Quiet; foe field Glorious Anthem; cannot Peace
+Peace and Quiet; foe field Glorious Anthem + Pacifism; cannot Peace
+Brass Man; me field Brass Man + Forest*2; attack; to foe main; to main ~ No; Brass Man tapped; to foe main; to main ~ Yes; Brass Man untapped
+Weatherseed Totem; me field Weatherseed Totem; me hand Murder; do {2}{G}{G}{G}; Weatherseed Totem is 5/3; do Murder > Weatherseed; me hand Weatherseed Totem
+Weatherseed Totem; me field Weatherseed Totem; me hand Disenchant; do Disenchant > Weatherseed; me grave Weatherseed Totem
+Warden of the First Tree; me field Warden of the First Tree; do {1}; Warden of the First Tree is 3/3; Warden of the First Tree is Warrior; do {2}; Warden of the First Tree has Trample; Warden of the First Tree has Lifelink; do {3}; Warden of the First Tree is 8/8
+Vitu-Ghazi Inspector; me grave Craw Wurm; do > Yes ~ Vitu ~ Craw; Vitu-Ghazi Inspector is 2/4; me life 22; me exile Craw Wurm
+Vitu-Ghazi Inspector; do; Vitu-Ghazi Inspector is 1/3; me life 20
+Horde Ambusher; me field Horde Ambusher; foe field Hill Giant; to foe main; clash; me life 19
+Horde Ambusher; me hand Horde Ambusher + Shock; foe field Hill Giant; do Horde Ambusher (face down); do Turn ~ Hill ~ Shock; Horde Ambusher is 2/2; me hand Shock
+Lunar Avenger; do; Lunar Avenger is 7/7; do emove ~ lying; Lunar Avenger has Flying; Lunar Avenger is 6/6
+Tormentor's Trident; me field Tormentor's Trident + Hill Giant; do Equip > Hill; Hill Giant is 6/3; attack; foe life 14
+Teller of Tales; me field Teller of Tales; foe field Hill Giant; me hand Kami of Old Stone + Shock; do Kami ~ Hill ~ Yes; Hill Giant tapped
+Kheru Dreadmaw; me field Kheru Dreadmaw + Siege Mastodon; do {1}{G} ~ Siege; me life 25
+Jhessian Balmgiver; me field Jhessian Balmgiver + Hill Giant; foe field Craw Wurm; do {T}: Target > Hill; attack ~ Hill ~ Craw; foe life 17
+Jhessian Balmgiver; me field Jhessian Balmgiver; me hand Shock; do {T}: Prevent > Ann; do Shock > Ann; me life 19
+Rakdos Roustabout; me field Rakdos Roustabout; foe field Siege Mastodon; clash; foe life 19
+Enemy of Enlightenment; me field Enemy of Enlightenment; foe hand Shock*2; me hand Forest; Enemy of Enlightenment is 3/3; to foe main; to main ~ Forest ~ Shock; me grave Forest; foe grave Shock; Enemy of Enlightenment is 3/3
+Searing Meditation; me field Searing Meditation + Forest*2; me hand Chaplain's Blessing; do Chaplain ~ Yes ~ Bob; foe life 18
+Castaway's Despair; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Aku Djinn; me field Aku Djinn; foe field Hill Giant + Grizzly Bears; to foe main; to main; Hill Giant is 4/4; Grizzly Bears is 3/3; Aku Djinn is 5/6
+Thalakos Drifters; me field Thalakos Drifters; foe field Hill Giant; me hand Shock; do iscard ~ Shock; attack; foe life 17
+Razorgrass Invoker; me field Razorgrass Invoker + Soul Warden; do {8} > Soul; Razorgrass Invoker is 7/6; Soul Warden is 4/4
+Razorgrass Invoker; me field Razorgrass Invoker; do {8}; Razorgrass Invoker is 7/6
+Rumbling Ruin; me field Hill Giant; me hand Rumbling Ruin + Burst of Strength*3; foe field Ogre Resister + Grizzly Bears; do Burst > Hill; do Burst > Hill; do Rumbling; attack ~ Grizzly; foe life 15
+Gangrenous Zombies; me field Gangrenous Zombies; foe field Soul Warden + Hill Giant; do {T}; foe grave Soul Warden; Hill Giant damage 1; me life 19; foe life 19
+Gangrenous Zombies; me field Gangrenous Zombies + Snow-Covered Swamp; foe field Grizzly Bears; do {T}; foe grave Grizzly Bears; me life 18; foe life 18
+Rank Officer; me hand Rank Officer + Shock; do Rank ~ Yes ~ Shock; me tokens 1
+Rank Officer; me field Rank Officer; me grave Hill Giant; do {1}{B} ~ Hill; foe life 18; me exile Hill Giant
+Mouser Mark III; me field Mouser Mark III; attack; foe life 20
+Mouser Mark III; me field Mouser Mark III + Gilded Lotus; attack; foe life 18
+Moodmark Painter; me field Hill Giant; me grave Grizzly Bears*2; do ~ Hill; Hill Giant is 5/3; Hill Giant has Menace
+Frightful Delusion; me field Forest*3; me hand Frightful Delusion + Hill Giant + Shock; push Hill; do Frightful > Hill ~ Yes ~ Shock; me field Hill Giant; me grave Shock
+Frightful Delusion; me hand Frightful Delusion + Hill Giant + Shock; push Hill; do Frightful > Hill ~ No ~ Shock; me grave Hill Giant; me grave Shock
+Quest for the Gemblades; me field Quest for the Gemblades + Craw Wurm; foe field Hill Giant; clash; Quest for the Gemblades counters QUEST 1; do emove > Craw; Craw Wurm is 10/8; me grave Quest for the Gemblades
+Seeds of Strength; me field Hill Giant + Soul Warden; do > Hill > Hill > Soul; Hill Giant is 5/5; Soul Warden is 2/2
+Skophos Maze-Warden; me field Skophos Maze-Warden; do {1}; Skophos Maze-Warden is 4/3
+Inferno Trap; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Get the Point; foe field Hill Giant; do > Hill; foe grave Hill Giant
+So Shiny; foe field Hill Giant; do > Hill; Hill Giant untapped
+So Shiny; foe field Hill Giant; me hand So Shiny + Goblin Scouts; do Goblin; do So > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+The Measure of a Man; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; to foe main; to main; me tokens 1; to foe main; to main; foe field Hill Giant; me life 22

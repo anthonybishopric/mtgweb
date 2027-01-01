@@ -96,8 +96,12 @@ func init() {
 				opts = g.cardNames(p, a.P.or("ValidCards", "Card"), rc)
 			}
 			if len(opts) > 0 {
-				g.note(rc.src).Name = opts[g.chooseN(p, "name", g.name(rc.src.I)+": name a card", rc.src, opts)]
-				g.event(Event{Mode: "Named", Card: refp(rc.src), Player: p, Text: g.notes(rc.src).Name})
+				name := opts[g.chooseN(p, "name", g.name(rc.src.I)+": name a card", rc.src, opts)]
+				g.event(Event{Mode: "Named", Card: refp(rc.src), Player: p, Text: name})
+				if was := g.notes(rc.src).Name; a.P["Defined"] == "ChosenPlayer" && was != "" && was != name { // one each
+					name = was + "\n" + name
+				}
+				g.note(rc.src).Name = name
 			}
 		}
 	})

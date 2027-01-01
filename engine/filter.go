@@ -337,7 +337,10 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 	case "ChosenColor":
 		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Colors&g.hue(rc) != 0 }, nil
 	case "NamedCard":
-		return func(g *Game, id int, rc *rctx) bool { return g.name(id) == g.nameChosen(rc) }, nil
+		return func(g *Game, id int, rc *rctx) bool {
+			n := g.nameChosen(rc)
+			return g.name(id) == n || strings.Contains(n, "\n") && slices.Contains(strings.Split(n, "\n"), g.name(id))
+		}, nil
 	case "HasCounters":
 		return card(func(_ *Game, c *Card, rc *rctx) bool {
 			has := c.Counters
