@@ -27,7 +27,8 @@ type Now struct {
 	KW    []string `json:"kw,omitempty"`
 	Sick  bool     `json:"sick,omitempty"`
 	Color uint8    `json:"col,omitempty"`
-	Name  string   `json:"name,omitempty"` // if it is not the one on the card
+	Name  string   `json:"name,omitempty"`  // if it is not the one on the card
+	Inten *int     `json:"inten,omitempty"` // its intensity, if it has one
 }
 
 // redact blanks every card that p may not see and has not seen. The cards offered in p's own
@@ -69,7 +70,7 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 		}
 		c.Seen &= 1 << p // what others know is a secret too
 		if c.Down != 0 && c.Down != p+1 && !show[i] {
-			c.Def, c.Art, c.Last, c.Side = "", "", nil, 0
+			c.Def, c.Art, c.Last, c.Side, c.Grow = "", "", nil, 0, 0
 			if !strings.HasPrefix(c.As, "facedown") {
 				c.As = ""
 			}
@@ -79,7 +80,7 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 			if c.Seen&(1<<p) != 0 {
 				continue // but p remembers it
 			}
-			c.Def, c.Art = "", ""
+			c.Def, c.Art, c.Grow = "", "", 0
 			for j := range n.Commanders { // or it would give away where one is
 				if n.Commanders[j].ID == i {
 					n.Commanders[j].ID = -1
@@ -126,6 +127,11 @@ func (g *Game) ViewFor(p int, known map[string]bool) *View {
 		if n := g.name(id); n != g.def(id).Name {
 			x := v.Now[id]
 			x.Name = n
+			v.Now[id] = x
+		}
+		if _, ok := g.def(id).kwArg("Starting intensity"); ok {
+			x, n := v.Now[id], g.amount(&rctx{src: g.ref(id), you: g.S.Cards[id].Ctrl, def: g.def(id)}, "Count$Intensity")
+			x.Inten = &n
 			v.Now[id] = x
 		}
 	}

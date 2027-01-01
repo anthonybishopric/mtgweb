@@ -211,6 +211,9 @@ func (g *Game) permissions(p, id int) (out []permission) {
 			!g.about(l, "Affected", g.ref(id)) || !g.staticOn(&l.rc, l.P) {
 			return false
 		}
+		if l.P.is("MayPlayDontGrantZonePermissions") && (c.Owner != p || c.Zone != Hand && c.Zone != CommandZone) {
+			return false // it only changes the cost
+		}
 		if l.P.has("MayPlayPlayer") && c.Owner != p {
 			return false
 		}

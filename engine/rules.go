@@ -569,9 +569,14 @@ func (g *Game) trigger(e Event) {
 			}
 		}
 	}
-	for i := range s.Effects { // an ability that a card in exile was given
-		if x := &s.Effects[i]; x.Ref.K == "c" && len(x.Grants) > 0 && s.Cards[x.Ref.I].Zone == Exile && s.Cards[x.Ref.I].Z == x.Ref.Z {
-			check(x.Ref, false, "Exile")
+	for i := range s.Effects { // an ability that a card elsewhere was given
+		x := &s.Effects[i]
+		if x.Ref.K != "c" || len(x.Grants) == 0 || s.Cards[x.Ref.I].Z != x.Ref.Z {
+			continue
+		}
+		switch s.Cards[x.Ref.I].Zone {
+		case Exile, Hand, Graveyard:
+			check(x.Ref, false, "elsewhere")
 		}
 	}
 	for _, l := range slices.Clone(s.Lasting) {
@@ -1044,13 +1049,20 @@ func (g *Game) shuffle(p int) {
 	// Card contents move between the library's slots, so an id seen before the
 	// shuffle says nothing about where that card is now.
 	l := g.S.Players[p].Library
+	if g.mixed == nil {
+		g.mixed = map[int]string{}
+	}
 	for _, id := range l {
 		g.S.Cards[id].Seen = 0
+		if _, ok := g.mixed[id]; !ok && g.now != nil {
+			g.mixed[id] = g.S.Cards[id].Def
+		}
 	}
 	for i := len(l) - 1; i > 0; i-- {
 		j := g.S.rand(i + 1)
 		a, b := &g.S.Cards[l[i]], &g.S.Cards[l[j]]
 		a.Def, b.Def, a.Art, b.Art = b.Def, a.Def, b.Art, a.Art
+		a.Grow, b.Grow = b.Grow, a.Grow
 		for k := range g.S.Effects {
 			if e := &g.S.Effects[k]; e.Until == "ever" && e.Ref == g.ref(l[i]) {
 				e.Ref = g.ref(l[j])

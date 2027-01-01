@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -335,6 +336,18 @@ func (g *Game) recompute() {
 		}
 		for _, x := range g.statics(&Chars{Extra: c.Extra, NoAbil: true}) {
 			l := live{x, rctx{src: g.ref(id), you: s.Cards[id].Ctrl, def: x.Def}, s.Cards[id].TS, id}
+			g.live = append(g.live, l)
+			if x.Mode == "Continuous" {
+				fresh = append(fresh, change{ts: l.ts, l: &l})
+			}
+		}
+	}
+	for _, id := range slices.Sorted(maps.Keys(g.off)) { // what a card elsewhere was given for good
+		for _, x := range g.statics(&Chars{Extra: g.ch[id].Extra, NoAbil: true}) {
+			if z := x.P["EffectZone"]; z == "" || !zoneIn(z, s.Cards[id].Zone) {
+				continue
+			}
+			l := live{x, rctx{src: g.ref(id), you: s.Cards[id].Owner, def: x.Def}, 0, id}
 			g.live = append(g.live, l)
 			if x.Mode == "Continuous" {
 				fresh = append(fresh, change{ts: l.ts, l: &l})

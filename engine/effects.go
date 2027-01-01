@@ -97,6 +97,9 @@ func (g *Game) copiedOver(e *Effect) bool {
 // copiedFrom is what a copy of r is: its definition, and the changes that r's own copy effect made.
 func (g *Game) copiedFrom(r Ref) (def string, fx []Effect) {
 	def = g.charsLast(r).Def
+	if was := g.mixed[r.I]; was != "" && g.S.Cards[r.I].Zone == Library {
+		def = was // it was shuffled away by what makes the copy
+	}
 	for _, e := range g.S.Effects {
 		if e.Copy && e.Ref == r && !g.copiedOver(&e) {
 			e.Until, e.Was, e.Over = "perm", nil, 0
@@ -622,10 +625,10 @@ func init() {
 	api("Animate", animate, func(g *Game, rc *rctx, a *Ability) {
 		ids := g.permanents(rc, a, "Self")
 		for _, r := range g.subjects(rc, a, "Self") { // a spell keeps what it is given when it becomes a permanent
-			if r.K != "c" || g.S.Cards[r.I].Z != r.Z {
+			if r.K != "c" || g.S.Cards[r.I].Z != r.Z && (a.P["Duration"] != "Perpetual" || g.onField(g.ref(r.I)) || !g.carried(rc, r)) {
 				continue
 			}
-			if z := g.S.Cards[r.I].Zone; z == StackZone || z == Exile && slices.ContainsFunc(names(a.P["Triggers"]), func(k string) bool {
+			if z := g.S.Cards[r.I].Zone; z != Battlefield && a.P["Duration"] == "Perpetual" || z == StackZone || z == Exile && slices.ContainsFunc(names(a.P["Triggers"]), func(k string) bool {
 				t := a.Def.trigger("V:" + k)
 				return t != nil && zoneIn(t.P["TriggerZones"], Exile)
 			}) {

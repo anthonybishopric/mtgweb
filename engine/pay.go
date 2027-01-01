@@ -180,8 +180,14 @@ func (g *Game) reflected(rc *rctx, a *Ability) (c uint8) {
 
 // bonus is the extra mana that "whenever this land is tapped for mana" abilities add.
 func (g *Game) bonus(p, id int, units []uint8) (out []uint8) {
+	g.eachBonus(p, id, units, func(rc *rctx, a *Ability) { out = append(out, g.makes(rc, a)...) })
+	return
+}
+
+// eachBonus goes through the triggers that add mana when a permanent is tapped for some.
+func (g *Game) eachBonus(p, id int, units []uint8, do func(rc *rctx, a *Ability)) {
 	if len(units) == 0 {
-		return nil
+		return
 	}
 	e := Event{Mode: "TapsForMana", Card: refp(g.ref(id)), Player: p}
 	for _, u := range units {
@@ -191,7 +197,7 @@ func (g *Game) bonus(p, id int, units []uint8) (out []uint8) {
 		if t.Mode == "TapsForMana" && addsMana(t) && g.eventOK(triggerModes[t.Mode].spec, t.P, &rc, &e) && g.presentOK(&rc, t.P) {
 			it := &Item{Trig: &e, Def: t.Def.Key, Src: rc.src, Ctrl: rc.you}
 			rc.it = it
-			out = append(out, g.makes(&rc, t.Def.Ability(t.Exec))...)
+			do(&rc, t.Def.Ability(t.Exec))
 		}
 	}
 	for _, x := range g.S.Field {
@@ -210,7 +216,6 @@ func (g *Game) bonus(p, id int, units []uint8) (out []uint8) {
 			look(rc.def.trigger(k), rc)
 		}
 	}
-	return
 }
 
 // addsMana reports whether a trigger is one that bonus has already counted.
@@ -852,6 +857,16 @@ func (g *Game) tapped(p, id int, units []uint8) {
 	e := Event{Mode: "TapsForMana", Card: refp(g.ref(id)), Player: p}
 	for _, u := range units {
 		e.N |= int(u &^ (snowMana | onlyPips))
+	}
+	var more []*Item // what such a trigger does besides adding mana
+	g.eachBonus(p, id, units, func(rc *rctx, a *Ability) {
+		if a.Sub != nil {
+			rc.it.Kind, rc.it.Parts = "trigger", flatten(a.Sub)
+			more = append(more, rc.it)
+		}
+	})
+	for _, it := range more {
+		g.runParts(it, 0)
 	}
 	g.trigger(e)
 }

@@ -728,3 +728,64 @@ Vanille, Cheerful l'Cie; me field Vanille, Cheerful l'Cie + Fang, Fearless l'Cie
 Helm of Chatzuk; me field Helm of Chatzuk + Hill Giant; do > Hill; Hill Giant has Banding
 Dire Wolves; me field Dire Wolves + Plains; Dire Wolves has Banding
 Urza's Avenger; me field Urza's Avenger; do ~ Banding; Urza's Avenger has Banding; Urza's Avenger is 3/3
+
+# X in one color, intensity, and cards that are changed for good wherever they are.
+Consume Spirit; do > 5 > Bob; foe life 15; me life 25
+Crypt Rats; me field Crypt Rats; foe field Hill Giant; do > 3; foe grave Hill Giant; me grave Crypt Rats; me life 17; foe life 17
+Drain Life; do > 5 > Bob; foe life 15; me life 25
+Drain Life; foe field Grizzly Bears; do > 5 > Grizzly; foe grave Grizzly Bears; me life 22
+Soul Burn; do > 3 > Bob; foe life 17
+Soul Burn; poor; me field Swamp*3 + Mountain*3; do > 3 > Bob; foe life 17; me life 22
+Crimson Hellkite; me field Crimson Hellkite; foe field Hill Giant; do > 3 > Hill; foe grave Hill Giant
+Atalya, Samite Master; me field Atalya, Samite Master; do > 4 > gain; me life 24
+Leyline Tyrant; me field Leyline Tyrant; me hand Murder; do Murder > Leyline ~ 4 ~ Bob; foe life 16
+Goblin Polka Band; me field Goblin Polka Band; foe field Goblin Piker + Hill Giant; do > 3; Goblin Piker tapped; Hill Giant tapped; to foe draw; Goblin Piker tapped; Hill Giant untapped; to draw; Goblin Polka Band tapped; to foe draw; Goblin Piker untapped
+Bellowsbreath Ogre; me field Bellowsbreath Ogre; attack ~ Bob; foe life 16; to foe draw; to draw; attack ~ Bob; foe life 11
+Static Discharge; me hand Static Discharge + Static Discharge; do > Bob; foe life 17; do > Bob; foe life 13
+Hymn to the Ages; me hand Hymn to the Ages*2; do; me hand 2; do; me hand 3
+Quickbeast Amulet; me field Quickbeast Amulet + Hill Giant; me hand Craw Wurm; do Craw; do Equip > Hill; Hill Giant is 9/9
+Awestruck Cygnet; me field Awestruck Cygnet; me hand Serra Angel*3; do Serra; do Serra; Awestruck Cygnet is 2/1; do Serra; Awestruck Cygnet is 4/4; Awestruck Cygnet has Flying
+Arek, False Goldwarden; me field Arek, False Goldwarden; me hand Hill Giant*2; do Hill; do Hill; do > Bob; foe life 18; me life 22
+Piece It Together; me hand Piece It Together*4; do; do; do; me hand 4; do
+Drix Interlacer; me field Drix Interlacer; me hand Mind Stone*2; do Mind Stone; do Mind Stone; do Interlacer; me hand 1
+Minthara of the Absolute; me field Minthara of the Absolute + Mind Stone; do sacrifice; me grave Mind Stone; Minthara of the Absolute is 3/4
+Teysa of the Ghost Council; do; me tokens 1; Teysa of the Ghost Council is 1/5
+Legion's Chant; me grave Grizzly Bears + Hill Giant; do ~ Grizzly; me field Grizzly Bears; me field Hill Giant 0
+Tome of the Infinite; me field Tome of the Infinite; do; me hand 1
+Vesuvan Mist; foe field Hill Giant; do > Yes > Hill; foe hand 1; me hand 1
+Vesuvan Mist; foe field Hill Giant; do > No > Hill; foe hand 1; me hand 0
+Vesuvan Mist; poor; me field Island*2 + Swamp + Mountain*6; foe field Craw Wurm; do > Yes > Craw; me hand 1; to foe draw; to main; do Craw; me field Craw Wurm
+The Keeper of Dark Pacts; me field The Keeper of Dark Pacts; to foe draw; to upkeep; pass; me life 19
+Chittering Skullspeaker; do; me hand 1; me life 19
+Jarsyl, Dark Age Scion; me field Jarsyl, Dark Age Scion; me grave Lightning Bolt; to combat ~ Lightning ~ Yes ~ Bob; foe life 17
+Runaway Growth; me field Forest; do > Forest; to foe draw; to draw; do Add {G}; me pool GG; to foe draw; to draw; do Add {G}; me pool GGG
+Barbflare Gremlin; poor; me field Barbflare Gremlin + Mountain*3; me hand Hill Giant; attack; do Hill; me life 18; me field Hill Giant
+Winter's Night; poor; me field Winter's Night + Snow-Covered Forest; do Add {G}; me pool GG; to foe draw; to draw; Snow-Covered Forest tapped
+Futurist Spellthief; foe hand Lightning Bolt; foe push Lightning > Ann; wait; do; me hand 1
+Bloodsprout Talisman; poor; me field Bloodsprout Talisman + Mountain*3; me hand Hill Giant; do ~ Hill; do Hill; me field Hill Giant
+Boareskyr Tollkeeper; foe hand Hill Giant; do ~ Hill; to foe main; rich; foe do Hill; Hill Giant tapped
+Consuming Oni; me field Consuming Oni; me hand Hill Giant; to foe draw; to main; rich; do Hill; me life 17; me field Hill Giant
+Nightclub Bouncer; foe field Hill Giant + Mountain*5; do ~ Hill; foe hand 1; to foe main; cannot Hill
+Paths of Tuinvale; poor; me field Swamp*2 + Island*2 + Mountain*3 + Hill Giant; do > target creature you control > Hill; me hand 1; do Hill; me field Hill Giant
+Assemble from Parts; me grave Grizzly Bears; do > Grizzly; do Shuffle; me tokens 1; to foe main; to main; attack; foe life 16
+Heir to Dragonfire; do reveal; do; Heir to Dragonfire has Flying
+Hinterland Chef; do; me hand 1
+Lumbering Lightshield; foe hand Hill Giant; do; foe hand 1
+Cogwork Progenitor; me field Cogwork Progenitor + Mind Stone; me lib Darksteel Relic; to foe upkeep ~ Yes ~ Mind; me hand 1; to main; do Relic; Darksteel Relic is 1/1
+Skyline Savior; me field Hill Giant; do ~ Hill; me hand 1; do Hill; Hill Giant is 4/4; Hill Giant has Flying
+Goblin Trapfinder; me field Goblin Trapfinder; me hand Murder; me lib Grizzly Bears; do Murder > Trapfinder; me hand 1; do Grizzly; Grizzly Bears has Haste; to foe draw; me grave Grizzly Bears
+Oglor, Devoted Assistant; me field Oglor, Devoted Assistant; me lib Grizzly Bears + Hill Giant; to foe draw; to draw ~ Hill; me grave Hill Giant
+Pull of the Mist Moon; foe field Hill Giant + Craw Wurm; me hand Mind Stone; do > Yes ~ Hill ~ Mind; do Mind ~ Craw; foe exile Craw Wurm; foe exile Hill Giant
+Woodland Investigation; me lib Forest; do ~ Forest; me hand 1; do Forest; do Draw; me hand 1; me grave Forest
+Veko, Death's Doorkeeper; poor; me field Veko, Death's Doorkeeper + Grizzly Bears + Swamp; me grave Craw Wurm; do Return > Craw ~ Grizzly; me hand 1; do Craw; Craw Wurm is 1/1
+Flames of Moradin; me field Mountain*5; foe field Mind Stone; do > Mind; me hand 1; do Mind; to foe draw; me grave Mind Stone
+Brokers' Safeguard; me field Hill Giant; do > Hill; Hill Giant counters SHIELD 1
+Kami of Mourning; me grave Grizzly Bears; me field Craw Wurm; me hand Murder; do ~ Grizzly; do Murder > Craw; me field Grizzly Bears; Grizzly Bears tapped
+Conductive Current; me hand Lightning Bolt; do ~ Lightning; do Lightning > Bob; foe life 15
+Wingbright Thief; foe hand Lightning Bolt; do ~ Lightning; to foe main; rich; foe do Lightning > Ann; me hand 1; me life 20
+Hydroponics Architect; me field Hydroponics Architect; me lib Forest; attack; to foe draw; to main; me hand 1; do Forest; me hand 1
+Second Little Pig; me field Second Little Pig; do; Second Little Pig is 4/4; Second Little Pig has Flying
+Patriar's Humiliation; me field Mind Stone; foe field Serra Angel; do > Serra; Serra Angel lacks Flying
+Housemeld; foe field Hill Giant; do > Hill; to foe draw; me field Hill Giant
+Mischievous Lookout; me field Mischievous Lookout; me grave Mind Stone; do Mind Stone; Mind Stone is 2/1
+Garruk, Wrath of the Wilds; poor; me field Garruk, Wrath of the Wilds + Mountain*3; me hand Hill Giant; do +1 ~ Hill; do Hill; Hill Giant is 4/4

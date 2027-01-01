@@ -669,6 +669,19 @@ func compileCount(arg string) *number {
 			}
 			return g.S.Cards[rc.src.I].Mutated
 		})
+	case "Intensity":
+		return set(func(g *Game, rc *rctx, _ *Player) int {
+			w, _ := g.def(rc.src.I).kwArg("Starting intensity")
+			n, _ := strconv.Atoi(w)
+			return n + g.S.Cards[rc.src.I].Grow
+		})
+	case "xColorPaid B": // of the mana for X; the card costs one more
+		return set(func(g *Game, rc *rctx, _ *Player) int {
+			if c := g.castOf(rc); c != nil {
+				return min(rc.it.X, max(0, c.Each[2]-1))
+			}
+			return 0
+		})
 	case "xPaid":
 		return set(func(g *Game, rc *rctx, _ *Player) int {
 			if rc.it != nil && (rc.it.Kind != "trigger" || rc.it.X > 0) {

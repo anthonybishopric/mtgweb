@@ -546,6 +546,25 @@ func init() {
 			}
 		}
 	})
+	api("Intensify", "Amount:num AllDefined:valid Defined:who", func(g *Game, rc *rctx, a *Ability) {
+		var ids []int
+		if f := a.P["AllDefined"]; f != "" {
+			for z := Library; z <= CommandZone; z++ {
+				ids = append(ids, g.matching(rc, f, z)...)
+			}
+		} else {
+			for _, r := range g.defined(rc, a.P.or("Defined", "Self")) {
+				if r.K == "c" {
+					ids = append(ids, r.I)
+				}
+			}
+		}
+		n := g.amount(rc, a.P.or("Amount", "1"))
+		for _, id := range ids {
+			g.S.Cards[id].Grow += n
+		}
+		g.touch()
+	})
 	api("StoreSVar", "SVar:text VarIs:num", func(g *Game, rc *rctx, a *Ability) { g.setVar(rc.src, a.P["SVar"], g.amount(rc, a.P["VarIs"])) })
 	api("Meld", "Name,Primary,Secondary,SecondaryType:text Tapped Attacking", (*Game).meld)
 	api("BecomeMonarch", "", func(g *Game, rc *rctx, a *Ability) {

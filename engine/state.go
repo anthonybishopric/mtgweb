@@ -104,6 +104,7 @@ type Card struct {
 	Guard   int    `json:"guard,omitempty"` // the player who protects this battle, plus one, if there are several to choose from
 	Parts   []int  `json:"parts,omitempty"` // the other cards that this permanent is made of, see merge.go
 	Mutated int    `json:"mut,omitempty"`
+	Grow    int    `json:"grow,omitempty"`  // by how much it has intensified, which lasts wherever it goes
 	Along   []Ref  `json:"along,omitempty"` // those that it was one permanent with, until one of them moves
 	Seen    uint8  `json:"seen,omitempty"`  // in a hand or library: the players who know it, as bits; see known.go
 }

@@ -66,7 +66,7 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 	If:cond PresentPlayer:who ResolvedLimit:num CheckDefinedPlayer:who UnlessResolveSubs:WhenPaid|WhenNotPaid TgtZone:zone PowerUp
 	ConditionPlayerTurn,ConditionOpponentTurn,ConditionFirstCombat,ActivationFirstCombat,ActivationAfterBlockers,Forecast ConditionPhases:phases ConditionManaSpent,ConditionManaNotSpent:pips
 	ConditionNotPresent:valid TargetsWithDefinedController:who TargetsForEachPlayer,TargetsWithSameController,TargetsWithDifferentControllers,TargetsWithDifferentNames,TargetsWithDifferentCMC
-	TargetsWithSameCreatureType,TargetsWithSameCardType MaxTotalTargetCMC,MaxTotalTargetPower:num TargetValidTargeting:valid Announce:X TargetsAtRandom TargetingPlayer:who ForgetOtherTargets CheckSecondSVar:num SecondSVarCompare:cmp DayTime:Neither|Day|Night|Not TargetType:sa Craft
+	TargetsWithSameCreatureType,TargetsWithSameCardType MaxTotalTargetCMC,MaxTotalTargetPower:num TargetValidTargeting:valid Announce:X TargetsAtRandom TargetingPlayer:who ForgetOtherTargets CheckSecondSVar:num SecondSVarCompare:cmp DayTime:Neither|Day|Night|Not TargetType:sa Craft XColor:hues XAnnounceTitle,AnnounceTitle:text
 	TargetsWithControllerProperty:cmcLECardsInGraveyard|powerLECardsInGraveyard`)
 
 // Validate lists every reason the engine cannot play a card faithfully. An empty
@@ -411,6 +411,10 @@ func (c *checker) value(kind, v string) {
 				c.bad("counter %s", k)
 			}
 		}
+	case "hues":
+		if _, ok := hues(v); !ok {
+			c.bad("colors %s", v)
+		}
 	case "pips":
 		if _, ok := ParseManaCost(v); !ok {
 			c.bad("mana %s", v)
@@ -591,7 +595,11 @@ func (d *CardDef) payX() bool {
 }
 
 func (c Cost) withX(x int) Cost {
-	c.Mana.Generic += x * c.Mana.X
+	if c.Mana.Hue != 0 {
+		c.Mana.Pips = append(slices.Clone(c.Mana.Pips), slices.Repeat([]uint8{c.Mana.Hue}, x*c.Mana.X)...)
+	} else {
+		c.Mana.Generic += x * c.Mana.X
+	}
 	c.Mana.X = 0
 	c.Parts = slices.Clone(c.Parts)
 	for i := range c.Parts {

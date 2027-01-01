@@ -34,7 +34,8 @@ type ManaCost struct {
 	Pips    []uint8
 	Two     []uint8 // one of these colours, or two of anything
 	X       int
-	None    bool // the card has no mana cost and cannot be cast for it
+	Hue     uint8 `json:",omitempty"` // the colours that X must be paid with, or 0 for any
+	None    bool  // the card has no mana cost and cannot be cast for it
 }
 
 func (m ManaCost) CMC() int { return m.Generic + len(m.Pips) + 2*len(m.Two) }
@@ -47,7 +48,7 @@ func (m ManaCost) Colors() (c uint8) {
 }
 
 func (m ManaCost) add(o ManaCost) ManaCost {
-	return ManaCost{Generic: m.Generic + o.Generic, X: m.X + o.X, Pips: append(append([]uint8{}, m.Pips...), o.Pips...), Two: append(append([]uint8{}, m.Two...), o.Two...)}
+	return ManaCost{Generic: m.Generic + o.Generic, X: m.X + o.X, Hue: m.Hue | o.Hue, Pips: append(append([]uint8{}, m.Pips...), o.Pips...), Two: append(append([]uint8{}, m.Two...), o.Two...)}
 }
 
 // parseManaSymbol parses one symbol of a Forge cost string into m.
@@ -304,4 +305,19 @@ func solveMana(cost ManaCost, pool [6]int, srcs []manaSource) (used []int, left 
 		}
 	}
 	return used, left, true
+}
+
+// hues reads a list of colors, such as Black,Red or R.
+func hues(s string) (c uint8, ok bool) {
+	for _, w := range names(s) {
+		k, known := colorNames[strings.ToLower(w)]
+		if i := strings.Index(manaLetters, w); !known && len(w) == 1 && i >= 0 {
+			k, known = 1<<i, true
+		}
+		if !known {
+			return 0, false
+		}
+		c |= k
+	}
+	return c, true
 }

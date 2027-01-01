@@ -676,11 +676,17 @@ func (g *Game) permanents(rc *rctx, a *Ability, def string) (out []int) {
 // returned reports whether a target was put onto the battlefield by an earlier
 // part of what is resolving, which can go on about it.
 func (g *Game) returned(rc *rctx, r Ref) bool {
-	if c := &g.S.Cards[r.I]; rc.it == nil || c.Zone != Battlefield || c.Z != r.Z+1 {
+	return g.S.Cards[r.I].Zone == Battlefield && g.carried(rc, r)
+}
+
+// carried is the same for any zone.
+func (g *Game) carried(rc *rctx, r Ref) bool {
+	c := &g.S.Cards[r.I]
+	if rc.it == nil || c.Z != r.Z+1 {
 		return false
 	}
 	for _, x := range rc.it.Parts[:min(rc.part, len(rc.it.Parts))] {
-		if a := g.rcDef(rc).Ability(x.Key); a != nil && a.API == "ChangeZone" && a.P["Destination"] == "Battlefield" && slices.Contains(x.Targets, r) {
+		if a := g.rcDef(rc).Ability(x.Key); a != nil && a.API == "ChangeZone" && zoneNames[a.P["Destination"]] == c.Zone && slices.Contains(x.Targets, r) {
 			return true
 		}
 	}

@@ -331,6 +331,15 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 	if n := p["ExtraTurnDelayedTrigger"]; n != "" && !strings.Contains(d.SVars[n], "Execute$") {
 		d.SVars[n] += " | Execute$ " + p["ExtraTurnDelayedTriggerExecute"]
 	}
+	if n := p["Announce"]; n != "" && n != "X" && d.SVars["X"] == "SVar$"+n { // X by another name
+		p["Announce"], d.SVars["X"], d.SVars[n] = "X", "Count$xPaid", "Count$xPaid"
+	}
+	if h, ok := hues(p["XColor"]); ok && h != 0 {
+		a.Cost.Mana.Hue = h
+		if a.Kind == "SP" {
+			d.Cost.Hue = h
+		}
+	}
 	d.follow(effects[a.API].spec, p, depth)
 	if s := p["SubAbility"]; s != "" {
 		a.Sub = d.subs["V:"+s]

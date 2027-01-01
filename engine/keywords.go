@@ -110,6 +110,9 @@ func (k KW) Names() (out []string) {
 
 // textKeywords are kept as text and read where they matter.
 func isTextKeyword(s string) bool {
+	if s == "Prismatic" { // see convert
+		return true
+	}
 	_, isLandwalk := landwalk(s)
 	_, isProt := protectionFrom(s)
 	if c, ok := strings.CutPrefix(s, lifeInstead); ok { // a player's, see forLife
@@ -333,7 +336,7 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 		return
 	}
 	switch name {
-	case "Enchant": // read directly by the casting code
+	case "Enchant", "Starting intensity": // read directly by the casting code, and by Count$Intensity
 	case "Assist", "DeckLimit", "CARDNAME can be your commander.", "You can't enter this dungeon unless you \"venture into Undercity.\"":
 		// Nothing to do: the other player would not help, and the rest is about decks.
 	case "Dungeon":

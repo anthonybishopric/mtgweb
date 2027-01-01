@@ -284,6 +284,7 @@ func (g *Game) convert(p int, m ManaCost, sp *spend) ManaCost {
 		x := act{id: sp.id, d: sp.d, a: sp.a, by: p, kind: ternary(sp.a == nil, "Spell", "Activated")}
 		return g.about(l, "ValidPlayer", PlayerRef(p)) && g.about(l, "ValidCard", g.ref(sp.id)) && (!l.P.has("ValidSA") || g.actOK(l.P["ValidSA"], x, &l.rc))
 	})
+	any = any || sp.a == nil && slices.Contains(g.Chars(sp.id).Text, "Prismatic")
 	any = any || sp.a != nil && sp.a.Def != nil && g.anyStatic("Continuous", func(l *live) bool { // for an ability it has from something else
 		return l.P.has("ManaConversion") && l.src == sp.id && l.rc.you == p && sp.a.Def.Key != g.defKey(sp.id)
 	})

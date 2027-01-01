@@ -11,7 +11,11 @@ import (
 func init() {
 	api("MakeCard", "Conjure RememberMade AtRandom Name,Names,DefinedName,Spellbook:text Zone:zone Amount,WithCounterNum:num WithCounter:counter", func(g *Game, rc *rctx, a *Ability) {
 		zone, n := zoneNames[a.P.or("Zone", "Library")], g.amount(rc, a.P.or("Amount", "1"))
-		for _, p := range g.players(rc, a, "You") {
+		ps := g.players(rc, a, "You")
+		if len(ps) == 0 && a.P.has("ValidTgts") && !a.P.has("DefinedPlayer") && !a.P.has("Defined") {
+			ps = []int{rc.you} // the target is what it copies
+		}
+		for _, p := range ps {
 			var names []string
 			switch {
 			case a.P["Name"] == "ChosenName":

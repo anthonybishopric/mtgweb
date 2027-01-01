@@ -93,6 +93,7 @@ type Game struct {
 	asCast   Cast            // and how it would be cast
 	paying   bool            // a cost, which is not an effect
 	busy     map[string]bool // the replacement effects being applied
+	mixed    map[int]string  // which cards these were before a library was shuffled in this step
 	now      *Item           // what is resolving
 	owed     *Item           // what is asking for a cost as it resolves
 	before   map[int]*Last   // what leaves together, as it was before any of it did
@@ -507,7 +508,7 @@ func (g *Game) SetFull(p int, on bool) {
 // step does one indivisible piece of the game.
 func (g *Game) step() {
 	s := g.S
-	g.now, g.owed, g.busy, g.asking, g.arrivals = nil, nil, nil, nil, nil
+	g.now, g.owed, g.busy, g.asking, g.arrivals, g.mixed = nil, nil, nil, nil, nil, nil
 	if s.Setup > 0 {
 		g.openingHand()
 		return

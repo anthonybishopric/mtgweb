@@ -104,3 +104,25 @@ func TestDealing(t *testing.T) {
 		t.Errorf("dead: %q", x)
 	}
 }
+
+// Only mana of the right color can pay for X in Consume Spirit.
+func TestColoredX(t *testing.T) {
+	for _, c := range []struct {
+		lands []string
+		most  int
+	}{{[]string{"Swamp", "Swamp", "Swamp", "Mountain", "Mountain", "Mountain"}, 2}, {[]string{"Swamp", "Mountain", "Mountain"}, 0}} {
+		g := table(t, side{hand: []string{"Consume Spirit"}, field: c.lands}, side{})
+		for i, o := range g.D.Options {
+			if o.Label == "Consume Spirit" {
+				if err := g.Submit(0, Answer{Picks: []int{i}}); err != nil {
+					t.Fatal(err)
+				}
+				break
+			}
+		}
+		if g.D.Why != "x" {
+			t.Fatal(g.D.Prompt)
+		}
+		want(t, "the most for X", g.D.Options[len(g.D.Options)-1].N, c.most)
+	}
+}
