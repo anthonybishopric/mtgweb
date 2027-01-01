@@ -130,6 +130,7 @@ func importCards(res, out string, art pictures, printed *scry.Tokens, top int) (
 	tokenScripts, cardScripts := scripts(filepath.Join(res, "tokenscripts")), scripts(filepath.Join(res, "cardsfolder"))
 	maps.Copy(tokenScripts, extraScripts("tokens"))
 	maps.Copy(cardScripts, extraScripts("cards"))
+	correct(cardScripts)
 	within := expand(cardScripts)
 	for n, s := range tokenScripts {
 		if d := parse(s); d != nil {

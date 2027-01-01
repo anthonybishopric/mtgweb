@@ -10822,3 +10822,88 @@ Aven Heartstabber; me field Aven Heartstabber; me grave Ornithopter + Shock + Gr
 Aven Heartstabber; me field Aven Heartstabber; me hand Murder; do Murder > Aven; me hand 1; me grave Darksteel Relic 2
 Pol Jamaar, Illusionist; me field Elite Vanguard*2; do ~ Soldier; me hand 2
 Rotating Fireplace; poor; me field Mountain*3; do; to foe main; to main; do Rotating Fireplace: Add; me pool C
+Delif's Cone; me field Delif's Cone + Hill Giant; do {T} > Hill; attack ~ Yes; me life 23; foe life 20
+Cooped Up; foe field Hill Giant; me hand Cooped Up; do > Hill; to foe main; attack; me life 20; to main; rich; do {2}{W}; foe exile Hill Giant
+Soot Imp; me field Soot Imp; me hand Shock + Murder; do Shock > Bob; me life 19; do Murder > Soot; me life 19
+Consulate Surveillance; foe field Hill Giant; do; to foe main; wait; do Pay ~ Hill; attack; me life 20
+Oath of Kaya; do ~ Bob; foe life 17; me life 23
+Oath of Kaya; me field Oath of Kaya + Chandra, Pyromaster; foe field Hill Giant; to foe main; attack ~ Chandra; foe life 18; me life 22
+Does Machines; me lib Bonesplitter*2; me hand Does Machines; do ~ Darksteel ~ Darksteel; me grave Darksteel Relic 2; do Level 2 ~ Bonesplitter ~ Bonesplitter; me hand Bonesplitter 2
+Galepowder Mage; me field Galepowder Mage; foe field Hill Giant; attack ~ Hill; foe exile Hill Giant; to end; foe field Hill Giant
+Xira, the Golden Sting; me field Xira, the Golden Sting; me hand Murder; foe field Hill Giant; attack ~ Hill; Hill Giant counters EGG 1; do Murder > Hill; me hand 1; me tokens 1
+Tomebound Lich; me hand Tomebound Lich + Forest; do ~ Forest; me grave Forest; me hand 1
+Izzet Chemister; me field Izzet Chemister; me grave Lava Axe; do {R} > Lava; me exile Lava Axe; to foe main; to main; rich; do {1}{R} ~ Lava ~ Bob; foe life 15
+Urborg Repossession; me grave Hill Giant + Forest; do > Yes > Hill > Forest; me hand 2; me life 22
+Urborg Repossession; me grave Hill Giant + Forest; do > No > Hill; me hand 1; me life 22
+Chandra's Pyrohelix; foe field Soul Warden; do > Soul & Bob; foe grave Soul Warden; foe life 19
+Rubblehulk; me field Rubblehulk + Forest*3; Rubblehulk is 3/3
+Firemind's Research; me field Firemind's Research; me hand Shock*2; do Shock > Bob; do Shock > Bob; Firemind's Research counters CHARGE 2; do {1}{U}; me hand 1; Firemind's Research counters CHARGE 0
+Rulik Mons, Warren Chief; me field Rulik Mons, Warren Chief; me lib Forest; attack ~ Yes ~ Forest; me field Forest; Forest tapped; me tokens 0
+Rulik Mons, Warren Chief; me field Rulik Mons, Warren Chief; me lib Shock; attack; me tokens 1
+Out Cold; foe field Hill Giant*2; do > Hill & Hill; Hill Giant tapped; Hill Giant counters STUN 1; me tokens 1
+June, Bounty Hunter; me field June, Bounty Hunter + Soul Warden; do {1} ~ Soul; me tokens 1; me grave Soul Warden
+Rush of Blood; me field Hill Giant; do > Hill; Hill Giant is 6/3
+Into the Wilds; me field Into the Wilds; me lib Forest; to foe main; to main ~ Yes ~ Forest; me field Forest
+Quicksilver Fountain; me field Quicksilver Fountain + Forest; foe field Mountain + Mountain; to foe main ~ Mountain; Mountain is Island; Mountain lacks Mountain
+Aura Blast; foe field High Noon; do > High; foe grave High Noon; me hand 1
+Eriette's Lullaby; foe field Hill Giant; me hand Eriette's Lullaby*2 + Downpour; cannot Eriette's; do Downpour > Hill; do Eriette's > Hill; foe grave Hill Giant; me life 22
+Cytoplast Manipulator; me hand Cytoplast Manipulator + Hill Giant; do Cytoplast; do Hill ~ Yes; Hill Giant is 4/4; Cytoplast Manipulator is 1/1
+Patron of the Orochi; me field Patron of the Orochi + Forest + Llanowar Elves; do Llanowar Elves: Add; do Patron; Llanowar Elves untapped; cannot Patron
+Patron of the Orochi; poor; me field Forest*6 + Coiled Tinviper; to foe main; cannot Patron
+Chronic Flooding; poor; foe field Forest; me field Island*2; do > Forest; to foe main; foe field Forest
+Veteran Guardmouse; me field Veteran Guardmouse; me hand Giant Growth; do Giant > Veteran; Veteran Guardmouse is 7/7; Veteran Guardmouse has First Strike
+Ruinous Rampage; do > each; foe life 17
+Ruinous Rampage; me field Bonesplitter; foe field Bonesplitter + Gilded Lotus; do > Exile; me exile Bonesplitter; foe exile Bonesplitter; foe field Gilded Lotus
+Thorncaster Sliver; me field Thorncaster Sliver + Metallic Sliver; attack ~ Bob ~ Bob; foe life 15
+Scorch Spitter; me field Scorch Spitter; attack; foe life 18
+Radagast, Wizard of Wilds; me field Radagast, Wizard of Wilds; me hand Lava Axe*2; do Lava > Bob ~ Beast; me tokens 1; Beast Token is 3/3
+Templar Knight; me field Templar Knight; attack; foe life 17; Templar Knight untapped
+Magosi, the Waterveil; me field Magosi, the Waterveil; do {U}; Magosi, the Waterveil counters EON 1; to foe main; to foe main; foe field 0
+Oath of Druids; me field Oath of Druids; foe field Hill Giant; me lib Serra Angel + Shock; to foe main; to main ~ Yes ~ Bob; me field Serra Angel; me grave Shock
+Morality Shift; me grave Shock*3; do; me lib 3; me grave Darksteel Relic 15
+Wurm's Tooth; me field Wurm's Tooth; me hand Grizzly Bears; do Grizzly ~ Yes; me life 21
+Markov Blademaster; me field Markov Blademaster; attack; foe life 17; Markov Blademaster is 3/3
+Chosen by Heliod; me field Hill Giant; do > Hill; Hill Giant is 3/5; me hand 1
+Wings of Velis Vel; me field Soul Warden; do > Soul; Soul Warden is 4/4; Soul Warden has Flying; Soul Warden is Goblin
+Ghost Ark; me field Ghost Ark + Hill Giant; me grave Ornithopter; do Crew ~ Hill; do {3} ; me field Ornithopter
+Dream Stalker; me field Forest; do ~ Forest; me hand Forest
+Hornswoggle; me hand Hornswoggle; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Hornswoggle > Hill; foe grave Hill Giant; me tokens 1
+Landroval, Horizon Witness; me field Landroval, Horizon Witness + Hill Giant; attack ~ Hill; Hill Giant has Flying
+Eutropia the Twice-Favored; me field Eutropia the Twice-Favored; me hand High Noon; do High ~ Eutropia; Eutropia the Twice-Favored is 3/3; Eutropia the Twice-Favored has Flying
+Jadelight Ranger; me lib Shock + Forest; do ~ No; me hand Forest; Jadelight Ranger is 3/2
+Captain Jean-Luc Picard; me field Captain Jean-Luc Picard; me hand Hill Giant; do Hill; me tokens 1; Hill Giant is 4/4; Captain Jean-Luc Picard is 2/3
+Vampire Scrivener; me field Vampire Scrivener; me hand Chaplain's Blessing + Shock; do Chaplain; Vampire Scrivener is 3/3; do Shock > Ann; Vampire Scrivener is 4/4
+Acolyte of Affliction; me lib Hill Giant + Shock; do ~ Hill; me hand Hill Giant; me grave Shock
+Arjun, the Shifting Flame; me field Arjun, the Shifting Flame; me hand Shock + Forest*3; do Shock > Bob; me hand 3; me hand Forest 0; foe life 18
+Lys Alana Scarblade; me field Lys Alana Scarblade; me hand Llanowar Elves; foe field Hill Giant; do {T} > Hill ~ Llanowar; Hill Giant is 2/2
+Practical Research; me hand Practical Research + Shock; do Practical ~ Shock; me hand 4; me grave Shock
+Slave of Bolas; foe field Hill Giant; do > Hill; attack; foe life 17; to end; foe grave Hill Giant
+Muzzio, Visionary Architect; me field Muzzio, Visionary Architect + Gilded Lotus; me lib Ornithopter; do {3}{U} ~ Ornithopter; me field Ornithopter
+Volrath, the Shapestealer; me field Volrath, the Shapestealer; foe field Serra Angel; to combat ~ Serra; Serra Angel is 3/3; do {1} > Serra; Volrath, the Shapestealer is 7/5; Volrath, the Shapestealer has Flying
+Selesnya Evangel; me field Selesnya Evangel + Hill Giant; do {1} ~ Hill; me tokens 1; Hill Giant tapped
+Aven Mimeomancer; me field Aven Mimeomancer + Craw Wurm; to foe main; to main ~ Craw ~ Yes; Craw Wurm is 3/1; Craw Wurm has Flying; to foe main; Craw Wurm is 3/1
+Supplant Form; foe field Hill Giant; do > Hill; foe hand Hill Giant; me tokens 1
+Thought Eater; me field Thought Eater; me hand Forest*6; to foe upkeep ~ Forest ~ Forest; me hand 4
+Predatory Impetus; me field Hill Giant; do > Hill; Hill Giant is 6/6
+Jeleva, Nephalia's Scourge; me lib Shock*4; foe lib Lava Axe*4; do; me exile Shock 4; foe exile Lava Axe 4; to foe main; to main; attack ~ Lava ~ Bob; foe life 14
+Plaguemaw Beast; me field Plaguemaw Beast + Soul Warden + Hill Giant; me hand Burst of Strength; do Burst > Hill; do {T} ~ Soul ~ Hill; Hill Giant is 5/5
+Capricious Sliver; me field Capricious Sliver; me lib Shock; attack; do Shock > Bob; foe life 15
+Galadhrim Bow; me field Hill Giant; do ~ Hill; Hill Giant is 4/5; Hill Giant has Reach
+Nazahn, Revered Bladesmith; me lib Bonesplitter; do ~ Bonesplitter; me hand Bonesplitter
+Nazahn, Revered Bladesmith; me lib Hammer of Nazahn; do ~ Hammer; me field Hammer of Nazahn
+Empyrial Armor; me field Hill Giant; me hand Empyrial Armor + Forest*3; do Empyrial > Hill; Hill Giant is 6/6
+Triumph of Saint Katherine; me field Triumph of Saint Katherine; me hand Murder; do Murder > Triumph; me grave Triumph of Saint Katherine 0; me lib 16
+Deliver Unto Evil; me grave Shock*2 + Forest*2; do > Shock & Shock & Forest & Forest ~ Shock ~ Shock; me hand 2; me grave 0
+Jadzia Dax, Living Legacy; me hand Jadzia Dax, Living Legacy; me field Hill Giant; do {2}{G} > Hill; Hill Giant is 5/5
+Jadzia Dax, Living Legacy; poor; me field Jadzia Dax, Living Legacy; to foe main; to main; Jadzia Dax, Living Legacy is 1/2
+Meticulous Excavation; me field Meticulous Excavation + Hill Giant; do {2}{W} > Hill; me hand Hill Giant
+Bone to Ash; me hand Bone to Ash; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Bone > Hill; foe grave Hill Giant; me hand 1
+Commune with Nature; me lib Hill Giant; do ~ Hill; me hand Hill Giant; me lib 15
+Quicksilver Dagger; me field Hill Giant; me hand Quicksilver Dagger; do > Hill; do {T} > Bob; foe life 19; me hand 1
+Mirrorweave; me field Hill Giant + Soul Warden; foe field Serra Angel; do > Soul; Hill Giant is 1/1; Serra Angel is 1/1; to foe main; Hill Giant is 3/3
+Sigil Tracer; me field Sigil Tracer + Prodigal Sorcerer; me hand Shock; push Shock > Bob; do {1}{U} > Shock ~ Yes ~ Bob ~ Sigil ~ Prodigal; foe life 16
+Dragonkin Berserker; me field Dragonkin Berserker; attack; do {4}{R}; me tokens 1; cannot {4}{R}
+Orah, Skyclave Hierophant; me field Orah, Skyclave Hierophant; me hand Murder; me grave Soul Warden; do Murder > Orah ~ Soul; me field Soul Warden
+Dragon's Claw; me field Dragon's Claw; me hand Shock; do Shock > Bob ~ Yes; me life 21
+Naga Vitalist; poor; me field Naga Vitalist + Mountain; me hand Goblin Piker; do Goblin; me field Goblin Piker
+Transmutation Font; me field Transmutation Font; do Create ~ Blood; to foe main; to main; do Create ~ Clue; to foe main; to main; rich; cannot {3}; do Create ~ Food; to foe main; to main; rich; do {3} ~ Blood ~ Clue ~ Food ~ Darksteel; me tokens 0; me field Darksteel Relic

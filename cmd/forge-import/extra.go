@@ -3,12 +3,13 @@ package main
 import (
 	"embed"
 	"io/fs"
+	"log"
 	"path"
 	"strings"
 )
 
-// Forge writes some cards as a change to another card's script, and lacks some
-// altogether. This file fills in both.
+// Forge writes some cards as a change to another card's script, lacks some
+// altogether, and has mistakes in others. This file sees to all three.
 
 // extra holds scripts written for this project: cards/ and tokens/ are like
 // Forge's folders, and pictures.txt has a line "picture rarity name" for cards
@@ -28,6 +29,26 @@ func extraScripts(dir string) map[string]string {
 		out[strings.TrimSuffix(f.Name(), ".txt")] = string(b)
 	}
 	return out
+}
+
+// correct applies fixes.txt.
+func correct(cards map[string]string) {
+	b, _ := extra.ReadFile("extra/fixes.txt")
+	at := map[string]string{}
+	for k, s := range cards {
+		at[nameIn(s)] = k
+	}
+	for _, l := range strings.Split(string(b), "\n") {
+		f := strings.SplitN(l, " | ", 3)
+		if len(f) != 3 || l[0] == '#' {
+			continue
+		}
+		if k := at[f[0]]; strings.Count(cards[k], f[1]) != 1 || strings.Contains(cards[k], f[2]) {
+			log.Printf("look at fixes.txt again: %s is not as it was", f[0])
+		} else {
+			cards[k] = strings.Replace(cards[k], f[1], f[2], 1)
+		}
+	}
 }
 
 // extraFacts reads pictures.txt into the pictures and rarities, where those are silent.
