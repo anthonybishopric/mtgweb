@@ -5469,3 +5469,67 @@ Calamity of the Titans; me hand Calamity of the Titans + Myr Enforcer; foe field
 Calamity of the Titans; me hand Calamity of the Titans + Hill Giant; cannot Calamity
 Quicksilver Gargantuan; foe field Tarmogoyf; me grave Shock; do ~ Yes ~ Tarmogoyf; Quicksilver Gargantuan is 7/7
 Thran Portal; poor; me field Thran Portal + Blood Moon; me hand Shock; do Shock > Bob; me life 20
+Deranged Assistant; poor; me field Deranged Assistant; me lib Shock; do Deranged Assistant:; me pool C; me grave Shock
+Crush Contraband; foe field Sol Ring + Furnace of Rath; do Crush > Exile target artifact & Exile target enchantment > Sol Ring > Furnace; foe exile Sol Ring; foe exile Furnace of Rath
+Crush Contraband; foe field Sol Ring + Furnace of Rath; me hand Crush Contraband + Disenchant; push Crush > Exile target artifact & Exile target enchantment > Sol Ring > Furnace; do Disenchant > Sol Ring; foe exile Furnace of Rath
+Song of Freyalise; me field Grizzly Bears; do; can Grizzly Bears: Add; to foe main; wait; do Grizzly Bears: Add; to upkeep; cannot Grizzly Bears: Add
+Cryptic Caves; me field Cryptic Caves + Forest*4; do Draw a card; me hand 1; me grave Cryptic Caves
+Cryptic Caves; me field Cryptic Caves + Forest*3; cannot Draw a card
+Cryptic Caves; me field Cryptic Caves*2 + Forest*3; do Draw a card; cannot Draw a card
+Blatant Thievery; foe field Hill Giant; do ~ Hill; me field Hill Giant
+# Once for each nonland card, and the counters wait for the next main phase.
+Glowing One; me field Glowing One; me hand Glimpse the Unthinkable; foe lib Plains*2 + Shock*8; do Glimpse > Bob; me life 28
+Glowing One; me field Glowing One; foe lib Shock*9; attack; foe life 18; to foe main; pass; foe grave Shock 4; foe life 14; me life 24
+Jade Orb of Dragonkind; poor; me field Jade Orb of Dragonkind + Mountain*6; me hand Shivan Dragon; foe hand Murder; do Shivan Dragon; Shivan Dragon is 6/6; Shivan Dragon has Hexproof
+Jade Orb of Dragonkind; poor; me field Jade Orb of Dragonkind + Forest; me hand Grizzly Bears; do Grizzly Bears; Grizzly Bears is 2/2; Grizzly Bears lacks Hexproof
+Savvy Trader; me grave Hill Giant; do ~ Hill; me exile Hill Giant; do Hill Giant; me field Hill Giant
+Savvy Trader; poor; me field Savvy Trader + Mountain*2; me grave Think Twice; cannot Think Twice
+Savvy Trader; poor; me field Savvy Trader + Island*2; me grave Think Twice; do Think Twice; me hand 1
+Shield of the Oversoul; me field Grizzly Bears; me hand Shield of the Oversoul + Murder; do Shield > Grizzly; Grizzly Bears is 3/3; Grizzly Bears lacks Flying; do Murder > Grizzly; me field Grizzly Bears
+Shield of the Oversoul; me field Serra Angel; do > Serra; Serra Angel is 5/5; Serra Angel lacks Indestructible
+Shield of the Oversoul; me field Grizzly Bears; foe hand Shock + Disenchant; do > Grizzly; push Pass; foe do Shock > Grizzly; me field Grizzly Bears
+Stormscale Scion; me hand Shock + Stormscale Scion; do Shock > Bob; do Stormscale Scion; me tokens 1; Stormscale Scion is 5/5
+Neriv, Heart of the Storm; me field Neriv, Heart of the Storm; me hand Raging Goblin; do Raging Goblin; attack; foe life 14
+Taigam, Master Opportunist; me field Taigam, Master Opportunist; me hand Shock + Divination; do Shock > Bob; do Divination; me hand 2; me exile Divination
+Elderfang Disciple; foe hand Hill Giant; do; foe grave Hill Giant
+Phyrexian Censor; me field Phyrexian Censor; me hand Hill Giant + Shock; do Hill Giant; Hill Giant tapped; cannot Shock
+Phyrexian Censor; me hand Phyrexian Censor + Hill Giant + Shock; do Hill Giant; do Phyrexian Censor; cannot Shock
+Grim Reaper's Sprint; poor; me field Hill Giant + Mountain*2 + Memnite; me hand Grim Reaper's Sprint; cannot Grim
+Grim Reaper's Sprint; me field Hill Giant; attack; me hand Grim Reaper's Sprint; foe life 17
+Naga Fleshcrafter; foe field Hill Giant; do ~ Yes ~ Hill; Naga Fleshcrafter is 3/3
+Naga Fleshcrafter; me grave Naga Fleshcrafter; me field Hill Giant + Serra Angel; do Naga Fleshcrafter: > Hill; Hill Giant is 4/4; Serra Angel is 3/3; Serra Angel lacks Flying; to foe upkeep; Serra Angel is 4/4
+Unruly Catapult; me field Unruly Catapult; me hand Shock; do Unruly Catapult:; foe life 19; do Shock > Bob; Unruly Catapult untapped; do Unruly Catapult:; foe life 16
+Voidslime; me hand Voidslime; foe field Prodigal Pyromancer; foe push Prodigal Pyromancer: > Ann; wait; do Voidslime > Prodigal; me life 20
+Bramble Sovereign; me field Bramble Sovereign; me hand Hill Giant; do Hill Giant ~ Yes; me tokens 1; me field Hill Giant 2
+Strixhaven Stadium; me field Strixhaven Stadium + Hill Giant + Grizzly Bears; do Strixhaven Stadium:; Strixhaven Stadium counters POINT 1; attack; Strixhaven Stadium counters POINT 3
+Securitron Squadron; do Securitron > Yes > Yes > No; me tokens 2; me field Securitron Squadron 3
+Apprentice Necromancer; me field Apprentice Necromancer; me grave Serra Angel; do Apprentice Necromancer: > Serra; Serra Angel has Haste; me grave Apprentice Necromancer; to foe upkeep; me grave Serra Angel
+Mind Flayer; foe field Hill Giant; me hand Mind Flayer + Murder; do Mind Flayer ~ Hill; me field Hill Giant; do Murder > Mind Flayer; foe field Hill Giant
+Mind Flayer; foe field Hill Giant; me hand Mind Flayer + Murder; push Mind Flayer; pass; do Murder > Mind Flayer; foe field Hill Giant
+Skemfar Shadowsage; me field Llanowar Elves*2; do ~ loses; foe life 17
+Skemfar Shadowsage; me field Llanowar Elves*2; do ~ gain; me life 23
+Heartless Act; foe field Hill Giant; do Heartless > Destroy > Hill; foe grave Hill Giant
+Heartless Act; me field Walking Ballista; me hand Heartless Act + Travel Preparations + Hill Giant; do Hill Giant; do Travel Preparations > Hill; cannot Heartless Act > Destroy
+Seasoned Dungeoneer; me lib Forest; do ~ Forest; me hand 1
+Sliver Legion; me field Sliver Legion + Muscle Sliver + Winged Sliver; Sliver Legion is 10/10; Winged Sliver is 4/4
+Torens, Fist of the Angels; me field Torens, Fist of the Angels + Hill Giant; me hand Grizzly Bears; do Grizzly Bears; me tokens 1; attack; Torens, Fist of the Angels is 3/3
+Nemesis of Reason; me field Nemesis of Reason; attack; foe lib 5
+Xu-Ifit, Osteoharmonist; me field Xu-Ifit, Osteoharmonist; me grave Serra Angel; do Xu-Ifit, Osteoharmonist: > Serra; Serra Angel is 4/4; Serra Angel lacks Flying
+Xu-Ifit, Osteoharmonist; me field Xu-Ifit, Osteoharmonist; me grave Elvish Visionary; do Xu-Ifit, Osteoharmonist: > Elvish; me hand 0; me field Elvish Visionary
+Khârn the Betrayer; me field Khârn the Betrayer; me hand Shock; do Shock > Khârn; foe field Khârn the Betrayer; Khârn the Betrayer damage 0; me hand 2
+Xyris, the Writhing Storm; me field Xyris, the Writhing Storm; attack; me hand 3; foe hand 3; me tokens 3
+Xyris, the Writhing Storm; me field Xyris, the Writhing Storm; to foe main; me tokens 0
+Volcanic Vision; me grave Lava Axe; foe field Serra Angel + Carnage Tyrant; me field Hill Giant; do > Lava Axe; me hand 1; foe grave Serra Angel; foe field Carnage Tyrant; me field Hill Giant; me exile Volcanic Vision
+Deadly Brew; me field Grizzly Bears; foe field Hill Giant; me grave Forest; do ~ Grizzly ~ Forest; foe grave Hill Giant; me grave Grizzly Bears; me hand 1
+Rat Colony; me field Rat Colony*3; Rat Colony is 4/1
+Vindictive Vampire; me field Vindictive Vampire + Grizzly Bears; foe hand Wrath of God; me hand Wrath of God; do Wrath of God; foe life 19; me life 21
+Olórin's Searing Light; foe field Hill Giant + Grizzly Bears; me grave Shock*2; do; foe exile Hill Giant; foe life 17
+Olórin's Searing Light; foe field Hill Giant; me grave Shock; do; foe exile Hill Giant; foe life 20
+Smokebraider; poor; me field Smokebraider; me hand Shock + Flamekin Bladewhirl; cannot Shock; cannot Flamekin Bladewhirl
+Furnace of Rath; me field Furnace of Rath*2; me hand Shock; do Shock > Bob; foe life 12
+Furnace of Rath; me field Furnace of Rath + Hill Giant; attack; foe life 14
+Flamekin Bladewhirl; poor; me field Mountain; me hand Flamekin Bladewhirl*2; do Flamekin Bladewhirl; me field Flamekin Bladewhirl
+Flamekin Bladewhirl; poor; me field Mountain*3; me hand Flamekin Bladewhirl; cannot Flamekin Bladewhirl
+Flamekin Bladewhirl; poor; me field Mountain*4; me hand Flamekin Bladewhirl; do Flamekin Bladewhirl; me field Flamekin Bladewhirl
+Smokebraider; poor; me field Smokebraider; me hand Smokebraider; do Smokebraider; me field Smokebraider 2
+Tato Farmer; me field Tato Farmer; me hand Forest; me lib Plains + Shock; do Forest ~ Yes; to foe upkeep; to upkeep; to main; pass; me life 19; do Tato Farmer: > Plains; me field Plains; Plains tapped

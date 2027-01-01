@@ -262,12 +262,20 @@ func (g *Game) manifest(p int, ids []int, cloak bool) (out []Ref) {
 
 // radiate is what rad counters do at the start of a player's first main phase.
 func (g *Game) radiate(p int) {
-	n := g.playerCounter(p, "RAD")
-	for _, id := range g.top(p, n) {
-		land := g.def(id).Is("Land")
-		g.put(id, Graveyard, false)
-		if !land {
-			g.loseLife(p, 1)
+	e := Event{Mode: "Mill", Player: p, N: g.playerCounter(p, "RAD")}
+	if e.N == 0 || !g.replace(&e) {
+		return
+	}
+	n := 0
+	for _, id := range g.top(p, e.N) {
+		if !g.def(id).Is("Land") {
+			n++
+		}
+		g.putFor(id, Graveyard, false, "mill")
+	}
+	for range n {
+		g.loseLife(p, 1)
+		if g.playerCounter(p, "RAD") > 0 {
 			g.playerCounters(p, "RAD", -1)
 		}
 	}

@@ -682,7 +682,10 @@ func (g *Game) hushed() bool {
 }
 
 // castableNow reports whether a card could be cast now, apart from timing.
-func (g *Game) castableNow(p, id int, w way) bool {
+func (g *Game) castableNow(p, id int, w way) bool { return g.castableWith(p, id, w, "") }
+
+// castableWith is castableNow with one of the alternates, or with "" any of them.
+func (g *Game) castableWith(p, id int, w way, alt string) bool {
 	d := g.face(id, w)
 	if d.Is("Land") || g.hushed() || g.anyStaticOn("CantBeCast", p, id, d, func(l *live) bool {
 		if n, ok := l.P["NumLimitEachTurn"]; ok && g.S.Players[p].Spells < g.amount(&l.rc, n) {
@@ -722,7 +725,11 @@ func (g *Game) castableNow(p, id int, w way) bool {
 		}
 		c.Mana.Generic += max(0, best)
 	}
-	if alts := g.alternates(p, id, d); alts != nil && len(alts) == 0 {
+	alts := g.alternates(p, id, d)
+	if alt != "" {
+		alts = []string{alt}
+	}
+	if alts != nil && len(alts) == 0 {
 		return false
 	}
 	c = g.adjust(p, id, d, nil, c, nil)
@@ -743,7 +750,10 @@ func (g *Game) castableNow(p, id int, w way) bool {
 		}
 		c.Mana = c.Mana.less(best)
 	}
-	if !g.canPay(p, id, c, &spend{id: id, d: d, w: w}) {
+	if !g.canPay(p, id, c, &spend{id: id, d: d, w: w}) || len(alts) > 0 && !slices.ContainsFunc(alts, func(a string) bool {
+		x, err := d.costOf(a[2:])
+		return err == nil && g.canPay(p, id, c.plus(x), &spend{id: id, d: d, w: w})
+	}) {
 		return false
 	}
 	if w.How == "Mutate" && !g.targetable(p, id, d.Ability("V:Mutate"), true) {
@@ -880,6 +890,9 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		}
 	}
 	alts := g.alternates(p, id, d)
+	if can := slices.DeleteFunc(slices.Clone(alts), func(a string) bool { return !g.castableWith(p, id, w, a) }); len(can) > 0 {
+		alts = can
+	}
 	sp := &spend{id: id, d: d, w: w}
 	it := Item{Kind: "spell", Def: d.Key, Ctrl: p, Exile: w.Exile, Text: d.Name}
 	as, drawn := s.Cards[id].As, s.Cards[id].Did&WasDrawn

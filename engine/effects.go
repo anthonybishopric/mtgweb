@@ -523,7 +523,7 @@ func init() {
 		if z, ok := a.P["PumpZone"]; ok {
 			ids = nil
 			for _, r := range g.subjects(rc, a, "Self") {
-				if r.K == "c" && r == g.ref(r.I) && zoneIn(z, g.S.Cards[r.I].Zone) {
+				if r.K == "c" && r == g.ref(r.I) && (zoneIn(z, g.S.Cards[r.I].Zone) || a.P["Defined"] == "ReplacedCard") { // that is on its way
 					ids = append(ids, r.I)
 				}
 			}
