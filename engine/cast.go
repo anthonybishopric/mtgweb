@@ -1038,7 +1038,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 			if o.cost == "" {
 				x = Cost{}
 			}
-			prompt := "Pay " + strings.TrimRight(o.name, " 12") + " (" + costText(text) + ")?"
+			prompt := "Pay " + strings.TrimRight(o.name, " 12") + " (" + costText(strings.ReplaceAll(text, "CardManaCost", d.CostStr)) + ")?"
 			switch o.name {
 			case "Gift":
 				prompt = ternary(len(s.Players) == 2, "Promise your opponent the gift?", "Promise an opponent the gift?")

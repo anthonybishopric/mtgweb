@@ -2691,3 +2691,105 @@ Ryusei, the Falling Star; me field Ryusei, the Falling Star; foe field Hill Gian
 Reckless Lackey; me field Reckless Lackey; do Reckless; me hand 1; me field Treasure Token
 Okina, Temple to the Grandfathers; me field Okina, Temple to the Grandfathers + Isamaru, Hound of Konda; do {G} > Isamaru; Isamaru, Hound of Konda is 3/3
 Thran Vigil; me field Thran Vigil + Hill Giant; me grave Craw Wurm; me hand Reclaim; do Reclaim > Craw Wurm ~ Hill Giant; Hill Giant is 4/4
+Rupture Spire; poor; me field Forest; do ~ Yes; me field Rupture Spire; Rupture Spire tapped; Forest tapped
+Rupture Spire; poor; do; me grave Rupture Spire
+Gorgon's Head; me field Gorgon's Head + Hill Giant; do Equip > Hill Giant; Hill Giant has Deathtouch
+Revival; me grave Grizzly Bears + Hill Giant; cannot Revival > Hill Giant; do > Grizzly; me field Grizzly Bears
+Revival; me hand Revival; do Revenge ~ Bob; foe life 10
+Brazen Dwarf; me field Brazen Dwarf; foe field Hill Giant; me hand Contraband Livestock; do Contraband > Hill Giant; foe life 19
+Bone Sabres; me field Bone Sabres + Hill Giant; do Equip > Hill Giant; attack; foe life 13; Hill Giant counters P1P1 4
+Release the Dogs; do; me tokens 4; Dog Token is 1/1
+Deploy to the Front; me field Hill Giant; foe field Craw Wurm*2; do; me tokens 3
+Elsha, Threefold Master; me field Elsha, Threefold Master; me hand Opt; attack; me tokens 1; Elsha, Threefold Master is 1/1
+Necklace of Girion; me field Necklace of Girion + Hill Giant; me hand Llanowar Elves + Forest; do Llanowar ~ Hill Giant; Hill Giant is 4/4; do Forest ~ Hill Giant; Hill Giant is 5/5
+Villainous Hideout; me field Villainous Hideout + Norman Osborn; me hand Shock; do {3} > Norman ~ Shock; Norman Osborn is 2/2; me grave Shock
+Armillary Sphere; me field Armillary Sphere; me lib Forest + Island; do Armillary ~ Forest ~ Island; me hand Forest; me hand Island
+Kotori, Pilot Prodigy; me field Kotori, Pilot Prodigy + Hoard Hauler + Grizzly Bears; do Crew ~ Grizzly; Hoard Hauler is Creature; attack ~ Hoard; Hoard Hauler has Lifelink; Hoard Hauler has Vigilance
+Rockface Village; me field Rockface Village + Frog Butler + Hare Apparent; cannot {R} > Frog Butler
+The Swarmweaver; do; me tokens 2; Insect Token has Flying; Insect Token is 1/1
+The Swarmweaver; me grave Shock + Divination + Hill Giant + Sol Ring; do; Insect Token is 2/2; Insect Token has Deathtouch
+Dictate of Karametra; poor; me field Dictate of Karametra + Forest; do Forest; me pool GG
+Mikey & Leo, Chaos & Order; me field Mikey & Leo, Chaos & Order; me hand Burst of Strength*2; do Burst > Mikey; me hand 2; do Burst > Mikey; me hand 1
+Gandalf, Goblins' Bane; me field Gandalf, Goblins' Bane; me hand Opt; do Opt; foe life 19; Gandalf, Goblins' Bane is 3/4
+Valki, God of Lies; me hand Valki, God of Lies; foe hand Hill Giant + Shock; do Valki ~ Hill Giant; foe exile Hill Giant; foe hand Shock; do {X} > 4; Valki, God of Lies is 3/3
+Valki, God of Lies; me hand Valki, God of Lies + Murder; foe hand Hill Giant; do Valki ~ Hill Giant; do Murder > Valki; foe hand Hill Giant
+Regal Imperiosaur; me field Regal Imperiosaur + Curious Altisaur; Curious Altisaur is 3/6; Regal Imperiosaur is 5/4
+Sokka's Charge; me field Sokka's Charge + South Pole Voyager; South Pole Voyager has Double Strike; attack; foe life 16; me life 24; to foe main; South Pole Voyager lacks Lifelink
+Hardened Tactician; me field Hardened Tactician; me hand Raise the Alarm; do Raise; do Hardened ~ Soldier; me hand 1; me tokens 1
+Boseiju Reaches Skyward; me lib Forest*2; do ~ Forest ~ Forest; me hand 2
+Accorder's Shield; me field Accorder's Shield + Hill Giant; do Equip > Hill Giant; Hill Giant is 3/6; Hill Giant has Vigilance
+Graveborn Muse; me field Graveborn Muse + Carrion Feeder; to foe main; to main; me hand 3; me life 18
+Cloak of the Bat; me field Cloak of the Bat + Hill Giant; do Equip > Hill Giant; Hill Giant has Flying; Hill Giant has Haste
+Voracious Vermin; me hand Voracious Vermin + Shock; do Voracious; do Shock > Rat; Voracious Vermin is 3/2
+Noble's Purse; do; Noble's Purse tapped; Noble's Purse counters COIN 3; to foe main; to main; do Noble's; me tokens 1; Noble's Purse counters COIN 2
+Samut, Voice of Dissent; me field Samut, Voice of Dissent + Forest*1 + Hill Giant; me hand Craw Wurm; do Craw Wurm; Craw Wurm has Haste
+Samut, Voice of Dissent; me field Samut, Voice of Dissent + Llanowar Elves; do Llanowar; do {W} > Llanowar; Llanowar Elves untapped; Samut, Voice of Dissent tapped
+Dive Down; me field Hill Giant; do > Hill Giant; Hill Giant is 3/6; Hill Giant has Hexproof
+Adelbert Steiner; me field Adelbert Steiner + Accorder's Shield*2; Adelbert Steiner is 4/3
+Night Market; do ~ blue; Night Market tapped; to foe main; to main; do Night Market; me pool U
+Night Market; me hand Night Market; do Night Market: Cycling; me grave Night Market; me hand 1
+Gravitational Shift; me field Gravitational Shift + Hill Giant + Rapacious Dragon; Hill Giant is 1/3; Rapacious Dragon is 5/3
+Hidden Blade; me field Desmond Miles; do ~ Desmond; Desmond Miles has Deathtouch; Desmond Miles has First Strike; Desmond Miles is 2/3
+Trail of Mystery; me field Trail of Mystery; me hand Aphetto Alchemist; me lib Forest; do Aphetto Alchemist (face down) ~ Yes ~ Forest; me hand Forest; do Turn; Aphetto Alchemist is 3/4
+Simulacrum Shaper; me hand Simulacrum Shaper + Murder; me lib Forest; do Simulacrum ~ Yes ~ Forest; me field Forest; do Murder > Simulacrum; me hand 1
+Hatchery Sliver; do > Yes > Yes > No; me field Hatchery Sliver 3
+Hatchery Sliver; me field Hatchery Sliver; me hand Metallic Sliver; do Metallic > Yes > No; me tokens 1
+Vastwood Fortification; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4
+Lost in the Maze; me field Llanowar Elves; foe field Hill Giant; do > 2 ~ Llanowar ~ Hill Giant; Hill Giant counters STUN 1; Llanowar Elves counters STUN 0; Llanowar Elves has Hexproof
+Baxter Building; poor; me field Baxter Building + Wastes*4; do combination > red > red > blue > green; me pool URRG
+Baxter Building; me field Baxter Building + Hill Giant; cannot Draw; can {4}
+Baxter Building; me field Baxter Building + Giant Spider; do Draw; me hand 1
+Reidane, God of the Worthy; foe field Reidane, God of the Worthy; me hand Snow-Covered Forest; do Snow-Covered; Snow-Covered Forest tapped
+Reidane, God of the Worthy; poor; foe field Reidane, God of the Worthy; me field Forest*5; me hand Collective Unconscious + Harmonize; cannot Harmonize
+Defiled Crypt; me hand Defiled Crypt + Reclaim; me grave Shock; do Defiled; do Reclaim > Shock; me tokens 1; Horror Token is 2/2
+Hermitic Herbalist; poor; me field Hermitic Herbalist; do Add > red; me pool R
+Nimblewright Schematic; me hand Nimblewright Schematic + Shatter; do Nimblewright; me tokens 1; do Shatter > Nimblewright; me tokens 2
+Pillar of the Paruns; poor; me field Pillar of the Paruns + Plains; me hand Lightning Helix; do Lightning Helix > Bob; foe life 17
+Armor of Shadows; me field Hill Giant; do > Hill Giant; Hill Giant is 4/3; Hill Giant has Indestructible
+Sarkhan Unbroken; poor; me field Sarkhan Unbroken; do [+1] ~ red; me hand 1; me pool R; to foe main; to main; do [−2]; Dragon Token is 4/4
+M.O.D.O.K.; foe field Hill Giant; me field M.O.D.O.K.; me hand Shock; Hill Giant is 2/2; do Pay 3 life ~ Shock; me life 17; M.O.D.O.K. is 3/3
+Witherbloom Campus; me field Witherbloom Campus; me lib Shock + Opt; do {4} ~ Opt; to foe main; to main; me hand Shock
+Voja, Jaws of the Conclave; me field Voja, Jaws of the Conclave + Llanowar Elves; attack; Voja, Jaws of the Conclave is 6/6; Llanowar Elves is 2/2; me hand 1; foe life 12
+Stiltzkin, Moogle Merchant; me field Stiltzkin, Moogle Merchant + Forest; do Stiltzkin > Bob > Forest; foe field Forest; me hand 1
+Captivating Cave; me field Captivating Cave + Hill Giant; do {4} > Hill Giant; Hill Giant is 5/5; me grave Captivating Cave
+Tocasia's Dig Site; me field Tocasia's Dig Site; me lib Shock; do {3} ~ Shock; me grave Shock
+Esper Panorama; me field Esper Panorama; me lib Forest + Island; do {1} ~ Island; me field Island; Island tapped
+Oni-Cult Anvil; me field Oni-Cult Anvil + Sol Ring; do Oni-Cult ~ Sol Ring; foe life 19; me life 21; me tokens 1
+Lapse of Certainty; me hand Divination; foe hand Lapse of Certainty; push Divination; foe do Lapse > Divination; me lib Divination; me hand 0
+Time Reversal; me hand Time Reversal + Shock; foe grave Shock; do; me hand 7; foe hand 7; me exile Time Reversal
+Cormela, Glamour Thief; me field Cormela, Glamour Thief; me grave Shock; me hand Murder; do Murder > Cormela ~ Shock; me hand Shock
+Mirri's Guile; me field Mirri's Guile; me lib Shock + Opt + Forest; to foe main; to main ~ Yes ~ Forest ~ Shock ~ Opt; me hand Forest
+Glóin the Mighty; poor; me field Glóin the Mighty; to foe main; to main; me pool RR
+Whirlwing Stormbrood; me field Whirlwing Stormbrood; me hand Divination + Rapacious Dragon + Hill Giant; to foe main; rich; wait; cannot Hill Giant; do Divination; me hand 4
+Goring Ceratops; me field Goring Ceratops + Hill Giant; attack; foe life 8
+Casey Jones, Back Alley Brute; me field Casey Jones, Back Alley Brute; attack ~ Casey ~ Bob; foe life 14
+Light of Hope; do > life; me life 24
+Light of Hope; foe field Glorious Anthem; do > Destroy > Glorious; foe grave Glorious Anthem
+Light of Hope; me field Hill Giant; do > counter > Hill Giant; Hill Giant is 4/4
+Sanctify; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring; me life 23
+Nemesis Mask; me field Nemesis Mask + Hill Giant; foe field Shield Sphere; do Equip > Hill Giant; attack; foe life 20
+Ghoulcaller's Bell; me field Ghoulcaller's Bell; do Ghoulcaller; me grave Darksteel Relic; foe grave Darksteel Relic
+Faerie Harbinger; me lib Scion of Oona; do ~ Yes ~ Scion; to foe main; to main; me hand Scion of Oona
+Plague Wind; me field Hill Giant; foe field Hill Giant + Craw Wurm; do; me field Hill Giant; foe grave Hill Giant; foe grave Craw Wurm
+Alesha's Legacy; me field Hill Giant; do > Hill Giant; Hill Giant has Deathtouch; Hill Giant has Indestructible
+Black Widow, Agile Avenger; me field Black Widow, Agile Avenger; foe hand Divination; to foe main; rich; foe do Divination; me hand 1; Black Widow, Agile Avenger is 3/3
+Sidequest: Raise a Chocobo; me hand Sidequest: Raise a Chocobo + Forest; do Sidequest; Bird Token is 2/2; do Forest; Bird Token is 3/2
+Sidequest: Raise a Chocobo; me field Sidequest: Raise a Chocobo + Kishla Skimmer*4; to foe main; to main; Sidequest: Raise a Chocobo is Bird
+Drowner of Truth; poor; me field Wastes*5 + Forest*2; do; me tokens 2
+Drowner of Truth; poor; me field Forest*7; do; me tokens 0
+Baron Strucker, HYDRA Overlord; poor; me field Baron Strucker, HYDRA Overlord + Island; me hand Norman Osborn + Shock; do Norman ~ Yes ~ Shock; me field Norman Osborn; Norman Osborn is 2/2
+Sanar, Unfinished Genius; me field Sanar, Unfinished Genius; me hand Opt; cannot Sanar; do Opt; do Sanar, Unfinished; me tokens 1
+Thunderous Velocipede; me field Thunderous Velocipede; me hand Hill Giant + Craw Wurm; do Hill Giant; Hill Giant is 4/4; do Craw Wurm; Craw Wurm is 9/7
+Leyline Immersion; me field Isamaru, Hound of Konda + Hill Giant; me hand Leyline Immersion; cannot Leyline > Hill Giant; do > Isamaru; me field Leyline Immersion
+Haldir, Lórien Lieutenant; me field Llanowar Elves; do > 2; Haldir, Lórien Lieutenant is 2/2; do {5}{G}; Llanowar Elves is 3/3; Llanowar Elves has Vigilance
+Anticipate; me lib Shock + Opt + Forest; do ~ Opt; me hand Opt; me hand 1
+Prosperous Partnership; me field Hill Giant; do; me tokens 2; do Prosperous ~ Hill Giant ~ Citizen ~ Citizen; me tokens 3; Citizen Token tapped
+Day of Destiny; me field Day of Destiny + Isamaru, Hound of Konda + Hill Giant; Isamaru, Hound of Konda is 4/4; Hill Giant is 3/3
+Bone Saw; me field Bone Saw + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/3
+Winged Hive Tyrant; me field Winged Hive Tyrant + Hill Giant; me hand Burst of Strength; Hill Giant lacks Flying; do Burst > Hill Giant; Hill Giant has Flying; Hill Giant has Haste
+The Sackville-Bagginses; me field Ornithopter; do ~ Yes ~ Ornithopter; me hand 1; me tokens 1; do Treasure ~ Bob; foe life 19
+Ajani's Anguish; me field Hill Giant; do > 4 ~ Bob; foe life 16; Hill Giant has Trample
+Chameleon Colossus; me field Chameleon Colossus; me hand Murder; cannot Murder > Chameleon; do {2}{G}{G}; Chameleon Colossus is 8/8
+Jiang Yanggu, Wildcrafter; poor; me field Jiang Yanggu, Wildcrafter + Hill Giant; do [−1] > Hill Giant; Hill Giant is 4/4; do Hill Giant > red; me pool R
+Loyal Tutor; me lib Jace Beleren; do ~ Jace; to foe main; to main; me hand Jace Beleren
+Myr Galvanizer; me field Myr Galvanizer + Coretapper; Coretapper is 2/2; do {1}; cannot {1}
