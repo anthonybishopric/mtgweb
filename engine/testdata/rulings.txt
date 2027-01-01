@@ -16347,3 +16347,87 @@ Bogardan Phoenix; me field Bogardan Phoenix; me hand Murder*2; do Murder > Bogar
 Acolyte of the Inferno; me field Acolyte of the Inferno; attack; Acolyte of the Inferno is 4/2; foe life 17
 Acolyte of the Inferno; me field Acolyte of the Inferno; foe field Craw Wurm; clash; foe grave Craw Wurm
 Planeswalker's Fury; me field Planeswalker's Fury; foe hand Hill Giant; do {3}{R} > Bob; foe life 16
+Giant Caterpillar; me field Giant Caterpillar; do {G}; me tokens 0; to end; me tokens 1; me field Butterfly; Butterfly is 1/1; Butterfly has Flying
+Grifter's Blade; me field Hill Giant; do ~ Hill; Hill Giant is 4/4
+Grifter's Blade; do; me field Grifter's Blade
+Furious Reprisal; foe field Grizzly Bears; do > Grizzly & Bob; foe grave Grizzly Bears; foe life 18
+Una Chin-Riley, Number One; me field Una Chin-Riley, Number One + Craw Wurm; attack ~ Craw; foe life 8; Craw Wurm is 8/4; Craw Wurm has First Strike
+Una Chin-Riley, Number One; me field Una Chin-Riley, Number One + Hill Giant; attack; foe life 13
+Kabira Outrider; me field Soul Warden + Merfolk Looter; do ~ Kabira; Kabira Outrider is 6/6
+Canker Abomination; foe field Hill Giant*2; do; Canker Abomination is 4/4; Canker Abomination counters M1M1 2
+Anthousa, Setessan Hero; me field Anthousa, Setessan Hero + Forest + Island; me hand Burst of Strength; do Burst > Anthousa ~ Forest ~ Island; Forest is 2/2; Island is 2/2; to foe main; Forest is Land
+Justice; me field Justice; foe field Hill Giant; to foe main; attack; me life 17; foe life 17
+Justice; me field Justice; to foe main; to main ~ No; me grave Justice
+Repel Intruders; me hand Repel Intruders + Hill Giant; push Hill; do Repel > Hill; me tokens 2; me grave Hill Giant
+Repel Intruders; poor; me field Plains*4; do; me tokens 2
+Memory Theft; foe hand Shock + Forest; do > Bob ~ Shock; foe grave Shock; foe hand 1
+Grixis Illusionist; me field Grixis Illusionist + Forest; do {T} > Forest ~ Island; Forest is Island; to foe main; Forest is Forest
+Swirling Sandstorm; me grave Forest*7; foe field Hill Giant + Serra Angel; do; foe grave Hill Giant; Serra Angel damage 0
+Swirling Sandstorm; me grave Forest*6; foe field Hill Giant; do; Hill Giant damage 0
+Voidstone Gargoyle; me hand Voidstone Gargoyle + Shock; do Voidstone ~ Shock; cannot Shock
+Voidstone Gargoyle; me field Merfolk Looter; do ~ Merfolk; cannot {T}
+Chimeric Staff; me field Chimeric Staff; do {X} > 5; Chimeric Staff is 5/5; Chimeric Staff is Construct; to foe main; Chimeric Staff is Artifact
+Cudgel Troll; me field Cudgel Troll; me hand Murder; do {G}; do Murder > Cudgel; me field Cudgel Troll; Cudgel Troll tapped
+Soul Sculptor; me field Soul Sculptor; foe field Serra Angel; me hand Hill Giant; do {1}{W} > Serra; Serra Angel is Enchantment; do Hill; Serra Angel is 4/4; Serra Angel has Flying
+Skaab Wrangler; me field Skaab Wrangler + Soul Warden*2; foe field Hill Giant; do Tap > Hill; Hill Giant tapped; Skaab Wrangler tapped
+Benevolent Ancestor; me field Benevolent Ancestor; me hand Shock; do {T} > Ann; do Shock > Ann; me life 19
+Assembly-Worker; me field Assembly-Worker; do {T} > Assembly; Assembly-Worker is 3/3
+Prophecy; foe lib Forest; do > Bob; me life 21; me hand 0; to foe main; me hand 1
+Prophecy; foe lib Shock; do > Bob; me life 20; to foe main; me hand 1
+Ugin's Construct; me field Soul Warden + Forest; do; me grave Soul Warden; me field Forest
+Ugin's Construct; me field Forest; do; me field Ugin's Construct; me field Forest
+Syndicate Infiltrator; me field Syndicate Infiltrator; me grave Forest + Shock + Grizzly Bears + Gilded Lotus + Craw Wurm; Syndicate Infiltrator is 5/5
+Syndicate Infiltrator; me field Syndicate Infiltrator; me grave Forest + Shock + Grizzly Bears*5; Syndicate Infiltrator is 3/3
+Friendly Fire; foe field Siege Mastodon; foe hand Hill Giant; do > Siege; Siege Mastodon damage 4; foe life 16
+Stir the Pride; me field Hill Giant; do > Yes; Hill Giant is 5/5; attack; foe life 15; me life 25
+Specter's Shriek; me hand Specter's Shriek + Forest; foe hand Shock; do > Bob ~ Shock; foe exile Shock; me exile Forest
+Specter's Shriek; me hand Specter's Shriek + Forest; foe hand Murder; do > Bob ~ Murder; foe exile Murder; me hand Forest
+Dark Temper; foe field Craw Wurm; do > Craw; Craw Wurm damage 2
+Dark Temper; me field Vampire Nighthawk; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Brain Pry; me grave Shock; foe hand Shock; do > Bob ~ Shock; foe grave Shock; me hand 0
+Brain Pry; me grave Shock; foe hand Forest; do > Bob ~ Shock; foe hand Forest; me hand 1
+Blind-Spot Giant; me field Blind-Spot Giant; attack; foe life 20
+Blind-Spot Giant; me field Blind-Spot Giant + Hill Giant; attack; foe life 13
+Ramroller; me field Ramroller; attack; foe life 18
+Ramroller; me field Ramroller + Gilded Lotus; attack; foe life 16
+Goblin Test Pilot; me field Goblin Test Pilot; do {T}; Goblin Test Pilot tapped
+Synchronized Strike; me field Hill Giant + Soul Warden; attack; do > Hill & Soul; Hill Giant untapped; Hill Giant is 5/5; Soul Warden is 3/3
+Boulderfall; foe field Hill Giant; do > Hill & Bob > 3; foe grave Hill Giant; foe life 18
+Moonlit Scavengers; me field Ornithopter; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Moonlit Scavengers; foe field Hill Giant; do; foe field Hill Giant
+Lavacore Elemental; do; Lavacore Elemental counters TIME 1; to foe main; to main; me grave Lavacore Elemental
+Lavacore Elemental; me field Hill Giant; do; attack; Lavacore Elemental counters TIME 2; to foe main; to main; me field Lavacore Elemental
+Visions; foe lib Shock + Forest; do > Bob ~ No; foe lib 17
+Endless Wurm; me field Endless Wurm; to foe main; to main; me grave Endless Wurm
+Endless Wurm; me field Endless Wurm + Glorious Anthem; to foe main; to main ~ Yes ~ Glorious; me field Endless Wurm; me grave Glorious Anthem
+Dream Fighter; me field Dream Fighter; foe field Craw Wurm; clash; me field 0; foe field 0; to foe main; foe field Craw Wurm; to main; me field Dream Fighter
+Combo Attack; me field Hill Giant + Grizzly Bears; foe field Siege Mastodon; do > Hill & Grizzly > Siege; foe grave Siege Mastodon
+Lightning Diadem; me field Hill Giant; do > Hill ~ Bob; Hill Giant is 5/5; foe life 18
+Disrupting Scepter; me field Disrupting Scepter; foe hand Shock; do {3} > Bob; foe grave Shock; to foe main; wait; cannot {3}
+Colossal Heroics; me field Hill Giant + Soul Warden; attack; do > Hill & Soul; Hill Giant is 5/5; Soul Warden is 3/3; Hill Giant untapped
+Illusionary Armor; me field Hill Giant; me hand Illusionary Armor + Burst of Strength; do Illusionary > Hill; Hill Giant is 7/7; do Burst > Hill; Hill Giant is 4/4; me grave Illusionary Armor
+Exclusion Ritual; foe field Hill Giant; me hand Exclusion Ritual + Hill Giant; do Exclusion ~ Hill; foe exile Hill Giant; cannot Hill
+Incite; foe field Grizzly Bears; do > Grizzly; Grizzly Bears is red; to foe main; Grizzly Bears is green
+Gaea's Protector; me field Gaea's Protector; foe field Siege Mastodon; attack; foe life 20
+Disharmony; cannot Disharmony
+Razor Boomerang; me field Razor Boomerang + Soul Warden; do Equip > Soul; do {T} > Bob; foe life 19; me hand Razor Boomerang
+Rhystic Scrying; do ~ No; me hand 3
+Rhystic Scrying; do ~ Yes; me hand 0
+Auriok Survivors; me grave Bonesplitter; do ~ Bonesplitter ~ Yes; Auriok Survivors is 6/6
+Rogue Skycaptain; me field Rogue Skycaptain + Forest*2; to foe main; to main ~ Yes; me field Rogue Skycaptain; Rogue Skycaptain counters WAGE 1
+Rogue Skycaptain; me field Rogue Skycaptain; to foe main; to main; foe field Rogue Skycaptain; Rogue Skycaptain counters WAGE 0
+Gnarled Sage; me field Gnarled Sage; me hand Divination; do Divination; Gnarled Sage is 4/6; Gnarled Sage has Vigilance
+Sinking Feeling; me field Hill Giant; do > Hill; attack; do {1}; Hill Giant untapped; Hill Giant is 2/2
+Kithkin Zealot; foe field Hill Giant + Grizzly Bears + Vampire Nighthawk; do ~ Bob; me life 22
+Hydrolash; do; me hand 1
+Steadfast Sentry; me field Steadfast Sentry + Hill Giant; me hand Murder; do Murder > Steadfast ~ Hill; Hill Giant is 4/4
+Tenacious Hunter; me field Tenacious Hunter; me hand Canker Abomination; foe field Ornithopter; Tenacious Hunter lacks Deathtouch; do Canker; Tenacious Hunter has Deathtouch; Tenacious Hunter has Vigilance
+Impetuous Protege; me field Impetuous Protege + Icy Manipulator; foe field Craw Wurm; do Icy Manipulator: > Craw; attack; foe life 14
+Territorial Boar; me field Territorial Boar; me hand Craw Wurm + Hill Giant; do Hill; Territorial Boar is 2/2; do Craw; Territorial Boar is 3/3; Territorial Boar has Vigilance
+Dega Sanctuary; me field Dega Sanctuary + Hill Giant; to foe main; to main; me life 22
+Dega Sanctuary; me field Dega Sanctuary + Hill Giant + Vampire Nighthawk; to foe main; to main; me life 24
+Dega Sanctuary; me field Dega Sanctuary + Forest; to foe main; to main; me life 20
+Rakshasa Vizier; poor; me field Rakshasa Vizier + Island*3; me hand Will of the Naga; me grave Shock*3; foe field Hill Giant; do Will > Hill ~ Shock ~ Shock ~ Shock; Rakshasa Vizier is 7/7
+Immobilizer Eldrazi; me field Immobilizer Eldrazi; foe field Siege Mastodon; do {2}{C}; clash; foe life 18
+Orcish Hellraiser; me hand Orcish Hellraiser + Murder; do Orcish; do Murder > Orcish ~ Bob; foe life 18
+Orcish Hellraiser; me field Mountain; do; to foe main; to main ~ Yes; me field Orcish Hellraiser
