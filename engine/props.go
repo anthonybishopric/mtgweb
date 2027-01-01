@@ -269,6 +269,8 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 	case "newThisUpkeep":
 		return cd(func(g *Game, c *Card, _ *rctx) bool { return c.Since >= g.S.Players[c.Ctrl].Prev })
+	case "WithDifferentNames": // see CostPart.apart
+		return func(*Game, int, *rctx) bool { return true }
 	case "suspended":
 		return cd(func(g *Game, c *Card, _ *rctx) bool {
 			_, ok := g.kwArg(c.ID, g.def(c.ID), "Suspend")

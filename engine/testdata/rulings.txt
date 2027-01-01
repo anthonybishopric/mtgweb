@@ -10254,3 +10254,87 @@ Cradle of Vitality; me field Cradle of Vitality + Hill Giant; me hand Revitalize
 Twin Bolt; foe field Soul Warden; do > Soul & Bob; foe grave Soul Warden; foe life 19
 Minds Aglow; poor; me field Island*3; foe field Island*2; do ~ 2 ~ 2; me hand 4; foe hand 4
 Collective Voyage; poor; me field Forest*2; foe field Forest*2; me lib Forest*3; foe lib Forest*3; do ~ 1 ~ 2 ~ Forest ~ Forest ~ Forest; me field Forest 4
+Spirit Bonds; me field Spirit Bonds; me hand Hill Giant + Murder; do Hill ~ Yes; me tokens 1; do {1}{W} > Hill; do Murder > Hill; me field Hill Giant; me tokens 0
+Magus of the Order; me field Magus of the Order + Grizzly Bears; me lib Craw Wurm; do {G} ~ Grizzly ~ Craw; me field Craw Wurm; me grave Grizzly Bears; me grave Magus of the Order
+Jester's Cap; me field Jester's Cap; foe lib Shock*3; do {2} > Bob ~ Shock ~ Shock ~ Shock; foe exile Shock 3; me grave Jester's Cap
+Misfortune Teller; foe grave Hill Giant + Forest + Shock; do ~ Hill; me tokens 1; Rogue Token is 2/2
+Misfortune Teller; me field Misfortune Teller; foe grave Shock; attack ~ Shock; me life 23; foe exile Shock
+Labyrinth Raptor; me field Labyrinth Raptor; foe field Hill Giant*2; do {B}{R}; Labyrinth Raptor is 3/2
+Springjack Pasture; me field Springjack Pasture; do {4}; me tokens 1; Goat Token is 0/1
+Tesak, Judith's Hellhound; me field Herald of Ilharg; me hand Tesak, Judith's Hellhound + Hill Giant; do Tesak ~ Yes; Tesak, Judith's Hellhound is 4/4; Tesak, Judith's Hellhound has Haste; Herald of Ilharg has Haste
+Beacon Bolt; me grave Shock*2 + Forest; foe field Hill Giant + Grizzly Bears; do > Grizzly; foe grave Grizzly Bears
+Beacon Bolt; me grave Beacon Bolt + Shock; me hand Lava Axe; foe field Grizzly Bears; do Beacon > Grizzly; foe grave Grizzly Bears; me exile Beacon Bolt
+Alistair, the Brigadier; me field Alistair, the Brigadier; me hand Bonesplitter + Hill Giant; do Bonesplitter; me tokens 1; do Hill; me tokens 1; attack ~ Yes; foe life 15
+Butterbur, Bree Innkeeper; me field Butterbur, Bree Innkeeper; to end; me tokens 1; to foe main; to main; to end; me tokens 1
+Turn the Earth; foe grave Shock*3; do > Shock & Shock; me life 22; foe grave Shock 1; foe lib 17
+Millstone; me field Millstone; do {2} > Bob; foe grave Darksteel Relic 2
+Body Snatcher; me hand Body Snatcher + Hill Giant + Murder; do Body ~ Hill ~ Yes; me field Body Snatcher; me grave Hill Giant; do Murder > Body ~ Hill; me exile Body Snatcher; me field Hill Giant
+Body Snatcher; me hand Body Snatcher; do; me exile Body Snatcher
+Salt Road Ambushers; me field Salt Road Ambushers; me hand Brine Elemental; do (face; do Turn; Brine Elemental is 7/6
+Salt Road Ambushers; me hand Salt Road Ambushers; do (face; do Turn; Salt Road Ambushers is 4/4
+Federation Resupply; me lib Bonesplitter; do ~ Bonesplitter; me hand Bonesplitter
+Federation Resupply; me field Hill Giant; me grave Federation Resupply; me lib Bonesplitter; do Federation ~ Bonesplitter; me hand Hill Giant; me hand Bonesplitter; me exile Federation Resupply
+The Princess Takes Flight; me field Hill Giant; foe field Serra Angel; do ~ Serra; foe exile Serra Angel; to foe main; to main ~ Hill; Hill Giant is 5/5; Hill Giant has Flying; to foe main; to main; foe field Serra Angel
+Arcbound Slasher; me hand Arcbound Slasher; do ~ counter; Arcbound Slasher is 5/5
+Arcbound Slasher; me field Ornithopter; me hand Arcbound Slasher + Murder; do Arcbound ~ aste; Arcbound Slasher is 4/4; Arcbound Slasher has Haste; do Murder > Arcbound ~ Yes ~ Ornithopter; Ornithopter is 4/6
+Ghired, Conclave Exile; me hand Ghired, Conclave Exile; do; me tokens 1; to foe main; to main; attack; me tokens 2; foe life 10
+Into the Night; me hand Into the Night + Forest*2; do ~ Forest ~ Forest; me hand 3; me grave Forest 2
+Akal Pakal, First Among Equals; me field Akal Pakal, First Among Equals; me lib Shock*2; me hand Bonesplitter; do Bonesplitter; to end ~ Shock; me hand Shock; me grave Shock
+Akal Pakal, First Among Equals; me field Akal Pakal, First Among Equals; to end; me hand 0
+Flame Jab; me grave Flame Jab; me hand Forest; do Flame > Bob; foe life 19; me grave Flame Jab; me grave Forest
+Consuming Vapors; foe field Hill Giant; do > Bob; foe grave Hill Giant; me life 23; me exile Consuming Vapors; to foe main; to main ~ Consuming ~ Bob; me grave Consuming Vapors
+Last-Ditch Effort; me field Hill Giant + Soul Warden; do > Bob ~ Hill ~ Soul; foe life 18; me grave Hill Giant
+Kumena's Awakening; me field Kumena's Awakening; to foe main; to main; me hand 2; foe hand 2
+Kumena's Awakening; me field Forest*9; me hand Kumena's Awakening; do; to foe main; to main; me hand 2; foe hand 1
+Ormos, Archive Keeper; me field Ormos, Archive Keeper; me hand Shock + Forest + Hill Giant; do {1}{U}{U} ~ Shock ~ Forest ~ Hill; me hand 5; me grave Shock
+Farmstead Gleaner; me field Farmstead Gleaner; cannot {2}; attack; to foe main; to main; Farmstead Gleaner tapped; rich; do {2}; Farmstead Gleaner untapped; Farmstead Gleaner is 3/3
+Terror of Towashi; me field Terror of Towashi; me grave Hill Giant; attack ~ Yes ~ Hill; me field Hill Giant; Hill Giant is Phyrexian; foe life 16
+Will Kenrith; me field Will Kenrith; foe field Serra Angel + Hill Giant; do [+2] > Serra & Hill; Serra Angel is 0/3; Serra Angel lacks Flying; to foe main; Serra Angel is 0/3; to main; Serra Angel is 4/4
+Will Kenrith; poor; me field Will Kenrith + Mountain; me hand Cyclonic Rift; do [−2] > Ann; me hand 3
+Temporal Cleansing; foe field Hill Giant; do > Hill ~ ottom; foe field Hill Giant 0; foe lib 16
+Origin of the Hidden Ones; do ~ Bob; foe life 16; to foe main; to main; me tokens 2; to foe main; to main; attack; me tokens 4; foe life 12
+Mobile Homestead; me field Mobile Homestead + Hill Giant; me lib Forest; do Crew ~ Hill; attack ~ Forest; me field Forest; Forest tapped; foe life 17
+Helm of Kaldra; me field Helm of Kaldra + Sword of Kaldra + Shield of Kaldra; do {1}; me tokens 1; Kaldra is 9/9; Kaldra has Haste; attack; foe life 11
+Helm of Kaldra; me field Helm of Kaldra + Sword of Kaldra; do {1}; me tokens 0
+Bosco, Just a Bear; me field Isamaru, Hound of Konda; me hand Bosco, Just a Bear; do; me tokens 2; do {2}{G}; Bosco, Just a Bear is 6/6; me tokens 1
+Coffin Queen; me field Coffin Queen; foe grave Hill Giant; do {2}{B} > Hill; me field Hill Giant; to foe main; to main ~ No; foe exile Hill Giant
+Coffin Queen; me field Coffin Queen; foe grave Hill Giant; do {2}{B} > Hill; to foe main; to main ~ Coffin; me field Hill Giant
+Deathbringer Thoctar; me field Deathbringer Thoctar; foe field Hill Giant; me hand Murder; do Murder > Hill ~ Yes; Deathbringer Thoctar is 4/4; do Remove > Bob; foe life 19; Deathbringer Thoctar is 3/3
+Ennis, Debate Moderator; me field Hill Giant; do ~ Hill; me exile Hill Giant; to end; me field Hill Giant; Ennis, Debate Moderator is 2/2
+Atris, Oracle of Half-Truths; do ~ Bob; me field Atris, Oracle of Half-Truths
+Blight Grenade; foe field Serra Angel + Hill Giant; me field Craw Wurm; do > Serra; foe grave Serra Angel; foe grave Hill Giant; Craw Wurm is 3/1
+Dross Skullbomb; me field Dross Skullbomb; me grave Hill Giant; do {2}{B} > Hill; me hand 2; me grave Dross Skullbomb
+Chant of Vitu-Ghazi; me hand Chant of Vitu-Ghazi; foe field Hill Giant; to foe main; rich; wait; do; attack; me life 23
+Battlegrace Angel; me field Battlegrace Angel + Hill Giant; to foe main; to main
+Arboreal Alliance; me field Llanowar Elves; do > 4; me tokens 1; Treefolk Token is 4/4; attack; me tokens 2
+Inundate; me field Hill Giant + Air Elemental; foe field Serra Angel; do; me hand Hill Giant; me field Air Elemental; foe hand Serra Angel
+Winter's Rest; me field Snow-Covered Forest; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Winter's Rest; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant untapped
+Burning Anger; me field Hill Giant; do > Hill; do {T} > Bob; foe life 17
+Druidic Ritual; me lib Hill Giant + Forest + Shock; do ~ Yes ~ Hill ~ Forest; me hand Hill Giant; me hand Forest; me grave Shock
+Kydele, Chosen of Kruphix; poor; me field Kydele, Chosen of Kruphix + Island; me hand Ancestral Recall + Mobile Homestead; do Ancestral > Ann; do Mobile; me field Mobile Homestead
+Nicol Bolas, the Deceiver; me field Nicol Bolas, the Deceiver; do [+3]; foe life 17
+Nicol Bolas, the Deceiver; me field Nicol Bolas, the Deceiver; foe field Hill Giant; do [−3] > Hill; foe grave Hill Giant; me hand 1
+Blinding Angel; me field Blinding Angel; foe field Hill Giant; attack; foe life 18; to foe main; to foe main2; me life 20
+Bad Deal; foe hand Shock*3; do; me hand 2; foe hand 1; me life 18; foe life 18
+Dark Dabbling; me field Hill Giant + Serra Angel; me grave Shock*2; me hand Dark Dabbling + Damnation + Day of Judgment; do Dark > Hill; me hand 3; do Day; me field Hill Giant; me field Serra Angel; Hill Giant tapped
+Geist of Saint Traft; me field Geist of Saint Traft; attack; foe life 14; me tokens 0
+Path of Bravery; me field Path of Bravery + Hill Giant*2; Hill Giant is 4/4; attack; me life 22; foe life 12
+Path of Bravery; me field Path of Bravery + Hill Giant; me hand Shock; do Shock > Ann; Hill Giant is 3/3
+Bankrupt in Blood; me field Hill Giant*2; do ~ Hill ~ Hill; me hand 3; me grave Hill Giant 2
+Font of Magic; poor; me field Font of Magic + Island*2; me commander Isamaru, Hound of Konda; me hand Divination; cannot Divination
+Mona Lisa, Ever Adaptable; me field Mona Lisa, Ever Adaptable; me hand Hill Giant; do Hill; me tokens 1; do {1} > Mona; Mona Lisa, Ever Adaptable is 5/5
+New Perspectives; poor; me field New Perspectives; me hand Greater Sandwurm + Shock*6; do Cycling; me grave Greater Sandwurm; me hand 7
+New Perspectives; do; me hand 3
+Tel-Jilad Stylus; me field Tel-Jilad Stylus + Hill Giant; foe field Serra Angel; cannot {T} > Serra; do {T} > Hill; me lib 16
+The Final Days; me grave The Final Days + Hill Giant*4; do The Final; me tokens 4; me exile The Final Days; Horror Token tapped
+The Final Days; me grave Hill Giant*4; do; me tokens 2
+Mortal Combat; me field Mortal Combat; me grave Hill Giant*20; to foe main; to upkeep; me won
+Verdant Haven; poor; me field Forest*4; me hand Verdant Haven + Divination; do Verdant > Forest; me life 22
+Thurid, Mare of Destiny; me field Thurid, Mare of Destiny; me hand Mesa Unicorn; do Mesa; me tokens 1; Mesa Unicorn is 3/3
+Attended Healer; me field Attended Healer; me hand Revitalize*2; do Revitalize; me tokens 1; do Revitalize; me tokens 1
+Simian Sling; me field Simian Sling + Hill Giant; do econfigure > Hill; Hill Giant is 4/4; Simian Sling is Artifact; attack; foe life 16
+Simian Sling; me field Simian Sling; foe field Hill Giant; clash; foe life 19
+Oracle's Restoration; me field Hill Giant; do > Hill; Hill Giant is 4/4; me hand 1; me life 21
+Hand of Emrakul; me field Hand of Emrakul; foe field Forest*2; attack; foe life 13; foe field Forest 1
+Ormos, Archive Keeper; me field Ormos, Archive Keeper; me hand Shock*2 + Forest*2; cannot {1}{U}{U}

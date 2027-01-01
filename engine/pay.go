@@ -1195,6 +1195,9 @@ func (g *Game) powerOf(ids []int) (n int) {
 	return
 }
 
+// apart tells whether the cards that pay this must have different names.
+func (c CostPart) apart() bool { return strings.HasSuffix(c.Filter, "WithDifferentNames") }
+
 // crewPower is a creature's power for crewing, saddling and stationing.
 func (g *Game) crewPower(id int) int {
 	n := g.Chars(id).P
@@ -1310,8 +1313,20 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 				return false
 			}
 		default:
-			if k := costKinds[part.Kind]; (k.cards() || k.kind == "lib") && part.Filter != "Hand" && len(g.costCandidates(p, src, part, c.Tap)) < n {
-				return false
+			if k := costKinds[part.Kind]; (k.cards() || k.kind == "lib") && part.Filter != "Hand" {
+				can := g.costCandidates(p, src, part, c.Tap)
+				if part.apart() {
+					names := map[string]bool{}
+					for _, id := range can {
+						names[g.name(id)] = true
+					}
+					if len(names) < n {
+						return false
+					}
+				}
+				if len(can) < n {
+					return false
+				}
 			}
 		}
 	}
@@ -1537,6 +1552,16 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			}
 			if n == 0 {
 				cand = nil
+			} else if part.apart() { // one after another, each with a name of its own
+				left := slices.Clone(cand)
+				for cand = nil; len(cand) < n; {
+					if len(left) == 0 {
+						panic(undo{ErrIllegal})
+					}
+					id := pick(strings.ToLower(k.verb), fmt.Sprintf("%s (%d of %d, with different names)", strings.ToLower(k.verb), len(cand)+1, n), 1, 1, true, left)[0]
+					cand = append(cand, id)
+					left = slices.DeleteFunc(left, func(x int) bool { return g.name(x) == g.name(id) })
+				}
 			} else if len(cand) > lo {
 				cand = pick(strings.ToLower(k.verb), fmt.Sprintf("%s %s", strings.ToLower(k.verb), ternary(lo < n, "any number", strconv.Itoa(n))), lo, n, part.Kind != "Reveal" && part.Kind != "Behold", cand)
 			}

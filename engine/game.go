@@ -461,7 +461,9 @@ func (g *Game) guard() (stopped bool, err error) {
 		}
 	}()
 	g.touch()
-	g.leaving, g.before, g.batch = nil, nil, nil
+	// A question breaks off whatever was going on, so nothing of it may be left.
+	g.leaving, g.before, g.batch, g.once, g.had, g.excess = nil, nil, nil, nil, nil, nil
+	g.entering, g.origin, g.exhumed, g.found = 0, NoZone, false, false
 	g.step()
 	g.flush()
 	return false, nil

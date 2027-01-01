@@ -1457,9 +1457,10 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 	e := Event{Mode: "Moved", Card: refp(g.ref(id)), Player: ctrl, From: from, To: Battlefield}
 	came, was, origin := g.entering, g.exhumed, g.origin
 	g.entering, g.exhumed, g.origin = id+1, from == Graveyard, from
+	// also when a question breaks this off, to be played again with its answer
+	defer func() { g.entering, g.exhumed, g.origin = came, was, origin }()
 	ok := g.replace(&e)
 	g.entering, g.exhumed = came, was
-	defer func() { g.origin = origin }()
 	c = &s.Cards[id] // a replacement may have made tokens, which moves the cards
 	if !g.onField(*e.Card) {
 		return
