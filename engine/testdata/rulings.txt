@@ -14208,3 +14208,77 @@ Pyroblast; foe hand Wind Drake; to foe upkeep; to foe main; rich; foe push Wind;
 Burnout; me hand Burnout; foe hand Opt; foe lib Shock; to foe upkeep; to foe main; rich; foe push Opt; wait; do Burnout > Opt; foe hand 1
 Ertai's Trickery; foe hand Gift of Growth; foe field Hill Giant; to foe upkeep; to foe main; rich; foe push Gift > Yes > Hill; wait; do > Gift; foe grave Gift of Growth; Hill Giant is 3/3
 Ertai's Trickery; foe hand Gift of Growth; foe field Hill Giant; to foe upkeep; to foe main; rich; foe push Gift > No > Hill; wait; do > Gift; Hill Giant is 5/5
+Boom Scholar; me field Boom Scholar + Hog-Monkey; do Boom Scholar: {4}; Boom Scholar is 5/5; Hog-Monkey has Trample; cannot Boom Scholar: {4}
+Boom Scholar; poor; me field Boom Scholar + Hog-Monkey + Forest*3; do {5}; Hog-Monkey is 5/4
+Crumbling Sanctuary; me field Crumbling Sanctuary; me hand Shock; do Shock > Bob; foe life 20; foe lib 13
+Glamorous Outlaw; do Glamorous; foe life 18
+Glamorous Outlaw; me field Forest*5; me hand Glamorous Outlaw; do {2} > Forest; can Forest: Add {U}; me exile Glamorous Outlaw; do Glamorous; foe life 18; me field Glamorous Outlaw
+Bogardan Dragonheart; me field Bogardan Dragonheart + Soul Warden; do acrifice ~ Soul; Bogardan Dragonheart is 4/4; Bogardan Dragonheart is Dragon; Bogardan Dragonheart has Haste; attack; foe life 16
+Rally the Peasants; me field Hill Giant; me hand Rally the Peasants; do Rally; Hill Giant is 5/3; do Rally; Hill Giant is 7/3; me exile Rally the Peasants
+Thieving Sprite; foe hand Shock + Forest; do ~ Bob ~ Shock; foe hand 1
+Electropotence; me field Electropotence; me hand Hill Giant; do Hill ~ Bob ~ Yes; foe life 17
+Argothian Wurm; foe field Forest; do ~ No; me field Argothian Wurm
+Argothian Wurm; foe field Forest; do ~ Yes; me lib Argothian Wurm; foe grave Forest
+Romulan Bird-of-Prey; me field Romulan Bird-of-Prey; me hand Shock*4; Romulan Bird-of-Prey has Hexproof; do Shock > Bob; Romulan Bird-of-Prey counters CHARGE 2
+Noxious Dragon; me field Noxious Dragon; foe field Grizzly Bears; me hand Murder; do Murder > Noxious ~ Grizzly ~ Yes; foe grave Grizzly Bears
+Moss-Pit Skeleton; do > Yes; Moss-Pit Skeleton is 5/5
+Moss-Pit Skeleton; me grave Moss-Pit Skeleton; me field Hill Giant; me hand Burst of Strength; do Burst > Hill ~ Yes; me lib Moss-Pit Skeleton
+Meletis Charlatan; me field Meletis Charlatan; me hand Shock; push Shock > Bob; do {2}{U} > Shock ~ Yes ~ Bob; to foe main; foe life 16
+Timberland Guide; do ~ Timberland; Timberland Guide is 2/2
+Urborg Uprising; me grave Hill Giant + Craw Wurm; do > Hill & Craw; me hand 3
+Boros Battleshaper; me field Boros Battleshaper; foe field Hill Giant; to foe main; attack ~ Hill; me life 20
+Courtly Provocateur; me field Courtly Provocateur; foe field Hill Giant; to foe upkeep; wait; do attacks > Hill; to foe main2; Hill Giant tapped; me life 17
+Onslaught; me field Onslaught; foe field Hill Giant; me hand Soul Warden; do Soul ~ Hill; Hill Giant tapped
+Anointer of Valor; me field Hill Giant + Anointer of Valor; attack ~ Yes; Hill Giant is 4/4
+Master of the Veil; do (face down; do Turn ~ Yes ~ Master
+Elephant Guide; me field Hill Giant; me hand Elephant Guide + Murder; do Elephant > Hill; Hill Giant is 6/6; do Murder > Hill; me tokens 1; Elephant Token is 3/3
+Tanglesap; me field Hill Giant + Vile Aggregate; do; attack; foe life 19
+Withering Wisps; me field Withering Wisps + Snow-Covered Swamp + Hill Giant; do {B}; foe life 19; me life 19; cannot Withering; Hill Giant damage 1; to end; me field Withering Wisps
+Withering Wisps; me field Withering Wisps; to end; me grave Withering Wisps
+Banners Raised; me field Hill Giant; do; Hill Giant is 4/3
+Rules of Acquisition; foe field Hill Giant; do > 3rd > Hill; me field Hill Giant; foe hand 3
+Rules of Acquisition; me field Hill Giant; do > 98th > Bob > Hill; foe field Hill Giant; me hand 3
+Chained Brute; me field Chained Brute + Soul Warden; attack; Chained Brute tapped; do {1} ~ Soul; Chained Brute untapped
+Chained Brute; me field Chained Brute; attack; to foe main; to main; Chained Brute tapped
+Griffin Protector; me field Griffin Protector; me hand Soul Warden; do Soul; Griffin Protector is 3/4
+Voracious Wurm; me hand Voracious Wurm + Chaplain's Blessing; do Chaplain's; do Voracious; Voracious Wurm is 7/7
+Disturbing Conversion; foe field Craw Wurm; do > Craw; Craw Wurm is 4/4; me lib 13
+Showstopper; me field Hill Giant; me hand Showstopper + Murder; foe field Grizzly Bears; do Showstopper; do Murder > Hill ~ Grizzly; foe grave Grizzly Bears
+Captain Benjamin Sisko; me field Captain Benjamin Sisko; me hand Test of Loyalty; me grave Soul Warden; do Test > Return > Soul; to end; me tokens 1; Officer Token is red
+Captain Benjamin Sisko; me field Captain Benjamin Sisko + Hill Giant; me lib Soul Warden + Craw Wurm; do {2}{W}{U}{B}{R}{G} ~ Soul; me exile Craw Wurm
+Animate Wall; me field Wall of Mourning; do > Wall; attack; Wall of Mourning tapped
+Encrust; foe field Prodigal Pyromancer + Forest; me field Puppeteer; do {U} > Prodigal ~ Tap; do Encrust > Prodigal; to foe main; Prodigal Pyromancer tapped
+Wall of Resurgence; me field Forest; do ~ Forest ~ Yes; Forest is 3/3; Forest has Haste; attack; foe life 17
+Pacification Array; me field Pacification Array; foe field Hill Giant; do {2} > Hill; Hill Giant tapped
+Lace with Moonglove; me field Soul Warden; foe field Hill Giant; do > Soul; Soul Warden has Deathtouch; me hand 1; clash; foe grave Hill Giant
+Merciless Repurposing; foe field Hill Giant; do > Hill; foe exile Hill Giant; me field Incubator Token; do {2}; me tokens 1; Incubator Token is 3/3
+Seton's Desire; me field Craw Wurm; me grave Shock*7; foe field Soul Warden*2; do > Craw; Craw Wurm is 8/6; attack; foe grave Soul Warden 2
+Allied Strategies; me field Forest*2 + Island + Swamp; do > Ann; me hand 3
+Tidebinder Mage; foe field Hill Giant; me hand Tidebinder Mage + Murder; do Tidebinder ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Ardent Electromancer; poor; me field Mountain*3 + Merfolk Looter; me hand Ardent Electromancer + Lightning Strike; do Ardent; do Lightning > Bob; foe life 17
+Magus of the Bridge; me field Magus of the Bridge + Soul Warden; me hand Shock; do Shock > Soul; me tokens 1; Zombie Token is 2/2
+Magus of the Bridge; me field Magus of the Bridge; foe field Soul Warden; me hand Shock; do Shock > Soul; me exile Magus of the Bridge
+Mirror-Sigil Sergeant; me field Mirror-Sigil Sergeant + Merfolk Looter; to foe main; to main ~ Yes; me tokens 1; me field Mirror-Sigil Sergeant 2
+Mirror-Sigil Sergeant; me field Mirror-Sigil Sergeant; to foe main; to main ~ Yes; me tokens 0
+Dauthi Jackal; me field Dauthi Jackal; Dauthi Jackal has Shadow; cannot {B}
+Majestic Metamorphosis; me field Bonesplitter; do > Bonesplitter; Bonesplitter is 4/4; Bonesplitter is Angel; Bonesplitter has Flying; me hand 1
+Porphyry Nodes; me field Porphyry Nodes + Hill Giant; foe field Soul Warden; to foe main; to main; foe grave Soul Warden; me field Hill Giant; to foe main; to main; me grave Hill Giant; me grave Porphyry Nodes
+Eon Hub; me field Eon Hub + Mirror-Sigil Sergeant + Merfolk Looter; to foe main; to main ~ Yes; me tokens 0
+Sin Collector; foe hand Shock + Hill Giant; do ~ Bob ~ Shock; foe exile Shock; foe hand Hill Giant
+Skywhaler's Shot; foe field Hill Giant + Soul Warden; me lib Shock; do > Hill ~ Shock; foe grave Hill Giant; me lib 16
+Driftgloom Coyote; foe field Grizzly Bears; do ~ Grizzly; foe exile Grizzly Bears; Driftgloom Coyote is 4/5
+Driftgloom Coyote; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; Driftgloom Coyote is 3/4
+Dralnu's Crusade; me field Dralnu's Crusade + Goblin Glory Chaser; Goblin Glory Chaser is 2/2; Goblin Glory Chaser is black; Goblin Glory Chaser is Zombie; Goblin Glory Chaser is Goblin
+Exoskeletal Armor; me field Hill Giant; me grave Soul Warden; foe grave Craw Wurm; do > Hill; Hill Giant is 5/5
+Halo-Charged Skaab; me lib Shock; do ~ Shock; me lib Shock; foe grave Darksteel Relic 2
+Mechan Shieldmate; me field Mechan Shieldmate; attack; foe life 20
+Mechan Shieldmate; me field Mechan Shieldmate; me hand Bonesplitter; do Bonesplitter; attack; foe life 17
+Skirk Alarmist; me field Skirk Alarmist; me hand Monastery Flock; do Monastery Flock (face; do {T} > Face; Monastery Flock is 0/5; to end; me grave Monastery Flock
+Esperzoa; me field Esperzoa + Bonesplitter; to foe main; to main ~ Bonesplitter; me hand Bonesplitter
+Lost in Space; foe field Hill Giant; do > Hill ~ Bottom; foe field Hill Giant 0; foe lib 16
+Bloodhall Ooze; me field Bloodhall Ooze + Llanowar Elves; to foe main; to main ~ Yes; Bloodhall Ooze is 2/2
+Chandra's Revolution; foe field Hill Giant + Forest; do > Hill > Forest; foe grave Hill Giant; Forest tapped; to foe main; Forest tapped
+Time to Feed; me field Craw Wurm; foe field Hill Giant; do > Hill > Craw; foe grave Hill Giant; me life 23
+Madcap Experiment; me lib Bonesplitter + Shock*2; do; me field Bonesplitter; me life 17
+Bill Ferny, Bree Swindler; me field Bill Ferny, Bree Swindler; foe field Siege Mastodon; clash ~ Create; me tokens 1; me grave Bill Ferny, Bree Swindler
+Accursed Horde; me field Accursed Horde; foe field Hill Giant; cannot {1}{B}
