@@ -943,7 +943,7 @@ func (g *Game) replace(e *Event) bool {
 		if len(rs) == 0 {
 			return true
 		}
-		r := rs[0]
+		r := g.towards(e, rs, used)
 		used[r.key] = true
 		if r.l != nil && r.l.Once {
 			id := r.l.ID
@@ -986,6 +986,36 @@ func (g *Game) replace(e *Event) bool {
 			return false
 		}
 	}
+}
+
+// towards is the next of the effects to apply. Of several that have damage dealt to
+// something else, whoever would be dealt it chooses the one that decides.
+func (g *Game) towards(e *Event, rs []foundRepl, used map[string]bool) foundRepl {
+	away := func(r foundRepl) bool {
+		return r.Body != nil && r.Body.API == "ReplaceEffect" && r.Body.P["VarName"] == "Affected"
+	}
+	if e.Mode != "DamageDone" || len(rs) < 2 || !away(rs[0]) {
+		return rs[0]
+	}
+	var l []foundRepl
+	var opts []string
+	for _, r := range rs {
+		if away(r) {
+			l, opts = append(l, r), append(opts, g.name(r.rc.src.I))
+		}
+	}
+	if len(l) < 2 {
+		return rs[0]
+	}
+	who := e.Target.I
+	if e.Target.K == "c" {
+		who = g.S.Cards[who].Ctrl
+	}
+	i := g.chooseN(who, "mode", fmt.Sprintf("%d damage from %s: who changes where it goes?", e.N, g.name(e.Source.I)), l[0].rc.src, opts)
+	for k, r := range l {
+		used[r.key] = used[r.key] || k != i
+	}
+	return l[i]
 }
 
 // canCopy reports whether there is anything for something that enters as a copy to be one of.
@@ -1941,6 +1971,13 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		return 0
 	}
 	n = e.N
+	if *e.Target != to { // it is dealt to something else, which may be protected itself
+		if to = *e.Target; to.K == "c" && (!g.onField(to) || !sure && g.protected(to.I, src, false)) {
+			return 0
+		} else if _, text := g.playerKeywords(to.I); to.K == "p" && !sure && g.playerProtected(to.I, src, text, false) {
+			return 0
+		}
+	}
 	if !sure {
 		n = g.shield(to, n)
 		prevented(e.N - n)

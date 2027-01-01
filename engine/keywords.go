@@ -111,6 +111,10 @@ func (k KW) Names() (out []string) {
 func isTextKeyword(s string) bool {
 	_, isLandwalk := landwalk(s)
 	_, isProt := protectionFrom(s)
+	if c, ok := strings.CutPrefix(s, lifeInstead); ok { // a player's, see forLife
+		m, ok := ParseManaCost(c)
+		return ok && len(m.Pips) > 0
+	}
 	return isLandwalk || isProt
 }
 

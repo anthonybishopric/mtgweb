@@ -493,19 +493,63 @@ func (m ManaCost) forms() []form {
 			}
 			out[i].mana.Pips = append(slices.Clip(out[i].mana.Pips), p&^phyrexian)
 		}
+		out = distinct(out)
 	}
 	for _, p := range m.Two {
 		n := len(out)
 		for i := range n {
 			l := out[i]
+			if p&phyrexian != 0 {
+				l.life += 2
+				out = append(out, l)
+				l = out[i]
+			}
 			l.mana.Generic += 2
 			out = append(out, l)
-			out[i].mana.Pips = append(slices.Clip(out[i].mana.Pips), p)
+			out[i].mana.Pips = append(slices.Clip(out[i].mana.Pips), p&^phyrexian)
 		}
+		out = distinct(out)
 	}
 	slices.SortStableFunc(out, func(a, b form) int { return a.life - b.life })
 	return out
 }
+
+// distinct leaves out ways that are like others, of which several equal symbols make many.
+func distinct(l []form) []form {
+	seen := map[string]bool{}
+	return slices.DeleteFunc(l, func(f form) bool {
+		k := fmt.Sprint(f.life, f.mana.Generic, slices.Sorted(slices.Values(f.mana.Pips)))
+		had := seen[k]
+		seen[k] = true
+		return had
+	})
+}
+
+// forLife is m for a player who may pay 2 life rather than mana of some colors, which
+// makes those symbols like Phyrexian ones.
+func (g *Game) forLife(p int, m ManaCost) ManaCost {
+	_, text := g.playerKeywords(p)
+	for _, t := range text {
+		c, ok := strings.CutPrefix(t, lifeInstead)
+		if !ok {
+			continue
+		}
+		of, _ := ParseManaCost(c)
+		may := func(l []uint8) []uint8 {
+			l = slices.Clone(l)
+			for i := range l {
+				if slices.ContainsFunc(of.Pips, func(x uint8) bool { return l[i]&x&AnyColor != 0 }) {
+					l[i] |= phyrexian
+				}
+			}
+			return l
+		}
+		m.Pips, m.Two = may(m.Pips), may(m.Two)
+	}
+	return m
+}
+
+const lifeInstead = "PayLifeInsteadOf:"
 
 func (m ManaCost) simple() bool {
 	return len(m.Two) == 0 && !slices.ContainsFunc(m.Pips, func(p uint8) bool { return p&phyrexian != 0 })
@@ -1245,7 +1289,13 @@ func (g *Game) withWater(c Cost) ManaCost {
 
 func (g *Game) payFor(p, src int, c Cost, cancel bool, sp *spend) (r receipt) {
 	if m := g.convert(p, g.withWater(c), sp); m.CMC() > 0 {
-		return g.payMana(p, m, ternary(c.Tap, src, -1), sp)
+		r := g.payMana(p, m, ternary(c.Tap, src, -1), sp)
+		printed := 0 // other symbols may have been paid with life as well, see forLife
+		for _, x := range c.Mana.Pips {
+			printed += ternary(x&phyrexian != 0, 1, 0)
+		}
+		r.life = min(r.life, printed)
+		return r
 	}
 	return
 }

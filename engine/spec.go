@@ -95,6 +95,7 @@ type checker struct {
 	db  *DB
 	d   *CardDef
 	at  string // the parameter being looked at
+	p   Params // and those beside it
 	why []string
 }
 
@@ -217,7 +218,7 @@ func (c *checker) params(what string, sp spec, p Params) {
 			c.bad("%s param %s", what, k)
 			continue
 		}
-		c.at = what + " " + k
+		c.at, c.p = what+" "+k, p
 		if kind == "kw" && p.has("SharedKeywordsZone") {
 			v = strings.Join(slices.DeleteFunc(splitKW(v), func(k string) bool { return k == "Landwalk" || k == "Protection" }), " & ")
 		}
@@ -265,6 +266,12 @@ func (c *checker) value(kind, v string) {
 		}
 	case "numall":
 		if v != "All" {
+			c.value("num", v)
+		}
+	case "newvalue": // who it happens to instead, or how much of it does
+		if c.p["VarName"] == "Affected" {
+			c.value("who", v)
+		} else {
 			c.value("num", v)
 		}
 	case "whoflag":

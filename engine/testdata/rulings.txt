@@ -5301,3 +5301,28 @@ Sunder the Gateway; do ~ Incubate 2, then; me tokens 1; Incubator Token is 2/2
 Sunder the Gateway; me hand Sunder the Gateway*2; foe field Sol Ring; do Sunder the Gateway > Destroy > Sol; do Sunder the Gateway > Incubate 2, then ~ Incubator; me tokens 2; Incubator Token is 2/2
 # Without its target nothing happens, and there is no token.
 Sunder the Gateway; foe field Sol Ring; me hand Disenchant; push Sunder the Gateway > Destroy > Sol; do Disenchant > Sol; me tokens 0; me grave Sunder the Gateway
+# 2 life for each {B}, also of spells, abilities and hybrid symbols, but not for generic mana.
+K'rrik, Son of Yawgmoth; poor; me field K'rrik, Son of Yawgmoth; me hand Murder; foe field Hill Giant; cannot Murder
+K'rrik, Son of Yawgmoth; poor; me field K'rrik, Son of Yawgmoth + Mountain; me hand Murder; foe field Hill Giant; do Murder > Hill; foe grave Hill Giant; me life 16
+K'rrik, Son of Yawgmoth; poor; me field K'rrik, Son of Yawgmoth + Mountain; me hand Doom Blade; foe field Hill Giant; do Doom Blade > Hill; foe grave Hill Giant; me life 18; K'rrik, Son of Yawgmoth is 3/3
+K'rrik, Son of Yawgmoth; poor; me field K'rrik, Son of Yawgmoth; me hand Dark Ritual; do Dark Ritual; me life 18; me pool BBB; K'rrik, Son of Yawgmoth is 3/3
+K'rrik, Son of Yawgmoth; poor; me field K'rrik, Son of Yawgmoth + Swamp; me hand Dark Ritual; do Dark Ritual ~ Pay with mana; me life 20; me pool BBB
+K'rrik, Son of Yawgmoth; poor; me field K'rrik, Son of Yawgmoth + Nantuko Shade; do Nantuko Shade: ; me life 18; Nantuko Shade is 3/2
+# Its own symbols can be paid with life without another one of it.
+K'rrik, Son of Yawgmoth; poor; me field Mountain*4; do; me field K'rrik, Son of Yawgmoth; me life 14
+# All of it goes to the one in the way, be it combat damage or not.
+Ancient Adamantoise; foe hand Shock; me field Ancient Adamantoise + Grizzly Bears; foe do Shock > Ann; me life 20; Ancient Adamantoise damage 2
+Ancient Adamantoise; foe hand Shock; me field Ancient Adamantoise + Grizzly Bears; foe do Shock > Grizzly; me field Grizzly Bears; Ancient Adamantoise damage 2; to foe main; Ancient Adamantoise damage 2
+Ancient Adamantoise; foe field Ancient Adamantoise; me field Hill Giant*2; attack; foe life 20; Ancient Adamantoise damage 6
+Ancient Adamantoise; me field Ancient Adamantoise; me hand Murder; do Murder > Adamantoise; me exile Ancient Adamantoise; me tokens 10
+Protector of the Crown; foe hand Shock; me field Protector of the Crown + Grizzly Bears; foe do Shock > Ann; me life 20; Protector of the Crown damage 2
+Protector of the Crown; foe hand Shock; me field Protector of the Crown + Grizzly Bears; foe do Shock > Grizzly; foe life 20; me grave Grizzly Bears
+Protector of the Crown; do; to end; me hand 1
+# With two of them, one takes it all, and its controller says which.
+Protector of the Crown; foe hand Shock; me field Protector of the Crown + Ancient Adamantoise; foe do Shock > Ann ~ Protector; me life 20; Protector of the Crown damage 2; Ancient Adamantoise damage 0
+Ancient Adamantoise; foe hand Shock; me field Protector of the Crown + Ancient Adamantoise; foe do Shock > Ann ~ Adamantoise; me life 20; Protector of the Crown damage 0; Ancient Adamantoise damage 2
+Pariah; me field Hill Giant; foe field Grizzly Bears; foe hand Shock; do > Grizzly; foe do Shock > Ann; me life 20; foe grave Grizzly Bears
+Kjeldoran Royal Guard; foe hand Shock; me field Kjeldoran Royal Guard; foe do Shock > Ann; me life 18
+Empyrial Archangel; foe hand Shock; me field Empyrial Archangel; foe do Shock > Ann; me life 20; Empyrial Archangel damage 2
+Treacherous Link; foe field Hill Giant; me hand Shock; do > Hill; do Shock > Hill; foe life 18; Hill Giant damage 0
+Eye for an Eye; me hand Eye for an Eye + Lightning Bolt; foe hand Shock; push Lightning Bolt > Ann; do Eye for an Eye ~ Lightning Bolt; me life 14

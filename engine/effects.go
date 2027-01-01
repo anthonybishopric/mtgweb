@@ -1905,9 +1905,17 @@ func init() {
 	})
 	api("SetState", "Mode:Transform|Flip|TurnFaceUp|TurnFaceDown RememberChanged Mandatory Optional:optional Choices:valid ChoiceTitle:text", (*Game).setState)
 	api("Assimilate", "", (*Game).assimilate)
-	const newValue = "VarName:DamageAmount|LifeGained|Amount|Num|Number|TokenNum|CounterNum VarValue:num VarType:Amount"
+	const newValue = "VarName:Affected|DamageAmount|LifeGained|Amount|Num|Number|TokenNum|CounterNum VarValue:newvalue VarType:Amount|Card|Player|GameEntity"
 	api("ReplaceEffect", newValue, func(g *Game, rc *rctx, a *Ability) {
-		if e := rc.it.rep; e != nil {
+		if e := rc.it.rep; e != nil && a.P["VarName"] == "Affected" {
+			e.upd = true
+			for _, r := range g.defined(rc, a.P["VarValue"]) { // if that has gone, the damage stays where it was
+				if r.K == "p" && !g.S.Players[r.I].Out || r.K == "c" && g.onField(r) {
+					e.Target = &r
+					break
+				}
+			}
+		} else if e != nil {
 			e.N, e.upd = g.amount(rc, a.P["VarValue"]), true
 		}
 	})

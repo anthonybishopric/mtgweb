@@ -276,6 +276,7 @@ func (g *Game) radiate(p int) {
 // convert is a mana cost as a player may pay it, given "you may spend mana as
 // though it were mana of any color".
 func (g *Game) convert(p int, m ManaCost, sp *spend) ManaCost {
+	m = g.forLife(p, m)
 	if len(m.Pips) == 0 || sp == nil {
 		return m
 	}
