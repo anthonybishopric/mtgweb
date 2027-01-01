@@ -9827,3 +9827,114 @@ Flourishing Grapple; me field Craw Wurm; foe field Serra Angel; do > Serra > Cra
 Puppet Crafting; me field Sol Ring; do > Sol Ring; Sol Ring is 5/5; Sol Ring is Construct
 Puppet Crafting; me grave Puppet Crafting; do {4}{G}; me hand Puppet Crafting
 Runed Crown; me field Hill Giant; me lib Rune of Might; do ~ Yes ~ Rune; me field Rune of Might; do Equip > Hill Giant; Hill Giant is 5/5
+Rackling; me field Rackling; foe hand Shock; to foe main; foe life 18
+Doctor Jane Foster; me grave Grizzly Bears; do ~ Grizzly; me hand Grizzly Bears
+Doctor Jane Foster; me grave Grizzly Bears; me hand Doctor Jane Foster + Chaplain's Blessing; do Chaplain; do Doctor ~ Grizzly; me field Grizzly Bears
+Narnam Cobra; me field Narnam Cobra; do {G}; Narnam Cobra has Deathtouch
+Worry Beads; me field Worry Beads; to foe main; foe lib 13
+Molten Rebuke; foe field Craw Wurm + Honed Khopesh; do > 5 damage & Equipment > Craw > Honed; foe grave Craw Wurm; foe grave Honed Khopesh
+Amok Time; me field Craw Wurm; foe field Hill Giant; do ~ Craw ~ Hill Giant; foe grave Hill Giant; Craw Wurm damage 3; to foe main; to main; me life 23; to foe main; to main ~ Hill Giant; me hand 2
+Copperhoof Vorrac; me field Copperhoof Vorrac; foe field Forest*3; Copperhoof Vorrac is 5/5
+Vodalian Mage; me field Vodalian Mage; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do {U} > Shock ~ No; me life 20; foe grave Shock
+Slab Hammer; me field Slab Hammer + Hill Giant + Forest; do Equip > Hill Giant; attack ~ Yes ~ Forest; foe life 15; me hand Forest
+Circle of Despair; me field Circle of Despair + Hill Giant*2; me hand Shock; do Shock > Bob; do {1} ~ Hill Giant; me grave Hill Giant
+Scrivener; me grave Shock; do ~ Shock ~ Yes; me hand Shock
+Midnight Charm; foe field Llanowar Elves; do > 1 damage > Llanowar; foe grave Llanowar Elves; me life 21
+Midnight Charm; me field Hill Giant; do > first strike > Hill Giant; Hill Giant has First Strike
+Midnight Charm; foe field Hill Giant; do > Tap > Hill Giant; Hill Giant tapped
+Paul Atreides, Ducal Heir; me field Paul Atreides, Ducal Heir + Hill Giant; cannot {T}; attack; foe life 15; Paul Atreides, Ducal Heir is 2/3
+Paul Atreides, Ducal Heir; me field Paul Atreides, Ducal Heir + Hill Giant; me hand Untamed Might; do Untamed > 3 > Paul; do {T}; Hill Giant is 4/4; Paul Atreides, Ducal Heir is 4/5
+Gowron, Eager for Battle; me field Gowron, Eager for Battle + Hill Giant; do acrifice ~ Hill Giant; Gowron, Eager for Battle is 4/4; Gowron, Eager for Battle has Trample; me hand 0
+Gowron, Eager for Battle; me field Gowron, Eager for Battle + Kor, Cause of Vengeance; do acrifice ~ Kor; me hand 1; me life 19
+Iona's Judgment; foe field Bad Moon; do > Bad Moon; foe exile Bad Moon
+Aspiring Aeronaut; do; me tokens 1; Thopter Token has Flying
+Devastating Dreams; me hand Devastating Dreams + Shock*2; me field Forest*2; foe field Forest*3 + Grizzly Bears; do > 2 ~ Forest ~ Forest; me grave Shock 2; foe grave Forest 2; foe grave Grizzly Bears
+Lumbering Satyr; me field Lumbering Satyr; foe field Hill Giant; Hill Giant has Landwalk:Forest; Lumbering Satyr has Landwalk:Forest
+Crash; poor; me field Mountain; foe field Sol Ring; do > Sol Ring ~ Mountain; foe grave Sol Ring; me grave Mountain
+Blue Ward; me field Hill Giant; me hand Blue Ward + Recoil + Totally Lost; do Blue > Hill Giant; cannot Totally > Hill Giant; me field Blue Ward
+Theoretical Necromancer; me grave Theoretical Necromancer + Hill Giant; do {3}{B} > Hill Giant; me hand Hill Giant; me exile Theoretical Necromancer
+Inner Sanctum; me field Inner Sanctum + Hill Giant; me hand Shock; do Shock > Hill Giant; Hill Giant damage 0; to foe main; to main ~ Yes; me life 18
+Reliquary Monk; me field Reliquary Monk; foe field Bad Moon; me hand Murder; do Murder > Reliquary ~ Bad Moon; foe grave Bad Moon
+Karplusan Wolverine; me field Karplusan Wolverine; foe field Siege Mastodon; clash ~ Yes ~ Bob; foe life 19
+Theorix Metamage; me field Theorix Metamage; me grave Shock*7; Theorix Metamage is 3/3; Theorix Metamage has Flying
+Theorix Metamage; me field Theorix Metamage; Theorix Metamage is 2/3
+Light of Sanction; me field Light of Sanction + Hill Giant; me hand Shock; do Shock > Hill Giant; Hill Giant damage 0
+Dark Triumph; poor; me field Swamp + Hill Giant*2; do ~ Hill Giant; Hill Giant is 5/3; me grave Hill Giant
+Volcanic Villain; me field Volcanic Villain; do {5}{R}; Volcanic Villain is 5/4; Volcanic Villain has Haste
+Mishra, Artificer Prodigy; me field Mishra, Artificer Prodigy; me hand Sol Ring; me lib Sol Ring; do Sol Ring ~ Yes ~ Sol Ring; me field Sol Ring 2
+Structural Distortion; foe field Forest; do > Forest; foe exile Forest; foe life 18
+Zhur-Taa Swine; me field Zhur-Taa Swine; attack; foe life 15
+Dragon Roost; me field Dragon Roost; do {5}{R}{R}; me tokens 1; Dragon Token is 5/5
+Lesser Gargadon; me field Lesser Gargadon + Forest; attack; foe life 14; me grave Forest
+Sungold Barrage; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Sungold Barrage; foe field Hill Giant; cannot Sungold > Hill Giant
+Simic Initiate; me hand Simic Initiate + Hill Giant; do Simic; Simic Initiate is 1/1; do Hill Giant ~ Yes; Hill Giant is 4/4; me grave Simic Initiate
+Sisay's Ingenuity; me field Hill Giant; do > Hill Giant; me hand 1; do Hill Giant: > Hill Giant ~ blue; Hill Giant is blue
+Forced Landing; foe field Serra Angel; do > Serra; foe lib 16
+Markov Dreadknight; me field Markov Dreadknight; me hand Shock; do {2}{B} ~ Shock; Markov Dreadknight is 5/5
+Weatherseed Treefolk; me field Weatherseed Treefolk; me hand Murder; do Murder > Weatherseed; me hand Weatherseed Treefolk
+Minion Missile; me hand Minion Missile + Shock; foe field Craw Wurm; do Minion > Craw ~ Shock; foe grave Craw Wurm; foe life 18; me grave Shock
+Descendant of Soramaro; me field Descendant of Soramaro; me hand Shock*2; me lib Forest + Divination; do {1}{U} ~ Forest ~ Divination; me lib 17
+Read the Tides; do > Draw; me hand 3
+Read the Tides; foe field Hill Giant*2; do > eturn > Hill Giant & Hill Giant; foe hand Hill Giant 2
+Astral Confrontation; foe field Craw Wurm; do > Craw; foe exile Craw Wurm
+Swiftgear Drake; foe grave Shock; do ~ Shock; foe lib 16; foe grave 0
+Suncrusher; poor; me field Forest*5 + Island*2 + Mountain*2; do; Suncrusher is 6/6
+Suncrusher; me field Suncrusher + Hill Giant; me hand Battlegrowth; foe field Craw Wurm; do Battlegrowth > Suncrusher; do {4} > Craw; foe grave Craw Wurm; Suncrusher is 3/3
+Fateshaper Aspirant; me grave Selenia, Dark Angel; do ~ eturn ~ Selenia; me hand Selenia, Dark Angel
+Fateshaper Aspirant; me field Hill Giant; do ~ counter ~ Hill Giant; Hill Giant is 4/4; Hill Giant has Vigilance; Hill Giant has Indestructible
+Tsabo's Decree; foe hand Hill Giant + Shock; foe field Hill Giant + Craw Wurm; do > Bob ~ Giant; foe grave Hill Giant 2; foe hand Shock; foe field Craw Wurm
+Blow Your House Down; foe field Wall of Stone + Siege Mastodon; me field Hill Giant; do > Wall & Siege; foe grave Wall of Stone; attack; foe life 17
+Clinging Darkness; foe field Hill Giant; do > Hill Giant; Hill Giant is -1/2
+Spincrusher; me field Grizzly Bears; foe field Spincrusher; clash; Spincrusher is 1/3
+Buy Your Silence; foe field Craw Wurm; do > Craw; foe exile Craw Wurm; foe tokens 1
+Hearth Charm; foe field Juggernaut; do > estroy > Juggernaut; foe grave Juggernaut
+Foggy Swamp Hunters; me field Foggy Swamp Hunters; me hand Divination; Foggy Swamp Hunters lacks Menace; do Divination; Foggy Swamp Hunters has Menace; Foggy Swamp Hunters has Lifelink
+Spectral Reserves; do; me tokens 2; me life 22
+Manaforge Cinder; poor; me field Manaforge Cinder + Forest; do Manaforge ~ black; me pool B
+Festering Evil; me field Festering Evil; foe field Llanowar Elves; to foe main; to main; me life 19; foe life 19; foe grave Llanowar Elves; rich; do {B}{B}; foe life 16; me life 16
+Screeching Skaab; do; me lib 13
+Cabal Interrogator; me field Cabal Interrogator; foe hand Shock + Forest; do {X}{B} > 2 > Bob ~ Shock; foe hand 1
+Eye of Malcator; me field Eye of Malcator; me hand Sol Ring; do Sol Ring; Eye of Malcator is 4/4
+Sunlance; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Sunlance; foe field Serra Angel; cannot Sunlance > Serra
+Captain's Defense; me field Hill Giant; cannot Captain's > Hill Giant
+Perils of the Past; me field Hill Giant; do > Use > Hill Giant; Hill Giant is 6/5
+Perils of the Past; foe field Sol Ring; do > Destroy the > Sol Ring; foe grave Sol Ring
+Time Ebb; foe field Hill Giant; do > Hill Giant; foe lib 16
+Blinding Drone; me field Blinding Drone + Sol Ring; foe field Hill Giant; do {C} > Hill Giant; Hill Giant tapped
+Apothecary Initiate; me field Apothecary Initiate; me hand Captain's Defense + Seller of Songbirds; do Seller ~ Yes; me life 21
+The Fall of Kroog; foe field Forest + Llanowar Elves; do > Bob > Forest; foe grave Forest; foe life 17; foe grave Llanowar Elves
+Cutthroat Contender; me field Cutthroat Contender; do life; Cutthroat Contender is 2/1; me life 19; cannot life
+Grave Defiler; me lib Deepwood Ghoul*2 + Shock*2; do; me hand 2; me hand Deepwood Ghoul 2
+Grave Defiler; me field Grave Defiler; me hand Murder; do {1}{B}; do Murder > Grave; me field Grave Defiler
+Riptide Pilferer; me field Riptide Pilferer; foe hand Shock; attack; foe grave Shock; foe life 19
+Crowd of True Believers; me field Crowd of True Believers + Hill Giant; cannot {T} > Hill Giant
+Scion of the Wild; me field Scion of the Wild + Hill Giant*2; Scion of the Wild is 3/3
+Enormous Energy Blade; me field Enormous Energy Blade + Hill Giant; do Equip > Hill Giant; Hill Giant is 7/3; Hill Giant tapped
+Sepulcher Ghoul; me field Sepulcher Ghoul + Hill Giant*2; do acrifice ~ Hill Giant; Sepulcher Ghoul is 4/3; cannot acrifice
+Quakefoot Cyclops; me field Hill Giant; foe field Siege Mastodon; do ~ Siege; attack; foe life 17
+Hexgold Slith; do; to foe main; to main; attack ~ Yes; foe life 18; Hexgold Slith is 3/2; Hexgold Slith has First Strike
+Reptil, Dinomorpher; me field Reptil, Dinomorpher; do {3}; Reptil, Dinomorpher is 3/5; Reptil, Dinomorpher has Reach; do {6}; Reptil, Dinomorpher is 6/6; Reptil, Dinomorpher has Trample; Reptil, Dinomorpher is Dinosaur
+Hoverguard Sweepers; foe field Hill Giant*2; do ~ Yes ~ Hill Giant ~ Hill Giant; foe hand Hill Giant 2
+Spectral Hunt-Caller; me field Spectral Hunt-Caller + Hill Giant; do {5}{G}; Hill Giant is 4/4; Hill Giant has Trample
+Wormfang Turtle; me field Forest; me hand Wormfang Turtle + Murder; do Wormfang ~ Forest; me exile Forest; do Murder > Wormfang; me field Forest
+Ruin in Their Wake; me lib Forest; do ~ Forest; me hand Forest
+Ruin in Their Wake; me lib Forest; me field Wastes; do ~ Forest ~ Yes; me field Forest; Forest tapped
+Azorius Skyguard; me field Azorius Skyguard; foe field Hill Giant; Hill Giant is 2/3; Azorius Skyguard is 3/3
+Shrouded Shepherd; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/5
+Skyshooter; me field Skyshooter; foe field Serra Angel; cannot {T} > Serra
+Uncovered Clues; me lib Shock + Divination + Forest*2; do ~ Shock ~ Divination; me hand Shock; me hand Divination
+Misery Charm; do > loses > Bob; foe life 18
+Misery Charm; foe field Nova Cleric; do > estroy > Nova; foe grave Nova Cleric
+Misery Charm; me grave Nova Cleric; do > eturn > Nova; me hand Nova Cleric
+Coerced Confession; foe lib Hill Giant*2 + Shock*2; do > Bob; foe grave Shock 2; me hand 2
+Implode; foe field Forest; do > Forest; foe grave Forest; me hand 1
+Zebra Unicorn; me field Zebra Unicorn; attack; me life 22
+Bösium Strip; me field Bösium Strip; me grave Shock; do {3}; do Shock > Bob; foe life 18; me exile Shock
+Vengeful Villagers; me field Vengeful Villagers + Sol Ring; foe field Hill Giant; attack ~ Hill Giant ~ Yes ~ Sol Ring; Hill Giant tapped; Hill Giant counters STUN 1; me grave Sol Ring
+Ambassador Oak; do; me tokens 1
+Kirk, Man of Action; me field Kirk, Man of Action + Tal Shiar Operative + Hill Giant; Tal Shiar Operative is 4/4; Hill Giant is 3/3; Kirk, Man of Action is 3/3
+Filigree Crawler; me field Filigree Crawler; me hand Murder; do Murder > Filigree; me tokens 1
+Oculus; me field Oculus; me hand Shock; do Shock > Oculus ~ Yes; me hand 1
+Gilt-Leaf Seer; me field Gilt-Leaf Seer; me lib Shock + Forest; do {G} ~ Shock ~ Forest; me lib 17
