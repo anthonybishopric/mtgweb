@@ -29,6 +29,7 @@ import (
 	"net/http"
 	"net/http/cookiejar"
 	"os"
+	"regexp"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -159,7 +160,8 @@ func duel(name string) {
 			menu(name)
 		}
 		if strings.HasPrefix(r, "OVER") {
-			fmt.Println(js(`"LOG "+[...document.querySelectorAll('.log li')].map(x=>x.textContent).join(' | ')`))
+			told = js(`[...document.querySelectorAll('.log li')].map(x=>x.textContent).join(' | ')`)
+			fmt.Println("LOG", told)
 			shot(name + "-over")
 			if !tapped {
 				fmt.Println("there was no land to tap by hand") // it happens
@@ -507,6 +509,8 @@ func limited() {
 	replay()
 }
 
+var told string // the log of the game played last
+
 // replay watches the last finished game again, to and fro.
 func replay() {
 	js(`location.href='/'`)
@@ -558,7 +562,8 @@ func replay() {
 	}
 	backs := `[...document.querySelectorAll('.hand.opp .card')].filter(c=>c.textContent).length`
 	// A card that the opponent has shown, as after a search, stays open, and so does one that came from where all could see it.
-	if n := js(backs); n != "0" && js(`[...document.querySelectorAll('.log li')].some(l=>/ shows | goes? from .* to hand/.test(l.textContent))`) != "true" {
+	// The log of a replay begins where one jumped from, so what the whole game told counts.
+	if n := js(backs); n != "0" && !regexp.MustCompile(` shows | goes? from [^|]* to hand`).MatchString(told) {
 		fail("%s cards of the opponent are open", n)
 	}
 	if *phone {

@@ -9938,3 +9938,112 @@ Kirk, Man of Action; me field Kirk, Man of Action + Tal Shiar Operative + Hill G
 Filigree Crawler; me field Filigree Crawler; me hand Murder; do Murder > Filigree; me tokens 1
 Oculus; me field Oculus; me hand Shock; do Shock > Oculus ~ Yes; me hand 1
 Gilt-Leaf Seer; me field Gilt-Leaf Seer; me lib Shock + Forest; do {G} ~ Shock ~ Forest; me lib 17
+Krotiq Nestguard; me field Krotiq Nestguard; do {2}{G}; attack; foe life 16
+Krotiq Nestguard; me field Krotiq Nestguard; attack; foe life 20
+Treasure Hunter; me grave Sol Ring; do ~ Sol Ring ~ Yes; me hand Sol Ring
+Rhox Pikemaster; me field Rhox Pikemaster + Veteran Armorsmith; Veteran Armorsmith has First Strike; Rhox Pikemaster has First Strike
+Vengeful Dreams; me field Hill Giant; me hand Vengeful Dreams + Shock; cannot Vengeful > 1 > Hill Giant
+Ostracize; foe hand Hill Giant + Shock; do > Bob ~ Hill Giant; foe grave Hill Giant; foe hand Shock
+Zarda, the Power Princess; me field Iron Fist, Hero for Hire; do; attack; foe life 17
+Bulette; me field Bulette; foe field Hill Giant; me hand Murder; do Murder > Hill Giant; to end; to foe upkeep; Bulette is 4/4
+Sphinx of New Prahv; poor; foe field Sphinx of New Prahv; me field Swamp*4; me hand Murder; cannot Murder
+Agency Outfitter; me lib Thinking Cap; me grave Magnifying Glass; do ~ Yes ~ Thinking ~ Magnifying; me field Thinking Cap; me field Magnifying Glass
+Living Library; me field Living Library; foe field Hill Giant; do {6} > Hill Giant; foe lib 16; me grave Living Library
+Down; me hand Down; foe hand Shock*2; do Down > Bob; foe grave Shock 2
+Mark of Eviction; foe field Hill Giant; do > Hill Giant; to foe main; to main; foe hand Hill Giant; me hand Mark of Eviction
+East Wind Avatar; me field East Wind Avatar; me hand Hill Giant; do Hill Giant; East Wind Avatar is 3/4
+Worf, Still Not Merry; me field Worf, Still Not Merry + Hill Giant; attack; me tokens 2; foe life 10; Faerie Token tapped
+Rending Flame; foe field Blinking Spirit; do > Blinking; foe grave Blinking Spirit; foe life 18
+Destructive Digger; me field Destructive Digger + Forest; do {3} ~ Forest; me hand 1; me grave Forest
+Skirk Ridge Exhumer; me field Skirk Ridge Exhumer; me hand Shock*2; foe field Llanowar Elves; do {B} ~ Shock; me tokens 1; do Shock > Festering ~ Llanowar; foe grave Llanowar Elves
+Improvised Armor; me field Hill Giant; do > Hill Giant; Hill Giant is 5/8
+The Falcon, Sam Wilson; me field Hill Giant; do; Hill Giant is 4/4; The Falcon, Sam Wilson is 3/3
+Air-Cult Elemental; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant
+Mage Hunters' Onslaught; foe field Hill Giant + Siege Mastodon; me field Grizzly Bears; do > Hill Giant; foe grave Hill Giant; clash; foe life 19
+Sibsig Icebreakers; me hand Sibsig Icebreakers + Shock; foe hand Forest; do Sibsig; me grave Shock; foe grave Forest
+Retaliate; foe field Hill Giant; do; foe field Hill Giant
+Fever Charm; me field Hill Giant; do > haste > Hill Giant; Hill Giant has Haste
+Fever Charm; me field Hill Giant; do > +2/+0 > Hill Giant; Hill Giant is 5/3
+Fever Charm; foe field Azure Mage; do > Wizard > Azure; foe grave Azure Mage
+Flooded Woodlands; me field Flooded Woodlands + Grizzly Bears*2 + Forest*2; attack ~ Yes; foe life 16; me grave Forest 2
+Gnarlroot Pallbearer; me field Hill Giant; me grave Hill Giant*2; do ~ Hill Giant; Hill Giant is 5/5
+Hoodwink; foe field Forest; do > Forest; foe hand Forest
+Ahn-Crop Invader; me field Ahn-Crop Invader + Hill Giant; Ahn-Crop Invader has First Strike; do {1} ~ Hill Giant; Ahn-Crop Invader is 4/2; to foe main; Ahn-Crop Invader lacks First Strike
+Death Pit Offering; me field Hill Giant; me hand Death Pit Offering + Grizzly Bears; do Death; me grave Hill Giant; do Grizzly; Grizzly Bears is 4/4
+Phyrexian Lens; poor; me field Phyrexian Lens; do Phyrexian ~ blue; me pool U; me life 19
+Fodder Tosser; me field Fodder Tosser; me hand Shock; do {T} > Bob ~ Shock; foe life 18
+Steeple Creeper; me field Steeple Creeper; do {3}{U}; Steeple Creeper has Flying
+Festival; cannot Festival
+Festival; me hand Festival; to foe upkeep; rich; wait; do Festival; me grave Festival
+Serpent Generator; me field Serpent Generator; do {4}; me tokens 1; to foe main; to main; attack; foe life 19; foe poison 1
+Life Chisel; me field Life Chisel + Siege Mastodon; cannot acrifice
+Ghost-Lit Warder; me field Ghost-Lit Warder; foe hand Divination; to foe main; rich; foe push Divination; wait; do {3}{U} > Divination ~ No; foe grave Divination; foe hand 1
+Ghost-Lit Warder; me hand Ghost-Lit Warder; foe hand Divination; to foe main; rich; foe push Divination; wait; do {3}{U} > Divination ~ No; foe grave Divination; me grave Ghost-Lit Warder
+Terminal Criticism; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant; me life 21
+Book Devourer; me field Book Devourer; me hand Shock*2; attack ~ Yes; foe life 16; me grave Shock 2; me hand 2
+Steel Dromedary; do; Steel Dromedary tapped; Steel Dromedary is 4/4; to foe main; to main ; Steel Dromedary tapped; to combat ~ Steel ~ Yes; Steel Dromedary is 4/4
+Alexi, Zephyr Mage; me field Alexi, Zephyr Mage; me hand Shock*2; foe field Hill Giant*2; do {X} > 2 > Hill Giant & Hill Giant ~ Shock ~ Shock; foe hand Hill Giant 2; me grave Shock 2
+Spiritual Asylum; me field Spiritual Asylum + Hill Giant + Forest; Hill Giant has Shroud; Forest has Shroud; attack; me grave Spiritual Asylum; foe life 17
+Predation Steward; me field Hill Giant; do; Predation Steward counters OIL 2; to foe main; to main; rich; do {2}{G} > Hill Giant; Hill Giant is 5/5; Predation Steward counters OIL 1
+Essence Feed; do > Bob; foe life 17; me life 23; me tokens 3
+Elvish Berserker; me field Elvish Berserker; foe field Siege Mastodon; clash; Siege Mastodon damage 2
+Scarland Thrinax; me field Scarland Thrinax + Hill Giant; do acrifice ~ Hill Giant; Scarland Thrinax is 3/3
+Brinebarrow Intruder; foe field Hill Giant; do ~ Hill Giant; Hill Giant is 1/3
+Feeding Frenzy; me field Graf Reaver*3; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Start; do Start; me tokens 2; Warrior Token has Vigilance
+Scholar of Athreos; me field Scholar of Athreos; do {2}{B}; foe life 19; me life 21
+Font of Vigor; me field Font of Vigor; do {2}{W}; me life 27
+Coiling Woodworm; me field Coiling Woodworm + Forest*2; foe field Forest; Coiling Woodworm is 3/1
+Graceblade Artisan; me field Graceblade Artisan; me hand Nimbus Wings; do Nimbus > Graceblade; Graceblade Artisan is 5/7
+Attended Socialite; me field Attended Socialite; me hand Hill Giant; do Hill Giant; Attended Socialite is 3/2
+Verdant Eidolon; poor; me field Verdant Eidolon + Forest; do Verdant ~ blue; me pool UUU; me grave Verdant Eidolon
+Verdant Eidolon; me grave Verdant Eidolon; me hand Trygon Predator; do Trygon ~ Yes; me hand Verdant Eidolon
+Lake-town Toymaker; me field Lake-town Toymaker + Hill Giant; me hand Divination; do Divination; to combat ~ Hill Giant; Hill Giant is 6/3; Hill Giant has First Strike
+The Inner Light; me grave Craw Wurm; do ~ Craw; me field Craw Wurm; to foe main; to main ~ Craw; attack; foe life 14; me hand 7; to foe main; to main; me life 26; me field Treasure Token
+Shuriken; me field Shuriken + Hill Giant; foe field Grizzly Bears; do Equip > Hill Giant; do Hill Giant: > Grizzly; foe grave Grizzly Bears; foe field Shuriken
+Freewind Falcon; me field Freewind Falcon; me hand Shock; cannot Shock > Freewind; Freewind Falcon has Flying
+Shriekgeist; me field Shriekgeist; attack; foe life 19; foe lib 13
+Vengeant Vampire; me field Vengeant Vampire; foe field Craw Wurm; me hand Murder; do Murder > Vengeant ~ Craw; foe grave Craw Wurm; me life 24
+Death's Duet; me grave Hill Giant + Craw Wurm; do > Hill Giant & Craw; me hand 2
+Reverberating Summons; me field Reverberating Summons; me hand Shock*2; do Shock > Bob; do Shock > Bob; attack; foe life 13
+Reverberating Summons; me field Reverberating Summons; me hand Shock*3; do {1}{R}; me hand 2; me grave Shock 3; me grave Reverberating Summons
+Ultimate Alliance; me field Hill Giant*3; foe field Grizzly Bears; do > Grizzly; foe grave Grizzly Bears
+Profane Prayers; me field Nova Cleric*2; do > Bob; foe life 18; me life 22
+Snowmelt Stag; me field Snowmelt Stag; Snowmelt Stag is 5/2; do {5}; attack; foe life 15; to foe main; Snowmelt Stag is 2/5
+Cinderslash Ravager; foe field Llanowar Elves; me field Llanowar Elves; do; foe grave Llanowar Elves; me field Llanowar Elves
+Vampire Bats; me field Vampire Bats; do {B}; do {B}; Vampire Bats is 2/1; cannot {B}
+Stadium Vendors; poor; me field Mountain*4; do ~ Ann ~ blue; me pool UU
+Tower of Coireall; me field Tower of Coireall + Hill Giant; foe field Wall of Stone; do {T} > Hill Giant; attack; foe life 17
+Envoy of Okinec Ahau; me field Envoy of Okinec Ahau; do {4}{W}; me tokens 1
+Flourishing Strike; foe field Serra Angel; do > No > 5 damage > Serra; foe grave Serra Angel
+Flourishing Strike; me field Hill Giant; do > No > +3/+3 > Hill Giant; Hill Giant is 6/6
+Storm, Shaker of Skies; foe field Serra Angel; do ~ Serra; foe grave Serra Angel
+Check for Traps; foe hand Shock + Forest; do > Bob ~ Shock; foe exile Shock; foe life 19
+Check for Traps; foe hand Divination; do > Bob ~ Divination; foe exile Divination; me life 19
+Pyretic Prankster; me field Pyretic Prankster; do {3}; Pyretic Prankster is 3/2
+Twisted Fates; me field Hill Giant; foe field Sol Ring; do > Sol Ring > Ann; foe grave Sol Ring; Hill Giant is 4/4
+Namora, the Sea Queen; me field Namora, the Sea Queen; do {5}{U}; Namora, the Sea Queen is 3/4; me tokens 2
+Soulcipher Board; do; Soulcipher Board counters OMEN 3
+Soulcipher Board; me hand Soulcipher Board; me lib Hill Giant + Forest; do; do {1}{U} ~ Hill Giant; me grave Hill Giant; Soulcipher Board counters OMEN 2
+Truck Toss; poor; me field Mountain*2 + Turtle Blimp; do > Bob; foe life 16
+Nezumi Freewheeler; do; me lib 12; foe lib 12
+Nezumi Freewheeler; me field Nezumi Freewheeler; foe grave Sol Ring; do {5} ~ Sol Ring; Nezumi Freewheeler is 4/5; me field Sol Ring
+Gavony Trapper; me field Gavony Trapper; foe field Hill Giant; do {2} > Hill Giant; Hill Giant tapped
+Thraben Standard Bearer; me field Thraben Standard Bearer; me hand Shock; do {1}{W} ~ Shock; me tokens 1
+Wakandan Tusker; me field Wakandan Tusker; attack; me life 21
+Daysquad Marshal; do; me tokens 1
+Essence Burn; foe field Grizzly Bears; do > Grizzly; foe exile Grizzly Bears
+Essence Burn; foe field Hill Giant; cannot Essence > Hill Giant
+Raving Visionary; me field Raving Visionary; me hand Shock; do {U} ~ Shock; me grave Shock; me hand 1
+Raving Visionary; me field Raving Visionary; me grave Shock + Forest + Divination + Hill Giant; do {2}{U}; me hand 1
+Hammer of Ruin; me field Hammer of Ruin + Hill Giant; foe field Honed Khopesh; do Equip > Hill Giant; attack ~ Honed ~ Yes; foe life 15; foe grave Honed Khopesh
+Unsparing Boltcaster; foe field Craw Wurm; me hand Unsparing Boltcaster + Shock; do Shock > Craw; do Unsparing ~ Craw; foe grave Craw Wurm
+Pack Hunt; me field Hill Giant; me lib Hill Giant*3; do > Hill Giant ~ Hill Giant ~ Hill Giant ~ Hill Giant; me hand Hill Giant 3
+Void Extrapolator; me field Void Extrapolator; me grave Shock*7; Void Extrapolator is 3/3
+Endbringer's Revel; me field Endbringer's Revel; foe grave Hill Giant; do {4} > Hill Giant; foe hand Hill Giant
+Strongarm Tactics; me hand Strongarm Tactics + Hill Giant; foe hand Shock; do Strongarm; me life 20; foe life 16; me grave Hill Giant; foe grave Shock
+Vaevictis Asmadi; me field Vaevictis Asmadi; do {B}; do {R}; do {G}; Vaevictis Asmadi is 10/7; to foe main; to main; me grave Vaevictis Asmadi
+Trufflesnout; do ~ counter; Trufflesnout is 3/3
+Trufflesnout; do ~ gain; me life 24
+V'Ger, the Intruder; foe field Hill Giant; do ~ -1/-0; Hill Giant is 2/3
+V'Ger, the Intruder; do ~ draw ~ Bob; me hand 1
