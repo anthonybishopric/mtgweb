@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"log"
 	"path"
+	"regexp"
 	"strings"
 )
 
@@ -106,7 +107,7 @@ func expand(cards map[string]string) (of map[string]string) {
 			if _, n, ok := strings.Cut(f, flavor); ok {
 				n, _, _ = strings.Cut(n, "\n")
 				old := nameIn(f)
-				if f = strings.ReplaceAll(strings.Replace(f, flavor+n, "", 1), old, strings.TrimSpace(n)); len(out) == 0 {
+				if f = shortly(strings.ReplaceAll(strings.Replace(f, flavor+n, "", 1), old, strings.TrimSpace(n)), old, strings.TrimSpace(n)); len(out) == 0 {
 					of[strings.TrimSpace(n)] = old
 				}
 			}
@@ -115,4 +116,21 @@ func expand(cards map[string]string) (of map[string]string) {
 		cards[k+" as within"] = strings.Join(out, "\nALTERNATE")
 	}
 	return
+}
+
+// shortly replaces the short form of a card's old name in its rules text, as in
+// "Ken gains first strike", but not where the word is a creature type or
+// belongs to an ability's name.
+func shortly(script, old, name string) string {
+	short, _, ok := strings.Cut(old, ",")
+	if !ok {
+		return script
+	}
+	name, _, _ = strings.Cut(name, ",")
+	before, text, ok := strings.Cut(script, "\nOracle:")
+	if !ok {
+		return script
+	}
+	re := regexp.MustCompile(`(^|\\n|[^-\w])` + regexp.QuoteMeta(short) + `((?: (?:enters?|leaves|attacks|blocks|deals|dies|is|was|has|gets|gains|becomes|connives|can't|from|by|to|and|without)\b)|'s\b|[.,:]|\\n|$)`)
+	return before + "\nOracle:" + re.ReplaceAllString(text, "${1}"+strings.ReplaceAll(name, "$", "$$")+"${2}")
 }

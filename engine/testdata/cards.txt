@@ -6593,7 +6593,6 @@ Saheeli, Consul of Oversight; me field Saheeli, Consul of Oversight; me hand Rea
 Tales of Master Seshiro; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; Hill Giant has Vigilance
 Deathbloom Thallid; me field Deathbloom Thallid; me hand Murder; do Murder > Deathbloom; me tokens 1
 Invasion of Eldraine; foe hand Shock*2 + Forest; do ~ Bob ~ Shock ~ Shock; foe hand 1
-Witchbane Orb; me field Witchbane Orb; foe hand Shock; to foe main; rich; foe push Shock > Bob; foe life 20
 Stingerquill Voxmancer; me field Stingerquill Voxmancer; to foe main; to main; rich; do Vicious > Bob; foe life 19
 Ready; me field Hill Giant; do Willing; Hill Giant has Deathtouch; Hill Giant has Lifelink
 Ready; me field Hill Giant; do Ready (fuse); Hill Giant has Indestructible; Hill Giant has Deathtouch
@@ -6720,3 +6719,113 @@ Veteran Dungeoneer; do ~ Lost Mine; me life 20
 Said; foe field Hill Giant*2; me hand Said; do Done > Hill Giant & Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped
 Waterlogged Hulk; me field Waterlogged Hulk + Island; do Craft ~ Island; Waterlogged Hulk is 4/4; me exile Island
 The Shattered States Era; me field Hill Giant; foe field Hill Giant; do ~ Hill Giant; to foe main; to main; Hill Giant is 4/3; to foe main; to main; The Shattered States Era is 3/3
+Nahiri's Sacrifice; me field Hill Giant; foe field Craw Wurm; do > 4 > Craw Wurm ~ Hill Giant; foe grave Craw Wurm; me grave Hill Giant
+Slime Molding; do > 4; Ooze Token is 4/4
+Far; foe field Hill Giant; do Far > Hill Giant; foe hand Hill Giant
+Far; foe field Hill Giant; do Away > Bob; foe grave Hill Giant
+Violent Urge; me field Hill Giant; do > Hill Giant; Hill Giant is 4/3; Hill Giant has First Strike; Hill Giant lacks Double Strike
+Violent Urge; me field Hill Giant; me grave Sol Ring + Forest + Shock + Hill Giant; do > Hill Giant; Hill Giant has Double Strike
+Seismic Spike; poor; me field Mountain*4; foe field Forest; do > Forest; foe grave Forest; me pool RR
+Footlight Fiend; me field Footlight Fiend; me hand Shock; do Shock > Footlight ~ Bob; foe life 19
+Devouring Greed; me field Roc Egg + Spectral Shepherd; do > 1 > Bob ~ Spectral; foe life 16; me life 24; me grave Spectral Shepherd
+Teeming Dragonstorm; me hand Teeming Dragonstorm + Siege Dragon; do Teeming; me tokens 2; do Siege; me hand Teeming Dragonstorm
+Chaplain of Alms; me grave Chaplain of Alms; do Chapel; Chaplain of Alms is 2/1; Chaplain of Alms has Flying
+Super Suit; me field Hill Giant; attack; rich; do ~ Hill Giant; Hill Giant is 4/5; Hill Giant untapped
+Foraging Wickermaw; me lib Shock; do ~ Shock; me grave Shock
+Foraging Wickermaw; poor; me field Foraging Wickermaw + Forest; do Foraging ~ blue; me pool U; Foraging Wickermaw is blue
+Executioner's Hood; me field Executioner's Hood + Hill Giant; foe field Siege Mastodon; do Equip > Hill Giant; attack; foe life 17
+Super-Skrull; me field Super-Skrull; foe field Hill Giant; do {2}{W}; Wall Token is 0/4; do {3}{G}; Super-Skrull is 8/9; do {4}{R} > Hill Giant; foe grave Hill Giant; do {5}{U} > Ann; me hand 4
+Absorbing Man; me field Absorbing Man; foe field Sol Ring; to foe main; to main ~ Sol Ring; Absorbing Man is 4/4; do {C}{C}; Absorbing Man tapped
+Arc Runner; do; attack; foe life 15; to end; to foe upkeep; me grave Arc Runner
+Getaway Car; me field Getaway Car + Elvish Visionary; do Crew ~ Elvish; attack ~ Elvish; foe life 16; me hand Elvish Visionary
+Akoum Battlesinger; me field Treetop Freedom Fighters; do ~ Yes; Akoum Battlesinger is 2/1; Treetop Freedom Fighters is 3/1
+Selenia, the Cursed Heart; me field Selenia, the Cursed Heart; me hand Chaplain's Blessing + Murder + Shock; do Chaplain; me life 30; do Murder > Selenia ~ Bob; do Shock > Bob; foe life 16
+The Dragon-Kami Reborn; me lib Hill Giant + Forest*2; do ~ Hill Giant; me life 22; me exile Hill Giant; me lib 17
+Karolina Dean, Runaway; poor; me field Karolina Dean, Runaway; me grave Ichor Drinker; me hand Shock; to foe main; to main; cannot Shock; do {B}; me exile Ichor Drinker
+Éomer of the Riddermark; do; attack; foe life 15; me tokens 1
+Éomer of the Riddermark; foe field Craw Wurm; do; attack; me tokens 0
+Rot-Tide Gargantua; me field Hill Giant; foe field Hill Giant; do ~ Hill Giant; me grave Hill Giant; foe grave Hill Giant
+Scattered Thoughts; me lib Hill Giant*2 + Shock*2; do ~ Hill Giant ~ Hill Giant; me hand Hill Giant 2; me grave Shock 2
+Oxidda Golem; poor; me field Mountain*3; do; me field Oxidda Golem; Oxidda Golem has Haste
+Hoarding Recluse; me field Hoarding Recluse; foe grave Shock; me hand Murder; do Murder > Hoarding ~ Shock; foe lib 16
+Sire of the Storm; me field Sire of the Storm; me hand Terashi's Grasp + Roc Egg; foe field Sol Ring; do Terashi > Sol Ring ~ Yes; me hand 2; me life 21
+Vilespawn Spider; me field Vilespawn Spider; me grave Hill Giant*2; do {2}; me tokens 3
+Tidings; do; me hand 4
+Mystic Skull; me field Mystic Skull; do {5}; Mystic Skull is 5/6
+Mystic Skull; poor; me field Mystic Skull + Forest; do Mystic ~ blue; me pool U
+Astonishing Spider-Man; me field Astonishing Spider-Man; me hand Forest*3; attack ~ Yes; me hand 3; me grave Forest 3
+Commanding Presence; me field Hill Giant; do > Hill Giant; attack; foe life 15; me tokens 1
+Casey Jones, Jury-Rig Justiciar; me lib Sol Ring; do ~ Sol Ring; me hand Sol Ring; me lib 15
+Sunstar Expansionist; foe field Forest*2; me hand Sunstar Expansionist + Forest; do Sunstar; me field Lander Token; do Forest; Sunstar Expansionist is 3/3
+Othelm, Sigardian Outcast; me field Othelm, Sigardian Outcast + Hill Giant; me grave Craw Wurm; me hand Murder; do Murder > Hill Giant; do {2} > Hill Giant; me field Hill Giant; Hill Giant tapped
+Othelm, Sigardian Outcast; me field Othelm, Sigardian Outcast; me grave Craw Wurm; cannot {2}
+Magus of the Jar; me field Magus of the Jar; me hand Shock*2; foe hand Shock; do {T}; me hand 7; foe hand 7; to end; to foe upkeep; me hand 2; foe hand 1; me hand Shock 2
+Power Pack; me field Power Pack; me grave Shock; attack; foe life 16; me exile Shock; to foe main; to main ~ Shock ~ Bob; foe life 14; me exile Shock
+Deglamer; foe field Sol Ring; do > Sol Ring; foe lib 16
+Twisted Spider-Clone; me field Hill Giant + Grizzly Bears; me hand Burst of Strength + Twisted Spider-Clone; do Burst > Hill Giant; do Twisted; Hill Giant is 5/5; Grizzly Bears is 2/2
+Curfew; me field Hill Giant; foe field Hill Giant; do; me hand Hill Giant; foe hand Hill Giant
+Xira Arien; me field Xira Arien; do {B} > Ann; me hand 1
+Servant of the Scale; me field Hill Giant; me hand Servant of the Scale + Murder; do Servant; do Murder > Servant ~ Hill Giant; Hill Giant is 4/4
+Dragon Trainer; do; Dragon Token is 4/4
+Phyrexian Vivisector; me field Phyrexian Vivisector + Hill Giant; me lib Shock; me hand Murder; do Murder > Hill Giant ~ Shock; me lib 16
+Adventurous Eater; do; do Have > Adventurous; Adventurous Eater is 4/3; me life 21
+Grave Strength; me field Hill Giant; me lib Hill Giant*2 + Shock; do > Hill Giant; Hill Giant is 5/5
+Captain America, Liberator; me lib Short Sword; do ~ Short Sword; me field Short Sword; do quip > Captain; to foe main; to main; attack; foe life 14; me tokens 1
+Tidal Force; me field Tidal Force; foe field Hill Giant; to foe main ~ Hill Giant ~ Tap; Hill Giant tapped
+Seed of Hope; me lib Hill Giant; do ~ Hill Giant; me hand Hill Giant; me life 22; me lib 14
+Terashi's Grasp; foe field Juggernaut; do > Juggernaut; me life 24
+Burrog Befuddler; foe field Hill Giant; do ~ Hill Giant; Hill Giant is 2/3
+Foot Elite; me field Foot Elite + Hill Giant; attack ~ Hill Giant; foe life 14; Hill Giant has Indestructible
+Exhibition Magician; do ~ Citizen; Citizen Token is 1/1
+Exhibition Magician; do ~ Treasure; me field Treasure Token
+Whirlpool Drake; me hand Whirlpool Drake + Shock*2; do; me hand 2; me lib 15
+Malamet Brawler; me field Malamet Brawler + Hill Giant; attack ~ Hill Giant; Hill Giant has Trample
+Rootless Yew; me field Rootless Yew; me lib Craw Wurm; me hand Murder; do Murder > Rootless ~ Craw Wurm; me hand Craw Wurm
+Team Transmitter; me field Team Transmitter; me hand Captain America, Unbowed; do Captain; me life 21
+Nightshade Peddler; me field Hill Giant; do ~ Hill Giant; Hill Giant has Deathtouch; Nightshade Peddler has Deathtouch
+Suspicious Stowaway; me field Suspicious Stowaway; foe field Hill Giant; me hand Shock; attack ~ Shock; foe life 19; me grave Shock; me hand 1
+Medic's Kitesail; me field Medic's Kitesail + Hill Giant; do Equip > Hill Giant; attack; foe life 16; me life 21
+Shields Up!; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Hexproof; Hill Giant has Indestructible
+Shields Up!; me field Sol Ring; do > Sol Ring; Sol Ring has Indestructible; Sol Ring counters P1P1 0
+Amulet of Safekeeping; me field Amulet of Safekeeping; foe field Mountain; poor; foe hand Shock; to foe main; foe do Shock > Ann; me life 20; foe grave Shock
+Volatile Wanderglyph; me field Volatile Wanderglyph; me hand Shock; attack ~ Shock; me grave Shock; me hand 1
+Catalog; me hand Catalog + Shock; do ~ Shock; me hand 2; me grave Shock
+Deathbellow War Cry; me lib Rageblood Shaman*2 + Anaba Bodyguard; do ~ Rageblood ~ Anaba; me field Rageblood Shaman 1; me field Anaba Bodyguard
+Deadeye Duelist; me field Deadeye Duelist; do {1} > Bob; foe life 19
+Fortitude; me field Hill Giant + Forest; me hand Fortitude + Murder*2; do Fortitude > Hill Giant; do acrifice; do Murder > Hill Giant; me field Hill Giant; do Murder > Hill Giant; me grave Hill Giant; me hand Fortitude
+Sheltered Aerie; poor; me field Forest*4; do > Forest; me field Sheltered Aerie
+Scathing Shadelock; me field Scathing Shadelock; to foe main; to main; rich; do Venomous > Scathing; Scathing Shadelock is 6/6; Scathing Shadelock has Deathtouch
+Green Goblin, Back for More; me field Green Goblin, Back for More; me hand Shock; foe hand Shock; to combat ~ Shock; me grave Shock; foe grave Shock
+Oteclan Landmark; me field Oteclan Landmark + Sol Ring; do Craft ~ Sol Ring; Oteclan Landmark is 1/4
+Necromancer's Stockpile; me field Necromancer's Stockpile; me hand Withered Wretch + Hill Giant; do {1} ~ Hill Giant; me tokens 0; do {1} ~ Withered; me tokens 1; me hand 2; Zombie Token tapped
+Kyoshi Warrior Exemplars; me field Kyoshi Warrior Exemplars + Forest*8; attack; foe life 14
+Kyoshi Warrior Exemplars; me field Kyoshi Warrior Exemplars + Forest*7; attack; foe life 16
+The Kingpin of Crime; me field The Kingpin of Crime + Wall of Stone; attack ~ Yes; foe life 15; me life 18
+Bubbling Cauldron; me field Bubbling Cauldron + Hill Giant; do 4 life ~ Hill Giant; me life 24
+Bubbling Cauldron; me field Bubbling Cauldron + Festering Newt; do opponent loses ~ Festering; foe life 16; me life 24
+Aisha of Sparks and Smoke; me field Aisha of Sparks and Smoke; me hand Divination; do {RW}; Aisha of Sparks and Smoke has First Strike; attack ~ Yes ~ Divination; foe life 16; me hand 2
+Inquisitive Puppet; me field Inquisitive Puppet; do xile; me tokens 1; me exile Inquisitive Puppet
+Graveyard Trespasser; foe grave Hill Giant; do ~ Hill Giant; foe life 19; me life 21; foe exile Hill Giant
+Graveyard Trespasser; foe grave Shock; do ~ Shock; foe life 20; foe exile Shock
+Selesnya Guildmage; me field Selesnya Guildmage; do {3}{G}; me tokens 1; do {3}{W}; Selesnya Guildmage is 3/3; Saproling Token is 2/2
+Orb of Dreams; me field Orb of Dreams; me hand Forest + Hill Giant; do Forest; Forest tapped; do Hill Giant; Hill Giant tapped
+Depower; foe field Hill Giant; do > Hill Giant; Hill Giant is -1/3; me hand 1
+Temur Banner; me field Temur Banner; do {G}{U}{R}; me hand 1
+Eclipsed Kithkin; me lib Forest + Shock*3; do ~ Forest; me hand Forest; me lib 18
+Squee's Embrace; me field Hill Giant; me hand Squee's Embrace + Murder; do Squee > Hill Giant; Hill Giant is 5/5; do Murder > Hill Giant; me hand Hill Giant
+Dreadmalkin; me field Dreadmalkin + Hill Giant; do {2} ~ Hill Giant; Dreadmalkin is 3/3
+Peace of Mind; me field Peace of Mind; me hand Shock; do {W} ~ Shock; me life 23
+Wingspan Mentor; me field Grizzly Bears; do ~ Grizzly; Grizzly Bears has Flying; to foe main; to main; rich; do {2}; Grizzly Bears is 3/3; Wingspan Mentor is 1/3
+Storyweave; me field Hill Giant; do > +1/+1 > Hill Giant; Hill Giant is 5/5
+Rith's Charm; foe field Ebon Stronghold; do > land > Ebon; foe grave Ebon Stronghold
+Rith's Charm; do > Create; me tokens 3
+Runaway Boulder; foe field Craw Wurm; do Runaway Boulder ~ Craw; foe grave Craw Wurm
+Attentive Sunscribe; me field Attentive Sunscribe; me lib Shock; attack ~ Shock; foe life 18; me lib 16
+Recoil; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring
+Parnesse, the Subtle Brush; me field Parnesse, the Subtle Brush; foe hand Shock; to foe main; rich; foe do Shock > Parnesse ~ Yes; foe life 16; Parnesse, the Subtle Brush damage 2
+Raking Canopy; me field Raking Canopy; foe field Serra Angel; to foe main; attack; foe grave Serra Angel; me life 20
+Blight Keeper; me field Blight Keeper; do {7} > Bob; foe life 16; me life 24
+Mukotai Soulripper; me field Mukotai Soulripper + Hill Giant + Sol Ring; do Crew ~ Hill Giant; attack ~ Sol Ring; foe life 15; Mukotai Soulripper has Menace
+Mandible Justiciar; me field Mandible Justiciar; me hand Sol Ring; do Sol Ring; Mandible Justiciar is 3/2
+Witchbane Orb; me hand Witchbane Orb + Curse of Thirst; do Curse > Ann; do Witchbane; me grave Curse of Thirst
+Parnesse, the Subtle Brush; me field Parnesse, the Subtle Brush; foe hand Shock; to foe main; rich; foe do Shock > Parnesse ~ No; foe life 20; Parnesse, the Subtle Brush damage 0

@@ -5,3 +5,4 @@ Madcap Experiment | RememberRevealed$ True | RememberRevealed$ True | RememberFo
 Invasion of Alara | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
 Bogardan Phoenix | SubAbility$ DBPutCounter | WithCountersType$ DEATH
 Rulik Mons, Warren Chief | DestinationZone$ Battlefield | DestinationZone$ Battlefield | Tapped$ True
+Mukotai Soulripper | Mukotail Soulripper and it | Mukotai Soulripper and it
