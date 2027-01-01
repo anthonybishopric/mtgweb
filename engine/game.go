@@ -1626,8 +1626,14 @@ func (g *Game) activate(p, id int, key string) {
 	if a.P.is("Crew") || a.P.is("Saddle") {
 		g.trigger(Event{Mode: ternary(a.P.is("Crew"), "BecomesCrewed", "BecomesSaddled"), Card: refp(g.ref(id)), Player: p, Cards: it.Paid, Seq: s.Seq})
 	}
+	life := 2 * r.life
+	for _, x := range cost.Parts {
+		if x.Kind == "PayLife" {
+			life += g.amount(&rctx{src: it.Src, you: p, it: &it, def: a.Def}, x.N)
+		}
+	}
 	for _, m := range []string{"AbilityCast", "SpellAbilityCast"} {
-		g.trigger(Event{Mode: m, Card: &it.Src, Player: p, Item: n, Text: key, Seq: s.Seq})
+		g.trigger(Event{Mode: m, Card: &it.Src, Player: p, Item: n, N: life, Text: key, Seq: s.Seq})
 	}
 	g.expend(p, r.n)
 	g.targeted(s.Stack[len(s.Stack)-1])

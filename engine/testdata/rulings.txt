@@ -9721,3 +9721,89 @@ Angelic Ascension; foe field Hill Giant; do > Hill; foe exile Hill Giant; foe to
 Aura Gnarlid; me field Aura Gnarlid + Hill Giant; me hand Setessan Training; do Setessan > Hill; Aura Gnarlid is 3/3
 Aminatou, Veil Piercer; me field Aminatou, Veil Piercer + Swamp; me lib Triskaidekaphobia + Shock*2; to foe main; to main ~ Shock ~ Shock ~ Triska; me grave Shock 2; me field Triskaidekaphobia
 Aminatou, Veil Piercer; me field Aminatou, Veil Piercer + Plains; me lib Triskaidekaphobia + Shock*2; to foe main; to main ~ Shock ~ Shock ~ Triska; me field Triskaidekaphobia 0; me hand 1
+Enduring Scalelord; me field Enduring Scalelord + Hill Giant; me hand Invoke Justice; me grave Soul Warden; do Invoke > Soul > Ann ~ Hill ~ 4 ~ Yes; Enduring Scalelord is 5/5
+Storvald, Frost Giant Jarl; me field Hill Giant; foe field Serra Angel; do ~ 7/7 ~ Hill; Hill Giant is 7/7
+Storvald, Frost Giant Jarl; me field Storvald, Frost Giant Jarl; foe field Serra Angel; attack ~ 1/1 ~ Serra; Serra Angel is 1/1
+Patient Rebuilding; me field Patient Rebuilding; foe lib Forest*2 + Shock*2; to foe main; to main; foe grave Shock 1; foe grave Forest 2; me hand 3
+Greasefang, Okiba Boss; me field Greasefang, Okiba Boss; me grave Mobile Garrison; to combat ~ Mobile; me field Mobile Garrison; Mobile Garrison has Haste; to foe main; me field Mobile Garrison 0; me hand Mobile Garrison
+Canyon Jerboa; me field Canyon Jerboa + Hill Giant; me hand Forest; do Forest; Hill Giant is 4/4; Canyon Jerboa is 2/3
+Verrak, Warped Sengir; me field Verrak, Warped Sengir + Apple of Eden, Isu Relic; foe hand Shock; do Apple > Bob ~ Yes; me life 12; foe hand 0
+Fleeting Reflection; me field Hill Giant + Icy Manipulator; foe field Serra Angel; do {1} > Hill; do Fleeting > Hill > Serra; Serra Angel is 4/4; me field Hill Giant; to foe main; Hill Giant is 3/3; Hill Giant untapped
+Doublecast; me hand Doublecast + Shock*2; do Doublecast; do Shock > Bob ~ Bob; foe life 16; do Shock > Bob; foe life 14
+Doublecast; me hand Doublecast*2 + Shock; do Doublecast; do Doublecast; do Shock > Bob ~ Bob ~ Bob; foe life 14
+Vexing Devil; do ~ Yes; foe life 16; me grave Vexing Devil
+Vexing Devil; do ~ No; foe life 20; me field Vexing Devil
+Return Upon the Tide; me grave Llanowar Elves; do > Llanowar; me field Llanowar Elves; me tokens 2
+Return Upon the Tide; me grave Hill Giant; do > Hill; me tokens 0
+Clowning Around; do
+Spellweaver Helix; me grave Lava Axe + Divination; me hand Spellweaver Helix; do ~ Yes ~ Lava ~ Divination; me exile Lava Axe; me exile Divination
+Spellweaver Helix; me grave Lava Axe + Divination; me hand Spellweaver Helix + Divination; do Spellweaver ~ Yes ~ Lava ~ Divination; do Divination ~ Yes ~ Lava ~ Bob; foe life 15; me hand 2
+Estrid, the Masked; me field Estrid, the Masked + Hill Giant; do [−1] > Hill; me tokens 1; Estrid, the Masked counters LOYALTY 2; foe life 20
+Estrid, the Masked; me field Estrid, the Masked + Hill Giant + Icy Manipulator; me hand Mask of Law and Grace; do Mask > Hill; do {1} > Hill; do [+2]; Hill Giant untapped
+Wicked Visitor; me field Wicked Visitor + High Noon; me hand Disenchant; do Disenchant > High; foe life 19
+Key to the Side-Door; me field Key to the Side-Door + Hill Giant; foe field Serra Angel; do {2} > Hill; clash; foe life 17
+Key to the Side-Door; me field Key to the Side-Door + Isamaru, Hound of Konda; me hand Isamaru, Hound of Konda + Shock; do {1} ~ Isamaru; me hand 3; me grave Isamaru, Hound of Konda
+Nekrataal; foe field Hill Giant + Typhoid Rats; do ~ Hill; foe grave Hill Giant; foe field Typhoid Rats
+Defenders of Humanity; do > 2; me tokens 2; Astartes Warrior Token has Vigilance; cannot {X}
+Defenders of Humanity; me field Defenders of Humanity; do {X} > 3; me tokens 3; me exile Defenders of Humanity
+Hydro-Man, Fluid Felon; me field Hydro-Man, Fluid Felon; me hand Divination; do Divin; Hydro-Man, Fluid Felon is 3/3; attack; foe life 17; to end; pass; to foe main; Hydro-Man, Fluid Felon untapped; Hydro-Man, Fluid Felon is Land; to main; Hydro-Man, Fluid Felon is 2/2; Hydro-Man, Fluid Felon is Creature
+Treacherous Greed; me field Hill Giant + Soul Warden; cannot Treacherous; attack; do ~ Soul; me hand 3; foe life 13; me life 23; me grave Soul Warden
+Masako the Humorless; me field Masako the Humorless + Hill Giant + Icy Manipulator; foe field Soul Warden; do {1} > Hill; to foe main; clash; foe grave Soul Warden
+Aether Snap; me field Ajani Goldmane + Hill Giant; me hand Goblin Offensive + Aether Snap; do Goblin > 2; do Aether; me tokens 0; me field Ajani Goldmane 0
+Krenko's Buzzcrusher; foe field Evolving Wilds + Forest; foe lib Island; do ~ Evolving ~ Yes ~ Island; foe grave Evolving Wilds; foe field Island; Island tapped
+Illusory Ambusher; me field Illusory Ambusher; me hand Lava Axe + Flame Slash; do Flame > Illusory; me hand 5
+Terrarion; poor; me field Terrarion + Forest*2; do {2}; me hand 1; me grave Terrarion
+Seven Dwarves; me field Seven Dwarves*3; foe field Seven Dwarves; Seven Dwarves is 4/4
+Silumgar Assassin; me field Silumgar Assassin; foe field Hill Giant; clash; foe life 18
+Silumgar Assassin; me hand Silumgar Assassin; foe field Hill Giant; do (face; do Turn ~ Hill; foe grave Hill Giant; Silumgar Assassin is 3/2
+Saruman of Many Colors; me field Saruman of Many Colors; me hand Shock + Divination; foe grave Lava Axe + Fists of Ironwood + Shock; do Shock > Bob; do Divination ~ Shock ~ Yes ~ Bob; foe life 16; foe exile Shock; foe grave Darksteel Relic 2
+Liege of the Tangle; me field Liege of the Tangle + Forest*2; attack ~ Yes ~ Forest ~ Forest; Forest is 8/8; Forest is green; foe life 12; to foe main; Forest is 8/8
+Banisher Priest; foe field Hill Giant; me hand Banisher Priest + Shock; do Banisher ~ Hill; foe exile Hill Giant; do Shock > Banisher; foe field Hill Giant
+Emergency Weld; me grave Bonesplitter; do > Bonesplitter; me hand Bonesplitter; me tokens 1
+Aspect of Hydra; me field Hill Giant + Grizzly Bears + Steel Leaf Champion; do > Hill; Hill Giant is 7/7
+Ixidor, Reality Sculptor; me field Ixidor, Reality Sculptor; me hand Brine Elemental; do (face; do {2}{U} > Face; Brine Elemental is 5/4
+Blessing of Frost; me field Snow-Covered Forest*4 + Hill Giant + Soul Warden; do; me hand 0
+Rattleback Apothecary; me field Rattleback Apothecary; me hand Shock; do Shock > Bob ~ Rattleback ~ ifelink; Rattleback Apothecary has Lifelink
+Head of the Hunt; me field Head of the Hunt; foe field Hill Giant; me hand Murder; do Murder > Hill; foe exile Hill Giant; me tokens 1; Wolf Token is 2/2
+Marchesa, Dealer of Death; me field Marchesa, Dealer of Death; me hand Shock; me lib Forest + Island; do Shock > Bob ~ Yes ~ Forest; me hand Forest; me grave Island
+Felling Blow; me field Hill Giant; foe field Serra Angel; do > Hill > Serra; foe grave Serra Angel; Hill Giant is 4/4
+Break Through the Line; me field Break Through the Line + Soul Warden; foe field Hill Giant; cannot {R} > Hill; do {R} > Soul; clash; foe life 19
+Heidegger, Shinra Executive; me field Heidegger, Shinra Executive + Hill Giant; to combat ~ Hill; Hill Giant is 4/3; to end; me tokens 0
+Heidegger, Shinra Executive; me field Heidegger, Shinra Executive; foe field Soul Warden*2; to end; me tokens 1
+Where Ancients Tread; me field Where Ancients Tread; me hand Craw Wurm + Hill Giant; do Hill; foe life 20; do Craw ~ Yes ~ Bob; foe life 15
+Aethersnipe; foe field Hill Giant; do (evoke ~ Hill; foe hand Hill Giant; me grave Aethersnipe
+Victory's Herald; me field Victory's Herald + Hill Giant; attack; me life 27; foe life 13; Hill Giant has Flying
+Myriad Construct; foe field Evolving Wilds*2 + Forest; me hand Myriad Construct + Shock; do Myriad > Yes; Myriad Construct is 6/6; do Shock > Myriad; me tokens 6; me grave Myriad Construct
+Grub's Command; me field Raging Goblin; foe field Hill Giant; do > copy & Destroy > Raging > Hill; me tokens 1; foe grave Hill Giant
+Grub's Command; me field Hill Giant; me lib Raging Goblin + Shock; do > get & mills > Ann > Ann; Hill Giant is 4/4; Hill Giant has Haste; me hand Raging Goblin; me grave Shock
+Ghastly Conscription; foe grave Hill Giant*2 + Shock; do > Bob; foe grave Shock; foe grave Hill Giant 0
+Thousand Winds; me field Hill Giant; foe field Serra Angel; me hand Thousand Winds; do (face; attack; do Turn; me hand Hill Giant; foe field Serra Angel; Thousand Winds is 5/6
+Jasmine Boreal of the Seven; me field Jasmine Boreal of the Seven + Hill Giant; foe field Serra Angel; attack
+Jasmine Boreal of the Seven; poor; me field Jasmine Boreal of the Seven; me hand Grizzly Bears + Soul Warden; cannot Soul; do Grizzly; me field Grizzly Bears
+Bishop of Rebirth; me field Bishop of Rebirth; me grave Grizzly Bears + Serra Angel; attack ~ Grizzly ~ Yes; me field Grizzly Bears; foe life 17
+Tide Shaper; foe field Forest; do > Yes ~ Forest; Forest is Island; Tide Shaper is 2/2
+Tide Shaper; foe field Forest; do > No; Tide Shaper is 1/1
+Myojin of Night's Reach; foe hand Shock*3; me hand Myojin of Night's Reach; do; Myojin of Night's Reach has Indestructible; do Myojin; foe hand 0; Myojin of Night's Reach lacks Indestructible
+Enter the God-Eternals; foe field Hill Giant; do > Hill > Bob; foe grave Hill Giant; me life 24; foe grave Darksteel Relic 4; me tokens 1; Zombie Army Token is 4/4
+Genku, Future Shaper; me field Genku, Future Shaper + Hill Giant + Soul Warden; me hand Murder*2; do Murder > Hill ~ Fox; Fox Token has Vigilance; do Murder > Soul ~ Rat; me tokens 2; Rat Token has Lifelink
+Hushwing Gryff; me field Hushwing Gryff + Soul Warden; me hand Nekrataal; foe field Hill Giant; do Nek; me life 20; foe field Hill Giant
+Applied Geometry; me field Bonesplitter; do > Bonesplitter; me tokens 1; me field Bonesplitter 2
+Applied Geometry; me field Serra Angel; me hand Applied Geometry + Murder; do Applied > Serra; do Murder > Serra; me field Serra Angel
+Elsewhere Flask; me field Forest*2; do; me hand 1; do acrifice ~ Island; Forest is Island; to foe main; Forest lacks Flying
+Arcane Melee; poor; me field Arcane Melee + Island; me hand Divination; do Div; me hand 2
+Delirium; me hand Delirium; foe field Hill Giant; cannot Delirium; to foe main; rich; wait; do > Hill; Hill Giant tapped; foe life 17
+Spawnsire of Ulamog; me field Spawnsire of Ulamog; foe field Forest*2; do {4}; me tokens 2; attack; foe field Forest 1; foe life 13
+Wishing Well; me field Wishing Well; me grave Shock + Divination; do Wishing ~ Shock ~ Yes ~ Bob; foe life 18; me exile Shock; Wishing Well counters COIN 1
+Reaper of Sheoldred; me field Reaper of Sheoldred; foe field Hill Giant; clash; foe life 20; Hill Giant is 1/1
+Daring Discovery; me lib Hill Giant; foe field Serra Angel; do > Serra ~ Hill ~ Yes; me field Hill Giant; clash; foe life 20
+Steel Leaf Champion; me field Steel Leaf Champion; foe field Soul Warden; clash; foe life 15
+Glowcap Lantern; me field Glowcap Lantern + Hill Giant; me lib Forest; do Equip > Hill; attack; me hand Forest; foe life 17
+Glowcap Lantern; me field Glowcap Lantern + Hill Giant; me lib Shock; do Equip > Hill; attack; foe life 16; Hill Giant is 4/4
+Cacophony Scamp; me field Cacophony Scamp + Ajani Goldmane; attack ~ Yes ~ Bob; foe life 18; me grave Cacophony Scamp
+Gluttonous Hellkite; me field Soul Warden*2; foe field Hill Giant; do > 2; me grave Soul Warden 2; foe grave Hill Giant; Gluttonous Hellkite is 9/9
+Pit Fight; me field Serra Angel; foe field Hill Giant; do > Serra > Hill; foe grave Hill Giant; Serra Angel damage 3
+Lutri, the Spellchaser; me hand Lutri, the Spellchaser + Shock; push Shock > Bob; do Lutri ~ Shock ~ Bob; foe life 16
+Scourge of the Skyclaves; me field Hill Giant; do > Yes; me life 10; foe life 10; Scourge of the Skyclaves is 10/10
+Scourge of the Skyclaves; do > No; me grave Scourge of the Skyclaves
+Verrak, Warped Sengir; me field Verrak, Warped Sengir + Hill Giant; me hand Shock; do Shock > Bob; me life 20
+Verrak, Warped Sengir; me field Verrak, Warped Sengir + Bayou + Evolving Wilds; do Evolving; me life 20
