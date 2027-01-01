@@ -15915,3 +15915,80 @@ Get the Point; foe field Hill Giant; do > Hill; foe grave Hill Giant
 So Shiny; foe field Hill Giant; do > Hill; Hill Giant untapped
 So Shiny; foe field Hill Giant; me hand So Shiny + Goblin Scouts; do Goblin; do So > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
 The Measure of a Man; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; to foe main; to main; me tokens 1; to foe main; to main; foe field Hill Giant; me life 22
+Righteous Charge; me field Hill Giant; do; Hill Giant is 5/5
+Bramblesnap; me field Bramblesnap + Hill Giant; do Tap ~ Hill; Bramblesnap is 2/2; Hill Giant tapped; do Tap ~ Bramble; Bramblesnap is 3/3
+Presence of the Master; me field Presence of the Master; me hand Glorious Anthem + Hill Giant; do Glorious; me grave Glorious Anthem; do Hill; me field Hill Giant
+Soul of Ravnica; me field Soul of Ravnica + Hill Giant; do {5}; me hand 2
+Soul of Ravnica; me field Hill Giant; me grave Soul of Ravnica; do {5}; me hand 1; me exile Soul of Ravnica
+Battlefield Scavenger; me field Battlefield Scavenger; me hand Shock; attack ~ Yes ~ Shock; foe life 18; me grave Shock; me hand 1; to foe main; to main; Battlefield Scavenger tapped
+Grave Peril; me field Grave Peril; me hand Hill Giant; do Hill; me grave Hill Giant; me grave Grave Peril
+Grave Peril; me field Grave Peril; me hand Vampire Nighthawk; do Vampire; me field Vampire Nighthawk; me field Grave Peril
+Noxious Grasp; foe field Hill Giant + Grizzly Bears; cannot Noxious > Hill; do > Grizzly; foe grave Grizzly Bears; me life 21
+Rack and Ruin; foe field Gilded Lotus + Ornithopter; do > Gilded & Ornithopter; foe grave Gilded Lotus; foe grave Ornithopter
+Rack and Ruin; foe field Gilded Lotus; cannot Rack
+Cold-Blooded Crew; foe field Grizzly Bears; do ~ Cold; Cold-Blooded Crew is 6/6; to foe main; to main; attack ~ Grizzly; foe life 14
+Cold-Blooded Crew; me lib Forest; do landcycling ~ Forest; me hand Forest
+Laquatus's Champion; me hand Laquatus's Champion + Swords to Plowshares; do Laquatus ~ Bob; foe life 14; do Swords > Laquatus; foe life 20
+Quarry Hauler; me field Rampaging Monument + Hill Giant; me hand Quarry Hauler + Burst of Strength; do Burst > Hill; do Quarry ~ Hill ~ ut; Hill Giant is 5/5
+Illuminated Folio; me field Illuminated Folio; me hand Shock + Lightning Bolt; do {1} ~ Shock ~ Lightning; me hand 3
+Illuminated Folio; me field Illuminated Folio; me hand Shock + Opt; cannot {1}
+Taste of Blood; do > Bob; foe life 19; me life 21
+Permafrost Trap; foe field Hill Giant + Craw Wurm; do > Hill & Craw; Hill Giant tapped; Craw Wurm tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Wellspring; foe field Forest; do > Forest; me field Forest; to foe main; foe field Forest; to main; me field Forest; to foe main; foe field Forest
+Sea God's Revenge; foe field Hill Giant + Craw Wurm + Soul Warden; do > Hill & Craw & Soul; foe hand 3
+Threnody Singer; foe field Hill Giant; me field Merfolk Looter; do ~ Hill; Hill Giant is 1/3
+Inferno Fist; me field Hill Giant; do > Hill; Hill Giant is 5/3; do {R} > Bob; foe life 18; Hill Giant is 3/3
+Offering to Asha; me hand Offering to Asha + Hill Giant; push Hill; do Offering > Hill ~ No; me grave Hill Giant; me life 24
+Somnophore; me field Somnophore; foe field Hill Giant; attack ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant tapped
+Aerial Volley; foe field Serra Angel + Skyhunter Patrol + Hill Giant; cannot Aerial > Hill; do > Skyhunter; foe grave Skyhunter Patrol
+Royal Decree; me field Royal Decree + Icy Manipulator*2; foe field Blood Crypt + Forest; do Icy Manipulator: > Blood; foe life 19; do Icy Manipulator: > Forest; foe life 19
+Chillbringer; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Maulfist Revolutionary; me field Hill Giant; me hand Maulfist Revolutionary + Burst of Strength*2; do Burst > Hill; do Burst > Hill; do Maulfist ~ Hill; Hill Giant is 6/6
+Circle of Confinement; foe field Grizzly Bears; me hand Circle of Confinement + Disenchant; do Circle ~ Grizzly; foe exile Grizzly Bears; do Disenchant > Circle; foe field Grizzly Bears
+Mishra's Juggernaut; me grave Mishra's Juggernaut; do {5}{R}; attack; foe life 15; to end; me exile Mishra's Juggernaut
+Resuscitate; me field Hill Giant; me hand Resuscitate + Murder; do Resuscitate; do Hill Giant:; do Murder > Hill; me field Hill Giant
+Rohgahh of Kher Keep; me field Rohgahh of Kher Keep + Kobolds of Kher Keep; Kobolds of Kher Keep is 2/3; to foe main; to main ~ No; foe field Rohgahh of Kher Keep; foe field Kobolds of Kher Keep; Rohgahh of Kher Keep tapped
+Rohgahh of Kher Keep; me field Rohgahh of Kher Keep + Mountain*3; to foe main; to main ~ Yes; me field Rohgahh of Kher Keep
+Covenant of Blood; poor; me field Hill Giant*3 + Swamp*4; do > Bob ~ Hill ~ Hill ~ Hill; foe life 16; me life 24; Hill Giant tapped
+Nantuko Shaman; me field Forest; do; me hand 1
+Nantuko Shaman; me field Forest + Icy Manipulator; do Icy Manipulator: > Forest; do Nantuko; me hand 0
+Nantuko Shaman; do Suspend; to foe main; to main ~ Nantuko; me field Nantuko Shaman; attack; foe life 17
+Gaea's Liege; me field Gaea's Liege + Forest*2; foe field Forest*3 + Mountain; Gaea's Liege is 2/2; attack; foe life 17
+Gaea's Liege; me field Gaea's Liege + Forest*2; foe field Mountain; me hand Murder; do {T} > Mountain; Mountain is Forest; do Murder > Gaea; Mountain is Mountain
+Battlegate Mimic; me field Battlegate Mimic; me hand Shock + Lightning Helix; do Shock > Bob; Battlegate Mimic is 2/1; do Lightning > Bob; Battlegate Mimic is 4/2; Battlegate Mimic has First Strike
+Archaic's Agony; foe field Grizzly Bears; me lib Shock*3; do > Grizzly; foe grave Grizzly Bears; me exile Shock 3; do Shock > Bob; foe life 18
+Archaic's Agony; poor; foe field Grizzly Bears; me field Mountain*5; do > Grizzly; Grizzly Bears damage 1; me exile 0
+Survivor of the Unseen; me field Survivor of the Unseen; me hand Shock; do {T} ~ Shock; me hand 2; me lib 14
+Tomakul Scrapsmith; me lib Ornithopter; do ~ Ornithopter; me hand Ornithopter; Tomakul Scrapsmith is 2/1
+Tomakul Scrapsmith; me lib Shock*3; do; Tomakul Scrapsmith is 3/2
+Runeboggle; me field Forest; me hand Runeboggle + Hill Giant; push Hill; do Runeboggle > Hill ~ Yes; me field Hill Giant; me hand 1
+Warbringer; poor; me field Warbringer + Mountain; me hand Warbringer; do (dash; me field Warbringer 2; to end; me hand Warbringer
+Emergent Haunting; me field Emergent Haunting; to end; Emergent Haunting is 3/3; to foe main; Emergent Haunting is 3/3; Emergent Haunting has Flying; Emergent Haunting is Enchantment
+Emergent Haunting; me field Emergent Haunting; me hand Shock; do Shock > Bob; to end; Emergent Haunting lacks Flying
+Monstrous War-Leech; me lib Craw Wurm; do > Yes; Monstrous War-Leech is 6/6; me lib 12
+Monstrous War-Leech; me grave Hill Giant; do > No; Monstrous War-Leech is 4/4
+Plague Fiend; me field Plague Fiend; foe field Craw Wurm; clash ~ No; foe grave Craw Wurm
+Keldon Strike Team; do > Yes; me tokens 2; attack; foe life 15
+Keldon Strike Team; do > No; me tokens 0; attack; foe life 17
+Bloodstone Goblin; me field Bloodstone Goblin; me hand Shock + Unstable Footing; do Shock > Bob; Bloodstone Goblin is 2/2; do Unstable > Yes > Bob; Bloodstone Goblin is 3/3; Bloodstone Goblin has Menace
+Witness the End; foe hand Shock*3; do > Bob; foe exile Shock 2; foe life 18
+Witness the End; do > Bob; foe life 18
+Sanctimony; me field Sanctimony; foe field Mountain; to foe main; foe do Mountain ~ Yes; me life 21
+Arrow Volley Trap; foe field Hill Giant; cannot Arrow > Hill
+Fissure Vent; foe field Gilded Lotus + Blood Crypt; do > artifact & land > Gilded > Blood; foe grave Gilded Lotus; foe grave Blood Crypt
+Watchdog; foe field Watchdog; me field Hill Giant*2; attack ~ Hill; foe life 18
+Manticore Eternal; me field Manticore Eternal; foe field Siege Mastodon; clash; foe life 17
+Viashino Sandscout; do; attack; foe life 18; to end; me hand Viashino Sandscout
+Rite of Ruin; me field Ornithopter + Hill Giant + Forest*4; foe field Gilded Lotus + Craw Wurm + Soul Warden + Island*3; do ~ Artifact, Creature; me grave Forest 3; foe grave Island 3; foe grave Craw Wurm; foe grave Soul Warden; foe grave Gilded Lotus
+Pale Rider of Trostad; me hand Pale Rider of Trostad + Shock; foe field Craw Wurm; do Pale ~ Shock; me grave Shock
+Volcanic Wind; foe field Hill Giant + Grizzly Bears + Soul Warden; do > Grizzly & Soul > 2; foe grave Grizzly Bears; foe grave Soul Warden
+Grief Tyrant; me hand Grief Tyrant + Murder; foe field Craw Wurm; do Grief; Grief Tyrant is 4/4; do Murder > Grief ~ Craw; foe grave Craw Wurm
+Stitcher's Apprentice; me field Stitcher's Apprentice + Hill Giant; do {1}{U} ~ Hill; me tokens 1; me grave Hill Giant
+Markov Warlord; foe field Hill Giant + Ogre Resister; do ~ Hill ~ Ogre; attack ~ Hill ~ Ogre; foe life 16
+Carbonize; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Trespasser il-Vec; me field Trespasser il-Vec; foe field Hill Giant; me hand Shock; do iscard ~ Shock; attack; foe life 17
+Conversion; me field Conversion; foe field Mountain; Mountain is Plains; to foe main; to main ~ No; me grave Conversion
+Merry Bards; do ~ Yes ~ Merry; me tokens 1; me field Young Hero
+Mwonvuli Ooze; me field Mwonvuli Ooze + Forest*2; Mwonvuli Ooze is 1/1; to foe main; to main ~ Yes; Mwonvuli Ooze is 3/3
+Viashino Sandstalker; do; attack; foe life 16; to end; me hand Viashino Sandstalker
+Run Out of Town; foe field Hill Giant; do > Hill; foe field 0; foe lib 16

@@ -1193,10 +1193,11 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 		return
 	}
 	if part.akin() {
-		part.Filter = strings.TrimSuffix(part.Filter, akin)
+		hue := part.Filter == "SameColor"
+		part.Filter = ternary(hue, "Card", strings.TrimSuffix(part.Filter, akin))
 		all := g.costCandidates(p, src, part, tapping)
 		for _, id := range all {
-			if len(g.kin(id, all)) > 0 {
+			if len(g.kin(id, all, hue)) > 0 {
 				out = append(out, id)
 			}
 		}
@@ -1286,11 +1287,16 @@ func (c CostPart) apart() bool { return strings.HasSuffix(c.Filter, "WithDiffere
 
 const akin = ".sharesCreatureTypeWith"
 
-// akin tells whether the two creatures that pay this must share a creature type.
-func (c CostPart) akin() bool { return c.N == "2" && strings.HasSuffix(c.Filter, akin) }
+// akin tells whether the two creatures that pay this must share a creature type, or the two cards a color.
+func (c CostPart) akin() bool {
+	return c.N == "2" && (strings.HasSuffix(c.Filter, akin) || c.Filter == "SameColor")
+}
 
-// kin are the others of some creatures that share a creature type with one.
-func (g *Game) kin(id int, all []int) []int {
+// kin are the others of some creatures that share a creature type with one, or of some cards that share a color.
+func (g *Game) kin(id int, all []int, hue bool) []int {
+	if hue {
+		return slices.DeleteFunc(slices.Clone(all), func(x int) bool { return x == id || g.Chars(x).Colors&g.Chars(id).Colors == 0 })
+	}
 	fl := getFilter("Creature.Other+sharesCreatureTypeWith Self")
 	return slices.DeleteFunc(slices.Clone(all), func(x int) bool { return !fl.card(g, x, &rctx{src: g.ref(id)}) })
 }
@@ -1672,10 +1678,10 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 				}
 			} else if part.akin() && len(cand) > lo {
 				one := func(among []int) int {
-					return pick(strings.ToLower(k.verb), strings.ToLower(k.verb)+" two that share a creature type", 1, 1, true, among)[0]
+					return pick(strings.ToLower(k.verb), strings.ToLower(k.verb)+ternary(part.Filter == "SameColor", " two that share a color", " two that share a creature type"), 1, 1, true, among)[0]
 				}
 				id := one(cand)
-				cand = []int{id, one(g.kin(id, cand))}
+				cand = []int{id, one(g.kin(id, cand, part.Filter == "SameColor"))}
 			} else if len(cand) > lo {
 				cand = pick(strings.ToLower(k.verb), fmt.Sprintf("%s %s", strings.ToLower(k.verb), ternary(lo < n, "any number", strconv.Itoa(n))), lo, n, part.Kind != "Reveal" && part.Kind != "Behold", cand)
 			}

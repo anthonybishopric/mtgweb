@@ -1033,7 +1033,9 @@ func actProp(p string) (actTest, []string) {
 		return func(g *Game, x *act, rc *rctx) bool { return compare(g, rc, targets(x), op) }, used(op[2:])
 	}
 	if how := map[string]string{"Flashback": "Flashback", "Escape": "Escape", "Dash": "Dash", "Evoke": "Evoke", "Warp": "Warp", "Emerge": "Emerge", "Foretold": "Foretell", "BeamMeUp": "Beam me up", "Bestow": "Bestow", "Mutate": "Mutate", "Sneak": "Sneak", "Madness": "Madness", "Blitz": "Blitz"}[p]; how != "" {
-		return func(_ *Game, x *act, _ *rctx) bool { return x.it != nil && x.it.Cast != nil && x.it.Cast.How == how }, nil
+		return func(g *Game, x *act, _ *rctx) bool {
+			return x.it != nil && x.it.Cast != nil && x.it.Cast.How == how || x.it == nil && x.a == nil && g.priced == x.id+1 && g.asCast.How == how
+		}, nil
 	}
 	if t, ok := strings.CutPrefix(p, "ManaFrom"); ok { // mana that such a permanent made was spent on it
 		return func(_ *Game, x *act, _ *rctx) bool {

@@ -103,7 +103,7 @@ func (g *Game) beside(p, id int, opts []Option) (out []Cant) {
 					why = "no land drop left"
 				}
 			} else if ok && (slow || g.fast(p, id, w)) {
-				if c = g.adjust(p, id, d, nil, c, nil); !g.canPay(p, id, c, &spend{id: id, d: d}) {
+				if c = g.adjustFor(w.How, p, id, d, c); !g.canPay(p, id, c, &spend{id: id, d: d}) {
 					why = "not enough mana"
 				} else if d.Spell != nil && !g.targetable(p, id, d.Spell, true) {
 					why = "no legal target"
