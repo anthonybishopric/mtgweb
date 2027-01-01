@@ -10159,3 +10159,121 @@ Quantum Reduction; me field Hill Giant; foe field Serra Angel; to foe main; rich
 Quantum Reduction; foe field Serra Angel; me hand Quantum Reduction; to foe main; rich; wait; cannot Quantum
 Silver Scrutiny; me hand Silver Scrutiny; to foe main; rich; wait; cannot Silver > 4; do > 3; me hand 3
 Silver Scrutiny; do > 5; me hand 5
+Foresight; me lib Shock*3; do ~ Shock ~ Shock ~ Shock; me exile Shock 3; me hand 0; to foe upkeep; wait; me hand 1
+Machine Man, Model X-51; me field Machine Man, Model X-51; me hand Shock; do Shock > Bob; Machine Man, Model X-51 is 3/4; Machine Man, Model X-51 has Flying
+Reputable Merchant; me field Hill Giant; me hand Reputable Merchant + Murder; do Reputable ~ Hill Giant; Hill Giant is 4/4; do Murder > Reputable ~ Hill Giant; Hill Giant is 5/5
+Desert's Due; me field Desert*2; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Desert's Due; foe field Craw Wurm; do > Craw; Craw Wurm is 4/2
+Vulshok Morningstar; me field Vulshok Morningstar + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/5
+Oltec Cloud Guard; do; me tokens 1; Gnome Token is 1/1
+Charge the Sanctum; me field Hill Giant + Grizzly Bears; do > Creatures you control; Hill Giant is 5/3; Grizzly Bears is 4/2
+Charge the Sanctum; me field Hill Giant + Grizzly Bears; do > arget creature > Hill Giant; Hill Giant is 6/4; Hill Giant has First Strike; Grizzly Bears is 2/2
+Jokulmorder; do; me grave Jokulmorder
+Jokulmorder; me field Forest*5; me hand Jokulmorder + Island; do ~ Yes ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest; me grave Forest 5; Jokulmorder tapped; do Island ~ Yes; Jokulmorder untapped
+Jokulmorder; me field Jokulmorder; attack; to foe main; to main; Jokulmorder tapped
+Hired Hexblade; do; me life 20; me hand 0
+Hired Hexblade; poor; me field Treasure Map + Swamp; me hand Hired Hexblade; cannot Hired
+Orthodoxy Enforcer; me field Orthodoxy Enforcer + Sol Ring; Orthodoxy Enforcer is 2/4
+Orthodoxy Enforcer; me field Orthodoxy Enforcer + Sol Ring*2; Orthodoxy Enforcer is 4/4
+Wildwood Escort; me grave Hill Giant; me hand Wildwood Escort + Murder; do Wildwood ~ Hill Giant; me hand Hill Giant; do Murder > Wildwood; me exile Wildwood Escort
+Jack of Hearts, Volatile Hero; me field Jack of Hearts, Volatile Hero + Hill Giant; foe field Grizzly Bears; me hand Murder; do Murder > Jack; foe grave Grizzly Bears; Hill Giant damage 2
+Jack of Hearts, Volatile Hero; me field Jack of Hearts, Volatile Hero; me hand Shock; do {4}{R}{R}; me grave Shock; me hand 3; Jack of Hearts, Volatile Hero is 4/4
+Throne of Bone; me field Throne of Bone; me hand Dark Ritual; do Dark ~ Yes; me life 21
+Vigilance; me field Hill Giant; do > Hill Giant; Hill Giant has Vigilance
+Ire of Kaminari; me grave Unchecked Growth*3; do > Bob; foe life 17
+Howling Giant; do; me tokens 2; Wolf Token is 2/2
+Captive Flame; me field Captive Flame + Hill Giant; do {R} > Hill Giant; Hill Giant is 4/3
+Rabid Rats; me field Rabid Rats; foe field Hill Giant; cannot {T} > Hill Giant
+Tangleclaw Werewolf; me field Tangleclaw Werewolf; do {6}{G}; Tangleclaw Werewolf is 4/6
+Second Sight; foe lib Shock + Forest; do > No > opponent > Bob ~ Forest ~ Shock; foe lib 17
+Second Sight; me lib Shock + Forest; do > No > your library ~ Shock ~ Forest; me lib 17
+Rockslide Elemental; me field Rockslide Elemental + Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; Rockslide Elemental is 2/2
+Adun Oakenshield; me field Adun Oakenshield; me grave Hill Giant; do {B}{R}{G} > Hill Giant; me hand Hill Giant
+Gravblade Heavy; me field Gravblade Heavy; Gravblade Heavy is 3/4; Gravblade Heavy lacks Deathtouch
+Gravblade Heavy; me field Gravblade Heavy + Sol Ring; Gravblade Heavy is 4/4; Gravblade Heavy has Deathtouch
+Preening Champion; do; me tokens 1; Elemental Token is 1/1
+Stunning Shot; me field Hill Giant; foe field Craw Wurm; do > Hill Giant > Craw; Hill Giant is 5/5; Craw Wurm tapped; Craw Wurm counters STUN 1
+Monk Realist; foe field Ivory Mask; do ~ Ivory; foe grave Ivory Mask
+Chromium; me field Chromium; to foe main; to main; me grave Chromium
+Chromium; me field Chromium + Plains + Island + Swamp; to foe main; to main ~ Yes; me field Chromium; attack; foe life 13
+Blood Knight; me field Blood Knight; me hand Swords to Plowshares; cannot Swords > Blood
+Rats of Rath; me field Rats of Rath + Forest; do {B} > Forest; me grave Forest
+Goblin Locksmith; me field Goblin Locksmith; foe field Wall of Stone; clash; foe life 18
+Deepwood Legate; poor; me field Swamp; foe field Forest; do (; me field Deepwood Legate
+Deepwood Legate; me field Deepwood Legate; do {B}; Deepwood Legate is 2/2
+Abyssal Horror; foe hand Shock*3; do ~ Bob; foe hand 1
+Cultist's Staff; me field Cultist's Staff + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/5
+Coast Watcher; me field Coast Watcher; me hand Burst of Strength; cannot Burst > Coast
+Lightbringer; me field Lightbringer; foe field Deepwood Ghoul; do {T} > Deepwood; foe exile Deepwood Ghoul
+Novice Dissector; me field Novice Dissector + Hill Giant; do {1} > Novice ~ Hill Giant; Novice Dissector is 4/4; me grave Hill Giant
+Ivory Crane Netsuke; me field Ivory Crane Netsuke; me hand Shock*7; to foe main; to main; me life 24
+Ivory Crane Netsuke; me field Ivory Crane Netsuke; me hand Shock*5; to foe main; to main; me life 20
+Proclamation of Rebirth; me grave Jackal Pup*2 + Hill Giant; do > Jackal & Jackal; me field Jackal Pup 2
+Proclamation of Rebirth; me field Hill Giant; me grave Jackal Pup; me hand Proclamation of Rebirth; to foe main; to upkeep; rich; do {5}{W} > Jackal; me field Jackal Pup; me hand Proclamation of Rebirth
+Darwin, Adaptive Mutant; me field Darwin, Adaptive Mutant; me hand Battlegrowth*2 + Craw Wurm; do Craw; Darwin, Adaptive Mutant is 3/2; do Battlegrowth > Darwin; do emove; Darwin, Adaptive Mutant has Indestructible; Darwin, Adaptive Mutant is 2/1
+Castigate; foe hand Shock + Forest; do > Bob ~ Shock; foe exile Shock; foe hand Forest
+Battlefield Butcher; me field Battlefield Butcher + Swamp*3; me grave Hill Giant*2; do {T}: Each; foe life 18
+Goblin Taskmaster; me field Goblin Taskmaster + Hill Giant; do {1}{R} > Goblin; Goblin Taskmaster is 2/1; cannot {1}{R} > Hill Giant
+Rishadan Pawnshop; me field Rishadan Pawnshop + Hill Giant; do {2} > Hill Giant; me field Hill Giant 0; me lib 16
+Reaper of Night; me field Reaper of Night; attack; foe life 16
+Pyre Spawn; me field Pyre Spawn; me hand Murder; do Murder > Pyre ~ Bob; foe life 17
+Anointer of Champions; me field Anointer of Champions + Hill Giant; cannot {T} > Hill Giant
+Quagmire Druid; me field Quagmire Druid + Hill Giant; foe field Ivory Mask; do {G} > Ivory ~ Hill Giant; foe grave Ivory Mask; me grave Hill Giant
+Bedeck; foe field Hill Giant; do Bedeck > Hill Giant; foe grave Hill Giant
+Bedeck; me field Siege Mastodon; do Bedeck > Siege; Siege Mastodon is 6/2
+Ballista Squad; me field Ballista Squad; foe field Hill Giant; cannot {W} > 2 > Hill Giant
+Moriok Rigger; me field Moriok Rigger; foe field Sol Ring; me hand Demolish; do Demolish > Sol Ring ~ Yes; Moriok Rigger is 3/3
+Centaur Rootcaster; me field Centaur Rootcaster; me lib Forest; attack ~ Yes ~ Forest; foe life 18; me field Forest; Forest tapped
+Wrath of Marit Lage; foe field Hill Giant; do; Hill Giant tapped; to foe main; Hill Giant tapped
+Soul Seizer; me field Soul Seizer; foe field Craw Wurm; attack ~ Yes ~ Craw; foe life 19; me field Craw Wurm
+Enshrouding Mist; me field Hill Giant; me hand Enshrouding Mist + Shock; do Enshrouding > Hill Giant; Hill Giant is 4/4; do Shock > Hill Giant; Hill Giant damage 0
+Shuri, Vibranium Technologist; do ~ Create; me tokens 1; Robot Hero Token is 1/1; Robot Hero Token has Flying
+Shuri, Vibranium Technologist; do ~ Draw; me hand 1
+Piper's Melody; me grave Hill Giant*3; do > Hill Giant & Hill Giant; me grave Hill Giant 1; me lib 17
+Tower of Eons; me field Tower of Eons; do {8}; me life 30
+Cybernetic Specialist; me lib Shock; do ~ Shock; me grave Shock; me lib 15
+Cybernetic Specialist; me field Cybernetic Specialist; me grave Shock; do {1} > Shock; me lib 16
+Aegis Automaton; me field Aegis Automaton + Hill Giant; do {4}{W} > Hill Giant; me hand Hill Giant
+Cytospawn Shambler; do; Cytospawn Shambler is 6/6; do {G} > Cytospawn; Cytospawn Shambler has Trample
+Cytospawn Shambler; me hand Cytospawn Shambler + Hill Giant; do Cytospawn; do Hill Giant ~ Yes; Cytospawn Shambler is 5/5; Hill Giant is 4/4
+Serene Offering; foe field Ivory Mask; do > Ivory; foe grave Ivory Mask; me life 24
+Gumato; poor; me field Gumato; do Gumato; me pool GGG
+First Volley; foe field Hill Giant; do > Hill Giant; Hill Giant damage 1; foe life 19
+Firefright Mage; me field Firefright Mage + Hill Giant; me hand Shock; foe field Craw Wurm; do {1}{R} > Hill Giant ~ Shock; clash; foe life 17
+Inside Source; do; me tokens 1; Detective Token is 2/2
+Inside Source; me field Inside Source; me hand Inside Source; do Inside; do {3} > Detective; Detective Token is 4/2; Detective Token has Vigilance
+Blur of Heroism; me hand Blur of Heroism + Machine Man, Model X-51 + Hill Giant; do Blur; me hand 3; to foe main; rich; wait; do Machine; me field Machine Man, Model X-51; cannot Hill Giant
+Kazandu Stomper; me field Forest*3; do ~ Forest ~ Forest; me hand Forest 2
+Uktabi Wildcats; me field Uktabi Wildcats + Forest*4; me hand Murder; do {G}; Uktabi Wildcats is 3/3; do Murder > Uktabi; me field Uktabi Wildcats; Uktabi Wildcats tapped
+Alabaster Leech; poor; me field Alabaster Leech + Plains; me hand Swords to Plowshares; cannot Swords > Alabaster
+Magnanimous Magistrate; me hand Magnanimous Magistrate + Murder; me field Hill Giant; do Magnanimous; Magnanimous Magistrate counters REPR 5; do Murder > Hill Giant ~ Yes; me field Hill Giant; Magnanimous Magistrate counters REPR 1
+Forced March; foe field Hill Giant + Craw Wurm; me field Grizzly Bears; do > 4; foe grave Hill Giant; me grave Grizzly Bears; foe field Craw Wurm
+Woodland Guidance; me grave Shock; do > Shock; me hand Shock; me exile Woodland Guidance
+Liliana's Defeat; foe field Deepwood Ghoul; do > Deepwood; foe grave Deepwood Ghoul; foe life 20
+Liliana's Defeat; foe field Liliana of the Veil; do > Liliana; foe grave Liliana of the Veil; foe life 17
+Rain of Daggers; foe field Hill Giant*2; me field Grizzly Bears; do > Bob; foe grave Hill Giant 2; me life 16; me field Grizzly Bears
+Sumala Woodshaper; me lib Hill Giant; do ~ Hill Giant; me hand Hill Giant; me lib 15
+Elvish Scout; me field Elvish Scout + Hill Giant; cannot {G} > Hill Giant
+Liability; me field Liability; foe field Hill Giant; me hand Murder; do Murder > Hill Giant; foe life 19
+Dirty Wererat; me field Dirty Wererat; me hand Shock + Murder; do {B} ~ Shock; me grave Shock; do Murder > Dirty; me field Dirty Wererat
+Dirty Wererat; me field Dirty Wererat; me grave Shock*7; Dirty Wererat is 4/5
+Mystic Compass; me field Mystic Compass + Forest; do {1} > Forest ~ Island; Forest is Island
+Ancestor's Chosen; me grave Shock*3; do; me life 23
+Dark Heart of the Wood; me field Dark Heart of the Wood + Forest; do acrifice; me life 23; me grave Forest
+Purifying Dragon; me field Purifying Dragon; foe field Hill Giant; attack ~ Hill Giant; Hill Giant damage 1
+Purifying Dragon; me field Purifying Dragon; foe field Quagmire Druid; attack ~ Quagmire; foe grave Quagmire Druid
+Mundungu; me field Mundungu; me hand Shock; push Shock > Bob; do {T} > Shock ~ No; me grave Shock; foe life 20; me life 20
+Pharaoh Rama-Tut; me field Pharaoh Rama-Tut; me hand Shock; do Shock > Bob; me grave Shock; foe life 18; me hand 0; Pharaoh Rama-Tut is 5/5
+Giant Strength; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5
+Angry Mob; me field Angry Mob; foe field Swamp*2; Angry Mob is 4/4; to foe main; Angry Mob is 2/2
+Ghastly Discovery; me hand Ghastly Discovery + Shock; do Ghastly ~ Shock; me hand 2; me grave Shock
+Oni of Wild Places; me field Oni of Wild Places + Hill Giant; to foe main; to main ~ Hill Giant; me hand Hill Giant
+Dominaria's Judgment; me field Hill Giant + Mountain; me hand Dominaria's Judgment + Shock + Murder; do Dominaria; cannot Shock > Hill Giant; do Murder > Hill Giant; me grave Hill Giant
+Constable Odo; foe field Craw Wurm; do ~ Tap ~ Craw; Craw Wurm tapped; Craw Wurm counters STUN 2
+Constable Odo; do ~ nvestigate; me field Clue Token 2
+Zhalfirin Lancer; me field Zhalfirin Lancer; me hand Blood Knight; do Blood; Zhalfirin Lancer is 4/4; Zhalfirin Lancer has Vigilance
+Oil-Gorger Troll; do; me life 23; me hand 0
+Lightning-Core Excavator; me field Lightning-Core Excavator; do {5} > Bob; foe life 17; me grave Lightning-Core Excavator
+Centaur Glade; me field Centaur Glade; do {2}{G}{G}; me tokens 1; Centaur Token is 3/3
+D'Vana Tendi, Optimistic Ensign; me field D'Vana Tendi, Optimistic Ensign + Hill Giant; me hand Repel the Darkness; do Repel > Hill Giant; do {T} > Hill Giant; Hill Giant untapped
+D'Vana Tendi, Optimistic Ensign; me field D'Vana Tendi, Optimistic Ensign; me lib Shock; do {3} ~ Shock; me grave Shock
