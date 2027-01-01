@@ -499,7 +499,7 @@ func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 	if err != nil {
 		return nil, userError{err}
 	}
-	id, err := s.newGame(meta{Player: []string{a.p.ID, a.p.ID}, AI: 1, For: "adventure"},
+	id, err := s.newGame(meta{Player: []string{a.p.ID, a.p.ID}, AI: 1, For: "adventure", Place: "~" + s.world.Biomes[a.save.Ground(a.world)].Letter()},
 		[]engine.Seat{{Name: cmp.Or(a.save.Name, a.p.Name), Deck: a.save.Deck, Leads: a.save.Leads, Life: max(1, a.save.Life+me.Life), Field: me.Field, Command: me.Command, More: me.More, Shards: me.Shards},
 			{Name: e.Name, Deck: e.Deck, Life: max(1, a.save.Against(e)+foe.Life), Field: foe.Field, Command: foe.Command, More: foe.More, Shards: foe.Shards}})
 	if err != nil {

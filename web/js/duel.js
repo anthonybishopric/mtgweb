@@ -31,6 +31,16 @@ function trait([name, cls, dots]) {
   return h('i', { title: name }, svg);
 }
 
+/** The icon of a picture in a frame. */
+function frame() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  p.setAttribute('d', 'M1 2h14v12H1zM3 4v8h10V4zM4 11l3-4 2 2 1-1 2 3zM10 5h2v2h-2z');
+  p.setAttribute('fill-rule', 'evenodd');
+  svg.append(p);
+  return svg;
+}
+
 /**
  * Shows a game: one's own, or with watch the one that a link of that code shows, in which nothing can be done.
  * With replay it is a finished game of one's own, to go to and fro in.
@@ -53,6 +63,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
   const queue = [];
   let drawing = false;
   let faces = []; // the avatars of all seats
+  let scene = null; // the painting of a land that lies behind the board
   let slow = false;               // whether this person wants more time to see what happens
   let tempo = 1;                  // how many times longer than usual everything takes to show
   const beat = ms => ms * tempo;
@@ -91,11 +102,12 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
   $.log = h('ol.log');
   $.lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   $.lines.setAttribute('class', 'lines');
-  $.table = h('section.table', null,
-    $.chips, $.far, $.middle = h('div.middle', null, $.sky = h('button.sky', { type: 'button', hidden: true, onclick: () => toast($.sky.title) }), $.phases, $.strip = h('div.ask.strip', { hidden: true })), $.me.creatures, $.me.lands,
+  $.table = h('section.table', null, $.scene = h('div.scene', { 'aria-hidden': 'true' }),
+    $.chips, $.far, $.middle = h('div.middle', null, $.sky = h('button.sky', { type: 'button', hidden: true, onclick: () => toast($.sky.title) }), $.painter = h('button.painter', { type: 'button', hidden: true, title: 'About the painting behind the board', 'aria-label': 'About the painting behind the board', onclick: () => credit() }, frame()), $.phases, $.strip = h('div.ask.strip', { hidden: true })), $.me.creatures, $.me.lands,
     h('div.edge.own', null, $.me.bar, $.hand, h('div.piles', null, $.me.command, $.me.library, $.me.grave)), $.lines);
   const full = h('input', { type: 'checkbox', onchange: () => send({ t: 'full', seat: me, on: full.checked }) });
   const artBox = h('input', { type: 'checkbox', checked: setting('art', true), onchange: () => { setSetting('art', artBox.checked); els.forEach(e => { e.def = null; }); if (view) layout(view); } });
+  const sceneBox = h('input', { type: 'checkbox', checked: setting('scene', true), onchange: () => { setSetting('scene', sceneBox.checked); setScene(); } });
   const mine = p => p === me && !watch; // whether this person plays there
   const many = () => view?.state.players.length > 2;
   const isOut = p => !!view?.state.players[p].out;
@@ -149,7 +161,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     menu?.close();
     onLeave();
   };
-  $.opts = h('div.opts', null, h('label', { title: 'Offer priority in every step, not only where it usually matters' }, full, 'Stop at every step'), h('label', null, artBox, 'Card art'),
+  $.opts = h('div.opts', null, h('label', { title: 'Offer priority in every step, not only where it usually matters' }, full, 'Stop at every step'), h('label', null, artBox, 'Card art'), h('label', null, sceneBox, 'Painting behind the board'),
     $.leave = h('button.leave', { type: 'button', onclick: pause }, 'Leave for now'), $.concede = h('button.quiet', { type: 'button', onclick: concede }, 'Concede'));
   full.parentElement.hidden = !!watch;
   $.share = watch ? h('div', { hidden: true }) : h('details.share', { hidden: true });
@@ -224,7 +236,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       deaf = null;
       const m = JSON.parse(e.data);
       if (m.t === 'here') return;
-      if (m.t === 'faces') { faces = m.faces; slow = !!m.slow; taped = !!m.taped; return; }
+      if (m.t === 'faces') { faces = m.faces; scene = m.scene; setScene(); slow = !!m.slow; taped = !!m.taped; return; }
       if (m.t === 'replay') { roll(m); return; }
       if (m.t === 'error') { toast(m.error); return; }
       if (m.t === 'gone') { closed = true; toast(m.error); onLeave(); return; }
@@ -616,6 +628,31 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     if (!day) return;
     $.sky.replaceChildren(h('i', { 'aria-hidden': 'true' }, day === 'night' ? '☾' : '☀'), h('span', null, day === 'night' ? 'Night' : 'Day'));
     $.sky.title = day === 'night' ? 'It is night. It becomes day next turn if the player whose turn it is casts two or more spells during it.' : 'It is day. It becomes night next turn if the player whose turn it is casts no spells during it.';
+  }
+
+  /** Puts the painting behind the board once it is here, or takes it away. */
+  function setScene() {
+    const on = scene && sceneBox.checked, src = on ? `https://cards.scryfall.io/art_crop/front/${scene.art[0]}/${scene.art[1]}/${scene.art}.jpg` : '';
+    if ($.scene.dataset.src === src) return;
+    $.scene.dataset.src = src;
+    $.scene.classList.remove('on');
+    $.painter.hidden = true;
+    if (!on) return;
+    const img = new Image();
+    img.onload = () => {
+      if ($.scene.dataset.src !== src) return;
+      $.scene.style.backgroundImage = `url("${src}")`;
+      $.scene.classList.add('on');
+      $.painter.hidden = false;
+    };
+    img.src = src;
+  }
+
+  /** Tells whose painting it is, and leads to more of theirs. */
+  function credit() {
+    const d = dialog(h('h2', null, `${scene.name}, painted by ${scene.by}`), h('p', null, `From ${scene.set}. © Wizards of the Coast.`),
+      h('p', null, h('a', { href: scene.link, target: '_blank', rel: 'noopener noreferrer' }, scene.own ? `See ${scene.by}’s own page` : `See more lands by ${scene.by} on Scryfall`)),
+      h('div.buttons', null, button('Close', () => d.close(), '.main')));
   }
 
   /** Lets a row scroll if its cards do not fit, keeping it where it was. */

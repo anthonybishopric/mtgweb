@@ -29,6 +29,9 @@ type meta struct {
 	Long bool `json:"long,omitempty"`
 	// Friendly is a game in which the first mulligan is free even with one opponent.
 	Friendly bool `json:"friendly,omitempty"`
+	// Place is where the game is set: a set's code, "~" and the color of the land in an
+	// adventure, or nothing.
+	Place string `json:"place,omitempty"`
 }
 
 // purposes are the reasons a game is played for. Each is told the result once the
@@ -158,6 +161,7 @@ type toBrowser struct {
 	View  *engine.View `json:"view,omitempty"`
 	Error string       `json:"error,omitempty"`
 	Faces []string     `json:"faces,omitempty"` // the avatars of all seats; empty for the computer
+	Scene *scene       `json:"scene,omitempty"` // with faces: what lies behind the board
 	Slow  bool         `json:"slow,omitempty"`  // with faces: this person wants slow animations
 	Long  bool         `json:"long,omitempty"`  // with away: the game waits for somebody who is not here, for as long as it takes
 	Clock bool         `json:"clock,omitempty"` // with away: the others can go on without somebody who is away too long
@@ -209,7 +213,7 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	}
 	rm.conns[c] = true
 	s.settle(rm) // in case the server stopped before it could
-	c.push(toBrowser{T: "faces", Faces: faces, Slow: p.Speed == "slow", Taped: rm.taped})
+	c.push(toBrowser{T: "faces", Faces: faces, Scene: sceneOf(rm.id, rm.meta), Slow: p.Speed == "slow", Taped: rm.taped})
 	rm.show(c)
 	rm.tellAway()
 	rm.tellShared(c)

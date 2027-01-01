@@ -199,7 +199,7 @@ func (s *Server) handleReplay(w http.ResponseWriter, r *http.Request, p *store.P
 	for i, x := range l.Moves {
 		moves[i] = replayMove{x.Turn, x.Quiet}
 	}
-	c.push(toBrowser{T: "faces", Faces: s.faces(m), Slow: p.Speed == "slow"})
+	c.push(toBrowser{T: "faces", Faces: s.faces(m), Scene: sceneOf(r.PathValue("id"), m), Slow: p.Speed == "slow"})
 	kept, err := s.store.Kept(r.PathValue("id"), p.ID)
 	if err != nil {
 		log.Printf("error: replay %s: %v", r.PathValue("id"), err)

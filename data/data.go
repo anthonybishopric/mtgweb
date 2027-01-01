@@ -66,6 +66,30 @@ var Sets = sync.OnceValue(func() (out []*limited.Set) {
 	return
 })
 
+//go:embed lands.json
+var lands []byte
+
+// A Painting is the picture on a land, which lies behind the board.
+type Painting struct {
+	ID   string `json:"id"` // Scryfall's, of the card
+	Name string `json:"n"`
+	By   string `json:"by"`
+}
+
+// Scenery are paintings of lands; see cmd/art-import.
+type Scenery struct {
+	Painters map[string]string                `json:"painters"` // the painters' own pages, as far as they are known
+	Beyond   []string                         `json:"beyond"`   // sets that are about other worlds than Magic's
+	Sets     map[string]map[string][]Painting `json:"sets"`     // by the color of the basic land, or "" if a set has none
+}
+
+var Lands = sync.OnceValue(func() (out Scenery) {
+	if err := json.Unmarshal(lands, &out); err != nil {
+		panic(err)
+	}
+	return
+})
+
 //go:embed cubes.json
 var cubes []byte
 

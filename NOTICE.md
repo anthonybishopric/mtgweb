@@ -28,6 +28,10 @@ licensed, like Forge, under the GNU General Public License v3 (see `LICENSE`).
   clearing any, read its license, and add its source to `data/art.json`.
 - **Card art** is loaded by the player's browser from [Scryfall](https://scryfall.com).
   Only the pictures' ids are stored here. Players can switch it off.
+- **Paintings of lands** lie behind the board, chosen by the set or the terrain. They too
+  come straight from Scryfall, with only their ids in `data/lands.json`, are not altered but
+  for a dark layer over them, and belong to Wizards of the Coast. An icon on the board names
+  the painter and links to their own page, where one is known to be theirs.
 
 Magic: The Gathering, its card names and rules text belong to Wizards of the
 Coast. This is an unofficial fan project, not affiliated with or endorsed by them.

@@ -32,6 +32,8 @@ type Card struct {
 	ID      string
 	Set     string
 	Lang    string
+	Artist  string
+	Painted string `json:"illustration_id"`
 	Layout  string
 	Number  string `json:"collector_number"`
 	Border  string `json:"border_color"`

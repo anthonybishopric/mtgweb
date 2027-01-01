@@ -1,6 +1,6 @@
 // Command art-import finds the picture of each card in each set, and of the
-// tokens it makes, in Scryfall's "Default Cards" bulk file (JSON lines, gzipped;
-// see https://scryfall.com/docs/api/bulk-data), and writes data/pictures.txt.gz.
+// tokens it makes, and paintings of its lands, in Scryfall's "Default Cards" bulk file (JSON lines, gzipped;
+// see https://scryfall.com/docs/api/bulk-data), and writes data/pictures.txt.gz and data/lands.json.
 package main
 
 import (
@@ -53,6 +53,7 @@ func main() {
 	flag.Parse()
 	all := map[[2]string][]*scry.Card{}
 	tokens := map[string]*scry.Tokens{} // by set
+	places := map[string][]*scry.Card{} // lands by set
 	err := scry.Read(*file, func(p *scry.Card) {
 		set := strings.ToUpper(p.Set)
 		if p.Token() != "" {
@@ -64,11 +65,19 @@ func main() {
 			n, _, _ := strings.Cut(p.Name, " // ")
 			k := [2]string{set, plain(n)}
 			all[k] = append(all[k], p)
+			if t, _, _ := strings.Cut(p.Type, " //"); strings.Contains(t, "Land") {
+				places[set] = append(places[set], p)
+			}
 		}
 	})
 	if err != nil {
 		log.Fatal(err)
 	}
+	painted, err := scenery(places, *out)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(painted, "sets have paintings of lands")
 	db := data.Load().DB
 	alone := scry.Alone(db)
 	var b bytes.Buffer

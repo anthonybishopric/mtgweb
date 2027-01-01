@@ -356,7 +356,7 @@ func (s *Server) ready(x *pod, seat int, on, alone bool) error {
 		y := x.p.Seats[i]
 		seats[k] = engine.Seat{Name: y.Name, Deck: y.Deck, Leads: y.Leads, Life: x.p.Format().Life, Art: eventPictures(&x.p.Event, i)}
 	}
-	t := meta{Player: who, AI: -1, For: "pod", Ref: x.id, Long: x.p.Slow(), Friendly: x.p.Friendly}
+	t := meta{Player: who, AI: -1, For: "pod", Ref: x.id, Long: x.p.Slow(), Friendly: x.p.Friendly, Place: x.p.Sets[0]}
 	if foe == "" { // who always comes second
 		t.Player[1], t.AI = who[0], 1
 	}

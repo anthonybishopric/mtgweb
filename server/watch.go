@@ -116,7 +116,7 @@ func (s *Server) handleWatch(w http.ResponseWriter, r *http.Request, p *store.Pl
 		return // it will try again, and hear so
 	}
 	rm.watchers[c] = seat
-	c.push(toBrowser{T: "faces", Faces: faces, Slow: p.Speed == "slow"})
+	c.push(toBrowser{T: "faces", Faces: faces, Scene: sceneOf(rm.id, rm.meta), Slow: p.Speed == "slow"})
 	rm.showWatcher(c, seat)
 	rm.tellShared(nil)
 	rm.mu.Unlock()

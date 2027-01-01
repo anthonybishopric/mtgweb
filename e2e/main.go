@@ -1184,6 +1184,14 @@ func sky() {
 	wait(`document.querySelector('.brew select')`)
 	click("Play")
 	at("/game/", `document.querySelector('.prompt')`)
+	// A painting lies behind the board, and says whose it is.
+	wait(`document.querySelector('.scene.on')`)
+	time.Sleep(time.Second)
+	shot("scene")
+	js(`document.querySelector('.painter').click()`)
+	wait(`/painted by/.test(document.querySelector('dialog[open]')?.textContent)&&/^https:/.test(document.querySelector('dialog[open] a').href)`)
+	shot("scene-painter")
+	click("Close")
 	day := false
 	for range 1500 {
 		// by day, doing nothing makes it night
