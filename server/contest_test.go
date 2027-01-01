@@ -15,7 +15,7 @@ import (
 func TestContest(t *testing.T) {
 	h := newHost(t)
 	defer func() { h.ts.CloseClientConnections() }()
-	ann, bob := h.adventurer("Ann"), h.browser("Bob")
+	ann, bob := h.browser("Ann"), h.browser("Bob")
 	file := forgetest.Save("s", map[string]any{"name": "Robin", "life": 9, "maxLife": 12, "gold": 50000, "worldPosX": []float32{160}, "worldPosY": []float32{16 * 30}, "shards": 7, "cards": []string{"40 Shock|FDN|[12]"}},
 		forgetest.World(40, forgetest.Place{Name: "Plains Capital", Label: "Ox", X: 160, Y: 16 * 30}))
 	ann.upload("/api/adventure/bring?keep=1", file, nil)

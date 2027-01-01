@@ -39,7 +39,7 @@ func TestStarts(t *testing.T) {
 
 func TestCommanderAdventure(t *testing.T) {
 	h := newHost(t)
-	b := h.adventurer("Ann")
+	b := h.browser("Ann")
 	b.must("POST", "/api/adventure/new", map[string]string{"level": "Hard", "mode": "Commander", "color": "G", "hero": "human_f"}, nil)
 	b.must("POST", "/api/adventure/dungeon", map[string]string{"do": "leave"}, nil)
 	b.hush()

@@ -103,19 +103,6 @@ func (h *host) browser(name string) *browser {
 	return b
 }
 
-// adventurer is somebody who may see the adventure, which is only the admin.
-func (h *host) adventurer(name string) *browser {
-	h.t.Helper()
-	b := h.browser(name)
-	var me struct{ ID string }
-	b.must("GET", "/api/me", nil, &me)
-	h.admin, h.s.admin = "boss@example.com", "boss@example.com"
-	if _, _, err := h.st.SignIn(store.Identity{Issuer: "test", Subject: "boss", Email: h.admin}, me.ID, "", name, ""); err != nil {
-		h.t.Fatal(err)
-	}
-	return b
-}
-
 // meet has two people start a game with their decks, which are not for Commander.
 func meet(a, b *browser, deckA, deckB string) string {
 	a.t.Helper()
@@ -180,7 +167,7 @@ func newHost(t *testing.T) *host {
 
 func TestDuelSurvivesRestart(t *testing.T) {
 	h := newHost(t)
-	b := h.adventurer("Ann")
+	b := h.browser("Ann")
 	b.must("POST", "/api/adventure/new", map[string]string{"level": "Easy", "mode": "Constructed", "color": "G", "hero": "human_m"}, nil)
 	b.must("POST", "/api/adventure/dungeon", map[string]string{"do": "leave"}, nil)
 	var adv struct{ Save adventure.Save }
@@ -376,7 +363,7 @@ func (b *browser) hush() {
 
 func TestCheating(t *testing.T) {
 	h := newHost(t)
-	b := h.adventurer("Mal")
+	b := h.browser("Mal")
 	if c := (&browser{t, &http.Client{}, &h.url}).do("GET", "/api/me", nil, nil); c != 401 {
 		t.Errorf("no session: %d", c)
 	}

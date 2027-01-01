@@ -138,7 +138,7 @@ type pastGames struct {
 // However many duels somebody had in the adventure, their games with friends can be found.
 func TestPastGamesOf(t *testing.T) {
 	h := newHost(t)
-	ann := h.adventurer("Ann")
+	ann := h.browser("Ann")
 	id := meet(ann, h.browser("Bob"), "Red", "Blue")
 	mb, state, tape, _, err := h.s.store.Game(id)
 	if err != nil {

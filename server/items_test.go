@@ -80,7 +80,7 @@ func TestItemsInDuels(t *testing.T) {
 
 func TestItems(t *testing.T) {
 	h := newHost(t)
-	ann := h.adventurer("Ann")
+	ann := h.browser("Ann")
 	file := forgetest.Save("s", map[string]any{"name": "Robin", "maxLife": 12, "life": 6, "gold": 90000, "shards": 12, "cards": []string{"4 Shock|FDN|[12]"}, "deckCount": 1, "deckName": "Forty", "deckCards": []string{"40 Mountain"}, "worldPosX": []float32{160}, "worldPosY": []float32{16 * 30},
 		"inventory": []forgetest.Item{{ID: 5, Name: "Garruk's Mighty Axe", Slot: "Left"}, {ID: 6, Name: "Steel Boots", Slot: "Boots"}, {ID: 7, Name: "White Staff", Slot: "Ability1"}, {ID: 8, Name: "Sol Ring", Slot: "Left"}}},
 		forgetest.World(40, forgetest.Place{Name: "Plains Capital", Label: "Ox", X: 160, Y: 16 * 30}))

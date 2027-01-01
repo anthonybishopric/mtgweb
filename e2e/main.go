@@ -582,11 +582,6 @@ func replay() {
 }
 
 func adventure(where string) {
-	if js(`document.querySelector('.home').textContent.includes('New adventure')`) == "true" {
-		fail("the adventure is shown to everybody")
-	}
-	becomeAdmin(where)
-	reload()
 	wait(`document.querySelector('.home')?.textContent.includes('Import from Forge')`)
 	shot("home-adventure")
 	click("New adventure")

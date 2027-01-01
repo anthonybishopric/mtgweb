@@ -12,6 +12,7 @@ import (
 	"github.com/anthonybishopric/mtgweb/adventure"
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
 	"github.com/anthonybishopric/mtgweb/adventure/forge/forgetest"
+	"github.com/anthonybishopric/mtgweb/store"
 )
 
 func (b *browser) upload(path string, file []byte, v any) int {
@@ -33,7 +34,7 @@ func (b *browser) upload(path string, file []byte, v any) int {
 // Somebody brings a game over from Forge, looks at it first, and plays on with it.
 func TestBring(t *testing.T) {
 	h := newHost(t)
-	ann := h.adventurer("Ann")
+	ann := h.browser("Ann")
 	file := forgetest.Save("quick save", map[string]any{
 		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 3, "isFemale": true, "gold": 1234, "shards": 56, "life": 9, "maxLife": 12,
 		"cards":     []string{"4 Shock|FDN|[12]", "1 A-The One Ring|LTR|[A-246]", "1 Fire // Ice|MH2|[290]", "2 No Such Card|XXX|[1]"},
@@ -144,24 +145,30 @@ func TestBring(t *testing.T) {
 }
 
 // Nobody but the admin finds the adventure, in whatever way they look for it.
-func TestAdventureIsHidden(t *testing.T) {
+func TestAdventureIsForEverybody(t *testing.T) {
 	h := newHost(t)
-	boss, eve := h.adventurer("Ann"), h.browser("Eve")
-	type me struct{ Adventurer, Adventure bool }
-	var a, b me
-	boss.must("POST", "/api/adventure/new", map[string]string{"level": "Easy", "mode": "Constructed", "color": "G", "hero": "human_m"}, nil)
-	boss.must("GET", "/api/me", nil, &a)
-	eve.must("GET", "/api/me", nil, &b)
-	if !a.Adventurer || !a.Adventure || b.Adventurer || b.Adventure {
-		t.Errorf("the admin is told %+v and others %+v", a, b)
+	guest, known := h.browser("Eve"), h.browser("Ann")
+	var me struct{ ID string }
+	known.must("GET", "/api/me", nil, &me)
+	if _, _, err := h.st.SignIn(store.Identity{Issuer: "test", Subject: "ann", Email: "ann@example.com"}, me.ID, "", "Ann", ""); err != nil {
+		t.Fatal(err)
 	}
-	for _, p := range []string{"new", "bring", "move", "duel", "town", "stall", "dungeon", "deck", "items", "seen"} {
-		if c := eve.do("POST", "/api/adventure/"+p, map[string]any{"starter": "Green", "hero": "human_m"}, nil); c != 404 {
-			t.Errorf("%s: another gets %d", p, c)
+	h.admin, h.s.admin = "boss@example.com", "boss@example.com"
+	for _, b := range []*browser{guest, known} {
+		b.must("POST", "/api/adventure/new", map[string]string{"level": "Easy", "mode": "Constructed", "color": "G", "hero": "human_m"}, nil)
+		var is struct{ Guest, Adventure bool }
+		b.must("GET", "/api/me", nil, &is)
+		if !is.Adventure || is.Guest != (b == guest) {
+			t.Errorf("they are told %+v", is)
 		}
-	}
-	if c := eve.do("GET", "/api/adventure", nil, nil); c != 404 {
-		t.Errorf("another gets %d", c)
+		var out struct{ Save struct{ Deck []string } }
+		b.must("GET", "/api/adventure", nil, &out)
+		if len(out.Save.Deck) == 0 {
+			t.Error("no deck to play with")
+		}
+		if c := b.do("GET", "/api/admin", nil, nil); c != 404 {
+			t.Errorf("/admin answers %d", c)
+		}
 	}
 }
 

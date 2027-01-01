@@ -30,20 +30,6 @@ func (s *Server) isAdmin(p *store.Player) bool {
 	return s.admin != "" && !p.Guest() && strings.EqualFold(p.Email, s.admin)
 }
 
-// mayAdventure reports whether a player is shown the adventure, which is only for the admin until it is ready.
-func (s *Server) mayAdventure(p *store.Player) bool { return s.isAdmin(p) }
-
-// adventurer keeps everybody else out of a page of the adventure, as if there were none.
-func (s *Server) adventurer(f func(w http.ResponseWriter, r *http.Request, p *store.Player)) http.HandlerFunc {
-	return s.user(func(w http.ResponseWriter, r *http.Request, p *store.Player) {
-		if !s.mayAdventure(p) {
-			noPage(w)
-			return
-		}
-		f(w, r, p)
-	})
-}
-
 func noPage(w http.ResponseWriter) {
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Cache-Control", "no-store")

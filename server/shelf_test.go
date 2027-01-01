@@ -12,7 +12,7 @@ import (
 // Somebody has an adventure, brings another from Forge, and goes on with either.
 func TestSeveralAdventures(t *testing.T) {
 	h := newHost(t)
-	b := h.adventurer("Ann")
+	b := h.browser("Ann")
 	begin := func(level string) {
 		b.must("POST", "/api/adventure/new", map[string]string{"level": level, "mode": "Constructed", "color": "G", "hero": "human_f"}, nil)
 	}
@@ -81,7 +81,7 @@ func TestSeveralAdventures(t *testing.T) {
 		t.Errorf("one that was taken is taken again: %d", c)
 	}
 	l = list()
-	other := h.adventurer("Ann")
+	other := h.browser("Ann")
 	other.do("POST", "/api/adventures", map[string]string{"drop": l[1].ID}, nil)
 	if len(list()) != 2 {
 		t.Error("somebody else deleted an adventure")

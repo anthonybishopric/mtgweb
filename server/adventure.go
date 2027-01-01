@@ -3,12 +3,14 @@ package server
 import (
 	"cmp"
 	"encoding/json"
+	"errors"
 	"github.com/anthonybishopric/mtgweb/limited"
 	"io"
 	"maps"
 	"math/bits"
 	"math/rand/v2"
 	"net/http"
+	"os"
 	"regexp"
 	"slices"
 	"strconv"
@@ -30,6 +32,8 @@ func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Play
 		return
 	}
 	defer s.lockUser(p.ID)()
+	s.bringing.Lock()
+	defer s.bringing.Unlock()
 	seed := newSeed() >> 12
 	wd, err := s.newWorld(seed)
 	if err != nil {
@@ -86,7 +90,7 @@ func (s *Server) newLand(seed uint64) (*forge.World, error) {
 }
 
 // maxSave is how large a saved game of Forge may be. Real ones have 3 MB.
-const maxSave = 16 << 20
+const maxSave = 8 << 20
 
 // handleBring makes an adventure of a saved game of Forge. Without ?keep=1 it only says
 // what would come of it. The file is read in a moment and never kept whole.
@@ -96,14 +100,31 @@ func (s *Server) handleBring(w http.ResponseWriter, r *http.Request, p *store.Pl
 		reply(w, nil, fail("expected a file"))
 		return
 	}
-	b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxSave))
+	late := http.NewResponseController(w)
+	late.SetReadDeadline(time.Now().Add(time.Minute))
+	body := http.MaxBytesReader(w, r.Body, maxSave)
+	select { // each file is in memory while it waits for its turn
+	case s.uploads <- struct{}{}:
+		defer func() { <-s.uploads }()
+	default:
+		io.Copy(io.Discard, body) // or the browser would not read the answer
+		reply(w, nil, fail("many saved games are being imported right now, so try again in a minute"))
+		return
+	}
+	b, err := io.ReadAll(body)
+	late.SetReadDeadline(time.Time{})
+	if errors.Is(err, os.ErrDeadlineExceeded) {
+		reply(w, nil, fail("the file took too long to arrive, so try again"))
+		return
+	}
 	if err != nil {
 		reply(w, nil, fail("that file is too large"))
 		return
 	}
+	defer s.lockUser(p.ID)()
 	s.bringing.Lock() // each needs a lot of memory for a moment
+	defer s.bringing.Unlock()
 	f, err := forge.ReadSave(b)
-	s.bringing.Unlock()
 	if err != nil {
 		reply(w, nil, userError{err})
 		return
@@ -137,7 +158,6 @@ func (s *Server) handleBring(w http.ResponseWriter, r *http.Request, p *store.Pl
 		reply(w, out, nil)
 		return
 	}
-	defer s.lockUser(p.ID)()
 	var world, extra []byte
 	if sv.Own {
 		if b, err = json.Marshal(land); err == nil {
@@ -253,7 +273,7 @@ type acting struct {
 // adventure wraps a handler that changes the adventure. The reply always holds
 // the new save next to whatever the handler returns, but for steps.
 func (s *Server) adventure(f func(*acting, json.RawMessage) (any, error)) http.HandlerFunc {
-	return s.adventurer(func(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	return s.user(func(w http.ResponseWriter, r *http.Request, p *store.Player) {
 		var in json.RawMessage
 		if err := read(w, r, &in); err != nil {
 			reply(w, nil, err)

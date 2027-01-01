@@ -66,7 +66,8 @@ type Server struct {
 	plane    *forge.Plane // Forge's own data for the adventure
 	kit      *adventure.Kit
 	things   map[string]bool // cards that only items have
-	bringing sync.Mutex
+	bringing sync.Mutex      // held while a world is made or a saved game is read
+	uploads  chan struct{}   // as many saved games as may arrive or wait at once
 	secure   bool
 	base     string
 }
@@ -81,7 +82,7 @@ type Options struct {
 
 func New(o Options) (*Server, error) {
 	s := &Server{store: o.Store, pages: o.Pages, secure: strings.HasPrefix(o.URL, "https:"), base: strings.TrimSuffix(o.URL, "/"), google: o.Google.withDefaults(), admin: strings.TrimSpace(o.Admin), cards: data.Load(), world: &adventure.Data{}, plane: forge.Open(data.Adventure(), "Shandalar"), pools: map[string][]string{},
-		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, started: time.Now(), pods: map[string]*pod{}, seen: map[string]time.Time{}, quiet: make(chan struct{}, 1), users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}, lands: map[uint64]*adventure.World{}}
+		rooms: map[string]*room{}, lobbies: map[string]*lobby{}, started: time.Now(), pods: map[string]*pod{}, seen: map[string]time.Time{}, quiet: make(chan struct{}, 1), uploads: make(chan struct{}, 8), users: map[string]*sync.Mutex{}, worlds: map[uint64]*adventure.World{}, lands: map[uint64]*adventure.World{}}
 	if err := json.Unmarshal(data.World, s.world); err != nil {
 		return nil, err
 	}
@@ -152,11 +153,11 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("GET /api/waiting", s.user(s.handleWaiting))
 	m.HandleFunc("GET /api/starters", s.user(s.handleStarters))
 	m.HandleFunc("POST /api/faces", s.user(s.handleFaces))
-	m.HandleFunc("POST /api/adventure/new", s.adventurer(s.handleNew))
-	m.HandleFunc("POST /api/adventure/bring", s.adventurer(s.handleBring))
-	m.HandleFunc("GET /api/adventure", s.adventurer(s.handleAdventure))
-	m.HandleFunc("GET /api/adventures", s.adventurer(s.handleShelf))
-	m.HandleFunc("POST /api/adventures", s.adventurer(s.handleTake))
+	m.HandleFunc("POST /api/adventure/new", s.user(s.handleNew))
+	m.HandleFunc("POST /api/adventure/bring", s.user(s.handleBring))
+	m.HandleFunc("GET /api/adventure", s.user(s.handleAdventure))
+	m.HandleFunc("GET /api/adventures", s.user(s.handleShelf))
+	m.HandleFunc("POST /api/adventures", s.user(s.handleTake))
 	m.HandleFunc("POST /api/adventure/move", s.adventure(s.doMove))
 	m.HandleFunc("POST /api/adventure/duel", s.adventure(s.doDuel))
 	m.HandleFunc("POST /api/adventure/town", s.adventure(s.doTown))
