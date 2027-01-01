@@ -10047,3 +10047,115 @@ Trufflesnout; do ~ counter; Trufflesnout is 3/3
 Trufflesnout; do ~ gain; me life 24
 V'Ger, the Intruder; foe field Hill Giant; do ~ -1/-0; Hill Giant is 2/3
 V'Ger, the Intruder; do ~ draw ~ Bob; me hand 1
+Goblin Lyre; me field Goblin Lyre + Hill Giant*2; do acrifice > Bob; me grave Goblin Lyre
+Rancid Earth; foe field Forest + Llanowar Elves; do > Forest; foe grave Forest; foe field Llanowar Elves
+Rancid Earth; me grave Shock*7; foe field Forest + Llanowar Elves; do > Forest; foe grave Forest; foe grave Llanowar Elves; foe life 19; me life 19
+Anurid Scavenger; me field Anurid Scavenger; me grave Shock; to foe main; to main ~ Yes ~ Shock; me field Anurid Scavenger; me grave Shock 0
+Anurid Scavenger; me field Anurid Scavenger; to foe main; to main; me grave Anurid Scavenger
+Grave Consequences; me grave Shock*2; foe grave Shock*3; do ~ No; me hand 1; foe life 17
+Noble Templar; me lib Plains; do lainscycling ~ Plains; me hand Plains
+Noble Templar; me field Noble Templar; Noble Templar has Vigilance; attack; foe life 17
+Hedron Blade; me field Hedron Blade + Hill Giant; foe field Juggernaut; do Equip > Hill Giant; Hill Giant is 4/4; clash; foe grave Juggernaut
+Battle Rampart; me field Battle Rampart; me hand Hill Giant; do Hill Giant; do {T} > Hill Giant; Hill Giant has Haste
+Branchsnap Lorian; do (face down); do Turn; Branchsnap Lorian is 4/1; Branchsnap Lorian has Trample
+Pillardrop Rescuer; me grave Grizzly Bears; do ~ Grizzly; me hand Grizzly Bears
+Origin of Captain America; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; Hill Giant has First Strike; Hill Giant has Vigilance; to foe main; to main; me field Sturdy Shield; rich; do Sturdy > Hill Giant; Hill Giant is 5/6
+Into the Void; foe field Hill Giant*2; do > Hill Giant & Hill Giant; foe hand Hill Giant 2
+Llanowar Augur; me field Llanowar Augur + Hill Giant; cannot acrifice > Hill Giant
+Gainsay; foe hand Azure Mage; to foe main; rich; foe push Azure; wait; do > Azure; foe grave Azure Mage
+Giant Tortoise; me field Giant Tortoise; Giant Tortoise is 1/4; attack; Giant Tortoise is 1/1
+Regenerate; me field Hill Giant; me hand Regenerate + Murder; do Regenerate > Hill Giant; do Murder > Hill Giant; me field Hill Giant
+Instill Infection; foe field Hill Giant; do > Hill Giant; Hill Giant is 2/2; me hand 1
+Kiku's Shadow; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Salvaged Manaworker; poor; me field Salvaged Manaworker + Forest; do Salvaged ~ blue; me pool U
+Unchecked Growth; me field Blinking Spirit; do > Blinking; Blinking Spirit is 6/6; Blinking Spirit has Trample
+Unchecked Growth; me field Hill Giant; do > Hill Giant; Hill Giant is 7/7; Hill Giant lacks Trample
+Despoiler of Souls; me grave Despoiler of Souls + Hill Giant*2; do {B}{B} ~ Hill Giant ~ Hill Giant; me field Despoiler of Souls; me exile Hill Giant 2
+Hyalopterous Lemure; me field Hyalopterous Lemure; do {0}; Hyalopterous Lemure is 3/3; Hyalopterous Lemure has Flying
+Grizzly Ghoul; foe field Hill Giant; me hand Grizzly Ghoul + Murder; do Murder > Hill Giant; do Grizzly; Grizzly Ghoul is 5/4
+Argivian Archaeologist; me field Argivian Archaeologist; me grave Sol Ring; do {W}{W} > Sol Ring; me hand Sol Ring
+Dewdrop Spy; do ~ Bob; me field Dewdrop Spy; Dewdrop Spy has Flying
+Electrostatic Bolt; foe field Juggernaut; do > Juggernaut; foe grave Juggernaut
+Electrostatic Bolt; foe field Hill Giant; do > Hill Giant; Hill Giant damage 2
+Guardian's Magemark; me field Hill Giant + Grizzly Bears; do > Hill Giant; Hill Giant is 4/4; Grizzly Bears is 2/2
+Extricator of Sin; me field Forest; do ~ Yes ~ Forest; me tokens 1; Eldrazi Horror Token is 3/2; me grave Forest
+Extricator of Sin; me field Extricator of Sin; me grave Shock + Forest + Divination + Hill Giant; to foe main; to main; Extricator of Sin is 3/5
+Jackal Pup; me field Jackal Pup; me hand Shock; do Shock > Jackal; me life 18
+Brawl; me field Hill Giant; foe field Grizzly Bears; do; do Hill Giant: > Grizzly; foe grave Grizzly Bears
+Necropolis; me field Necropolis; me grave Craw Wurm; do xile ~ Craw; Necropolis is 0/7; me exile Craw Wurm
+Sigiled Skink; me field Sigiled Skink; me lib Shock; attack ~ Shock; foe life 18; me lib 16
+Racecourse Fury; me field Forest; me hand Racecourse Fury + Hill Giant; do Hill Giant; do Racecourse > Forest; do haste > Hill Giant; Hill Giant has Haste
+Agent of Stromgald; poor; me field Agent of Stromgald + Mountain; do Agent; me pool B
+Capenna Express; me field Capenna Express + Craw Wurm; do Crew ~ Craw; attack; foe life 14
+Floating Shield; me field Hill Giant; me hand Floating Shield + Shock; do Floating > Hill Giant ~ red; cannot Shock > Hill Giant
+Dueling Coach; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; to foe main; to main; rich; do {4}{W}; Hill Giant is 5/5; Dueling Coach is 2/2
+Oltec Archaeologists; me grave Sol Ring; do ~ eturn ~ Sol Ring; me hand Sol Ring
+Multani's Decree; me field Bad Moon; foe field Ivory Mask; do; me life 24; me grave Bad Moon; foe grave Ivory Mask
+Combat Professor; me field Combat Professor + Hill Giant; to combat ~ Hill Giant; Hill Giant is 4/3; Hill Giant has Vigilance
+Tortoise Formation; me field Hill Giant; do; Hill Giant has Shroud
+Oppressive Will; me hand Oppressive Will + Shock*2; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant ~ No; foe grave Hill Giant
+Shivan Phoenix; me field Shivan Phoenix; me hand Murder; do Murder > Shivan; me hand Shivan Phoenix
+Vial of Poison; me field Vial of Poison + Hill Giant; do {1} > Hill Giant; Hill Giant has Deathtouch; me grave Vial of Poison
+Uninvited Geist; me field Uninvited Geist; attack; foe life 18; Uninvited Geist is 3/3
+Whipcorder; me field Whipcorder; foe field Hill Giant; do {W} > Hill Giant; Hill Giant tapped
+Blight; me field Forest; do > Forest; do Forest; me grave Forest
+Rootwater Shaman; me field Rootwater Shaman + Hill Giant; me hand Nimbus Wings; to foe main; rich; wait; do Nimbus > Hill Giant; Hill Giant is 4/5
+Lost Legacy; foe hand Hill Giant*2; foe lib Hill Giant; foe grave Hill Giant; do > Bob ~ Hill Giant ~ Hill Giant ~ Hill Giant ~ Hill Giant ~ Hill Giant; foe exile Hill Giant 4; foe hand 2
+Shrine of Piercing Vision; me field Shrine of Piercing Vision; me hand Divination*2; do Divination; do Divination; Shrine of Piercing Vision counters CHARGE 2; me lib 11; do {T}; me hand 5; me lib 10
+Maze Abomination; me field Maze Abomination + Trygon Predator + Hill Giant; Trygon Predator has Deathtouch; Hill Giant lacks Deathtouch
+Syndicate Trafficker; me field Syndicate Trafficker + Sol Ring; do {1} ~ Sol Ring; Syndicate Trafficker is 4/2; Syndicate Trafficker has Indestructible
+Aven Fisher; me field Aven Fisher; me hand Murder; do Murder > Aven ~ Yes; me hand 1
+Nature's Cloak; me field Grizzly Bears + Hill Giant; do; Grizzly Bears has Landwalk:Forest; Hill Giant lacks Landwalk:Forest
+Quantum Reduction; foe field Serra Angel; do > Serra; Serra Angel is -1/4; Serra Angel lacks Flying
+Homarid Explorer; do ~ Bob; foe lib 11
+Close Quarters; me field Close Quarters + Hill Giant; foe field Siege Mastodon; clash ~ Bob; foe life 19
+Death Stroke; foe field Hill Giant; me hand Death Stroke + Repel the Darkness; do Repel > Hill Giant; do Death > Hill Giant; foe grave Hill Giant
+Supreme Exemplar; me field Air-Cult Elemental; me hand Supreme Exemplar + Murder; do Supreme ~ Air-Cult; me exile Air-Cult Elemental; do Murder > Supreme; me field Air-Cult Elemental
+Null Group Biological Assets; me field Null Group Biological Assets; me hand Shock; Null Group Biological Assets has First Strike; attack ~ Yes ~ Shock; me grave Shock; me hand 1
+Etched Monstrosity; do; Etched Monstrosity is 5/5; do {W}{U}{B}{R}{G} > Ann; Etched Monstrosity is 10/10; me hand 3
+Dakmor Sorceress; me field Dakmor Sorceress + Swamp*3; Dakmor Sorceress is 3/4
+Crime; foe grave Craw Wurm; do Crime > Craw; me field Craw Wurm
+Mantle of Webs; me field Hill Giant; do > Hill Giant; Hill Giant is 4/6; Hill Giant has Reach
+Iceman and Firestar; me field Iceman and Firestar; me hand Shock + Divination; foe field Hill Giant; do Divination ~ Hill Giant; Hill Giant tapped; do Shock > Bob ~ No; foe life 18
+Reflective Golem; me field Reflective Golem; me hand Battlegrowth; do Battlegrowth > Reflective ~ Yes ~ No; Reflective Golem is 4/5
+Ainok Artillerist; me field Ainok Artillerist; me hand Battlegrowth; Ainok Artillerist lacks Reach; do Battlegrowth > Ainok; Ainok Artillerist has Reach
+Hellhole Rats; foe hand Craw Wurm; do ~ Bob; foe grave Craw Wurm; foe life 14
+Griptide; foe field Hill Giant; do > Hill Giant; foe lib 16
+Cult Guildmage; me field Cult Guildmage; foe hand Shock; do {R} > Bob; foe life 19
+Cult Guildmage; me field Cult Guildmage; foe hand Shock; do {3}{B} > Bob; foe grave Shock
+Leo's Guidance; me field Hill Giant*2; attack; rich; do > Hill Giant & Hill Giant; Hill Giant is 4/4; Hill Giant untapped
+The Immortal Weapons; me grave Shock; me field Hill Giant; do ~ Shock; me hand Shock; do Shock > Bob ~ Hill Giant; Hill Giant is 5/3; Hill Giant has Menace
+Overwhelmed Archivist; me hand Overwhelmed Archivist + Shock; do Overwhelmed ~ Shock; me grave Shock; me hand 1
+Lurking Deadeye; foe field Craw Wurm; me hand Lurking Deadeye + Shock; do Shock > Craw; do Lurking ~ Craw; foe grave Craw Wurm
+Draugr Thought-Thief; foe lib Shock; do ~ Bob ~ Shock ~ Yes; foe grave Shock
+Ravenous Demon; me field Ravenous Demon; cannot acrifice
+Ravenous Demon; me field Ravenous Demon + Nova Cleric; do a Human ~ Nova; Ravenous Demon is 9/9
+Ecstatic Electromancer; me hand Ecstatic Electromancer + Shock; do Ecstatic ~ Yes ~ Shock; me grave Shock; me hand 1
+Eastern Paladin; me field Eastern Paladin; foe field Craw Wurm; do {B}{B} > Craw; foe grave Craw Wurm
+Ferocity; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant; clash ~ Yes; Hill Giant is 4/4
+Seizures; me field Hill Giant; do > Hill Giant; attack ~ No; me life 17
+Strategic Intervention; me field Strategic Intervention + Hill Giant; foe field Craw Wurm; attack ~ Craw; foe life 16; Craw Wurm tapped
+Cloudsculpt Technician; me field Cloudsculpt Technician; Cloudsculpt Technician is 1/4
+Cloudsculpt Technician; me field Cloudsculpt Technician + Sol Ring; Cloudsculpt Technician is 2/4
+Cogwork Archivist; me field Cogwork Archivist; foe grave Shock; do {2} > Shock; foe lib 16
+Blightspeaker; me field Blightspeaker; do {T}: Target > Bob; foe life 19
+Blightspeaker; me field Blightspeaker; me lib Amrou Scout; do {4} ~ Amrou; me field Amrou Scout
+Skaab Goliath; me grave Hill Giant*2; do ~ Hill Giant ~ Hill Giant; me exile Hill Giant 2; me field Skaab Goliath
+Plaguebearer; me field Plaguebearer; foe field Hill Giant; do {X}{X}{B} > 4 > Hill Giant; foe grave Hill Giant
+Air Nomad Student; me field Air Nomad Student; to end; to foe upkeep; Air Nomad Student is 3/3
+Air Nomad Student; me field Air Nomad Student; attack; to end; to foe upkeep; Air Nomad Student is 2/2
+Evincar's Justice; foe field Grizzly Bears; do > Yes; foe grave Grizzly Bears; me life 18; foe life 18; me hand Evincar's Justice
+Dong Zhou, the Tyrant; foe field Craw Wurm; do ~ Craw; foe life 14
+Apothecary Geist; me field Blinking Spirit; do; me life 23
+Apothecary Geist; do; me life 20
+Afterthought Sentry; me field Afterthought Sentry; foe grave Shock; do {2}; Afterthought Sentry has Flying; attack ~ Shock; foe exile Shock
+Scorchwalker; me field Scorchwalker; attack; foe life 15
+Timeline Inquiry; me hand Timeline Inquiry + Shock; do Timeline ~ Shock; me hand 3; me grave Shock
+Timeline Inquiry; me field Hill Giant; do > Yes ~ Hill Giant; me hand 3; Hill Giant tapped
+Rootwater Diver; me field Rootwater Diver; me grave Sol Ring; do {T} > Sol Ring; me hand Sol Ring; me grave Rootwater Diver
+Stronghold Biologist; me field Stronghold Biologist; me hand Shock; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do {U}{U} > Hill Giant ~ Shock; foe grave Hill Giant; me grave Shock
+Daraja Griffin; me field Daraja Griffin; foe field Deepwood Ghoul; do acrifice > Deepwood; foe grave Deepwood Ghoul; me grave Daraja Griffin
+Quantum Reduction; me field Hill Giant; foe field Serra Angel; to foe main; rich; wait; do > Serra ~ Hill Giant; Serra Angel is -1/4; Hill Giant tapped
+Quantum Reduction; foe field Serra Angel; me hand Quantum Reduction; to foe main; rich; wait; cannot Quantum
+Silver Scrutiny; me hand Silver Scrutiny; to foe main; rich; wait; cannot Silver > 4; do > 3; me hand 3
+Silver Scrutiny; do > 5; me hand 5

@@ -1830,6 +1830,9 @@ func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool, all fu
 			}
 			break
 		}
+		if cost.Most > 0 && x > cost.Most {
+			break
+		}
 		if x >= cost.Least {
 			opts = append(opts, Option{Label: fmt.Sprint(x), N: x})
 		}

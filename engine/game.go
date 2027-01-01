@@ -1088,7 +1088,7 @@ func (g *Game) Actions(p int) (out []Option) {
 			} else {
 				more, ok := "", slow || g.fast(p, id, w)
 				if !ok && w.How == "" {
-					more, ok = g.flashCost(id, d)
+					_, more, ok = g.flashCost(p, id, d)
 				}
 				if !ok || !g.castableWith(p, id, w, "", more) {
 					continue

@@ -100,6 +100,7 @@ type Cost struct {
 	Untap bool
 	Must  bool // it is not optional even where costs usually are
 	Least int  // the least that X may be
+	Most  int  // and the most, if that is limited
 	Parts []CostPart
 }
 

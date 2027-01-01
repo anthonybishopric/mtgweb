@@ -803,12 +803,30 @@ func (g *Game) fast(p, id int, w way) bool {
 	})
 }
 
-// flashCost is an extra cost that lets a card be cast as though it had flash.
-func (g *Game) flashCost(id int, d *CardDef) (string, bool) {
-	if _, ok := g.kwArg(id, d, "MayFlashSac"); ok {
-		return "0", true
+// flashCost is an extra cost that lets a card be cast as though it had flash, which
+// may be one that is optional otherwise, as the name says.
+func (g *Game) flashCost(p, id int, d *CardDef) (name, cost string, ok bool) {
+	if s, ok := g.kwArg(id, d, "Teamwork"); ok && g.flashIf(p, id, d, "Spell.Teamwork") {
+		return "Teamwork", "Crew<" + s + "/Creature>", true
 	}
-	return g.kwArg(id, d, "MayFlashCost")
+	if g.flashIf(p, id, d, flashX) {
+		return "Flash", "0", true
+	}
+	if _, ok := g.kwArg(id, d, "MayFlashSac"); ok {
+		return "Flash", "0", true
+	}
+	cost, ok = g.kwArg(id, d, "MayFlashCost")
+	return "Flash", cost, ok
+}
+
+// flashX is the condition of a card that has flash if X is small.
+const flashX = "Spell.XCostLE3"
+
+// flashIf tells whether a card has flash provided that it is cast in a certain way.
+func (g *Game) flashIf(p, id int, d *CardDef, how string) bool {
+	return g.anyStaticOn("CastWithFlash", p, id, d, func(l *live) bool {
+		return l.P["ValidSA"] == how && g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Caster", PlayerRef(p))
+	})
 }
 
 // hushed reports whether a spell with split second is on the stack, so that
@@ -1007,7 +1025,7 @@ var readOnCast = map[string]string{ // to the kinds of their arguments
 }
 
 func (c Cost) plus(o Cost) Cost {
-	return Cost{Mana: c.Mana.add(o.Mana), Tap: c.Tap || o.Tap, Untap: c.Untap || o.Untap, Parts: slices.Concat(c.Parts, o.Parts)}
+	return Cost{Mana: c.Mana.add(o.Mana), Tap: c.Tap || o.Tap, Untap: c.Untap || o.Untap, Parts: slices.Concat(c.Parts, o.Parts), Least: max(c.Least, o.Least), Most: max(c.Most, o.Most)}
 }
 
 // cast puts a card on the stack and pays for it. cancel allows the player to
@@ -1020,10 +1038,13 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		panic(undo{ErrIllegal})
 	}
 	info := &Cast{By: p, From: s.Cards[id].Zone, How: w.How, Nth: s.Players[p].Spells + 1}
-	surcharge, needFlash := "", !g.sorceryTime(p) && cancel && !g.fast(p, id, w)
+	with, surcharge, needFlash := "", "", !g.sorceryTime(p) && cancel && !g.fast(p, id, w)
 	if needFlash {
-		if surcharge, ok = g.flashCost(id, d); !ok {
+		if with, surcharge, ok = g.flashCost(p, id, d); !ok {
 			panic(undo{ErrIllegal})
+		}
+		if g.flashIf(p, id, d, flashX) {
+			cost.Most = 3
 		}
 	}
 	raise := "" // what a permission to play it costs on top
@@ -1069,7 +1090,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		info.Opts = append(slices.Clone(info.Opts), name)
 	}
 	if surcharge != "" {
-		add("Flash", surcharge)
+		add(with, surcharge)
 	}
 	if raise != "" {
 		add("Raise", raise)
@@ -1083,6 +1104,9 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		add("Alternate "+a[:1], a[2:])
 	}
 	for _, o := range g.optCosts(p, id, d) {
+		if o.name == with { // paid already
+			continue
+		}
 		for n := 0; n < 20; n++ {
 			text, less, _ := strings.Cut(o.cost, "|")
 			x, err := d.costOf(text)
