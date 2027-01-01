@@ -9110,3 +9110,93 @@ Hexdrinker; me field Hexdrinker; do Level; do Level; do Level; Hexdrinker is 4/4
 Kessig Cagebreakers; me field Kessig Cagebreakers; me grave Hill Giant*2; attack; me tokens 2; foe life 13
 Fearless Swashbuckler; me field Fearless Swashbuckler + Boosted Sloop + Hill Giant; attack; foe life 14
 Dimension X Pizzasaur; foe field Grizzly Bears; do ~ Dimension ~ Grizzly; Dimension X Pizzasaur is 4/3; foe grave Grizzly Bears
+Eshki Dragonclaw; me field Eshki Dragonclaw; me hand Shock + Soul Warden; do Shock > Bob; do Soul; to combat; Eshki Dragonclaw is 6/6; me hand 1
+Zimone and Dina; me field Zimone and Dina + Hill Giant; me hand Divination + Forest; do Divination ~ Bob; foe life 18; me life 22; do {T} ~ Hill ~ Forest; me field Forest; Forest tapped; me hand 3
+Jeong Jeong, the Deserter; me field Jeong Jeong, the Deserter; do {3}; Jeong Jeong, the Deserter is 3/4; cannot {3}
+Rat Out; foe field Soul Warden; do > Soul; foe grave Soul Warden; me tokens 1
+Souls of the Lost; me grave Forest*2 + Shock; me hand Souls of the Lost + Hill Giant; do ~ Hill; Souls of the Lost is 3/4
+Krav, the Unredeemed; me field Krav, the Unredeemed + Hill Giant*2; do {B} > 2 > Ann ~ Hill ~ Hill; me hand 2; me life 22; Krav, the Unredeemed is 5/5
+Blinding Fog; me field Hill Giant; me hand Blinding Fog + Shock; do Blinding; do Shock > Hill; Hill Giant damage 0; Hill Giant has Hexproof
+Ebon Drake; me field Ebon Drake; foe hand Shock; me hand Shock; do Shock > Bob; me life 19; to foe main; rich; foe do Shock > Bob; me life 18
+Skullcrack; me field Soul Warden; me hand Skullcrack + Hill Giant; do Skullcrack > Bob; foe life 17; do Hill; me life 20
+Lifelink; me field Hill Giant; do > Hill; attack; me life 23; foe life 17
+Gimli's Fury; me field Isamaru, Hound of Konda; do > Isamaru; Isamaru, Hound of Konda is 5/4; Isamaru, Hound of Konda has Trample
+Gimli's Fury; me field Hill Giant; do > Hill; Hill Giant is 6/5; Hill Giant lacks Trample
+Aeon Chronicler; me hand Aeon Chronicler + Shock*3; do Aeon; Aeon Chronicler is 3/3
+Aeon Chronicler; me hand Aeon Chronicler; do uspend > 1; me exile Aeon Chronicler; to foe main; to main ~ Whenever ~ Aeon; me field Aeon Chronicler; me hand 2
+Brokers Confluence; me field Hill Giant; me hand Brokers Confluence + Mark of Mutiny; do Mark > Hill; do Brokers > roliferate > roliferate > roliferate ~ Hill; Hill Giant is 7/7
+Dusk Mangler; foe field Hill Giant; foe hand Shock; me hand Dusk Mangler; do; me life 16; foe grave Hill Giant; foe grave Shock; foe life 16
+Tariel, Reckoner of Souls; me field Tariel, Reckoner of Souls; foe grave Hill Giant + Shock; do {T} > Bob; me field Hill Giant; attack; foe life 20
+Tameshi, Reality Architect; me field Tameshi, Reality Architect + Forest; me grave High Noon; do {X}{W} > 2 > High ~ Forest; me field High Noon; me hand 2
+Enchanter's Bane; me field Enchanter's Bane; to foe main; me life 18
+Treacherous Blessing; me hand Treacherous Blessing + Shock + Disenchant; do Treacherous; me hand 5; do Shock > Bob; me life 19; do Disenchant > Treacherous; me life 18; me grave Treacherous Blessing
+Blade of the Oni; me field Blade of the Oni + Ornithopter; do Reconfigure > Ornithopter; Ornithopter is 5/5; Ornithopter has Menace; Ornithopter is Demon; Ornithopter is black; attack; foe life 15
+Molten Birth; do; me tokens 2
+Drillworks Mole; me field Drillworks Mole; do {2}; Drillworks Mole is 2/2
+Frostwalk Bastion; me field Frostwalk Bastion + Snow-Covered Island; foe field Craw Wurm; do {1}{S}; Frostwalk Bastion is 2/3; clash; Craw Wurm tapped; to foe main; Craw Wurm tapped
+Rootpath Purifier; me field Rootpath Purifier; me lib Hostile Desert; me hand Journey of Discovery; do Journey > No > Search ~ Hostile; me hand Hostile Desert
+History of Benalia; do; me tokens 1; to foe main; to main; me tokens 2; to foe main; to main; Knight Token is 4/3; attack; foe life 12; me grave History of Benalia
+Phyrexian Negator; me field Phyrexian Negator + Forest*2; me hand Shock; do Shock > Phyrexian ~ Forest ~ Forest; me grave Forest 2; me field Phyrexian Negator
+Bane of the Living; foe field Grizzly Bears; do (face; do Turn > 2; foe grave Grizzly Bears; Bane of the Living is 2/1
+Fealty to the Realm; foe field Hill Giant; do > Hill; me field Hill Giant; to foe main; me hand 1; me field Hill Giant
+Norin, Swift Survivalist; me field Norin, Swift Survivalist + Hill Giant; to foe main; attack; me life 20
+Fury Sliver; me field Fury Sliver + Taunting Sliver; attack; foe life 8
+Tolsimir, Friend to Wolves; foe field Grizzly Bears; do ~ Grizzly; me tokens 1; me life 23; foe grave Grizzly Bears
+Cauldron Haze; me field Hill Giant; me hand Cauldron Haze + Murder; do Cauldron > Hill; do Murder > Hill; me field Hill Giant; Hill Giant is 2/2
+Broadside Barrage; foe field Serra Angel; me hand Broadside Barrage + Shock; do > Serra ~ Shock; foe grave Serra Angel; me hand 1; me grave Shock
+Arterial Alchemy; me field Hill Giant; do; me tokens 1; do Equip > Hill; Hill Giant is 5/3
+Fire Navy Trebuchet; me field Fire Navy Trebuchet + Hill Giant; attack; me tokens 1; foe life 15; to foe main; me tokens 0
+Shadow of the Enemy; foe grave Hill Giant + Shock; do > Bob; foe exile Hill Giant; foe grave Shock; do Hill; me field Hill Giant
+Patron of the Moon; me field Patron of the Moon; me hand Forest*3; do {1} ~ Forest ~ Forest; me field Forest 2; me hand 1; Forest tapped
+Pestilence Demon; me field Pestilence Demon; foe field Hill Giant; do {B}; me life 19; foe life 19; Hill Giant damage 1; Pestilence Demon damage 1
+Wardens of the Cycle; me field Wardens of the Cycle + Hill Giant; me hand Murder; do Murder > Hill; to foe main ~ gain; me life 22
+Wardens of the Cycle; me field Wardens of the Cycle; to foe main; me life 20; me hand 0
+Plunge into Winter; foe field Hill Giant; do > Hill; Hill Giant tapped; me hand 1
+Dual Shot; foe field Soul Warden*2; do > Soul & Soul; foe grave Soul Warden 2
+Captain's Claws; me field Captain's Claws + Hill Giant; do Captain > Hill; attack; me tokens 1; foe life 15
+Knockout Maneuver; me field Hill Giant; foe field Serra Angel; do > Hill > Serra; Hill Giant is 4/4; foe grave Serra Angel
+Leyline Binding; poor; me field Plains + Forest + Island + Swamp + Mountain; foe field Serra Angel; do ~ Serra; foe exile Serra Angel
+Experiment Kraj; me field Experiment Kraj + Prodigal Sorcerer; do {T}: Put > Prodigal; Prodigal Sorcerer is 2/2; to foe main; to main; do {T}: Experiment > Bob; foe life 19
+Illuminate History; me grave Shock*5; me hand Illuminate History + Divination*2; do ~ Divination ~ Divination; me hand 2; me tokens 1; Spirit Token is 3/2
+Illuminate History; me grave Shock*6; do; me hand 0; me tokens 0
+Intrepid Stablemaster; poor; me field Intrepid Stablemaster; me hand Cargo Ship + Grizzly Bears; cannot Grizzly
+Bushy Bodyguard; me grave Shock*6; do > Yes ~ Yes ~ Shock ~ Shock ~ Shock; me tokens 1; Bushy Bodyguard is 4/3
+Oblivion's Hunger; me field Hill Giant; me hand Oblivion's Hunger + Mark of Mutiny; do Mark > Hill; do Oblivion > Hill; Hill Giant has Indestructible; me hand 1
+Oblivion's Hunger; me field Hill Giant; do > Hill; me hand 0
+Archon of Valor's Reach; me hand Archon of Valor's Reach + Shock + Divination; do Archon ~ Instant; cannot Shock; can Divination
+Hour of Devastation; foe field Darksteel Myr + Serra Angel; me field Ajani Goldmane; do; foe grave Darksteel Myr; foe grave Serra Angel; me grave Ajani Goldmane
+Indomitable Creativity; me field Ornithopter; me lib Serra Angel + Forest; do > 1 > Ornithopter; me grave Ornithopter; me field Serra Angel
+Signal the Clans; me lib Hill Giant + Serra Angel + Grizzly Bears; do ~ Hill ~ Serra ~ Grizzly; me hand 1; me lib 17
+Signal the Clans; me lib Hill Giant*2 + Serra Angel; do ~ Hill ~ Hill ~ Serra; me hand 0
+Manic Scribe; do; foe grave Darksteel Relic 3
+Manic Scribe; me field Manic Scribe; me grave Shock + Divination + Forest + Ornithopter; to foe main; foe grave Darksteel Relic 3
+Planar Outburst; me field Forest + Hill Giant; do; me grave Hill Giant; me field Forest
+Planar Outburst; me field Forest + Hill Giant; do (awaken ~ Forest; me grave Hill Giant; Forest is 4/4; attack; foe life 16
+Boneyard Scourge; me field Stormbreath Dragon; me grave Boneyard Scourge; me hand Murder; do Murder > Stormbreath ~ Yes; me field Boneyard Scourge
+Dregscape Sliver; me field Dregscape Sliver; me grave Fury Sliver; do Fury; me field Fury Sliver; attack; foe life 10; to foe main; me exile Fury Sliver
+Fiendish Panda; me field Fiendish Panda; me grave Hill Giant + Grizzly Bears; me hand Murder + Implement of Improvement; do Murder > Fiendish ~ Grizzly; me grave Grizzly Bears 1
+Fiendish Panda; me field Fiendish Panda + Implement of Improvement; me grave Hill Giant; me hand Murder; do {W}; Fiendish Panda is 4/3; do Murder > Fiendish ~ Hill; me field Hill Giant
+Quest for the Nihil Stone; me field Quest for the Nihil Stone + Rix Maadi, Dungeon Palace; foe hand Shock; do {1}{B}{R} ~ Yes; Quest for the Nihil Stone counters QUEST 1
+Barrowin of Clan Undurr; me field Barrowin of Clan Undurr; me grave Grizzly Bears; attack; me grave Grizzly Bears
+Patron Wizard; me field Patron Wizard; foe hand Shock; to foe main; rich; foe push Shock > Bob; wait; do Tap > Shock ~ No; foe grave Shock; foe life 20; Patron Wizard tapped
+The Lunar Whale; me field The Lunar Whale + Hill Giant; me lib Shock; cannot Shock; do Crew ~ Hill; attack; foe life 17; rich; do Shock > Bob; foe life 15
+Citizen's Crowbar; foe field Bonesplitter; do; me tokens 1; Citizen Token is 2/2; to foe main; to main; rich; do {W} > Bonesplitter; foe grave Bonesplitter; me grave Citizen's Crowbar
+Mr. Spock, Science Officer; me field Mr. Spock, Science Officer; me hand Divination; do Divination; me hand 4
+Xathrid Necromancer; me field Xathrid Necromancer + Elite Vanguard; me hand Damnation; do Damnation; me tokens 2; Zombie Token tapped
+Feat of Resistance; me field Hill Giant; do > Hill ~ red; Hill Giant is 4/4; Hill Giant has Protection from red
+Daxos of Meletis; me field Daxos of Meletis; foe lib Hill Giant; foe field Hill Giant; clash; foe life 18; me life 24; rich; do Hill; me field Hill Giant
+Battle Squadron; me field Battle Squadron + Hill Giant; Battle Squadron is 2/2
+Azure Fleet Admiral; me hand Azure Fleet Admiral; do; to foe main; me hand 1
+Gideon of the Trials; me field Gideon of the Trials; foe field Hill Giant; do [+1] > Hill; to foe main; attack; me life 20
+Gideon of the Trials; me field Gideon of the Trials; do [0] Until; attack; foe life 16
+Gideon of the Trials; me field Gideon of the Trials; me hand Shock*12; do [0] You get; to foe main; to main; me life 20
+Jhoira, Ageless Innovator; me field Jhoira, Ageless Innovator; me hand Mind Stone + Mirror Gallery; do {T} ~ Mind; me field Mind Stone; Jhoira, Ageless Innovator counters INGENUITY 2
+Neva, Stalked by Nightmares; me grave Rage Reflection; me hand Neva, Stalked by Nightmares + Disenchant; do Neva ~ Rage; me hand Rage Reflection; do Rage; do Disenchant > Rage; Neva, Stalked by Nightmares is 3/3
+Grakmaw, Skyclave Ravager; me field Hill Giant; me hand Grakmaw, Skyclave Ravager + Mark of Mutiny + Murder*2; do Grakmaw; do Mark > Hill; do Murder > Hill; Grakmaw, Skyclave Ravager is 4/4; do Murder > Grakmaw; me tokens 1; Hydra Token is 4/4
+Show of Confidence; me field Hill Giant; me hand Show of Confidence + Shock*2; do Shock > Bob; do Shock > Bob; do Show > Hill ~ No; Hill Giant is 6/6; Hill Giant has Vigilance
+Serra Avenger; cannot Serra
+Duelist of the Mind; me field Duelist of the Mind; me hand Divination + Shock; do Divination; Duelist of the Mind is 2/3; do Shock > Bob ~ Yes ~ Relic; Duelist of the Mind is 3/3
+Fugitive Codebreaker; poor; me field Mountain*3; me grave Shock*3; me hand Fugitive Codebreaker; do (face; to foe main; to main; do Turn; me hand 3
+Warbreak Trumpeter; do (face; do Turn > 2; me tokens 2
+Aurelia's Vindicator; foe field Hill Giant*2; me hand Aurelia's Vindicator + Murder; do (face; do Turn > 2 ~ Hill ~ Hill; foe exile Hill Giant 2; do Murder > Vindicator; foe hand 2
+Jolted Awake; me field Aether Hub; me hand Jolted Awake; do; Aether Hub untapped

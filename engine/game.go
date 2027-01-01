@@ -1007,7 +1007,11 @@ func (g *Game) priority(p int) {
 		g.unlock(o.Ref.I, o.N)
 	case "faceup":
 		c, _ := g.faceUpCost(o.Ref.I)
-		g.pay(p, o.Ref.I, c, true, &spend{id: o.Ref.I, d: g.def(o.Ref.I), a: &Ability{P: Params{}}})
+		sp := &spend{id: o.Ref.I, d: g.def(o.Ref.I), a: &Ability{P: Params{}}}
+		if s.Cards[o.Ref.I].X = 0; c.Mana.X > 0 {
+			s.Cards[o.Ref.I].X = g.chooseX(p, *o.Ref, c, sp, true, func(c Cost, _ int) Cost { return c })
+		}
+		g.pay(p, o.Ref.I, c.withX(s.Cards[o.Ref.I].X), true, sp)
 		g.faceUp(o.Ref.I)
 	}
 	s.Passes, s.Priority = 0, p
@@ -1150,7 +1154,7 @@ func (g *Game) Actions(p int) (out []Option) {
 				}
 			}
 			if s.Cards[id].Down != 0 {
-				if c, ok := g.faceUpCost(id); ok && g.canPay(p, id, c, &spend{id: id, d: g.def(id), a: &Ability{P: Params{}}}) {
+				if c, ok := g.faceUpCost(id); ok && g.canPay(p, id, c.withX(0), &spend{id: id, d: g.def(id), a: &Ability{P: Params{}}}) {
 					out = append(out, Option{Label: "Turn " + g.DB.Get(s.Cards[id].Def).Name + " face up", Act: "faceup", Ref: refp(g.ref(id))})
 				}
 			}
@@ -1207,8 +1211,12 @@ func (g *Game) faceUpCost(id int) (Cost, bool) {
 	}
 	for _, k := range []string{"Morph", "Megamorph", "Disguise"} {
 		if a, ok := d.kwArg(k); ok {
+			a, less, _ := strings.Cut(a, ":")
 			x, err := d.costOf(a)
-			return x.withX(0), err == nil
+			if less, _, _ = strings.Cut(less, ":"); less != "" && err == nil { // "this cost is reduced by"
+				x.Mana.Generic = max(0, x.Mana.Generic-g.amount(&rctx{src: g.ref(id), you: c.Ctrl, def: d}, less))
+			}
+			return x, err == nil
 		}
 	}
 	if c.marked("manifested") && d.Is("Creature") && !d.Cost.None {

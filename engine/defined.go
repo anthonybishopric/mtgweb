@@ -658,6 +658,9 @@ var named = map[string]bool{"GainControl": true, "CopyPermanent": true, "PutCoun
 func (g *Game) subjects(rc *rctx, a *Ability, def string) []Ref {
 	if a.P.has("ValidTgts") && !(named[a.API] && a.P.has("Defined")) {
 		t := rc.it.Parts[rc.part].Targets
+		if d := a.P["Defined"]; strings.HasSuffix(d, " & Targeted") {
+			return g.defined(rc, d)
+		}
 		if d := a.P["ThisDefinedAndTgts"]; d != "" {
 			t = append(slices.Clone(g.defined(rc, d)), t...)
 		}

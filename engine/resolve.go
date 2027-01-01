@@ -317,6 +317,12 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 	}
 }
 
+// alsoOthers reports whether an effect with targets does something even if
+// none was chosen: "this creature and up to one target creature".
+func alsoOthers(a *Ability) bool {
+	return strings.HasSuffix(a.P["Defined"], " & Targeted") || a.P["Defined"] == "You" && a.P["TargetMin"] == "0"
+}
+
 // runParts runs an item's effects from the given one on.
 func (g *Game) runParts(it *Item, from int) {
 	defer func(was int, now *Item, asking *rctx) { g.actor, g.now, g.asking = was, now, asking }(g.actor, g.now, g.asking)
@@ -324,7 +330,7 @@ func (g *Game) runParts(it *Item, from int) {
 		a := g.DB.Get(it.Def).Ability(it.Parts[i].Key)
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: it, part: i}
 		g.actor, g.now, g.asking = it.Ctrl, it, rc
-		if a.P.has("ValidTgts") && len(it.Parts[i].Targets) == 0 && !a.P.has("ThisDefinedAndTgts") || !g.conditionOK(rc, a.P) {
+		if a.P.has("ValidTgts") && len(it.Parts[i].Targets) == 0 && !a.P.has("ThisDefinedAndTgts") && !alsoOthers(a) || !g.conditionOK(rc, a.P) {
 			continue
 		}
 		e := effects[a.API]
