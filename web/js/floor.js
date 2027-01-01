@@ -174,6 +174,23 @@ thing(planks(1, 0, 1, 16), [5971, 5973], [6129, 6131], [6287, 6289]);
 /** Tiles that are signs in Forge, and where a sign of ours goes: what it is for, and its place from the corner of the tile. */
 const BOARDS = { 'main.png2349': ['inn', 8, 8], 'buildings.png1371': ['quest', 8, 8], 'buildings.png1286': ['arena', 16, 8], 'buildings.png1287': [], 'buildings.png1314': ['spellsmith', 16, 8], 'buildings.png1315': [], 'buildings.png1390': ['spellsmith', 8, 8], 'buildings.png491': [] };
 
+// Paths on Forge's main.png: 16 pieces in 4 rows, by the first of them. Each leads to those of its sides that are named.
+const SHEET = 158, PATHS = [1073, 1077, 1680, 2308], PIECES = ['', 'E', 'EW', 'W', 'S', 'SE', 'SEW', 'SW', 'NS', 'NSE', 'NSEW', 'NSW', 'N', 'NE', 'NEW', 'NW'];
+
+/** A piece of a path without a picture, put together from quarters of pieces of the same path that have one, so that they
+    join without a seam. Returns the quarters from the upper left to the lower right, each as where it is on the picture of
+    the tiles and whether it is mirrored from left to right and from top to bottom; or undefined. */
+export function joined(n, at) {
+  const first = PATHS.find(f => n >= f && (n - f) % SHEET < 4 && n - f < 4 * SHEET);
+  if (first === undefined) return;
+  const sides = PIECES[Math.floor((n - first) / SHEET) * 4 + (n - first) % SHEET], turned = (p, h, v) => [...p].map(d => h && { E: 'W', W: 'E' }[d] || v && { N: 'S', S: 'N' }[d] || d);
+  const have = PIECES.flatMap((p, i) => { const from = p && at(first + Math.floor(i / 4) * SHEET + i % 4); return from ? [0, 1, 2, 3].map(m => ({ p: turned(p, m & 1, m & 2), from, h: m & 1, v: m >> 1 })) : []; });
+  // What does for a quarter: a piece that is the same on both sides that the quarter touches. Better one that isn't mirrored, and one that does for more quarters.
+  const same = (x, q) => [...q].every(d => x.p.includes(d) === sides.includes(d)), quarters = ['NW', 'NE', 'SW', 'SE'], worth = x => quarters.filter(q => same(x, q)).length - 5 * (x.h + x.v);
+  const out = sides && quarters.map((q, i) => { const x = have.filter(x => same(x, q)).sort((a, b) => worth(b) - worth(a))[0]; return x && [x.from[0] + (i % 2 ^ x.h) * T / 2, x.from[1] + (i >> 1 ^ x.v) * T / 2, x.h, x.v]; });
+  return out && out.every(Boolean) ? out : undefined;
+}
+
 /** Draws the floor s. solid is where its walls are, art where tiles are on the picture of them. */
 export function paint(s, art, solid) {
   const pw = s.w * T, ph = s.h * T, picture = Object.assign(document.createElement('canvas'), { width: pw, height: ph }), g = picture.getContext('2d');
@@ -181,7 +198,7 @@ export function paint(s, art, solid) {
   g.fillStyle = '#0b0d12'; g.fillRect(0, 0, pw, ph);
   const kinds = (s.tiles || []).map(([name, n, r, gr, b, a]) => {
     const at = art.at(name, n), mine = !at;
-    return { n, at, rgb: [r, gr, b], a, sign: BOARDS[name + n], decor: mine && name === 'main.png' && DECOR.has(n), wing: mine && art.image && name === 'buildings.png' && WING[n], part: name === 'buildings.png' && BUILDINGS.get(n) };
+    return { n, at, rgb: [r, gr, b], a, joined: mine && name === 'main.png' && joined(n, i => art.at(name, i)), sign: BOARDS[name + n], decor: mine && name === 'main.png' && DECOR.has(n), wing: mine && art.image && name === 'buildings.png' && WING[n], part: name === 'buildings.png' && BUILDINGS.get(n) };
   });
   const layers = (s.layers || []).map(l => { const b = Uint8Array.from(atob(l), x => x.charCodeAt(0)); return Array.from({ length: s.w * s.h }, (_, i) => b[2 * i] | b[2 * i + 1] << 8); });
   const where = (k, i) => `${i - k.part.x - k.part.y * s.w} ${k.n - k.part.x - k.part.y * ROW}`;
@@ -195,7 +212,7 @@ export function paint(s, art, solid) {
       if (!k) continue;
       if (k.sign) { built[i] = 1; if (k.sign.length) signs.push({ kind: k.sign[0], x: x * T + k.sign[1], y: y * T + k.sign[2] }); continue; }
       if (k.part && ours.has(where(k, i))) built[i] = 1;
-      else if (k.at || k.wing || k.decor) {
+      else if (k.at || k.joined || k.wing || k.decor) {
         const f = k.decor && DECOR.get(k.n);
         if (k.decor && !f) continue;
         g.save();
@@ -204,6 +221,7 @@ export function paint(s, art, solid) {
         if (v & 0x4000) g.scale(1, -1);
         if (v & 0x2000) g.transform(0, 1, 1, 0, 0, 0);
         if (k.at) g.drawImage(art.image, ...k.at, T, T, -T / 2, -T / 2, T, T);
+        else if (k.joined) k.joined.forEach(([sx, sy, h, v], q) => { g.save(); g.translate((q % 2 - 0.5) * T / 2, ((q >> 1) - 0.5) * T / 2); g.scale(h ? -1 : 1, v ? -1 : 1); g.drawImage(art.image, sx, sy, T / 2, T / 2, -T / 4, -T / 4, T / 2, T / 2); g.restore(); });
         else if (f) { f(g, k); built[i] = 1; }
         else { g.translate(0, T / 2); k.wing(g); if (k.n === 1203) wings.add(i); }
         g.restore();
@@ -246,23 +264,25 @@ export function paint(s, art, solid) {
 
 export const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔', quest: '!' };
 
-/** Where the sign of each place goes: to where Forge has one, and otherwise above its door. Returns spots by the numbers of the places. */
+/** Where the sign of each place goes: on the blank wall of a small shop, else where Forge has one, and otherwise above its door.
+    Returns spots by the numbers of the places, each with whether the sign hangs on a wall. */
 export function posts(floor, things) {
   const out = new Map(), left = [...floor.signs];
   for (const t of things) {
     if (!SIGNS[t.kind]) continue;
     const x = t.x + t.w / 2, y = t.y + t.h / 2, far = s => Math.hypot(s.x - x, s.y - y);
+    const cell = Math.floor(y / T) * floor.w + Math.floor(x / T), wall = [cell + 1, cell].find(i => floor.wings.has(i));
+    if (wall !== undefined) { out.set(t.id, [wall % floor.w * T + 6, Math.floor(wall / floor.w) * T + 5, true]); continue; }
     const s = left.filter(s => s.kind === t.kind && far(s) < 8 * T).sort((a, b) => far(a) - far(b))[0];
     if (s) left.splice(left.indexOf(s), 1);
-    out.set(t.id, s ? [s.x, s.y] : t.sign ? [t.sign[0] + 8, t.sign[1] + 8] : [x, t.y - 10]);
+    out.set(t.id, s ? [s.x, s.y, false] : t.sign ? [t.sign[0] + 8, t.sign[1] + 8, false] : [x, t.y - 10, false]);
   }
   return out;
 }
 
-/** A wooden board on a post, with what it is for. */
-export function board(c, kind, x, y, still) {
-  box(c, SHADE, x - 4, y + 8, 10, 1);
-  framed(c, '#6b4a32', x - 1, y + 4, 2, 4);
+/** A wooden board, on a post unless it hangs on a wall, with what it is for. */
+export function board(c, kind, x, y, hangs, still) {
+  if (!hangs) { box(c, SHADE, x - 4, y + 8, 10, 1); framed(c, '#6b4a32', x - 1, y + 4, 2, 4); }
   c.fillStyle = LINE; c.fillRect(x - 7, y - 7, 14, 12); c.fillStyle = still ? '#8b8693' : '#b98a52'; c.fillRect(x - 6, y - 6, 12, 10);
   c.fillStyle = still ? '#a5a1ab' : '#d3a86c'; c.fillRect(x - 6, y - 6, 12, 1);
   if (kind === 'shop') { // a purse, since the cart can't be seen on wood

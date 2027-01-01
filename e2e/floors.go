@@ -2,9 +2,12 @@ package main
 
 import (
 	_ "embed"
+	"encoding/binary"
 	"encoding/json"
 	"fmt"
 	"math"
+	"path"
+	"strings"
 
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
 	"github.com/anthonybishopric/mtgweb/data"
@@ -74,4 +77,99 @@ func floors() {
 	if got.Tried < 2000 || len(got.Out) > 0 || got.Treasures > 5 {
 		fail("a tap does not lead to %q", got.Out)
 	}
+	towns(p)
 }
+
+// towns draws every town as the page does, and checks that signs hang on the shops that have a wall
+// for one, and that no path breaks off where a piece of it has no picture.
+func towns(p *forge.Plane) {
+	maps, err := p.Sites()
+	if err != nil {
+		fail("%v", err)
+	}
+	tints, seen, signs, pieces := data.Tints(), map[string]bool{}, 0, 0
+	for _, s := range maps {
+		if seen[s.Map] || !strings.Contains(s.Map, "town") && !strings.Contains(s.Map, "capital") {
+			continue
+		}
+		seen[s.Map] = true
+		f, err := p.Floor(s.Map, tints)
+		if err != nil {
+			continue
+		}
+		type thing struct {
+			ID   int         `json:"id"`
+			Kind string      `json:"kind"`
+			X    float64     `json:"x"`
+			Y    float64     `json:"y"`
+			W    float64     `json:"w"`
+			H    float64     `json:"h"`
+			Sign *[2]float64 `json:"sign"`
+		}
+		in := struct {
+			W      int      `json:"w"`
+			H      int      `json:"h"`
+			Tiles  [][6]any `json:"tiles"`
+			Layers [][]byte `json:"layers"`
+			Things []thing  `json:"things"`
+		}{W: f.W, H: f.H}
+		for _, t := range f.Tiles {
+			in.Tiles = append(in.Tiles, [6]any{t.Picture, t.N, t.Tint[0], t.Tint[1], t.Tint[2], t.Tint[3]})
+		}
+		for _, l := range f.Layers {
+			var b []byte
+			for _, n := range l {
+				b = binary.LittleEndian.AppendUint16(b, n)
+			}
+			in.Layers = append(in.Layers, b)
+		}
+		for _, t := range f.Things {
+			if t.Kind == "Rotating" {
+				t.Kind = "shop"
+			}
+			in.Things = append(in.Things, thing{t.ID, t.Kind, t.X, t.Y, t.W, t.H, t.Sign})
+		}
+		b, err := json.Marshal(in)
+		if err != nil {
+			fail("%v", err)
+		}
+		var got struct {
+			Signs, Pieces int
+			Off           []string
+		}
+		if err := json.Unmarshal([]byte(js("("+drawTown+")("+string(b)+")")), &got); err != nil {
+			fail("%v", err)
+		}
+		if len(got.Off) > 0 {
+			fail("%s: %q", s.Map, got.Off)
+		}
+		signs, pieces = signs+got.Signs, pieces+got.Pieces
+		if *picture != "" && strings.Contains(s.Map, *picture) {
+			shot("floor-" + strings.TrimSuffix(path.Base(s.Map), ".tmx"))
+		}
+	}
+	fmt.Printf("%d towns, %d signs on walls, %d pieces of paths put together\n", len(seen), signs, pieces)
+	if signs < 20 || pieces < 5 {
+		fail("the towns are not drawn as they were")
+	}
+}
+
+const drawTown = `async s => {
+	const f = await import('/js/floor.js'), m = await import('/js/map.js'), art = await m.loadTiles(), off = [];
+	if (!art.image) return JSON.stringify({ signs: 99, pieces: 99, off });
+	const floor = Object.assign(s, f.paint(s, art, { wall: () => false })), spots = f.posts(floor, s.things), c = floor.picture.getContext('2d');
+	let signs = 0;
+	for (const t of s.things) {
+		const at = spots.get(t.id);
+		if (!at) continue;
+		f.board(c, t.kind, ...at);
+		signs += at[2];
+		if (at[2] && Math.hypot(at[0] - t.x - t.w / 2, at[1] - t.y - t.h / 2) > 24) off.push('sign of ' + t.id + ' at ' + at);
+	}
+	const at = i => art.at('main.png', i), lack = s.tiles.filter(([name, n]) => name === 'main.png' && !at(n)).map(t => t[1]);
+	const path = n => [1073, 1077, 1680, 2308].some(p => n > p && (n - p) % 158 < 4 && n - p < 632);
+	for (const n of lack) if (path(n) && !f.joined(n, at)) off.push('piece ' + n);
+	let d = document.querySelector('#floors'); if (!d) { d = document.createElement('div'); d.id = 'floors'; d.style = 'position:fixed;inset:0;z-index:99;background:#000;overflow:auto'; document.body.append(d); }
+	floor.picture.style = 'width:' + 2 * floor.picture.width + 'px;image-rendering:pixelated'; d.replaceChildren(floor.picture);
+	return JSON.stringify({ signs, pieces: lack.filter(n => f.joined(n, at)).length, off });
+}`

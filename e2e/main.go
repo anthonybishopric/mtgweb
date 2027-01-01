@@ -45,14 +45,15 @@ import (
 )
 
 var (
-	ctx    context.Context
-	out    = flag.String("out", filepath.Join(os.TempDir(), "mtgweb-e2e"), "folder for screenshots")
-	chrome = flag.String("chrome", "", "browser to run, if it is not found by itself")
-	db     = flag.String("db", "", "database to use, such as a postgres:// address; a new file if empty")
-	phone  = flag.Bool("phone", false, "use a screen the size of a phone's")
-	others = flag.Int("others", 3, "how many opponents there are at the table")
-	cube   = flag.Bool("cube", false, "draft a cube with others")
-	faults int
+	ctx     context.Context
+	out     = flag.String("out", filepath.Join(os.TempDir(), "mtgweb-e2e"), "folder for screenshots")
+	chrome  = flag.String("chrome", "", "browser to run, if it is not found by itself")
+	db      = flag.String("db", "", "database to use, such as a postgres:// address; a new file if empty")
+	phone   = flag.Bool("phone", false, "use a screen the size of a phone's")
+	others  = flag.Int("others", 3, "how many opponents there are at the table")
+	cube    = flag.Bool("cube", false, "draft a cube with others")
+	picture = flag.String("picture", "", "with floors: take a screenshot of the towns whose map has this in its name")
+	faults  int
 )
 
 // stops are run before leaving, however that happens: a server left behind would
