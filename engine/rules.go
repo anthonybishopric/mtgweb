@@ -1161,7 +1161,7 @@ func (g *Game) lift(id int) (from Zone) {
 	from = c.Zone
 	o := &s.Players[c.Owner]
 	var notes *Notes
-	if from == StackZone && !g.def(id).IsPermanent() { // what it leaves behind may still ask
+	if (from == StackZone || c.Token) && !g.def(id).IsPermanent() { // what it leaves behind may still ask, also when a copy of a spell ceases to exist
 		notes = c.Notes
 	}
 	switch from {

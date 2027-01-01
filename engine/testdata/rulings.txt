@@ -13824,3 +13824,77 @@ Vile Aggregate; me field Vile Aggregate + Ornithopter; Vile Aggregate is 2/5; at
 Witherscale Wurm; me field Witherscale Wurm; foe field Siege Mastodon; clash; Witherscale Wurm is 6/6
 Magma Pummeler; me hand Magma Pummeler + Shock; do Magma > 4; Magma Pummeler is 4/4; do Shock > Magma ~ Bob; Magma Pummeler is 2/2; Magma Pummeler damage 0; foe life 18
 Thunderkin Awakener; me field Thunderkin Awakener; me grave Spark Elemental; attack ~ Spark; foe life 16; me field Spark Elemental; to end; me grave Spark Elemental
+Iron-Fist Pulverizer; me hand Iron-Fist Pulverizer + Shock; do Iron-Fist; do Shock > Bob ~ Bob; foe life 16
+Furyblade Vampire; me field Furyblade Vampire; me hand Shock*2; attack ~ Yes ~ Shock; foe life 16; me hand 1
+Sevinne, the Chronoclasm; me field Sevinne, the Chronoclasm; me grave Calibrated Blast; me hand Shock; me lib Hill Giant*2; do Shock > Sevinne; Sevinne, the Chronoclasm damage 0; do Calibrated ~ Bob; foe life 12
+Unnatural Aggression; me field Craw Wurm; foe field Hill Giant; do > Craw > Hill; foe exile Hill Giant; Craw Wurm damage 3
+Sickbay; me field Sickbay; me hand Hill Giant; do Hill; me life 21; attack ~ Hill; Hill Giant is 5/5
+Hallar, the Firefletcher; me field Hallar, the Firefletcher + Hill Giant; me hand Gift of Growth*2; do Gift > Yes > Hill; foe life 19; do Gift > Yes > Hill; foe life 17; Hallar, the Firefletcher is 5/5
+Henry Wu, InGen Geneticist; me field Craw Wurm; do ~ Yes ~ Craw; me grave Craw Wurm; me hand 1; me field Treasure Token
+Henry Wu, InGen Geneticist; me field Henry Wu, InGen Geneticist + Soul Warden; me hand Elite Vanguard; do Elite ~ Yes ~ Soul; me grave Soul Warden; me hand 0
+Ral, Caller of Storms; me field Ral, Caller of Storms; foe field Soul Warden; do [−2] > Soul & Bob > 1; foe grave Soul Warden; foe life 18
+Gluttonous Slug; me field Gluttonous Slug; me hand Soul Warden + Hill Giant; do Soul; Gluttonous Slug is 1/4; do Hill; Gluttonous Slug is 2/5
+Farsight Adept; do ~ Bob; me hand 1; foe hand 1
+Durable Handicraft; me field Durable Handicraft + Hill Giant; me hand Soul Warden; do Soul ~ Yes; Soul Warden is 2/2; do acrifice; Soul Warden is 3/3; Hill Giant is 4/4; me grave Durable Handicraft
+Dismantling Blow; foe field Bonesplitter; do > Yes > Bonesplitter; foe grave Bonesplitter; me hand 2
+Dismantling Blow; foe field Bonesplitter; do > No > Bonesplitter; foe grave Bonesplitter; me hand 0
+Firebreathing; me field Hill Giant; do > Hill; do {R}; do {R}; Hill Giant is 5/3
+Mana Vortex; me field Forest*2; foe field Forest; do ~ Yes ~ Forest; me field Mana Vortex; me grave Forest; to foe main; foe grave Forest; to main; me grave Forest 2; me grave Mana Vortex
+Mana Vortex; do; me grave Mana Vortex
+Defend the Celestus; me field Hill Giant + Soul Warden; do > Hill & Soul > 2; Hill Giant is 5/5; Soul Warden is 2/2
+Ninth Bridge Patrol; me field Ninth Bridge Patrol + Hill Giant; me hand Dramatic Rescue; do Dramatic > Hill; Ninth Bridge Patrol is 2/2
+Tenacious Tomeseeker; me field Bonesplitter; me grave Shock; do > Yes ~ Bonesplitter ~ Shock; me hand Shock; me grave Bonesplitter
+Tenacious Tomeseeker; me field Bonesplitter; me grave Shock; do > No; me hand 0
+Scourge of Kher Ridges; me field Scourge of Kher Ridges; foe field Grizzly Bears + Serra Angel; do {1}{R}; foe grave Grizzly Bears; do {5}{R}; foe grave Serra Angel; Scourge of Kher Ridges damage 0
+Kaysa; me field Kaysa + Llanowar Elves + Hill Giant; Kaysa is 3/4; Llanowar Elves is 2/2; Hill Giant is 3/3
+Labyrinth Adversary; me field Labyrinth Adversary; foe field Hill Giant; attack ~ Yes ~ Hill; foe life 16
+Book of Rass; me field Book of Rass; do {2}; me life 18; me hand 1
+Flesh Carver; me field Flesh Carver + Soul Warden; me hand Murder; do {1}{B} ~ Soul; Flesh Carver is 4/4; do Murder > Flesh; me tokens 1; Horror Token is 4/4
+Shadowed Caravel; me field Shadowed Caravel; me hand Merfolk Branchwalker; do Merfolk; Shadowed Caravel counters P1P1 1
+Dire Mimic; me field Dire Mimic; do {3}; Dire Mimic is 5/5; Dire Mimic is Artifact; Dire Mimic is Shapeshifter; attack; foe life 15
+Liege of the Hollows; me field Liege of the Hollows; me hand Murder; do Murder > Liege ~ 3; me tokens 3
+Unstable Frontier; me field Unstable Frontier + Forest; do {T}: Target > Forest ~ Island; Forest is Island; do Forest: Add {U}
+Brutal Expulsion; foe field Hill Giant + Grizzly Bears; do > Return & deals > Hill > Grizzly; foe hand Hill Giant; foe exile Grizzly Bears
+Brutal Expulsion; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Return > Hill; foe hand Hill Giant; foe field Hill Giant 0
+Spontaneous Mutation; foe field Craw Wurm; me grave Shock*4; do > Craw; Craw Wurm is 2/4
+Frondland Felidar; me field Frondland Felidar; foe field Hill Giant; do {1} > Hill; Hill Giant tapped; Frondland Felidar tapped
+Angel's Tomb; me field Angel's Tomb; me hand Soul Warden; do Soul ~ Yes; Angel's Tomb is 3/3; Angel's Tomb has Flying; attack; foe life 17
+Clash of Titans; foe field Hill Giant + Craw Wurm; do > Hill & Craw; foe grave Hill Giant; Craw Wurm damage 3
+Naomi, Pillar of Order; me field Bonesplitter + Glorious Anthem; do; me tokens 1; Samurai Token is 3/3; Samurai Token has Vigilance
+Naomi, Pillar of Order; me field Bonesplitter; do; me tokens 0
+Rayne, Academy Chancellor; me field Rayne, Academy Chancellor; foe hand Shock; me hand Hard Cover; do Hard > Rayne; foe do Shock > Ann ~ Yes; me hand 2; me life 18
+Rayne, Academy Chancellor; me field Rayne, Academy Chancellor; foe hand Shock; foe do Shock > Ann ~ Yes; me hand 1
+Bot Bashing Time; foe field Craw Wurm; do > Craw; foe exile Craw Wurm
+Urza's Armor; me field Urza's Armor; foe hand Shock; foe do Shock > Ann; me life 19
+Gideon's Intervention; me hand Gideon's Intervention + Hill Giant; foe field Hill Giant; foe hand Hill Giant; do ~ Hill; to foe main; rich; attack; me life 20; foe hand 2; me field Gideon's Intervention
+Monastery Flock; do (face down; do Turn; Monastery Flock is 0/5
+Monoist Circuit-Feeder; me field Hill Giant + Bonesplitter; foe field Grizzly Bears; do ~ Hill ~ Grizzly; Hill Giant is 5/3; foe grave Grizzly Bears
+Navigator's Compass; me field Forest; do; me life 23; do {T} > Forest ~ Island; Forest is Island; Forest is Forest
+Sheltering Boughs; me field Hill Giant; do > Hill; Hill Giant is 4/6; me hand 1
+Quag Sickness; me field Swamp*2; foe field Craw Wurm; do > Craw; Craw Wurm is 4/2
+Bat Whisperer; do; me tokens 0
+Bat Whisperer; me hand Shock + Bat Whisperer; do Shock > Bob; do Bat; me tokens 1; Bat Token is 1/1
+Isolation at Orthanc; foe field Hill Giant; do > Hill; foe lib Hill Giant; to foe main; foe hand Darksteel Relic; foe lib Hill Giant
+Kor Outfitter; me field Bonesplitter + Hill Giant; do ~ Yes ~ Bonesplitter ~ Hill; Hill Giant is 5/3
+Hard Cover; me field Hill Giant; me hand Hard Cover + Shock; do Hard > Hill; Hill Giant is 3/5; do Hill Giant: ~ Shock; me grave Shock; me hand 1
+Sphere of Annihilation; foe field Hill Giant + Grizzly Bears; foe grave Soul Warden; do > 2; to foe main; to main; foe exile Grizzly Bears; foe exile Soul Warden; foe field Hill Giant; me exile Sphere of Annihilation
+Static Net; me hand Static Net + Naturalize; foe field Hill Giant; do Static ~ Hill; me life 22; foe exile Hill Giant; me field Powerstone Token; Powerstone Token tapped; do Naturalize > Static; foe field Hill Giant
+Shining Armor; me field Benalish Marshal; do ~ Benalish; Benalish Marshal is 3/5; Benalish Marshal has Vigilance
+Shining Armor; me field Hill Giant; do; Hill Giant is 3/3
+Tangle Angler; me field Tangle Angler; foe field Siege Mastodon; do {G} > Siege; attack; Siege Mastodon is 2/4; foe life 20
+Strax, Sontaran Nurse; me field Strax, Sontaran Nurse + Bonesplitter + Hill Giant; foe field Hill Giant; do {2} ~ Bonesplitter ~ Hill; Strax, Sontaran Nurse is 6/6; Strax, Sontaran Nurse damage 3
+Squad Captain; me field Hill Giant*2; do; Squad Captain is 4/4
+Horizon Spellbomb; me field Horizon Spellbomb; me lib Forest + Shock; do {2} ~ Yes ~ Forest; me hand Shock; me hand Forest
+Bartered Cow; me field Bartered Cow; me hand Murder; do Murder > Bartered; me field Food Token
+Bartered Cow; me field Merfolk Looter; me hand Bartered Cow; do {T} ~ Bartered; me field Food Token
+Collected Conjuring; me lib Divination + Mind Rot + Hill Giant; foe hand Shock*2; do ~ Divination ~ Mind ~ Bob; me hand 2; foe hand 0; me exile Hill Giant 0; me lib 14
+Repel the Darkness; foe field Hill Giant + Soul Warden; do > Hill & Soul; Hill Giant tapped; Soul Warden tapped; me hand 1
+Bury in Books; foe field Hill Giant; do > Hill; foe lib Hill Giant; to foe main; foe lib Hill Giant
+Iron Bully; do ~ Iron; Iron Bully is 2/2
+Soulblade Djinn; me field Soulblade Djinn + Hill Giant; me hand Shock; do Shock > Bob; Soulblade Djinn is 5/4; Hill Giant is 4/4
+Undercity Upheaval; me field Hill Giant + Soul Warden; me grave Craw Wurm*3; do > Hill & Soul > 2; Hill Giant is 5/5; Soul Warden is 2/2; Soul Warden has Vigilance
+Grim Flowering; me grave Craw Wurm*3 + Shock; do; me hand 3
+Affectionate Indrik; foe field Hill Giant; do ~ Hill ~ Yes; foe grave Hill Giant; Affectionate Indrik damage 3
+Scalestorm Summoner; me field Scalestorm Summoner + Craw Wurm; attack; me tokens 1; Dinosaur Token is 3/1
+Scalestorm Summoner; me field Scalestorm Summoner; attack; me tokens 0
+Calibrated Blast; me hand Calibrated Blast + Twincast; me lib Hill Giant + Craw Wurm; push Calibrated; do Twincast > Calibrated ~ Bob; to foe main ~ Bob; foe life 10
