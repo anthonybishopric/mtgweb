@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"slices"
 	"strings"
 	"testing"
 )
@@ -45,5 +46,17 @@ func TestQuestionsExplain(t *testing.T) {
 		if !strings.HasPrefix(g.D.Text, x.text) || x.text == "" && g.D.Text != "" || g.D.Source == nil {
 			t.Errorf("%s: %q says %q", x.card, g.D.Prompt, g.D.Text)
 		}
+	}
+}
+
+// TestNick checks that a card's own text calls it by its short name.
+func TestNick(t *testing.T) {
+	g := rich(table(t, side{field: []string{"Kiora, the Rising Tide"}, grave: slices.Repeat([]string{"Forest"}, 7)}, side{}))
+	attackWith(t, g, "Kiora, the Rising Tide")
+	for i := 0; i < 20 && g.D.Why != "may"; i++ {
+		do(t, g, "Pass")
+	}
+	if !strings.Contains(g.D.Prompt, "Whenever Kiora attacks") {
+		t.Errorf("asked %q", g.D.Prompt)
 	}
 }

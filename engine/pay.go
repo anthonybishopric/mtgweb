@@ -1407,7 +1407,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 				if want != "Any" {
 					ks = []string{want}
 				}
-				g.addCounters(id, ks[g.chooseN(p, "which counter", name+": remove which counter?", rc.src, ks)], -1)
+				g.addCounters(id, g.kindOf(p, name+": remove which counter?", rc.src, ks), -1)
 			}
 		case "PutCardToLibFromHand", "PutCardToLibFromGrave":
 			pos, f, _ := strings.Cut(part.Filter, "/")

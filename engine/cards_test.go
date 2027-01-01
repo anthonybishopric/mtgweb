@@ -319,6 +319,13 @@ func reply(t *testing.T, g *Game, words ...string) {
 			}
 		}
 	}
+	said := d.Prompt + " " + d.Text
+	for _, o := range d.Options {
+		said += " " + o.Label
+	}
+	if strings.Contains(said, "CARDNAME") || strings.Contains(said, "NICKNAME") {
+		t.Fatalf("asked without the card's name: %s", said)
+	}
 	lo := d.Min
 	if d.Why == "search" && len(d.Options) > 0 && len(words) == 0 {
 		lo = max(1, lo)

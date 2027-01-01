@@ -5326,3 +5326,15 @@ Kjeldoran Royal Guard; foe hand Shock; me field Kjeldoran Royal Guard; foe do Sh
 Empyrial Archangel; foe hand Shock; me field Empyrial Archangel; foe do Shock > Ann; me life 20; Empyrial Archangel damage 2
 Treacherous Link; foe field Hill Giant; me hand Shock; do > Hill; do Shock > Hill; foe life 18; Hill Giant damage 0
 Eye for an Eye; me hand Eye for an Eye + Lightning Bolt; foe hand Shock; push Lightning Bolt > Ann; do Eye for an Eye ~ Lightning Bolt; me life 14
+# Of several kinds of counters that the text names with "your choice of", one is put.
+Denry Klin, Editor in Chief; me hand Denry Klin, Editor in Chief + Grizzly Bears; do Denry ~ vigilance; Denry Klin, Editor in Chief has Vigilance; Denry Klin, Editor in Chief lacks First Strike; Denry Klin, Editor in Chief is 2/2; do Grizzly; Grizzly Bears has Vigilance; Grizzly Bears is 2/2
+Denry Klin, Editor in Chief; do ~ +1/+1; Denry Klin, Editor in Chief is 4/4; Denry Klin, Editor in Chief lacks Vigilance
+Boot Nipper; do ~ lifelink; Boot Nipper has Lifelink; Boot Nipper lacks Deathtouch
+Ferocious Tigorilla; do ~ menace; Ferocious Tigorilla has Menace; Ferocious Tigorilla lacks Trample
+Flycatcher Giraffid; do ~ reach; Flycatcher Giraffid has Reach; Flycatcher Giraffid lacks Vigilance
+Helica Glider; do ~ flying; Helica Glider has Flying; Helica Glider lacks First Strike
+Wingfold Pteron; do ~ hexproof; Wingfold Pteron has Hexproof; Wingfold Pteron lacks Flying
+Assaultron Dominator; do; to foe upkeep; to upkeep; to main; attack; Assaultron Dominator is 3/3; Assaultron Dominator lacks Trample
+Owen Grady, Raptor Trainer; me field Owen Grady, Raptor Trainer + Raging Regisaur; do Owen > Raging ~ haste; Raging Regisaur has Haste; Raging Regisaur lacks Menace
+Dismantle; me field Ornithopter; foe field Fountain of Youth; do > Fountain; foe grave Fountain of Youth; Ornithopter is 0/2
+Elspeth Conquers Death; foe field Hill Giant; me grave Grizzly Bears; do ~ Hill; to foe upkeep; to upkeep; to main; to foe upkeep; to upkeep; to draw; to main ~ Grizzly ~ +1/+1; Grizzly Bears is 3/3; Grizzly Bears counters LOYALTY 0

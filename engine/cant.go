@@ -27,7 +27,7 @@ func modeText(g *Game, it *Item, m *Ability) string {
 	if c, ok := m.P["ModeCost"]; ok { // choosing it costs more
 		price = "{" + strings.ReplaceAll(c, " ", "}{") + "}: "
 	}
-	return price + strings.ReplaceAll(m.P.or("SpellDescription", m.API), "CARDNAME", g.name(it.Src.I))
+	return price + g.called(m.P.or("SpellDescription", m.API), it.Src.I)
 }
 
 // Beside lists what else is on the cards that a player with priority can use, by

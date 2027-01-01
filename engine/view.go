@@ -221,7 +221,7 @@ func (d *CardDef) Face() Face {
 }
 
 func (d *CardDef) face() Face {
-	f := Face{Name: d.Name, Cost: d.CostStr, Types: strings.Join(d.Types, " "), Text: strings.ReplaceAll(d.Oracle, "CARDNAME", d.Name), Colors: d.Colors, CMC: d.Cost.CMC(), Loy: d.Loyalty}
+	f := Face{Name: d.Name, Cost: d.CostStr, Types: strings.Join(d.Types, " "), Text: strings.ReplaceAll(strings.ReplaceAll(d.Oracle, "CARDNAME", d.Name), "NICKNAME", d.nick()), Colors: d.Colors, CMC: d.Cost.CMC(), Loy: d.Loyalty}
 	if a, ok := strings.CutPrefix(d.Raw, "Art:"); ok {
 		f.Art, _, _ = strings.Cut(a, "\n")
 	}

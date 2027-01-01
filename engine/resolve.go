@@ -149,7 +149,7 @@ func (g *Game) resolveTop() {
 		}
 		if w, ok := t.P["OptionalDecider"]; ok {
 			for _, r := range g.defined(rc, ternary(w == "True", "You", w)) {
-				if r.K == "p" && !g.yes(r.I, "may", strings.ReplaceAll(t.P.or("TriggerDescription", d.Name+": use it?"), "CARDNAME", d.Name), it.Src, false) {
+				if r.K == "p" && !g.yes(r.I, "may", d.called(t.P.or("TriggerDescription", d.Name+": use it?"), d.Name), it.Src, false) {
 					return
 				}
 			}
@@ -380,7 +380,7 @@ var gathers = map[string]bool{"Token": true, "CopyPermanent": true, "ChangeZone"
 // optionText describes an effect for a question about whether to use it.
 func optionText(g *Game, rc *rctx, a *Ability) string {
 	if s := a.P["SpellDescription"]; s != "" {
-		return strings.TrimSuffix(strings.ReplaceAll(s, "CARDNAME", g.name(rc.src.I)), ".")
+		return strings.TrimSuffix(g.called(s, rc.src.I), ".")
 	}
 	return strings.ToLower(a.API)
 }
@@ -553,6 +553,15 @@ func (g *Game) chooseN(p int, why, prompt string, src Ref, labels []string) int 
 		opts = append(opts, Option{Label: l, N: i})
 	}
 	return g.ask(Decision{Player: p, Kind: "choose", Why: why, Prompt: prompt, Options: opts, Min: 1, Max: 1, Source: &src}).Picks[0]
+}
+
+// kindOf has a player choose one of several kinds of counters.
+func (g *Game) kindOf(p int, prompt string, src Ref, kinds []string) string {
+	labels := make([]string, len(kinds))
+	for i, k := range kinds {
+		labels[i] = ternary(k == "P1P1", "+1/+1", ternary(k == "M1M1", "-1/-1", strings.ToLower(k)))
+	}
+	return kinds[g.chooseN(p, "which counter", prompt, src, labels)]
 }
 
 // give hands over the gift that was promised as a spell was cast.

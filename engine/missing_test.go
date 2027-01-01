@@ -235,7 +235,7 @@ func TestNestingGrounds(t *testing.T) {
 	g := rich(table(t, side{field: []string{"Nesting Grounds", "Hill Giant", "Grizzly Bears"}}, side{}))
 	g = with(g, t, "Hill Giant", func(c *Card) { c.Counters = map[string]int{"P1P1": 2, "CHARGE": 1} })
 	pick(t, g, "Move a counter", "Hill Giant", "Grizzly Bears")
-	settle(t, g, "P1P1")
+	settle(t, g, "+1/+1")
 	want(t, "moved", counters(t, g, "Grizzly Bears", "P1P1"), 1)
 	want(t, "left", counters(t, g, "Hill Giant", "P1P1"), 1)
 }

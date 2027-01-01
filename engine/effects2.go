@@ -1037,7 +1037,7 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 					take(kinds[0], n)
 					break
 				}
-				take(kinds[g.chooseN(rc.you, "which counter", g.name(id)+": remove which counter?", rc.src, kinds)], 1)
+				take(g.kindOf(rc.you, g.name(id)+": remove which counter?", rc.src, kinds), 1)
 				n--
 			}
 		}
@@ -1206,7 +1206,7 @@ func (g *Game) moreCounters(rc *rctx, a *Ability, n int) {
 			}
 			continue
 		}
-		put(kinds[g.chooseN(rc.you, "which counter", g.name(rc.src.I)+": put another counter of which kind?", rc.src, kinds)])
+		put(g.kindOf(rc.you, g.name(rc.src.I)+": put another counter of which kind?", rc.src, kinds))
 	}
 }
 

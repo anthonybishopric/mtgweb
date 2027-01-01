@@ -788,6 +788,7 @@ type (
 		Boss   bool         `json:"boss,omitempty"`
 		Way    [][3]float64 `json:"way,omitempty"`
 		Out    bool         `json:"out,omitempty"` // it leads outside
+		Sign   *[2]float64  `json:"sign,omitempty"`
 	}
 )
 
@@ -868,6 +869,7 @@ func (s *Save) Scene(d *Data, w *World, k *Kit, all bool) (*Scene, error) {
 		case "dialog":
 			a.Name = t.Sprite
 		}
+		a.Sign = t.Sign
 		c.Things = append(c.Things, a)
 	}
 	return c, nil

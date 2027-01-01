@@ -650,6 +650,10 @@ func init() {
 			}
 			a = a.cloneWith("CounterTypes", list)
 		}
+		// CounterTypes are all put there, but of several a CounterType names one is chosen.
+		if ks := names(a.P["CounterType"]); len(ks) > 1 && len(ids) > 0 && !a.P.has("CounterTypes") {
+			a = a.cloneWith("CounterType", g.kindOf(rc.you, g.name(rc.src.I)+": put which counter?", rc.src, ks))
+		}
 		for i, id := range ids {
 			if v, ok := a.P["CounterNumPerDefined"]; ok {
 				x := *rc
@@ -834,7 +838,7 @@ func init() {
 			if len(ks) == 0 {
 				return
 			}
-			kind = ks[g.chooseN(rc.you, "which counter", g.name(from[0].I)+": move which counter?", rc.src, ks)]
+			kind = g.kindOf(rc.you, g.name(from[0].I)+": move which counter?", rc.src, ks)
 		}
 		for _, k := range sortedKeys(cnt) {
 			if t := kind; t != "All" && t != k {
@@ -1781,7 +1785,7 @@ func init() {
 					}
 				}
 				keys = append(keys, "V:"+n)
-				labels = append(labels, strings.ReplaceAll(x.P.or("SpellDescription", x.API), "CARDNAME", g.name(rc.src.I)))
+				labels = append(labels, g.called(x.P.or("SpellDescription", x.API), rc.src.I))
 			}
 			if len(keys) == 0 {
 				if f := a.P["FallbackAbility"]; f != "" {

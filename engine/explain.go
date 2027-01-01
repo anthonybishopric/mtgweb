@@ -31,7 +31,7 @@ func (g *Game) saying(rc *rctx) string {
 	it := rc.it
 	d := g.DB.Get(it.Def)
 	name := func(s string) string {
-		s = strings.ReplaceAll(strings.ReplaceAll(s, "CARDNAME", g.name(it.Src.I)), "NICKNAME", g.name(it.Src.I))
+		s = g.called(s, it.Src.I)
 		return strings.Join(strings.Fields(strings.ReplaceAll(s, `\n`, " ")), " ")
 	}
 	out := ""

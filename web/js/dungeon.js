@@ -5,6 +5,18 @@ import { deckButton, guise, loadArt, loadTiles, image, figure, mix, spoils, DYE 
 import { rich, talk, tracker } from './quests.js';
 import { T, ground, over, route } from './way.js';
 
+/** Parts of small shops of which there is no picture that may be used: the wing beside the door, and a narrow house. */
+const WING = { 1175: 'roof', 1203: 'wall', 1109: 'gable', 1137: 'front' };
+function wing(g, part) { // on the cell around the origin
+  const box = (c, ...r) => { g.fillStyle = c; g.fillRect(...r); };
+  if (part === 'roof') { box('#14161c', -8, 0, 13, 8); box('#6d2a38', -8, 1, 12, 7); box('#8a3a47', -8, 1, 12, 1); box('#4f1e2a', -6, 4, 4, 1); box('#4f1e2a', 0, 4, 3, 1); return; }
+  if (part === 'gable') {
+    for (let i = 0; i < 12; i++) { const w = Math.min(7, 1 + Math.floor(i * 0.6)); box('#14161c', -w - 1, i - 4, 2 * w + 2, 1); box(i % 4 === 3 ? '#4f1e2a' : '#6d2a38', -w, i - 4, 2 * w, 1); }
+    return;
+  }
+  if (part === 'front') { box('#14161c', -8, -8, 16, 15); box('#a08a6c', -7, -8, 14, 14); box('#7c6850', -7, 3, 14, 3); box('#14161c', -3, -2, 6, 8); box('#3a2a22', -2, -1, 4, 7); box('#00000038', -7, 7, 16, 1); return; }
+  box('#14161c', -8, -8, 14, 11); box('#5b4a42', -8, -8, 12, 9); box('#76625a', -8, -1, 12, 2); box('#00000038', -7, 3, 14, 1);
+}
 const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔', quest: '!' };
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
@@ -42,19 +54,21 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     const l = small.getContext('2d'), d = l.createImageData(s.w, s.h);
     g.fillStyle = '#0b0d12'; g.fillRect(0, 0, floor.pw, floor.ph);
     // Layer by layer: the tile where there is a picture of it, and otherwise its average color.
-    const kinds = (s.tiles || []).map(([name, n, r, gr, b, a]) => ({ at: art.at(name, n), rgb: [r, gr, b], a }));
+    const kinds = (s.tiles || []).map(([name, n, r, gr, b, a]) => ({ at: art.at(name, n), rgb: [r, gr, b], a, wing: name === 'buildings.png' && art.image && WING[n] }));
+    floor.wings = new Set();
     const bare = new Uint8Array(s.w * s.h).fill(1); // where walls are not to be seen in a picture
     for (const layer of (s.layers || []).map(l => Uint8Array.from(atob(l), x => x.charCodeAt(0)))) {
       for (let i = 0; i < s.w * s.h; i++) {
         const v = layer[2 * i] | layer[2 * i + 1] << 8, k = kinds[(v & 0x1fff) - 1], x = i % s.w, y = Math.floor(i / s.w);
         if (!k) continue;
-        if (k.at) {
+        if (k.at || k.wing) {
           g.save();
           g.translate(x * T + T / 2, y * T + T / 2);
           if (v & 0x8000) g.scale(-1, 1);
           if (v & 0x4000) g.scale(1, -1);
           if (v & 0x2000) g.transform(0, 1, 1, 0, 0, 0);
-          g.drawImage(art.image, ...k.at, T, T, -T / 2, -T / 2, T, T);
+          if (k.at) g.drawImage(art.image, ...k.at, T, T, -T / 2, -T / 2, T, T);
+          else { wing(g, k.wing); if (k.wing === 'wall') floor.wings.add(i); }
           g.restore();
           bare[i] = 0;
         } else {
@@ -188,7 +202,8 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   /** Looks for the shortest way to a spot, or to the closest one that can be reached. */
   function find(x, y) {
     // A tap on a shop or its sign means its door, and on a thing the thing.
-    const door = [...things.values()].filter(t => (SIGNS[t.kind] || ['reward', 'entry', 'dialog', 'portal'].includes(t.kind)) && !(t.hidden && t.kind === 'dialog') && x > t.x - 6 && x < t.x + t.w + 6 && y > t.y - 12 && y < t.y + t.h + 6)
+    const on = t => { if (!SIGNS[t.kind]) return false; const [sx, sy] = post(t); return Math.abs(x - sx) < 9 && Math.abs(y - sy) < 9; };
+    const door = [...things.values()].filter(t => (SIGNS[t.kind] || ['reward', 'entry', 'dialog', 'portal'].includes(t.kind)) && !(t.hidden && t.kind === 'dialog') && (on(t) || x > t.x - 6 && x < t.x + t.w + 6 && y > t.y - 12 && y < t.y + t.h + 6))
       .sort((a, b) => Math.hypot(a.x + a.w / 2 - x, a.y + a.h / 2 - y) - Math.hypot(b.x + b.w / 2 - x, b.y + b.h / 2 - y))[0];
     aim = door?.id || 0;
     if (door) touching.delete(door.id);
@@ -256,6 +271,13 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
 
   // --- drawing
 
+  /** The middle of a sign: on the wall beside the door, where Forge has a post for it, or above the door. */
+  function post(t) {
+    const x = t.x + t.w / 2, y = t.y + t.h / 2, cx = Math.floor(x / T), cy = Math.floor(y / T);
+    for (const d of [1, -1]) if (floor.wings.has(cy * floor.w + cx + d)) return [(cx + d) * T + 8 - d * 2, cy * T + 4];
+    return t.sign ? [t.sign[0] + 8, t.sign[1] + 8] : t.kind === 'quest' ? [x, y] : [x, y - 15];
+  }
+
   function mark(t, time) {
     const x = t.x + t.w / 2, y = t.y + t.h / 2;
     c.lineWidth = 1;
@@ -277,8 +299,9 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
       for (let i = 2; i < t.w; i += 4) { c.beginPath(); c.moveTo(t.x + i, t.y); c.lineTo(t.x + i, t.y + t.h); c.stroke(); }
       c.beginPath(); c.moveTo(t.x, t.y + 4); c.lineTo(t.x + t.w, t.y + 4); c.stroke();
     } else if (SIGNS[t.kind]) {
-      c.fillStyle = t.still ? '#8b8693' : '#f2b632'; c.strokeStyle = '#16242b'; c.beginPath(); c.roundRect(x - 7, y - 7, 14, 14, 3); c.fill(); c.stroke();
-      c.font = '9px system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#16242b'; c.fillText(SIGNS[t.kind], x, y + 3.5);
+      const [sx, sy] = post(t);
+      c.fillStyle = t.still ? '#8b8693' : '#f2b632'; c.strokeStyle = '#16242b'; c.beginPath(); c.roundRect(sx - 6, sy - 6, 12, 12, 2.5); c.fill(); c.stroke();
+      c.font = '8px system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#16242b'; c.fillText(SIGNS[t.kind], sx, sy + 3);
     } else if (t.kind === 'dialog' && !t.hidden) {
       c.fillStyle = '#ffffffd0'; c.beginPath(); c.roundRect(x - 6, y - 5, 12, 8, 3); c.fill();
       c.fillStyle = '#16242b'; c.font = 'bold 7px system-ui, sans-serif'; c.textAlign = 'center'; c.fillText('…', x, y + 1);
@@ -314,7 +337,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     const at = [...things.values()].filter(t => SIGNS[t.kind]).map(t => [Math.hypot(t.x + t.w / 2 - hero.x, t.y + t.h / 2 - hero.y), t]).filter(([d]) => d < 45).sort((a, b) => a[0] - b[0])[0]?.[1];
     if (at) {
       c.font = '6px system-ui, sans-serif'; c.textAlign = 'center';
-      const x = at.x + at.w / 2, y = at.y - 7, n = c.measureText(at.name).width + 6;
+      const x = at.x + at.w / 2, y = Math.min(at.y - 7, post(at)[1] - 11), n = c.measureText(at.name).width + 6;
       c.fillStyle = '#16242be8'; c.fillRect(x - n / 2, y - 7, n, 9); c.fillStyle = '#ffd75e'; c.fillText(at.name, x, y);
     }
     const k = mini.k;

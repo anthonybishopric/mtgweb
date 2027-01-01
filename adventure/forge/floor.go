@@ -84,6 +84,8 @@ type Thing struct {
 	Reward []Reward
 	Talk   []Dialog
 	Sprite string
+	// Where the sign of a shop hangs, from its door: the place on the house that is meant for it.
+	Sign *[2]float64
 }
 
 // Arena is where one fights several enemies in turn.
@@ -542,6 +544,9 @@ func (p *Plane) thing(f *Floor, dir string, o *tmxObject) (*Thing, string) {
 	}
 	switch kind {
 	case "shop", "Rotating", "inn", "spellsmith", "shardtrader", "arena", "quest":
+		if v["hasSign"] == "true" { // measured upward, from the lower left corner
+			t.Sign = &[2]float64{t.X + num("signXOffset"), t.Y + t.H - Unit - num("signYOffset")}
+		}
 		// Some doors end a hair behind the wall they are in.
 		t.Rect = Rect{t.X - 2, t.Y - 2, t.W + 4, t.H + 4}
 	}

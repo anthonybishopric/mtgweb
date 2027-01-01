@@ -273,6 +273,15 @@ func (g *Game) ask(d Decision) Answer {
 		}
 		return a
 	}
+	if d.Source != nil && d.Source.K != "p" {
+		d.Prompt = g.called(d.Prompt, d.Source.I)
+		for i, o := range d.Options {
+			if l := g.called(o.Label, d.Source.I); l != o.Label {
+				d.Options = slices.Clone(d.Options)
+				d.Options[i].Label = l
+			}
+		}
+	}
 	g.asks(&d)
 	if !d.Cancel && len(d.Cant) == 0 && d.Kind == "choose" && d.Why != "order" && (len(d.Options) == 0 || d.Min >= len(d.Options)) {
 		a := Answer{} // nothing to choose
@@ -846,6 +855,46 @@ func (g *Game) onField(r Ref) bool {
 
 func (g *Game) ref(id int) Ref { return Ref{K: "c", I: id, Z: g.S.Cards[id].Z} }
 
+// called is a text of Forge's with the name of the card in it, and where it says
+// so its short one.
+func (g *Game) called(s string, id int) string {
+	if !strings.Contains(s, "CARDNAME") && !strings.Contains(s, "NICKNAME") {
+		return s
+	}
+	return g.def(id).called(s, g.name(id))
+}
+
+func (d *CardDef) called(s, n string) string {
+	short := d.nick()
+	if n != d.Name { // it goes by another name
+		short = nick(n)
+	}
+	return strings.ReplaceAll(strings.ReplaceAll(s, "CARDNAME", n), "NICKNAME", short)
+}
+
+// nick is how a card's own text calls it: Kiora, the Rising Tide is Kiora.
+func (d *CardDef) nick() string {
+	s := nick(d.Name)
+	if !strings.ContainsAny(d.Name, ",:") && !strings.Contains(strings.ReplaceAll(d.Oracle, d.Name, ""), s) {
+		return d.Name // The Infernus is not The
+	}
+	return s
+}
+
+func nick(name string) string {
+	if i := strings.IndexAny(name, ",:"); i > 0 {
+		return name[:i]
+	}
+	w := strings.Fields(name)
+	if len(w) > 1 && strings.HasSuffix(w[0], ".") { // Dr. Beverly Crusher
+		return w[1]
+	}
+	if len(w) == 0 {
+		return name
+	}
+	return w[0]
+}
+
 func (g *Game) name(id int) string {
 	for _, e := range g.S.Effects {
 		if e.Name != "" && e.Ref == g.ref(id) {
@@ -1053,7 +1102,7 @@ func (g *Game) Actions(p int) (out []Option) {
 		for _, k := range l.Abils {
 			a, id := g.DB.Get(l.Item.Def).Ability(k), l.Item.Src.I
 			if l.Item.Ctrl == p && g.canPay(p, id, a.Cost, &spend{id: id, d: a.Def, a: a}) {
-				out = append(out, Option{Label: a.Def.Name + ": " + describe(a.P, a), Act: "mana", Ref: refp(g.ref(id)), Key: a.Def.Key + "|" + k, N: ternary(slow, 1, 0)})
+				out = append(out, Option{Label: a.Def.Name + ": " + g.called(describe(a.P, a), id), Act: "mana", Ref: refp(g.ref(id)), Key: a.Def.Key + "|" + k, N: ternary(slow, 1, 0)})
 			}
 		}
 	}

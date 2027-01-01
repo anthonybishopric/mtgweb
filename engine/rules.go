@@ -955,7 +955,7 @@ func (g *Game) replace(e *Event) bool {
 		if b := r.Body; b != nil && b.API == "Clone" && r.P.has("Optional") && b.P.has("Choices") && !g.canCopy(&r.rc, b) {
 			continue // what comes with being a copy does not happen either
 		}
-		if v := r.P["Optional"]; v != "" && !g.yes(r.rc.you, "may", g.name(r.rc.src.I)+": "+strings.TrimSuffix(strings.ReplaceAll(describe(r.P, r.Body), "CARDNAME", g.name(r.rc.src.I)), ".")+"?", r.rc.src, false) {
+		if v := r.P["Optional"]; v != "" && !g.yes(r.rc.you, "may", g.name(r.rc.src.I)+": "+strings.TrimSuffix(g.called(describe(r.P, r.Body), r.rc.src.I), ".")+"?", r.rc.src, false) {
 			continue
 		}
 		if r.P.is("Prevent") {
@@ -1662,7 +1662,7 @@ func (g *Game) abilityText(id int, a *Ability) string {
 	} else if cost != "" {
 		cost = capital(cost) + ": "
 	}
-	return cost + strings.ReplaceAll(l, "CARDNAME", g.name(id))
+	return cost + g.called(l, id)
 }
 
 // timesCost is a cost to be paid n times.

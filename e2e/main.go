@@ -1009,7 +1009,8 @@ func contest() {
 	click("Go to your event")
 	at("/adventure/event", `/Play with the computer/.test(document.body.innerText)`)
 	click("Play with the computer")
-	wait(`/^\/(pod|event)\//.test(location.pathname)&&document.querySelector('.card')`)
+	// A sealed tournament, which it is on some days, begins with the deck.
+	wait(`/^\/(pod|event)\//.test(location.pathname)&&document.querySelector('.card,.decks')`)
 	time.Sleep(time.Second)
 	shot("contest-begun")
 	js(`location.href='/adventure/event'`)
