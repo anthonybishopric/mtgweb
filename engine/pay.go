@@ -224,6 +224,26 @@ func addsMana(t *Trigger) bool {
 	return t.Mode == "TapsForMana" && a != nil && isMana(a)
 }
 
+// manaCost is the cost of a mana ability with what its own card adds to it.
+func (g *Game) manaCost(id int, a *Ability) Cost {
+	c := a.Cost
+	for _, s := range g.def(id).Statics {
+		if s.Mode != "RaiseCost" || s.P["ValidSpell"] != "Activated.ManaAbility" {
+			continue
+		}
+		// It may have lost that.
+		g.eachStatic("RaiseCost", func(l *live) {
+			if l.src == id && l.P["ValidSpell"] == "Activated.ManaAbility" {
+				if x, err := parseCost(l.P["Cost"]); err == nil {
+					c.Parts = append(slices.Clip(c.Parts), x.Parts...)
+				}
+			}
+		})
+		break
+	}
+	return c
+}
+
 // manaSources lists what a player could pay mana with, except the card that is
 // itself being tapped for something.
 func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
@@ -252,7 +272,8 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			if a.Cost.Tap {
 				units = append(slices.Clip(units), g.bonus(p, id, units)...)
 			}
-			if len(units) == 0 || len(a.Cost.Parts) > 0 && !g.canPayParts(p, id, a.Cost) {
+			cost := g.manaCost(id, a)
+			if len(units) == 0 || len(cost.Parts) > 0 && !g.canPayParts(p, id, cost) {
 				continue
 			}
 			if ch.Is("Snow") {
@@ -266,7 +287,7 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 				}
 			}
 			rank := 0
-			if slices.ContainsFunc(a.Cost.Parts, func(p CostPart) bool { return p.Kind != "Exert" }) {
+			if slices.ContainsFunc(cost.Parts, func(p CostPart) bool { return p.Kind != "Exert" }) {
 				rank = 9 // giving something up is a last resort
 			} else if a.Sub != nil {
 				rank = 4 // so is a pain land's damage, less so
@@ -291,7 +312,7 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			of := uint8(0)
 			// Free abilities that make as much mana as each other are one source
 			// with more colours. Others are alternatives that solveMana picks between.
-			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(a.Cost.Parts) == 0 && len(out[n].units) == len(units) && !a.P.has("TriggersWhenSpent") && !a.P.has("AddsCounters") && !out[n].abil.P.has("TriggersWhenSpent") {
+			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(cost.Parts) == 0 && len(out[n].units) == len(units) && !a.P.has("TriggersWhenSpent") && !a.P.has("AddsCounters") && !out[n].abil.P.has("TriggersWhenSpent") {
 				differ, all := 0, uint8(0)
 				for i := range units {
 					if all |= units[i] | out[n].units[i]; units[i] != out[n].units[i] {
@@ -846,7 +867,7 @@ func (g *Game) useMana(p int, src manaSource) {
 		g.tap(src.card)
 		g.tapped(p, src.card, src.units)
 	}
-	g.pay(p, src.card, Cost{Parts: a.Cost.Parts}, false, nil)
+	g.pay(p, src.card, Cost{Parts: g.manaCost(src.card, a).Parts}, false, nil)
 	if a.Sub != nil { // a pain land's damage
 		it := &Item{Kind: "ability", Def: a.Def.Key, Src: r, Ctrl: p, Parts: flatten(a.Sub)}
 		g.runParts(it, 0)
@@ -876,7 +897,7 @@ func (g *Game) tapForMana(p, id int, a *Ability) {
 	c := &g.S.Cards[id]
 	c.Used = bump(c.Used, g.abilityKey(id, a))
 	it := &Item{Kind: "ability", Def: a.Def.Key, Src: g.ref(id), Ctrl: p}
-	cost := a.Cost
+	cost := g.manaCost(id, a)
 	if cost.hasX(a.Def) {
 		it.X = g.chooseX(p, it.Src, cost, &spend{id: id, a: a, d: g.def(id)}, true, func(c Cost) Cost { return c })
 		cost = cost.withX(it.X)
@@ -920,12 +941,12 @@ func (g *Game) taps(p int) (out []Option) {
 				continue
 			}
 			k := g.abilityKey(id, a)
-			if slices.Contains(seen, k) || !g.canPay(p, id, a.Cost, &spend{id: id, d: g.def(id), a: a}) {
+			if slices.Contains(seen, k) || !g.canPay(p, id, g.manaCost(id, a), &spend{id: id, d: g.def(id), a: a}) {
 				continue
 			}
 			seen = append(seen, k)
 			how, text := "use", g.abilityText(id, a) // it costs or does something else as well
-			if len(a.Cost.Parts) == 0 && a.Sub == nil {
+			if len(g.manaCost(id, a).Parts) == 0 && a.Sub == nil {
 				how = "tap"
 				if units := g.makes(&rctx{src: g.ref(id), you: p, def: a.Def}, a); len(units) > 0 && len(units) < 5 && !oneColor(a, nil, units) {
 					text = "Add "

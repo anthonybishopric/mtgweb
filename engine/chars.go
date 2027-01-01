@@ -278,6 +278,7 @@ func (g *Game) recompute() {
 		}
 	}
 	var cs []change
+	var set []int // copies with a power and toughness that the effect gives them, and not the ability that says so on the card
 	for i := range s.Effects {
 		e := &s.Effects[i]
 		if c := &s.Cards[e.Ref.I]; e.Ref.K != "c" || c.Z != e.Ref.Z || c.Zone == NoZone {
@@ -292,6 +293,7 @@ func (g *Game) recompute() {
 			g.changeAbilities(&x)
 			if c := g.alter(e.Ref.I); e.Set {
 				c.P, c.T = e.P, e.T
+				set = append(set, e.Ref.I)
 			}
 			continue
 		}
@@ -377,6 +379,9 @@ func (g *Game) recompute() {
 				continue
 			}
 			for _, id := range g.affected(x) {
+				if cda && slices.Contains(set, id) {
+					continue
+				}
 				if v, ok := p["SetPower"]; ok {
 					g.alter(id).P = g.amountFor(x.l, v, id)
 				}
