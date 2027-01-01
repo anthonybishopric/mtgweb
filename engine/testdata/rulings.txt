@@ -12425,3 +12425,88 @@ Ezuri's Archers; foe field Ezuri's Archers; me field Wind Drake; clash; me grave
 Forcefield; me field Forcefield; foe field Craw Wurm; to foe combat; rich; wait; do {1}
 Ezuri's Archers; me field Ezuri's Archers; Ezuri's Archers has Reach
 Sahagin; me field Sahagin; me hand Shock; do Shock > Bob; Sahagin is 1/3
+Trench Gorger; me lib Forest*8; do ~ Yes ~ Forest ~ Forest ~ Forest; me exile Forest 3; Trench Gorger is 3/3
+Knight of Grace; me field Knight of Grace + Hypnotic Specter; Knight of Grace is 3/2; Hypnotic Specter is 2/2
+Knight of Grace; me field Knight of Grace; foe hand Murder + Shock; Knight of Grace is 2/2; to foe main; rich; foe do Shock > Knight; me grave Knight of Grace
+Bag of Devouring; me field Bag of Devouring + Hill Giant; do {2} ~ Hill; me exile Hill Giant; me hand 1; to foe main; to main; rich; do {3}; me hand Hill Giant
+Thrive; me field Hill Giant + Soul Warden; do > 2 > Hill & Soul; Hill Giant is 4/4; Soul Warden is 2/2
+Sarcomite Myr; me field Sarcomite Myr; do {2}: Sarcomite; Sarcomite Myr has Flying; Sarcomite Myr is blue; do {2}, sacrifice; me hand 1
+Raffine's Silencer; foe field Hill Giant; me hand Raffine's Silencer + Shock + Murder; do Raffine ~ Shock; Raffine's Silencer is 2/2; do Murder > Raffine ~ Hill; Hill Giant is 1/1
+Agonizing Remorse; foe hand Hill Giant; do > Bob ~ Hill; foe exile Hill Giant; me life 19
+Agonizing Remorse; foe hand Forest; foe grave Shock; do > Bob ~ Shock; foe exile Shock; me life 19
+Greenbelt Rampager; do; me hand Greenbelt Rampager; do; me hand Greenbelt Rampager; do; me field Greenbelt Rampager
+Library Larcenist; me field Library Larcenist; attack; me hand 1; foe life 19
+Urza's Rage; do > Yes > Bob; foe life 10
+Urza's Rage; do > No > Bob; foe life 17
+Yore-Tiller Nephilim; me field Yore-Tiller Nephilim; me grave Hill Giant; attack ~ Hill; Hill Giant tapped; foe life 15
+Elvish Vatkeeper; do; me tokens 1; do {5} > Incubator; Incubator Token is 4/4
+Gleam of Authority; me field Hill Giant + Soul Warden; me hand Gleam of Authority + Burst of Strength; do Burst > Soul; do Gleam > Hill; Hill Giant is 4/4; Hill Giant has Vigilance; do {W}; Soul Warden is 3/3; Hill Giant is 5/5
+Mephidross Vampire; me field Mephidross Vampire + Hill Giant; foe field Siege Mastodon; Hill Giant is Vampire; to foe main; attack; me life 17
+Mephidross Vampire; me field Mephidross Vampire + Prodigal Sorcerer; foe field Siege Mastodon; do {T} > Siege; Prodigal Sorcerer is 2/2
+Trynn, Champion of Freedom; me field Trynn, Champion of Freedom; attack; to end; me tokens 1
+Trynn, Champion of Freedom; me field Trynn, Champion of Freedom; to end; me tokens 0
+Blindblast; me field Goblin Piker; foe field Hill Giant; do > Hill; Hill Giant damage 1; me hand 1; attack; foe life 18
+Mercurial Transformation; foe field Craw Wurm; do > Craw ~ Frog; Craw Wurm is 1/1; Craw Wurm is blue; to foe main; Craw Wurm is 6/4
+Scolding Administrator; me field Scolding Administrator + Hill Giant; me hand Shock + Murder; foe field Craw Wurm; do Shock > Craw; Scolding Administrator is 3/3; do Murder > Scolding ~ Hill; Hill Giant is 5/5
+True Polymorph; me field Bonesplitter; foe field Craw Wurm; do > Bonesplitter > Craw; Bonesplitter is 6/4
+Rooting Moloch; me grave Bind; me hand Rooting Moloch; do; me field Rooting Moloch
+Rooting Moloch; me grave Lay Claim; do ~ Lay; me exile Lay Claim; foe field Hill Giant 0
+Nimrodel Watcher; me field Nimrodel Watcher; foe field Hill Giant; me hand Opt; do Opt; Nimrodel Watcher is 3/1; attack; foe life 17
+Blood Cultist; me field Blood Cultist; foe field Soul Warden; do {T} > Soul; foe grave Soul Warden; Blood Cultist is 2/2
+Boom Box; me field Boom Box; foe field Bonesplitter + Hill Giant + Forest; do {6} > Bonesplitter > Hill > Forest; foe grave Bonesplitter; foe grave Hill Giant; foe grave Forest
+Enduring Renewal; me field Enduring Renewal + Hill Giant; me lib Forest + Craw Wurm; me hand Ponder + Murder; do Murder > Hill; me hand Hill Giant; do Ponder ~ Craw ~ Forest ~ Darksteel ~ No; me grave Craw Wurm
+Ravager Wurm; foe field Hill Giant; do ~ counter ~ fights ~ Hill; foe grave Hill Giant; Ravager Wurm is 5/6
+Ravager Wurm; foe field Wasteland; do ~ counter ~ Destroy ~ Wasteland; foe grave Wasteland
+Elite Arcanist; me hand Elite Arcanist + Shock; do Elite ~ Yes ~ Shock; me exile Shock; to foe main; to main; rich; do {X} ~ Shock ~ Bob; foe life 18; me exile Shock
+Banishing Stroke; foe field Hill Giant; do > Hill; foe lib Hill Giant
+Banishing Stroke; me lib Banishing Stroke; me field Plains; foe field Hill Giant; to foe main; to main ~ Banishing ~ Yes ~ Hill; foe lib Hill Giant
+Foggy Swamp Spirit Keeper; me field Foggy Swamp Spirit Keeper; me hand Divination; do Divination; me tokens 1; Spirit Token is 1/1
+Vesuvan Doppelganger; foe field Hill Giant; do ~ Yes ~ Hill; Vesuvan Doppelganger is 3/3; Vesuvan Doppelganger is blue
+Nobilis of War; me field Nobilis of War + Hill Giant; Nobilis of War is 3/4; attack; foe life 10
+The Mana Rig; me field The Mana Rig; me hand Lightning Helix; do Lightning > Bob; me tokens 1; Powerstone Token tapped
+Blightcaster; me field Blightcaster; foe field Grizzly Bears; me hand Glorious Anthem; do Glorious ~ Grizzly ~ Yes; foe grave Grizzly Bears
+Tibalt, the Fiend-Blooded; me field Tibalt, the Fiend-Blooded; do [+1]; me hand 0; me grave Darksteel Relic
+Tibalt, the Fiend-Blooded; me field Tibalt, the Fiend-Blooded; foe hand Shock*3; do [+1]; to foe main; to main; do [+1]; to foe main; to main; do [−4] > Bob; foe life 15
+Cyclops Superconductor; me hand Cyclops Superconductor + Murder; do Cyclops; do Murder > Cyclops ~ Yes ~ Bob; foe life 17
+Phantasmal Dreadmaw; me field Phantasmal Dreadmaw; me hand Burst of Strength; do Burst > Phantasmal; me grave Phantasmal Dreadmaw
+Tangleroot; poor; me field Tangleroot + Forest; me hand Llanowar Elves*2; do Llanowar; do Llanowar; me field Llanowar Elves 2
+Fire Nation Salvagers; me field Hill Giant; foe grave Craw Wurm; do ~ Hill; Hill Giant is 4/4; attack ~ Craw; me field Craw Wurm; foe life 16
+Taigam, Sidisi's Hand; me field Taigam, Sidisi's Hand; me lib Shock + Forest + Ponder; to foe main; to main ~ Ponder; me hand Ponder; me hand 1; me grave Shock; me grave Forest
+Taigam, Sidisi's Hand; me field Taigam, Sidisi's Hand; me grave Shock*3; foe field Hill Giant; do {B} > 3 > Hill ~ Shock ~ Shock ~ Shock; foe grave Hill Giant; me exile Shock 3
+Phenomenon Investigators; me field Hill Giant; me hand Phenomenon Investigators + Murder; do Phenomenon ~ Believe; do Murder > Hill; me tokens 1; Horror Token is 2/2
+Phenomenon Investigators; me field Hill Giant; do ~ Doubt; to end ~ Hill ~ Yes; me hand Hill Giant; me hand 2
+Slimefoot's Survey; me lib Forest + Swamp + Shock; do ~ Forest ~ Swamp ~ Shock; me field Forest; me field Swamp; Forest tapped
+Kaust, Eyes of the Glade; me field Kaust, Eyes of the Glade; attack; me hand 0; foe life 18
+Metropolis Angel; me field Metropolis Angel; me hand Burst of Strength; attack; me hand Burst of Strength; me hand 1
+Metropolis Angel; me field Metropolis Angel; me hand Burst of Strength; do Burst > Metropolis; attack; me hand 1; foe life 16
+Maze Skullbomb; me field Maze Skullbomb + Hill Giant; do {2}{G} > Hill; Hill Giant is 6/6; Hill Giant has Trample; me hand 1
+Greasewrench Goblin; me field Greasewrench Goblin; me hand Shock*2; do {2}{R} ~ Shock ~ Shock; me hand 2; me grave Shock 2; Greasewrench Goblin is 3/2; cannot {2}{R}
+Lay Claim; foe field Craw Wurm; do > Craw; me field Craw Wurm
+Ahn-Crop Crasher; me field Ahn-Crop Crasher; foe field Hill Giant; attack ~ Yes ~ Hill; foe life 17; to foe main; to main; Ahn-Crop Crasher tapped
+Abbot of Keral Keep; me lib Shock; do; me exile Shock; do Shock > Bob; foe life 18; Abbot of Keral Keep is 3/2
+Glorious Enforcer; me field Glorious Enforcer; attack; foe life 15; me life 25; to foe main; to main; attack; foe life 5
+Strider Harness; me field Strider Harness; me hand Hill Giant; do Hill; do Equip > Hill; attack; foe life 16
+Maestros Ascendancy; me field Maestros Ascendancy + Hill Giant; me grave Shock*2; do Shock > Bob ~ Hill; foe life 18; me exile Shock; me grave Hill Giant; cannot Shock
+Prison Realm; foe field Hill Giant; me lib Shock; do ~ Hill ~ Shock; foe exile Hill Giant; me lib 16
+Bound by Moonsilver; me field Forest*6; foe field Hill Giant + Craw Wurm; do > Hill; do Sacrifice > Craw ~ Forest; attack; to foe main; attack; me life 17
+Quest for the Gravelord; me field Quest for the Gravelord + Soul Warden*3; me hand Damnation; do Damnation ~ Yes; Quest for the Gravelord counters QUEST 3; do Remove; me tokens 1; Zombie Giant Token is 5/5
+Phantasmal Shieldback; me field Phantasmal Shieldback; me hand Burst of Strength; do Burst > Phantasmal; me grave Phantasmal Shieldback; me hand 1
+Shessra, Death's Whisper; me hand Shessra, Death's Whisper + Murder; foe field Hill Giant*2; do Shessra ~ Hill; do Murder > Hill; to end ~ Yes; me life 18; me hand 1
+Fleeting Memories; do; me tokens 1; do Clue ~ Bob; foe grave Darksteel Relic 3; me hand 1
+Coral Colony; me field Coral Colony*2 + Sprouting Phytohydra; do {1}{U} > Bob; foe grave Darksteel Relic 3
+Tetsuo, Imperial Champion; me field Tetsuo, Imperial Champion + Strider Harness; do Strider Harness: Equip > Tetsuo; attack ~ deals ~ Bob; foe life 13
+Tetsuo, Imperial Champion; me field Tetsuo, Imperial Champion + Strider Harness; me hand Divination; do Strider Harness: Equip > Tetsuo; attack ~ may ~ Divination; foe life 16; me hand 2
+Whispering Snitch; me field Whispering Snitch; me hand Consider*2; do Consider; do Consider; foe life 19; me life 21
+Xathrid Gorgon; me field Xathrid Gorgon; foe field Hill Giant; do {2}{B} > Hill; Hill Giant has Defender; Hill Giant is Artifact; Hill Giant counters PETRIFICATION 1
+Dimensional Infiltrator; me field Dimensional Infiltrator; foe lib Forest; do {1}{C} > Bob ~ Yes; foe exile Forest; me hand Dimensional Infiltrator
+Sigil of Myrkul; me field Sigil of Myrkul + Hill Giant; me grave Soul Warden*4; to combat ~ Hill; Hill Giant is 4/4; Hill Giant has Deathtouch
+Sigil of Myrkul; me field Sigil of Myrkul + Hill Giant; me grave Soul Warden*3; to combat; Hill Giant is 3/3; me grave Darksteel Relic
+Surrakar Spellblade; me field Surrakar Spellblade; me hand Shock*2; do Shock > Bob ~ Yes; do Shock > Bob ~ Yes; attack ~ Yes; me hand 2; foe life 14
+Leyline of the Meek; me field Leyline of the Meek + Hill Giant; me hand Raise the Alarm; do Raise; Soldier Token is 2/2; Hill Giant is 3/3
+Syrix, Carrier of the Flame; me field Syrix, Carrier of the Flame; me grave Hill Giant; me hand Raise Dead; do Raise > Hill; to end ~ Bob; foe life 17
+Nissa, Nature's Artisan; me field Nissa, Nature's Artisan; me lib Shock + Forest; do [−4]; me field Forest; me hand Shock
+Nissa, Nature's Artisan; me field Nissa, Nature's Artisan; do [+3]; me life 23
+Lord of Shatterskull Pass; me field Lord of Shatterskull Pass; foe field Craw Wurm; do Level; Lord of Shatterskull Pass is 6/6; do Level; do Level; do Level; do Level; do Level; attack; foe grave Craw Wurm; foe life 14
+Phylactery Lich; me field Bonesplitter; me hand Phylactery Lich + Naturalize; do Phylactery ~ Bonesplitter; Bonesplitter counters PHYLACTERY 1; Phylactery Lich has Indestructible; do Naturalize > Bonesplitter; me grave Phylactery Lich
+Phylactery Lich; do; me grave Phylactery Lich
+Soul Link; me field Hill Giant; me hand Soul Link + Shock; do Soul > Hill; attack; me life 23; rich; do Shock > Hill; me life 25
