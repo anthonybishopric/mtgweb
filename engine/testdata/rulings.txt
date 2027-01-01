@@ -8027,3 +8027,95 @@ Nalia de'Arnise; me field Nalia de'Arnise + Elite Vanguard; me lib Goblin Piker;
 Eight-and-a-Half-Tails; me field Eight-and-a-Half-Tails; foe field Hill Giant; do {1}: > Hill; Hill Giant is white; do {1}{W} > Eight; Eight-and-a-Half-Tails has Protection from white
 Bloodflow Connoisseur; me field Bloodflow Connoisseur + Hill Giant; do Sacrifice ~ Hill; Bloodflow Connoisseur is 2/2
 Gonti, Canny Acquisitor; poor; me field Gonti, Canny Acquisitor + Forest*3; foe lib Hill Giant; attack; foe exile Hill Giant; do Hill; me field Hill Giant
+Hypnotic Specter; me field Hypnotic Specter; foe hand Shock; attack; foe life 18; foe grave Shock
+Emil, Vastlands Roamer; me field Emil, Vastlands Roamer + Forest*2 + Island + Hill Giant; do {4}{G}; me tokens 1; Fractal Token is 2/2; Fractal Token has Trample; Hill Giant lacks Trample
+Grinning Ignus; poor; me field Grinning Ignus + Mountain; do Grinning; me pool RCC; me hand Grinning Ignus
+Hero of Goma Fada; me field Hill Giant; me hand Hero of Goma Fada + Day of Judgment; do Hero; do Day; me field Hill Giant; me field Hero of Goma Fada
+Essence Sliver; me field Essence Sliver; attack; foe life 17; me life 23
+Basri's Lieutenant; me field Hill Giant; me hand Basri's Lieutenant + Murder; do Basri ~ Hill; do Murder > Hill; me tokens 1; Knight Token has Vigilance
+Dragonlair Spider; me field Dragonlair Spider; foe hand Shock; to foe main; rich; foe do Shock > Ann; me tokens 1
+Call for Unity; me field Call for Unity + Hill Giant + Ornithopter; me hand Shatter; do Shatter > Ornithopter; to foe main; Call for Unity counters UNITY 1; Hill Giant is 4/4
+Call for Unity; me field Call for Unity + Hill Giant; to foe main; Hill Giant is 3/3
+Vengeful Possession; foe field Hill Giant; me hand Vengeful Possession + Shock; do > Hill ~ Yes ~ Shock; me grave Shock; me hand 1; attack; foe life 17
+Phyrexian Awakening; do; me tokens 1; do {2}; Incubator Token is 4/4; Incubator Token has Vigilance
+Plasma Caster; me field Plasma Caster + Hill Giant; do Equip > Hill; Hill Giant is 4/4; attack; foe life 16
+Elrond, Moon-Reader; me field Elrond, Moon-Reader + Elvish Mystic*2; do Elvish; me hand 1; do Elvish; me hand 1
+Commander's Insignia; me commander Hill Giant; me field Grizzly Bears; me hand Commander's Insignia; do Hill; do Commander; Hill Giant is 4/4; Grizzly Bears is 3/3
+Curious Forager; me grave Shock*3 + Hill Giant; do ~ Yes ~ Shock ~ Shock ~ Shock ~ Hill; me hand Hill Giant; me exile Shock 3
+Vryn Wingmare; poor; me field Vryn Wingmare + Mountain; me hand Shock + Goblin Bushwhacker; cannot Shock; do Goblin ~ No; me field Goblin Bushwhacker
+Aerid Konstrari; do; me tokens 1; do {6}; me tokens 2; Aerid Konstrari is 7/4
+General Marhault Elsdragon; me field General Marhault Elsdragon + Grizzly Bears; foe field Serra Angel; clash; General Marhault Elsdragon is 7/7; foe life 18
+Thirst for Meaning; me hand Thirst for Meaning + Shock + High Noon; do ~ enchantment ~ High; me hand 4; me grave High Noon
+Thirst for Meaning; me hand Thirst for Meaning + Shock*2; do ~ Shock ~ Shock; me hand 3; me grave Shock 2
+Crown of Skemfar; me field Elvish Mystic*2; do > Elvish; me hand 0; attack; foe life 16
+Crown of Skemfar; me grave Crown of Skemfar; do {2}{G}; me hand Crown of Skemfar
+Aurelia, Exemplar of Justice; me field Aurelia, Exemplar of Justice; to combat ~ Aurelia; Aurelia, Exemplar of Justice is 4/5; Aurelia, Exemplar of Justice has Trample; Aurelia, Exemplar of Justice has Vigilance
+Moonstone Eulogist; me field Moonstone Eulogist; foe field Hill Giant; me hand Murder + Shock; do Murder > Hill; me tokens 1; do Blood ~ Shock; Moonstone Eulogist is 5/5; me life 21
+Aetherstorm Roc; me hand Aetherstorm Roc + Grizzly Bears; foe field Hill Giant; do Aetherstorm; do Grizzly; to foe main; to main; attack ~ Hill ~ Yes; Aetherstorm Roc is 4/4; Hill Giant tapped
+Ertha Jo, Frontier Mentor; do; me tokens 1; to foe main; to main; do Mercenary > Ertha ~ No; Ertha Jo, Frontier Mentor is 4/4
+Werewolf Pack Leader; me field Werewolf Pack Leader + Hill Giant; attack; me hand 1
+Werewolf Pack Leader; me field Werewolf Pack Leader; attack; me hand 0
+Aria of Flame; me hand Aria of Flame + Shock; do Aria; foe life 30; do Shock > Bob ~ Bob; foe life 27
+Worst Fears; do > Bob; me exile Worst Fears
+Power Word Kill; foe field Serra Angel + Hill Giant; do > Hill; foe grave Hill Giant
+Biorhythm; me field Hill Giant*3; foe field Hill Giant; do; me life 3; foe life 1
+Biorhythm; me field Hill Giant*3; do; me won
+Dyadrine, Synthesis Amalgam; do > 3; Dyadrine, Synthesis Amalgam is 5/6
+Dyadrine, Synthesis Amalgam; me hand Dyadrine, Synthesis Amalgam + Travel Preparations; me field Hill Giant; do Dyadrine > 2; do Travel > Hill; attack ~ Yes ~ Hill ~ Dyadrine; me hand 1; me tokens 1
+Tuvasa the Sunlit; me field Tuvasa the Sunlit; me hand High Noon; do High; Tuvasa the Sunlit is 2/2; me hand 1
+Inalla, Archmage Ritualist; me commander Inalla, Archmage Ritualist; me hand Azami, Lady of Scrolls + Sage of Fables; do Sage ~ Yes; me field Sage of Fables 2; attack; foe life 17; to foe upkeep; me field Sage of Fables 1
+Unesh, Criosphinx Sovereign; me lib Shock*4; do ~ Shock ~ Shock; me hand 2; me grave Shock 2
+Juniper Order Ranger; me field Juniper Order Ranger; me hand Hill Giant; do Hill; Hill Giant is 4/4; Juniper Order Ranger is 3/5
+Emerge Unscathed; me field Hill Giant; do > Hill ~ red; Hill Giant has Protection from red; me exile Emerge Unscathed; to foe main; to main ~ Emerge ~ Hill ~ blue; Hill Giant has Protection from blue; me grave Emerge Unscathed
+Detention Sphere; foe field Hill Giant*2 + Grizzly Bears; me field Hill Giant; do ~ Yes ~ Hill; foe exile Hill Giant 2; me exile Hill Giant; foe field Grizzly Bears
+Launch the Fleet; poor; me field Hill Giant + Grizzly Bears + Plains*2; do > Hill & Grizzly; attack; me tokens 2; foe life 13
+Ancient Imperiosaur; poor; me field Grizzly Bears*7; do; Ancient Imperiosaur is 20/20
+Zimone's Hypothesis; me field Hill Giant; foe field Serra Angel + Goblin Piker; do ~ Yes ~ Hill ~ Even; me field Hill Giant 0; foe field Serra Angel 0; foe field Goblin Piker 0
+Shielding Plax; me field Hill Giant; foe hand Murder; do > Hill; me hand 1; to foe main; rich; cannot Murder
+Volcanic Fallout; foe field Grizzly Bears + Hill Giant; do; me life 18; foe life 18; foe grave Grizzly Bears; Hill Giant damage 2
+Demonic Gifts; me field Hill Giant; me hand Demonic Gifts + Murder*2; do Demonic > Hill; Hill Giant is 5/3; do Murder > Hill; me field Hill Giant; do Murder > Hill; me grave Hill Giant
+Havi, the All-Father; me field Havi, the All-Father + Azami, Lady of Scrolls; me grave Trelasarra, Moon Dancer + Bonesplitter*3; me hand Murder*2; do Murder > Havi; me field Havi, the All-Father; do Murder > Azami ~ Trelasarra; me field Trelasarra, Moon Dancer
+Thragtusk; me hand Thragtusk + Murder; do Thragtusk; me life 25; do Murder > Thragtusk; me tokens 1; Beast Token is 3/3
+Riders of the Mark; poor; me field Elite Vanguard*6 + Mountain; do; attack; to foe main; me hand Riders of the Mark; me tokens 4
+Aurora Awakener; me lib Shock + Forest + Hill Giant; me field Savannah Lions; do ~ Hill ~ Forest; me field Hill Giant; me field Forest
+Slick Sequence; me hand Slick Sequence + Shock; do Shock > Bob; do Slick > Bob; foe life 16; me hand 1
+Slick Sequence; do > Bob; foe life 18; me hand 0
+Chakra Meditation; me grave Shock; do ~ Shock; me hand Shock; do Shock > Bob ~ Relic; me hand 0
+Irreverent Gremlin; me field Irreverent Gremlin; me hand Ornithopter*2 + Shock; do Ornithopter ~ Yes ~ Shock; me grave Shock; me hand 2; do Ornithopter; me hand 1
+Steelswarm Operator; poor; me field Steelswarm Operator; me hand Ornithopter + Bonesplitter + Divination; do Bonesplitter; me field Bonesplitter
+Disrupting Shoal; poor; me hand Disrupting Shoal + Divination; foe hand Hill Giant + Serra Angel + Divination; to foe main; rich; foe push Divination; wait; can Disrupting
+Hand of the Praetors; me field Hand of the Praetors; me hand Blackcleave Goblin; do Blackcleave ~ Bob; Blackcleave Goblin is 3/2
+Zedruu the Greathearted; me field Zedruu the Greathearted + Ornithopter; do {U}{R}{W} > Bob > Ornithopter; foe field Ornithopter; to foe main; to main; me life 21; me hand 2
+Angel's Trumpet; me field Angel's Trumpet; foe field Hill Giant*2; to foe main; to main; foe life 18; Hill Giant tapped
+Sublime Archangel; me field Sublime Archangel; attack; foe life 15
+Malboro; foe hand Shock; do; foe hand 0; foe life 18; foe exile Darksteel Relic 3
+Malboro; me lib Swamp; do Swampcycling ~ Swamp; me hand Swamp; me grave Malboro
+Prismari Pianist; me field Prismari Pianist; me hand Shock + Lava Axe; do Shock > Bob; me tokens 1; do Lava > Bob; me tokens 4
+Terisiare's Devastation; foe field Grizzly Bears + Serra Angel; do > 2; me life 18; me tokens 2; foe grave Grizzly Bears; Serra Angel is 2/2
+Shao Jun; me field Shao Jun + Bonesplitter*2; do Tap; foe life 19; Shao Jun has Flying; to foe main; Shao Jun lacks Flying
+Mind Rake; foe hand Shock*3; do > Bob; foe hand 1
+Mind Rake; me hand Mind Rake + Shock*3; foe hand Shock*3; do (overload ~ Shock ~ Shock; foe hand 1; me hand 1
+Bloodthrone Vampire; me field Bloodthrone Vampire + Ornithopter; do Sacrifice ~ Ornithopter; Bloodthrone Vampire is 3/3
+Pulmonic Sliver; me field Pulmonic Sliver + Essence Sliver; me hand Murder; Essence Sliver has Flying; do Murder > Essence ~ Yes; me lib 16; me grave Essence Sliver 0
+Enchanted Evening; me field Enchanted Evening + Forest + Hill Giant; Forest is Enchantment; Hill Giant is Enchantment; Hill Giant is 3/3
+Groundswell; me field Hill Giant; do > Hill; Hill Giant is 5/5
+Groundswell; me field Hill Giant; me hand Groundswell + Forest; do Forest; do Groundswell > Hill; Hill Giant is 7/7
+Life and Limb; me field Life and Limb + Forest; Forest is 1/1; Forest is Saproling; Forest is green; Forest is Land
+Decree of Justice; do > 2; me tokens 2; Angel Token is 4/4
+Decree of Justice; do Cycling ~ Yes ~ 3; me tokens 3; me hand 1
+Quintorius, Loremaster; me field Quintorius, Loremaster; me grave Lava Axe; to foe main ~ Lava; me tokens 1; me exile Lava Axe; to main; rich; do {1}{R}{W} > Lava ~ Spirit; do Lava > Bob; foe life 15; me lib 15
+Karrthus, Tyrant of Jund; foe field Shivan Dragon + Hill Giant; do; me field Shivan Dragon; foe field Hill Giant; Shivan Dragon has Haste
+Garruk, Unleashed; me field Garruk, Unleashed + Hill Giant; do [+1] > Hill; Hill Giant is 6/6; Hill Giant has Trample
+Garruk, Unleashed; me field Garruk, Unleashed; foe field Hill Giant*2; do [−2]; me tokens 1; Garruk, Unleashed counters LOYALTY 3
+Part the Waterveil; me field Forest; do (awaken > Forest; Forest is 6/6; Forest has Haste; me exile Part the Waterveil; to foe main; me hand 1
+Smokestack; me field Smokestack + Forest; to foe main; to main ~ Yes ~ Forest; Smokestack counters SOOT 1; me grave Forest
+The Eagles Are Coming!; me field Hill Giant + Grizzly Bears; do > Yes > Hill & Grizzly; me hand 2; to foe main; me tokens 2; Bird Soldier Token is 4/4
+The Eagles Are Coming!; me field Hill Giant + Grizzly Bears; do > No > Hill; me hand 1; to foe main; me tokens 1
+Enlightened Confidant; me field Enlightened Confidant; me lib Ponder; attack; to foe main ~ Ponder; me hand Ponder
+Diary of Dreams; poor; me field Diary of Dreams + Mountain*5; me hand Shock; do Shock > Bob; do {T}; me hand 1
+Curious Obsession; me field Hill Giant; do > Hill; attack ~ Yes; foe life 16; me hand 1; to foe main; me field Curious Obsession
+Curious Obsession; me field Hill Giant; do > Hill; to foe main; me grave Curious Obsession
+Angel of Sanctions; foe field Hill Giant; me hand Angel of Sanctions + Murder; do Angel ~ Yes ~ Hill; foe exile Hill Giant; do Murder > Angel; foe field Hill Giant; do {5}{W} ~ Yes ~ Hill; foe exile Hill Giant; Angel of Sanctions is Zombie
+Lotuslight Dancers; me lib Murder + Grizzly Bears + Divination; do ~ Murder ~ Grizzly ~ Divination; me grave Murder; me grave Grizzly Bears; me grave Divination
+Rabid Gnaw; me field Hill Giant; foe field Serra Angel; do > Hill > Serra; foe grave Serra Angel; Hill Giant is 4/3
+Lyra, Archangel of Dawn; me field Lyra, Archangel of Dawn + Serra Angel; me hand Revitalize; do Revitalize; Lyra, Archangel of Dawn is 4/4; Serra Angel is 5/5

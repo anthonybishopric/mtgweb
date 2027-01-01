@@ -277,7 +277,14 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		if it.Cast != nil && it.Cast.How == "Overload" { // every "target" becomes "each"
 			for i := range it.Parts {
 				if f, ok := d.Ability(it.Parts[i].Key).P["ValidTgts"]; ok {
-					it.Parts[i].Targets = g.refs(g.matching(&rctx{src: it.Src, you: it.Ctrl, it: it}, f, Battlefield))
+					rc := &rctx{src: it.Src, you: it.Ctrl, it: it}
+					all := g.refs(g.matching(rc, f, Battlefield))
+					for _, p := range g.S.Around(g.S.Active) {
+						if getFilter(f).player(g, p, rc) {
+							all = append(all, PlayerRef(p))
+						}
+					}
+					it.Parts[i].Targets = all
 				}
 			}
 		}

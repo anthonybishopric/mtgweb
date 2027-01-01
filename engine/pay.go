@@ -874,6 +874,7 @@ func (g *Game) useMana(p int, src manaSource) {
 		g.tapped(p, src.card, src.units)
 	}
 	g.pay(p, src.card, Cost{Parts: g.manaCost(src.card, a).Parts}, false, nil)
+	g.trigger(Event{Mode: "AbilityCast", Card: &r, Player: p})
 	if a.Sub != nil { // a pain land's damage
 		it := &Item{Kind: "ability", Def: a.Def.Key, Src: r, Ctrl: p, Parts: flatten(a.Sub)}
 		g.runParts(it, 0)
@@ -926,6 +927,7 @@ func (g *Game) tapForMana(p, id int, a *Ability) {
 		g.tapped(p, id, units)
 	}
 	g.runParts(it, 0)
+	g.trigger(Event{Mode: "AbilityCast", Card: &it.Src, Player: p})
 }
 
 // taps are the mana abilities that paying would use by itself, for a player who
