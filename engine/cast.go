@@ -26,7 +26,7 @@ type Cast struct {
 	Nth    int      `json:"nth,omitempty"`    // its caster's how-manieth spell this turn
 	Helped []Ref    `json:"helped,omitempty"` // creatures tapped for convoke
 	Storm  int      `json:"storm,omitempty"`  // spells cast this turn by everyone, this one included
-	Srcs   []string `json:"srcs,omitempty"`   // the types of what made each mana spent
+	Srcs   []string `json:"srcs,omitempty"`   // the types of what made each mana spent, and "#" with its number
 	Snow   int      `json:"snow,omitempty"`
 	Fed    *Ref     `json:"fed,omitempty"`   // the creature sacrificed for emerge
 	Each   [6]int   `json:"each"`            // how much of each colour was spent

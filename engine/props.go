@@ -1053,8 +1053,23 @@ func actProp(p string) (actTest, []string) {
 		}, nil
 	}
 	if t, ok := strings.CutPrefix(p, "ManaFrom"); ok { // mana that such a permanent made was spent on it
-		return func(_ *Game, x *act, _ *rctx) bool {
-			return x.it != nil && x.it.Cast != nil && slices.ContainsFunc(x.it.Cast.Srcs, func(s string) bool { return slices.Contains(strings.Fields(s), t) })
+		t, num, _ := strings.Cut(t, "_") // or so much of it
+		least := 1
+		if num != "" {
+			n, err := strconv.Atoi(num)
+			if err != nil {
+				return nil, nil
+			}
+			least = n
+		}
+		return func(_ *Game, x *act, rc *rctx) bool {
+			if x.it == nil || x.it.Cast == nil {
+				return false
+			}
+			if t == "Card.StrictlySelf" {
+				return x.it.Cast.from("#"+strconv.Itoa(rc.src.I)) >= least
+			}
+			return x.it.Cast.from(t) >= least
 		}, nil
 	}
 	if strings.HasPrefix(p, "IsRemembered") {

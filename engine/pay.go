@@ -682,7 +682,7 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 	for _, k := range plan.use {
 		if srcs[k].via == "" || srcs[k].via == "held" {
 			for range srcs[k].units {
-				r.srcs = append(r.srcs, strings.Join(g.Chars(from(k).I).Types, " "))
+				r.srcs = append(r.srcs, strings.Join(g.Chars(from(k).I).Types, " ")+" #"+strconv.Itoa(from(k).I))
 			}
 		}
 		if srcs[k].via == "tap" {
