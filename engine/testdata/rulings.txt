@@ -14775,3 +14775,74 @@ Roving Actuator; me field Soul Warden; me hand Roving Actuator + Unsummon; do Un
 Roving Actuator; me grave Shock; do; me grave Shock; foe life 20
 Illusory Angel; me hand Illusory Angel + Shock; cannot Illusory; do Shock > Bob; do Illusory; me field Illusory Angel
 Dread Defiler; me field Dread Defiler; me grave Craw Wurm; do {3}{C} > Bob ~ Craw; foe life 14; me exile Craw Wurm
+Rush of Ice; foe field Hill Giant; me field Forest; do (awaken > Hill > Forest; Hill Giant tapped; Forest is 3/3; to foe main; Hill Giant tapped
+Ice Over; foe field Hill Giant; me field Icy Manipulator; do > Hill; do Icy Manipulator: > Hill; to foe main; Hill Giant tapped
+Thought Distortion; foe hand Shock + Hill Giant + Forest; foe grave Opt + Grizzly Bears; do > Bob; foe exile Shock; foe exile Opt; foe hand 2; foe grave Grizzly Bears
+Stymied Hopes; me hand Stymied Hopes; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava Axe > Ann; wait; do > Lava ~ No; to foe main2; me life 20
+Eliminate the Impossible; foe field Craw Wurm; do; Craw Wurm is 4/4; me tokens 1; Clue Token is Clue
+Renounce the Guilds; me field Lightning Angel + Hill Giant; foe field Sol Ring; do; me grave Lightning Angel; me field Hill Giant; foe field Sol Ring
+Suppression Bonds; foe field Prodigal Sorcerer; do > Prodigal; to foe main; attack; me life 20
+Homing Lightning; foe field Hill Giant*2 + Ogre Resister; do > Hill; foe grave Hill Giant 2; Ogre Resister damage 0
+Winterflame; foe field Hill Giant + Grizzly Bears; do > Tap & 2 damage > Hill > Grizzly; Hill Giant tapped; foe grave Grizzly Bears
+Rescuer Sphinx; me field Bonesplitter; do ~ Yes ~ Bonesplitter; me hand Bonesplitter; Rescuer Sphinx is 4/3
+Alloy Animist; me field Alloy Animist + Gilded Lotus; do {2}{G} > Gilded; Gilded Lotus is 4/4; Gilded Lotus is Artifact
+Ethersworn Shieldmage; me field Ornithopter + Hill Giant; me hand Ethersworn Shieldmage + Shock*2; do Ethersworn; do Shock > Ornithopter; me field Ornithopter; do Shock > Hill; Hill Giant damage 2
+Rowdy Crew; do; Rowdy Crew is 5/5; me hand 1; me grave Darksteel Relic 2
+Glory to the Empire!; me field Hill Giant; do; me tokens 1; attack; foe life 13
+The First Eruption; foe field Soul Warden + Serra Angel; do; foe grave Soul Warden; Serra Angel damage 0
+The First Eruption; me field The First Eruption + Mountain; foe field Hill Giant; to foe main; to main; Hill Giant damage 1; to foe main; to main; to foe main; to main; foe grave Hill Giant; me grave Mountain
+Sarek, Federation Ambassador; me field Sarek, Federation Ambassador + Soul Warden + Elite Vanguard + Hill Giant; to combat; me hand 1
+Gift of the Gargantuan; me lib Hill Giant + Forest + Shock*2; do ~ Hill ~ Forest; me hand Hill Giant; me hand Forest; me lib 17
+Lavaball Trap; foe field Forest*2 + Hill Giant; do > Forest & Forest; foe grave Forest 2; foe grave Hill Giant
+Morgue Burst; me grave Craw Wurm; do > Craw > Bob; me hand Craw Wurm; foe life 14
+Singing Bell Strike; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped; rich; foe do {6}; Hill Giant untapped
+Blood-Cursed Knight; me field Blood-Cursed Knight; Blood-Cursed Knight is 3/2; Blood-Cursed Knight lacks Lifelink
+Blood-Cursed Knight; me field Blood-Cursed Knight + Ghostly Prison; Blood-Cursed Knight is 4/3; Blood-Cursed Knight has Lifelink
+Domestication; foe field Hill Giant; do > Hill; me field Hill Giant; to end; me field Hill Giant
+Domestication; foe field Craw Wurm; do > Craw; me field Craw Wurm; to end; foe field Craw Wurm; me grave Domestication
+Wish; do; me grave Wish
+Blade of the Swarm; do ~ Put two; Blade of the Swarm is 5/3
+Vizkopa Confessor; foe hand Shock + Forest; do ~ 2 ~ Shock; me life 18; foe exile Shock
+Vizkopa Confessor; me field Vizkopa Confessor; me hand Shock; do Shock > Bob ~ Yes; foe life 17; me life 21
+Rocket Launcher; me field Rocket Launcher; do {2} > Bob; do {2} > Bob; foe life 18; to end; me grave Rocket Launcher
+Grimoire Thief; me field Grimoire Thief; me hand Shock; foe lib Shock; attack ~ Bob; foe lib 13; push Shock > Bob; do {U}; foe life 18; foe exile Shock
+Tundra Fumarole; poor; me field Snow-Covered Mountain*3; foe field Hill Giant; do > Hill; foe grave Hill Giant; me pool CCC
+Silence the Believers; foe field Hill Giant + Craw Wurm; do > Hill & Craw; foe exile Hill Giant; foe exile Craw Wurm
+Silence the Believers; poor; me field Swamp*6; foe field Hill Giant + Craw Wurm; do > Hill; foe exile Hill Giant; cannot Silence
+Stampede Rider; me field Stampede Rider + Craw Wurm; attack; Stampede Rider is 3/4; foe life 11
+Stampede Rider; me field Stampede Rider + Hill Giant; attack; Stampede Rider is 2/3
+Heroes of the Revel; me hand Heroes of the Revel + Burst of Strength; do Heroes; me tokens 1; do Burst > Heroes; Heroes of the Revel is 6/5; Satyr Token is 2/1
+Threads of Disloyalty; foe field Grizzly Bears + Hill Giant; cannot Threads > Hill; do > Grizzly; me field Grizzly Bears
+Relic Barrier; me field Relic Barrier; foe field Gilded Lotus; do {T} > Gilded; Gilded Lotus tapped
+Goblin Flectomancer; me field Goblin Flectomancer; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava Axe > Ann; wait; do acrifice > Lava ~ Yes ~ Bob; to foe main2; foe life 15; me life 20
+Tal Shiar Analyst; me field Tal Shiar Analyst; me hand Shock; do {T}; foe life 19; do Shock > Bob; Tal Shiar Analyst untapped
+Colossus of Sardia; me field Colossus of Sardia; attack; foe life 11; cannot {9}; to foe main; to main; Colossus of Sardia tapped
+Sealock Monster; me field Sealock Monster; foe field Forest; attack; foe life 20; rich; do {5}{U}{U} ~ Forest; Sealock Monster is 8/8; Forest is Island; Forest is Forest
+Spireside Infiltrator; me field Spireside Infiltrator; attack; foe life 16
+Self-Assembler; me hand Self-Assembler; me lib Self-Assembler; do ~ Yes ~ Self; me hand Self-Assembler
+Lattice-Blade Mantis; do; Lattice-Blade Mantis counters OIL 2; to foe main; to main; attack ~ Yes; Lattice-Blade Mantis untapped; foe life 15; Lattice-Blade Mantis counters OIL 1
+Teferi's Realm; me field Teferi's Realm + Hill Giant; foe field Soul Warden + Forest; to foe main ~ Creature; me field Hill Giant 0; foe field Soul Warden 0; foe field Forest
+Pyrophobia; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Sword-Point Diplomacy; me lib Shock + Forest + Opt; do ~ No; me hand 3; foe life 20
+Sword-Point Diplomacy; me lib Shock + Forest + Opt; do ~ Yes; me hand 0; foe life 11; me exile Shock
+Ashmouth Hound; me field Ashmouth Hound; foe field Grizzly Bears; clash; foe grave Grizzly Bears
+Dominion Infiltration; foe field Hill Giant + Craw Wurm; do > 2 > Hill & Craw; me tokens 2; attack; foe life 11; to end; me tokens 0
+Blinding Flare; me field Soul Warden; foe field Hill Giant + Craw Wurm; do > Hill & Craw; clash; foe life 19
+Earthshaker Khenra; foe field Grizzly Bears; do ~ Grizzly; clash; foe life 18
+Earthshaker Khenra; me grave Earthshaker Khenra; do {4}{R}{R}; me tokens 1; Earthshaker Khenra is 4/4; Earthshaker Khenra is Zombie; Earthshaker Khenra is black
+Riptide Survivor; me hand Riptide Survivor + Shock*2; do (face down; do Turn ~ Shock ~ Shock; me hand 3; me grave Shock 2
+Triumphant Surge; foe field Craw Wurm + Hill Giant; cannot Triumphant > Hill; do > Craw; foe grave Craw Wurm; me life 23
+Graft Surgeon; me field Hill Giant; me hand Graft Surgeon + Murder; do Graft; Graft Surgeon is 3/3; do Murder > Graft ~ Hill; Hill Giant is 4/4
+Carrion Beetles; me field Carrion Beetles; foe grave Shock + Forest; do {2}{B} > Shock > Forest; foe exile Shock; foe exile Forest
+Infernal Phantom; me field Infernal Phantom; me hand Glorious Anthem + Murder; do Glorious; Infernal Phantom is 5/4; do Murder > Infernal ~ Bob; foe life 15
+Bride's Gown; me field Bride's Gown + Hill Giant; do Equip > Hill; Hill Giant is 5/3; Hill Giant lacks First Strike
+Bride's Gown; me field Bride's Gown + Hill Giant + Groom's Finery + Soul Warden; do Bride's Gown: Equip > Hill; do Groom's Finery: Equip > Soul; Hill Giant is 5/5; Hill Giant has First Strike
+Accursed Centaur; do; me grave Accursed Centaur
+Accursed Centaur; me field Soul Warden; do ~ Soul; me grave Soul Warden; me field Accursed Centaur
+Shackles; me field Icy Manipulator; foe field Hill Giant; do > Hill; do Icy Manipulator: > Hill; to foe main; Hill Giant tapped; to main; rich; do {W}; me hand Shackles
+Chartooth Cougar; me lib Taiga; do Chartooth Cougar: Mountaincycling ~ Taiga; me hand Taiga; me grave Chartooth Cougar
+Chartooth Cougar; me field Chartooth Cougar; do {R}; Chartooth Cougar is 5/4
+Impatience; me field Impatience; to foe main; me life 18
+Impatience; me field Impatience; me hand Shock; do Shock > Bob; to foe main; me life 20
+Sabertooth Mauler; me field Sabertooth Mauler + Soul Warden; me hand Shock; attack; do Shock > Soul; to end; Sabertooth Mauler is 4/4; Sabertooth Mauler untapped
+Enthralling Victor; foe field Grizzly Bears + Hill Giant; do ~ Grizzly; me field Grizzly Bears; attack; foe life 18
