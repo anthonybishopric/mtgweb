@@ -11480,3 +11480,82 @@ Honor Troll; me field Honor Troll; me hand Chaplain's Blessing; do Chaplain; me 
 Phelddagrif; me field Phelddagrif; do {G} > Bob; Phelddagrif has Trample; foe tokens 1; do {W} > Bob; foe life 22; do {U} > Bob; me hand Phelddagrif
 U.S.S. Defiant, Mirror Migrant; me field Hill Giant; do ~ Hill; me field Hill Giant 0; to foe main; to main; me field Hill Giant; me field U.S.S. Defiant, Mirror Migrant
 Blood Tyrant; me field Blood Tyrant; to foe main; to main; me life 19; foe life 19; Blood Tyrant is 7/7
+Champion of Stray Souls; me field Champion of Stray Souls + Soul Warden*2; me grave Hill Giant*2; do {3}{B}{B} > 2 > Hill & Hill ~ Soul ~ Soul; me field Hill Giant 2; me grave Soul Warden 2
+Champion of Stray Souls; me grave Champion of Stray Souls; do {5}{B}{B}; me lib Champion of Stray Souls; me lib 16
+Blinkmoth Infusion; poor; me field Bonesplitter*12 + Island*2 + Howling Mine; do; me field Howling Mine
+Endless Horizons; me lib Plains*3; do ~ Plains ~ Plains ~ Plains; me exile Plains 3; to foe main; to main ~ Yes ~ Plains; me hand Plains
+Knowledge Seeker; me field Knowledge Seeker; me hand Divination + Murder; do Divination; Knowledge Seeker is 3/2; do Murder > Knowledge; me tokens 1
+Noxious Field; me field Forest + Soul Warden; do > Forest; do {T}: Forest; foe life 19; me life 19; me grave Soul Warden
+Magebane Armor; me field Magebane Armor + Serra Angel; me hand Shock; do Equip > Serra; Serra Angel is 6/8; Serra Angel lacks Flying; do Shock > Serra; Serra Angel damage 0
+Glorfindel, Dauntless Rescuer; me field Glorfindel, Dauntless Rescuer; me hand Opt; do Opt; Glorfindel, Dauntless Rescuer is 4/3
+Detention Chariot; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
+Molderhulk; poor; me field Swamp*2 + Forest*2; me grave Hill Giant*5 + Plains; do ~ Plains; me field Plains
+Corrosive Ooze; me field Corrosive Ooze; foe field Hill Giant + Bonesplitter; clash; foe life 20; me grave Corrosive Ooze
+Palazzo Archers; me field Palazzo Archers; foe field Wind Drake; to foe main; attack; me life 20; foe grave Wind Drake
+Minion Reflector; me field Minion Reflector; me hand Hill Giant; do Hill ~ Yes; me tokens 1; attack; foe life 17; to end; me tokens 0
+Acolyte Hybrid; me field Acolyte Hybrid; foe field Bonesplitter; attack ~ Bonesplitter; foe grave Bonesplitter; foe hand 1
+Dovin, Grand Arbiter; me field Dovin, Grand Arbiter + Hill Giant*2; do [+1]; attack; Dovin, Grand Arbiter counters LOYALTY 6
+Dovin, Grand Arbiter; me field Dovin, Grand Arbiter; do [−1]; me tokens 1; me life 21
+Renegade Krasis; me field Renegade Krasis + Soul Warden; me hand Craw Wurm + Burst of Strength; do Burst > Soul; do Craw; Renegade Krasis is 4/3; Soul Warden is 3/3
+Tenderize; me field Hill Giant; foe field Hill Giant; do > Hill > Hill; foe grave Hill Giant; me field Hill Giant
+Alharu, Solemn Ritualist; me field Hill Giant + Soul Warden; me hand Alharu, Solemn Ritualist + Murder; do Alharu ~ Hill ~ Soul; Soul Warden is 2/2; do Murder > Hill; me tokens 1
+Serpent of the Pass; poor; me field Island*2; me grave Shock*5; do; me field Serpent of the Pass
+Biblioplex Kraken; me field Biblioplex Kraken + Soul Warden; foe field Hill Giant; attack ~ Yes ~ Soul; foe life 16; me hand Soul Warden
+Giant's Skewer; me field Giant's Skewer + Hill Giant; foe field Craw Wurm; do Equip > Hill; clash; me tokens 1; me grave Hill Giant
+Frenzied Fugue; foe field Hill Giant; do > Hill; attack; foe life 17; to foe main; foe field Hill Giant; to main; me field Hill Giant
+Hypothesizzle; me hand Hypothesizzle + Shock; foe field Hill Giant; do Hypo ~ Yes ~ Shock ~ Hill; foe grave Hill Giant; me hand 2
+Skeletal Vampire; do; me tokens 2; do {3}{B}{B} ~ Bat; me tokens 3; do Sacrifice ~ Bat; me tokens 2
+Convenient Target; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Menace
+Convenient Target; me grave Convenient Target; do {2}{R}; me hand Convenient Target
+Figure of Destiny; me field Figure of Destiny; do {RW}{RW}{RW}; Figure of Destiny is 1/1; do {RW}: ; Figure of Destiny is 2/2
+Warp Speed; me lib Forest; me hand Warp Speed + Bojuka Bog; do Warp ~ Forest; me hand Forest; do Bojuka ~ Bob; Bojuka Bog untapped
+Umbilicus; me field Umbilicus; foe field Forest; to foe main ~ No ~ Forest; foe hand Forest; foe life 20; to main ~ Yes; me life 18
+Natural End; foe field Bonesplitter; do > Bonesplitter; me life 23; foe grave Bonesplitter
+Mogis's Marauder; me field Hill Giant; me hand Mogis's Marauder; do ~ Hill; Hill Giant has Haste; Hill Giant has Intimidate
+Chandra, Flame's Fury; me field Chandra, Flame's Fury; foe field Hill Giant; do [−2] > Hill; foe grave Hill Giant; foe life 18
+Pelt Collector; me field Pelt Collector; me hand Hill Giant + Murder; do Hill; Pelt Collector is 2/2; do Murder > Hill; Pelt Collector is 3/3
+The Fugitive Doctor; me grave Shock; me field The Fugitive Doctor; me hand Thraben Inspector; do Thraben; attack ~ Yes ~ Clue ~ Shock; foe life 16; do Shock > Bob; foe life 14; me exile Shock
+Figure of Fable; me field Figure of Fable; do {GW}; Figure of Fable is 2/3; do {1}{GW}{GW}; Figure of Fable is 4/5; do {3}{GW}; Figure of Fable is 7/8
+Diabolic Servitude; me grave Hill Giant; me hand Diabolic Servitude + Murder; do Diabolic ~ Hill; me field Hill Giant; do Murder > Hill; me exile Hill Giant; me hand Diabolic Servitude
+Diabolic Servitude; me grave Hill Giant; me hand Diabolic Servitude + Natural End; do Diabolic ~ Hill; do Natural > Diabolic; me exile Hill Giant
+Ancient Ooze; me field Ancient Ooze + Hill Giant + Serra Angel; Ancient Ooze is 9/9
+Homicide Investigator; me field Homicide Investigator + Soul Warden*2; me hand Murder*2; do Murder > Soul; me tokens 1; do Murder > Soul; me tokens 1
+Sun-Crowned Hunters; me field Sun-Crowned Hunters; me hand Shock; do Shock > Sun ~ Bob; foe life 17
+Magus of the Disk; me field Magus of the Disk + Bonesplitter + Forest; foe field Hill Giant; do {1}; me field Forest; me field Bonesplitter 0; foe grave Hill Giant; me grave Magus of the Disk
+Once and Future; poor; me field Forest*4; me grave Hill Giant + Shock; do > Hill > Shock; me hand 2; me exile Once and Future
+Llanowar Druid; poor; me field Llanowar Druid + Forest; do Forest: Add; do {T}, ; Forest untapped
+Terminal Velocity; me hand Terminal Velocity + Serra Angel; foe field Hill Giant; do ~ Yes ~ Serra; attack; foe life 16; to end; me grave Serra Angel; foe grave Hill Giant
+Thought Devourer; me field Thought Devourer; me hand Forest*7; to foe upkeep ~ Forest ~ Forest ~ Forest ~ Forest; me hand 3
+Razzle-Dazzler; me field Razzle-Dazzler; foe field Hill Giant; me hand Shock*2; do Shock > Bob; do Shock > Bob; Razzle-Dazzler is 2/3; attack; foe life 14
+Ovalchase Daredevil; me grave Ovalchase Daredevil; me hand Ornithopter; do Ornithopter ~ Yes; me hand Ovalchase Daredevil
+Psychic Vortex; me field Psychic Vortex + Forest; to foe main; to main ~ Yes; me hand 2; to end ~ Forest; me hand 0; me grave Forest
+Hollow One; poor; me field Mountain*2; me hand Hollow One + Burning Inquiry + Forest*2
+Hollow One; do Hollow One: Cycling; me hand 1
+Dauthi Warlord; me field Dauthi Warlord; foe field Dauthi Horror; Dauthi Warlord is 2/1
+Snow Villiers; me field Snow Villiers + Hill Giant*2; Snow Villiers is 3/3
+Spellbinder; me field Hill Giant; me hand Spellbinder + Shock; do ~ Yes ~ Shock; do Equip > Hill; attack ~ Shock ~ Bob; foe life 15; me exile Shock
+Chilling Trap; foe field Hill Giant; me field Archaeomancer; do > Hill; Hill Giant is -1/3; me hand 1
+Plan the Heist; me hand Plan the Heist; me lib Shock; do ~ Shock; me hand 3; me grave Shock
+Titan Hunter; me field Titan Hunter; to end; me life 16; to foe main; to end; foe life 16
+Titan Hunter; me field Titan Hunter + Soul Warden; do {1}{B} ~ Soul; me life 24; to end; me life 24
+The Chief Warg; me field The Chief Warg + Craw Wurm; attack; me hand 1; me life 19
+Seraph of the Scales; me field Seraph of the Scales; me hand Murder; do {W}; do {B}; Seraph of the Scales has Vigilance; Seraph of the Scales has Deathtouch; do Murder > Seraph; me tokens 2
+Rally for the Throne; poor; me field Plains*3; do; me tokens 2; me life 22
+Fourth Bridge Prowler; foe field Soul Warden; do ~ Soul ~ Yes; foe grave Soul Warden
+Feral Encounter; me field Hill Giant; foe field Grizzly Bears; me lib Soul Warden; do ~ Soul; me exile Soul Warden; do Soul; to combat ~ Hill ~ Grizzly; foe grave Grizzly Bears
+That Which Was Taken; me field That Which Was Taken + Hill Giant; me hand Murder; do {4} > Hill; Hill Giant has Indestructible; do Murder > Hill; me field Hill Giant
+Murktide Regent; poor; me field Island*2; me grave Shock*4 + Forest; do ~ Shock ~ Shock ~ Shock ~ Shock ~ Forest; Murktide Regent is 7/7
+Moderation; me field Moderation; me hand Shock*2; do Shock > Bob; me hand 2; cannot Shock
+Silverquill Command; me field Hill Giant; me grave Soul Warden; do > +3/+3 & graveyard > Hill > Soul; Hill Giant is 6/6; me field Soul Warden
+Feast of Succession; me field Hill Giant; foe field Craw Wurm; do; me grave Hill Giant; foe grave Craw Wurm; to end; me hand 1
+Powerstone Shard; poor; me field Powerstone Shard*3; do Add; me pool CCC
+Demon of Catastrophes; me field Soul Warden; do ~ Soul; me field Demon of Catastrophes; me grave Soul Warden
+Mazzy, Truesword Paladin; me field Mazzy, Truesword Paladin + Hill Giant; me hand Holy Strength + Murder; do Holy > Hill; attack; foe life 11; do Murder > Hill; me exile Holy Strength; do Holy > Mazzy; Mazzy, Truesword Paladin is 4/6
+Impractical Joke; foe field Seraph of the Sword; do > Seraph; foe grave Seraph of the Sword
+Champions of the Shoal; me field Merfolk Looter; foe field Hill Giant; do ~ Merfolk ~ Hill; me exile Merfolk Looter; Hill Giant tapped; Hill Giant counters STUN 1
+Wings of Hubris; me field Wings of Hubris + Hill Giant; do Equip {1} > Hill; Hill Giant has Flying; do Sacrifice; attack; foe life 17; to end; me grave Hill Giant
+Mistcaller; me field Mistcaller; me grave Hill Giant; me hand Reanimate; do Sacrifice; do Reanimate > Hill; me exile Hill Giant
+Heliod's Punishment; foe field Serra Angel; do > Serra; Heliod's Punishment counters TASK 4; Serra Angel lacks Flying; to foe main; attack; me life 20
+Blood Divination; me field Soul Warden; do ~ Soul; me hand 3; me grave Soul Warden
+Borrowed Time; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
+Workshop Elders; me field Workshop Elders + Gilded Lotus; to combat ~ Gilded ~ Yes; Gilded Lotus is 4/4; Gilded Lotus has Flying

@@ -615,6 +615,7 @@ type receipt struct {
 	life   int   // Phyrexian symbols paid with life
 	from   []Ref // what made it
 	helped []Ref // creatures tapped for convoke
+	delved []Ref // cards exiled for delve
 	snow   int
 	srcs   []string
 	each   [6]int
@@ -695,6 +696,9 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		}
 		if srcs[k].via == "tap" {
 			r.helped = append(r.helped, g.ref(srcs[k].card))
+		}
+		if srcs[k].via == "exile" {
+			r.delved = append(r.delved, g.ref(srcs[k].card))
 		}
 		if a := srcs[k].abil; a != nil && a.P.has("TriggersWhenSpent") {
 			for _, n := range names(a.P["TriggersWhenSpent"]) {
