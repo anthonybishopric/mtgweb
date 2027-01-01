@@ -12,7 +12,7 @@ import (
 // chains of effects.
 
 func (g *Game) conditionOK(rc *rctx, p Params) bool {
-	if p.is("ConditionPlayerTurn") && g.S.Active != rc.you || p.is("ConditionOpponentTurn") && g.S.Active == rc.you || p.is("ConditionFirstCombat") && g.S.Combats > 1 {
+	if p.has("ConditionPlayerTurn") && p.is("ConditionPlayerTurn") != (g.S.Active == rc.you) || p.is("ConditionOpponentTurn") && g.S.Active == rc.you || p.is("ConditionFirstCombat") && g.S.Combats > 1 {
 		return false
 	}
 	if v, ok := p["ConditionPhases"]; ok && !g.inPhases(v) {

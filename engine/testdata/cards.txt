@@ -3702,3 +3702,115 @@ Incendiary Command; foe field Cabal Pit; me hand Incendiary Command + Shock; do 
 Derelict Attic; do Derelict; me hand 2; me life 18
 Faithful Watchdog; do; Faithful Watchdog is 3/3
 Heartwood Crafter; me hand Heartwood Crafter; do; do Soul Tether; me field Heartwood; cannot Soul Tether
+Giott, King of the Dwarves; me field Giott, King of the Dwarves; me hand Bone Saw + Shock; do Bone Saw ~ Yes ~ Shock; me hand 1; me grave Shock
+Symbiote Spider-Man; me field Symbiote Spider-Man; me lib Shock + Forest; attack ~ Shock; me hand Shock; me grave Forest; foe life 18
+Symbiote Spider-Man; me field Hill Giant; me grave Symbiote Spider-Man; do {2}{UB} > Hill Giant; Hill Giant is 4/4; attack; me hand 1; me lib 11
+Captain America, Super-Soldier; do; Captain America, Super-Soldier counters SHIELD 1; Captain America, Super-Soldier lacks Hexproof
+Captain America, Super-Soldier; foe hand Captain America, Super-Soldier; me hand Shock; to foe main; rich; foe do Captain; to main; cannot Shock > Bob
+Golgari Findbroker; me grave Forest; do ~ Forest; me hand Forest
+Curse of Death's Hold; foe field Hill Giant + Llanowar Elves; do > Bob; Hill Giant is 2/2; foe grave Llanowar Elves
+Crystal Chimes; me field Crystal Chimes; me grave Bad Moon + Spirit Loop + Shock; do {3}; me hand 2; me grave Shock
+Second Sunrise; me field Hill Giant; foe field Sol Ring; me grave Craw Wurm; me hand Second Sunrise + Murder + Shatter; do Murder > Hill Giant; do Shatter > Sol Ring; do Second; me field Hill Giant; foe field Sol Ring; me grave Craw Wurm
+Horned Loch-Whale; do; Horned Loch-Whale untapped
+Horned Loch-Whale; to foe main; wait; rich; do; Horned Loch-Whale tapped
+Unquenchable Fury; me field Hill Giant; foe hand Shock*3; do > Hill Giant; attack; foe life 14
+Unquenchable Fury; me field Hill Giant; me hand Unquenchable Fury + Murder; do Unquenchable > Hill Giant; do Murder > Hill Giant; me hand Unquenchable Fury
+Denzilore Fatehold; me field Denzilore Fatehold + Hill Giant + Crystal Ball; do Crystal; Hill Giant is 4/4; Denzilore Fatehold is 4/5
+Thirst for Identity; me hand Thirst for Identity + Hill Giant; do ~ Yes ~ Hill Giant; me hand 3; me grave Hill Giant
+Thirst for Identity; me hand Thirst for Identity + Shock*2; do ~ Shock ~ Shock; me hand 3; me grave Shock 2
+Dream Cache; me hand Dream Cache + Shock*2; do ~ top ~ Shock ~ Shock; me hand 3; me lib 14
+Goblin Rally; do; me tokens 4; Goblin Token is 1/1
+Aeronaut Admiral; me field Aeronaut Admiral + Prodigy's Prototype; Prodigy's Prototype has Flying
+Tribute to Horobi; do; Rat Rogue Token is 1/1; to foe main; to main; foe tokens 2; to foe main; to main; Tribute to Horobi is Creature
+N'Yami-Class Mother Ship; me field N'Yami-Class Mother Ship + Hill Giant; me lib Forest; do Crew ~ Hill Giant; attack ~ Forest; me field Forest; foe life 15
+Vow of Malice; foe field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Intimidate; to foe main; attack; me life 20
+Jeskai Charm; foe field Hill Giant; do > top > Hill Giant; foe lib 16; foe field Hill Giant 0
+Jeskai Charm; do > 4 damage > Bob; foe life 16
+Jeskai Charm; me field Hill Giant; do > lifelink; Hill Giant is 4/4; Hill Giant has Lifelink
+Monumental Corruption; me field Sol Ring*3; do > Ann; me hand 3; me life 17
+Archway Commons; do ~ Yes; Archway Commons tapped
+Archway Commons; do ~ No; me grave Archway Commons
+Zombie Infestation; me field Zombie Infestation; me hand Shock*2; do iscard ~ Shock ~ Shock; Zombie Token is 2/2; me grave Shock 2
+Send in the Pest; foe hand Shock; do; foe grave Shock; Pest Token is 1/1; to foe main; to main; attack; me life 21; foe life 19
+Planar Cleansing; me field Forest + Sol Ring; foe field Hill Giant + Bad Moon; do; foe grave Hill Giant; foe grave Bad Moon; me grave Sol Ring; me field Forest
+Echo, Perceptive Prodigy; me field Echo, Perceptive Prodigy + Fanatical Firebrand; push Firebrand > Bob; do Echo > Firebrand ~ No; pass; foe life 18
+Nimbleclaw Adept; me field Nimbleclaw Adept + Forest + Mountain; do Forest; do Mountain; do Nimbleclaw > Forest & Mountain; Forest untapped; Mountain untapped
+Ring of Kalonia; me field Ring of Kalonia + Giant Spider; do Equip > Giant Spider; Giant Spider has Trample; to foe main; to main; Giant Spider is 3/5
+Yoshimaru, Beloved Companion; me field Yoshimaru, Beloved Companion; do {6} > Yoshimaru; Yoshimaru, Beloved Companion is 4/4
+Bloodfire Dwarf; me field Bloodfire Dwarf; foe field Llanowar Elves + Trygon Predator; do {R}; foe grave Llanowar Elves; Trygon Predator damage 0; me grave Bloodfire Dwarf
+Moonstone, Harsh Mistress; me field Moonstone, Harsh Mistress; me hand Tormenting Voice + Shock; do Tormenting ~ Shock ~ Yes; me exile Shock; do Shock > Bob; foe life 18
+Havengul Laboratory; me field Havengul Laboratory; do {4}; me field Clue Token
+Battlefly Swarm; me field Battlefly Swarm; do {B}; Battlefly Swarm has Deathtouch
+Stab Wound; foe field Hill Giant; do > Hill Giant; Hill Giant is 1/1; to foe main; foe life 18
+Grafted Butcher; me field Phyrexian Rager; do; Phyrexian Rager is 3/3; Phyrexian Rager has Menace; Grafted Butcher is 2/2
+Grafted Butcher; me field Sol Ring; me grave Grafted Butcher; do Grafted ~ Sol Ring; me field Grafted Butcher; me grave Sol Ring
+Vibranium Strike Gauntlets; me field Hill Giant; do ~ Hill Giant; Hill Giant is 6/3; Hill Giant has Trample; attack; me hand 1
+Circle of the Land Druid; me hand Circle of the Land Druid + Shock; me lib Forest; do Circle ~ Yes; me lib 12; do Shock > Circle ~ Forest; me hand Forest
+Loki, Lord of Misrule; me field Loki, Lord of Misrule + Hill Giant + Craw Wurm; do {U} > Craw Wurm; Hill Giant is 6/4; Loki, Lord of Misrule is 6/4; to end; to foe upkeep; Hill Giant is 3/3
+Subjugator Angel; foe field Hill Giant*2; do; Hill Giant tapped
+Comforting Counsel; me field Comforting Counsel + Hill Giant; me hand Chaplain's Blessing; do Chaplain's; Comforting Counsel counters GROWTH 1; Hill Giant is 3/3
+Syphon Flesh; foe field Hill Giant; do; foe grave Hill Giant; me tokens 1
+Syphon Flesh; do; me tokens 0
+Daru Warchief; poor; me field Daru Warchief + Plains; me hand Resolute Reinforcements; do Resolute; Resolute Reinforcements is 2/3; Daru Warchief is 2/3
+Ashe, Princess of Dalmasca; me field Ashe, Princess of Dalmasca; me lib Sol Ring; attack ~ Sol Ring; me hand Sol Ring
+Merrow Harbinger; me lib Bilbo, Luckwearer + Merrow Harbinger; me hand Merrow Harbinger; do ~ Yes ~ Merrow; to foe main; to main; me hand Merrow Harbinger
+Swarm of Rats; me field Swarm of Rats*2 + Undercity Dire Rat; Swarm of Rats is 3/1
+Plea for Guidance; me lib Bad Moon + Spirit Loop; do ~ Bad Moon ~ Spirit Loop; me hand 2
+Drider; me field Drider; attack; Spider Token is 2/1; Spider Token has Menace
+The Revelations of Ezio; me grave Desmond Miles; foe field Hill Giant; attack; rich; cannot The Revelations > Hill Giant; do; to foe main; to main; to foe main; to main ~ Desmond; me field Desmond Miles; Desmond Miles counters P1P1 1
+Pelakka Predation; foe hand Shock + Hill Giant; do Pelakka Predation > Bob ~ Hill Giant; foe grave Hill Giant
+Crack Open; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring; me field Treasure Token
+Dirgur Island Dragon; foe field Dirgur Island Dragon; me hand Murder; do Murder > Dirgur ~ No; foe field Dirgur Island Dragon; me grave Murder
+Dirgur Island Dragon; me field Hill Giant; do Skimming Strike > Hill Giant; Hill Giant tapped; me hand 1
+Veteran Beastrider; me field Veteran Beastrider + Hill Giant; attack; rich; do {2}; Hill Giant is 4/4; to end; to foe upkeep; Hill Giant untapped
+Meltstrider's Resolve; me field Hill Giant; foe field Grizzly Bears; do > Hill Giant ~ Grizzly; foe grave Grizzly Bears; Hill Giant is 3/5
+Thrun, Breaker of Silence; foe field Thrun, Breaker of Silence; me hand Murder + Burst of Strength; cannot Murder > Thrun; can Burst > Thrun; Thrun, Breaker of Silence lacks Indestructible; to foe main; Thrun, Breaker of Silence has Indestructible
+Thrór's Map; me lib Forest; do ~ Forest; me hand Forest
+Thrór's Map; me field Thrór's Map; me hand Shock; do {2} ~ Shock; me hand 1; me grave Shock
+Raze the Effigy; foe field Sol Ring; do > Destroy > Sol Ring; foe grave Sol Ring
+Warmaker Gunship; me field Sol Ring*2; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant
+Azorius Locket; me field Azorius Locket; do acrifice; me hand 2; me grave Azorius Locket
+Myojin of Roaring Blades; do; Myojin of Roaring Blades has Indestructible; do emove > Bob; foe life 13; Myojin of Roaring Blades lacks Indestructible
+Focus the Mind; poor; me field Island*4; me hand Focus the Mind + Opt + Shock; do Opt; do Focus ~ Shock; me hand 4; me grave Shock
+Panther Habit; me field Panther Habit + Hill Giant; me hand Shock; do Equip > Hill Giant; do Shock > Hill Giant; Hill Giant is 5/5; Hill Giant damage 0
+Sight of the Scalelords; me field Sight of the Scalelords + Craw Wurm + Hill Giant; attack; foe life 9; Craw Wurm untapped
+Haunted Library; me field Haunted Library; foe field Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; Spirit Token has Flying
+Holy Cow; do; me life 22
+Gimli's Axe; me field Gimli's Axe + Hill Giant + Sliver Queen; do Equip > Hill Giant; Hill Giant is 6/3; Hill Giant lacks Menace; do Equip > Sliver Queen; Sliver Queen is 10/7; Sliver Queen has Menace
+Maximum Overdrive; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Deathtouch; Hill Giant has Indestructible
+Myr Scrapling; me field Myr Scrapling + Hill Giant; do Myr Scrapling > Hill Giant; Hill Giant is 4/4; me grave Myr Scrapling
+Wren's Run Hydra; do Wren's > 4; Wren's Run Hydra is 4/4
+Meat Locker; foe field Hill Giant; do Meat ~ Hill Giant; Hill Giant tapped; Hill Giant counters STUN 2
+Jor Kadeen, the Prevailer; me field Jor Kadeen, the Prevailer + Hill Giant + Sol Ring*2; me hand Sol Ring; Hill Giant is 3/3; do Sol Ring; Hill Giant is 6/3; Jor Kadeen, the Prevailer is 8/4
+Taunting Kobold; me field Taunting Kobold; foe field Hill Giant; attack ~ Hill Giant; to foe main; to foe end; me life 17
+Deadeye Quartermaster; me lib Bone Saw; do ~ Yes ~ Bone Saw; me hand Bone Saw
+Lothlórien Blade; me field Lothlórien Blade + Hill Giant; foe field Grizzly Bears; do {5} > Hill Giant; attack ~ Grizzly; foe grave Grizzly Bears; foe life 17
+Gorgon Flail; me field Gorgon Flail + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/4; Hill Giant has Deathtouch
+Optimus Prime, Hero; me field Optimus Prime, Hero; me hand Murder; do Murder > Optimus; me field Optimus Prime, Hero; Optimus Prime, Hero is Vehicle
+Optimus Prime, Hero; me field Optimus Prime, Hero; to end; to foe upkeep; Optimus Prime, Hero is 5/9
+Stickytongue Sentinel; me field Sol Ring; do ~ Sol Ring; me hand Sol Ring
+Assault Intercessor; me field Assault Intercessor; foe field Hill Giant; me hand Murder; do Murder > Hill Giant; foe life 18
+Elvish Pioneer; me hand Elvish Pioneer + Forest; do Elvish ~ Forest; Forest tapped
+Raking Claws; me field Hill Giant; do > Hill Giant; attack; foe life 14
+Raking Claws; do Cycling; me hand 1
+Ankle Shanker; me field Ankle Shanker + Hill Giant; attack; Hill Giant has First Strike; Hill Giant has Deathtouch
+The Huntsman's Redemption; me lib Craw Wurm; do; Beast Token is 3/3; to foe main; to main ~ Beast ~ Craw Wurm; me hand 1
+Geth's Summons; me grave Hill Giant; do > Hill Giant; me field Hill Giant
+Travel the Overworld; do; me hand 4
+Ral's Reinforcements; do; me tokens 2; Elemental Token is 1/1
+Surgical Suite; me grave Grizzly Bears; do Surgical ~ Grizzly; me field Grizzly Bears
+Rotwidow Pack; me field Rotwidow Pack; me grave Hill Giant; do {3}{B}{G} ~ Hill Giant; Spider Token is 1/2; foe life 18
+Steal the Show; me grave Shock*3; foe field Hill Giant; do > damage > Hill Giant; foe grave Hill Giant
+Darkness Descends; foe field Hill Giant + Grizzly Bears; do; Hill Giant is 1/1; foe grave Grizzly Bears
+Unstable Molecule Suit; me field Unstable Molecule Suit + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/5; Hill Giant has Indestructible
+Vow of Torment; foe field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Menace; to foe main; attack; me life 20
+Secret Identity; me field Craw Wurm; do > Conceal > Craw Wurm; Craw Wurm is 1/1; Craw Wurm has Hexproof; Craw Wurm is Citizen
+Secret Identity; me field Craw Wurm; do > Reveal > Craw Wurm; Craw Wurm is 3/4; Craw Wurm has Flying; Craw Wurm is Hero
+Chrome Companion; me field Chrome Companion; foe grave Shock; do Chrome > Shock; me life 21; foe lib 16; foe grave 0
+Cave of Temptation; me field Cave of Temptation + Hill Giant; do {4} > Hill Giant; Hill Giant is 5/5; me grave Cave of Temptation
+Eddymurk Crab; do; Eddymurk Crab untapped
+Zealous Display; me field Hill Giant; to foe main; wait; rich; do; Hill Giant is 5/3
+Stolen Vitality; me field Hill Giant; do > Hill Giant; Hill Giant lacks First Strike
+Inspired Skypainter; me field Hill Giant; do; do Maestro's Gift > Hill Giant; me field Hill Giant 2
+Lluwen, Exchange Student; me grave Hill Giant; do; do Pest Friend; me tokens 1; cannot Pest Friend; do xile ~ Hill Giant; do Pest Friend; me tokens 2
+Goblin Glasswright; do; do Craft with Pride; me field Treasure Token
