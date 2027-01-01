@@ -16579,3 +16579,81 @@ Dance of the Skywise; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Gi
 Psychic Theft; foe hand Shock + Hill Giant; do > Bob; foe exile Shock; do Shock > Bob; foe life 18
 Psychic Theft; foe hand Shock + Hill Giant; do > Bob; foe exile Shock; to end; foe hand 2
 Benalish Missionary; me field Benalish Missionary; foe field Hill Giant; to foe main; cannot {1}{W}
+Gouged Zealot; me field Gouged Zealot; foe field Soul Warden; me grave Forest + Shock + Ornithopter + Divination; attack; foe grave Soul Warden
+Gouged Zealot; me field Gouged Zealot; foe field Soul Warden; me grave Forest + Shock + Gilded Lotus; attack; foe field Soul Warden
+Natural Selection; me lib Shock + Forest + Hill Giant; do > Ann ~ Forest ~ Shock ~ Hill ~ No; me lib 18
+MACO Strike Team; me field MACO Strike Team + Hill Giant; foe hand Shock; to foe main; rich; foe do Shock > Hill; me tokens 1; Officer Token tapped
+Hikari, Twilight Guardian; me field Hikari, Twilight Guardian; me hand Kami of Old Stone; do Kami ~ Yes; me exile Hikari, Twilight Guardian; to end; me field Hikari, Twilight Guardian
+Knight of Valor; me field Knight of Valor; foe field Siege Mastodon; clash; Siege Mastodon is 2/4
+Knight of Valor; me field Knight of Valor; do {1}{W}; cannot {1}{W}
+Charging Hooligan; me field Charging Hooligan + Hill Giant; attack; foe life 12; Charging Hooligan lacks Trample
+Torrent of Stone; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Warmth; me field Warmth; foe hand Shock + Ornithopter; to foe main; rich; foe do Ornithopter; me life 20; foe do Shock > Bob; me life 22
+Spinehorn Minotaur; me field Spinehorn Minotaur; me hand Divination; do Divination; Spinehorn Minotaur has Double Strike; attack; foe life 16
+Avid Reclaimer; poor; me field Avid Reclaimer; do Avid; me life 20
+Avid Reclaimer; poor; me field Avid Reclaimer + Nissa, Who Shakes the World; do Avid; me life 22
+Wicked Guardian; me field Siege Mastodon; do ~ Siege ~ Yes; Siege Mastodon damage 2; me hand 1
+Wicked Guardian; do; me hand 0
+Deepfire Elemental; me field Deepfire Elemental; foe field Hill Giant + Ornithopter; do {X} > 4 > Hill; foe grave Hill Giant; do {X} > 0 > Ornithopter; foe grave Ornithopter
+Seasoned Consultant; me field Seasoned Consultant + Hill Giant*2; attack; foe life 11
+Seasoned Consultant; me field Seasoned Consultant + Hill Giant; attack; foe life 16
+Desperate Castaways; me field Desperate Castaways; attack; foe life 20
+Desperate Castaways; me field Desperate Castaways + Gilded Lotus; attack; foe life 18
+Muse Vessel; me field Muse Vessel; foe hand Shock; do {3} > Bob; foe exile Shock; cannot Shock; do {1}; do Shock > Bob; foe life 18
+Mind Maggots; me hand Mind Maggots + Hill Giant*2 + Shock; do Mind ~ Hill ~ Hill; Mind Maggots is 6/6; me hand Shock
+Public Execution; foe field Hill Giant + Craw Wurm; do > Hill; foe grave Hill Giant; Craw Wurm is 4/4
+Candles of Leng; me field Candles of Leng; me grave Shock; me lib Shock; do {4}; me grave Shock 2; me hand 0
+Candles of Leng; me field Candles of Leng; me lib Shock; do {4}; me hand Shock
+Sagittars' Volley; foe field Serra Angel + Birds of Paradise + Hill Giant; do > Serra; foe grave Serra Angel; foe grave Birds of Paradise; Hill Giant damage 0
+Vithian Renegades; foe field Gilded Lotus; do ~ Gilded; foe grave Gilded Lotus
+Jubilant Mascot; me field Jubilant Mascot + Hill Giant + Soul Warden; to foe main; to main; rich; attack; Hill Giant is 3/3
+Surveillance Monitor; me grave Craw Wurm; do ~ Yes ~ Craw; me tokens 1; me exile Craw Wurm
+Surveillance Monitor; do; me tokens 0
+Dementia Bat; me field Dementia Bat; foe hand Shock*3; do {4}{B} > Bob; foe hand 1
+Wing Puncture; me field Hill Giant; foe field Serra Angel; do > Hill > Serra; Serra Angel damage 3
+Incursion Specialist; me field Incursion Specialist; me hand Shock*2; do Shock > Bob; Incursion Specialist is 1/3; do Shock > Bob; Incursion Specialist is 3/3
+Oxidda Scrapmelter; me field Ornithopter; do ~ Ornithopter; me grave Ornithopter
+Jacques le Vert; me field Jacques le Vert + Grizzly Bears + Hill Giant; Jacques le Vert is 3/4; Grizzly Bears is 2/4; Hill Giant is 3/3
+Warden of the Chained; me field Warden of the Chained + Hill Giant; attack; foe life 17
+Warden of the Chained; me field Warden of the Chained*2; attack; foe life 12
+Imperial Lancer; me field Imperial Lancer + Frenzied Raptor; Imperial Lancer has Double Strike
+Imperial Lancer; me field Imperial Lancer; Imperial Lancer lacks Double Strike
+Mind Extraction; me field Hill Giant; foe hand Shock*2 + Divination + Lightning Helix; do > Bob ~ Hill; foe grave Shock 2; foe grave Lightning Helix; foe hand Divination
+Shorecrasher Elemental; me field Shorecrasher Elemental; do {1}; Shorecrasher Elemental is 4/2; do {U}; Shorecrasher Elemental is 2/2; do Turn; Shorecrasher Elemental is 4/4
+Slaughter Cry; me field Hill Giant; do > Hill; Hill Giant is 6/3; Hill Giant has First Strike
+Volcanic Eruption; foe field Mountain*3; do > 2 > Mountain & Mountain; foe grave Mountain 2; foe life 18; me life 18
+Dissension in the Ranks; cannot Dissension
+Indigo Faerie; me field Indigo Faerie; foe field Hill Giant; do {U} > Hill; Hill Giant is red; Hill Giant is blue
+Giantbaiting; do; me tokens 1; Giant Warrior Token is 4/4; attack; foe life 16; to end; me tokens 0
+Giantbaiting; me field Hill Giant*2; do > Yes ~ Hill ~ Hill; me tokens 2
+Icy Prison; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; to foe main; to main ~ No; foe field Hill Giant; me grave Icy Prison
+Icy Prison; me field Forest*3; foe field Hill Giant; do ~ Hill; to foe main; to main ~ Yes; foe exile Hill Giant; me field Icy Prison
+Planeswalker's Favor; me field Planeswalker's Favor + Grizzly Bears; foe hand Hill Giant; do {3}{G} > Bob > Grizzly; Grizzly Bears is 6/6
+Seraph; me field Seraph; foe field Serra Angel; clash; foe grave Serra Angel; to end; me field Serra Angel
+Tephraderm; me field Tephraderm; foe field Hill Giant; clash; foe grave Hill Giant; Tephraderm damage 3
+Tephraderm; me field Tephraderm; foe hand Shock; to foe main; rich; foe do Shock > Tephraderm; foe life 18
+Ichor Explosion; me field Hill Giant; foe field Ogre Resister + Craw Wurm; do ~ Hill; foe grave Ogre Resister; Craw Wurm is 3/1
+Marauding Boneslasher; me field Marauding Boneslasher; foe field Hill Giant; to foe main; clash; me life 17
+Marauding Boneslasher; me field Marauding Boneslasher*2; foe field Hill Giant; to foe main; clash; me life 20
+Puncturing Blow; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Temporal Machinations; foe field Hill Giant; me field Ornithopter; do > Hill; foe hand Hill Giant; me hand 1
+Temporal Machinations; me field Ornithopter; do > Ornithopter; me hand 1
+Synchronized Spellcraft; foe field Hill Giant; me field Soul Warden + Merfolk Looter; do > Hill; foe grave Hill Giant; foe life 18
+Ridged Kusite; me field Ridged Kusite + Hill Giant; me hand Shock; do {1}{B} > Hill; Hill Giant is 4/3; Hill Giant has First Strike; me grave Shock
+Attendant of Vraska; me field Attendant of Vraska + Vraska, Golgari Queen; me hand Murder; do Murder > Attendant; me life 23
+Attendant of Vraska; me field Attendant of Vraska; me hand Murder; do Murder > Attendant; me life 20
+Dirgur Nemesis; do (face down; Dirgur Nemesis is 2/2; to foe main; to main; attack; foe life 18; rich; do Turn; Dirgur Nemesis is 7/6; Dirgur Nemesis has Defender
+Guard Dogs; me field Guard Dogs + Mountain; foe field Hill Giant; to foe main; wait; rich; do {2}{W} > Hill ~ Guard; attack; me life 17
+Guard Dogs; me field Guard Dogs + Goblin Piker; foe field Hill Giant; to foe main; wait; rich; do {2}{W} > Hill ~ Piker; attack; me life 20
+Sip of Hemlock; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 18
+Thumbscrews; me field Thumbscrews; me hand Shock*5; to foe main; to main ~ Bob; foe life 19
+Thumbscrews; me field Thumbscrews; me hand Shock*4; to foe main; to main; foe life 20
+Aysen Bureaucrats; me field Aysen Bureaucrats; foe field Hill Giant + Grizzly Bears; cannot {T} > Hill; do {T} > Grizzly; Grizzly Bears tapped
+Aphetto Vulture; me field Aphetto Vulture; me hand Murder; do Murder > Aphetto ~ Aphetto ~ Yes; me lib 16
+Bastion Mastodon; me field Bastion Mastodon; do {W}; attack; Bastion Mastodon untapped; foe life 16
+Wooden Stake; me field Wooden Stake + Hill Giant; foe field Vampire Nighthawk; do Equip > Hill; Hill Giant is 4/3; clash; foe grave Vampire Nighthawk; me field Hill Giant; foe life 20
+Plague Sliver; me field Plague Sliver; foe field Mindwhip Sliver; to foe main; foe life 19; to main; me life 19
+Scrying Glass; me field Scrying Glass; foe hand Shock*2 + Forest; do {3} > Bob ~ 2 ~ red; me hand 1
+Scrying Glass; me field Scrying Glass; foe hand Shock*2 + Forest; do {3} > Bob ~ 1 ~ red; me hand 0
+Siege of Towers; me field Mountain; do > No > Mountain; Mountain is 3/1; to foe main; Mountain is 3/1
+Trench Stalker; me field Trench Stalker; me hand Divination; do Divination; Trench Stalker has Lifelink; attack; me life 24
