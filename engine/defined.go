@@ -97,7 +97,11 @@ func compileDefined(name string) who {
 		n, props, _ := strings.Cut(n, ".")
 		if f, fl := compileDefined(n), getFilter("Card."+props); f != nil && (props == "" || fl.err == nil) {
 			return func(g *Game, rc *rctx) (out []Ref) {
-				for _, r := range f(g, rc) {
+				of := f(g, rc)
+				if strings.HasSuffix(n, "LKICopy") { // it has left by now
+					of = g.asTheyWere(rc, of)
+				}
+				for _, r := range of {
 					if a := g.attachedTo(r); a != nil && (props == "" || a.K == "c" && g.refMatches(fl, *a, rc)) {
 						out = append(out, *a)
 					}

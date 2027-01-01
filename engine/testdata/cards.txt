@@ -14510,3 +14510,76 @@ Neverending Torment; me hand Neverending Torment + Shock*2; foe lib Hill Giant*3
 Nightscape Battlemage; foe field Hill Giant + Forest; do > No > Yes ~ Forest; foe grave Forest
 Nightscape Battlemage; foe field Hill Giant + Serra Angel; do > Yes > No ~ Hill ~ Serra; foe hand Hill Giant; foe hand Serra Angel
 Noble Heritage; me commander Hill Giant; me field Noble Heritage; do Hill ~ Yes ~ Hill; Hill Giant is 5/5
+Ob Nixilis, Captive Kingpin; me field Ob Nixilis, Captive Kingpin + Prodigal Sorcerer; me lib Forest; do Prodigal > Bob; foe life 19; Ob Nixilis, Captive Kingpin is 5/4; me exile Forest; can Forest
+Ob Nixilis, Captive Kingpin; me field Ob Nixilis, Captive Kingpin; me hand Shock; do Shock > Bob; Ob Nixilis, Captive Kingpin is 4/3
+Okaun, Eye of Chaos; me field Okaun, Eye of Chaos; to combat; me field Okaun, Eye of Chaos
+Ominous Harvest; me hand Ominous Harvest + Shock*2; me field Bear Cub; foe field Grizzly Bears; do Shock > Bear Cub; do Shock > Grizzly; do Ominous > Bob ~ No; foe life 17; foe hand 3
+Ominous Harvest; do > Bob; foe life 19; foe hand 1
+Opal Avenger; me field Opal Avenger; me hand Lava Axe*2; do Lava > Ann; Opal Avenger is Enchantment; do Lava > Ann; Opal Avenger is 3/5
+Orvar, the All-Form; me field Orvar, the All-Form + Hill Giant; me hand Giant Growth; do Giant Growth > Hill ~ Hill; me field Hill Giant 2
+Orvar, the All-Form; me field Orvar, the All-Form + Hill Giant; foe field Serra Angel; me hand Giant Growth; do Giant Growth > Serra; me tokens 0
+Orvar, the All-Form; me field Hill Giant; me hand Orvar, the All-Form; foe hand Mind Rot; to foe main; rich; foe do Mind Rot > Ann ~ Hill; me field Hill Giant 2
+Orzhov Euthanist; foe field Hill Giant; do; foe field Hill Giant
+Orzhov Euthanist; foe field Serra Angel; me hand Orzhov Euthanist + Shock; do Shock > Serra; do Orzhov ~ Serra; foe grave Serra Angel
+Orzhov Pontiff; foe field Bear Cub + Goblin Taskmaster; do ~ get -1/-1; foe grave Goblin Taskmaster; Bear Cub is 1/1; Orzhov Pontiff is 1/1
+Orzhov Pontiff; me field Orzhov Pontiff + Bear Cub; foe field Hill Giant; me hand Murder*2; do Murder > Orzhov ~ Hill; me exile Orzhov Pontiff; do Murder > Hill ~ +1/+1; Bear Cub is 3/3
+Ozai, the Phoenix King; me field Ozai, the Phoenix King; Ozai, the Phoenix King has Haste; Ozai, the Phoenix King has Trample
+Ozai, the Phoenix King; poor; me field Ozai, the Phoenix King + Forest; do Forest; Ozai, the Phoenix King lacks Flying; to combat; me pool R
+Pact Weapon; me field Pact Weapon + Hill Giant; me hand Shock; me lib Lava Axe; do Equip > Hill ~ Shock; attack; me hand Lava Axe; me life 15; foe life 12
+Parallax Dementia; foe field Hill Giant; do > Hill; Parallax Dementia counters FADE 1; to foe main; to main; Parallax Dementia counters FADE 0; to foe main; to main; me grave Parallax Dementia; foe grave Hill Giant
+Pledge of Loyalty; me field Hill Giant + Sol Ring; do > Hill; me field Pledge of Loyalty; Hill Giant is 3/3
+Pledge of Loyalty; me field Hill Giant; me hand Pledge of Loyalty + Shock; do Pledge > Hill; cannot Shock > Hill
+Pramikon, Sky Rampart; me field Hill Giant; do ~ left; attack; foe life 17
+Primal Prayers; me hand Primal Prayers + Bear Cub; do Primal; do Bear; me field Bear Cub
+Primal Prayers; poor; me field Primal Prayers; me hand Bear Cub; cannot Bear
+Prisoner's Dilemma; do ~ silence; foe life 16
+Prisoner's Dilemma; do ~ Snitch; foe life 12
+Prisoner's Dilemma; me hand Shock; me grave Prisoner's Dilemma; do Prisoner's ~ Snitch; foe life 12; me exile Prisoner's Dilemma
+Professor Hojo; me field Professor Hojo + Prodigal Sorcerer; do Prodigal > Professor; me hand 1; me grave Professor Hojo 0
+Rakavolver; do > Yes > No; Rakavolver is 4/4; Rakavolver lacks Flying
+Rakavolver; do > Yes > Yes; Rakavolver is 5/5; Rakavolver has Flying
+Rampaging Geoderm; me field Rampaging Geoderm; attack; foe life 16
+Reality Acid; foe field Hill Giant; do > Hill; to foe main; to main; to foe main; to main; foe field Hill Giant; Reality Acid counters TIME 1; to foe main; to main; me grave Reality Acid; foe grave Hill Giant
+Reckless Waif; me field Reckless Waif; to foe main; Reckless Waif is 3/2
+Reckless Waif; me field Reckless Waif; me hand Shock; do Shock > Bob; to foe main; Reckless Waif is 1/1
+Relic Amulet; me field Relic Amulet; foe field Hill Giant; me hand Shock*3; do Shock > Bob; do Shock > Bob; do Shock > Bob; Relic Amulet counters CHARGE 3; do {2} > Hill; foe grave Hill Giant; Relic Amulet tapped
+Rewrite History; me field Rewrite History + Hill Giant; me hand Shock; me lib Forest; attack; Rewrite History counters PLAN 1; me hand 1
+Rith, Liberated Primeval; me field Rith, Liberated Primeval + Shivan Dragon + Hill Giant; foe hand Murder*2; foe do Murder > Shivan ~ No; me field Shivan Dragon; foe grave Murder; foe do Murder > Hill; me grave Hill Giant
+Rith, Liberated Primeval; me field Rith, Liberated Primeval; foe field Bear Cub; me hand Blaze; do Blaze > 5 > Bear; to end; pass; me tokens 1; Dragon Token is 4/4
+River Song's Diary; me field River Song's Diary; me hand Shock; do Shock > Bob; me exile Shock
+River Song's Diary; me field River Song's Diary; me hand Lava Axe*4; do Lava > Bob; do Lava > Ann; do Lava > Ann; do Lava > Bob; foe life 10; to foe main; to main ~ Lava ~ Bob; foe life 5
+Rod of Absorption; me field Rod of Absorption; me hand Shock + Lava Axe; do Shock > Bob; do Lava > Bob; me exile Lava Axe; do {X} > 1 ~ Shock ~ Bob; foe life 11
+Rune Snag; me hand Shock + Rune Snag; me grave Rune Snag; push Shock > Bob; do Rune > Shock ~ No; foe life 20
+Rushing-Tide Zubera; me field Rushing-Tide Zubera; me hand Lava Axe + Blaze; do Blaze > 4 > Rushing; me hand 4
+Rushing-Tide Zubera; me field Rushing-Tide Zubera; me hand Lightning Strike; do Lightning > Rushing; me hand 0
+Sage of Hours; me field Sage of Hours; me hand Giant Growth; do Giant > Sage; Sage of Hours counters P1P1 1; Sage of Hours is 5/5
+Sauron's Ransom; me lib Forest + Shock + Hill Giant + Murder; do ~ Pile:; me hand 4; me grave Sauron's Ransom
+Scent of Brine; me hand Shock + Scent of Brine + Opt; push Shock > Bob; do Scent > Shock ~ Opt ~ No; foe life 20
+Scorched Ruins; me field Forest*2; do ~ Yes ~ Forest ~ 2; me field Scorched Ruins; me grave Forest 2
+Scorched Ruins; poor; me field Scorched Ruins; do Scorched; me pool CCCC
+Scorned Villager; me field Scorned Villager; to foe main; Scorned Villager is 2/2; Scorned Villager has Vigilance
+Seize the Soul; me field Bear Cub; foe field Hill Giant + Serra Angel + Bird Maiden; cannot Seize > Serra; do Seize > Hill ~ Bear; foe grave Hill Giant; me tokens 1; me exile Seize the Soul
+Shai-Hulud; me field Sol Ring; foe field Pacifism; me lib Forest*3; do ~ Forest; me grave Sol Ring; me field Forest; Shai-Hulud is 12/12
+Sharae of Numbing Depths; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1; me hand 1
+Share the Spoils; me lib Forest; foe lib Shock; do; me exile Forest; foe exile Shock; do Shock > Bob; foe life 18
+Simic Guildmage; me field Simic Guildmage + Hill Giant + Bear Cub; me hand Giant Growth; can {1}{G} > Hill
+Sindbad; me field Sindbad; me lib Shock; do {T}; me grave Shock; me hand 0
+Sindbad; me field Sindbad; me lib Forest; do {T}; me hand Forest
+Skullmulcher; me field Hill Giant + Bear Cub; do ~ Hill ~ Bear; Skullmulcher is 5/5; me hand 2
+Snake Cult Initiation; me field Hill Giant; me hand Snake Cult Initiation*4; do Snake > Hill; do Snake > Hill; do Snake > Hill; do Snake > Hill; attack; me won
+Solitary Hunter; me field Solitary Hunter; to foe main; Solitary Hunter is 5/6
+Solitary Sanctuary; me field Bear Cub; foe field Hill Giant; do ~ Hill ~ Bear; Hill Giant tapped; Bear Cub is 3/3
+Soulblast; me field Hill Giant + Bear Cub; do > Bob; foe life 15; me grave Hill Giant; me grave Bear Cub
+Stand or Fall; me field Stand or Fall + Hill Giant; foe field Bear Cub + Serra Angel; to combat; me field Hill Giant
+Stangg, Echo Warrior; me field Stangg, Echo Warrior + Bonesplitter; do Equip > Stangg; attack; foe life 10; me tokens 2; to foe main; me tokens 0
+Stitcher's Graft; me field Stitcher's Graft + Hill Giant + Bear Cub; do Equip > Hill; Hill Giant is 6/6; do Equip > Bear; me grave Hill Giant; Bear Cub is 5/5
+Stitcher's Graft; me field Stitcher's Graft + Hill Giant; do Equip > Hill; attack; foe life 14; to foe main; to main; Hill Giant tapped
+Stormscape Battlemage; foe field Hill Giant; do > Yes > Yes ~ Hill; me life 23; foe grave Hill Giant
+Sunscape Battlemage; foe field Serra Angel; do > Yes > Yes ~ Serra; foe grave Serra Angel; me hand 2
+Tangled Colony; me field Tangled Colony; me hand Blaze; do Blaze > 5 > Tangled; me tokens 5
+Tar Fiend; me field Hill Giant; foe hand Forest*3; do ~ Hill ~ Bob; Tar Fiend is 6/6; foe hand 2
+Tazri, Stalwart Survivor; me field Tazri, Stalwart Survivor; me lib Hill Giant + Prodigal Sorcerer + Llanowar Elves + Shock*2; do {W}{U} ~ Prodigal; me hand Prodigal Sorcerer; me grave Llanowar Elves; me grave Hill Giant
+Teferi, Who Slows the Sunset; me field Teferi, Who Slows the Sunset; foe field Hill Giant; do +1 ~ Hill; Hill Giant tapped; me life 22
+Teferi, Who Slows the Sunset; me field Teferi, Who Slows the Sunset; me lib Shock + Murder + Forest; do −2 ~ Murder; me hand Murder; me hand 1
+Tempt with Mayhem; me hand Tempt with Mayhem + Shock; push Shock > Bob; do Tempt > Shock ~ No; foe life 16
+Teyo, Geometric Tactician; do; me tokens 1; Wall Token is 0/4; do +1 > Bob; me hand 1; foe hand 1
