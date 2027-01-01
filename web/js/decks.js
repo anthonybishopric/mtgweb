@@ -1,5 +1,6 @@
 // The deck editor, for the adventure and for drafts alike.
 import { api, h, btn, toast } from './util.js';
+import { keyed } from './keys.js';
 import { findAmong } from './think.js';
 import { fetchFaces, face, printed, costPips, hidePreview, previewOn } from './cards.js';
 
@@ -223,12 +224,12 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   draw();
   const page = h('div.sheet.wide.decks', null,
     h('header.bar', null, h('h1', null, title), h('div.buttons', null, ...(tools?.(more) || []),
-      btn(saveText, async () => {
+      keyed(btn(saveText, async () => {
         if (!loose && !find && (sum(deck) < want || exact && sum(deck) > want)) { toast(`A deck needs ${exact ? 'exactly' : 'at least'} ${want} cards`); return; }
         if (command && !leads.length && !find && !loose) { toast('Choose a commander'); return; }
         await store();
         await back(true);
-      }, '.main'),
+      }, '.main'), 'escape'),
       btn('Close without saving', () => { if (!dirty || confirm('Discard your changes?')) { dirty = false; return back(false); } }, '.quiet'))),
     h('div.cols', null, h('section', null, find && h('label', null, 'Name', name), find && faults, command && chief, h('h2', null, 'In your deck, ', size), bars, left), h('section', null, spare, search, wrong, help, right)));
   page.unsaved = () => dirty; // see router.js

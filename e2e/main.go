@@ -588,6 +588,11 @@ func replay() {
 	fmt.Println("watched a replay:", js(title))
 }
 
+// press presses a key on the page.
+func press(key string) {
+	js(fmt.Sprintf(`dispatchEvent(new KeyboardEvent('keydown',{key:%q}));1`, key))
+}
+
 func adventure(where string) {
 	wait(`document.querySelector('.home')?.textContent.includes('Import from Forge')`)
 	shot("home-adventure")
@@ -610,10 +615,27 @@ func adventure(where string) {
 	hear()
 	time.Sleep(1500 * time.Millisecond)
 	shot("map")
-	click("Quests")
+	// Forge's keys: a large map, the deck, the items, the quests, the way back, and the menu.
+	press("m")
+	wait(`document.querySelector('.mini.large')`)
+	time.Sleep(300 * time.Millisecond)
+	shot("map-large")
+	press("Escape")
+	wait(`!document.querySelector('.mini.large')`)
+	for key, page := range map[string]string{"e": "deck", "i": "items"} {
+		press(key)
+		at("/adventure/"+page, `document.querySelector('[data-key=escape]')`)
+		press("Escape")
+		at("/adventure", `document.querySelector('.world')`)
+	}
+	press("Escape")
+	at("/", `document.querySelector('.home')`)
+	click("Continue your adventure")
+	at("/adventure", `document.querySelector('.world')`)
+	press("q")
 	at("/adventure/quests", `document.querySelector('.thing.worn')`)
 	shot("quests")
-	click("Back")
+	press("Escape")
 	at("/adventure", `document.querySelector('.world')`)
 	time.Sleep(500 * time.Millisecond)
 	// The pictures are there: the heroes' and the scenery's. A build that could not fetch them has none.
@@ -1218,6 +1240,33 @@ func sky() {
 	fmt.Println("night fell")
 }
 
+// crowned plays a deck with many ways to become the monarch until somebody is.
+func crowned() {
+	click("60-card constructed")
+	at("/sixty", `document.querySelector('.past button')`)
+	click("Import a deck")
+	wait(`document.querySelector('#list')`)
+	js(`document.querySelector('#list').value="4 Palace Sentinels\n4 Palace Jailer\n4 Court of Grace\n4 Throne Warden\n4 Elite Vanguard\n40 Plains"`)
+	click("Import")
+	wait(`document.querySelector('.brew select')`)
+	click("Play")
+	at("/game/", `document.querySelector('.prompt')`)
+	for range 1500 {
+		if t := js(move); strings.HasPrefix(t, "OVER") {
+			fail("the game was over without a monarch")
+		}
+		if js(`/monarch/.test(document.querySelector('.banner')?.textContent)`) == "true" {
+			shot("crown-banner")
+			break
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	wait(`[...document.querySelectorAll('.log li')].some(x=>/becomes the monarch/.test(x.textContent))&&document.querySelectorAll('.player .crown:not([hidden])').length===1`)
+	time.Sleep(1500 * time.Millisecond)
+	shot("crown")
+	fmt.Println("there is a monarch")
+}
+
 // wide looks at a table with more on it than fits.
 func wide() {
 	js(`window.unwiden=(()=>{const p=JSON.parse;JSON.parse=(...a)=>{const r=p(...a);const s=r?.view?.state;if(s&&!r.ai){const me=r.view.you,c=s.cards.find(c=>c.def&&c.own===me&&c.zone===6||c.def&&c.own===me);for(let i=0;i<24;i++){const id=s.cards.length;s.cards.push({...c,id,zone:3,ctl:me,tok:true,tap:i%3===0});s.field.push(id);r.view.now[id]={types:['Creature'],p:2,t:2,kw:[]}}}return r};return()=>{JSON.parse=p}})()`)
@@ -1761,6 +1810,8 @@ func main() {
 	switch flag.Arg(0) {
 	case "adventure":
 		adventure(where)
+	case "crown":
+		crowned()
 	case "world":
 		world(addr, where)
 	case "floors":

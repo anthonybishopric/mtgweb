@@ -2,6 +2,7 @@
 import { api, h, btn, toast, dialog, guard, setting, setSetting } from './util.js';
 import { fetchFaces, face, hidePreview } from './cards.js';
 import { BASICS, byCost, line, sifter, syntaxHelp } from './decks.js';
+import { keyed } from './keys.js';
 import { back } from './router.js';
 import { deliberate } from './shop.js';
 
@@ -76,7 +77,7 @@ export async function collection({ screen }) {
   }
   draw();
   screen(h('div.sheet.wide.collection', null,
-    h('header.bar', null, h('h1', null, 'Your cards'), purse, btn('Back', () => back('/adventure'), '.quiet')),
+    h('header.bar', null, h('h1', null, 'Your cards'), purse, keyed(btn('Back', () => back('/adventure'), '.quiet'), 'escape')),
     h('div.look', null, search, which), wrong, syntaxHelp(q => { search.value = query = q; draw(); search.focus(); }), shown, list,
     h('footer.till', null, h('div', null, total, note), h('div.buttons', null, clear, sell))));
 }

@@ -1,5 +1,6 @@
 // Quests: what they have to say, the line about the one that is followed, and the log of them.
 import { h, api, btn } from './util.js';
+import { keyed } from './keys.js';
 
 const DYES = { red: '#ff6b5e', green: '#7fd67f', blue: '#7db7ff', cyan: '#6fe0e0', magenta: '#ff8ae0', purple: '#c99bff', violet: '#c99bff', yellow: '#ffe066', gold: '#ffd75e', orange: '#ffab5e', gray: '#a9b3b8', grey: '#a9b3b8', white: '#fff', black: '#a9b3b8' };
 const MARK = /\{(\/|[A-Za-z]+)(?:=([^{}]*))?\}|\[(\*|\/|i|[A-Z]+|)\]/g;
@@ -73,7 +74,7 @@ export async function questLog({ screen }, back, toEvent) {
     h('div.buttons', null, !q.track && btn('Follow', () => act({ do: 'track', n: q.n }), '.main'),
       !q.story && btn('Abandon', () => confirm(`Abandon ${q.name}? The place that gave it to you will think less of you.`) && act({ do: 'abandon', n: q.n }), '.quiet')));
   function draw(quests) {
-    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Quests'), btn('Back', back, '.quiet')),
+    screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Quests'), keyed(btn('Back', back, '.quiet'), 'escape')),
       contest && h('section', null, h('p', null, `You have entered a ${contest.kind === 'sealed' ? 'sealed tournament' : 'draft'}${contest.inn ? ` in ${contest.inn}` : ''}.`), h('div.buttons', null, btn('Go to your event', toEvent, '.main'))),
       quests.length ? h('p.muted', null, 'The one that you follow has an arrow on the map, if it is known where to go.') : h('p', null, 'Nothing to do right now. Look for a board with a “!” in towns.'),
       h('div.things', null, ...quests.map(show))));

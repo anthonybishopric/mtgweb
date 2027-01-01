@@ -1,6 +1,7 @@
 // The screens, and the addresses they are at.
 import { h, api, btn, guard, toast, dialog, ago } from './util.js';
 import { fetchFaces, face, cardButton, symbols } from './cards.js';
+import { keyed } from './keys.js';
 import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
 import { brews } from './brews.js';
@@ -195,7 +196,7 @@ async function world({ screen, title }) {
   title(w.title);
   const url = `${location.origin}/world/${w.code}`, link = h('input', { id: 'link', readOnly: true, value: url, onfocus: () => link.select() });
   const enter = (e, what, name, can) => unless(btn(what, async () => { await api('adventure/realm', { do: 'join', lobby: e.lobby, with: name }); await go('/friend/' + e.lobby); }, name === 'gold' ? '.main' : ''), !can);
-  screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, w.title), btn('To the map', () => leave('/adventure'), '.quiet')),
+  screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, w.title), keyed(btn('To the map', () => leave('/adventure'), '.quiet'), 'escape')),
     h('p.muted', null, SHARING),
     w.full ? h('p', null, 'This world is full.') : h('section.invite', null, h('label', { htmlFor: 'link' }, 'Whoever has this link can join'), h('div.buttons', null, link,
       btn('Copy link', async () => { try { await navigator.clipboard.writeText(url); toast('Copied the link'); } catch { link.focus(); throw new Error('copy the selected link yourself'); } }, '.main'),
@@ -241,7 +242,7 @@ async function newAdventure({ screen, title }, code) {
     h('div.buttons', null, btn('Set out', async () => {
       await api('adventure/new', { ...pick, realm: world?.code });
       await go(pick.share ? '/adventure/world' : '/adventure', { replace: true });
-    }, '.main'), !world && btn('Import from Forge instead', () => go('/adventure/import'), '.quiet'), btn('Back', () => leave('/'), '.quiet'))));
+    }, '.main'), !world && btn('Import from Forge instead', () => go('/adventure/import'), '.quiet'), keyed(btn('Back', () => leave('/'), '.quiet'), 'escape'))));
 }
 
 /** Sends a saved game of Forge. With keep, it becomes the player's adventure; without, this only tells what would come of it. */
@@ -282,7 +283,7 @@ async function importAdventure({ screen }) {
     h('label', { htmlFor: 'save' }, 'A saved game (.sav)'), input,
     h('details', null, h('summary', null, 'Where Forge keeps them'), h('dl', null, ...path('Mac', '~/Library/Application Support/Forge/adventure'), ...path('Windows', '%APPDATA%\\Forge\\adventure'), ...path('Linux', '~/.forge/adventure')),
       h('p.muted', null, 'There is a folder for each world, such as Shandalar. On a Mac, press Shift-Command-G in the file dialog to go there.')),
-    result, h('div.buttons', null, btn('Back', () => leave('/'), '.quiet'))));
+    result, h('div.buttons', null, keyed(btn('Back', () => leave('/'), '.quiet'), 'escape'))));
 }
 
 async function map({ screen, onLeave }) {
@@ -417,7 +418,7 @@ async function stall({ screen, title }, id) {
     title(x.name);
     const inside = x.closed ? [h('p', null, 'It is closed.')] : await PAGES[x.kind](save, x);
     screen(h('div.sheet.wide', null,
-      h('header.bar', null, h('h1', null, x.name), h('span', null, `${gold(save.gold)} · ${shards(save.shards || 0)} · ${save.life}/${save.max} life`), !x.field && btn(`Back to ${x.place}`, () => leave('/adventure'), '.quiet')),
+      h('header.bar', null, h('h1', null, x.name), h('span', null, `${gold(save.gold)} · ${shards(save.shards || 0)} · ${save.life}/${save.max} life`), !x.field && keyed(btn(`Back to ${x.place}`, () => leave('/adventure'), '.quiet'), 'escape')),
       ...inside));
   }
   const first = await send({ do: 'look' });
@@ -453,7 +454,7 @@ async function contest({ screen, title }) {
     over: () => [h('p', null, `It is over. You won ${wins}.`), h('div.buttons', null, btn('Take your prizes', prizes, '.main'))],
     left: () => [h('p', null, 'You gave up your seat, so there are no prizes.'), h('div.buttons', null, btn('All right', prizes, '.main'))],
   }[v.stage]();
-  screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, contestName(v)), btn('Back to the adventure', () => leave('/adventure'), '.quiet')), ...body));
+  screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, contestName(v)), keyed(btn('Back to the adventure', () => leave('/adventure'), '.quiet'), 'escape')), ...body));
 }
 
 // ---- items
@@ -484,7 +485,7 @@ async function items({ screen }, up) {
       a.talks && btn('Use', async () => { await api('adventure/items', { do: 'use', id: a.id }); await leave(up); }, '.main'),
       a.broken && unless(btn(`Repair for ${a.repair} gold`, () => act({ do: 'repair', id: a.id }), '.main'), a.repair > save.gold));
     screen(h('div.sheet.wide', null,
-      h('header.bar', null, h('h1', null, 'Items'), h('span', null, `${save.gold} gold · ${save.shards || 0} shards`), btn('Back', () => leave(up), '.quiet')),
+      h('header.bar', null, h('h1', null, 'Items'), h('span', null, `${save.gold} gold · ${save.shards || 0} shards`), keyed(btn('Back', () => leave(up), '.quiet'), 'escape')),
       out.items.length ? null : h('p', null, 'Nothing yet. Shops in towns sell items, and some enemies carry them.'),
       worn.length > 0 && h('h2', null, deck ? `Worn${deck}` : 'Worn'), worn.length > 0 && h('div.things', null, ...worn.map(show)),
       rest.length > 0 && h('h2', null, 'In your bag'), rest.length > 0 && h('div.things', null, ...rest.map(show)),

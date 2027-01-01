@@ -1,7 +1,8 @@
 // The inside of a dungeon or castle. As on the world map, the browser moves everybody,
 // and the server decides what comes of walking into something.
 import { h, api, guard, toast, calm } from './util.js';
-import { deckButton, guise, loadArt, loadTiles, image, figure, spoils, DYE } from './map.js';
+import { keyed } from './keys.js';
+import { deckButton, large, guise, loadArt, loadTiles, image, figure, spoils, DYE } from './map.js';
 import { rich, talk, tracker } from './quests.js';
 import { T, ground, over, route } from './way.js';
 import { paint, posts, board, SIGNS } from './floor.js';
@@ -25,9 +26,9 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   const name = h('div.floorname', { role: 'status' }), now = tracker(() => away(onQuests));
   root.replaceChildren(h('div.over.under', null, canvas,
     h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards),
-      deckButton(save, () => away(() => onDeck())), h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => away(onQuests) }, 'Quests'), inn,
-      h('button', { type: 'button', title: 'Go back to the world map', onclick: () => leave() }, 'Leave'), h('button', { type: 'button', onclick: () => away(onMenu) }, 'Menu'), now),
-    mini, name, knacks, speech));
+      keyed(deckButton(save, () => away(() => onDeck())), 'e'), keyed(h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'), 'i'), keyed(h('button', { type: 'button', onclick: () => away(onQuests) }, 'Quests'), 'q'), inn,
+      keyed(h('button', { type: 'button', title: 'Go back to the world map', onclick: () => leave() }, 'Leave'), 'f4'), keyed(h('button', { type: 'button', onclick: () => away(onMenu) }, 'Menu'), 'escape'), now),
+    mini, large(mini), name, knacks, speech));
   const c = canvas.getContext('2d'), m = mini.getContext('2d');
 
   // --- the floor

@@ -1,6 +1,7 @@
 // The overworld: a canvas that scrolls over the generated map. The browser moves
 // the hero and the enemies; the server is told where the hero got to and decides
 // which enemies exist, what a duel is against, and what it pays.
+import { keyed } from './keys.js';
 import { rich, talk, tracker } from './quests.js';
 import { h, api, guard, toast, dialog, calm } from './util.js';
 
@@ -63,6 +64,9 @@ export const mix = (x, y, s) => { let n = Math.imul(x * 73856093 ^ y * 19349663 
 export const deckName = save => save.decks ? save.decks[save.pick || 0].name : 'First deck';
 
 /** The button that leads to the decks, with the one in use. */
+/** The button that makes the small map large, and small again. */
+export const large = mini => keyed(h('button.larger', { type: 'button', title: 'Larger map', 'aria-label': 'Larger map', onclick: e => { e.currentTarget.classList.toggle('on', mini.classList.toggle('large')); e.currentTarget.blur(); } }, '⤢'), 'm');
+
 export function deckButton(save, onclick) {
   const want = save.mode === 'Commander' ? 100 : 40, n = (save.deck?.length || 0) + (save.leads?.length || 0), short = n < want;
   return h('button.deckname' + (short ? '.short' : ''), { type: 'button', title: `Your decks. You play with ${deckName(save)}`, 'aria-label': `Decks. In use: ${deckName(save)}, ${n} cards`, onclick }, 'Deck', h('small', null, short ? `${deckName(save)} (${n} of ${want})` : deckName(save)));
@@ -94,11 +98,11 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
   const magic = {}; // when what was used wears off
   const under = kind => (magic[kind] || 0) > performance.now();
   const speech = h('div.speech', { hidden: true, role: 'dialog', 'aria-label': 'Conversation' }), task = tracker(() => leave(onQuests));
-  const enter = h('button.main.enter', { type: 'button', hidden: true, onclick: () => visit() });
+  const enter = keyed(h('button.main.enter', { type: 'button', hidden: true, onclick: () => visit() }), 'enter');
   root.replaceChildren(h('div.over', null, canvas,
     h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards), h('span.stat', null, 'Wins ', wins),
-      deckButton(save, () => leave(onDeck)), h('button', { type: 'button', onclick: () => leave(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => leave(onQuests) }, 'Quests'), save.realm && h('button', { type: 'button', onclick: () => leave(onWorldPage) }, 'Players'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu'), task),
-    mini, knacks, enter, speech));
+      keyed(deckButton(save, () => leave(onDeck)), 'e'), keyed(h('button', { type: 'button', onclick: () => leave(onItems) }, 'Items'), 'i'), keyed(h('button', { type: 'button', onclick: () => leave(onQuests) }, 'Quests'), 'q'), save.realm && h('button', { type: 'button', onclick: () => leave(onWorldPage) }, 'Players'), keyed(h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu'), 'escape'), task),
+    mini, large(mini), knacks, enter, speech));
   const c = canvas.getContext('2d');
   // A tile is the number of its land, with marks if the world is from Forge; see adventure/forge/world.go.
   const LAND = 7, ROAD = 8, SOLID = 16;
@@ -324,7 +328,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
     if (p !== near) {
       near = p;
       enter.hidden = !p;
-      if (p) enter.textContent = `Enter ${p.name}` + (matchMedia('(hover: hover)').matches ? ' (E)' : '');
+      if (p) enter.textContent = `Enter ${p.name}`;
     }
   }
 
@@ -451,8 +455,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
   const down = e => {
     if (!speech.hidden || document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey) return;
     const k = KEY[e.key] || KEY[e.key.toLowerCase()];
-    if (k) { held.add(k); e.preventDefault(); } else if (e.key.toLowerCase() === 'e') visit();
-    else if (world.knacks?.[+e.key - 1]) use(world.knacks[+e.key - 1]);
+    if (k) { held.add(k); e.preventDefault(); } else if (world.knacks?.[+e.key - 1]) use(world.knacks[+e.key - 1]);
   };
   const up = e => held.delete(KEY[e.key] || KEY[e.key.toLowerCase()]);
   const blur = () => held.clear();
