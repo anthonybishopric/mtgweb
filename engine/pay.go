@@ -1507,6 +1507,20 @@ func (g *Game) canPay(p, src int, c Cost, sp *spend) bool {
 	return len(g.affordable(p, m, g.sparing(p, src, c, m, g.manaSources(p, ternary(c.Tap, src, -1), sp)))) > 0
 }
 
+// drawers are who draws the cards of a cost: most often who pays it, but "have
+// target opponent draw three cards" is a cost as well.
+func (g *Game) drawers(rc *rctx, who string) []Ref {
+	switch who, _ = strings.CutPrefix(who, "Player."); {
+	case rc.it == nil || who == "" || who == "You":
+		return []Ref{PlayerRef(rc.you)}
+	case who == "Activator":
+		return []Ref{PlayerRef(rc.it.Ctrl)}
+	case who == "targetedBy":
+		return targets(rc, rc.part, "p")
+	}
+	return g.defined(rc, who)
+}
+
 // sparing leaves out the sources of mana that have to stay untapped because
 // tapping them for themselves is another part of the cost, if it can be paid so.
 func (g *Game) sparing(p, src int, c Cost, m ManaCost, srcs []manaSource) []manaSource {
@@ -1630,7 +1644,9 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 				paid = append(paid, g.ref(id))
 			}
 		case "Draw":
-			g.draw(p, n)
+			for _, r := range g.drawers(rc, part.Filter) {
+				g.draw(r.I, n)
+			}
 		case "GainLife":
 			g.gainLife(g.pickFoe(p, "Who gains the life?", g.ref(src)), n)
 		case "DamageYou":

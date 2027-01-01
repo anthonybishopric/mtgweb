@@ -1697,6 +1697,14 @@ func costText(s string) string {
 			} else if name == "Discard" && len(f) > 1 && f[1] == "Random" {
 				f[1], verb = "card", verb+" at random"
 			}
+			if name == "Draw" && len(f) > 1 {
+				switch f[1] { // who pays isn't who draws
+				case "Player.Activator":
+					verb = "let its controller draw $n card"
+				case "Player.targetedBy":
+					verb = "let the target opponent draw $n card"
+				}
+			}
 			if name == "SubCounter" && len(f) > 2 && strings.Contains(f[2], "/") {
 				_, who, _ := strings.Cut(f[2], "/")
 				verb += " from " + ternary(strings.HasPrefix(who, "a "), who, "a "+who)
