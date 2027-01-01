@@ -5532,4 +5532,80 @@ Flamekin Bladewhirl; poor; me field Mountain; me hand Flamekin Bladewhirl*2; do 
 Flamekin Bladewhirl; poor; me field Mountain*3; me hand Flamekin Bladewhirl; cannot Flamekin Bladewhirl
 Flamekin Bladewhirl; poor; me field Mountain*4; me hand Flamekin Bladewhirl; do Flamekin Bladewhirl; me field Flamekin Bladewhirl
 Smokebraider; poor; me field Smokebraider; me hand Smokebraider; do Smokebraider; me field Smokebraider 2
-Tato Farmer; me field Tato Farmer; me hand Forest; me lib Plains + Shock; do Forest ~ Yes; to foe upkeep; to upkeep; to main; pass; me life 19; do Tato Farmer: > Plains; me field Plains; Plains tapped
+Tato Farmer; me field Tato Farmer; me hand Forest; me lib Plains + Shock; do Forest ~ Yes; to foe upkeep; to upkeep; to main; me life 19; do Tato Farmer: > Plains; me field Plains; Plains tapped
+Tato Farmer; me field Tato Farmer; me hand Forest; me lib Plains + Shock; do Forest ~ Yes; to foe upkeep; to upkeep; to main; me life 19; do Tato Farmer: > Plains; me field Plains; Plains tapped
+Angel of Suffering; me field Angel of Suffering; me hand Shock; do Shock > Ann; me life 20; me lib 11
+Angel of Suffering; me field Angel of Suffering; me hand Lava Axe*2; do Lava Axe > Ann; do Lava Axe > Ann; me life 20; me lib 0
+Gimli's Reckless Might; me field Gimli's Reckless Might + Craw Wurm + Hill Giant; foe field Grizzly Bears; attack ~ Craw ~ Grizzly; foe grave Grizzly Bears; Craw Wurm damage 2; foe life 11
+Gimli's Reckless Might; me field Gimli's Reckless Might; me hand Hill Giant; do Hill Giant; attack; foe life 17
+Urza, Chief Artificer; me field Urza, Chief Artificer + Ornithopter; Ornithopter has Menace; to end; pass; me tokens 1; to foe upkeep; me tokens 1
+Urza, Chief Artificer; poor; me field Ornithopter*3 + Plains + Island + Swamp; do; me field Urza, Chief Artificer
+Satsuki, the Living Lore; me field Satsuki, the Living Lore; me hand Song of Freyalise + Murder; do Song of Freyalise; do Satsuki, the Living Lore:; Song of Freyalise counters LORE 2; do Murder > Satsuki ~ Return target Saga or ~ Song; me hand 1
+Sunken Palace; poor; me field Sunken Palace + Island*2 + Mountain; me grave Plains*7; me hand Shock; cannot X
+Hammerhead Tyrant; me field Hammerhead Tyrant; foe field Hill Giant + Serra Angel; me hand Divination; do Divination ~ nothing; foe field Hill Giant; foe field Serra Angel
+Hammerhead Tyrant; me field Hammerhead Tyrant; foe field Grizzly Bears + Serra Angel; me hand Divination; do Divination ~ Grizzly; foe hand 1; foe field Serra Angel
+Triple Triad; me field Triple Triad; me lib Serra Angel; foe lib Hill Giant + Mountain; to foe upkeep; to upkeep; to main; foe exile Hill Giant; do Serra Angel; do Hill Giant; me field Hill Giant
+Battle Mastery; me field Hill Giant; do > Hill; attack; foe life 14
+Kiora Bests the Sea God; foe field Hill Giant + Plains; do; me tokens 1; to foe upkeep; to upkeep; to main; Hill Giant tapped; Plains untapped; to foe main; Hill Giant tapped; to upkeep; to main ~ Hill; me field Hill Giant; Hill Giant untapped; me grave Kiora Bests the Sea God
+Polymorphist's Jest; foe field Serra Angel + Darksteel Myr; me hand Polymorphist's Jest + Giant Growth; do Giant Growth > Serra; do Polymorphist's Jest > Bob; Serra Angel is 4/4; Serra Angel lacks Flying; Darksteel Myr is 1/1; Darksteel Myr lacks Indestructible; to foe upkeep; Serra Angel is 4/4; Serra Angel has Flying
+Malleable Impostor; foe field Hill Giant; do ~ Yes ~ Hill; Malleable Impostor is 3/3; Malleable Impostor has Flying
+Malleable Impostor; me field Hill Giant; do; me grave Malleable Impostor
+Angelic Skirmisher; me field Angelic Skirmisher; attack ~ Lifelink; me life 24
+Sothera, the Supervoid; me field Sothera, the Supervoid + Grizzly Bears; foe field Hill Giant; me hand Murder; do Murder > Grizzly; foe exile Hill Giant; to end; pass; me field Hill Giant; Hill Giant is 5/5; me grave Sothera, the Supervoid
+Sothera, the Supervoid; me field Sothera, the Supervoid + Grizzly Bears; foe field Hill Giant*2; me hand Murder; do Murder > Grizzly; foe exile Hill Giant; foe field Hill Giant; to end; pass; me grave Sothera, the Supervoid; me field Hill Giant
+Ugin's Mastery; me field Ugin's Mastery; me hand Ornithopter + Hill Giant; do Hill Giant; me lib 15; do Ornithopter; me lib 14
+Displaced Dinosaurs; me field Displaced Dinosaurs; me hand Sol Ring + Grizzly Bears; do Sol Ring; Sol Ring is 7/7; do Grizzly Bears; Grizzly Bears is 2/2
+Bloodsoaked Champion; me grave Bloodsoaked Champion; cannot Bloodsoaked
+Bloodsoaked Champion; me grave Bloodsoaked Champion; me field Hill Giant; attack; rich; do Bloodsoaked Champion:; me field Bloodsoaked Champion
+Glacierwood Siege; me hand Glacierwood Siege + Shock; do Glacierwood Siege ~ Temur; do Shock > Bob ~ Bob; foe lib 11
+Glacierwood Siege; me grave Forest; do Glacierwood Siege ~ Sultai; do Forest; me field Forest
+Glacierwood Siege; me field Glacierwood Siege; me hand Shock; me grave Forest; cannot Forest; do Shock > Bob; foe lib 15
+Obelisk Spider; me field Obelisk Spider; me hand Grim Affliction; foe field Serra Angel; do Grim Affliction > Serra ~ Nobody; foe life 19; me life 21
+Cleaver Skaab; me field Cleaver Skaab + Walking Corpse; do Cleaver Skaab:; me tokens 2; me grave Walking Corpse; Walking Corpse is 2/2
+Of Herbs and Stewed Rabbit; do; me tokens 1; to foe upkeep; to upkeep; to main; me tokens 2; me hand 2; to foe upkeep; to upkeep; to main; me tokens 4
+Bonus Round; me hand Bonus Round + Shock; foe hand Shock; do Bonus Round; do Shock > Bob ~ Bob; foe life 16; foe do Shock > Ann ~ Ann; me life 16
+Ancestral Anger; me field Grizzly Bears; me grave Ancestral Anger*2; me hand Ancestral Anger; do Ancestral Anger > Grizzly; Grizzly Bears is 5/2; Grizzly Bears has Trample; me hand 1
+Pyre of Heroes; me field Pyre of Heroes + Grizzly Bears; me lib Trained Armodon + Hill Giant + Werebear + Bear Cub + Forest Bear; do Pyre of Heroes:; me field Trained Armodon 0
+Towering Titan; me field Hill Giant + Wall of Stone; me hand Towering Titan; do Towering Titan; Towering Titan is 11/11; do Towering Titan:; Hill Giant has Trample; Towering Titan is 11/11
+Titan of Littjara; me field Hill Giant*2; do ~ Giant ~ Yes; me hand 1; me grave Darksteel Relic
+Fumulus, the Infestation; me field Fumulus, the Infestation + Grizzly Bears; me hand Village Rites; do Village Rites > Grizzly; me tokens 1; me hand 2
+Fumulus, the Infestation; me field Fumulus, the Infestation; attack; foe life 17; me life 21
+Kishla Village; do; Kishla Village tapped
+Kishla Village; me field Swamp; do; Kishla Village untapped
+Marisi, Breaker of the Coil; me field Marisi, Breaker of the Coil; foe hand Shock; to combat; wait; cannot Shock
+Quick Sliver; me field Quick Sliver; me hand Muscle Sliver; to foe main; rich; wait; do Muscle Sliver; me field Muscle Sliver
+Camaraderie; me field Hill Giant*2; do; me life 22; me hand 2; Hill Giant is 4/4
+Stadium Headliner; me field Stadium Headliner + Hill Giant; foe field Serra Angel; do Stadium Headliner: > Serra; Serra Angel damage 1
+Rhonas the Indomitable; me field Rhonas the Indomitable + Hill Giant; attack; foe life 17; rich; do Rhonas the Indomitable: > Hill; Hill Giant is 5/3
+Rhonas the Indomitable; me field Rhonas the Indomitable + Craw Wurm; attack; foe life 9
+Price of Fame; poor; me field Swamp*2; foe field Isamaru, Hound of Konda + Hill Giant; do > Isamaru; foe grave Isamaru, Hound of Konda
+Price of Fame; poor; me field Swamp*2; foe field Hill Giant; cannot Price
+Octomancer; me field Octomancer; me hand Raise the Alarm; do Raise the Alarm; to end ~ Soldier; pass; me tokens 3
+Endless Evil; me field Serra Angel; do > Serra; to foe upkeep; to upkeep; to main; me tokens 1; me field Serra Angel 2
+Endless Evil; me field Serra Angel; me hand Endless Evil + Murder; do Endless Evil > Serra; do Murder > Serra; me hand 0
+Shanid, Sleepers' Scourge; me field Shanid, Sleepers' Scourge; me hand Isamaru, Hound of Konda; do Isamaru; me hand 1; me life 19; Isamaru, Hound of Konda has Menace
+Crawling Infestation; me field Crawling Infestation; me lib Hill Giant*3; to foe upkeep; to upkeep; to draw ~ Yes; me grave Hill Giant 2; me tokens 1
+Trail of Crumbs; me hand Trail of Crumbs; me lib Plains*2; do; me tokens 1; do Food Token: ~ Yes ~ Plains; me hand 1; me life 23
+Stolen Strategy; me field Stolen Strategy; foe lib Hill Giant + Plains; to foe upkeep; to upkeep; to main; foe exile Hill Giant; rich; do Hill Giant; me field Hill Giant
+Wakka, Devoted Guardian; me field Wakka, Devoted Guardian + Hill Giant; foe field Sol Ring; attack ~ Sol; foe grave Sol Ring; Wakka, Devoted Guardian is 5/5; to end; pass; Hill Giant is 4/4
+Sarinth Steelseeker; me field Sarinth Steelseeker; me lib Forest; me hand Sol Ring; do Sol Ring ~ Yes; me hand 1
+Barrensteppe Siege; me field Grizzly Bears; do ~ Abzan; to end; pass; Grizzly Bears is 3/3
+Barrensteppe Siege; me field Grizzly Bears; foe field Hill Giant; me hand Barrensteppe Siege + Murder; do Barrensteppe ~ Mardu; do Murder > Grizzly; to end; pass; foe grave Hill Giant
+Wayward Servant; me field Wayward Servant; me hand Walking Corpse; do Walking Corpse; foe life 19; me life 21
+Aerith, Last Ancient; me field Aerith, Last Ancient; me grave Hill Giant; attack; me life 23; to end; pass; me hand 1
+Aerith, Last Ancient; me field Aerith, Last Ancient; me grave Hill Giant; to end; pass; me hand 0
+Ravnica at War; foe field Shanid, Sleepers' Scourge + Hill Giant; me field Savannah; do; foe exile Shanid, Sleepers' Scourge; foe field Hill Giant; me field Savannah
+Bilbo's Ring; me field Bilbo's Ring + Hill Giant; foe field Serra Angel; do {4} > Hill; Hill Giant has Hexproof; clash; foe life 17; me hand 1; me life 19; to foe main; Hill Giant lacks Hexproof
+Bilbo's Ring; me field Bilbo's Ring + Hill Giant + Grizzly Bears; do {4} > Hill; attack; me hand 0
+Zell Dincht; me field Zell Dincht + Forest*2; me hand Forest*2; do Forest; do Forest; Zell Dincht is 4/3; to end; pass; me hand 1; Zell Dincht is 3/3
+Armored Scrapgorger; me field Armored Scrapgorger; foe grave Shock; do Armored Scrapgorger: Add ~ Shock; foe exile Shock; Armored Scrapgorger counters OIL 1
+Armored Scrapgorger; me field Armored Scrapgorger; foe grave Shock; attack ~ Shock; foe exile Shock
+Frogify; foe field Serra Angel; me hand Frogify + Giant Growth; do Giant Growth > Serra; do Frogify > Serra; Serra Angel is 4/4; Serra Angel lacks Flying
+Wulfgar of Icewind Dale; me field Wulfgar of Icewind Dale; attack; foe life 14
+Winota, Joiner of Forces; me field Winota, Joiner of Forces + Grizzly Bears; me lib Elite Vanguard*2; attack ~ Elite Vanguard; me field Elite Vanguard; foe life 12
+Dauntless Dismantler; me field Dauntless Dismantler + Sol Ring; foe field Mind Stone + Darksteel Relic; do Dauntless Dismantler: > 2; foe grave Mind Stone; me field Sol Ring
+Dauntless Dismantler; me field Dauntless Dismantler; foe hand Mind Stone; to foe main; rich; foe do Mind Stone; Mind Stone tapped
+The Raven Man; me field The Raven Man; foe hand Hill Giant; do The Raven Man:; foe grave Hill Giant; to end; pass; me tokens 1; to foe upkeep; me tokens 1
+Magma Opus; foe field Hill Giant + Plains; do > Hill ~ 4 ~ Hill ~ Plains; me tokens 1; me hand 2; foe grave Hill Giant; Plains tapped
+Magma Opus; me hand Magma Opus; do Magma Opus: {UR}; me tokens 1; me grave Magma Opus
+Dancing from Dark to Dawn; me field Dancing from Dark to Dawn + Ornithopter; me hand Hill Giant + Forest; do Hill Giant ~ Ornithopter; Ornithopter is 4/6; do Forest; me tokens 1
