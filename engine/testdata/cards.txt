@@ -13318,3 +13318,125 @@ Predatory Nightstalker; foe field Hill Giant; do ~ Bob ~ Yes; foe grave Hill Gia
 Lowland Oaf; me field Lowland Oaf + Goblin Taskmaster; do {T} > Goblin; Goblin Taskmaster is 2/1; Goblin Taskmaster has Flying; to end; to foe upkeep; me grave Goblin Taskmaster
 Squall; foe field Trained Condor + Jackal Pup; do; foe grave Trained Condor; Jackal Pup damage 0
 Warpath; me field Jackal Pup; do; Jackal Pup damage 0
+Serpentine Kavu; me field Serpentine Kavu; do {R}; Serpentine Kavu has Haste
+Molting Harpy; me field Molting Harpy; to foe main; to main; me grave Molting Harpy
+Molting Harpy; me field Molting Harpy + Swamp*2; to foe main; to main ~ Yes; me field Molting Harpy
+Snapping Thragg; me field Snapping Thragg; foe field Hill Giant; attack ~ Hill Giant ~ Yes; foe life 17; foe grave Hill Giant
+Snapping Thragg; do (face down); do Turn; Snapping Thragg is 3/3
+Mogg Toady; me field Mogg Toady; foe field Hill Giant; attack; foe life 20
+Mogg Toady; me field Mogg Toady; attack; foe life 18
+Aquus Steed; me field Aquus Steed; foe field Hill Giant; do {2}{U} > Hill Giant; Hill Giant is 1/3
+Shaper Guildmage; me field Shaper Guildmage + Hill Giant; do {W} > Hill Giant; Hill Giant has First Strike
+Shaper Guildmage; me field Shaper Guildmage + Hill Giant; do {B} > Hill Giant; Hill Giant is 4/3
+Final Revels; me field Hill Giant; do > +2; Hill Giant is 5/3
+Final Revels; foe field Grizzly Bears; me field Hill Giant; do > -0/-2; Hill Giant is 3/1; foe grave Grizzly Bears
+Jetting Glasskite; me field Jetting Glasskite; me hand Shock*2; do Shock > Jetting; Jetting Glasskite damage 0; do Shock > Jetting; Jetting Glasskite damage 2
+Mistform Stalker; me field Mistform Stalker; do {1} ~ Goblin; Mistform Stalker is Goblin; do {2}{U}{U}; Mistform Stalker is 3/3; Mistform Stalker has Flying
+Pyknite; do; to foe main; me hand 1
+Coastal Drake; me field Coastal Drake; foe field Bloodfire Kavu + Hill Giant; cannot {1}{U} > Hill Giant; do {1}{U} > Bloodfire; foe hand Bloodfire Kavu
+Telim'Tor's Darts; me field Telim'Tor's Darts; do {2} > Bob; foe life 19
+Duergar Cave-Guard; me field Duergar Cave-Guard; foe field Wall of Stone; do {RW}; do {RW}; Duergar Cave-Guard is 3/3; clash; Wall of Stone is -3/5
+Gale Force; foe field Serra Angel + Hill Giant; do; foe grave Serra Angel; Hill Giant damage 0
+Shadow Rider; me field Shadow Rider; foe field Hill Giant; clash; foe grave Hill Giant; me field Shadow Rider
+Armorer Guildmage; me field Armorer Guildmage + Hill Giant; do {B} > Hill Giant; Hill Giant is 4/3
+Armorer Guildmage; me field Armorer Guildmage + Hill Giant; do {G} > Hill Giant; Hill Giant is 3/4
+Havoc Sower; me field Havoc Sower; do {1}{C}; Havoc Sower is 5/4
+Glintwing Invoker; me field Glintwing Invoker; do {7}{U}; Glintwing Invoker is 6/6; Glintwing Invoker has Flying
+Centaur Safeguard; me field Centaur Safeguard; me hand Murder; do Murder > Centaur ~ Yes; me life 23
+Reign of Terror; foe field Grizzly Bears + Centaur Courser + Serra Angel; do ~ green; foe grave Grizzly Bears; foe grave Centaur Courser; foe field Serra Angel; me life 16
+Meteor Storm; me field Meteor Storm; me hand Shock*2; do {2}{R}{G} > Bob; foe life 16; me grave Shock 2
+Metal Fatigue; foe field Sol Ring + Hill Giant; do; Sol Ring tapped; Hill Giant untapped
+Rith's Attendant; poor; me field Rith's Attendant + Forest; do {1}; me pool WRG
+Villainous Ogre; me field Villainous Ogre + Scourge of Numai; me hand Murder; do {B}; do Murder > Villainous; me field Villainous Ogre
+Villainous Ogre; me field Villainous Ogre; cannot {B}
+Gnathosaur; me field Gnathosaur + Sol Ring; do acrifice ~ Sol Ring; Gnathosaur has Trample
+Thundering Wurm; me hand Thundering Wurm + Forest; do Thundering ~ Yes ~ Forest; me field Thundering Wurm; me grave Forest
+Thundering Wurm; me hand Thundering Wurm + Shock; do Thundering; me grave Thundering Wurm
+Beasts of Bogardan; me field Beasts of Bogardan; me hand Shock; Beasts of Bogardan is 3/3; cannot Shock > Beasts
+Beasts of Bogardan; me field Beasts of Bogardan; foe field Serra Angel; Beasts of Bogardan is 4/4
+Slinking Giant; me field Slinking Giant; foe field Wall of Stone; clash; Wall of Stone is -1/7
+Warren-Scourge Elf; me field Warren-Scourge Elf; foe field Goblin Commando; clash; foe life 19
+Duct Crawler; me field Duct Crawler; foe field Siege Mastodon; do {1}{R} > Siege; clash; foe life 19
+Mistform Seaswift; me field Mistform Seaswift; do {1} ~ Goblin; Mistform Seaswift is Goblin
+Mistform Seaswift; do (face down); do Turn; Mistform Seaswift is 3/1
+Woeleecher; me field Woeleecher + Hill Giant; me hand Instill Infection; do Instill > Hill Giant; Hill Giant is 2/2; do {W} > Hill Giant; Hill Giant is 3/3; me life 22
+Woeleecher; me field Woeleecher + Hill Giant; do {W} > Hill Giant; me life 20
+Subterranean Shambler; foe field Jackal Pup + Trained Condor; do; foe grave Jackal Pup; Trained Condor damage 0; Subterranean Shambler damage 1; to foe main; to main ~ No; me grave Subterranean Shambler
+Firehoof Cavalry; me field Firehoof Cavalry; do {3}{R}; Firehoof Cavalry is 3/1; Firehoof Cavalry has Trample
+Goblin Rock Sled; me field Goblin Rock Sled; attack; foe life 20
+Goblin Rock Sled; me field Goblin Rock Sled; foe field Mountain; to foe main; to main; attack; foe life 17; to foe main; to main; Goblin Rock Sled tapped; to foe main; to main; Goblin Rock Sled untapped
+Defiling Tears; me field Hill Giant; me hand Defiling Tears + Murder; do Defiling > Hill Giant; Hill Giant is 4/2; Hill Giant is black; do Hill Giant:; do Murder > Hill Giant; me field Hill Giant
+Stormscape Apprentice; me field Stormscape Apprentice; foe field Hill Giant; do {W} > Hill Giant; Hill Giant tapped
+Stormscape Apprentice; me field Stormscape Apprentice; do {B} > Bob; foe life 19
+Safeguard; me field Safeguard + Hill Giant; do {2}{W} > Hill Giant; attack; foe life 20
+Legions of Lim-Dûl; me field Legions of Lim-Dûl; foe field Snow-Covered Swamp + Wall of Stone; clash; foe life 18
+Legions of Lim-Dûl; me field Legions of Lim-Dûl; foe field Swamp + Wall of Stone; clash; foe life 20
+Trumpeting Armodon; me field Trumpeting Armodon; foe field Siege Mastodon; do {1}{G} > Siege; clash; Siege Mastodon damage 3
+Callous Deceiver; me field Callous Deceiver; me lib Forest; do {2}; Callous Deceiver is 2/3; Callous Deceiver has Flying; cannot {2}
+Callous Deceiver; me field Callous Deceiver; me lib Shock; do {2}; Callous Deceiver is 1/3
+Ironclaw Orcs; foe field Ironclaw Orcs; me field Grizzly Bears; clash; foe life 18
+Field of Reality; me field Hill Giant; foe field Blinking Spirit; do > Hill Giant; clash; foe life 17
+Field of Reality; me field Hill Giant; do > Hill Giant; do {1}{U}; me hand Field of Reality
+Rockcaster Platoon; me field Rockcaster Platoon; foe field Trained Condor; do {4}{G}; me life 18; foe life 18; foe grave Trained Condor; Rockcaster Platoon damage 0
+Mire Kavu; me field Mire Kavu; Mire Kavu is 3/2
+Mire Kavu; me field Mire Kavu + Swamp; Mire Kavu is 4/3
+Welkin Guide; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/5; Hill Giant has Flying
+Malachite Golem; me field Malachite Golem; do {1}{G}; Malachite Golem has Trample
+Kavu Runner; me field Kavu Runner; Kavu Runner has Haste
+Kavu Runner; me field Kavu Runner; foe field Serra Angel; Kavu Runner lacks Haste
+Feast of Flesh; me grave Feast of Flesh*2; me hand Feast of Flesh; foe field Hill Giant; do Feast > Hill Giant; foe grave Hill Giant; me life 23
+Retromancer; foe field Retromancer; me hand Shock; do Shock > Retromancer; me life 17
+Cinder Shade; me field Cinder Shade; foe field Hill Giant; do {B}:; do {B}:; Cinder Shade is 3/3; do {R} > Hill Giant; foe grave Hill Giant
+Vampiric Spirit; do; me life 16; Vampiric Spirit has Flying
+Rally; me field Hill Giant; do; Hill Giant is 3/3
+Tyrranax; me field Tyrranax; do {1}{G}; Tyrranax is 4/5
+Pardic Lancer; me field Pardic Lancer; me hand Shock; do iscard; Pardic Lancer is 4/2; Pardic Lancer has First Strike; me grave Shock
+Wu Admiral; me field Wu Admiral; Wu Admiral is 3/3
+Wu Admiral; me field Wu Admiral; foe field Island; Wu Admiral is 4/4
+Skyshroud Vampire; me field Skyshroud Vampire; me hand Hill Giant; do iscard ~ Hill Giant; Skyshroud Vampire is 5/5; me grave Hill Giant
+Serra Paladin; me field Serra Paladin; me hand Shock; do {T} > Ann; do Shock > Ann; me life 19
+Serra Paladin; me field Serra Paladin + Hill Giant; do {1}{W}{W} > Hill Giant; Hill Giant has Vigilance
+Talruum Champion; me field Talruum Champion; foe field Ancient Spider; clash; Ancient Spider damage 3; Ancient Spider lacks First Strike
+Woodwraith Strangler; me field Woodwraith Strangler; me grave Hill Giant; me hand Murder; do xile ~ Hill Giant; do Murder > Woodwraith; me field Woodwraith Strangler; me exile Hill Giant
+Forgotten Harvest; me field Forgotten Harvest + Hill Giant; me grave Forest; to foe main; to main ~ Hill Giant ~ Yes ~ Forest; Hill Giant is 4/4; me exile Forest
+Flowstone Overseer; me field Flowstone Overseer; foe field Jackal Pup; do {R}{R} > Jackal; foe grave Jackal Pup
+Dread Slag; me field Dread Slag; me hand Shock; Dread Slag is 5/5; Dread Slag has Trample
+T'Pol, Vulcan Representative; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped; Hill Giant counters STUN 2
+Shu Defender; foe field Shu Defender; me field Hill Giant; clash; foe field Shu Defender; Hill Giant damage 2
+Vulshok Replica; me field Vulshok Replica; do {1}{R} > Bob; foe life 17; me grave Vulshok Replica
+Staff of Zegon; me field Staff of Zegon; foe field Hill Giant; do {3} > Hill Giant; Hill Giant is 1/3
+Elven Lyre; me field Elven Lyre + Hill Giant; do {1} > Hill Giant; Hill Giant is 5/5; me grave Elven Lyre
+Royal Herbalist; me field Royal Herbalist; me lib Shock; do {2}; me life 21; me exile Shock
+Splitting Headache; foe hand Shock*2 + Forest; do > two cards > Bob ~ Shock ~ Shock; foe hand Forest
+Splitting Headache; foe hand Shock + Forest; do > reveals > Bob ~ Shock; foe grave Shock; foe hand Forest
+Zuran Enchanter; me field Zuran Enchanter; foe hand Shock; do {2}{B} > Bob; foe grave Shock
+Rejuvenation Chamber; do; Rejuvenation Chamber counters FADE 2; do {T}; me life 22
+Dromar's Attendant; poor; me field Dromar's Attendant + Forest; do {1}; me pool WUB
+Wild Mammoth; me field Wild Mammoth; foe field Hill Giant*3; to foe main; to main; foe field Wild Mammoth
+Zealous Inquisitor; me field Zealous Inquisitor; foe field Hill Giant; me hand Shock; do {1}{W} > Hill Giant; do Shock > Zealous; Zealous Inquisitor damage 1; Hill Giant damage 1
+Argivian Blacksmith; me field Argivian Blacksmith + Juggernaut; me hand Shock; do {T} > Juggernaut; do Shock > Juggernaut; Juggernaut damage 0
+Ceta Disciple; me field Ceta Disciple + Hill Giant; do {R} > Hill Giant; Hill Giant is 5/3
+Ceta Disciple; poor; me field Ceta Disciple + Forest; do {G}, ~ blue; me pool U
+Pelia, Immortal Innovator; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant
+Synod Centurion; do; me grave Synod Centurion
+Synod Centurion; me field Sol Ring; do; me field Synod Centurion
+Fire Sprites; poor; me field Fire Sprites + Forest; do {G}; me pool R
+Coastal Hornclaw; me field Coastal Hornclaw + Forest; do acrifice ~ Forest; Coastal Hornclaw has Flying; me grave Forest
+Barbarian Outcast; do; me grave Barbarian Outcast
+Barbarian Outcast; me field Swamp; do; me field Barbarian Outcast
+Maddening Wind; foe field Hill Giant; me field Forest; do > Hill Giant; to foe main; foe life 18; to main ~ Yes; Maddening Wind counters AGE 1
+Rathi Dragon; me field Mountain*2; do ~ Yes ~ Mountain ~ Mountain; me field Rathi Dragon; me grave Mountain 2
+Rathi Dragon; do; me grave Rathi Dragon
+Rotting Giant; me field Rotting Giant; me grave Shock; attack ~ Yes; foe life 17; me exile Shock
+Rotting Giant; me field Rotting Giant; attack; foe life 20; me grave Rotting Giant
+Viashino Slaughtermaster; me field Viashino Slaughtermaster; do {B}{G}; Viashino Slaughtermaster is 2/2; cannot {B}{G}; attack; foe life 16
+Kjeldoran Guard; me field Kjeldoran Guard + Hill Giant; cannot {T}; to combat; do {T} > Hill Giant; Hill Giant is 4/4
+Slaughterhouse Bouncer; me field Slaughterhouse Bouncer; foe field Hill Giant; me hand Murder; do Murder > Slaughterhouse ~ Hill Giant; foe grave Hill Giant
+Skittish Kavu; me field Skittish Kavu; Skittish Kavu is 2/2
+Skittish Kavu; me field Skittish Kavu; foe field Serra Angel; Skittish Kavu is 1/1
+Ribbon Snake; foe field Ribbon Snake; do {2}; Ribbon Snake lacks Flying
+Moonlight Geist; me field Moonlight Geist; do {3}{W}; attack; foe life 20
+Cloistered Youth; me field Cloistered Youth; to foe main; to main ~ Yes; Cloistered Youth is 3/3
+Malicious Advice; foe field Hill Giant + Forest; do > 2 > Hill Giant & Forest; Hill Giant tapped; Forest tapped; me life 18
+Twigwalker; me field Twigwalker + Hill Giant + Grizzly Bears; do {1}{G} > Hill Giant & Grizzly; Hill Giant is 5/5; Grizzly Bears is 4/4
+Flaring Flame-Kin; me field Flaring Flame-Kin; me hand Lance; Flaring Flame-Kin is 2/2; do Lance > Flaring; Flaring Flame-Kin is 4/4; Flaring Flame-Kin has Trample; do {R}:; Flaring Flame-Kin is 5/4
