@@ -9505,3 +9505,104 @@ Vanish into Eternity; poor; me field Plains*3; foe field Hill Giant + Sol Ring; 
 Vanish into Eternity; poor; me field Plains*6; foe field Hill Giant; do > Hill Giant; foe exile Hill Giant
 Icefall Regent; poor; foe field Icefall Regent; me field Swamp*3; me hand Murder; cannot Murder
 Icefall Regent; poor; foe field Icefall Regent; me field Swamp*5; me hand Murder; do Murder > Icefall; foe grave Icefall Regent
+Sunken Hope; me field Sunken Hope; foe field Hill Giant; to foe main; foe hand Hill Giant
+Blinding Souleater; me field Blinding Souleater; foe field Hill Giant; do {T} > Hill Giant; Hill Giant tapped
+Serpent Skin; me field Hill Giant; me hand Serpent Skin + Murder; do Serpent > Hill Giant; Hill Giant is 4/4; do {G}; do Murder > Hill Giant; me field Hill Giant
+Furnace Strider; do; Furnace Strider counters OIL 2; do emove > Furnace; Furnace Strider has Haste; Furnace Strider counters OIL 1; attack; foe life 16
+Hawkeye, Bowslinger; me field Hawkeye, Bowslinger + Hill Giant; me hand Battlegrowth; me lib Forest; do Battlegrowth > Hill Giant ~ Forest; Hawkeye, Bowslinger is 4/4
+Covetous Castaway; me field Covetous Castaway; me hand Murder; do Murder > Covetous; me lib 12
+Hum of the Radix; poor; me field Hum of the Radix + Ornithopter + Forest; me hand Short Sword; cannot Short
+Hum of the Radix; poor; me field Hum of the Radix + Forest; me hand Short Sword; do Short; me field Short Sword
+Binding Agony; foe field Craw Wurm; me hand Binding Agony + Shock; do Binding > Craw; do Shock > Craw; foe life 18
+Thorntooth Witch; me field Thorntooth Witch; me hand Gnarlbark Elm; foe field Hill Giant; do Gnarlbark ~ Hill Giant ~ Yes; foe grave Hill Giant
+Frostbite Pyromental; do; attack; foe life 16; me hand 2; to end; to foe upkeep; me grave Frostbite Pyromental
+Kuon, Ogre Ascendant; me field Kuon, Ogre Ascendant; foe field Hill Giant*3; me hand Murder*3; do Murder > Hill Giant; do Murder > Hill Giant; do Murder > Hill Giant; to end; to foe upkeep; me field Kuon, Ogre Ascendant; Kuon, Ogre Ascendant lacks Flying
+Shocking Grasp; foe field Hill Giant; do > Hill Giant; Hill Giant is 1/3; me hand 1
+Hana Kami; me field Hana Kami; me grave Crushing Pain; do {1}{G} > Crushing; me hand Crushing Pain; me grave Hana Kami
+Personal Sanctuary; me field Personal Sanctuary; me hand Psionic Blast; do Psionic > Bob; foe life 16; me life 20
+Darling of the Masses; me field Darling of the Masses; attack; me tokens 1; Citizen Token is 2/1; foe life 18
+Llanowar Stalker; me field Llanowar Stalker; me hand Hill Giant; do Hill Giant; Llanowar Stalker is 2/1
+Nova Cleric; me field Nova Cleric; foe field Bad Moon + Ivory Mask; do {2}{W}; foe grave Bad Moon; foe grave Ivory Mask; me grave Nova Cleric
+Tiger Shark, Abyssal Hunter; me hand Tiger Shark, Abyssal Hunter + Shock; do Tiger ~ Shock; me grave Shock; Tiger Shark, Abyssal Hunter is 3/4; me hand 1
+Marked by Honor; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Vigilance
+Paladin en-Vec; me field Paladin en-Vec; me hand Shock + Murder; cannot Shock > Paladin; cannot Murder > Paladin; Paladin en-Vec has First Strike
+Oscorp Research Team; me field Oscorp Research Team; do {6}{U}; me hand 2
+Kuldotha Cackler; me field Kuldotha Cackler; me hand Font of Progress; do Font; attack; foe life 17
+The Sword of Kahless; me field The Sword of Kahless + Hill Giant; me lib Viashino Lashclaw; do Equip > Hill Giant; attack ~ Viashino; foe life 15; me field Viashino Lashclaw
+Tangletrap; foe field Serra Angel; do > damage > Serra; foe grave Serra Angel
+Tangletrap; foe field Sol Ring; do > estroy > Sol Ring; foe grave Sol Ring
+Bayou Dragonfly; me field Bayou Dragonfly; Bayou Dragonfly has Flying; Bayou Dragonfly has Landwalk:Swamp
+Haradrim Spearmaster; me field Haradrim Spearmaster + Hill Giant; attack ~ Hill Giant; foe life 14
+Tibalt's Rager; me field Tibalt's Rager; me hand Shock; do {1}{R}; Tibalt's Rager is 3/2; do Shock > Tibalt's ~ Bob; foe life 19
+Screaming Phantom; me field Screaming Phantom; attack; me lib 14; foe life 18
+Unified Strike; me field Hill Giant + Veteran Armorsmith; cannot Unified > Hill Giant
+Joyous Respite; me field Forest*3; do; me life 23
+Chandra's Defeat; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Chandra's Defeat; foe field Chandra, Torch of Defiance; me hand Chandra's Defeat + Shock; do Chandra's > Chandra ~ Yes ~ Shock; foe grave Chandra, Torch of Defiance; me grave Shock; me hand 1
+Moku, Meandering Drummer; me field Moku, Meandering Drummer + Hill Giant; me hand Shock; do Shock > Bob ~ Yes; Moku, Meandering Drummer is 4/3; Hill Giant has Haste
+Skullslither Worm; foe hand Shock; do; foe grave Shock; Skullslither Worm is 3/3
+Skullslither Worm; do; Skullslither Worm is 5/5
+Lava Blister; foe field Hellion Crucible; do > Hellion ~ No; foe grave Hellion Crucible; foe life 20
+Lava Blister; foe field Hellion Crucible; do > Hellion ~ Yes; foe field Hellion Crucible; foe life 14
+Leonin Lightbringer; me field Leonin Lightbringer + Honed Khopesh; Leonin Lightbringer is 3/2; do Equip > Leonin; Leonin Lightbringer is 5/4
+Stone Docent; me grave Stone Docent; me lib Shock; do {W} ~ Shock; me life 22; me exile Stone Docent; me grave Shock
+Akki Drillmaster; me field Akki Drillmaster; me hand Hill Giant; do Hill Giant; do {T} > Hill Giant; Hill Giant has Haste
+Wrecking Ogre; me field Wrecking Ogre; attack; foe life 14; me hand Wrecking Ogre 0
+Iconic Shield; me field Iconic Shield + Hill Giant + Grizzly Bears; do Equip > Hill Giant; Hill Giant is 4/5; attack ~ Grizzly; Grizzly Bears has Indestructible
+Harvest Pyre; me grave Shock*3; foe field Hill Giant; do > 3 > Hill Giant ~ Shock ~ Shock ~ Shock; foe grave Hill Giant; me exile Shock 3
+Perish; me field Grizzly Bears; foe field Craw Wurm + Hill Giant; do; me grave Grizzly Bears; foe grave Craw Wurm; foe field Hill Giant
+Heat of Battle; me field Heat of Battle + Hill Giant; foe field Siege Mastodon; clash; foe life 19
+Stockpiling Celebrant; me field Sol Ring; me lib Forest; do ~ Sol Ring ~ Yes ~ Forest; me hand Sol Ring
+Gingerbread Hunter; do; me field Food Token
+Stronghold Discipline; me field Hill Giant; foe field Hill Giant*3; do; me life 19; foe life 17
+Brave Brawler; me field Brave Brawler; do {4}{W}; Brave Brawler is 4/3; Brave Brawler has Lifelink; cannot {4}{W}
+Medicine Bag; me field Medicine Bag + Hill Giant; me hand Shock + Murder; do {1} > Hill Giant ~ Shock; do Murder > Hill Giant; me field Hill Giant; me grave Shock
+Mistform Mutant; me field Mistform Mutant + Hill Giant; do {1}{U} > Hill Giant ~ Elf; Hill Giant is Elf
+Wood Sage; me field Wood Sage; me lib Hill Giant + Shock + Forest*2; foe field Hill Giant; do {T} ~ Hill Giant; me hand Hill Giant; me grave Shock; me grave Forest 2
+Roterothopter; me field Roterothopter; do {2}; do {2}; Roterothopter is 2/2; cannot {2}
+Kaslem's Stonetree; me lib Forest; do ~ Forest; me field Forest; Forest tapped
+Kaslem's Stonetree; me field Kaslem's Stonetree + Hidden Courtyard; do Craft ~ Hidden; me exile Hidden Courtyard; Kaslem's Stonetree is 5/5
+Sweep Away; foe field Hill Giant; do > Hill Giant; foe hand Hill Giant
+Weirding Shaman; me field Weirding Shaman + Goblin Tinkerer; do {3}{B} ~ Goblin Tinkerer; me tokens 2; me grave Goblin Tinkerer
+Hammer Mage; me field Hammer Mage; me hand Shock; foe field Sol Ring + Juggernaut; do {X} > 2 ~ Shock; foe grave Sol Ring; foe field Juggernaut
+Ripchain Razorkin; me field Ripchain Razorkin + Forest; do {2}{R} ~ Forest; me hand 1; me grave Forest
+Flamewright; me field Flamewright; do {1}; me tokens 1; Construct Token has Defender
+Flamewright; me field Flamewright + Wall of Stone; do deals > Bob ~ Wall; foe life 19; me grave Wall of Stone
+Atlantean Skirmisher; me field Atlantean Skirmisher; me hand Shock; attack ~ Shock; me grave Shock; Atlantean Skirmisher is 2/3; foe life 18
+Defiler of Souls; me field Defiler of Souls; foe field Hill Giant + Juggernaut; to foe main; foe grave Hill Giant; foe field Juggernaut; to main; me field Defiler of Souls
+Saruli Gatekeepers; me field Gate to Manorborn*2; do; me life 27
+Saruli Gatekeepers; me field Gate to Manorborn; do; me life 20
+Pristine Skywise; me field Pristine Skywise; me hand Divination + Shock; attack; foe life 14; rich; do Divination ~ red; Pristine Skywise untapped; cannot Shock > Pristine
+Diversionary Tactics; me field Diversionary Tactics + Hill Giant*2; foe field Craw Wurm; do ap > Craw ~ Hill Giant ~ Hill Giant; Craw Wurm tapped; Hill Giant tapped
+Fevered Convulsions; me field Fevered Convulsions; foe field Hill Giant; do {2}{B}{B} > Hill Giant; Hill Giant is 2/2
+General Thunderbolt Ross; me field General Thunderbolt Ross + Hill Giant*2; attack; foe life 10
+Tal Shiar Operative; me field Tal Shiar Operative; me lib Shock; attack ~ urveil ~ Shock; me grave Shock
+Tal Shiar Operative; me field Tal Shiar Operative; attack ~ deathtouch ~ Tal Shiar; Tal Shiar Operative has Deathtouch
+Ceremonious Rejection; foe hand Juggernaut; to foe main; rich; foe push Juggernaut; wait; do > Juggernaut; foe grave Juggernaut
+Chromescale Drake; me lib Sol Ring + Forest + Juggernaut; do; me hand Sol Ring; me hand Juggernaut; me grave Forest
+Phyrexian Archivist; me field Phyrexian Archivist; foe grave Shock; do {2} > Shock; foe lib 16; foe grave 0
+Encampment Keeper; me field Encampment Keeper + Hill Giant; do {7}{W}; Hill Giant is 5/5; me grave Encampment Keeper
+Jaded Sell-Sword; do; Jaded Sell-Sword lacks Haste
+Vent Sentinel; me field Vent Sentinel + Wall of Stone; do {1}{R} > Bob; foe life 18
+Adaptive Shimmerer; do; Adaptive Shimmerer is 3/3
+Seismic Shift; foe field Forest + Hill Giant; do > Forest > Hill Giant; foe grave Forest
+Wormfang Manta; me field Wormfang Manta; me hand Murder; do Murder > Wormfang; to end; to main; me lib 14
+Tarkir Duneshaper; me field Tarkir Duneshaper; do {4}; Tarkir Duneshaper is 4/3
+Oracle of Nectars; me field Oracle of Nectars; do {X} > 4; me life 24
+Vandalize; foe field Sol Ring + Forest; do > artifact & land > Sol Ring > Forest; foe grave Sol Ring; foe grave Forest
+Overtaker; me field Overtaker; me hand Shock; foe field Hill Giant; do {3}{U} > Hill Giant ~ Shock; me field Hill Giant; Hill Giant has Haste
+Boggart Forager; me field Boggart Forager; do {R} > Bob; me grave Boggart Forager
+Gert and Old Lace, Runaways; me hand Gert and Old Lace, Runaways + Shock; me lib Forest; do Gert ~ Yes ~ Shock ~ Forest; me hand Forest; me grave Shock
+Corpse Hauler; me field Corpse Hauler; me grave Hill Giant; do {2}{B} > Hill Giant; me hand Hill Giant; me grave Corpse Hauler
+She-Hulk, Attorney-at-Law; me field She-Hulk, Attorney-at-Law + Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill Giant; do {6}; She-Hulk, Attorney-at-Law is 5/5; Hill Giant is 5/5
+Unliving Legionnaire; me field Unliving Legionnaire; me grave Hill Giant; do {5}{B}{B} > Hill Giant; me hand Hill Giant; Unliving Legionnaire is 5/4
+Falcon, Winged Wonder; do; me tokens 1; Redwing is 1/1; Redwing has Flying
+Accelerated Evolution; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Hexproof
+Out of the Way; poor; me field Island*2; foe field Craw Wurm; do > Craw; foe hand Craw Wurm; me hand 1
+Warrant; me field Hill Giant; foe field Siege Mastodon; cannot Warrant > Hill Giant
+Sadistic Slash; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Braidwood Cup; me field Braidwood Cup; do {T}; me life 21
+Swashbuckling; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Haste
+Briarknit Kami; me field Briarknit Kami; me hand Joyous Respite; do Joyous ~ Briarknit; Briarknit Kami is 4/4
+Ravenous Intruder; me field Ravenous Intruder + Sol Ring; do acrifice ~ Sol Ring; Ravenous Intruder is 3/4
+Covetous Castaway; me grave Covetous Castaway + Shock*2; do (disturb ~ Shock ~ Shock; me field Covetous Castaway; me grave Shock 0
