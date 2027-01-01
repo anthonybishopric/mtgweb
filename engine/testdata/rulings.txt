@@ -12351,3 +12351,77 @@ All Suns' Dawn; me grave Shock + Murder + Ponder + Chaplain's Blessing + Burst o
 Blood Scrivener; me field Blood Scrivener; me hand Ponder; do Ponder ~ Darksteel ~ Darksteel ~ Darksteel ~ No; me hand 2; me life 19
 Pact of the Titan; do; me tokens 1; to foe main2; to upkeep; foe won
 Pact of the Titan; me field Mountain*5; do; to foe main; to main ~ Yes; me life 20; me tokens 1
+Scroll of Avacyn; me field Scroll of Avacyn + Serra Angel; do {1}; me hand 1; me life 25
+Scroll of Avacyn; me field Scroll of Avacyn; do {1}; me hand 1; me life 20
+Borborygmos; me field Borborygmos + Hill Giant; attack; foe life 11; Borborygmos is 7/8; Hill Giant is 4/4
+Wildsize; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant has Trample; me hand 1
+Kheru Mind-Eater; me field Kheru Mind-Eater; foe hand Shock; attack; foe exile Shock; foe hand 0; rich; do Shock > Bob; foe life 17
+Transguild Courier; me field Transguild Courier; me hand Ultimate Price; Transguild Courier is white; Transguild Courier is blue; Transguild Courier is green; cannot Ultimate Price > Transguild
+Ravenous Baboons; foe field Wasteland + Forest; do ~ Wasteland; foe grave Wasteland
+Ravenous Baboons; foe field Forest; me field Wasteland; do ~ Wasteland; me grave Wasteland
+Infernal Captor; me field Soul Warden; foe field Craw Wurm; do ~ Soul ~ Craw; me field Craw Wurm; attack; foe life 14; to foe main; foe field Craw Wurm
+Ral, Izzet Viceroy; me field Ral, Izzet Viceroy; me lib Shock + Ponder; do [+1] ~ Shock; me hand Shock; me grave Ponder; Ral, Izzet Viceroy counters LOYALTY 6
+Ral, Izzet Viceroy; me field Ral, Izzet Viceroy; foe field Hill Giant; me grave Shock*3; do [−3] > Hill; foe grave Hill Giant
+Trickster's Talisman; me field Trickster's Talisman + Hill Giant; do Trickster's Talisman: Equip > Hill; Hill Giant is 4/4; attack ~ Yes; foe life 16; me grave Trickster's Talisman; me tokens 1; Hill Giant is 3/3
+Ainok Guide; do ~ Put; Ainok Guide is 2/2
+Ainok Guide; me lib Forest + Shock; do ~ Search ~ Forest; me lib Forest; me lib 17; Ainok Guide is 1/1
+Sway of the Stars; me field Hill Giant; foe hand Shock; do; me life 7; foe life 7; me hand 7; foe hand 7; me field 0
+Pinnacle Starcage; foe field Grizzly Bears + Bonesplitter + Hill Giant; do; foe exile Grizzly Bears; foe exile Bonesplitter; foe field Hill Giant; do {6}{W}{W}; foe grave Grizzly Bears; foe grave Bonesplitter; me tokens 2; me grave Pinnacle Starcage
+Blast of Genius; me hand Blast of Genius + Craw Wurm; do > Bob ~ Craw; foe life 14; me hand 3
+Steamcore Scholar; me hand Steamcore Scholar + Shock; do ~ Shock; me hand 2; me grave Shock
+Steamcore Scholar; do ~ Darksteel ~ Darksteel; me hand 0
+Day of the Dragons; me field Hill Giant*2; me hand Day of the Dragons + Naturalize; do; me tokens 2; Dragon Token is 5/5; do Naturalize > Day; me tokens 0; me field Hill Giant 2
+Sliversmith; me field Sliversmith; me hand Forest; do {1} ~ Forest; me tokens 1; Metallic Sliver is 1/1
+Circu, Dimir Lobotomist; me field Circu, Dimir Lobotomist; me hand Ponder; foe lib Shock; do Ponder ~ Bob; foe exile Shock
+Act of Heroism; me field Hill Giant; do > Hill; Hill Giant is 5/5
+Pride Guardian; me field Pride Guardian; foe field Hill Giant; to foe main; clash; me life 23
+Myr Landshaper; me field Myr Landshaper; foe field Forest; do {T} > Forest; Forest is Artifact; Forest is Basic; to foe main; Forest is Land
+Avatar of the Resolute; me field Hill Giant + Soul Warden; me hand Avatar of the Resolute + Burst of Strength*2; do Burst > Hill; do Burst > Soul; do Avatar; Avatar of the Resolute is 5/4
+Sanar, Innovative First-Year; me field Sanar, Innovative First-Year; me lib Forest + Shock + Ponder + Divination; to foe main; to main ~ Ponder ~ Shock; me exile Shock; me exile Ponder; rich; do Shock > Bob; foe life 18
+Veteran Motorist; me field Veteran Motorist + Smuggler's Copter; do Crew ~ Veteran; Smuggler's Copter is 4/4
+Ragemonger; poor; me field Ragemonger + Swamp; me hand Ragemonger; do; me field Ragemonger 2
+Warteye Witch; me field Warteye Witch + Hill Giant; me hand Murder; me lib Shock; do Murder > Hill ~ Shock; me lib 16
+Bishop of the Bloodstained; me field Bishop of the Bloodstained; me hand Bishop of the Bloodstained; do; foe life 18
+Fountain of Ichor; me field Fountain of Ichor; do {3}; Fountain of Ichor is 3/3; Fountain of Ichor is Dinosaur; attack; foe life 17
+Virulent Plague; me hand Virulent Plague + Raise the Alarm; do Virulent; do Raise; me tokens 0
+Winter's Intervention; foe field Hill Giant; do > Hill; Hill Giant damage 2; me life 22
+Sahagin; me field Sahagin; foe field Craw Wurm; me hand Inspiration + Shock; do Inspiration > Ann; Sahagin is 2/4; do Shock > Bob; Sahagin is 2/4; attack; foe life 16
+Raphael, Most Attitude; me field Raphael, Most Attitude; me hand Hill Giant; me lib Shock; do Hill ~ Yes; me exile Shock; attack; rich; do Shock > Bob; foe life 14
+Kiln Fiend; me field Kiln Fiend; me hand Shock*2; do Shock > Bob; Kiln Fiend is 4/2; do Shock > Bob; Kiln Fiend is 7/2
+Fissure Wizard; me hand Fissure Wizard + Forest; do ~ Forest ~ Yes; me grave Forest; me hand Darksteel Relic
+Skyway Robber; me grave Skyway Robber + Shock + Forest*4; do ~ Shock ~ Forest ~ Forest ~ Forest ~ Forest; me field Skyway Robber; to foe main; to main; attack ~ Shock ~ Bob; foe life 15
+Loreseeker's Stone; me field Loreseeker's Stone; me hand Shock*2; do {3}; me hand 5
+Loreseeker's Stone; poor; me field Loreseeker's Stone + Forest*3; do {3}; me hand 3
+Loreseeker's Stone; poor; me field Loreseeker's Stone + Forest*3; me hand Shock; cannot {3}
+Chromium, the Mutable; me field Chromium, the Mutable; me hand Forest; do Discard ~ Forest; Chromium, the Mutable is 1/1; Chromium, the Mutable has Hexproof; Chromium, the Mutable lacks Flying; Chromium, the Mutable is Human; to foe main; Chromium, the Mutable is 7/7
+Basking Rootwalla; me field Basking Rootwalla; do {1}{G}; Basking Rootwalla is 3/3; cannot {1}{G}
+Basking Rootwalla; me field Sliversmith; me hand Basking Rootwalla; do {1} ~ Basking; me field Basking Rootwalla
+Knight Rampager; me field Knight Rampager; me hand Murder; do Murder > Knight; foe life 16
+Thrill-Kill Assassin; do ~ Yes; Thrill-Kill Assassin is 2/3
+Thrill-Kill Assassin; do ~ No; Thrill-Kill Assassin is 1/2
+Thrill-Kill Assassin; me field Thrill-Kill Assassin; me hand Burst of Strength; foe field Hill Giant; do Burst > Thrill; to foe main; attack; me life 17
+Cybernetica Datasmith; me field Cybernetica Datasmith; do {U} > Bob > Ann; foe hand 1; me tokens 1; Robot Token is 4/4
+Scroll Thief; me field Scroll Thief; attack; me hand 1; foe life 19
+Aerie Ouphes; me field Aerie Ouphes; foe field Serra Angel; do Sacrifice > Serra; Serra Angel damage 3; Aerie Ouphes is 2/2; do Sacrifice > Serra; foe grave Serra Angel; me grave Aerie Ouphes
+Rose Tyler; me field Rose Tyler; me hand Ancestral Vision; do Suspend; attack; Rose Tyler is 3/3; foe life 17
+Vengevine; me grave Vengevine; me hand Hill Giant*2; do Hill; me grave Vengevine; do Hill ~ Yes; me field Vengevine
+Energy Arc; me field Hill Giant; foe field Craw Wurm; do > Hill; attack; foe life 20; me field Hill Giant
+Numot, the Devastator; me field Numot, the Devastator + Mountain*3; foe field Forest*2; attack ~ Forest ~ Forest ~ Yes; foe life 14
+Chained to the Rocks; me field Mountain; foe field Hill Giant; me hand Chained to the Rocks + Naturalize; do Chained > Mountain ~ Hill; foe exile Hill Giant; do Naturalize > Chained; foe field Hill Giant
+Searing Blood; foe field Grizzly Bears; do > Grizzly; foe grave Grizzly Bears; foe life 17
+Searing Blood; foe field Hill Giant; me hand Searing Blood + Shock; do Searing > Hill; foe life 20; do Shock > Hill; foe life 17
+Magus of the Will; me field Magus of the Will; me grave Shock + Hill Giant + Forest; do {2}{B}; do Shock > Bob; foe life 18; me exile Shock; do Hill; me field Hill Giant; do Forest; me field Forest; me exile Magus of the Will
+Undead Gladiator; me field Swamp*2; me grave Undead Gladiator; me hand Forest; cannot Undead; to foe main; to upkeep; do {1}{B} ~ Forest; me hand Undead Gladiator; me grave Forest
+Undead Gladiator; do Undead Gladiator: Cycling; me hand 1; me grave Undead Gladiator
+Divine Favor; me field Hill Giant; do > Hill; Hill Giant is 4/6; me life 23
+Elder of Laurels; me field Elder of Laurels + Hill Giant; do {3}{G} > Hill; Hill Giant is 5/5
+Razorkin Hordecaller; me field Hill Giant; me field Razorkin Hordecaller; attack; me tokens 1; foe life 13
+Temporal Tribulation; me field Elvish Visionary*2; do > Elvish & Elvish; me exile Elvish Visionary 2; to end; me field Elvish Visionary 2; me hand 2
+Headsplitter; do; me tokens 1; Assassin Token is 2/1; Assassin Token has Menace
+Humble Naturalist; poor; me field Humble Naturalist + Forest; me hand Grizzly Bears; do Grizzly; me field Grizzly Bears
+Humble Naturalist; poor; me field Humble Naturalist; me hand Shock; cannot Shock
+Sprouting Phytohydra; me field Sprouting Phytohydra; me hand Shock; do Shock > Sprouting ~ Yes; me grave Sprouting Phytohydra; me tokens 1
+Ezuri's Archers; foe field Ezuri's Archers; me field Wind Drake; clash; me grave Wind Drake; foe life 20
+Forcefield; me field Forcefield; foe field Craw Wurm; to foe combat; rich; wait; do {1}
+Ezuri's Archers; me field Ezuri's Archers; Ezuri's Archers has Reach
+Sahagin; me field Sahagin; me hand Shock; do Shock > Bob; Sahagin is 1/3

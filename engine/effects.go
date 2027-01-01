@@ -3060,7 +3060,8 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			}
 			g.remember(rc, PlayerRef(p))
 		}
-		searches, boss := who == p && zoneIn(from, Library), false
+		known := a.P.has("ChooseFromDefined") // these are at hand, so nobody searches for them or shuffles
+		searches, boss := who == p && zoneIn(from, Library) && !known, false
 		if searches {
 			who, boss = g.seeker(p)
 		}
@@ -3076,7 +3077,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			var ids []int
 			for _, z := range strings.Split(from, ",") {
 				for _, id := range g.matching(rc, kind, zoneNames[z]) {
-					if c := &s.Cards[id]; (anyones || ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p) && !slices.Contains(picked, id) && (c.Zone != Library || !g.searchless(who) && g.inReach(who, id)) {
+					if c := &s.Cards[id]; (anyones || ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p) && !slices.Contains(picked, id) && (c.Zone != Library || known || !g.searchless(who) && g.inReach(who, id)) {
 						ids = append(ids, id)
 					}
 				}
@@ -3125,7 +3126,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			}
 			picked = nil
 		}
-		if to == Library && zoneIn(from, Library) && a.P["Shuffle"] != "False" { // shuffle, then put it on top
+		if to == Library && zoneIn(from, Library) && a.P["Shuffle"] != "False" && !known { // shuffle, then put it on top
 			for _, r := range g.refs(picked) {
 				s.Players[p].Library = remove(s.Players[p].Library, r.I)
 			}
@@ -3138,6 +3139,9 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		}
 		move(picked)
 		g.found = false
+		if known && !a.P.is("Shuffle") {
+			continue
+		}
 		if zoneIn(from, Library) {
 			g.trigger(Event{Mode: "SearchedLibrary", Player: ternary(searches, p, who), Combat: searches})
 		}
