@@ -244,28 +244,30 @@ type Part struct {
 
 // Item is a spell or ability on the stack.
 type Item struct {
-	ID    int    `json:"id"`
-	Kind  string `json:"kind"` // "spell", "ability" or "trigger"
-	Def   string `json:"def"`  // the card definition its parts belong to
-	Src   Ref    `json:"src"`
-	Ctrl  int    `json:"ctl"`
-	Parts []Part `json:"parts,omitempty"`
-	X     int    `json:"x,omitempty"`
-	Cast  *Cast  `json:"cast,omitempty"`
-	Exile bool   `json:"ex,omitempty"`   // it is exiled as it leaves the stack
-	Sure  bool   `json:"sure,omitempty"` // it can't be countered, because of the mana spent on it
-	Trig  *Event `json:"trig,omitempty"`
-	Exec  string `json:"exec,omitempty"` // for delayed triggers, the ability to run
-	TKey  string `json:"tkey,omitempty"` // which trigger of Def this is
-	Paid  []Ref  `json:"paid,omitempty"` // cards sacrificed or discarded as a cost
-	Mana  int    `json:"mana,omitempty"` // spent on activating it
-	MV    int    `json:"mv,omitempty"`   // the mana value of a spell that has left the stack
-	Own   []Ref  `json:"own,omitempty"`  // what a delayed trigger or lasting effect was set up with
-	Imp   []Ref  `json:"imp,omitempty"`  // and what it was set up with as well, under the other name for that
-	Hue   uint8  `json:"hue,omitempty"`  // the color that had been chosen then
-	Eff   int    `json:"eff,omitempty"`  // the lasting effect it belongs to, rather than its source card
-	Text  string `json:"text,omitempty"`
-	Kept  *Notes `json:"kept,omitempty"` // for a lasting effect, what its source had chosen when it began
+	ID    int      `json:"id"`
+	Kind  string   `json:"kind"` // "spell", "ability" or "trigger"
+	Def   string   `json:"def"`  // the card definition its parts belong to
+	Src   Ref      `json:"src"`
+	Ctrl  int      `json:"ctl"`
+	Parts []Part   `json:"parts,omitempty"`
+	X     int      `json:"x,omitempty"`
+	Cast  *Cast    `json:"cast,omitempty"`
+	Exile bool     `json:"ex,omitempty"`   // it is exiled as it leaves the stack
+	Sure  bool     `json:"sure,omitempty"` // it can't be countered, because of the mana spent on it
+	Trig  *Event   `json:"trig,omitempty"`
+	Exec  string   `json:"exec,omitempty"` // for delayed triggers, the ability to run
+	TKey  string   `json:"tkey,omitempty"` // which trigger of Def this is
+	Paid  []Ref    `json:"paid,omitempty"` // cards sacrificed or discarded as a cost
+	Mana  int      `json:"mana,omitempty"` // spent on activating it
+	Srcs  []string `json:"srcs,omitempty"` // and what made that, as for a spell
+	Less  int      `json:"less,omitempty"` // the counters removed to pay for it
+	MV    int      `json:"mv,omitempty"`   // the mana value of a spell that has left the stack
+	Own   []Ref    `json:"own,omitempty"`  // what a delayed trigger or lasting effect was set up with
+	Imp   []Ref    `json:"imp,omitempty"`  // and what it was set up with as well, under the other name for that
+	Hue   uint8    `json:"hue,omitempty"`  // the color that had been chosen then
+	Eff   int      `json:"eff,omitempty"`  // the lasting effect it belongs to, rather than its source card
+	Text  string   `json:"text,omitempty"`
+	Kept  *Notes   `json:"kept,omitempty"` // for a lasting effect, what its source had chosen when it began
 
 	rep *Event // the event being replaced, while a replacement effect runs
 }
@@ -420,6 +422,8 @@ type State struct {
 	Title   [2]Ref  `json:"title"`             // the cards that made those
 	Day     string  `json:"day,omitempty"`     // "day" or "night" once it matters
 	Combats int     `json:"combats,omitempty"` // combat phases begun this turn
+	Bonus   bool    `json:"bonus,omitempty"`   // it is an extra turn
+	Came    []Ref   `json:"came,omitempty"`    // what entered the battlefield in the turn before this one
 	More    []Extra `json:"more,omitempty"`    // phases that have been added to this turn
 	Queue   []Phase `json:"queue,omitempty"`   // where the turn goes on, if not to the next phase in order
 	Lead    []int   `json:"lead,omitempty"`    // for each phase in Queue, the lasting effect that was added with it, or 0

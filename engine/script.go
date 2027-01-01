@@ -223,7 +223,7 @@ type CardDef struct {
 
 func newDef(raw string) *CardDef {
 	return &CardDef{SVars: map[string]string{}, subs: map[string]*Ability{}, trigs: map[string]*Trigger{}, stats: map[string]*Static{},
-		repls: map[string]*Repl{}, typeSet: map[string]bool{}, from: map[Zone]bool{}, vars: map[string]bool{"VoteNum": true, "AFLifeLost": true}, Raw: raw}
+		repls: map[string]*Repl{}, typeSet: map[string]bool{}, from: map[Zone]bool{}, vars: map[string]bool{"VoteNum": true, "AFLifeLost": true, "Wins": true, "EvenResults": true, "OddResults": true, "MaxRolls": true, "CostCountersRemoved": false}, Raw: raw}
 }
 
 func (d *CardDef) Is(t string) bool { return d.typeSet[t] }
@@ -311,7 +311,9 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 		if err != nil {
 			d.bad("%v", err)
 		}
-		a.Cost = c
+		if a.Cost = c; a.P.has("XMin") {
+			a.Cost.Least, _ = strconv.Atoi(a.P["XMin"])
+		}
 	}
 	for _, k := range []string{"CounterType", "CounterType2"} {
 		if v := p[k]; v == "Experience" || v == "Stun" || v == "Shield" || v == "Energy" {

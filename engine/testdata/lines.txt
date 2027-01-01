@@ -154,6 +154,7 @@ Land/ \{T\}: Add \{(.)\} or one mana of the chosen color\. => poor; do ~~ [unlik
 
 # These have more on them that gets in the way: a condition, a cost, another effect.
 ! Agony Warp
+! Chaos Dragon
 ! Animate Dead
 ! Apocalypse Demon
 ! Araba Mothrider

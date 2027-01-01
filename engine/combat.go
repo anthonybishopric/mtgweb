@@ -77,11 +77,11 @@ func (g *Game) attackTargets(id int) (out []Ref) {
 		}
 	}
 	for _, r := range all {
-		p := r.I
-		if r.K == "c" {
-			p = ternary(g.Chars(r.I).Is("Battle"), g.protector(r.I), g.S.Cards[r.I].Ctrl)
-		}
+		p := g.attacked(r)
 		if !g.anyStatic("CantAttack", func(l *live) bool {
+			if l.P.has("DefenderNotNearestToYouInChosenDirection") {
+				return p != g.nextTo(me, g.notes(l.rc.src).Vars["direction"])
+			}
 			if v, ok := l.P["UnlessDefender"]; ok && getFilter("Player."+v).player(g, p, &l.rc) || !ok && !l.P.has("Target") {
 				return false
 			}
@@ -126,6 +126,14 @@ func (g *Game) CanBlock(blk, atk int) bool {
 	})
 }
 
+// attacked is the player who is attacked, or whose planeswalker or battle is.
+func (g *Game) attacked(r Ref) int {
+	if r.K != "c" {
+		return r.I
+	}
+	return ternary(g.Chars(r.I).Is("Battle"), g.protector(r.I), g.S.Cards[r.I].Ctrl)
+}
+
 // blockLimits is how few and how many creatures may block an attacker together.
 func (g *Game) blockLimits(atk int) (lo, hi int) {
 	lo, hi = 1, 1000
@@ -134,7 +142,13 @@ func (g *Game) blockLimits(atk int) (lo, hi int) {
 	}
 	g.anyStatic("MinMaxBlocker", func(l *live) bool {
 		if g.about(l, "ValidCard", g.ref(atk)) && g.staticOn(&l.rc, l.P) {
-			if v, ok := l.P["Min"]; ok {
+			if l.P["Min"] == "All" { // the creatures of the player who could block it
+				for _, a := range g.S.Attacks {
+					if a.Card.I == atk {
+						lo = max(lo, g.countValid(&rctx{you: g.attacked(a.Target)}, "Creature.YouCtrl", Battlefield))
+					}
+				}
+			} else if v, ok := l.P["Min"]; ok {
 				lo = max(lo, g.amount(&l.rc, v))
 			}
 			if v, ok := l.P["Max"]; ok {
@@ -260,6 +274,15 @@ func (g *Game) declareAttackers() {
 			going = append(going, id)
 		}
 	}
+	g.eachStatic("AttackRequirement", func(l *live) { // if one of those attacks, so do these
+		if slices.ContainsFunc(going, func(id int) bool { return g.about(l, "ValidAttacker", g.ref(id)) }) {
+			for _, id := range ids {
+				if !slices.Contains(going, id) && g.about(l, "ValidCard", g.ref(id)) {
+					going = append(going, id)
+				}
+			}
+		}
+	})
 	if len(going) > 1 {
 		going = slices.DeleteFunc(going, func(id int) bool { return g.hasKeyword(g.Chars(id), onlyAlone) })
 	}

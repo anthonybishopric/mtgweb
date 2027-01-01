@@ -310,6 +310,16 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 				rank += 5 // a land about to become a creature would rather attack or block
 			}
 			need := a.Cost.Mana
+			if a.P["Produced"] == anyDifferent && own == 2 { // so is each pair
+				for i := range 4 {
+					for j := i + 1; j < 5; j++ {
+						us := slices.Clone(units)
+						us[0], us[1] = us[0]&^(AnyColor)|1<<i, us[1]&^(AnyColor)|1<<j
+						out = append(out, manaSource{card: id, abil: a, units: us, rank: rank, need: need, of: AnyColor})
+					}
+				}
+				continue
+			}
 			if one { // each colour is an alternative
 				for of := units[0] & (AnyColor | Colorless); of != 0; of &= of - 1 {
 					us := slices.Clone(units)
@@ -623,6 +633,7 @@ type receipt struct {
 	delved []Ref // cards exiled for delve
 	snow   int
 	srcs   []string
+	less   int // counters removed
 	each   [6]int
 	then   []spentTrigger
 	plus   []spentTrigger // counters to enter with
@@ -741,6 +752,7 @@ func (g *Game) payMana(p int, m ManaCost, src int, c Cost, sp *spend) (r receipt
 	}
 	if f.life > 0 {
 		g.loseLife(p, f.life)
+		g.trigger(Event{Mode: "PayLife", Player: p, N: f.life})
 	}
 	return
 }
@@ -1157,11 +1169,12 @@ func init() {
 		"ExiledMoveToGrave": {"cards", []Zone{Exile}, "Return to its owner's graveyard", func(g *Game, _, _ int, r Ref) {
 			g.put(r.I, Graveyard, false)
 		}},
-		"PutCardToLibFromHand":  {"lib", []Zone{Hand}, "Put on your library", nil},
-		"PutCardToLibFromGrave": {"lib", []Zone{Graveyard}, "Put on your library", nil},
-		"tapXType":              {"cards", []Zone{Battlefield}, "Tap", func(g *Game, _, _ int, r Ref) { g.tap(r.I) }},
-		"untapYType":            {"cards", []Zone{Battlefield}, "Untap", func(g *Game, _, _ int, r Ref) { g.untap(r.I) }},
-		"Reveal":                {"cards", []Zone{Hand}, "Reveal", func(g *Game, p, _ int, r Ref) { g.reveal(p, []int{r.I}, 0) }},
+		"PutCardToLibFromHand":        {"lib", []Zone{Hand}, "Put on your library", nil},
+		"PutCardToLibFromBattlefield": {"lib", []Zone{Battlefield}, "Put into your library", nil},
+		"PutCardToLibFromGrave":       {"lib", []Zone{Graveyard}, "Put on your library", nil},
+		"tapXType":                    {"cards", []Zone{Battlefield}, "Tap", func(g *Game, _, _ int, r Ref) { g.tap(r.I) }},
+		"untapYType":                  {"cards", []Zone{Battlefield}, "Untap", func(g *Game, _, _ int, r Ref) { g.untap(r.I) }},
+		"Reveal":                      {"cards", []Zone{Hand}, "Reveal", func(g *Game, p, _ int, r Ref) { g.reveal(p, []int{r.I}, 0) }},
 		"Behold": {"cards", []Zone{Battlefield, Hand}, "Behold", func(g *Game, p, _ int, r Ref) {
 			if g.S.Cards[r.I].Zone == Hand {
 				g.reveal(p, []int{r.I}, 0)
@@ -1418,10 +1431,12 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 			part.Filter = strings.ReplaceAll(part.Filter, "+cmcEQX", "")
 			part.Filter = strings.ReplaceAll(part.Filter, ".cmcEQX", "")
 		}
-		n := g.amount(rc, part.N)
+		n := g.costN(p, src, part, c.Tap)
 		switch part.Kind {
 		case "PayLife":
-			if pl.Life < n || n > 0 && g.lifeLocked(p) || n > 0 && g.anyStatic("CantPayLife", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) }) {
+			if pl.Life < n || n > 0 && g.lifeLocked(p) || n > 0 && g.anyStatic("CantPayLife", func(l *live) bool {
+				return g.about(l, "ValidPlayer", PlayerRef(p)) && !(l.P.is("ForCost") && g.now != nil)
+			}) {
 				return false
 			}
 		case "PayEnergy":
@@ -1637,6 +1652,22 @@ func (g *Game) pay(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref) {
 	return
 }
 
+// costN is how much of something is given up as part of a cost, which may be all
+// that there is of it.
+func (g *Game) costN(p, src int, part CostPart, tapping bool) int {
+	if part.N != "All" {
+		return g.amount(g.payer(p, src), part.N)
+	}
+	switch part.Kind {
+	case "SubCounter":
+		return g.S.Cards[src].Counters[part.Filter]
+	case "RemoveAnyCounter":
+		_, n := g.anyCounters(p, src, part)
+		return n
+	}
+	return len(g.costCandidates(p, src, part, tapping))
+}
+
 func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r receipt) {
 	rc := g.payer(p, src)
 	name := g.name(src)
@@ -1672,18 +1703,21 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 	for i, part := range c.Parts {
 		n := 0
 		if part.N != "Any" {
-			n = g.amount(rc, part.N)
+			n = g.costN(p, src, part, c.Tap)
 		}
 		k := costKinds[part.Kind]
 		switch part.Kind {
 		case "PayLife":
-			g.loseLife(p, n)
+			if g.loseLife(p, n); n > 0 {
+				g.trigger(Event{Mode: "PayLife", Player: p, N: n})
+			}
 		case "PayEnergy":
 			g.playerCounters(p, "ENERGY", -n)
 		case "PayShards":
 			g.S.Players[p].Shards -= n
 		case "SubCounter":
 			g.addCounters(src, part.Filter, -n)
+			r.less += n
 		case "AddCounter":
 			kind, f, ok := strings.Cut(part.Filter, "/")
 			if !ok {
@@ -1734,7 +1768,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			}
 			g.trigger(Event{Mode: "Forage", Player: p})
 		case "RemoveAnyCounter":
-			for ; n > 0; n-- {
+			for r.less += n; n > 0; n-- {
 				ids, _ := g.anyCounters(p, src, part)
 				if len(ids) == 0 {
 					panic(undo{ErrIllegal})
@@ -1747,7 +1781,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 				}
 				g.addCounters(id, g.kindOf(p, name+": remove which counter?", rc.src, ks), -1)
 			}
-		case "PutCardToLibFromHand", "PutCardToLibFromGrave":
+		case "PutCardToLibFromHand", "PutCardToLibFromGrave", "PutCardToLibFromBattlefield":
 			pos, f, _ := strings.Cut(part.Filter, "/")
 			for _, id := range pick("bottom", "put on your library", n, n, true, g.costCandidates(p, src, CostPart{part.Kind, part.N, f}, false)) {
 				g.put(id, Library, pos == "-1")

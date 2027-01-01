@@ -245,6 +245,14 @@ func (f *Filter) playerProp(p string) playerAlt {
 			return a != nil && *a == PlayerRef(p)
 		}
 	}
+	uid, foe := strings.CutPrefix(p, "OpponentOf ")
+	if uid, ok := strings.CutPrefix(uid, "PlayerUID_"); ok { // one in particular, see fillKeyword
+		n, err := strconv.Atoi(uid)
+		if err != nil && uid != "ChosenPlayerUID" {
+			return nil
+		}
+		return func(_ *Game, p int, _ *rctx) bool { return err == nil && n >= 0 && (p == n) != foe }
+	}
 	if t := f.morePlayerProp(p); t != nil {
 		return t
 	}
@@ -431,6 +439,9 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		})
 	case "kicked":
 		return castProp(func(c *Cast) bool { return c.kicks() > 0 })
+	}
+	if n, ok := strings.CutPrefix(p, "kicked "); ok { // with that one of its kicker costs
+		return castProp(func(c *Cast) bool { return c.times("Kicker "+n) > 0 })
 	}
 	if t := f.moreProp(p, card, castProp, in); t != nil {
 		return t, nil

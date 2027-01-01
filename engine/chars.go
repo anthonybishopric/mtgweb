@@ -977,6 +977,11 @@ func (g *Game) counter(r Ref, k string) int {
 	return g.S.Cards[r.I].Counters[k]
 }
 
+// aboutPlayer puts a player in a keyword such as protection from one.
+func aboutPlayer(k string, p int, name string) string {
+	return strings.NewReplacer("ChosenPlayerUID", strconv.Itoa(p), "ChosenPlayerName", strings.NewReplacer(":", "", "&", "").Replace(name)).Replace(k)
+}
+
 // fillKeyword puts what was chosen into a keyword such as "Protection:Card.ChosenColor".
 func (g *Game) fillKeyword(rc *rctx, s string) string {
 	if strings.Contains(s, "_HostCard") { // the Auras that a protection leaves alone: see sheds
@@ -991,10 +996,17 @@ func (g *Game) fillKeyword(rc *rctx, s string) string {
 		}
 		s = strings.Join(out, " & ")
 	}
-	if !strings.Contains(s, "hosen") {
+	if !strings.Contains(s, "hosen") && !strings.Contains(s, "ColorsYouCtrl") {
 		return s
 	}
+	s = strings.ReplaceAll(s, "Card.ColorsYouCtrl", "Card.SharesColorWith Valid Permanent.ControlledBy Player.PlayerUID_"+strconv.Itoa(rc.you))
 	n := g.notes(rc.src)
+	if strings.Contains(s, "ChosenPlayerUID") {
+		if n.Player == 0 {
+			return ""
+		}
+		return aboutPlayer(s, n.Player-1, g.S.Players[n.Player-1].Name)
+	}
 	col := "none"
 	for k, v := range colorNames {
 		if v == n.Color && len(k) > 1 {

@@ -237,6 +237,12 @@ func (g *Game) startTurn() {
 	me.LandsLeft = 1
 	me.Turns++
 	me.Prev, me.Now = me.Now, s.Turn
+	s.Came = nil
+	for _, e := range s.Past {
+		if e.Mode == "ChangesZone" && e.To == Battlefield {
+			s.Came = append(s.Came, *e.Card)
+		}
+	}
 	s.Past, s.Combats, s.More, s.Queue, s.Lead = nil, 0, nil, nil, nil
 	for i := range s.Players {
 		p := &s.Players[i]
@@ -726,7 +732,7 @@ func (g *Game) beginPhase() {
 		untaps := func(id int) bool {
 			c := &s.Cards[id]
 			return c.Tapped && (c.Ctrl == s.Active || g.anyStatic("UntapOtherPlayer", func(l *live) bool {
-				return g.about(l, "ValidCard", g.ref(id)) && l.rc.you == c.Ctrl
+				return g.about(l, "ValidCard", g.ref(id)) && l.rc.you == c.Ctrl && (!l.P.has("ValidPlayer") || g.about(l, "ValidPlayer", PlayerRef(s.Active)))
 			})) && !(c.Ctrl == s.Active && g.Chars(id).Has(NoUntap|SkipUntap))
 		}
 		var hold map[int]bool
@@ -907,7 +913,7 @@ func (g *Game) nextPhase() {
 				continue
 			}
 			if g.replace(&Event{Mode: "BeginTurn", Player: next, Alone: extra}) { // Alone here means "an extra one"
-				if extra {
+				if s.Bonus = extra; extra {
 					s.Players[next].Extras++
 					if s.Players[next].Drowsy > 0 {
 						s.Players[next].Drowsy--
@@ -1740,7 +1746,7 @@ func (g *Game) activate(p, id int, key string) {
 	}
 	var r receipt
 	it.Paid, r = g.payAll(p, id, cost, true, sp)
-	it.Mana = r.n
+	it.Mana, it.Srcs, it.Less = r.n, r.srcs, r.less
 	if a.P.is("Special") { // it does not use the stack
 		g.runParts(&it, 0)
 		return
@@ -1833,6 +1839,9 @@ func (g *Game) targeted(it Item) {
 				g.trigger(Event{Mode: "BecomesTarget", Target: refp(t), Source: &it.Src, Player: it.Ctrl, Item: it.ID, Seq: g.S.Seq*1000 + len(seen)})
 			}
 		}
+	}
+	if len(seen) > 0 {
+		g.trigger(Event{Mode: "BecomesTargetOnce", Cards: seen, Source: &it.Src, Player: it.Ctrl, Item: it.ID, Seq: g.S.Seq})
 	}
 }
 

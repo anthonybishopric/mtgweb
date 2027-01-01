@@ -151,7 +151,7 @@ func (g *Game) resolveTop() {
 		t := d.trigger(it.TKey)
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: &it}
 		// An "if" condition is checked again as the trigger resolves.
-		if t.Def.Ability(it.TKey) == nil && !t.P.is("NoResolvingCheck") && !g.presentOK(rc, t.P) {
+		if t.Def.Ability(it.TKey) == nil && !t.P.is("NoResolvingCheck") && !g.presentOK(rc, t.recheck()) {
 			return
 		}
 		once := "did:" + it.Def + it.TKey // "do this only once each turn"
@@ -196,6 +196,25 @@ func (g *Game) resolveTop() {
 	}
 	g.runParts(&it, 0)
 	g.now = nil
+	if it.Kind != "spell" {
+		g.trigger(Event{Mode: "AbilityResolves", Card: &it.Src, Player: it.Ctrl, Item: it.ID, cause: &it})
+	}
+}
+
+// recheck is what has to be true still as a trigger resolves, which may be less
+// than what sets it off: "when an opponent has 10 or less life, if this is an
+// enchantment".
+func (t *Trigger) recheck() Params {
+	k, ok := t.P["ResolvingCheck"]
+	if !ok {
+		return t.P
+	}
+	n := strings.TrimPrefix(k, "IsPresent")
+	p := Params{"IsPresent": t.P[k]}
+	if v, ok := t.P["PresentCompare"+n]; ok {
+		p["PresentCompare"] = v
+	}
+	return p
 }
 
 // usedUp reports whether a trigger has done all that it can do in a turn.
@@ -300,6 +319,9 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 			}
 		}
 		g.runParts(it, 0)
+		if slices.Contains(d.Keywords, "Epic") {
+			g.runSub(&rctx{src: it.Src, you: it.Ctrl, it: it}, "V:KwEpic")
+		}
 	}
 	c = &g.S.Cards[id]
 	if c.Zone != StackZone || c.Z != it.Src.Z {

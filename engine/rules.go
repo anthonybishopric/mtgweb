@@ -29,7 +29,7 @@ var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "user": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num", "leftover": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "cycling": "flag", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
-	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag", "via": "sa", "hasx": "flag", "firstup": "flag", "tmode": "text", "tdest": "zone", "ownab": "flag", "invert": "flag",
+	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag", "via": "sa", "hasx": "flag", "firstup": "flag", "tmode": "text", "tdest": "zone", "ownab": "flag", "invert": "flag", "monarch": "flag", "nospells": "flag", "twospells": "flag", "doer": "valid", "resolved": "sa", "everyeach": "cmp", "castphase": "phases", "spellseach": "cmp", "losers": "valid",
 }
 
 type eventSpec struct{ spec spec }
@@ -42,12 +42,12 @@ var replaceEvents = map[string]eventSpec{}
 
 func init() {
 	const counters = "ValidCard:card CounterType:ctype ValidSource,ValidPlayer:source "
-	const common = " ThisTurn LifeTotal:who LifeAmount:cmp Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
+	const common = " ResolvingCheck:IsPresent|IsPresent2 ThisTurn LifeTotal:who LifeAmount:cmp Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
 	for m, p := range map[string]string{
-		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ExcludedDestinations:notto ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard",
+		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ExcludedDestinations:notto ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard Why:word",
 		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by InvertValidCause:invert",
 		"AbilityTriggered":           "ValidMode:tmode ValidDestination:tdest ValidSource:user TriggeredOwnAbility:ownab",
-		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount FirstUpkeep:firstup DelayedTriggerDefinedPlayer:onebig Revolt:None",
+		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount FirstUpkeep:firstup DelayedTriggerDefinedPlayer:onebig Revolt:None WerewolfTransformCondition:nospells WerewolfUntransformCondition:twospells",
 		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat ValidSource:text",
 		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked FirstCombat:firstcombat",
 		"AttackersDeclaredOneTarget": "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:target",
@@ -59,11 +59,16 @@ func init() {
 		"DamageDone":                 "ValidSource:source ValidTarget:target CombatDamage:combat DamageAmount:amt",
 		"DamageDoneOnce":             "ValidSource:cards ValidTarget:target CombatDamage:combat DamageAmount:amt ActiveZones:text",
 		"DamageDealtOnce":            "ValidSource:source ValidTarget:cards CombatDamage:combat DamageAmount:amt",
-		"SpellCast":                  "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ActivatorThisTurnCast:spells ValidSA,ValidSAonCard:act IsSingleTarget:single HasXManaCost:hasx OrderDuplicates:text",
+		"SpellCast":                  "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ActivatorThisTurnCast:spells ValidSA,ValidSAonCard:act IsSingleTarget:single HasXManaCost:hasx OrderDuplicates:text Phase:castphase ActivatorThisTurnCastEach:spellseach",
 		"SpellCastOrCopy":            "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ValidSA,ValidSAonCard:act IsSingleTarget:single",
 		"SpellAbilityCast":           "ValidCard:user ValidActivatingPlayer:player TargetsValid:hits ValidSA:act IsSingleTarget:single HasXManaCost:hasx",
 		"SpellCopy":                  "ValidCard:card ValidActivatingPlayer:player ValidSA:act",
 		"BecomesTarget":              "ValidTarget:target ValidSource:aimer",
+		"BecomesTargetOnce":          "ValidTarget:cards ValidSource,ValidCause:aimer",
+		"TapAll":                     "ValidCards:cards",
+		"UntapAll":                   "ValidCards:cards ValidPlayer:doer Phase:nowphase",
+		"PayLife":                    "ValidPlayer:player",
+		"AbilityResolves":            "ValidSource:lki ValidSpellAbility:resolved",
 		"LifeGained":                 "ValidPlayer:player",
 		"LifeLost":                   "ValidPlayer:player",
 		"Drawn":                      "ValidCard:card ValidPlayer:player Number:nth FirstCardInDrawStep:firstdraw ForReveal:text",
@@ -74,7 +79,7 @@ func init() {
 		"Discarded":                  "ValidCard:card ValidPlayer:player ValidCause:by",
 		"Cycled":                     "ValidCard:card ValidPlayer:player",
 		"LandPlayed":                 "ValidCard:card Origin:from ValidActivatingPlayer:player ValidSA:via",
-		"Taps":                       "ValidCard:card Attacker:combat",
+		"Taps":                       "ValidCard:card Attacker:combat ValidPlayer:doer ValidActivatingPlayer:text",
 		"Untaps":                     "ValidCard:card",
 		"CounterAdded":               counters + "ValidCard:card CounterType:ctype CounterAmount:total Reaches:reach Chapter:text",
 		"CounterAddedOnce":           counters + "ValidCard:card CounterType:ctype",
@@ -101,12 +106,12 @@ func init() {
 		"MilledAll":                  "ValidPlayer:player ValidCards,ValidCard:cards",
 		"MilledOnce":                 "ValidPlayer:player ValidCards,ValidCard:cards",
 		"Milled":                     "ValidPlayer:player ValidCard:card",
-		"LifeLostAll":                "ValidPlayer:player",
+		"LifeLostAll":                "ValidPlayer:losers ValidAmountEach:everyeach",
 		"DamagePreventedOnce":        "ValidTarget:target",
 		"CommitCrime":                "ValidPlayer:player",
 		"ManaExpend":                 "Player:player Amount:expend",
 		"Attached":                   "ValidSource:source ValidTarget:target",
-		"Unattached":                 "ValidSource:source ValidTarget:target",
+		"Unattached":                 "ValidSource,ValidAttachment:lki ValidTarget,ValidObject:target",
 		"DamageAll":                  "ValidSource:source ValidTarget:target CombatDamage:combat",
 		"RingTemptsYou":              "ValidPlayer:player ValidCard:card",
 		"FacesDilemma":               "ValidPlayer:player",
@@ -119,7 +124,7 @@ func init() {
 		"Shuffled":                   "ValidPlayer:player",
 		"BecomeMonarch":              "ValidPlayer:player",
 		"TakesInitiative":            "ValidPlayer:player",
-		"Destroyed":                  "ValidCard:lki ValidCause:by",
+		"Destroyed":                  "ValidCard:lki ValidCause:by ValidCauser:doer",
 		"CounterRemovedOnce":         "ValidCard:card CounterType:ctype",
 		"TokenCreated":               "ValidPlayer:player ValidToken:card",
 		"TokenCreatedOnce":           "ValidPlayer:player ValidToken:cards",
@@ -167,12 +172,12 @@ func init() {
 	for m, p := range map[string]string{
 		"Moved":          "ValidCard:card ValidLKI:card Origin:from Destination:to Cause,Discard:discard Cycling:cycling ExcludeDestination:notto ValidCause:blame Fizzle:stays Adamant:adamant FoundSearchingLibrary:found",
 		"DamageDone":     "ValidSource:source ValidTarget:target IsCombat:combat DamageAmount:amt DamageTarget:text",
-		"LifeReduced":    "ValidPlayer:player Result:leaves IsDamage:combat",
+		"LifeReduced":    "ValidPlayer:player Result:leaves IsDamage:combat Monarch:monarch",
 		"GainLife":       "ValidPlayer:player",
 		"Draw":           "ValidPlayer:player NotFirstCardInDrawStep:notfirst",
 		"AddCounter":     "ValidCard:card ValidCounterType:ctype ValidSource:actor ValidObject:object ValidCause:blame ValidPlayer:getter",
 		"CreateToken":    "ValidPlayer:player ValidToken:card",
-		"ProduceMana":    "ValidCard:card ValidActivator,ValidPlayer:player ValidAbility:act",
+		"ProduceMana":    "ValidCard:card ValidActivator,ValidPlayer:player ValidAbility:act ManaAmount:amt",
 		"BeginTurn":      "ValidPlayer:player ExtraTurn:alone",
 		"TurnFaceUp":     "ValidCard:card",
 		"Destroy":        "ValidCard:card Regeneration:regen",
@@ -184,7 +189,7 @@ func init() {
 		"RemoveCounter":  "ValidCard:card ValidCounterType:ctype",
 		"Learn":          "ValidPlayer:player",
 		"CopySpell":      "ValidPlayer:player ValidSpell:act",
-		"DrawCards":      "ValidPlayer:player",
+		"DrawCards":      "ValidPlayer:player Number:amt",
 		"Attached":       "ValidCard:card ValidTarget:target",
 		"RollDice":       "ValidPlayer:player",
 		"RollPlanarDice": "ValidPlayer:player",
@@ -275,6 +280,28 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "hasx":
 			it := g.item(Ref{K: "s", I: e.Item})
 			ok = it != nil && g.actOK("SpellAbility.hasXCost", g.asAct(it), rc)
+		case "nospells": // in the turn before this one
+			ok = !slices.ContainsFunc(g.S.Players, func(p Player) bool { return p.SpellsWas > 0 })
+		case "twospells":
+			ok = slices.ContainsFunc(g.S.Players, func(p Player) bool { return p.SpellsWas > 1 })
+		case "monarch":
+			ok = g.S.Monarch == rc.you+1
+		case "doer": // the player who did it, or whose spell or ability did
+			ok = e.Source != nil && e.Source.K == "p" && getFilter(v).player(g, e.Source.I, rc)
+		case "resolved":
+			ok = e.cause != nil && g.actOK(v, g.asAct(e.cause), rc)
+		case "losers":
+			ok = slices.ContainsFunc(e.Cards, func(r Ref) bool { return ref(v, &r, false) })
+		case "everyeach": // each of the players that it is about lost so much
+			for i, r := range e.Cards {
+				ok = ok && (!ref(p.or("ValidPlayer", "Player"), &r, false) || compare(g, rc, e.each[i], v))
+			}
+		case "castphase":
+			ok = g.inPhases(v)
+		case "spellseach": // one of the kinds that it is of has been cast so often
+			ok = slices.ContainsFunc(strings.Split(p["ValidCard"], ","), func(f string) bool {
+				return ref(f, e.Card, false) && compare(g, rc, g.castBy(e.Player, getFilter(f), rc), v)
+			})
 		case "firstup":
 			ok = e.Phase == Upkeep && g.past("Began", func(x *Event) bool { return x.Phase == Upkeep }) <= 1
 		case "tmode", "tdest", "ownab": // what set off the trigger that this one is about
@@ -426,7 +453,7 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "regen": // it is regenerated instead, unless it can't be
 			ok = e.Text != "bury" && g.regenerable(e.Card.I)
 		case "aimer": // the spell or ability that has the target
-			if it := g.item(Ref{K: "s", I: e.Item}); it != nil && (strings.HasPrefix(v, "Spell") || (strings.HasPrefix(v, "Ability.num") || v == "Ability.YouCtrl") && it.Kind != "spell") {
+			if it := g.item(Ref{K: "s", I: e.Item}); it != nil && (strings.HasPrefix(v, "Spell") || (strings.HasPrefix(v, "Ability.num") || strings.HasPrefix(v, "Activated") || v == "Ability.YouCtrl") && it.Kind != "spell") {
 				ok = g.actOK(v, g.asAct(it), rc)
 			} else if who, gone := strings.CutPrefix(v, "SpellAbility"); gone && it == nil { // it has left the stack since
 				ok = getFilter("Player"+map[string]string{".YouCtrl": ".You", ".OppCtrl": ".Opponent"}[who]).player(g, e.Player, rc)
@@ -460,7 +487,7 @@ func zoneIn(list string, z Zone) bool {
 func (g *Game) fire(e Event) {
 	e.cause = g.now
 	e = g.event(e)
-	if e.Mode == "ChangesZone" || e.Mode == "DamageDone" || e.Mode == "Discarded" || e.Mode == "Sacrificed" {
+	if e.Mode == "ChangesZone" || e.Mode == "DamageDone" || e.Mode == "Discarded" || e.Mode == "Sacrificed" || e.Mode == "Taps" || e.Mode == "Untaps" || e.Mode == "LifeLost" {
 		g.batch = append(g.batch, e)
 	}
 	g.trigger(e)
@@ -518,6 +545,18 @@ func (g *Game) flush() {
 		}
 		if e.Mode == "Sacrificed" {
 			group("SacrificedOnce", func(x Event) bool { return x.Player == e.Player }, func(x Event) *Ref { return x.Card })
+			continue
+		}
+		if e.Mode == "Taps" {
+			group("TapAll", func(Event) bool { return true }, func(x Event) *Ref { return x.Card })
+			continue
+		}
+		if e.Mode == "Untaps" {
+			group("UntapAll", func(x Event) bool { return *x.Source == *e.Source }, func(x Event) *Ref { return x.Card })
+			continue
+		}
+		if e.Mode == "LifeLost" {
+			group("LifeLostAll", func(Event) bool { return true }, func(x Event) *Ref { return refp(PlayerRef(x.Player)) })
 			continue
 		}
 		if e.Mode == "CounterAddedOnce" {
@@ -700,7 +739,7 @@ func (g *Game) narrow(t *Trigger, rc *rctx, e Event) Event {
 	switch t.Mode {
 	case "AttackersDeclared", "AttackersDeclaredOneTarget":
 		f = t.P["ValidAttackers"]
-	case "DiscardedAll", "MilledAll", "MilledOnce":
+	case "DiscardedAll", "MilledAll", "MilledOnce", "TapAll", "UntapAll":
 		f = t.P.or("ValidCards", t.P["ValidCard"])
 	}
 	if f != "" && len(e.Cards) > 1 {
@@ -1459,6 +1498,10 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 		g.fire(e)
 	}
 	c = &s.Cards[id]
+	if from == Battlefield && from != to && c.Last != nil && c.Last.Att != nil {
+		was := Ref{K: "c", I: id, Z: c.Last.Z}
+		g.trigger(Event{Mode: "Unattached", Card: &was, Source: &was, Target: c.Last.Att, Player: c.Last.Ctrl, From: from})
+	}
 	if to == Exile {
 		e.Mode = "Exiled"
 		g.trigger(e)
@@ -1770,7 +1813,7 @@ var costVerbs = map[string]string{
 	"ExileAnyGrave": "exile $n $x from a graveyard", "CollectEvidence": "collect evidence $n", "Unattach": "unattach it", "Mill": "mill $n card",
 	"ExileFromTop": "exile the top $n card of your library", "untapYType": "untap $n $x", "Behold": "behold $n $x", "BeholdExile": "behold $n $x and exile it",
 	"GainLife": "an opponent gains $n life", "Forage": "forage", "ExiledMoveToGrave": "put $n $x from exile into its owner's graveyard",
-	"PutCardToLibFromGrave": "put $n $x from your graveyard on the bottom of your library", "PutCardToLibFromHand": "put $n $x from your hand on top of your library",
+	"PutCardToLibFromBattlefield": "put $n $x into its owner's library", "PutCardToLibFromGrave": "put $n $x from your graveyard on the bottom of your library", "PutCardToLibFromHand": "put $n $x from your hand on top of your library",
 	"ExileCtrlOrGrave": "exile $n $x you control or from your graveyard",
 }
 
@@ -2146,7 +2189,7 @@ func (g *Game) tapFor(id int, attack bool) {
 	}
 	c.Tapped = true
 	g.touch()
-	g.fire(Event{Mode: "Taps", Card: refp(g.ref(id)), Player: c.Ctrl, Combat: attack})
+	g.fire(Event{Mode: "Taps", Card: refp(g.ref(id)), Player: c.Ctrl, Combat: attack, Source: refp(PlayerRef(ternary(attack, c.Ctrl, g.doer(c.Ctrl))))})
 }
 
 func (g *Game) untap(id int) {
@@ -2160,7 +2203,18 @@ func (g *Game) untap(id int) {
 	}
 	c.Tapped = false
 	g.touch()
-	g.fire(Event{Mode: "Untaps", Card: refp(g.ref(id)), Player: c.Ctrl})
+	g.fire(Event{Mode: "Untaps", Card: refp(g.ref(id)), Player: c.Ctrl, Source: refp(PlayerRef(g.doer(g.S.Active)))})
+}
+
+// doer is the player who does what is happening: who pays for something, or
+// controls the spell or ability that is resolving. Without either it is other.
+func (g *Game) doer(other int) int {
+	if g.paying {
+		return g.actor
+	} else if g.now != nil {
+		return g.now.Ctrl
+	}
+	return other
 }
 
 func (g *Game) addCounters(id int, kind string, n int) {
@@ -2258,7 +2312,6 @@ func (g *Game) reduceLife(p, n int, damage bool) {
 	}
 	g.touch()
 	g.fire(Event{Mode: "LifeLost", Player: p, N: e.N})
-	g.trigger(Event{Mode: "LifeLostAll", Player: p, N: e.N})
 }
 
 // setLife makes a life total a certain number, by gaining or losing the difference.
@@ -2458,9 +2511,13 @@ func (g *Game) destroy(ids []int, noRegen bool) {
 	}
 	rs := g.refs(gone)
 	g.putAll(gone, Graveyard, false)
+	var by *Ref
+	if g.now != nil {
+		by = refp(PlayerRef(g.now.Ctrl))
+	}
 	for _, r := range rs {
 		if g.S.Cards[r.I].Z != r.Z {
-			g.trigger(Event{Mode: "Destroyed", Card: refp(r), From: Battlefield, Player: g.ctrlLast(r)})
+			g.trigger(Event{Mode: "Destroyed", Card: refp(r), From: Battlefield, Player: g.ctrlLast(r), Source: by})
 		}
 	}
 }

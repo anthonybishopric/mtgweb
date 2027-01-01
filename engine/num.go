@@ -272,10 +272,20 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 			}
 			return n
 		})
+	case "TotalDamageReceivedThisTurn":
+		return func(g *Game, _ *rctx, r Ref) int {
+			z := r.Z
+			if c := &g.S.Cards[r.I]; c.Last != nil && c.Z == r.Z && c.Zone != Battlefield {
+				z = c.Last.Z
+			}
+			return g.pastSum("DamageDone", func(e *Event) bool { return e.Target.K == "c" && e.Target.I == r.I && e.Target.Z == z })
+		}
 	case "CommanderCastFromCommandZone":
 		return func(g *Game, _ *rctx, r Ref) int { return g.led(g.asCard(r)) }
 	case "LifeTotal":
 		return player(func(p *Player) int { return p.Life })
+	case "RingTemptedYou":
+		return player(func(p *Player) int { return p.Marks["ring"] }) // which stops at four
 	case "CardsInHand":
 		return player(func(p *Player) int { return len(p.Hand) })
 	case "CardsInGraveyard":
@@ -290,6 +300,12 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		return player(func(p *Player) int { return p.Gained })
 	case "CardsDrawn":
 		return player(func(p *Player) int { return p.Drawn })
+	}
+	if f, ok := strings.CutPrefix(what, "Valid "); ok { // whether it is that
+		if getFilter(f).err != nil {
+			return nil
+		}
+		return func(g *Game, rc *rctx, r Ref) int { return ternary(g.refFits(f, &r, rc), 1, 0) }
 	}
 	if k, ok := strings.CutPrefix(what, "CardCounters."); ok {
 		if counterWords[k] == "" {
@@ -494,6 +510,14 @@ func compileBase(e string) *number {
 		}
 		n.f = func(*Game, *rctx) int { return v }
 		return n
+	case "CostCountersRemoved":
+		n.f = func(_ *Game, rc *rctx) int {
+			if rc.it == nil {
+				return 0
+			}
+			return rc.it.Less
+		}
+		return n
 	case "SVar":
 		n.need(arg)
 		n.f = func(g *Game, rc *rctx) int { return g.amount(rc, arg) }
@@ -523,8 +547,8 @@ func compileBase(e string) *number {
 	case "PlayerCountHasLost": // the game is over by then
 		n.f = func(*Game, *rctx) int { return 0 }
 		return n
-	case "PlayerCountPlayers", "PlayerCountOpponents", "PlayerCountPropertyYou", "PlayerCountRemembered", "PlayerCountRegisteredOpponents", "PlayerCountOther", "PlayerCountDefinedRegistered", "PlayerCountDefinedRegistered.Other", "PlayerCount":
-		who := map[string]string{"PlayerCountDefinedRegistered": "Player", "PlayerCountDefinedRegistered.Other": "Player.Other", "PlayerCount": "Player", "PlayerCountPlayers": "Player", "PlayerCountPropertyYou": "You", "PlayerCountRemembered": "Remembered"}[kind]
+	case "PlayerCountPlayers", "PlayerCountOpponents", "PlayerCountPropertyYou", "PlayerCountRemembered", "PlayerCountRememberedController", "PlayerCountDefinedTriggeredPlayer", "PlayerCountRegisteredOpponents", "PlayerCountOther", "PlayerCountDefinedRegistered", "PlayerCountDefinedRegistered.Other", "PlayerCount":
+		who := map[string]string{"PlayerCountDefinedRegistered": "Player", "PlayerCountDefinedRegistered.Other": "Player.Other", "PlayerCount": "Player", "PlayerCountPlayers": "Player", "PlayerCountPropertyYou": "You", "PlayerCountRemembered": "Remembered", "PlayerCountRememberedController": "RememberedController", "PlayerCountDefinedTriggeredPlayer": "TriggeredPlayer"}[kind]
 		if among {
 			who = players
 		} else if who == "" {
@@ -986,6 +1010,7 @@ func init() {
 		},
 		"Blessing":      func(g *Game, rc *rctx) bool { return g.blessed(rc.you) },
 		"EnduringStory": func(g *Game, rc *rctx) bool { g.distinctions(); return g.S.Players[rc.you].Marks["story"] > 0 },
+		"ExtraTurn":     func(g *Game, _ *rctx) bool { return g.S.Bonus },
 		"Monarch":       func(g *Game, rc *rctx) bool { return g.S.Monarch == rc.you+1 },
 		"MaxSpeed":      func(g *Game, rc *rctx) bool { return g.S.Players[rc.you].Marks["speed"] >= 4 },
 		"FatefulHour":   func(g *Game, rc *rctx) bool { return g.S.Players[rc.you].Life <= 5 },

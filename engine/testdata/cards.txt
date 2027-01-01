@@ -14319,3 +14319,194 @@ Biomancer's Familiar; me field Biomancer's Familiar + Aeromunculus; do Adapt; Ae
 Advancing the Spirit; do; me hand 1
 Sala, Deck Boss; me field Sala, Deck Boss + Afterburner Expert; do {2}{G}{G}; Afterburner Expert counters P1P1 4; cannot {2}{G}{G}
 Advancing the Spirit; poor; me field Advancing the Spirit + Aerial Doombot; do Aerial; Aerial Doombot counters P1P1 3
+Absolver Thrull; foe field Phyrexian Arena; do ~ Arena; foe grave Phyrexian Arena
+Absolver Thrull; me field Absolver Thrull + Hill Giant; foe field Phyrexian Arena; me hand Murder*2; do Murder > Absolver ~ Hill; me exile Absolver Thrull; do Murder > Hill ~ Arena; foe grave Phyrexian Arena
+Aether Spike; me field Island*2; me hand Aether Spike; foe hand Divination; to foe main; rich; foe push Divin; wait; do Aether > Divin ~ 2 ~ No; foe grave Divination; foe hand 1
+Afflicted Deserter; me field Afflicted Deserter; to foe main; Afflicted Deserter is 5/4
+Afflicted Deserter; me field Afflicted Deserter; foe field Manalith; to foe main ~ Yes ~ Manalith; foe grave Manalith; foe life 17
+Afflicted Deserter; me field Afflicted Deserter; me hand Shock; do Shock > Bob; to foe main; me field Afflicted Deserter
+Alacrian Armory; me field Alacrian Armory + Hill Giant; Hill Giant is 3/4; Hill Giant has Vigilance
+Alania, Divergent Storm; me field Alania, Divergent Storm; me hand Shock; do Shock > Bob ~ Yes ~ Bob; foe hand 1; foe life 16
+Alania, Divergent Storm; me field Alania, Divergent Storm; me hand Shock*2; do Shock > Bob ~ No; do Shock > Bob ~ Yes; foe hand 0; foe life 16
+Alms Collector; me field Alms Collector; foe hand Divination; to foe main; rich; foe do Divin; foe hand 2; me hand 1
+Aminatou, the Fateshifter; me field Aminatou, the Fateshifter + Wall of Omens; do [−1] > Wall; me hand 1; me field Wall of Omens
+Aminatou, the Fateshifter; me field Aminatou, the Fateshifter; do [+1] ~ Relic; me hand 0
+Ana Battlemage; foe hand Shock*3; do > Yes > No ~ Bob; foe hand 0
+Ana Battlemage; foe field Hill Giant; do > No > Yes ~ Hill; foe life 17; Hill Giant tapped
+Anavolver; do > Yes > No; Anavolver is 5/5; Anavolver has Flying
+Anavolver; do > No > Yes; Anavolver is 4/4; do Pay 3; me life 17
+Anavolver; do > Yes > Yes; Anavolver is 6/6; Anavolver has Flying
+Angel of Jubilation; me field Angel of Jubilation + Hill Giant; Hill Giant is 4/4
+Angel of Jubilation; me field Angel of Jubilation + Hill Giant; me hand Altar's Reap; cannot Altar
+Angel of Jubilation; me field Angel of Jubilation + Forsworn Paladin; cannot Create
+Archive Trap; do > Bob; foe lib 2
+Archon of Coronation; me field Archon of Coronation; me hand Shock; do Shock > Ann; me life 18
+Archon of Coronation; foe hand Shock; do; to foe main; rich; foe do Shock > Ann; me life 20
+Arna Kennerüd, Skycaptain; me field Arna Kennerüd, Skycaptain + Hill Giant; me hand Battlegrowth; do Battle > Hill; attack; Hill Giant counters P1P1 2
+Arna Kennerüd, Skycaptain; me field Arna Kennerüd, Skycaptain + Hill Giant; me hand Holy Strength; do Holy > Hill; attack; me tokens 1; Hill Giant is 5/7
+Attempted Murder; foe field Craw Wurm; do > 2 > Craw
+Aura Graft; me field Hill Giant; foe field Serra Angel; me hand Aura Graft + Holy Strength; do Holy > Serra; do Graft > Holy ~ Hill; Hill Giant is 4/5; Serra Angel is 4/4
+Azula, Cunning Usurper; foe field Hill Giant; foe grave Divination; do ~ Bob ~ Hill ~ Divin; foe exile Hill Giant; foe exile Divination; do Divin; me hand 2
+Ballot Broker; me field Ballot Broker; Ballot Broker is 2/3
+Barbarian Class; me field Barbarian Class + Hill Giant; do Level 2; do Level 3; Hill Giant has Haste
+Belfry Spirit; do; me tokens 2
+Belfry Spirit; me field Belfry Spirit + Hill Giant; me hand Murder*2; do Murder > Belfry ~ Hill; me tokens 0; do Murder > Hill; me tokens 2
+Benediction of Moons; me field Hill Giant; me hand Benediction of Moons + Murder; do Bened ~ Hill; me life 22; me exile Benediction of Moons; do Murder > Hill; me life 24
+Bitter Ordeal; foe lib Shock + Hill Giant; do > Bob ~ Shock; foe exile Shock
+Bitter Ordeal; foe lib Shock*2; foe field Hill Giant; me hand Murder + Bitter Ordeal; do Murder > Hill; do Bitter > Bob ~ Yes ~ Bob ~ Shock; foe exile Shock 2
+Blaster Hulk; me field Blaster Hulk; attack; foe life 12
+Blind Hunter; do ~ Bob; foe life 18; me life 22
+Blind Hunter; me field Blind Hunter; foe field Hill Giant; me hand Murder*2; do Murder > Blind ~ Hill; do Murder > Hill ~ Bob; foe life 18; me life 22
+Breakneck Rider; me field Breakneck Rider; to foe main; Breakneck Rider is 4/3
+Broodcaller Scourge; me field Broodcaller Scourge; me hand Serra Angel; attack ~ Yes ~ Serra; me field Serra Angel
+Burning-Eye Zubera; me field Burning-Eye Zubera; me hand Blaze; do Blaze > 4 > Zubera ~ Bob; foe life 17
+Burning-Eye Zubera; me field Burning-Eye Zubera; me hand Lightning Strike; do Lightning > Zubera; foe life 20
+Call of the Full Moon; me field Hill Giant; do > Hill; Hill Giant is 6/5; Hill Giant has Trample
+Call of the Full Moon; me field Hill Giant; me hand Call of the Full Moon + Shock*2; do Call > Hill; do Shock > Bob; to foe main; me grave Call of the Full Moon
+Captain's Hook; me field Captain's Hook + Hill Giant + Serra Angel; do quip > Hill; Hill Giant is 5/3; Hill Giant is Pirate; do quip > Serra; me grave Hill Giant; Serra Angel is 6/4
+Catti-brie of Mithral Hall; me field Catti-brie of Mithral Hall + Loxodon Warhammer; do quip > Catti; attack; Catti-brie of Mithral Hall counters P1P1 1
+Cetavolver; do > Yes > No; Cetavolver is 3/3; Cetavolver has First Strike; Cetavolver lacks Trample
+Cetavolver; do > No > Yes; Cetavolver is 2/2; Cetavolver has Trample
+Churning Reservoir; me field Churning Reservoir + Hill Giant; cannot {2}, {T}; to foe main; to main ~ Hill; Hill Giant counters OIL 1
+Cliffside Rescuer; me field Cliffside Rescuer + Hill Giant; foe hand Murder; do acrifice > Hill; Hill Giant untapped; me grave Cliffside Rescuer
+Cobra Trap; do; me tokens 4
+Component Pouch; me field Component Pouch; do Roll; to foe main; to main; do emove; Component Pouch tapped
+Convicted Killer; me field Convicted Killer; to foe main; Convicted Killer is 4/4
+Corpseweft; me field Corpseweft; me grave Hill Giant + Serra Angel; do {1}{B} ~ 2; me tokens 1; me exile Hill Giant; me exile Serra Angel
+Courageous Resolve; me field Hill Giant; do > Hill; me hand 1; me life 20
+Crazed Firecat; do; me field Crazed Firecat
+Crown of Ascension; me field Hill Giant + Serra Angel; do > Hill; Hill Giant has Flying
+Crown of Awe; me field Hill Giant; foe hand Lightning Strike + Murder; do > Hill; to foe main; rich; foe push Lightning > Ann; wait; Hill Giant has Protection from black
+Crown of Fury; me field Goblin Taskmaster + Hill Giant; me hand Crown of Fury; do Crown > Goblin; Goblin Taskmaster is 2/1; do acrifice; Goblin Taskmaster is 2/1; Hill Giant is 3/3; Goblin Taskmaster has First Strike; me grave Crown of Fury
+Crown of Suspicion; me field Serra Angel; do > Serra; Serra Angel is 6/3; do acrifice; Serra Angel is 6/3
+Crown of the Ages; me field Crown of the Ages + Hill Giant + Serra Angel; me hand Holy Strength; do Holy > Hill; do {4} > Holy ~ Serra; Serra Angel is 5/6
+Crown of Vigor; me field Bear Cub + Grizzly Bears; do > Cub; Bear Cub is 3/3; do acrifice; Grizzly Bears is 3/3
+Cry of Contrition; foe hand Shock*2; foe field Hill Giant; me hand Cry of Contrition + Murder; do Cry > Bob ~ Hill; foe hand 1; do Murder > Hill ~ Bob; foe hand 0
+Damping Sphere; poor; me field Damping Sphere + Forest*2 + Hill Giant; me hand Battlegrowth*2; do Battle > Hill; cannot Battle
+Damping Sphere; poor; me field Damping Sphere + Forest*3 + Hill Giant; me hand Battlegrowth*2; do Battle > Hill; do Battle > Hill; Hill Giant counters P1P1 2
+Damping Sphere; poor; me field Damping Sphere + Ancient Tomb; do Tomb; me pool C
+Daybreak Ranger; me field Daybreak Ranger; foe field Serra Angel; do {T} > Serra; Serra Angel damage 2
+Daybreak Ranger; me field Daybreak Ranger; foe field Hill Giant; to foe main; to main; rich; Daybreak Ranger is 4/4; do {R} > Hill; foe grave Hill Giant
+Deep Gnome Terramancer; me field Deep Gnome Terramancer; me lib Plains; foe hand Cultivate; foe lib Forest*3; to foe main; rich; foe do Cultivate ~ Forest ~ Yes ~ Plains; me field Plains
+Deeproot Pilgrimage; me field Deeproot Pilgrimage + Merfolk of the Pearl Trident; attack; me tokens 1
+Degavolver; do > Yes > No; Degavolver is 3/3; do Pay 3; me life 17
+Degavolver; do > No > Yes; Degavolver is 2/2; Degavolver has First Strike
+Domesticated Mammoth; do; me tokens 1; to foe main; to main; Domesticated Mammoth untapped
+Dovin's Acuity; do; me life 22; me hand 1
+Dovin's Acuity; me field Dovin's Acuity; me hand Shock; do Shock > Bob ~ Yes; me hand Dovin's Acuity
+Draco; me field Draco + Plains + Island + Swamp + Mountain + Forest; to foe main; to main; me field Draco
+Draco; me field Draco; to foe main; to main; me grave Draco
+Duskwatch Recruiter; me field Duskwatch Recruiter; me lib Hill Giant + Forest*2; do {2}{G} ~ Hill; me hand Hill Giant
+Duskwatch Recruiter; me field Duskwatch Recruiter; me hand Hill Giant; to foe main; to main; Duskwatch Recruiter is 3/3
+Earnest Fellowship; me field Earnest Fellowship + Hill Giant; me hand Shock + Battlegrowth; do Battle > Hill; Hill Giant is 4/4; do Shock > Bob; cannot Hill
+Earnest Fellowship; me field Earnest Fellowship + Hill Giant; foe field Goblin Taskmaster; attack; foe life 17
+Ekundu Cyclops; me field Ekundu Cyclops + Hill Giant; attack; foe life 14
+Elsha of the Infinite; me field Elsha of the Infinite; me lib Divination; do Divin; me hand 2; Elsha of the Infinite is 4/4
+Elsha of the Infinite; me field Elsha of the Infinite; me lib Hill Giant; cannot Hill
+Emergency Powers; me grave Shock; foe hand Forest; me hand Emergency Powers + Serra Angel; do ~ Yes; foe hand 7; me exile Emergency Powers; me grave 0
+Empty-Shrine Kannushi; me field Empty-Shrine Kannushi + Hill Giant; foe field Goblin Taskmaster; me hand Shock; do Shock > Bob; attack; foe life 14
+Enchantment Alteration; me field Hill Giant + Serra Angel; me hand Enchantment Alteration + Holy Strength; do Holy > Hill; do Alteration > Holy ~ Serra; Serra Angel is 5/6
+Endless Swarm; me hand Endless Swarm + Shock*2; do; me tokens 2; cannot Shock; to foe main; to main; me tokens 4
+Enduring Ideal; me lib Phyrexian Arena; do ~ Arena; me field Phyrexian Arena
+Enduring Ideal; me hand Enduring Ideal + Shock; me lib Phyrexian Arena + Howling Mine + Glorious Anthem; do ~ Arena; to foe main; to main ~ Glorious; me field Glorious Anthem; cannot Shock
+Eon Frolicker; do ~ Bob; to foe main; to foe main; me life 20
+Ephara, God of the Polis; me field Ephara, God of the Polis; me hand Hill Giant; do Hill; to foe main; me hand 1
+Ephara, God of the Polis; me field Ephara, God of the Polis; to foe main; me hand 0; Ephara, God of the Polis is Enchantment
+Essence Bottle; me field Essence Bottle; do {3}; to foe main; to main; do emove; me life 22
+Eternal Dominion; foe lib Serra Angel; do > Bob ~ Serra; me field Serra Angel
+Exhumer Thrull; me grave Hill Giant; do ~ Hill; me hand Hill Giant
+Fa'adiyah Seer; me field Fa'adiyah Seer; me lib Shock; do {T}; me grave Shock
+Fa'adiyah Seer; me field Fa'adiyah Seer; me lib Forest; do {T}; me hand Forest
+Faerie Slumber Party; foe field Hill Giant*2; do; foe hand 2; me tokens 2
+Faramir, Prince of Ithilien; me field Faramir, Prince of Ithilien; to foe main ~ Bob; to main; me hand 2
+Fire and Brimstone; foe field Hill Giant; to foe main; cannot Fire
+Firemind Vessel; do; Firemind Vessel tapped
+Firemind Vessel; poor; me field Firemind Vessel; do Add ~ W ~ U; me pool WU
+Follow the Bodies; foe field Hill Giant; me hand Follow the Bodies + Murder; do Murder > Hill; do Follow; me tokens 2
+Font of Agonies; me field Font of Agonies + Forsworn Paladin; do Create; Font of Agonies counters BLOOD 1
+Font of Agonies; me field Font of Agonies + Anavolver; me hand Watery Grave; do Watery ~ Yes; Font of Agonies counters BLOOD 2
+Forsworn Paladin; me field Forsworn Paladin; do Create; me tokens 1; me life 19
+Forsworn Paladin; poor; me field Forsworn Paladin + Swamp*3; do {2}{B} > Forsworn; Forsworn Paladin is 3/1; Forsworn Paladin lacks Deathtouch
+Frodo, Sauron's Bane; me field Frodo, Sauron's Bane; do {WB}; Frodo, Sauron's Bane is 2/3; Frodo, Sauron's Bane has Lifelink; do {B}{B}{B}; attack; foe life 18
+Geier Reach Bandit; me field Geier Reach Bandit; to foe main; Geier Reach Bandit is 4/3
+Gatstaf Shepherd; me field Gatstaf Shepherd; to foe main; Gatstaf Shepherd is 3/3
+Gatstaf Arsonists; me field Gatstaf Arsonists; to foe main; Gatstaf Arsonists is 6/5; Gatstaf Arsonists has Menace
+Geometric Nexus; me field Geometric Nexus; me hand Divination; do Divin; Geometric Nexus counters CHARGE 3; do {6}; me tokens 1; Fractal Token is 3/3
+Giant Opportunity; do; me tokens 3
+Giant Opportunity; me hand Giant Opportunity*2; do; me tokens 3; do ~ Yes; me tokens 2
+Glamer Spinners; me field Hill Giant + Serra Angel; me hand Holy Strength + Glamer Spinners; do Holy > Hill; do Glamer ~ Hill ~ Serra; Serra Angel is 5/6
+Grafted Exoskeleton; me field Grafted Exoskeleton + Hill Giant + Serra Angel; do quip > Hill; attack; foe poison 5
+Grafted Wargear; me field Grafted Wargear + Hill Giant + Serra Angel; do quip > Hill; Hill Giant is 6/5; do quip > Serra; me grave Hill Giant; Serra Angel is 7/6
+Graven Dominator; foe field Serra Angel; do; Serra Angel is 1/1; Graven Dominator is 4/4
+Grizzled Outcasts; me field Grizzled Outcasts; to foe main; Grizzled Outcasts is 7/7
+Guidelight Matrix; do; me hand 1
+Guild Globe; me field Guild Globe; do {2} ~ W ~ U; me grave Guild Globe
+Hankyu; me field Hankyu + Hill Giant; do quip > Hill; do Put; Hankyu counters AIM 1
+Hanweir Watchkeep; me field Hanweir Watchkeep; to foe main; Hanweir Watchkeep is 5/5
+Hellkite Hatchling; do; Hellkite Hatchling is 2/2; Hellkite Hatchling lacks Flying
+Hellkite Hatchling; me field Hill Giant*2; do ~ Hill ~ 2; Hellkite Hatchling has Flying
+Hermit of the Natterknolls; me field Hermit of the Natterknolls; foe hand Shock; rich; foe do Shock > Bob; me hand 1
+Hidden Predators; me field Hidden Predators; foe hand Craw Wurm; to foe main; rich; foe do Craw; Hidden Predators is 4/4; Hidden Predators is Creature
+Hidden Predators; me field Hidden Predators; foe field Hill Giant; to foe main; Hidden Predators is Enchantment
+Hinterland Hermit; me field Hinterland Hermit; to foe main; Hinterland Hermit is 3/2
+Hinterland Logger; me field Hinterland Logger; foe hand Shock*2; to foe main; Hinterland Logger is 4/2; rich; foe do Shock > Bob; foe do Shock > Bob; to main; Hinterland Logger is 2/1
+Huntmaster of the Fells; do; me tokens 1; me life 22
+Huntmaster of the Fells; me field Huntmaster of the Fells; foe field Hill Giant; to foe main ~ Bob ~ Hill; foe life 18; Hill Giant damage 2; Huntmaster of the Fells is 4/4
+Hylda of the Icy Crown; me field Hylda of the Icy Crown + Icy Manipulator; foe field Hill Giant; do Icy > Hill ~ Yes ~ Create; me tokens 1; Hill Giant tapped
+Hylda of the Icy Crown; me field Hylda of the Icy Crown + Icy Manipulator; foe field Hill Giant; do Icy > Hill ~ Yes ~ counter; Hylda of the Icy Crown is 4/5
+Icewrought Sentry; me field Icewrought Sentry; foe field Hill Giant; attack ~ Yes ~ Hill; Hill Giant tapped; foe life 16
+Instigator Gang; me field Instigator Gang + Hill Giant; attack; foe life 13
+Instigator Gang; me field Instigator Gang; to foe main; Instigator Gang is 5/5; Instigator Gang has Trample
+Interplanar Beacon; me field Interplanar Beacon; me hand Jace Beleren; do Jace; me life 21
+Interplanar Beacon; poor; me field Interplanar Beacon; do Add {C}; me pool C
+Izzet Generatorium; me field Izzet Generatorium; cannot Draw
+Jar of Eyeballs; me field Jar of Eyeballs + Hill Giant; me lib Shock + Forest; me hand Murder; do Murder > Hill; Jar of Eyeballs counters EYEBALL 2; do {3} ~ Shock; me hand Shock; Jar of Eyeballs counters EYEBALL 0
+Jetmir's Fixer; poor; me field Jetmir's Fixer + Mountain + Forest; do {R}{G}; Jetmir's Fixer is 3/3; Jetmir's Fixer counters P1P1 0
+Kaervek's Spite; me field Hill Giant + Forest; me hand Kaervek's Spite + Shock; do > Bob; foe life 15; me grave Hill Giant; me grave Forest; me grave Shock
+Karmic Justice; me field Karmic Justice + Manalith; foe field Hill Giant; foe hand Demolish; to foe main; rich; foe do Demolish > Manalith ~ Yes ~ Hill; foe grave Hill Giant
+Karn's Sylex; me field Karn's Sylex + Hill Giant; foe field Serra Angel + Goblin Taskmaster; do {X} > 4; foe grave Goblin Taskmaster; me grave Hill Giant; foe field Serra Angel
+Karn's Sylex; me field Karn's Sylex + Forsworn Paladin; cannot Create
+Katara, Water Tribe's Hope; do; me tokens 1; do Water > 5; Katara, Water Tribe's Hope is 5/5
+Kessig Forgemaster; me field Kessig Forgemaster; foe field Craw Wurm; clash; foe life 20; Craw Wurm damage 3
+Kithkin Armor; me field Hill Giant; foe field Craw Wurm; do > Hill; clash; foe life 17
+Kithkin Armor; me field Hill Giant; me hand Kithkin Armor; foe hand Shock; do Kithkin > Hill; me field Kithkin Armor
+Kitsune Mystic; me field Kitsune Mystic; me hand Holy Strength*2; do Holy > Kits; do Holy > Kits; to end; to foe upkeep; Kitsune Mystic is 6/9
+Kitsune Mystic; me field Kitsune Mystic; me hand Holy Strength; do Holy > Kits; to end; to foe upkeep; Kitsune Mystic is 3/5
+Kolodin, Triumph Caster; me field Kolodin, Triumph Caster; me hand Smuggler's Copter; do Smuggler; Smuggler's Copter is Creature; Smuggler's Copter has Haste
+Krasis Incubation; me field Hill Giant; do > Hill; attack; foe life 20; rich; do {1}{G}{U}; Hill Giant is 5/5; me hand Krasis Incubation
+Kruin Outlaw; me field Kruin Outlaw; to foe main; Kruin Outlaw is 3/3; Kruin Outlaw has Double Strike; Kruin Outlaw has Menace
+Lambholt Elder; me field Lambholt Elder; to foe main; Lambholt Elder is 4/5
+Lambholt Pacifist; me field Lambholt Pacifist; attack; foe life 20
+Lambholt Pacifist; me field Lambholt Pacifist + Serra Angel; attack; foe life 13
+Lavinia, Azorius Renegade; me field Lavinia, Azorius Renegade; foe field Forest*2; foe hand Divination + Shock; to foe main; rich; foe do Shock > Ann; me life 18; foe hand 2
+Leyline of Combustion; me field Leyline of Combustion; foe hand Shock; to foe main; rich; foe do Shock > Ann; me life 18; foe life 18
+Light Up the Night; foe field Craw Wurm; do > 3 > Craw; foe grave Craw Wurm
+Light Up the Night; do > 3 > Bob; foe life 17
+Light Up the Night; me grave Light Up the Night; me field Jace Beleren; do Light > 2 > Bob; Jace Beleren counters LOYALTY 1; me exile Light Up the Night
+Lofty Denial; me field Serra Angel + Island*2; me hand Lofty Denial; foe field Forest*5; foe hand Battlegrowth; to foe main; foe push Battle > Serra; wait; do Lofty > Battle ~ Yes; foe grave Battlegrowth; Serra Angel counters P1P1 1
+Lotus Vale; do; me grave Lotus Vale
+Lotus Vale; me field Forest*2; do ~ Yes ~ Forest ~ 2; me field Lotus Vale; me grave Forest 2
+Lotus Vale; poor; me field Lotus Vale; do Add ~ green; me pool GGG
+Luck Bobblehead; me field Luck Bobblehead; do Roll; Luck Bobblehead tapped
+Lurking Jackals; me field Lurking Jackals; me hand Blaze; do Blaze > 10 > Bob; Lurking Jackals is 3/2
+Lurking Jackals; me field Lurking Jackals; me hand Blaze; do Blaze > 9 > Bob; Lurking Jackals is Enchantment
+Magnetic Web; me field Magnetic Web + Hill Giant; do {1} > Hill; Hill Giant counters MAGNET 1
+Make an Example; foe field Hill Giant + Serra Angel; do ~ Hill ~ Hill; foe grave Hill Giant; foe field Serra Angel
+Marrow Chomper; me field Hill Giant + Bear Cub; do ~ Hill ~ Bear; Marrow Chomper is 7/7; me life 24
+Marrow Chomper; do; Marrow Chomper is 3/3; me life 20
+Mayor of Avabruck; me field Mayor of Avabruck + Elite Vanguard; Elite Vanguard is 3/2; to foe main; Mayor of Avabruck is 3/3; Elite Vanguard is 2/1
+Mayor of Avabruck; me field Mayor of Avabruck; to foe main; to main; to end; to foe upkeep; me tokens 1; Wolf Token is 3/3
+Medomai the Ageless; me field Medomai the Ageless; attack; to end; to main; me hand 1; attack; foe life 16
+Mirror March; me field Mirror March; me hand Hill Giant; do Hill; me field Hill Giant
+Molten Hydra; me field Molten Hydra; do {1}{R}{R}; do {1}{R}{R}; Molten Hydra is 3/3; do {T} > Bob; foe life 18; Molten Hydra is 1/1
+Mondronen Shaman; me field Mondronen Shaman; to foe main; Mondronen Shaman is 5/5
+Mr. House, President and CEO; me field Mr. House, President and CEO; do {4}; Mr. House, President and CEO tapped
+Mystic Barrier; do ~ left; me field Mystic Barrier; to foe main; to main
+Mystic Barrier; me field Hill Giant; do ~ Right; attack; foe life 17
+Narci, Fable Singer; me field Narci, Fable Singer + Phyrexian Arena; me hand Altar's Reap; cannot Altar's > Phyrexian
+Necravolver; do > Yes > No; Necravolver is 4/4; Necravolver has Trample
+Necravolver; me hand Necravolver + Lava Axe; do Necra > No > Yes; Necravolver is 3/3; to foe main; to main; attack; me life 23
+Neverending Torment; me hand Neverending Torment + Shock*2; foe lib Hill Giant*3; do Never > Bob ~ Hill; foe exile Hill Giant
+Nightscape Battlemage; foe field Hill Giant + Forest; do > No > Yes ~ Forest; foe grave Forest
+Nightscape Battlemage; foe field Hill Giant + Serra Angel; do > Yes > No ~ Hill ~ Serra; foe hand Hill Giant; foe hand Serra Angel
+Noble Heritage; me commander Hill Giant; me field Noble Heritage; do Hill ~ Yes ~ Hill; Hill Giant is 5/5

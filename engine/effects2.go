@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -72,7 +73,7 @@ var implicit = map[string][]string{
 func title(s string) string { return strings.ToUpper(s[:1]) + s[1:] }
 
 func init() {
-	api("RollDice", "Sides,Amount:num ResultSubAbilities:ranges ResultSVar,ChosenSVar,OtherSVar:text Modifier:num", (*Game).rollDice)
+	api("RollDice", "Sides,Amount:num ResultSubAbilities:ranges ResultSVar,ChosenSVar,OtherSVar:text Modifier:num MaxRollsResults,EvenOddResults,RememberHighestPlayer", (*Game).rollDice)
 	api("Vote", "Choices:subs StoreVoteNum VoteTiedAbility,VoteSubAbility:sub RememberVotedObjects:never EachVote Secretly VoteCard:valid Zone:zone UpTo", (*Game).vote)
 	api("ChangeX", "Value:text", func(g *Game, rc *rctx, a *Ability) { // X of a spell or ability becomes something else
 		for _, r := range g.subjects(rc, a, "TriggeredSpellAbility") {
@@ -475,6 +476,11 @@ func init() {
 			}
 			c := &g.S.Cards[r.I]
 			for _, w := range names(a.P["Attributes"]) {
+				if w == "Saddled" {
+					g.addEffect(Effect{Ref: r, KW: Saddled}, rc, a)
+					g.fire(Event{Mode: "BecomesSaddled", Card: refp(r), Player: c.Ctrl})
+					continue
+				}
 				w = strings.ToLower(w)
 				if c.marked(w) == on || w == "prepared" && g.def(r.I).AltMode != "Prepare" {
 					continue
@@ -492,7 +498,19 @@ func init() {
 			}
 		}
 	})
-	effects["AlterAttribute"].spec["Attributes"] = "Prepared|Suspected|Solved|Plotted|Suspect|Harnessed"
+	effects["AlterAttribute"].spec["Attributes"] = "Prepared|Suspected|Solved|Plotted|Suspect|Harnessed|Saddled"
+	api("Haunt", "", func(g *Game, rc *rctx, a *Ability) {
+		ts := targets(rc, rc.part, "c")
+		if c := &g.S.Cards[rc.src.I]; len(ts) == 0 || c.Zone != Graveyard || c.Z > rc.src.Z+1 {
+			return
+		}
+		if g.put(rc.src.I, Exile, false); g.S.Cards[rc.src.I].Zone == Exile {
+			g.note(g.ref(rc.src.I)).Imp = ts
+		}
+	})
+	api("ChooseDirection", "", func(g *Game, rc *rctx, a *Ability) {
+		g.setVar(rc.src, "direction", g.chooseN(rc.you, "direction", g.name(rc.src.I)+": choose a direction", rc.src, []string{"Left", "Right"}))
+	})
 	api("Airbend", "", func(g *Game, rc *rctx, a *Ability) {
 		for _, r := range g.subjects(rc, a, "Self") {
 			if it := g.item(r); it != nil && it.Kind == "spell" {
@@ -852,6 +870,8 @@ func (g *Game) rollDice(rc *rctx, a *Ability) {
 	if a.P.has("Amount") && g.amount(rc, a.P["Amount"]) <= 0 {
 		return
 	}
+	var best []Ref // who rolled the most
+	most := math.MinInt
 	for _, p := range g.players(rc, a, "You") {
 		sum := 0
 		var rolls []int
@@ -860,9 +880,17 @@ func (g *Game) rollDice(rc *rctx, a *Ability) {
 			continue
 		}
 		for range min(e.N, 40) {
-			r := g.S.rand(max(1, sides)) + 1 + mod
-			rolls = append(rolls, r)
+			rolls = append(rolls, g.S.rand(max(1, sides))+1+mod)
+		}
+		for range min(e.Item, len(rolls)-1) { // as if it had not been rolled
+			i := slices.Index(rolls, slices.Min(rolls))
+			rolls = slices.Delete(rolls, i, i+1)
+		}
+		even, top := 0, 0
+		for _, r := range rolls {
 			sum += r
+			even += ternary(r%2 == 0, 1, 0)
+			top += ternary(r == sides, 1, 0)
 			g.fire(Event{Mode: "RolledDie", Player: p, N: r, Item: sides})
 		}
 		g.trigger(Event{Mode: "RolledDieOnce", Player: p, N: sum, Item: sides})
@@ -874,11 +902,27 @@ func (g *Game) rollDice(rc *rctx, a *Ability) {
 		if v := a.P["ResultSVar"]; v != "" {
 			g.setVar(rc.src, v, sum)
 		}
+		if a.P.is("EvenOddResults") {
+			g.setVar(rc.src, "EvenResults", even)
+			g.setVar(rc.src, "OddResults", len(rolls)-even)
+		}
+		if a.P.is("MaxRollsResults") {
+			g.setVar(rc.src, "MaxRolls", top)
+		}
+		if sum > most {
+			best, most = nil, sum
+		}
+		if sum == most {
+			best = append(best, PlayerRef(p))
+		}
 		for _, r := range rolls {
 			if k := inRange(a.P["ResultSubAbilities"], r); k != "" {
 				g.runSub(rc, "V:"+k)
 			}
 		}
+	}
+	if a.P.is("RememberHighestPlayer") {
+		g.remember(rc, best...)
 	}
 }
 
@@ -914,10 +958,19 @@ func (g *Game) vote(rc *rctx, a *Ability) {
 	ps := g.players(rc, a, "Player")
 	for _, p := range order {
 		if slices.Contains(ps, p) {
-			i := g.chooseN(p, "vote", g.name(rc.src.I)+": vote", rc.src, labels)
-			count[i]++
-			by[i] = append(by[i], PlayerRef(p))
-			g.event(Event{Mode: "Voted", Player: p, Text: labels[i]})
+			for k := range 1 + g.moreVotes(p) {
+				opts := labels
+				if k > 0 {
+					opts = append(slices.Clone(labels), "Do not vote again")
+				}
+				i := g.chooseN(p, "vote", g.name(rc.src.I)+": vote", rc.src, opts)
+				if i == len(labels) {
+					break
+				}
+				count[i]++
+				by[i] = append(by[i], PlayerRef(p))
+				g.event(Event{Mode: "Voted", Player: p, Text: labels[i]})
+			}
 		}
 	}
 	g.trigger(Event{Mode: "Vote", Player: rc.you})
@@ -956,6 +1009,22 @@ func (g *Game) vote(rc *rctx, a *Ability) {
 	}
 }
 
+// moreVotes is how many times a player may vote after the first.
+func (g *Game) moreVotes(p int) (n int) {
+	g.eachStatic("Continuous", func(l *live) {
+		if v, ok := l.P["AdditionalOptionalVote"]; ok && g.about(l, "Affected", PlayerRef(p)) {
+			n += g.amount(&l.rc, v)
+		}
+	})
+	return
+}
+
+// nextTo is the player beside another one: to the left, or to the right.
+func (g *Game) nextTo(p, right int) int {
+	around := g.S.Around(p)
+	return around[ternary(right > 0, len(around)-1, min(1, len(around)-1))]
+}
+
 // voteCard has players vote for a card, and then something happens to those with
 // the most votes.
 func (g *Game) voteCard(rc *rctx, a *Ability) {
@@ -969,11 +1038,13 @@ func (g *Game) voteCard(rc *rctx, a *Ability) {
 		if !slices.Contains(ps, p) {
 			continue
 		}
-		for _, id := range g.chooseCards(p, can, ternary(a.P.is("UpTo"), 0, 1), 1, "vote", g.name(rc.src.I)+": vote", true) {
-			votes[id]++
-			e := Event{Mode: "Voted", Player: p, Text: g.name(id)}
-			if said = append(said, e); !a.P.is("Secretly") {
-				g.event(e)
+		for k := range 1 + g.moreVotes(p) {
+			for _, id := range g.chooseCards(p, can, ternary(a.P.is("UpTo") || k > 0, 0, 1), 1, "vote", g.name(rc.src.I)+": vote", true) {
+				votes[id]++
+				e := Event{Mode: "Voted", Player: p, Text: g.name(id)}
+				if said = append(said, e); !a.P.is("Secretly") {
+					g.event(e)
+				}
 			}
 		}
 	}
@@ -1122,6 +1193,9 @@ func (g *Game) produced(p, id int, a *Ability, units []uint8) []uint8 {
 				more = append(more, units...)
 			}
 			units = more
+		}
+		if b.has("ReplaceMana") && len(units) > 1 { // that much instead of any other amount
+			units = units[:1]
 		}
 	}
 	return units

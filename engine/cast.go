@@ -204,6 +204,7 @@ type permission struct {
 	price bool   // it only changes the cost of a card that can be cast anyway
 	other bool   // it is for the Adventure of the card only
 	after string // what the spell has to be
+	flash bool   // it may be cast at any time
 }
 
 func (g *Game) permissions(p, id int) (out []permission) {
@@ -213,7 +214,7 @@ func (g *Game) permissions(p, id int) (out []permission) {
 		if v := l.P["ValidSA"]; v != "" && v != "Spell" {
 			return false // see mayCastFor
 		}
-		if !l.P.is("MayPlay") || l.rc.you != p && !l.P.has("MayPlayPlayer") || !zoneIn(l.P.or("AffectedZone", "Battlefield"), c.Zone) ||
+		if !l.P.is("MayPlay") || l.rc.you != p && !l.P.has("MayPlayPlayer") || l.P["MayPlayPlayer"] == "ActivePlayer" && p != g.S.Active || !zoneIn(l.P.or("AffectedZone", "Battlefield"), c.Zone) ||
 			!g.staticOn(&l.rc, l.P) {
 			return false
 		}
@@ -221,10 +222,10 @@ func (g *Game) permissions(p, id int) (out []permission) {
 		if adventure && !getFilter(l.P["Affected"]+"Card").card(g, id, &l.rc) || !adventure && !g.about(l, "Affected", g.ref(id)) {
 			return false
 		}
-		if l.P.has("MayPlayPlayer") && c.Owner != p {
+		if l.P["MayPlayPlayer"] == "CardOwner" && c.Owner != p {
 			return false
 		}
-		m := permission{key: "may" + l.Def.Key + "|" + l.Key, src: l.rc.src.I, any: l.P.is("MayPlayIgnoreColor") || l.P.is("MayPlayIgnoreType"), exile: l.P.has("ReplaceGraveyard"), price: l.P.is("MayPlayDontGrantZonePermissions"), other: adventure, after: l.P["ValidAfterStack"]}
+		m := permission{key: "may" + l.Def.Key + "|" + l.Key, src: l.rc.src.I, any: l.P.is("MayPlayIgnoreColor") || l.P.is("MayPlayIgnoreType"), exile: l.P.has("ReplaceGraveyard"), price: l.P.is("MayPlayDontGrantZonePermissions"), other: adventure, after: l.P["ValidAfterStack"], flash: l.P.is("MayPlayWithFlash")}
 		if l.rc.it != nil {
 			m.key += strconv.Itoa(l.rc.it.Eff)
 		}
@@ -243,7 +244,7 @@ func (g *Game) permissions(p, id int) (out []permission) {
 			}
 		}
 		if !slices.ContainsFunc(out, func(x permission) bool {
-			return x.cost == m.cost && x.any == m.any && x.raise == m.raise && x.exile == m.exile && x.price == m.price && x.other == m.other && x.after == m.after
+			return x.cost == m.cost && x.any == m.any && x.raise == m.raise && x.exile == m.exile && x.price == m.price && x.other == m.other && x.after == m.after && x.flash == m.flash
 		}) {
 			out = append(out, m)
 		}
@@ -495,6 +496,9 @@ func (g *Game) castCost(p, id int, w way) (Cost, bool) {
 			return c, false
 		}
 		c, err = d.costOf(args[a.arg])
+		if n, ok := strings.CutPrefix(at(args, 1), "ReduceCost$ "); ok && w.How == "Flashback" {
+			c.Mana.Generic = max(0, c.Mana.Generic-g.amount(&rctx{src: g.ref(id), you: p, def: d}, n))
+		}
 		if w.How == "Foretell" && arg == "" { // given by another card: for {2} less
 			c.Mana.Generic = max(0, c.Mana.Generic-2)
 		}
@@ -780,7 +784,21 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 	if t := c.Mana.CMC(); t < least {
 		c.Mana.Generic += least - t
 	}
+	if a == nil {
+		g.eachStaticOn("SetCost", p, id, d, func(l *live) { // no less than that
+			if n := g.amount(&l.rc, l.P["Amount"]); g.about(l, "ValidCard", g.ref(id)) && l.P.is("RaiseTo") && c.Mana.CMC() < n {
+				c.Mana.Generic += n - c.Mana.CMC()
+			}
+		})
+	}
 	return c
+}
+
+func at(s []string, i int) string {
+	if i < len(s) {
+		return s[i]
+	}
+	return ""
 }
 
 // less takes what w pays for off a cost. Its colours pay for the same colours,
@@ -840,6 +858,13 @@ func (g *Game) fast(p, id int, w way) bool {
 	}
 	if a.fast || d.Is("Instant") || g.side(id, w.Side).Is("Instant") && a.down != "" || d.base.Has(Flash) || a.down == "" && g.Chars(id).Has(Flash) {
 		return true
+	}
+	if how, ok := strings.CutPrefix(w.How, "may:"); ok || w.How == "" {
+		for i, m := range g.permissions(p, id) {
+			if m.flash && (ok && how == strconv.Itoa(i) || !ok && !m.price && g.S.Cards[id].Zone != Hand && g.S.Cards[id].Zone != CommandZone) {
+				return true
+			}
+		}
 	}
 	return g.anyStaticOn("CastWithFlash", p, id, d, func(l *live) bool {
 		return g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Caster", PlayerRef(p)) &&
@@ -1102,7 +1127,7 @@ func (g *Game) optCosts(p, id int, d *CardDef) (out []optCost) {
 var readOnCast = map[string]string{ // to the kinds of their arguments
 	"Kicker": "cost,cost", "Multikicker": "cost", "Buyback": "cost", "Entwine": "cost", "Bargain": "", "Strive": "cost", "Escalate": "cost", "Fuse": "", "Offering": "valid", "Rebound": "", "Cipher": "", "Spree": "", "Tiered": "",
 	"AlternateAdditionalCost": "cost,cost,cost,cost", "MayFlashCost": "cost", "Convoke": "", "Improvise": "", "Delve": "", "Affinity": "valid,text", "Undaunted": "", "Teamwork": "num", "MayEffectFromOpeningHand": "text,text",
-	"Splice": "valid,cost", "Flashback": "cost", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Cleave": "cost", "Emerge": "cost",
+	"Splice": "valid,cost", "Flashback": "cost,less,text", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Cleave": "cost", "Emerge": "cost",
 	"Spectacle": "cost", "Surge": "cost", "Prowl": "cost", "Freerunning": "cost", "Web-slinging": "cost", "More Than Meets the Eye": "cost", "Bestow": "cost", "Mutate": "cost", "Sneak": "cost", "Prototype": "cost,text,text",
 }
 

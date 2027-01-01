@@ -119,10 +119,13 @@ const colorIdentity = "Combo ColorIdentity"
 // eachColor is one mana of each colour among some permanents or cards.
 const eachColor = "Special EachColorAmong_"
 
+// anyDifferent is an amount of mana in which no two are of the same color.
+const anyDifferent = "Combo AnyDifferent"
+
 // parseProduced returns the units of mana an ability makes, each as the set of
 // colours that unit may be.
 func parseProduced(s string) ([]uint8, bool) {
-	if s == "Any" || s == "Combo Any" {
+	if s == "Any" || s == anyDifferent || s == "Combo Any" {
 		return []uint8{AnyColor}, true
 	}
 	if s == colorIdentity { // see makes, which knows whose

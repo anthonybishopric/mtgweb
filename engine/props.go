@@ -473,6 +473,19 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Token })
 	case "Damaged":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Dmg > 0 })
+	case "ColorsYouCtrl": // it is of a color that a permanent of this player's has
+		t, _ := f.compileProp("SharesColorWith Valid Permanent.YouCtrl")
+		return t
+	case "HasDevoured":
+		return func(g *Game, id int, rc *rctx) bool { return g.notes(g.ref(id)).Vars["devoured"] > 0 }
+	case "attackingBattle":
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc(g.S.Attacks, func(a Attack) bool { return a.Card.I == id && a.Target.K == "c" && g.Chars(a.Target.I).Is("Battle") })
+		}
+	case "wasDealtExcessDamageThisTurn":
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.past("ExcessDamage", func(e *Event) bool { return e.Target.I == id }) > 0
+		}
 	case "CastSaSource":
 		return cd(func(_ *Game, c *Card, rc *rctx) bool { return c.ID == rc.src.I })
 	case "NotDefinedOriginalHost":
@@ -612,6 +625,19 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			}) > 0
 		}
 	}
+	if w, ok := strings.CutPrefix(p, "IsTargeting Valid "); ok { // of a spell
+		w = strings.ReplaceAll(w, "~", "+")
+		if getFilter(w).err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc(g.S.Stack, func(it Item) bool {
+				return it.Src == g.ref(id) && slices.ContainsFunc(it.Parts, func(x Part) bool {
+					return slices.ContainsFunc(x.Targets, func(r Ref) bool { return r.K != "s" && g.refFits(w, &r, rc) })
+				})
+			})
+		}
+	}
 	for _, w := range []string{"DamagedBy", "sharesCreatureTypeWith", "sharesNameWith", "sharesColorWith", "SharesColorWith", "sharesCardTypeWith", "sharesCMCWith", "SharesCMCWith", "sharesPermanentTypeWith", "AttachedTo", "EnchantedBy", "EquippedBy", "sharesOwnerWith", "sharesControllerWith"} {
 		who, ok := strings.CutPrefix(p, w)
 		if !ok || who != "" && who[0] != ' ' {
@@ -635,7 +661,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 		if w == "AttachedTo" || w == "EnchantedBy" || w == "EquippedBy" {
 			fl := getFilter(who)
-			if _, err := definedFunc(who); err == nil && fl.err != nil || who == "Targeted" || who == "Remembered" {
+			if _, err := definedFunc(who); err == nil && fl.err != nil || who == "Targeted" || who == "Remembered" || strings.HasPrefix(who, "Triggered") {
 				if w != "AttachedTo" {
 					return nil
 				}
@@ -830,6 +856,14 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 		}
 	case "CardOwner":
 		return func(g *Game, p int, rc *rctx) bool { return rc.src.K == "c" && g.S.Cards[rc.src.I].Owner == p }
+	case "attackedYouTheirCurrentTurn":
+		return func(g *Game, p int, rc *rctx) bool {
+			return g.past("Attacks", func(e *Event) bool { return e.Player == p && *e.Target == PlayerRef(rc.you) }) > 0
+		}
+	case "attackedWithCreaturesThisTurn":
+		return func(g *Game, p int, rc *rctx) bool {
+			return g.past("Attacks", func(e *Event) bool { return e.Player == p }) > 0
+		}
 	case "attackedBySourceThisTurn":
 		return func(g *Game, p int, rc *rctx) bool {
 			return g.past("Attacks", func(e *Event) bool { return e.Card.I == rc.src.I && *e.Target == PlayerRef(p) }) > 0
@@ -1005,6 +1039,9 @@ func compileAct(s string) ([]actTest, []string, bool) {
 				continue
 			}
 			return nil, nil, false
+		case "LandAbility": // playing a land, which is none of these; see eventOK
+			alts = append(alts, func(*Game, *act, *rctx) bool { return false })
+			continue
 		case "Spell", "Activated", "Triggered", "Ability", "SpellAbility", "Instant", "Sorcery":
 		default:
 			return nil, nil, false
@@ -1079,6 +1116,16 @@ func actProp(p string) (actTest, []string) {
 		return func(_ *Game, x *act, _ *rctx) bool {
 			return x.a != nil && slices.ContainsFunc(x.a.Cost.Parts, func(c CostPart) bool { return c.Kind == "Sac" })
 		}, nil
+	case "otherAbility":
+		return func(_ *Game, x *act, rc *rctx) bool { return x.it != nil && rc.it != nil && x.it.ID != rc.it.ID }, nil
+	case "LastChapter": // the last one of a Saga
+		return func(_ *Game, x *act, _ *rctx) bool {
+			if x.it == nil || x.it.TKey == "" {
+				return false
+			}
+			t := x.d.trigger(x.it.TKey)
+			return t != nil && t.P.is("Chapter") && t.P["Reaches"] == strconv.Itoa(x.d.chapters())
+		}, nil
 	case "ManaAbility":
 		return func(_ *Game, x *act, _ *rctx) bool { return x.a != nil && isMana(x.a) }, nil
 	case "singleTarget":
@@ -1118,6 +1165,7 @@ func actProp(p string) (actTest, []string) {
 		}, used(op[2:])
 	}
 	if w, ok := strings.CutPrefix(p, "IsTargeting "); ok {
+		w = strings.ReplaceAll(w, "~", "+")
 		f, valid := strings.CutPrefix(w, "Valid ")
 		who, err := definedFunc(f)
 		if valid || err != nil {

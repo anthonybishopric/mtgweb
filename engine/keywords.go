@@ -158,6 +158,10 @@ func protectionFrom(s string) (p protection, ok bool) {
 			f = "Colorless"
 		case "the chosen color":
 			f = "ChosenColor"
+		case "cardcolors": // those of the card itself
+			f = "Card.SharesColorWith Self"
+		case "colorsyouctrl":
+			f = "Card.SharesColorWith Valid Permanent.YouCtrl"
 		case "the chosen player":
 			f = "Card.ControlledBy ChosenPlayer"
 		default:
@@ -409,6 +413,26 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 			ct = "Card.withAffinity"
 		}
 		l.abil = append(l.abil, "AB$ ChangeZone | Cost$ "+args[1]+" Discard<1/CARDNAME> | ActivationZone$ Hand | Origin$ Library | Destination$ Hand | ChangeType$ "+ct+" | ChangeNum$ 1 | Cycling$ True | SpellDescription$ "+ternary(args[0] == "Basic", "Basic land", args[0])+"cycling")
+	case "Haunt": // Haunt:TrigDrain
+		if !d.IsPermanent() { // the spell does it, and haunts as it has resolved
+			l.abil = append(l.abil, strings.Replace(d.SVars[args[0]], "DB$", "SP$", 1))
+			l.trig = append(l.trig, "Mode$ ChangesZone | Origin$ Stack | Destination$ Graveyard | ValidCard$ Card.Self | Why$ resolve | TriggerZones$ Graveyard | Execute$ KwHaunt | TriggerDescription$ When this spell card is put into a graveyard after resolving, exile it haunting target creature.")
+		} else {
+			l.trig = append(l.trig, "Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ "+args[0]+" | TriggerDescription$ When CARDNAME enters",
+				"Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ KwHaunt | TriggerDescription$ When CARDNAME dies, exile it haunting target creature.")
+		}
+		d.SVars["KwHaunt"] = "DB$ Haunt | ValidTgts$ Creature | SpellDescription$ Exile CARDNAME haunting target creature."
+		l.trig = append(l.trig, "Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.IsImprinted | TriggerZones$ Exile | Execute$ "+args[0]+" | TriggerDescription$ When the creature CARDNAME haunts dies")
+	case "Epic": // see resolveSpell
+		for _, a := range l.abil {
+			if r, ok := strings.CutPrefix(a, "SP$"); ok {
+				d.SVars["KwEpicCopy"] = "DB$" + r
+			}
+		}
+		l.also = append(l.also, "KwEpic")
+		d.SVars["KwEpic"] = "DB$ Effect | Triggers$ KwEpicUpkeep | StaticAbilities$ KwEpicCast | Duration$ Permanent"
+		d.SVars["KwEpicCast"] = "Mode$ CantBeCast | ValidCard$ Card | Caster$ You | Description$ You can't cast spells."
+		d.SVars["KwEpicUpkeep"] = "Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ KwEpicCopy | TriggerDescription$ At the beginning of each of your upkeeps, copy CARDNAME except for its epic ability."
 	case "Chapter": // Chapter:3:DBOne,DBTwo,DBThree
 		d.SVars["KwLore"] = "DB$ PutCounter | Defined$ Self | CounterType$ LORE | CounterNum$ 1"
 		saga := func(f, with string) string {

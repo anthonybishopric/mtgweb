@@ -15,13 +15,15 @@ func init() {
 		"Continuous": `SetName:text Affected:valid AffectedDefined:who AddPower,AddToughness,SetPower,SetToughness:num AddKeyword:kw RemoveKeyword:kwbits
 			AddType:types AddColor,SetColor:colors RemoveCreatureTypes,RemoveCardTypes,RemoveLandTypes,RemoveArtifactTypes,RemoveAllAbilities,CharacteristicDefining
 			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:who AddHiddenKeyword:kw CantHaveKeyword:kwbits RemoveType:types
-			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost ValidAfterStack:sa MayPlayDontGrantZonePermissions
+			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner|ActivePlayer GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost ValidAfterStack:sa MayPlayDontGrantZonePermissions
 			SetMaxHandSize:unlimited RaiseMaxHandSize:num AdjustLandPlays:unlimited MayPlay MayPlayWithoutManaCost MayLookAt:Player|You|True
 			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text Phases:phases
-			SharedKeywordsZone:zone SharedRestrictions:valid ValidSA:sa LethalDamageByPower LockInText MayPlayText,Duration:text`,
+			SharedKeywordsZone:zone SharedRestrictions:valid ValidSA:sa AdditionalOptionalVote:num MayPlayWithFlash LethalDamageByPower LockInText MayPlayText,Duration:text`,
 		"Activations":                          "ValidCard,ValidPlayer:valid ValidSA:Activated.Boast MinLimit:num PlayerTurn:You",
 		"CantChangeLife":                       "ValidPlayer:valid",
-		"CantAttack":                           "ValidCard:valid Target:valid UnlessDefender:playerprop",
+		"CantAttack":                           "ValidCard:valid Target:valid UnlessDefender:playerprop DefenderNotNearestToYouInChosenDirection",
+		"AttackRequirement":                    "ValidCard,ValidAttacker:valid",
+		"SetCost":                              "ValidCard:valid Type:Spell Amount:num RaiseTo",
 		"CantBlock":                            "ValidCard:valid",
 		"CantAttack,CantBlock":                 "ValidCard:valid",
 		"CantAttack,CantBlock,CantBeActivated": "ValidCard:valid ValidSA:sa",
@@ -42,7 +44,7 @@ func init() {
 		"CantBlockUnless":                      "ValidCard,Attacker:valid Cost:cost",
 		"AssignNoCombatDamage":                 "ValidCard:valid",
 		"AssignCombatDamageAsUnblocked":        "ValidCard:valid Optional",
-		"UntapOtherPlayer":                     "ValidCard:valid",
+		"UntapOtherPlayer":                     "ValidCard,ValidPlayer:valid",
 		"ManaConvert":                          "ValidPlayer,ValidCard:valid ValidSA:sa ManaConversion:AnyType->AnyColor|AnyType->AnyType|AnyColor->AnyColor",
 		"TapPowerValue":                        "ValidCard:valid ValidSA:sa Value:numorT",
 		"IgnoreLandWalk":                       "ValidAttacker,ValidBlocker:valid ValidKeyword:text",
@@ -59,7 +61,7 @@ func init() {
 		"WitherDamage":                         "",
 		"NumLoyaltyAct":                        "ValidCard:valid Twice Additional:num",
 		"CantBeCopied":                         "ValidCard:valid",
-		"CantPayLife":                          "ValidPlayer:valid",
+		"CantPayLife":                          "ValidPlayer:valid ValidCause:sa ForCost",
 		"CantLoseLife":                         "ValidPlayer:valid",
 		"CantLose":                             "ValidPlayer:valid",
 		"ActivateAbilityAsIfHaste":             "ValidCard:valid",
@@ -75,7 +77,7 @@ func init() {
 		"CombatDamageToughness":                "ValidCard:valid",
 		"CantBeActivated":                      "ValidCard,Activator:valid ValidSA:sa Phases:phases",
 		"CantTarget":                           "ValidTarget,ValidSource,Activator:valid ValidSA:sa",
-		"CantBeCast":                           "ValidCard,Caster:valid Origin:zone NumLimitEachTurn:num OnlySorcerySpeed Phases:phases cmcGT:num",
+		"CantBeCast":                           "ValidCard,Caster:valid Origin:zone NumLimitEachTurn:num OnlySorcerySpeed Phases:phases cmcGT:numland",
 		"CastWithFlash":                        "ValidCard,Caster:valid ValidSA:sa",
 		"CantPlayLand":                         "ValidCard,Player:valid",
 		"ReduceCost":                           costShift,
@@ -85,7 +87,7 @@ func init() {
 		"CantPreventDamage":                    "ValidSource:valid IsCombat",
 		"IgnoreLegendRule":                     "ValidCard:valid",
 		"CantPutCounter":                       "ValidCard,ValidPlayer:valid CounterType:counter",
-		"CantSacrifice":                        "ValidCard:valid ValidCause:sa ForCost",
+		"CantSacrifice":                        "ActiveZones:zone ValidCard:valid ValidCause:sa ForCost",
 	} {
 		staticModes[m] = parseSpec(p + common)
 	}

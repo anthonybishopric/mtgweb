@@ -65,7 +65,7 @@ var commonParams = parseSpec(`ManaRestriction:ChosenColor SP,AB,DB,Mode,Event:te
 	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,CostDesc,ETB,IfDesc,Notify,AILifeThreshold,AIMinTgts,AIXMax,AITgtsStrict,AITgtOwnCards,ValidCardsDesc:text
 	ChangeNumDesc,PrimaryPrompt,OptionQuestion,VoteMessage,InstantSpeed,AdditionalDesc,DefinedDesc,ChoiceTitle,SorcerySpeedDesc:text
 	If:cond PresentPlayer:who ResolvedLimit:num CheckDefinedPlayer:who UnlessResolveSubs:WhenPaid|WhenNotPaid TgtZone:zone PowerUp
-	ConditionLifeTotal:who ConditionLifeAmount:cmp XMax:num ConditionPlayerTurn,ConditionOpponentTurn,ConditionFirstCombat,ActivationFirstCombat,ActivationAfterBlockers,Forecast ConditionPhases:phases ConditionManaSpent,ConditionManaNotSpent:pips
+	ConditionLifeTotal:who ConditionLifeAmount:cmp XMax:num XMin:1 ConditionPlayerTurn,ConditionOpponentTurn,ConditionFirstCombat,ActivationFirstCombat,ActivationAfterBlockers,Forecast ConditionPhases:phases ConditionManaSpent,ConditionManaNotSpent:pips
 	ConditionNotPresent:valid TargetsWithDefinedController:who TargetsForEachPlayer,TargetsWithSameController,TargetsWithDifferentControllers,TargetsWithDifferentNames,TargetsWithDifferentCMC
 	TargetsWithSameCreatureType,TargetsWithSameCardType MaxTotalTargetCMC,MaxTotalTargetPower:num TargetValidTargeting:valid Announce:X TargetsAtRandom TargetingPlayer:who ForgetOtherTargets CheckSecondSVar:num SecondSVarCompare:cmp DayTime:Neither|Day|Night|Not TargetType:sa Craft XColor:hues XAnnounceTitle,AnnounceTitle:text
 	TargetsWithControllerProperty:cmcLECardsInGraveyard|powerLECardsInGraveyard`)
@@ -268,6 +268,16 @@ func (c *checker) value(kind, v string) {
 	case "num":
 		if err := amountErr(c.d, v); err != nil {
 			c.bad("%v", err)
+		}
+	case "numland": // or as many as the player has lands
+		if v != "Land" {
+			c.value("num", v)
+		}
+	case "less":
+		if n, ok := strings.CutPrefix(v, "ReduceCost$ "); ok {
+			c.value("num", n)
+		} else if v != "" {
+			c.bad("keyword %s form", c.at)
 		}
 	case "numorT":
 		if v != "Toughness" {
@@ -518,7 +528,7 @@ func (c *checker) value(kind, v string) {
 		}
 	case "cost":
 		v = strings.ReplaceAll(v, "ConvertedManaCost", "1")
-		if v == "X" || v == "Y" {
+		if _, ok := c.d.SVars[v]; ok || v == "X" || v == "Y" {
 			c.value("num", v)
 			return
 		}
@@ -541,7 +551,7 @@ func (c *checker) value(kind, v string) {
 
 func (c *checker) cost(k Cost) {
 	for _, p := range k.Parts {
-		if p.N != "Any" && !(p.N == "X" && c.d.payX()) { // chosen as it is paid
+		if p.N != "Any" && !(p.N == "All" && (costKinds[p.Kind].cards() || p.Kind == "SubCounter" || p.Kind == "RemoveAnyCounter")) && !(p.N == "X" && c.d.payX()) { // chosen as it is paid
 			c.value("num", p.N)
 		}
 		switch k := costKinds[p.Kind]; k.kind {

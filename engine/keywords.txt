@@ -123,6 +123,12 @@ SVar:@Theirs:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Controller$
 # Storm
 T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ @Copy | TriggerDescription$ Storm
 SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ Count$StormCount | MayChooseTarget$ True
+# Gravestorm
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ @Copy | TriggerDescription$ Gravestorm
+SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ Count$ThisTurnEntered_Graveyard_from_Battlefield_Permanent | MayChooseTarget$ True
+# Poisonous
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ @Poison | TriggerDescription$ Poisonous $1
+SVar:@Poison:DB$ Poison | Defined$ TriggeredTarget | Num$ $1
 # Cascade
 T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ @Dig | TriggerDescription$ Cascade
 SVar:@Dig:DB$ Discover | Cascade$ True | Num$ TriggeredCard$CardManaCost
@@ -295,7 +301,7 @@ T:Mode$ ChangesZone | Destination$ Battlefield | ValidCard$ Card.Self | Execute$
 SVar:@Dig:DB$ Dig | DigNum$ $1 | ChangeNum$ 1 | DestinationZone$ Exile | ExileFaceDown$ True | RememberChanged$ True | RestRandomOrder$ True
 # Devour
 R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ @Eat
-SVar:@Eat:DB$ Sacrifice | SacValid$ {2|Creature}.Other | Amount$ Count$Valid {2|Creature}.YouCtrl | Optional$ True | RememberSacrificed$ True | SubAbility$ @Grow
+SVar:@Eat:DB$ Sacrifice | Devour$ True | SacValid$ {2|Creature}.Other | Amount$ Count$Valid {2|Creature}.YouCtrl | Optional$ True | RememberSacrificed$ True | SubAbility$ @Grow
 SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ @X | ETB$ True
 SVar:@X:Remembered$Amount/Times.$1
 # Amplify

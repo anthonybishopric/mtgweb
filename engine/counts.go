@@ -15,7 +15,7 @@ var kept = map[string]bool{}
 func init() {
 	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget
 		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime Investigated DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
-		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce CounterTypeAddedAll PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks TurnFaceUp Equip MilledOnce`) {
+		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce CounterTypeAddedAll PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast SearchedLibrary ExcessDamage CounterRemovedOnce Countered Blocks TurnFaceUp Equip MilledOnce`) {
 		kept[m] = true
 	}
 }
@@ -136,7 +136,11 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 				return e.To == Graveyard && e.Player == rc.you && !e.Alone && g.DB.Get(g.S.Cards[e.Card.I].Def).IsPermanent()
 			})
 		})
-	case "Devoured":
+	case "SearchedLibrary.Opponent": // how many searched their own
+		return flat(func(g *Game, rc *rctx) int {
+			return g.past("SearchedLibrary", func(e *Event) bool { return e.Combat && e.Player != rc.you })
+		})
+	case "Devoured", "Devoured Card":
 		return flat(func(g *Game, rc *rctx) int { return g.notes(rc.src).Vars["devoured"] })
 	case "ClassLevel":
 		return flat(func(g *Game, rc *rctx) int { return 1 + g.notes(rc.src).Vars["class"] })
@@ -372,18 +376,60 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		return flat(func(g *Game, rc *rctx) int {
 			return g.past("ChangesZone", func(e *Event) bool { return e.From == z && g.leftFits(f, e, rc) })
 		})
+	case strings.HasPrefix(arg, "Devoured Card."):
+		return flat(func(g *Game, rc *rctx) int { return g.notes(rc.src).Vars["devoured:"+arg[len("Devoured Card."):]] })
+	case strings.HasPrefix(arg, "LastTurnEntered_Battlefield_"):
+		f := arg[len("LastTurnEntered_Battlefield_"):]
+		n.filter(f)
+		return flat(func(g *Game, rc *rctx) (k int) {
+			for _, r := range g.S.Came {
+				k += ternary(g.refFits(f, &r, rc), 1, 0)
+			}
+			return
+		})
+	case arg == "TotalDamageReceivedThisTurn":
+		f := refNumber(arg)
+		return flat(func(g *Game, rc *rctx) int { return f(g, rc, rc.src) })
+	case strings.HasPrefix(arg, "TotalManaSpent "): // on activating this, from such sources
+		return flat(func(_ *Game, rc *rctx) int {
+			if rc.it == nil {
+				return 0
+			}
+			return (&Cast{Srcs: rc.it.Srcs}).from(arg[len("TotalManaSpent "):])
+		})
+	case strings.HasPrefix(arg, "CountersRemovedThisTurn "): // from players or permanents
+		f := strings.Split(arg, " ")
+		if len(f) != 3 {
+			return nil
+		}
+		from := strings.TrimSuffix(f[2], "+inRealZoneBattlefield")
+		if n.filter(from); n.err != nil {
+			return nil
+		}
+		return flat(func(g *Game, rc *rctx) int {
+			return g.pastSum("CounterRemovedOnce", func(e *Event) bool { return e.Text == f[1] && g.refFits(from, e.Card, rc) }) -
+				g.pastSum("PlayerCounter", func(e *Event) bool {
+					return e.N < 0 && e.Text == f[1] && g.refFits(from, refp(PlayerRef(e.Player)), rc)
+				})
+		})
 	case strings.HasPrefix(arg, "ThisTurnActivated_"):
 		f := arg[len("ThisTurnActivated_"):]
+		f, aim, _ := strings.Cut(f, "+IsTargeting Valid ")
+		aim = strings.TrimSuffix(aim, "~inZoneBattlefield")
+		if n.filter(ternary(aim == "", "Card", aim)); n.err != nil {
+			return nil
+		}
 		f, grave := strings.CutSuffix(f, "+inZoneGraveyard") // where it was, and it may have left since
 		t := getAct(f)
-		if !t.ok || strings.Contains(f, "Targeting") || strings.Contains(f, "inZone") {
+		f, field := strings.CutSuffix(f, "+inZoneBattlefield")
+		if t = getAct(f); !t.ok || strings.Contains(f, "Targeting") || strings.Contains(f, "inZone") {
 			return nil
 		}
 		n.uses = append(n.uses, t.uses...)
 		return flat(func(g *Game, rc *rctx) int {
 			return g.past("AbilityCast", func(e *Event) bool {
 				a := g.AbilityOf(e.Card.I, e.Text)
-				return a != nil && (!grave || zoneIn(a.P["ActivationZone"], Graveyard)) && g.actOK(f, act{id: e.Card.I, d: g.def(e.Card.I), a: a, kind: "Activated", by: e.Player}, rc)
+				return a != nil && (!field || !a.P.has("ActivationZone")) && (aim == "" || slices.ContainsFunc(e.Cards, func(r Ref) bool { return r.K == "c" && g.refFits(aim, &r, rc) })) && (!grave || zoneIn(a.P["ActivationZone"], Graveyard)) && g.actOK(f, act{id: e.Card.I, d: g.def(e.Card.I), a: a, kind: "Activated", by: e.Player}, rc)
 			})
 		})
 	case strings.HasPrefix(arg, "ManaPool:"): // unspent mana of a color, or all
