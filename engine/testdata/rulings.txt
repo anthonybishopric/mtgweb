@@ -15992,3 +15992,73 @@ Merry Bards; do ~ Yes ~ Merry; me tokens 1; me field Young Hero
 Mwonvuli Ooze; me field Mwonvuli Ooze + Forest*2; Mwonvuli Ooze is 1/1; to foe main; to main ~ Yes; Mwonvuli Ooze is 3/3
 Viashino Sandstalker; do; attack; foe life 16; to end; me hand Viashino Sandstalker
 Run Out of Town; foe field Hill Giant; do > Hill; foe field 0; foe lib 16
+Launch Party; me field Soul Warden; foe field Hill Giant; do > Hill ~ Soul; foe grave Hill Giant; me grave Soul Warden; foe life 18
+Essence Drain; do > Bob; foe life 17; me life 23
+Burning Sun Cavalry; me field Burning Sun Cavalry + Frenzied Raptor; attack; foe life 13; Burning Sun Cavalry is 3/3
+Burning Sun Cavalry; me field Burning Sun Cavalry; attack; foe life 18
+Pyrrhic Revival; me grave Hill Giant + Soul Warden; foe grave Craw Wurm; do; Hill Giant is 2/2; me grave Soul Warden; Craw Wurm is 5/3; foe field Craw Wurm
+Chant of the Skifsang; foe field Craw Wurm; do > Craw; Craw Wurm is -7/4; to foe main; attack; me life 20
+Bull-Rush Bruiser; me field Bull-Rush Bruiser + Mardu Hordechief; attack; Bull-Rush Bruiser has First Strike
+Bull-Rush Bruiser; me field Bull-Rush Bruiser; attack; Bull-Rush Bruiser lacks First Strike
+Bloodcrazed Hoplite; me field Bloodcrazed Hoplite; foe field Rampaging Monument; me hand Burst of Strength; do Burst > Bloodcrazed ~ Rampaging; Bloodcrazed Hoplite is 4/3
+Maw of the Mire; foe field Forest; do > Forest; foe grave Forest; me life 24
+Ghoulsteed; me grave Ghoulsteed; me hand Shock + Forest; do {2}{B} ~ Shock ~ Forest; me field Ghoulsteed; Ghoulsteed tapped; me hand 0
+Cytoshape; me field Soul Warden; foe field Craw Wurm; do > Soul ~ Craw; Soul Warden is 6/4; to foe main; Soul Warden is 1/1
+Isleback Spawn; me field Isleback Spawn; me hand Shock; Isleback Spawn is 8/16; cannot Shock > Isleback
+Daybreak Chimera; poor; me field Serra Angel + Plains*3; do; me field Daybreak Chimera
+Brood Keeper; me field Brood Keeper; me hand Pacifism; do Pacifism > Brood; me tokens 1; Dragon Token is 2/2; do Dragon Token:; Dragon Token is 3/2
+Gabriel Angelfire; me field Gabriel Angelfire; to foe main; to main ~ Rampage; Gabriel Angelfire lacks Flying; to foe main; to main ~ lying; Gabriel Angelfire has Flying; to foe main; Gabriel Angelfire has Flying; to main ~ rample; Gabriel Angelfire lacks Flying; Gabriel Angelfire has Trample
+Earth Servant; me field Earth Servant + Mountain*2 + Blood Crypt; Earth Servant is 4/7
+Expedition Diviner; me field Expedition Diviner; me hand Murder; do Murder > Expedition; me hand 0
+Expedition Diviner; me field Expedition Diviner + Prodigal Sorcerer; me hand Murder; do Murder > Expedition; me hand 1
+Mire Blight; foe field Craw Wurm; me hand Mire Blight + Shock; do Mire > Craw; do Shock > Craw; foe grave Craw Wurm
+Bellowing Elk; me field Bellowing Elk; me hand Hill Giant + Murder; Bellowing Elk lacks Trample; do Hill; Bellowing Elk has Trample; do Murder > Bellowing; me field Bellowing Elk; to foe main; Bellowing Elk lacks Trample
+Triassic Egg; me field Triassic Egg; me hand Craw Wurm; cannot acrifice; do {3}; to foe main; to main; rich; do {3}; do acrifice > from your hand ~ Yes ~ Craw; me field Craw Wurm; me grave Triassic Egg
+Mirror Sheen; me field Mirror Sheen; me hand Lightning Helix; push Lightning > Ann; do {1}{UR}{UR} > Lightning ~ Yes ~ Bob; foe life 17; me life 23
+Giant Trap Door Spider; me field Giant Trap Door Spider; foe field Hill Giant; cannot {1}{R}{G} > Hill
+Warfire Javelineer; foe field Ogre Resister; me grave Shock*3; do ~ Ogre; foe grave Ogre Resister
+Ageless Sentinels; me field Ageless Sentinels; foe field Hill Giant; to foe main; clash; Ageless Sentinels lacks Defender; Ageless Sentinels is Giant; Ageless Sentinels is Bird; to main; attack; foe life 16
+Shimian Specter; me field Shimian Specter; foe hand Shock + Forest; foe lib Shock*2; foe grave Shock; attack ~ Shock ~ Shock; foe exile Shock 4; foe hand Forest
+Erebos's Titan; me field Erebos's Titan; foe field Hill Giant; me hand Murder; do Murder > Erebos; me grave Erebos's Titan
+Erebos's Titan; me field Erebos's Titan; me hand Murder; do Murder > Erebos; me field Erebos's Titan
+Entropic Specter; foe hand Shock*3; do; Entropic Specter is 3/3; to foe main; to main; attack; foe life 16; foe hand 3
+Marketwatch Phantom; me field Marketwatch Phantom; me hand Hill Giant + Soul Warden; do Hill; Marketwatch Phantom lacks Flying; do Soul; Marketwatch Phantom has Flying
+Mindwhip Sliver; me field Mindwhip Sliver; foe hand Shock; do {2} > Bob; foe grave Shock; me grave Mindwhip Sliver
+Temporal Firestorm; me field Hill Giant; foe field Craw Wurm; do > Yes > No ~ Hill; foe grave Craw Wurm; me field 0; to foe main; to main; me field Hill Giant
+Temporal Firestorm; me field Hill Giant; foe field Craw Wurm; do > No > No; foe grave Craw Wurm; me grave Hill Giant
+Eardrum Rattler; me field Eardrum Rattler + Grizzly Bears + Hill Giant; foe field Craw Wurm; cannot {1} > Hill; do {1} > Grizzly; attack ~ Grizzly ~ Craw; foe life 15
+Hedge Whisperer; me field Hedge Whisperer + Forest; me grave Craw Wurm; do {3}{G} > Forest ~ Craw; Forest is 5/5; Forest has Haste; me exile Craw Wurm
+Pyrotechnics; foe field Hill Giant; do > Hill & Bob > 3; foe grave Hill Giant; foe life 19
+Spellshift; me hand Spellshift + Shock; me lib Lightning Bolt + Forest; push Shock > Bob; do Spellshift > Shock ~ Yes ~ Bob ~ Lightning; foe life 17; me grave Shock
+Pulse of Llanowar; poor; me field Pulse of Llanowar + Forest; me hand Shock; do Shock > Bob; foe life 18
+Bulwark; me field Bulwark; me hand Shock*3; foe hand Shock; to foe main; to main; foe life 19
+Crystalline Nautilus; me field Crystalline Nautilus + Hill Giant; me hand Shock; do Shock > Crystalline; me grave Crystalline Nautilus
+Crystalline Nautilus; me field Hill Giant; me hand Crystalline Nautilus + Shock; do (bestow > Hill; Hill Giant is 7/7; do Shock > Hill; me grave Hill Giant; Crystalline Nautilus is 4/4
+Martyr's Soul; do; Martyr's Soul is 5/4
+Martyr's Soul; poor; me field Plains*3; do; Martyr's Soul is 3/2
+Escaped Null; me field Escaped Null; foe field Craw Wurm; clash; foe grave Craw Wurm; me life 26
+Balduvian Frostwaker; me field Balduvian Frostwaker + Snow-Covered Forest + Island; cannot {U} > Island; do {U} > Snow; Snow-Covered Forest is 2/2; Snow-Covered Forest has Flying; to foe main; Snow-Covered Forest is 2/2
+Militia Rallier; me field Militia Rallier; attack; foe life 20
+Militia Rallier; me field Militia Rallier + Hill Giant; attack ~ Hill; foe life 14; Hill Giant untapped
+Makeshift Mauler; me hand Makeshift Mauler; me grave Shock; cannot Makeshift
+Makeshift Mauler; me grave Hill Giant; do ~ Hill; me exile Hill Giant; me field Makeshift Mauler
+Dire Fleet Warmonger; me field Dire Fleet Warmonger + Soul Warden; attack ~ Yes ~ Soul; foe life 15; me grave Soul Warden
+He's Dead, Jim; foe field Hill Giant; me lib Shock; do > Hill ~ Shock; foe grave Hill Giant; me grave Shock
+Alms Beast; me field Alms Beast; foe field Hill Giant; clash; foe life 23; foe grave Hill Giant
+Marooned; foe field Hill Giant; do > Hill ~ Yes; Hill Giant tapped; to foe main; Hill Giant tapped
+Tumble Magnet; foe field Hill Giant; do; Tumble Magnet counters CHARGE 3; do {T} > Hill; Hill Giant tapped; Tumble Magnet counters CHARGE 2
+Storm World; me field Storm World; foe hand Shock; to foe main; foe life 17; to main; me life 16
+Terra Ravager; me field Terra Ravager; foe field Forest*3; attack; foe life 17
+Stampeding Horncrest; me field Frenzied Raptor; do; Stampeding Horncrest has Haste
+Stampeding Horncrest; do; Stampeding Horncrest lacks Haste
+Rust Tick; me field Rust Tick; foe field Gilded Lotus; do {1} > Gilded; Gilded Lotus tapped; to foe main; Gilded Lotus tapped; to main ~ Rust; Rust Tick tapped; to foe main; Gilded Lotus tapped
+Brink of Madness; me field Brink of Madness; foe hand Shock*2; to foe main; to main; me grave Brink of Madness; foe hand 0
+Scour the Laboratory; poor; me field Island*4; me grave Shock + Divination + Hill Giant + Forest; do; me hand 3
+Elder Druid; me field Elder Druid; foe field Forest; do {3}{G} > Forest ~ Yes ~ Tap; Forest tapped
+Dryad's Caress; me field Hill Giant + Icy Manipulator; foe field Craw Wurm; do Icy Manipulator: > Hill; do Dryad; me life 22; Hill Giant untapped
+Dryad's Caress; poor; me field Hill Giant + Forest*6; attack; do Dryad; me life 21; Hill Giant tapped
+Talas Lookout; me field Talas Lookout; me hand Murder; me lib Shock + Forest; do Murder > Talas ~ Shock; me hand Shock; me grave Forest
+Sudden Storm; foe field Hill Giant + Craw Wurm; do > Hill & Craw; Hill Giant tapped; Craw Wurm tapped; to foe main; Craw Wurm tapped
+Swift Reckoning; me field Icy Manipulator; foe field Hill Giant; cannot Swift > Hill; do Icy Manipulator: > Hill; do Swift > Hill; foe grave Hill Giant
+Swift Reckoning; me grave Shock*2; foe field Hill Giant; to foe main; attack; wait; rich; do Swift > Hill; foe grave Hill Giant
+Undo; me field Soul Warden; foe field Hill Giant; do > Soul & Hill; me hand 1; foe hand 1
