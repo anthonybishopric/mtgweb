@@ -279,6 +279,17 @@ func chosen(only string) who {
 			return out
 		}
 		i := min(rc.part, len(rc.it.Parts)-1)
+		if len(out) == 0 && rc.part < len(rc.it.Parts) { // it is about what a later part targets
+			own := func(x Part) bool {
+				a := g.DB.Get(rc.it.Def).Ability(x.Key)
+				return a != nil && a.P.has("ValidTgts")
+			}
+			if !slices.ContainsFunc(rc.it.Parts[:rc.part+1], own) {
+				if k := slices.IndexFunc(rc.it.Parts, own); k >= 0 {
+					return targets(&rctx{it: &Item{Parts: rc.it.Parts[k : k+1]}}, 0, only)
+				}
+			}
+		}
 		only1 := func(i int) bool {
 			if i < 0 {
 				return false

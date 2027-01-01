@@ -1981,7 +1981,7 @@ func init() {
 					}
 				}
 				keys = append(keys, "V:"+n)
-				labels = append(labels, g.called(x.P.or("SpellDescription", x.API), rc.src.I))
+				labels = append(labels, g.called(x.says(), rc.src.I))
 			}
 			if len(keys) == 0 {
 				if f := a.P["FallbackAbility"]; f != "" {
@@ -2893,7 +2893,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 				got = append(got, g.ref(id))
 				g.moved(rc, a, g.ref(id), was[i])
 				if to == Battlefield && a.P["Defined"] == "Remembered" && !a.P.is("RememberChanged") { // what follows is about the card as it is now
-					g.memo(rc, func(m []Ref) []Ref {
+					now := func(m []Ref) []Ref {
 						m = slices.Clone(m)
 						for k := range m {
 							if m[k].K == "c" && m[k].I == id {
@@ -2901,7 +2901,12 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 							}
 						}
 						return m
-					})
+					}
+					if rc.it.Eff != 0 { // the effect itself was about the card as it was
+						rc.it.Own = now(rc.it.Own)
+					} else {
+						g.memo(rc, now)
+					}
 				}
 			}
 		}

@@ -7542,3 +7542,109 @@ Case of the Uneaten Feast; me grave Hill Giant; me field Case of the Uneaten Fea
 Lukka, Coppercoat Outcast; me field Lukka, Coppercoat Outcast; me lib Hill Giant + Shock; do Exile the top three; me exile Hill Giant; me exile Shock; do Hill Giant; me field Hill Giant; cannot Shock
 Monk Class; foe field Hill Giant; me field Monk Class; me hand Shock; me lib Ponder + Grizzly Bears; do Monk Class: Level 2 ~ Hill; foe hand Hill Giant; do Monk Class: Level 3; to foe upkeep; to main; rich; me exile Grizzly Bears; cannot Grizzly; do Shock > Bob; do Grizzly; me field Grizzly Bears
 Nightclub Bouncer; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Curse of Bloodletting; me field Hill Giant; me hand Curse of Bloodletting + Shock; do Curse > Bob; do Shock > Bob; foe life 16; attack; foe life 10
+Abigale, Eloquent First-Year; foe field Serra Angel; do ~ Serra; Serra Angel has Flying; Serra Angel has First Strike; Serra Angel has Lifelink; Serra Angel lacks Vigilance
+Deathbringer Liege; me field Deathbringer Liege + Serra Angel + Vampire Nighthawk; foe field Hill Giant; me hand Pacifism + Cremate; foe grave Shock; Serra Angel is 5/5; Vampire Nighthawk is 3/4; do Pacifism > Hill ~ Yes ~ Hill; Hill Giant tapped; do Cremate > Shock ~ Yes ~ Hill; foe grave Hill Giant
+Demonic Embrace; me field Hill Giant; do > Hill; Hill Giant is 6/4; Hill Giant has Flying; Hill Giant is Demon; Hill Giant is Giant
+Demonic Embrace; me field Hill Giant; me grave Demonic Embrace; me hand Shock; do Demonic > Hill ~ Shock; me life 17; me grave Shock; Hill Giant is 6/4
+Demonic Embrace; me field Hill Giant; me grave Demonic Embrace; cannot Demonic
+Kasmina's Transmutation; foe field Serra Angel; do > Serra; Serra Angel is 1/1; Serra Angel lacks Flying
+Intellect Devourer; foe hand Shock; do ~ Shock; foe exile Shock; do Shock > Bob; foe life 18; foe grave Shock
+Intellect Devourer; me hand Intellect Devourer + Murder; foe hand Shock; do Intellect ~ Shock; foe hand 0; do Murder > Intellect; foe hand Shock
+Liliana, the Last Hope; me field Liliana, the Last Hope; foe field Elvish Mystic; do [+1] > Elvish; foe grave Elvish Mystic; me field Liliana, the Last Hope; Liliana, the Last Hope counters LOYALTY 4
+Liliana, the Last Hope; me field Liliana, the Last Hope; foe field Hill Giant; do [+1] > Hill; Hill Giant is 1/2; to foe main; Hill Giant is 1/2; to main; Hill Giant is 3/3
+Liliana, the Last Hope; me field Liliana, the Last Hope; me lib Hill Giant + Shock; do [−2] ~ Hill; me hand Hill Giant; me grave Shock
+Alena, Kessig Trapper; poor; me field Alena, Kessig Trapper + Forest*2; me hand Grizzly Bears + Bonesplitter + Ornithopter; do Grizzly; do Alena; me pool RR
+Lydia Frye; me field Lydia Frye; foe field Hill Giant; me lib Shock; clash; foe life 17; to foe upkeep ~ Shock; me grave Shock
+Aveline de Grandpré; me field Aveline de Grandpré + Vampire Nighthawk + Hill Giant; attack; Aveline de Grandpré is 6/6; Vampire Nighthawk is 4/5; Hill Giant is 3/3
+Discerning Financier; me field Discerning Financier; foe field Forest*2; to foe upkeep; to main; me tokens 1; rich; do {2}{W} > Treasure; foe tokens 1; me tokens 0; me hand 2
+Vraska the Unseen; me field Vraska the Unseen; foe field Hill Giant; do [−3] > Hill; foe grave Hill Giant; Vraska the Unseen counters LOYALTY 2
+Vraska the Unseen; me field Vraska the Unseen; foe field Hill Giant; do [+1]; to foe main; attack ~ Vraska; foe grave Hill Giant; Vraska the Unseen counters LOYALTY 3
+Battle Screech; poor; me field Serra Angel + Plains*4; do; me tokens 2; do Battle ~ Serra ~ Bird ~ Bird; me tokens 4; me exile Battle Screech; Serra Angel tapped
+Be'lakor, the Dark Master; me hand Be'lakor, the Dark Master + Griselbrand; do Be'lakor; me hand 2; me life 19; do Griselbrand ~ Bob; foe life 13
+Avatar of Slaughter; me field Avatar of Slaughter; foe field Hill Giant; Hill Giant has Double Strike; to foe combat; to foe main2; me life 14
+Altanak, the Thrice-Called; me field Altanak, the Thrice-Called; foe hand Shock; to foe main; rich; foe do Shock > Altanak; me hand 1
+Altanak, the Thrice-Called; me hand Altanak, the Thrice-Called; me grave Forest; do {1}{G} > Forest; me field Forest; Forest tapped; me grave Altanak, the Thrice-Called
+Blood for Bones; me field Hill Giant; me grave Serra Angel; do ~ Hill ~ Serra; me field Hill Giant; me hand Serra Angel
+Divergent Transformations; foe field Hill Giant; me field Grizzly Bears; me lib Serra Angel; foe lib Ornithopter; do > Hill & Grizzly; foe exile Hill Giant; me exile Grizzly Bears; me field Serra Angel; foe field Ornithopter
+Divergent Transformations; foe field Hill Giant; cannot Divergent
+Myr Welder; me field Myr Welder; foe grave Walking Ballista + Culling Dais; do {T} > Culling; foe exile Culling Dais; to foe upkeep; to main; rich; do {1}, sacrifice; me grave Myr Welder
+Cursecloth Wrappings; me field Cursecloth Wrappings; me grave Hill Giant; do {T} > Hill; do Hill; me tokens 1; Hill Giant is 4/4; Hill Giant is white; Hill Giant is Zombie; me exile Hill Giant
+Dark Salvation; foe field Hill Giant; do > 2 > Ann > Hill; me tokens 2; Hill Giant is 1/1
+Dark Salvation; foe field Grizzly Bears; do > 2 > Ann > Grizzly; me tokens 2; foe grave Grizzly Bears
+The Akroan War; foe field Hill Giant; do ~ Hill; me field Hill Giant; to foe main; to main; to foe main; to main; foe grave Hill Giant 0
+Skycat Sovereign; me field Skycat Sovereign + Serra Angel; Skycat Sovereign is 2/2; do {2}{W}{U}; Skycat Sovereign is 3/3; me tokens 1
+Presence of Gond; me field Hill Giant; do > Hill; do Hill Giant; me tokens 1; Hill Giant tapped; Elf Warrior Token is 1/1
+Saffi Eriksdotter; me field Saffi Eriksdotter + Hill Giant; me hand Murder*2; do Saffi > Hill; do Murder > Hill; me field Hill Giant; do Murder > Hill; me grave Hill Giant
+Role Reversal; me field Ornithopter; foe field Serra Angel; do > Ornithopter > Serra; me field Serra Angel; foe field Ornithopter
+Role Reversal; me field Bonesplitter; foe field Serra Angel; cannot Role
+Kiora, the Crashing Wave; me field Kiora, the Crashing Wave; foe field Hill Giant; do [+1] > Hill; to foe main; attack; me life 20; Kiora, the Crashing Wave counters LOYALTY 3
+Kiora, the Crashing Wave; me field Kiora, the Crashing Wave; me hand Forest*2; do [−1]; do Forest; do Forest; me field Forest 2; me hand 1
+Phyrexian Crusader; me field Phyrexian Crusader; me hand Shock; cannot Shock > Phyrexian; attack; foe life 20
+Phyrexian Crusader; me field Phyrexian Crusader; foe field Colossal Dreadmaw; clash; Colossal Dreadmaw is 4/4; me grave Phyrexian Crusader
+Anje's Ravager; me field Anje's Ravager; me hand Shock*2; attack ~ No; me hand 3; me grave Shock 2; foe life 17
+Incinerator of the Guilty; me field Incinerator of the Guilty; me grave Serra Angel; foe field Hill Giant*2; attack ~ Yes ~ 3 ~ Serra; foe grave Hill Giant 2; me exile Serra Angel; foe life 14
+Ranger Class; me lib Hill Giant; do; me tokens 1; do Level 2; do Level 3; do Hill Giant; me field Hill Giant; to foe main; to main; attack ~ Wolf; foe life 14
+Stenn, Paranoid Partisan; poor; me field Island*3 + Plains; me hand Stenn, Paranoid Partisan + Divination; do Stenn ~ Sorcery; do Divination; me hand 2
+Stenn, Paranoid Partisan; me field Stenn, Paranoid Partisan; do {1}{W}{U}; me exile Stenn, Paranoid Partisan; to foe upkeep; me field Stenn, Paranoid Partisan
+Sidar Jabari of Zhalfir; me field Sidar Jabari of Zhalfir; me grave Knight of Meadowgrain; attack ~ Relic ~ Knight; me grave Darksteel Relic; me field Knight of Meadowgrain; foe life 16
+Sidar Jabari of Zhalfir; me commander Sidar Jabari of Zhalfir; me field Knight of Meadowgrain; attack ~ Relic; me grave Darksteel Relic
+Might of the Masses; me field Hill Giant + Grizzly Bears; do > Hill; Hill Giant is 5/5
+Bygone Bishop; me field Bygone Bishop; me hand Grizzly Bears + Hill Giant; do Grizzly; me tokens 1; do Hill Giant; me tokens 1
+Meneldor, Swift Savior; me field Meneldor, Swift Savior + Thraben Inspector; attack ~ Thraben; me tokens 1; Thraben Inspector untapped
+Improvised Arsenal; me field Improvised Arsenal + Hill Giant; do Improvised Arsenal: Equip > Hill; Hill Giant is 4/3; do {4}{R}; Hill Giant is 5/3; me tokens 1
+Nev, the Practical Dean; me field Nev, the Practical Dean; me hand Blaze*2; do Blaze > 3 > Bob; Nev, the Practical Dean is 5/5; Nev, the Practical Dean has Trample; do Blaze > 2 > Bob; Nev, the Practical Dean is 5/5
+Errant and Giada; me field Errant and Giada; me lib Hill Giant + Serra Angel; do Serra; me field Serra Angel; cannot Hill
+Refurbished Familiar; foe hand Shock; do ~ Shock; foe grave Shock; me hand 0
+Refurbished Familiar; poor; me field Darksteel Relic*3 + Swamp; do; me hand 1
+Kellan Joins Up; me hand Kellan Joins Up + Shock + Hill Giant + Barbara Wright; me field Grizzly Bears; do Kellan ~ Yes ~ Shock; me exile Shock; cannot Shock; do Barbara; Grizzly Bears is 3/3; Barbara Wright is 2/4; to foe upkeep; to main; do Shock > Bob; foe life 18
+Emergency Eject; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe tokens 1; me tokens 0
+Oran-Rief Ooze; me field Oran-Rief Ooze + Hill Giant; me hand Travel Preparations; do Travel > Hill; attack; Hill Giant is 5/5; Oran-Rief Ooze is 2/2
+Ancient Lumberknot; me field Ancient Lumberknot + Serra Angel; attack; foe life 12
+Cult Conscript; do; Cult Conscript tapped
+Cult Conscript; me grave Cult Conscript; me field Hill Giant; me hand Murder; cannot Cult; do Murder > Hill; do Cult; me field Cult Conscript
+Eumidian Wastewaker; me field Eumidian Wastewaker; me hand Forest; foe hand Shock; attack ~ iscard ~ Forest ~ Shock; me grave Forest; foe grave Shock; me hand 1
+Curse of Clinging Webs; foe field Hill Giant; me hand Curse of Clinging Webs + Murder; do Curse > Bob; do Murder > Hill; foe exile Hill Giant; me tokens 1; Spider Token is 1/2
+Shatter the Sky; me field Serra Angel; foe field Hill Giant; do; me hand 1; foe hand 0; me grave Serra Angel; foe grave Hill Giant
+Tip the Scales; me field Hill Giant; foe field Serra Angel + Grizzly Bears; do ~ Hill; Serra Angel is 1/1; foe grave Grizzly Bears
+Obeka, Brute Chronologist; me field Obeka, Brute Chronologist + Hill Giant; me hand Hate Mirage; foe field Serra Angel; do Hate > Serra; me tokens 1; do Obeka ~ Yes; to foe main; me tokens 1
+Repeated Reverberation; me hand Repeated Reverberation + Shock*2; do Repeated; do Shock > Bob ~ No; foe life 14; do Shock > Bob; foe life 12
+Quickling; do; me grave Quickling
+Quickling; me field Hill Giant; do ~ Yes ~ Hill; me hand Hill Giant; me field Quickling
+Altaïr Ibn-La'Ahad; me field Altaïr Ibn-La'Ahad; me grave Lydia Frye; attack ~ Lydia; foe life 14; me exile Lydia Frye; me tokens 0
+Daemogoth Woe-Eater; me field Daemogoth Woe-Eater; foe hand Shock; to foe upkeep; to main ~ Shock; me grave Daemogoth Woe-Eater; foe grave Shock; me hand 2; me life 22
+Stronghold Rats; me field Stronghold Rats; foe field Hill Giant; me hand Shock; foe hand Shock; clash ~ Shock; foe life 18; me grave Shock; foe grave Shock
+Yennett, Cryptic Sovereign; me field Yennett, Cryptic Sovereign; me lib Serra Angel; attack ~ Serra; me field Serra Angel; foe life 17; me hand 0
+Yennett, Cryptic Sovereign; me field Yennett, Cryptic Sovereign; me lib Hill Giant; attack ~ Yes; me hand Hill Giant; foe life 17
+Lorthos, the Tidemaker; me field Lorthos, the Tidemaker; foe field Hill Giant + Forest; attack ~ Yes ~ Hill ~ Forest; Hill Giant tapped; to foe main; Hill Giant tapped
+Ark of Hunger; me field Ark of Hunger; me lib Shock; do {T}; me grave Shock; do Shock > Bob; foe life 17; me life 21
+Teach by Example; me hand Teach by Example + Shock*2; do Teach; do Shock > Bob ~ No; foe life 16; do Shock > Bob; foe life 14
+Unbury; me grave Hill Giant + Serra Angel; do > Return target > Hill; me hand Hill Giant; me grave Serra Angel
+Unbury; me grave Hill Giant + Bre of Clan Stoutarm + Serra Angel; do > two > Hill > Bre; me hand Hill Giant; me hand Bre of Clan Stoutarm
+Armored Ascension; me field Hill Giant + Plains*3; do > Hill; Hill Giant is 6/6; Hill Giant has Flying
+Illusionist's Stratagem; me field Thraben Inspector + Grizzly Bears; do > Thraben & Grizzly; me tokens 1; me hand 1; me field Grizzly Bears
+Polygoyf; me grave Hill Giant + Shock; foe grave Ornithopter + Forest; me field Polygoyf; Polygoyf is 4/5; attack; foe life 16
+Callaphe, Beloved of the Sea; me field Callaphe, Beloved of the Sea + Hill Giant; foe field Mountain; foe hand Shock; Callaphe, Beloved of the Sea is 2/3
+Plaza of Harmony; me field Azorius Guildgate + Boros Guildgate; do; me life 23
+Plaza of Harmony; poor; me field Plaza of Harmony + Azorius Guildgate; me hand Ponder; do Ponder; Plaza of Harmony tapped
+Spectral Searchlight; poor; me field Spectral Searchlight; me hand Shock; do Spectral ~ Ann ~ red; do Shock > Bob; foe life 18
+Deathbringer Regent; me field Hill Giant*2; foe field Grizzly Bears*3; do; me field Deathbringer Regent; foe grave Grizzly Bears 3; me grave Hill Giant 2
+Deathbringer Regent; me field Hill Giant*2; foe field Grizzly Bears*2; do; me field Hill Giant 2
+Gruul Ragebeast; foe field Hill Giant; do ~ Hill; foe grave Hill Giant; Gruul Ragebeast damage 3
+Groundchuck & Dirtbag; poor; me field Groundchuck & Dirtbag + Mountain; do Mountain; me pool RG
+Archmage Ascension; me field Archmage Ascension; me hand Divination; do Divination; to foe upkeep ~ Yes; Archmage Ascension counters QUEST 1
+Archmage Ascension; me field Archmage Ascension; to foe upkeep ~ Yes; Archmage Ascension counters QUEST 0
+Kamahl's Will; me field Hill Giant + Forest*2; foe field Serra Angel; do > deals > Serra; Serra Angel damage 3
+Kamahl's Will; me field Forest*2; do > lands > Forest & Forest; attack; foe life 18
+Thancred Waters; me field Barbara Wright; me hand Thancred Waters + Murder + Ponder; do Thancred ~ Barbara; Barbara Wright has Indestructible; Thancred Waters lacks Indestructible; do Ponder ~ Relic; Thancred Waters has Indestructible
+Collective Defiance; foe field Serra Angel; do > 4 damage & 3 damage > Serra > Bob; foe grave Serra Angel; foe life 17
+Collective Defiance; me hand Collective Defiance + Shock*2; do > discards > Ann; me hand 2; me grave Shock 2
+Firja, Judge of Valor; me field Firja, Judge of Valor; me lib Hill Giant + Serra Angel + Forest; me hand Shock*2; do Shock > Bob; do Shock > Bob ~ Serra; me hand Serra Angel; me grave Hill Giant; me grave Forest
+Stasis; poor; me field Stasis + Hill Giant + Island; attack; to foe upkeep; to main ~ Yes; Hill Giant tapped; me field Stasis
+Stasis; me field Stasis; to foe upkeep; to main ~ No; me grave Stasis
+Recommission; me grave Grizzly Bears; do > Grizzly; Grizzly Bears is 3/3
+Recommission; me grave Bonesplitter + Hill Giant; do > Bonesplitter; me field Bonesplitter
+Bag End Banquet; me hand Bag End Banquet; do; me tokens 3; do Bag End Banquet: ; me field Food Token 3
+What Must Be Done; me grave Barbara Wright; do > historic > Barbara; Barbara Wright is 3/5
+What Must Be Done; me grave Bonesplitter; do > historic > Bonesplitter; me field Bonesplitter; Bonesplitter counters P1P1 0
+Heroic Return; me grave Serra Angel; do > Serra; Serra Angel is 4/4

@@ -59,6 +59,16 @@ type Ability struct {
 	Modes []*Ability // the choices of a Charm
 }
 
+// says is what an ability does, which may be written on a later part of it.
+func (a *Ability) says() string {
+	for x := a; x != nil; x = x.Sub {
+		if s := x.P["SpellDescription"]; s != "" {
+			return s
+		}
+	}
+	return a.API
+}
+
 type Trigger struct {
 	Def  *CardDef
 	Key  string
