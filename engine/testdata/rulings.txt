@@ -12763,3 +12763,77 @@ Snake Basket; me field Snake Basket; do {X} > 4; me tokens 4; me grave Snake Bas
 Cemetery Desecrator; foe grave Craw Wurm; foe field Craw Wurm; do ~ Craw ~ Target ~ Craw; foe exile Craw Wurm; foe grave Craw Wurm
 Sheriff of Safe Passage; me field Hill Giant*2; do; Sheriff of Safe Passage is 3/3
 Savior of Ollenbock; me field Savior of Ollenbock + Hill Giant; foe field Craw Wurm; me hand Murder; attack ~ Craw; foe exile Craw Wurm; rich; do Murder > Savior; foe field Craw Wurm
+Puncture Blast; foe field Craw Wurm; do > Craw; Craw Wurm is 3/1; Craw Wurm counters M1M1 3
+Puncture Blast; do > Bob; foe life 17
+Incremental Growth; me field Hill Giant + Soul Warden + Goblin Piker; do > Hill > Soul > Goblin; Hill Giant is 4/4; Soul Warden is 3/3; Goblin Piker is 5/4
+Vote Out; poor; me field Walking Corpse*4; foe field Craw Wurm; do > Craw; foe grave Craw Wurm; Walking Corpse tapped
+Dryad Greenseeker; me field Dryad Greenseeker; me lib Forest; do {T} ~ Yes; me hand Forest
+Dryad Greenseeker; me field Dryad Greenseeker; me lib Shock; do {T}; me hand 0; me lib Shock
+Tragic Lesson; me field Forest; do ~ Yes ~ Forest; me hand 3; me field Forest 0
+Tragic Lesson; me field Forest; do ~ No; me hand 1; me field Forest
+Due Diligence; me field Hill Giant + Soul Warden; do > Hill ~ Soul; Hill Giant is 5/5; Soul Warden is 3/3; Soul Warden has Vigilance
+Armageddon Clock; me field Armageddon Clock; to foe main; to main; me life 19; foe life 19; to foe main; to main; me life 17; foe life 17
+Collateral Damage; me field Soul Warden; do > Bob ~ Soul; foe life 17; me grave Soul Warden
+Collateral Damage; cannot Collateral
+Devouring Tendrils; me field Craw Wurm; foe field Hill Giant; do > Craw > Hill; foe grave Hill Giant; me life 22
+Beckon Apparition; foe grave Shock; do > Shock; foe exile Shock; me tokens 1; Spirit Token is white; Spirit Token is black; Spirit Token has Flying
+Leonardo, Worldly Warrior; poor; me field Plains + Soul Warden*7; do; me field Leonardo, Worldly Warrior
+Fortifying Draught; me field Hill Giant; me hand Fortifying Draught + Chaplain's Blessing; do Chaplain; do Fortifying > Hill; Hill Giant is 10/10; me life 27
+Isperia the Inscrutable; me field Isperia the Inscrutable; foe hand Hill Giant; me hand Hill Giant; me lib Serra Angel; attack ~ Hill ~ Serra; foe life 17; me hand Serra Angel
+Betrayer's Bargain; foe field Hill Giant; me field Soul Warden; do > acrifice > Hill ~ Soul; foe exile Hill Giant; me grave Soul Warden
+Lithomantic Barrage; foe field Serra Angel; do > Serra; foe grave Serra Angel
+Lithomantic Barrage; foe field Hill Giant; do > Hill; Hill Giant damage 1
+Treacherous Urge; foe hand Craw Wurm; do > Bob ~ Craw ~ Yes; me field Craw Wurm; attack; foe life 14; to end; foe grave Craw Wurm
+Xathrid Demon; me field Xathrid Demon + Hill Giant; to foe main; to main; me grave Hill Giant; foe life 17; to foe main; to main; me life 13; Xathrid Demon tapped
+Lunarch Mantle; me field Hill Giant + Forest; do > Hill; Hill Giant is 5/5; do {1} ~ Forest; Hill Giant has Flying
+Cerulean Drake; me field Cerulean Drake; me hand Shock; foe hand Shock; cannot Shock > Cerulean; to foe upkeep; to foe main; rich; foe push Shock > Ann; wait; do Sacrifice > Shock; me life 20; me grave Cerulean Drake
+Silent Gravestone; me field Silent Gravestone; me hand Raise Dead; me grave Hill Giant; foe grave Shock; cannot Raise; do {4}; me exile Hill Giant; foe exile Shock; me exile Silent Gravestone; me hand 2
+Case of the Filched Falcon; me field Bonesplitter + Sol Ring; do; me tokens 1; to end; do {2}{U} > Bonesplitter; Bonesplitter is 4/4; Bonesplitter has Flying
+Planar Collapse; me field Planar Collapse + Hill Giant*3 + Soul Warden; to foe main; to main; me field 0
+Planar Collapse; me field Planar Collapse + Hill Giant*3; to foe main; to main; me field Hill Giant 3
+Sorin's Thirst; foe field Grizzly Bears; do > Grizzly; foe grave Grizzly Bears; me life 22
+Guildscorn Ward; me field Hill Giant; me hand Guildscorn Ward + Lightning Helix + Shock; do Guildscorn > Hill; cannot Lightning > Hill; do Shock > Hill; Hill Giant damage 2
+Living Conundrum; me field Living Conundrum; Living Conundrum is 2/5; Living Conundrum has Hexproof
+Pearl Lake Ancient; me field Pearl Lake Ancient + Island*3; me hand Shock; do Shock > Bob; Pearl Lake Ancient is 7/8; do Return ~ Island ~ Island ~ Island; me hand Pearl Lake Ancient; me hand 4
+Arboria; me field Arboria + Hill Giant; attack; foe life 20
+Alpine Guide; me lib Mountain; me hand Alpine Guide + Murder; do Alpine ~ Yes ~ Mountain; me field Mountain; Mountain tapped; do Murder > Alpine; me grave Mountain
+Lakeshore Apothecary; me field Lakeshore Apothecary; me hand Divination; do Divination; Lakeshore Apothecary is 2/3
+Relic Putrescence; foe field Bonesplitter; do > Bonesplitter; foe field Bonesplitter
+Nausea; me field Hill Giant; foe field Soul Warden; do; Hill Giant is 2/2; foe grave Soul Warden
+Necrotic Plague; foe field Hill Giant; me field Craw Wurm; do > Hill; to foe main; foe grave Hill Giant; me field Craw Wurm; to main; me grave Craw Wurm
+You Come to the Gnoll Camp; me field Hill Giant; do > Fend > Hill; Hill Giant is 6/4
+You Come to the Gnoll Camp; me field Hill Giant; foe field Craw Wurm; do > Intimidate > Craw; attack; foe life 17
+Katilda and Lier; me field Katilda and Lier; me grave Shock; me hand Elite Vanguard; do Elite ~ Shock; do Shock > Bob; foe life 18; me exile Shock
+Atomwheel Acrobats; me field Atomwheel Acrobats; do {2}{G}; me field Atomwheel Acrobats
+Mizzium Tank; me field Mizzium Tank; me hand Shock*2; do Shock > Bob; Mizzium Tank is 4/3; Mizzium Tank is Creature; do Shock > Bob; Mizzium Tank is 5/4; attack; foe life 11
+Portcullis; me field Portcullis + Soul Warden*2; me hand Hill Giant + Naturalize; do Hill; me exile Hill Giant; do Naturalize > Portcullis; me field Hill Giant
+Liberate; me field Hill Giant; do > Hill; me exile Hill Giant; to end; me field Hill Giant
+Glass Casket; foe field Craw Wurm + Grizzly Bears; me hand Glass Casket + Naturalize; do Glass ~ Grizzly; foe exile Grizzly Bears; do Naturalize > Glass; foe field Grizzly Bears
+Combine Guildmage; me field Combine Guildmage; me hand Hill Giant; do {1}{G}; do Hill; Hill Giant is 4/4
+Combine Guildmage; me field Combine Guildmage + Hill Giant; me hand Burst of Strength; do Burst > Hill; do {1}{U} > Hill & Combine; Hill Giant is 3/3; Combine Guildmage is 3/3
+Starfleet Communicator; me field Hill Giant*2; do; me tokens 1; me field Starfleet Communicator 2
+Unruly Mob; me field Unruly Mob + Hill Giant; me hand Murder; do Murder > Hill; Unruly Mob is 2/2
+Elfhame Sanctuary; me field Elfhame Sanctuary; me lib Forest + Shock; to foe main; to main ~ Yes ~ Forest; me hand Forest; me hand 1
+Dragonscale General; me field Dragonscale General + Hill Giant; attack; to end; Dragonscale General is 4/5
+Spined Sliver; me field Spined Sliver; foe field Grizzly Bears; clash; foe grave Grizzly Bears; me field Spined Sliver
+Champion of the Clachan; me hand Champion of the Clachan + Kinsbaile Balloonist + Murder; do Champion ~ Kins; me exile Kinsbaile Balloonist; do Murder > Champion; me hand Kinsbaile Balloonist
+Rassilon, the War President; me field Rassilon, the War President; me lib Shock + Forest; to foe main; to main; me life 18; me exile Forest; do Forest; me field Forest
+Paladin of Atonement; me field Paladin of Atonement; foe hand Shock; me hand Murder; to foe main; rich; foe do Shock > Ann; to main; Paladin of Atonement is 2/2; rich; do Murder > Paladin; me life 20
+Gem of Becoming; me field Gem of Becoming; me lib Island + Swamp + Mountain; do {3} ~ Island ~ Swamp ~ Mountain; me hand 3; me hand Mountain
+Heart of Ramos; poor; me field Heart of Ramos; do Heart of Ramos: Add; me pool R; do Sacrifice; me pool RR; me grave Heart of Ramos
+Kylox, Visionary Inventor; me field Kylox, Visionary Inventor + Hill Giant; me lib Shock*3; attack ~ Hill ~ Shock ~ Bob; me grave Hill Giant; foe life 10
+Consulate Crackdown; foe field Bonesplitter + Ornithopter + Hill Giant; me hand Consulate Crackdown + Naturalize; do Consulate; foe exile Bonesplitter; foe exile Ornithopter; foe field Hill Giant; do Naturalize > Consulate; foe field Bonesplitter
+Toils of Night and Day; foe field Hill Giant + Craw Wurm; do > Hill > Craw ~ Yes ~ Tap; Hill Giant tapped; Craw Wurm tapped
+Juggernaut; me field Juggernaut; foe field Wall of Stone; attack; foe life 15
+Harness the Storm; me field Harness the Storm; me hand Shock; me grave Shock; do Shock > Bob ~ Shock ~ Bob; foe life 16
+Kurkesh, Onakke Ancient; me field Kurkesh, Onakke Ancient + Aeolipile; do Aeolipile > Bob ~ Bob; foe life 16
+Griffin Canyon; me field Griffin Canyon + Griffin Sentinel; attack; do {T}: Untap > Griffin; Griffin Sentinel is 2/4
+Tymaret Calls the Dead; me lib Hill Giant*2 + Forest; do ~ Hill; me tokens 1; me exile Hill Giant; me grave Hill Giant; to foe main; to main ~ Hill; me tokens 2; to foe main; to main; me life 22
+Call to Heel; foe field Hill Giant; do > Hill; foe hand 2
+Grand Master of Flowers; me field Grand Master of Flowers; me lib Monk of the Open Hand; do [+1] Search ~ Monk; me hand Monk of the Open Hand
+Savage Alliance; me field Hill Giant; foe field Soul Warden + Craw Wurm; do > 2 & 1 damage > Craw > Bob; foe grave Soul Warden; Craw Wurm damage 3
+Elvenking's Harper; me field Elvenking's Harper; foe field Hill Giant; do {4}{U} > Elven; attack; foe life 18
+Rubblebelt Rioters; me field Rubblebelt Rioters + Craw Wurm; attack; foe life 8
+Stay Hidden, Stay Silent; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; rich; do {4}{U}{U}; foe lib Hill Giant; me field Face-down creature 0
+King Harald's Revenge; me field Hill Giant*2; do > Hill; Hill Giant is 5/5; Hill Giant has Trample
+Dryad Sophisticate; me field Dryad Sophisticate; foe field Hill Giant + Wasteland; attack; foe life 18
