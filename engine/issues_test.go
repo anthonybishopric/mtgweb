@@ -391,3 +391,19 @@ func TestSureDamage(t *testing.T) {
 	settle(t, g)
 	want(t, "Bob, after the Flames", g.S.Players[1].Life, 16)
 }
+
+// A hand that is played revealed is seen by those who may look, as long as that lasts.
+func TestRevealedHand(t *testing.T) {
+	bob := side{hand: []string{"Shock"}}
+	sees := func(g *Game, p int) bool { return g.ViewFor(p, nil).State.Cards[g.S.Players[1].Hand[0]].Def != "" }
+	if g := board(t, side{}, bob); sees(g, 0) || !sees(g, 1) {
+		t.Error("only Bob sees his own hand")
+	}
+	g := board(t, side{field: []string{"Telepathy"}, hand: []string{"Giant Growth"}}, bob)
+	if !sees(g, 0) {
+		t.Error("with Telepathy, his opponent sees it too")
+	}
+	if g.ViewFor(1, nil).State.Cards[g.S.Players[0].Hand[0]].Def != "" {
+		t.Error("but Bob doesn't see the hand of whoever has it")
+	}
+}

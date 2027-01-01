@@ -1096,6 +1096,13 @@ func (g *Game) Actions(p int) (out []Option) {
 		if n := len(o.Library); n > 0 {
 			play(o.Library[n-1])
 		}
+		if q != p { // Sen Triplets
+			for _, id := range o.Hand {
+				if len(g.permissions(p, id)) > 0 {
+					play(id)
+				}
+			}
+		}
 	}
 	abils := func(id int, z Zone) {
 		var seen []string

@@ -1038,6 +1038,17 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 		}
 	}
 	total := 0
+	if kind == "All" { // from a player as well
+		for _, r := range g.subjects(rc, a, "Self") {
+			for _, k := range sortedKeys(onPlayers) {
+				if r.K == "p" {
+					n := g.playerCounter(r.I, k)
+					g.playerCounters(r.I, k, -n)
+					total += n
+				}
+			}
+		}
+	}
 	for _, id := range ids {
 		take := func(k string, n int) {
 			n = min(n, g.S.Cards[id].Counters[k])
@@ -1045,7 +1056,7 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 			g.addCounters(id, k, -n)
 		}
 		kinds := []string{kind}
-		if kind == "Any" || a.P.is("AllCounters") || a.P.is("AllCounterTypes") {
+		if kind == "Any" || kind == "All" || a.P.is("AllCounters") || a.P.is("AllCounterTypes") {
 			kinds = sortedKeys(g.S.Cards[id].Counters)
 		}
 		switch {

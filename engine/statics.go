@@ -218,6 +218,26 @@ func (g *Game) topShown(owner int) (who int) {
 	return
 }
 
+// handShown reports which cards in the hands of others player p may look at, as
+// when somebody plays with their hand revealed or p may play cards from it.
+func (g *Game) handShown(p int) (out []int) {
+	g.anyStatic("Continuous", func(x *live) bool {
+		v, ok := x.P["MayLookAt"]
+		if !ok && !x.P.is("MayPlay") || x.P.is("MayPlayDontGrantZonePermissions") || !zoneIn(x.P["AffectedZone"], Hand) || v != "Player" && x.rc.you != p || !g.staticOn(&x.rc, x.P) {
+			return false
+		}
+		for q := range g.S.Players {
+			for _, id := range g.S.Players[q].Hand {
+				if q != p && g.about(x, "Affected", g.ref(id)) {
+					out = append(out, id)
+				}
+			}
+		}
+		return false
+	})
+	return
+}
+
 // seeker is who makes the choices while a player searches their own library: the
 // player, unless an effect hands that to somebody else, who is then boss.
 func (g *Game) seeker(p int) (who int, boss bool) {

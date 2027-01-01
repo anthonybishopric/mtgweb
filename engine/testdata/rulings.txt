@@ -8301,3 +8301,112 @@ Haliya, Ascendant Cadet; me field Haliya, Ascendant Cadet; attack ~ Haliya; foe 
 Heroes' Hangout; me lib Shock + Divination; do > top ~ Divination; can Divination; me exile Shock
 Heroes' Hangout; me field Hill Giant + Grizzly Bears; do > first > Hill & Grizzly; Hill Giant is 4/3; Grizzly Bears has First Strike
 Fateful Showdown; me hand Fateful Showdown + Forest*3; do > Bob; foe life 17; me hand 3; me grave Forest 3
+Etrata, Deadly Fugitive; me field Etrata, Deadly Fugitive; foe lib Shock; attack; foe life 19; do {2}{U}{B} ~ Shock ~ Bob; foe life 17
+Rob the Archives; me field Hill Giant; me lib Shock + Forest; do > No; me exile Shock; can Shock; can Forest
+Rob the Archives; me field Hill Giant; do > Yes ~ Hill; me grave Hill Giant; me exile Darksteel Relic 4
+Perilous Forays; me field Perilous Forays + Hill Giant; me lib Breeding Pool; do {1} ~ Hill ~ Breeding; me field Breeding Pool; Breeding Pool tapped
+Arterial Flow; me field Vampire Nighthawk; foe hand Shock; do; foe hand 0; foe life 18; me life 22
+Arterial Flow; foe hand Shock*3; do; foe hand 1; foe life 20
+Elemental Mastery; me field Hill Giant; do > Hill; do {T}; me tokens 3; attack; foe life 17; to foe main; me tokens 0
+Ginger, Queen of Sweets; do; to foe main; me tokens 1; me hand 1; to main; me tokens 2
+Ginger, Queen of Sweets; me field Ginger, Queen of Sweets; do {2}, {T}; me life 26
+Cynical Loner; me field Cynical Loner; me lib Shock; attack ~ Yes ~ Shock; me grave Shock; foe life 17
+Fraying Omnipotence; me field Hill Giant; foe field Hill Giant + Grizzly Bears + Serra Angel; foe hand Shock*3; do; me life 10; foe life 10; foe hand 1; me grave Hill Giant
+Bladebrand; me field Hill Giant; do > Hill; Hill Giant has Deathtouch; me hand 1
+Bonder's Ornament; me field Bonder's Ornament*2; do {4}; me hand 1; foe hand 0
+Curse of Shaken Faith; foe hand Shock*2; do > Bob; to foe main; rich; foe do Shock > Ann; foe life 20; foe do Shock > Ann; foe life 18
+Relic Golem; me field Relic Golem; attack; foe life 20
+Relic Golem; me field Relic Golem; foe grave Shock*8; attack; foe life 14
+Relic Golem; me field Relic Golem; do {2} > Bob; foe grave Darksteel Relic 2
+Argent Dais; me field Hill Giant*2; foe field Serra Angel; do; Argent Dais counters OIL 2; attack; Argent Dais counters OIL 3; rich; do {2} > Serra; foe exile Serra Angel; foe hand 2
+Traitorous Greed; poor; me field Mountain*4; me hand Traitorous Greed + Shock; foe field Hill Giant; do Traitorous > Hill ~ red; me field Hill Giant; me pool RR; attack; foe life 17
+The Destined Black Mage; me field The Destined Black Mage; me hand Shock; do Shock > Ann; foe life 19
+The Destined Black Mage; me field The Destined Black Mage + Soul Warden + Changeling Outcast + Elite Vanguard; me hand Shock; do Shock > Ann; foe life 19
+Bower Passage; me field Bower Passage + Hill Giant; foe field Serra Angel; clash; foe life 17
+Journey to Nowhere; foe field Hill Giant; me hand Journey to Nowhere + Disenchant; do Journey ~ Hill; foe exile Hill Giant; do Disenchant > Journey; foe field Hill Giant
+Goblin Dark-Dwellers; me grave Lightning Bolt; do ~ Lightning ~ Lightning ~ Bob; foe life 17; me exile Lightning Bolt
+Rowan, Scion of War; poor; me field Rowan, Scion of War + Mountain*3; me hand Shock + Hill Giant; do Shock > Ann; do {T}; do Hill; me field Hill Giant
+The Destined White Mage; me field The Destined White Mage; me hand Revitalize; do Revitalize ~ Destined; The Destined White Mage is 3/4
+The Destined White Mage; me field The Destined White Mage + Hill Giant; do {W} > Hill; Hill Giant has Lifelink; attack ~ Hill; me life 23
+Spinerock Tyrant; me field Spinerock Tyrant; foe field Serra Angel; me hand Shock; do Shock > Serra ~ Yes ~ Serra; foe grave Serra Angel
+Spinerock Tyrant; me field Spinerock Tyrant; foe field Serra Angel; me hand Shock; do Shock > Serra ~ Yes ~ Bob; Serra Angel is 2/2; Serra Angel counters M1M1 2; foe life 18
+Karametra's Blessing; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant lacks Hexproof
+Karametra's Blessing; me field Nyxborn Courser; do > Nyxborn; Nyxborn Courser has Hexproof; Nyxborn Courser has Indestructible
+Chandra, Flamecaller; me field Chandra, Flamecaller; do [+1]; me tokens 2; attack; foe life 14; to foe main; me tokens 0
+Chandra, Flamecaller; me field Chandra, Flamecaller; me hand Forest*2; do [0]; me hand 3; me grave Forest 2
+Chandra, Flamecaller; me field Chandra, Flamecaller; foe field Hill Giant + Serra Angel; do [−X] > 3; foe grave Hill Giant; foe field Serra Angel; Chandra, Flamecaller counters LOYALTY 1
+Alpha Status; me field Elvish Mystic + Llanowar Elves + Hill Giant; do > Elvish; Elvish Mystic is 3/3
+Tithe; foe field Forest; me lib Plains*3; do > Bob ~ Plains ~ Yes ~ Plains; me hand Plains 2
+Tithe; me field Forest; me lib Plains*3; do > Bob ~ Plains ~ Yes ~ Plains; me hand Plains 1
+Sword of Kaldra; me field Sword of Kaldra + Hill Giant; foe field Darksteel Colossus; do Sword > Hill; Hill Giant is 8/8; clash; foe exile Darksteel Colossus
+Shifting Ceratops; me field Shifting Ceratops; do {G} ~ rample; Shifting Ceratops has Trample; Shifting Ceratops has Protection from blue
+Hero of Precinct One; me field Hero of Precinct One; me hand Growth Curve + Shock; do Shock > Bob; me tokens 0; do Growth > Hero; me tokens 1
+Wingmate Roc; do; me tokens 0
+Wingmate Roc; me field Hill Giant; me hand Wingmate Roc; attack; rich; do Wingmate; me tokens 1; Bird Token is 3/4; to foe main; to main; attack; me life 23
+Archelos, Lagoon Mystic; me field Archelos, Lagoon Mystic; me hand Tranquil Cove; do Tranquil; Tranquil Cove untapped
+Archelos, Lagoon Mystic; me field Archelos, Lagoon Mystic; foe hand Forest; attack; to foe main; foe do Forest; Forest tapped
+Slimefoot and Squee; do; me tokens 1
+Slimefoot and Squee; me hand Slimefoot and Squee + Murder; me grave Hill Giant; do Slimefoot; do Murder > Slimefoot; do {1}{B}{R}{G} > Hill; me field Hill Giant; me field Slimefoot and Squee; me tokens 1
+Drake Haven; me field Drake Haven; me hand Faithless Looting + Shock*2; do Faithless ~ Shock ~ Shock ~ Yes; me tokens 2
+Thwart the Grave; poor; me field Soul Warden + Merfolk Looter + Swamp*4; me grave Serra Angel + Elite Vanguard; do > Serra; me field Serra Angel
+Baird, Argivian Recruiter; me field Baird, Argivian Recruiter; me hand Battlegrowth; do Battlegrowth > Baird; to foe main; me tokens 1
+Baird, Argivian Recruiter; me field Baird, Argivian Recruiter; to foe main; me tokens 0
+Stirring Hopesinger; me field Stirring Hopesinger + Hill Giant; foe field Serra Angel; me hand Shock*2; do Shock > Serra; Hill Giant is 4/4; Stirring Hopesinger is 2/4; do Shock > Bob; Hill Giant is 4/4
+Hurricane; foe field Serra Angel + Hill Giant; do > 4; foe grave Serra Angel; foe field Hill Giant; me life 16; foe life 16
+Indebted Spirit; me field Hill Giant; me hand Indebted Spirit + Murder; do (bestow > Hill; Hill Giant is 4/4; do Murder > Hill; me field Indebted Spirit; me tokens 1; Indebted Spirit is Creature
+Masterful Replication; do > Golem; me tokens 2; Golem Token is 3/3
+Masterful Replication; me field Ornithopter + Bonesplitter; do > target > Ornithopter; me field Ornithopter 1; Bonesplitter is Creature; Bonesplitter is 0/2; to foe main; Bonesplitter is Equipment
+Petrify; foe field Elvish Mystic; do > Elvish; to foe main; attack; me life 20; foe do Pass
+Atemsis, All-Seeing; me field Atemsis, All-Seeing; me hand Forest + Shock + Divination + Grizzly Bears + Serra Angel + Craw Wurm + Giant Octopus; attack ~ Yes; me won
+Atemsis, All-Seeing; me field Atemsis, All-Seeing; me hand Forest + Shock + Divination; attack ~ Yes; foe life 16
+Public Thoroughfare; me field Forest; do ~ Yes ~ Forest; me field Public Thoroughfare; Public Thoroughfare tapped; Forest tapped
+Public Thoroughfare; do; me grave Public Thoroughfare
+Rhys the Exiled; me field Rhys the Exiled + Elvish Mystic; attack; me life 22
+Curse of Exhaustion; foe hand Shock*2; do > Bob; to foe main; rich; foe do Shock > Ann; me life 18; to foe main2; me life 18
+Mists of Lórien; me field Forest; foe field Hill Giant + Serra Angel + Bogardan Hellkite; me hand Mists of Lórien; do > No > Hill; foe hand Hill Giant; foe field Serra Angel
+Mists of Lórien; foe field Hill Giant + Serra Angel; do > Yes > No > Hill ~ Yes ~ Serra; foe hand Hill Giant; foe hand Serra Angel
+Nightveil Specter; me field Nightveil Specter; foe lib Shock; attack; foe exile Shock; rich; do Shock > Bob; foe life 16
+Bioengineered Future; me hand Bioengineered Future + Forest + Grizzly Bears; do Forest; do Bioengineered; me tokens 1; do Grizzly; Grizzly Bears is 3/3
+Fae Offering; me field Fae Offering; me hand Shock + Grizzly Bears; do Shock > Bob; do Grizzly; to foe main; me tokens 3
+Fae Offering; me field Fae Offering; me hand Shock*2; do Shock > Bob; do Shock > Bob; to foe main; me tokens 0
+Shipbreaker Kraken; me field Shipbreaker Kraken; foe field Hill Giant; do {6} ~ Hill; Shipbreaker Kraken is 10/10; Hill Giant tapped; to foe main; Hill Giant tapped
+Lazav, the Multifarious; me field Lazav, the Multifarious; me grave Serra Angel; do {X} > 5 > Serra; Lazav, the Multifarious is 4/4; Lazav, the Multifarious has Flying; do {X} > 5 > Serra
+Norn's Inquisitor; do; me tokens 1; do {2}; Incubator Token is 3/3
+Harold and Bob, First Numens; poor; me field Harold and Bob, First Numens + Forest + Swamp*3; me hand Murder; do Murder > Harold ~ Forest; me field Harold and Bob, First Numens; Harold and Bob, First Numens is Aura; to foe main; to main; do {T}: Add three ~ red; me pool RRR
+Fishing Gear; me field Fishing Gear + Hill Giant; foe lib Serra Angel; do Fishing > Hill; attack ~ Yes; me field Serra Angel; me tokens 0
+Fishing Gear; me field Fishing Gear + Hill Giant; foe lib Shock; do Fishing > Hill; attack; foe exile Shock; me tokens 1
+Synth Infiltrator; me field Serra Angel; do ~ Yes ~ Serra; Synth Infiltrator is Angel; Synth Infiltrator is Synth; Synth Infiltrator is Artifact; Synth Infiltrator is 4/4
+Tainted Indulgence; me hand Tainted Indulgence + Forest; do ~ Forest; me hand 2; me grave Forest
+Tainted Indulgence; me grave Forest + Shock + Grizzly Bears + Hill Giant + Serra Angel; do; me hand 2
+Shirei, Shizo's Caretaker; me field Shirei, Shizo's Caretaker + Elvish Mystic; me hand Shock; do Shock > Elvish ~ Yes; me grave Elvish Mystic; to foe main; me field Elvish Mystic
+Prototype Portal; me hand Prototype Portal + Bonesplitter; do ~ Bonesplitter; me exile Bonesplitter; do {X}; me tokens 1; me field Bonesplitter
+Mutated Cultist; foe field Serra Angel; me hand Battlegrowth*2 + Mutated Cultist; do Battlegrowth > Serra; do Battlegrowth > Serra; do Mutated ~ Serra; Serra Angel is 4/4; Serra Angel counters P1P1 0
+Jinxed Idol; me field Jinxed Idol + Hill Giant; do acrifice > Bob ~ Hill; foe field Jinxed Idol; to foe main; foe life 18
+Jinxed Idol; me field Jinxed Idol; to foe main; to main; me life 18
+Haytham Kenway; me field Worthy Knight; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; Worthy Knight is 4/4; Haytham Kenway is 3/3
+Curie, Emergent Intelligence; me field Curie, Emergent Intelligence; attack; me hand 1
+Curie, Emergent Intelligence; me field Curie, Emergent Intelligence + Ornithopter; do {1}{U} ~ Ornithopter; me exile Ornithopter; Curie, Emergent Intelligence is 0/2; attack; me hand 0
+Demon of Dark Schemes; me field Elvish Mystic + Grizzly Bears; foe field Llanowar Elves + Hill Giant*2; foe grave Serra Angel; do; foe field Hill Giant 2; me hand 0
+Demon of Dark Schemes; me field Elvish Mystic + Grizzly Bears; foe field Llanowar Elves*2; foe grave Serra Angel; do; do {2}{B} > Serra; me field Serra Angel; Serra Angel tapped
+Compy Swarm; me field Compy Swarm + Elvish Mystic; me hand Shock; do Shock > Elvish; to foe main; me tokens 1; me field Compy Swarm 2
+Azog, Moria's Ruin; foe field Hill Giant; do ~ Hill; foe grave Hill Giant; foe tokens 1; Goblin Army Token is 3/3; me hand 0
+Azog, Moria's Ruin; me field Hill Giant; do ~ Hill; me tokens 1; me hand 1
+Lupine Prototype; me field Lupine Prototype; attack; foe life 15
+Lupine Prototype; me field Lupine Prototype; me hand Shock; foe hand Shock; attack; foe life 20
+Vampire Nocturnus; me field Vampire Nocturnus; me lib Murder; Vampire Nocturnus is 5/4; Vampire Nocturnus has Flying
+Vampire Nocturnus; me field Vampire Nocturnus; Vampire Nocturnus is 3/3; Vampire Nocturnus lacks Flying
+Summary Dismissal; me hand Summary Dismissal; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do Summary; foe exile Shock; me life 20
+Complete the Circuit; me hand Complete the Circuit + Lightning Bolt; do Complete; do Lightning > Bob ~ No; foe life 11
+Misthollow Griffin; me field Misthollow Griffin; me hand Swords to Plowshares; do Swords > Misthollow; me exile Misthollow Griffin; do Misthollow; me field Misthollow Griffin
+Leader's Talent; me field Leader's Talent + Hill Giant; me hand Murder; do Leader's Talent: Level 2; attack ~ Hill; Hill Giant is 4/4; to main2; rich; do Murder > Hill; me life 22
+Loamcrafter Faun; me hand Loamcrafter Faun + Forest*2; me grave Serra Angel + Hill Giant + Shock; do ~ Forest ~ Forest ~ Serra ~ Hill; me hand 2; me grave Forest 2; me hand Serra Angel
+Sen Triplets; me field Sen Triplets; foe hand Hill Giant*2 + Forest; to foe main; to main ~ Bob; rich; do Hill; me field Hill Giant; do Forest; me field Forest; to foe main2; cannot Hill
+Release to the Wind; poor; me field Island*3 + Serra Angel; do > Serra; me exile Serra Angel; do Serra Angel; me field Serra Angel
+Crown of Doom; me field Crown of Doom; do {2} > Bob; foe field Crown of Doom
+Crown of Doom; me field Crown of Doom; foe field Hill Giant; to foe main; attack; me life 15
+The Flux; foe field Hill Giant; me lib Shock*3; do ~ Hill; foe grave Hill Giant; to foe main; to main; rich; do Shock > Bob; foe life 18
+Koh, the Face Stealer; me field Elvish Mystic; foe field Serra Angel; do ~ Serra; foe exile Serra Angel; do Pay 1 ~ Serra; me life 19
+Koh, the Face Stealer; me field Koh, the Face Stealer + Llanowar Elves; me hand Murder; do Murder > Llanowar ~ Yes; me exile Llanowar Elves; do Koh ~ Llanowar; can Koh, the Face Stealer: Add
+Geometer's Arthropod; me field Geometer's Arthropod; me lib Shock; me hand Hurricane; do Hurricane > 2 ~ Shock; me hand Shock; me life 18
+Release to the Wind; foe field Ornithopter; do > Ornith; foe exile Ornithopter; to foe main; foe do Ornith; foe field Ornithopter
+Mutated Cultist; me field Chandra, Flamecaller; do Mutated ~ Chandra; me grave Chandra, Flamecaller

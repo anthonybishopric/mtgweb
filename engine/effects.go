@@ -410,7 +410,11 @@ func init() {
 			if it.Own = slices.Clone(g.defined(rc, d)); len(it.Own) == 0 {
 				return
 			}
-			for i, r := range it.Own { // it was exiled to pay for this
+			for i, r := range it.Own { // it was exiled just before, or to pay for this
+				if r.K == "c" && g.carried(rc, r) {
+					it.Own[i].Z++
+					continue
+				}
 				if r == rc.src && slices.Contains(rc.it.Paid, r) && g.S.Cards[r.I].Z == r.Z+1 {
 					it.Own[i].Z++
 					if k := slices.Index(it.Imp, r); k >= 0 {
@@ -2275,12 +2279,13 @@ func init() {
 	api("Amass", "Type:text Num:num RememberAmass", func(g *Game, rc *rctx, a *Ability) {
 		n := g.amount(rc, a.P["Num"])
 		t := strings.TrimSuffix(a.P["Type"], "s")
-		if t = ternary(t == "", "Zombie", t); true {
-			ids := g.matching(rc, "Army.YouCtrl", Battlefield)
+		t = ternary(t == "", "Zombie", t)
+		for _, p := range g.players(rc, a, "You") {
+			ids := g.matching(&rctx{src: rc.src, you: p}, "Army.YouCtrl", Battlefield)
 			if len(ids) == 0 {
-				ids = g.makeTokens(TokenKey("b_0_0_"+strings.ToLower(t)+"_army"), 1, rc.you, enterOpts{})
+				ids = g.makeTokens(TokenKey("b_0_0_"+strings.ToLower(t)+"_army"), 1, p, enterOpts{})
 			} else {
-				ids = g.chooseCards(rc.you, ids, 1, 1, "counter", "Amass", false)
+				ids = g.chooseCards(p, ids, 1, 1, "counter", "Amass", false)
 			}
 			for _, id := range ids {
 				if !g.Chars(id).Is(t) {

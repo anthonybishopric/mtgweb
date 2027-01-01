@@ -55,6 +55,9 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 			}
 		}
 	}
+	for _, id := range g.handShown(p) {
+		show[id] = true
+	}
 	for q := range n.Players {
 		n.Players[q].Tokens = nil // they tell what is in a deck
 		if l := n.Players[q].Library; len(l) > 0 && g.topShown(q)&(1<<p) != 0 {
