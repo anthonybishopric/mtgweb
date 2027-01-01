@@ -181,14 +181,14 @@ SVar:@X:Count$Bloodthirst $1
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | IsPresent$ Card.Self+!IsRenowned | Execute$ @Grow | TriggerDescription$ Renown
 SVar:@Grow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ $1 | MarkAs$ renowned
 # Outlast
-A:AB$ PutCounter | Cost$ $1 T | SorcerySpeed$ True | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Outlast
+A:AB$ PutCounter | Cost$ $1 T | SorcerySpeed$ True | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1 | Outlast$ True | SpellDescription$ Outlast
 # Scavenge
 A:AB$ PutCounter | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | ValidTgts$ Creature | CounterType$ P1P1 | CounterNum$ @X | SpellDescription$ Scavenge
 SVar:@X:Count$CardPower
 # Embalm
-A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | SetColor$ White | AddTypes$ Zombie | SpellDescription$ Embalm
+A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | SetColor$ White | AddTypes$ Zombie | Embalm$ True | SpellDescription$ Embalm
 # Eternalize
-A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | SetColor$ Black | AddTypes$ Zombie | SetPower$ 4 | SetToughness$ 4 | SpellDescription$ Eternalize
+A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | SetColor$ Black | AddTypes$ Zombie | SetPower$ 4 | SetToughness$ 4 | Eternalize$ True | SpellDescription$ Eternalize
 # Encore
 A:AB$ CopyPermanent | Cost$ $1 ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | Defined$ Self | NumCopies$ PlayerCountOpponents$Amount | PumpKeywords$ Haste & CARDNAME attacks this turn if able. | AtEOT$ Sacrifice | SpellDescription$ Encore
 # Transmute

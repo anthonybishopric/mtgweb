@@ -720,7 +720,7 @@ func (g *Game) carried(rc *rctx, r Ref) bool {
 		return false
 	}
 	for _, x := range rc.it.Parts[:min(rc.part, len(rc.it.Parts))] {
-		if a := g.rcDef(rc).Ability(x.Key); a != nil && a.API == "ChangeZone" && zoneNames[a.P["Destination"]] == c.Zone && (slices.Contains(x.Targets, r) || a.P["Defined"] == "Self" && r == rc.src) {
+		if a := g.rcDef(rc).Ability(x.Key); a != nil && a.API == "ChangeZone" && zoneNames[a.P["Destination"]] == c.Zone && (slices.Contains(x.Targets, r) || a.P["Defined"] == "Self" && r == rc.src || strings.HasPrefix(a.P["Defined"], "DelayTriggerRemembered") && slices.Contains(rc.it.Own, r)) {
 			return true
 		}
 	}

@@ -26,7 +26,7 @@ func (g *Game) event(e Event) Event {
 // eventKinds are the kinds of parameter that test a trigger or replacement
 // effect against an event, and the kind of value each holds. eventOK runs them.
 var eventKinds = map[string]string{
-	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
+	"card": "valid", "lki": "valid", "user": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num", "leftover": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
 	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag",
@@ -60,7 +60,7 @@ func init() {
 		"DamageDealtOnce":            "ValidSource:source ValidTarget:cards CombatDamage:combat DamageAmount:amt",
 		"SpellCast":                  "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ActivatorThisTurnCast:spells ValidSA,ValidSAonCard:act IsSingleTarget:single OrderDuplicates:text",
 		"SpellCastOrCopy":            "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ValidSA,ValidSAonCard:act IsSingleTarget:single",
-		"SpellAbilityCast":           "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ValidSA:act IsSingleTarget:single",
+		"SpellAbilityCast":           "ValidCard:user ValidActivatingPlayer:player TargetsValid:hits ValidSA:act IsSingleTarget:single",
 		"SpellCopy":                  "ValidCard:card ValidActivatingPlayer:player ValidSA:act",
 		"BecomesTarget":              "ValidTarget:target ValidSource:aimer",
 		"LifeGained":                 "ValidPlayer:player",
@@ -88,7 +88,7 @@ func init() {
 		"Crewed":                     "ValidVehicle:card ValidCrew:cards",
 		"Saddled":                    "ValidSaddled:card ValidCrew:cards",
 		"CounterRemoved":             "ValidCard:card CounterType:ctype LastOne:last NewCounterAmount:leftover ValidPlayer:object",
-		"AbilityCast":                "ValidCard:card ValidActivatingPlayer:player ValidSA:act TargetsValid:hits",
+		"AbilityCast":                "ValidCard:user ValidActivatingPlayer:player ValidSA:act TargetsValid:hits",
 		"RolledDie":                  "ValidPlayer:player ValidResult:die Number:rolls ValidSides:sides",
 		"RolledDieOnce":              "ValidPlayer:player ValidResult:die",
 		"FlippedCoin":                "ValidPlayer:player ValidResult:word",
@@ -221,6 +221,8 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = ref(v, e.Card, false)
 		case "lki":
 			ok = ref(v, e.Card, left)
+		case "user": // it may have been given up to pay for its ability
+			ok = ref(v, e.Card, e.Card != nil && g.lastOf(*e.Card) != nil)
 		case "target":
 			ok = ref(v, e.Target, false)
 		case "source":

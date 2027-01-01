@@ -445,7 +445,9 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		}
 	}
 	if z, ok := strings.CutPrefix(p, "inZone"); ok && zoneNames[z] != NoZone {
-		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == zoneNames[z] })
+		return card(func(_ *Game, c *Card, rc *rctx) bool {
+			return c.Zone == zoneNames[z] || z == "Battlefield" && rc.last && c.Last != nil // it was there
+		})
 	}
 	if z, ok := strings.CutPrefix(p, "ThisTurnEnteredFrom_"); ok && zoneNames[z] != NoZone {
 		return card(func(g *Game, c *Card, _ *rctx) bool { return c.Since == g.S.Turn && c.From == zoneNames[z] })

@@ -894,7 +894,7 @@ func (g *Game) asAct(it *Item) act {
 type actTest func(g *Game, x *act, rc *rctx) bool
 
 // sorts are the kinds of ability that a parameter on them marks.
-var sorts = map[string]string{"Loyalty": "Planeswalker", "Equip": "Equip", "Cycling": "Cycling", "Crew": "Crew", "Exhaust": "Exhaust", "Adapt": "Adapt", "Boast": "Boast", "Ninjutsu": "Ninjutsu",
+var sorts = map[string]string{"Loyalty": "Planeswalker", "Equip": "Equip", "Cycling": "Cycling", "Crew": "Crew", "Exhaust": "Exhaust", "Adapt": "Adapt", "Boast": "Boast", "Ninjutsu": "Ninjutsu", "Embalm": "Embalm", "Eternalize": "Eternalize",
 	"PowerUp": "PowerUp", "Station": "Station", "Saddle": "Saddle", "Outlast": "Outlast", "Reconfigure": "Reconfigure", "LevelUp": "LevelUp", "Forecast": "Forecast"}
 
 func compileAct(s string) ([]actTest, []string, bool) {
@@ -952,6 +952,21 @@ func actProp(p string) (actTest, []string) {
 			return func(g *Game, x *act, rc *rctx) bool { return !t(g, x, rc) }, u
 		}
 	}
+	if r, ok := strings.CutPrefix(p, "CountersRemovedToPay"); ok && len(r) > 2 {
+		return func(g *Game, x *act, rc *rctx) bool {
+			n := 0
+			if x.a != nil {
+				for _, c := range x.a.Cost.Parts {
+					if k, _ := strconv.Atoi(c.N); c.Kind == "SubCounter" && c.N != "X" {
+						n += k
+					} else if c.Kind == "SubCounter" && x.it != nil {
+						n += x.it.X
+					}
+				}
+			}
+			return compare(g, rc, n, r)
+		}, used(r[2:])
+	}
 	if k := sorts[p]; k != "" {
 		return func(_ *Game, x *act, _ *rctx) bool { return x.a != nil && x.a.P.is(k) }, nil
 	}
@@ -964,6 +979,10 @@ func actProp(p string) (actTest, []string) {
 		return
 	}
 	switch p {
+	case "SacrificedToPay":
+		return func(_ *Game, x *act, _ *rctx) bool {
+			return x.a != nil && slices.ContainsFunc(x.a.Cost.Parts, func(c CostPart) bool { return c.Kind == "Sac" })
+		}, nil
 	case "ManaAbility":
 		return func(_ *Game, x *act, _ *rctx) bool { return x.a != nil && isMana(x.a) }, nil
 	case "singleTarget":
@@ -976,9 +995,9 @@ func actProp(p string) (actTest, []string) {
 		return func(_ *Game, x *act, rc *rctx) bool { return x.by != rc.you }, nil
 	case "Kicked":
 		return func(_ *Game, x *act, _ *rctx) bool { return x.it != nil && x.it.Cast.kicks() > 0 }, nil
-	case "Foretelling", "Unearth", "Bargain", "hasXCost", "MayPlaySource":
-		if p == "Bargain" {
-			return func(_ *Game, x *act, _ *rctx) bool { return x.it != nil && x.it.Cast.times("Bargain") > 0 }, nil
+	case "Foretelling", "Unearth", "Bargain", "Buyback", "hasXCost", "MayPlaySource":
+		if p == "Bargain" || p == "Buyback" {
+			return func(_ *Game, x *act, _ *rctx) bool { return x.it != nil && x.it.Cast.times(p) > 0 }, nil
 		} else if p == "hasXCost" {
 			return func(_ *Game, x *act, _ *rctx) bool {
 				return x.a == nil && x.d.Cost.X > 0 || x.a != nil && x.a.Cost.Mana.X > 0
