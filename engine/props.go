@@ -221,6 +221,17 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 	case "DrawnThisTurn":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&WasDrawn != 0 })
+	case "LastDrawn": // the last card its owner drew this turn, still where it went
+		return func(g *Game, id int, _ *rctx) bool {
+			last := Ref{}
+			g.past("Drawn", func(e *Event) bool {
+				if e.Player == g.S.Cards[id].Owner {
+					last = *e.Card
+				}
+				return false
+			})
+			return last == g.ref(id)
+		}
 	case "notExertedThisTurn":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidExert == 0 })
 	case "ControllerControlsMoreLand": // than you

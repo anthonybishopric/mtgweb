@@ -16828,3 +16828,78 @@ Lichenthrope; me field Lichenthrope; me hand Shock; do Shock > Lichenthrope; Lic
 Voodoo Doll; poor; me field Voodoo Doll + Icy Manipulator + Forest*4; do Icy Manipulator: > Voodoo; to foe main; to main; to foe main; to main; cannot {X}{X}
 Prototype Portal; me hand Prototype Portal + Bonesplitter; do ~ Bonesplitter; to foe main; to main; cannot {X}
 Tomakul Phoenix; me hand Tomakul Phoenix + Murder; do Tomakul; do Murder > Tomakul; to foe main; to main; rich; to combat ~ Yes; Tomakul Phoenix is 4/4
+Acidic Dagger; me field Acidic Dagger + Hill Giant; foe field Siege Mastodon; do {4} > Hill; clash; foe grave Siege Mastodon; me grave Acidic Dagger
+Acidic Dagger; me field Acidic Dagger + Hill Giant; me hand Murder; do {4} > Hill; do Murder > Hill; me grave Acidic Dagger
+Pyromancy; me field Pyromancy; me hand Craw Wurm; do {3} > Bob; foe life 14; me grave Craw Wurm
+Faunsbane Troll; foe field Siege Mastodon; do; Faunsbane Troll is 5/5; do {1} > Siege; Faunsbane Troll is 4/4; Siege Mastodon damage 4; me hand 0
+Faunsbane Troll; foe field Hill Giant; do; do {1} > Hill; foe exile Hill Giant
+Arrogant Bloodlord; me field Arrogant Bloodlord; foe field Soul Warden; clash; me grave Arrogant Bloodlord
+Arrogant Bloodlord; me field Arrogant Bloodlord; foe field Grizzly Bears; clash; me field Arrogant Bloodlord
+Ghosthelm Courier; me field Ghosthelm Courier + Prodigal Sorcerer + Hill Giant; cannot {2}{U} > Hill; do {2}{U} > Prodigal; Prodigal Sorcerer is 3/3; to foe main; Prodigal Sorcerer is 3/3; to main ~ Ghosthelm; Prodigal Sorcerer is 3/3; to foe main; to main; Prodigal Sorcerer is 1/1
+Garenbrig Squire; me field Garenbrig Squire; me hand Ardenvale Tactician + Hill Giant; do Hill; Garenbrig Squire is 2/2; do Ardenvale Tactician; Garenbrig Squire is 3/3
+Entangling Vines; foe field Hill Giant; me field Icy Manipulator; cannot Entangling > Hill; do Icy Manipulator: > Hill; do Entangling > Hill; to foe main; Hill Giant tapped; me field Entangling Vines
+Death Wish; do; me life 10; me exile Death Wish
+Kill-Suit Cultist; me field Kill-Suit Cultist; foe field Craw Wurm; me hand Shock; do {B} > Craw; do Shock > Craw; foe grave Craw Wurm
+Alloy Golem; do ~ green; Alloy Golem is green; Alloy Golem is Artifact
+Boreal Elemental; me field Boreal Elemental; foe field Mountain*2; foe hand Shock*2; to foe upkeep; to foe main; foe do Shock > Ann; me life 18
+Excruciator; me field Excruciator; foe field White Knight + Circle of Protection: Red; attack; foe life 13
+Soulsurge Elemental; me field Soulsurge Elemental + Hill Giant; Soulsurge Elemental is 2/1
+Voidwielder; foe field Hill Giant; do ~ Hill ~ Yes; foe hand 1
+Firestorm Phoenix; me field Firestorm Phoenix; me hand Murder; do Murder > Firestorm; me hand Firestorm Phoenix; cannot Firestorm; to foe main; to main; rich; do Firestorm; me field Firestorm Phoenix
+Slithering Shade; me field Slithering Shade; do {B}; do {B}; Slithering Shade is 2/3; attack; foe life 18
+Slithering Shade; me field Slithering Shade; me hand Shock; do {B}; attack; foe life 20
+Gremlin Infestation; foe field Gilded Lotus; me hand Gremlin Infestation + Disenchant; do Gremlin > Gilded; to end; foe life 18; to foe main; to main; rich; do Disenchant > Gilded; me tokens 1
+Slay; foe field Grizzly Bears + Hill Giant; cannot Slay > Hill; do > Grizzly; foe grave Grizzly Bears; me hand 1
+Consign to the Pit; foe field Craw Wurm; do > Craw; foe grave Craw Wurm; foe life 18
+Skullknocker Ogre; me field Skullknocker Ogre; foe hand Shock; attack; foe grave Shock; foe hand 1
+Skullknocker Ogre; me field Skullknocker Ogre; attack; foe hand 0
+Scaleguard Sentinels; me hand Scaleguard Sentinels + Shivan Dragon; do Scaleguard > Yes ~ Shivan; Scaleguard Sentinels is 3/4
+Scaleguard Sentinels; me field Shivan Dragon; do; Scaleguard Sentinels is 3/4
+Scaleguard Sentinels; do; Scaleguard Sentinels is 2/3
+Cyclopean Tomb; me field Cyclopean Tomb; foe field Forest; cannot {2}; to foe main; to upkeep; rich; do {2} > Forest; Forest is Swamp; to foe main; Forest is Swamp
+Barreling Attack; me field Craw Wurm; foe field Hill Giant; do > Craw; clash; foe life 16; foe grave Hill Giant
+Whirling Dervish; me field Whirling Dervish; me hand Murder; cannot Murder > Whirling; attack; to end; Whirling Dervish is 2/2
+Carrion Thrash; me field Carrion Thrash + Hill Giant; me hand Day of Judgment; do Day ~ Hill ~ Yes; me hand Hill Giant
+Skeletal Kathari; me field Skeletal Kathari + Hill Giant; me hand Shock; do {B} ~ Hill; do Shock > Skeletal; me field Skeletal Kathari; me grave Hill Giant
+Arsenal Thresher; me hand Arsenal Thresher + Ornithopter + Gilded Lotus + Shock; do Arsenal ~ Ornithopter ~ Gilded; Arsenal Thresher is 4/4
+Armament Corps; me field Hill Giant; do ~ Hill ~ Armament; me field Armament Corps
+Drudge Sentinel; me field Drudge Sentinel; me hand Murder; do {3}; do Murder > Drudge; me field Drudge Sentinel; Drudge Sentinel tapped
+Pit Spawn; me field Pit Spawn; to foe main; to main; me grave Pit Spawn
+Pit Spawn; me field Pit Spawn; foe field Wall of Stone; clash; foe exile Wall of Stone; Pit Spawn damage 0
+Owlin Shieldmage; me field Owlin Shieldmage; foe hand Murder; to foe main; rich; foe do Murder > Owlin ~ Yes; me grave Owlin Shieldmage; foe life 17
+Owlin Shieldmage; me field Owlin Shieldmage; foe hand Murder; to foe main; rich; foe do Murder > Owlin ~ No; me field Owlin Shieldmage; foe life 20
+Ether Well; foe field Hill Giant + Craw Wurm; do > Hill ~ Yes; foe lib 16; to foe main; foe hand Hill Giant 0
+Ether Well; foe field Craw Wurm; do > Craw; to foe main; foe hand Craw Wurm
+Draconian Cylix; me field Draconian Cylix + Hill Giant; me hand Shock + Shock; do {2} > Hill; do Shock > Hill; me field Hill Giant; me grave Shock 2
+Stone Haven Pilgrim; me field Stone Haven Pilgrim + Gilded Lotus; attack; foe life 17; me life 23
+Stone Haven Pilgrim; me field Stone Haven Pilgrim; attack; foe life 18; me life 20
+Dazzling Beauty; me field Hill Giant; cannot Dazzling > Hill
+Jandor's Ring; me field Jandor's Ring; me hand Shock; cannot {2}; to foe main; to main; rich; do {2}; me hand 2; me hand Shock; me grave Darksteel Relic
+Runner's Bane; foe field Hill Giant + Craw Wurm; cannot Runner > Craw; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Runner's Bane; foe field Hill Giant; me hand Runner's Bane + Burst of Strength; do Runner > Hill; do Burst > Hill; me grave Runner's Bane
+Altac Bloodseeker; foe field Hill Giant; me hand Altac Bloodseeker + Murder; do Altac; do Murder > Hill; Altac Bloodseeker is 4/1; Altac Bloodseeker has First Strike; attack; foe life 16
+Leonin Armorguard; me field Hill Giant; do; Hill Giant is 4/4; Leonin Armorguard is 4/4
+Crumble to Dust; foe field Blood Crypt + Forest; foe hand Blood Crypt; foe lib Blood Crypt; cannot Crumble > Forest; do > Blood ~ Blood ~ Blood; foe exile Blood Crypt 3
+Wild Might; me field Hill Giant; do > Hill ~ No; Hill Giant is 8/8
+Wild Might; me field Hill Giant; do > Hill ~ Yes; Hill Giant is 4/4
+Chimeric Idol; me field Chimeric Idol + Forest*2; do {0}; Chimeric Idol is 3/3; Forest tapped; attack; foe life 17; to foe main; Chimeric Idol lacks Haste
+Valleymaker; me field Valleymaker + Mountain; foe field Hill Giant; do {T}, > Hill; foe grave Hill Giant; me grave Mountain
+Rubblebelt Recluse; me field Rubblebelt Recluse; attack; foe life 14
+Netter en-Dal; me field Netter en-Dal; foe field Hill Giant; me hand Shock; to foe main; wait; rich; do {W} > Hill; attack; me life 20; me grave Shock
+Roilmage's Trick; foe field Craw Wurm; do; Craw Wurm is 2/4; me hand 1
+Roilmage's Trick; poor; me field Island*4; foe field Craw Wurm; do; Craw Wurm is 5/4; me hand 1
+Demigod of Revenge; me hand Demigod of Revenge; me grave Demigod of Revenge*2; do Demigod; attack; foe life 5
+Scab-Clan Giant; foe field Hill Giant; do; foe grave Hill Giant; Scab-Clan Giant damage 3
+Hanabi Blast; me hand Hanabi Blast; do Hanabi > Bob; foe life 18; me grave Hanabi Blast
+Bloodhaze Wolverine; me field Bloodhaze Wolverine; me hand Opt*2; do Opt; Bloodhaze Wolverine is 2/1; do Opt; Bloodhaze Wolverine is 3/2; Bloodhaze Wolverine has First Strike
+Rabid Wombat; me field Rabid Wombat; me hand Pacifism; do Pacifism > Rabid; Rabid Wombat is 2/3
+Yawning Fissure; foe field Forest*2; me field Mountain; do; foe grave Forest; me field Mountain
+Domineer; foe field Ornithopter + Hill Giant; cannot Domineer > Hill; do > Ornithopter; me field Ornithopter
+Matca Rioters; me field Matca Rioters + Forest + Blood Crypt; Matca Rioters is 3/3
+Dying Wail; me field Hill Giant; foe hand Shock*3; me hand Dying Wail + Murder; do Dying > Hill; do Murder > Hill ~ Bob; foe hand 1
+Viridian Harvest; foe field Ornithopter; me hand Viridian Harvest + Murder; do Viridian > Ornithopter; do Murder > Ornithopter; me life 26
+Krovikan Fetish; me field Hill Giant; do > Hill; Hill Giant is 4/4; me hand 0; to foe main; me hand 1
+Aysen Crusader; me field Aysen Crusader + Mardu Hordechief + Hill Giant; Aysen Crusader is 3/3
+Undercover Butler; me field Undercover Butler; foe field Craw Wurm; clash; foe life 18
+Undercover Butler; me field Undercover Butler; foe field Craw Wurm; me hand Chaplain's Blessing; do Chaplain; clash; foe life 20
+Farrel's Mantle; me field Hill Giant; foe field Craw Wurm; do > Hill; attack ~ Craw ~ Yes; foe life 20; foe grave Craw Wurm

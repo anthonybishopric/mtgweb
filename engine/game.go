@@ -887,7 +887,7 @@ func (g *Game) ref(id int) Ref { return Ref{K: "c", I: id, Z: g.S.Cards[id].Z} }
 // called is a text of Forge's with the name of the card in it, and where it says
 // so its short one.
 func (g *Game) called(s string, id int) string {
-	if !strings.Contains(s, "CARDNAME") && !strings.Contains(s, "NICKNAME") {
+	if !strings.Contains(s, "CARDNAME") && !strings.Contains(s, "NICKNAME") && !strings.Contains(s, "EFFECTSOURCE") {
 		return s
 	}
 	return g.def(id).called(s, g.name(id))
@@ -898,7 +898,7 @@ func (d *CardDef) called(s, n string) string {
 	if n != d.Name { // it goes by another name
 		short = nick(n)
 	}
-	return strings.ReplaceAll(strings.ReplaceAll(s, "CARDNAME", n), "NICKNAME", short)
+	return strings.NewReplacer("CARDNAME", n, "NICKNAME", short, "EFFECTSOURCE", n).Replace(s)
 }
 
 // nick is how a card's own text calls it: Kiora, the Rising Tide is Kiora.

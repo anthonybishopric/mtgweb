@@ -324,7 +324,7 @@ func reply(t *testing.T, g *Game, words ...string) {
 	for _, o := range d.Options {
 		said += " " + o.Label
 	}
-	if strings.Contains(said, "CARDNAME") || strings.Contains(said, "NICKNAME") {
+	if strings.Contains(said, "CARDNAME") || strings.Contains(said, "NICKNAME") || strings.Contains(said, "EFFECTSOURCE") {
 		t.Fatalf("asked without the card's name: %s", said)
 	}
 	lo := d.Min

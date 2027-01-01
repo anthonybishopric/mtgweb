@@ -134,6 +134,9 @@ func parseCost(s string) (Cost, error) {
 			if len(f) > 1 {
 				part.Filter = strings.Replace(f[1], "Card+With", "Card.With", 1)
 			}
+			if part.Filter == "LastDrawn" {
+				part.Filter = "Card.LastDrawn"
+			}
 			if part.Filter == "All" && strings.HasPrefix(k, "Exile") { // the whole of that zone
 				part.Filter = "Hand"
 			}
