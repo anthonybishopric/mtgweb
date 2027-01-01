@@ -186,7 +186,7 @@ func (g *Game) lent(id int, name string) (arg string, ok bool) {
 
 // costOf reads a cost that may say "its mana cost".
 func (d *CardDef) costOf(s string) (Cost, error) {
-	if s == "" {
+	if s == "" || s == "ManaCost" {
 		return Cost{Mana: d.Cost}, nil
 	}
 	return parseCost(strings.ReplaceAll(strings.ReplaceAll(s, "CardManaCost", d.CostStr), "ConvertedManaCost", strconv.Itoa(d.Cost.CMC())))
@@ -431,6 +431,10 @@ func (g *Game) castCost(p, id int, w way) (Cost, bool) {
 		c, err = d.costOf(args[a.arg])
 		if w.How == "Foretell" && arg == "" { // given by another card: for {2} less
 			c.Mana.Generic = max(0, c.Mana.Generic-2)
+		}
+		if w.How == "Miracle" && len(args) > 1 { // so much less
+			n, _ := strconv.Atoi(args[1])
+			c.Mana.Generic = max(0, c.Mana.Generic-n)
 		}
 	}
 	if err != nil || c.Mana.None {

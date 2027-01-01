@@ -9647,3 +9647,77 @@ Wasitora, Nekoru Queen; me field Wasitora, Nekoru Queen; attack; foe life 15; me
 Wasitora, Nekoru Queen; me field Wasitora, Nekoru Queen; foe field Hill Giant; attack; foe life 15; me tokens 0; foe grave Hill Giant
 The Ruinous Powers; me field The Ruinous Powers; foe lib Hill Giant*2; to foe main; to main; rich; do Hill; foe life 16; me field Hill Giant
 Discreet Retreat; me field Forest; me hand Discreet Retreat + Merfolk Looter; do Discreet > Forest; do Merfolk; me hand 1; me life 19
+Daring Saboteur; me field Daring Saboteur; foe field Hill Giant; do {2}{U}; clash ~ Yes; foe life 18; me grave Darksteel Relic
+Unholy Indenture; foe field Hill Giant; me hand Unholy Indenture + Murder; do Unholy > Hill; do Murder > Hill; me field Hill Giant; Hill Giant is 4/4
+Gloom Ripper; me field Hill Giant + Llanowar Elves; me grave Elvish Mystic; foe field Serra Angel + Centaur Courser; do ~ Hill ~ Centaur; Hill Giant is 6/3; foe grave Centaur Courser
+Ich-Tekik, Salvage Splicer; me field Bonesplitter; me hand Ich-Tekik, Salvage Splicer + Disenchant; do Ich; me tokens 1; do Disenchant > Bonesplitter; Ich-Tekik, Salvage Splicer is 2/2; Phyrexian Golem Token is 4/4
+Paladin of Predation; me field Paladin of Predation; foe field Soul Warden; clash; foe life 14; foe field Soul Warden
+Starseer Mentor; me field Starseer Mentor; to end; foe life 20
+Starseer Mentor; me field Starseer Mentor; me hand Vampire's Kiss; do Vampire's > Bob; to end ~ Bob; foe life 15
+Starlight Spectacular; me field Starlight Spectacular + Hill Giant + Soul Warden + Serra Angel; to combat ~ Soul ~ Hill ~ Serra; Soul Warden is 1/1; Hill Giant is 4/4; Serra Angel is 6/6
+Vizier of Remedies; me field Vizier of Remedies + Hill Giant; foe field Fume Spitter; foe do Sacrifice > Hill; Hill Giant is 3/3; foe grave Fume Spitter
+Equilibrium; me field Equilibrium; foe field Serra Angel; me hand Soul Warden; do Soul ~ Serra ~ Yes; foe hand Serra Angel; me field Soul Warden
+Emergent Sequence; me hand Forest + Emergent Sequence; me lib Mountain; do Forest; do Emergent ~ Mountain; Mountain is 2/2; Mountain is green; Mountain tapped; Mountain is Land
+Windshaper Planetar; me hand Windshaper Planetar; do; Windshaper Planetar is 4/4
+Ascendant Acolyte; me field Hill Giant; me hand Bagel and Schmear + Ascendant Acolyte; do Bagel; do {W} > Hill; do Ascendant; Ascendant Acolyte is 2/2; to foe main; to main; Ascendant Acolyte is 3/3
+Eye of the Storm; me field Eye of the Storm; me hand Shock + Divination; do Shock > Bob ~ Shock ~ Bob; foe life 18; me exile Shock; do Divination ~ Shock ~ Divination ~ Bob; foe life 16; me hand 2; me exile Divination
+Psychic Possession; me field Forest; me hand Psychic Possession; do > Bob; to foe main ~ Yes; me hand 1; to main; me hand 1
+Manabond; me field Manabond; me hand Forest*3 + Shock; to end ~ Yes; me field Forest 3; me grave Shock; me hand 0
+Ulvenwald Observer; me field Ulvenwald Observer + Serra Angel + Hill Giant; me hand Murder*2; do Murder > Serra; me hand 2; do Murder > Hill; me hand 1
+Daretti, Ingenious Iconoclast; me field Daretti, Ingenious Iconoclast; foe field Hill Giant; do [+1]; me tokens 1; Construct Token has Defender; to foe main; to main; do [−1] > Hill ~ Construct ~ Yes; foe grave Hill Giant; me tokens 0
+Faerie Tauntings; me field Faerie Tauntings; me hand Shock*2; do Shock > Bob; foe life 18; to foe main; rich; wait; do Shock > Bob ~ Yes; foe life 15
+The Nipton Lottery; foe field Hill Giant*3; do; me field Hill Giant; foe grave Hill Giant 2; Hill Giant has Haste
+Invoke the Winds; me field Icy Manipulator; foe field Hill Giant; do {1} > Hill; do Invoke > Hill; me field Hill Giant; Hill Giant untapped
+Collector's Cage; me field Hill Giant + Soul Warden + Serra Angel; me lib Lava Axe; do ~ Lava; me exile Lava Axe; do {1} > Serra ~ Yes ~ Lava ~ Bob; foe life 15; Serra Angel is 5/5
+Augur of Bolas; me lib Shock + Forest*2; do ~ Shock; me hand Shock; me lib 17
+Wavesifter; do (evoke; me tokens 2; me grave Wavesifter
+Wavesifter; do Wavesifter; me tokens 2; me field Wavesifter
+Teferi's Reproach; foe field Hill Giant + Forest; me hand Teferi's Reproach + Shock; do Teferi's > Bob; foe field Hill Giant 0; foe field Forest; me exile Teferi's Reproach; do Shock > Ann; foe life 20; to foe main; foe field Hill Giant
+Sadistic Hypnotist; me field Sadistic Hypnotist + Hill Giant; foe hand Shock*3; do acrifice > Bob ~ Hill; foe hand 1; me grave Hill Giant
+Forbidding Watchtower; me field Forbidding Watchtower; do {1}{W}; Forbidding Watchtower is 1/5; Forbidding Watchtower is Land; Forbidding Watchtower is white
+Expedited Inheritance; me field Expedited Inheritance + Serra Angel; me lib Hill Giant*2; me hand Shock; do Shock > Serra ~ Yes; me exile Hill Giant 2; do Hill; me field Hill Giant
+The Royal Scions; me field The Royal Scions + Hill Giant; do +2/+0 > Hill; Hill Giant is 5/3; Hill Giant has First Strike; Hill Giant has Trample; The Royal Scions counters LOYALTY 6
+Falkenrath Gorger; me field Falkenrath Gorger + Rummaging Goblin; me hand Vampire Nighthawk; do {T} ~ Vampire ~ Yes; me field Vampire Nighthawk
+Teferi's Veil; me field Teferi's Veil + Hill Giant; attack; foe life 17; me field Hill Giant 0; to foe main; to main; me field Hill Giant; Hill Giant untapped
+The Lord of the Eagles; poor; me field Serra Angel + Island*5; do; me field The Lord of the Eagles
+Scuttletide; me field Scuttletide; me hand Forest + Shock; do {1} ~ Forest; me tokens 1; Crab Token is 0/3; do {1} ~ Shock; me tokens 2; Crab Token is 0/3
+Scuttletide; me field Scuttletide; me grave Shock + Divination + Hill Giant; me hand Forest; do {1}; Crab Token is 1/4
+Lokhust Heavy Destroyer; me field Soul Warden; foe field Hill Giant; do ~ Soul; me grave Soul Warden; foe grave Hill Giant
+Lokhust Heavy Destroyer; me grave Lokhust Heavy Destroyer; me field Soul Warden; do {5} ~ Soul; me field Lokhust Heavy Destroyer; attack; foe life 17; to foe main; me exile Lokhust Heavy Destroyer
+Dakra Mystic; me field Dakra Mystic; me lib Shock; foe lib Shock; do {U} ~ Yes; me grave Shock; foe grave Shock; me hand 0
+Dakra Mystic; me field Dakra Mystic; me lib Shock; foe lib Shock; do {U} ~ No; me hand Shock; foe hand Shock
+Multiply by Zero; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Nebelgast Herald; foe field Hill Giant; do ~ Hill; Hill Giant tapped
+Starlit Soothsayer; me field Starlit Soothsayer; me lib Shock; to end ~ Shock; me lib 16
+Starlit Soothsayer; me field Starlit Soothsayer; me lib Shock; me hand Vampire's Kiss; do Vampire's > Bob; to end ~ Shock; me grave Shock
+Vengeful Regrowth; me grave Forest*3; do > Forest & Forest; me tokens 2; me field Forest 2; Forest tapped; Plant Warrior Token has Reach
+Humility; me field Humility + Serra Angel; Serra Angel is 1/1; Serra Angel lacks Flying
+Humility; me field Humility + Llanowar Elves + Bagel and Schmear; cannot Llanowar; do {W} > Llanowar; Llanowar Elves is 2/2
+Galloping Lizrog; me field Hill Giant + Bagel and Schmear; do {W} > Hill; do Galloping ~ Yes ~ Hill ~ 1; Galloping Lizrog is 5/5; Hill Giant is 3/3
+Stromkirk Bloodthief; me field Stromkirk Bloodthief; me hand Shock; do Shock > Bob; to end ~ Stromkirk; Stromkirk Bloodthief is 3/3
+Spectral Procession; poor; me field Plains*3; do; me tokens 3; Spirit Token has Flying
+Spectral Procession; poor; me field Plains*2 + Forest*2; do; me tokens 3
+Setzer, Wandering Gambler; do; me tokens 1; The Blackjack is 3/3; The Blackjack has Flying
+Heavenly Blademaster; me field Bonesplitter + Hill Giant; do ~ Yes ~ Bonesplitter; Heavenly Blademaster is 5/6; Hill Giant is 4/4
+Kargan Intimidator; me field Kargan Intimidator; foe field Hill Giant; do {1} > Coward > Hill; clash; foe life 17; foe field Hill Giant
+Kargan Intimidator; me field Kargan Intimidator; do {1} > +1/+1; do {1} > rample > Kargan; Kargan Intimidator is 4/2; Kargan Intimidator has Trample
+Melira, Sylvok Outcast; me field Melira, Sylvok Outcast + Hill Giant; foe field Fume Spitter + Glistener Elf; foe do acrifice > Hill; Hill Giant is 3/3; Glistener Elf lacks Infect
+Sally Pride, Lioness Leader; me field Hill Giant; do; me tokens 2; Mutant Token is 2/2
+Sally Pride, Lioness Leader; me field Sally Pride, Lioness Leader + Hill Giant; attack; foe life 13
+Faith Unbroken; me field Hill Giant; foe field Serra Angel; me hand Faith Unbroken + Disenchant; do Faith > Hill ~ Serra; foe exile Serra Angel; Hill Giant is 5/5; do Disenchant > Faith; foe field Serra Angel; Hill Giant is 3/3
+Dack's Duplicate; foe field Serra Angel; do ~ Yes ~ Serra; Serra Angel is 4/4; me field Dack's Duplicate
+Bonfire of the Damned; foe field Hill Giant + Serra Angel; do > 3 > Bob; foe life 17; foe grave Hill Giant; Serra Angel damage 3
+Immortal Servitude; me grave Hill Giant + Serra Angel + Grizzly Bears*2; do > 2; me field Grizzly Bears 2; me grave Serra Angel
+Electrostatic Pummeler; do; do Pay; Electrostatic Pummeler is 2/2; cannot Pay
+Black Market Tycoon; me field Black Market Tycoon; do {T}; me tokens 1; to foe main; to main; me life 18
+Zaffai, Thunder Conductor; me field Zaffai, Thunder Conductor; me hand Shock + Lava Axe; do Shock > Bob; me tokens 0; do Lava > Bob; me tokens 1; foe life 13
+Zaffai, Thunder Conductor; me field Zaffai, Thunder Conductor; me hand Blaze; do Blaze > 9 > Bob; me tokens 1; foe life 1
+Pyxis of Pandemonium; me field Pyxis of Pandemonium; me lib Hill Giant; foe lib Serra Angel; do {T}; me exile Hill Giant; to foe main; to main; rich; do {7}; me field Hill Giant; foe field Serra Angel
+Volcanic Spite; foe field Hill Giant; me hand Volcanic Spite + Forest; do Volcanic > Hill ~ Forest ~ Yes; foe grave Hill Giant; me hand 1; me lib 15
+Spell Rupture; me hand Spell Rupture; foe hand Divination; me field Hill Giant; to foe upkeep; to foe main; rich; foe push Divination; wait; do > Divination ~ No; foe grave Divination; foe hand 1
+Dark Sphere; me hand Shock; me field Dark Sphere; foe field Craw Wurm; to foe main; wait; do {T} ~ Craw; attack; me life 17
+Read the Runes; me field Forest; do > 3 ~ Forest ~ Yes; me hand 1; me grave Forest
+Angelic Ascension; foe field Hill Giant; do > Hill; foe exile Hill Giant; foe tokens 1; Angel Token is 4/4
+Aura Gnarlid; me field Aura Gnarlid + Hill Giant; me hand Setessan Training; do Setessan > Hill; Aura Gnarlid is 3/3
+Aminatou, Veil Piercer; me field Aminatou, Veil Piercer + Swamp; me lib Triskaidekaphobia + Shock*2; to foe main; to main ~ Shock ~ Shock ~ Triska; me grave Shock 2; me field Triskaidekaphobia
+Aminatou, Veil Piercer; me field Aminatou, Veil Piercer + Plains; me lib Triskaidekaphobia + Shock*2; to foe main; to main ~ Shock ~ Shock ~ Triska; me field Triskaidekaphobia 0; me hand 1

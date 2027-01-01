@@ -2106,6 +2106,17 @@ func init() {
 		}
 		over = slices.Clone(over)
 		g.startWith(rc, a, over)
+		if sub := a.Def.Ability("V:" + a.P["RepeatSubAbility"]); a.P.is("ChooseOrder") && len(over) > 1 && sub != nil && (sub.API == "Pump" || sub.API == "Play") { // elsewhere it hardly matters
+			var ids []int
+			for _, r := range over {
+				ids = append(ids, r.I)
+			}
+			who := rc.you
+			for _, r := range g.single(rc, g.defined(rc, sub.P["Controller"]), "") {
+				who = r.I
+			}
+			over = g.refs(g.chooseFrom(Decision{Player: who, Why: "order", Prompt: g.name(rc.src.I) + ": in which order?", Min: len(ids), Max: len(ids), Source: &rc.src}, ids))
+		}
 		if a.P.is("ClearRememberedBeforeLoop") || a.P.is("ClearRemembered") {
 			g.memo(rc, func([]Ref) []Ref { return nil })
 		}
@@ -3183,6 +3194,18 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 	}
 	for _, p := range whose {
 		top := g.top(p, g.amount(rc, a.P["DigNum"]))
+		if a.P.has("Optional") && a.P["ChangeNum"] == "All" && a.P.is("PromptToSkipOptionalAbility") && !a.P.has("ChangeValid") {
+			if len(top) == 0 || !g.yes(p, "may", fmt.Sprintf("%s: exile the top %d of your library?", g.name(rc.src.I), len(top)), rc.src, false) {
+				continue
+			}
+			for _, id := range top {
+				g.put(id, zoneNames[a.P["DestinationZone"]], false)
+			}
+			if a.P.is("RememberChanged") {
+				g.remember(rc, g.refs(top)...)
+			}
+			continue
+		}
 		if len(top) == 0 || a.P.is("RevealOptional") && !g.yes(rc.you, "may", g.name(rc.src.I)+": reveal the top card of your library?", rc.src, false) {
 			continue
 		}
