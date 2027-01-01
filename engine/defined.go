@@ -382,10 +382,10 @@ func init() {
 		"Player":   func(g *Game, rc *rctx) []Ref { return playerRefs(g.S.Around(g.S.Active)) },
 		"Self":     func(_ *Game, rc *rctx) []Ref { return []Ref{rc.src} },
 
-		"Targeted":             chosen(""),
-		"TargetedPlayer":       tgt("p"),
-		"TargetedCard":         chosen("c"),
-		"ParentTarget":         func(_ *Game, rc *rctx) []Ref { return targets(rc, rc.part-1, "") },
+		"Targeted":       chosen(""),
+		"TargetedPlayer": tgt("p"),
+		"TargetedCard":   chosen("c"),
+		"ParentTarget":   func(_ *Game, rc *rctx) []Ref { return targets(rc, rc.part-1, "") },
 		"TargetedController": func(g *Game, rc *rctx) []Ref { // nobody, if the target is a player
 			return g.playersOf(rc, slices.DeleteFunc(slices.Clone(targets(rc, rc.part, "")), func(r Ref) bool { return r.K == "p" }), false)
 		},

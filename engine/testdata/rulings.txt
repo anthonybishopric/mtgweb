@@ -12125,3 +12125,75 @@ Murasa Pyromancer; me field Hada Freeblade; foe field Grizzly Bears; do ~ Grizzl
 Surge Engine; me field Surge Engine; cannot {2}{U}; do {U}:; Surge Engine lacks Defender; do {2}{U}; Surge Engine is 5/4; Surge Engine is blue; do {4}{U}{U}; me hand 3; cannot {4}{U}{U}; attack; foe life 15
 Star Pupil; me field Hill Giant; me hand Star Pupil + Burst of Strength + Murder; do Star; do Burst > Star; do Murder > Star ~ Hill; Hill Giant is 5/5
 Assert Perfection; me field Hill Giant; foe field Serra Angel; do > Hill > Serra; foe grave Serra Angel; Hill Giant is 4/3
+Simulacrum; me field Craw Wurm; foe field Hill Giant*2; to foe main; attack; me life 14; rich; wait; do > Craw; me life 20; me grave Craw Wurm
+Bottomless Vault; do; Bottomless Vault tapped; to foe main; to main ~ Bottomless; Bottomless Vault counters STORAGE 1; to foe main; to main; Bottomless Vault untapped
+Demilich; poor; me field Island*2; me hand Demilich + Ponder*2; me lib Shock*3; do Ponder ~ No; cannot Demilich
+Demilich; me field Demilich; me grave Shock; attack ~ Shock ~ Yes ~ Bob; foe life 14; me exile Shock
+Demilich; me grave Demilich + Shock*4; do ~ Shock ~ Shock ~ Shock ~ Shock; me field Demilich; me exile Shock 4
+Ramunap Hydra; me field Ramunap Hydra + Desert*2; me grave Desert; Ramunap Hydra is 5/5
+Writhing Necromass; poor; me field Swamp*4; me grave Hill Giant*3; do; me field Writhing Necromass
+Gaea's Will; me hand Gaea's Will; me grave Shock + Forest; do Suspend; to foe main; to main; to foe main; to main; to foe main; to main; to foe main; to main ~ Gaea; rich; do Shock > Bob; foe life 18; me exile Shock; do Forest; me field Forest; me exile Gaea's Will
+Lu Xun, Scholar General; me field Lu Xun, Scholar General; foe field Serra Angel; attack ~ Yes; foe life 19; me hand 1
+Boneyard Desecrator; me field Boneyard Desecrator + Soul Warden + Thieves' Guild Enforcer; do {1}{B} ~ Soul; me tokens 0; do {1}{B} ~ Thieves; me tokens 1; Boneyard Desecrator is 5/6
+Orc Sureshot; me field Orc Sureshot; foe field Soul Warden; me hand Hill Giant; do Hill ~ Soul; foe grave Soul Warden
+Outrider en-Kor; me field Outrider en-Kor + Hill Giant; me hand Shock; do {0} > Hill; do Shock > Outrider; Outrider en-Kor damage 1; Hill Giant damage 1
+White Dragon; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Ice Floe; me field Ice Floe; foe field Hill Giant; to foe combat; cannot {T}
+Lumbering Battlement; me field Hill Giant*2; me hand Lumbering Battlement + Murder; do Lumbering ~ Hill ~ Hill; Lumbering Battlement is 8/9; me exile Hill Giant 2; do Murder > Lumbering; me field Hill Giant 2
+Civic Saber; me field Civic Saber + Sliver Queen; do Equip > Sliver; Sliver Queen is 12/7
+Novel Nunchaku; me field Hill Giant; foe field Hill Giant; do ~ Hill; Hill Giant is 4/4; Hill Giant has Trample; foe grave Hill Giant
+Prayer of Binding; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; me life 22
+The Three Seasons; me grave Snow-Covered Forest*2; foe grave Shock*3; do; me grave Darksteel Relic 3; to foe main; to main ~ Snow ~ Snow; me hand Snow-Covered Forest 2; to foe main; to main ~ Darksteel ~ Darksteel ~ Darksteel ~ Shock ~ Shock ~ Shock; foe grave Shock 0; me grave Darksteel Relic 0
+Triumph of Gerrard; me field Hill Giant + Soul Warden; do ~ Hill; Hill Giant is 4/4; to foe main; to main ~ Hill; Hill Giant is 5/5; to foe main; to main ~ Hill; Hill Giant has Flying; Hill Giant has Lifelink
+Akroan Hoplite; me field Akroan Hoplite + Hill Giant; attack; foe life 14
+The Rack; me field Bonesplitter; foe hand Shock; do ~ Bob; to foe main; foe life 18
+Nazar, the Velvet Fang; me field Nazar, the Velvet Fang; me hand Chaplain's Blessing*3; do Chaplain; do Chaplain; do Chaplain; Nazar, the Velvet Fang counters FEEDING 3; attack ~ Yes; me hand 3; me life 32
+Punishing Fire; me grave Punishing Fire; me field Mountain; foe hand Chaplain's Blessing; to foe main; rich; foe do Chaplain ~ Yes; me hand Punishing Fire
+Glory of Warfare; me field Glory of Warfare + Hill Giant; Hill Giant is 5/3; to foe main; Hill Giant is 3/5
+Manhole Missile; foe field Hill Giant; me hand Manhole Missile + Forest; do > Hill ~ Yes ~ Forest; foe grave Hill Giant; me lib Forest; me hand Darksteel Relic
+Tamiyo's Compleation; foe field Serra Angel; do > Serra; Serra Angel tapped; Serra Angel lacks Flying; to foe main; Serra Angel tapped
+Vraska, the Cutting Glare; me field Forest*6; foe field Hill Giant; do ~ Hill; foe grave Hill Giant; foe tokens 1
+Vraska, the Cutting Glare; me field Forest*5; foe field Hill Giant; do; foe field Hill Giant
+Nivix Guildmage; me field Nivix Guildmage; me hand Forest; do {1}{U}{R} ~ Forest; me grave Forest; me hand 1
+Zendikar Incarnate; me field Zendikar Incarnate + Forest*3; Zendikar Incarnate is 3/4
+Voldaren Ambusher; foe field Soul Warden; me hand Voldaren Ambusher + Shock; do Shock > Bob; do Voldaren ~ Soul; foe grave Soul Warden
+Voldaren Ambusher; foe field Soul Warden; do ~ Soul; foe field Soul Warden
+Nighthowl Pursuer; me field Nighthowl Pursuer + Craw Wurm; attack; Nighthowl Pursuer is 3/3; foe life 11
+Crypsis; me field Hill Giant; foe field Craw Wurm; me hand Crypsis; attack; rich; do > Hill; Hill Giant untapped; to foe main; foe life 17
+Arcane Proxy; me grave Divination; do ~ Divination ~ Yes; me hand 2; me exile Divination
+Arcane Proxy; me grave Shock; do (prototype) ~ Shock ~ Yes ~ Bob; Arcane Proxy is 2/1; foe life 18
+Lieutenant Commander Data; me field Lieutenant Commander Data; me hand Shock*3; do Shock > Bob; do Shock > Bob; do Shock > Bob; Lieutenant Commander Data is 5/5; do {1}; Lieutenant Commander Data is 2/2; me hand 1
+Caterwauling Boggart; me field Caterwauling Boggart + Goblin Piker + Hill Giant; Goblin Piker has Menace; Caterwauling Boggart has Menace; Hill Giant lacks Menace
+Raving Dead; me field Raving Dead; attack; foe life 9
+Mortarpod; do; me tokens 1; Phyrexian Germ Token is 0/1; do Sacrifice > Bob; foe life 19; me tokens 0
+Wake of Destruction; foe field Wasteland*2 + Forest; me field Wasteland; do > Wasteland; foe grave Wasteland 2; me grave Wasteland; foe field Forest
+Ojutai Exemplars; me field Ojutai Exemplars; foe field Hill Giant; me hand Shock*3; do Shock > Bob ~ Tap ~ Hill; Hill Giant tapped; do Shock > Bob ~ gains; Ojutai Exemplars has Lifelink; do Shock > Bob ~ Exile; Ojutai Exemplars tapped; Ojutai Exemplars lacks Lifelink
+Brad Boimler, Eager Ensign; me field Brad Boimler, Eager Ensign; me hand Burst of Strength; attack; rich; do Burst > Brad; Brad Boimler, Eager Ensign is 4/4
+Blanket of Night; poor; me field Blanket of Night + Forest; do Forest: Add {B}; me pool B
+Territorial Allosaurus; foe field Hill Giant; do > Yes ~ Hill; foe grave Hill Giant
+Territorial Allosaurus; foe field Hill Giant; do > No; foe field Hill Giant
+Cephalid Broker; me field Cephalid Broker; me hand Shock*2; do {T} > Ann ~ Shock ~ Shock; me hand 2; me grave Shock 2
+Thrill-Kill Disciple; me hand Thrill-Kill Disciple + Forest*2 + Murder; do > Yes > Yes > No ~ Forest ~ Forest; me tokens 2; do Murder > Thrill; me tokens 3
+Possibility Technician; me lib Shock; do; me exile Shock; do Shock > Bob; foe life 18
+Possibility Technician; me lib Shock; do (warp; me exile Shock; to end; me exile Possibility Technician
+Spellwild Ouphe; poor; me field Spellwild Ouphe + Swamp; me hand Murder; me field Swamp; do Murder > Spellwild; me grave Spellwild Ouphe
+Settle Beyond Reality; me field Elvish Visionary; foe field Hill Giant; do > don't & return > Hill > Elvish; foe exile Hill Giant; me field Elvish Visionary; me hand 1
+Cage of Hands; foe field Hill Giant; do > Hill; to foe main; attack; me life 20; to main; rich; do {1}{W}; me hand Cage of Hands
+Fire Nation Engineer; me field Fire Nation Engineer + Hill Giant; attack; to end ~ Hill; Hill Giant is 4/4
+Bottle Golems; me field Bottle Golems; me hand Burst of Strength + Murder; do Burst > Bottle; do Murder > Bottle; me life 24
+Squirrel Wrangler; me field Squirrel Wrangler + Forest*2; do Create ~ Forest; me tokens 2; do get +1/+1 ~ Forest; Squirrel Token is 2/2
+Promise of Tomorrow; me field Promise of Tomorrow + Hill Giant + Soul Warden; me hand Damnation; do Damnation; me exile Hill Giant; to end; me field Hill Giant; me field Soul Warden; me grave Promise of Tomorrow
+Ride the Avalanche; me field Soul Warden; me hand Ride the Avalanche + Hill Giant; do; do Hill ~ Soul; Soul Warden is 5/5
+Armament Dragon; me field Soul Warden; do ~ Soul ~ Armament ~ 2; Soul Warden is 3/3; Armament Dragon is 4/5
+Sharpshooter Elf; me field Hill Giant; foe field Wind Drake; do ~ Wind; foe grave Wind Drake; Sharpshooter Elf is 2/2
+Kill Switch; me field Kill Switch; foe field Bonesplitter; do {2}; Bonesplitter tapped; to foe main; Bonesplitter tapped; to main; to foe main; Bonesplitter untapped
+Kalitas, Bloodchief of Ghet; me field Kalitas, Bloodchief of Ghet; foe field Craw Wurm; do {B} > Craw; me tokens 1; Vampire Token is 6/4
+Cradle of Safety; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Hexproof
+Tweeze; me hand Tweeze + Forest; do > Bob ~ Yes ~ Forest; foe life 17; me hand Darksteel Relic
+Samut, Tyrant Smasher; me field Samut, Tyrant Smasher; me hand Hill Giant; do Hill; do [−1] > Hill; Hill Giant is 5/4; attack; foe life 15
+Shadowborn Demon; me field Hill Giant; do ~ Hill; me grave Hill Giant; to foe main; to main; me grave Shadowborn Demon
+Shadowborn Demon; me field Shadowborn Demon; me grave Hill Giant*6; to foe main; to main; me field Shadowborn Demon
+Shackles of Treachery; foe field Hill Giant; do > Hill; attack; foe life 17; to foe main; foe field Hill Giant
+Center Soul; me field Hill Giant; me hand Center Soul + Shock; do > Hill ~ red; cannot Shock > Hill; me exile Center Soul
+Incite Rebellion; me field Hill Giant; foe field Hill Giant + Craw Wurm*2; do; me life 19; foe life 17; foe grave Hill Giant; Hill Giant damage 1; Craw Wurm damage 3
+Wild Nacatl; me field Wild Nacatl + Mountain + Plains; Wild Nacatl is 3/3
