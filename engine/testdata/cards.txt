@@ -5926,3 +5926,117 @@ Weed Strangle; foe field Hill Giant; me lib Craw Wurm; do > Hill Giant; foe grav
 Xande, Dark Mage; me field Xande, Dark Mage; me grave Shock + Sol Ring + Forest; Xande, Dark Mage is 5/5
 Sneaky Snacker; me grave Sneaky Snacker; me hand Divination*2; do Divination; me grave Sneaky Snacker; do Divination; me field Sneaky Snacker; Sneaky Snacker tapped
 Infirmary Healer; do; do Stream > 3 > Ann; me life 23
+Vazi, Keen Negotiator; me field Vazi, Keen Negotiator + Glittermonger; do Glittermonger; do {T} > Bob; foe tokens 1
+Relic Robber; me field Relic Robber; attack; foe tokens 1; to foe main; foe life 17
+Excavated Wall; me field Excavated Wall; do {1}; me lib 14
+Mana Severance; me lib Forest + Island; do ~ Forest ~ Island; me exile Forest; me exile Island; me lib 15
+Scientist Supreme of A.I.M.; me field Scientist Supreme of A.I.M. + Jinxed Idol; me life 20; cannot Pay
+Maelstrom Artisan; do; Maelstrom Artisan is 3/2; attack; foe life 17
+Spirit of the Hearth; me field Spirit of the Hearth; foe hand Shock; to foe main; rich; foe do Shock > Bob; foe life 18
+Bringer of the Black Dawn; poor; me field Plains + Island + Swamp + Mountain + Forest; do; me field Bringer of the Black Dawn
+Bringer of the Black Dawn; me field Bringer of the Black Dawn; me lib Shock*2 + Sol Ring; to foe main; to main ~ Yes ~ Sol Ring; me life 18; me hand Sol Ring
+Saheeli's Lattice; me hand Saheeli's Lattice + Shock; do Saheeli ~ Shock; me hand 2; me grave Shock
+Grave Upheaval; foe grave Hill Giant; do Grave Upheaval > Hill Giant; me field Hill Giant; Hill Giant has Haste
+Grave Upheaval; me lib Forest; do landcycling ~ Forest; me hand Forest
+Militia Bugler; me lib Grizzly Bears; do ~ Grizzly; me hand Grizzly Bears
+Encouraging Aviator; me field Encouraging Aviator; attack; foe life 18
+Sarpadian Simulacrum; me field Sarpadian Simulacrum; foe field Hill Giant; do {3} > Hill Giant; foe grave Hill Giant; me grave Sarpadian Simulacrum
+Chaotic Goo; do; Chaotic Goo is 3/3; to foe main; to main ~ No; Chaotic Goo is 3/3
+Sphinx Mindbreaker; do; foe lib 5
+Luke Cage, Hero for Hire; me field Luke Cage, Hero for Hire; to combat; me field Treasure Token
+Chandra's Magmutt; me field Chandra's Magmutt; do {T} > Bob; foe life 19
+Golgari Cluestone; me field Golgari Cluestone; do {B}{G}; me hand 1; me grave Golgari Cluestone
+Goblin Gang Leader; do; me tokens 2
+Taigam's Scheming; me lib Shock*5; do ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock; me grave Shock 5
+Scarecrow Guide; poor; me field Scarecrow Guide + Forest*2; do {1} ~ red; me pool R; cannot {1}
+The Last Ride; me field The Last Ride; do {2}; me hand 1; me life 18
+Thieving Magpie; me field Thieving Magpie; attack; me hand 1; foe life 19
+Infernal Vessel; me field Infernal Vessel; me hand Murder*2; do Murder > Infernal; Infernal Vessel is 4/3; Infernal Vessel is Demon; do Murder > Infernal; me grave Infernal Vessel
+Suki, Kyoshi Captain; me field Suki, Kyoshi Captain + Ironclad Slayer; Ironclad Slayer is 4/3; Suki, Kyoshi Captain is 3/3
+Helm of Possession; me field Helm of Possession + Llanowar Elves; foe field Hill Giant; do {2} > Hill Giant ~ Llanowar; me field Hill Giant; to foe main; to main ~ Helm; Helm of Possession tapped; me field Hill Giant
+Abuelo's Awakening; me grave Sol Ring; do > 2 > Sol Ring; Sol Ring is 3/3; Sol Ring is Spirit; Sol Ring has Flying
+Invasion of Dominaria; do; me life 24; me hand 1
+Nikko-Onna; foe field Bad Moon; do ~ Bad Moon; foe grave Bad Moon
+Nikko-Onna; me field Nikko-Onna; me hand Reach Through Mists; do Reach ~ Yes; me hand Nikko-Onna
+Archive Arbiter; foe field Sol Ring; do ~ Destroy ~ Sol Ring; foe grave Sol Ring
+Archive Arbiter; do ~ gain; me life 24
+Teetering Peaks; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/3; Teetering Peaks tapped
+Energy Flux; poor; me field Energy Flux + Ornithopter; to foe main; to main; me grave Ornithopter
+Energy Flux; me field Energy Flux + Ornithopter + Forest*2; to foe main; to main ~ Yes; me field Ornithopter; Forest tapped
+Auriok Steelshaper; poor; me field Auriok Steelshaper + Aeronaut's Wings + Forest + Goblin Piker; do Equip > Auriok; Auriok Steelshaper is 3/2; Goblin Piker is 2/1
+Armed; me field Hill Giant; do Armed > Hill Giant; Hill Giant is 4/4; Hill Giant has Double Strike
+Chandra's Phoenix; me grave Chandra's Phoenix; me hand Shock; do Shock > Bob; me hand Chandra's Phoenix
+Ultron Drone; me field Ultron Drone; do {6}; Ultron Drone is 4/5; me tokens 1; cannot {6}
+Fear of Isolation; me field Sol Ring; do ~ Sol Ring; me hand Sol Ring; me field Fear of Isolation
+Fear of Isolation; cannot Fear
+Sugar Rush; me field Hill Giant; do > Hill Giant; Hill Giant is 6/3; me hand 1
+Breath of the Sleepless; me field Breath of the Sleepless; me hand Nikko-Onna; foe field Hill Giant; to foe main; rich; wait; do Nikko ~ Hill Giant; Hill Giant tapped
+Crimson Cowl, Master of Evil; me field Crimson Cowl, Master of Evil; attack; me tokens 1
+Essence Reliquary; me field Essence Reliquary + Sol Ring; do {T} > Sol Ring; me hand Sol Ring
+Seedcradle Witch; me field Seedcradle Witch + Hill Giant; attack; rich; do {2} > Hill Giant; Hill Giant untapped; Hill Giant is 6/6
+Opportunity; do > Bob; foe hand 4
+Klaw, Master of Sound; me field Klaw, Master of Sound; foe lib Hill Giant; attack; rich; do Hill Giant; me field Hill Giant; Klaw, Master of Sound has Indestructible
+Smashing Success; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring; me field Treasure Token
+Smashing Success; foe field Forest; do > Forest; foe grave Forest; me tokens 0
+Teachings of the Kirin; do; me lib 12; me tokens 1; to foe main; to main ~ Spirit; Spirit Token is 2/2
+Triarch Stalker; me field Triarch Stalker + Hill Giant; to combat ~ Bob; attack; foe life 13
+Lithobraking; foe field Grizzly Bears; do ~ Yes ~ Lander; foe grave Grizzly Bears; me tokens 0
+Ant-Man, Colony Commander; me field Ant-Man, Colony Commander + Hill Giant; me hand Burst of Strength; do Burst > Hill Giant; me tokens 1; Insect Token is 1/1
+Grand Melee; me field Grand Melee; foe field Hill Giant; to foe main; to main; me life 17
+Kosei, Penitent Warlord; me field Kosei, Penitent Warlord + Bonesplitter + Hill Giant; me hand Burst of Strength*1 + Messenger's Speed; do Burst > Kosei; do Messenger > Kosei; do Equip > Kosei; attack; foe life 14; me hand 3
+Cavernous Maw; me field Cavernous Maw + Forgotten Monument; me grave Forgotten Monument*2; do {2}; Cavernous Maw is 3/3
+Cavernous Maw; me field Cavernous Maw + Forgotten Monument; me grave Forgotten Monument; cannot {2}
+Aggressive Negotiations; me field Hill Giant; foe hand Shock + Forest; do > Bob > Hill Giant ~ Shock; foe exile Shock; Hill Giant is 4/4
+Sailors' Bane; poor; me grave Shock*7; me field Island*2; do; me field Sailors' Bane
+Angrath's Rampage; foe field Sol Ring + Hill Giant; do > artifact > Bob; foe grave Sol Ring
+Angrath's Rampage; foe field Sol Ring + Hill Giant; do > creature > Bob; foe grave Hill Giant
+Might of the Nephilim; me field Trygon Predator; do > Trygon; Trygon Predator is 6/7
+Warriors' Lesson; me field Hill Giant + Craw Wurm; do > Hill Giant & Craw Wurm; attack; me hand 2
+Spinewoods Armadillo; me lib Forest; do {1}{G} ~ Forest; me hand Forest; me life 23; me grave Spinewoods Armadillo
+Selfless Police Captain; me field Hill Giant; me hand Selfless Police Captain + Murder; do Selfless; Selfless Police Captain is 2/2; do Murder > Selfless ~ Hill Giant; Hill Giant is 4/4
+Saw; me field Saw + Hill Giant + Forest; do Equip > Hill Giant; attack ~ Yes ~ Forest; me hand 1; me grave Forest; foe life 15
+Patron of the Valiant; me field Hill Giant + Grizzly Bears; me hand Patron of the Valiant + Burst of Strength; do Burst > Hill Giant; do Patron; Hill Giant is 5/5; Grizzly Bears is 2/2
+Gorging Vulture; me lib Hill Giant*2 + Shock*2; do; me life 22; me grave Shock 2
+That's Rough Buddy; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; me hand 1
+That's Rough Buddy; me field Hill Giant + Llanowar Elves; me hand That's Rough Buddy + Murder; do Murder > Llanowar; do That > Hill Giant; Hill Giant is 5/5
+Death Grasp; do > 4 > Bob; foe life 16; me life 24
+Beaming Defiance; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Hexproof
+Harried Spearguard; me field Harried Spearguard; me hand Shock; do Shock > Harried; Rat Token is 1/1
+Three Bowls of Porridge; me field Three Bowls of Porridge; foe field Grizzly Bears; do {2} > damage > Grizzly; foe grave Grizzly Bears; to foe main; to main; rich; do {2} > acrifice; me life 23; me grave Three Bowls of Porridge
+Machine Over Matter; poor; me field Ornithopter + Island; foe field Hill Giant; do > Hill Giant; foe hand Hill Giant
+Harbin, Vanguard Aviator; me field Harbin, Vanguard Aviator + Callous Sell-Sword*4; attack; foe life 4
+Invasion of Vryn; me hand Invasion of Vryn + Shock; do ~ Bob ~ Shock; me hand 3; me grave Shock
+Lychguard; me field Lychguard; me grave Uril, the Miststalker; do {3}; me hand Uril, the Miststalker; me grave Lychguard
+Stark Industries Executive; me field Stark Industries Executive; do {2}; me field Treasure Token
+Soaring Sandwing; do; me life 23
+Soaring Sandwing; me lib Plains; do Plainscycling ~ Plains; me hand Plains
+Futurist Forge; do; me hand 1; do {3}; me hand 3; me grave Futurist Forge
+Runed Servitor; me field Runed Servitor; me hand Shock; do Shock > Runed; me hand 1; foe hand 1
+Howl of the Hunt; me field Primal Witchstalker; attack; rich; do > Primal; Primal Witchstalker untapped; Primal Witchstalker is 4/3; Primal Witchstalker has Vigilance
+Chani, Blade of Sietch Tabr; me field Chani, Blade of Sietch Tabr + Hill Giant; me hand Forest + Bucolic Ranch; do Forest ~ Hill Giant; Hill Giant is 4/4; Hill Giant lacks Haste; do Bucolic ~ Hill Giant; Hill Giant is 5/5; Hill Giant has Haste
+Fanning the Flames; do > Yes > 3 > Bob; foe life 17; me hand Fanning the Flames
+Abby, Merciless Soldier; do; me tokens 3; foe field Abby, Merciless Soldier
+Distorting Lens; me field Distorting Lens + Hill Giant; do {T} > Hill Giant ~ blue; Hill Giant is blue
+Biomechan Engineer; me field Biomechan Engineer; do {8}; me hand 2; Robot Token is 2/2
+Legacy Weapon; me field Legacy Weapon; foe field Forest; me hand Demystify; do {W} > Forest; foe exile Forest
+Legacy Weapon; me field Legacy Weapon; me hand Demolish; do Demolish > Legacy; me grave Legacy Weapon 0; me lib 16
+Sapphire Charm; me field Hill Giant; do > gains > Hill Giant; Hill Giant has Flying
+Sapphire Charm; do > draws > Ann; me hand 0; to foe main; me hand 1
+Jack-o'-Lantern; me field Jack-o'-Lantern; foe grave Shock; do {1} > Shock; foe exile Shock; me hand 1
+Jack-o'-Lantern; poor; me grave Jack-o'-Lantern; me field Forest; do {1} ~ red; me pool R; me exile Jack-o'-Lantern
+Smaug's Fury; me field Hill Giant; do > Hill Giant; Hill Giant is 6/3; Hill Giant has Reach; Hill Giant has First Strike
+Daredevil, Fearless Fighter; me field Daredevil, Fearless Fighter; me lib Hill Giant; attack; me life 16; foe life 13; rich; do Hill Giant; me field Hill Giant
+Moira Brown, Guide Author; do; me field Wasteland Survival Guide; to foe main; to main; attack ~ Moira; Moira Brown, Guide Author counters QUEST 1
+Hulk, Gamma Goliath; me field Hulk, Gamma Goliath; do {6}; Hulk, Gamma Goliath is 11/10
+Hulk, Gamma Goliath; poor; me field Hulk, Gamma Goliath + Ultron Drone + Forest*3; do {6}; Ultron Drone is 4/5
+Follow the Lumarets; me lib Forest + Hill Giant; do ~ Forest; me hand 1; me lib 16
+Follow the Lumarets; me lib Forest + Hill Giant; me hand Follow the Lumarets + Chaplain's Blessing; do Chaplain; do Follow ~ Forest ~ Hill Giant; me hand 2
+Sonic Shrieker; foe hand Shock; do ~ Bob; foe life 18; me life 22; foe grave Shock
+Surgical Precision; foe field Craw Wurm; do > Destroy > Craw Wurm; foe grave Craw Wurm; me life 21
+Surgical Precision; do > draw; me hand 1; me life 22
+Unbreakable Bond; me grave Hill Giant; do > Hill Giant; me field Hill Giant; Hill Giant has Lifelink
+Icatian Moneychanger; do; me life 17; Icatian Moneychanger counters CREDIT 3; cannot acrifice
+Wiccan, Rising Magician; me field Wiccan, Rising Magician + Elvish Visionary; me hand Shock; do Shock > Bob ~ Elvish; me exile Elvish Visionary; to end; to foe upkeep; me field Elvish Visionary; me hand 1
+Dross Harvester; me field Dross Harvester + Hill Giant; me hand Murder; do Murder > Hill Giant; me life 22; to end; to foe upkeep; me life 18
+Maelstrom Artisan; foe field Ebon Stronghold; do; do Rocket > Ebon; foe grave Ebon Stronghold
+Encouraging Aviator; me field Encouraging Aviator + Hill Giant; attack; rich; do Jump > Hill Giant; Hill Giant has Flying
