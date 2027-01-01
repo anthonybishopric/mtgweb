@@ -962,6 +962,11 @@ func broughtOver() {
 	if js(`performance.getEntriesByType('resource').filter(e=>/\/api\/cards$/.test(e.name)).length+' '+performance.getEntriesByType('resource').filter(e=>/\/api\/sources$/.test(e.name)).length`) != "0 1" {
 		fail("the server searches among one's own cards")
 	}
+	// Typing fast makes one search, and a wheel turns until what it found is there.
+	js(`(()=>{const post=Worker.prototype.postMessage;window.finds=0;Worker.prototype.postMessage=function(m){if(m.op==='find')window.finds++;return post.call(this,m)};
+		const s=document.querySelector('.decks input[type=search]');for(const q of ['c','c:','c:r','c:r ','c:r t','c:r t:','c:r t:i','c:r t:instant']){s.value=q;s.dispatchEvent(new Event('input'))}window.wheel=!!document.querySelector('.seek.busy');return 1})()`)
+	shot("search-busy")
+	wait(`window.wheel&&window.finds===1&&!document.querySelector('.seek.busy')&&document.querySelectorAll('.decks section:last-child .cards .nm').length===2`)
 	click("Close without saving")
 	at("/adventure", `document.querySelector('.world')`)
 	// Put everything on, heal with the staff, look into the town, and take it all to a duel.

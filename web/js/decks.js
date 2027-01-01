@@ -24,32 +24,56 @@ export function line(name, n, onclick, extra, art) {
 const asks = q => /[:<>=!"()]|(^|\s)(-[a-z("]|or\s)/.test(q);
 
 /**
- * Searches among one's own cards, whose names names() gives. look(query) begins, and calls found() once there is an
- * answer that had to be waited for; fits(name, query) tells what it is. again() is for when the cards have changed.
+ * Searches among one's own cards, whose names names() gives. look(query) begins, and tells whether the answer has to be
+ * waited for; found() is called when it is there. fits(name, query) tells what it is. again() is for when the cards
+ * have changed. Only one search runs at a time, and what was asked for meanwhile is skipped up to the last.
  */
 export function sifter(names, found, say) {
-  let among = null, sought = '', asked = 0, timer = null;
+  let among = null, sought = '', done = '', turn = 0, running = false;
+  async function run() {
+    if (running) return;
+    running = true;
+    while (sought !== done) {
+      const key = sought, now = turn;
+      let l = null, wrong = '';
+      try { l = await findAmong(key, names(), api); } catch (e) { wrong = e.message; }
+      if (key !== sought || now !== turn) continue;
+      done = key;
+      if (l) among = new Set(l);
+      say(wrong);
+      found();
+    }
+    running = false;
+  }
   return {
     look(query) {
       const key = asks(query) ? query : '';
-      if (key === sought) return;
-      sought = key;
-      clearTimeout(timer);
-      const turn = ++asked;
-      if (!key) { among = null; say(''); return; }
-      timer = setTimeout(async () => {
-        try {
-          const l = await findAmong(key, names(), api);
-          if (turn !== asked) return;
-          among = new Set(l);
-          say('');
-          found();
-        } catch (e) { if (turn === asked) say(e.message); }
-      }, 150);
+      if (key !== sought) {
+        sought = key;
+        if (key) run(); else { among = null; done = ''; say(''); }
+      }
+      return sought !== done;
     },
     fits: (n, query) => !query || (asks(query) ? !among || among.has(n) : (n + face(n).types + face(n).text).toLowerCase().includes(query)),
-    again() { sought = ''; },
+    again() { sought = done = ''; turn++; },
   };
+}
+
+/**
+ * The box to search in. change(query) is called once the typing rests, or at Enter. A wheel turns in it from the first
+ * key until drawn(false) says that what was found is on the page; drawn(true) says that there is more to wait for.
+ */
+export function searchBox(label, placeholder, change) {
+  let timer = null;
+  const input = h('input', { type: 'search', placeholder, autocapitalize: 'none', autocomplete: 'off', spellcheck: false, 'aria-label': label });
+  const box = h('div.seek', null, input, h('i', { 'aria-hidden': 'true' }));
+  const busy = on => { box.classList.toggle('busy', on); input.setAttribute('aria-busy', on); };
+  const now = () => { clearTimeout(timer); timer = null; change(input.value.toLowerCase()); };
+  input.oninput = () => { busy(true); clearTimeout(timer); timer = setTimeout(now, 250); };
+  input.onkeydown = e => { if (e.key === 'Enter' && timer) now(); };
+  box.drawn = more => busy(more || timer !== null);
+  box.set = q => { input.value = q; now(); input.focus(); };
+  return box;
 }
 
 const EXAMPLES = [['t:elf', 'Type. Quotes keep words together: t:"legendary creature"'], ['o:"draw a card"', 'Rules text, with ~ for the card’s own name'], ['c:rg', 'Colors: at least red and green. c=rg is exactly those, c:c is colorless'],
@@ -89,7 +113,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   let leads = command ? [...command.leads] : [];
   const LANDS = command ? [...BASICS, 'Wastes'] : BASICS;
   await fetchFaces([...Object.keys(owned), ...names, ...leads.map(l => l.name), ...LANDS]);
-  const search = h('input', { type: 'search', placeholder: 'Name, type or rules text, or t:elf mv<=3', autocapitalize: 'none', autocomplete: 'off', spellcheck: false, 'aria-label': find ? 'Search all cards' : 'Search your cards', oninput: () => { query = search.value.toLowerCase(); draw(); } });
+  const search = searchBox(find ? 'Search all cards' : 'Search your cards', 'Name, type or rules text, or t:elf mv<=3', q => { query = q; draw(); });
   const wrong = h('p.dear', { role: 'status', hidden: true });
   const say = text => { wrong.textContent = text; wrong.hidden = !text; };
   const left = h('ul.cards'), right = h('ul.cards'), size = h('b'), bars = h('div'), spare = h('h2');
@@ -135,7 +159,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   // For a deck of any cards: what is to be fixed, and what to fix it with.
   const name = h('input', { value: find?.name || '', maxLength: 60, 'aria-label': 'Name of the deck', oninput: () => { dirty = true; } });
   const faults = h('div.faults');
-  let missing = find?.missing || [], hits = [], found = 0, asked = 0, timer = null, sought = '';
+  let missing = find?.missing || [], hits = [], found = 0, asked = 0, sought = '', seeking = false;
   const listed = l => l.slice(0, 12).join(', ') + (l.length > 12 ? ` and ${l.length - 12} more` : '');
   function drawFaults() {
     const short = want - sum(deck) - leads.length, all = Object.keys(deck);
@@ -182,9 +206,9 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
     const colors = command ? leads.length ? identity() : null : query ? null : identity() || null, key = query + '|' + colors;
     if (key === sought) return;
     sought = key;
-    clearTimeout(timer);
     const turn = ++asked;
-    timer = setTimeout(async () => {
+    seeking = true;
+    (async () => {
       try {
         const { cards: l, total } = await find.search(query, colors);
         await fetchFaces(l.map(c => c.name));
@@ -193,20 +217,24 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
         hits = l.map(c => c.name);
         found = total;
         say('');
+        seeking = false;
         draw();
-      } catch (e) { if (turn === asked) say(e.message); }
-    }, query ? 250 : 0);
+      } catch (e) { if (turn === asked) { say(e.message); seeking = false; search.drawn(false); } }
+    })();
   }
   const sift = sifter(() => Object.keys(owned), () => draw(), say);
   const more = { set: (l, c) => { deck = count(l); if (command) leads = c || []; changed(); }, store: async () => { if (dirty) await store(); }, forget: () => { dirty = false; } };
   function draw() {
     const all = own && command ? leads.length : 0, total = sum(deck) + all; // with own, the commanders count
-    if (find) { drawFaults(); seek(); } else sift.look(query);
+    let waits;
+    if (find) { drawFaults(); seek(); waits = seeking; } else waits = sift.look(query);
+    search.drawn(waits);
     size.textContent = find || loose && total < want ? command || total < want ? `${total - all + leads.length} of ${want} cards` : `${total} cards` : exact ? `${total} of ${want} cards` : total + ' cards';
     size.className = (find && command ? total + leads.length !== want : total < want || exact && total > want) ? 'dear' : '';
     if (command) drawChief();
     bars.replaceChildren(curve(deck));
     left.replaceChildren(...Object.keys(deck).sort(byCost).map(n => line(n, deck[n], () => drop(n), command && star(n), art[n])));
+    if (waits) return; // what can be added stays as it is until then
     const free = Object.keys(owned).map(n => [n, owned[n] - (deck[n] || 0) - leads.filter(l => l.name === n).length])
       .filter(([n, k]) => k > 0 && !LANDS.includes(n) && sift.fits(n, query));
     const lands = LANDS.filter(basicOk);
@@ -220,7 +248,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
     spare.textContent = `Not in your deck (${free.reduce((a, [, k]) => a + k, 0)})`;
     right.replaceChildren(...(query ? [] : lands.map(n => line(n, '∞', () => add(n), null, art[n]))), ...free.sort((a, b) => byCost(a[0], b[0])).map(([n, k]) => line(n, k, () => add(n), command && star(n), art[n])));
   }
-  const help = syntaxHelp(q => { search.value = query = q; draw(); search.focus(); });
+  const help = syntaxHelp(search.set);
   draw();
   const page = h('div.sheet.wide.decks', null,
     h('header.bar', null, h('h1', null, title), h('div.buttons', null, ...(tools?.(more) || []),

@@ -1,7 +1,7 @@
 // The cards that somebody has in the adventure, and which of them to sell.
 import { api, h, btn, toast, dialog, guard, setting, setSetting } from './util.js';
 import { fetchFaces, face, hidePreview } from './cards.js';
-import { BASICS, byCost, line, sifter, syntaxHelp } from './decks.js';
+import { BASICS, byCost, line, searchBox, sifter, syntaxHelp } from './decks.js';
 import { keyed } from './keys.js';
 import { back } from './router.js';
 import { deliberate } from './shop.js';
@@ -26,7 +26,7 @@ export async function collection({ screen }) {
   const say = text => { wrong.textContent = text; wrong.hidden = !text; };
   const list = h('ul.cards.own'), purse = h('span'), shown = h('p.muted', { role: 'status' }), total = h('b'), note = h('small');
   const sift = sifter(all, () => draw(), say);
-  const search = h('input', { type: 'search', placeholder: 'Name, type or rules text, or r:rare mv<=3', autocapitalize: 'none', autocomplete: 'off', spellcheck: false, 'aria-label': 'Search your cards', oninput: () => { query = search.value.toLowerCase(); draw(); } });
+  const search = searchBox('Search your cards', 'Name, type or rules text, or r:rare mv<=3', q => { query = q; draw(); });
   const which = h('select', { 'aria-label': 'Which cards', onchange: () => { show = which.value; draw(); } }, ...[['all', 'All cards'], ['spare', 'Cards to spare'], ['marked', 'Marked for sale']].map(([v, t]) => h('option', { value: v }, t)));
   const clear = btn('Unmark all', () => { for (const n of Object.keys(marks)) delete marks[n]; tidy(); draw(); }, '.quiet');
   const sell = btn('Sell', ask, '.main');
@@ -55,7 +55,9 @@ export async function collection({ screen }) {
   }
   function draw() {
     hidePreview();
-    sift.look(query);
+    const waits = sift.look(query);
+    search.drawn(waits);
+    if (waits) return; // the cards stay as they are until then
     const l = all().filter(n => (show === 'all' || (show === 'spare' ? spare(n) > 0 : marks[n])) && sift.fits(n, query)).sort(byCost);
     shown.textContent = l.length ? `${cards(l.reduce((a, n) => a + save.cards[n], 0))}, ${l.length.toLocaleString('en')} different` : 'No card is like that.';
     list.replaceChildren(...l.map(row));
@@ -78,6 +80,6 @@ export async function collection({ screen }) {
   draw();
   screen(h('div.sheet.wide.collection', null,
     h('header.bar', null, h('h1', null, 'Your cards'), purse, keyed(btn('Back', () => back('/adventure'), '.quiet'), 'escape')),
-    h('div.look', null, search, which), wrong, syntaxHelp(q => { search.value = query = q; draw(); search.focus(); }), shown, list,
+    h('div.look', null, search, which), wrong, syntaxHelp(search.set), shown, list,
     h('footer.till', null, h('div', null, total, note), h('div.buttons', null, clear, sell))));
 }
