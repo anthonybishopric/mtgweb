@@ -1220,7 +1220,7 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 			case "tapXType", "Crew":
 				mine = mine && !c.Tapped && !(tapping && id == src) && !(part.Kind == "Crew" && (id == src || g.restricted("CantCrew", id)))
 			case "untapYType":
-				mine = mine && c.Tapped
+				mine = (mine || strings.Contains(part.Filter, "OppCtrl")) && c.Tapped
 			}
 			if mine && !(z == Hand && id == g.lifting-1) && (part.Filter == "Random" || part.Filter == "Hand" || part.Filter == "" || fl.card(g, id, rc)) {
 				out = append(out, id)

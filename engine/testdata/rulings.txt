@@ -16431,3 +16431,75 @@ Rakshasa Vizier; poor; me field Rakshasa Vizier + Island*3; me hand Will of the 
 Immobilizer Eldrazi; me field Immobilizer Eldrazi; foe field Siege Mastodon; do {2}{C}; clash; foe life 18
 Orcish Hellraiser; me hand Orcish Hellraiser + Murder; do Orcish; do Murder > Orcish ~ Bob; foe life 18
 Orcish Hellraiser; me field Mountain; do; to foe main; to main ~ Yes; me field Orcish Hellraiser
+Tolarian Serpent; me field Tolarian Serpent; to foe main; to main; me lib 7; me hand 1
+Ashiok's Skulker; me field Ashiok's Skulker; foe field Craw Wurm; do {3}{U}; clash; foe life 17
+Frenzied Raider; me field Frenzied Raider + Axgard Braggart; attack; do {1}{W}; Frenzied Raider is 3/3
+Grenzo's Rebuttal; me field Forest; foe field Ornithopter + Craw Wurm + Island; do ~ Ornithopter ~ Craw ~ Island ~ Ogre; foe grave Ornithopter; foe grave Craw Wurm; foe grave Island; me tokens 0; me grave Forest
+Necromancer's Familiar; me field Necromancer's Familiar; me hand Shock; Necromancer's Familiar lacks Lifelink; do {B} ~ Shock; Necromancer's Familiar has Lifelink; Necromancer's Familiar has Indestructible; Necromancer's Familiar tapped
+Weakstone; me field Weakstone + Hill Giant; attack; foe life 18
+Nacatl Savage; me field Nacatl Savage + Bonesplitter; foe field Ornithopter; cannot Equip > Nacatl; clash; foe life 18
+Traitor's Roar; foe field Craw Wurm; do > Craw; Craw Wurm tapped; foe life 14
+Traitor's Roar; me field Hill Giant*2; foe field Craw Wurm + Ogre Resister; do > Yes > Craw ~ Hill ~ Hill ~ Yes ~ Ogre; Ogre Resister tapped; Craw Wurm tapped; foe life 10
+Scorchmark; foe field Craw Wurm; me hand Scorchmark + Shock; do Scorchmark > Craw; do Shock > Craw; foe exile Craw Wurm
+Giant Turtle; me field Giant Turtle; to foe main; to main; attack; foe life 18; to foe main; to main; attack; foe life 18; to foe main; to main; attack; foe life 16
+Razorfin Abolisher; me field Razorfin Abolisher; foe field Hill Giant + Rampaging Monument; me hand Burst of Strength; cannot {1}{U} > Hill; do Burst > Hill; do {1}{U} > Hill; foe hand Hill Giant
+Holo-Engineer; me hand Holo-Engineer + Raise the Alarm; do Holo; me tokens 1; Illusion Token is 3/3; do Raise; me field Illusion Token 3
+Scrapyard Salvo; me grave Ornithopter*2 + Gilded Lotus; do > Bob; foe life 17
+Mortis Dogs; me field Mortis Dogs; me hand Murder; attack; foe life 16; do Murder > Mortis ~ Bob; foe life 12
+Impelled Giant; me field Impelled Giant + Hill Giant; do Tap ~ Hill; Impelled Giant is 6/3; Hill Giant tapped
+Sengir Nosferatu; me field Sengir Nosferatu; do {1}{B}; me exile Sengir Nosferatu; me tokens 1; Bat Token is 1/2; do {1}{B}; me field Sengir Nosferatu; me tokens 0
+Aquamorph Entity; do ~ 5/1; Aquamorph Entity is 5/1
+Aquamorph Entity; do (face down; Aquamorph Entity is 2/2; do Turn ~ 1/5; Aquamorph Entity is 1/5
+Rock Hydra; me hand Rock Hydra + Shock; do Rock > 4; Rock Hydra is 4/4; do Shock > Rock; Rock Hydra is 2/2; Rock Hydra damage 0
+Rock Hydra; me hand Rock Hydra + Shock; do Rock > 4; do {R}; do Shock > Rock ~ Rock; Rock Hydra damage 0
+Sightless Brawler; me field Sightless Brawler; attack; foe life 20
+Sightless Brawler; me field Hill Giant; do (bestow > Hill; Hill Giant is 6/5; attack; foe life 20
+Deranged Outcast; me field Deranged Outcast + Hill Giant; do {1}{G} > Hill; me grave Deranged Outcast; Hill Giant is 5/5
+Hydroform; me field Forest; do > Forest; Forest is 3/3; Forest has Flying; to foe main; Forest is Land
+Petra Sphinx; me field Petra Sphinx; me lib Shock; me hand Shock; do {T} > Ann ~ Shock; me hand 2; me lib 15
+Petra Sphinx; me field Petra Sphinx; me lib Forest; me hand Shock; do {T} > Ann ~ Shock; me hand 1; me grave Forest
+Tetsuo Umezawa; me field Tetsuo Umezawa + Icy Manipulator; foe field Craw Wurm; me hand Pacifism; cannot Pacifism > Tetsuo; cannot {U}{B}{B}{R}; do Icy Manipulator: > Craw; do {U}{B}{B}{R} > Craw; foe grave Craw Wurm
+Encase in Ice; foe field Hill Giant + Soul Warden; cannot Encase > Soul; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Time of Heroes; me field Time of Heroes + Caravan Escort + Hill Giant; Caravan Escort is 1/1; do Level; Caravan Escort is 4/4; Hill Giant is 3/3
+Vineweft; me field Hill Giant; do > Hill; Hill Giant is 4/4
+Vineweft; me grave Vineweft; do {4}{G}; me hand Vineweft
+Gloom Surgeon; me field Gloom Surgeon; foe field Hill Giant; clash; me field Gloom Surgeon; me lib 12; me exile Darksteel Relic 3
+Saavik, Stoic Student; do; me field Saavik, Stoic Student
+Swordsworn Cavalier; me field Swordsworn Cavalier; me hand Knight of Old Benalia; Swordsworn Cavalier lacks First Strike; do Knight; Swordsworn Cavalier has First Strike; to foe main; Swordsworn Cavalier lacks First Strike
+Soldevi Machinist; poor; me field Soldevi Machinist + Icy Manipulator; me hand Ornithopter + Mind Stone; foe field Hill Giant; cannot Mind Stone; do Icy Manipulator: > Hill; Hill Giant tapped
+Drastic Revelation; me hand Drastic Revelation + Shock*2; do; me hand 4; me lib 8; me grave Shock 2
+Dwarven Armory; me field Dwarven Armory + Forest + Hill Giant; cannot {2}; to foe main; to upkeep; rich; do {2} > Hill; Hill Giant is 5/5; me grave Forest
+Caribou Range; me field Forest; do > Forest; do {W}{W}; me tokens 1; Caribou Token is 0/1; do acrifice a; me life 21; me tokens 0
+Shimmering Efreet; me field Shimmering Efreet; foe field Hill Giant; to foe main; me field Shimmering Efreet; to main; me field 0; to foe main; to main ~ Hill; me field Shimmering Efreet; foe field 0; to foe main; foe field Hill Giant
+Teyo's Lightshield; me field Hill Giant; do ~ Hill; Hill Giant is 4/4
+Hooded Horror; me field Hooded Horror; foe field Craw Wurm; clash; foe life 16
+Hooded Horror; me field Hooded Horror + Soul Warden*2; foe field Craw Wurm; attack; foe life 14
+Droning Bureaucrats; me field Droning Bureaucrats; foe field Hill Giant + Grizzly Bears; to foe main; wait; rich; do {X} > 4; attack; me life 18
+Disarm; foe field Hill Giant + Bonesplitter; to foe main; rich; foe do Equip > Hill; Hill Giant is 5/3; wait; rich; do Disarm > Hill; Hill Giant is 3/3
+Illusionary Servant; me field Illusionary Servant; me hand Burst of Strength; do Burst > Illusionary; me grave Illusionary Servant
+Ramses Overdark; me field Ramses Overdark; foe field Craw Wurm; me hand Pacifism; cannot {T}; do Pacifism > Craw; do {T} > Craw; foe grave Craw Wurm
+Mind Ravel; foe hand Shock; do > Bob; foe grave Shock; me hand 0; to foe main; me hand 1
+Ersatz Gnomes; me field Ersatz Gnomes; foe field Hill Giant; me hand Goblin Bird-Grabber; do {T}: Target permanent > Hill; cannot {T}
+Druid of Horns; me field Druid of Horns; me hand Holy Strength + Burst of Strength; do Burst > Druid; me tokens 0; do Holy > Druid; me tokens 1; Beast Token is 3/3
+Tethered Griffin; me field Glorious Anthem; me hand Disenchant + Tethered Griffin; do Tethered; me field Tethered Griffin; do Disenchant > Glorious; me grave Tethered Griffin
+Tethered Griffin; do; me grave Tethered Griffin
+Vampire Warlord; me field Vampire Warlord + Soul Warden; me hand Murder; do acrifice; me grave Soul Warden; do Murder > Vampire; me field Vampire Warlord
+Benthic Explorers; poor; me field Benthic Explorers + Icy Manipulator + Forest; foe field Mountain; me hand Shock; do Icy Manipulator: > Mountain; do Benthic Explorers:; do Shock > Bob; foe life 18; Mountain untapped
+Temporal Conqueror; me lib Forest; do; me hand Forest; me tokens 0
+Temporal Conqueror; do; me hand 0; me tokens 1
+Drake Familiar; foe field Glorious Anthem; do ~ Glorious; foe hand Glorious Anthem; me field Drake Familiar
+Drake Familiar; do; me grave Drake Familiar
+Desecrated Earth; foe field Forest; foe hand Shock; do > Forest; foe grave Forest; foe grave Shock
+Howlpack Wolf; me field Howlpack Wolf; foe field Hill Giant; to foe main; clash; me life 17
+Howlpack Wolf; me field Howlpack Wolf*2; foe field Hill Giant; to foe main; clash; me life 20
+Vodalian Mindsinger; foe field Hill Giant; do > Yes > No ~ Hill; me field Hill Giant; Vodalian Mindsinger is 4/4
+Vodalian Mindsinger; foe field Hill Giant; do > No > No; foe field Hill Giant; Vodalian Mindsinger is 2/2
+Arrogant Poet; me field Arrogant Poet; attack ~ Yes; me life 18; Arrogant Poet has Flying
+Skeletonize; foe field Hill Giant; do > Hill; foe grave Hill Giant; me tokens 1; Skeleton Token is 1/1
+Vine Snare; foe field Craw Wurm + Hill Giant; to foe main; wait; rich; do Vine; attack; me life 14
+Gang of Devils; me field Gang of Devils; foe field Hill Giant; me hand Murder; do Murder > Gang ~ Hill ~ Bob; foe life 18
+Smelt-Ward Ignus; me field Smelt-Ward Ignus; foe field Hill Giant + Craw Wurm; cannot {2}{R} > Craw; do {2}{R} > Hill; me field Hill Giant; attack; foe life 17; to foe main; foe field Hill Giant
+Worms of the Earth; me field Worms of the Earth + Forest; me hand Island; cannot Island; to foe main ~ Yes; foe life 15; me grave Worms of the Earth
+Dormant Gomazoa; me hand Dormant Gomazoa + Shock; do Dormant; Dormant Gomazoa tapped; to foe main; to main; Dormant Gomazoa tapped; rich; do Shock > Ann ~ Yes; Dormant Gomazoa untapped
+Orcish Squatters; me field Orcish Squatters; foe field Forest; attack ~ Yes ~ Forest; me field Forest; foe life 20
+Song of Blood; me lib Hill Giant*2; me field Grizzly Bears; do; me lib 13; attack; foe life 16

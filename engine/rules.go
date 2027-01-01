@@ -1032,7 +1032,7 @@ func (g *Game) replace(e *Event) bool {
 				it = r.l.Item
 			}
 			it.Def, it.Src, it.Ctrl, it.Parts, it.rep = r.Def.Key, r.rc.src, r.rc.you, flatten(r.Body), e
-			e.upd = false
+			e.upd, e.full = false, e.N
 			was := g.busy
 			g.busy = maps.Clone(was)
 			if g.busy == nil {

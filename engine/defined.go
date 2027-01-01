@@ -603,7 +603,7 @@ func init() {
 		"CardSource": "Self", "EnchantedPlayer": "Enchanted", "TriggeredOriginalController": "TriggeredPlayer", "ExiledWithSource": "ExiledWith", "CorrectedSelf": "Self", "Parent": "Self", "ThisTargetedPlayer": "TargetedPlayer",
 		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
 		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
-		"EffectSource": "Self", "DirectRemembered": "Remembered", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",
+		"EffectSource": "Self", "DirectRemembered": "Remembered", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Untapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",
 		"TriggeredAttackers": "TriggeredTargets", "TriggeredCards": "TriggeredTargets", "TriggerObjectsAttackers": "TriggeredTargets", "TriggerObjectsCards": "TriggeredTargets", "TriggeredCrew": "TriggeredTargets",
 		"SourceController": "You", "ThisTargetedController": "TargetedController", "ParentTargetedController": "ParentTargetController", "SpellTargeted": "Targeted", "TriggeredSourceSA": "TriggeredSpellAbility", "TriggeredExploited": "TriggeredCard", "TriggeredObject": "TriggeredCard", "TriggeredVoter": "TriggeredPlayer", "CardOwner": "SelfOwner", "ChosenCards": "ChosenCard", "TriggeredScryer": "TriggeredPlayer", "ReplacedCards": "ReplacedCard", "ReplacedNewCard": "ReplacedCard", "DiscardedCards": "Sacrificed"} {
 		if definedNames[n] == nil {
@@ -696,7 +696,7 @@ func (g *Game) note(r Ref) *Notes {
 // named are the effects that apply to what Defined$ names even if they have
 // targets, which are then who gets it or what is counted: "target opponent gains
 // control of this creature".
-var named = map[string]bool{"GainControl": true, "CopyPermanent": true, "PutCounter": true, "RemoveCounter": true, "ChangeZone": true, "Goad": true, "Attach": true}
+var named = map[string]bool{"GainControl": true, "CopyPermanent": true, "PutCounter": true, "RemoveCounter": true, "ChangeZone": true, "Goad": true, "Attach": true, "Unattach": true}
 
 // subjects is what an effect applies to: its targets if it has any of its own,
 // otherwise what Defined$ names, otherwise the default.

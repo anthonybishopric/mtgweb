@@ -500,7 +500,7 @@ func compileBase(e string) *number {
 	case "ReplaceCount":
 		n.f = func(_ *Game, rc *rctx) int {
 			if rc.it != nil && rc.it.rep != nil {
-				return rc.it.rep.N
+				return rc.it.rep.full
 			}
 			return 0
 		}
