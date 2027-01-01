@@ -264,7 +264,7 @@ func (g *Game) recompute() {
 		for _, in := range [][]int{s.Players[p].Grave, s.Players[p].Exile, s.Players[p].Hand, s.Players[p].Command} {
 			for _, id := range in {
 				for _, x := range g.def(id).Statics {
-					if z := x.P["EffectZone"]; z != "" && z != "All" && zoneIn(z, s.Cards[id].Zone) || z == "" && x.P.is("CharacteristicDefining") && x.P.has("SetColor") {
+					if z := x.P["EffectZone"]; z != "" && z != "All" && zoneIn(z, s.Cards[id].Zone) || z == "" && x.P.is("CharacteristicDefining") && (x.P.has("SetColor") || x.P["AddKeyword"] == "Flash") {
 						g.live = append(g.live, live{x, rctx{src: g.ref(id), you: p, def: x.Def}, 0, id})
 					}
 				}

@@ -8670,3 +8670,89 @@ Dead Man's Chest; foe field Hill Giant; foe lib Shock*2 + Divination; me hand De
 Grapple with Death; foe field Hill Giant; do > Hill; foe grave Hill Giant; me life 21
 The Ur-Sphinx; me field The Ur-Sphinx; foe lib Shock; attack ~ Shock ~ Bob; foe life 8
 Cathodion; poor; me field Cathodion; foe hand Murder; to foe main; rich; foe do Murder > Cathodion; me grave Cathodion
+Baru, Wurmspeaker; poor; me field Baru, Wurmspeaker + Craw Wurm + Forest; Craw Wurm is 8/6; Craw Wurm has Trample; do {T}; me tokens 1; Wurm Token is 6/6
+Muraganda Petroglyphs; me field Muraganda Petroglyphs + Hill Giant + Serra Angel; Hill Giant is 5/5; Serra Angel is 4/4
+Realm Seekers; me hand Realm Seekers + Shock; foe hand Shock*2; me lib Forest; do; Realm Seekers is 3/3; do {2}{G} ~ Forest; Realm Seekers is 2/2; me hand Forest
+Ertai's Scorn; poor; me field Island*2; me hand Ertai's Scorn; foe hand Ornithopter*3; to foe main; foe do Ornithopter; foe push Ornithopter; wait; do Ertai > Ornithopter; foe grave Ornithopter
+Return the Past; me field Return the Past; me grave Shock; do Shock > Bob; foe life 18; me exile Shock
+Return the Past; me field Return the Past; me grave Shock; to foe main; rich; wait; cannot Shock
+Conclave Tribunal; poor; me field Plains*2 + Hill Giant*2; foe field Serra Angel; do ~ Serra; foe exile Serra Angel; Hill Giant tapped
+First Day of Class; me hand First Day of Class + Hill Giant; do; do Hill; Hill Giant is 4/4; attack; foe life 16
+Goblin Assault; me field Goblin Assault; to foe main; to main; me tokens 1; attack; foe life 19
+Garruk's Horde; me field Garruk's Horde; me lib Hill Giant; do Hill; me field Hill Giant
+Garruk's Horde; me field Garruk's Horde; me lib Shock; cannot Shock
+Fblthp, Impossibly Lost; me field Fblthp, Impossibly Lost + Hill Giant; attack; me hand 2; me field Fblthp, Impossibly Lost 0; foe life 16; me lib 14
+Full Flowering; me hand Full Flowering + Raise the Alarm; do Raise; do Full > 3; me tokens 5
+The Kenriths' Royal Funeral; me grave Isamaru, Hound of Konda + O-Kagachi, Vengeful Kami; do ~ Isamaru ~ O-Kagachi; me exile Isamaru, Hound of Konda; me hand 6; me life 14
+On Thin Ice; me field Snow-Covered Forest; foe field Hill Giant; do > Snow ~ Hill; foe exile Hill Giant
+Demonic Taskmaster; me field Demonic Taskmaster + Hill Giant; to foe main; to main; me grave Hill Giant; me field Demonic Taskmaster
+Demonic Taskmaster; me field Demonic Taskmaster; to foe main; to main; me field Demonic Taskmaster
+Hostile Desert; me field Hostile Desert; me grave Forest; do {2}; Hostile Desert is 3/4; Hostile Desert is Land; attack; foe life 17; me exile Forest
+Sphinx Ambassador; me field Sphinx Ambassador; foe lib Serra Angel; attack ~ Serra; foe life 15
+Thought Reflection; me field Thought Reflection*2; me hand Divination; do Divination; me hand 8
+Totentanz, Swarm Piper; me field Totentanz, Swarm Piper + Hill Giant; me hand Murder*2; do Murder > Hill; me tokens 1; do Murder > Totentanz; me tokens 2
+Necrosynthesis; me field Hill Giant; foe field Grizzly Bears; me lib Serra Angel; me hand Necrosynthesis + Murder*2; do Necrosynthesis > Hill; do Murder > Grizzly; Hill Giant is 4/4; do Murder > Hill ~ Serra; me hand Serra Angel
+Eternity Vessel; me hand Eternity Vessel + Shock + Forest; do Eternity; Eternity Vessel counters CHARGE 20; do Shock > Ann; me life 18; do Forest ~ Yes; me life 20
+Saheeli, Filigree Master; me field Saheeli, Filigree Master + Bonesplitter; do [+1] ~ Bonesplitter; me hand 1; Bonesplitter tapped
+Saheeli, Filigree Master; me field Saheeli, Filigree Master; do [−2]; me tokens 2; attack; foe life 18
+Saheeli, Filigree Master; me field Saheeli, Filigree Master + Ornithopter; do [+1]; to foe main; to main; do [−4]; Ornithopter is 1/3
+Frenzied Goblin; me field Frenzied Goblin; foe field Hill Giant; clash ~ Hill ~ Yes; foe life 19
+Gaddock Teeg; me field Gaddock Teeg; me hand Craw Wurm + Hurricane + Shock + Sphinx's Revelation; can Craw; cannot Hurricane; can Shock; cannot Sphinx
+ED-E, Lonesome Eyebot; me field ED-E, Lonesome Eyebot; attack; ED-E, Lonesome Eyebot counters QUEST 1; rich; do {2}; me hand 2
+Calamity Bearer; me field Calamity Bearer + Hill Giant; attack; foe life 8
+Null Rod; me field Null Rod + Bonesplitter + Hill Giant; cannot Bonesplitter
+Geistwave; me field Hill Giant; do > Hill; me hand 2
+Geistwave; foe field Hill Giant; do > Hill; me hand 0; foe hand Hill Giant
+Arcane Laboratory; me field Arcane Laboratory; me hand Shock*2; do Shock > Bob; cannot Shock
+Junk Jet; me field Hill Giant; do; me tokens 1; do Equip > Hill; do {3} ~ Junk; Hill Giant is 6/3; me tokens 0
+Eldrazi Repurposer; me hand Eldrazi Repurposer + Murder; do Eldrazi; me tokens 1; do Murder > Repurposer; me tokens 2
+Yorvo, Lord of Garenbrig; me hand Yorvo, Lord of Garenbrig + Craw Wurm + Grizzly Bears; do Yorvo; Yorvo, Lord of Garenbrig is 4/4; do Grizzly; Yorvo, Lord of Garenbrig is 5/5; do Craw; Yorvo, Lord of Garenbrig is 6/6
+Fire Lord Ozai; me field Fire Lord Ozai; foe lib Shock; do {6}; foe exile Shock; do Shock > Bob; foe life 18
+Departed Deckhand; me field Departed Deckhand; foe field Hill Giant; me hand Giant Growth; clash; foe life 18; rich; do Giant Growth > Departed; me grave Departed Deckhand
+Weeping Angel; me field Weeping Angel; foe field Hill Giant; clash; foe field Hill Giant 0; foe lib 16; foe grave Hill Giant 0
+Weeping Angel; me field Weeping Angel; foe hand Hill Giant; to foe main; rich; foe do Hill; Weeping Angel is Artifact
+Stormbreath Dragon; me field Stormbreath Dragon; foe hand Shock*3; do {5}; Stormbreath Dragon is 7/7; foe life 17
+Mirage Mockery; me field Ornithopter + Hill Giant; do > Yes > artifact & nonartifact > Ornithopter > Hill; me tokens 2
+Compost; me field Compost; me hand Murder; foe field Vampire Nighthawk + Hill Giant; foe hand Shock; do Murder > Vampire ~ Yes; me hand 1
+Saheeli, Radiant Creator; me field Saheeli, Radiant Creator; me hand Bonesplitter + Ornithopter*2; do Bonesplitter; do Ornithopter; do Ornithopter; to combat ~ Yes ~ Bonesplitter; me tokens 1; me field Bonesplitter 2
+Valduk, Keeper of the Flame; me field Valduk, Keeper of the Flame + Bonesplitter; do Bonesplitter > Valduk; attack; me tokens 1; foe life 12; to foe main; me tokens 0
+Resolute Archangel; me hand Resolute Archangel + Lightning Bolt; do Lightning > Ann; do Resolute; me life 20
+Clever Conjurer; me field Clever Conjurer + Hill Giant; do {T}: > Hill; Clever Conjurer tapped
+Malcator, Purity Overseer; me hand Malcator, Purity Overseer + Ornithopter*2; do Malcator; me tokens 1; do Ornithopter; do Ornithopter; to foe main; me tokens 2
+Malcator, Purity Overseer; do; to foe main; me tokens 1
+Disa the Restless; me field Disa the Restless; me hand Faithless Looting + Tarmogoyf + Forest; do Faithless ~ Tarmogoyf ~ Forest; me field Tarmogoyf
+Disa the Restless; me field Disa the Restless; attack; me tokens 1; foe life 15
+Power Artifact; poor; me field Mirror Gallery + Bonder's Ornament + Island*4; me hand Power Artifact; do > Bonder; do {4}; me hand 1
+Obliterate; me field Forest + High Noon; foe field Hill Giant + Bonesplitter; do; me grave Forest; me field High Noon; foe grave Hill Giant; foe grave Bonesplitter
+Hyrax Tower Scout; me field Hill Giant; me hand Hyrax Tower Scout; attack; rich; do ~ Hill; Hill Giant untapped
+Swooping Pteranodon; me field Mountain; foe field Hill Giant; do ~ Hill; me field Hill Giant; Hill Giant has Flying; attack; foe life 14; to foe main ~ Mountain; foe grave Hill Giant
+Savage Summoning; me hand Savage Summoning + Hill Giant; to foe main; rich; wait; do Savage; wait; do Hill; Hill Giant is 4/4
+Tatyova, Steward of Tides; me field Tatyova, Steward of Tides + Island*6; me hand Forest; do Forest ~ Forest; Forest is 3/3; Forest has Flying; attack; foe life 14
+Fateful Handoff; me field Serra Angel; do > Serra; me hand 5; foe field Serra Angel
+Glissa, the Traitor; me field Glissa, the Traitor; me grave Bonesplitter; foe field Hill Giant; me hand Murder; do Murder > Hill ~ Bonesplitter ~ Yes; me hand Bonesplitter
+Cartouche of Knowledge; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Flying; me hand 1
+Colossal Rattlewurm; me grave Colossal Rattlewurm; me lib Hostile Desert; do {1}{G} ~ Hostile; me field Hostile Desert; Hostile Desert tapped; me exile Colossal Rattlewurm
+Colossal Rattlewurm; me field Hostile Desert; me hand Colossal Rattlewurm; to foe main; rich; wait; do Colossal; me field Colossal Rattlewurm
+Circle of Flame; me field Circle of Flame; foe field Grizzly Bears + Serra Angel; to foe main; attack; Grizzly Bears damage 1; Serra Angel damage 0
+The Dominion Bracelet; poor; me field The Dominion Bracelet + Hill Giant + Forest*12; do Bracelet > Hill; Hill Giant is 4/4; do 15 > Bob; me exile The Dominion Bracelet
+Slash of Light; me field Bonesplitter + Hill Giant*2; foe field Serra Angel; do > Serra; Serra Angel damage 3
+Unlicensed Disintegration; me field Bonesplitter; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 17
+Unlicensed Disintegration; foe field Bonesplitter + Hill Giant; do > Hill; foe life 20
+Loyal Retainers; me field Loyal Retainers; me grave Isamaru, Hound of Konda; do acrifice > Isamaru; me field Isamaru, Hound of Konda
+Loyal Retainers; me field Loyal Retainers; me grave Isamaru, Hound of Konda; to main2; cannot acrifice
+Denry Klin, Editor in Chief; me hand Denry Klin, Editor in Chief + Hill Giant; do Denry ~ +1/+1; Denry Klin, Editor in Chief is 4/4; do Hill; Hill Giant is 5/5
+Jadelight Spelunker; me lib Forest*2 + Shock; do > 3 ~ Shock ~ Shock; me hand Forest 2; Jadelight Spelunker is 2/2
+Balduvian Rage; me field Hill Giant; me hand Balduvian Rage; to combat; rich; cannot Balduvian
+Candlekeep Inspiration; me field Hill Giant; me grave Shock*3 + Forest; me hand Candlekeep Inspiration; do; Hill Giant is 3/3
+Brenard, Ginger Sculptor; me field Brenard, Ginger Sculptor + Serra Angel; me hand Murder; do Murder > Serra ~ Yes; me tokens 1; Serra Angel is 3/3; Serra Angel is Food; Serra Angel has Flying; me exile Serra Angel
+Trostani Discordant; me field Hill Giant; do; me tokens 2; Hill Giant is 4/4; Soldier Token is 2/2; Soldier Token has Lifelink
+Zhao, the Moon Slayer; me field Zhao, the Moon Slayer; me hand Hostile Desert; do {7}; do Hostile; Hostile Desert tapped; Hostile Desert is Mountain
+Keening Stone; me field Keening Stone; foe grave Shock*3; do {5} > Bob; foe grave Darksteel Relic 3
+Mob Justice; me field Hill Giant*3; do > Bob; foe life 17
+Journey of Discovery; me lib Forest*2; do > No > Search ~ Forest ~ Forest; me hand Forest 2
+Journey of Discovery; me hand Journey of Discovery + Forest*3; do > No > additional; do Forest; do Forest; do Forest; me field Forest 3
+Voice of Resurgence; me field Voice of Resurgence + Hill Giant; me hand Murder; do Murder > Voice; me tokens 1; Elemental Token is 2/2
+Voice of Resurgence; me field Voice of Resurgence; foe hand Shock; rich; wait; foe do Shock > Ann; me tokens 1
+Inspiration from Beyond; me lib Shock + Forest*2; do ~ Shock; me hand Shock; me grave Forest 2; do Inspiration ~ Inspiration; me exile Inspiration from Beyond
+Crashing Tide; me field Merfolk Looter; foe field Hill Giant; me hand Crashing Tide; to foe main; rich; wait; do Crashing > Hill; foe hand Hill Giant
+Crashing Tide; me field Hill Giant; me hand Crashing Tide; to foe main; rich; wait; cannot Crashing
