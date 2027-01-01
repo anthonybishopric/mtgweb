@@ -424,8 +424,8 @@ func init() {
 		it := *rc.it
 		it.Kind, it.Src, it.Def, it.Eff, it.Own, it.Imp, it.Parts, it.rep = "effect", rc.src, a.Def.Key, 1, nil, imp, nil, nil
 		it.X, it.Hue = g.amount(rc, "Count$xPaid"), g.hue(rc)
-		if n := g.picked(rc); len(n.Cards) > 0 || n.Player > 0 || len(n.Vars) > 0 {
-			it.Kept = &Notes{Cards: slices.Clone(n.Cards), Player: n.Player, Vars: n.Vars}
+		if n := g.picked(rc); len(n.Cards) > 0 || n.Player > 0 || len(n.Vars) > 0 || n.Name != "" {
+			it.Kept = &Notes{Cards: slices.Clone(n.Cards), Player: n.Player, Name: n.Name, Vars: n.Vars}
 		}
 		if d, ok := a.P["RememberObjects"]; ok {
 			if it.Own = slices.Clone(g.defined(rc, d)); len(it.Own) == 0 {

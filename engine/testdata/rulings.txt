@@ -12510,3 +12510,96 @@ Lord of Shatterskull Pass; me field Lord of Shatterskull Pass; foe field Craw Wu
 Phylactery Lich; me field Bonesplitter; me hand Phylactery Lich + Naturalize; do Phylactery ~ Bonesplitter; Bonesplitter counters PHYLACTERY 1; Phylactery Lich has Indestructible; do Naturalize > Bonesplitter; me grave Phylactery Lich
 Phylactery Lich; do; me grave Phylactery Lich
 Soul Link; me field Hill Giant; me hand Soul Link + Shock; do Soul > Hill; attack; me life 23; rich; do Shock > Hill; me life 25
+Rites of Spring; me hand Rites of Spring + Shock*2; me lib Forest + Swamp; do ~ Shock ~ Shock ~ Forest ~ Swamp; me hand Forest; me hand Swamp; me grave Shock 2
+Ovinize; foe field Serra Angel; me hand Ovinize + Burst of Strength; do Ovinize > Serra; Serra Angel is 0/1; Serra Angel lacks Flying; do Burst > Serra; Serra Angel is 1/2
+Exhaustion; me hand Exhaustion; foe field Hill Giant + Forest; to foe main; attack; to main; rich; do > Bob; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Burdened Aerialist; me field Hill Giant; do; me tokens 1; do Treasure; Burdened Aerialist has Flying
+Disciple of Deceit; me field Disciple of Deceit; me hand Shock; me lib Ponder + Forest; attack; to foe main; to main ~ Shock ~ Yes ~ Ponder; me hand Ponder; me grave Shock
+Robaran Mercenaries; me field Robaran Mercenaries + Merfolk Looter + Minsc, Beloved Ranger; do Robaran Mercenaries: {X} > 7 > Robaran; Robaran Mercenaries is 7/7; cannot Robaran Mercenaries: {T}
+Gleancrawler; me field Gleancrawler + Hill Giant; me hand Murder; me grave Soul Warden; do Murder > Hill; to end; me hand Hill Giant; me grave Soul Warden
+Wildfire Howl; foe field Hill Giant + Grizzly Bears; do > Yes > Hill; foe grave Hill Giant; foe grave Grizzly Bears; foe hand 1
+Wildfire Howl; foe field Hill Giant + Grizzly Bears; do > No; foe field Hill Giant; foe grave Grizzly Bears; foe hand 0
+Korok, Liberated Rage; me field Korok, Liberated Rage + Hill Giant; attack; foe life 13
+Samite Herbalist; me field Samite Herbalist; me lib Shock; attack ~ Shock; me life 21; me lib 16; foe life 18
+Scion of the Swarm; me field Scion of the Swarm; me hand Chaplain's Blessing; do Chaplain; Scion of the Swarm is 4/4
+Sure-Footed Infiltrator; me field Sure-Footed Infiltrator + Nimrodel Watcher + Changeling Outcast; foe field Hill Giant; do Tap ~ Changeling; attack; me hand 1
+The Neutrinos; me field The Neutrinos + Elvish Visionary; attack ~ Elvish; me hand 1; Elvish Visionary tapped; The Neutrinos is 3/4; foe life 16
+Siege Zombie; me field Siege Zombie; me hand Hill Giant*2; do Hill; do Hill; do Tap; foe life 19; Hill Giant tapped
+Flight of Fancy; me field Hill Giant; do > Hill; me hand 2; Hill Giant has Flying
+Muse Vortex; me lib Forest + Shock + Divination; do > 3 ~ Divination; me hand 3; me hand Shock
+Liminal Hold; foe field Hill Giant; me hand Liminal Hold + Naturalize; do Liminal ~ Hill; foe exile Hill Giant; me life 22; do Naturalize > Liminal; foe field Hill Giant
+Thought Sponge; me hand Thought Sponge + Murder; to foe upkeep; to foe main; rich; wait; do Thought; Thought Sponge is 2/2; wait; do Murder > Thought; me hand 2
+Bewildering Blizzard; foe field Hill Giant; me field Soul Warden; do; me hand 3; Hill Giant is 0/3; Soul Warden is 1/1
+Balduvian Trading Post; me field Mountain; do ~ Mountain; me grave Mountain; me field Balduvian Trading Post
+Balduvian Trading Post; do; me grave Balduvian Trading Post
+Balduvian Trading Post; poor; me field Balduvian Trading Post; do Balduvian Trading Post: Add; me pool RC
+Expose to Daylight; foe field Bonesplitter; me lib Shock; do > Bonesplitter ~ Shock; foe grave Bonesplitter; me lib 16
+Aspect of Lamprey; me field Hill Giant; foe hand Shock*3; do > Hill ~ Bob; foe hand 1; attack; me life 23
+Angelic Shield; me field Angelic Shield + Soul Warden; foe field Hill Giant; Soul Warden is 1/2; do Sacrifice > Hill; foe hand Hill Giant; Soul Warden is 1/1
+Wheel of Torture; me field Wheel of Torture; foe hand Shock; to foe main; foe life 18
+Entourage of Trest; do; to end; me hand 1
+Goblin Razerunners; me field Goblin Razerunners + Forest*2; do {1}{R} ~ Forest; Goblin Razerunners is 4/5; to end ~ Yes ~ Bob; foe life 19
+Moonlace; foe field Serra Angel; me hand Moonlace + Ultimate Price; do Moonlace > Serra; cannot Ultimate Price > Serra; to foe main
+Mirran Safehouse; poor; me field Mirran Safehouse; foe grave Forest; do Mirran Safehouse: Add; me pool G
+Grozoth; me field Grozoth; me lib Grozoth*2; me hand Grozoth; do ~ Grozoth ~ Grozoth; me hand Grozoth 2
+Grozoth; me field Grozoth; Grozoth has Defender; do {4}; Grozoth lacks Defender; attack; foe life 11
+Lunar Hatchling; me hand Lunar Hatchling; me lib Forest; do Lunar Hatchling: ~ Forest; me hand Forest; me grave Lunar Hatchling
+Lunar Hatchling; me field Forest; me grave Lunar Hatchling + Shock*5; do ~ Forest ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock; me field Lunar Hatchling; me exile Forest; me exile Shock 5
+Codecracker Hound; me lib Shock + Ponder; do ~ Shock; me hand Shock; me grave Ponder
+Codecracker Hound; me lib Shock + Ponder; do (warp ~ Shock; me hand Shock; to end; me exile Codecracker Hound
+Surge Node; me hand Surge Node; me field Bonesplitter; do; do {1} > Bonesplitter; Surge Node counters CHARGE 5; Bonesplitter counters CHARGE 1
+Silent Sentinel; me field Silent Sentinel; me grave Glorious Anthem; attack ~ Glorious ~ Yes; me field Glorious Anthem; foe life 15
+Hunt the Weak; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; me grave Hill Giant; foe grave Craw Wurm
+Frostweb Spider; foe field Frostweb Spider; me field Lantern Kami; clash; Frostweb Spider is 2/4; me grave Lantern Kami
+Gorion, Wise Mentor; me field Gorion, Wise Mentor; me hand Bonecrusher Giant; do Stomp > Bob ~ Bob; foe life 16
+Angelheart Vial; me field Angelheart Vial; foe field Craw Wurm; to foe main; attack ~ Yes; Angelheart Vial counters CHARGE 6; to main; rich; do {2}; me life 16; me hand 2; Angelheart Vial counters CHARGE 2
+Starfleet Academy; poor; me field Starfleet Academy + Llanowar Elves + Hill Giant + Forest*5; do {5} ~ red; me pool RRR
+Kels, Fight Fixer; me field Kels, Fight Fixer + Hill Giant; do {1} ~ Hill ~ Yes; Kels, Fight Fixer has Indestructible; me hand 1
+Enslave; foe field Craw Wurm; do > Craw; me field Craw Wurm; to foe main; to main; foe life 19
+Throne Warden; me field Throne Warden; me hand Entourage of Trest; do Entourage; to end; Throne Warden is 3/3
+Dulcet Sirens; me field Dulcet Sirens; do {U} > Dulcet > Bob
+Oko, the Trickster; me field Oko, the Trickster + Craw Wurm; do [0] > Craw; Oko, the Trickster is 6/4; attack; foe life 8; to foe main; Oko, the Trickster counters LOYALTY 4
+Oko, the Trickster; me field Oko, the Trickster + Hill Giant; do [+1] > Hill; Hill Giant is 5/5
+Torch the Witness; foe field Hill Giant; do > 2 > Hill; foe grave Hill Giant; me tokens 1
+Torch the Witness; foe field Craw Wurm; do > 2 > Craw; foe grave Craw Wurm; me tokens 0
+Ichor Slick; foe field Hill Giant; me hand Ichor Slick; do Ichor Slick: Cycling ~ Ichor ~ Yes ~ Hill; foe grave Hill Giant; me hand 1
+Mesmeric Sliver; foe lib Shock; do ~ Yes ~ Shock; foe lib 16
+Feed the Flames; foe field Craw Wurm; do > Craw; foe exile Craw Wurm
+Prophetic Flamespeaker; me field Prophetic Flamespeaker; me lib Shock*2; attack; foe life 18; me exile Shock 2; rich; do Shock > Bob; foe life 16
+Boundary Lands Ranger; me field Boundary Lands Ranger + Craw Wurm; me hand Shock; to combat ~ Yes ~ Shock; me grave Shock; me hand 1
+Boundary Lands Ranger; me field Boundary Lands Ranger; me hand Shock; to combat ~ Yes ~ Shock; me hand Shock
+Havengul Runebinder; me field Havengul Runebinder + Walking Corpse; me grave Hill Giant; do {2}{U}; me tokens 1; Zombie Token is 3/3; Walking Corpse is 3/3; me exile Hill Giant
+Gideon, the Oathsworn; me field Gideon, the Oathsworn + Hill Giant*2; attack; foe life 12; Hill Giant is 4/4
+Gideon, the Oathsworn; me field Gideon, the Oathsworn; do [+2]; Gideon, the Oathsworn is 5/5; Gideon, the Oathsworn is Soldier; attack; foe life 15
+Sky Hussar; me field Hill Giant + Llanowar Elves; do Llanowar Elves: Add; do Sky; Llanowar Elves untapped
+Skull Rend; foe hand Shock*3; do; foe life 18; foe hand 1
+Infinite Reflection; me field Craw Wurm + Soul Warden; me hand Infinite Reflection + Hill Giant; do Infinite > Craw; Soul Warden is 6/4; do Hill; Hill Giant is 6/4
+Crimson Honor Guard; me field Crimson Honor Guard; to end; me life 16; to foe main; to main; foe life 16
+Recycle; me field Recycle; me hand Forest + Shock; do Forest; me hand 2; do Shock > Bob; me hand 2
+Mercurial Pretender; me field Hill Giant; do ~ Yes ~ Hill; Mercurial Pretender is 3/3; do {2}{U}{U}; me hand Mercurial Pretender
+Samut, the Tested; me field Samut, the Tested + Hill Giant; do [+1] > Hill; attack; foe life 14
+Samut, the Tested; me field Samut, the Tested; do [−2] > Bob; foe life 18
+Skaab Ruinator; me grave Skaab Ruinator + Hill Giant*3; do ~ Hill ~ Hill ~ Hill; me field Skaab Ruinator; me exile Hill Giant 3
+Skaab Ruinator; me grave Hill Giant*2; cannot Skaab
+Hedonist's Trove; foe grave Shock*2 + Forest; do ~ Bob; foe exile Shock 2; do Shock > Bob; foe life 18; do Forest; me field Forest; cannot Shock
+Nascent Metamorph; me field Nascent Metamorph; foe lib Craw Wurm + Shock; attack; foe life 14; to foe main; Nascent Metamorph is 1/1
+Grim Feast; me field Grim Feast; foe field Craw Wurm; me hand Murder; do Murder > Craw; me life 24; to foe main; to main; me life 23
+Skullcage; me field Skullcage; foe hand Shock*3; to foe main; foe life 20
+Skullcage; me field Skullcage; foe hand Shock*2; to foe main; foe life 18
+Proft, Consulting Detective; me field Proft, Consulting Detective; me hand Consider; do Consider ~ Darksteel ~ Yes; Proft, Consulting Detective is 3/3; me hand 2
+Medomai's Prophecy; me hand Medomai's Prophecy + Shock; me lib Shock; do; to foe main; to main ~ Shock; to foe main; to main; rich; do Shock > Bob; me hand 4
+Intermediate Chirography; do; me tokens 1; Inkling Token is 2/1; Inkling Token has Flying
+Obsidian Fireheart; me field Obsidian Fireheart; foe field Forest; do {1}{R}{R} > Forest; Forest counters BLAZE 1; to foe main; foe life 19
+Unwilling Vessel; me field Unwilling Vessel; me hand Glorious Anthem + Murder; do Glorious; Unwilling Vessel counters POSSESSION 1; do Murder > Unwilling; me tokens 1; Spirit Token is 2/2
+Fiend of the Shadows; me field Fiend of the Shadows; foe hand Shock; attack; foe exile Shock; rich; do Shock > Bob; foe life 15
+Alpha Brawl; foe field Craw Wurm + Hill Giant*2; do > Craw; foe grave Hill Giant 2; foe grave Craw Wurm
+Covetous Urge; foe hand Shock; do > Bob ~ Shock; foe exile Shock; do Shock > Bob; foe life 18
+Dreadwaters; me field Forest*4; do > Bob; foe grave Darksteel Relic 4
+Ray of Command; foe field Hill Giant; do > Hill; attack; foe life 17; to foe main; foe field Hill Giant
+Bathe in Light; me field Hill Giant + Goblin Piker + Soul Warden; me hand Bathe in Light + Shock*2; do Bathe > Hill ~ red; cannot Shock > Goblin; do Shock > Soul
+Select for Inspection; me field Hill Giant; cannot Select
+Monk of the Open Hand; me field Monk of the Open Hand; me hand Shock*3; do Shock > Bob; Monk of the Open Hand is 1/1; do Shock > Bob; Monk of the Open Hand is 2/2; do Shock > Bob; Monk of the Open Hand is 2/2
+Springjack Shepherd; me field Serra Angel; do; me tokens 3
+Orcish Farmer; me field Orcish Farmer; foe field Forest; do {T} > Forest; Forest is Swamp; to foe main; Forest is Forest
+Mana Vapors; foe field Forest; do > Bob; foe field Forest
+Misstep; me hand Misstep; foe field Hill Giant; to foe main; attack; to main; rich; do > Bob; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped

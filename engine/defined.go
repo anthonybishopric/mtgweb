@@ -651,6 +651,14 @@ func (g *Game) picked(rc *rctx) *Notes {
 	return rc.it.Kept
 }
 
+// nameChosen is the card name that was chosen, for an effect as it began.
+func (g *Game) nameChosen(rc *rctx) string {
+	if rc.it != nil && rc.it.Kept != nil && rc.it.Kept.Name != "" {
+		return rc.it.Kept.Name
+	}
+	return g.notes(rc.src).Name
+}
+
 // note returns a card's notes to be changed. A card that has left keeps its last ones.
 func (g *Game) note(r Ref) *Notes {
 	n := *g.notes(r)

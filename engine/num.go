@@ -63,7 +63,7 @@ func (g *Game) amount(rc *rctx, s string) int {
 	if err != nil {
 		if d := g.rcDef(rc); d.vars[s] {
 			vars := g.notes(rc.src).Vars
-			if _, ok := vars[s]; rc.it != nil && rc.it.Kept != nil && (!ok || rc.it.Kind != "trigger") {
+			if _, ok := vars[s]; rc.it != nil && rc.it.Kept != nil && rc.it.Kept.Vars != nil && (!ok || rc.it.Kind != "trigger") {
 				vars = rc.it.Kept.Vars
 			}
 			if v, ok := vars[s]; ok {

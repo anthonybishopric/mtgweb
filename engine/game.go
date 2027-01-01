@@ -692,6 +692,9 @@ func (g *Game) beginPhase() {
 			return e.KW&SkipUntap != 0 && s.Cards[e.Ref.I].Ctrl == s.Active || e.Until == "nextuntap" && e.By == s.Active
 		})
 		s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == "nextuntap" && l.Item.Ctrl == s.Active })
+		if !skip { // what waited for this step is over
+			g.trigger(Event{Mode: "Phase", Player: s.Active, Phase: Untap})
+		}
 		g.event(Event{Mode: "Turn", Player: s.Active, N: s.Turn})
 	case Upkeep:
 		if s.Holder == s.Active+1 {
