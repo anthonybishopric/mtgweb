@@ -12603,3 +12603,81 @@ Springjack Shepherd; me field Serra Angel; do; me tokens 3
 Orcish Farmer; me field Orcish Farmer; foe field Forest; do {T} > Forest; Forest is Swamp; to foe main; Forest is Forest
 Mana Vapors; foe field Forest; do > Bob; foe field Forest
 Misstep; me hand Misstep; foe field Hill Giant; to foe main; attack; to main; rich; do > Bob; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Geth's Verdict; foe field Hill Giant; do > Bob; foe grave Hill Giant; foe life 19
+Geth's Verdict; do > Bob; foe life 19
+Surtland Elementalist; me hand Surtland Elementalist + Hill Giant; do > eveal ~ Hill; me field Surtland Elementalist
+Surtland Elementalist; me field Surtland Elementalist; me hand Shock; attack ~ Shock ~ Bob; foe life 10
+Moment of Triumph; me field Hill Giant; do > Hill; Hill Giant is 5/5; me life 22
+Copy Catchers; me field Copy Catchers; me hand Consider; do Consider ~ Darksteel ~ Yes; me tokens 1; Copy Catchers is 2/1
+Undying Rage; me field Hill Giant; me hand Undying Rage + Murder; do Undying > Hill; Hill Giant is 5/5; do Murder > Hill; me hand Undying Rage
+Briarbridge Patrol; me field Briarbridge Patrol; foe field Siege Mastodon; clash; me tokens 1
+Briarbridge Patrol; me field Briarbridge Patrol; me hand Thraben Inspector*3 + Craw Wurm; do Thraben; do Thraben; do Thraben; do Clue; do Clue; do Clue; to end ~ Craw; me field Craw Wurm
+Adipose Offspring; me field Siege Mastodon; do (emerge ~ Siege; me tokens 5; Alien Token is 2/2
+Adipose Offspring; do; me tokens 1
+Hidetsugu's Second Rite; me hand Hidetsugu's Second Rite; do > Bob; foe life 20
+Hidetsugu's Second Rite; me hand Hidetsugu's Second Rite + Urza's Rage; do Urza > Yes > Bob; do Hidetsugu > Bob; me won
+Drag Under; foe field Hill Giant; do > Hill; foe hand Hill Giant; me hand 1
+Inordinate Rage; me field Hill Giant; me lib Shock; do > Hill ~ Shock; Hill Giant is 6/5; me lib 16
+Sandworm; foe field Wasteland; foe lib Forest; do ~ Wasteland ~ Yes ~ Forest; foe grave Wasteland; foe field Forest; Forest tapped; attack; foe life 15
+Warcry Phoenix; me grave Warcry Phoenix; me field Hill Giant*3 + Mountain*3; attack ~ Yes; me field Warcry Phoenix; foe life 9
+Divine Gambit; foe field Hill Giant; foe hand Craw Wurm; do > Hill ~ Craw; foe exile Hill Giant; foe field Craw Wurm
+Cryptic Serpent; poor; me grave Shock*5; me field Island*2; do; me field Cryptic Serpent
+Cathedral Membrane; foe field Cathedral Membrane; me field Hill Giant; clash; foe grave Cathedral Membrane; me grave Hill Giant
+Orim's Prayer; me field Orim's Prayer; foe field Hill Giant*2; to foe main; attack; me life 16
+Serrated Arrows; foe field Hill Giant; me hand Serrated Arrows; do; do {T} > Hill; Hill Giant is 2/2; Serrated Arrows counters ARROWHEAD 2; to foe main; to main; do {T} > Hill; to foe main; to main; do {T} > Hill; foe grave Hill Giant; to foe main; to main; me grave Serrated Arrows
+Overflow Submatrix; me field Overflow Submatrix; me grave Ornithopter*2; do Ornithopter; Ornithopter counters FINALITY 1; cannot Ornithopter
+Moonveil Regent; me field Moonveil Regent; me hand Lightning Helix + Forest*3; do Lightning > Bob ~ Yes; me hand 2; me grave Forest 3
+Moonveil Regent; me field Moonveil Regent + Serra Angel; me hand Murder; do Murder > Moonveil ~ No ~ Bob; foe life 19
+Icehide Troll; me field Icehide Troll + Snow-Covered Forest*2; do {S}{S}; Icehide Troll is 4/3; Icehide Troll tapped; Icehide Troll has Indestructible
+Old Fat Spider; me field Old Fat Spider; foe hand Shock; to foe main; rich; foe do Shock > Old; me hand 1
+Old Fat Spider; me field Old Fat Spider; foe field Goblin Piker; attack; foe life 14
+Curse of the Werefox; me field Hill Giant; foe field Siege Mastodon; do > Hill ~ Siege; Hill Giant is 4/4; Siege Mastodon damage 4; Hill Giant damage 3
+Nefarox, Overlord of Grixis; me field Nefarox, Overlord of Grixis; foe field Hill Giant; attack; foe grave Hill Giant; foe life 14
+Dovin, Architect of Law; me field Dovin, Architect of Law; do [+1]; me life 22; me hand 1
+Dovin, Architect of Law; me field Dovin, Architect of Law; foe field Hill Giant; do [−1] > Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Pathmaker Initiate; me field Pathmaker Initiate + Goblin Piker; foe field Hill Giant; do {T} > Goblin; attack; foe life 18
+The Archimandrite; me field The Archimandrite; me hand Shock*5; to foe main; to main; me life 21; The Archimandrite is 1/5
+The Archimandrite; me field The Archimandrite + Merfolk Looter; me hand Chaplain's Blessing; do Chaplain; The Archimandrite is 5/5; The Archimandrite has Vigilance; Merfolk Looter is 1/1
+Tormentor's Helm; me field Tormentor's Helm + Hill Giant; foe field Siege Mastodon; do Tormentor's Helm: Equip > Hill; Hill Giant is 4/4; clash; foe life 19
+Goddric, Cloaked Reveler; me field Goddric, Cloaked Reveler; me hand Ornithopter*2; do Ornithopter; Goddric, Cloaked Reveler is 3/3; do Ornithopter; Goddric, Cloaked Reveler is 4/4; Goddric, Cloaked Reveler has Flying; do {R}; Goddric, Cloaked Reveler is 5/4; to foe main; Goddric, Cloaked Reveler is 3/3
+Fungal Colossus; poor; me field Forest + Swamp + Island + Mountain; do; me field Fungal Colossus
+Consider the Prime Directive; foe field Hill Giant; do > Observe > Hill; Hill Giant tapped; Hill Giant counters STUN 1; me hand 1
+Consider the Prime Directive; foe hand Shock; to foe upkeep; to foe main; rich; foe push Shock > Ann; wait; do > Interfere > Shock ~ No; me life 20
+Xiahou Dun, the One-Eyed; me field Xiahou Dun, the One-Eyed; me grave Murder; do Sacrifice > Murder; me hand Murder; me grave Xiahou Dun, the One-Eyed
+Xiahou Dun, the One-Eyed; me field Xiahou Dun, the One-Eyed; me grave Murder; attack; cannot Sacrifice
+Descendant of Storms; me field Descendant of Storms + Plains*2; attack ~ Yes ~ counter; Descendant of Storms is 3/2
+Gaea's Revenge; me field Gaea's Revenge; me hand Murder + Burst of Strength; cannot Murder > Gaea; do Burst > Gaea; Gaea's Revenge is 9/6
+Doomed Artisan; me field Doomed Artisan; to end; me tokens 1; Sculpture Token is 1/1; to foe main; to main; to end; me tokens 2; Sculpture Token is 2/2
+Magma Spray; foe field Grizzly Bears; do > Grizzly; foe exile Grizzly Bears
+Snag; poor; me hand Snag + Forest; do (for ~ Forest; me grave Snag; me grave Forest
+Rebuild the City; me field Wasteland; do > Wasteland; me tokens 3; me field Wasteland 4
+Inner Demon; me field Hill Giant; foe field Grizzly Bears; do > Hill; foe grave Grizzly Bears; Hill Giant is 5/5; Hill Giant is Demon; Hill Giant has Flying
+Compel Brutality; me field Hill Giant; foe field Craw Wurm; do > creature > Hill > Craw; Craw Wurm damage 3
+Thought Erasure; foe hand Shock; me lib Ponder; do > Bob ~ Shock ~ Ponder; foe grave Shock; me grave Ponder
+Abandon Reason; me field Hill Giant + Soul Warden; do > Hill & Soul; Hill Giant is 4/3; Soul Warden is 2/1; Soul Warden has First Strike
+Goblin Balloon Brigade; me field Goblin Balloon Brigade; do {R}; Goblin Balloon Brigade has Flying
+Isu the Abominable; me field Isu the Abominable; me lib Snow-Covered Forest; do Snow ~ Yes; me field Snow-Covered Forest; Isu the Abominable is 6/6
+Hour of Eternity; me grave Hill Giant + Elvish Visionary; do > 2 > Hill & Elvish; me tokens 2; Hill Giant is 4/4; Hill Giant is black; Elvish Visionary is 4/4; me hand 1
+Glaring Aegis; me field Hill Giant; foe field Craw Wurm; do > Hill ~ Craw; Hill Giant is 4/6; Craw Wurm tapped
+Mage Hunter; me field Mage Hunter; foe hand Shock; to foe main; rich; foe do Shock > Ann; foe life 19
+Kaima, the Fractured Calm; me field Kaima, the Fractured Calm; foe field Craw Wurm; me hand Divine Favor; do Divine > Craw; to end; Kaima, the Fractured Calm is 4/4; to foe main
+Sparring Construct; me field Sparring Construct + Hill Giant; me hand Murder; do Murder > Sparring ~ Hill; Hill Giant is 4/4
+Destructive Urge; me field Hill Giant; foe field Forest; do > Hill; attack; foe grave Forest; foe life 17
+Colossal Clone Master; me field Forest + Swamp + Forest; foe field Serra Angel; do ~ Yes ~ Serra; Colossal Clone Master is 2/2; Colossal Clone Master has Flying
+Commander's Authority; me field Hill Giant; do > Hill; to foe main; to main; me tokens 1; Human Token is 1/1
+Glimpse the Sun God; foe field Hill Giant + Craw Wurm; me lib Shock; do > 2 > Hill & Craw ~ Shock; Hill Giant tapped; Craw Wurm tapped; me lib 16
+Not Forgotten; foe grave Shock; do > Shock ~ ottom; foe lib 16; me tokens 1
+Screaming Swarm; me field Screaming Swarm + Hill Giant; attack ~ Bob; foe grave Darksteel Relic 2; foe life 13
+Screaming Swarm; me grave Screaming Swarm; do {2}{U}; me lib Screaming Swarm; me lib 16
+Kor Blademaster; me field Kor Blademaster + Goblin Piker + Bonesplitter; do Bonesplitter: Equip > Goblin; Goblin Piker has Double Strike; attack; foe life 10
+Vile Rebirth; foe grave Hill Giant; do > Hill; foe exile Hill Giant; me tokens 1; Zombie Token is 2/2
+Arrogant Outlaw; me hand Arrogant Outlaw + Shock; do Shock > Bob; do Arrogant; foe life 16; me life 22
+Arrogant Outlaw; do; foe life 20
+Culmination of Studies; me lib Forest + Ponder + Shock*2; do > 4; me tokens 1; me hand 1; foe life 18
+Sever the Bloodline; foe field Hill Giant*3 + Craw Wurm; do > Hill; foe exile Hill Giant 3; foe field Craw Wurm
+Nahiri's Wrath; me hand Nahiri's Wrath + Craw Wurm + Hill Giant; foe field Craw Wurm + Siege Mastodon; do > 2 > Craw & Siege ~ Craw ~ Hill; foe grave Craw Wurm; foe grave Siege Mastodon; me hand 0
+Noggle Ransacker; do; me hand 1; foe hand 1
+Frost Trickster; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Elven Bow; do ~ Yes; me tokens 1; Elf Warrior Token is 2/3; Elf Warrior Token has Reach
+Bladewing's Thrall; me grave Bladewing's Thrall; me hand Shivan Dragon; do Shivan ~ Yes; me field Bladewing's Thrall; Bladewing's Thrall has Flying
+Eureka; me hand Eureka + Hill Giant + Craw Wurm; foe hand Serra Angel; do ~ Hill ~ Craw ~ Serra; me field Hill Giant; me field Craw Wurm; foe field Serra Angel
