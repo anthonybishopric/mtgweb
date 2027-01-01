@@ -11902,3 +11902,77 @@ Sorcerer's Wand; me field Sorcerer's Wand + Hill Giant; do Equip > Hill; do Hill
 Sorcerer's Wand; me field Sorcerer's Wand + Snapcaster Mage; do Equip > Snap; do Snapcaster Mage: > Bob; foe life 18
 Retriever Phoenix; me grave Retriever Phoenix; me hand Eyetwitch + Murder; do Eyetwitch; do Murder > Eyetwitch ~ Yes; me field Retriever Phoenix
 Stinkweed Imp; me grave Stinkweed Imp; me hand Opt; do Opt ~ Yes; me hand Stinkweed Imp
+Chief Miles O'Brien; me field Chief Miles O'Brien + Hill Giant; me hand Divination + Burst of Strength; do Burst > Hill; do Divination ~ Hill; Hill Giant counters P1P1 2
+Gather Specimens; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do; to foe main2; me field Hill Giant; foe field Hill Giant 0
+Charging Tuskodon; me field Charging Tuskodon; attack; foe life 12
+Cosmium Confluence; foe field Honor of the Pure + Mirari's Wake + Witch Hunt; do > Destroy > Honor > Destroy > Mirari > Destroy > Witch; foe field 0
+Cosmium Confluence; me lib Hidden Nursery; do > Search > Search > Cave you ~ Hidden; me field Hidden Nursery; Hidden Nursery is 3/3; Hidden Nursery has Haste
+Wasteful Harvest; me lib Hill Giant + Shock*4; do ~ Hill; me hand Hill Giant; me grave Shock 4
+Bhaal, Lord of Murder; me field Bhaal, Lord of Murder + Soul Warden; me hand Murder + Hatred; do Murder > Soul ~ Bhaal; Bhaal, Lord of Murder is 5/5; Bhaal, Lord of Murder lacks Indestructible; do Hatred > 11 > Bhaal; Bhaal, Lord of Murder has Indestructible
+Eat to Extinction; foe field Craw Wurm; me lib Shock; do > Craw ~ Shock; foe exile Craw Wurm; me grave Shock
+Nether Void; me field Nether Void; me hand Shock*2; do Shock > Bob ~ No; foe life 20; do Shock > Bob ~ Yes; foe life 18
+Lockjaw Snapper; me field Lockjaw Snapper + Hill Giant + Craw Wurm; me hand Splendid Agony + Murder; do Splendid > Hill; do Murder > Lockjaw; me grave Hill Giant; Craw Wurm is 6/4
+Shaun & Rebecca, Agents; me lib The Animus; me hand Shaun & Rebecca, Agents; do Shaun ~ The Animus; me field The Animus
+Cast Through Time; me field Cast Through Time; me hand Shock; do Shock > Bob; me exile Shock; foe life 18; to foe main; to main ~ Shock ~ Bob; foe life 16; me grave Shock
+Hei Bai, Spirit of Balance; me field Soul Warden + Hill Giant; me hand Hei Bai, Spirit of Balance + Murder; do Hei Bai ~ Yes ~ Soul; Hei Bai, Spirit of Balance is 5/5; do Murder > Hei Bai ~ Hill; Hill Giant is 5/5
+Collation Trimatrix; me field Collation Trimatrix + Ornithopter*3; do Tap ~ Ornithopter ~ Ornithopter ~ Ornithopter; me hand 1; me life 19
+Plague Mare; foe field Soul Warden + Hill Giant; do; foe grave Soul Warden; Hill Giant is 2/2
+Walker of the Wastes; me field Walker of the Wastes + Wastes*2; Walker of the Wastes is 6/6
+Dubious Delicacy; foe field Hill Giant; do ~ Hill; foe grave Hill Giant
+Dubious Delicacy; me field Dubious Delicacy*2; do gain 3; me life 23; do loses 3 > Bob; foe life 17
+Cinderhaze Wretch; me field Cinderhaze Wretch; foe hand Shock*2; do {T} > Bob; do Put; Cinderhaze Wretch is 2/1; do {T} > Bob; foe hand 0
+Molten Rain; foe field Wasteland + Forest; me hand Molten Rain*2; do > Wasteland; foe life 18; do Molten > Forest; foe life 18; foe field 0
+Journey to Oblivion; poor; me field Plains*3 + Thieves' Guild Enforcer + Elite Vanguard; foe field Hill Giant; cannot Journey
+Journey to Oblivion; poor; me field Plains*2 + Burakos, Party Leader + Thieves' Guild Enforcer + Grizzly Bears + Snapcaster Mage + Ash Zealot; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
+Lifecrafter's Gift; me field Hill Giant + Soul Warden; me hand Lifecrafter's Gift + Burst of Strength; do Burst > Soul; do Lifecrafter > Hill; Hill Giant is 5/5; Soul Warden is 3/3
+Webweaver Changeling; me grave Hill Giant*3; do; me life 25
+Webweaver Changeling; me grave Hill Giant*2; do; me life 20
+Dragonrage; me field Hill Giant*2; me hand Dragonrage; to combat; do; me field Hill Giant 2
+Answered Prayers; me field Answered Prayers; me hand Hill Giant; do Hill; me life 21; Answered Prayers is 3/3; Answered Prayers has Flying; attack; foe life 17
+Loam Lion; me field Loam Lion + Forest*2; Loam Lion is 2/3
+Cower in Fear; me field Soul Warden; foe field Hill Giant + Soul Warden; do; foe grave Soul Warden; Hill Giant is 2/2
+Makeshift Binding; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; me life 22
+Starlit Mantle; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Hexproof
+Calamitous Tide; foe field Hill Giant*2; do > Hill & Hill; foe hand Hill Giant 2; me hand 1
+Shattered Wings; foe field Serra Angel; me lib Shock; do > Serra ~ Shock; foe grave Serra Angel; me grave Shock
+Impossible Choice; foe field Hill Giant; do > Destroy > Hill; foe grave Hill Giant; foe tokens 2
+Impossible Choice; do > draw; me hand 2; me life 18; foe life 18
+Banshee's Blade; me field Banshee's Blade + Hill Giant; do Equip > Hill; attack; foe life 17; Banshee's Blade counters CHARGE 1; Hill Giant is 4/4
+Brain Maggot; foe hand Shock + Forest; me hand Brain Maggot + Murder; do Brain ~ Bob ~ Shock; foe exile Shock; do Murder > Brain; foe hand Shock
+Deserter's Disciple; me field Deserter's Disciple + Grizzly Bears + Hill Giant; foe field Hill Giant; do {T} > Grizzly; attack; foe life 15
+Manaplasm; me field Manaplasm; me hand Divination; do Divination; Manaplasm is 4/4
+Dig Up the Body; me lib Hill Giant*2; me field Soul Warden; do > Yes ~ Soul ~ Hill ~ Soul; me hand 2; me grave Darksteel Relic 2
+Swans of Bryn Argoll; me field Swans of Bryn Argoll; me hand Shock; do Shock > Swans; me hand 2; Swans of Bryn Argoll damage 0
+Assassin's Ink; poor; me field Swamp*2 + Ornithopter + Honor of the Pure; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Liliana's Elite; me grave Hill Giant*2 + Forest; me field Liliana's Elite; Liliana's Elite is 3/3
+Witch Hunt; me field Witch Hunt; me hand Chaplain's Blessing; do Chaplain; me life 20; to end; foe field Witch Hunt; to foe main; foe life 16
+The Biblioplex; me field The Biblioplex + Forest*2; me lib Shock; do {2} ~ Yes; me hand Shock; cannot {2}
+Dirtcowl Wurm; me field Dirtcowl Wurm; foe hand Forest; to foe main; foe do Forest; Dirtcowl Wurm is 4/5
+Taster of Wares; foe hand Shock; do ~ Bob ~ Shock; foe exile Shock; do Shock > Bob; foe life 18
+Patrol Signaler; me field Patrol Signaler; cannot {1}{W}; attack; rich; do {1}{W}; me tokens 1; Patrol Signaler untapped
+Truth or Tale; me lib Shock*5; do ~ Shock ~ Shock; me hand Shock; me lib 19
+Forbidding Spirit; foe field Hill Giant; do; to foe main; attack; me life 20
+Darigaaz Reincarnated; me field Darigaaz Reincarnated; me hand Murder; do Murder > Darigaaz; me exile Darigaaz Reincarnated; to foe main; to main; to foe main; to main; me exile Darigaaz Reincarnated; to foe main; to main; me field Darigaaz Reincarnated
+Drowned Rusalka; me field Drowned Rusalka + Soul Warden; me hand Forest; do {U} ~ Soul; me grave Forest; me hand 1
+Angel of Renewal; me field Hill Giant*2; do; me life 23
+Conquering Manticore; foe field Hill Giant; do ~ Hill; attack; foe life 17; to foe main; foe field Hill Giant
+Hold the Gates; me field Hill Giant + Azorius Guildgate*2; do; Hill Giant is 3/5; Hill Giant has Vigilance
+Fathom Feeder; me field Fathom Feeder; attack; foe exile Darksteel Relic; rich; do {3}{U}{B}; me hand 1; foe exile Darksteel Relic 2
+Sinister Concoction; me field Sinister Concoction; me hand Forest; foe field Hill Giant; do {B} > Hill ~ Forest; foe grave Hill Giant; me life 19; me grave Darksteel Relic; me grave Forest; me grave Sinister Concoction
+Stop Cold; foe field Serra Angel; do > Serra; Serra Angel tapped; Serra Angel lacks Flying; to foe main; Serra Angel tapped
+Crystalline Resonance; me field Crystalline Resonance; foe field Hill Giant; me hand Suffocating Fumes; do Suffocating Fumes: Cycling ~ Hill ~ Yes; Crystalline Resonance is 3/3
+Dynacharge; me field Hill Giant; do > Hill; Hill Giant is 5/3
+Dynacharge; me field Hill Giant*2; do (overload; attack; foe life 10
+Vanish into Memory; foe field Hill Giant; do > Hill; me hand 3; foe exile Hill Giant; to foe main; to main ~ Darksteel ~ Darksteel ~ Darksteel; foe field Hill Giant; me hand 1
+Hindervines; me field Hill Giant*2; me hand Hindervines + Burst of Strength; do Burst > Hill; do Hindervines; attack; foe life 16
+Hurl into History; foe hand Hill Giant; me lib Shock; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill ~ Shock ~ Bob; foe grave Hill Giant; foe life 18
+Trap Essence; me field Soul Warden; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill > Soul; foe grave Hill Giant; Soul Warden is 3/3
+Amass the Components; me hand Amass the Components + Forest; do ~ Forest; me hand 3; me lib Forest
+Unyielding Gatekeeper; foe field Hill Giant; do (face down); do Turn ~ Hill; foe exile Hill Giant; foe tokens 1
+Crater's Claws; me field Craw Wurm; do > 3 > Bob; foe life 15
+Crater's Claws; do > 3 > Bob; foe life 17
+Cuombajj Witches; me field Cuombajj Witches; do {T} > Bob ~ Ann; foe life 19; me life 19
+Javelin of Lightning; me field Hill Giant; do ~ Hill; Hill Giant is 5/3; Hill Giant has First Strike; to foe main; Hill Giant is 3/3
+Outmuscle; poor; me field Hill Giant + Forest*4; foe field Hill Giant; do > Hill > Hill; Hill Giant is 4/4; Hill Giant has Indestructible; foe grave Hill Giant
+Commander Spock; me lib Forest; do ~ Forest ~ Yes; me field Forest; Forest tapped; me hand 0
+Commander Spock; me lib Craw Wurm; do; me hand Craw Wurm
