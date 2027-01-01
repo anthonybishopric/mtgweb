@@ -9290,3 +9290,91 @@ Silver Scrutiny; do > 2; me hand 2
 Harsh Mentor; me field Harsh Mentor; foe field Evolving Wilds + Hill Giant; to foe main; foe do Evolving; foe life 18
 Herald of Anafenza; me field Herald of Anafenza; do {2}{W}; me tokens 1; Herald of Anafenza is 2/3
 Kurkesh, Onakke Ancient; me field Kurkesh, Onakke Ancient; me hand Implement of Improvement; do Implement; do {W} ~ Yes; me life 24
+Eldrazi Linebreaker; me field Eldrazi Linebreaker; to combat; Eldrazi Linebreaker is 4/3; Eldrazi Linebreaker has Haste; attack; foe life 16
+Lucky Clover; me field Lucky Clover; foe field Hill Giant*2; me hand Bonecrusher Giant; do Stomp > Hill ~ No; foe life 20; foe field Hill Giant 1; foe grave Hill Giant
+Nikya of the Old Ways; poor; me field Nikya of the Old Ways + Forest; me hand Shock + Grizzly Bears; cannot Shock; do Grizzly; me field Grizzly Bears
+Eject; foe field Hill Giant; do > Hill; foe hand Hill Giant; me hand 1
+Thief of Blood; me field Ajani Goldmane + Chandra, Fire Artisan; me hand Thief of Blood; do ~ Bob; Thief of Blood is 9/9; me field Ajani Goldmane 0; foe life 16
+Clan Defiance; foe field Serra Angel + Hill Giant; do > 4 > with flying & without flying & target player > Serra > Hill > Bob; foe grave Serra Angel; foe grave Hill Giant; foe life 16
+Skirsdag High Priest; me field Skirsdag High Priest + Hill Giant*3; me hand Murder; cannot {T}, tap; do Murder > Hill; do {T}; me tokens 1; Demon Token is 5/5; Demon Token has Flying
+Domri Rade; me field Domri Rade; me lib Hill Giant; do [+1] ~ Yes; me hand Hill Giant
+Domri Rade; me field Domri Rade + Serra Angel; foe field Hill Giant; do [−2] > Serra > Hill; foe grave Hill Giant; Serra Angel damage 3
+Wakestone Gargoyle; me field Wakestone Gargoyle; attack; foe life 20; to main
+Wakestone Gargoyle; me field Wakestone Gargoyle; do {1}{W}; attack; foe life 17
+Rashmi and Ragavan; me field Rashmi and Ragavan; foe lib Shock; me hand Soul Warden; do Soul ~ Bob ~ Shock; me tokens 1; foe exile Shock; do Shock > Bob; foe life 18
+Rashmi and Ragavan; me field Rashmi and Ragavan + Bonesplitter; foe lib Shock; me hand Soul Warden; do Soul ~ Shock ~ Bob; me tokens 1; foe life 18
+Investigator's Journal; foe field Hill Giant*2; me hand Investigator's Journal; do; Investigator's Journal counters SUSPECT 2; do {2}, {T}; me hand 1; Investigator's Journal counters SUSPECT 1
+Whispering Specter; me field Whispering Specter; foe hand Shock*3; attack ~ Yes; foe life 20; foe hand 2; me grave Whispering Specter
+Basalt Ravager; me field Goblin Piker*2; do ~ Bob; foe life 18
+Basalt Ravager; me field Hill Giant*3; do ~ Bob; foe life 16
+Protean Thaumaturge; me field Protean Thaumaturge + Serra Angel; me hand High Noon; do High ~ Serra ~ Yes; Protean Thaumaturge is 4/4; Protean Thaumaturge has Flying
+Zephyr Singer; poor; me field Hill Giant*2 + Island*2; me hand Zephyr Singer; do; Hill Giant counters Flying 1; Hill Giant has Flying
+Lantern Scout; me field Hill Giant; me hand Lantern Scout; do; attack; me life 23; foe life 17
+Sunshot Militia; me field Sunshot Militia + Bonesplitter; do Tap 2; foe life 19; Sunshot Militia tapped; Bonesplitter tapped
+Black Vise; me hand Black Vise; foe hand Shock*6; do ~ Bob; to foe main; foe life 18
+Grave Scrabbler; me hand Grave Scrabbler; me field Rummaging Goblin; me grave Hill Giant; do {T} ~ Grave ~ Hill ~ Yes; me field Grave Scrabbler; me hand Hill Giant
+Grave Scrabbler; me grave Hill Giant; do; me grave Hill Giant
+Harbinger of the Hunt; me field Harbinger of the Hunt; foe field Soul Warden + Suntail Hawk; do {2}{R}; foe grave Soul Warden; do {2}{G}; foe grave Suntail Hawk; Harbinger of the Hunt damage 0
+Tyrant's Choice; foe field Hill Giant; do ~ orture; foe life 16
+Ghost-Spider, Gwen Stacy; me field Ghost-Spider, Gwen Stacy + Hill Giant; attack; foe life 11
+Konda's Banner; me field Konda's Banner + Isamaru, Hound of Konda + Serra Angel + Hill Giant; do Equip > Isamaru; Isamaru, Hound of Konda is 4/4; Serra Angel is 5/5; Hill Giant is 3/3
+Eliminate the Competition; me field Soul Warden*2; foe field Hill Giant + Serra Angel; do > 2 > Hill & Serra ~ Soul ~ Soul; foe grave Hill Giant; foe grave Serra Angel; me grave Soul Warden 2
+Pandemonium; me field Pandemonium; me hand Hill Giant; do Hill ~ Yes ~ Bob; foe life 17
+Oathkeeper, Takeno's Daisho; me field Oathkeeper, Takeno's Daisho + Devoted Retainer; me hand Murder; do Oathkeeper > Devoted; Devoted Retainer is 4/2; do Murder > Devoted; me field Devoted Retainer; Devoted Retainer is 1/1
+Oathkeeper, Takeno's Daisho; me field Oathkeeper, Takeno's Daisho + Hill Giant; me hand Disenchant; do Equip > Hill; do Disenchant > Oathkeeper; me exile Hill Giant
+Rukarumel, Biologist; me field Hill Giant; me hand Rukarumel, Biologist; do ~ Goblin; Hill Giant is Goblin; Hill Giant is Giant
+Channeled Force; foe field Hill Giant; me hand Channeled Force + Shock*3; do > 3 > Ann > Hill ~ Shock ~ Shock ~ Shock; me hand 3; foe grave Hill Giant; me grave Shock 3
+Triskaidekaphobia; me field Triskaidekaphobia; to foe main; to main ~ gains; me life 21; foe life 21
+Druidic Satchel; me field Druidic Satchel; me lib Forest; do {2}; me field Forest
+Druidic Satchel; me field Druidic Satchel; me lib Hill Giant; do {2}; me tokens 1; me lib 16
+Druidic Satchel; me field Druidic Satchel; me lib Shock; do {2}; me life 22
+Brine Elemental; foe field Forest; me field Icy Manipulator; do (face; do {1} > Forest; Forest tapped; do Turn; to foe main; Forest tapped
+Eldrazi Mimic; me field Eldrazi Mimic; me hand Ornithopter + Diamond Lion; do Ornithopter ~ Yes; Eldrazi Mimic is 0/2
+Tolarian Terror; poor; me field Island*3; me grave Shock*4; do; me field Tolarian Terror
+Tangleweave Armor; me commander Serra Angel; me hand Tangleweave Armor; do; me tokens 1; Phyrexian Germ Token is 5/5
+Spawn of Mayhem; me field Spawn of Mayhem; to foe main; to main; me life 19; foe life 19; Spawn of Mayhem is 4/4
+Spawn of Mayhem; me field Spawn of Mayhem + Ebonblade Reaper; attack; me life 10; foe life 7; to foe main; to main; me life 9; Spawn of Mayhem is 5/5
+Tetzimoc, Primal Death; foe field Hill Giant + Serra Angel; do {B}: > Hill; do; foe grave Hill Giant; foe field Serra Angel
+Deadly Cover-Up; me field Hill Giant; foe field Hill Giant; do; me grave Hill Giant; foe grave Hill Giant
+Deadly Cover-Up; me grave Craw Wurm; foe grave Shock; foe hand Shock; foe lib Shock*2; do > Yes ~ Craw ~ Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 4; foe hand 1
+Deathrender; me field Deathrender + Hill Giant; me hand Murder + Serra Angel; do Equip > Hill; do Murder > Hill ~ Serra; me field Serra Angel; Serra Angel is 6/6
+Chandra, Fire Artisan; me field Chandra, Fire Artisan; me lib Shock; do [+1]; do Shock > Chandra ~ Bob; foe life 18; Chandra, Fire Artisan counters LOYALTY 3
+Scion of Darkness; me field Scion of Darkness; foe grave Hill Giant; attack ~ Hill ~ Yes; foe life 14; me field Hill Giant
+Teval, Arbiter of Virtue; poor; me field Teval, Arbiter of Virtue + Forest; me grave Shock*3; me hand Ravenous Slime; do Ravenous; me field Ravenous Slime
+Teval, Arbiter of Virtue; me field Teval, Arbiter of Virtue; me hand Shock; do Shock > Bob; me life 19
+Relic Seeker; me field Relic Seeker; me lib Bonesplitter; attack ~ Yes ~ Bonesplitter; Relic Seeker is 3/3; me hand Bonesplitter
+Fire Servant; me field Fire Servant; me hand Shock; do Shock > Bob; foe life 16
+Shambling Suit; me field Shambling Suit + Bonesplitter + High Noon; Shambling Suit is 3/3
+Leaf-Crowned Elder; me field Leaf-Crowned Elder; me lib Fiendish Panda; to foe main; to main; me field Fiendish Panda 0
+Diamond Lion; poor; me field Diamond Lion; me hand Shock; do Diamond ~ red; me pool RRR; me grave Diamond Lion; me grave Shock
+Ragged Playmate; me field Ragged Playmate + Soul Warden; do {1} > Soul
+Pulse of Murasa; me grave Hill Giant; do > Hill; me hand Hill Giant; me life 26
+Icy Manipulator; me field Icy Manipulator; foe field Hill Giant; do {1} > Hill; Hill Giant tapped
+Karador, Ghost Chieftain; poor; me field Plains + Swamp + Forest + Mountain*3; me grave Grizzly Bears*2; me hand Karador, Ghost Chieftain; do; me field Karador, Ghost Chieftain
+Karador, Ghost Chieftain; me field Karador, Ghost Chieftain; me grave Hill Giant*2; do Hill; me field Hill Giant; cannot Hill
+Extraordinary Journey; foe field Hill Giant; me field Serra Angel; do > 1 ~ Serra; me exile Serra Angel; do Serra; me field Serra Angel; me hand 1
+Invoke Justice; me field Hill Giant; me grave Serra Angel; do > Serra > Ann ~ Hill ~ 4; me field Serra Angel
+Tymaret, Chosen from Death; me field Tymaret, Chosen from Death; foe grave Hill Giant + Shock; Tymaret, Chosen from Death is 2/2; do {1}{B} > Hill & Shock; me life 21; foe exile Shock
+Burning Sun's Avatar; foe field Hill Giant; do ~ Bob ~ Hill; foe life 17; foe grave Hill Giant
+Get a Leg Up; me field Hill Giant*3; do > Hill; Hill Giant is 6/6; Hill Giant has Reach
+Relic Vial; me field Relic Vial + Grave Scrabbler; do {2}; me hand 1; foe life 20
+Relic Vial; me field Relic Vial + Soul Warden; do {2}; me hand 1; foe life 19; me life 21
+Foggy Swamp Visions; foe grave Hill Giant; do > 1 > Hill; me tokens 1; foe exile Hill Giant; to foe main; me tokens 0
+Confiscate; foe field Hill Giant; do > Hill; me field Hill Giant
+Saskia the Unyielding; me field Hill Giant; me hand Saskia the Unyielding; do ~ Bob; attack; foe life 8
+Safe Passage; foe field Hill Giant; me field Soul Warden; me hand Safe Passage; to foe main; rich; wait; do; attack; me life 20
+Expel from Orazca; foe field Hill Giant; do > Hill; foe hand Hill Giant
+Expel from Orazca; me field Forest*10; foe field Hill Giant; do > Hill ~ op; foe lib 16
+Trial of a Time Lord; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
+Friendly Rivalry; me field Hill Giant + Isamaru, Hound of Konda; foe field Craw Wurm; do > Hill > Isamaru > Craw; foe grave Craw Wurm 1
+Sly Instigator; me field Sly Instigator; foe field Hill Giant; do {U} > Hill; to foe main; to main2; Hill Giant tapped; me life 17
+Destructive Revelry; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter; foe life 18
+Atraxa's Skitterfang; me hand Atraxa's Skitterfang; do; to combat ~ Yes ~ lying ~ Atraxa; Atraxa's Skitterfang counters OIL 2; Atraxa's Skitterfang has Flying
+Glitch Interpreter; me lib Forest*2; do; me hand Glitch Interpreter; me lib 15; me grave Forest
+Reservoir Kraken; me field Reservoir Kraken; foe field Hill Giant; to combat ~ Yes; Reservoir Kraken tapped; me tokens 1; Hill Giant tapped
+Foreboding Fruit; poor; me field Swamp*3; do > Ann; me hand 2; me life 18; me tokens 1
+Foreboding Fruit; poor; me field Swamp*2 + Forest; do > Ann; me hand 2; me tokens 0
+Ashiok, Nightmare Weaver; me field Ashiok, Nightmare Weaver; foe lib Grizzly Bears*3; do [+2] > Bob; foe exile Grizzly Bears 3; to foe main; to main; do [−X] > 2 ~ Grizzly; me field Grizzly Bears; Grizzly Bears is Nightmare
+Conclave Evangelist; me field Conclave Evangelist; attack; foe life 16; me tokens 1; me field Conclave Evangelist 2
+Entrancing Melody; foe field Hill Giant + Serra Angel; do > 4 > Hill; me field Hill Giant
+Archpriest of Iona; me field Archpriest of Iona + Merfolk Looter + Elite Vanguard; Archpriest of Iona is 2/2

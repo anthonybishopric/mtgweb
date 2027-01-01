@@ -208,6 +208,17 @@ func init() {
 	})
 	api("EachDamage", "EachToItself NumDmg:num DefinedDamagers:who ValidCards:valid DamageMap", func(g *Game, rc *rctx, a *Ability) {
 		from := g.defined(rc, a.P["DefinedDamagers"])
+		if strings.HasPrefix(a.P["DefinedDamagers"], "Targeted.") { // chosen for the parts before this one
+			for i := range rc.part {
+				x := *rc
+				x.part = i
+				for _, r := range g.defined(&x, a.P["DefinedDamagers"]) {
+					if len(rc.it.Parts[i].Targets) > 0 && !slices.Contains(from, r) {
+						from = append(from, r)
+					}
+				}
+			}
+		}
 		if f, ok := a.P["ValidCards"]; ok {
 			from = g.refs(g.matching(rc, f, Battlefield))
 		}

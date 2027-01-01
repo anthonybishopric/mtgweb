@@ -532,7 +532,15 @@ func (g *Game) trigger(e Event) {
 		if last {
 			ch, ctrl = &c.Last.Chars, c.Last.Ctrl
 		}
-		for _, t := range g.triggers(ch) {
+		ts := g.triggers(ch)
+		if x, ok := g.had[r.I]; ok && !last && e.Mode == "ChangesZone" && e.From == Battlefield && e.Card != nil && e.Card.I == g.hadFor.I && c.Zone == Battlefield {
+			for _, t := range g.triggers(&x) { // it may have had them only thanks to what left
+				if !slices.Contains(ts, t) {
+					ts = append(slices.Clip(ts), t)
+				}
+			}
+		}
+		for _, t := range ts {
 			if t.Mode != e.Mode {
 				continue
 			}
@@ -1166,6 +1174,15 @@ func (g *Game) lift(id int) (from Zone) {
 	case CommandZone:
 		o.Command = remove(o.Command, id)
 	case Battlefield:
+		g.had, g.hadFor = nil, g.ref(id)
+		for _, x := range s.Field {
+			if ch := g.Chars(x); x != id && slices.ContainsFunc(ch.Extra, func(e Grant) bool { return e.K == "T" || e.K == "K" }) {
+				if g.had == nil {
+					g.had = map[int]Chars{}
+				}
+				g.had[x] = *ch
+			}
+		}
 		if c.Last = g.before[id]; c.Last == nil || c.Last.Z != c.Z {
 			c.Last = g.asItIs(id)
 		}

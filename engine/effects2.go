@@ -998,7 +998,7 @@ func upTo(n int) (out []string) {
 // or the number leaves it to the player.
 func (g *Game) removeCounters(rc *rctx, a *Ability) {
 	kind, num := a.P.or("CounterType", "Any"), a.P.or("CounterNum", "1")
-	if a.API == "RemoveCounterAll" {
+	if a.API == "RemoveCounterAll" || kind == "All" {
 		num = a.P.or("CounterNum", "All")
 	}
 	if onPlayers[kind] {

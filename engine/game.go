@@ -97,17 +97,19 @@ type Game struct {
 	now      *Item           // what is resolving
 	owed     *Item           // what is asking for a cost as it resolves
 	owedAt   int             // and which part of it
-	before   map[int]*Last   // what leaves together, as it was before any of it did
-	arrivals *[]Event        // what enters together, while it does
-	asking   *rctx           // the part of a spell or ability that is being chosen for or carried out
-	asked    int             // who made the last choice while it did, plus one
-	bared    map[int]bool    // the cards that it has revealed to both players
-	found    bool            // what is moving was found by searching its owner's library
-	exhumed  bool            // whether that one comes from a graveyard
-	entering int             // the card, plus one, that is about to be on the battlefield
-	excess   map[Ref]int     // damage beyond what was lethal, while an effect wants to know
-	dealt    int             // how much the last damage came to, after everything that changes it
-	sure     bool            // the damage being dealt cannot be prevented
+	had      map[int]Chars   // what had triggers from elsewhere just before hadFor left
+	hadFor   Ref
+	before   map[int]*Last // what leaves together, as it was before any of it did
+	arrivals *[]Event      // what enters together, while it does
+	asking   *rctx         // the part of a spell or ability that is being chosen for or carried out
+	asked    int           // who made the last choice while it did, plus one
+	bared    map[int]bool  // the cards that it has revealed to both players
+	found    bool          // what is moving was found by searching its owner's library
+	exhumed  bool          // whether that one comes from a graveyard
+	entering int           // the card, plus one, that is about to be on the battlefield
+	excess   map[Ref]int   // damage beyond what was lethal, while an effect wants to know
+	dealt    int           // how much the last damage came to, after everything that changes it
+	sure     bool          // the damage being dealt cannot be prevented
 }
 
 type needAnswer struct{}
