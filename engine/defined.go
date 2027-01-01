@@ -448,6 +448,16 @@ func init() {
 			}
 			return nil
 		},
+		"ExiledCards": func(g *Game, rc *rctx) (out []Ref) { // what was exiled as a cost, as the cards in exile that they are now
+			if rc.it != nil {
+				for _, r := range rc.it.Paid {
+					if r.K == "c" && g.S.Cards[r.I].Zone == Exile && g.S.Cards[r.I].Z <= r.Z+1 {
+						out = append(out, g.ref(r.I))
+					}
+				}
+			}
+			return
+		},
 		"TopOfLibrary": func(g *Game, rc *rctx) []Ref {
 			if l := g.S.Players[rc.you].Library; len(l) > 0 {
 				return []Ref{g.ref(l[len(l)-1])}
@@ -544,7 +554,7 @@ func init() {
 		definedNames[n] = f
 	}
 	for alias, n := range map[string]string{"Player.You": "You", "Player.Opponent": "Opponent", "Player.Other": "Opponent", "OpponentYouCtrl": "Opponent", "Each": "Player",
-		"CardSource": "Self", "ExiledCards": "Sacrificed", "EnchantedPlayer": "Enchanted", "TriggeredOriginalController": "TriggeredPlayer", "ExiledWithSource": "ExiledWith", "CorrectedSelf": "Self", "Parent": "Self", "ThisTargetedPlayer": "TargetedPlayer",
+		"CardSource": "Self", "EnchantedPlayer": "Enchanted", "TriggeredOriginalController": "TriggeredPlayer", "ExiledWithSource": "ExiledWith", "CorrectedSelf": "Self", "Parent": "Self", "ThisTargetedPlayer": "TargetedPlayer",
 		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
 		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
 		"EffectSource": "Self", "DirectRemembered": "Remembered", "Exiled": "Sacrificed", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",
@@ -642,7 +652,11 @@ func (g *Game) subjects(rc *rctx, a *Ability, def string) []Ref {
 		}
 		return t
 	}
-	return g.defined(rc, a.P.or("Defined", def))
+	rs := g.defined(rc, a.P.or("Defined", def))
+	if a.P["Defined"] == "ExiledCards" && slices.ContainsFunc(a.Cost.Parts, func(x CostPart) bool { return x.Kind == "CollectEvidence" }) {
+		rs = rs[:min(1, len(rs))] // the evidence, which was exiled after it, isn't meant
+	}
+	return rs
 }
 
 // players is who an effect applies to. If it has targets and also says who does

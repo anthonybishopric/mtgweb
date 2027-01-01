@@ -693,12 +693,13 @@ func (g *Game) changeTypes(x *change) {
 		return
 	}
 	add := g.typeNames(&x.l.rc, p["AddType"])
-	col, paint := parseColors(p["AddColor"]), false
-	if v, ok := p["SetColor"]; ok {
-		col, paint = parseColors(v), true
-		if v == "ChosenColor" {
-			col = g.hue(&x.l.rc)
-		}
+	v, paint := p["SetColor"]
+	if !paint {
+		v = p["AddColor"]
+	}
+	col := parseColors(v)
+	if v == "ChosenColor" {
+		col = g.hue(&x.l.rc)
 	}
 	gone := names(p["RemoveType"])
 	for _, id := range g.affected(x) {
