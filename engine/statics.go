@@ -110,7 +110,7 @@ func (g *Game) anyStatic(mode string, test func(l *live) bool) bool {
 	if !g.fresh {
 		g.recompute()
 	}
-	for i := range g.live {
+	for i := 0; i < len(g.live); i++ { // the list may be rebuilt while test runs
 		l := &g.live[i]
 		if (l.Mode == mode || strings.Contains(l.Mode, ",") && slices.Contains(strings.Split(l.Mode, ","), mode)) && test(l) && g.staticOn(&l.rc, l.P) {
 			return true

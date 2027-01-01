@@ -168,17 +168,22 @@ func (g *Game) blockCount(id int) int {
 
 // toll offers what a player must pay for one of their creatures to attack or block.
 func (g *Game) toll(mode string, p, id int, at Ref) bool {
-	ok := true
+	var costs []string // all of them before any is paid, which may change what there is
 	g.eachStatic(mode, func(l *live) {
-		if ok && (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Target", at) && g.about(l, "Attacker", at) {
+		if (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Target", at) && g.about(l, "Attacker", at) {
 			cost := l.P["Cost"]
 			if _, isVar := g.rcDef(&l.rc).SVars[cost]; isVar {
 				cost = strconv.Itoa(g.amount(&l.rc, cost))
 			}
-			ok = g.offerCost(p, id, cost, g.name(id)+": "+payText(cost)+ternary(mode == "CantAttackUnless", " to attack?", " to block?"))
+			costs = append(costs, cost)
 		}
 	})
-	return ok
+	for _, cost := range costs {
+		if !g.offerCost(p, id, cost, g.name(id)+": "+payText(cost)+ternary(mode == "CantAttackUnless", " to attack?", " to block?")) {
+			return false
+		}
+	}
+	return true
 }
 
 // elsewhere narrows what a creature may attack to what the rules of a table of

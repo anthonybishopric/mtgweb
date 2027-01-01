@@ -17127,3 +17127,82 @@ Avizoa; me field Avizoa; do {0}; Avizoa is 4/4; cannot {0}; attack; foe life 16;
 Magmatic Core; me field Magmatic Core + Forest*3; foe field Soul Warden; to foe main; to main ~ Yes; to end ~ Soul; foe grave Soul Warden
 Bone Mask; me field Bone Mask; foe field Hill Giant; to foe main; wait; rich; do {2} ~ Hill; attack; me life 20; me exile Darksteel Relic 3
 Beetleform Mage; me field Beetleform Mage; do {G}{U}; Beetleform Mage is 4/4; cannot {G}{U}
+Glimmerdust Nap; foe field Hill Giant; me field Icy Manipulator; cannot Glimmerdust > Hill; do Icy Manipulator: > Hill; do Glimmerdust > Hill; to foe main; Hill Giant tapped
+Gustrider Exuberant; me field Gustrider Exuberant + Craw Wurm + Hill Giant; do acrifice; Craw Wurm has Flying; Hill Giant lacks Flying
+Goblin Machinist; me field Goblin Machinist; me lib Craw Wurm + Forest; do {2}{R}; Goblin Machinist is 6/5; me lib 17
+Topple; foe field Hill Giant + Craw Wurm; cannot Topple > Hill; do > Craw; foe exile Craw Wurm
+Char-Rumbler; me field Char-Rumbler; attack; foe life 20
+Char-Rumbler; me field Char-Rumbler; do {R}; do {R}; do {R}; attack; foe life 16
+Kithkin Greatheart; me field Kithkin Greatheart; Kithkin Greatheart is 2/1; Kithkin Greatheart lacks First Strike
+Kithkin Greatheart; me field Kithkin Greatheart + Hill Giant; Kithkin Greatheart is 3/2; Kithkin Greatheart has First Strike
+Floodtide Serpent; me field Floodtide Serpent; attack; foe life 20
+Floodtide Serpent; me field Floodtide Serpent + Glorious Anthem; attack ~ Yes ~ Glorious; me hand Glorious Anthem; foe life 16
+Life Matrix; me field Life Matrix + Hill Giant; me hand Murder; to foe main; to upkeep; rich; do {4} > Hill; to main; rich; do emove; do Murder > Hill; me field Hill Giant; Hill Giant tapped
+Slayer of the Wicked; foe field Walking Corpse; do ~ Walking ~ Yes; foe grave Walking Corpse
+Lobotomy; foe hand Shock + Forest; foe grave Shock; foe lib Shock; do > Bob ~ Shock ~ Shock ~ Shock; foe exile Shock 3; foe hand Forest
+Scarred Vinebreeder; me field Scarred Vinebreeder; me grave Llanowar Elves; do {2}{B}; Scarred Vinebreeder is 4/4; me exile Llanowar Elves
+Barbarian Guides; me field Barbarian Guides + Hill Giant; foe field Snow-Covered Forest + Craw Wurm; do {2}{R} > Hill ~ Forest; clash ~ Hill; foe life 17; to end; me hand Hill Giant
+Lantern Spirit; me field Lantern Spirit; do {U}; me hand Lantern Spirit
+Nimbus Champion; me field Nimbus Champion + Mardu Hordechief + Mardu Warshrieker; foe field Grizzly Bears + Craw Wurm; attack ~ Grizzly ~ Yes; foe hand Grizzly Bears
+Swirling Spriggan; me field Swirling Spriggan; do {GU} > Swirling ~ red ~ blue; Swirling Spriggan is red
+Child of Gaea; me field Child of Gaea; to foe main; to main; me grave Child of Gaea
+Child of Gaea; me field Child of Gaea; me hand Murder; do {1}{G}; do Murder > Child; me field Child of Gaea
+Spirit Shackle; foe field Siege Mastodon; me field Icy Manipulator; do > Siege; do Icy Manipulator: > Siege; Siege Mastodon is 3/3
+Warrior's Honor; me field Hill Giant; do; Hill Giant is 4/4
+Feral Contest; me field Siege Mastodon; foe field Hill Giant; do > Siege > Hill; attack; foe life 20; Siege Mastodon is 4/6; foe grave Hill Giant
+Flowering Field; me field Forest; me hand Flowering Field + Shock; do Flowering > Forest; do {T}: Prevent > Ann; do Shock > Ann; me life 19
+Whirling Catapult; me field Whirling Catapult; foe field Birds of Paradise + Hill Giant; do {2}; foe grave Birds of Paradise; foe life 19; me life 19; me exile Darksteel Relic 2
+Sylvan Echoes; me field Sylvan Echoes; me hand Lash Out; me lib Craw Wurm; foe lib Forest; foe field Hill Giant; do Lash > Hill ~ Yes; me hand 1
+Ali Baba; me field Ali Baba; foe field Wall of Stone + Hill Giant; cannot {R} > Hill; do {R} > Wall; Wall of Stone tapped
+Burning-Tree Bloodscale; me hand Burning-Tree Bloodscale + Shock; do Shock > Bob; do Burning; Burning-Tree Bloodscale is 3/3
+Burning-Tree Bloodscale; me field Burning-Tree Bloodscale; foe field Hill Giant; do {2}{R} > Hill; clash; foe life 18
+Burning-Tree Bloodscale; me field Burning-Tree Bloodscale; foe field Hill Giant; do {2}{G} > Hill; attack; foe life 20
+Supply Caravan; do; me tokens 0
+Supply Caravan; me field Hill Giant; attack; rich; do; me tokens 1
+Infinite Authority; me field Craw Wurm; foe field Birds of Paradise; do > Craw; clash; foe grave Birds of Paradise; to end; Craw Wurm is 6/4
+Infinite Authority; me field Wall of Stone; foe field Hill Giant; do > Wall; to foe main; clash; foe grave Hill Giant; to foe end; Wall of Stone is 1/9
+Grave Servitude; foe field Hill Giant; do > Hill; Hill Giant is 6/2; Hill Giant is black
+Scorch the Fields; foe field Forest + Elite Vanguard; do > Forest; foe grave Forest; foe grave Elite Vanguard
+Mounted Archers; me field Mounted Archers; do {W}; me field Mounted Archers
+Lone Revenant; me field Lone Revenant; me lib Shock; attack ~ Shock; me hand Shock; me lib 15
+Lone Revenant; me field Lone Revenant + Ornithopter; attack; me hand 0
+Windborne Charge; me field Hill Giant + Grizzly Bears; do > Hill & Grizzly; Hill Giant is 5/5; Grizzly Bears has Flying
+Windborne Charge; me field Hill Giant; cannot Windborne
+Fasting; me field Fasting; to foe main; to main ~ Yes; me life 22; me hand 0; Fasting counters HUNGER 1
+Fasting; me field Fasting; to foe main; to main ~ No; me life 20; me grave Fasting
+Wood Elemental; me field Forest*3; do ~ Forest ~ Forest; Wood Elemental is 2/2; me grave Forest 2
+Igneous Elemental; foe field Grizzly Bears; do ~ Grizzly ~ Yes; foe grave Grizzly Bears
+Igneous Elemental; poor; me field Mountain*4; me grave Forest; do ~ No; me field Igneous Elemental
+Cleric of the Forward Order; me field Cleric of the Forward Order; me hand Cleric of the Forward Order; do Cleric; me life 24
+Ember Beast; me field Ember Beast; attack; foe life 20
+Ember Beast; me field Ember Beast + Hill Giant; attack; foe life 14
+Kavu Chameleon; me field Kavu Chameleon; do {G} ~ red; Kavu Chameleon is red
+Samite Censer-Bearer; me field Samite Censer-Bearer + Grizzly Bears; me hand Shock; do {W}; do Shock > Grizzly; Grizzly Bears damage 1
+Aurochs; me field Aurochs*2; attack; foe life 14
+Shadowbane; foe field Walking Corpse; to foe main; wait; rich; do ~ Walking; attack; me life 22
+Shadowbane; foe field Hill Giant; to foe main; wait; rich; do ~ Hill; attack; me life 20
+Haunting Echoes; foe grave Shock + Forest; foe lib Shock*2; do > Bob ~ Shock ~ Shock; foe exile Shock 3; foe grave Forest
+Cyclopean Giant; me field Cyclopean Giant; foe field Forest; me hand Murder; do Murder > Cyclopean ~ Forest; Forest is Swamp; me exile Cyclopean Giant
+Fleshpulper Giant; foe field Grizzly Bears; do ~ Grizzly ~ Yes; foe grave Grizzly Bears
+Labyrinth Minotaur; me field Labyrinth Minotaur; foe field Hill Giant; to foe main; clash; to main; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Phantom Beast; me field Phantom Beast; me hand Burst of Strength; do Burst > Phantom; me grave Phantom Beast
+Sulfur Elemental; me field Sulfur Elemental; foe field Siege Mastodon + Soul Warden; Siege Mastodon is 4/4; foe grave Soul Warden
+Smiting Helix; do > Bob; foe life 17; me life 23; do Smiting > Bob; foe life 14; me life 26; me exile Smiting Helix
+Training Drone; me field Training Drone + Bonesplitter; attack; foe life 20
+Training Drone; me field Training Drone + Bonesplitter; do Equip > Training; attack; foe life 14
+Cocoon; me field Hill Giant; do > Hill; Hill Giant tapped; Cocoon counters PUPA 3; to foe main; to main; Hill Giant tapped; to foe main; to main; to foe main; to main; to foe main; to main; Hill Giant is 4/4; Hill Giant has Flying; me grave Cocoon
+Elder Land Wurm; me field Elder Land Wurm; foe field Hill Giant; Elder Land Wurm has Defender; to foe main; clash; Elder Land Wurm lacks Defender; to main; attack; foe life 15
+Coma Veil; foe field Gilded Lotus; me field Icy Manipulator; do > Gilded; do Icy Manipulator: > Gilded; to foe main; Gilded Lotus tapped
+Ivory Gargoyle; me field Ivory Gargoyle; me hand Murder; do Murder > Ivory; me grave Ivory Gargoyle; to end; me field Ivory Gargoyle; to foe main; to main; me hand 0
+Ivory Gargoyle; me field Ivory Gargoyle; do {4}{W}; me exile Ivory Gargoyle
+Fulgent Distraction; me field Hill Giant + Bonesplitter; foe field Craw Wurm; do Equip > Hill; do > Hill & Craw; Hill Giant is 3/3; Craw Wurm tapped; Hill Giant tapped
+Prying Questions; foe hand Shock; do > Bob; foe life 17; foe hand 0; foe lib 16
+Creakwood Ghoul; me field Creakwood Ghoul; foe grave Shock; do {BG} > Shock; foe exile Shock; me life 21
+Raging Kronch; me field Raging Kronch; attack; foe life 20
+Raging Kronch; me field Raging Kronch + Hill Giant; attack; foe life 13
+Eightfold Maze; foe field Hill Giant; cannot Eightfold > Hill
+Tainted Specter; me field Tainted Specter + Hill Giant; foe hand Shock; do {1}{B} > Bob ~ No; foe grave Shock; foe life 19; me life 19; Hill Giant damage 1
+Tainted Specter; me field Tainted Specter + Hill Giant; foe hand Shock; do {1}{B} > Bob ~ Yes; foe hand 0; foe lib 16; foe life 20
+Horizon Drake; me field Horizon Drake; Horizon Drake has Flying
+Scalding Tongs; me field Scalding Tongs; to foe main; to main ~ Bob; foe life 19
+Scalding Tongs; me field Scalding Tongs; me hand Shock*4; to foe main; to main ~ Bob; foe life 20
