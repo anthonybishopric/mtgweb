@@ -21,9 +21,6 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 	if v, ok := p["ResolvedLimit"]; ok && rc.it != nil && g.S.Cards[rc.src.I].Used["R"+rc.it.TKey+partKey(rc.it)] > g.amount(rc, v) {
 		return false
 	}
-	if f, ok := p["ConditionNotPresent"]; ok && g.countValid(rc, f, Battlefield) > 0 {
-		return false
-	}
 	for _, k := range []string{"ConditionManaSpent", "ConditionManaNotSpent"} {
 		if v, ok := p[k]; ok {
 			m, _ := ParseManaCost(v)
@@ -58,7 +55,9 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 			return false
 		}
 	}
-	if f, ok := p["ConditionPresent"]; ok {
+	f, ok := p["ConditionPresent"]
+	none, not := p["ConditionNotPresent"]
+	if f += none; ok || not {
 		n := 0
 		if d, ok := p["ConditionDefined"]; ok {
 			for _, r := range g.defined(rc, d) {
@@ -81,7 +80,7 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 				}
 			}
 		}
-		if !compare(g, rc, n, p.or("ConditionCompare", "GE1")) {
+		if !compare(g, rc, n, p.or("ConditionCompare", ternary(not, "EQ0", "GE1"))) {
 			return false
 		}
 	}

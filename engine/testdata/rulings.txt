@@ -14915,3 +14915,81 @@ Wirewood Guardian; me lib Taiga; do Wirewood Guardian: ~ Taiga; me hand Taiga
 Prairie Dog; me field Prairie Dog; me hand Burst of Strength; do {4}{W}; do Burst > Prairie; Prairie Dog is 4/4
 Prairie Dog; me field Prairie Dog; to end; Prairie Dog is 3/3
 Necromancer's Magemark; me field Hill Giant; me hand Necromancer's Magemark + Murder; do Necromancer > Hill; Hill Giant is 4/4; do Murder > Hill; me hand Hill Giant; me grave Necromancer's Magemark
+Odylic Wraith; me field Odylic Wraith; foe hand Shock; attack; foe grave Shock
+Consumptive Goo; me field Consumptive Goo; foe field Hill Giant; do {2}{B}{B} > Hill; Hill Giant is 2/2; Consumptive Goo is 2/2; do {2}{B}{B} > Consumptive; Consumptive Goo is 2/2
+Ravenous Gigamole; me lib Hill Giant + Shock*2; do ~ Hill; me hand Hill Giant; Ravenous Gigamole is 2/3
+Ravenous Gigamole; me lib Shock*3; do; me grave Shock 3; Ravenous Gigamole is 3/4
+Doomskar Titan; me field Hill Giant; do; Hill Giant is 4/3; attack; foe life 11
+Crusading Knight; me field Crusading Knight; foe field Swamp*2; Crusading Knight is 4/4
+Aspect of Wolf; me field Hill Giant + Forest*3; do > Hill; Hill Giant is 4/5
+Chaos Imps; do ~ Yes; Chaos Imps is 7/6; Chaos Imps has Trample
+Chaos Imps; do ~ No; Chaos Imps is 6/5; Chaos Imps lacks Trample
+Bottle of Suleiman; me field Bottle of Suleiman; do {1}; me grave Bottle of Suleiman
+Infinite Diversity; me field Hill Giant + Llanowar Elves; me grave Shock; do > Shock ~ Shock ~ Bob; me exile Infinite Diversity; me exile Shock
+Skyrider Patrol; me field Skyrider Patrol + Hill Giant; attack ~ Yes ~ Hill; Hill Giant is 4/4; Hill Giant has Flying
+Uncle Istvan; me field Uncle Istvan + Prodigal Sorcerer; me hand Shock; do Prodigal Sorcerer: > Uncle; Uncle Istvan damage 0; do Shock > Uncle; Uncle Istvan damage 2
+Underworld Rage-Hound; me grave Underworld Rage-Hound + Shock*3; do (escape ~ Shock; Underworld Rage-Hound is 4/2
+Underworld Rage-Hound; foe field Underworld Rage-Hound; to foe main; to foe main2; me life 17
+Gray and Adira, Forever Joined; me field Gray and Adira, Forever Joined + Hill Giant; me hand Shock; do Shock > Bob; attack ~ Hill; foe life 10; to end; me tokens 0
+Loxodon Smiter; me hand Loxodon Smiter; foe hand Mind Rot; to foe main; rich; foe do Mind Rot > Ann; me field Loxodon Smiter
+Wreath of Geists; me field Hill Giant; me grave Grizzly Bears*2; do > Hill; Hill Giant is 5/5
+Lurking Green Dragon; me field Lurking Green Dragon; attack; foe life 20
+Lurking Green Dragon; me field Lurking Green Dragon; foe field Ornithopter; attack; foe life 16
+The Stone Brain; me field The Stone Brain; foe hand Shock*2; foe grave Shock; foe lib Shock; do {2} > Bob ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 4; foe hand 2
+Pouncing Wurm; do > Yes; Pouncing Wurm is 6/6; attack; foe life 14
+Pouncing Wurm; do > No; Pouncing Wurm is 3/3; Pouncing Wurm lacks Haste
+Detonate; foe field Gilded Lotus; do > 5 > Gilded; foe grave Gilded Lotus; foe life 15
+Savage Gorger; me field Savage Gorger; me hand Shock; do Shock > Bob; to end; Savage Gorger is 2/2
+Death Frenzy; foe field Soul Warden + Grizzly Bears + Hill Giant; do; foe grave Soul Warden; foe grave Grizzly Bears; Hill Giant is 1/1; me life 22
+Ephara's Enlightenment; me field Hill Giant; me hand Ephara's Enlightenment + Grizzly Bears; do Ephara > Hill; Hill Giant is 4/4; Hill Giant has Flying; do Grizzly ~ Yes; me hand Ephara's Enlightenment
+Caldera Hellion; foe field Grizzly Bears; do; foe grave Grizzly Bears; me grave Caldera Hellion
+Caldera Hellion; me field Soul Warden; do ~ Soul; me field Caldera Hellion; Caldera Hellion is 4/4
+Burden of Proof; foe field Craw Wurm; do > Craw; Craw Wurm is 1/1
+Monomania; foe hand Shock*2 + Forest; do > Bob ~ Forest; foe hand Forest; foe grave Shock 2
+Masked Bandits; me field Island; do Masked Bandits: > Island; me exile Masked Bandits; can Island: Add {B}/{R}/{G}; do Masked; me field Masked Bandits
+Realm Razer; me field Forest; foe field Island; me hand Realm Razer + Murder; do Realm; me exile Forest; foe exile Island; do Murder > Realm; me field Forest; foe field Island; Forest tapped
+Reap What Is Sown; me field Hill Giant + Soul Warden; do > Hill & Soul; Hill Giant is 4/4; Soul Warden is 2/2
+Mana Chains; foe field Hill Giant; do > Hill; to foe main; foe grave Hill Giant
+Forced Worship; foe field Hill Giant; do > Hill; to foe main; attack; me life 20; to main; rich; do {2}{W}; me hand Forced Worship
+Final Punishment; me hand Final Punishment + Lava Axe; do Lava Axe > Bob; do Final > Bob; foe life 10
+Mu Yanling, Celestial Wind; me field Mu Yanling, Celestial Wind; foe field Craw Wurm; do [+1] > Craw; Craw Wurm is 1/4
+Mu Yanling, Celestial Wind; me field Mu Yanling, Celestial Wind; foe field Craw Wurm + Hill Giant; do [−3] > Craw & Hill; foe hand 2
+Entrancing Lyre; me field Entrancing Lyre; foe field Hill Giant; do {X} > 3 > Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main ~ Entrancing; to foe main; Hill Giant tapped
+Iron Golem; foe field Iron Golem; to foe main; to foe main2; me life 15
+Savior of the Sleeping; me field Savior of the Sleeping + Glorious Anthem; me hand Disenchant; do Disenchant > Glorious; Savior of the Sleeping is 3/4
+Daxos's Torment; do; Daxos's Torment is 5/5; attack; foe life 15; to foe main; Daxos's Torment is Enchantment
+Sonic Assault; foe field Hill Giant; me hand Sonic Assault + Forest; do Sonic > Hill; Hill Giant tapped; foe life 18; do Sonic > Hill ~ Forest; foe life 16; me exile Sonic Assault
+Altar of the Lost; do; Altar of the Lost tapped
+Elemental Expressionist; me field Elemental Expressionist + Hill Giant; me hand Shock*2; do Shock > Bob ~ Hill; do Shock > Hill ~ Elemental; Hill Giant damage 2
+Elemental Expressionist; me field Elemental Expressionist + Hill Giant; me hand Shock + Unsummon; do Shock > Bob ~ Hill; do Unsummon > Hill ~ Elemental; me exile Hill Giant; me tokens 1; Elemental Token is 4/4
+Fires of Victory; me hand Fires of Victory + Shock; foe field Grizzly Bears; do > Yes > Grizzly; foe grave Grizzly Bears; me hand 2
+Polygraph Orb; me lib Shock*2 + Forest*2; do ~ Shock ~ Shock; me hand Shock 2; me grave Forest 2; me life 18
+Polygraph Orb; me field Polygraph Orb; me grave Hill Giant; do {2} ~ Hill; foe life 17; me exile Hill Giant
+Shadow Stinger; me field Shadow Stinger; attack; foe grave Darksteel Relic 3
+Tsabo Tavoc; me field Tsabo Tavoc; foe field Isamaru, Hound of Konda + Hill Giant; cannot {B}{B} > Hill; do {B}{B} > Isamaru; foe grave Isamaru, Hound of Konda
+Gateway Shade; me field Gateway Shade + Golgari Guildgate; do {B}; Gateway Shade is 2/2; do Gateway Shade: Tap; Gateway Shade is 4/4; Golgari Guildgate tapped
+Spin into Myth; foe field Hill Giant; do > Hill ~ Hill; foe lib 16; foe field Hill Giant 0
+Bind the Monster; foe field Hill Giant; do > Hill; Hill Giant tapped; me life 17; to foe main; Hill Giant tapped
+Dwarven Thaumaturgist; me field Dwarven Thaumaturgist; foe field Ogre Resister; do {T} > Ogre; Ogre Resister is 3/4
+Culvert Ambusher; foe field Hill Giant; me field Serra Angel; do ~ Hill; Culvert Ambusher is 4/5
+Facet Reader; me field Facet Reader; me lib Shock; do {1} ~ Shock; me grave Shock; me hand 0
+Dense Canopy; me field Dense Canopy + Hill Giant; foe field Serra Angel; attack; foe life 17
+Indelicate Healer; me field Hill Giant; do; Hill Giant has Lifelink
+Cleric of Chill Depths; foe field Cleric of Chill Depths; me field Hill Giant; clash; to foe main; to main; Hill Giant tapped
+Turn to Slag; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Unwilling Recruit; foe field Hill Giant; do > 2 > Hill; Hill Giant is 5/3; attack; foe life 15
+Mad Prophet; me field Mad Prophet; me hand Shock; do {T} ~ Shock; me grave Shock; me hand 1
+Carnage Interpreter; me hand Carnage Interpreter + Shock*2; do Carnage; me grave Shock 2; me tokens 4; Carnage Interpreter is 5/5; Carnage Interpreter has Menace
+Rotfeaster Maggot; foe grave Craw Wurm; do ~ Craw; foe exile Craw Wurm; me life 24
+Mana Matrix; poor; me field Mana Matrix + Island; me hand Cancel + Shock; cannot Shock
+Mana Matrix; poor; me field Mana Matrix + Plains*1; me hand Glorious Anthem; cannot Glorious
+Mana Matrix; poor; me field Mana Matrix + Plains*2; me hand Ghostly Prison; do Ghostly; me field Ghostly Prison
+Vivid Revival; me grave Lightning Helix + Lightning Angel + Shock; do > Lightning Helix & Lightning Angel; me hand 2; me exile Vivid Revival
+Cathar's Companion; me field Cathar's Companion; me hand Shock; do Shock > Cathar; me field Cathar's Companion; Cathar's Companion has Indestructible
+Puncture Bolt; foe field Hill Giant; do > Hill; Hill Giant is 2/2; Hill Giant damage 1
+Coralhelm Guide; me field Coralhelm Guide; foe field Hill Giant; do {4}{U} > Coralhelm; attack; foe life 18
+Display of Dominance; foe field Propaganda + Glorious Anthem; cannot Display > Destroy > Glorious; do > Destroy > Propaganda; foe grave Propaganda
+Press into Service; foe field Hill Giant; me field Soul Warden; do > Hill & Soul > Hill; me field Hill Giant; attack; foe life 14
+Cerebral Eruption; foe lib Lava Axe; foe field Hill Giant; do > Bob; foe life 15; foe grave Hill Giant; me grave Cerebral Eruption
+Cerebral Eruption; foe lib Forest; do > Bob; foe life 20; me hand Cerebral Eruption
+Fallaji Archaeologist; me lib Forest*3; do; Fallaji Archaeologist is 1/4
