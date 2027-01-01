@@ -4718,7 +4718,7 @@ The Ooze; me field The Ooze + Hill Giant; me hand Battlegrowth*2 + Murder; do Ba
 Amphin Mutineer; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; foe tokens 1; me tokens 0
 Charix, the Raging Isle; me field Charix, the Raging Isle + Island*2; do Charix, the Raging Isle:; Charix, the Raging Isle is 2/15
 Relm's Sketching; foe field Mishra's Factory; do > Mishra; me tokens 1
-Minds Aglow; do ~ 3; me hand 3; foe hand 3
+Minds Aglow; do ~ 3; me hand 6; foe hand 6
 Nylea, Keen-Eyed; me field Nylea, Keen-Eyed; me lib Hill Giant; do Nylea, Keen-Eyed:; me hand Hill Giant
 # Not for generic costs.
 Jegantha, the Wellspring; poor; me field Jegantha, the Wellspring; me hand Hill Giant + Shock; cannot Hill Giant; do Shock > Bob; foe life 18
@@ -10168,3 +10168,89 @@ Thran Weaponry; me field Thran Weaponry + Hill Giant; do {2}; Hill Giant is 5/5;
 Amber Prison; me field Amber Prison; foe field Hill Giant; do {4} > Hill; to foe main; Hill Giant tapped; to main ~ Amber; to foe main; Hill Giant tapped; to main ~ No; to foe main; Hill Giant untapped
 The Blackstaff of Waterdeep; me field The Blackstaff of Waterdeep + Bonesplitter; do {1}{U} > Bonesplitter; Bonesplitter is 4/4; to foe main; to main ~ No; Bonesplitter is Artifact
 Dungeon Geists; foe field Hill Giant; me hand Dungeon Geists + Eyes Everywhere; do Dungeon ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Horrid Shadowspinner; me field Horrid Shadowspinner; attack ~ Yes; me hand 0; me grave Darksteel Relic 2; foe life 18
+March from Velis Vel; me field Mishra's Factory + Hill Giant; do > Hill ~ Assembly
+Soulfire Grand Master; me field Soulfire Grand Master; me hand Shock; do {2}; do Shock > Bob; me life 22; me hand Shock; do Shock > Bob; me grave Shock; foe life 16
+Germinate Recruits; me hand Germinate Recruits + Revitalize; do Revitalize; do Germinate; me tokens 3; Cadet is 2/2
+Impede Momentum; foe field Hill Giant; do > Hill; Hill Giant tapped; Hill Giant counters STUN 3; to foe main; Hill Giant tapped; Hill Giant counters STUN 2
+Raging Battle Mouse; me field Raging Battle Mouse; me hand Soul Warden*2; do Soul; do Soul W; to combat ~ Mouse; Raging Battle Mouse is 3/2
+Raging Battle Mouse; poor; me field Raging Battle Mouse + Mountain*2; me hand Shock + Goblin Piker; do Shock > Bob; do Goblin; me field Goblin Piker
+Eyeblight Massacre; me field Llanowar Elves; foe field Grizzly Bears + Hill Giant; do; me field Llanowar Elves; foe grave Grizzly Bears; Hill Giant is 1/1
+Donatello, Mutant Mechanic; me field Donatello, Mutant Mechanic + Bonesplitter + Hill Giant; me hand Disenchant; do {T} > Bonesplitter; Bonesplitter is 3/3; Bonesplitter is Robot; do Disenchant > Bonesplitter ~ Hill; Hill Giant is 6/6
+Sanguine Sacrament; do > 4; me life 28; me lib 16; me grave 0
+Abominable Treefolk; me field Snow-Covered Forest*2; foe field Hill Giant; do ~ Hill; Abominable Treefolk is 3/3; Hill Giant tapped; to foe main; Hill Giant tapped
+Lorcan, Warlock Collector; me field Lorcan, Warlock Collector; foe field Hill Giant; me hand Murder*2; do Murder > Hill ~ Yes; me life 16; me field Hill Giant; Hill Giant is Warlock; do Murder > Hill; foe exile Hill Giant
+Overcome; me field Hill Giant; do; Hill Giant is 5/5; attack; foe life 15
+Fatal Grudge; me field Hill Giant; foe field Soul Warden + Bonesplitter; do ~ Hill; foe grave Soul Warden; foe field Bonesplitter; me hand 1
+Broken Ambitions; me hand Broken Ambitions; me lib Hill Giant; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Broken > 2 > Lava ~ No; me life 20; foe grave Lava Axe
+Courier Bat; me grave Hill Giant; me hand Courier Bat; do; me grave Hill Giant
+Courier Bat; me grave Hill Giant; me hand Courier Bat + Revitalize; do Revitalize; do Courier ~ Hill; me hand Hill Giant
+Chandra, Heart of Fire; me field Chandra, Heart of Fire; me hand Forest; me lib Shock*3; do [+1] Discard; me grave Forest; me exile Shock 3; do Shock > Bob; foe life 18
+Chandra, Heart of Fire; me field Chandra, Heart of Fire; do deals 2 > Bob; foe life 18
+Bard the Bowman; me field Bard the Bowman + Hill Giant; me hand Divination; do Divination ~ Hill; Hill Giant is 4/4; Hill Giant has Lifelink
+Lava Spike; do > Bob; foe life 17
+Epiphany at the Drownyard; me lib Shock*3; do > 2; me hand 0
+Fresh Start; foe field Serra Angel; do > Serra; Serra Angel is -1/4; Serra Angel lacks Flying
+Sylvia Brightspear; me field Sylvia Brightspear + Shivan Dragon + Hill Giant; Shivan Dragon has Double Strike; Hill Giant lacks Double Strike
+Locust Miser; me field Locust Miser; foe hand Shock*7; to foe main; to main; foe hand 5
+Chandra, Bold Pyromancer; me field Chandra, Bold Pyromancer; do [+1] > Bob; foe life 18
+Chandra, Bold Pyromancer; me field Chandra, Bold Pyromancer; foe field Hill Giant; do [−3] > Hill; foe grave Hill Giant
+Mystic Redaction; me field Mystic Redaction; me hand Faithless Looting; do Faithless; foe grave Darksteel Relic 4
+Blade of Shared Souls; me field Serra Angel; do ~ Serra ~ Yes; me tokens 1; me field Serra Angel
+Blade of Shared Souls; me field Blade of Shared Souls + Serra Angel + Hill Giant; do Equip > Hill ~ Serra ~ Yes; Hill Giant is 4/4; Hill Giant has Flying
+Arm-Mounted Anchor; poor; me field Arm-Mounted Anchor + Hill Giant; do Equip > Hill; Hill Giant is 5/5; Hill Giant has Menace; attack; foe life 15; me hand 0; me grave Darksteel Relic 2
+Lich Lord of Unx; me field Lich Lord of Unx; do {U}{U}{B}{B} > Bob; foe life 19; foe grave Darksteel Relic 1; do {U}{B}, {T}; me tokens 1; do {U}{U}{B}{B} > Bob; foe life 17
+Blood Reckoning; me field Blood Reckoning; foe field Hill Giant*2; to foe main; attack; foe life 18; me life 14
+Ziatora's Envoy; me field Ziatora's Envoy; me lib Lava Axe; attack ~ Lava ~ Yes ~ Bob; foe life 10
+Ziatora's Envoy; me field Ziatora's Envoy; me lib Craw Wurm; attack; foe life 15; me hand Craw Wurm
+The Destined Warrior; me field The Destined Warrior + Hill Giant; to combat; Hill Giant is 4/3; to foe main; Hill Giant is 3/3
+Chandra, Flame's Catalyst; me field Chandra, Flame's Catalyst; do [+1]; foe life 17
+Chandra, Flame's Catalyst; me field Chandra, Flame's Catalyst; me grave Lava Axe; do [−2] > Lava ~ Lava ~ Bob; foe life 15; me exile Lava Axe
+Ferropede; me field Ferropede + Ajani Goldmane; foe field Hill Giant; attack ~ Ajani ~ Yes; foe life 19; Ajani Goldmane counters LOYALTY 3
+Hardlight Containment; me field Bonesplitter; foe field Hill Giant; me hand Hardlight Containment + Disenchant; do Hardlight > Bonesplitter ~ Hill; foe exile Hill Giant; do Disenchant > Hardlight; foe field Hill Giant
+Dead Before Sunrise; me field Prosperous Pirates; foe field Grizzly Bears; do; Prosperous Pirates is 4/4; do {T} > Grizzly; foe grave Grizzly Bears
+Fervent Mastery; me lib Shock*3; do Fervent Mastery ~ Shock ~ Shock ~ Shock; me hand 0; me grave Shock 3
+Jugan, the Rising Star; me field Jugan, the Rising Star + Hill Giant; me hand Murder; do Murder > Jugan ~ Hill ~ Yes; Hill Giant is 8/8
+Forked Bolt; foe field Soul Warden; do > Soul & Bob; foe grave Soul Warden; foe life 19
+Helm of Obedience; me field Helm of Obedience; foe lib Hill Giant + Shock*2; do {X} > 5 > Bob; me field Hill Giant; me grave Helm of Obedience; foe grave Shock 2
+Helm of Obedience; me field Helm of Obedience; foe lib Hill Giant + Shock*3; do {X} > 2 > Bob; foe grave Shock 2; me field Helm of Obedience
+Terravore; me field Terravore; me grave Forest*2; foe grave Island; Terravore is 3/3
+Riku of Two Reflections; me field Riku of Two Reflections; me hand Shock + Hill Giant; do Shock > Bob ~ Yes ~ Bob; foe life 16; do Hill ~ Yes; me tokens 1
+Nicol Bolas; me field Nicol Bolas; foe hand Shock*3; attack; foe life 13; foe hand 0; to foe main; to main ~ No; me grave Nicol Bolas
+Unnerve; foe hand Shock*3; do; foe hand 1
+Clear Shot; me field Hill Giant; foe field Serra Angel; do > Hill > Serra; Hill Giant is 4/4; foe grave Serra Angel
+Face Yourself; foe field Hill Giant*2; do > Bob; me tokens 2; attack; foe life 14; to foe main; me tokens 0
+Boldwyr Heavyweights; foe lib Serra Angel; do ~ Yes ~ Serra; foe field Serra Angel
+In Too Deep; foe field Serra Angel; do > Serra; Serra Angel is Clue; Serra Angel is Artifact; Serra Angel lacks Flying
+Turncoat Kunoichi; foe field Hill Giant; me hand Turncoat Kunoichi + Murder; do Turncoat ~ Hill; foe exile Hill Giant; do Murder > Turncoat; foe field Hill Giant
+Rimefeather Owl; me field Rimefeather Owl + Snow-Covered Island; foe field Hill Giant; Rimefeather Owl is 2/2; do {1}{S} > Hill; Rimefeather Owl is 3/3
+Leonin Vanguard; me field Leonin Vanguard + Hill Giant*2; to combat; Leonin Vanguard is 2/2; me life 21
+Leonin Vanguard; me field Leonin Vanguard + Hill Giant; to combat; Leonin Vanguard is 1/1; me life 20
+Rescue from the Underworld; me field Hill Giant; me grave Serra Angel; do > Serra ~ Hill; me exile Rescue from the Underworld; me grave Hill Giant; to foe main; to main; me field Hill Giant; me field Serra Angel
+Dying Wish; me field Hill Giant; me hand Dying Wish + Murder; do Dying > Hill; do Murder > Hill ~ Bob; foe life 17; me life 23
+Keeper of Keys; me hand Keeper of Keys; foe field Hill Giant; do; to foe main; to main; clash; foe life 16
+Kaya, Orzhov Usurper; me field Kaya, Orzhov Usurper; foe grave Hill Giant + Shock; do [+1] > Hill > Shock; me life 22; foe exile Shock
+Kaya, Orzhov Usurper; me field Kaya, Orzhov Usurper; foe field Soul Warden + Hill Giant; cannot [−1] > Hill; do [−1] > Soul; foe exile Soul Warden
+Celebrate the Harvest; me field Hill Giant*2 + Soul Warden; me lib Forest*3; do ~ Forest ~ Forest; me field Forest 2; Forest tapped
+Soul Foundry; me hand Soul Foundry + Hill Giant; do Soul ~ Hill ~ Yes; me exile Hill Giant; to foe main; to main; rich; do {X}; me tokens 1
+Last Light of Durin's Day; me field Last Light of Durin's Day; me hand Mountain; do Mountain; Last Light of Durin's Day counters QUEST 1
+Slumbering Dragon; me field Slumbering Dragon; foe field Hill Giant*5; to foe main; attack; Slumbering Dragon is 8/8; me life 5; to main; attack; foe life 12
+Slumbering Dragon; me field Slumbering Dragon; attack; foe life 20
+Kellan, Planar Trailblazer; me field Kellan, Planar Trailblazer; me lib Shock; do {1}{R}; Kellan, Planar Trailblazer is Detective; do {2}{R}; Kellan, Planar Trailblazer is 3/2; Kellan, Planar Trailblazer has Double Strike; attack; foe life 14; me exile Shock
+Hydroblast; foe field Hill Giant + Serra Angel; do > permanent > Serra; foe field Serra Angel
+Hydroblast; foe field Hill Giant; do > permanent > Hill; foe grave Hill Giant
+Kaseto, Orochi Archmage; me field Kaseto, Orochi Archmage + Hill Giant; foe field Serra Angel; do {G}{U} > Kaseto; Kaseto, Orochi Archmage is 4/4; do {G}{U} > Hill; Hill Giant is 3/3; attack; foe life 13
+Collected Company; me lib Soul Warden + Grizzly Bears + Serra Angel + Forest*3; do ~ Soul ~ Grizzly; me field Soul Warden; me field Grizzly Bears; me field Serra Angel 0
+Resplendent Marshal; me field Elite Vanguard + Hill Giant; me grave Elite Vanguard; do ~ Yes ~ Elite; Elite Vanguard is 3/2; Hill Giant is 3/3; me exile Elite Vanguard
+Vedalken Plotter; me field Island; foe field Forest; do ~ Island ~ Forest; me field Forest; foe field Island
+Raiding Schemes; me field Raiding Schemes + Raging Goblin*2; me hand Shock; do Shock > Yes > Bob ~ Bob; foe life 16; Raging Goblin tapped
+Endless Whispers; me field Endless Whispers + Hill Giant; me hand Murder; do Murder > Hill ~ Bob; to end; foe field Hill Giant
+Bandage; me field Hill Giant; me hand Bandage + Shock; do Bandage > Hill; me hand 2; do Shock > Hill; Hill Giant damage 1
+Dawnbreak Reclaimer; me field Dawnbreak Reclaimer; me grave Hill Giant; foe grave Soul Warden; to end ~ Soul ~ Hill ~ Yes; me field Hill Giant; foe field Soul Warden
+Colossal Whale; me field Colossal Whale; foe field Serra Angel; attack ~ Serra ~ Yes; foe exile Serra Angel; foe life 15
+Asmoranomardicadaistinaculdacar; me hand Asmoranomardicadaistinaculdacar; me lib The Underworld Cookbook; cannot Asmora
+Asmoranomardicadaistinaculdacar; me hand Asmoranomardicadaistinaculdacar + Faithless Looting; me lib The Underworld Cookbook + Forest*2; do Faithless ~ Forest ~ Forest; do Asmora ~ Yes ~ Underworld; me hand The Underworld Cookbook
+Cradle of Vitality; me field Cradle of Vitality + Hill Giant; me hand Revitalize; do Revitalize ~ Hill ~ Yes; Hill Giant is 6/6
+Twin Bolt; foe field Soul Warden; do > Soul & Bob; foe grave Soul Warden; foe life 19
+Minds Aglow; poor; me field Island*3; foe field Island*2; do ~ 2 ~ 2; me hand 4; foe hand 4
+Collective Voyage; poor; me field Forest*2; foe field Forest*2; me lib Forest*3; foe lib Forest*3; do ~ 1 ~ 2 ~ Forest ~ Forest ~ Forest; me field Forest 4

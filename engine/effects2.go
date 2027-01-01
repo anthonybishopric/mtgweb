@@ -45,7 +45,7 @@ var shorthand = map[string]func(d *CardDef, p Params){
 			p["VarIs"] = "Count$" + x
 		case "CountSVar", "Calculate":
 			n, op, ok := strings.Cut(x, "/")
-			if body, has := d.SVars[n]; has && ok && !strings.Contains(body, "/") && strings.Contains(body, "$") {
+			if body, has := d.SVars[n]; has && ok && !strings.HasPrefix(body, "Number$") && !strings.Contains(body, "/") && strings.Contains(body, "$") {
 				p["VarIs"] = body + "/" + op
 			} else if ok {
 				p["VarIs"] = "SVar$" + x
