@@ -3174,7 +3174,7 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 						k = ternary(k == "Shield", "SHIELD", k)
 						o.counters = map[string]int{k: g.amount(rc, a.P.or("WithCountersAmount", "1"))}
 					}
-					g.enter(id, rc.you, o)
+					g.enter(id, p, o) // whose library it is
 				} else {
 					g.put(id, zoneNames[zone], pos == "-1")
 					if k, ok := a.P["ExileWithCounters"]; ok && g.S.Cards[id].Zone == Exile {

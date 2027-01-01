@@ -6084,3 +6084,8 @@ The Pride of Hull Clade; poor; me field Wall of Stone + Wall of Frost + Forest; 
 The Pride of Hull Clade; me field The Pride of Hull Clade; do The Pride of Hull Clade: > The Pride; attack; foe life 17; me hand 15
 Conspiracy; me field Muscle Sliver + Hill Giant; do ~ Sliver; Hill Giant is 4/4; Hill Giant is Sliver
 Staggering Insight; me field Hill Giant; do > Hill; attack; foe life 16; me life 24; me hand 1
+Chaos Warp; foe field Serra Angel; do > Serra; foe lib 15; me field Darksteel Relic 0; me field Serra Angel 0
+Clear the Land; me lib Forest*2; foe lib Island*3; do; me field Forest 2; foe field Island 3; Island tapped; foe exile Darksteel Relic 2; me exile Darksteel Relic 3
+Gate to the Aether; me field Gate to the Aether; foe lib Hill Giant*2; to foe upkeep; to foe draw ~ Yes ~ Hill; foe field Hill Giant; me field Hill Giant 0
+Guild Feud; me field Guild Feud; me lib Serra Angel; foe lib Hill Giant*2; to foe upkeep; to foe main; to upkeep ~ Hill ~ Serra; to draw ~ Hill ~ Serra; foe grave Hill Giant; me field Serra Angel; Serra Angel damage 3
+Vaevictis Asmadi, the Dire; me field Vaevictis Asmadi, the Dire + Sol Ring; foe field Mind Stone; me lib Forest; foe lib Island; attack ~ Sol ~ Mind; me grave Sol Ring; foe grave Mind Stone; me field Forest; foe field Island; me field Island 0

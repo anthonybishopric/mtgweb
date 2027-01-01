@@ -258,3 +258,31 @@ func TestEachOther(t *testing.T) {
 	to(t, g, g.S.Turn, Main2)
 	lives(t, g, 20, 12, 12, 12)
 }
+
+// What is dug out of a library goes to the player whose library it is (issue 37).
+func TestWhoseLibrary(t *testing.T) {
+	deck := func(land string) []string { return many(20, land) }
+	for _, x := range []struct {
+		on   string
+		land string
+		who  int
+	}{{"Serra Angel", "Plains", 1}, {"Air Elemental", "Island", 2}, {"Hill Giant", "Forest", 0}} {
+		g := rich(round(t, side{hand: []string{"Chaos Warp", "Act of Treason"}, field: []string{"Hill Giant"}, lib: deck("Forest")},
+			side{field: []string{"Serra Angel"}, lib: deck("Plains")}, side{field: []string{"Air Elemental"}, lib: deck("Island")}))
+		if x.who == 2 { // somebody else controls it by then
+			pick(t, g, "Act of Treason", x.on)
+			settle(t, g)
+		}
+		pick(t, g, "Chaos Warp", x.on)
+		settle(t, g)
+		lands := 0
+		for id := range g.S.Cards {
+			c := &g.S.Cards[id]
+			if c.Zone == Battlefield && (c.Def == x.land || c.Def == x.on) { // the card itself may be on top again
+				lands++
+				want(t, "who controls "+c.Def, c.Ctrl, x.who)
+			}
+		}
+		want(t, "what was put onto the battlefield for "+x.on, lands, 1)
+	}
+}
