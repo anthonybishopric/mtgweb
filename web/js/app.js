@@ -13,7 +13,7 @@ import { admin, adminDraft, adminBrew } from './admin.js';
 import { quitGame, quitLobby, quitPod, withQuit } from './quit.js';
 import { duel } from './duel.js';
 import { questLog } from './quests.js';
-import { deckName, overworld, spoils } from './map.js';
+import { deckName, overworld, spoils, unfold } from './map.js';
 import { dungeon } from './dungeon.js';
 import { start, render, go, leave, here } from './router.js';
 
@@ -245,12 +245,12 @@ async function importAdventure({ screen }) {
 async function map({ screen, onLeave }) {
   const box = h('div.whole', null, h('p.loading', null, 'Unfolding the map…'));
   screen(box);
-  const { save } = await api('adventure');
+  const world = await unfold(), { save } = world;
   if (save.duel) { await go('/game/' + save.duel.game, { replace: true, back: '/adventure' }); return; } // it has to be finished first
   if (save.inside?.bout) { await go('/adventure/place/' + save.inside.bout.thing, { replace: true }); return; } // so has a visit to an arena
   const again = () => go('/adventure', { replace: true });
   const to = { onDuel: id => go('/game/' + id, { back: '/adventure' }), onDeck: () => go('/adventure/deck'), onItems: () => go('/adventure/items'), onQuests: () => go('/adventure/quests'), onMenu: () => leave('/') };
-  onLeave(save.inside ? await dungeon(box, { ...to, onWorld: again, onDeck: town => go(town ? '/adventure/town/deck' : '/adventure/deck'), onPlace: id => go('/adventure/place/' + id) }) : await overworld(box, { ...to, onDungeon: again }));
+  onLeave(save.inside ? await dungeon(box, { ...to, onWorld: again, onDeck: town => go(town ? '/adventure/town/deck' : '/adventure/deck'), onPlace: id => go('/adventure/place/' + id) }) : await overworld(box, { ...to, world, onDungeon: again }));
 }
 
 function game({ screen, onLeave }, id) {

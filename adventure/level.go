@@ -145,8 +145,8 @@ func Starts(p *forge.Plane, levels []forge.Level, find func(string) string, land
 // Choice is how somebody wants to begin.
 type Choice struct{ Level, Mode, Color, Hero string }
 
-// New begins an adventure.
-func New(d *Data, k *Kit, seed uint64, c Choice) (*Save, error) {
+// New begins an adventure in a world, which the server keeps if it is not that of Generate.
+func New(d *Data, k *Kit, w *World, seed uint64, c Choice) (*Save, error) {
 	i := slices.IndexFunc(k.Levels, func(l forge.Level) bool { return l.Name == c.Level })
 	j := slices.IndexFunc(k.Starts, func(x Start) bool { return x.Level == c.Level })
 	if i < 0 || j < 0 {
@@ -159,8 +159,8 @@ func New(d *Data, k *Kit, seed uint64, c Choice) (*Save, error) {
 	if !slices.Contains(d.Heroes, c.Hero) {
 		return nil, errors.New("no such hero")
 	}
-	w, l := Generate(d, seed), &k.Levels[i]
-	s := &Save{Seed: seed, Hero: c.Hero, X: w.StartX, Y: w.StartY, Level: levelOf(l), Life: l.StartingLife, Max: l.StartingLife, Gold: l.StartingMoney, Shards: l.StartingShards,
+	l := &k.Levels[i]
+	s := &Save{Seed: seed, Own: w.Forge != 0, Hero: c.Hero, X: w.StartX, Y: w.StartY, Level: levelOf(l), Life: l.StartingLife, Max: l.StartingLife, Gold: l.StartingMoney, Shards: l.StartingShards,
 		Cards: map[string]int{}, Deck: slices.Clone(deck.Deck), Leads: slices.Clone(deck.Leads), Moved: time.Now()}
 	if c.Mode == "Commander" {
 		s.Mode = c.Mode

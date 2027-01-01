@@ -1,6 +1,8 @@
 package server
 
 import (
+	"fmt"
+	"math"
 	"testing"
 
 	"github.com/anthonybishopric/mtgweb/adventure"
@@ -23,6 +25,25 @@ func TestSeveralAdventures(t *testing.T) {
 	begin("Easy")
 	b.must("POST", "/api/adventure/dungeon", map[string]string{"do": "leave"}, nil)
 	b.hush()
+	// The world is of Forge's size, and its map comes only to those who do not have it.
+	var o struct {
+		Save   adventure.Save
+		Size   int
+		Map    []byte
+		Places []adventure.Place
+	}
+	if b.must("GET", "/api/adventure", nil, &o); o.Size != 700 || len(o.Map) != 700*700 || len(o.Places) != 749 || len(o.Save.Roam) == 0 {
+		t.Errorf("a world of %d with %d places", o.Size, len(o.Places))
+	}
+	for _, p := range o.Places {
+		if p.Name == "" {
+			t.Errorf("%s has no name", p.Type)
+		}
+	}
+	o.Map = nil
+	if b.must("GET", fmt.Sprint("/api/adventure?have=", o.Save.Seed), nil, &o); o.Map != nil || len(o.Places) != 749 {
+		t.Error("the map comes again")
+	}
 	// A duel that is not over when the player turns to another adventure.
 	first := now()
 	var d struct{ Out struct{ Game string } }
@@ -30,6 +51,11 @@ func TestSeveralAdventures(t *testing.T) {
 	file := forgetest.Save("s", map[string]any{"name": "Robin", "life": 9, "maxLife": 12, "gold": 1234, "cards": []string{"4 Shock|FDN|[12]"}})
 	if c := b.upload("/api/adventure/bring?keep=1", file, nil); c != 200 {
 		t.Fatalf("status %d", c)
+	}
+	// Without a world of their own, they begin where everybody does, in a large one.
+	o.Map = nil
+	if b.must("GET", "/api/adventure", nil, &o); o.Size != 700 || math.Hypot(o.Save.X-5608, o.Save.Y-5608) > 64 || len(o.Save.Roam) == 0 {
+		t.Errorf("Robin is at %.0f, %.0f in a world of %d", o.Save.X, o.Save.Y, o.Size)
 	}
 	l := list()
 	if len(l) != 2 || l[0].ID != "" || l[0].Name != "Robin" || l[1].Duel != d.Out.Game || l[1].Gold != 500 {

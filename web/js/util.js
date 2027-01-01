@@ -27,7 +27,7 @@ export async function api(path, body) {
   }).catch(e => { throw e.name === 'TimeoutError' ? new Error('the server did not answer, so try again') : e; });
   const out = await res.json().catch(() => ({ error: 'the server sent something unreadable' }));
   if (!res.ok) throw Object.assign(new Error(out.error || 'the request failed'), { status: res.status });
-  if (path === 'adventure') on = String(out.save.seed);
+  if (/^adventure(\?|$)/.test(path)) on = String(out.save.seed);
   return out;
 }
 

@@ -68,9 +68,17 @@ export function deckButton(save, onclick) {
   return h('button.deckname' + (short ? '.short' : ''), { type: 'button', title: `Your decks. You play with ${deckName(save)}`, 'aria-label': `Decks. In use: ${deckName(save)}, ${n} cards`, onclick }, 'Deck', h('small', null, short ? `${deckName(save)} (${n} of ${want})` : deckName(save)));
 }
 
-export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onQuests, onMenu }) {
+let land = {}; // the map that was sent last, and the seed of its adventure
+
+/** The adventure with its map, which is sent only once. */
+export async function unfold() {
+  const w = await api('adventure' + (land.map ? '?have=' + land.seed : ''));
+  if (w.map) land = { seed: w.save.seed, map: w.map }; else w.map = land.map;
+  return w;
+}
+
+export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItems, onQuests, onMenu }) {
   const [art] = await Promise.all([loadTiles(), loadArt()]);
-  const world = await api('adventure');
   const T = world.tile, N = world.size;
   const tiles = Uint8Array.from(atob(world.map), c => c.charCodeAt(0));
   let save = world.save;
@@ -96,7 +104,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onQu
   const LAND = 7, ROAD = 8, SOLID = 16;
   const raw = (x, y) => x < 0 || y < 0 || x >= N || y >= N ? 0 : tiles[y * N + x];
   const at = (x, y) => raw(x, y) & LAND;
-  const walk = (x, y) => { const t = raw(Math.floor(x / T), Math.floor(y / T)); return (t & LAND) !== 0 && !(t & SOLID); };
+  const walk = (x, y) => { const t = raw(Math.floor(x / T), Math.floor(y / T)); return (t & (LAND | ROAD)) !== 0 && !(t & SOLID); };
   let shown = world.places.filter(p => !p.hidden), quests = [], wanted = new Set(), target = null;
 
   // The land never changes, so it is painted once in blocks as they come into view.

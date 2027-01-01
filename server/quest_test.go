@@ -275,7 +275,7 @@ func floorDone(s *adventure.Save) *adventure.Done {
 }
 
 func newQuester(t *testing.T, s *Server, seed uint64) *quester {
-	sv, err := adventure.New(s.world, s.kit, seed, adventure.Choice{Level: "Normal", Mode: "Constructed", Color: "W", Hero: s.world.Heroes[0]})
+	sv, err := adventure.New(s.world, s.kit, adventure.Generate(s.world, seed), seed, adventure.Choice{Level: "Normal", Mode: "Constructed", Color: "W", Hero: s.world.Heroes[0]})
 	if err != nil {
 		t.Fatal(err)
 	}

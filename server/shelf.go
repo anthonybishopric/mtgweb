@@ -74,7 +74,7 @@ func (s *Server) handleShelf(w http.ResponseWriter, r *http.Request, p *store.Pl
 			err = errors.Join(err, e)
 			continue
 		}
-		y := shelfLine{ID: x.ID, Name: v.Name, Hero: v.Hero, Mode: v.Mode, Life: v.Life, Max: v.Max, Gold: v.Gold, Wins: v.Wins, Forge: v.Own, Played: v.Moved}
+		y := shelfLine{ID: x.ID, Name: v.Name, Hero: v.Hero, Mode: v.Mode, Life: v.Life, Max: v.Max, Gold: v.Gold, Wins: v.Wins, Forge: v.Name != "", Played: v.Moved}
 		if v.Level != nil {
 			y.Level = v.Level.Name
 		}

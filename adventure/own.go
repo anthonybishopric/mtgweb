@@ -2,6 +2,8 @@ package adventure
 
 import (
 	"math"
+	"math/rand/v2"
+	"slices"
 	"strings"
 
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
@@ -52,6 +54,27 @@ func FromForge(d *Data, f *forge.World, kinds map[string]string) *World {
 		w.StartX, w.StartY = w.near(float64(w.Size*Tile)/2, float64(w.Size*Tile)/2)
 	}
 	return w
+}
+
+// Name gives the towns of a new world names, each only once as long as there are enough.
+func Name(d *Data, f *forge.World, r *rand.Rand) {
+	left := make([][]string, len(d.Biomes))
+	for i := range f.Places {
+		p := &f.Places[i]
+		if p.Label != "" {
+			continue
+		}
+		b := int(f.Tiles[int((p.Y-12)/Tile)*f.W+int((p.X+p.W/2)/Tile)]&forge.Land) - 1
+		if b < 0 || b >= len(d.Biomes) || len(d.Biomes[b].Towns) == 0 {
+			p.Label = p.Name
+			continue
+		}
+		if len(left[b]) == 0 {
+			left[b] = slices.Clone(d.Biomes[b].Towns)
+			r.Shuffle(len(left[b]), func(i, j int) { left[b][i], left[b][j] = left[b][j], left[b][i] })
+		}
+		p.Label, left[b] = left[b][0], left[b][1:]
+	}
 }
 
 // near is the closest position to x, y where somebody can stand.

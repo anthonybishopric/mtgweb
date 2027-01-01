@@ -22,7 +22,7 @@ func TestStarts(t *testing.T) {
 		}
 		for _, m := range adventure.Modes {
 			for _, c := range adventure.Colors {
-				sv, err := adventure.New(s.world, s.kit, 3, adventure.Choice{Level: x.Level, Mode: m, Color: c, Hero: s.world.Heroes[0]})
+				sv, err := adventure.New(s.world, s.kit, adventure.Generate(s.world, 3), 3, adventure.Choice{Level: x.Level, Mode: m, Color: c, Hero: s.world.Heroes[0]})
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -94,7 +94,7 @@ func TestCommanderAdventure(t *testing.T) {
 // A defeat costs what the level says, and only the last one ends in town.
 func TestDefeat(t *testing.T) {
 	s := newHost(t).s
-	sv, err := adventure.New(s.world, s.kit, 3, adventure.Choice{Level: "Normal", Mode: "Constructed", Color: "R", Hero: s.world.Heroes[0]})
+	sv, err := adventure.New(s.world, s.kit, adventure.Generate(s.world, 3), 3, adventure.Choice{Level: "Normal", Mode: "Constructed", Color: "R", Hero: s.world.Heroes[0]})
 	if err != nil {
 		t.Fatal(err)
 	}

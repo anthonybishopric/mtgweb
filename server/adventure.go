@@ -7,6 +7,7 @@ import (
 	"io"
 	"maps"
 	"math/bits"
+	"math/rand/v2"
 	"net/http"
 	"regexp"
 	"slices"
@@ -29,20 +30,59 @@ func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Play
 		return
 	}
 	defer s.lockUser(p.ID)()
-	sv, err := adventure.New(s.world, s.kit, newSeed()>>12, in)
+	seed := newSeed() >> 12
+	wd, err := s.newWorld(seed)
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
+	sv, err := adventure.New(s.world, s.kit, wd, seed, in)
 	if err != nil {
 		reply(w, nil, userError{err})
 		return
 	}
-	sv.On(adventure.Generate(s.world, sv.Seed)).Begin(s.kit)
+	sv.On(wd).Begin(s.kit)
+	land, err := json.Marshal(wd)
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
 	b, err := json.Marshal(sv)
 	if err == nil {
 		err = s.space(p.ID)
 	}
 	if err == nil {
-		err = s.store.Begin(p.ID, newID(12), b)
+		// The world is kept as it is now, since Forge's files change.
+		err = s.store.Bring(p.ID, newID(12), b, pack(nil), pack(land), nil)
 	}
 	reply(w, nil, err)
+}
+
+// newWorld makes a world of Forge's size.
+func (s *Server) newWorld(seed uint64) (*adventure.World, error) {
+	f, err := s.newLand(seed)
+	if err != nil {
+		return nil, err
+	}
+	kinds, err := s.plane.Kinds()
+	if err != nil {
+		return nil, err
+	}
+	return adventure.FromForge(s.world, f, kinds), nil
+}
+
+// newLand is the same as Forge would have it in a saved game.
+func (s *Server) newLand(seed uint64) (*forge.World, error) {
+	f, err := s.plane.Make(seed)
+	if err == nil {
+		adventure.Name(s.world, f, rand.New(rand.NewPCG(seed, 21)))
+		for _, x := range f.Places {
+			if x.Name == "Spawn" {
+				f.X, f.Y = x.X, x.Y+8 // just below it
+			}
+		}
+	}
+	return f, err
 }
 
 // maxSave is how large a saved game of Forge may be. Real ones have 3 MB.
@@ -78,8 +118,18 @@ func (s *Server) handleBring(w http.ResponseWriter, r *http.Request, p *store.Pl
 		reply(w, nil, err)
 		return
 	}
-	sv, land, out := adventure.Bring(s.world, newSeed()>>12, f, heroes, kinds, s.kit.Levels, s.forgeCard)
-	if f.World != nil {
+	// Whoever has no world that can be read sets out in a new one.
+	seed, fresh := newSeed()>>12, f.World == nil && r.URL.Query().Get("keep") != ""
+	if fresh {
+		if f.World, err = s.newLand(seed); err != nil {
+			reply(w, nil, err)
+			return
+		}
+	}
+	sv, land, out := adventure.Bring(s.world, seed, f, heroes, kinds, s.kit.Levels, s.forgeCard)
+	if fresh {
+		out.Places = 0 // none of theirs
+	} else if f.World != nil {
 		sv.CatchUp(s.world, s.kit, f.World.Done(s.plane, s.kit.Sites))
 		sv.On(land).Tasks(s.kit, f)
 	}
@@ -120,7 +170,7 @@ func (s *Server) forgeCard(name string) string {
 	return ""
 }
 
-// handleAdventure sends everything the map page needs, the map included.
+// handleAdventure sends everything the map page needs, the map included unless the page has it.
 func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	if p.Adventure == nil {
 		reply(w, nil, fail("you have not started an adventure"))
@@ -166,8 +216,12 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 		places[i].Look = s.kit.Look(&places[i])
 		places[i].Hidden = sv.Hidden(s.kit, &places[i])
 	}
-	out := map[string]any{"save": sv, "quests": sv.On(wd).Log(s.kit), "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "map": wd.Map(), "places": places, "biomes": bs, "inn": adventure.InnPrice,
+	out := map[string]any{"save": sv, "quests": sv.On(wd).Log(s.kit), "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "places": places, "biomes": bs, "inn": adventure.InnPrice,
 		"pace": sv.Pace(s.kit), "sight": sv.Sight(s.kit), "knacks": sv.Knacks(s.kit)}
+	// The land never changes, so a page that has it does not get it again.
+	if r.URL.Query().Get("have") != strconv.FormatUint(sv.Seed, 10) {
+		out["map"] = wd.Map()
+	}
 	if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 		reply(w, out, nil)
 		return

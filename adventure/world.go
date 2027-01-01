@@ -89,7 +89,7 @@ func (w *World) Land(x, y int) int { return int(w.At(x, y) & forge.Land) }
 // Walkable tests a position in units.
 func (w *World) Walkable(x, y float64) bool {
 	t := w.At(int(math.Floor(x/Tile)), int(math.Floor(y/Tile)))
-	return t&forge.Land != ocean && t&forge.Solid == 0
+	return forge.Passable(t)
 }
 
 // noise is smooth value noise in 0..1 with a few octaves.
@@ -119,7 +119,8 @@ func (n noise) at(x, y float64) float64 {
 	return sum / tot
 }
 
-// Generate makes the world for a seed. As in Forge, each land is strongest near
+// Generate makes the small world of a seed that adventures had before there were those of
+// forge.Plane.Make. As in Forge, each land is strongest near
 // its own centre and noise bends the borders.
 func Generate(d *Data, seed uint64) *World {
 	w := &World{Size: Size, Tiles: make([]byte, Size*Size)}
