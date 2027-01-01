@@ -265,5 +265,10 @@ export function board(c, kind, x, y, still) {
   framed(c, '#6b4a32', x - 1, y + 4, 2, 4);
   c.fillStyle = LINE; c.fillRect(x - 7, y - 7, 14, 12); c.fillStyle = still ? '#8b8693' : '#b98a52'; c.fillRect(x - 6, y - 6, 12, 10);
   c.fillStyle = still ? '#a5a1ab' : '#d3a86c'; c.fillRect(x - 6, y - 6, 12, 1);
+  if (kind === 'shop') { // a purse, since the cart can't be seen on wood
+    box(c, LINE, x - 2, y - 5, 4, 2); box(c, '#7a1f3d', x - 1, y - 3, 2, 1);
+    box(c, LINE, x - 4, y - 2, 8, 5); box(c, LINE, x - 3, y - 3, 6, 1); box(c, '#a33256', x - 3, y - 2, 6, 4); box(c, '#ffd75e', x - 1, y - 1, 2, 2);
+    return;
+  }
   c.font = '8px system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#16242b'; c.fillText(SIGNS[kind], x, y + 2);
 }
