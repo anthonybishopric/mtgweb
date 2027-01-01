@@ -3158,7 +3158,7 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 	for _, z := range strings.Split(a.P["Origin"], ",") {
 		ids = append(ids, g.matching(rc, a.P.or("ChangeType", "Card"), zoneNames[z])...)
 	}
-	if a.P.has("ValidTgts") || a.P.has("Defined") || a.P.has("DefinedPlayer") {
+	if !a.P.is("UseAllOriginZones") && (a.P.has("ValidTgts") || a.P.has("Defined") || a.P.has("DefinedPlayer")) {
 		ps := g.players(rc, a, "")
 		ids = slices.DeleteFunc(ids, func(id int) bool {
 			c := &g.S.Cards[id]

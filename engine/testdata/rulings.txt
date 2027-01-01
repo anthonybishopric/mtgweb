@@ -13006,3 +13006,88 @@ Mondo Gecko; me field Mondo Gecko; me hand Forest; do {1} ~ Forest ~ red; Mondo 
 Floodgate; me field Floodgate + Island*4; foe field Hill Giant + Wind Drake; me hand Murder; do Murder > Floodgate; Hill Giant damage 2; Wind Drake damage 0
 Nettle Sentinel; me field Nettle Sentinel; me hand Burst of Strength; attack; to foe main; to main; Nettle Sentinel tapped; rich; do Burst > Nettle ~ Yes; Nettle Sentinel untapped
 Bloodfeather Phoenix; me grave Bloodfeather Phoenix; me field Mountain; me hand Shock; do Shock > Bob ~ Yes; me field Bloodfeather Phoenix; attack; foe life 16
+Stormwing Entity; poor; me field Island*2 + Mountain; me hand Stormwing Entity + Shock; do Shock > Bob; rich; do Stormwing; Stormwing Entity has Flying; foe life 18
+Stormwing Entity; poor; me field Island*3; me hand Stormwing Entity + Burst of Strength; cannot Stormwing
+Absolute Grace; me field Absolute Grace; foe field Hill Giant; me hand Murder; cannot Murder > Hill
+Steal Artifact; foe field Gilded Lotus; do > Gilded; me field Gilded Lotus
+Grim Wanderer; cannot Grim Wanderer
+Grim Wanderer; me field Soul Warden; me hand Grim Wanderer + Murder; do Murder > Soul; do Grim; me field Grim Wanderer
+Julian Bashir, Frontier Doctor; me field Julian Bashir, Frontier Doctor; me grave Grizzly Bears; me hand Divination; do Divination; Julian Bashir, Frontier Doctor is 2/2; attack ~ Grizzly; me field Grizzly Bears
+Woolly Razorback; do; Woolly Razorback counters ICE 3; Woolly Razorback has Defender; Woolly Razorback is 7/7
+Woolly Razorback; me hand Woolly Razorback; foe field Hill Giant; do Woolly; to foe main; clash; Woolly Razorback counters ICE 2; foe field Hill Giant
+Unscythe, Killer of Kings; me field Unscythe, Killer of Kings + Hill Giant; foe field Grizzly Bears; do Equip > Hill; Hill Giant is 6/6; Hill Giant has First Strike; clash ~ Yes; foe exile Grizzly Bears; me tokens 1
+Graverobber Spider; me field Graverobber Spider; me grave Hill Giant*3; do {3}{B}; Graverobber Spider is 5/7; cannot {3}{B}
+Kitesail Corsair; me field Kitesail Corsair; foe field Hill Giant; Kitesail Corsair lacks Flying; attack; foe life 18
+Sly Requisitioner; me field Sly Requisitioner + Bonesplitter; me hand Naturalize; do Naturalize > Bonesplitter; me tokens 1; Servo Token is 1/1
+Drowner of Secrets; me field Drowner of Secrets; do Tap > Bob; foe grave Darksteel Relic 1; Drowner of Secrets tapped
+Kardur's Vicious Return; me field Soul Warden; me hand Kardur's Vicious Return + Shock; foe hand Shock; do Kardur's ~ Yes ~ Soul ~ Bob; foe life 17; to foe main; to main ~ Shock; foe grave Shock; to foe main; to main ~ Soul; me field Soul Warden; Soul Warden is 2/2; Soul Warden has Haste
+Reminisce; me grave Hill Giant*3; do > Ann; me grave Hill Giant 0; me lib 18; me grave Reminisce
+Sigil Captain; me field Sigil Captain; me hand Soul Warden; do Soul; Soul Warden is 3/3
+Sigil Captain; me field Sigil Captain; me hand Grizzly Bears; do Grizzly; Grizzly Bears is 2/2
+Judge of Currents; me field Judge of Currents; attack ~ Yes; me life 21
+Wall of Mourning; do; me exile Darksteel Relic 1; to end; me exile Darksteel Relic 1
+Wall of Mourning; me field Soul Warden + Hill Giant; do; to end; me exile Darksteel Relic 0; me hand 1
+Fuming Effigy; me field Fuming Effigy; me grave Hill Giant; me hand Raise Dead; do Raise > Hill; foe life 19
+Portal of Sanctuary; me field Portal of Sanctuary + Hill Giant; me hand Divine Favor; do Divine > Hill; do {1} > Hill; me hand Hill Giant; me hand Divine Favor
+Erratic Cyclops; me field Erratic Cyclops; me hand Murder; foe field Hill Giant; do Murder > Hill; Erratic Cyclops is 3/8
+Scourge of the Nobilis; me field Hill Giant; do > Hill; Hill Giant is 4/4; do Hill Giant:; Hill Giant is 5/4; Hill Giant lacks Lifelink
+Scourge of the Nobilis; me field Soul Warden; do > Soul; Soul Warden is 2/2; Soul Warden has Lifelink
+Tectonic Rift; foe field Forest + Craw Wurm; me field Hill Giant; do > Forest; foe grave Forest; clash; foe life 17
+Midnight Scavengers; me grave Hill Giant + Soul Warden; do ~ Soul; me hand Soul Warden; me grave Hill Giant
+Violent Ultimatum; foe field Forest + Bonesplitter + Hill Giant; do > Forest & Bonesplitter & Hill; foe field 0
+Spicy Oatmeal Pizza; do ~ Bob; foe life 16; me life 17; do {2}; me life 20
+Scent of Ivy; me field Hill Giant; me hand Scent of Ivy + Grizzly Bears*2 + Shock; do > Hill ~ Grizzly ~ Grizzly; Hill Giant is 5/5
+Gandalf, Spark Starter; foe field Grizzly Bears; do ~ Grizzly ~ Bob ~ 2; foe life 19; foe grave Grizzly Bears
+Wee Dragonauts; me field Wee Dragonauts; me hand Shock; do Shock > Bob; attack; foe life 15
+Illvoi Infiltrator; me field Illvoi Infiltrator; foe field Hill Giant; me hand Shock*2; do Shock > Bob; do Shock > Bob; clash; foe life 15; me hand 1
+Keldon Flamesage; me field Keldon Flamesage; me lib Shock; attack ~ Shock ~ Yes ~ Bob; foe life 16
+Sway of Illusion; me field Hill Giant + Soul Warden; do > Hill & Soul ~ blue; Hill Giant is blue; Soul Warden is blue; me hand 1
+Sway of Illusion; do; me hand 1
+Artificer's Dragon; me field Artificer's Dragon + Ornithopter + Hill Giant; do {R}; Artificer's Dragon is 5/4; Ornithopter is 1/2; Hill Giant is 3/3
+Artificer's Dragon; me grave Artificer's Dragon; do Artificer's; attack; foe life 16; to end; me exile Artificer's Dragon
+Torment of Venom; foe field Craw Wurm; do > Craw ~ No; Craw Wurm is 3/1; foe life 17
+Brittle Effigy; me field Brittle Effigy; foe field Hill Giant; do {4} > Hill; foe exile Hill Giant; me exile Brittle Effigy
+Shamble Back; foe grave Hill Giant; do > Hill; foe exile Hill Giant; me tokens 1; me life 22
+Vigor Mortis; poor; me field Swamp*4; me grave Hill Giant; do > Hill; Hill Giant is 3/3
+Vigor Mortis; poor; me field Swamp*3 + Forest; me grave Hill Giant; do > Hill; Hill Giant is 4/4
+Arrester's Admonition; foe field Hill Giant; do > Hill; foe hand Hill Giant; me hand 1
+Arrester's Admonition; foe field Hill Giant; to foe main; wait; rich; do > Hill; foe hand Hill Giant; me hand 0
+Decimator Beetle; me hand Decimator Beetle; foe field Hill Giant; do ~ Decimator; Decimator Beetle is 3/4; to foe main; to main; attack ~ Decimator ~ Hill; Decimator Beetle is 4/5; Hill Giant is 2/2
+Found Footage; me field Found Footage; me lib Shock*2; do {2} ~ Shock ~ Shock; me hand 1; me grave Shock 2
+Branching Timeline; me field Forest*2 + Island; me lib Hill Giant + Soul Warden; do; me field Hill Giant; me field Soul Warden; Hill Giant tapped; me lib 15
+The Spot, Living Portal; foe field Hill Giant; foe grave Soul Warden; me hand The Spot, Living Portal + Murder; do The Spot ~ Hill ~ Soul; foe exile Hill Giant; foe exile Soul Warden; do Murder > The Spot; foe hand Hill Giant; foe hand Soul Warden; me lib The Spot, Living Portal
+Beastbond Outcaster; me field Craw Wurm; do; me hand 1
+Beastbond Outcaster; do; me hand 0
+Essence Backlash; foe hand Craw Wurm; to foe upkeep; to foe main; rich; foe push Craw; wait; do > Craw; foe life 14; foe grave Craw Wurm
+Loxodon Hierarch; me field Hill Giant; me hand Loxodon Hierarch + Murder; do Loxodon; me life 24; do {G}{W}; me grave Loxodon Hierarch; do Murder > Hill; me field Hill Giant; Hill Giant tapped
+Liturgy of Blood; poor; me field Swamp*5; foe field Hill Giant; do > Hill; me pool BBB; foe grave Hill Giant
+Palladia-Mors, the Ruiner; me field Palladia-Mors, the Ruiner; Palladia-Mors, the Ruiner has Hexproof; attack; Palladia-Mors, the Ruiner lacks Hexproof; foe life 14
+Sunspear Shikari; me field Sunspear Shikari + Bonesplitter; Sunspear Shikari lacks Lifelink; do Equip > Sunspear; attack; foe life 16; me life 24
+Torrent of Souls; poor; me field Swamp*5; me grave Hill Giant; do > Hill > Ann; me field Hill Giant; Hill Giant is 3/3; Hill Giant lacks Haste
+Torrent of Souls; poor; me field Swamp*4 + Mountain; me grave Hill Giant; do > Hill > Ann; attack; foe life 15
+Torrent of Souls; poor; me field Mountain*5 + Hill Giant; me grave Soul Warden; do > Soul > Ann; me grave Soul Warden; Hill Giant is 5/3
+Bishop of Binding; foe field Craw Wurm; do ~ Craw; foe exile Craw Wurm; to foe main; to main; attack ~ Bishop; Bishop of Binding is 7/7; foe life 13
+Dr. Leonard "Bones" McCoy; me grave Forest; do ~ Return ~ Forest; me hand Forest
+Dr. Leonard "Bones" McCoy; me field Hill Giant; me hand Dr. Leonard "Bones" McCoy + Murder; do Leonard ~ Choose ~ Hill; do Murder > Hill; me grave Hill Giant; to end; me field Hill Giant; Hill Giant is 4/4
+Land's Edge; me field Land's Edge; me hand Forest + Shock; do Discard > Bob ~ Forest; foe life 18; do Discard > Bob ~ Shock; foe life 18
+Keldon Megaliths; me field Keldon Megaliths; do {1}{R} > Bob; foe life 19
+Keldon Megaliths; me field Keldon Megaliths; me hand Shock; cannot {1}{R}
+Quirion Explorer; poor; me field Quirion Explorer; foe field Mountain; do Quirion; me pool R
+Bleeding Edge; foe field Grizzly Bears; do > Grizzly; foe grave Grizzly Bears; me tokens 1; Zombie Army Token is 2/2
+Eager Construct; me lib Shock; do ~ Shock; me lib 16
+Urgent Necropsy; me grave Craw Wurm*2; foe field Hill Giant + Bonesplitter; do > Bonesplitter > Hill ~ Craw; foe grave Bonesplitter; foe grave Hill Giant; me exile Craw Wurm
+Dryad's Favor; me field Hill Giant; foe field Forest + Craw Wurm; do > Hill; clash; foe life 17
+Reincarnation; me field Hill Giant; me grave Craw Wurm; me hand Reincarnation + Murder; do Reincarnation > Hill; do Murder > Hill ~ Craw; me field Craw Wurm; me grave Hill Giant
+Behind the Mask; me field Bonesplitter; do > Bonesplitter; Bonesplitter is 4/3; Bonesplitter is Creature
+Behind the Mask; foe field Craw Wurm; me grave Craw Wurm; do > Yes > Craw ~ Craw; Craw Wurm is 1/1; Craw Wurm is Artifact
+Well of Knowledge; me field Well of Knowledge; cannot {2}
+Well of Knowledge; me field Well of Knowledge; to foe main; to draw; rich; do {2}; me hand 2
+Leech Bonder; me hand Leech Bonder; foe field Hill Giant; do Leech; Leech Bonder is 1/1; to foe main; to main; attack; rich; do {U} > Leech & Hill; Leech Bonder is 2/2; Hill Giant is 2/2; Leech Bonder untapped
+Lt. Arex, Ever-Adapting; me field Forest*2; me lib Island + Swamp + Shock; do ~ Island ~ Swamp; me field Island; Lt. Arex, Ever-Adapting is 3/3; me hand 1; Swamp tapped
+Contaminated Ground; foe field Forest; do > Forest; Forest is Swamp; to foe main; foe do Forest; foe life 18
+Cleon, Merry Champion; me field Cleon, Merry Champion; me lib Shock; me hand Burst of Strength; do Burst > Cleon; me exile Shock; do Shock > Bob; foe life 18
+Skyblinder Staff; me field Skyblinder Staff + Hill Giant; foe field Wind Drake; do Equip > Hill; clash; foe life 16
+Thoughtweft Imbuer; me field Thoughtweft Imbuer + Kithkin Zealot; attack; foe life 19
+Thoughtweft Imbuer; me field Thoughtweft Imbuer; attack; foe life 19
+Preyseizer Dragon; me field Soul Warden*2; do ~ Soul ~ Soul; Preyseizer Dragon is 8/8; to foe main; to main; attack ~ Bob; foe life 8
+Invasion of the Giants; me hand Invasion of the Giants + Hill Giant; do Invasion; to foe main; to main ~ Yes ~ Hill ~ Bob; foe life 18; to foe main; to main; me grave Invasion of the Giants
