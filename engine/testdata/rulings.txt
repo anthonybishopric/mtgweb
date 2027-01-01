@@ -17622,3 +17622,88 @@ Way of the Cryomancer; me hand Blaze; do; do [−3] When; do Blaze > 3 > Bob ~ N
 Way of the Cryomancer; me hand Stingerquill Charm; do; do [−3] When; do Charm > Cadet; me field Cadet 2
 # The emblem's ability resolves even if the spell is countered.
 Chandra, Torch of Defiance; me field Chandra, Torch of Defiance + Way of the Necromancer + Bear Cub*4; me hand Wrath of God + Hill Giant; foe hand Cancel; do Wrath; do [−7]; push Hill > Bob; wait; foe do Cancel > Hill; me grave Hill Giant; foe life 15
+# One basic land card may be found.
+Myriad Landscape; me field Myriad Landscape; me lib Island + Forest; do Myriad Landscape: {2} ~ Forest; me field Forest; me lib Island
+# The ability resolves before the spell, and even if that is countered.
+Rhystic Study; poor; me field Rhystic Study + Island*2; foe field Island; foe hand Opt; me hand Counterspell; me lib Wastes; to foe main; foe push Opt; wait; do Counterspell > Opt ~ Yes; foe grave Opt; me hand 1
+# A spell that is a creature and something else too is a creature spell.
+Negate; me hand Ornithopter; foe hand Negate; push Ornithopter; wait; cannot Negate
+# The card that is found is not drawn.
+Demonic Tutor; me field Psychosis Crawler; me lib Sol Ring; do ~ Sol Ring; me hand 1; foe life 20
+# All cards are drawn before anybody pays for the first one.
+Smothering Tithe; me field Smothering Tithe; foe hand Divination; to foe main; rich; foe do Divination ~ No; me tokens 3
+# What is destroyed in vain still gives a land, and without its target the spell does nothing.
+Assassin's Trophy; foe field Darksteel Colossus; foe lib Island; do > Darksteel Colossus ~ Yes ~ Island; foe field Darksteel Colossus; foe field Island
+Assassin's Trophy; foe field Grizzly Bears; foe lib Island; me hand Swords to Plowshares; push Assassin's Trophy > Grizzly Bears; do Swords > Grizzly Bears; foe field Island 0
+# A spell that can't be countered gives mana all the same.
+Mana Drain; me hand Carnage Tyrant; foe hand Mana Drain; push Carnage Tyrant; foe do Mana Drain > Carnage Tyrant; me field Carnage Tyrant; to foe main; foe pool CCCCCC
+# In one's own first main phase, it gives mana in the second one.
+Mana Drain; poor; me field Island*2; me hand Mana Drain; foe hand Opt; foe field Island; foe push Opt; wait; do Mana Drain > Opt; attack; me pool C
+# It needs two targets, and the creature that is sacrificed can't be one.
+Victimize; me field Llanowar Elves; me grave Serra Angel; cannot Victimize
+Victimize; me field Llanowar Elves + Hill Giant; me grave Serra Angel; cannot Victimize
+# With one target gone, the other returns. With both gone, nothing is sacrificed.
+Victimize; me field Llanowar Elves; me grave Serra Angel + Hill Giant; foe hand Cremate; push Victimize > Serra Angel & Hill Giant; foe do Cremate > Hill Giant ~ Llanowar; me field Serra Angel; me grave Llanowar Elves; me exile Hill Giant
+Victimize; me field Llanowar Elves; me grave Serra Angel + Hill Giant; foe hand Cremate*2; push Victimize > Serra Angel & Hill Giant; foe push Cremate > Hill Giant; foe do Cremate > Serra Angel; me field Llanowar Elves; me grave Victimize
+# Two Thrones make three of each.
+Roaming Throne; me field Llanowar Elves; me hand Roaming Throne*2 + Elvish Visionary; do Roaming Throne ~ Elf; do Roaming Throne ~ Elf; do Elvish Visionary; me hand 3
+# A commander without colors makes it free, and without a commander there is nothing to do.
+War Room; me commander Kozilek, Butcher of Truth; me field War Room; do War Room: {3}; me hand 1; me life 20
+War Room; me field War Room; cannot War Room: {3}
+# Without its target nobody loses life.
+Anguished Unmaking; foe field Grizzly Bears; me hand Swords to Plowshares; push Anguished Unmaking > Grizzly Bears; do Swords > Grizzly Bears; me life 20
+Malakir Rebirth; me field Hill Giant; foe hand Swords to Plowshares; push Malakir Rebirth > Hill Giant; foe do Swords > Hill Giant; me exile Hill Giant; me life 23
+# It works once.
+Malakir Rebirth; me field Hill Giant; me hand Murder*2; do Malakir Rebirth > Hill Giant; do Murder > Hill Giant; do Murder > Hill Giant; me grave Hill Giant
+# A spell that returns to the hand does not resolve, even one that can't be countered.
+Sink into Stupor; me hand Carnage Tyrant; foe hand Sink into Stupor; push Carnage Tyrant; foe do Sink into Stupor > Carnage Tyrant; me hand Carnage Tyrant; me field Carnage Tyrant 0
+# A spell with two targets can't be given others.
+Untimely Malfunction; me field Hill Giant + Grizzly Bears; foe hand Untimely Malfunction; me hand Electrolyze; push Electrolyze > Hill Giant & Grizzly Bears; wait; cannot Untimely Malfunction > hange the target
+# They can lose more life than they have.
+Exsanguinate; do > 25; foe life -5; me life 45
+# The first card of the turn may be drawn before it comes.
+Faerie Mastermind; foe hand Opt*2; foe do Opt; do Faerie Mastermind; foe do Opt; me hand 1
+# It enters untapped only if there is a Mountain or Forest already.
+Mistrise Village; me field Forest; do; Mistrise Village untapped
+Mistrise Village; me field Island; do; Mistrise Village tapped
+# The abilities that trigger from the cards drawn wait until life has been gained.
+Shamanic Revelation; me field Serra Angel + Hill Giant; do; me hand 2; me life 24
+# The power that the creature had last counts.
+Disciple of Freyalise; me field Hill Giant; me hand Giant Growth; do Giant Growth > Hill Giant; do Disciple of Freyalise ~ Yes ~ Hill Giant; me hand 6; me life 26
+# It does not check again for a creature with power 4 or more.
+Bonders' Enclave; me field Bonders' Enclave + Serra Angel; me hand Murder; push Bonders' Enclave: {3}; do Murder > Serra Angel; me hand 1
+Bonders' Enclave; me field Bonders' Enclave + Hill Giant; cannot Bonders' Enclave: {3}
+# The ability uses the stack.
+Birgi, God of Storytelling; poor; me field Birgi, God of Storytelling + Forest; me hand Llanowar Elves; push Llanowar Elves; pass; me pool R
+# With nothing put on the bottom, one card is drawn.
+Valakut Awakening; do; me hand 1
+Valakut Awakening; me hand Valakut Awakening + Shock*2; do Valakut Awakening ~ Shock & Shock; me hand 3
+Sea Gate Restoration; do; me hand 1
+# Only creatures and artifacts, or creatures and enchantments.
+Putrefy; foe field Glorious Anthem + Sol Ring; do > Sol Ring; foe grave Sol Ring; foe field Glorious Anthem
+Putrefy; foe field Glorious Anthem; cannot Putrefy
+Mortify; foe field Sol Ring; cannot Mortify
+# The ability in the hand needs the card to stay there.
+Talon Gates of Madara; do ~ No; me field Talon Gates of Madara
+# It does not trigger with fewer than four creatures.
+Growing Rites of Itlimoc; me field Growing Rites of Itlimoc + Grizzly Bears*3; to end; me field Growing Rites of Itlimoc
+# It can't take a spell that it can't be a target of.
+Hydroelectric Specimen; me field Grizzly Bears; foe hand Terror; foe push Terror > Grizzly Bears; wait; do Hydroelectric Specimen ~ Terror ~ Yes; me grave Hydroelectric Specimen; me field Grizzly Bears
+# It may go without a fight.
+Bridgeworks Battle; me field Grizzly Bears; do Bridgeworks Battle > Grizzly Bears; Grizzly Bears is 4/4
+# It uses the stack and can be countered.
+Pyretic Ritual; poor; me field Mountain*2; foe field Island*2; foe hand Counterspell; push Pyretic Ritual; foe do Counterspell > Pyretic Ritual; me grave Pyretic Ritual
+# However many attack, it triggers once.
+Curse of Opulence; me field Grizzly Bears*2; do Curse of Opulence > Bob; attack; me tokens 1
+# What can't be destroyed still gives its land, and without its target the spell does nothing.
+Sundering Eruption; me field Hill Giant; foe field Darksteel Citadel + Wall of Stone; foe lib Forest; do > Darksteel Citadel ~ Yes ~ Forest; foe field Darksteel Citadel; foe field Forest; clash; foe life 17
+# On oneself it does nothing when a creature attacks nobody, as here.
+Curse of Opulence; foe field Grizzly Bears; me hand Curse of Opulence; do Curse of Opulence > Ann; to foe combat; me tokens 0
+# A planeswalker can't be destroyed, but still goes at loyalty 0.
+Avacyn, Angel of Hope; me field Avacyn, Angel of Hope + Hill Giant; foe hand Lightning Strike + Murder; foe do Lightning Strike > Hill Giant; me field Hill Giant; Hill Giant damage 3
+# It triggers for a creature that comes at the same time.
+Soul's Attendant; me grave Soul's Attendant + Grizzly Bears; me hand Living Death; do Living Death ~ Yes; me life 21
+# It comes with two lands' types but is not basic.
+Radiant Summit; me lib Radiant Summit; me hand Farseek + Rampant Growth; do Rampant Growth; me field Radiant Summit 0; do Farseek ~ Radiant Summit; me field Radiant Summit
+# It adds to other lands that may be played.
+Aesi, Tyrant of Gyre Strait; me field Aesi, Tyrant of Gyre Strait + Exploration; me hand Forest*4; do Forest; do Forest; do Forest; me field Forest 3
