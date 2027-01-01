@@ -2580,3 +2580,114 @@ Bellowing Tanglewurm; me field Bellowing Tanglewurm + Llanowar Elves + Hill Gian
 Campfire; me field Campfire; do {1}; me life 22
 Campfire; me commander Isamaru, Hound of Konda; me field Campfire; me grave Shock; do {2}; me hand Isamaru, Hound of Konda; me grave 0; me exile Campfire
 Michiko's Reign of Truth; me field Hill Giant + Sol Ring; do ~ Hill Giant; Hill Giant is 5/5
+Eiganjo Dynastorian; me field Eiganjo Dynastorian + Hill Giant; attack; foe life 15; rich
+Emeritus of Conflict; me field Emeritus of Conflict; me hand Shock*3; do Shock > Bob; do Shock > Bob; cannot Lightning Bolt > Bob; do Shock > Bob; do Lightning Bolt > Bob; foe life 11
+Dawn-Blessed Pennant; me hand Dawn-Blessed Pennant + Llanowar Elves; me grave Elvish Mystic; do Dawn ~ Elf; do Llanowar; me life 21; do {2} > Elvish; me hand Elvish Mystic
+Erdwal Illuminator; me field Erdwal Illuminator; foe field Hill Giant; me hand Disorder in the Court; do Disorder > 1 > Hill Giant; me tokens 2
+Benevolent Bodyguard; me field Benevolent Bodyguard + Hill Giant; me hand Shock; do Benevolent > Hill Giant ~ red; cannot Shock > Hill Giant; me grave Benevolent Bodyguard
+Ulvenwald Oddity; me field Ulvenwald Oddity; do {5}{G}{G}; Ulvenwald Oddity is 8/8; Ulvenwald Oddity has Haste
+Sapphire Dragon; me field Sapphire Dragon; me lib Shock + Opt; attack ~ Opt; foe life 15; to foe main; to main; me hand Shock
+Song-Mad Treachery; foe field Craw Wurm; do > Craw Wurm; attack; foe life 14; to foe main; foe field Craw Wurm
+Undermine; me hand Divination; foe hand Undermine; push Divination; foe do Undermine > Divination; me grave Divination; me life 17
+Mirkwood Spider; me field Mirkwood Spider + Isamaru, Hound of Konda; attack ~ Isamaru; Isamaru, Hound of Konda has Deathtouch
+Jennifer Walters; foe field Jennifer Walters; me hand Counterspell; foe hand Divination; to foe main; rich; foe push Divination; wait; cannot Counterspell > Divination; to main; rich; me hand 2
+Jennifer Walters; me field Jennifer Walters; do {3}{G}{W}{W}; Jennifer Walters is Legendary
+Iron Man, Titan of Innovation; me field Iron Man, Titan of Innovation; me lib Sol Ring; attack ~ Yes ~ Treasure ~ Sol Ring; me field Sol Ring; Sol Ring tapped; foe life 16
+Elven Farsight; me lib Hill Giant; do ~ Yes; me hand Hill Giant
+Restricted Office; foe field Hill Giant + Grizzly Bears; do Restricted; foe grave Hill Giant; foe field Grizzly Bears
+Vision of Love; me field Ornithopter; do ~ acrifice ~ Yes ~ Ornithopter; me hand 2; me grave Ornithopter
+Vision of Love; me hand Vision of Love + Shock; do ~ iscard ~ Yes ~ Shock; me hand 2; me grave Shock
+Emet-Selch, Unsundered; me field Emet-Selch, Unsundered; me hand Shock; attack ~ Shock; me grave Shock; me hand 1
+Emet-Selch, Unsundered; me field Emet-Selch, Unsundered; me grave Shock*14; to foe main; to main ~ Yes; Emet-Selch, Unsundered is Avatar
+Vorrac Battlehorns; me field Vorrac Battlehorns + Hill Giant; foe field Grizzly Bears; do Equip > Hill Giant; clash; foe life 19
+Knight Paladin; me field Hill Giant; me hand Knight Paladin; do Knight Paladin; foe life 16; do Crew ~ Hill Giant; Knight Paladin is Creature
+Carnage Tyrant; foe field Carnage Tyrant; me hand Shock; cannot Shock > Carnage
+Carnage Tyrant; me hand Carnage Tyrant; foe hand Counterspell; push Carnage Tyrant; foe do Counterspell > Carnage; pass; me field Carnage Tyrant
+Fungal Fortitude; me field Hill Giant; me hand Fungal Fortitude + Murder; do Fungal > Hill Giant; Hill Giant is 5/3; do Murder > Hill Giant; me field Hill Giant; Hill Giant tapped; Hill Giant is 3/3
+Spectacular Tactics; me field Hill Giant; do > counter > Hill Giant; Hill Giant is 4/4; Hill Giant has Hexproof
+Spectacular Tactics; foe field Craw Wurm + Hill Giant; do > Destroy > Craw Wurm; foe grave Craw Wurm
+Shield-Wall Sentinel; me lib Shield Sphere; do ~ Yes ~ Shield Sphere; me hand Shield Sphere
+Hickory Woodlot; poor; me hand Hickory Woodlot; do; Hickory Woodlot tapped; to foe main; to main; do Hickory; me pool GG; to foe main; to main; do Hickory; me grave Hickory Woodlot
+Staff of Nin; me field Staff of Nin; do Staff > Bob; foe life 19; to foe main; to main; me hand 2
+Dragonologist; me lib Shock + Hill Giant; do ~ Shock; me hand Shock
+Dragonologist; foe field Dragonologist + Rapacious Dragon; me hand Murder; cannot Murder > Rapacious
+Vedalken Engineer; poor; me field Vedalken Engineer + Forest; me hand Hill Giant + Mind Stone; do Mind Stone; me field Mind Stone; Vedalken Engineer tapped
+No More Lies; me hand Divination; foe hand No More Lies; push Divination; foe do No More Lies > Divination ~ No; me exile Divination
+Reconstruct History; me grave Sol Ring + Glorious Anthem + Shock + Divination + Jace Beleren + Hill Giant; do > Sol Ring > Glorious > Shock > Divination > Jace; me hand 5; me exile Reconstruct History; me grave Hill Giant
+Smash to Dust; foe field Sol Ring; do > artifact > Sol Ring; foe grave Sol Ring
+Smash to Dust; foe field Shield Sphere; do > defender > Shield Sphere; foe grave Shield Sphere
+Smash to Dust; foe field Llanowar Elves*2; me field Llanowar Elves; do > each; foe grave Llanowar Elves 2; me field Llanowar Elves
+Meloku the Clouded Mirror; me field Meloku the Clouded Mirror + Forest; do Meloku ~ Forest; me hand Forest; Illusion Token is 1/1; Illusion Token has Flying
+Brotherhood's End; foe field Hill Giant + Jace Beleren; do > damage; foe grave Hill Giant; foe grave Jace Beleren
+Brotherhood's End; foe field Sol Ring + Lux Cannon; do > Destroy; foe grave Sol Ring; foe field Lux Cannon
+Omen of the Sea; me hand Omen of the Sea; me lib Shock + Opt; do Omen ~ Opt; me hand Shock; do {2}{U}; me grave Omen of the Sea
+Balamb Garden, SeeD Academy; do; Balamb Garden, SeeD Academy tapped
+Balamb Garden, SeeD Academy; me field Balamb Garden, SeeD Academy; do {5}{G}{U}; Balamb Garden, SeeD Academy is Vehicle
+Tenza, Godo's Maul; me field Tenza, Godo's Maul + Hill Giant + Isamaru, Hound of Konda; do Equip > Hill Giant; Hill Giant is 4/4; Hill Giant has Trample; do Equip > Isamaru; Isamaru, Hound of Konda is 5/5; Isamaru, Hound of Konda lacks Trample
+Kinbinding; me field Kinbinding + Hill Giant; me hand Llanowar Elves; do Llanowar; Hill Giant is 4/4; attack; foe life 15; me tokens 1; Hill Giant is 5/5
+Bonecrusher Giant; foe field Bonecrusher Giant; me hand Shock; do Shock > Bonecrusher; me life 18
+Bonecrusher Giant; do Stomp > Bob; foe life 18; me exile Bonecrusher Giant
+Endless One; do > 4; Endless One is 4/4
+Tectonic Reformation; me field Tectonic Reformation; me hand Forest + Shock; do Forest: Cycling; me grave Forest; me hand 2; cannot Shock: Cycling
+Ominous Cemetery; me field Ominous Cemetery; foe field Hill Giant; do {5} > Hill Giant; foe field 0; foe lib 16; me exile Ominous Cemetery
+Hadana's Climb; me field Hadana's Climb + Hill Giant; attack ~ Hill Giant; Hill Giant is 4/4; to foe main; to main; attack ~ Hill Giant; to foe main; to main; attack ~ Hill Giant; Hadana's Climb is Land
+Big Apple, 3 a.m.; do ~ red; Big Apple, 3 a.m. tapped; to foe main; to main; do Add; me pool R
+Big Apple, 3 a.m.; me field Big Apple, 3 a.m.; do {5}; Rat Token is 1/1
+Eusocial Engineering; me field Eusocial Engineering; me hand Forest; do Forest; Robot Token is 2/2
+Eusocial Engineering; do Eusocial Engineering (warp; to end; to foe upkeep; me exile Eusocial Engineering
+Racers' Scoreboard; me hand Racers' Scoreboard + Shock; do ~ Shock; me hand 2; me grave Shock
+Gatecreeper Vine; me lib Sea Gate; do ~ Yes ~ Sea Gate; me hand Sea Gate
+Suki, Courageous Rescuer; me field Suki, Courageous Rescuer + Hill Giant*2; me hand Murder*2; Hill Giant is 4/3; do Murder > Hill Giant; me tokens 1; do Murder > Hill Giant; me tokens 1; Ally Token is 2/1
+Ancient Craving; do; me hand 3; me life 17
+Jecht, Reluctant Guardian; me field Jecht, Reluctant Guardian; attack ~ Yes; foe life 16; Jecht, Reluctant Guardian is Saga
+Perimeter Captain; foe field Perimeter Captain; me field Hill Giant; clash; foe life 22
+Tune the Narrative; do; me hand 1
+The Lonely Mountain; do; The Lonely Mountain tapped
+The Lonely Mountain; me hand The Lonely Mountain; me field Rogue's Gloves; do; The Lonely Mountain untapped
+The Lonely Mountain; poor; me field The Lonely Mountain + Mountain*4 + Rogue's Gloves; do {4}{R}; Dwarf Token is 2/2
+Ravenous Robots; me field Ravenous Robots; me hand Mind Stone; do Mind Stone; me tokens 1; do {R}; Robot Token has Haste; Ravenous Robots lacks Haste
+Flubs, the Fool; me field Flubs, the Fool; me hand Forest*2 + Shock; do Forest ~ Shock; me grave Shock; do Forest; me hand 1
+Jace, Vryn's Prodigy; me field Jace, Vryn's Prodigy; me hand Shock; do Jace ~ Shock; me hand 1; me grave Shock; Jace, Vryn's Prodigy is Creature
+Jace, Vryn's Prodigy; me field Jace, Vryn's Prodigy; me hand Shock; me grave Shock*4; do Jace ~ Shock; Jace, Vryn's Prodigy is Planeswalker
+Linden, the Steadfast Queen; me field Linden, the Steadfast Queen + Hill Giant + Isamaru, Hound of Konda; attack; me life 22
+Ghost Town; me field Ghost Town; cannot {0}; to foe main; wait; do {0}; me hand Ghost Town
+Grixis Panorama; me field Grixis Panorama; me lib Forest + Island; do {1} ~ Island; me field Island; Island tapped
+Jugan Defends the Temple; do; me tokens 1; to foe main; to main ~ Human; Human Monk Token is 2/2; to foe main; to main; Jugan Defends the Temple is Creature
+Gush; me field Island*2; poor; me hand Gush; do Gush (for ~ Island ~ Island; me hand 4
+Iron Man, Armored Avenger; me field Iron Man, Armored Avenger + Hill Giant; me hand Opt; do Opt ~ Hill Giant; Hill Giant is 4/4; attack; Hill Giant has Flying
+Docent of Perfection; me field Docent of Perfection; me hand Opt*3; do Opt; me tokens 1; do Opt; do Opt; Docent of Perfection is 6/5
+Flamekin Harbinger; me lib Ingot Chewer; do ~ Yes ~ Ingot; to foe main; to main; me hand Ingot Chewer
+Katilda, Dawnhart Martyr; me field Katilda, Dawnhart Martyr + Glorious Anthem; Katilda, Dawnhart Martyr is 3/3
+Katilda, Dawnhart Martyr; me grave Katilda, Dawnhart Martyr; me field Hill Giant; do Katilda's Rising Dawn > Hill Giant; Hill Giant has Flying
+Go-Shintai of Lost Wisdom; me field Go-Shintai of Lost Wisdom + Forest; to end ~ Yes ~ Bob; to foe upkeep ~ Yes ~ Bob; foe grave Darksteel Relic
+Involuntary Employment; foe field Craw Wurm; do > Craw Wurm; me field Treasure Token; attack; foe life 14
+Knight of Autumn; do ~ counters; Knight of Autumn is 4/3
+Knight of Autumn; foe field Sol Ring; do ~ Destroy ~ Sol Ring; foe grave Sol Ring
+Knight of Autumn; do ~ life; me life 24
+Priest of Ancient Lore; do; me life 21; me hand 1
+Vivid Meadow; me hand Vivid Meadow; do; Vivid Meadow tapped; Vivid Meadow counters CHARGE 2; to foe main; to main; do emove > red; Vivid Meadow counters CHARGE 1; me pool R
+Conversion Apparatus; poor; me field Conversion Apparatus + Forest*3; do {3}; to foe main; to main; do pay {E} > red > blue > red; me pool URR
+Necrogen Mists; me field Necrogen Mists; foe hand Shock; to foe main; foe grave Shock; foe hand 1
+Titan's Grave; me field Titan's Grave; me lib Shock; do {2}{B}{G} ~ Shock; me grave Shock
+Titan's Grave; do; Titan's Grave tapped
+Ashen Rider; me hand Ashen Rider + Murder; foe field Forest + Hill Giant; do Ashen ~ Forest; foe exile Forest; do Murder > Ashen ~ Hill Giant; foe exile Hill Giant
+Myrkul's Edict; foe field Hill Giant; do ~ Bob; foe grave Hill Giant
+Tanglespan Lookout; me field Tanglespan Lookout; me hand Pacifism; do Pacifism > Tanglespan; me hand 1
+The Rise of Sozin; foe field Hill Giant; me field Craw Wurm; foe hand Shock*2; do; foe grave Hill Giant; me grave Craw Wurm; to foe main; to main ~ Bob ~ Hill Giant; foe exile Hill Giant
+Lord of Change; do; me hand 3
+Nullmage Shepherd; me field Nullmage Shepherd + Hill Giant*3; foe field Sol Ring; do Nullmage > Sol Ring ~ Nullmage ~ Hill Giant ~ Hill Giant ~ Hill Giant; foe grave Sol Ring; Hill Giant tapped
+Insult; me hand Insult + Shock; me field Hill Giant; do Insult; do Shock > Bob; foe life 16; attack; foe life 10
+Insult; me hand Insult; me grave Insult; foe field Hill Giant; do Injury > Hill Giant > Bob; foe life 18; Hill Giant damage 2
+Fountain of Renewal; me field Fountain of Renewal; to foe main; to main; me life 21; rich; do {3}; me hand 2
+Froghemoth; me field Froghemoth; foe grave Hill Giant + Shock; attack ~ Hill Giant ~ Shock; foe life 16; Froghemoth is 5/5; me life 21
+Sixth Sense; me field Hill Giant; do > Hill Giant; attack ~ Yes; me hand 1
+Blitzball Stadium; me field Hill Giant*1; do > 2 ~ Hill Giant; Hill Giant is 4/4; do {3} > Hill Giant; attack; me hand 1
+Fell Stinger; me field Ornithopter; do ~ Yes ~ Ornithopter ~ Ann; me hand 2; me life 18; me grave Ornithopter
+Silverquill Campus; me field Silverquill Campus; me lib Shock + Opt; do {4} ~ Opt; to foe main; to main; me hand Shock
+Signal Pest; me field Signal Pest + Hill Giant; attack; foe life 16
+Kindred Judgment; foe field Hill Giant + Grizzly Bears; do ~ Giant; foe field Hill Giant; foe grave Grizzly Bears
+Captain Storm, Cosmium Raider; me field Captain Storm, Cosmium Raider; me hand Mind Stone; do Mind Stone ~ Captain; Captain Storm, Cosmium Raider is 3/3
+Ryusei, the Falling Star; me field Ryusei, the Falling Star; foe field Hill Giant + Rapacious Dragon; me hand Murder; do Murder > Ryusei; foe grave Hill Giant; foe field Rapacious Dragon
+Reckless Lackey; me field Reckless Lackey; do Reckless; me hand 1; me field Treasure Token
+Okina, Temple to the Grandfathers; me field Okina, Temple to the Grandfathers + Isamaru, Hound of Konda; do {G} > Isamaru; Isamaru, Hound of Konda is 3/3
+Thran Vigil; me field Thran Vigil + Hill Giant; me grave Craw Wurm; me hand Reclaim; do Reclaim > Craw Wurm ~ Hill Giant; Hill Giant is 4/4
