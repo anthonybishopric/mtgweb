@@ -29,16 +29,18 @@ const shortly = l => l.map(n => n.split(',')[0]).join(' and ');
 /** When a game that is not longplay goes away, if that is soon. */
 const fades = t => { const left = 24 - (Date.now() - new Date(t)) / 3600e3; return left < 12 && `gone in ${left < 1 ? 'less than an hour' : `${Math.floor(left)} h`} unless played`; };
 
-/** What is under way: games, drafts, and lobbies for long games. Those that wait for the player come first, and only they are gold. */
-function underway(games, tables, item) {
+/** What is under way: games, drafts, and lobbies for long games. Those that wait for the player come first, and only they are gold.
+    The adventure, if there is one, is always the last. */
+function underway(games, tables, item, adventure) {
   const all = [...games.map(g => ({ mine: !!g.mine && !g.computer && !g.out, draw: cls => gameLine(g, item, cls) })), ...tables.map(t => ({ mine: !!t.mine, draw: cls => tableLine(t, item, cls) }))]
     .sort((a, b) => b.mine - a.mine);
-  if (!all.length) return [];
+  if (!all.length && !adventure) return [];
   const cut = Math.max(5, all.filter(x => x.mine).length), one = x => x.draw(x.mine ? '.main' : ''), menu = h('div.menu.underway', null, ...all.slice(0, cut).map(one));
   if (all.length > cut) {
     const more = btn(`${all.length - cut} more`, () => more.replaceWith(...all.slice(cut).map(one)), '.quiet');
     menu.append(more);
   }
+  if (adventure) menu.append(adventure);
   return [h('h2', null, 'In progress'), menu];
 }
 
@@ -90,7 +92,8 @@ async function home({ screen }) {
     brand(),
     h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
-    ...underway(games.filter(g => g.id !== adv?.duel), open.filter(t => ['lobby', 'pod', 'done'].includes(t.t)), item),
+    ...underway(games.filter(g => g.id !== adv?.duel), open.filter(t => ['lobby', 'pod', 'done'].includes(t.t)), item,
+      adv && item('Continue your adventure', [shared(adv), about(adv)].filter(Boolean).join(' · '), () => go('/adventure'))),
     ...closed(open.filter(t => t.t === 'shut'), item),
     h('h2', null, 'With friends'),
     h('div.menu', null,
@@ -104,7 +107,6 @@ async function home({ screen }) {
       item('60-card constructed', 'Your own and tournament decks, against the computer.', () => go('/sixty'))),
     h('h2', null, 'Adventure'),
     h('div.menu', null,
-      adv && item('Continue your adventure', [shared(adv), about(adv)].filter(Boolean).join(' · '), () => go('/adventure')),
       all.length > 1 && item('Your adventures', `You have ${all.length}. Go on with another one.`, () => go('/adventures')),
       item('New adventure', 'Choose a hero and a starting deck, and set out into a new world.', () => go('/adventure/new')),
       item('Import from Forge', 'Bring a character over from a saved game (.sav).', () => go('/adventure/import'))),

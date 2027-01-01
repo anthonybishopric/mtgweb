@@ -980,7 +980,8 @@ func bring(file []byte) {
 // broughtOver replaces the adventure with a saved game of Forge, and turns to another of its decks.
 func broughtOver() {
 	click("Menu")
-	at("/", `document.querySelector('.home')?.textContent.includes('Continue your adventure')`)
+	at("/", `document.querySelector('.underway')?.lastElementChild.textContent.includes('Continue your adventure')`)
+	shot("home-goes-on")
 	click("Import from Forge")
 	wait(`document.querySelector('#save')`)
 	bring([]byte("not a save"))
