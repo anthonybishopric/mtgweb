@@ -8410,3 +8410,94 @@ Koh, the Face Stealer; me field Koh, the Face Stealer + Llanowar Elves; me hand 
 Geometer's Arthropod; me field Geometer's Arthropod; me lib Shock; me hand Hurricane; do Hurricane > 2 ~ Shock; me hand Shock; me life 18
 Release to the Wind; foe field Ornithopter; do > Ornith; foe exile Ornithopter; to foe main; foe do Ornith; foe field Ornithopter
 Mutated Cultist; me field Chandra, Flamecaller; do Mutated ~ Chandra; me grave Chandra, Flamecaller
+Frodo Baggins; me field Frodo Baggins; me hand Isamaru, Hound of Konda; foe field Ornithopter; do Isamaru ~ Frodo; attack; foe life 20
+Cathar's Call; me field Hill Giant; do > Hill; Hill Giant has Vigilance; to foe main; me tokens 1
+Redirect; me hand Redirect; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; push Redirect > Shock; pass ~ Yes ~ Bob; foe life 18; me life 20
+Mace of the Valiant; me field Mace of the Valiant + Hill Giant; me hand Grizzly Bears; do Grizzly; do Mace > Hill; Hill Giant is 4/4; Hill Giant has Vigilance
+Edgar, Master Machinist; me field Edgar, Master Machinist + Mirror Gallery; me grave Bonesplitter*2; do Bonesplitter; me field Bonesplitter; Bonesplitter tapped; attack; foe life 13
+Coalition Victory; me field Plains + Island + Swamp + Mountain + Forest + Reaper King; do; me won
+Coalition Victory; me field Plains + Island + Swamp + Mountain + Reaper King; do; foe life 20
+Turn to Frog; foe field Serra Angel; do > Serra; Serra Angel is 1/1; Serra Angel is Frog; Serra Angel is blue; Serra Angel lacks Flying
+Verix Bladewing; do > Yes; me tokens 1; me field Verix Bladewing; Karox Bladewing is 4/4
+Verix Bladewing; do > No; me tokens 0
+Kiora, Master of the Depths; me field Kiora, Master of the Depths; me lib Hill Giant + Forest + Shock*2; do [−2] ~ Hill ~ Forest; me hand 2; me grave Shock 2
+Kiora, Master of the Depths; me field Kiora, Master of the Depths + Hill Giant + Forest; attack; do [+1] > Hill > Forest; Hill Giant untapped; Kiora, Master of the Depths counters LOYALTY 5
+Automated Artificer; poor; me field Automated Artificer; me hand Bonesplitter + Memnite; do Bonesplitter; me field Bonesplitter
+Fisher's Talent; me field Fisher's Talent; me lib Forest*3; to foe main; to main ~ Yes; me tokens 1; Fish Token is 1/1; me hand 2; rich; do Fisher's Talent: Level 2; to foe main; to main ~ Yes; Shark Token is 3/3
+Thranduil, the Elvenking; me field Thranduil, the Elvenking; me grave Priest of Titania + Elvish Mystic; can Thranduil, the Elvenking: Add {G}
+Angel of the Dire Hour; foe field Hill Giant; me hand Angel of the Dire Hour; to foe main; attack; foe field Hill Giant
+Shallow Grave; me grave Hill Giant + Serra Angel; do; me field Serra Angel; Serra Angel has Haste; attack; foe life 16; to foe main; me exile Serra Angel
+Markov Purifier; me field Markov Purifier; attack; rich; to foe main ~ Yes; me hand 1; me life 22
+Skullbriar, the Walking Grave; me field Skullbriar, the Walking Grave; me hand Murder; attack; Skullbriar, the Walking Grave is 2/2; rich; do Murder > Skullbriar; me grave Skullbriar, the Walking Grave
+Wight of Precinct Six; foe grave Hill Giant*2 + Shock; do; Wight of Precinct Six is 3/3
+Thranduil's Company; me field Thranduil's Company + Elvish Mystic; me hand Forest*2; do Forest ~ Thranduil; do Forest ~ Thranduil; Thranduil's Company is 7/8; Thranduil's Company has Vigilance
+Raise Dead; me grave Hill Giant; do > Hill; me hand Hill Giant
+Fleeting Distraction; foe field Hill Giant; do > Hill; Hill Giant is 2/3; me hand 1
+Biting-Palm Ninja; me hand Biting-Palm Ninja; foe hand Shock; do; Biting-Palm Ninja counters Menace 1; to foe main; to main; attack ~ Yes ~ Shock; foe exile Shock; Biting-Palm Ninja counters Menace 0
+Doomsday Confluence; foe field Hill Giant; foe hand Shock; do > 3 > sacrifices > Dalek > discards; foe grave Hill Giant; me tokens 1; foe grave Shock
+Abnormal Endurance; me field Hill Giant; me hand Abnormal Endurance + Murder; do Abnormal > Hill; Hill Giant is 5/3; do Murder > Hill; me field Hill Giant; Hill Giant tapped; Hill Giant is 3/3
+Garruk, Apex Predator; me field Garruk, Apex Predator; foe field Hill Giant; do [−3] > Hill; me life 23; foe grave Hill Giant; to foe main; to main; do Create a 3/3; me tokens 1; Beast Token has Deathtouch
+Kothophed, Soul Hoarder; me field Kothophed, Soul Hoarder + Grizzly Bears; foe field Hill Giant; me hand Murder*2; do Murder > Hill; me life 19; me hand 2; do Murder > Grizzly; me life 19; me hand 1
+Invoke Despair; foe field Hill Giant; do > Bob; foe grave Hill Giant; foe life 16; me hand 2
+Myth Unbound; me commander Hill Giant; me field Myth Unbound; me hand Murder; do Hill; do Murder > Hill ~ Yes; me hand 1
+Choreographed Sparks; me hand Choreographed Sparks + Shock; push Shock > Bob; push Choreographed > instant > Shock; pass ~ No; foe life 16
+Choreographed Sparks; me hand Choreographed Sparks + Hill Giant; push Hill; push Choreographed > creature > Hill; pass; me field Hill Giant 2; attack; foe life 17; to foe main; me field Hill Giant 1
+Esper Charm; foe hand Shock*3; do > discards > Bob; foe hand 1
+Esper Charm; foe field High Noon; do > Destroy > High; foe grave High Noon
+Scourge of Nel Toth; poor; me field Swamp*2 + Hill Giant*2; me grave Scourge of Nel Toth; do Scourge ~ Hill ~ Hill; me field Scourge of Nel Toth; me grave Hill Giant 2
+Impending Flux; foe field Hill Giant + Elvish Mystic; do; foe life 19; foe grave Elvish Mystic; foe field Hill Giant
+Impending Flux; do Foretell; to foe main; to main; rich; do Impending; foe life 18
+Bloodlord of Vaasgoth; me field Bloodlord of Vaasgoth; me hand Shock + Vampire Nighthawk; do Shock > Bob; do Vampire; Vampire Nighthawk is 5/6
+Bloodlord of Vaasgoth; me field Bloodlord of Vaasgoth; me hand Vampire Nighthawk; do Vampire; Vampire Nighthawk is 2/3
+Vampire Hexmage; me field Vampire Hexmage + Chandra, Flamecaller; do acrifice > Chandra; me grave Chandra, Flamecaller
+Quakebringer; me field Quakebringer; to foe main; to main; foe life 18
+Quakebringer; me field Hill Giant; me grave Quakebringer; to foe main; to main; foe life 18
+Quakebringer; me field Grizzly Bears; me grave Quakebringer; to foe main; to main; foe life 20
+Malicious Affliction; me hand Shock + Malicious Affliction; foe field Elvish Mystic + Hill Giant + Serra Angel; do Shock > Elvish; do Malicious > Hill ~ Yes ~ Serra; foe grave Hill Giant; foe grave Serra Angel
+Sylvan Advocate; me field Sylvan Advocate + Forest*5; me hand Forest; Sylvan Advocate is 2/3; do Forest; Sylvan Advocate is 4/5
+Tamiyo, Compleated Sage; poor; me field Island + Forest*3 + Swamp; do; Tamiyo, Compleated Sage counters LOYALTY 5; me life 20
+Tamiyo, Compleated Sage; me field Tamiyo, Compleated Sage; me grave Hill Giant; do [−X] > 4 > Hill; me tokens 1; me exile Hill Giant; me field Hill Giant; Tamiyo, Compleated Sage counters LOYALTY 1
+Spinneret and Spiderling; me field Spinneret and Spiderling + Giant Spider*2; attack; Spinneret and Spiderling is 2/3
+Balin, Loremaster; me field Bonesplitter*2; me hand Balin, Loremaster + Forest*2; do Balin ~ Yes; me hand 2; me grave Forest 2; foe life 18
+Timeless Dragon; me lib Plains; do Plainscycling ~ Plains; me hand Plains; do {2}{W}{W}; me tokens 1; Timeless Dragon is 4/4; Timeless Dragon is black; Timeless Dragon is Zombie
+Uba Mask; me field Uba Mask; me lib Shock*2; me hand Divination; do Divination; me exile Shock 2; do Shock > Bob; foe life 18; to foe main; cannot Shock
+Vedalken Humiliator; me field Vedalken Humiliator + Bonesplitter*3; foe field Serra Angel; attack; Serra Angel is 1/1; Serra Angel lacks Flying
+Nahiri, the Harbinger; me field Nahiri, the Harbinger; me hand Forest; do [+2] ~ Yes; me grave Forest; me hand 1
+Nahiri, the Harbinger; me field Nahiri, the Harbinger; foe field High Noon; do [−2] > High; foe exile High Noon
+Sutina, Speaker of the Tajuru; me lib Forest; do ~ Forest; me field Forest; Forest tapped; to foe main; to main; attack ~ Yes ~ Forest ~ Sutina; Sutina, Speaker of the Tajuru is 3/3; me hand Forest
+Synth Eradicator; me field Synth Eradicator; me lib Shock; attack ~ No; me exile Shock; rich; do Shock > Bob; foe life 15
+Biogenic Upgrade; me field Hill Giant + Grizzly Bears; do > Hill & Grizzly ~ 2; Hill Giant is 7/7; Grizzly Bears is 4/4
+Jason Bright, Glowing Prophet; me field Jason Bright, Glowing Prophet + Gravecrawler; me hand Giant Growth + Murder; do Giant > Gravecrawler; do Murder > Gravecrawler; me hand 1
+Jason Bright, Glowing Prophet; me field Jason Bright, Glowing Prophet + Gravecrawler; me hand Murder; do Murder > Gravecrawler; me hand 0
+Raise the Draugr; me grave Hill Giant + Bonecrusher Giant; do > share > Hill > Bonecrusher; me hand 2
+Zoraline, Cosmos Caller; me grave Grizzly Bears; do ~ Yes ~ Grizzly; me life 18; me field Grizzly Bears; Grizzly Bears counters FINALITY 1
+Zoraline, Cosmos Caller; me field Zoraline, Cosmos Caller; attack ~ No; me life 21
+Kresh the Bloodbraided; me field Kresh the Bloodbraided; foe field Hill Giant; me hand Murder; do Murder > Hill ~ Yes; Kresh the Bloodbraided is 6/6
+Pull from the Grave; me grave Hill Giant + Grizzly Bears; do > Hill & Grizzly; me hand 2; me life 22
+Grunn, the Lonely King; do > Yes; Grunn, the Lonely King is 10/10
+Grunn, the Lonely King; me field Grunn, the Lonely King; attack; Grunn, the Lonely King is 10/10; foe life 10
+Demonic Pact; me field Demonic Pact; to foe main; to main ~ Draw; me hand 3
+Uthros Psionicist; poor; me field Uthros Psionicist + Mountain + Island; me hand Shock + Divination; do Shock > Bob; do Divination; me hand 2
+Yidris, Maelstrom Wielder; me field Yidris, Maelstrom Wielder; me lib Shock; me hand Hill Giant; attack; rich; do Hill ~ Shock ~ Bob; foe life 13; me field Hill Giant
+Astral Drift; me field Astral Drift; foe field Hill Giant; me hand Astral Drift; do Cycling ~ Hill ~ Yes; foe exile Hill Giant; to foe main; foe field Hill Giant; me hand 1
+Countervailing Winds; me hand Countervailing Winds; me grave Forest*3; foe hand Shock; foe field Mountain*3; to foe main; foe push Shock > Ann; wait; rich; do Countervailing > Shock; foe grave Shock
+Outnumber; me field Hill Giant*3; foe field Serra Angel; do > Serra; Serra Angel damage 3
+Stun; foe field Hill Giant; me field Grizzly Bears; do > Hill; me hand 1; clash; foe life 18
+The Hunger Tide Rises; me lib Serra Angel; do; me tokens 1; to foe main; to main; me tokens 2; to foe main; to main; me tokens 3
+Shapesharer; me field Shapesharer; foe field Serra Angel; do {2}{U} > Shapesharer > Serra; Shapesharer is 4/4; Shapesharer has Flying; to foe main; Shapesharer is 4/4; to main; Shapesharer is 1/1
+Gandalf, White Rider; me field Gandalf, White Rider; me hand Shock + Murder; do Shock > Bob; Gandalf, White Rider is 4/3; do Murder > Gandalf ~ Yes; me lib Gandalf, White Rider
+Ironscale Hydra; me field Ironscale Hydra; foe field Serra Angel; clash; Ironscale Hydra is 6/6; Ironscale Hydra damage 0
+Almost Perfect; me field Hill Giant; do > Hill; Hill Giant is 9/10; Hill Giant has Indestructible
+Dawn's Reflection; poor; me field Forest*4; do > Forest; to foe main; to main
+Fblthp, the Lost; me hand Fblthp, the Lost + Shock; do Fblthp; me hand 2; do Shock > Fblthp; me field Fblthp, the Lost 0; me lib 15
+Geyadrone Dihada; me field Geyadrone Dihada; foe field Hill Giant; do [−3] > Hill; me field Hill Giant; Hill Giant counters CORRUPTION 1; attack; foe life 17
+Geyadrone Dihada; me field Geyadrone Dihada; foe field Hill Giant; do [+1] > Hill; foe life 18; me life 22; Hill Giant counters CORRUPTION 1
+Devout Chaplain; me field Devout Chaplain + Worthy Knight*2; foe field High Noon; do {T} > High; foe exile High Noon; Worthy Knight tapped
+Act of Aggression; poor; me field Mountain*3; foe field Hill Giant; do > Hill; me life 16; me field Hill Giant; attack; foe life 17
+Celestial Unicorn; me field Celestial Unicorn; me hand Revitalize; do Revitalize; Celestial Unicorn is 4/3
+Hobbit's Sting; me field Hill Giant + Gingerbrute; foe field Serra Angel; do > Serra; Serra Angel damage 3
+Goliath Daydreamer; me field Goliath Daydreamer; me hand Shock; do Shock > Bob; me exile Shock; Goliath Daydreamer is 4/4; attack ~ Shock ~ Bob; foe life 12
+Quirion Beastcaller; me field Quirion Beastcaller + Serra Angel; me hand Grizzly Bears + Murder; do Grizzly; Quirion Beastcaller is 3/3; do Murder > Quirion ~ Serra; Serra Angel is 5/5
+Elder Arthur Maxson; me field Elder Arthur Maxson + Hill Giant; do acrifice ~ Hill; Elder Arthur Maxson has Indestructible
+Furygale Flocking; me grave Shock*9; poor; me field Mountain*3; do; me tokens 2; attack; foe life 14
+Squirrel Sanctuary; me field Hill Giant; me hand Squirrel Sanctuary + Murder; do Squirrel; me tokens 1; do Murder > Hill ~ Yes; me hand Squirrel Sanctuary
