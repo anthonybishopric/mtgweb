@@ -6575,3 +6575,89 @@ Anafenza, Kin-Tree Spirit; me field Anafenza, Kin-Tree Spirit; me hand Elvish My
 Cached Defenses; me field Hill Giant + Grizzly Bears; do; Grizzly Bears is 5/5; Hill Giant is 3/3
 Dragonscale Boon; me field Hill Giant; do > Hill; Hill Giant is 5/5
 Aeromunculus; me field Aeromunculus; do Aeromunculus:; Aeromunculus is 3/4; do Aeromunculus:; Aeromunculus is 3/4
+Fractal Harness; do > 3; Fractal Token is 3/3; to foe main; to main; attack; Fractal Token is 6/6; foe life 14
+Two-Headed Sliver; me field Two-Headed Sliver + Muscle Sliver; Muscle Sliver has Menace
+Sporecrown Thallid; me field Sporecrown Thallid + Hill Giant; me hand Fungal Sprouting; do Fungal Sprouting; me tokens 3; Saproling Token is 2/2; Hill Giant is 3/3
+The First Iroan Games; do; me tokens 1; to foe main; to main ~ Soldier; Human Soldier Token is 4/4; to foe main; to main; me hand 4
+Burning Earth; poor; me field Burning Earth + Soulstone Sanctuary; me hand Sol Ring; do Sol Ring; me life 19
+Burning Earth; poor; me field Burning Earth + Forest; me hand Sol Ring; do Sol Ring; me life 20
+Priest of Gix; poor; me field Swamp*3; do; me pool BBB
+Dino DNA; me field Dino DNA; foe grave Serra Angel; do Dino DNA: {1} > Serra; foe exile Serra Angel; do Dino DNA: {6} > Serra; me tokens 1; Serra Angel is 6/6; Serra Angel has Trample
+Sunken Citadel; poor; me hand Sunken Citadel; do ~ Green; Sunken Citadel tapped
+Sunken Citadel; poor; me hand Sunken Citadel + Llanowar Elves; me field Mystifying Maze; do Sunken Citadel ~ green; to foe main; to main; do Llanowar Elves; me field Llanowar Elves
+Rumbleweed; poor; me grave Forest*10; me field Forest + Hill Giant; do; me field Rumbleweed; Hill Giant is 6/6; Hill Giant has Trample
+Scale the Heights; me field Hill Giant; me hand Scale the Heights + Forest*2; do Scale the Heights > Hill; Hill Giant is 4/4; me life 22; do Forest; do Forest; me field Forest 2; me hand 1
+Llanowar Scout; me field Llanowar Scout; me hand Forest*2; do Forest; do Llanowar Scout: ~ Forest; me field Forest 2
+The Master of Lake-town; me field The Master of Lake-town; me hand Shock*2; foe grave Shock*5; do Shock > Bob; foe grave Darksteel Relic 2; me hand 1; do Shock > Master; me hand 1
+Dawnhand Dissident; me field Dawnhand Dissident + Hill Giant; do blight 1: ~ Hill ~ Relic; Hill Giant is 2/2; me grave Darksteel Relic
+Dawnhand Dissident; me field Dawnhand Dissident + Colossal Dreadmaw; me grave Hill Giant; do blight 2: > Hill ~ Colossal; Colossal Dreadmaw is 4/4; me exile Hill Giant; cannot Hill Giant
+Candelabra of Tawnos; me field Candelabra of Tawnos + Forest*2; do Candelabra of Tawnos: > 2 > Forest & Forest; Candelabra of Tawnos tapped
+Tor Wauki the Younger; me field Tor Wauki the Younger; me hand Shock; do Shock > Bob ~ Bob; foe life 15
+Quandrix, the Proof; me field Quandrix, the Proof; me lib Hill Giant + Shock; me hand Divination; do Divination ~ Shock ~ Yes ~ Bob; me grave Shock; foe life 18; me hand 2
+Warg Rider; me field Warg Rider + Goblin Piker; Goblin Piker has Menace; to combat; Orc Army Token is 2/2; Orc Army Token has Menace
+Trickster's Elk; foe field Serra Angel; do bestow > Serra; Serra Angel is 3/3; Serra Angel is Elk; Serra Angel lacks Flying
+Cosmic Hunger; me field Hill Giant; foe field Grizzly Bears; do > Hill > Grizzly; foe grave Grizzly Bears; Hill Giant damage 0
+Gimli, Counter of Kills; me field Gimli, Counter of Kills; foe field Elvish Mystic; me hand Shock; do Shock > Elvish; foe life 19
+Necrotic Hex; me field Hill Giant; foe field Hill Giant*7; do; me grave Hill Giant; foe field Hill Giant 1; me tokens 6; Zombie Token tapped
+Redemption Choir; me field Elvish Mystic + Grizzly Bears; me grave Sol Ring; do ~ Sol; me field Sol Ring
+Redemption Choir; me field Elvish Mystic; me grave Sol Ring; do; me grave Sol Ring
+Blazing Sunsteel; me field Blazing Sunsteel + Hill Giant; me hand Shock; do Equip > Hill; Hill Giant is 4/3; do Shock > Hill ~ Bob; foe life 18
+Faith's Reward; me field Hill Giant; me grave Serra Angel; me hand Shock*2 + Faith's Reward; do Shock > Hill; do Shock > Hill; do Faith's Reward; me field Hill Giant; me grave Serra Angel
+The Mechanist, Aerial Artisan; me field The Mechanist, Aerial Artisan; me hand Shock; do Shock > Bob; me tokens 1; do The Mechanist, Aerial Artisan: > Clue; Clue Token is 3/1; Clue Token has Flying
+Jirina, Dauntless General; me field Anafenza, Kin-Tree Spirit + Thraben Inspector; foe grave Shock*3; do ~ Bob; foe exile Shock 3; do Jirina, Dauntless General:; Thraben Inspector has Hexproof; Anafenza, Kin-Tree Spirit lacks Hexproof
+Sliver Gravemother; me field Sliver Gravemother; me grave Muscle Sliver; do Encore; me tokens 1; Muscle Sliver is 2/2; attack; foe life 11; to end; pass; me tokens 0
+Oloro, Ageless Ascetic; me field Oloro, Ageless Ascetic; to foe main; to upkeep; to main; me life 22
+Oloro, Ageless Ascetic; me commander Oloro, Ageless Ascetic; to foe main; to upkeep; to main; me life 22
+Oloro, Ageless Ascetic; me field Oloro, Ageless Ascetic; me hand Revitalize; do Revitalize ~ Yes; foe life 19; me hand 2
+Champion of the Path; me hand Champion of the Path + Air Elemental + Flamekin Brawler + Murder; do Champion of the Path ~ Air; me exile Air Elemental; do Murder > Champion; me hand Air Elemental
+Champion of the Path; me hand Champion of the Path; me field Hill Giant; cannot Champion
+Boros Reckoner; me field Boros Reckoner; me hand Lightning Bolt; do Lightning Bolt > Boros ~ Bob; foe life 17; me grave Boros Reckoner
+Armix, Filigree Thrasher; me field Armix, Filigree Thrasher; me hand Sol Ring; foe field Hill Giant; attack ~ Yes ~ Sol ~ Hill; Hill Giant is 1/1; foe life 17
+Moritte of the Frost; me field Hill Giant; do ~ Yes ~ Hill; Moritte of the Frost is 5/5; Moritte of the Frost is Legendary; Moritte of the Frost is Snow
+Oreskos Explorer; foe field Forest*2; me lib Plains*3; do ~ Plains; me hand Plains 1
+Kindlespark Duo; me field Kindlespark Duo; me hand Shock; do Kindlespark Duo: ~ Bob; Kindlespark Duo tapped; do Shock > Bob; Kindlespark Duo untapped; foe life 17
+Cruelclaw's Heist; foe hand Hill Giant; do > Yes ~ Bob ~ Hill; foe exile Hill Giant; foe hand 1; do Hill Giant; me field Hill Giant
+Cruelclaw's Heist; foe hand Hill Giant; do > No ~ Bob ~ Hill; foe exile Hill Giant; foe hand 0; cannot Hill Giant
+Essence Harvest; me field Serra Angel + Hill Giant; do > Bob; foe life 16; me life 24
+Diplomatic Immunity; me field Hill Giant; me hand Diplomatic Immunity + Giant Growth; do Diplomatic Immunity > Hill; cannot Giant Growth
+Willbreaker; me field Willbreaker; foe field Hill Giant; me hand Shock*2; do Shock > Hill; me field Hill Giant; do Shock > Willbreaker; me field Hill Giant
+Mutinous Massacre; foe field Hill Giant + Serra Angel; do ~ Even; foe grave Hill Giant; me field Serra Angel; attack; foe life 16
+Espers to Magicite; foe grave Hill Giant + Shock; do ~ Hill; foe exile Hill Giant; me tokens 1; Hill Giant is Artifact
+Inevitable Defeat; foe field Sol Ring; do > Sol; foe exile Sol Ring; foe life 17; me life 23
+Ty Lee, Chi Blocker; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant tapped
+Blightwing Bandit; me field Blightwing Bandit; foe lib Hill Giant*3; me hand Shock; to foe main; rich; wait; do Shock > Bob; to main; rich; do Hill Giant; me field Hill Giant
+Nightpack Ambusher; me field Nightpack Ambusher; to end; pass; me tokens 1; Wolf Token is 3/3
+Nightpack Ambusher; me field Nightpack Ambusher; me hand Shock; do Shock > Bob; to end; pass; me tokens 0
+Tomb of Horrors Adventurer; me field Tomb of Horrors Adventurer; me hand Shock*2; do Shock > Bob; do Shock > Bob ~ Yes ~ Bob; foe life 14
+Environmental Sciences; me lib Forest; do ~ Forest; me hand Forest; me life 22
+Rakdos, the Showstopper; do; me field Rakdos, the Showstopper
+Windreader Sphinx; me field Windreader Sphinx + Serra Angel; attack ~ Yes ~ Yes; me hand 2; foe life 13
+Mass Manipulation; foe field Hill Giant + Serra Angel; do > 2 > Hill & Serra; me field Hill Giant; me field Serra Angel
+Kynaios and Tiro of Meletis; me field Kynaios and Tiro of Meletis; me hand Forest; foe hand Shock; to end ~ Forest; pass; me field Forest; me hand 1; foe hand 2
+Batwing Brume; me field Hill Giant; do; foe life 20
+Rattleclaw Mystic; poor; me field Forest*5; do face down; me field Rattleclaw Mystic; do Turn Rattleclaw; me pool URG
+Pithing Needle; foe field Prodigal Sorcerer; me field Prodigal Sorcerer; do ~ Prodigal; cannot Prodigal
+Pithing Needle; me field Sol Ring; poor; me field Forest; do ~ Sol Ring; can Sol Ring
+See the Truth; me lib Hill Giant + Plains*2; do ~ Hill; me hand 1; me hand Hill Giant
+See the Truth; me hand Mizzix's Mastery; me grave See the Truth; do Mizzix's Mastery > See ~ Yes ~ See; me hand 3
+Huatli, the Sun's Heart; me field Huatli, the Sun's Heart + Wall of Stone; do You gain life; me life 28; Huatli, the Sun's Heart counters LOYALTY 4
+Huatli, the Sun's Heart; me field Huatli, the Sun's Heart + Elvish Warrior; attack; foe life 17
+Eruth, Tormented Prophet; me field Eruth, Tormented Prophet; me lib Hill Giant*4; me hand Divination; do Divination; me hand 0; me exile Hill Giant 4; do Hill Giant; me field Hill Giant
+Venser, the Sojourner; me field Venser, the Sojourner + Solemn Simulacrum; me lib Forest; do Exile target > Solemn; me exile Solemn Simulacrum; to end ~ Yes ~ Forest; pass; me field Solemn Simulacrum; Venser, the Sojourner counters LOYALTY 5
+Venser, the Sojourner; me field Venser, the Sojourner + Hill Giant; foe field Hill Giant; do can't be blocked; clash; foe life 17
+Osteomancer Adept; me field Osteomancer Adept; me grave Hill Giant + Shock*3; cannot Hill; do Osteomancer Adept:; do Hill Giant ~ Shock ~ Shock ~ Shock; me field Hill Giant; Hill Giant counters FINALITY 1; me exile Shock 3
+Chaos Defiler; foe field Hill Giant; do ~ Hill; foe grave Hill Giant
+Ribtruss Roaster; me field Elvish Mystic*2; do ~ Elvish ~ Elvish; Ribtruss Roaster is 5/5; to end; pass; me tokens 2
+Summon: G.F. Ifrit; me hand Summon: G.F. Ifrit + Shock; do Summon ~ Yes ~ Shock; me grave Shock; me hand 1
+Solidarity of Heroes; me field Hill Giant; me hand Solidarity of Heroes + Triskelion; do Triskelion; do Solidarity of Heroes > Triskelion & Hill; Triskelion is 7/7; Hill Giant is 3/3
+Hooded Blightfang; me field Hooded Blightfang + Walking Corpse; attack; foe life 16; me life 21
+Whisper, Blood Liturgist; me field Whisper, Blood Liturgist + Elvish Mystic; me grave Serra Angel; do Whisper, Blood Liturgist: > Serra ~ Whisper ~ Elvish; me field Serra Angel; me grave Whisper, Blood Liturgist
+Double Down; me field Double Down; me hand Kitesail Freebooter + Hill Giant; do Kitesail Freebooter; me tokens 1; do Hill Giant; me tokens 1
+Massive Raid; me field Hill Giant*3; do > Bob; foe life 17
+Watchful Radstag; me field Watchful Radstag; me hand Hill Giant; do Hill Giant; me tokens 1; Watchful Radstag counters P1P1 1
+Asmodeus the Archfiend; me field Asmodeus the Archfiend; do Draw seven; me hand 0; do Return all; me hand 7; me life 13
+Brokers Charm; me field Hill Giant; foe field Serra Angel; do > deals > Hill > Serra; foe grave Serra Angel
+Brokers Charm; do > Draw; me hand 2
+Vodalian Wave-Knight; me field Vodalian Wave-Knight + Merfolk Trickster; me hand Divination; do Divination; Merfolk Trickster is 4/4; Vodalian Wave-Knight is 3/3
+Echoing Return; me grave Hill Giant*3 + Serra Angel; do > Hill; me hand 3; me grave Serra Angel
+Mizzix of the Izmagnus; poor; me field Mizzix of the Izmagnus + Mountain + Island*2; me hand Shock + Divination; do Shock > Bob; do Divination; me hand 2
