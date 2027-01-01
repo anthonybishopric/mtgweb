@@ -9378,3 +9378,97 @@ Ashiok, Nightmare Weaver; me field Ashiok, Nightmare Weaver; foe lib Grizzly Bea
 Conclave Evangelist; me field Conclave Evangelist; attack; foe life 16; me tokens 1; me field Conclave Evangelist 2
 Entrancing Melody; foe field Hill Giant + Serra Angel; do > 4 > Hill; me field Hill Giant
 Archpriest of Iona; me field Archpriest of Iona + Merfolk Looter + Elite Vanguard; Archpriest of Iona is 2/2
+Arachne, Psionic Weaver; poor; me field Plains*3; foe hand Shock; me hand Arachne, Psionic Weaver + Shock; do ~ Instant; cannot Shock
+Platoon Dispenser; me field Platoon Dispenser + Soul Warden*2; to end; me hand 1
+Platoon Dispenser; me field Platoon Dispenser + Soul Warden; to end; me hand 0; do {3}{W}; me tokens 1
+Platoon Dispenser; me grave Platoon Dispenser; do {2}{W}{W}; me field Platoon Dispenser; to foe main; me exile Platoon Dispenser
+Cutthroat Negotiator; me field Cutthroat Negotiator; me lib Shock; foe lib Shock; attack; me tokens 2; me hand Shock; foe hand Shock
+Kadena's Silencer; me hand Kadena's Silencer; foe field Prodigal Pyromancer; do (face; to foe main; rich; foe push Prodigal > Ann; wait; do Turn; me life 20; Kadena's Silencer counters P1P1 1
+Zurgo Helmsmasher; me field Zurgo Helmsmasher; foe field Hill Giant; Zurgo Helmsmasher has Indestructible; clash; foe grave Hill Giant; Zurgo Helmsmasher is 8/3
+Zurgo Helmsmasher; me field Zurgo Helmsmasher; to foe main; Zurgo Helmsmasher lacks Indestructible
+Tiana, Ship's Caretaker; me field Tiana, Ship's Caretaker + Bonesplitter; me hand Disenchant; do Disenchant > Bonesplitter ~ Yes; me grave Bonesplitter; to end; me hand Bonesplitter
+Nature's Way; me field Serra Angel; foe field Hill Giant; do > Serra > Hill; foe grave Hill Giant; Serra Angel has Trample; foe life 20
+Discontinuity; poor; me field Island*2; foe field Hill Giant; do; me exile Discontinuity
+Dredge the Mire; foe grave Hill Giant + Shock; do; me field Hill Giant
+Abyssal Gatekeeper; me field Abyssal Gatekeeper + Hill Giant; foe field Serra Angel; me hand Shock; do Shock > Abyssal; me grave Hill Giant; foe grave Serra Angel
+Plan for All Outcomes; foe field Hill Giant; do ~ Hill ~ ottom; foe lib 16; me tokens 0
+Plan for All Outcomes; me field Plan for All Outcomes; me hand Shock*2; do Shock > Bob; me tokens 1; do Shock > Bob; me tokens 1; Jace Token counters LOYALTY 1
+Bosh, Iron Golem; me field Bosh, Iron Golem; do {3}{R} > Bob; foe life 12; me grave Bosh, Iron Golem
+Centaur Vinecrasher; me grave Forest*2; foe grave Island; do; Centaur Vinecrasher is 4/4
+Centaur Vinecrasher; me field Evolving Wilds; me grave Centaur Vinecrasher; do Evolving ~ Yes; me hand Centaur Vinecrasher
+Spellbreaker Behemoth; me field Spellbreaker Behemoth; foe hand Counterspell*2; me hand Craw Wurm + Hill Giant; do Craw; me field Craw Wurm
+Way of the Mentor; me field Way of the Mentor + Ajani Goldmane; do [+1]; Ajani Goldmane counters LOYALTY 6
+Way of the Mentor; do; Jace Token counters LOYALTY 5
+Wildgrowth Archaic; poor; me field Forest + Mountain*2; do; Wildgrowth Archaic is 2/2
+Voice of Many; me field Soul Warden; foe field Hill Giant; do; me hand 1
+Voice of Many; foe field Hill Giant; do; me hand 0
+Defy Death; me grave Serra Angel; do > Serra; Serra Angel is 6/6
+Defy Death; me grave Hill Giant; do > Hill; Hill Giant is 3/3
+Galadriel, Elven-Queen; me field Galadriel, Elven-Queen; me hand Llanowar Elves; do Llanowar; to combat ~ uidance; me hand 1
+Galadriel, Elven-Queen; me field Galadriel, Elven-Queen; to combat; me hand 0
+Tuya Bearclaw; me field Tuya Bearclaw + Serra Angel; attack; foe life 10
+Firemane Avenger; me field Firemane Avenger + Hill Giant*2; attack ~ Bob; foe life 8; me life 23
+Cid, Timeless Artificer; me field Cid, Timeless Artificer + Ornithopter; me grave Cid, Timeless Artificer*2; Ornithopter is 3/5; Cid, Timeless Artificer is 4/4
+Charnel Serenade; me lib Hill Giant; me hand Charnel Serenade; do ~ Hill ~ raveyard; me field Hill Giant; Hill Giant counters FINALITY 1; me exile Charnel Serenade
+Olivia, Mobilized for War; me field Olivia, Mobilized for War; me hand Hill Giant + Shock; do Hill ~ Yes ~ Shock; Hill Giant is 4/4; Hill Giant is Vampire; Hill Giant has Haste; me grave Shock
+Augusta, Order Returned; me field Augusta, Order Returned; me grave Shock; foe grave Shock; attack ~ Augusta; foe life 17; me grave Shock 0; foe grave Shock 0
+Galecaster Colossus; me field Galecaster Colossus + Merfolk Looter; foe field Hill Giant; do Tap > Hill ~ Merfolk; foe hand Hill Giant
+Corpse Dance; me grave Hill Giant + Serra Angel; me hand Corpse Dance; do > Yes; me field Serra Angel; Serra Angel has Haste; me hand Corpse Dance; to foe main; me exile Serra Angel
+Tivash, Gloom Summoner; me field Tivash, Gloom Summoner; attack; me life 24; to end ~ Yes; me life 20; me tokens 1; Demon Token is 4/4
+Earth Kingdom Jailer; foe field Hill Giant; me hand Earth Kingdom Jailer + Murder; do Earth ~ Hill; foe exile Hill Giant; do Murder > Earth; foe field Hill Giant
+Owlbear Shepherd; me field Owlbear Shepherd + Serra Angel + Hill Giant; to end; me hand 1
+Owlbear Shepherd; me field Owlbear Shepherd + Serra Angel; to end; me hand 0
+Graven Lore; me field Snow-Covered Island*2; do; me hand 3
+Enigma Thief; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Fated Return; foe grave Hill Giant; do > Hill; me field Hill Giant; Hill Giant has Indestructible
+Fists of Ironwood; me field Hill Giant; do > Hill; me tokens 2; Hill Giant has Trample
+Fall of the Titans; foe field Hill Giant; do > 3 > Hill & Bob; foe life 17; foe grave Hill Giant
+Fall of the Titans; poor; me field Mountain*4; me hand Shock + Fall of the Titans; do Shock > Bob; do (surge > 2 > Bob; foe life 16
+Daggerfang Duo; do ~ Yes; me grave Darksteel Relic 2
+Death-Priest of Myrkul; me field Death-Priest of Myrkul + Typhoid Rats; foe field Hill Giant; me hand Murder; do Murder > Hill; to end ~ Yes; me tokens 1; Skeleton Token is 2/2
+Vernal Bloom; poor; me field Vernal Bloom + Forest*2; me hand Rampant Growth + Grizzly Bears; do Grizzly; do Rampant; me field Grizzly Bears; me grave Rampant Growth
+Cartouche of Strength; me field Hill Giant; foe field Centaur Courser + Serra Angel; do > Hill ~ Centaur ~ Yes; foe grave Centaur Courser; Hill Giant is 4/4; Hill Giant damage 3
+Setessan Training; me field Hill Giant; do > Hill; Hill Giant is 4/3; Hill Giant has Trample; me hand 1
+Mizzix, Replica Rider; me field Mizzix, Replica Rider; me grave Lava Dart + Mountain; me grave Firebolt; do Firebolt > Bob ~ Bob; foe life 16
+Mikey & Don, Party Planners; me field Mikey & Don, Party Planners; me lib Forest; do Forest; me field Forest
+Evra, Halcyon Witness; me field Evra, Halcyon Witness; do {4}; me life 4; Evra, Halcyon Witness is 20/4
+Moment of Reckoning; foe field Hill Giant + Serra Angel; me grave Soul Warden; do > Destroy > Hill > Destroy > Serra > Return > Soul; foe grave Hill Giant; foe grave Serra Angel; me field Soul Warden
+Leonardo da Vinci; me field Leonardo da Vinci; me hand Icy Manipulator; do {2}{U} ~ Icy; me exile Icy Manipulator; me tokens 1; Icy Manipulator is 0/2; Icy Manipulator has Flying
+Leonardo da Vinci; me field Leonardo da Vinci + Ornithopter; me hand Shock*3; do {3}{U}{U}; Ornithopter is 3/3
+Radiant Performer; foe field Hill Giant + Soul Warden; me hand Shock + Radiant Performer; do Radiant; me field Radiant Performer
+Goldwardens' Gambit; me field Bonesplitter; do ~ Bonesplitter; me tokens 5; Rebel Token has Haste
+Rally the Galadhrim; me field Grizzly Bears*2; do > Yes > Grizzly ~ No; me field Grizzly Bears 4; Grizzly Bears tapped
+Mobile Garrison; me field Mobile Garrison + Hill Giant; do Crew ~ Hill; attack ~ Hill; foe life 17; Hill Giant untapped
+Night of Souls' Betrayal; me field Night of Souls' Betrayal + Hill Giant; Hill Giant is 2/2
+Krosan Restorer; me field Krosan Restorer + Icy Manipulator; foe field Forest; do {1} > Forest; do Krosan > Forest; Forest untapped
+Stoneshaker Shaman; me field Stoneshaker Shaman + Forest; foe field Island; to foe main; me grave Forest; to upkeep; foe grave Island
+Pestilence Rats; me field Pestilence Rats + Typhoid Rats; foe field Typhoid Rats; Pestilence Rats is 2/3
+Martyr's Bond; me field Martyr's Bond + Hill Giant; foe field Serra Angel + Forest; me hand Murder; do Murder > Hill; foe grave Serra Angel
+Martyr's Bond; me field Martyr's Bond; foe field High Noon + Forest; me hand Disenchant; do Disenchant > Martyr; foe grave High Noon; foe field Forest
+Thraben Doomsayer; me hand Hatred; me field Thraben Doomsayer; do Hatred > 15 > Thraben; me life 5; do {T}; Human Token is 3/3; Thraben Doomsayer is 17/2
+Jace, Arcane Strategist; me field Jace, Arcane Strategist + Hill Giant; me hand Divination; do Divination ~ Hill; Hill Giant is 4/4; do [+1]; me hand 3
+Donna Noble; me field Hill Giant; me hand Donna Noble + Shock; do Donna ~ Yes ~ Hill; do Shock > Hill ~ Bob; foe life 18
+Primeval Spawn; me field Primeval Spawn; me hand Murder; me lib Hill Giant; do Murder > Primeval ~ Hill; me field Hill Giant; me exile Darksteel Relic 9
+Primeval Spawn; me grave Primeval Spawn; me hand Zombify; do Zombify > Primeval; me exile Primeval Spawn; me exile Darksteel Relic 0
+Goro-Goro and Satoru; me field Goro-Goro and Satoru; me hand Hill Giant; do Hill; do {1}{R}; attack; me tokens 1; Dragon Spirit Token is 5/5
+Arcbound Javelineer; me field Ornithopter; me hand Arcbound Javelineer + Shock; do Arcbound; do Shock > Arcbound ~ Orni ~ Yes; Ornithopter is 1/3
+Obuun, Mul Daya Ancestor; me field Obuun, Mul Daya Ancestor + Forest; to combat ~ Forest; Forest is 3/3; Forest is Land; Forest has Haste
+Obuun, Mul Daya Ancestor; me field Obuun, Mul Daya Ancestor; me hand Forest; do Forest ~ Obuun; Obuun, Mul Daya Ancestor is 4/4
+Nightmare Unmaking; me hand Nightmare Unmaking + Shock*3; me field Serra Angel + Hill Giant + Soul Warden; do > greater; me exile Serra Angel; me field Hill Giant; me field Soul Warden
+Nightmare Unmaking; me hand Nightmare Unmaking + Shock*3; me field Serra Angel + Hill Giant + Soul Warden; do > less; me exile Soul Warden; me field Hill Giant; me field Serra Angel
+Fall of the Hammer; me field Serra Angel; foe field Hill Giant; do > Serra > Hill; foe grave Hill Giant; Serra Angel damage 0
+Saheeli's Directive; me lib Bonesplitter + Hill Giant; do > 2 ~ Bonesplitter; me field Bonesplitter; me grave Hill Giant
+Reap; foe field Typhoid Rats*2; me grave Shock + Forest + Hill Giant; do > Bob > Shock & Forest; me hand 2
+Rise from the Grave; foe grave Hill Giant; do > Hill; me field Hill Giant; Hill Giant is Zombie; Hill Giant is red; Hill Giant is black; Hill Giant is Giant
+Ammit Eternal; me field Ammit Eternal; foe field Hill Giant; clash; foe life 17
+Ammit Eternal; me field Ammit Eternal; foe hand Shock; foe do Shock > Ann; Ammit Eternal is 4/4; attack; foe life 16; Ammit Eternal is 5/5
+Alien Symbiosis; me grave Alien Symbiosis; me hand Shock; me field Hill Giant; do > Hill ~ Shock; Hill Giant is 4/4; Hill Giant has Menace; Hill Giant is Symbiote; me grave Shock
+King Macar, the Gold-Cursed; me field King Macar, the Gold-Cursed; foe field Hill Giant; attack; to foe main; to main ~ Hill ~ Yes; foe exile Hill Giant; me tokens 1
+Reiver Demon; me field Ornithopter + Typhoid Rats; foe field Hill Giant; do; foe grave Hill Giant; me field Ornithopter; me field Typhoid Rats; me field Reiver Demon
+Reiver Demon; me grave Reiver Demon; me hand Zombify; foe field Hill Giant; do Zombify > Reiver; foe field Hill Giant
+Arcade Gannon; me field Arcade Gannon; me grave Soul Warden; me hand Shock; cannot Soul; do {T} ~ Shock; do Soul; me field Soul Warden
+Fear of Lost Teeth; me field Fear of Lost Teeth; me hand Shock; do Shock > Fear ~ Bob; foe life 19; me life 21
+New Way Forward; foe field Hill Giant; me hand New Way Forward; to foe main; rich; wait; do ~ Hill; attack; me life 20; foe life 17; me hand 3
+Curse of Vengeance; me hand Curse of Vengeance; foe hand Shock; do > Bob; foe do Shock > Ann; Curse of Vengeance counters SPITE 1
+Marshland Bloodcaster; poor; me field Marshland Bloodcaster + Swamp*2; me hand Hill Giant*2; do {1}{B}; do Hill; me life 16; me field Hill Giant; cannot Hill
+Kaza, Roil Chaser; poor; me field Kaza, Roil Chaser + Island*4; me hand Divination*2; do {T}; do Divination; me hand 3; cannot Divination

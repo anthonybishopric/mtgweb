@@ -342,6 +342,7 @@ type Lasting struct {
 	Late   bool     `json:"late,omitempty"`   // it is for an extra turn, which other ones may still come before
 	Need   string   `json:"need,omitempty"`   // it ends when Item.Own has none of these counters
 	Follow bool     `json:"fol,omitempty"`    // it goes on being about a card of Item.Own that is cast
+	Cast   string   `json:"cast,omitempty"`   // it ends when Item.Ctrl casts one of these
 	TS     int      `json:"ts"`
 	Used   int      `json:"used,omitempty"` // how much of "the next N damage" there has been
 }

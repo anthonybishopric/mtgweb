@@ -106,6 +106,7 @@ type Game struct {
 	bared    map[int]bool  // the cards that it has revealed to both players
 	found    bool          // what is moving was found by searching its owner's library
 	exhumed  bool          // whether that one comes from a graveyard
+	origin   Zone          // where it comes from
 	entering int           // the card, plus one, that is about to be on the battlefield
 	excess   map[Ref]int   // damage beyond what was lethal, while an effect wants to know
 	dealt    int           // how much the last damage came to, after everything that changes it
@@ -1188,7 +1189,7 @@ func (g *Game) howLabel(p, id int, w way) string {
 		return altCosts[w.How].label
 	case strings.HasPrefix(w.How, "alt:"):
 		def, key, _ := strings.Cut(w.How[4:], "|")
-		return "for " + costText(g.DB.Get(def).static(key).P["Cost"])
+		return "for " + strings.TrimPrefix(costText(strings.ReplaceAll(g.DB.Get(def).static(key).P["Cost"], "ConvertedManaCost", strconv.Itoa(g.CMC(id)))), "pay ")
 	case strings.HasPrefix(w.How, "may:"):
 		i, _ := strconv.Atoi(w.How[4:])
 		switch c := g.permissions(p, id)[i].cost; c {

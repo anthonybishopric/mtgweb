@@ -1191,6 +1191,9 @@ func (g *Game) lift(id int) (from Zone) {
 			s.Cards[p.I].Pair = nil
 		}
 		g.leaveCombat(id)
+		if g.entering == id+1 { // it was never really there
+			c.Last, from = nil, g.origin
+		}
 	}
 	if from == StackZone { // a spell taken off the stack in any way is gone from it
 		if it := g.item(g.ref(id)); it != nil {
@@ -1305,7 +1308,9 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	if from == Battlefield {
 		e.Item = c.Last.Ctrl
 	}
-	g.fire(e)
+	if from != to {
+		g.fire(e)
+	}
 	c = &s.Cards[id]
 	if to == Exile {
 		e.Mode = "Exiled"
@@ -1450,10 +1455,11 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 		g.addCounters(id, k, o.counters[k])
 	}
 	e := Event{Mode: "Moved", Card: refp(g.ref(id)), Player: ctrl, From: from, To: Battlefield}
-	came, was := g.entering, g.exhumed
-	g.entering, g.exhumed = id+1, from == Graveyard
+	came, was, origin := g.entering, g.exhumed, g.origin
+	g.entering, g.exhumed, g.origin = id+1, from == Graveyard, from
 	ok := g.replace(&e)
 	g.entering, g.exhumed = came, was
+	defer func() { g.origin = origin }()
 	c = &s.Cards[id] // a replacement may have made tokens, which moves the cards
 	if !g.onField(*e.Card) {
 		return
@@ -1464,7 +1470,9 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 		} else if from == StackZone || from == NoZone {
 			from = Graveyard
 		}
+		g.entering = id + 1
 		g.put(id, from, false)
+		g.entering = came
 		return
 	}
 	c.Tapped = c.Tapped || g.Chars(id).Has(EntersTapped)

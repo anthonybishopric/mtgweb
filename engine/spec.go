@@ -57,7 +57,7 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 	IsPresent,IsPresent2:valid PresentCompare,PresentCompare2:cmp PresentZone:zone PresentDefined:who CheckSVar:num SVarCompare:cmp
 	ConditionPlayerDefined:who ConditionPlayerContains:valid ConditionPresent:valid ConditionDefined:who ConditionCompare,ConditionSVarCompare:cmp ConditionZone:zone ConditionCheckSVar:num Condition:cond
 	Cycling Optional:optional OptionalDecider:optional UnlessCost:cost UnlessPayer:who UnlessSwitched UnlessTimes:num RememberTargets IsCurse
-	Activator:valid ActivationPhases:phases GameActivationLimit:num Activation:cond Special,AsCast,Exhaust,Boast,Crew,Saddle,Station,Ninjutsu,Equip ReduceCost:num ModeCost:cost
+	Activator:valid ActivationPhases:phases GameActivationLimit:num Activation:cond Special,AsCast,Exhaust,Boast,Crew,Saddle,Station,Ninjutsu,Equip,Outlast,Embalm,Eternalize ReduceCost:num ModeCost:cost
 	RoomName,NextRoom,Pawprint,SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
 	ActivationGameTypes:Commander,Brawl,TinyLeaders,Oathbreaker RaiseCost:num
 	SelectPrompt,AIManaPref,AIPhyrexianPayment,AIPreference,AIActivateLast,AIMaxTgtsCount,UnlessAI,SacMessage,AIValid,ValidDescription,ShowCurrentCard:text

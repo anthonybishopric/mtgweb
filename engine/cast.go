@@ -1124,6 +1124,14 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	}
 	g.trigger(Event{Mode: "SpellCastOrCopy", Card: &it.Src, Player: p, From: info.From, Item: n})
 	g.trigger(Event{Mode: "SpellAbilityCast", Card: &it.Src, Player: p, From: info.From, Item: n, Seq: s.Seq})
+	s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { // "the next spell you cast" was this one
+		if l.Cast == "" {
+			return false
+		}
+		rc := g.lastingCtx(&l)
+		return getFilter(l.Cast).card(g, id, &rc)
+	})
+	g.touch()
 	g.targeted(s.Stack[len(s.Stack)-1])
 	g.expend(p, r.n)
 	if needFlash {

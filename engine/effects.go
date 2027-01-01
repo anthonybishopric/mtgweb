@@ -395,7 +395,7 @@ func init() {
 			g.S.Waiting = append(g.S.Waiting, it)
 		}
 	})
-	api("Effect", `StaticAbilities:stats ReplacementEffects:repls Triggers:trigs RememberObjects:who Duration:dur ExileOnMoved,ForgetOnMoved,ForgetOnCast:text
+	api("Effect", `StaticAbilities:stats ReplacementEffects:repls Triggers:trigs RememberObjects:who Duration:dur ExileOnMoved,ForgetOnMoved:text ForgetOnCast:valid
 		Name,Image,Stackable,Boon,sVars:text ImprintOnHost EffectOwner:who ImprintCards:who SetChosenNumber:num ForgetCounter:counter Abilities:subs`, func(g *Game, rc *rctx, a *Ability) {
 		var imp []Ref
 		if v, ok := a.P["ImprintCards"]; ok {
@@ -449,6 +449,9 @@ func init() {
 			}
 		}
 		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Abils: keys("Abilities"), Name: a.P["Name"], Need: a.P["ForgetCounter"], Follow: strings.Contains(a.P["ExileOnMoved"], "Stack") || !a.P.has("ExileOnMoved") && !a.P.has("ForgetOnMoved")}
+		if f := a.P["ForgetOnCast"]; f != "False" {
+			l.Cast = f // it is about the next spell
+		}
 		switch d := durations[a.P["Duration"]]; d {
 		case "host", "eothost", "hostctl":
 			if !g.onField(rc.src) {
