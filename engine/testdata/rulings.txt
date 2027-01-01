@@ -16657,3 +16657,88 @@ Scrying Glass; me field Scrying Glass; foe hand Shock*2 + Forest; do {3} > Bob ~
 Scrying Glass; me field Scrying Glass; foe hand Shock*2 + Forest; do {3} > Bob ~ 1 ~ red; me hand 0
 Siege of Towers; me field Mountain; do > No > Mountain; Mountain is 3/1; to foe main; Mountain is 3/1
 Trench Stalker; me field Trench Stalker; me hand Divination; do Divination; Trench Stalker has Lifelink; attack; me life 24
+Scalding Salamander; me field Scalding Salamander; foe field Soul Warden + Birds of Paradise; attack ~ Yes; foe grave Soul Warden; foe field Birds of Paradise
+Twisted Reflection; foe field Hill Giant + Siege Mastodon; do > No > Switch > Siege; Siege Mastodon is 5/3
+Twisted Reflection; foe field Siege Mastodon; do > Yes > gets & Switch > Siege > Siege; foe grave Siege Mastodon
+Godhunter Octopus; me field Godhunter Octopus; attack; foe life 20
+Godhunter Octopus; me field Godhunter Octopus; foe field Glorious Anthem; attack; foe life 15
+Reaver Drone; me field Reaver Drone; to foe main; to main; me life 19
+Reaver Drone; me field Reaver Drone + Ornithopter; to foe main; to main; me life 20
+Numbing Dose; foe field Hill Giant; me field Icy Manipulator; do > Hill; do Icy Manipulator: > Hill; to foe main; foe life 19; Hill Giant tapped
+Relentless Skaabs; me grave Hill Giant; me hand Relentless Skaabs + Murder; do Relentless ~ Hill; do Murder > Relentless; Relentless Skaabs is 5/5; me exile Hill Giant
+Vigil for the Lost; me field Vigil for the Lost + Hill Giant; me hand Murder; do Murder > Hill ~ 4; me life 24
+Paired Tactician; me field Paired Tactician + Mardu Hordechief; attack; Paired Tactician is 4/3; foe life 14
+Paired Tactician; me field Paired Tactician + Hill Giant; attack; Paired Tactician is 3/2
+Shaper Parasite; foe field Hill Giant; do (face down; do Turn ~ Hill ~ +2/-2; Hill Giant is 5/1
+Absolving Lammasu; me hand Absolving Lammasu + Murder; me field Person of Interest; foe field Hill Giant; do Absolving; do Murder > Absolving ~ Hill; me life 23; Hill Giant has Menace
+Absolving Lammasu; me hand Absolving Lammasu + Person of Interest; do Person; Person of Interest has Menace; do Absolving; Person of Interest lacks Menace
+Haazda Snare Squad; me field Haazda Snare Squad + Plains; foe field Hill Giant; attack ~ Hill ~ Yes; Hill Giant tapped
+Rapid Decay; foe grave Shock + Forest + Hill Giant; do > Shock > Forest > Hill; foe exile Shock; foe exile Forest; foe exile Hill Giant
+Rapid Decay; do Cycling; me hand 1
+Vessel of Malignity; me field Vessel of Malignity; foe hand Shock*3; do {1}{B} > Bob; foe exile Shock 2; foe hand 1
+Goatnapper; foe field Hill Giant; do; foe field Hill Giant
+Spire Patrol; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Thraben Exorcism; foe field Hill Giant + Kami of Old Stone + Glorious Anthem; cannot Thraben > Hill; do > Kami; foe exile Kami of Old Stone
+Thraben Exorcism; foe field Glorious Anthem; do > Glorious; foe exile Glorious Anthem
+Crown of Convergence; me field Crown of Convergence + Hill Giant + Grizzly Bears; me lib Shock + Goblin Piker; Hill Giant is 4/4; Grizzly Bears is 2/2; do {G}{W}; Hill Giant is 3/3
+Cosmic Horror; me field Cosmic Horror; to foe main; to main; me grave Cosmic Horror; me life 13
+Cosmic Horror; me field Cosmic Horror + Swamp*6; to foe main; to main ~ Yes; me field Cosmic Horror; me life 20
+Noble Stand; me field Noble Stand + Siege Mastodon; foe field Hill Giant; to foe main; clash; me life 22
+Plague Wight; me field Plague Wight; foe field Soul Warden; clash; foe grave Soul Warden; me field Plague Wight; foe life 20
+Reknit; me field Gilded Lotus; me hand Reknit + Disenchant; do Reknit > Gilded; do Disenchant > Gilded; me field Gilded Lotus; Gilded Lotus tapped
+Crypt Cobra; me field Crypt Cobra; attack; foe life 17
+Hoshi Sato, Exolinguist; me lib Shock + Forest + Hill Giant; do ~ Hill; me hand Hill Giant; me lib 17
+Lightning Cloud; me field Lightning Cloud + Mountain; me hand Shock; do Shock > Bob ~ Bob ~ Yes; foe life 17
+Veiled Sentry; me field Veiled Sentry; foe hand Hill Giant; to foe main; rich; foe do Hill; Veiled Sentry is 4/4; Veiled Sentry is Illusion
+Culling Mark; me field Siege Mastodon; foe field Hill Giant; do > Hill; attack; foe life 20
+Hidden Herd; me field Hidden Herd; foe hand Blood Crypt; to foe main; foe do Blood ~ No; Hidden Herd is 3/3; Hidden Herd is Beast
+Hidden Herd; me field Hidden Herd; foe hand Forest; to foe main; foe do Forest; Hidden Herd is Enchantment; to main; attack; foe life 20
+Security Blockade; me field Forest; do > Forest; me tokens 1; Knight Token has Vigilance; do {T}: Prevent; Forest tapped
+Verdant Outrider; me field Verdant Outrider; foe field Grizzly Bears; do {1}{G}; clash; foe life 16
+Death's Caress; foe field Seasoned Consultant; do > Seasoned; foe grave Seasoned Consultant; me life 23
+Death's Caress; foe field Hill Giant; do > Hill; foe grave Hill Giant; me life 20
+Thraben Foulbloods; me field Thraben Foulbloods; me grave Forest + Shock + Ornithopter; Thraben Foulbloods is 4/3; Thraben Foulbloods has Menace
+Thraben Foulbloods; me field Thraben Foulbloods; me grave Forest + Shock; Thraben Foulbloods is 3/2; Thraben Foulbloods lacks Menace
+Guise of Fire; foe field Hill Giant; do > Hill; Hill Giant is 4/2; to foe main; to foe main2; me life 16
+Belligerent Hatchling; me hand Belligerent Hatchling + Shock + Lightning Helix; do Belligerent; Belligerent Hatchling is 2/2; do Shock > Bob; Belligerent Hatchling is 3/3; do Lightning > Bob; Belligerent Hatchling is 5/5
+Quirion Sentinel; poor; me field Forest*2; me hand Quirion Sentinel + Shock; do Quirion ~ red; do Shock > Bob; foe life 18
+Mind Warp; foe hand Shock*2 + Forest; do > 2 > Bob ~ Shock ~ Forest; foe hand Shock; foe grave Shock; foe grave Forest
+Desecrator Hag; me grave Hill Giant + Craw Wurm; do; me hand Craw Wurm; me grave Hill Giant
+Death-Mask Duplicant; me field Death-Mask Duplicant; me grave Serra Angel + Mirran Crusader; do {1} > Serra; Death-Mask Duplicant has Flying; Death-Mask Duplicant lacks Vigilance; do {1} > Mirran; Death-Mask Duplicant has Double Strike
+Fathom Fleet Boarder; do; me life 18
+Fathom Fleet Boarder; me field Dire Fleet Warmonger; do; me life 20
+Dark Revenant; me field Dark Revenant; me hand Murder; do Murder > Dark; me lib 16
+Thicket Basilisk; me field Thicket Basilisk; foe field Siege Mastodon; clash; foe grave Siege Mastodon
+Thicket Basilisk; me field Thicket Basilisk; foe field Wall of Stone; clash; foe field Wall of Stone
+Ichneumon Druid; me field Ichneumon Druid; foe hand Shock*2; to foe main; rich; foe do Shock > Ann; foe life 20; foe do Shock > Ann; foe life 16
+Purgatory; me field Purgatory + Hill Giant + Forest*4; me hand Murder; do Murder > Hill; me exile Hill Giant; to foe main; to main ~ Yes; me field Hill Giant; me life 18
+Stain the Mind; foe hand Shock; foe grave Shock; foe lib Shock; me hand Stain the Mind + Shock; do Stain > Bob ~ Shock ~ Shock ~ Shock; foe exile Shock 3
+Snapsail Glider; me field Snapsail Glider + Ornithopter*2; Snapsail Glider has Flying
+Snapsail Glider; me field Snapsail Glider + Ornithopter; Snapsail Glider lacks Flying
+Processor Assault; me hand Processor Assault; foe field Hill Giant; cannot Processor
+Processor Assault; me hand Processor Assault + Swords to Plowshares; foe field Hill Giant + Craw Wurm; do Swords > Craw; do Processor > Hill ~ Craw; foe grave Hill Giant; foe grave Craw Wurm
+Molten Frame; foe field Ornithopter + Hill Giant; cannot Molten Frame > Hill; do Molten Frame > Ornithopter; foe grave Ornithopter
+Reduce in Stature; foe field Craw Wurm; me hand Reduce in Stature + Burst of Strength; do Burst > Craw; do Reduce > Craw; Craw Wurm is 1/3
+Energy Vortex; do; to foe main ~ No; foe life 17
+Outland Boar; me field Outland Boar; foe field Grizzly Bears; clash; foe life 16
+Resilient Khenra; me field Hill Giant; do ~ Hill ~ Yes; Hill Giant is 5/5
+Resilient Khenra; me grave Resilient Khenra; do Eternalize ~ Khenra ~ Yes; me tokens 1; me exile Resilient Khenra
+Deepcavern Imp; do; attack; foe life 18; to foe main; to main; me grave Deepcavern Imp
+Deepcavern Imp; me hand Deepcavern Imp + Shock; do Deepcavern; to foe main; to main ~ Yes ~ Shock; me field Deepcavern Imp; me grave Shock
+Riptide Mangler; me field Riptide Mangler; foe field Craw Wurm; do {1}{U} > Craw; Riptide Mangler is 6/3; to foe main; Riptide Mangler is 6/3
+Covetous Dragon; me field Ornithopter; me hand Covetous Dragon + Shock; do Covetous; me field Covetous Dragon; do Shock > Ornithopter; me grave Covetous Dragon
+Fan Favorite; me field Fan Favorite; do {2}; Fan Favorite is 3/3
+Armored Guardian; me field Armored Guardian + Hill Giant; me hand Shock*2; do {1}{W}{W} > Hill ~ red; cannot Shock > Hill; do {1}{U}{U}; cannot Shock > Armored
+Avenging Angel; me field Avenging Angel; me hand Murder; do Murder > Avenging ~ Yes; me lib 16
+Retribution; foe field Hill Giant + Craw Wurm; do > Hill > Craw ~ Hill; foe grave Hill Giant; Craw Wurm is 5/3
+Harvesttide Sentry; me field Harvesttide Sentry + Craw Wurm + Grizzly Bears; foe field Soul Warden; attack; foe life 9
+Spectral Shield; me field Hill Giant + Jhessian Balmgiver; me hand Spectral Shield + Shock; do Spectral > Hill; Hill Giant is 3/5; cannot Shock > Hill; do {T}: Target > Hill
+Fervent Cathar; foe field Craw Wurm; do ~ Craw; clash; foe life 18
+Hazardous Conditions; me field Hill Giant; foe field Grizzly Bears; me hand Hazardous Conditions + Burst of Strength; do Burst > Hill; do Hazardous; Hill Giant is 4/4; foe grave Grizzly Bears
+Drudge Spell; me field Drudge Spell; me grave Hill Giant*2; me hand Disenchant; do {B}; me tokens 1; me exile Hill Giant 2; do Disenchant > Drudge; me tokens 0
+Lurking Evil; me field Lurking Evil; do ay; me life 10; Lurking Evil is 4/4; Lurking Evil has Flying
+Gurzigost; me field Gurzigost; to foe main; to main; me grave Gurzigost
+Gurzigost; me field Gurzigost; me grave Shock*2; to foe main; to main ~ Yes ~ Shock ~ Shock; me field Gurzigost; me grave 0
+Gurzigost; me field Gurzigost; foe field Craw Wurm; me hand Shock; do {G}{G} ~ Yes ~ Shock; clash ~ Yes; foe life 14
+Goblin Brawler; me field Goblin Brawler + Bonesplitter; do Equip > Goblin; Goblin Brawler is 2/2
+Tempest Owl; foe field Hill Giant + Craw Wurm + Forest; do > Yes ~ Hill ~ Craw ~ Forest; Hill Giant tapped; Craw Wurm tapped; Forest tapped
