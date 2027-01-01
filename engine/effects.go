@@ -448,7 +448,7 @@ func init() {
 				}
 			}
 		}
-		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Abils: keys("Abilities"), Name: a.P["Name"], Need: a.P["ForgetCounter"], Follow: strings.Contains(a.P["ExileOnMoved"], "Stack") || !a.P.has("ExileOnMoved") && !a.P.has("ForgetOnMoved")}
+		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Abils: keys("Abilities"), Name: a.P["Name"], Need: a.P["ForgetCounter"], Follow: strings.Contains(a.P["ExileOnMoved"], "Stack") || !a.P.has("ExileOnMoved") && a.P.or("ForgetOnMoved", "Exile") == "Exile"}
 		if f := a.P["ForgetOnCast"]; f != "False" {
 			l.Cast = f // it is about the next spell
 		}
