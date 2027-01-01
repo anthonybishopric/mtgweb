@@ -549,6 +549,15 @@ func (g *Game) cheaper(p, id int, d *CardDef, full Cost, sp *spend) bool {
 func (g *Game) adjustFor(how string, p, id int, d *CardDef, c Cost) Cost {
 	defer func(was int, as Cast) { g.priced, g.asCast = was, as }(g.priced, g.asCast)
 	g.priced, g.asCast = id+1, Cast{How: how}
+	if down := altCosts[how].down; down != "" { // it costs what a face-down spell does
+		x := &g.S.Cards[id]
+		defer func(as string, was, side int) {
+			x.As, x.Down, x.Side = as, was, side
+			g.touch()
+		}(x.As, x.Down, x.Side)
+		x.As, x.Down, x.Side = down, p+1, 0
+		g.touch()
+	}
 	return g.adjust(p, id, d, nil, c, nil)
 }
 
