@@ -596,17 +596,29 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 				return
 			}
 			if v, ok := l.P["ValidTarget"]; ok {
-				hit := func(rs []Ref) bool {
-					return slices.ContainsFunc(rs, func(r Ref) bool {
-						r = g.asCard(r)
-						return r.K == "c" && getFilter(v).card(g, r.I, &l.rc) || r.K == "p" && getFilter(v).player(g, r.I, &l.rc)
-					})
+				is := func(r Ref) bool {
+					r = g.asCard(r)
+					return r.K == "c" && getFilter(v).card(g, r.I, &l.rc) || r.K == "p" && getFilter(v).player(g, r.I, &l.rc)
 				}
 				spell := d.Spell
 				if a != nil {
 					spell = a
 				}
-				if built := it != nil && len(it.Parts) > 0; built && !hit(ts) || !built && (!lower || spell == nil || !spell.P.has("ValidTgts") || !hit(g.legalTargets(&rctx{src: g.ref(id), you: p}, spell))) {
+				hit := slices.ContainsFunc(ts, is)
+				if it == nil || len(it.Parts) == 0 { // the least it may cost: a target that makes it cheaper, and no dearer one if there is another
+					for x := spell; x != nil; x = x.Sub {
+						if !x.P.has("ValidTgts") || !lower && x.P.or("TargetMin", "1") == "0" {
+							continue
+						}
+						rs := g.legalTargets(&rctx{src: g.ref(id), you: p}, x)
+						if lower {
+							hit = hit || slices.ContainsFunc(rs, is)
+						} else {
+							hit = hit || len(rs) > 0 && !slices.ContainsFunc(rs, func(r Ref) bool { return !is(r) })
+						}
+					}
+				}
+				if !hit {
 					return
 				}
 			}
