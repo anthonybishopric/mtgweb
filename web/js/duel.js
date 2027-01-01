@@ -963,6 +963,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     const same = new Set(d.options.map(o => o.ref && o.ref.k + o.ref.i)).size < d.options.length; // such as how much of the damage one target gets
     const onTable = !same && d.options.every(o => o.ref && (o.ref.k !== 'c' || shown(o.ref.i)));
     if (d.why === 'order') {
+      if (onTable) d.options.forEach((o, i) => o.ref && mark(o.ref, picked.includes(i)));
       d.options.forEach((o, i) => $.buttons.append(button((picked.includes(i) ? picked.indexOf(i) + 1 + '. ' : '') + o.label, () => pick(i), (picked.includes(i) ? '.main' : '') + (o.ref ? '' : '.rank'))));
       // Those not picked follow as they are listed.
       $.buttons.append(button(picked.length ? 'Done' : 'Keep this order', () => answer({ picks: [...picked, ...d.options.map((_, i) => i).filter(i => !picked.includes(i))] }), '.main'));

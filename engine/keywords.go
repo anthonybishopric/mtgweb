@@ -57,6 +57,7 @@ const (
 	LoneAttack
 	LoneBlock
 	Swapped // power and toughness are switched
+	Banding
 )
 
 var kwNames = map[string]KW{
@@ -73,7 +74,7 @@ var kwNames = map[string]KW{
 	"This card doesn't untap during your untap step.":            NoUntap,
 	"CARDNAME doesn't untap during its controller's untap step.": NoUntap,
 	"This card doesn't untap during your next untap step.":       SkipUntap,
-	"Persist": Persist, "Undying": Undying, "CARDNAME can't be countered.": Uncounterable,
+	"Banding": Banding, "Persist": Persist, "Undying": Undying, "CARDNAME can't be countered.": Uncounterable,
 	"This spell can't be countered.": Uncounterable, "CARDNAME can't attack or block alone.": NotAlone,
 	"CARDNAME can't attack alone.": LoneAttack, "CARDNAME can't block alone.": LoneBlock,
 	"Goaded": Goaded, "Saddled": Saddled, "Phasing": Phasing, "CARDNAME must be blocked if able.": LureOne, "All creatures able to block CARDNAME do so.": LureAll,
@@ -90,7 +91,7 @@ func parseKW(s string) (KW, bool) {
 func (k KW) Names() (out []string) {
 	for _, n := range []string{"Flying", "First Strike", "Double Strike", "Deathtouch", "Defender", "Haste", "Hexproof", "Shroud",
 		"Indestructible", "Lifelink", "Menace", "Reach", "Trample", "Vigilance", "Fear", "Intimidate", "Shadow", "Skulk",
-		"Horsemanship", "Infect", "Wither", "Unblockable", "Persist", "Undying"} {
+		"Horsemanship", "Infect", "Wither", "Unblockable", "Persist", "Undying", "Banding"} {
 		if k&kwNames[n] != 0 {
 			out = append(out, n)
 		}

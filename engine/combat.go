@@ -304,6 +304,7 @@ func (g *Game) declareAttackers() {
 			}
 		})
 	}
+	g.bands(p)
 	g.touch()
 	for _, a := range slices.Clone(s.Attacks) {
 		if !g.Chars(a.Card.I).Has(Vigilance) {
@@ -468,6 +469,20 @@ func (g *Game) settleBlocks() {
 			s.Cards[b.I].Did |= DidBlock
 		}
 	}
+	all := map[int][]Ref{} // what blocks one of a band blocks all of it
+	for _, a := range s.Attacks {
+		for _, b := range a.Blockers {
+			if a.Band > 0 && !slices.Contains(all[a.Band], b) {
+				all[a.Band] = append(all[a.Band], b)
+			}
+		}
+	}
+	for i := range s.Attacks {
+		if a := &s.Attacks[i]; a.Band > 0 {
+			a.Blockers = slices.Clone(all[a.Band])
+			a.Blocked = len(a.Blockers) > 0
+		}
+	}
 	g.touch()
 	for _, a := range slices.Clone(s.Attacks) {
 		for _, b := range a.Blockers {
@@ -508,6 +523,7 @@ func (g *Game) combatDamage(first bool) {
 		}
 		return c.Has(DoubleStrike) || !slices.Contains(s.FirstHit, r.I)
 	}
+	struck := map[int]bool{}
 	for _, a := range s.Attacks {
 		if !g.onField(a.Card) {
 			continue
@@ -520,7 +536,15 @@ func (g *Game) combatDamage(first bool) {
 		}
 		for _, b := range a.Blockers {
 			if g.onField(b) && deals(b) && !g.restricted("AssignNoCombatDamage", b.I) {
-				hits = append(hits, hit{b, a.Card, g.hits(b.I)})
+				if struck[b.I] { // what it blocks besides, it has dealt with already
+					continue
+				}
+				struck[b.I] = true
+				if met := g.metBy(b); len(met) > 1 {
+					hits = append(hits, g.share(b, met, g.hits(b.I))...)
+				} else {
+					hits = append(hits, hit{b, a.Card, g.hits(b.I)})
+				}
 				if first {
 					s.FirstHit = append(s.FirstHit, b.I)
 				}
@@ -556,33 +580,118 @@ func (g *Game) assign(a Attack) (hits []hit) {
 	if asUnblocked && (!ask || g.yes(g.S.Cards[a.Card.I].Ctrl, "may", g.name(a.Card.I)+": deal its damage as though it weren't blocked?", a.Card, false)) {
 		return []hit{{a.Card, player, left}}
 	}
-	type tgt struct {
-		r    Ref
-		need int
-	}
-	var ts []tgt
-	for _, b := range a.Blockers {
-		if g.onField(b) {
-			need := max(0, g.lethal(b.I))
-			if ac.Has(Deathtouch) {
-				need = min(need, 1)
-			}
-			ts = append(ts, tgt{b, need})
+	if hits = g.share(a.Card, a.Blockers, left); len(hits) > 0 {
+		for _, h := range hits {
+			left -= h.n
 		}
-	}
-	slices.SortStableFunc(ts, func(x, y tgt) int { return x.need - y.need })
-	for i, t := range ts {
-		n := min(left, t.need)
-		if i == len(ts)-1 && !ac.Has(Trample) {
-			n = left
-		}
-		if n > 0 {
-			hits = append(hits, hit{a.Card, t.r, n})
-		}
-		left -= n
 	}
 	if left > 0 && ac.Has(Trample) {
 		hits = append(hits, hit{a.Card, player, left})
 	}
 	return
+}
+
+// share divides a creature's combat damage among those it fights: enough to kill
+// each in turn, in the order that its controller wants if it can't kill them all,
+// and the rest to the last one unless it can trample on. With banding among them,
+// the other side divides it as it likes.
+func (g *Game) share(src Ref, among []Ref, left int) (hits []hit) {
+	s, c := g.S, g.Chars(src.I)
+	type tgt struct {
+		r    Ref
+		need int
+	}
+	var ts []tgt
+	sum, band := 0, false
+	for _, b := range among {
+		if g.onField(b) {
+			need := max(0, g.lethal(b.I))
+			if c.Has(Deathtouch) {
+				need = min(need, 1)
+			}
+			ts = append(ts, tgt{b, need})
+			sum += need
+			band = band || g.Chars(b.I).Has(Banding)
+		}
+	}
+	slices.SortStableFunc(ts, func(x, y tgt) int { return x.need - y.need })
+	attacks := g.attackIndex(src.I) >= 0
+	if len(ts) > 1 && band && left > 0 {
+		var ids []int
+		for _, t := range ts {
+			ids = append(ids, t.r.I)
+		}
+		by := s.Cards[ids[0]].Ctrl
+		to := g.refs(g.chooseCards(by, ids, 1, min(left, len(ids)), "divide", fmt.Sprintf("%s: who is dealt its %d damage?", g.name(src.I), left), true))
+		for i, n := range g.divide(&Item{Src: src, Ctrl: by}, to, left, false) {
+			hits = append(hits, hit{src, to[i], n})
+		}
+		return
+	}
+	alike := !slices.ContainsFunc(ts, func(t tgt) bool { return t.need != ts[0].need || g.defKey(t.r.I) != g.defKey(ts[0].r.I) })
+	if s.Deal && len(ts) > 1 && left > 1 && sum > left && !alike {
+		d := Decision{Player: s.Cards[src.I].Ctrl, Kind: "choose", Why: "order", Prompt: fmt.Sprintf("%s: deal its %d damage to which first?", g.name(src.I), left), Min: len(ts), Max: len(ts), Source: refp(src)}
+		for _, t := range ts {
+			d.Options = append(d.Options, Option{Label: fmt.Sprintf("%s %d/%d", g.name(t.r.I), g.Chars(t.r.I).P, g.Chars(t.r.I).T-g.S.Cards[t.r.I].Dmg), Ref: refp(t.r)})
+		}
+		was := slices.Clone(ts)
+		for i, k := range g.ask(d).Picks {
+			ts[i] = was[k]
+		}
+	}
+	for i, t := range ts {
+		n := min(left, t.need)
+		if i == len(ts)-1 && !(attacks && c.Has(Trample)) {
+			n = left
+		}
+		if n > 0 {
+			hits = append(hits, hit{src, t.r, n})
+		}
+		left -= n
+	}
+	return
+}
+
+// metBy lists the attackers that a creature blocks.
+func (g *Game) metBy(b Ref) (out []Ref) {
+	for _, a := range g.S.Attacks {
+		if slices.Contains(a.Blockers, b) && g.onField(a.Card) {
+			out = append(out, a.Card)
+		}
+	}
+	return
+}
+
+// bands lets creatures with banding attack together, with up to one that has none.
+func (g *Game) bands(p int) {
+	s := g.S
+	for n := 1; ; n++ {
+		var ids []int
+		has := false
+		for _, a := range s.Attacks {
+			if a.Band == 0 {
+				ids = append(ids, a.Card.I)
+				has = has || g.Chars(a.Card.I).Has(Banding)
+			}
+		}
+		if !has || len(ids) < 2 {
+			return
+		}
+		var in []int
+		other := false
+		for _, id := range g.chooseCards(p, ids, 0, len(ids), "band", "Attack as a band? Any number with banding, and up to one without", false) {
+			if b := g.Chars(id).Has(Banding); b || !other {
+				if at := g.attackIndex(id); len(in) > 0 && s.Attacks[at].Target != s.Attacks[g.attackIndex(in[0])].Target {
+					continue
+				}
+				in, other = append(in, id), other || !b
+			}
+		}
+		if len(in) < 2 || len(in) == 2 && !g.Chars(in[0]).Has(Banding) && !g.Chars(in[1]).Has(Banding) {
+			return
+		}
+		for _, id := range in {
+			s.Attacks[g.attackIndex(id)].Band = n
+		}
+	}
 }

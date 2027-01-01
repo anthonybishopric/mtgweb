@@ -137,7 +137,7 @@ func (s *Seat) picture(name string, used map[string]int) string {
 }
 
 func NewGame(db *DB, seed uint64, seats []Seat, options ...func(*State)) *Game {
-	s := &State{Winner: -1, Rng: seed, Setup: len(seats), NextItem: 1, Phase: Untap, Players: make([]Player, len(seats))}
+	s := &State{Deal: true, Winner: -1, Rng: seed, Setup: len(seats), NextItem: 1, Phase: Untap, Players: make([]Player, len(seats))}
 	for _, f := range options {
 		f(s)
 	}

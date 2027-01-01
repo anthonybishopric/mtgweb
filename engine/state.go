@@ -307,6 +307,7 @@ type Attack struct {
 	Target   Ref   `json:"at"` // the player or planeswalker under attack
 	Blockers []Ref `json:"blk,omitempty"`
 	Blocked  bool  `json:"blocked,omitempty"`
+	Band     int   `json:"band,omitempty"` // those with the same number attack as one
 }
 
 // Tap is a mana ability a player used by hand rather than to pay for something.
@@ -371,6 +372,7 @@ type Event struct {
 }
 
 type State struct {
+	Deal     bool      `json:"deal,omitempty"` // players say where combat damage goes; not in games from before that was asked
 	Turn     int       `json:"turn"`
 	Active   int       `json:"active"`
 	Priority int       `json:"prio"`

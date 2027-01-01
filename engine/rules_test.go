@@ -24,7 +24,7 @@ func board(t *testing.T, a, b side) *Game {
 func round(t *testing.T, sides ...side) *Game {
 	t.Helper()
 	db := data.Load().DB
-	s := &State{Turn: 3, Phase: Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1, Players: make([]Player, len(sides))}
+	s := &State{Deal: true, Turn: 3, Phase: Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1, Players: make([]Player, len(sides))}
 	for p, x := range sides {
 		s.Players[p] = Player{Name: []string{"Ann", "Bob", "Cat", "Dan"}[p], Life: 20, LandsLeft: 1, Full: x.full}
 		add := func(names []string, z Zone) (ids []int) {
@@ -193,6 +193,9 @@ func TestMenace(t *testing.T) {
 		t.Fatal("one creature blocked a creature with menace")
 	}
 	if err := block(g, [2]int{b, a}, [2]int{c, a}); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Submit(0, Answer{Picks: []int{0, 1}}); err != nil { // whom it kills first
 		t.Fatal(err)
 	}
 	want(t, "dead brutes", count(g, Graveyard, "Boggart Brute"), 1)

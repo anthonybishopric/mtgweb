@@ -723,3 +723,8 @@ Hanweir Battlements; me field Hanweir Battlements + Hanweir Garrison; do Hanweir
 Graf Rats; me field Graf Rats + Midnight Scavengers; to combat; pass; Graf Rats is 5/6
 Titania, Voice of Gaea; me field Forest + Titania, Voice of Gaea + Argoth, Sanctum of Nature; me grave Forest*4; to foe upkeep; to upkeep; to draw; Titania, Voice of Gaea has Trample
 Vanille, Cheerful l'Cie; me field Vanille, Cheerful l'Cie + Fang, Fearless l'Cie; to foe upkeep; to draw; pass; rich; pass ~ yes; Vanille, Cheerful l'Cie is 7/6
+
+# Banding; see also band_test.go.
+Helm of Chatzuk; me field Helm of Chatzuk + Hill Giant; do > Hill; Hill Giant has Banding
+Dire Wolves; me field Dire Wolves + Plains; Dire Wolves has Banding
+Urza's Avenger; me field Urza's Avenger; do ~ Banding; Urza's Avenger has Banding; Urza's Avenger is 3/3
