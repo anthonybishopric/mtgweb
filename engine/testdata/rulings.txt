@@ -17977,3 +17977,48 @@ Mavren Fein, Dusk Apostle; me field Mavren Fein, Dusk Apostle + Vampire Nighthaw
 # Extra damage from a bonus is not lasting.
 Maja, Bretagard Protector; me field Maja, Bretagard Protector + Grizzly Bears; me hand Shock + Murder; do Shock > Grizzly Bears; me field Grizzly Bears; do Murder > Maja; me field Grizzly Bears 0
 King of the Pride; me field King of the Pride + Savannah Lions; Savannah Lions is 4/2
+# When several creatures die, Liliana comes back only once, with one Zombie.
+Liliana, Heretical Healer; me field Liliana, Heretical Healer + Hill Giant + Grizzly Bears + Murder; me hand Infest; do Infest; me tokens 1
+# It is not a question of who controls what: only its owner's own things are exiled.
+Yorion, Sky Nomad; me field Elvish Visionary; do Yorion, Sky Nomad ~ Elvish Visionary; me field Elvish Visionary 0; to end; me field Elvish Visionary; me hand 1
+# An Aura on what is exiled goes to the graveyard.
+Yorion, Sky Nomad; me field Hill Giant; me hand Yorion, Sky Nomad + Pacifism; do Pacifism > Hill Giant; do Yorion, Sky Nomad ~ Hill Giant; me grave Pacifism
+# A spell for {U}{U} if there is a Wizard.
+Wizard's Retort; poor; me field Island*2 + Prodigal Sorcerer; me hand Ornithopter; push Ornithopter; can Wizard's Retort
+Wizard's Retort; poor; me field Island*2 + Hill Giant; me hand Ornithopter; push Ornithopter; cannot Wizard's Retort
+# Protection still prevents the damage of a spell that was overloaded.
+Electrickery; foe field Savannah Lions + White Knight; do Electrickery (overload); foe field Savannah Lions 0; foe field White Knight 1
+# Without damage to a creature beyond its toughness, nothing happens.
+Toralf, God of Fury; me field Toralf, God of Fury; foe field Hill Giant; me hand Lightning Strike; do Lightning Strike > Hill Giant; foe life 20
+Toralf, God of Fury; me field Toralf, God of Fury; foe field Grizzly Bears; me hand Lightning Strike; do Lightning Strike > Grizzly Bears ~ Bob; foe life 19
+# A planeswalker that is dealt more than its loyalty counts as well.
+Toralf, God of Fury; me field Toralf, God of Fury; foe field Jace Beleren; me hand Fireblast; do Fireblast > Jace Beleren ~ Bob; foe life 19
+# It triggers for itself and for creatures that die with it.
+Valkyrie's Call; me field Hill Giant*2; me hand Valkyrie's Call + Wrath of God; do Valkyrie's Call; do Wrath of God; me field Hill Giant 2; Hill Giant is 4/4
+# The controller of the creature draws.
+Fecundity; me field Fecundity; foe field Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; me hand 0; foe hand 1
+# It has its size everywhere.
+Cruel Somnophage; me field Cruel Somnophage; me grave Hill Giant + Serra Angel + Shock; Cruel Somnophage is 2/2
+# Without a target for a mode it can't be chosen.
+Bant Charm; foe field Hill Giant; do Bant Charm > ottom > Hill Giant; foe field Hill Giant 0; foe lib 16
+Bant Charm; cannot Bant Charm
+# The bonus of exalted is for one creature that attacks alone, each of them once.
+Qasali Pridemage; me field Qasali Pridemage; attack; foe life 17
+Qasali Pridemage; me field Qasali Pridemage*2 + Hill Giant; attack; foe life 13
+# Without a commander nobody draws.
+Loyal Drake; me field Loyal Drake; to combat; me hand 0
+# It removes only the counters there are and deals with the creature that attacks.
+Thaumatic Compass; me field Thaumatic Compass + Forest*7; to end; pass; me field Thaumatic Compass
+# It can't be cast for less with fewer cards than four types.
+Drag to the Roots; poor; me field Swamp + Forest; foe field Hill Giant; me grave Shock; cannot Drag to the Roots > Hill Giant
+# Each of several discards counts.
+Twinflame Travelers; me field Twinflame Travelers; me hand Mulldrifter; do Mulldrifter; me hand 4
+Twinflame Travelers; me field Twinflame Travelers; me hand Elvish Visionary; do Elvish Visionary; me hand 1
+# Only the generic part becomes cheaper.
+Serah Farron; poor; me field Serah Farron + Plains; me hand Isamaru, Hound of Konda; can Isamaru
+# One doesn't respond to the mana or the loss of life.
+Cryptolith Fragment; poor; me field Cryptolith Fragment; do Cryptolith Fragment: {T} > green; me life 19; foe life 19; me pool G
+# The gift of noncombat damage.
+Arvad the Cursed; me field Arvad the Cursed + Isamaru, Hound of Konda + Hill Giant; Isamaru, Hound of Konda is 4/4; Hill Giant is 3/3; Arvad the Cursed is 3/3
+# Damage of just its loyalty is no more than needed.
+Toralf, God of Fury; me field Toralf, God of Fury; foe field Jace Beleren; me hand Lightning Strike; do Lightning Strike > Jace Beleren; foe field Jace Beleren 0; foe life 20

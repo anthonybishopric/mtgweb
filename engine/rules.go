@@ -2405,10 +2405,12 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		if creature {
 			excess = max(0, n-max(0, ternary(sc.Has(Deathtouch), 1, g.lethal(to.I))))
 		}
-		if walker {
+		if walker { // of a permanent that is several of these, the least that would do counts
+			excess = max(excess, n-c.Counters["LOYALTY"])
 			g.addCounters(to.I, "LOYALTY", -n)
 		}
 		if ch.Is("Battle") {
+			excess = max(excess, n-c.Counters["DEFENSE"])
 			g.addCounters(to.I, "DEFENSE", -n)
 		}
 		if creature && (sc.Has(Infect|Wither) || g.anyStatic("WitherDamage", func(*live) bool { return true })) {
