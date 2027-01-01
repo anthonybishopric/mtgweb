@@ -16903,3 +16903,86 @@ Aysen Crusader; me field Aysen Crusader + Mardu Hordechief + Hill Giant; Aysen C
 Undercover Butler; me field Undercover Butler; foe field Craw Wurm; clash; foe life 18
 Undercover Butler; me field Undercover Butler; foe field Craw Wurm; me hand Chaplain's Blessing; do Chaplain; clash; foe life 20
 Farrel's Mantle; me field Hill Giant; foe field Craw Wurm; do > Hill; attack ~ Craw ~ Yes; foe life 20; foe grave Craw Wurm
+Maelstrom Djinn; do (face down; do Turn; Maelstrom Djinn is 5/6; Maelstrom Djinn counters TIME 2; to foe main; to main; Maelstrom Djinn counters TIME 1; to foe main; to main; me grave Maelstrom Djinn
+War Falcon; me field War Falcon; attack; foe life 20
+War Falcon; me field War Falcon + White Knight; attack; foe life 16
+Ring of Ma'rûf; me field Ring of Ma'rûf; do {5}; me exile Ring of Ma'rûf; me hand 0
+Ritual of the Returned; me grave Craw Wurm; do > Craw; Zombie Token is 6/4; me exile Craw Wurm
+Elegant Edgecrafters; do ~ ervo; me tokens 2; Elegant Edgecrafters is 3/4
+Elegant Edgecrafters; do ~ ounter; me tokens 0; Elegant Edgecrafters is 5/6
+Charnel Troll; me field Charnel Troll; me grave Hill Giant; to foe main; to main; Charnel Troll is 5/5; me exile Hill Giant; to foe main; to main; me grave Charnel Troll
+Charnel Troll; me field Charnel Troll; me hand Hill Giant; do {B}{G}; Charnel Troll is 5/5; me grave Hill Giant
+Spectral Lynx; me field Spectral Lynx; me hand Shock; do {B}; do Shock > Spectral; me field Spectral Lynx; Spectral Lynx tapped
+Zhalfirin Decoy; me field Zhalfirin Decoy; foe field Hill Giant; me hand Ornithopter; cannot {T}; do Ornithopter; do {T} > Hill; Hill Giant tapped
+Stenchskipper; me field Stenchskipper; to end; me grave Stenchskipper
+Stenchskipper; me field Stenchskipper + Goblin Piker; to end; me field Stenchskipper
+Martyr of Ashes; me field Martyr of Ashes; me hand Shock*2 + Forest; foe field Grizzly Bears + Birds of Paradise; do {2} > 2; foe grave Grizzly Bears; foe field Birds of Paradise; me grave Martyr of Ashes; me hand 3
+Urborg Stalker; me field Urborg Stalker; foe field Hill Giant; to foe main; foe life 19; to main; me life 20
+Skywing Aven; me field Skywing Aven; me hand Shock; do iscard; me hand Skywing Aven; me grave Shock
+Thrull Champion; me field Thrull Champion; foe field Basal Thrull + Hill Giant; Thrull Champion is 3/3; Basal Thrull is 2/3; cannot {T} > Hill; do {T} > Basal; me field Basal Thrull
+Crash Landing; me field Forest*3; foe field Birds of Paradise + Serra Angel + Hill Giant; cannot Crash > Hill; do > Serra; Serra Angel lacks Flying; Serra Angel damage 3
+Kor Line-Slinger; me field Kor Line-Slinger; foe field Hill Giant + Craw Wurm; cannot {T} > Craw; do {T} > Hill; Hill Giant tapped
+Aerathi Berserker; me field Aerathi Berserker; foe field Hill Giant; clash; Aerathi Berserker is 2/4; Hill Giant damage 2
+Mindculling; foe hand Shock; do > Bob; me hand 2; foe hand 0
+Aerial Caravan; me field Aerial Caravan; me lib Shock; do {1}{U}; me exile Shock; do Shock > Bob; foe life 18; me grave Shock
+Aerial Caravan; me field Aerial Caravan; me lib Shock; do {1}{U}; to foe main; me exile Shock; cannot Shock
+Malicious Intent; me field Hill Giant + Grizzly Bears; foe field Craw Wurm; do > Hill; do {T} > Craw; attack; foe life 18
+Surrakar Marauder; me field Surrakar Marauder; me hand Forest; foe field Grizzly Bears; do Forest; Surrakar Marauder has Intimidate; clash; foe life 18
+Cornered Crook; me field Ornithopter; do ~ Ornithopter ~ Yes ~ Bob; foe life 17; me grave Ornithopter
+Cornered Crook; do; foe life 20
+Tilonalli's Knight; me field Tilonalli's Knight; attack; foe life 18
+Tilonalli's Knight; me field Tilonalli's Knight + Ancient Brontodon; attack; Tilonalli's Knight is 3/3; foe life 8
+Huatli's Spurring; me field Hill Giant; do > Hill; Hill Giant is 5/3
+Huatli's Spurring; me field Hill Giant + Huatli, Radiant Champion; do > Hill; Hill Giant is 7/3
+Temple Thief; me field Temple Thief; foe field Gnarled Scarhide; clash; foe life 18
+Growth Cycle; me field Hill Giant; me grave Growth Cycle*2; me hand Growth Cycle; do Growth > Hill; Hill Giant is 10/10
+Protomatter Powder; me field Protomatter Powder; me grave Gilded Lotus; do {4}{W} > Gilded; me field Gilded Lotus; me grave Protomatter Powder
+Chainwhip Cyclops; me field Chainwhip Cyclops; foe field Hill Giant; do {3}{R} > Hill; clash; foe life 16
+Mausoleum Harpy; me field Mausoleum Harpy + Hill Giant + Forest*8; me hand Murder; do Murder > Hill; Mausoleum Harpy is 4/4
+Mausoleum Harpy; me field Mausoleum Harpy + Hill Giant; me hand Murder; do Murder > Hill; Mausoleum Harpy is 3/3
+Wall of Wonder; me field Wall of Wonder; do {2}{U}; Wall of Wonder is 5/1; attack; foe life 15
+Scent of Nightshade; foe field Hill Giant; me hand Scent of Nightshade + Murder*2 + Shock; do Scent > Hill ~ Murder ~ Murder; Hill Giant is 1/1
+Instigator; me field Instigator; me hand Shock; foe field Craw Wurm; to foe upkeep; wait; rich; do {1}{B} > Bob; to foe main2; me life 14
+Goblin Clearcutter; me field Goblin Clearcutter + Forest; me hand Shock; do {T}; me grave Forest
+Slipstream Serpent; do; me grave Slipstream Serpent
+Slipstream Serpent; me field Slipstream Serpent + Island; attack; foe life 20
+Slipstream Serpent; me field Slipstream Serpent + Island; foe field Island; attack; foe life 14
+Cruel Finality; foe field Hill Giant; me lib Shock; do > Hill ~ Shock; Hill Giant is 1/1
+Balduvian Conjurer; me field Balduvian Conjurer + Snow-Covered Forest + Forest; do {T} > Snow; Snow-Covered Forest is 2/2; to foe main; Snow-Covered Forest is Land
+Mutagen Connoisseur; me field Mutagen Connoisseur; Mutagen Connoisseur is 0/5
+Midnight Entourage; me field Midnight Entourage + Weaponcraft Enthusiast; me hand Murder; Weaponcraft Enthusiast is 1/2; do Murder > Weaponcraft; me hand 1; me life 19
+Osai Vultures; me field Osai Vultures + Hill Giant*2; me hand Murder*2; do Murder > Hill; do Murder > Hill; to end; Osai Vultures counters CARRION 1; cannot emove
+Wandering Champion; me field Wandering Champion + Goblin Piker; me hand Shock; attack ~ Yes ~ Shock; me grave Shock; me hand 1
+Wandering Champion; me field Wandering Champion; me hand Shock; attack ~ Yes ~ Shock; me hand Shock
+Impromptu Raid; me field Impromptu Raid; me lib Craw Wurm; do {2}; me field Craw Wurm; attack; foe life 14; to end; me grave Craw Wurm
+Impromptu Raid; me field Impromptu Raid; me lib Shock; do {2}; me grave Shock
+Rune-Brand Juggler; foe field Ogre Resister; do ~ Rune; Rune-Brand Juggler has Menace; do {3}{B} > Ogre; foe grave Ogre Resister; me grave Rune-Brand Juggler
+Insolence; foe field Hill Giant; me field Icy Manipulator; do > Hill; do Icy Manipulator: > Hill; foe life 18
+Undead Servant; me grave Undead Servant*2; me hand Undead Servant; do Undead; me tokens 2
+Bogardan Firefiend; me field Bogardan Firefiend; foe field Grizzly Bears; me hand Shock; do Shock > Bogardan ~ Grizzly; foe grave Grizzly Bears
+Wand of Ith; me field Wand of Ith; foe hand Shock; do {3} > Bob ~ No; foe grave Shock
+Wand of Ith; me field Wand of Ith; foe hand Hill Giant; do {3} > Bob ~ Yes; foe hand Hill Giant; foe life 16
+Kozilek's Shrieker; me field Kozilek's Shrieker; do {C}; Kozilek's Shrieker is 4/2; Kozilek's Shrieker has Menace
+Bolrac-Clan Crusher; me field Bolrac-Clan Crusher; cannot {T}
+Bolrac-Clan Crusher; me field Bolrac-Clan Crusher + Hill Giant; me hand Burst of Strength; do Burst > Hill; do {T} > Bob; foe life 18; Hill Giant is 3/3
+Inferno Elemental; me field Inferno Elemental; foe field Hill Giant; clash; foe grave Hill Giant; Inferno Elemental damage 0
+Fire at Will; foe field Hill Giant; cannot Fire at Will > Hill
+Jackalope Herd; me field Jackalope Herd; me hand Shock; do Shock > Bob; me hand Jackalope Herd
+Kirk, Enterprising Captain; me field Kirk, Enterprising Captain + Craw Wurm; me lib Shock; attack; do Shock > Bob; foe life 8
+Kirk, Enterprising Captain; me field Kirk, Enterprising Captain; me lib Shock; attack; me lib 16
+Spire Serpent; me field Spire Serpent + Ornithopter*3; Spire Serpent is 5/7; attack; foe life 15
+Spire Serpent; me field Spire Serpent; attack; foe life 20
+Frostpyre Arcanist; me grave Shock; me lib Shock; do ~ Shock; me hand Shock
+Frostpyre Arcanist; poor; me field Hill Giant + Island*4; do; me field Frostpyre Arcanist
+Mishra's Groundbreaker; me field Mishra's Groundbreaker + Forest; do {T} > Forest; Forest is 3/3; to foe main; Forest is 3/3; Forest is Artifact; Forest is Land
+Axelrod Gunnarson; me field Axelrod Gunnarson; foe field Hill Giant; clash ~ Bob; me life 21; foe life 17
+Cankerous Thirst; me field Hill Giant; foe field Siege Mastodon; do > Siege > Hill ~ Yes; Siege Mastodon is 0/2
+Rite of the Serpent; me hand Rite of the Serpent + Burst of Strength; foe field Hill Giant; do Burst > Hill; do Rite > Hill; me tokens 1; foe grave Hill Giant
+Rite of the Serpent; foe field Hill Giant; do > Hill; me tokens 0; foe grave Hill Giant
+Stalking Yeti; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears; Stalking Yeti damage 2
+Magmaroth; me field Magmaroth; me hand Shock; to foe main; to main; Magmaroth is 4/4; rich; do Shock > Bob; Magmaroth is 5/5
+Spectral Cloak; me field Hill Giant + Icy Manipulator + Prodigal Sorcerer; do > Hill; Hill Giant has Shroud; attack ~ Hill; Hill Giant lacks Shroud
+Sonic Burst; me hand Sonic Burst + Forest; do Sonic > Bob; foe life 16; me grave Forest
+Sonic Burst; me hand Sonic Burst; cannot Sonic
+Infectious Bloodlust; me field Hill Giant; me lib Infectious Bloodlust; me hand Infectious Bloodlust + Murder; do Infectious > Hill; Hill Giant is 5/4; do Murder > Hill ~ Yes ~ Infectious; me hand Infectious Bloodlust
+Ruinous Minotaur; me field Ruinous Minotaur + Forest; attack; foe life 15; me grave Forest
