@@ -549,6 +549,7 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 			if v, ok := l.P["ValidTarget"]; ok {
 				hit := func(rs []Ref) bool {
 					return slices.ContainsFunc(rs, func(r Ref) bool {
+						r = g.asCard(r)
 						return r.K == "c" && getFilter(v).card(g, r.I, &l.rc) || r.K == "p" && getFilter(v).player(g, r.I, &l.rc)
 					})
 				}

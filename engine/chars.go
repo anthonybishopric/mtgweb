@@ -314,6 +314,15 @@ func (g *Game) recompute() {
 			}
 		}
 	}
+	for id := range s.Cards {
+		if c := &s.Cards[id]; c.Zone == StackZone {
+			for _, x := range g.def(id).Statics {
+				if offField(x, StackZone) && (x.Mode == "Continuous" || x.Mode == "RaiseCost" && x.P.has("ValidTarget")) {
+					g.live = append(g.live, live{x, rctx{src: g.ref(id), you: c.Ctrl, def: x.Def}, 0, id})
+				}
+			}
+		}
+	}
 	for i := range s.Lasting {
 		l := &s.Lasting[i]
 		for _, k := range l.Stats {

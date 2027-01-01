@@ -537,6 +537,11 @@ func init() {
 					}
 				}
 			}
+			for _, it := range g.S.Stack { // a spell that gives it while it is there
+				if it.Kind == "spell" && it.Src.K == "c" && g.defKey(it.Src.I) == g.rcDef(rc).Key {
+					return []Ref{it.Src}
+				}
+			}
 			for id := range g.S.Cards { // it has left since
 				if l := g.S.Cards[id].Last; l != nil && l.Att != nil && *l.Att == rc.src && g.defKey(id) == g.rcDef(rc).Key {
 					return []Ref{{K: "c", I: id, Z: l.Z}}

@@ -13581,3 +13581,88 @@ Fire Nation Raider; me field Soul Warden; attack; do; me tokens 1
 Fire Nation Raider; do; me tokens 0
 Mindwrack Demon; do; me grave Darksteel Relic 4; to foe main; to main; me life 16
 Mindwrack Demon; me grave Shock + Divination + Forest; do; to foe main; to main; me life 20
+Sinuous Vermin; me field Sinuous Vermin; Sinuous Vermin lacks Menace; do {3}{B}{B}; Sinuous Vermin is 5/5; Sinuous Vermin has Menace
+Sol'kanar the Swamp King; me field Sol'kanar the Swamp King; foe field Hill Giant + Swamp; me hand Murder; do Murder > Hill; me life 21; attack; foe life 15
+Invasive Maneuvers; foe field Craw Wurm; do > Craw; Craw Wurm damage 3
+Vexing Sphinx; me field Vexing Sphinx; me hand Shock + Murder; to foe main; to main ~ Yes ~ Shock; me grave Shock; Vexing Sphinx counters AGE 1; rich; do Murder > Vexing; me hand 2
+Sorin, Vampire Lord; me field Sorin, Vampire Lord; do [−2] > Bob; foe life 16; me life 24; Sorin, Vampire Lord counters LOYALTY 2
+Insatiable Gorgers; me hand Insatiable Gorgers + Haunted Dead; me field Merfolk Looter; do {T} ~ Insatiable ~ Yes; me field Insatiable Gorgers
+Remedy; foe field Hill Giant; me hand Remedy; to foe upkeep; to foe main; wait; rich; do > Ann; attack; me life 20
+Regent's Authority; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant counters P1P1 0
+Regent's Authority; me field Rubinia Soulsinger; do > Rubinia; Rubinia Soulsinger is 4/5; Rubinia Soulsinger counters P1P1 1
+Nantuko Monastery; me field Nantuko Monastery; me grave Shock*7; do {G}{W}; Nantuko Monastery is 4/4; attack; foe life 16
+Nantuko Monastery; me field Nantuko Monastery; me grave Shock*6; cannot {G}{W}
+Verazol, the Split Current; do > 2; Verazol, the Split Current is 4/4
+Verazol, the Split Current; me hand Verazol, the Split Current + Gift of Growth; me field Hill Giant; do Verazol > 2; do Gift > Yes > Hill ~ Yes; Hill Giant is 11/11; Verazol, the Split Current is 2/2
+Encounter the Unknown; me field Soul Warden; foe field Hill Giant; do > Shoot; me life 18; foe life 18; me grave Soul Warden; Hill Giant damage 2
+Encounter the Unknown; me lib Shock*2; do > Come; me exile Shock 2; do Shock > Bob; to foe main; to main; rich; do Shock > Bob; foe life 16
+Malicious Eclipse; me field Soul Warden; foe field Soul Warden + Hill Giant; do; me grave Soul Warden; foe exile Soul Warden; Hill Giant is 1/1
+Vivien's Talent; me field Garruk, Savage Herald; me hand Vivien's Talent + Hill Giant; me lib Forest; do Vivien's > Garruk; do Hill; Garruk, Savage Herald counters LOYALTY 6; do Look ~ Forest; me hand Forest; Garruk, Savage Herald counters LOYALTY 7
+Argent Mutation; foe field Hill Giant; do > Hill; Hill Giant is Artifact; Hill Giant is Creature; me hand 1
+Ayesha Tanaka, Armorer; me field Ayesha Tanaka, Armorer; me lib Bonesplitter + Gilded Lotus + Ornithopter; attack ~ Bonesplitter ~ Ornithopter; me field Bonesplitter; me field Ornithopter; Ornithopter tapped; me lib 16
+Arcbound Wanderer; poor; me field Forest*3 + Island*2 + Swamp; do; Arcbound Wanderer is 3/3
+Curse of Wizardry; me hand Curse of Wizardry + Shock; do ~ red; do Shock > Bob; me life 19; foe life 18
+Skulduggery; me field Hill Giant; foe field Soul Warden; do > Hill > Soul; Hill Giant is 4/4; foe grave Soul Warden
+Skulduggery; foe field Soul Warden; cannot Skulduggery
+Apocalypse Runner; me field Apocalypse Runner + Soul Warden; foe field Craw Wurm; do {T} > Soul; Soul Warden has Lifelink; clash; foe life 19; me life 21
+Sudden Disappearance; foe field Hill Giant + Bonesplitter + Forest; do > Bob; foe exile Hill Giant; foe exile Bonesplitter; foe field Forest; to end; foe field Hill Giant; foe field Bonesplitter
+Captured by the Consulate; foe field Hill Giant; foe hand Shock; do > Hill; foe do Shock > Ann; me life 20; Hill Giant damage 2
+Lightning Serpent; do > 4; Lightning Serpent is 6/1; attack; foe life 14; to end; me grave Lightning Serpent
+Soulstinger; me hand Soulstinger + Murder; foe field Grizzly Bears; do Soulstinger ~ Soulstinger; Soulstinger is 2/3; do Murder > Soulstinger ~ Yes ~ Grizzly; foe grave Grizzly Bears
+Total War; me field Total War + Hill Giant; foe field Hill Giant + Wall of Mourning; attack; foe life 17; me field Hill Giant; foe field Hill Giant
+Aether Mutation; foe field Hill Giant; do > Hill; foe hand Hill Giant; me tokens 4
+Absorb Vis; do > Bob; foe life 16; me life 24
+Absorb Vis; me lib Swamp; do Absorb Vis: ~ Swamp; me hand Swamp; me grave Absorb Vis
+Anaba Spirit Crafter; me field Anaba Spirit Crafter; Anaba Spirit Crafter is 2/3
+Flames of the Firebrand; foe field Grizzly Bears + Soul Warden; do > Grizzly & Soul > 2; foe grave Grizzly Bears; foe grave Soul Warden
+Vivien of the Arkbow; me field Vivien of the Arkbow + Hill Giant; foe field Grizzly Bears; do [−3] > Hill > Grizzly; foe grave Grizzly Bears
+Vivien of the Arkbow; me field Vivien of the Arkbow + Hill Giant; do [+2] > Hill; Hill Giant is 5/5
+Kozilek's Pathfinder; me field Kozilek's Pathfinder; foe field Hill Giant; do {C} > Hill; clash; foe life 15
+Deathpact Angel; me field Deathpact Angel; me hand Murder + Damnation; do Damnation; me tokens 1; to foe main; to main; rich; do Cleric; me field Deathpact Angel; me tokens 0
+Noyan Dar, Roil Shaper; me field Noyan Dar, Roil Shaper + Forest; me hand Shock; do Shock > Bob ~ Forest ~ Yes; Forest is 3/3; Forest has Haste; Forest is Elemental
+Brain Gorgers; foe field Hill Giant; do ~ Yes ~ Hill; foe grave Hill Giant; me grave Brain Gorgers
+Brain Gorgers; foe field Hill Giant; do ~ No; me field Brain Gorgers; foe field Hill Giant
+Bala Ged Thief; me field Hada Freeblade; foe hand Shock + Forest; do ~ Bob ~ Shock; foe grave Shock; foe hand Forest
+Evermind; cannot Evermind
+Evermind; me hand Evermind + Shifting Borders; me field Forest; foe field Island; do Shifting > Forest & Island ~ Yes ~ Evermind; me hand 2; me hand Evermind
+Kalemne's Captain; me field Kalemne's Captain + Bonesplitter; foe field Glorious Anthem; do {5}{W}{W}; Kalemne's Captain is 8/8; me exile Bonesplitter; foe exile Glorious Anthem
+Crashing Tide; me field Merfolk Looter; foe field Hill Giant; to foe main; wait; rich; do > Hill; foe hand Hill Giant; me hand 1
+Crashing Tide; foe field Hill Giant; to foe main; wait; rich; cannot Crashing
+Hideous End; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 18
+Nyla, Shirshu Sleuth; me grave Hill Giant; do ~ Hill; me exile Hill Giant; me life 16; me tokens 4; to end; me exile Hill Giant
+Nyla, Shirshu Sleuth; me grave Soul Warden; do ~ Soul; me tokens 1; do Clue; to end; me hand Soul Warden
+Bloodbraid Marauder; me grave Shock + Divination + Forest + Hill Giant; me lib Soul Warden; do ~ Yes ~ Soul; me field Soul Warden; me field Bloodbraid Marauder
+Bloodbraid Marauder; me lib Soul Warden; do; me field Soul Warden 0
+Charnelhoard Wurm; me field Charnelhoard Wurm; me grave Shock; attack ~ Yes ~ Shock; me hand Shock; foe life 14
+Gadwick's First Duel; foe field Craw Wurm; me hand Gadwick's First Duel + Shock; do Gadwick's ~ Craw; Craw Wurm is 1/1; to foe main; to main; to foe main; to main; rich; do Shock > Bob ~ Bob; foe life 16
+Fortunate Few; me field Hill Giant + Soul Warden; foe field Craw Wurm + Siege Mastodon; do ~ Craw ~ Hill; me field Hill Giant; foe field Craw Wurm; me grave Soul Warden; foe grave Siege Mastodon
+Cloudseeder; me field Cloudseeder; me hand Shock; do {U} ~ Shock; me tokens 1; Cloud Sprite is 1/1; Cloud Sprite has Flying
+Annihilate; foe field Hill Giant; do > Hill; foe grave Hill Giant; me hand 1
+Ancient Hellkite; me field Ancient Hellkite; foe field Hill Giant; cannot {R}
+Traitorous Instinct; foe field Hill Giant; do > Hill; me field Hill Giant; Hill Giant is 5/3; attack; foe life 15; to foe main; foe field Hill Giant
+Yomiji, Who Bars the Way; me field Yomiji, Who Bars the Way + Rubinia Soulsinger; me hand Murder; do Murder > Rubinia; me hand Rubinia Soulsinger
+Abyssal Nocturnus; me field Abyssal Nocturnus; foe hand Shock*2; me hand Mind Rot; do Mind > Bob; Abyssal Nocturnus is 6/6; Abyssal Nocturnus has Fear
+Betrothed of Fire; me field Hill Giant + Soul Warden; do > Hill; do untapped ~ Soul; Hill Giant is 5/3; me grave Soul Warden
+Betrothed of Fire; me field Hill Giant + Soul Warden; do > Hill; do enchanted; Soul Warden is 3/1; me grave Hill Giant
+Belligerent Brontodon; me field Belligerent Brontodon + Soul Warden; attack; foe life 13
+Kuldotha Phoenix; me grave Kuldotha Phoenix; me field Bonesplitter*3; to foe main; to upkeep; rich; do {4}; me field Kuldotha Phoenix
+Kuldotha Phoenix; me grave Kuldotha Phoenix; me field Bonesplitter*2; to foe main; to upkeep; rich; cannot {4}
+Barricade Breaker; poor; me field Bonesplitter*3 + Forest*4; do; me field Barricade Breaker; Bonesplitter tapped
+Rise of the Varmints; me grave Hill Giant*3; do; me tokens 3; Varmint Token is 2/1
+Valley Rannet; me lib Forest; do Valley Rannet: Forest ~ Forest; me hand Forest
+Elspeth, Undaunted Hero; me field Elspeth, Undaunted Hero + Hill Giant; do [+2] > Hill; Hill Giant is 4/4
+Elspeth, Undaunted Hero; me field Elspeth, Undaunted Hero; me grave Sunlit Hoplite; do [−2] ~ Sunlit; me field Sunlit Hoplite
+Novablast Wurm; me field Novablast Wurm + Hill Giant*1; foe field Craw Wurm; attack ~ Novablast; foe grave Craw Wurm
+Cleaver Riot; me field Hill Giant; do; attack; foe life 14
+Oath of the Ancient Wood; me field Hill Giant; me hand Oath of the Ancient Wood + Glorious Anthem; do Oath ~ Hill ~ Yes; Hill Giant is 4/4; do Glorious ~ Hill ~ Yes; Hill Giant is 6/6
+Ghostfire Blade; poor; me field Ghostfire Blade + Ornithopter + Forest; do Equip > Ornithopter; Ornithopter is 2/4
+Ghostfire Blade; poor; me field Ghostfire Blade + Hill Giant + Forest*2; cannot Equip > Hill
+Din of the Fireherd; foe field Hill Giant + Forest*2; do > Bob; me tokens 1; foe grave Hill Giant; foe field Forest 1
+Thunderous Orator; me field Thunderous Orator + Wind Drake; foe field Hill Giant; attack; Thunderous Orator has Flying; foe life 16
+Alluring Siren; me field Alluring Siren + Siege Mastodon; foe field Hill Giant; to foe upkeep; wait; do {T} > Hill; to foe main2; Hill Giant tapped
+Hallowed Moonlight; me hand Hallowed Moonlight + Raise the Alarm + Hill Giant; do Hallowed; do Raise; me tokens 0; do Hill; me field Hill Giant
+Aerial Predation; foe field Wind Drake; do > Wind; foe grave Wind Drake; me life 22
+Hope Against Hope; me field Elite Vanguard + Soul Warden; do > Elite; Elite Vanguard is 4/3; Elite Vanguard has First Strike
+Cheering Fanatic; me field Cheering Fanatic; me hand Divination; attack ~ Divination; foe life 18
+Torrent of Lava; me field Hill Giant; foe field Hill Giant; push Torrent > 3; do Hill Giant:; to end; foe grave Hill Giant; me field Hill Giant
+Kaervek's Torch; poor; me field Forest*2 + Island*2; me hand Counterspell; foe field Mountain*4; foe hand Kaervek's Torch; to foe upkeep; to foe main; foe push Kaervek > 3 > Ann; wait; do Counterspell > Kaervek; Forest tapped; me life 20
