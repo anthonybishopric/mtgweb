@@ -162,11 +162,14 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "IsGoaded":
 		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Has(Goaded) }
 	case "modified":
-		return func(g *Game, id int, _ *rctx) bool {
+		return func(g *Game, id int, rc *rctx) bool {
 			c := &g.S.Cards[id]
-			return len(c.Counters) > 0 || slices.ContainsFunc(g.S.Field, func(x int) bool {
-				a := g.S.Cards[x].Att
-				return a != nil && a.K == "c" && a.I == id && (g.Chars(x).Is("Equipment") || g.Chars(x).Is("Aura") && g.S.Cards[x].Ctrl == c.Ctrl)
+			has := c.Counters
+			if rc.last && c.Last != nil {
+				has = c.Last.Counters
+			}
+			return len(has) > 0 || slices.ContainsFunc(g.worn(id, rc), func(x int) bool {
+				return g.look(x, rc).Is("Equipment") || g.look(x, rc).Is("Aura") && g.lookCtrl(x, rc) == g.lookCtrl(id, rc)
 			})
 		}
 	case "PromisedGift":

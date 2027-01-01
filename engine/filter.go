@@ -185,6 +185,22 @@ func (g *Game) look(id int, rc *rctx) *Chars {
 	return g.Chars(id)
 }
 
+// worn lists what is attached to a permanent, or was when it left.
+func (g *Game) worn(id int, rc *rctx) (out []int) {
+	if l := g.S.Cards[id].Last; rc != nil && rc.last && l != nil {
+		for _, r := range l.Worn {
+			out = append(out, r.I)
+		}
+		return
+	}
+	for _, x := range g.S.Field {
+		if a := g.S.Cards[x].Att; a != nil && a.K == "c" && a.I == id {
+			out = append(out, x)
+		}
+	}
+	return
+}
+
 func (g *Game) lookCtrl(id int, rc *rctx) int {
 	if rc != nil && rc.last && g.S.Cards[id].Last != nil {
 		return g.S.Cards[id].Last.Ctrl
@@ -363,13 +379,8 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		return func(g *Game, id int, rc *rctx) bool { return g.lookCtrl(id, rc) != g.S.Active }, nil
 	case "enchanted", "equipped":
 		want := map[string]string{"enchanted": "Aura", "equipped": "Equipment"}[p]
-		return func(g *Game, id int, _ *rctx) bool {
-			for _, x := range g.S.Field {
-				if a := g.S.Cards[x].Att; a != nil && a.K == "c" && a.I == id && g.Chars(x).Is(want) {
-					return true
-				}
-			}
-			return false
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc(g.worn(id, rc), func(x int) bool { return g.look(x, rc).Is(want) })
 		}, nil
 	case "Colorless":
 		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Colors == 0 }, nil

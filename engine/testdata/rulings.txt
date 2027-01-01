@@ -8921,3 +8921,91 @@ Evolutionary Escalation; me field Evolutionary Escalation + Hill Giant; to foe m
 Arcbound Tracker; me hand Arcbound Tracker + Shock*2 + Ornithopter; do Arcbound; Arcbound Tracker is 2/2; do Shock > Bob; Arcbound Tracker is 3/3; do Ornithopter; Arcbound Tracker is 4/4
 Arcbound Tracker; me hand Arcbound Tracker + Murder + Ornithopter; do Ornithopter; do Arcbound; do Murder > Arcbound ~ Ornithopter ~ Yes; Ornithopter is 3/5
 Hoarder's Greed; do; me life 18; me hand 2
+Rasaad yn Bashir; me field Rasaad yn Bashir + Ornithopter; attack; foe life 15; Rasaad yn Bashir is 0/3
+Fugitive Droid; me field Fugitive Droid + Hill Giant; foe hand Shock; to foe main; rich; foe push Shock > Hill; wait; do {U} > Shock; foe grave Shock; Hill Giant damage 0; me grave Fugitive Droid
+Aspiring Champion; me field Aspiring Champion; me lib Abyssal Persecutor; attack; me grave Aspiring Champion; me field Abyssal Persecutor; foe life 11
+Aspiring Champion; me field Aspiring Champion; me lib Hill Giant + Forest*2; attack; me field Hill Giant; foe life 17; me lib 17
+Ravenous Slime; me field Ravenous Slime; foe field Hill Giant; me hand Murder; do Murder > Hill; foe exile Hill Giant; Ravenous Slime is 4/4
+Bontu the Glorified; me field Bontu the Glorified; attack; foe life 20
+Bontu the Glorified; me field Bontu the Glorified + Hill Giant; do {1}{B}; foe life 19; me life 21; attack; foe life 15
+Deepfathom Echo; me field Deepfathom Echo + Serra Angel; me lib Forest; to combat ~ Serra ~ Yes; me hand Forest; me field Serra Angel 1; me field Deepfathom Echo
+Merfolk Cave-Diver; me field Merfolk Cave-Diver; foe field Hill Giant; me lib Shock; me hand Jadelight Spelunker; do Jadelight > 1; Merfolk Cave-Diver is 3/4; attack; foe life 17
+Mornsong Aria; me field Mornsong Aria; me lib Shock; me hand Divination + Soul Warden; do Divination; me hand 1; to foe main; foe life 17; foe hand 1; to main ~ Shock; me life 17; me hand Shock
+Corrupt; me field Swamp*4 + Forest; do > Bob; foe life 16; me life 24
+Northampton Farm; me field Northampton Farm + Hill Giant; do {1} > Hill; me exile Hill Giant; to foe main; to main; rich; do {2}; me field Hill Giant; me grave Northampton Farm
+Frost Titan; me field Frost Titan; foe field Hill Giant; foe hand Murder; attack ~ Hill; Hill Giant tapped; to foe main; rich; Hill Giant tapped; foe do Murder > Frost ~ No; me field Frost Titan
+Animal Friend; me field Hill Giant + Bonesplitter; me hand Animal Friend; do Animal > Hill; do Bonesplitter > Hill; attack; me tokens 1; Squirrel Token is 2/2
+Mirri the Cursed; me field Mirri the Cursed; foe field Wind Drake; clash; foe grave Wind Drake; Mirri the Cursed is 4/3
+Leafkin Avenger; me field Leafkin Avenger + Serra Angel; do {7}{R} > Bob; foe life 16
+Leafkin Avenger; poor; me field Leafkin Avenger + Serra Angel; do Leafkin; me pool GG
+Winter, Misanthropic Guide; me field Winter, Misanthropic Guide; to foe main; to main; me hand 3; foe hand 3
+Ajani Goldmane; me field Ajani Goldmane + Hill Giant; do [−1]; Hill Giant is 4/4; Hill Giant has Vigilance
+Ajani Goldmane; me field Ajani Goldmane; do [+1]; me life 22
+Haze Frog; me field Hill Giant; me hand Haze Frog; to combat; do Haze; attack; foe life 20
+Tempestra, Dame of Games; me field Tempestra, Dame of Games + Isamaru, Hound of Konda + Bonesplitter; do {2}{R} > Isamaru; me field Isamaru, Hound of Konda 2; attack; foe life 16; to foe main; me field Isamaru, Hound of Konda 1
+Isildur's Fateful Strike; foe field Hill Giant; cannot Isildur
+Isildur's Fateful Strike; me field Isamaru, Hound of Konda; foe field Hill Giant; foe hand Shock*6; do > Hill; foe grave Hill Giant; foe hand 4; foe exile Shock 2
+Bone Devourer; me field Hill Giant*2; me hand Bone Devourer + Murder*3; do Murder > Hill; do Murder > Hill; do Bone; Bone Devourer is 4/4; do Murder > Bone; me hand 2; me life 18
+Merchant of Venom; me field Hill Giant; foe field Hill Giant; me hand Merchant of Venom; do ~ Hill; me grave Hill Giant; foe grave Hill Giant; Merchant of Venom is 3/3
+Irresistible Prey; me field Ornithopter + Hill Giant; do > Hill; me hand 1
+Vesuvan Drifter; me field Vesuvan Drifter; me lib Hill Giant; to combat ~ Yes; Vesuvan Drifter is 3/3; Vesuvan Drifter has Flying; to foe main; Vesuvan Drifter is 2/4
+Keen-Eyed Curator; me field Keen-Eyed Curator; foe grave Shock + Divination + Forest + Ornithopter; do {1} > Shock; do {1} > Divination; do {1} > Forest; Keen-Eyed Curator is 3/3; do {1} > Ornithopter; Keen-Eyed Curator is 7/7; Keen-Eyed Curator has Trample
+Reinterpret; me hand Reinterpret + Shock; foe hand Hill Giant; to foe main; rich; foe push Hill; wait; do Reinterpret > Hill ~ Shock ~ Bob; foe grave Hill Giant; foe life 18
+Kalamax, the Stormsire; me field Kalamax, the Stormsire; me hand Shock*2; attack; rich; do Shock > Bob ~ No; foe life 12; Kalamax, the Stormsire is 5/5; do Shock > Bob; foe life 10
+Rex, Cyber-Hound; me field Rex, Cyber-Hound; foe lib Prodigal Sorcerer*2; attack; foe life 18; foe grave Prodigal Sorcerer 2; rich; do {E}{E} > Prodigal; foe exile Prodigal Sorcerer; to foe main; to main; do {T} > Bob; foe life 17
+War Report; me field Ornithopter + Hill Giant; do; me life 23
+Throatseeker; me field Throatseeker + Fog of Gnats; attack; foe life 16; me life 23
+Smite the Deathless; foe field Darksteel Myr; do > Darksteel; foe exile Darksteel Myr
+Under the Skin; me lib Forest*2; do ~ Yes ~ Forest; me hand Forest; me lib 15
+Devouring Light; me field Hill Giant; me hand Devouring Light; cannot Devouring
+Elvish Aberration; poor; me field Elvish Aberration; do Elvish; me pool GGG
+Elvish Aberration; me hand Elvish Aberration; me lib Forest; do cycling ~ Forest; me hand Forest; me grave Elvish Aberration
+Isolated Watchtower; me field Isolated Watchtower; foe field Island*3; me lib Forest; do {2} ~ Yes; me field Forest; Forest tapped
+Isolated Watchtower; me field Isolated Watchtower; foe field Forest*2; cannot {2}
+Quest for Pure Flame; me field Quest for Pure Flame; me hand Shock*5; do Shock > Bob ~ Yes; do Shock > Bob ~ Yes; do Shock > Bob ~ Yes; do Shock > Bob ~ Yes; Quest for Pure Flame counters QUEST 4; do Remove; do Shock > Bob; foe life 8
+Tolarian Kraken; me field Tolarian Kraken; foe field Hill Giant; me hand Cartouche of Knowledge; do Cartouche > Tolarian ~ Yes ~ Hill ~ Yes; Hill Giant tapped
+Graywater's Fixer; me field Graywater's Fixer; me grave Goblin Piker + Prickly Boggart; do 1 ~ Prickly; me tokens 1; attack; foe life 15; to foe main; me tokens 0
+Longstalk Brawl; me field Hill Giant; foe field Hill Giant; do > Yes > Hill > Hill; foe tokens 1; foe grave Hill Giant; me field Hill Giant; Hill Giant is 4/4
+Rude Awakening; me field Forest*3; do > No > 2/2; attack; foe life 14; Forest is Land
+Persistent Petitioners; me field Persistent Petitioners*4; do Tap > Bob; foe grave Darksteel Relic 12
+Persistent Petitioners; me field Persistent Petitioners; do {1} > Bob; foe grave Darksteel Relic 1
+Fireglass Mentor; me field Fireglass Mentor; me lib Shock + Forest; attack ~ Shock; rich; do Shock > Bob; foe life 16; me exile Forest
+Ria Ivor, Bane of Bladehold; me field Ria Ivor, Bane of Bladehold + Hill Giant; to combat ~ Hill; attack; foe life 17; me tokens 4
+Shore Leave Planet; me field Shore Leave Planet + Serra Angel; do {4}{U} > Serra; me field Shore Leave Planet; attack; foe life 12
+Yavimaya Steelcrusher; me field Yavimaya Steelcrusher + Serra Angel; attack ~ Yes ~ Serra; foe life 14
+Yavimaya Steelcrusher; me field Yavimaya Steelcrusher; foe field Bonesplitter; do {1} > Bonesplitter; foe grave Bonesplitter
+Seifer Almasy; me field Seifer Almasy; me grave Shock; attack ~ Yes ~ Shock ~ Bob; foe life 12; me exile Shock
+Costume Closet; me field Hill Giant; me hand Costume Closet + Murder; do Costume; Costume Closet counters P1P1 2; do {T} > Hill; Hill Giant is 4/4; do Murder > Hill; Costume Closet counters P1P1 2
+Boreas Charger; me field Boreas Charger; foe field Forest*2; me lib Plains*2; me hand Murder; do Murder > Boreas ~ Plains ~ Plains; me field Plains; Plains tapped; me hand Plains
+Taunting Sliver; foe field Hill Giant; do ~ Hill; to foe main; to main2; Hill Giant tapped
+Spike Weaver; me hand Spike Weaver; do; Spike Weaver is 3/3; do {1}; Spike Weaver is 2/2; attack; foe life 20
+Spike Weaver; me hand Spike Weaver; me field Hill Giant; do; do {2} > Hill; Hill Giant is 4/4; Spike Weaver is 2/2
+Magmatic Force; me field Magmatic Force; to foe main ~ Bob; foe life 17; to main ~ Bob; foe life 14
+Glowspore Shaman; me lib Forest + Shock*2; do ~ Yes ~ Forest; me grave Shock 2; me grave Forest 0; me lib 16
+Sengir Autocrat; me hand Sengir Autocrat + Murder; do Sengir; me tokens 3; do Murder > Sengir; me tokens 0
+Agate Assault; foe field Hill Giant; do > damage > Hill; foe exile Hill Giant
+Agate Assault; foe field Bonesplitter; do > artifact > Bonesplitter; foe exile Bonesplitter
+Vanguard of the Restless; me commander Spirit of the Labyrinth; me field Vanguard of the Restless; do Spirit ~ No; Vanguard of the Restless is 3/3; Spirit of the Labyrinth is 4/2
+Vanguard of the Restless; me grave Vanguard of the Restless; me hand Spirit of the Labyrinth; do Spirit ~ Yes; me field Vanguard of the Restless; Vanguard of the Restless is 2/2
+Skyline Cascade; foe field Hill Giant; me hand Skyline Cascade; do ~ Hill; Skyline Cascade tapped
+Angelic Exaltation; me field Angelic Exaltation + Hill Giant; attack; foe life 16
+Radiant Scrollwielder; me field Radiant Scrollwielder; me hand Shock; do Shock > Bob; me life 22; to foe main; to main; me exile Shock; rich; do Shock > Bob; foe life 16; me exile Shock
+Smoke Spirits' Aid; foe field Hill Giant; me hand Smoke Spirits' Aid + Murder; do Smoke > 1 > Hill; me tokens 1; do Murder > Hill; foe life 19; me tokens 1
+Reenact the Crime; me hand Reenact the Crime + Shock; do Shock > Bob; do Reenact > Shock ~ Shock ~ Bob; foe life 16; me exile Shock
+Hormagaunt Horde; do > 5; Hormagaunt Horde is 6/6; me hand 1
+Hormagaunt Horde; me grave Hormagaunt Horde; me hand Forest; do Forest ~ Yes; me hand Hormagaunt Horde
+Grappling Hook; me field Grappling Hook + Hill Giant; foe field Ornithopter; do Grappling > Hill; attack ~ Ornithopter ~ Yes; foe grave Ornithopter; foe life 20
+Okiba-Gang Shinobi; me field Okiba-Gang Shinobi; foe hand Shock*3; attack; foe life 17; foe hand 1
+Cultivator of Blades; me field Hill Giant + Cultivator of Blades; attack ~ Yes; foe life 15
+Cultivator of Blades; do ~ oken; me tokens 2
+Dual Strike; me hand Dual Strike + Shock; do Dual; do Shock > Bob ~ No; foe life 16
+Trazyn the Infinite; me field Trazyn the Infinite; me grave Mind Stone; do {1}, {T}; me hand 1; me grave Trazyn the Infinite
+Illusions of Grandeur; me hand Illusions of Grandeur + Disenchant; do Illusions; me life 40; do Disenchant > Illusions; me life 20
+Increasing Confusion; me hand Increasing Confusion; do > 2 > Bob; foe grave Darksteel Relic 2; do Increasing > 2 > Bob; foe grave Darksteel Relic 6; me exile Increasing Confusion
+Voltaic Servant; me field Voltaic Servant; attack; to foe main ~ Voltaic; Voltaic Servant untapped
+Lorehold Command; do > Create & gain; me tokens 1
+Lorehold Command; me field Forest; do > 3 damage & Sacrifice > Bob > Ann ~ Forest; foe life 17; me life 23; me hand 2; me grave Forest
+Zameck Guildmage; me field Zameck Guildmage; me hand Hill Giant; do {G}{U}:; do Hill; Hill Giant is 4/4; do {G}{U}, ; Hill Giant is 3/3; me hand 1
+Howl of the Night Pack; me field Forest*3; do; me tokens 3
+Hateful Eidolon; me field Hateful Eidolon + Hill Giant; me hand Cartouche of Knowledge + Murder; do Cartouche > Hill; do Murder > Hill; me hand 2
+Stone Haven Outfitter; me field Stone Haven Outfitter + Hill Giant + Bonesplitter; me hand Damnation; do Bonesplitter > Hill; do Damnation; me hand 1
