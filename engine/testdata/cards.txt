@@ -7698,3 +7698,106 @@ Jenara, Asura of War; me field Jenara, Asura of War; do {1}; Jenara, Asura of Wa
 Shattering Pulse; foe field Sol Ring; do > Yes > Sol Ring; foe grave Sol Ring; me hand Shattering Pulse
 Cruel Grimnarch; do; me life 24
 Cruel Grimnarch; foe hand Shock; do; me life 20; foe grave Shock
+Hold the Line; me field Hill Giant; do; me grave Hold the Line; Hill Giant is 3/3
+Duskborne Skymarcher; me field Duskborne Skymarcher; cannot {W}
+Rishadan Cutpurse; foe field Hill Giant; poor; me field Island*3; do; foe grave Hill Giant
+Pitiless Pontiff; me field Pitiless Pontiff + Hill Giant; do {1} ~ Hill Giant; Pitiless Pontiff has Deathtouch; Pitiless Pontiff has Indestructible
+Barbed Sextant; poor; me field Barbed Sextant + Forest; do Barbed ~ blue; me pool U; me hand 0; to foe main; me hand 1
+Enchanted Carriage; do; me tokens 2
+Monoskelion; do; Monoskelion is 2/2; do {1} > Bob; foe life 19; Monoskelion is 1/1
+Chainbreaker; do; Chainbreaker is 1/1; to foe main; to main; rich; do {3} > Chainbreaker; Chainbreaker is 2/2
+Give No Ground; me field Hill Giant; do > Hill Giant; Hill Giant is 5/9
+Eye of Nowhere; foe field Forest; do > Forest; foe hand Forest
+Mold Folk; me field Mold Folk + Sol Ring; do {1} ~ Sol Ring; Mold Folk is 2/2
+Bereaved Survivor; me field Bereaved Survivor + Hill Giant; me hand Murder; do Murder > Hill Giant; Bereaved Survivor is 3/2
+Predator, Flagship; me field Predator, Flagship; foe field Hill Giant; do {2} > Hill Giant; Hill Giant has Flying; do {5} > Hill Giant; foe grave Hill Giant
+Search Party Captain; poor; me field Plains*2 + Hill Giant*2; me hand Search Party Captain; cannot Search; attack; do Search; me hand 1
+Crested Herdcaller; do; Dinosaur Token is 3/3
+Alchemist's Apprentice; me field Alchemist's Apprentice; do acrifice; me hand 1
+Skalla Wolf; me lib Craw Wurm; do ~ Craw Wurm; me hand Craw Wurm
+Breaking Point; me field Hill Giant; do ~ No; me grave Hill Giant; me life 20
+Breaking Point; me field Hill Giant; do ~ Yes; me field Hill Giant
+Skittering Crustacean; me field Skittering Crustacean; do {6}; Skittering Crustacean is 6/7; Skittering Crustacean has Hexproof
+Veteran Swordsmith; me field Veteran Swordsmith + Attended Knight + Protector of Gondor; Protector of Gondor is 4/3; Veteran Swordsmith is 3/2; Attended Knight is 2/2
+Moon Girl and Devil Dinosaur; me field Moon Girl and Devil Dinosaur; me hand Divination + Sol Ring; do Divination; Moon Girl and Devil Dinosaur is 6/6; do Sol Ring; me hand 3
+Acid Web Spider; foe field Short Sword; do ~ Short Sword ~ Yes; foe grave Short Sword
+The Ruinous Wrecking Crew; do > 2 ~ Target opponent ~ Discard ~ Bob; The Ruinous Wrecking Crew is 4/4; foe life 18
+Serra's Embrace; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Flying; Hill Giant has Vigilance
+Wary Thespian; me lib Shock; do ~ Shock; me grave Shock
+Souldrinker; me field Souldrinker; do life; Souldrinker is 3/3; me life 17
+Attack-in-the-Box; me field Attack-in-the-Box; attack ~ Yes; foe life 14; to end; to foe upkeep; me grave Attack-in-the-Box
+Sudden Impact; foe hand Shock*3; do > Bob; foe life 17
+Dune-Brood Nephilim; me field Dune-Brood Nephilim + Forest*3; attack; me tokens 3
+Akki Blizzard-Herder; me field Akki Blizzard-Herder + Forest; foe field Forest; me hand Shock; do Shock > Akki ~ Forest; me grave Forest; foe grave Forest
+Shifting Sky; me field Hill Giant; do ~ blue; Hill Giant is blue
+Disturbed Burial; me grave Hill Giant; do > Yes > Hill Giant; me hand Hill Giant; me hand Disturbed Burial
+Riptide Director; me field Riptide Director + Information Dealer; do {2}; me hand 2
+Scouting Trek; me lib Shock*2 + Forest*2; do ~ Forest ~ Forest; me lib 19
+Scattershot Archer; me field Scattershot Archer; foe field Roc Egg + Serra Angel + Llanowar Elves; do {T}; Serra Angel damage 1; Llanowar Elves damage 0
+Crash and Burn; foe field Brute Suit; do > Vehicle > Brute; foe grave Brute Suit
+Crash and Burn; foe field Craw Wurm; do > damage > Craw; foe grave Craw Wurm
+Sunset Pyramid; do; do emove; me hand 1; Sunset Pyramid counters BRICK 2
+Domesticated Hydra; me field Domesticated Hydra; do {X} > 3; Domesticated Hydra is 6/6; Domesticated Hydra has Trample
+Spring Splasher; me field Spring Splasher; foe field Hill Giant; attack ~ Hill Giant; Hill Giant is 0/3
+Golgari Guildmage; me field Golgari Guildmage + Hill Giant; me grave Craw Wurm; do {4}{G} > Hill Giant; Hill Giant is 4/4; do {4}{B} > Craw Wurm ~ Hill Giant; me hand Craw Wurm; me grave Hill Giant
+Ballynock Trapper; me field Ballynock Trapper; me hand Chaplain's Blessing; foe field Hill Giant; do {T} > Hill Giant; Hill Giant tapped; do Chaplain ~ Yes; Ballynock Trapper untapped
+Ludevic's Test Subject; me field Ludevic's Test Subject; do {1}; do {1}; do {1}; do {1}; Ludevic's Test Subject counters HATCHLING 4; rich; do {1}; Ludevic's Test Subject is 13/13
+Witch-Maw Nephilim; me field Witch-Maw Nephilim; me hand Shock; do Shock > Bob ~ Yes; Witch-Maw Nephilim is 3/3
+Bellowing Mauler; me field Bellowing Mauler; foe field Hill Giant; to end ~ No; to foe upkeep ~ No; me life 16; foe life 16
+Brilliant Halo; me field Hill Giant; me hand Brilliant Halo + Murder; do Brilliant > Hill Giant; Hill Giant is 4/5; do Murder > Hill Giant; me hand Brilliant Halo
+Taxi Driver; me field Taxi Driver + Hill Giant; do {1} > Hill Giant; Hill Giant has Haste
+Imodane's Recruiter; me field Hill Giant; do; Hill Giant is 4/3; Hill Giant has Haste; Imodane's Recruiter is 3/2; attack; foe life 13
+Haunted Hellride; me field Haunted Hellride + Hill Giant; attack ~ Hill Giant; foe life 16; Hill Giant untapped; Hill Giant has Deathtouch
+Force of Rage; do; me tokens 2; attack; foe life 14; to foe main; to main; me tokens 0
+Force of Rage; poor; me hand Force of Rage + Shock; to foe main; wait; do (for ~ Shock; me tokens 2; me exile Shock
+Mending Touch; me field Hill Giant; me hand Mending Touch + Murder; do Mending > Hill Giant; do Murder > Hill Giant; me field Hill Giant
+Inviolability; me field Llanowar Elves; me hand Inviolability + Shock; do Inviol > Llanowar; do Shock > Llanowar; me field Llanowar Elves
+Ruthless Negotiation; foe hand Shock; do > Bob; foe exile Shock; me hand 0
+Ruthless Negotiation; me grave Ruthless Negotiation; foe hand Shock; do > Bob; foe exile Shock; me hand 1; me exile Ruthless Negotiation
+Tsunami; foe field Island*2 + Forest; do; foe grave Island 2; foe field Forest
+Throne of Makindi; me field Throne of Makindi; do {1}; Throne of Makindi counters CHARGE 1
+Oxidda Finisher; poor; me field Short Sword*5 + Mountain*2; do; me field Oxidda Finisher
+Malefic Scythe; me field Hill Giant; me hand Malefic Scythe + Murder; do Malefic; do quip > Hill Giant; Hill Giant is 4/4; do Murder > Hill Giant; Malefic Scythe counters SOUL 2
+Seluma, Light of Aysen; me field Seluma, Light of Aysen; me grave Serra Angel; attack ~ Serra; me field Serra Angel; foe life 16
+Thornfist Striker; me field Thornfist Striker + Hill Giant; me hand Chaplain's Blessing; Hill Giant is 3/3; do Chaplain; Hill Giant is 4/3; Hill Giant has Trample
+Tremor; foe field Llanowar Elves + Serra Angel; do; foe grave Llanowar Elves; Serra Angel damage 0
+Viashino Sandsprinter; do Viashino Sandsprinter; attack; foe life 16; to end; to foe upkeep; me hand Viashino Sandsprinter
+Sorceress Queen; me field Sorceress Queen; foe field Craw Wurm; do {T} > Craw; Craw Wurm is 0/2
+Meldweb Curator; me grave Shock; do ~ Shock; me lib 16
+Converter Beast; do; Incubator Token counters P1P1 5
+Radiant, Archangel; me field Radiant, Archangel; foe field Serra Angel*2; Radiant, Archangel is 5/5
+Molten Vortex; me field Molten Vortex; me hand Forest; do {R} > Bob ~ Forest; foe life 18; me grave Forest
+Jennika, Bad Apple Big Sister; do; me tokens 1
+Kashi-Tribe Elite; me field Kashi-Tribe Elite + Sachi, Daughter of Seshiro; Sachi, Daughter of Seshiro has Shroud
+Kashi-Tribe Elite; me field Kashi-Tribe Elite; foe field Siege Mastodon; clash; Siege Mastodon tapped; to foe main; Siege Mastodon tapped
+Sokenzan Smelter; me field Sokenzan Smelter + Sol Ring; to combat ~ Yes ~ Sol Ring; me grave Sol Ring; Construct Token is 3/1
+Whipflare; foe field Grizzly Bears + Ornithopter; do; foe grave Grizzly Bears; foe field Ornithopter
+Ent-Draught Basin; me field Ent-Draught Basin + Hill Giant; do {X} > 3 > Hill Giant; Hill Giant is 4/4
+Maalfeld Twins; me field Maalfeld Twins; me hand Demonfire; do Demonfire > 4 > Maalfeld; me exile Maalfeld Twins; me tokens 0
+Maalfeld Twins; me field Maalfeld Twins; me hand Devastation; do Devastation; me tokens 2
+Crossroads Watcher; me field Crossroads Watcher; me hand Hill Giant; do Hill Giant; Crossroads Watcher is 4/3
+Gleeful Sabotage; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring
+Signpost Scarecrow; poor; me field Signpost Scarecrow + Forest*2; do Signpost ~ blue; me pool U
+Civic Wayfinder; me lib Forest; do ~ Forest; me hand Forest
+Scorpion Sentinel; me field Scorpion Sentinel + Forest*7; Scorpion Sentinel is 4/4
+Scorpion Sentinel; me field Scorpion Sentinel + Forest*6; Scorpion Sentinel is 1/4
+D'Ghor Bloodletter; foe field Llanowar Elves; do ~ -1/-1; foe grave Llanowar Elves; D'Ghor Bloodletter is 2/2
+D'Ghor Bloodletter; foe field Hill Giant; do ~ acrifice; foe grave Hill Giant; me grave D'Ghor Bloodletter
+Kindly Ancestor; me field Hill Giant; me grave Kindly Ancestor; do Ancestor's > Hill Giant; Hill Giant has Lifelink
+Yoshimaru, Scrappy Stray; me field Hill Giant; foe field Grizzly Bears; do ~ Hill Giant ~ Grizzly; foe grave Grizzly Bears; do {6} > Hill Giant; Hill Giant is 4/4
+Cloak of Invisibility; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant; attack; foe life 17; to foe main; to main; me field Hill Giant 0
+Spark Trooper; do; attack; foe life 14; me life 26; to end; to foe upkeep; me grave Spark Trooper
+Diplomatic Escort; me field Diplomatic Escort + Hill Giant; me hand Forest; foe hand Murder; to foe main; rich; foe push Murder > Hill Giant; wait; do {U} > Murder ~ Forest; me field Hill Giant; foe grave Murder
+Repel the Vile; foe field Craw Wurm; do > power > Craw; foe exile Craw Wurm
+Repel the Vile; foe field Bad Moon; do > enchantment > Bad Moon; foe exile Bad Moon
+Daru Encampment; me field Daru Encampment + Attended Knight + Protector of Gondor; do {W} > Protector; Protector of Gondor is 4/4
+Oceanus Dragon; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped
+Military Discipline; me field Hill Giant; do > Hill Giant; Hill Giant is 4/3; Hill Giant has First Strike
+Biomathematician; do; Fractal Token is 1/1
+Gruesome Encore; foe grave Hill Giant; do > Hill Giant; me field Hill Giant; attack; foe life 17; to end; to foe upkeep; foe exile Hill Giant
+Mogg Alarm; poor; me field Mountain*2; do (for; me tokens 2; me grave Mountain 2
+Enslaved Horror; foe grave Hill Giant; do ~ Hill Giant; foe field Hill Giant
+Goldenglow Moth; me field Goldenglow Moth; foe field Hill Giant; to foe main; clash ~ Yes; me life 24
+Shared Discovery; me field Hill Giant*4; do ~ Hill Giant ~ Hill Giant ~ Hill Giant ~ Hill Giant; me hand 3; Hill Giant tapped
+Anchor to the Aether; foe field Hill Giant; do > Hill Giant; foe lib 16
+Hero of the Dunes; me grave Grizzly Bears; do ~ Grizzly; Grizzly Bears is 3/2
