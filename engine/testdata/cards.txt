@@ -4157,3 +4157,111 @@ Tend the Sprigs; me lib Forest; me field Forest*6; do ~ Forest; Treefolk Token i
 Victory's Envoy; me field Victory's Envoy + Hill Giant; to foe main; to main; Hill Giant is 4/4; Victory's Envoy is 3/3
 Ceaseless Conflict; me field Hill Giant*2; foe field Craw Wurm; do; me tokens 2; foe grave Craw Wurm; Spirit Token is 3/2
 Striding Shotcaller; me field Striding Shotcaller + Hill Giant; attack; rich; do Run the Play > 1 > Hill Giant; Hill Giant is 4/4; Hill Giant has Flying
+Living Laser; me field Living Laser; me hand Tormenting Voice + Shock; do Tormenting ~ Shock; attack; foe life 12; me tokens 1; to end; to foe upkeep; me tokens 0
+Broodheart Engine; me field Broodheart Engine; me grave Hill Giant; do {2}{B}{G} > Hill Giant; me field Hill Giant; me grave Broodheart Engine
+Goblin Lookout; me field Goblin Lookout + Goblin Motivator + Goblin Piker; do Lookout ~ Goblin Motivator; Goblin Piker is 4/1
+Aura of Dominion; me field Hill Giant + Siege Mastodon; attack; rich; do > Hill Giant; cannot {1}
+Aura of Dominion; me field Elvish Visionary + Llanowar Elves; me hand Aura of Dominion; do > Llanowar; do Llanowar; do {1} ~ Elvish; Llanowar Elves untapped; Elvish Visionary tapped
+Corrosive Mentor; me field Corrosive Mentor + Hill Giant + Gray Merchant of Asphodel; Gray Merchant of Asphodel has Wither; Corrosive Mentor has Wither; Hill Giant lacks Wither
+We Say Thee Nay!; me hand Divination; foe hand We Say Thee Nay!; push Divination; foe do We Say > Divination ~ No; me grave Divination; me hand 0
+We Say Thee Nay!; me hand Divination; foe hand We Say Thee Nay!; push Divination; foe do We Say > Divination ~ Yes; me hand 2
+Witch's Cauldron; me field Witch's Cauldron + Hill Giant; do {1}{B} ~ Hill Giant; me life 21; me hand 1; me grave Hill Giant
+Seismic Tutelage; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; attack; Hill Giant is 5/5; foe life 15
+Crash of Rhino Beetles; me field Crash of Rhino Beetles + Forest*9; me hand Forest; Crash of Rhino Beetles is 5/5; do Forest; Crash of Rhino Beetles is 15/15
+Boggart Harbinger; me lib Goblin Piker + Shock; do ~ Goblin Piker; me lib 17; to foe main; to main; me hand Goblin Piker
+Viseling; me field Viseling; foe hand Shock*6; to foe main; foe life 18
+Invasion of New Capenna; me field Sol Ring; foe field Hill Giant; do ~ Bob ~ Sol Ring ~ Hill Giant; me grave Sol Ring; foe exile Hill Giant
+Psionic Ritual; me grave Divination; do > Divination ~ Divination; me hand 2; me exile Psionic Ritual; me exile Divination
+Divergent Equation; me grave Shock + Opt; do > 2 > Shock & Opt; me hand 2; me exile Divergent Equation
+Saheeli, Jewel of Avishkar; me field Saheeli, Jewel of Avishkar; me hand Shock; do Shock > Bob; Thopter Token is 1/1; Thopter Token has Haste
+Masterful Flourish; me field Hill Giant; do > Hill Giant; Hill Giant is 4/3; Hill Giant has Indestructible
+Undergrowth Leopard; me field Undergrowth Leopard; foe field Bad Moon; do {1} > Bad Moon; foe grave Bad Moon; me grave Undergrowth Leopard
+Spider-Man, Peter Parker; me field Spider-Man, Peter Parker + Hill Giant; me hand Chaplain's Blessing; do Chaplain's ~ Hill Giant; Hill Giant is 4/4; Hill Giant has Indestructible
+Razaketh's Rite; me lib Sol Ring; do Razaketh's Rite ~ Sol Ring; me hand Sol Ring
+Razaketh's Rite; do Cycling; me hand 1
+Play with Fire; me lib Shock; do > Bob ~ Shock; foe life 18
+Play with Fire; foe field Grizzly Bears; do > Grizzly; foe grave Grizzly Bears
+Discovery; me lib Shock + Opt; do Discovery ~ Shock ~ Opt; me hand 1; me grave Shock; me grave Opt
+Brazen Collector; poor; me field Brazen Collector; attack; foe life 18; me pool R
+Gisa's Favorite Shovel; me field Gisa's Favorite Shovel + Hill Giant; foe field Grizzly Bears; do Equip > Hill Giant; Hill Giant is 5/3; attack; foe grave Grizzly Bears; Walker is 2/2; foe life 15
+Mystical Dispute; me hand Divination; foe hand Mystical Dispute; push Divination; foe do Mystical > Divination ~ No; me grave Divination; me hand 0
+Ferocity of the Wilds; me field Ferocity of the Wilds + Hill Giant; attack; foe life 16
+Eye Collector; me field Eye Collector; attack; foe life 19; me lib 14; foe lib 14
+Sephiroth, Planet's Heir; foe field Grizzly Bears + Hill Giant; do; foe grave Grizzly Bears; Hill Giant is 1/1; Sephiroth, Planet's Heir is 5/5
+Captain America, Wings of Freedom; me field Captain America, Wings of Freedom + Agent Phil Coulson; attack; Agent Phil Coulson is 3/3; foe life 14
+Willowdusk, Essence Seer; me field Willowdusk, Essence Seer + Hill Giant; me hand Chaplain's Blessing; do Chaplain's; do {1} > Hill Giant; Hill Giant is 8/8
+Mole Module; me field Mole Module + Hill Giant; me lib Sol Ring; do Crew ~ Hill Giant; attack ~ Sol Ring; foe life 14; me lib 12; me field Sol Ring
+Caller of the Claw; me field Hill Giant; me hand Caller of the Claw + Murder; do Murder > Hill Giant; do Caller; Bear Token is 2/2; me tokens 1
+Deathbloom Ritualist; poor; me field Deathbloom Ritualist; me grave Hill Giant*2; do Deathbloom ~ blue; me pool UU
+Guy in the Chair; me field Guy in the Chair + Penumbra Spider; do {2}{G} > Penumbra; Penumbra Spider is 3/5
+Cadaver Imp; me grave Hill Giant; do ~ Hill Giant; me hand Hill Giant
+Avengers Assemble!; me field Avengers Assemble! + Agent Phil Coulson; Agent Phil Coulson is 4/4; attack; to end; to foe upkeep; me hand 1
+Ardoz, Cobbler of War; me field Ardoz, Cobbler of War; do {3}{R}; Goblin Token is 3/1; attack; foe life 16
+Bring the Ending; me hand Divination; foe hand Bring the Ending; push Divination; foe do Bring > Divination ~ Yes; me hand 2
+Bring the Ending; me hand Divination; foe hand Bring the Ending; push Divination; foe do Bring > Divination ~ No; me grave Divination; me hand 0
+Amaranthine Wall; me field Amaranthine Wall; do {2}; Amaranthine Wall has Indestructible
+Patrician Geist; me field Patrician Geist + Rattlechains; Rattlechains is 3/2; Patrician Geist is 2/2
+Patrician Geist; poor; me field Patrician Geist + Island*2; me grave Think Twice; do Think Twice; me hand 1
+Deepwood Denizen; me field Deepwood Denizen; do {5}{G}; me hand 1
+Bitter Downfall; poor; foe field Hill Giant; me field Swamp; cannot Bitter
+Bitter Downfall; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant; foe life 18
+Origin of Spider-Man; do; Spider Token is 2/1; to foe main; to main ~ Spider; Spider Token is 3/2; Spider Token is Hero; to foe main; to main ~ Spider; Spider Token has Double Strike; me grave Origin of Spider-Man
+Infuse with Vitality; me field Hill Giant; me hand Infuse with Vitality + Murder; do Infuse > Hill Giant; me life 22; Hill Giant has Deathtouch; do Murder > Hill Giant; Hill Giant tapped
+Hulldrifter; me field Hill Giant; do; me hand 2; do Crew ~ Hill Giant; Hulldrifter is Creature
+One, Borg Evolved; me field One, Borg Evolved + Ornithopter; Ornithopter has Double Strike; Ornithopter has Lifelink; Ornithopter has Menace; One, Borg Evolved has Flying
+Watcher in the Web; me field Watcher in the Web; Watcher in the Web has Reach
+Argivian Find; me grave Sol Ring; do > Sol Ring; me hand Sol Ring
+Market Festival; poor; me field Forest*5; me hand Market Festival; do Market > Forest; to foe main; to main; me field Market Festival
+Ring of Three Wishes; me lib Sol Ring; do; Ring of Three Wishes counters WISH 3; do {5} ~ Sol Ring; me hand Sol Ring; Ring of Three Wishes counters WISH 2
+Balamb T-Rexaur; do Balamb; me life 23
+Balamb T-Rexaur; me lib Forest; do Forestcycling ~ Forest; me hand Forest
+Scarblade's Malice; me field Hill Giant; me hand Scarblade's Malice + Murder; do Scarblade's > Hill Giant; Hill Giant has Deathtouch; Hill Giant has Lifelink; do Murder > Hill Giant; Elf Token is 2/2
+Ahriman; me field Ahriman + Sol Ring; do {3} ~ Sol Ring; me hand 1; me grave Sol Ring
+Lore Broker; me field Lore Broker; me hand Shock; foe hand Opt; do Lore ~ Shock ~ Opt; me grave Shock; foe grave Opt; me hand 1; foe hand 1
+Hostile Hostel; me field Hostile Hostel + Hill Giant; do {1} ~ Hill Giant; Hostile Hostel counters SOUL 1; me grave Hill Giant
+Wraith, Vicious Vigilante; me field Wraith, Vicious Vigilante; foe field Hill Giant; attack; foe life 18
+Boros Cluestone; me field Boros Cluestone; do {R}{W}; me hand 1; me grave Boros Cluestone
+Encroaching Wastes; me field Encroaching Wastes; foe field Ebon Stronghold + Forest; cannot {4} > Forest; do {4} > Ebon; foe grave Ebon Stronghold
+Vow of Wildness; me field Hill Giant; do > Hill Giant; Hill Giant is 6/6; Hill Giant has Trample
+Mirrodin Avenged; foe field Hill Giant + Craw Wurm; me hand Mirrodin Avenged + Shock; do Shock > Hill Giant; cannot Mirrodin > Craw Wurm; do Mirrodin > Hill Giant; foe grave Hill Giant; me hand 1
+Barrels of Blasting Jelly; me field Barrels of Blasting Jelly; foe field Craw Wurm; do {5} > Craw Wurm; foe grave Craw Wurm
+Barrels of Blasting Jelly; poor; me field Barrels of Blasting Jelly + Forest*2; do Barrels ~ red; me pool R; cannot {1}
+Director Nick Fury; me field Director Nick Fury; me lib Agent Phil Coulson; attack ~ Agent Phil Coulson; me hand Agent Phil Coulson
+Dross Scorpion; me field Dross Scorpion + Ornithopter + Sol Ring; me hand Murder; do Sol Ring; do Murder > Ornithopter ~ Sol Ring; Sol Ring untapped
+Spark Mage; me field Spark Mage; foe field Llanowar Elves; attack ~ Yes ~ Llanowar; foe life 19; foe grave Llanowar Elves
+Quickbeam, Upstart Ent; me field Hill Giant; do ~ Quickbeam ~ Hill Giant; Quickbeam, Upstart Ent is 7/8; Hill Giant is 5/5; Hill Giant has Trample
+Claws of Valakut; me field Hill Giant + Mountain*3; do > Hill Giant; Hill Giant is 6/3; Hill Giant has First Strike
+Shadow Summoning; do; me tokens 2; Spirit Token tapped; Spirit Token has Flying
+Sakiko, Mother of Summer; poor; me field Sakiko, Mother of Summer; attack; me pool GGG
+Divinity of Pride; me field Divinity of Pride; attack; me life 24; me hand 0; Divinity of Pride is 4/4
+Divinity of Pride; me field Divinity of Pride; me hand Chaplain's Blessing; do Chaplain's; Divinity of Pride is 8/8
+Rapacious One; me field Rapacious One; attack; me tokens 5; Eldrazi Spawn Token is 0/1
+Foundry Street Denizen; me field Foundry Street Denizen; me hand Hill Giant; do Hill Giant; Foundry Street Denizen is 2/1
+Agent Bishop, Man in Black; me field Agent Bishop, Man in Black + Hill Giant; attack ~ Agent Bishop ~ Hill Giant; Agent Bishop, Man in Black is 2/3; Hill Giant is 4/4
+Catapult Fodder; me field Catapult Fodder + Wall of Stone*2; attack; Catapult Fodder is 2/6
+Rattlechains; me field Patrician Geist; do ~ Patrician; Patrician Geist has Hexproof; to foe main; me hand 0
+Obsidian Obelisk; do; Obsidian Obelisk tapped
+Obsidian Obelisk; poor; me field Obsidian Obelisk + Forest; me hand Selesnya Charm; do Selesnya > Knight; Knight Token is 2/2
+Prideful Parent; do; Cat Token is 1/1
+Taunting Elf; me field Taunting Elf + Hill Giant; foe field Wall of Stone; attack; foe life 17
+Pegasus Guardian; me field Pegasus Guardian + Hill Giant; me hand Murder; do Murder > Hill Giant; to end; to foe upkeep; Pegasus Token has Flying
+Locke Cole; me field Locke Cole; me hand Shock; attack ~ Shock; me hand 1; me grave Shock; me life 22
+Mouth of Ronom; me field Mouth of Ronom + Snow-Covered Forest; foe field Hill Giant; do {4} > Hill Giant; foe grave Hill Giant
+Depopulate; me field Hill Giant; foe field Yotian Dissident; do; me grave Hill Giant; foe hand 1; me hand 0
+Mobilize; me field Hill Giant; attack; rich; do; Hill Giant untapped
+Kusari-Gama; me field Kusari-Gama + Hill Giant; foe field Wall of Stone + Llanowar Elves; do Equip > Hill Giant; do Hill Giant:; Hill Giant is 4/3
+Iridian Maelstrom; me field Hill Giant; foe field Craw Wurm + Sliver Queen; do; me grave Hill Giant; foe grave Craw Wurm; foe field Sliver Queen
+Pirate's Prize; do; me hand 2; me field Treasure Token
+Chandra, Fire of Kaladesh; me field Chandra, Fire of Kaladesh; me hand Shock; do {T} > Bob; foe life 19; Chandra, Fire of Kaladesh tapped; do Shock > Bob; Chandra, Fire of Kaladesh untapped
+Heartflame Duelist; me field Heartflame Duelist; me hand Shock; do Shock > Bob; me life 22
+Martyr of Dusk; me field Martyr of Dusk; me hand Murder; do Murder > Martyr; Vampire Token has Lifelink
+Mardu Banner; me field Mardu Banner; do {R}{W}{B}; me hand 1; me grave Mardu Banner
+Fight as One; me field Hill Giant + Apprentice Wizard; do > Target Human & non-Human > Apprentice > Hill Giant; Hill Giant is 4/4; Apprentice Wizard is 1/2
+Supportive Parents; poor; me field Supportive Parents + Hill Giant; do Supportive ~ blue ~ Supportive ~ Hill Giant; me pool U; Hill Giant tapped
+Rune-Sealed Wall; me field Rune-Sealed Wall; me lib Shock; do {T} ~ Shock; me grave Shock
+Gruesome Realization; do > draw; me hand 2; me life 18
+Gruesome Realization; foe field Llanowar Elves + Hill Giant; do > Creatures; foe grave Llanowar Elves; Hill Giant is 2/2
+Red Ghost, Intangible Genius; me field Red Ghost, Intangible Genius; me hand Divination; do Divination; Ape Villain Token is 3/3; Ape Villain Token has Haste
+Transdimensional Bovine; poor; me field Transdimensional Bovine; do Transdimensional ~ red; me pool RR
+Obsidian Obelisk; poor; me field Obsidian Obelisk + Plains; me hand Grizzly Bears; cannot Grizzly
+Woodwork Prodigy; me field Woodwork Prodigy; to foe main; to main; rich; do Soul Tether; me tokens 1
