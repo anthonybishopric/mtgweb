@@ -151,7 +151,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		})
 	case "MostProminentCreatureType":
 		return flat(func(g *Game, rc *rctx) int {
-			return most(g, rc, "Creature.YouCtrl", func(id int) []string { return creatureWords(g.Chars(id)) })
+			return mostShared(g, rc, "Creature.YouCtrl")
 		})
 	case "CreaturesAttackedThisTurn":
 		return flat(func(g *Game, _ *rctx) int { return g.past("Attacks", func(*Event) bool { return true }) })
@@ -256,7 +256,7 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 	case strings.HasPrefix(arg, "MostProminentCreatureType "):
 		n.filter(arg[26:])
 		return flat(func(g *Game, rc *rctx) int {
-			return most(g, rc, arg[26:], func(id int) []string { return creatureWords(g.Chars(id)) })
+			return mostShared(g, rc, arg[26:])
 		})
 	case strings.HasPrefix(arg, "CreaturesAttackedThisTurn "):
 		n.filter(arg[26:])
@@ -513,6 +513,20 @@ func most(g *Game, rc *rctx, f string, words func(id int) []string) (best int) {
 		}
 	}
 	return
+}
+
+// mostShared is the greatest number of permanents with a creature type in common.
+func mostShared(g *Game, rc *rctx, f string) int {
+	all := 0 // those with every type
+	n := most(g, rc, f, func(id int) []string {
+		c := g.Chars(id)
+		if c.Has(Changeling) {
+			all++
+			return nil
+		}
+		return creatureWords(c)
+	})
+	return n + all
 }
 
 // party is how many of Cleric, Rogue, Warrior and Wizard a player's creatures

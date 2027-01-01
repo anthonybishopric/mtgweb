@@ -12270,3 +12270,84 @@ Nahiri, the Unforgiving; me field Nahiri, the Unforgiving; me grave Hill Giant; 
 Angel of the Dawn; me field Hill Giant; do; Hill Giant is 4/4; Hill Giant has Vigilance
 Resourceful Return; me grave Hill Giant; me field Ornithopter; do > Hill; me hand 2
 Boon Satyr; me field Hill Giant; me hand Boon Satyr + Murder; do (bestow ~ Hill; Hill Giant is 7/5; do Murder > Hill; Boon Satyr is 4/2
+Siege Modification; me field Hill Giant; do > Hill; Hill Giant is 6/3; Hill Giant has First Strike
+Dawn of the Dead; me field Dawn of the Dead; me grave Hill Giant; to foe main; to main ~ Yes ~ Hill; me life 19; me field Hill Giant; Hill Giant has Haste; to end; me exile Hill Giant
+Huatli, Dinosaur Knight; me field Ravenous Daggertooth; foe field Hill Giant; do; do [+2] > Ravenous; Ravenous Daggertooth is 5/4; to foe main; to main; do [−3] > Ravenous > Hill; foe grave Hill Giant
+Meteor Blast; foe field Hill Giant + Craw Wurm; do > 3 > Bob & Hill & Craw; foe life 16; foe grave Hill Giant; foe grave Craw Wurm
+Colossus of the Blood Age; me hand Colossus of the Blood Age + Murder + Forest*2; do; foe life 17; me life 23; do Murder > Colossus ~ Forest ~ Forest; me hand 3; me grave Forest 2
+Ghastly Demise; me grave Shock*3; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Ghastly Demise; me grave Shock; foe field Hill Giant; do > Hill; foe field Hill Giant
+Soldier of the Pantheon; me field Soldier of the Pantheon; me hand Lightning Helix; cannot Lightning Helix > Soldier
+Soldier of the Pantheon; me field Soldier of the Pantheon; foe hand Lightning Helix; to foe main; rich; foe do Lightning > Ann; me life 18
+Orzhov Keyrune; me field Orzhov Keyrune; do {W}{B}; Orzhov Keyrune is 1/4; Orzhov Keyrune has Lifelink; attack; me life 21; foe life 19
+Psychotic Episode; foe hand Hill Giant; do > Bob ~ Hill; foe hand 0; foe lib Hill Giant; foe lib 16
+Divining Witch; me field Divining Witch; me hand Shock*2; do {1}{B} ~ Shock ~ Shock; me lib 0
+Xander's Pact; foe lib Shock; me field Hill Giant; do > No; foe exile Shock; do Shock > Bob; foe life 18; me life 19
+Xander's Pact; foe lib Shock + Forest; me field Hill Giant; do > Yes ~ Hill; foe exile Shock; foe exile Forest; me grave Hill Giant
+Blue Dragon; foe field Hill Giant + Craw Wurm; do ~ Hill ~ Craw; Hill Giant is 0/3; Craw Wurm is 4/4; to foe main; Hill Giant is 0/3; to main; Hill Giant is 3/3
+Gul Dukat, Colonial Prefect; me field Gul Dukat, Colonial Prefect; me hand Shock; do Shock > Bob; to end; foe life 16; me life 22
+Subversion; me field Subversion; to foe main; to main; foe life 19; me life 21
+Gallia of the Endless Dance; me field Gallia of the Endless Dance + Hill Giant*2; me hand Shock; attack ~ Yes; me hand 2; me grave Shock; foe life 12
+Furnace Skullbomb; me field Furnace Skullbomb + Hill Giant; do {1}{R} > Hill; Hill Giant counters OIL 2; me hand 1; me grave Furnace Skullbomb
+Infernal Kirin; me field Infernal Kirin; me hand Horobi, Death's Wail; foe hand Hill Giant + Shock; do Horobi ~ Bob; foe hand Shock; foe grave Hill Giant
+Urban Utopia; poor; me field Plains + Forest*2; do > Plains; me hand 1; to foe main; to main; do {W}/{U} ~ blue; me pool U
+Curse of Oblivion; foe grave Shock*3; do > Bob; to foe main; foe grave Shock 1; foe exile Shock 2
+Divide by Zero; foe field Hill Giant + Ornithopter; do > Hill; foe hand Hill Giant
+Divide by Zero; foe field Hill Giant; foe hand Shock; to foe upkeep; to foe main; rich; foe push Shock > Ann; wait; do > Shock; foe hand Shock; me life 20
+Faceless Butcher; foe field Hill Giant; me hand Faceless Butcher + Murder; do Faceless ~ Hill; foe exile Hill Giant; do Murder > Faceless; foe field Hill Giant
+Goblin Bangchuckers; me field Goblin Bangchuckers; do {T} > Bob
+Moment of Valor; foe field Craw Wurm; do > Destroy > Craw; foe grave Craw Wurm
+Moment of Valor; me field Hill Giant; do > Untap > Hill; Hill Giant is 4/3; Hill Giant has Indestructible
+Merrow Bonegnawer; me field Merrow Bonegnawer; me hand Murder; foe field Hill Giant; foe grave Shock; do {T} > Bob; foe exile Shock; do Murder > Hill ~ Yes; Merrow Bonegnawer untapped
+Liege of the Pit; me field Liege of the Pit + Hill Giant; to foe main; to main; me grave Hill Giant; me life 20; to foe main; to main; me life 13
+Liege of the Pit; do (face down; do Turn; Liege of the Pit is 7/7
+Minsc, Beloved Ranger; do; me tokens 1; Boo is 1/1; do {X} > 5 > Minsc; Minsc, Beloved Ranger is 5/5; Minsc, Beloved Ranger is Giant
+Gelid Shackles; foe field Hill Giant; me field Snow-Covered Plains*2; do > Hill; do {S}; Hill Giant has Defender
+Predatory Rampage; me field Hill Giant*2; foe field Craw Wurm; do; Hill Giant is 6/6; attack; foe life 14; foe grave Craw Wurm
+Mega Flare; me field Hill Giant; foe field Craw Wurm; do > Yes > Craw; me tokens 1; foe grave Craw Wurm
+Mega Flare; me field Hill Giant; foe field Serra Angel; do > No > Serra; me tokens 0; Serra Angel damage 3
+Littjara Kinseekers; me field Goblin Piker*2; do; Littjara Kinseekers is 3/5
+Littjara Kinseekers; me field Goblin Piker + Hill Giant; do; Littjara Kinseekers is 2/4
+Orim's Thunder; foe field Gilded Lotus + Craw Wurm; do > Yes > Gilded > Craw; foe grave Gilded Lotus; foe grave Craw Wurm
+Orim's Thunder; foe field Gilded Lotus; do > No > Gilded; foe grave Gilded Lotus
+Mortal Obstinacy; me field Hill Giant; foe field Glorious Anthem; do > Hill; attack ~ Yes ~ Glorious; foe life 16; foe grave Glorious Anthem; me grave Mortal Obstinacy
+Prized Unicorn; me field Prized Unicorn + Hill Giant; foe field Craw Wurm*2; attack; foe life 17; me grave Prized Unicorn
+Spinal Embrace; me field Hill Giant; foe field Craw Wurm; cannot Spinal; attack; cannot Spinal
+Spinal Embrace; foe field Craw Wurm; to combat; rich; do > Craw; me field Craw Wurm; to end; foe grave Craw Wurm; me life 24
+Tower Worker; poor; me field Tower Worker; do Tower Worker: Add; me pool C
+Tower Worker; poor; me field Tower Worker + Mine Worker + Power Plant Worker; do Tower Worker: Add; me pool CCC
+Endling; me field Endling; me hand Murder; do {B} ~ undying; do undying; do Murder > Endling; Endling is 4/4
+Endling; me field Endling; do {1} ~ +1/-1; Endling is 4/2
+Fire Giant's Fury; me field Hill Giant; me lib Shock*5; do > Hill; attack; foe life 15; me exile Shock 5; rich; do Shock > Bob; foe life 13; to foe main; to main; rich; do Shock > Bob; foe life 11
+Gilder Bairn; me field Gilder Bairn + Hill Giant + Llanowar Elves + Springleaf Drum; me hand Burst of Strength; do Burst > Hill; do Springleaf ~ Gilder; rich; do {2}{GU} > Hill; Hill Giant is 5/5; Gilder Bairn untapped
+Searing Blaze; foe field Hill Giant; do > Bob > Hill; foe life 19; Hill Giant damage 1
+Searing Blaze; me hand Searing Blaze + Forest; foe field Hill Giant; do Forest; do Searing > Bob > Hill; foe life 17; foe grave Hill Giant
+Dwarven Warriors; me field Dwarven Warriors + Goblin Piker; foe field Craw Wurm; do {T} > Goblin; attack; foe life 18
+Portent of Betrayal; foe field Hill Giant; do > Hill; attack; foe life 17; to foe main; foe field Hill Giant
+Gnarlback Rhino; me field Gnarlback Rhino; me hand Shock; do Shock > Gnarlback; me hand 1
+Shambling Cie'th; me grave Shambling Cie'th; me hand Shock; do Shock > Bob ~ Yes; me hand Shambling Cie'th
+Shambling Cie'th; do; Shambling Cie'th tapped
+Thoughtbound Phantasm; me field Thoughtbound Phantasm; me hand Consider*3; do Consider; do Consider; do Consider; Thoughtbound Phantasm is 5/5; attack; foe life 15
+Mirror Match; foe field Craw Wurm; cannot Mirror; to foe combat; cannot Mirror
+Nahiri's Binding; foe field Llanowar Elves; do > Llanowar; to foe main; attack; me life 20
+Ravenous Daggertooth; me field Ravenous Daggertooth; me hand Shock; do Shock > Ravenous; me grave Ravenous Daggertooth; me life 22
+Cabaretti Confluence; me field Hill Giant; foe field Bonesplitter; do > Create > Hill > Exile > Bonesplitter > Creatures > Ann; me tokens 1; foe exile Bonesplitter; attack; foe life 12; to end; me tokens 0
+Compelling Deterrence; foe field Hill Giant; me field Walking Corpse; do > Hill; foe grave Hill Giant
+Compelling Deterrence; foe field Hill Giant; do > Hill; foe hand Hill Giant
+Orysa, Tide Choreographer; poor; me field Siege Mastodon*2 + Island*2; do; me hand 2
+Emrakul's Evangel; me field Emrakul's Evangel + Soul Warden + Llanowar Elves; do {T} ~ 2 ~ Soul ~ Llanowar; me tokens 3
+Goblin Fireleaper; me field Goblin Fireleaper; foe field Hill Giant; me hand Murder; do {1}{R}; do {1}{R}; do Murder > Goblin ~ Hill; foe grave Hill Giant
+Gearseeker Serpent; poor; me field Ornithopter*5 + Island*2; do; me field Gearseeker Serpent
+Gila Courser; me field Gila Courser + Hill Giant; me lib Shock; do Saddle ~ Hill; attack; me exile Shock; rich; do Shock > Bob; foe life 14
+Frostpeak Yeti; me field Frostpeak Yeti + Snow-Covered Island*2; foe field Craw Wurm; do {1}{S}; attack; foe life 17
+Veteran Warleader; me field Veteran Warleader + Hill Giant + Hada Freeblade; Veteran Warleader is 3/3; do Tap ~ Trample; Veteran Warleader has Trample; Hada Freeblade tapped
+Nahiri's Machinations; me field Nahiri's Machinations + Hill Giant; to combat ~ Hill; Hill Giant has Indestructible
+Militia's Pride; me field Militia's Pride + Hill Giant + Plains; attack ~ Yes; me tokens 1; foe life 16
+Rotisserie Elemental; me field Rotisserie Elemental; me lib Shock; attack ~ Yes; me grave Rotisserie Elemental; me exile Shock; rich; do Shock > Bob; foe life 17
+Rotisserie Elemental; me field Rotisserie Elemental; attack ~ No; Rotisserie Elemental counters SKEWER 1
+Blessed Alliance; me field Hill Giant; do > gains & Untap > Ann > Hill; me life 24
+Blessed Alliance; foe field Hill Giant; to foe combat; me field Forest 0
+All Suns' Dawn; me grave Shock + Murder + Ponder + Chaplain's Blessing + Burst of Strength; do > Chaplain > Ponder > Murder > Shock > Burst; me hand Shock; me hand Burst of Strength; me hand Murder; me hand Ponder; me exile All Suns' Dawn
+Blood Scrivener; me field Blood Scrivener; me hand Ponder; do Ponder ~ Darksteel ~ Darksteel ~ Darksteel ~ No; me hand 2; me life 19
+Pact of the Titan; do; me tokens 1; to foe main2; to upkeep; foe won
+Pact of the Titan; me field Mountain*5; do; to foe main; to main ~ Yes; me life 20; me tokens 1

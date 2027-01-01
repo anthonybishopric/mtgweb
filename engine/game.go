@@ -1404,6 +1404,9 @@ func (g *Game) withinReach(p, id int, a *Ability, rs []Ref) []Ref {
 // aimedByX finds comparisons with X in what an ability may target.
 var aimedByX = regexp.MustCompile(`(EQ|LE|GE|LT|GT)X\b`)
 
+// aimedByParent finds what an ability may target if that depends on its previous target.
+var aimedByParent = regexp.MustCompile(`\bParentTarget`)
+
 // xCost is the cost that an X in an ability's text is chosen for.
 func xCost(a *Ability) Cost {
 	if a.Kind == "SP" {
@@ -1461,13 +1464,29 @@ func (g *Game) aimable(p, id int, a *Ability, it *Item) bool {
 	self := a.Kind == "SP" && g.S.Cards[id].Zone != StackZone // it will not be where it is now
 	var sets [][]Ref                                          // the candidates of each single target
 	var others []bool                                         // whether it has to be another one than those before it
-	for ; a != nil; a = a.Sub {
+	var prev *Ability                                         // the part before
+	for ; a != nil; prev, a = a, a.Sub {
 		if a.P.has("ValidTgts") {
 			need := a.P.or("TargetMin", "1")
 			if _, err := strconv.Atoi(need); err != nil && a.Cost.hasX(a.Def) {
 				continue
 			}
 			if need == "0" {
+				continue
+			}
+			if prev != nil && prev.P.has("ValidTgts") && aimedByParent.MatchString(a.P["ValidTgts"]) { // what it can target depends on the one before
+				n := g.amount(rc, need)
+				if !slices.ContainsFunc(g.legalTargets(rc, prev), func(r Ref) bool {
+					x, y := *rc, Item{Src: rc.src, Ctrl: p}
+					if it != nil {
+						y = *it
+					}
+					y.Parts = []Part{{Key: prev.Key, Targets: []Ref{r}}, {Key: a.Key}}
+					x.it, x.part = &y, 1
+					return len(g.legalTargets(&x, a)) >= n
+				}) {
+					return false
+				}
 				continue
 			}
 			if c := xCost(a); aimedByX.MatchString(a.P["ValidTgts"]) && c.hasX(a.Def) { // what it can target depends on X
