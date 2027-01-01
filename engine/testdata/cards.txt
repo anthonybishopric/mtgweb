@@ -13991,3 +13991,107 @@ Dark Depths; me grave Dark Depths + Solemnity; me hand Open the Vaults + Splendi
 Gisela, Blade of Goldnight; me field Gisela, Blade of Goldnight; me hand Shock; do Shock > Bob; foe life 16
 Worldspine Wurm; me field Worldspine Wurm; me hand Murder; do Murder > Worldspine; me tokens 3; me grave Worldspine Wurm 0; me lib 16
 Opt; foe field Hive Mind; me hand Opt; me lib Forest; do Opt ~ No; me hand 1; foe hand 1
+Angelic Intervention; me field Hill Giant; foe hand Shock; do > Hill ~ red; Hill Giant counters P1P1 1; wait; rich; cannot Shock > Hill
+Angelic Intervention; me field Hill Giant; foe field Ornithopter; do > Hill ~ colorless; Hill Giant is 4/4
+Arena of Glory; poor; me field Arena of Glory + Mountain*3; me hand Hill Giant; do {R}, ; do Hill; Hill Giant has Haste; Arena of Glory tapped; attack; foe life 17; to upkeep; Arena of Glory tapped; Mountain untapped; Hill Giant lacks Haste
+Arena of Glory; poor; me field Arena of Glory + Mountain*3; me hand Ornithopter; do Ornithopter; Ornithopter lacks Haste
+Arena of Glory; me field Plains; me hand Arena of Glory; do; Arena of Glory tapped
+Arena of Glory; me field Mountain; me hand Arena of Glory; do; Arena of Glory untapped
+Carnelian Orb of Dragonkind; poor; me field Carnelian Orb of Dragonkind + Mountain*5; me hand Shivan Dragon; do Shivan; Shivan Dragon has Haste
+Carnelian Orb of Dragonkind; poor; me field Carnelian Orb of Dragonkind + Mountain*3; me hand Hill Giant; do Hill; Hill Giant lacks Haste
+Generator Servant; poor; me field Generator Servant + Mountain*2; me hand Hill Giant; do Hill; Hill Giant has Haste; me grave Generator Servant
+Hall of the Bandit Lord; poor; me field Hall of the Bandit Lord + Mountain*3; me hand Hill Giant; do Hill; Hill Giant has Haste; me life 17; to foe main; Hill Giant has Haste
+Hall of the Bandit Lord; do; Hall of the Bandit Lord tapped
+Domri, Chaos Bringer; poor; me field Domri, Chaos Bringer + Mountain*3; me hand Hill Giant; do +1; me hand 1
+Domri, Chaos Bringer; me lib Hill Giant + Raging Goblin + Shock + Bear Cub; do Domri; do −3 ~ Hill ~ Bear; me hand 2; me hand Hill Giant; me hand Bear Cub; Domri, Chaos Bringer counters LOYALTY 2
+Arguel's Blood Fast; me field Arguel's Blood Fast; do {1}{B}; me life 18; me hand 1
+Arguel's Blood Fast; me field Arguel's Blood Fast; to foe main; to upkeep; me field Arguel's Blood Fast; cannot Sacrifice
+Arguel's Blood Fast; me field Arguel's Blood Fast + Hill Giant; foe hand Lava Axe*3; to foe main; rich; foe do Lava > Ann; foe do Lava > Ann; foe do Lava > Ann; to main ~ Yes; do acrifice ~ Hill; me life 8
+High Marshal Arguel; me field High Marshal Arguel; me hand Murder; do Murder > High ~ No; me field Arguel's Blood Fast 1
+High Marshal Arguel; me field High Marshal Arguel + Arguel's Blood Fast; me hand Murder; do Murder > High ~ No; me field Arguel's Blood Fast 1
+Baral, Chief of Compliance; poor; me field Baral, Chief of Compliance + Island; me hand Divination + Shock; cannot Divination; cannot Shock
+Baral, Chief of Compliance; poor; me field Baral, Chief of Compliance + Island*2; me hand Divination; do Divination; me hand 2
+Baral, Chief of Compliance; me field Baral, Chief of Compliance; me hand Counterspell + Forest; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do Counterspell > Shock ~ Yes ~ Forest; me life 20; me hand 1; me grave Forest
+Baral, Chief of Compliance; me field Baral, Chief of Compliance; me hand Forest; foe hand Shock + Counterspell; to foe main; me hand 1
+Lullmage Mentor; me field Lullmage Mentor; me hand Counterspell; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do Counterspell > Shock; me tokens 1
+Lullmage Mentor; me field Lullmage Mentor*7; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do Tap 7 > Shock; me life 20; me tokens 7
+Bleeding Effect; me field Bleeding Effect + Hill Giant; me grave Serra Angel; to combat; Hill Giant has Flying; Hill Giant has Vigilance; Hill Giant lacks Trample; to foe main; Hill Giant lacks Flying
+Blighted Nightmare; me grave Bear Cub; do; me grave Bear Cub; me field Blighted Nightmare
+Blighted Nightmare; me field Blighted Nightmare + Hill Giant; me grave Bear Cub; do light > 2 > Bear; me field Bear Cub; me hand Blighted Nightmare; Hill Giant counters M1M1 2
+Blighted Nightmare; me field Blighted Nightmare + Hill Giant; me grave Serra Angel; cannot light > 3 > Serra
+Commander's Plate; me field Commander's Plate + Hill Giant; do {5} > Hill; Hill Giant is 6/6
+Commander's Plate; me commander Isamaru, Hound of Konda; me field Commander's Plate + Hill Giant; foe hand Shock + Pacifism; do {5} > Hill; to foe main; rich; cannot Shock > Hill; foe do Pacifism > Hill; Hill Giant is 6/6
+Concerted Effort; me field Concerted Effort + Serra Angel + Hill Giant; to foe upkeep; pass; Hill Giant has Flying; Hill Giant has Vigilance; Hill Giant lacks Trample
+Concerted Effort; me field Concerted Effort + White Knight + Hill Giant; foe hand Murder; to foe main; rich; cannot Murder > Hill; Hill Giant has First Strike
+Convalescence; me field Convalescence; to foe main; to main; me life 20
+Convalescence; me field Convalescence; foe hand Lava Axe*2; to foe main; rich; foe do Lava > Ann; foe do Lava > Ann; to main; me life 11
+Convalescent Care; me field Convalescent Care; foe hand Lava Axe*3; to foe main; rich; foe do Lava > Ann; foe do Lava > Ann; foe do Lava > Ann; to draw; me life 8
+Second Chance; me field Second Chance; foe hand Lava Axe*3; to foe main; rich; foe do Lava > Ann; foe do Lava > Ann; foe do Lava > Ann; to main; me grave Second Chance; to end; to main; me life 5; me hand 2
+Creeping Bloodsucker; me field Creeping Bloodsucker; to foe main; to main; foe life 19; me life 21
+Creeping Bloodsucker; me field Creeping Bloodsucker; foe field Gisela, Blade of Goldnight; to foe main; to main; foe life 20; me life 20
+Defiler of Dreams; poor; me field Defiler of Dreams + Island*2; me hand Merfolk Seer; do Merfolk ~ Yes; me life 18; me hand 1
+Defiler of Faith; poor; me field Defiler of Faith + Plains*1; me hand White Knight; do White > Yes; me life 18; me tokens 1
+Defiler of Faith; poor; me field Defiler of Faith + Plains*2; me hand White Knight; do White > No; me life 20; me tokens 1
+Defiler of Flesh; me field Defiler of Flesh; me hand Reclusive Wight; do Reclusive > Yes ~ Defiler; me life 18; Defiler of Flesh is 5/5
+Defiler of Instinct; me field Defiler of Instinct; me hand Hill Giant; do Hill > No ~ Bob; foe life 19
+Defiler of Vigor; me field Defiler of Vigor; me hand Bear Cub; do Bear > Yes; Defiler of Vigor is 7/7; Bear Cub is 2/2; me life 18
+Defiler of Vigor; me field Defiler of Vigor; me hand Hill Giant; do Hill; me life 20; Defiler of Vigor is 6/6
+Felidar Sovereign; me field Felidar Sovereign; me hand Beacon of Immortality; to foe main; to main; rich; do Beacon > Ann; me life 40; to foe main; to upkeep; me won
+Test of Endurance; me field Test of Endurance; me hand Beacon of Immortality*2; do Beacon > Ann; do Beacon > Ann; to foe main; to upkeep; me won
+Test of Endurance; me field Test of Endurance; me hand Beacon of Immortality; do Beacon > Ann; to foe main; to main; me life 40
+Near-Death Experience; me field Near-Death Experience; foe hand Lava Axe*3 + Shock*2; to foe main; rich; foe do Lava > Ann; foe do Lava > Ann; foe do Lava > Ann; foe do Shock > Ann; rich; foe do Shock > Ann; me life 1; to upkeep; me won
+Feudkiller's Verdict; do; me life 30; me tokens 1
+Feudkiller's Verdict; foe hand Beacon of Immortality; to foe main; rich; foe do Beacon > Bob; to main; rich; do; me life 30; me tokens 0
+Pulse of the Fields; do; me life 24; me grave Pulse of the Fields
+Pulse of the Fields; foe hand Beacon of Immortality; to foe main; rich; foe do Beacon > Bob; to main; rich; do Pulse; me life 24; me hand Pulse of the Fields
+Pulse of the Forge; do > Bob; foe life 16; me grave Pulse of the Forge
+Pulse of the Forge; foe hand Beacon of Immortality; to foe main; rich; foe do Beacon > Bob; to main; rich; do Pulse > Bob; foe life 36; me hand Pulse of the Forge
+Timely Reinforcements; do; me life 20; me tokens 0
+Timely Reinforcements; foe field Hill Giant; do; me life 20; me tokens 3
+Timely Reinforcements; foe hand Shock; to foe main; rich; foe do Shock > Ann; to main; rich; do; me life 24; me tokens 0
+Rune-Tail, Kitsune Ascendant; me field Rune-Tail, Kitsune Ascendant + Hill Giant; me hand Beacon of Immortality + Shock; do Beacon > Ann; do Shock > Hill; Hill Giant damage 0
+Rune-Tail, Kitsune Ascendant; me field Rune-Tail, Kitsune Ascendant + Hill Giant; me hand Shock; do Shock > Hill; Hill Giant damage 2
+Transcendence; do; foe won
+Transcendence; foe hand Shock; to foe main; rich; foe do Shock > Ann; to main; rich; do; me life 18; me field Transcendence
+Transcendence; foe hand Shock + Lava Axe; to foe main; rich; foe do Shock > Ann; to main; rich; do; to foe main; rich; foe do Lava > Ann; foe won
+Giver of Runes; me field Giver of Runes + Hill Giant; foe hand Shock; do {T} > Hill ~ red; Giver of Runes tapped; wait; rich; cannot Shock > Hill
+Giver of Runes; me field Giver of Runes + Hill Giant + Leonin Scimitar; do {T} > Hill ~ colorless; cannot quip > Hill
+Glimmer Hoarder; me field Glimmer Hoarder; attack; me life 19; me hand 1
+Happily Ever After; do; me life 25; foe life 25; me hand 1; foe hand 1
+Happily Ever After; me field Happily Ever After; to foe main; to main; me life 20
+Happily Ever After; me field Happily Ever After + Baleful Strix + Bear Cub + Hill Giant + White Knight + Plains; me grave Shock + Divination; to foe main; to upkeep; me won
+Jacob Hauken, Inspector; me field Jacob Hauken, Inspector; me lib Hill Giant; do {T} ~ No; me exile Hill Giant; me hand 0
+Jacob Hauken, Inspector; me field Jacob Hauken, Inspector; me lib Bear Cub + Hill Giant; do {T} ~ Yes ~ Hill; me exile Hill Giant; to foe main; to main; do Hill; me field Hill Giant
+Karlach, Fury of Avernus; me field Karlach, Fury of Avernus + Hill Giant; attack; foe life 4; Karlach, Fury of Avernus tapped
+Mortarion, Daemon Primarch; me field Mortarion, Daemon Primarch; to end; pass; me tokens 0
+Mortarion, Daemon Primarch; me field Mortarion, Daemon Primarch + Wall of Blood; do ay 1; do ay 1; rich; to end ~ Yes ~ 2; rich; pass; me tokens 2
+Shanna, Purifying Blade; me field Shanna, Purifying Blade; attack; me life 23; to end ~ Yes ~ 2; rich; pass; me hand 2
+Nameless Race; foe field White Knight*3; do ~ 3; Nameless Race is 3/3; me life 17
+Not Dead After All; me field Hill Giant; me hand Not Dead After All + Murder; do Not > Hill; do Murder > Hill; me field Hill Giant; Hill Giant is 4/4; Hill Giant tapped
+Odric, Lunarch Marshal; me field Odric, Lunarch Marshal + Hill Giant + Serra Angel; to combat; Hill Giant has Flying; Hill Giant has Vigilance; Hill Giant lacks Trample
+Ojer Axonil, Deepest Might; me field Ojer Axonil, Deepest Might; me hand Shock*2; foe field Hill Giant; do Shock > Bob; foe life 16; do Shock > Hill; Hill Giant damage 2
+Ojer Axonil, Deepest Might; me field Ojer Axonil, Deepest Might; me hand Murder + Shock*2; do Murder > Ojer; Ojer Axonil, Deepest Might tapped; to foe main; to main; rich; cannot {2}{R}; do Shock > Bob; cannot {2}{R}; do Shock > Bob; do {2}{R}; Ojer Axonil, Deepest Might is 4/4
+Open the Way; poor; me field Forest*9; me lib Mountain + Plains + Hill Giant + Island; do ~ 2; me field Plains; me field Island; me field Mountain 0; Island tapped
+Patriarch's Bidding; me grave Hill Giant + Bear Cub; foe grave Craw Wurm + Goblin Taskmaster; do ~ Giant; me field Hill Giant; me field Bear Cub 0
+Scroll Rack; me field Scroll Rack; me hand Forest + Shock + Hill Giant; me lib Island + Plains; do {1} ~ Forest ~ Shock; me hand 3; me hand Island; me hand Plains; me hand Hill Giant; me lib 17
+Sproutwatch Dryad; me field Sproutwatch Dryad; me hand Serra Angel; to combat; Sproutwatch Dryad has Flying; Sproutwatch Dryad has Vigilance
+Sting, the Glinting Dagger; me field Sting, the Glinting Dagger; me hand Hill Giant; do Hill; do quip > Hill; Hill Giant is 4/4; Hill Giant has Haste; attack; foe life 16
+Sting, the Glinting Dagger; me field Sting, the Glinting Dagger + Bear Cub; foe field Raging Goblin; do quip > Bear; clash; me field Bear Cub; Bear Cub damage 0; foe grave Raging Goblin
+Sting, the Glinting Dagger; me field Sting, the Glinting Dagger + Hill Giant; foe field Shield Mate; do quip > Hill; clash; Hill Giant damage 1
+Storrev, Devkarin Lich; me field Storrev, Devkarin Lich; me grave Hill Giant; attack; me hand Hill Giant
+Summoning Trap; me lib Shivan Dragon + Shock; do Summoning ~ Shivan; me field Shivan Dragon
+Summoning Trap; poor; me field Mountain*4; me hand Summoning Trap + Hill Giant; foe hand Counterspell; me lib Shivan Dragon; cannot Summoning; push Hill; wait; rich; foe do Counterspell > Hill; me grave Hill Giant; do Summoning ~ Shivan; me field Shivan Dragon
+Throne of Eldraine; poor; me field Mountain*5; me hand Throne of Eldraine; do Throne ~ green; to foe main; to main; cannot {3}
+Throne of Eldraine; do ~ green; do {3}; me hand 2
+Throne of Eldraine; poor; me field Mountain*5; me hand Throne of Eldraine + Shivan Dragon; do Throne ~ red; to foe main; to main; can {3}; can Shivan
+Twinning Staff; me field Twinning Staff; me hand Shock; push Shock > Bob; do {7} > Shock ~ No; foe life 14
+Twinning Staff; me field Twinning Staff; me hand Twincast + Shock; push Shock > Bob; do Twincast > Shock ~ No; foe life 14
+Winter's Chill; cannot Winter
+Phantasmal Extraction; foe hand Hill Giant + Shivan Dragon; foe grave Shock; do > Bob ~ Hill; foe exile Hill Giant; foe hand 1
+Throne of Eldraine; me field Mountain*5; me hand Throne of Eldraine + Hill Giant + Shivan Dragon; do Throne ~ red; do Hill; me field Hill Giant; Throne of Eldraine untapped
+Credit Voucher; me field Credit Voucher; me hand Forest + Shock + Hill Giant; do {2} ~ Forest; me hand 3; me hand Shock; me hand Hill Giant
+Jace Reawakened; me field Jace Reawakened; me hand Shock + Shivan Dragon; do You may exile ~ nothing; me hand Shock
+Jace Reawakened; me field Jace Reawakened; me hand Shock + Shivan Dragon; do You may exile ~ Shock; me exile Shock
+Elite Spellbinder; foe hand Shock; do ~ Shock; foe exile Shock
+Deep-Cavern Bat; foe hand Shock; do ~ Shock; foe exile Shock
+Arena of Glory; poor; me field Arena of Glory + Mountain*4; me hand Raging Goblin + Bear Cub + Hill Giant; do {R}, ; do Hill; Hill Giant has Haste

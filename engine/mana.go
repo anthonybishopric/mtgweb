@@ -27,6 +27,14 @@ const manaLetters = "WUBRGC"
 
 var colorNames = map[string]uint8{"white": White, "blue": Blue, "black": Black, "red": Red, "green": Green}
 
+// colorOf reads the name of a color or its letter.
+func colorOf(s string) uint8 {
+	if i := strings.Index("WUBRG", s); i >= 0 && len(s) == 1 {
+		return 1 << i
+	}
+	return colorNames[strings.ToLower(s)]
+}
+
 // ManaCost is a parsed cost. Each pip is the set of colours that can pay it,
 // so a hybrid symbol is simply a pip with two bits set.
 type ManaCost struct {

@@ -1011,10 +1011,10 @@ func (g *Game) priority(p int) {
 	case "ability":
 		g.activate(p, o.Ref.I, o.Key)
 	case "mana":
-		if o.How != "" {
+		if a := g.AbilityOf(o.Ref.I, o.Key); o.How != "" || marked(a) {
 			g.tapByHand(p, o)
 		} else {
-			g.tapForMana(p, o.Ref.I, g.AbilityOf(o.Ref.I, o.Key))
+			g.tapForMana(p, o.Ref.I, a)
 		}
 	case "untap":
 		g.untapByHand(p, o)
@@ -1394,6 +1394,17 @@ func (a *Ability) byTarget() bool {
 
 // ownCost is the cost of an ability, with X filled in if the card says what it is.
 func (g *Game) ownCost(p, id int, a *Ability) Cost {
+	if a.P["ManaRestriction"] == "ChosenColor" { // what would be generic has to be of that color
+		if c := g.hue(&rctx{src: g.ref(id), you: p, def: a.Def}); c != 0 {
+			x := a.Cost
+			x.Mana.Pips = slices.Clone(x.Mana.Pips)
+			for range x.Mana.Generic {
+				x.Mana.Pips = append(x.Mana.Pips, c)
+			}
+			x.Mana.Generic = 0
+			return x
+		}
+	}
 	if a.Cost.Mana.X > 0 && a.Def.setX() {
 		return a.Cost.withX(max(0, g.amount(&rctx{src: g.ref(id), you: p, def: a.Def}, "X")))
 	}

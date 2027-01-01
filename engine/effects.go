@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -119,7 +120,7 @@ func (g *Game) valids(rc *rctx, a *Ability, f string) []int {
 }
 
 func init() {
-	api("DealDamage", "Radiance NumDmg:num DamageSource:who DividedAsYouChoose:num DamageMap RememberDamaged ReplaceDyingDefined:who NoPrevention:text ExcessDamage:who ExcessDamageCondition:valid ExcessSVar:text ExcessSVarCondition:valid DivideEvenly:RoundedDown DividerOnResolution:who", func(g *Game, rc *rctx, a *Ability) {
+	api("DealDamage", "Radiance NumDmg:num DamageSource:who DividedAsYouChoose:num DamageMap RememberDamaged,RememberAmount ReplaceDyingDefined:who NoPrevention:text ExcessDamage:who ExcessDamageCondition:valid ExcessSVar:text ExcessSVarCondition:valid DivideEvenly:RoundedDown DividerOnResolution:who", func(g *Game, rc *rctx, a *Ability) {
 		over := 0
 		if v, ok := a.P["ExcessSVar"]; ok {
 			defer func() { g.setVar(rc.src, v, over) }()
@@ -134,6 +135,10 @@ func init() {
 			if rs := g.defined(rc, d); len(rs) > 0 {
 				src = rs[0]
 			}
+		}
+		total := 0
+		if a.P.is("RememberAmount") {
+			defer func() { g.setVar(rc.src, "RememberedNumber", total) }()
 		}
 		to := g.radiant(rc, a, g.subjects(rc, a, "Self"))
 		if a.P.has("DivideEvenly") && len(to) > 0 { // among the targets that are still legal
@@ -169,9 +174,11 @@ func init() {
 			}
 			extra := g.damage(src, r, k, false)
 			dealt := g.dealt > 0
+			total += g.dealt
 			if rest > 0 {
 				for _, x := range g.defined(rc, a.P["ExcessDamage"]) {
 					g.damage(src, x, rest, false)
+					total += g.dealt
 				}
 			}
 			if f, ok := a.P["ExcessSVarCondition"]; !ok || r.K == "c" && getFilter(f).card(g, r.I, rc) {
@@ -603,7 +610,10 @@ func init() {
 			g.remember(rc, g.refs(ids)...)
 		}
 	})
-	api("PumpAll", "NumAtt,NumDef:numtimes KW:kw ValidCards:valid PumpZone:zone Duration:dur RememberPumped", func(g *Game, rc *rctx, a *Ability) {
+	api("PumpAll", "NumAtt,NumDef:numtimes KW:kw ValidCards:valid PumpZone,SharedKeywordsZone:zone SharedRestrictions:valid Duration:dur RememberPumped", func(g *Game, rc *rctx, a *Ability) {
+		if z, ok := a.P["SharedKeywordsZone"]; ok {
+			a = a.cloneWith("KW", g.sharedKeywords(rc, a.P["KW"], z, a.P.or("SharedRestrictions", "Card")))
+		}
 		var ids []int
 		for _, z := range strings.Split(a.P.or("PumpZone", "Battlefield"), ",") {
 			ids = append(ids, g.among(rc, a, a.P["ValidCards"], zoneNames[z])...)
@@ -1178,12 +1188,18 @@ func init() {
 			}
 			for _, p := range g.defined(rc, a.P.or("Controller", "You")) {
 				if f, ok := a.P["CopyForEachCanTarget"]; ok {
+					had := len(g.S.Stack)
 					g.copyAround(rc, *it, p.I, f)
+					if k := len(g.S.Stack) - had; k > 0 {
+						for range g.copies(it, p.I, k) - k {
+							g.copyItem(*it, p.I, true)
+						}
+					}
 					continue
 				}
-				for range min(n, 40) {
+				for i := range min(g.copies(it, p.I, n), 40) {
 					had := len(g.S.Stack)
-					g.copyItem(*it, p.I, a.P.is("MayChooseTarget"))
+					g.copyItem(*it, p.I, a.P.is("MayChooseTarget") || i >= n)
 					if a.P.has("SetLoyalty") && len(g.S.Stack) > had { // the power of what was sacrificed for it
 						for _, r := range it.Paid {
 							if l := g.lastOf(r); l != nil && l.Chars.Is("Creature") {
@@ -1676,7 +1692,7 @@ func init() {
 			g.leaveCombat(id)
 		}
 	})
-	api("Mana", "Produced:produced Amount:num RestrictValid:restrict AddsNoCounter:text CombatMana PersistentMana TriggersWhenSpent:trigs AddsCounters:plus", func(g *Game, rc *rctx, a *Ability) {
+	api("Mana", "Produced:produced Amount:num RestrictValid:restrict AddsNoCounter:text CombatMana PersistentMana TriggersWhenSpent:trigs AddsCounters:plus AddsKeywords:kw AddsKeywordsValid:restrict AddsKeywordsUntil:UntilEOT", func(g *Game, rc *rctx, a *Ability) {
 		// Only spells such as Dark Ritual and triggers come here; permanents' mana
 		// abilities are used by the payer without the stack.
 		n := g.amount(rc, a.P.or("Amount", "1"))
@@ -1695,7 +1711,7 @@ func init() {
 	})
 	api("ChangeZone", `Origin,Destination:zone ChangeType:each ChangeNum:num GainControl:whoflag Hidden,Mandatory,Tapped,Shuffle,ShuffleNonMandatory,Reveal,NoReveal
 		RememberChanged LibraryPosition:libpos DefinedPlayer,Chooser:who ChangeTypeDesc:text NoLooking WithCountersType:counter WithCountersAmount:num TgtZone:zone
-		ForgetOtherRemembered ExileFaceDown Optional:optional StaticEffect:stats Duration:dur Imprint Transformed AtRandom Attacking:whoflag FaceDown LeaveBattlefield:Exile AttachedTo:who NumCards:text
+		ForgetOtherRemembered ExileFaceDown,WithMayLook Optional:optional StaticEffect:stats Duration:dur Imprint Transformed AtRandom Attacking:whoflag FaceDown LeaveBattlefield:Exile AttachedTo:who NumCards:text
 		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber ShareLandType Unimprint,ImprintLast WithTotalCMC:num ReturnAbility:sub ReturnValid:valid`, (*Game).changeZone)
 	api("ChangeZoneAll", `ChangeNum:All Origin,Destination:zone ChangeType:valid Tapped,GainControl,Shuffle,RememberChanged,ExileFaceDown,RandomOrder,ForgetOtherRemembered,ForgetChanged Imprint
 		UseAllOriginZones RememberLKI LibraryPosition:libpos Duration:dur DefinedPlayer:who WithCountersType:counter WithCountersAmount:num StaticEffect:stats`, (*Game).changeZoneAll)
@@ -2570,6 +2586,9 @@ func (g *Game) chooseColor(p int, src Ref, among uint8) uint8 {
 			opts, bits = append(opts, n), append(bits, 1<<i)
 		}
 	}
+	if among&Colorless != 0 {
+		opts, bits = append(opts, "colorless"), append(bits, Colorless)
+	}
 	if len(bits) == 0 {
 		return 0
 	}
@@ -2787,6 +2806,25 @@ func (g *Game) scry(rc *rctx, a *Ability, num, why string) {
 		}
 		g.fire(Event{Mode: ternary(why == "scry", "Scry", "Surveil"), Player: p, N: n})
 	}
+}
+
+// fromHandIfYouLike finds in a card's text that picking cards from a hand is up to the player.
+var fromHandIfYouLike = regexp.MustCompile(`(?i)you may (exile|choose) an? [^.]*card|any number of cards from your hand|choose up to`)
+
+// saysMay reports whether a text lets a player take fewer cards from a hand than there
+// are, which a script leaves out. A trigger that asks whether to use it has asked already.
+func (g *Game) saysMay(rc *rctx, a *Ability) bool {
+	text := a.P["SpellDescription"]
+	if it := rc.it; it != nil && it.TKey != "" {
+		if t := g.DB.Get(it.Def).trigger(it.TKey); t != nil && !t.P.has("OptionalDecider") {
+			text += t.P["TriggerDescription"]
+		}
+	} else if it != nil && len(it.Parts) > 0 {
+		if r := g.DB.Get(it.Def).Ability(it.Parts[0].Key); r != nil {
+			text += r.P["SpellDescription"]
+		}
+	}
+	return fromHandIfYouLike.MatchString(text)
 }
 
 // eachTypes splits "EACH Island & Swamp", which asks for one card of each kind.
@@ -3133,7 +3171,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			n := min(n, len(ids))
 			lo := n
 			must := a.P.is("Mandatory") // nobody has to put something from their hand onto the battlefield
-			if (zoneIn(from, Library) || aimed || a.P.is("Hidden") || from == "Hand" && to == Battlefield) && !must || a.P.has("Optional") || a.P.is("AnyNumber") {
+			if (zoneIn(from, Library) || aimed || a.P.is("Hidden") || from == "Hand" && to == Battlefield) && !must || a.P.has("Optional") || a.P.is("AnyNumber") || !must && from == "Hand" && g.saysMay(rc, a) {
 				lo = 0
 			}
 			if n <= 0 {
@@ -3602,6 +3640,19 @@ func (g *Game) gone(it Item) {
 		}
 		s.Gone = append(s.Gone, it)
 	}
+}
+
+// copies is how many copies somebody makes who is told to make n: "instead copy
+// it that many times plus an additional time".
+func (g *Game) copies(it *Item, p, n int) int {
+	if n < 1 || it.Kind != "spell" {
+		return n
+	}
+	e := Event{Mode: "CopySpell", Card: &it.Src, Player: p, N: n, Item: it.ID}
+	if !g.replace(&e) {
+		return 0
+	}
+	return e.N
 }
 
 // copyItem puts a copy of a spell or ability on the stack.

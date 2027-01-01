@@ -975,6 +975,15 @@ func (g *Game) fillKeyword(rc *rctx, s string) string {
 	if strings.Contains(s, "_HostCard") { // the Auras that a protection leaves alone: see sheds
 		s = strings.NewReplacer("CardUID_HostCardUID", "id"+strconv.Itoa(rc.src.I), "ControlledBy Player.PlayerUID_HostCardControllerUID", "by"+strconv.Itoa(rc.you)).Replace(s)
 	}
+	if t, rest, ok := strings.Cut(s, notCommander); ok { // one for each of those colors, and none without a commander
+		out := []string{rest}
+		for i, c := range colorList {
+			if pl := &g.S.Players[rc.you]; slices.ContainsFunc(g.S.Commanders, func(m Commander) bool { return m.ID >= 0 && g.S.Cards[m.ID].Owner == rc.you }) && pl.Identity&(1<<i) == 0 {
+				out = append(out, t+c)
+			}
+		}
+		s = strings.Join(out, " & ")
+	}
 	if !strings.Contains(s, "hosen") {
 		return s
 	}
@@ -987,6 +996,9 @@ func (g *Game) fillKeyword(rc *rctx, s string) string {
 	}
 	return strings.NewReplacer("Card.ChosenColor", "Card."+strings.ToUpper(col[:1])+col[1:], "ChosenColor", strings.ToUpper(col[:1])+col[1:], "chosenColor", col, "Card.ChosenType", "Card."+n.Type, "ChosenType", n.Type, "ChosenName", "named"+n.Name).Replace(s)
 }
+
+// notCommander stands for each color that is not in the commander's color identity.
+const notCommander = "NotCommanderColorID"
 
 // grants lists the abilities that four parameters name: activated, triggered,
 // static and replacement.
@@ -1060,7 +1072,7 @@ func (g *Game) keywordsAmong(in []*Chars, list string) string {
 
 // knowsKeyword reports whether a permanent can be granted a keyword.
 func (db *DB) knowsKeyword(k string) bool {
-	if _, ok := parseKW(k); ok || isTextKeyword(k) || k == cantSearch || k == fewSearch || k == "Suspend" {
+	if _, ok := parseKW(k); ok || isTextKeyword(k) || k == cantSearch || k == fewSearch || k == "Protection from "+notCommander || k == "Suspend" {
 		return true
 	}
 	n, _, _ := strings.Cut(k, ":")
@@ -1099,6 +1111,11 @@ func (g *Game) staticOn(rc *rctx, p Params) bool {
 	return g.presentOK(rc, p)
 }
 
+// lifeIs compares a player's life total, as in "if you have 40 or more life".
+func (g *Game) lifeIs(rc *rctx, who, cmp string) bool {
+	return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool { return r.K == "p" && compare(g, rc, g.S.Players[r.I].Life, cmp) })
+}
+
 // presentOK tests IsPresent and CheckSVar, which triggers, statics and activated abilities share.
 func (g *Game) presentOK(rc *rctx, p Params) bool {
 	if p.is("PlayerTurn") && g.S.Active != rc.you || p.is("OpponentTurn") && g.S.Active == rc.you {
@@ -1114,6 +1131,9 @@ func (g *Game) presentOK(rc *rctx, p Params) bool {
 		return false
 	}
 	if v, ok := p["DayTime"]; ok && v != map[string]string{"": "Neither", "day": "Day", "night": "Night"}[g.S.Day] {
+		return false
+	}
+	if w, ok := p["LifeTotal"]; ok && !g.lifeIs(rc, w, p["LifeAmount"]) {
 		return false
 	}
 	if w, ok := p["CheckDefinedPlayer"]; ok && len(g.defined(rc, w)) == 0 {

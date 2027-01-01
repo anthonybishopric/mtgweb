@@ -53,7 +53,7 @@ var turnConds = map[string]bool{"Threshold": true, "Hellbent": true, "Metalcraft
 
 // commonParams are understood by abilities of every sort. The code that reads
 // them is runParts, presentOK, conditionOK and buildParts.
-var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub Defined:who ValidTgts:valid TargetMin,TargetMax:num TargetUnique,ThisDefinedAndTgts:tgt
+var commonParams = parseSpec(`ManaRestriction:ChosenColor SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub Defined:who ValidTgts:valid TargetMin,TargetMax:num TargetUnique,ThisDefinedAndTgts:tgt
 	SorcerySpeed,PlayerTurn,OpponentTurn ActivationZone:azone ActivationLimit:num Planeswalker,Ultimate:text
 	IsPresent,IsPresent2:valid PresentCompare,PresentCompare2:cmp PresentZone:zone PresentDefined:who CheckSVar:num SVarCompare:cmp
 	ConditionPlayerDefined:who ConditionPlayerContains:valid ConditionPresent:valid ConditionDefined:who ConditionCompare,ConditionSVarCompare:cmp ConditionZone:zone ConditionCheckSVar:num Condition:cond
@@ -65,7 +65,7 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,CostDesc,ETB,IfDesc,Notify,AILifeThreshold,AIMinTgts,AIXMax,AITgtsStrict,AITgtOwnCards,ValidCardsDesc:text
 	ChangeNumDesc,PrimaryPrompt,OptionQuestion,VoteMessage,InstantSpeed,AdditionalDesc,DefinedDesc,ChoiceTitle,SorcerySpeedDesc:text
 	If:cond PresentPlayer:who ResolvedLimit:num CheckDefinedPlayer:who UnlessResolveSubs:WhenPaid|WhenNotPaid TgtZone:zone PowerUp
-	ConditionPlayerTurn,ConditionOpponentTurn,ConditionFirstCombat,ActivationFirstCombat,ActivationAfterBlockers,Forecast ConditionPhases:phases ConditionManaSpent,ConditionManaNotSpent:pips
+	ConditionLifeTotal:who ConditionLifeAmount:cmp XMax:num ConditionPlayerTurn,ConditionOpponentTurn,ConditionFirstCombat,ActivationFirstCombat,ActivationAfterBlockers,Forecast ConditionPhases:phases ConditionManaSpent,ConditionManaNotSpent:pips
 	ConditionNotPresent:valid TargetsWithDefinedController:who TargetsForEachPlayer,TargetsWithSameController,TargetsWithDifferentControllers,TargetsWithDifferentNames,TargetsWithDifferentCMC
 	TargetsWithSameCreatureType,TargetsWithSameCardType MaxTotalTargetCMC,MaxTotalTargetPower:num TargetValidTargeting:valid Announce:X TargetsAtRandom TargetingPlayer:who ForgetOtherTargets CheckSecondSVar:num SecondSVarCompare:cmp DayTime:Neither|Day|Night|Not TargetType:sa Craft XColor:hues XAnnounceTitle,AnnounceTitle:text
 	TargetsWithControllerProperty:cmcLECardsInGraveyard|powerLECardsInGraveyard`)
@@ -379,6 +379,7 @@ func (c *checker) value(kind, v string) {
 			}
 		}
 	case "gains":
+		v = strings.TrimSuffix(v, ",colorless")
 		if v != "Choice" && v != "ChosenColor" && v != "AnyColor" && v != "TargetedCardColor" {
 			c.value("colors", v)
 		}
@@ -466,7 +467,7 @@ func (c *checker) value(kind, v string) {
 			return
 		}
 		for _, x := range names(v) {
-			if colorNames[strings.ToLower(x)] == 0 {
+			if colorOf(x) == 0 {
 				c.bad("colour %s", x)
 			}
 		}

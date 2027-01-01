@@ -307,12 +307,12 @@ func init() {
 		g.S.Stack, g.S.Waiting = nil, nil
 		g.S.Attacks, g.S.Fell, g.S.Phase = nil, nil, EndCombat
 	})
-	api("Bookkeeping", "RememberObjects,ForgetObjects,ImprintCards,ForgetImprinted:who RememberAll:valid NoteNumber:num", func(g *Game, rc *rctx, a *Ability) {
+	api("Bookkeeping", "RememberObjects,ForgetObjects,ImprintCards,ForgetImprinted:who RememberAll:valid RememberZone:zone NoteNumber:num", func(g *Game, rc *rctx, a *Ability) {
 		if v, ok := a.P["RememberObjects"]; ok {
 			g.remember(rc, g.defined(rc, v)...)
 		}
 		if v, ok := a.P["RememberAll"]; ok {
-			g.remember(rc, g.refs(g.matching(rc, v, Battlefield))...)
+			g.remember(rc, g.refs(g.matching(rc, v, zoneNames[a.P.or("RememberZone", "Battlefield")]))...)
 		}
 		without := func(l, gone []Ref) []Ref {
 			return slices.DeleteFunc(slices.Clone(l), func(r Ref) bool { return slices.Contains(gone, r) })
@@ -951,10 +951,14 @@ func (g *Game) protections(rc *rctx, a *Ability) (text []string) {
 				text = append(text, "Protection from "+n)
 			}
 		}
+		if c&Colorless != 0 {
+			text = append(text, "Protection from colorless")
+		}
 	}
 	switch v := a.P["Gains"]; v {
 	case "Choice":
-		add(g.chooseColor(rc.you, rc.src, parseColors(strings.Replace(a.P["Choices"], "AnyColor", "All", 1))))
+		among, bare := strings.CutSuffix(a.P["Choices"], ",colorless")
+		add(g.chooseColor(rc.you, rc.src, parseColors(strings.Replace(among, "AnyColor", "All", 1))|ternary(bare, Colorless, 0)))
 	case "ChosenColor":
 		add(g.hue(rc))
 	case "TargetedCardColor":

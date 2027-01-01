@@ -380,6 +380,20 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 			})
 			return len(seen)
 		})
+	case strings.HasPrefix(arg, "NonCombatDamageThisTurn "):
+		from, to, ok := strings.Cut(arg[24:], " ")
+		if !ok {
+			return nil
+		}
+		n.filter(from)
+		if to != "Any" {
+			n.filter(to)
+		}
+		return flat(func(g *Game, rc *rctx) int {
+			return g.pastSum("DamageDone", func(e *Event) bool {
+				return !e.Combat && g.refFits(from, e.Source, rc) && (to == "Any" || g.refFits(to, e.Target, rc))
+			})
+		})
 	case strings.HasPrefix(arg, "CountersAddedThisTurn "): // kind, who put them, on what
 		f := strings.SplitN(arg[22:], " ", 3)
 		if len(f) != 3 {

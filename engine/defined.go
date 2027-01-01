@@ -443,10 +443,14 @@ func init() {
 			}
 			return
 		},
-		"Enchanted":        attached,
-		"Equipped":         attached,
-		"Remembered":       remembered,
-		"RememberedCard":   only(remembered, "c"),
+		"Enchanted":      attached,
+		"Equipped":       attached,
+		"Remembered":     remembered,
+		"RememberedCard": only(remembered, "c"),
+		"RememberedLast": func(g *Game, rc *rctx) []Ref {
+			l := remembered(g, rc)
+			return l[max(0, len(l)-1):]
+		},
 		"RememberedPlayer": only(remembered, "p"),
 		"DelayTriggerRemembered": func(_ *Game, rc *rctx) []Ref {
 			if rc.it != nil {

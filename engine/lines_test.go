@@ -207,7 +207,7 @@ func number(s string) bool { _, err := strconv.Atoi(s); return err == nil }
 // as more to pay. They need one of their own in cards.txt.
 func awkward(d *CardDef, then string) bool {
 	cast := strings.HasPrefix(then, "do") || strings.Contains(then, "; do; ") || strings.Contains(then, "; do >") || strings.Contains(then, "foe do ~") || strings.Contains(then, "push ~")
-	if d.T == "0" || strings.Contains(d.Oracle, "LEVEL ") || strings.Contains(d.Oracle, "STATION") {
+	if d.T == "0" || d.T == "*" && strings.Contains(d.Oracle, "pay any amount") || strings.Contains(d.Oracle, "LEVEL ") || strings.Contains(d.Oracle, "STATION") {
 		return true
 	}
 	if cast && strings.Contains(then, "Hill Giant") && (d.Is("Creature") && d.Is("Enchantment") || !d.Is("Creature") && d.Is("Artifact") && !strings.Contains(d.Oracle, "\\nEquip {")) {

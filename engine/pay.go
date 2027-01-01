@@ -66,6 +66,11 @@ func isMana(a *Ability) bool {
 	return (a.API == "Mana" || a.API == "ManaReflected") && !a.P.has("ValidTgts") && !a.P.is("Planeswalker")
 }
 
+// marked reports whether mana does something for the spell that it is spent on.
+func marked(a *Ability) bool {
+	return a.P.has("TriggersWhenSpent") || a.P.has("AddsCounters") || a.P.has("AddsKeywords")
+}
+
 // automatic reports whether paying for something may use this mana ability by
 // itself. The others cost something a player should decide on, and are offered
 // as actions that add to the mana pool.
@@ -318,7 +323,7 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			of := uint8(0)
 			// Free abilities that make as much mana as each other are one source
 			// with more colours. Others are alternatives that solveMana picks between.
-			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(cost.Parts) == 0 && len(out[n].units) == len(units) && !a.P.has("TriggersWhenSpent") && !a.P.has("AddsCounters") && !out[n].abil.P.has("TriggersWhenSpent") {
+			if n := len(out) - 1; n >= first && need.CMC() == 0 && out[n].need.CMC() == 0 && out[n].rank == rank && a.Sub == nil && len(cost.Parts) == 0 && len(out[n].units) == len(units) && !marked(a) && !marked(out[n].abil) {
 				differ, all := 0, uint8(0)
 				for i := range units {
 					if all |= units[i] | out[n].units[i]; units[i] != out[n].units[i] {
@@ -631,6 +636,22 @@ type spentTrigger struct {
 	src Ref
 }
 
+// mark notes what the mana of an ability does for the spell that it is spent on.
+func (r *receipt) mark(a *Ability, src Ref) {
+	for _, n := range names(a.P["TriggersWhenSpent"]) {
+		r.then = append(r.then, spentTrigger{"V:" + n, a.Def, src})
+	}
+	if v, ok := a.P["AddsCounters"]; ok {
+		r.plus = append(r.plus, spentTrigger{v, a.Def, src})
+	}
+	if v, ok := a.P["AddsKeywords"]; ok {
+		r.plus = append(r.plus, spentTrigger{"KW:" + v + ternary(a.P.has("AddsKeywordsUntil"), ":eot", ":perm") + "_" + a.P["AddsKeywordsValid"], a.Def, src})
+	}
+	if v, ok := a.P["AddsNoCounter"]; ok {
+		r.sure = append(r.sure, spentTrigger{v, a.Def, src})
+	}
+}
+
 func (g *Game) payMana(p int, m ManaCost, src int, c Cost, sp *spend) (r receipt) {
 	srcs := g.sparing(p, src, c, m, g.manaSources(p, ternary(c.Tap, src, -1), sp))
 	fs := g.affordable(p, m, srcs)
@@ -691,16 +712,8 @@ func (g *Game) payMana(p int, m ManaCost, src int, c Cost, sp *spend) (r receipt
 		if srcs[k].via == "exile" {
 			r.delved = append(r.delved, g.ref(srcs[k].card))
 		}
-		if a := srcs[k].abil; a != nil && a.P.has("TriggersWhenSpent") {
-			for _, n := range names(a.P["TriggersWhenSpent"]) {
-				r.then = append(r.then, spentTrigger{"V:" + n, a.Def, from(k)})
-			}
-		}
-		if a := srcs[k].abil; a != nil && a.P.has("AddsCounters") {
-			r.plus = append(r.plus, spentTrigger{a.P["AddsCounters"], a.Def, from(k)})
-		}
-		if a := srcs[k].abil; a != nil && a.P.has("AddsNoCounter") {
-			r.sure = append(r.sure, spentTrigger{a.P["AddsNoCounter"], a.Def, from(k)})
+		if a := srcs[k].abil; a != nil {
+			r.mark(a, from(k))
 		}
 		if a := srcs[k].abil; a != nil && srcs[k].via == "" && len(srcs[k].units) > 1 { // what is left of it is for the same things
 			had := pl.Pool
@@ -717,9 +730,12 @@ func (g *Game) payMana(p int, m ManaCost, src int, c Cost, sp *spend) (r receipt
 		if t.Player != p || !slices.ContainsFunc([]int{0, 1, 2, 3, 4, 5}, func(c int) bool { return t.Mana[c] > 0 && before[c] > plan.left[c] }) {
 			continue
 		}
-		if a := g.AbilityOf(t.Card.I, t.Key); a != nil && a.P.has("AddsNoCounter") {
-			r.sure = append(r.sure, spentTrigger{a.P["AddsNoCounter"], a.Def, t.Card})
-			t.Mana, t.Undo = [6]int{}, false // only once
+		if a := g.AbilityOf(t.Card.I, t.Key); a != nil && (a.P.has("AddsNoCounter") || marked(a)) {
+			r.mark(a, t.Card)
+			for c := range t.Mana { // what is left of it does the same for the next spell
+				t.Mana[c] = min(t.Mana[c], plan.left[c])
+			}
+			t.Undo = false
 		}
 	}
 	if f.life > 0 {
@@ -1021,7 +1037,7 @@ func (g *Game) taps(p int) (out []Option) {
 		}
 		var seen []string
 		for _, a := range g.Abils(g.Chars(id)) {
-			if !automatic(a) || a.Cost.Mana.CMC() > 0 || a.P.has("RestrictValid") || a.P.has("TriggersWhenSpent") || a.P.has("AddsCounters") || !g.canActivate(p, id, a, false) {
+			if !automatic(a) || a.Cost.Mana.CMC() > 0 || a.P.has("RestrictValid") || !g.canActivate(p, id, a, false) {
 				continue
 			}
 			k := g.abilityKey(id, a)
@@ -1815,8 +1831,15 @@ func (g *Game) playerCounters(p int, kind string, n int) {
 func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool, all func(Cost, int) Cost) int {
 	srcs := g.manaSources(p, ternary(cost.Tap, src.I, -1), sp)
 	var opts []Option
+	a, most := sp.a, 60
+	if a == nil && sp.d != nil {
+		a = sp.d.Spell
+	}
+	if a != nil && a.P.has("XMax") {
+		most = max(0, g.amount(&rctx{src: src, you: p, def: a.Def}, a.P["XMax"]))
+	}
 	given := slices.ContainsFunc(cost.Parts, func(p CostPart) bool { return worthX.MatchString(p.Filter) }) // what is given up says which X there can be
-	for x := 0; x <= 60; x++ {
+	for x := 0; x <= most; x++ {
 		c := all(cost.withX(x), x)
 		if !g.canPayParts(p, src.I, c) {
 			if given && x < 20 {

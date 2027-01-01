@@ -506,6 +506,15 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			return c != nil && c.From == z && (!you && !own || c.By == rc.you) && (!own || g.S.Cards[id].Owner == rc.you)
 		}
 	}
+	if what, ok := strings.CutPrefix(p, "blockingValid "); ok { // it blocks something like that
+		fl := getFilter(what)
+		if fl.err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc(g.facing(id), func(r Ref) bool { return g.refMatches(fl, r, rc) })
+		}
+	}
 	if what, ok := strings.CutPrefix(p, "AttachedByValid "); ok { // something like that is attached to it
 		fl := getFilter(what)
 		if fl.err != nil {

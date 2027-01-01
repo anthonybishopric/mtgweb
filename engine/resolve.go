@@ -18,6 +18,9 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 	if v, ok := p["ConditionPhases"]; ok && !g.inPhases(v) {
 		return false
 	}
+	if w, ok := p["ConditionLifeTotal"]; ok && !g.lifeIs(rc, w, p["ConditionLifeAmount"]) {
+		return false
+	}
 	if v, ok := p["ResolvedLimit"]; ok && rc.it != nil && g.S.Cards[rc.src.I].Used["R"+rc.it.TKey+partKey(rc.it)] > g.amount(rc, v) {
 		return false
 	}
@@ -253,6 +256,12 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		}
 		if it.Cast != nil {
 			for _, x := range it.Cast.Plus {
+				if k, ok := strings.CutPrefix(x, "KW:"); ok { // mana gave it a keyword
+					i := strings.LastIndex(k, ":")
+					kw, text, extra := splitKeywords(k[:i])
+					o.fx = append(o.fx, Effect{Until: k[i+1:], By: it.Ctrl, KW: kw, Text: text, Grants: extra})
+					continue
+				}
 				w := strings.Split(x, "_")
 				if o.counters == nil {
 					o.counters = map[string]int{}

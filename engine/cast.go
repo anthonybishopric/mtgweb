@@ -520,6 +520,13 @@ func (g *Game) cheaper(p, id int, d *CardDef, full Cost, sp *spend) bool {
 	for _, s := range d.Statics {
 		own = own || s.Mode == "ReduceCost" && s.P["ValidCard"] == "Card.Self" && (s.P.is("Relative") || s.P["ValidSpell"] == "Spell.Bargain")
 	}
+	for _, o := range g.optCosts(p, id, d) { // "you may pay 2 life. Those spells cost {G} less to cast if you do"
+		if text, less, ok := strings.Cut(o.cost, "|"); ok {
+			if x, err := d.costOf(text); err == nil && g.canPay(p, id, g.adjust(p, id, d, nil, full.plus(x).less(less), guess(src, p, 0, "", o.name)), sp) {
+				return true
+			}
+		}
+	}
 	if !own {
 		return false
 	}
@@ -1028,6 +1035,16 @@ func (c Cost) plus(o Cost) Cost {
 	return Cost{Mana: c.Mana.add(o.Mana), Tap: c.Tap || o.Tap, Untap: c.Untap || o.Untap, Parts: slices.Concat(c.Parts, o.Parts), Least: max(c.Least, o.Least), Most: max(c.Most, o.Most)}
 }
 
+// less takes away a mana symbol for each color that a list names.
+func (c Cost) less(colors string) Cost {
+	for _, x := range names(colors) {
+		if i := slices.Index(c.Mana.Pips, colorOf(x)); i >= 0 {
+			c.Mana.Pips = slices.Delete(slices.Clone(c.Mana.Pips), i, i+1)
+		}
+	}
+	return c
+}
+
 // cast puts a card on the stack and pays for it. cancel allows the player to
 // take the whole thing back, which only makes sense when nothing else is going on.
 func (g *Game) cast(p, id int, w way, cancel bool) {
@@ -1123,16 +1140,12 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 			case "Optional", "Bargain", "Casualty", "Conspire", "Teamwork":
 				prompt = d.Name + ": pay the additional cost (" + o.name + ")?"
 			}
-			if !g.canPay(p, id, g.adjust(p, id, d, nil, cost.plus(x), guess(it.Src, p, 0, w.How, append(slices.Clone(info.Opts), o.name)...)), sp) || !g.yes(p, "kicker", prompt, it.Src, cancel) {
+			if !g.canPay(p, id, g.adjust(p, id, d, nil, cost.plus(x).less(less), guess(it.Src, p, 0, w.How, append(slices.Clone(info.Opts), o.name)...)), sp) || !g.yes(p, "kicker", prompt, it.Src, cancel) {
 				break
 			}
 			cost = cost.plus(x)
 			info.Opts = append(slices.Clone(info.Opts), o.name)
-			for _, c := range strings.Split(less, ",") {
-				if i := slices.Index(cost.Mana.Pips, colorNames[strings.ToLower(c)]); less != "" && i >= 0 {
-					cost.Mana.Pips = slices.Delete(slices.Clone(cost.Mana.Pips), i, i+1)
-				}
-			}
+			cost = cost.less(less)
 			if !o.many {
 				break
 			}
@@ -1204,6 +1217,12 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		return of == "True" || getFilter(of).card(g, id, &rctx{src: x.src, you: p, def: x.Def}) != not
 	})
 	for _, x := range r.plus {
+		if k, f, ok := strings.Cut(x.Key, "_"); ok && strings.HasPrefix(k, "KW:") {
+			if g.maySpend(f, sp, &rctx{src: x.src, you: p, def: x.Def}) && !slices.Contains(info.Plus, k) {
+				info.Plus = append(info.Plus, k)
+			}
+			continue
+		}
 		w := strings.Split(x.Key, "_")
 		rc := &rctx{src: x.src, you: p, def: x.Def}
 		if getFilter(w[0]).card(g, id, rc) {

@@ -42,13 +42,13 @@ var replaceEvents = map[string]eventSpec{}
 
 func init() {
 	const counters = "ValidCard:card CounterType:ctype ValidSource,ValidPlayer:source "
-	const common = " ThisTurn Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
+	const common = " ThisTurn LifeTotal:who LifeAmount:cmp Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
 	for m, p := range map[string]string{
 		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ExcludedDestinations:notto ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard",
 		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by",
 		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount DelayedTriggerDefinedPlayer:onebig Revolt:None",
 		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat ValidSource:text",
-		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked",
+		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked FirstCombat:firstcombat",
 		"AttackersDeclaredOneTarget": "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:target",
 		"Blocks":                     "ValidCard:card ValidBlocked:target",
 		"AttackerBlocked":            "ValidCard:card ValidBlocker:cards",
@@ -126,7 +126,7 @@ func init() {
 		"ClassLevelGained":           "ValidCard:card ClassLevel:nth",
 		"SearchedLibrary":            "ValidPlayer:player SearchOwnLibrary:combat",
 		"Exiled":                     "ValidCard:lki Origin:from",
-		"Countered":                  "ValidCard:card ValidPlayer:player ValidSA:wasspell",
+		"Countered":                  "ValidCard:card ValidPlayer:player ValidSA:wasspell ValidCause:by",
 		"Connives":                   "ValidCard:lki ValidPlayer:player",
 		"Vote":                       "",
 		"Discover":                   "ValidPlayer:player",
@@ -179,6 +179,7 @@ func init() {
 		"Explore":        "ValidExplorer,ValidCard:card",
 		"RemoveCounter":  "ValidCard:card ValidCounterType:ctype",
 		"Learn":          "ValidPlayer:player",
+		"CopySpell":      "ValidPlayer:player ValidSpell:act",
 		"DrawCards":      "ValidPlayer:player",
 		"Attached":       "ValidCard:card ValidTarget:target",
 		"RollDice":       "ValidPlayer:player",
