@@ -13978,3 +13978,75 @@ Encircling Fissure; me field Forest; do (awaken > Bob > Forest; Forest is 2/2; F
 Ensign Harry Kim, Operations; me field Ensign Harry Kim, Operations; me hand Hill Giant + Craw Wurm + Soul Warden; do Hill; do Soul; do Craw; Ensign Harry Kim, Operations is 3/4; do {2} ~ Ensign; Ensign Harry Kim, Operations is 1/2; me hand 1
 Firestorm; me hand Firestorm + Forest*3; foe field Hill Giant; do > Hill & Bob; me hand 1; foe life 18
 Martyr of Bones; me field Martyr of Bones; me hand Murder*2 + Forest; foe grave Shock + Divination; do {1} > Shock > Divination; foe exile Shock; foe exile Divination; me grave Martyr of Bones
+The Best of Both Worlds; foe field Hill Giant; do ~ Hill; me field Hill Giant; Hill Giant is 4/4; Hill Giant is Borg; Hill Giant is Artifact; to foe main; to main; Hill Giant is 6/6; to foe main; to main; Hill Giant is Giant
+Falconer Adept; me field Falconer Adept; attack; foe life 17; me tokens 1; Bird Token is 1/1
+Trusted Advisor; me field Trusted Advisor; to foe main; to main; me hand Trusted Advisor
+Abzan Advantage; foe field Glorious Anthem; me field Soul Warden + Hill Giant; do > Bob; foe grave Glorious Anthem; Soul Warden is 2/2; Hill Giant is 3/3
+Reversal of Fortune; foe hand Shock + Hill Giant; do > Bob ~ Yes ~ Shock ~ Bob; foe life 18; foe hand Shock
+Iridescent Tiger; poor; me field Mountain*5; me hand Iridescent Tiger + Lightning Helix; do Iridescent; do Lightning > Bob; foe life 17
+Falkenrath Torturer; me field Falkenrath Torturer + Elite Vanguard; do acrifice ~ Elite; Falkenrath Torturer has Flying; Falkenrath Torturer is 3/2
+Falkenrath Torturer; me field Falkenrath Torturer + Llanowar Elves; do acrifice ~ Llanowar; Falkenrath Torturer has Flying; Falkenrath Torturer is 2/1
+Dramatist's Puppet; me field Hill Giant; me hand Burst of Strength + Dramatist's Puppet; do Burst > Hill; do Dramatist ~ Hill; Hill Giant counters P1P1 2
+Blood Lust; foe field Hill Giant; do > Hill; Hill Giant is 7/1
+Blood Lust; foe field Siege Mastodon; do > Siege; Siege Mastodon is 7/1
+Vampiric Sliver; me field Vampiric Sliver; foe field Grizzly Bears; clash; foe grave Grizzly Bears; Vampiric Sliver is 4/4
+Infernal Scarring; me field Hill Giant; me hand Infernal Scarring + Murder; do Infernal > Hill; Hill Giant is 5/3; do Murder > Hill; me hand 1
+Goblin Assault Team; me field Goblin Assault Team + Hill Giant; me hand Murder; do Murder > Goblin ~ Hill; Hill Giant is 4/4
+Frost Bite; foe field Hill Giant; me field Snow-Covered Mountain*3; do > Hill; foe grave Hill Giant
+Frost Bite; foe field Hill Giant; me field Snow-Covered Mountain*2; do > Hill; Hill Giant damage 2
+Unctus's Retrofitter; me field Bonesplitter; me hand Unctus's Retrofitter + Murder; do Unctus ~ Bonesplitter; Bonesplitter is 4/4; do Murder > Unctus; Bonesplitter is Equipment
+Rowen; me field Rowen; me lib Shock + Forest; to foe main; to main; me hand Forest; me hand Shock
+Split the Party; foe field Hill Giant + Craw Wurm + Soul Warden; do > Bob ~ Hill ~ Craw; foe hand 2; foe field Soul Warden
+Harmonious Emergence; me field Forest; me hand Harmonious Emergence + Murder; do Harmonious > Forest; Forest is 4/5; Forest has Haste; do Murder > Forest; me field Forest; me grave Harmonious Emergence; Forest has Indestructible
+Chronatog; me field Chronatog; do {0}; Chronatog is 4/5; cannot {0}; attack; foe life 16; to foe main; to main; me hand 0; foe hand 2
+Skycloud Egg; me field Skycloud Egg; do Skycloud; me hand 1; me grave Skycloud Egg
+Lifetap; me field Lifetap; foe field Forest*2; foe hand Hill Giant; foe do Forest: Add {G}; me life 21
+Due Respect; me hand Due Respect + Hill Giant; do Due; me hand 2; do Hill; Hill Giant tapped
+Blessed Spirits; me field Blessed Spirits; me hand Glorious Anthem; do Glorious; Blessed Spirits is 4/4; Blessed Spirits counters P1P1 1
+All Hallow's Eve; me grave Hill Giant; foe grave Craw Wurm; do; me exile All Hallow's Eve; to foe main; to main; me grave Hill Giant; to foe main; to main; me field Hill Giant; foe field Craw Wurm; me grave All Hallow's Eve
+Grip of Phyresis; foe field Bonesplitter; do > Bonesplitter; me field Bonesplitter; me tokens 0
+Frost Fair Lure Fish; do; me field Treasure Token 2; me tokens 4; Fish Token has Haste; attack; foe life 11
+God-Pharaoh's Faithful; me field God-Pharaoh's Faithful; me hand Shock + Lightning Helix + Soul Warden; do Shock > Bob; me life 21; do Soul; me life 21
+Dust Elemental; me field Hill Giant + Soul Warden + Llanowar Elves; do ~ Hill ~ Soul ~ Llanowar; me hand 3; me field Dust Elemental
+Deathbellow Raider; me field Deathbellow Raider; me hand Hideous End; do {2}{B}; do Hideous > Deathbellow; me field Deathbellow Raider; Deathbellow Raider tapped
+Tyrannical Pitlord; me field Hill Giant; me hand Tyrannical Pitlord + Gild; do Tyrannical ~ Hill; Hill Giant is 6/6; Hill Giant has Flying; do Gild > Tyrannical; me grave Hill Giant
+Dauntless Aven; me field Dauntless Aven + Hill Giant; attack ~ Hill; Hill Giant untapped; foe life 15
+Lacerate Flesh; foe field Hill Giant; do > Hill; foe grave Hill Giant; me field Blood Token 1
+Creeperhulk; me field Creeperhulk + Soul Warden; do {1}{G} > Soul; Soul Warden is 5/5; Soul Warden has Trample
+Pay No Heed; foe field Hill Giant; to foe upkeep; to foe main; wait; rich; do ~ Hill; attack; me life 20
+Sam Kirk, Xenoanthropologist; me field Sam Kirk, Xenoanthropologist; foe hand Hill Giant + Shock; foe do Shock > Ann; me tokens 0; to foe main; rich; foe do Hill; me field Clue Token
+Formation Breaker; me field Formation Breaker + Hill Giant; me hand Burst of Strength; do Burst > Hill; Formation Breaker is 3/3
+Charforger; me hand Charforger + Shock; do Charforger; me tokens 1; do Shock > Phyrexian; Charforger counters OIL 1
+Runaway Trash-Bot; me field Runaway Trash-Bot; me grave Bonesplitter + Glorious Anthem + Shock; Runaway Trash-Bot is 2/4
+Atzocan Archer; foe field Soul Warden; do ~ Soul ~ Yes; foe grave Soul Warden; Atzocan Archer damage 1
+Retched Wretch; me hand Retched Wretch + Murder; me field Serrated Biskelion; do Retched; do {T} > Retched; do Murder > Retched; me field Retched Wretch; Retched Wretch is 4/2
+Retched Wretch; me hand Retched Wretch + Murder; do Retched; do Murder > Retched; me grave Retched Wretch
+Hidden Spider; me field Hidden Spider; foe hand Wind Drake; to foe main; rich; foe do Wind; Hidden Spider is 3/5; Hidden Spider has Reach
+Cautery Sliver; me field Cautery Sliver; do deals 1 > Bob; foe life 19; me grave Cautery Sliver
+Exuberant Wolfbear; me field Exuberant Wolfbear + Elite Vanguard; attack ~ Elite ~ Yes; Elite Vanguard is 4/4; foe life 12
+Suspension Field; me hand Suspension Field + Naturalize; foe field Hill Giant; do Suspension ~ Hill ~ Yes; foe exile Hill Giant; do Naturalize > Suspension; foe field Hill Giant
+Goblin Gathering; me grave Goblin Gathering*2; me hand Goblin Gathering; do Goblin; me tokens 4
+Freedom Fighter Recruit; me field Freedom Fighter Recruit + Hill Giant; Freedom Fighter Recruit is 2/2
+Crystallization; foe field Hill Giant; me hand Crystallization + Giant Growth; do Crystallization > Hill; do Giant Growth > Hill; foe exile Hill Giant
+Famished Foragers; me hand Famished Foragers + Shock*2; do Shock > Bob; do Famished; do {2}{R} ~ Shock; me hand 1; me grave Shock 2
+Boneknitter; me field Boneknitter + Diregraf Ghoul; me hand Shock; do {1}{B} > Diregraf; do Shock > Diregraf; me field Diregraf Ghoul
+Stonebound Mentor; me field Stonebound Mentor; me grave First-Sphere Gargantua; me lib Forest; do {2}{B} ~ Forest; me lib 15; me field First-Sphere Gargantua
+Thunder Drake; me field Thunder Drake; me hand Shock*3; do Shock > Bob; Thunder Drake is 2/3; do Shock > Bob; Thunder Drake is 3/4; do Shock > Bob; Thunder Drake is 3/4
+Verdant Succession; me field Verdant Succession + Llanowar Elves; me lib Llanowar Elves; me hand Shock; do Shock > Llanowar ~ Yes ~ Llanowar; me field Llanowar Elves; me grave Llanowar Elves
+Gigantomancer; me field Gigantomancer + Soul Warden; do {1} > Soul; Soul Warden is 7/7
+Aethermage's Touch; me lib Craw Wurm; do ~ Craw; me field Craw Wurm; to end; me hand Craw Wurm
+Fleet Captain Christopher Pike; me field Fleet Captain Christopher Pike; foe field Hill Giant + Craw Wurm; do {2} > Hill & Craw; Hill Giant tapped; Craw Wurm tapped
+Welcome to the Fold; foe field Hill Giant + Grizzly Bears; do > Grizzly; me field Grizzly Bears
+Welcome to the Fold; foe field Hill Giant; do > Hill; foe field Hill Giant
+Welcome to the Fold; me field Merfolk Looter; me hand Welcome to the Fold; foe field Hill Giant; do {T} ~ Welcome ~ 3 ~ Hill; me field Hill Giant
+Desert's Hold; foe field Hill Giant; me field Desert; do > Hill; me life 23
+Desert's Hold; foe field Hill Giant; do > Hill; me life 20
+Mephitic Vapors; me field Hill Giant; foe field Soul Warden; me lib Shock + Forest; do ~ Shock; foe grave Soul Warden; Hill Giant is 2/2; me grave Shock; me lib Forest
+Overrule; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > 30 > Hill ~ No; foe grave Hill Giant; me life 50
+Renounce; me field Forest*3; do ~ Forest; me grave Forest; me life 22
+Nissa's Zendikon; me field Forest; me hand Nissa's Zendikon + Murder; do Nissa > Forest; Forest is 4/4; Forest has Reach; do Murder > Forest; me hand Forest
+Purple Worm; poor; me field Forest*6; foe field Soul Warden; me hand Purple Worm + Shock; cannot Purple
+Harbor Serpent; me field Harbor Serpent + Island*3; foe field Island*2; attack; foe life 15
+Harbor Serpent; me field Harbor Serpent + Island*4; attack; foe life 20
+Purple Worm; poor; me field Forest*5 + Mountain; foe field Soul Warden; me hand Purple Worm + Shock; do Shock > Soul; me field Soul Warden 0
+Fungal Behemoth; me field Glorious Anthem; me hand Fungal Behemoth + Burst of Strength; do Fungal; Fungal Behemoth is 1/1; do Burst > Fungal; Fungal Behemoth is 3/3
