@@ -2902,3 +2902,116 @@ Voldaren Bloodcaster; me field Voldaren Bloodcaster + Hill Giant; me hand Murder
 How to Start a Riot; me field Hill Giant*2; do > Hill Giant > Ann; Hill Giant has Menace; attack; foe life 10
 Shock; me hand Invasion of Zendikar + Shock; do Invasion; do Shock > Invasion; Invasion of Zendikar counters DEFENSE 1
 Special Move; me field Hill Giant; foe field Grizzly Bears + Sol Ring; cannot Special Move > Destroy & Foot > Sol Ring > Hill Giant > Hill Giant; do > Destroy & Foot > Sol Ring > Hill Giant > Grizzly Bears; foe grave Grizzly Bears; foe grave Sol Ring; me grave Hill Giant
+Wrathful Raptors; me field Wrathful Raptors + Hill Giant; foe field Regal Behemoth; me hand Shock; do Shock > Wrathful ~ Bob; foe life 18
+Southern Air Temple; me field Hill Giant + Honden of Life's Web; me hand Southern Air Temple + The Spirit Oasis; do Southern; Hill Giant is 5/5; do The Spirit; Hill Giant is 6/6
+Biogenic Ooze; do; Ooze Token is 2/2; to end; to foe upkeep; Ooze Token is 3/3; Biogenic Ooze is 3/3
+Biogenic Ooze; me field Biogenic Ooze; do {1}{G}{G}{G}; Ooze Token is 2/2
+Bad Moon; me field Bad Moon + Hill Giant; foe field Gravedigger; Gravedigger is 3/3; Hill Giant is 3/3
+Valor's Flagship; me hand Valor's Flagship; do Cycling > 3; me tokens 3; me hand 1
+Valor's Flagship; me field Valor's Flagship + Hill Giant; do Crew ~ Hill Giant; attack; me life 27; foe life 13
+Return to the Light Realms; me grave Hill Giant + Sol Ring + Forest + Shock; do; me field Hill Giant; me field Sol Ring; me grave Forest; me grave Shock
+Ranger's Guile; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Hexproof
+Voracious Tome-Skimmer; me field Voracious Tome-Skimmer; me hand Shock; to foe main; wait; rich; do Shock > Bob ~ Yes; me life 19; me hand 1
+Goblin Cratermaker; me field Goblin Cratermaker; foe field Grizzly Bears; do Goblin > damage > Grizzly Bears; foe grave Grizzly Bears; me grave Goblin Cratermaker
+Goblin Cratermaker; me field Goblin Cratermaker; foe field Sol Ring; do Goblin > colorless > Sol Ring; foe grave Sol Ring
+Marching Duodrone; me field Marching Duodrone; attack; me field Treasure Token; foe field Treasure Token
+Run Amok; me field Hill Giant; cannot Run Amok > Hill Giant
+Mu Yanling, Wind Rider; do; me tokens 1; Vehicle Token has Flying
+Mu Yanling, Wind Rider; me field Mu Yanling, Wind Rider + Trygon Predator; attack; me hand 1
+Glimpse the Core; me lib Forest; do > earch ~ Forest; me field Forest; Forest tapped
+Glimpse the Core; me grave Hidden Courtyard; do > eturn > Hidden; me field Hidden Courtyard; Hidden Courtyard tapped
+The Blue Spirit; me field The Blue Spirit; me hand Hill Giant + Grizzly Bears; to foe main; wait; rich; do Hill Giant; me field Hill Giant; cannot Grizzly Bears
+Otherworld Atlas; me field Otherworld Atlas*2; do harge ~ No; Otherworld Atlas counters CHARGE 1
+Scheming Aspirant; me field Scheming Aspirant; me hand Steady Progress; do Steady; foe life 18; me life 22
+Surrak, Elusive Hunter; me field Surrak, Elusive Hunter + Hill Giant; foe hand Shock; to foe main; rich; foe do Shock > Hill Giant; me hand 1
+Myr Sire; me field Myr Sire; me hand Shock; do Shock > Myr Sire; me tokens 1
+Outland Liberator; me field Outland Liberator; foe field Sol Ring; do {1} > Sol Ring; foe grave Sol Ring; me grave Outland Liberator
+Elminster's Simulacrum; foe field Hill Giant; do > Hill Giant; me field Hill Giant; foe field Hill Giant
+Scalding Viper; me field Scalding Viper; foe hand Shock + Hill Giant; to foe main; rich; foe do Shock > Ann; foe life 19; rich; foe do Hill Giant; foe life 19
+Scalding Viper; foe field Hill Giant; do Steam Clean > Hill Giant; foe hand Hill Giant; me exile Scalding Viper
+Nissa, Vastwood Seer; me lib Forest; do ~ Yes ~ Forest; me hand Forest
+Nissa, Vastwood Seer; me field Nissa, Vastwood Seer + Forest*6; me hand Forest; do Forest; Nissa, Vastwood Seer is Planeswalker
+Roamer's Routine; me lib Forest; do ~ Forest; Forest tapped; me field Forest
+Roamer's Routine; me grave Roamer's Routine; me lib Forest; do Roamer's ~ No ~ Forest; me field Forest; me exile Roamer's Routine
+Ring of Xathrid; me field Ring of Xathrid + Gravedigger; me hand Murder; do Equip > Gravedigger; do {2}; do Murder > Gravedigger; me field Gravedigger; Gravedigger tapped
+Ring of Xathrid; me field Ring of Xathrid + Gravedigger; do Equip > Gravedigger; to foe main; to main; Gravedigger is 3/3
+Koth, the Geomancer; poor; me field Koth, the Geomancer; me hand Mountain; do Mountain; foe life 19; me pool R
+Zero Point Ballad; foe field Hill Giant + Craw Wurm; do > 3; foe grave Hill Giant; me life 17; foe field Craw Wurm
+Zero Point Ballad; foe field Hill Giant + Craw Wurm; do > 6 ~ Craw; foe grave Hill Giant; me life 14; me field Craw Wurm
+Infinite Guideline Station; me field Trygon Predator + Hill Giant; do; me tokens 2; Robot Token tapped
+Thor, God of Thunder; me grave Shock; do ~ Shock; me exile Shock; do Shock > Bob ~ Bob; foe life 17
+Dawnbringer Cleric; do ~ Cure; me life 22
+Dawnbringer Cleric; foe field Bad Moon; do ~ Dispel ~ Bad Moon; foe grave Bad Moon
+Dawnbringer Cleric; foe grave Shock; do ~ Gentle ~ Shock; foe exile Shock
+Cone of Cold; foe field Hill Giant; do; Hill Giant tapped
+Font of Fertility; me field Font of Fertility; me lib Forest; do {1}{G} ~ Forest; me field Forest; Forest tapped; me grave Font of Fertility
+Diversion Unit; foe field Diversion Unit; me hand Divination; push Divination; foe do {U} > Divination ~ No; me grave Divination; me hand 0
+Doctor Doom, King of Latveria; me field Doctor Doom, King of Latveria; me hand Forest; attack ~ Doctor ~ Forest; foe life 15; Doctor Doom, King of Latveria has Menace
+Scrounging Skyray; me field Scrounging Skyray; me hand Scrounging Skyray; do Cycling; Scrounging Skyray is 2/3
+Cephalid Facetaker; me field Cephalid Facetaker + Craw Wurm; attack ~ Yes ~ Craw Wurm; foe life 13
+Abundant Harvest; me lib Forest + Shock; do ~ Nonland; me hand Shock
+Abundant Harvest; me lib Forest + Shock; do ~ Land; me hand Forest
+Resolute Reinforcements; do; me tokens 1; Soldier Token is 1/1
+Marvo, Deep Operative; me field Marvo, Deep Operative; me lib Craw Wurm; attack ~ No; me hand 1
+Genesis; me grave Genesis + Hill Giant; to foe main; rich; to upkeep ~ Yes ~ Hill Giant; me hand 0
+Sylvan Scavenging; me field Sylvan Scavenging + Hill Giant; to end ~ counter ~ Hill Giant; to foe upkeep ~ counter ~ Hill Giant; Hill Giant is 4/4
+Sylvan Scavenging; me field Sylvan Scavenging + Craw Wurm; to end ~ Raccoon; to foe upkeep ~ Raccoon; Raccoon Token is 3/3
+Trace of Abundance; me field Forest; me hand Trace of Abundance + Stone Rain; do Trace > Forest; Forest has Shroud; cannot Stone Rain > Forest
+Polluted Cistern; me field Crystal Ball; me lib Hill Giant + Sol Ring + Forest*2; me hand Polluted Cistern + Mental Note; do Polluted; do Mental Note; foe life 19
+Spectacle Summit; do; Spectacle Summit tapped
+Spectacle Summit; me field Spectacle Summit; me lib Shock; do {2} ~ Shock; me grave Shock
+Cavalier of Gales; do ~ Darksteel ~ Darksteel; me hand 1
+Cavalier of Gales; me field Cavalier of Gales; me hand Murder; do Murder > Cavalier; me grave Cavalier of Gales 0; me lib 16
+Don't Make a Sound; me hand Divination; foe hand Don't Make a Sound; foe lib Shock; push Divination; foe do Don't > Divination ~ Yes ~ Shock; foe grave Shock; me hand 2
+Skullport Merchant; do; me field Treasure Token; do {1} ~ Treasure; me hand 1; me field Treasure Token 0
+Havoc Eater; foe field Craw Wurm; do ~ Craw Wurm; Havoc Eater is 9/9; to foe main; to foe end; me life 14
+One with Nature; me field Hill Giant; me lib Forest; do > Hill Giant; attack ~ Yes ~ Forest; me field Forest; Forest tapped
+Ravenous Amulet; me field Ravenous Amulet + Hill Giant; do {1} ~ Hill Giant; me hand 1; Ravenous Amulet counters SOUL 1; to foe main; to main; rich; do {4}; foe life 19
+Elusive Otter; me field Elusive Otter; foe field Ornithopter + Wall of Stone; clash; foe life 19
+Memorial to Glory; do; Memorial to Glory tapped
+Memorial to Glory; me field Memorial to Glory; do {3}{W}; me tokens 2; me grave Memorial to Glory
+Welcome the Dead; me hand Welcome the Dead + Shock; do ~ Shock; me hand 2; me life 18; me tokens 1; Zombie Druid Token tapped; Zombie Druid Token is 2/2
+Welcome the Dead; me grave Welcome the Dead; do ~ Darksteel; me tokens 1; me exile Welcome the Dead
+A Realm Reborn; poor; me field A Realm Reborn + Sol Ring; do Sol Ring: Add {W} > red; me pool R
+Borrowing 100,000 Arrows; me field Hill Giant*3; foe field Hill Giant*2; foe hand Borrowing 100,000 Arrows; attack; to foe main; rich; foe do Borrowing > Ann; foe hand 4
+Divert Disaster; me hand Divination; foe hand Divert Disaster; push Divination; foe do Divert > Divination ~ Yes; foe field Lander Token; me hand 2
+Divert Disaster; me hand Divination; foe hand Divert Disaster; push Divination; foe do Divert > Divination ~ No; foe field Lander Token 0; me grave Divination; me hand 0
+Sinister Hideout; do; Sinister Hideout tapped
+Sinister Hideout; me field Sinister Hideout; me lib Shock; do {4} ~ Shock; me grave Shock
+Northern Air Temple; me field Honden of Life's Web; me hand Northern Air Temple + The Spirit Oasis; do Northern; foe life 18; me life 22; do The Spirit; foe life 17; me life 23
+Tamiyo, Inquisitive Student; me field Tamiyo, Inquisitive Student; attack; me field Clue Token
+Tamiyo, Inquisitive Student; me field Tamiyo, Inquisitive Student; me hand Divination + Opt; do Divination; do Opt; Tamiyo, Inquisitive Student is Planeswalker
+Viridian Joiner; poor; me field Viridian Joiner + Leyline of Vitality; do Viridian; me pool G
+Wolverine, Best There Is; me field Wolverine, Best There Is; attack; foe life 16
+Wolverine, Best There Is; me field Wolverine, Best There Is; me hand Murder; do {1}{G}; do Murder > Wolverine; me field Wolverine, Best There Is
+Vendilion Clique; foe hand Hill Giant + Forest; do ~ Bob ~ Hill Giant; foe hand 2; foe hand Hill Giant 0
+Larval Scoutlander; me field Mountain; me lib Forest + Island; do ~ Yes ~ Mountain ~ Forest ~ Island; me grave Mountain; Forest tapped; Island tapped
+Mystic Speculation; me lib Shock + Opt + Divination; do > Yes ~ Opt ~ Divination; me hand Mystic Speculation; to foe main; to main; me hand Shock
+Sokka, Lateral Strategist; me field Sokka, Lateral Strategist + Hill Giant; attack; me hand 1
+Sokka, Lateral Strategist; me field Sokka, Lateral Strategist; attack; me hand 0
+Prodigy's Prototype; me field Prodigy's Prototype + Hill Giant; do Crew ~ Hill Giant; attack; me tokens 1
+Nissa, Leyline Tamer; me field Nissa, Leyline Tamer; me lib Hill Giant + Shock; me hand Forest; do Forest; me hand 1; me field Hill Giant; me hand Shock
+Spidersilk Armor; me field Spidersilk Armor + Hill Giant; Hill Giant is 3/4; Hill Giant has Reach
+Green Goblin, Nemesis; me field Green Goblin, Nemesis; me hand Tormenting Voice + Hill Giant; do Tormenting ~ Hill Giant ~ Green Goblin; Green Goblin, Nemesis is 4/4
+Green Goblin, Nemesis; me field Green Goblin, Nemesis; me hand Tormenting Voice + Forest; do Tormenting ~ Forest; Treasure Token tapped
+Crystal Fragments; me field Crystal Fragments + Hill Giant; do Fragments: Equip > Hill Giant; Hill Giant is 4/4; do {5}{W}{W}; Hill Giant is 3/3; Crystal Fragments is Creature
+Barrow-Blade; me field Barrow-Blade + Hill Giant; foe field Autochthon Wurm; do Equip > Hill Giant; clash; Autochthon Wurm lacks Trample
+Selfless Samurai; me field Selfless Samurai; attack; me life 22
+Selfless Samurai; me field Selfless Samurai + Hill Giant; do acrifice > Hill Giant; Hill Giant has Indestructible
+Wall of Tanglecord; me field Wall of Tanglecord; do {G}; Wall of Tanglecord has Reach
+Spider-Man 2099; cannot Spider-Man
+Spider-Man 2099; me field Spider-Man 2099; me grave Faithless Looting; do Faithless ~ Darksteel ~ Darksteel; to end ~ Bob; to foe upkeep ~ Bob; foe life 18
+Ill-Tempered Loner; me field Ill-Tempered Loner; me hand Shock; do {1}{R}; Ill-Tempered Loner is 5/3; do Shock > Ill-Tempered ~ Bob; foe life 18
+Kotis, Sibsig Champion; me field Kotis, Sibsig Champion; me grave Hill Giant + Shock*3 + Grizzly Bears; do Hill Giant ~ Shock ~ Shock ~ Shock; me field Hill Giant; me exile Shock 3; Kotis, Sibsig Champion is 5/5; cannot Grizzly Bears
+Pactdoll Terror; me hand Pactdoll Terror + Sol Ring; do Pactdoll; foe life 19; do Sol Ring; foe life 18; me life 22
+Batterbone; do; Phyrexian Germ Token is 1/1; Phyrexian Germ Token has Lifelink; Phyrexian Germ Token has Vigilance
+Eye of Vecna; do; me hand 1; me life 18
+Eye of Vecna; me field Eye of Vecna; to foe main; to upkeep ~ Yes; to main; me life 20
+You See a Pair of Goblins; do > Befriend; me tokens 2
+You See a Pair of Goblins; me field Hill Giant; do > Charge; Hill Giant is 5/3
+Cathar's Shield; me field Cathar's Shield + Hill Giant; do Equip > Hill Giant; Hill Giant is 3/6; Hill Giant has Vigilance
+Samut, Vizier of Naktamun; me hand Samut, Vizier of Naktamun; do; attack; me hand 1
+Samut, Vizier of Naktamun; me field Samut, Vizier of Naktamun; attack; me hand 0
+Fading Hope; foe field Hill Giant; me lib Shock + Forest; do > Hill Giant; foe hand Hill Giant
+Faerie Formation; me field Faerie Formation; do {3}{U}; Faerie Token has Flying; me hand 1
+Multiclass Baldric; me field Multiclass Baldric + Samut, Vizier of Naktamun; do Equip > Samut; Samut, Vizier of Naktamun has Lifelink; Samut, Vizier of Naktamun has Haste; Samut, Vizier of Naktamun lacks Deathtouch; Samut, Vizier of Naktamun lacks Flying
