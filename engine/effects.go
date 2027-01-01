@@ -3310,7 +3310,7 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 		var picked []int
 		if v, has := a.P["WithTotalCMC"]; has {
 			picked = g.chooseSome(who, ok, hi, g.name(rc.src.I)+": choose from the top cards", g.within(g.amount(rc, v)))
-		} else {
+		} else if hi > 0 || !a.P.is("Reveal") { // who looks at them alone is shown them so
 			picked = g.chooseCards(who, ok, lo, hi, "search", g.name(rc.src.I)+": choose from the top cards", false)
 		}
 		if a.P.has("ChangeValid") && !a.P.is("Reveal") && !a.P.is("NoReveal") && !all {

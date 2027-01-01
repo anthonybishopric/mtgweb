@@ -17286,3 +17286,88 @@ Search the City; me hand Search the City + Shock; me lib Shock; do Search; do Sh
 Petrahydrox; me field Petrahydrox; me hand Shock; do Shock > Petrahydrox; me hand Petrahydrox
 Deft Dismissal; foe field Hill Giant; cannot Deft > Hill
 Agent of Horizons; me field Agent of Horizons; foe field Hill Giant; do {2}{U}; clash; foe life 17
+Flickering Spirit; me field Flickering Spirit; me hand Burst of Strength; do Burst > Flickering; Flickering Spirit is 3/3; do {3}{W}; Flickering Spirit is 2/2
+Rashka the Slayer; me field Rashka the Slayer; foe field Walking Corpse; to foe main; clash; Rashka the Slayer is 4/5; to main; Rashka the Slayer is 3/3
+Reckless Brute; foe field Reckless Brute; to foe main2; me life 17
+Ogre Savant; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Ogre Savant; poor; me field Mountain*5; foe field Hill Giant; do; foe field Hill Giant
+Greater Stone Spirit; me field Greater Stone Spirit + Hill Giant; do {2}{R} > Hill; Hill Giant is 3/5; do Hill Giant:; Hill Giant is 4/5
+Necra Sanctuary; me field Necra Sanctuary + Grizzly Bears; to foe main; to main ~ Bob; foe life 19
+Necra Sanctuary; me field Necra Sanctuary + Grizzly Bears + Soul Warden; to foe main; to main ~ Bob; foe life 17
+Duskworker; me field Duskworker; foe field Hill Giant; clash; me field Duskworker; Duskworker tapped; do {3}; Duskworker is 3/2
+Lumengrid Drake; me field Ornithopter*3; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Lumengrid Drake; me field Ornithopter*2; foe field Hill Giant; do; foe field Hill Giant
+Farbog Boneflinger; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears
+Svyelunite Priest; me field Svyelunite Priest + Hill Giant; cannot {U}; to foe main; to upkeep; rich; do {U}{U} > Hill; to main; Hill Giant has Shroud
+Scavenging Ghoul; me field Scavenging Ghoul + Hill Giant; me hand Murder*2; do Murder > Hill; to end; Scavenging Ghoul counters CORPSE 1; rich; do emove; do Murder > Scavenging; me field Scavenging Ghoul
+Quash; foe hand Shock*2; foe lib Shock; to foe upkeep; to foe main; rich; foe push Shock > Ann; wait; do Quash > Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 3; me life 20
+Venarian Gold; foe field Hill Giant; do > 2 > Hill; Hill Giant tapped; Hill Giant counters SLEEP 2; to foe main; Hill Giant tapped; Hill Giant counters SLEEP 1; to main; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Shyft; me field Shyft; to foe main; to main ~ Yes ~ red ~ green; Shyft is red
+Nine-Ringed Bo; me field Nine-Ringed Bo; foe field Kami of Old Stone + Hill Giant; me hand Murder; cannot {T} > Hill; do {T} > Kami; do Murder > Kami; foe exile Kami of Old Stone
+Flowstone Hellion; me field Flowstone Hellion; do {0}; Flowstone Hellion is 4/2; do {0}; do {0}; me grave Flowstone Hellion
+Ceaseless Searblades; me field Ceaseless Searblades + Sunflare Shaman + Flowstone Hellion; do Sunflare Shaman: > Bob; Ceaseless Searblades is 3/4; do Flowstone Hellion:; Ceaseless Searblades is 3/4
+Skitterskin; me field Skitterskin; cannot {1}{B}
+Skitterskin; me field Skitterskin + Ornithopter; me hand Shock*2; do {1}{B}; do Shock > Skitter; do Shock > Skitter; me field Skitterskin
+Off Balance; foe field Hill Giant; me field Grizzly Bears; do > Hill; clash; foe life 18
+Eviscerator; do; me life 15
+Soldevi Golem; me field Soldevi Golem; foe field Hill Giant; attack; to foe main; attack; to main ~ Hill ~ Yes; Soldevi Golem untapped; Hill Giant untapped
+Soldevi Golem; me field Soldevi Golem; attack; to foe main; to main; Soldevi Golem tapped
+Torrent of Lava; foe field Hill Giant + Birds of Paradise; do > 3; foe grave Hill Giant; foe field Birds of Paradise
+Rumbling Aftershocks; me field Rumbling Aftershocks; me hand Pouncing Kavu; do Pouncing > Yes ~ Yes ~ Bob; foe life 19
+Spiteful Bully; me field Spiteful Bully; to foe main; to main; me grave Spiteful Bully
+Spiteful Bully; me field Spiteful Bully + Siege Mastodon; to foe main; to main ~ Siege; Siege Mastodon damage 3
+Thunderblade Charge; me field Hill Giant + Mountain*5; me grave Thunderblade Charge; attack ~ Yes ~ Thunderblade ~ Bob; foe life 14
+Incendiary Oracle; me field Incendiary Oracle; foe field Grizzly Bears; clash; foe exile Grizzly Bears; me grave Incendiary Oracle
+Quagnoth; me field Mountain; foe hand Mind Rot; me hand Quagnoth; to foe main; rich; foe do Mind Rot > Ann; me hand Quagnoth
+Kjeldoran Frostbeast; me field Kjeldoran Frostbeast; foe field Siege Mastodon; clash; foe grave Siege Mastodon
+Steelclad Serpent; me field Steelclad Serpent; attack; foe life 20
+Steelclad Serpent; me field Steelclad Serpent + Ornithopter; attack; foe life 16
+Woodwraith Corrupter; me field Woodwraith Corrupter + Forest; do {1}{B} > Forest; Forest is 4/4; Forest is black; to foe main; Forest is 4/4; Forest is Land
+Coffin Puppets; me grave Coffin Puppets; me field Swamp*2; cannot acrifice; to foe main; to upkeep; do acrifice ~ Swamp ~ Swamp; me field Coffin Puppets; me grave Swamp 2
+Coffin Puppets; me grave Coffin Puppets; me field Forest*2; to foe main; to upkeep; cannot acrifice
+Coastline Chimera; me field Coastline Chimera; do {1}{W}; me field Coastline Chimera
+Qal Sisma Behemoth; me field Qal Sisma Behemoth; attack ~ No; foe life 20
+Qal Sisma Behemoth; poor; me field Qal Sisma Behemoth + Forest*2; attack ~ Yes; foe life 15; Forest tapped
+Kor Castigator; me field Kor Castigator; foe field Hill Giant; clash; me grave Kor Castigator
+Lord Magnus; foe field Lord Magnus + Forest; me field Shanodin Dryads; clash; me grave Shanodin Dryads
+Parch; foe field Fugitive Wizard + Hill Giant; do > 2 damage > Hill; Hill Giant damage 2
+Parch; foe field Air Elemental + Hill Giant; cannot Parch > 4 damage > Hill; do > 4 damage > Air; foe grave Air Elemental
+Chimeric Sphere; me field Chimeric Sphere; do 2/1; Chimeric Sphere is 2/1; Chimeric Sphere has Flying; do 3/2; Chimeric Sphere is 3/2; Chimeric Sphere lacks Flying
+Sunscape Master; me field Sunscape Master + Hill Giant; do {G}; Hill Giant is 5/5; to foe main; to main; rich; do {U} > Hill; me hand Hill Giant
+Chronosavant; me grave Chronosavant; do {1}{W}; me field Chronosavant; Chronosavant tapped; to foe main; to main; Chronosavant tapped
+Frontline Rebel; foe field Frontline Rebel; to foe main2; me life 17
+Rakalite; me field Rakalite; me hand Shock; do {2} > Ann; do Shock > Ann; me life 19; to end; me hand Rakalite
+Rebellion of the Flamekin; me field Rebellion of the Flamekin; me hand Lash Out; foe field Hill Giant; me lib Craw Wurm; foe lib Forest; do Lash > Hill ~ Yes; me tokens 1; Elemental Shaman Token has Haste
+Mangara's Blessing; do; me life 25
+Mangara's Blessing; foe hand Mind Rot; me hand Mangara's Blessing; to foe main; rich; foe do Mind Rot > Ann; me life 22; me grave Mangara's Blessing; to foe end; me hand Mangara's Blessing
+Maestros Initiate; me grave Maestros Initiate; do {4}{UR}; me hand 1; me exile Maestros Initiate
+Nocturnal Raid; me field Walking Corpse + Hill Giant; do; Walking Corpse is 4/2; Hill Giant is 3/3
+Towering Thunderfist; me field Towering Thunderfist; do {W}; attack; Towering Thunderfist untapped; foe life 16
+Misfortune's Gain; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 24
+Reap Intellect; foe hand Shock + Opt + Forest; foe lib Shock; foe grave Opt; do > 2 > Bob ~ Shock ~ Opt ~ Shock ~ Opt; foe hand 1; foe exile Shock 2; foe exile Opt 2
+Jasmine Seer; me field Jasmine Seer; me hand Disenchant*2 + Shock; do {2}{W} ~ Disenchant ~ Disenchant; me life 24
+Flamespeaker Adept; me field Flamespeaker Adept; me hand Opt; do Opt; Flamespeaker Adept is 4/3; Flamespeaker Adept has First Strike
+Kuldotha Flamefiend; me field Gilded Lotus; do ~ Bob ~ Yes ~ Gilded; foe life 16; me grave Gilded Lotus
+Kuldotha Flamefiend; do ~ Bob; foe life 20
+Chariot of the Sun; me field Chariot of the Sun + Hill Giant; do {2} > Hill; Hill Giant is 3/1; Hill Giant has Flying
+Tresserhorn Skyknight; me field Tresserhorn Skyknight; foe field Serra Angel; clash; me grave Tresserhorn Skyknight
+Desperate Charge; me field Hill Giant; do; Hill Giant is 5/3
+Dwarven Lightsmith; me field Hill Giant; do; Hill Giant is 4/4; Dwarven Lightsmith is 4/5
+Superior Numbers; me field Hill Giant*3; foe field Grizzly Bears; do > Bob > Grizzly; foe grave Grizzly Bears
+Stomping Slabs; me hand Stomping Slabs; me lib Stomping Slabs; do Stomping > Bob; foe life 13
+Stomping Slabs; do > Bob; foe life 20
+Crude Rampart; do (face down; do Turn; Crude Rampart is 4/5; Crude Rampart has Defender
+Bloodrock Cyclops; foe field Bloodrock Cyclops; to foe main2; me life 17
+Water Servant; me field Water Servant; do +1/-1; Water Servant is 4/3; do -1/+1; do -1/+1; Water Servant is 2/5
+Putrid Raptor; me hand Putrid Raptor + Walking Corpse; do Putrid Raptor (face down; do Turn; Putrid Raptor is 4/4; me grave Walking Corpse
+Ur-Drago; foe field Ur-Drago + Swamp; me field Bog Wraith; clash; me grave Bog Wraith
+Rapid Fire; me field Hill Giant; do > Hill; Hill Giant has First Strike
+Leaping Master; me field Leaping Master; do {2}{W}; Leaping Master has Flying
+Foul Familiar; me field Foul Familiar; do {B}; me hand Foul Familiar; me life 19
+Quarum Trench Gnomes; poor; me field Quarum Trench Gnomes + Plains*2; me hand Soul Warden; do {T} > Plains; me field Plains 2
+Scragnoth; me field Scragnoth; me hand Unsummon; cannot Unsummon > Scragnoth
+Scragnoth; foe hand Scragnoth; me hand Cancel; to foe upkeep; to foe main; rich; foe push Scragnoth; wait; do Cancel > Scragnoth; to foe main2; foe field Scragnoth
+Krovikan Plague; me field Hill Giant; do > Hill; do ap > Bob; foe life 19; Hill Giant is 3/2; Hill Giant tapped; to foe main; me hand 1
+Paragon of the Amesha; me field Paragon of the Amesha; do {W}{U}; Paragon of the Amesha is 5/5; Paragon of the Amesha is Angel; Paragon of the Amesha has Lifelink
+Wandering Mage; me field Wandering Mage + Hill Giant; me hand Shock*3; do {W} > Hill; do Shock > Hill; Hill Giant damage 0; me life 19; cannot {U} > Hill; do {U} > Wandering; do Shock > Wandering; Wandering Mage damage 1; do {B} > Ann ~ Hill; do Shock > Ann; me life 19; Hill Giant is 2/2
+Evaporate; foe field Soul Warden + Hill Giant + Fugitive Wizard; do; foe grave Soul Warden; foe grave Fugitive Wizard; Hill Giant damage 0
