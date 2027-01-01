@@ -171,13 +171,14 @@ type Last struct {
 
 // Held is mana in a pool that may be spent only on some things.
 type Held struct {
-	C    int    `json:"c"` // its place in a pool
-	N    int    `json:"n"`
-	Src  Ref    `json:"src"`
-	Def  string `json:"def"` // the ability that made it
-	Key  string `json:"key"`
-	Keep bool   `json:"keep,omitempty"` // it lasts until the turn ends
-	Text string `json:"text,omitempty"` // what it is for
+	C     int    `json:"c"` // its place in a pool
+	N     int    `json:"n"`
+	Src   Ref    `json:"src"`
+	Def   string `json:"def"` // the ability that made it
+	Key   string `json:"key"`
+	Keep  bool   `json:"keep,omitempty"`  // it lasts until the turn ends
+	Fight bool   `json:"fight,omitempty"` // or combat does
+	Text  string `json:"text,omitempty"`  // what it is for
 }
 
 type Player struct {
@@ -206,7 +207,8 @@ type Player struct {
 	SpellsWas int            `json:"spellsWas,omitempty"` // spells cast in the turn before this one
 	LostWas   int            `json:"lostWas,omitempty"`   // life lost in the turn before this one
 	Pool      [6]int         `json:"pool"`
-	Keep      [6]int         `json:"keep"` // how much of it lasts until the turn ends
+	Keep      [6]int         `json:"keep"`           // how much of it lasts until the turn ends
+	Fight     [6]int         `json:"fight,omitzero"` // and of that, only until combat does
 	Held      []Held         `json:"held,omitempty"`
 	LandsLeft int            `json:"lands"`
 	Mulligans int            `json:"mull,omitempty"`

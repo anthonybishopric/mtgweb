@@ -907,13 +907,13 @@ func broughtOver() {
 	bring([]byte("not a save"))
 	wait(`/not a saved game/.test(document.querySelector('[role=status]').textContent)`)
 	bring(forgetest.Save("quick save", map[string]any{
-		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 7, "isFemale": false, "gold": 1234, "shards": 156, "life": 9, "maxLife": 12,
+		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 7, "isFemale": false, "gold": 91234, "shards": 156, "life": 9, "maxLife": 12,
 		"cards":     []string{"4 Shock|FDN|[12]", "2 Lightning Bolt|A25|[141]", "2 No Such Card|XXX|[1]"},
 		"deckCount": 2, "selectedDeckIndex": 1, "deckName": "Burn", "deckCards": []string{"4 Shock|FDN|[12]", "2 No Such Card|XXX|[1]", "40 Mountain|FDN|[280]"},
 		"deck_name_0": "Trees", "deck_0": []string{"50 Forest|FDN|[281]"},
 		"inventory": []forgetest.Item{{ID: 5, Name: "Leather Boots", Slot: "Boots"}, {ID: 6, Name: "Garruk's Mighty Axe", Slot: "Left"}, {ID: 7, Name: "White Staff", Slot: "Ability1"}, {ID: 8, Name: "Steel Shield", Slot: "Right"}, {ID: 9, Name: "Manasight Amulet", Slot: "Neck"}}, "worldPosX": []float32{160}, "worldPosY": []float32{16 * 180},
 	}, forgetest.World(200, forgetest.Place{Name: "Plains Town", Label: "Ox", X: 160, Y: 16 * 180}, forgetest.Place{Name: "Aerie", Label: "Nest", X: 260, Y: 16 * 178}, forgetest.Place{Name: "White Castle", Label: "White Castle", X: 100, Y: 16 * 176})))
-	wait(`/1,234 gold/.test(document.querySelector('[role=status]').textContent)`)
+	wait(`/91,234 gold/.test(document.querySelector('[role=status]').textContent)`)
 	shot("bring")
 	js(`window.confirm=()=>true`)
 	click("Play on with this character")

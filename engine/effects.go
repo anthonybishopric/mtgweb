@@ -1690,6 +1690,9 @@ func init() {
 			if a.P.is("PersistentMana") || a.P.is("CombatMana") {
 				for i, n := range g.S.Players[p].Pool {
 					g.S.Players[p].Keep[i] += n - had[i]
+					if a.P.is("CombatMana") {
+						g.S.Players[p].Fight[i] += n - had[i]
+					}
 				}
 			}
 		}

@@ -370,7 +370,7 @@ func (g *Game) setAside(p int, had [6]int, src Ref, a *Ability) {
 	for c := range pl.Pool {
 		if n := pl.Pool[c] - had[c]; n > 0 {
 			pl.Pool[c] = had[c]
-			h := Held{C: c, Src: src, Def: a.Def.Key, Key: a.Key, Keep: a.P.is("PersistentMana") || a.P.is("CombatMana"), Text: text}
+			h := Held{C: c, Src: src, Def: a.Def.Key, Key: a.Key, Keep: a.P.is("PersistentMana") || a.P.is("CombatMana"), Fight: a.P.is("CombatMana"), Text: text}
 			i := slices.IndexFunc(pl.Held, func(x Held) bool { h.N = x.N; return x == h })
 			if i < 0 {
 				h.N = 0

@@ -2123,3 +2123,119 @@ Dusk Legion Zealot; do; me hand 1; me life 19
 Super Shredder; me field Super Shredder; foe field Hill Giant; me hand Murder; do Murder > Hill Giant; Super Shredder is 2/2
 Viggo, Enforcer of Ig's Crossing; me field Viggo, Enforcer of Ig's Crossing; do {3}{B}{R}{G}; Viggo, Enforcer of Ig's Crossing is 5/5
 Troop of Ponies; me field Troop of Ponies; me lib Forest + Island; do Troop ~ Forest ~ Island; me field Forest; me hand Island
+Raise the Alarm; do; me tokens 2; Soldier Token is 1/1
+Nyx-Fleece Ram; me field Nyx-Fleece Ram; to foe main; to main; me life 21; Nyx-Fleece Ram is 0/5
+Arc Reactor; poor; me field Ornithopter*2 + Wastes*3; do; Arc Reactor tapped; to foe main; to main; do Arc Reactor; me pool CCC
+Avatar Roku, Firebender; poor; me field Avatar Roku, Firebender; attack; foe life 14; cannot {R}{R}{R} > Avatar
+Avatar Roku, Firebender; me field Avatar Roku, Firebender + Hill Giant; do {R}{R}{R} > Hill Giant; Hill Giant is 6/3
+Malevolent Hermit; me field Malevolent Hermit; foe hand Divination; to foe main; rich; foe push Divination; wait; do {U} > Divination ~ No; foe grave Divination; me grave Malevolent Hermit; foe hand 1
+Malevolent Hermit; me grave Malevolent Hermit; do Benevolent Geist; me field Malevolent Hermit; Malevolent Hermit has Flying
+Liliana, Heretical Healer; me field Liliana, Heretical Healer + Hill Giant; me hand Murder; do Murder > Hill Giant; Liliana, Heretical Healer is Planeswalker; me tokens 1; Zombie Token is 2/2
+Aunt May; me field Aunt May; me hand Hill Giant + Norman Osborn + Spider Manifestation; do Hill Giant; me life 21; Hill Giant is 3/3; do Spider Manifestation; me life 22; Spider Manifestation is 3/3
+Swashbuckler Extraordinaire; me field Hill Giant; do; me tokens 1; attack ~ Treasure ~ Hill Giant; me tokens 0; foe life 14
+Peek; do > Bob; me hand 1
+Balor; me field Balor; foe field Sol Ring; foe hand Shock + Opt; attack ~ Target opponent sacrifices ~ Sol Ring; foe grave Sol Ring; foe life 15
+Balor; me field Balor; foe hand Shock + Opt; attack ~ damage; foe life 13
+Balor; me field Balor; me hand Murder; do Murder > Balor ~ three cards; foe hand 0; foe grave Darksteel Relic 3
+Liliana's Mastery; do; me tokens 2; Zombie Token is 3/3
+Mage-Ring Network; me field Mage-Ring Network; do {1}; Mage-Ring Network counters STORAGE 1; to foe main; to main; rich; do {1}; to foe main; to main; do emove ~ 2; me pool CC
+Zephyr Boots; me field Zephyr Boots + Hill Giant; me hand Shock; do Equip > Hill Giant; Hill Giant has Flying; attack ~ Shock; me grave Shock; me hand 1
+The Arkenstone; me field The Arkenstone + Hill Giant; Hill Giant is 4/4; to end; to foe upkeep; me hand 1
+RMS Titanic; me field RMS Titanic + Hill Giant; do Crew ~ Hill Giant; attack; foe life 13; me grave RMS Titanic; me tokens 7
+Auramancer; me grave Glorious Anthem; do ~ Yes ~ Glorious; me hand Glorious Anthem
+Zenos yae Galvus; foe field Craw Wurm + Hill Giant + Llanowar Elves; me hand Zenos yae Galvus + Murder; do Zenos ~ Craw Wurm; Craw Wurm is 6/4; Hill Giant is 1/1; foe grave Llanowar Elves; do Murder > Craw Wurm; Zenos yae Galvus is 8/8
+Spiked Corridor; me hand Spiked Corridor + Shock; do Spiked; me tokens 3; do Shock > Devil ~ Bob; foe life 19; me tokens 2
+Impassioned Orator; me field Impassioned Orator; me hand Hill Giant; do Hill Giant; me life 21
+Master of the Feast; me field Master of the Feast; to foe main; to main; foe hand 2; me hand 1
+Midnight Banshee; me field Midnight Banshee + Hill Giant; foe field Craw Wurm; to foe main; to main; Hill Giant is 2/2; Craw Wurm is 5/3; Midnight Banshee is 5/5; Midnight Banshee has Wither
+Vodalian Hexcatcher; me field Vodalian Hexcatcher + Merfolk of the Pearl Trident; foe hand Divination; Merfolk of the Pearl Trident is 2/2; to foe main; rich; foe push Divination; wait; do Vodalian > Divination ~ Merfolk of ~ No; foe grave Divination; foe hand 1; me grave Merfolk of the Pearl Trident
+Katilda, Dawnhart Prime; poor; me field Katilda, Dawnhart Prime + Elvish Harbinger; do Katilda > white; me pool W
+Katilda, Dawnhart Prime; me field Katilda, Dawnhart Prime + Hill Giant; do {4}{G}{W}; Katilda, Dawnhart Prime is 2/2; Hill Giant is 4/4
+Kelpie Guide; me field Kelpie Guide + Forest; do Forest; do Untap > Forest; Forest untapped; to foe main; to main; cannot Tap target > Forest
+Kelpie Guide; me field Kelpie Guide + Forest*8; foe field Hill Giant; do Tap target > Hill Giant; Hill Giant tapped
+Kalain, Reclusive Painter; do; me tokens 1
+Kalain, Reclusive Painter; poor; me field Kalain, Reclusive Painter + Mountain*6; me hand Patron of the Arts + Hill Giant; do Patron; do Hill Giant; Hill Giant is 4/4; Patron of the Arts is 3/1
+Nerd Rage; me field Hill Giant; do > Hill Giant; me hand 2; attack; foe life 17
+Nerd Rage; me field Hill Giant; me hand Nerd Rage + Shock*8; do Nerd Rage > Hill Giant; attack; foe life 7; to end; to foe upkeep; me hand 10
+Dream Fracture; me hand Divination; foe hand Dream Fracture; push Divination; foe do Dream Fracture > Divination; me hand 1; foe hand 1; me grave Divination
+Sinister Gnarlbark; me field Sinister Gnarlbark; to end ~ Sinister; to foe upkeep ~ Sinister; me hand 1; Sinister Gnarlbark is -1/3
+Scampering Surveyor; me lib Forest; do ~ Forest; me field Forest; Forest tapped
+Hunted Horror; do ~ Bob; foe tokens 2; Centaur Token is 3/3; Hunted Horror is 7/7
+Sokka, Tenacious Tactician; me field Sokka, Tenacious Tactician; me hand Opt; do Opt; me tokens 1; Ally Token has Menace; Sokka, Tenacious Tactician is 4/4
+Filth; me grave Filth; me field Swamp + Hill Giant; Hill Giant has Landwalk:Swamp
+Filth; me grave Filth; me field Forest + Hill Giant; Hill Giant lacks Landwalk:Swamp
+Serpent of Yawning Depths; me field Serpent of Yawning Depths; foe field Craw Wurm; clash; foe life 14
+Sunset Strikemaster; poor; me field Sunset Strikemaster; do Sunset; me pool R
+Sunset Strikemaster; me field Sunset Strikemaster; foe field Rapacious Dragon + Hill Giant; cannot {2}{R} > Hill Giant; do {2}{R} > Rapacious; foe grave Rapacious Dragon
+Kura, the Boundless Sky; me field Kura, the Boundless Sky + Forest*3; me hand Murder; do Murder > Kura ~ Create; Spirit Token is 3/3
+Kura, the Boundless Sky; me field Kura, the Boundless Sky; me hand Murder; me lib Forest*2 + Taiga; do Murder > Kura ~ Search ~ Forest ~ Forest ~ Taiga; me hand 3
+Biosynthic Burst; me field Hill Giant; attack; rich; do > Hill Giant; Hill Giant is 4/4; Hill Giant untapped; Hill Giant has Reach; Hill Giant has Trample; Hill Giant has Indestructible
+Brainstone; me field Brainstone; me hand Shock + Opt; do Brainstone ~ Shock ~ Opt; me hand 3; me lib Shock; me lib Opt
+Naya Panorama; me field Naya Panorama; me lib Island + Plains; do {1} ~ Plains; me field Plains; Plains tapped
+Viridian Longbow; me field Viridian Longbow + Hill Giant; do Equip > Hill Giant; do Hill Giant: > Bob; foe life 19; Hill Giant tapped
+Théoden, King of Rohan; me field Hill Giant; do ~ Hill Giant; Hill Giant has Double Strike; attack; foe life 14
+Hajar, Loyal Bodyguard; me field Hajar, Loyal Bodyguard + Isamaru, Hound of Konda + Hill Giant; do Hajar; Isamaru, Hound of Konda is 3/2; Isamaru, Hound of Konda has Indestructible; Hill Giant is 3/3
+Glimmervoid; poor; me field Glimmervoid; do Glimmervoid > red; me pool R; to end; to foe upkeep; me grave Glimmervoid
+Glimmervoid; me field Glimmervoid + Darksteel Relic; to end; to foe upkeep; me field Glimmervoid
+Plundering Barbarian; foe field Sol Ring; do ~ Smash ~ Sol Ring; foe grave Sol Ring
+Plundering Barbarian; do ~ Pry; me field Treasure Token
+Deliberate; me lib Shock + Opt; do ~ Shock; me hand Opt
+Aphetto Alchemist; me field Aphetto Alchemist + Sol Ring; do Sol Ring; do Aphetto > Sol Ring; Sol Ring untapped; Aphetto Alchemist tapped
+Aphetto Alchemist; do (face down); do Turn; Aphetto Alchemist is 1/2
+Gleaming Bastion; poor; me field Gleaming Bastion; to foe main; to main; cannot {W}/{U}
+Gleaming Bastion; poor; me field Gleaming Bastion + Forest; to foe main; to main; do {W}/{U} > blue; me pool U
+Slaughter Specialist; me hand Slaughter Specialist + Shock; do Slaughter; foe tokens 1; do Shock > Human; Slaughter Specialist is 4/4
+Ashling, Rekindled; me hand Ashling, Rekindled + Shock; do Ashling ~ Yes ~ Shock; me hand 1; me grave Shock
+Aang, at the Crossroads; me hand Aang, at the Crossroads + Murder; me lib Hill Giant + Craw Wurm; do Aang ~ Hill Giant; me field Hill Giant; do Murder > Hill Giant; to foe upkeep; to foe main; Aang, at the Crossroads is 4/4
+Goblin War Strike; me field Goblin Sharpshooter*3; do > Bob; foe life 17
+The Odd Acorn Gang; me field The Odd Acorn Gang + Squirrel Sovereign; do The Odd Acorn Gang: > Squirrel Sovereign; Squirrel Sovereign is 4/4; Squirrel Sovereign has Trample; attack; me hand 1
+Putrid Imp; me field Putrid Imp; me hand Shock; do Putrid ~ Shock; Putrid Imp has Flying; Putrid Imp is 1/1
+Putrid Imp; me field Putrid Imp; me grave Shock*7; Putrid Imp is 2/2
+Twinblade Blessing; me field Hill Giant; do > Hill Giant; attack; foe life 14
+Tower Winder; me grave Command Tower; do ~ Command Tower; me hand Command Tower
+Tower Winder; me lib Command Tower; do ~ Command Tower; me hand Command Tower
+Vivid Creek; me hand Vivid Creek; do; Vivid Creek tapped; Vivid Creek counters CHARGE 2; to foe main; to main; do emove > red; Vivid Creek counters CHARGE 1; me pool R
+Vivid Grove; me hand Vivid Grove; do; Vivid Grove tapped; Vivid Grove counters CHARGE 2; to foe main; to main; do emove > blue; Vivid Grove counters CHARGE 1; me pool U
+Timeline Culler; me grave Timeline Culler; do Timeline Culler (warp; me life 18; attack; foe life 18; to end; to foe upkeep; me exile Timeline Culler
+Hex Magic; me hand Hex Magic + Hill Giant + Shock; do Hex Magic; me hand 2; me exile Hill Giant; do Hill Giant; me field Hill Giant; to foe main; to main; rich; do Shock > Bob; foe life 18
+Grist, Voracious Larva; me field Grist, Voracious Larva; me grave Hill Giant; me hand Exhume; do Exhume ~ Yes ~ Hill Giant; Grist, Voracious Larva is Planeswalker
+Grist, Voracious Larva; me field Grist, Voracious Larva; me hand Hill Giant; do Hill Giant; Grist, Voracious Larva is Creature
+Jolene, the Plunder Queen; me field Jolene, the Plunder Queen; me hand Patron of the Arts; do Patron; me tokens 2
+Jolene, the Plunder Queen; me field Jolene, the Plunder Queen; me hand Patron of the Arts*3; do Patron; do Patron; do Patron; do Jolene ~ Treasure ~ Treasure ~ Treasure ~ Treasure ~ Treasure; Jolene, the Plunder Queen is 7/7; me tokens 1
+Galvanic Blast; do > Bob; foe life 18
+Galvanic Blast; me field Darksteel Relic*3; do > Bob; foe life 16
+Wand of Orcus; me field Wand of Orcus + Hill Giant; do Equip > Hill Giant; attack; Hill Giant has Deathtouch; me tokens 3; Zombie Token is 2/2
+Torgal, A Fine Hound; me field Torgal, A Fine Hound + Isamaru, Hound of Konda; me hand Blade Splicer + Auramancer; do Blade Splicer; Blade Splicer is 3/3; Phyrexian Golem Token is 3/3; Phyrexian Golem Token has First Strike; do Auramancer; Auramancer is 2/2
+Torgal, A Fine Hound; poor; me field Torgal, A Fine Hound; do Torgal > blue; me pool U
+Spider-Woman, Stunning Savior; foe field Spider-Woman, Stunning Savior; me hand Hill Giant + Forest; do Hill Giant; Hill Giant tapped; do Forest; Forest untapped
+Azusa's Many Journeys; me hand Azusa's Many Journeys + Forest*2; do Azusa; do Forest; do Forest; me field Forest 2; to foe main; to main; me life 23; to foe main; to main; Azusa's Many Journeys is Creature
+Oboro, Palace in the Clouds; me field Oboro, Palace in the Clouds; do {1}; me hand Oboro, Palace in the Clouds
+Elegy Acolyte; me field Elegy Acolyte + Hill Giant; attack; me hand 1; me life 23; to end; to foe upkeep; me tokens 0
+Elegy Acolyte; me field Elegy Acolyte + Hill Giant; me hand Murder; do Murder > Hill Giant; to end; to foe upkeep; me tokens 1; Robot Token is 2/2
+Primal Rage; me field Primal Rage + Hill Giant; foe field Grizzly Bears; Hill Giant has Trample; clash; foe life 19
+Cathedral of War; do; Cathedral of War tapped
+Cathedral of War; me field Cathedral of War + Hill Giant; attack; foe life 16
+Vengeful Dead; me field Vengeful Dead + Carrion Feeder; me hand Shock*3; do Shock > Carrion; foe life 19; do Shock > Vengeful; foe life 18
+Romantic Rendezvous; me hand Romantic Rendezvous + Shock; do ~ Shock; me hand 2; me grave Shock
+Surgehacker Mech; foe field Hill Giant; do ~ Hill Giant; Hill Giant damage 2
+Blade Splicer; do; Phyrexian Golem Token is 3/3; Phyrexian Golem Token has First Strike
+Traveler's Amulet; me field Traveler's Amulet; me lib Forest; do {1} ~ Forest; me hand Forest
+Marauding Mako; me field Marauding Mako; me hand Cathartic Pyre + Shock + Opt; do Cathartic > iscard ~ Shock ~ Opt; Marauding Mako is 3/3
+Trenzalore Clocktower; poor; me field Trenzalore Clocktower; do Trenzalore; me pool U; Trenzalore Clocktower counters TIME 1
+Secret Arcade; me hand Secret Arcade; me field Hill Giant + Forest; do Secret Arcade; Hill Giant is Enchantment; Forest is Land
+Attrition; me field Attrition + Ornithopter; foe field Hill Giant; do Attrition > Hill Giant ~ Ornithopter; foe grave Hill Giant; me grave Ornithopter
+Combat Calligrapher; me field Combat Calligrapher; foe field Hill Giant; attack; me tokens 1; foe life 15
+Mulch; me lib Forest*2 + Shock*2; do; me hand Forest 2; me grave Shock 2
+Kellan, Inquisitive Prodigy; me field Kellan, Inquisitive Prodigy; foe field Sol Ring; attack ~ Sol Ring; foe grave Sol Ring; me hand 0
+Kellan, Inquisitive Prodigy; me field Kellan, Inquisitive Prodigy + Sol Ring; attack ~ Sol Ring; me grave Sol Ring; me hand 1
+Kishla Skimmer; me field Kishla Skimmer; me grave Filth*2; me hand Exhume*2; do Exhume ~ Filth; me hand 2; do Exhume ~ Filth; me hand 1
+Captain Howler, Sea Scourge; me field Captain Howler, Sea Scourge + Hill Giant; me hand Romantic Rendezvous + Shock; do Romantic ~ Shock ~ Hill Giant; Hill Giant is 5/3; attack; me hand 3
+Into the North; me lib Snow-Covered Forest; do ~ Snow-Covered; me field Snow-Covered Forest; Snow-Covered Forest tapped
+Dauntless Scrapbot; foe grave Shock*2; do; foe grave 0; me field Lander Token
+Planetary Annihilation; foe field Hill Giant + Forest*7; do ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest; foe grave Hill Giant; foe field Forest 6
+The Unbeatable Squirrel Girl; me field The Unbeatable Squirrel Girl; do {1}{G}{G}{G}; me tokens 1; attack; me tokens 2
+Lord of Atlantis; me field Lord of Atlantis; foe field Merfolk of the Pearl Trident; Merfolk of the Pearl Trident is 2/2; Merfolk of the Pearl Trident has Landwalk:Island; Lord of Atlantis is 2/2
+Barbarian Ring; poor; me field Barbarian Ring; do Barbarian; me pool R; me life 19
+Barbarian Ring; me field Barbarian Ring; cannot {R} > Bob
+Barbarian Ring; me field Barbarian Ring; me grave Shock*7; do {R} > Bob; foe life 18
+Psychotic Fury; me field Hill Giant + General Ferrous Rokiric; cannot Psychotic > Hill Giant; do > General; General Ferrous Rokiric has Double Strike; me hand 1

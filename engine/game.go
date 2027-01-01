@@ -750,6 +750,11 @@ func (g *Game) nextPhase() {
 		for c := range p.Pool {
 			if s.Phase == Cleanup {
 				p.Keep[c] = 0
+			} else if s.Phase == EndCombat {
+				p.Keep[c] = max(0, p.Keep[c]-p.Fight[c])
+			}
+			if s.Phase == Cleanup || s.Phase == EndCombat {
+				p.Fight[c] = 0
 			}
 			if p.Keep[c] = min(p.Keep[c], p.Pool[c]); p.Pool[c] > p.Keep[c] && !g.keepsMana(i, 1<<c) {
 				lost[i] += p.Pool[c] - p.Keep[c]
@@ -760,7 +765,7 @@ func (g *Game) nextPhase() {
 	for i := range s.Players {
 		p := &s.Players[i]
 		p.Held = slices.DeleteFunc(p.Held, func(h Held) bool {
-			out := !(h.Keep && s.Phase != Cleanup) && !g.keepsMana(i, 1<<h.C)
+			out := !(h.Keep && s.Phase != Cleanup && !(h.Fight && s.Phase == EndCombat)) && !g.keepsMana(i, 1<<h.C)
 			lost[i] += ternary(out, h.N, 0)
 			return out
 		})
