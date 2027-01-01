@@ -9472,3 +9472,91 @@ New Way Forward; foe field Hill Giant; me hand New Way Forward; to foe main; ric
 Curse of Vengeance; me hand Curse of Vengeance; foe hand Shock; do > Bob; foe do Shock > Ann; Curse of Vengeance counters SPITE 1
 Marshland Bloodcaster; poor; me field Marshland Bloodcaster + Swamp*2; me hand Hill Giant*2; do {1}{B}; do Hill; me life 16; me field Hill Giant; cannot Hill
 Kaza, Roil Chaser; poor; me field Kaza, Roil Chaser + Island*4; me hand Divination*2; do {T}; do Divination; me hand 3; cannot Divination
+Call to the Kindred; me field Hill Giant; me lib Serra Angel + Hill Giant; do > Hill; to foe main; to main ~ Yes ~ Hill; me field Hill Giant 2; me lib Serra Angel
+Cresting Mosasaurus; me field Hill Giant; foe field Serra Angel; do Cresting Mosasaurus; me hand Hill Giant; foe hand Serra Angel; me field Cresting Mosasaurus
+Shanna, Sisay's Legacy; me field Shanna, Sisay's Legacy + Hill Giant; Shanna, Sisay's Legacy is 2/2
+Scion of Opulence; me field Scion of Opulence + Bonesplitter*2; me lib Shock; me hand Murder; do {R}, ~ Bonesplitter ~ Bonesplitter; do Shock > Bob; foe life 18; do Murder > Scion; me tokens 1
+Lasyd Prowler; me field Forest*2; do ~ Yes; me grave Darksteel Relic 2
+Lasyd Prowler; me field Hill Giant; me grave Lasyd Prowler + Forest*3; do {1}{G} > Hill; Hill Giant is 6/6; me exile Lasyd Prowler
+Schema Thief; me field Schema Thief; foe field Bonesplitter; attack ~ Bonesplitter; me tokens 1; foe life 17
+Mishra's Self-Replicator; me field Mishra's Self-Replicator; me hand Bonesplitter; do Bonesplitter ~ Yes; me tokens 1; me field Mishra's Self-Replicator 2
+Mishra's Self-Replicator; me field Mishra's Self-Replicator; me hand Hill Giant; do Hill; me tokens 0
+Ghoultree; poor; me field Forest*3; me grave Hill Giant*5; do; me field Ghoultree
+Psychic Spiral; me grave Shock*3; do > Bob; me grave Shock 0; me grave Psychic Spiral; foe grave Darksteel Relic 3
+Fume Spitter; me field Fume Spitter; foe field Hill Giant; do acrifice > Hill; Hill Giant is 2/2
+Rafiq of the Many; me field Rafiq of the Many; attack; foe life 12
+Base Camp; poor; me hand Soul Warden + Fear of Lost Teeth; me field Base Camp; cannot Fear; do Soul; me field Soul Warden
+Hurkyl's Recall; foe field Bonesplitter*2 + Hill Giant; do > Bob; foe hand 2; foe field Hill Giant
+Road of Return; me grave Forest; me commander Serra Angel; do > Yes > Return & Put > Forest; me hand Forest; me hand Serra Angel
+Elspeth's Talent; me field Ajani Goldmane + Hill Giant; me hand Elspeth's Talent; do > Ajani; do Create; me tokens 3; Hill Giant is 5/5; Soldier Token is 1/1
+Mask of Law and Grace; me field Hill Giant; do > Hill; Hill Giant has Protection from red; Hill Giant has Protection from black
+Shiko, Paragon of the Way; me grave Divination + Hill Giant; do ~ Divination ~ Yes; me hand 2; me exile Divination
+Jyoti, Moag Ancient; me field Jyoti, Moag Ancient + Dryad Arbor; to combat; Dryad Arbor is 3/3
+Farid, Enterprising Salvager; me field Farid, Enterprising Salvager + Bonesplitter; do {1}{R} > +1/+1; me tokens 1; Farid, Enterprising Salvager is 4/4; Farid, Enterprising Salvager has Menace; me grave Bonesplitter
+Giant Cindermaw; me field Giant Cindermaw; me hand Revitalize; do Revit; me life 20; me hand 1
+Volcanic Offering; foe field Evolving Wilds + Serra Angel; do > Evolving > Evolving > Serra > Serra; foe grave Evolving Wilds; foe grave Serra Angel
+Synchronized Charge; me field Hill Giant + Serra Angel + Soul Warden; do > Hill & Serra; Hill Giant is 4/4; Serra Angel is 5/5; Serra Angel has Trample; Soul Warden lacks Trample
+Coastline Marauders; me field Coastline Marauders; foe field Forest*3; attack; foe life 17
+Coastline Marauders; me grave Coastline Marauders; foe field Forest*3; do {4}{R}{R}; me tokens 1; attack; foe life 17; to foe main; me tokens 0
+Riftsweeper; me field Relic of Progenitus; foe grave Shock; me hand Riftsweeper; do Relic of Progenitus: {1}; foe exile Shock; do Riftsweeper ~ Shock; foe exile Shock 0; foe lib 16
+Riddles in the Dark; do; me hand 0
+Stunning Reversal; me hand Stunning Reversal; foe field Craw Wurm*4; to foe main; rich; wait; do; me exile Stunning Reversal; attack; me life 1; me hand 7
+Bagel and Schmear; me field Bagel and Schmear + Hill Giant; do {W} > Hill; Hill Giant is 4/4; me hand 1
+Bagel and Schmear; me field Bagel and Schmear; do {2}; me life 23; me hand 1
+Storm Cauldron; poor; me field Storm Cauldron + Mountain; me hand Shock; do Shock > Bob; me hand Mountain
+Nick Valentine, Private Eye; me field Nick Valentine, Private Eye; me hand Murder; do Murder > Nick ~ Yes; me tokens 1
+Aerith Rescue Mission; do > Elevator; me tokens 3
+Aerith Rescue Mission; foe field Hill Giant + Serra Angel; do > Stairs > Hill & Serra ~ Serra; Hill Giant tapped; Serra Angel tapped; Serra Angel counters STUN 1
+Loam Dryad; poor; me field Loam Dryad + Hill Giant; me hand Shock; do Loam ~ Hill ~ red; do Shock > Bob; foe life 18; Hill Giant tapped
+Brazen Bluff; me hand Brazen Bluff + Lava Axe; foe hand Divination; to foe upkeep; to foe main; rich; foe push Divination; wait; do Brazen > Divination ~ No ~ Lava ~ Bob; foe life 15; foe hand 3
+The Destined Thief; me field The Destined Thief + Cleric of Life's Bond + Mardu Woe-Reaper + Fugitive Wizard; attack; me hand 3
+The Destined Thief; me field The Destined Thief; me hand Shock; attack ~ Shock; me hand 1; me grave Shock
+Jolrael, Voice of Zhalfir; me field Jolrael, Voice of Zhalfir + Forest; me hand Shock*2; to combat ~ Forest; Forest is 2/2; Forest has Flying; Forest is Bird; attack; foe life 15; me hand 3
+Zareth San, the Trickster; me field Zareth San, the Trickster; foe grave Hill Giant; attack ~ Hill ~ Yes; me field Hill Giant
+The Wedding of River Song; me hand The Wedding of River Song + Hill Giant; foe hand Shock; do The Wedding ~ Hill ~ Yes ~ Shock; me exile Hill Giant; foe exile Shock
+Compassionate Healer; me field Compassionate Healer; attack; me life 21; foe life 18
+Shuko; me field Shuko + Hill Giant; do Equip > Hill; Hill Giant is 4/3; do Equip > Hill; Hill Giant is 4/3
+Bruna, Light of Alabaster; me field Bruna, Light of Alabaster; me grave Mask of Law and Grace; attack ~ Mask ~ Yes; me field Mask of Law and Grace; Bruna, Light of Alabaster has Protection from red
+Faramir, Field Commander; me field Faramir, Field Commander + Hill Giant; me hand Murder; do Murder > Hill; to end; me hand 1
+Faramir, Field Commander; me field Faramir, Field Commander; to end; me hand 0
+Reality Spasm; foe field Hill Giant + Forest; do > 2 > Tap > Hill & Forest; Hill Giant tapped; Forest tapped
+Carrion Grub; me field Carrion Grub; me grave Craw Wurm + Hill Giant; Carrion Grub is 6/5
+Carrion Grub; do; me grave Darksteel Relic 4
+Shrieking Affliction; me field Shrieking Affliction; to foe main; foe life 17
+Shrieking Affliction; me field Shrieking Affliction; foe hand Shock*2; to foe main; foe life 20
+Ephara's Dispersal; foe field Hill Giant; do > Hill; foe hand Hill Giant
+Kurbis, Harvest Celebrant; do > 3; Kurbis, Harvest Celebrant is 5/5
+Kurbis, Harvest Celebrant; me hand Shock; me field Hill Giant + Bagel and Schmear; do Kurbis > 3; do Bagel > Hill; do Kurbis > Hill; do Shock > Hill; Hill Giant damage 0; Kurbis, Harvest Celebrant is 4/4
+Silversmote Ghoul; me grave Silversmote Ghoul; me field Bagel and Schmear; do {2}; to end; me field Silversmote Ghoul; Silversmote Ghoul tapped
+Aziza, Mage Tower Captain; me field Aziza, Mage Tower Captain + Hill Giant*2; me hand Shock; do Shock > Bob ~ Yes ~ Bob; foe life 16; Hill Giant tapped
+Legate Lanius, Caesar's Ace; foe field Hill Giant + Soul Warden; do ~ Hill; foe grave Hill Giant; Legate Lanius, Caesar's Ace is 3/3
+Vile Redeemer; me field Hill Giant*2; me hand Vile Redeemer + Murder*2; do Murder > Hill; do Murder > Hill; do Vile ~ Yes; me tokens 2
+Paranormal Analyst; me field Paranormal Analyst; me lib Forest + Shock; me hand Glitch Interpreter; do Glitch ~ Shock; me hand 2
+Nahiri, Heir of the Ancients; me field Nahiri, Heir of the Ancients + Bonesplitter; do [+1] ~ Yes ~ Bonesplitter; me tokens 1; Kor Warrior Token is 3/1
+Nahiri, Heir of the Ancients; me field Nahiri, Heir of the Ancients + Bonesplitter*2; foe field Serra Angel; do [−3] > Serra; foe grave Serra Angel
+Nahiri, Heir of the Ancients; me field Nahiri, Heir of the Ancients; me lib Bonesplitter; do [−2] ~ Bonesplitter; me hand Bonesplitter
+Game Plan; me grave Shock*3; me hand Game Plan + Shock; do; me hand 7; foe hand 7; me exile Game Plan
+Soaring Thought-Thief; me field Soaring Thought-Thief; foe grave Shock*8; Soaring Thought-Thief is 2/3; attack; foe grave Darksteel Relic 2; foe life 18
+Goblinslide; me field Goblinslide; me hand Shock; do Shock > Bob ~ Yes ~ Bob; me tokens 1; Goblin Token has Haste
+Aid from the Cowl; me field Aid from the Cowl + Evolving Wilds; do Evolving; to end ~ Yes ~ Relic; me field Darksteel Relic
+Treasure Keeper; me field Treasure Keeper; me lib Shock; me hand Murder; do Murder > Treasure ~ Shock ~ Bob; foe life 18
+Edgewalker; poor; me field Edgewalker + Plains*2; me hand Anointer Priest; do Anointer; me field Anointer Priest
+Cursed Wombat; me field Cursed Wombat; do {2}{B}{G}; Cursed Wombat counters P1P1 3
+Far Fortune, End Boss; me field Far Fortune, End Boss; attack; foe life 15
+Polukranos, World Eater; me field Polukranos, World Eater; foe field Hill Giant + Serra Angel; do {X} > 7 ~ Hill; Polukranos, World Eater counters P1P1 7
+Transforming Flourish; foe field Hill Giant; foe lib Soul Warden; do > Hill ~ No ~ Soul; foe grave Hill Giant; foe field Soul Warden
+Banishing Betrayal; foe field Hill Giant; me lib Shock; do > Hill ~ raveyard; foe hand Hill Giant
+Coralhelm Commander; me field Coralhelm Commander + Merfolk Looter; do Level; do Level; Coralhelm Commander is 3/3; Coralhelm Commander has Flying; Merfolk Looter is 1/1; do Level; do Level; Coralhelm Commander is 4/4; Merfolk Looter is 2/2
+Arni Metalbrow; me field Arni Metalbrow; me hand Grizzly Bears; attack ~ Yes ~ Grizzly; foe life 15; Grizzly Bears tapped
+Alchemist's Vial; foe field Hill Giant; do; me hand 1; to foe main; rich; wait; do {1} > Hill; attack; me life 20
+Tibalt, Rakish Instigator; me field Tibalt, Rakish Instigator; me hand Murder; do [−2]; me tokens 1; do Murder > Devil ~ Bob; foe life 19
+Sheltering Ancient; me field Sheltering Ancient; foe field Hill Giant; to foe main; to main ~ Yes; Hill Giant is 4/4; me field Sheltering Ancient
+Sheltering Ancient; me field Sheltering Ancient; to foe main; to main; me grave Sheltering Ancient
+Makeshift Munitions; me field Makeshift Munitions + Bonesplitter; do {1} > Bob; foe life 19; me grave Bonesplitter
+Felidar Savior; me field Hill Giant + Serra Angel; do ~ Hill ~ Serra; Hill Giant is 4/4; Serra Angel is 5/5
+Zaffai and the Tempests; poor; me field Zaffai and the Tempests; me hand Lava Axe*2; do Lava > Bob; foe life 15; cannot Lava
+Flamecache Gecko; poor; me field Mountain*2 + Spear Spewer; me hand Flamecache Gecko; do Spear; do Flamecache; me pool BR
+Gideon Jura; me field Gideon Jura; foe field Hill Giant; do [+2] > Bob; to foe main; to foe main2; Gideon Jura counters LOYALTY 5; me life 20
+Gideon Jura; me field Gideon Jura; do [0]; Gideon Jura is 6/6; attack; foe life 14
+Gideon Jura; me field Gideon Jura + Icy Manipulator; foe field Hill Giant; do {1} > Hill; do [−2] > Hill; foe grave Hill Giant
+Pit Automaton; me field Pit Automaton + Loot, the Pathfinder; do {2}; do {U}; me hand 6

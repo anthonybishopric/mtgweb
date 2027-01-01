@@ -367,15 +367,18 @@ func init() {
 				g.reveal(p, top, p+1)
 				pick := g.chooseCards(p, top, 1, 1, "take", "Manifest dread: choose a card to manifest", false)
 				rs := g.manifest(p, pick, false)
+				var gone []Ref
 				for _, id := range top {
 					if id != pick[0] {
-						g.put(id, Graveyard, false)
+						if g.put(id, Graveyard, false); g.S.Cards[id].Zone == Graveyard {
+							gone = append(gone, g.ref(id))
+						}
 					}
 				}
 				if a.P.is("RememberManifested") {
 					g.remember(rc, rs...)
 				}
-				g.trigger(Event{Mode: "ManifestDread", Player: p})
+				g.trigger(Event{Mode: "ManifestDread", Player: p, Cards: gone})
 			}
 		}
 	})
