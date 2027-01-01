@@ -477,7 +477,12 @@ func (g *Game) flush() {
 	g.once = map[string]bool{}
 	for _, e := range b { // each of these triggers once however many of the events match
 		if e.Mode == "DamageDone" {
-			e.Mode = "DamageAll"
+			e.Mode, e.Cards = "DamageAll", nil
+			for _, x := range b {
+				if x.Mode == "DamageDone" {
+					e.Cards = append(e.Cards, *x.Target)
+				}
+			}
 			g.trigger(e)
 		}
 	}
@@ -594,6 +599,18 @@ func (g *Game) trigger(e Event) {
 
 // narrow leaves of all the damage dealt at once only what a trigger is about.
 func (g *Game) narrow(t *Trigger, rc *rctx, e Event) Event {
+	if t.Mode == "DamageAll" {
+		var hit []Ref
+		for _, r := range e.Cards {
+			one := e
+			one.Target = &r
+			if !slices.Contains(hit, r) && g.eventOK(spec{"ValidTarget": "target"}, t.P, rc, &one) {
+				hit = append(hit, r)
+			}
+		}
+		e.Cards = hit
+		return e
+	}
 	f := t.P[map[string]string{"DamageDoneOnce": "ValidSource", "DamageDealtOnce": "ValidTarget"}[t.Mode]]
 	if f == "" || len(e.each) < 2 {
 		return e

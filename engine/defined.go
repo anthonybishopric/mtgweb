@@ -493,6 +493,12 @@ func init() {
 			}
 			return nil
 		}, "TriggeredTargets": trigAll(func(e *Event) []Ref { return e.Cards }),
+		"TriggeredSources": trigAll(func(e *Event) []Ref {
+			if e.Mode == "DamageAll" { // the others are what was dealt damage
+				return []Ref{*e.Source}
+			}
+			return e.Cards
+		}),
 		"Emerged":                    cast(func(c *Cast) []Ref { return one(c.Fed) }),
 		"Convoked":                   cast(func(c *Cast) []Ref { return c.Helped }),
 		"TriggerRemembered":          definedNames["DelayTriggerRemembered"],
@@ -542,7 +548,7 @@ func init() {
 		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
 		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
 		"EffectSource": "Self", "DirectRemembered": "Remembered", "Exiled": "Sacrificed", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",
-		"TriggeredSources": "TriggeredTargets", "TriggeredAttackers": "TriggeredTargets", "TriggeredCards": "TriggeredTargets", "TriggerObjectsAttackers": "TriggeredTargets", "TriggerObjectsCards": "TriggeredTargets", "TriggeredCrew": "TriggeredTargets",
+		"TriggeredAttackers": "TriggeredTargets", "TriggeredCards": "TriggeredTargets", "TriggerObjectsAttackers": "TriggeredTargets", "TriggerObjectsCards": "TriggeredTargets", "TriggeredCrew": "TriggeredTargets",
 		"SourceController": "You", "ThisTargetedController": "TargetedController", "ParentTargetedController": "ParentTargetController", "SpellTargeted": "Targeted", "TriggeredSourceSA": "TriggeredSpellAbility", "TriggeredExploited": "TriggeredCard", "TriggeredObject": "TriggeredCard", "TriggeredVoter": "TriggeredPlayer", "CardOwner": "SelfOwner", "ChosenCards": "ChosenCard", "TriggeredScryer": "TriggeredPlayer", "ReplacedCards": "ReplacedCard", "ReplacedNewCard": "ReplacedCard", "DiscardedCards": "Sacrificed"} {
 		if definedNames[n] == nil {
 			definedNames[n] = compileDefined(n)

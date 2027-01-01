@@ -348,6 +348,9 @@ func altNames(g *Game, id int, d *CardDef) (out []string) {
 	if g.S.Cards[id].marked("plotted") && !slices.Contains(out, "Plot") { // by another card
 		out = append(out, "Plot")
 	}
+	if g.S.Cards[id].marked("foretold") && !slices.Contains(out, "Foretell") {
+		out = append(out, "Foretell")
+	}
 	for _, n := range []string{"Blitz", "Emerge", "Freerunning", "Prowl"} { // those that other cards give to spells
 		if arg, ok := g.lent(id, n); ok && !slices.Contains(out, n) {
 			_, of, _ := strings.Cut(arg, ":")
@@ -422,6 +425,9 @@ func (g *Game) castCost(p, id int, w way) (Cost, bool) {
 			return c, false
 		}
 		c, err = d.costOf(args[a.arg])
+		if w.How == "Foretell" && arg == "" { // given by another card: for {2} less
+			c.Mana.Generic = max(0, c.Mana.Generic-2)
+		}
 	}
 	if err != nil || c.Mana.None {
 		return c, false

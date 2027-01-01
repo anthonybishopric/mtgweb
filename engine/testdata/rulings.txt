@@ -5609,3 +5609,102 @@ The Raven Man; me field The Raven Man; foe hand Hill Giant; do The Raven Man:; f
 Magma Opus; foe field Hill Giant + Plains; do > Hill ~ 4 ~ Hill ~ Plains; me tokens 1; me hand 2; foe grave Hill Giant; Plains tapped
 Magma Opus; me hand Magma Opus; do Magma Opus: {UR}; me tokens 1; me grave Magma Opus
 Dancing from Dark to Dawn; me field Dancing from Dark to Dawn + Ornithopter; me hand Hill Giant + Forest; do Hill Giant ~ Ornithopter; Ornithopter is 4/6; do Forest; me tokens 1
+Ruric Thar, the Unbowed; me field Ruric Thar, the Unbowed; me hand Shock; foe hand Shock; do Shock > Bob; me life 14; foe life 18; foe do Shock > Ann; foe life 12; me life 12
+Flood of Tears; me field Hill Giant + Grizzly Bears + Sol Ring + Serra Angel + Plains; foe field Craw Wurm; do ~ Serra; me field Serra Angel; me hand 3; foe hand 1; me field Plains
+Flood of Tears; me field Hill Giant + Sol Ring; foe field Craw Wurm; do; me hand 2; foe hand 1; me field Hill Giant 0
+Finneas, Ace Archer; me field Finneas, Ace Archer + Hill Giant + Craw Wurm; attack Finneas; me hand 1; Hill Giant is 3/3
+Finneas, Ace Archer; me field Finneas, Ace Archer; me hand Raise the Alarm; do Raise the Alarm; attack Finneas; me hand 0; Soldier Token is 2/2
+Pinnacle Emissary; me field Pinnacle Emissary; me hand Sol Ring; do Sol Ring; me tokens 1
+Mindless Automaton; me hand Mindless Automaton + Forest; do Mindless Automaton; Mindless Automaton is 2/2; do Mindless Automaton: {1}; Mindless Automaton is 3/3; do Mindless Automaton: Remove; me hand 1; Mindless Automaton is 1/1
+Preacher of the Schism; me field Preacher of the Schism; attack; me tokens 1; me hand 1; me life 19
+Preacher of the Schism; me field Preacher of the Schism; me hand Lava Axe; do Lava Axe > Bob; attack; me tokens 0; me hand 1; me life 19
+Felisa, Fang of Silverquill; me field Felisa, Fang of Silverquill + Grizzly Bears; me hand Murder; attack; Grizzly Bears is 3/3; rich; do Murder > Grizzly; me tokens 1
+Liliana Vess; me field Liliana Vess; foe hand Hill Giant; do discards > Bob; foe hand 0
+Liliana Vess; me field Liliana Vess; do Search ~ Darksteel; me lib 15
+Lady Octopus, Inspired Inventor; me field Lady Octopus, Inspired Inventor; me hand Opt + Sol Ring; do Opt; Lady Octopus, Inspired Inventor counters INGENUITY 1; do Lady Octopus, Inspired Inventor: ~ Sol Ring; me field Sol Ring
+Lady Octopus, Inspired Inventor; me field Lady Octopus, Inspired Inventor; me hand Harmonize; do Harmonize; Lady Octopus, Inspired Inventor counters INGENUITY 2
+Stormchaser's Talent; me grave Shock; me hand Stormchaser's Talent; do Stormchaser's Talent; me tokens 1; do Level 2 ~ Shock; me hand 1; do Level 3; do Shock > Bob; me tokens 2
+Behind the Scenes; me field Behind the Scenes + Grizzly Bears; foe field Hill Giant; clash; foe life 18
+Behind the Scenes; me field Behind the Scenes + Grizzly Bears; foe field Bear Cub; clash; foe life 20
+The Balrog of Moria; me field The Balrog of Moria; foe field Hill Giant; me hand Murder; do Murder > Balrog ~ Yes ~ Hill; me exile The Balrog of Moria; foe exile Hill Giant
+The Balrog of Moria; do Balrog of Moria: Cycling; me tokens 2; me hand 1
+Tale's End; foe hand Isamaru, Hound of Konda; me hand Tale's End; to foe upkeep; to foe main; rich; foe push Isamaru; wait; do Tale's End > Isamaru; foe grave Isamaru, Hound of Konda
+Soul Snuffers; me field Hill Giant; foe field Grizzly Bears; do; Hill Giant is 2/2; Grizzly Bears is 1/1; Soul Snuffers is 2/2
+Brotherhood Vertibird; me field Brotherhood Vertibird + Hill Giant + Sol Ring; do Crew > Hill; Brotherhood Vertibird is 2/4
+Brotherhood Vertibird; me field Brotherhood Vertibird + Sol Ring*2 + Hill Giant; do Crew > Hill; Brotherhood Vertibird is 3/4
+The Wandering Rescuer; me field The Wandering Rescuer + Hill Giant; Hill Giant lacks Hexproof; attack Hill; Hill Giant has Hexproof; The Wandering Rescuer lacks Hexproof
+World Breaker; foe field Sol Ring; do ~ Sol; foe exile Sol Ring; me field World Breaker
+World Breaker; me grave World Breaker; me field Wastes + Forest; do World Breaker: > Forest; me hand 1
+Slip On the Ring; me field Soul Warden + Wall of Omens; do > Wall; me hand 1; me life 21
+Goblin Lackey; me field Goblin Lackey; me hand Goblin Piker; attack ~ Goblin Piker; me field Goblin Piker
+Gyome, Master Chef; me hand Gyome, Master Chef + Hill Giant + Raise the Alarm; do Gyome; do Hill Giant; do Raise the Alarm; to end; pass; me tokens 4
+Gyome, Master Chef; me field Gyome, Master Chef; me hand Raise the Alarm + Murder; do Raise the Alarm; to end; pass; me tokens 2
+Star Compass; poor; me field Star Compass + Forest; me hand Grizzly Bears; do Grizzly Bears; me field Grizzly Bears
+Star Compass; poor; me field Star Compass + Savannah; me hand Savannah Lions; cannot X
+Jeska, Thrice Reborn; me field Hill Giant; me commander Jeska, Thrice Reborn; do Jeska; do triple > Hill; attack; foe life 11
+Spawning Bed; me field Spawning Bed; do Spawning Bed: {6}; me tokens 3; me grave Spawning Bed
+Cartographer's Hawk; me field Cartographer's Hawk; foe field Forest*2; me lib Plains*2; attack ~ Yes ~ Plains; me hand 1; me field Plains; Plains tapped
+Cartographer's Hawk; me field Cartographer's Hawk + Forest; foe field Forest; attack; me field Cartographer's Hawk; me hand 0
+Sylvan Offering; do > 3; me tokens 4; foe tokens 4
+Possibility Storm; me field Possibility Storm; me hand Hill Giant; me lib Shock + Grizzly Bears + Plains; do Hill Giant ~ Grizzly; me field Grizzly Bears; me lib 18; me field Hill Giant 0
+Carnifex Demon; me field Hill Giant; me hand Carnifex Demon; do Carnifex Demon; Carnifex Demon is 4/4; do Carnifex Demon:; Carnifex Demon is 5/5; Hill Giant is 2/2
+Triskelion; me hand Triskelion; do Triskelion; Triskelion is 4/4; do Triskelion: > Bob; foe life 19; Triskelion is 3/3
+Ghalta the Unstoppable; poor; me field Craw Wurm*2 + Forest*3; do; me field Ghalta the Unstoppable; Craw Wurm has Trample
+Ghalta the Unstoppable; poor; me field Craw Wurm*2 + Forest*2; cannot Ghalta
+Dream Devourer; me field Dream Devourer; me hand Hill Giant; do Hill Giant: Foretell; Dream Devourer is 2/3; me exile Hill Giant; to foe upkeep; to upkeep; to main; rich; do Hill Giant; me field Hill Giant
+Breeches, Brazen Plunderer; me field Breeches, Brazen Plunderer; foe lib Hill Giant; attack; rich; do Hill Giant; me field Hill Giant
+Platinum Emperion; me field Platinum Emperion; foe hand Shock; me hand Revitalize; do Revitalize; me life 20; me hand 1; to foe main; rich; foe do Shock > Ann; me life 20
+Indomitable Might; me field Hill Giant; foe field Serra Angel; do > Hill; clash ~ Yes; foe life 14
+Act of Treason; foe field Hill Giant; do > Hill; me field Hill Giant; attack; foe life 17; to foe upkeep; foe field Hill Giant
+Hateful Eidolon; me field Hateful Eidolon + Hill Giant; me hand Holy Strength + Murder; do Holy Strength > Hill; do Murder > Hill; me hand 1
+Containment Priest; me field Containment Priest; me grave Hill Giant; me hand Reanimate + Grizzly Bears; do Reanimate > Hill; me exile Hill Giant; do Grizzly Bears; me field Grizzly Bears
+Phyrexian Scriptures; me field Hill Giant + Grizzly Bears; foe grave Shock*2; do ~ Hill; Hill Giant is 4/4; Hill Giant is Artifact; to foe upkeep; to upkeep; to main; me field Hill Giant; me field Grizzly Bears 0; to foe upkeep; to upkeep; to main; foe exile Shock 2
+Bringer of the Last Gift; me field Hill Giant; me grave Serra Angel; foe field Grizzly Bears; foe grave Craw Wurm; do; me field Serra Angel; me grave Hill Giant; foe field Craw Wurm; foe grave Grizzly Bears
+Faerie Artisans; me field Faerie Artisans; foe hand Hill Giant + Grizzly Bears; to foe main; rich; foe do Hill Giant; me tokens 1; foe do Grizzly Bears; me tokens 1; me field Grizzly Bears; me field Hill Giant 0
+Nezumi Informant; foe hand Hill Giant; do; foe grave Hill Giant
+Heronblade Elite; me field Heronblade Elite; me hand Elite Vanguard; do Elite Vanguard; Heronblade Elite is 2/2
+Heronblade Elite; poor; me field Heronblade Elite; me hand Elite Vanguard*2 + Savannah Lions; do Savannah Lions; me field Savannah Lions
+Jori En, Ruin Diver; me field Jori En, Ruin Diver; me hand Shock*3; do Shock > Bob; me hand 2; do Shock > Bob; me hand 2; do Shock > Bob; me hand 1
+Outrageous Robbery; foe lib Hill Giant + Plains; do > 2 > Bob; foe exile Plains; foe exile Hill Giant; do Hill Giant; me field Hill Giant
+Memory Plunder; foe grave Lava Axe; do > Lava ~ Lava ~ Bob; foe life 15
+Paladin Class; poor; me field Paladin Class; foe hand Shock; foe field Mountain; wait; cannot Shock
+Paladin Class; me field Paladin Class + Hill Giant + Grizzly Bears; do Level 2; Hill Giant is 4/4; do Level 3; attack ~ Hill; foe life 7
+South Wind Avatar; me field South Wind Avatar + Hill Giant; me hand Murder; do Murder > Hill; me life 23; foe life 19
+Theater of Horrors; me field Theater of Horrors; me lib Hill Giant; to foe upkeep; to upkeep; to main; me exile Hill Giant; rich; do Theater of Horrors: > Bob; foe life 19; do Hill Giant; me field Hill Giant
+Assemble the Players; me field Assemble the Players; me lib Grizzly Bears*2; do Grizzly Bears; me field Grizzly Bears; cannot Grizzly
+Amoeboid Changeling; me field Amoeboid Changeling + Hill Giant + Muscle Sliver; do gains > Hill; Hill Giant is 4/4
+Ensnaring Bridge; me field Ensnaring Bridge + Hill Giant; attack; foe life 20
+Ensnaring Bridge; me field Ensnaring Bridge + Hill Giant; me hand Shock*3; attack; foe life 17
+Spiteful Sliver; me field Spiteful Sliver; me hand Shock; do Shock > Spiteful ~ Bob; foe life 18
+Reflector Mage; foe field Hill Giant; do ~ Hill; foe hand 1; to foe main; rich; wait; cannot Hill
+Amoeboid Changeling; me field Amoeboid Changeling + Muscle Sliver; do loses > Muscle; Muscle Sliver is 1/1
+Coiling Rebirth; me grave Hill Giant; do Coiling Rebirth ~ Yes; me field Hill Giant 2; me tokens 1; foe hand 1
+Coiling Rebirth; me grave Isamaru, Hound of Konda; do Coiling Rebirth ~ Yes; me field Isamaru, Hound of Konda; me tokens 0; foe hand 1
+Ajani Steadfast; me field Ajani Steadfast + Hill Giant; do up to one > Hill; attack; me life 24; foe life 16; Hill Giant untapped
+Ajani Steadfast; me field Ajani Steadfast + Hill Giant + Liliana Vess; do Put a; Hill Giant is 4/4; Liliana Vess counters LOYALTY 6; Ajani Steadfast counters LOYALTY 2
+Filigree Vector; me field Ornithopter + Sol Ring; do ~ Ornithopter ~ Ornithopter; Ornithopter is 1/3
+Relic of Progenitus; me field Relic of Progenitus; foe grave Shock; do {T}: > Bob; foe exile Shock
+Relic of Progenitus; me field Relic of Progenitus; foe grave Shock; do {1}; foe exile Shock; me hand 1; me exile Relic of Progenitus
+Kellan, the Kid; me field Kellan, the Kid; me grave Think Twice; me hand Grizzly Bears; do Think Twice ~ Grizzly; me field Grizzly Bears
+Kellan, the Kid; me field Kellan, the Kid; me grave Think Twice; me hand Forest*2; do Forest; do Think Twice ~ Forest; me field Forest 2
+Auron, Venerated Guardian; me field Auron, Venerated Guardian; foe field Grizzly Bears + Hill Giant; me hand Murder; attack ~ Grizzly; foe exile Grizzly Bears; Auron, Venerated Guardian is 3/6; rich; do Murder > Auron; foe field Grizzly Bears
+Terra, Herald of Hope; me field Terra, Herald of Hope; me lib Hill Giant + Craw Wurm; attack ~ Yes ~ Hill; me grave Craw Wurm; me field Hill Giant; Hill Giant tapped
+Reluctant Role Model; me field Reluctant Role Model + Hill Giant; me hand Murder; attack ~ Flying; to end; rich; Reluctant Role Model has Flying; do Murder > Reluctant ~ Hill; Hill Giant has Flying
+Lessons from Life; me hand Lessons from Life + Forest*2; do Forest; do Lessons from Life ~ Forest; me field Forest 2; me hand 3
+Long-Term Plans; me lib Hill Giant + Plains*3; do ~ Hill; to foe upkeep; to upkeep; to main; me hand 1
+The Wanderer; me field The Wanderer + Hill Giant; foe hand Shock*3; foe field Craw Wurm; do Exile > Craw; foe exile Craw Wurm; to foe main; rich; foe do Shock > Ann; me life 20; foe do Shock > Hill; Hill Giant damage 0; foe do Shock > Wanderer; The Wanderer counters LOYALTY 1
+Cream of the Crop; me field Cream of the Crop; me lib Hill Giant + Plains*2; me hand Trained Armodon; do Trained Armodon ~ Yes ~ Hill; me lib 18
+Loyal Subordinate; me commander Loyal Subordinate; me field Hill Giant; do Loyal Subordinate; to combat; pass; foe life 17
+Astrologian's Planisphere; me hand Astrologian's Planisphere + Shock; do Astrologian's Planisphere; me tokens 1; do Shock > Bob; Hero Token is 2/2
+Astrologian's Planisphere; me hand Astrologian's Planisphere + Harmonize; do Astrologian's Planisphere; do Harmonize; Hero Token is 3/3
+Biomass Mutation; me field Hill Giant; foe field Serra Angel; do > 5; Hill Giant is 5/5; Serra Angel is 4/4
+Grave Betrayal; me field Grave Betrayal; foe field Hill Giant; me hand Murder; do Murder > Hill; foe grave Hill Giant; to end; pass; me field Hill Giant; Hill Giant is 4/4; Hill Giant is Zombie
+Audacity; me field Hill Giant; me hand Audacity + Murder; do Audacity > Hill; Hill Giant is 5/3; Hill Giant has Trample; do Murder > Hill; me hand 1
+Norin the Wary; me field Norin the Wary; me hand Shock; do Shock > Bob; me exile Norin the Wary; to end; pass; me field Norin the Wary
+Norin the Wary; me field Norin the Wary; attack; foe life 20; me exile Norin the Wary
+Mandate of Abaddon; me field Hill Giant + Grizzly Bears; foe field Bear Cub + Trained Armodon; do > Hill; me grave Grizzly Bears; foe grave Bear Cub; foe field Trained Armodon; me field Hill Giant
+Sword of Once and Future; me field Sword of Once and Future + Hill Giant; me lib Shock*2; do Equip > Hill; attack ~ Shock ~ Shock ~ Bob; foe life 13; me exile Shock
+The Scorpion God; me field The Scorpion God; foe field Grizzly Bears; do The Scorpion God: > Grizzly; Grizzly Bears is 1/1; do The Scorpion God: > Grizzly; foe grave Grizzly Bears; me hand 1
+The Scorpion God; me field The Scorpion God; me hand Murder; do Murder > Scorpion; me grave The Scorpion God; to end; pass; me hand 1
+Stoneforge Masterwork; me field Stoneforge Masterwork + Goblin Piker + Goblin Lackey + Hill Giant; do Equip > Piker; Goblin Piker is 3/2
+Dream Devourer; poor; me field Dream Devourer + Mountain*2; me hand Hill Giant; do Hill Giant: Foretell; to foe upkeep; to upkeep; to main; do Hill Giant; me field Hill Giant
