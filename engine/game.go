@@ -1478,10 +1478,11 @@ func (g *Game) aimable(p, id int, a *Ability, it *Item) bool {
 		}
 		return n >= g.amount(rc, a.P.or("MinCharmNum", a.P.or("CharmNum", "1")))
 	}
-	self := a.Kind == "SP" && g.S.Cards[id].Zone != StackZone // it will not be where it is now
-	var sets [][]Ref                                          // the candidates of each single target
-	var others []bool                                         // whether it has to be another one than those before it
-	var prev *Ability                                         // the part before
+	z := g.S.Cards[id].Zone
+	self := a.Kind == "SP" && z != StackZone && z != Battlefield // it will not be where it is now; a prepared creature stays
+	var sets [][]Ref                                             // the candidates of each single target
+	var others []bool                                            // whether it has to be another one than those before it
+	var prev *Ability                                            // the part before
 	for ; a != nil; prev, a = a, a.Sub {
 		if a.P.has("ValidTgts") {
 			need := a.P.or("TargetMin", "1")

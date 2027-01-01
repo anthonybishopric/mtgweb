@@ -5141,3 +5141,107 @@ Proctor of Potential; me grave Proctor of Potential; cannot {W}{U}
 Radiant Grace; me field Hill Giant; me hand Radiant Grace + Murder; do Radiant > Hill Giant; Hill Giant is 4/3; Hill Giant has Vigilance; do Murder > Hill Giant ~ Bob; me field Radiant Grace
 Kimoyo Beads; me field Kimoyo Beads; to end ~ Draw; to foe upkeep ~ Draw; me hand 1; to foe main; to end ~ Communication; to foe upkeep ~ Communication; me tokens 2
 Pigment Wrangler; me hand Pigment Wrangler + Shock; do Pigment; do Striking Palette; do Shock > Bob ~ No; foe life 16
+Mathise, Surge Channeler; me field Mathise, Surge Channeler; me hand Divination; do Divination; me hand 3
+Nick Fury, Agent of S.H.I.E.L.D.; me field Nick Fury, Agent of S.H.I.E.L.D.; me lib Bonesplitter; do {W}{U}{B}{R}{G} ~ Bonesplitter; Nick Fury, Agent of S.H.I.E.L.D. is 4/3; me field Bonesplitter; cannot {W}{U}{B}{R}{G}
+Go Forth; me lib Forest; do > Search ~ Forest; me hand Forest
+Go Forth; me field Hill Giant; do > +2/+2 > Hill Giant; Hill Giant is 5/5
+Vigean Graftmage; do; Vigean Graftmage is 2/2; attack; me hand 0
+Vigean Graftmage; me field Hill Giant; me hand Vigean Graftmage + Burst of Strength; do Vigean; do Burst > Hill Giant; attack; rich; do {1}{U} > Hill Giant; Hill Giant untapped
+Thunder Dragon; foe field Hill Giant + Trygon Predator; do; foe grave Hill Giant; foe field Trygon Predator
+Fire-Belly Changeling; me field Fire-Belly Changeling; do {R}; do {R}; Fire-Belly Changeling is 3/1; cannot {R}; Fire-Belly Changeling is Elf
+Khenra Spellspear; me field Khenra Spellspear; do {3}; Khenra Spellspear is Phyrexian
+Fire; foe field Llanowar Elves; do Fire > Llanowar & Bob; foe grave Llanowar Elves; foe life 19
+Madcap Skills; me field Hill Giant; do > Hill Giant; Hill Giant is 6/3; Hill Giant has Menace
+Quicksilver, Brash Blur; me field Quicksilver, Brash Blur; do {4}{R}; Quicksilver, Brash Blur is 2/2; Quicksilver, Brash Blur has Double Strike; cannot {4}{R}
+Reckless One; me field Reckless One + Goblin Piker; foe field Goblin Piker; Reckless One is 3/3
+Elvenking's Halls; do; Elvenking's Halls tapped
+Elvenking's Halls; me field Elvenking's Halls + Llanowar Elves; do {2}{G}{U} > Llanowar; Llanowar Elves is 3/3
+Kitsune Ace; me field Kitsune Ace + Bessie, the Doctor's Roadster + Hill Giant; do Crew ~ Hill Giant; attack ~ first strike; Bessie, the Doctor's Roadster has First Strike
+Kitsune Ace; me field Kitsune Ace + Bessie, the Doctor's Roadster + Hill Giant; do Crew ~ Hill Giant; attack ~ Untap; Kitsune Ace untapped
+Scarblade Scout; do; me lib 13
+Dueling Rapier; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/3
+Rooftop Assassin; foe field Hill Giant; me hand Rooftop Assassin + Shock; do Shock > Hill Giant; do Rooftop ~ Hill Giant; foe grave Hill Giant
+Mister Fantastic; me field Mister Fantastic; me hand Shock; do Shock > Bob; attack; me hand 1; Mister Fantastic untapped
+Blighted Burgeoning; me field Forest; do > Forest; Incubator Token counters P1P1 2
+Ozai's Cruelty; foe hand Shock*3; do > Bob; foe life 18; foe hand 1
+Lovestruck Beast; me field Lovestruck Beast; attack; foe life 20
+Lovestruck Beast; me field Lovestruck Beast + Goblin Sledder; attack; foe life 14
+Grasping Tentacles; foe lib Sol Ring; do > Bob ~ Sol Ring; me field Sol Ring; foe lib 8
+Hornbash Mentor; me field Hill Giant; do ~ Hill Giant; Hill Giant has Trample; to foe main; to main; rich; do {2}{G}; Hill Giant is 4/4
+Vibranium Energy Daggers; me field Vibranium Energy Daggers + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/5; Vibranium Energy Daggers has Indestructible
+Daily Bugle Newspaper; me field Daily Bugle Newspaper; me hand Shock; do {2} ~ Shock; me hand 1; me grave Shock; me field Treasure Token
+Raffine's Guidance; me field Hill Giant; me grave Raffine's Guidance; do Raffine's > Hill Giant; Hill Giant is 4/4
+Tallyman of Nurgle; me field Tallyman of Nurgle + Hill Giant; me hand Murder; do Murder > Hill Giant; to end; to foe upkeep; me hand 1; me life 19
+Wily Bandar; me field Wily Bandar; do {2}{G}; Wily Bandar has Indestructible
+Squall Line; foe field Trygon Predator + Hill Giant; do > 3; foe grave Trygon Predator; foe field Hill Giant; me life 17; foe life 17
+Crystalline Entity; me field Ornithopter + Hill Giant; foe field Craw Wurm; do; me field Ornithopter; me grave Hill Giant; foe grave Craw Wurm
+Scales of Shale; me field Hill Giant; do > Hill Giant; Hill Giant is 5/3; Hill Giant has Lifelink; Hill Giant has Indestructible
+Aquitect's Defenses; me field Hill Giant; do > Hill Giant; Hill Giant is 4/5; Hill Giant has Hexproof
+Dragonborn Looter; me field Dragonborn Looter; me hand Shock; do {1} ~ Shock; me hand 1; me grave Shock
+Bladed Pinions; me field Bladed Pinions + Hill Giant; do Equip > Hill Giant; Hill Giant has Flying; Hill Giant has First Strike
+Selfless Glyphweaver; me field Selfless Glyphweaver + Hill Giant; do Selfless; me exile Selfless Glyphweaver; Hill Giant has Indestructible
+Badlands Revival; me grave Hill Giant + Sol Ring; do > Hill Giant > Sol Ring; me field Hill Giant; me hand Sol Ring
+Geist of the Archives; me field Geist of the Archives; me lib Opt + Shock; to foe main; to main ~ Shock; me hand Opt
+Fear of the Dark; me field Fear of the Dark; attack; Fear of the Dark has Menace; Fear of the Dark has Deathtouch; foe life 15
+Mistmeadow Witch; me field Mistmeadow Witch; foe field Hill Giant; do {2}{W}{U} > Hill Giant; foe exile Hill Giant; to end; to foe upkeep; foe field Hill Giant
+Arcane Flight; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Flying
+Retract; me field Sol Ring*2; do; me hand Sol Ring 2
+Ka-Zar of the Savage Land; me lib Forest; do; Zabu is 2/2; do Forest; me field Forest; Zabu is 3/3
+Behold the Unspeakable; foe field Hill Giant; do; Hill Giant is 1/3; to foe main; to main; me hand 5
+Haze of Pollen; do Cycling; me hand 1
+Haze of Pollen; me field Hill Giant; do Haze of Pollen; attack; foe life 20
+Elmar, Ulvenwald Informant; me field Elmar, Ulvenwald Informant + Llanowar Elves; me hand Shock*2; do Llanowar; do Shock > Bob; do Shock > Bob ~ Llanowar; Llanowar Elves untapped; me field Clue Token
+Golgari Locket; me field Golgari Locket; do acrifice; me hand 2; me grave Golgari Locket
+Ekthi, Contaminator Priest; me field Ekthi, Contaminator Priest; me hand Bonesplitter; do Bonesplitter; Phyrexian Germ Token is 3/1
+Ignite the Beacon; me lib Arlinn Kord + Garruk Relentless; do ~ Arlinn ~ Garruk; me hand 2
+Alchemist's Gift; me field Hill Giant; do > Hill Giant ~ Lifelink; Hill Giant is 4/4; Hill Giant has Lifelink; Hill Giant lacks Deathtouch
+Renegade Map; me field Renegade Map; me lib Forest; do Renegade ~ Forest; me hand Forest; me grave Renegade Map
+Captain Vargus Wrath; me field Captain Vargus Wrath; attack; foe life 19
+Hawkeye, Trick Shot; me field Agent Phil Coulson; do ~ Bob; foe life 18
+Burn, Burn, Tree and Fern; foe field Craw Wurm; do ~ Craw Wurm; foe grave Craw Wurm
+Cruel Calculations; me hand Cruel Calculations + Mental Note; do Mental; do Cruel > Ann; me hand 3
+Inspiring Veteran; me field Inspiring Veteran + Silverblade Paladin; Silverblade Paladin is 3/3; Inspiring Veteran is 2/2
+Lion Heart; do ~ Bob; foe life 18
+Lion Heart; me field Lion Heart + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/4
+Honored Knight-Captain; do; Human Soldier Token is 1/1
+Honored Knight-Captain; me field Honored Knight-Captain; me lib Bonesplitter; do {4}{W}{W} ~ Bonesplitter; me field Bonesplitter
+The Coming of Galactus; foe field Sol Ring; do ~ Sol Ring; foe grave Sol Ring; to foe main; to main; foe life 18; to foe main; to main; foe life 16; to foe main; to main; Galactus is 16/16
+Ogre Chitterlord; do; me tokens 2; Rat Token is 1/1
+Ogre Chitterlord; me field Ogre Chitterlord + Typhoid Rats*3; attack; Rat Token is 3/1; foe life 5
+Old Thrush; me lib Forest; do ~ Forest; me life 22; to foe main; to main; me hand Forest
+Author of Shadows; foe grave Shock + Forest; do ~ Shock; foe exile Forest; do Shock > Bob; foe life 18
+Blood-Chin Rager; me field Blood-Chin Rager; attack; Blood-Chin Rager has Menace; foe life 18
+Saber Ants; me field Saber Ants; me hand Shock; do Shock > Saber ~ Yes; me tokens 2; Insect Token is 1/1
+Absorbing Man and Titania; me field Absorbing Man and Titania; attack; foe life 12
+Lone Rider; me field Lone Rider; me hand Chaplain's Blessing; do Chaplain's; to end; to foe upkeep; Lone Rider is 4/4
+Wanda's Vision; me field Wanda's Vision; me hand Shock*2; me lib Divination; do Shock > Bob; do Shock > Bob ~ Divination; me hand 2
+Quintessential Katana; me field Quintessential Katana + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/4; attack; me life 22; Hill Giant untapped
+Quag Feast; me grave Shock*2; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant; me lib 13
+Malik, Grim Manipulator; foe field Hill Giant; do ~ Bob; foe grave Hill Giant; me field Treasure Token
+Hostile Investigator; foe hand Shock; do ~ Bob; foe grave Shock; me field Clue Token
+Dauthi Trapper; me field Dauthi Trapper + Hill Giant; foe field Wall of Stone; do Dauthi > Hill Giant; Hill Giant has Shadow; attack; foe life 17
+Night Nurse, Healer of Heroes; me hand Night Nurse, Healer of Heroes + Murder; me field Hill Giant; do Murder > Hill Giant; do Night ~ Hill Giant; me hand Hill Giant
+Planar Portal; me field Planar Portal; me lib Sol Ring; do {6} ~ Sol Ring; me hand Sol Ring
+Ms. Marvel, Kamala Khan; me field Ms. Marvel, Kamala Khan; me hand Burst of Strength + Shock*2; do Burst > Ms. Marvel; me hand 3; Ms. Marvel, Kamala Khan is 4/5
+Ancestral Communion; me grave Sol Ring; do > Sol Ring; me hand Sol Ring
+Mirran Banesplitter; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/3
+Massacre Girl, Most Wanted; me field Massacre Girl, Most Wanted + Hill Giant; me hand Murder; do Murder > Hill Giant ~ Bob; foe life 19; me life 21; Massacre Girl, Most Wanted is 5/5
+Dawnhand Eulogist; me lib Llanowar Elves; do; foe life 18; me life 22; me lib 13
+Jeskai Banner; me field Jeskai Banner; do {U}{R}{W}; me hand 1; me grave Jeskai Banner
+Stromkirk Noble; me field Stromkirk Noble; foe field Apprentice Wizard; attack; foe life 19; Stromkirk Noble is 2/2
+Nurgle's Conscription; foe grave Hill Giant + Shock; do > Hill Giant; me field Hill Giant; Hill Giant tapped; foe exile Shock
+Workhorse; poor; me hand Forest; me field Workhorse; cannot emove
+Workhorse; do; Workhorse is 4/4; do emove; Workhorse is 3/3
+Tribute to the Wild; foe field Sol Ring + Hill Giant; do; foe grave Sol Ring; foe field Hill Giant
+Gather the White Lotus; me field Plains*3; do; me tokens 3; Ally Token is 1/1
+Body Dropper; me field Body Dropper + Hill Giant; do {B}{R} ~ Hill Giant; Body Dropper is 3/3; Body Dropper has Menace
+Supplementation Node; me field Supplementation Node + Ornithopter; attack; Supplementation Node is 3/3; Ornithopter is 0/2
+Bebop & Rocksteady; me field Bebop & Rocksteady; me hand Shock; attack ~ Yes ~ Shock; foe life 13; me grave Shock; me field Bebop & Rocksteady
+Rescue, Pepper Potts; me field Sol Ring; do ~ Sol Ring; me hand Sol Ring; Rescue, Pepper Potts is 3/2
+Karvanista, Loyal Lupari; me field Karvanista, Loyal Lupari + Apprentice Wizard; attack; Apprentice Wizard is 1/2; foe life 14
+Avengers Disassembled; foe field Forest + Hill Giant; foe lib Plains; do > each creature & Destroy > Forest ~ Yes ~ Plains; foe grave Forest; foe grave Hill Giant; Plains tapped
+Uugguu, the Omniplasm; me field Uugguu, the Omniplasm + Slogurk, the Overslime; me hand Murder; do Murder > Slogurk; me tokens 2
+Fraying Line; me field Hill Giant; do ~ Hill Giant; Hill Giant counters ROPE 1
+Diviner of Victory; foe field Grizzly Bears; me lib Shock; do Diviner; do Unwind > Grizzly ~ Shock; foe hand Grizzly Bears; me grave Shock; Diviner of Victory is 2/2
+Kirol, History Buff; me field Kirol, History Buff; me grave Think Twice; do Think Twice; do Pack a Punch > Kirol; Kirol, History Buff is 4/5
+Flamewar, Brash Veteran; me field Flamewar, Brash Veteran + Sol Ring; do acrifice ~ Sol Ring; Flamewar, Brash Veteran counters P1P1 1; Flamewar, Brash Veteran is 3/2; attack; me lib 12
