@@ -17807,3 +17807,63 @@ Dazzling Theater; me field Hill Giant; do Prop Room; attack; Hill Giant tapped; 
 Kazuul, Tyrant of the Cliffs; me field Kazuul, Tyrant of the Cliffs; foe field Hill Giant*2; to foe combat; me tokens 0
 # Shadow comes with the counter.
 Minas Morgul, Dark Fortress; me field Minas Morgul, Dark Fortress + Hill Giant; foe field Serra Angel; do Minas Morgul, Dark Fortress: {3}{B} > Hill Giant; Hill Giant has Shadow; clash; foe life 17
+# {X} in the cost of a card in the library counts as 0.
+Fierce Empath; me lib Genesis Hydra; do Fierce Empath ~ Genesis Hydra; me hand Genesis Hydra 0
+Tribute Mage; me lib Chalice of the Void + Sol Ring; do Tribute Mage ~ Chalice of the Void; me hand Chalice of the Void 0
+Tribute Mage; me lib Hangarback Walker + Arcane Signet; do Tribute Mage ~ Arcane Signet; me hand Arcane Signet
+# An opponent without basic lands makes it cheaper by {1}.
+Hagra Mauling; poor; me field Swamp*3; foe field Hill Giant; can Hagra Mauling
+Hagra Mauling; poor; me field Swamp*3; foe field Hill Giant + Forest; cannot Hagra Mauling
+# It triggers once the spell has been cast, also if that is countered.
+Primal Amulet; me field Primal Amulet; me hand Shock; foe hand Counterspell; push Shock > Bob; wait; foe do Counterspell > Shock; foe life 20; Primal Amulet counters CHARGE 1
+# It draws for the creature's controller.
+Combat Research; me field Serra Angel; do Combat Research > Serra Angel; attack; me hand 1
+# Of two kinds of counters, each gets one more.
+Surge Conductor; me field Surge Conductor; me hand Triskelion + Ornithopter; do Triskelion; do Ornithopter ~ Triskelion; Triskelion counters P1P1 4
+# The cost of 0 is for a colorless spell only, once each turn.
+Darksteel Monolith; poor; me field Darksteel Monolith; me hand Hill Giant + Myr Enforcer; can Myr Enforcer; cannot Hill Giant
+# Two of them make the ability trigger three times.
+Virtue of Knowledge; me field Virtue of Knowledge*2; me hand Elvish Visionary; do Elvish Visionary; me hand 3
+Virtue of Knowledge; me field Virtue of Knowledge; me hand Triskelion; do Triskelion; Triskelion counters P1P1 3
+# A token is not returned to the hand.
+Halvar, God of Battle; me field Serra Angel; me hand Halvar, God of Battle + Bonesplitter; do Bonesplitter; do Bonesplitter: > Serra Angel; do Halvar, God of Battle; Serra Angel has Double Strike
+# It costs opponents {2} more.
+God-Pharaoh's Statue; poor; me field God-Pharaoh's Statue; foe field Island*2; foe hand Opt; to foe main; cannot Opt
+God-Pharaoh's Statue; poor; me field God-Pharaoh's Statue; foe field Island*3; foe hand Opt; to foe main; can Opt
+# It goes to the graveyard only after it has resolved.
+Echo of Eons; me grave Shock; do Echo of Eons; me hand 7; me grave Echo of Eons; me grave Shock 0
+# Without its target nobody populates.
+Sundering Growth; me hand Raise the Alarm; foe field Sol Ring; foe hand Disenchant; do Raise the Alarm; push Sundering Growth > Sol Ring; foe do Disenchant > Sol Ring; me tokens 2
+Sundering Growth; me hand Raise the Alarm; foe field Sol Ring; do Raise the Alarm; do Sundering Growth > Sol Ring; me tokens 3
+# It gives itself the counter, or the creature that came.
+Ivy Lane Denizen; me field Ivy Lane Denizen; me hand Llanowar Elves; do Llanowar Elves ~ Ivy Lane Denizen; Ivy Lane Denizen counters P1P1 1
+Ivy Lane Denizen; me field Ivy Lane Denizen; me hand Llanowar Elves; do Llanowar Elves ~ Llanowar Elves; Llanowar Elves counters P1P1 1
+# It can't return itself.
+Priest of Fell Rites; me field Priest of Fell Rites; cannot Priest of Fell Rites: {T}
+# What was unearthed is exiled if it leaves.
+Priest of Fell Rites; me grave Priest of Fell Rites; me hand Murder; do Priest of Fell Rites: ; do Murder > Priest of Fell Rites; me exile Priest of Fell Rites
+# Its power counts as the ability resolves.
+Two-Handed Axe; me field Two-Handed Axe + Hill Giant; do Two-Handed Axe: > Hill Giant; attack; foe life 14
+# The power and toughness are defined everywhere.
+Beanstalk Giant; me field Forest*3; me hand Beanstalk Giant; do Beanstalk Giant; Beanstalk Giant is 3/3
+# The damage has no color.
+Shivan Gorge; me field Shivan Gorge; foe field Circle of Protection: Red; do Shivan Gorge: {2}; foe life 19
+# Creatures that attack stay untapped and go on attacking.
+Esika, God of the Tree; me field Esika, God of the Tree + Isamaru, Hound of Konda; attack; Isamaru, Hound of Konda untapped; foe life 17
+# No target has to be chosen for the third mode.
+Heritage Reclamation; do Heritage Reclamation > raveyard; me hand 1
+# However many leave at once, it triggers once.
+Teval, the Balanced Scale; me field Teval, the Balanced Scale; me grave Shock*3; me hand Echo of Eons; do Echo of Eons; me tokens 1
+# The equipped creature attacks without tapping the Dagger, which then turns.
+Dowsing Dagger; me field Dowsing Dagger + Serra Angel; do Dowsing Dagger: > Serra Angel; attack ~ Yes; Dowsing Dagger untapped
+# An artifact creature counts for the Vampire whose type it has, whatever its name.
+Voldaren Estate; poor; me field Voldaren Estate; me hand Vampire's Bite; cannot Vampire's Bite
+# The attacking creatures of all players count.
+Galadhrim Ambush; me field Hill Giant*2; to combat; do; me tokens 0
+# It has two basic land types but is not basic.
+Eclipsed Steppe; me lib Eclipsed Steppe; me hand Rampant Growth; do Rampant Growth; me field Eclipsed Steppe 0
+Turbulent Springs; me lib Turbulent Springs; me hand Rampant Growth; do Rampant Growth; me field Turbulent Springs 0
+Turbulent Moor; me lib Turbulent Moor; me hand Farseek; do Farseek ~ Turbulent Moor; me field Turbulent Moor
+Turbulent Fen; me lib Turbulent Fen; me hand Farseek; do Farseek ~ Turbulent Fen; me field Turbulent Fen
+# The guide is an Ally itself.
+Great Divide Guide; poor; me field Great Divide Guide; me hand Llanowar Elves; can Llanowar Elves
