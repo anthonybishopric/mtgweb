@@ -10587,3 +10587,83 @@ Reap the Past; me grave Shock*3; do > 2; me hand 2; me exile Reap the Past
 Drinker of Sorrow; me field Drinker of Sorrow + Forest; attack ~ Forest; me grave Forest; foe life 15
 Blood Hustler; me field Blood Hustler; do {3}{B} > Bob; foe life 19; me life 21; Blood Hustler is 2/2; do {3}{B} > Bob; Blood Hustler is 2/2
 Criminal Past; me field Criminal Past; me grave Hill Giant*2; me commander Isamaru, Hound of Konda; do Isamaru; Isamaru, Hound of Konda is 4/2; Isamaru, Hound of Konda has Menace
+Webstrike Elite; foe field Bonesplitter; do Webstrike Elite: > 1 ~ Bonesplitter; foe grave Bonesplitter; me hand 1
+House Cartographer; me field House Cartographer; me lib Forest + Shock; attack; me hand Forest; me grave Shock 0
+Darksteel Axe; me field Darksteel Axe + Hill Giant; me hand Disenchant; do Equip > Hill; Hill Giant is 5/3; do Disenchant > Axe; me field Darksteel Axe
+Mirkwood Pathmaker; me field Mirkwood Pathmaker + Forest*4; Mirkwood Pathmaker is 4/4
+Sunder; me field Forest*3; foe field Island*2; do; me hand 3; foe hand 2
+Guardian of the Gateless; me field Guardian of the Gateless; foe field Hill Giant; to foe main; clash; Guardian of the Gateless is 4/4; foe grave Hill Giant
+Flametongue Kavu; foe field Hill Giant; do ~ Hill; foe grave Hill Giant
+Dr. Beverly Crusher; me field Dr. Beverly Crusher; me hand Chaplain's Blessing; do Chaplain; Dr. Beverly Crusher is 4/4
+Chandra, Pyromaster; me field Chandra, Pyromaster; foe field Soul Warden; do [+1] > Bob > Soul; foe life 19; foe grave Soul Warden
+Chandra, Pyromaster; me field Chandra, Pyromaster; me lib Shock; do [0]; do Shock > Bob; foe life 18
+Eater of the Dead; me field Eater of the Dead; foe grave Hill Giant; attack; do {0} > Hill; foe exile Hill Giant; Eater of the Dead untapped
+Unnatural Selection; me field Unnatural Selection + Hill Giant; do {1} > Hill ~ Zombie; Hill Giant is Zombie
+Orbs of Warding; me field Orbs of Warding; foe field Hill Giant*2; foe hand Shock; to foe main; attack; me life 16
+Savanti Romero, Time's Exile; me field Savanti Romero, Time's Exile; to combat; me hand 1; me life 19; Savanti Romero, Time's Exile is 5/5
+Livewire Lash; me field Livewire Lash + Hill Giant; me hand Giant Growth; do Equip > Hill; do Giant > Hill ~ Bob; foe life 18; Hill Giant is 8/6
+Hope-Ender Coatl; me hand Hope-Ender Coatl; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Hope ~ Lava ~ No; me field Hope-Ender Coatl; me life 20
+Barter in Blood; me field Hill Giant*3; foe field Soul Warden; do; me field Hill Giant 1; foe grave Soul Warden
+Phyrexian Hydra; me field Phyrexian Hydra; me hand Shock; do Shock > Hydra; Phyrexian Hydra is 5/5; Phyrexian Hydra damage 0
+Settle the Score; me field Chandra, Pyromaster; foe field Hill Giant; do > Hill; foe exile Hill Giant; Chandra, Pyromaster counters LOYALTY 6
+Fungus Sliver; me field Fungus Sliver + Metallic Sliver; me hand Shock*2; do Shock > Fungus; me grave Fungus Sliver
+Fungus Sliver; me field Fungus Sliver + Serra Angel + Fire Elemental; me hand Giant Growth + Shock; do Giant > Fungus; do Shock > Fungus; Fungus Sliver counters P1P1 1
+Skull Storm; do; foe life 10
+Prison Term; me hand Prison Term; foe field Prodigal Sorcerer; foe hand Hill Giant; do Prison > Prodigal; to foe main; rich; foe do Hill ~ Yes; attack; to main; rich; to foe main; to foe combat; attack; me life 18
+Flame Fusillade; me field Forest + Bonesplitter; do; do Bonesplitter: {T} > Bob; do Forest: {T} > Bob; foe life 18
+Phantom General; me field Phantom General; me hand Raise the Alarm; do Raise; Soldier Token is 2/2; Phantom General is 2/3
+Tragedy Feaster; me field Tragedy Feaster + Forest; to end ~ Forest; me grave Forest
+Tragedy Feaster; me field Tragedy Feaster + Forest; me hand Chaplain's Blessing; do Chaplain; to end; me field Forest
+Ezio, Brash Novice; me field Ezio, Brash Novice; attack; Ezio, Brash Novice is 2/2; to foe main; to main; attack; Ezio, Brash Novice has First Strike; Ezio, Brash Novice is Assassin
+Concord with the Kami; me field Concord with the Kami + Hill Giant + Bonesplitter; do Equip > Hill; to end ~ Spirit; me tokens 1
+Mindless Conscription; do; me tokens 1; Zombie Army Token is 3/3
+Stinkdrinker Bandit; me field Stinkdrinker Bandit; attack; foe life 16
+Gorgon Recluse; me field Gorgon Recluse; foe field Craw Wurm; to foe main; clash; to foe main2; foe grave Craw Wurm
+Street Urchin; me field Street Urchin + Soul Warden; me commander Isamaru, Hound of Konda; do Isamaru; do Isamaru, Hound of Konda: > Bob ~ Soul; foe life 19; me grave Soul Warden
+Raff, Weatherlight Stalwart; me field Raff, Weatherlight Stalwart + Hill Giant; me hand Shock; do Shock > Bob ~ Raff ~ Hill; me hand 1; Hill Giant tapped
+Raff, Weatherlight Stalwart; me field Raff, Weatherlight Stalwart + Hill Giant; do {3}{W}{W}; Hill Giant is 4/4; Hill Giant has Vigilance
+Colorstorm Stallion; me field Colorstorm Stallion; me hand Lava Axe; do Lava > Bob; me tokens 1; Colorstorm Stallion is 4/4
+Boneyard Parley; me grave Hill Giant; foe grave Serra Angel; do > Hill & Serra
+Data, Exploring Humanity; me field Data, Exploring Humanity; me hand Divination; me lib Lava Axe + Shock*3; do Divination ~ Yes ~ Shock ~ Bob; foe life 18
+Fade Away; me field Hill Giant; foe field Hill Giant*2; do ~ No; me field Hill Giant 0; foe field Hill Giant 0
+Undead Sprinter; me field Hill Giant; me grave Undead Sprinter; me hand Murder; cannot Undead; do Murder > Hill; do Undead; Undead Sprinter is 3/3
+Summit Apes; me field Summit Apes + Mountain; Summit Apes has Menace
+Drownyard Lurker; do; me tokens 1; Drownyard Lurker is 7/7
+Drownyard Lurker; do Drownyard Lurker: Cycling; me tokens 1; me hand 1
+Tranquilize; foe field Hill Giant; do > Hill; Hill Giant tapped; Hill Giant counters STUN 3
+Chalk Outline; me field Chalk Outline; me hand Raise Dead; me grave Hill Giant; do Raise > Hill; me tokens 2
+Conifer Wurm; me field Conifer Wurm + Snow-Covered Forest*2; do {3}{G}; Conifer Wurm is 7/7
+Hew the Entwood; me field Forest*3; me lib Bonesplitter + Island + Shock; do ~ Forest ~ Forest ~ Forest ~ Bonesplitter ~ Island; me field Bonesplitter; me field Island; Island tapped; me grave Forest 3
+Bookwurm; me hand Bookwurm; do; me life 23; me hand 1
+Bookwurm; me grave Bookwurm; do {2}{G}; me lib 16; me grave 0
+Gandalf, Westward Voyager; me field Gandalf, Westward Voyager; me hand Lava Axe; foe lib Divination; do Lava > Bob ~ Yes ~ Bob; foe life 10; foe hand 1; me hand 0
+Gandalf, Westward Voyager; me field Gandalf, Westward Voyager; me hand Lava Axe; do Lava > Bob; foe life 15; foe hand 0; me hand 1
+Conviction; me field Hill Giant; do > Hill; Hill Giant is 4/6; do {W}; me hand Conviction; Hill Giant is 3/3
+Kinzu of the Bleak Coven; me field Kinzu of the Bleak Coven + Hill Giant; me hand Murder; do Murder > Hill ~ Yes; me life 18; me tokens 1; me exile Hill Giant; Hill Giant is 1/1
+Dawnstrike Vanguard; me field Dawnstrike Vanguard + Hill Giant*2; attack; to end; Hill Giant is 4/4; Dawnstrike Vanguard is 4/5
+Mu Yanling, Sky Dancer; me field Mu Yanling, Sky Dancer; foe field Serra Angel; do [+2] > Serra; Serra Angel is 2/4; Serra Angel lacks Flying; to foe main; Serra Angel is 2/4; to main; Serra Angel is 4/4
+Mu Yanling, Sky Dancer; me field Mu Yanling, Sky Dancer; do [+2]; to foe main; to main; do [−3]; me tokens 1
+See Beyond; me hand See Beyond + Forest; do See ~ Forest; me hand 2; me lib 14
+Deadly Derision; foe field Hill Giant; do > Hill; foe grave Hill Giant; me tokens 1
+Soul Transfer; foe field Hill Giant; do > Exile > Hill; foe exile Hill Giant
+Soul Transfer; me field Bonesplitter + High Noon; foe field Hill Giant; me grave Serra Angel; do > Exile & Return > Hill > Serra; foe exile Hill Giant; me hand Serra Angel
+Golem's Heart; me field Golem's Heart; me hand Bonesplitter; do Bonesplitter ~ Yes; me life 21
+Rot Wolf; me field Rot Wolf; foe field Grizzly Bears; to foe main; clash ~ Yes; me hand 1
+Explosion of Riches; do ~ Yes; foe life 10; me hand 1; foe hand 1
+Call to the Grave; me field Call to the Grave + Walking Corpse; foe field Hill Giant; to foe main; foe grave Hill Giant; to main; me field Walking Corpse; me field Call to the Grave
+Call to the Grave; me field Call to the Grave; to end; me grave Call to the Grave
+Bitter Chill; foe field Hill Giant; me hand Bitter Chill + Disenchant; do Bitter > Hill; Hill Giant tapped; do Disenchant > Bitter ~ Yes; me hand 1
+Lavabrink Floodgates; me field Lavabrink Floodgates; foe field Hill Giant; to foe main; to main; to foe main; foe grave Hill Giant; me grave Lavabrink Floodgates
+Academy Wall; me field Academy Wall; me hand Shock*2 + Forest; do Shock > Bob ~ Yes ~ Forest; me grave Forest; me hand 2; do Shock > Bob; me hand 1
+Lodestone Bauble; me field Lodestone Bauble; me grave Forest*2; do {1} > Forest > Forest; me grave Forest 0; to foe main; me hand 1
+Abeyance; me field Prodigal Sorcerer; me hand Abeyance + Shock + Hill Giant; do Abeyance > Ann; cannot Shock; cannot Prodigal; do Hill; me field Hill Giant
+Regal Bloodlord; me field Regal Bloodlord; me hand Chaplain's Blessing; do Chaplain; to end; me tokens 1
+Karakyk Guardian; me field Karakyk Guardian; Karakyk Guardian has Hexproof; attack; Karakyk Guardian lacks Hexproof
+Ellyn Harbreeze, Busybody; me field Ellyn Harbreeze, Busybody; me hand Raise the Alarm; me lib Shock + Forest; do Raise; do {T} ~ Forest; me hand Forest; me lib 16
+Talus Paladin; me field Talus Paladin; me hand Kazandu Blademaster; do Kazandu ~ Yes; Talus Paladin has Lifelink; Talus Paladin is 3/4
+Teyo, Lightshield Expert; me field Hill Giant; do ~ Hill; Hill Giant is 4/4; Hill Giant has Hexproof
+Rolling Thunder; foe field Hill Giant; do > 4 > Hill & Bob > 3; foe grave Hill Giant; foe life 19
+Icefall Regent; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Warren Torchmaster; me field Warren Torchmaster; me hand Hill Giant; to combat ~ Yes ~ Warren ~ Warren; Warren Torchmaster is 1/1; Warren Torchmaster has Haste
+Gary Clone; me hand Gary Clone; do > Yes > Yes > No; me tokens 2
+Gary Clone; me field Gary Clone*2; attack; foe life 14
