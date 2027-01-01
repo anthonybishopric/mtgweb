@@ -563,9 +563,11 @@ func (g *Game) combatDamage(first bool) {
 			}
 		}
 	}
+	g.linked = []linked{}
 	for _, h := range hits {
 		g.damage(h.src, h.to, h.n, true)
 	}
+	g.linkUp()
 }
 
 // hits is how much combat damage a creature deals.

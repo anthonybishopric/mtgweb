@@ -325,6 +325,7 @@ func alsoOthers(a *Ability) bool {
 // runParts runs an item's effects from the given one on.
 func (g *Game) runParts(it *Item, from int) {
 	defer func(was int, now *Item, asking *rctx) { g.actor, g.now, g.asking = was, now, asking }(g.actor, g.now, g.asking)
+	mine, more := false, false // the damage of this part, and of more after it, is dealt at once
 	for i := from; i < len(it.Parts); i++ {
 		a := g.DB.Get(it.Def).Ability(it.Parts[i].Key)
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: it, part: i}
@@ -371,7 +372,7 @@ func (g *Game) runParts(it *Item, from int) {
 			ok := paid
 			if ok != a.P.is("UnlessSwitched") {
 				if w := a.P["UnlessResolveSubs"]; w == "WhenPaid" && !ok || w == "WhenNotPaid" && ok {
-					return // the rest of the chain depends on it
+					break // the rest of the chain depends on it
 				}
 				continue
 			}
@@ -379,7 +380,7 @@ func (g *Game) runParts(it *Item, from int) {
 				if e.run != nil {
 					e.run(g, rc, a)
 				}
-				return
+				break
 			}
 		}
 		if a.P.is("ForgetOtherTargets") {
@@ -387,6 +388,9 @@ func (g *Game) runParts(it *Item, from int) {
 		}
 		if a.P.is("RememberTargets") {
 			g.remember(rc, it.Parts[i].Targets...)
+		}
+		if g.linked == nil && (deals[a.API] || a.P.has("DamageMap")) {
+			g.linked, mine, more = []linked{}, true, deals[a.API] && a.P.has("DamageMap")
 		}
 		if e.run != nil {
 			if gathers[a.API] {
@@ -396,9 +400,22 @@ func (g *Game) runParts(it *Item, from int) {
 			}
 		}
 		g.touch()
+		if mine && (!more || a.API == "DamageResolve") {
+			g.linkUp()
+			mine = false
+		}
+		if g.linked == nil {
+			g.flush()
+		}
+	}
+	if mine {
+		g.linkUp()
 		g.flush()
 	}
 }
+
+// deals are the effects that deal damage.
+var deals = map[string]bool{"DealDamage": true, "DamageAll": true, "EachDamage": true, "Fight": true}
 
 // gathers are the effects that put what they put onto the battlefield there all
 // at once.

@@ -114,6 +114,8 @@ type Game struct {
 	excess   map[Ref]int   // damage beyond what was lethal, while an effect wants to know
 	dealt    int           // how much the last damage came to, after everything that changes it
 	sure     bool          // the damage being dealt cannot be prevented
+	incoming int           // 1 + the card that is entering: what it does to cards like it does not count for itself yet (614.12)
+	linked   []linked      // life to be gained by lifelink once everything that deals damage at once has; not nil meanwhile
 }
 
 type needAnswer struct{}
@@ -466,7 +468,7 @@ func (g *Game) guard() (stopped bool, err error) {
 	g.touch()
 	// A question breaks off whatever was going on, so nothing of it may be left.
 	g.leaving, g.before, g.batch, g.once, g.had, g.excess = nil, nil, nil, nil, nil, nil
-	g.declared = nil
+	g.declared, g.linked, g.incoming = nil, nil, 0
 	g.entering, g.origin, g.exhumed, g.found, g.cycling = 0, NoZone, false, false, false
 	g.step()
 	g.flush()

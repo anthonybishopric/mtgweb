@@ -13943,3 +13943,51 @@ Flailing Drake; me field Flailing Drake; foe field Serra Angel; clash; Serra Ang
 Viashino Grappler; me field Viashino Grappler; do {G}; Viashino Grappler has Trample
 Silkenfist Order; me field Silkenfist Order; foe field Wall of Stone; clash; Silkenfist Order untapped
 Bone Shaman; me field Bone Shaman; foe field Drudge Skeletons; do {B}; clash; foe grave Drudge Skeletons
+Herald of Anafenza; me field Herald of Anafenza; do {2}{W}; Herald of Anafenza tapped; Herald of Anafenza counters P1P1 1; me tokens 1; Warrior Token is 1/1
+Sidewinder Sliver; me field Sidewinder Sliver + Spear of Heliod; Sidewinder Sliver is 2/2
+Gray Merchant of Asphodel; me field Black Knight; do; me life 24; foe life 16
+Soul Summons; me lib Ornithopter; do; Ornithopter is 2/2; Ornithopter lacks Flying; do Turn; Ornithopter is 0/2; Ornithopter has Flying
+Soul Summons; me lib Plains; do; cannot Turn
+Soul Summons; me lib Dryad Arbor; do; cannot Turn
+Dark Depths; me field Dark Depths + Thespian's Stage; do {2}, > Dark Depths; me tokens 1; Marit Lage is 20/20
+Lightning Berserker; do (dash; do {R}; attack; foe life 18; to foe main; me hand Lightning Berserker
+Kalitas, Traitor of Ghet; me field Kalitas, Traitor of Ghet + Ajani's Pridemate; me hand Indestructibility + Chandra's Ignition; do Indestructibility > Ajani; do Chandra > Kalitas; Ajani's Pridemate counters P1P1 1; Ajani's Pridemate damage 3; foe life 17; me life 26
+Kalitas, Traitor of Ghet; me field Kalitas, Traitor of Ghet + Gisela, Blade of Goldnight + Ajani's Pridemate; me hand Chandra's Ignition; do Chandra > Kalitas; foe life 14
+Kalitas, Traitor of Ghet; me field Kalitas, Traitor of Ghet + Anointed Procession; foe field Raging Goblin; me hand Shock; do Shock > Raging; foe exile Raging Goblin; me tokens 2
+Kalitas, Traitor of Ghet; foe field Kalitas, Traitor of Ghet + Hill Giant; me field Grizzly Bears*2; me hand Wrath of God; do Wrath; me exile Grizzly Bears 2; foe grave Hill Giant; foe grave Kalitas, Traitor of Ghet; foe tokens 2
+Soulfire Grand Master; me field Soulfire Grand Master + Ajani's Pridemate; me hand Cone of Flame; foe field Hill Giant*2; do Cone > Bob > Hill Giant > Hill Giant; me life 26; Ajani's Pridemate counters P1P1 1
+Spirit en-Kor; me field Soulfire Grand Master + Ajani's Pridemate + Spirit en-Kor; foe field Runeclaw Bear; me hand Shock; do {0} > Ajani; do Shock > Spirit; Spirit en-Kor damage 1; me life 22; Ajani's Pridemate counters P1P1 1; Ajani's Pridemate damage 1
+Teysa Karlov; me field Teysa Karlov + Xathrid Necromancer; me hand Wrath of God; do Wrath; me tokens 4
+Teysa Karlov; me field Teysa Karlov + The Gitrog Monster + Dryad Arbor; me hand Armageddon; do Armageddon; me hand 2
+Teysa Karlov; me field Teysa Karlov + The Gitrog Monster + Dryad Arbor; me hand Wrath of God + Indestructibility; do Indestructibility > Teysa; do Wrath; me hand 0
+Teysa Karlov; me field Teysa Karlov + The Gitrog Monster + Dryad Arbor; me hand Wrath of God + Indestructibility; do Indestructibility > The Gitrog; do Wrath; me hand 1
+Necrotic Ooze; me field Necrotic Ooze; me grave Basking Rootwalla; do {1}{G}; Necrotic Ooze is 6/5; cannot {1}{G}
+Act of Treason; foe field Serra Angel; me hand Act of Treason + Path to Exile; do Act > Serra; do Path > Serra; foe exile Serra Angel; foe lib 15; me lib 15
+Eternal Skylord; me field Woodland Champion; do; Woodland Champion is 3/3; me tokens 1
+Ever After; me field Wayward Servant; me grave Raging Goblin*2; do > Raging & Raging; me life 22; foe life 18
+Grumgully, the Generous; me field Grumgully, the Generous; me hand Mowu, Loyal Companion; do Mowu; Mowu, Loyal Companion counters P1P1 2
+Grumgully, the Generous; me field Grumgully, the Generous; me hand Corpsejack Menace; do Corpsejack; Corpsejack Menace counters P1P1 1
+Mage's Guile; me field Bear Cub; foe hand Annihilate; to foe main; rich; foe push Annihilate > Bear; wait; do > Bear ~ No; wait; me field Bear Cub; foe hand 1
+Mind Control; foe field Bear Cub; me hand Mind Control; do Mind > Bear; me field Bear Cub; foe field Bear Cub 0
+Confiscate; me hand Mind Control + Confiscate; foe field Bear Cub; do Mind > Bear; do Confiscate > Mind; me field Bear Cub
+Jin-Gitaxias, Core Augur; me field Jin-Gitaxias, Core Augur + Gnat Miser; foe hand Shock*3; to foe main; to foe end; to main; foe hand 0
+As Foretold; me field As Foretold; foe hand Lightning Bolt; cannot Lightning
+Conspiracy Unraveler; me field Conspiracy Unraveler; me grave Lightning Bolt*5; cannot Lightning
+Yavimaya, Cradle of Growth; me field Roiling Canopy; me grave Wastes + Yavimaya, Cradle of Growth; me hand Splendid Reclamation; do Splendid; me field Wastes
+Glacial Fortress; me grave Glacial Fortress + Island; me hand Splendid Reclamation; do Splendid; Glacial Fortress tapped; Island tapped
+Nomads en-Kor; me field Nomads en-Kor + Hill Giant; me hand Lightning Bolt; do {0} > Nomads; do Lightning > Nomads; me grave Nomads en-Kor
+Deflection; me field Grizzly Bears; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do > Shock ~ Yes ~ Bob; wait; me life 20; foe life 18
+Annex; foe field Forest; do > Forest; me field Forest
+Doomed Traveler; me field Doomed Traveler; me hand Ultima; do Ultima; me grave Doomed Traveler; me tokens 0
+Opt; me field Hive Mind; me lib Forest; do ~ No; me hand 1; foe hand 1
+Thespian's Stage; me field Thespian's Stage; rich; do {2} > Thespian; me field Thespian's Stage
+Teysa Karlov; me field Teysa Karlov + Xathrid Necromancer; me hand Teysa Karlov; do ~ Teysa; me tokens 3
+Creakwood Liege; me field Creakwood Liege*2; Creakwood Liege is 4/4
+Spark Double; me hand Spark Double + Gideon Blackblade; do Gideon; do Spark ~ Yes ~ Gideon; me field Gideon Blackblade; Spark Double counters LOYALTY 5; Spark Double counters P1P1 1
+Leyline of Punishment; me field Leyline of Punishment + Phyrexian Hydra; me hand Pyroclasm; do Pyroclasm; Phyrexian Hydra damage 2; Phyrexian Hydra is 7/7
+Life and Limb; me field Life and Limb + Breeding Pool + Blood Moon; Breeding Pool is Mountain; Breeding Pool is 0/0
+Life and Limb; me field Life and Limb + Breeding Pool; Breeding Pool is 1/1; Breeding Pool is green
+Dark Depths; me grave Dark Depths + Solemnity; me hand Open the Vaults + Splendid Reclamation; do Splendid; Dark Depths counters ICE 10
+Gisela, Blade of Goldnight; me field Gisela, Blade of Goldnight; me hand Shock; do Shock > Bob; foe life 16
+Worldspine Wurm; me field Worldspine Wurm; me hand Murder; do Murder > Worldspine; me tokens 3; me grave Worldspine Wurm 0; me lib 16
+Opt; foe field Hive Mind; me hand Opt; me lib Forest; do Opt ~ No; me hand 1; foe hand 1

@@ -525,18 +525,30 @@ func (g *Game) flush() {
 	}
 }
 
+// anywhere reports whether a trigger is about cards that are put into a zone
+// "from anywhere", which never looks back at the battlefield (603.6c).
+func anywhere(t *Trigger) bool {
+	to := t.P.or("Destination", "Any")
+	return strings.HasPrefix(t.Mode, "ChangesZone") && t.P.or("Origin", "Any") == "Any" && to != "Any" && to != "Battlefield"
+}
+
 // trigger finds the abilities that trigger on an event.
 func (g *Game) trigger(e Event) {
 	s := g.S
 	if kept[e.Mode] && len(s.Past) < 600 {
 		s.Past = append(s.Past, e)
 	}
-	seen := map[int]bool{}
+	seen, left := map[int]bool{}, map[int]bool{}
 	check := func(r Ref, last bool, zone string) {
-		if seen[r.I] {
+		again := e.From == Battlefield && !last && left[r.I] // it has been asked as it was
+		if seen[r.I] && !again {
 			return
 		}
-		seen[r.I] = true
+		if seen[r.I] = true; last {
+			left[r.I] = true
+		} else {
+			delete(left, r.I)
+		}
 		c := &s.Cards[r.I]
 		ch, ctrl := g.Chars(r.I), c.Ctrl
 		if last {
@@ -551,7 +563,7 @@ func (g *Game) trigger(e Event) {
 			}
 		}
 		for _, t := range ts {
-			if t.Mode != e.Mode {
+			if t.Mode != e.Mode || (last || again) && anywhere(t) == last { // what left with it is not seen arriving in the graveyard
 				continue
 			}
 			if zs, ok := t.P["TriggerZones"]; ok {
@@ -923,11 +935,14 @@ func (g *Game) replacements(e *Event, used map[string]bool) (out []foundRepl) {
 		}
 	}
 	from := func(id int) {
-		ch := g.Chars(id)
+		ch, own := g.Chars(id), g.incoming == id+1 && e.Card != nil && e.Card.I == id
 		if len(ch.Extra) == 0 && len(g.DB.Get(ch.Def).Replace) == 0 {
 			return
 		}
 		for _, r := range g.repls(ch) {
+			if own && !strings.Contains(r.P["ValidCard"], "Self") {
+				continue
+			}
 			if z, ok := r.P["ActiveZones"]; zoneIn(z, s.Cards[id].Zone) || !ok && (s.Cards[id].Zone == Battlefield || e.Card != nil && e.Card.I == id) {
 				try(r, rctx{src: g.ref(id), you: s.Cards[id].Ctrl, def: r.Def}, nil)
 			}
@@ -1548,6 +1563,9 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 	c.Tapped = o.tapped || g.Chars(id).Has(EntersTapped)
 	// "Enters with", "enters tapped" and "as this enters" replace the event, so
 	// they happen before any trigger looks.
+	here := g.incoming
+	g.incoming = id + 1
+	defer func() { g.incoming = here }()
 	for _, k := range sortedKeys(o.counters) {
 		g.addCounters(id, k, o.counters[k])
 	}
@@ -2291,7 +2309,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		g.touch()
 	}
 	if sc.Has(Lifelink) {
-		g.gainLife(g.ctrlLast(src), n)
+		g.link(src, n)
 	}
 	e.N = n
 	g.fire(e)
@@ -2306,6 +2324,38 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		g.excess[to] = v + excess
 	}
 	return
+}
+
+// linked is life that somebody gains for what a source with lifelink has dealt.
+type linked struct {
+	src   Ref
+	by, n int
+}
+
+// link has the controller of a source with lifelink gain life: once for all it
+// deals at the same time.
+func (g *Game) link(src Ref, n int) {
+	by := g.ctrlLast(src)
+	if g.linked == nil {
+		g.gainLife(by, n)
+		return
+	}
+	for i := range g.linked {
+		if l := &g.linked[i]; l.src == src && l.by == by {
+			l.n += n
+			return
+		}
+	}
+	g.linked = append(g.linked, linked{src, by, n})
+}
+
+// linkUp ends what deals damage at once.
+func (g *Game) linkUp() {
+	l := g.linked
+	g.linked = nil
+	for _, x := range l {
+		g.gainLife(x.by, x.n)
+	}
 }
 
 // room is how much damage a source can deal to a permanent before it is more than lethal.
