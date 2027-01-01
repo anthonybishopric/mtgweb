@@ -15749,3 +15749,87 @@ Revered Unicorn; me field Revered Unicorn + Plains*3; to foe main; to main ~ Yes
 O-Naginata; me field O-Naginata + Hill Giant; me hand Weakness; do Equip > Hill; Hill Giant is 6/3; Hill Giant has Trample; do Weakness > Hill; Hill Giant is 4/2
 Gate Smasher; me field Gate Smasher + Siege Mastodon; me hand Weakness*2; do Equip > Siege; do Weakness > Siege; Siege Mastodon is 4/4; do Weakness > Siege; Siege Mastodon is -1/3
 Anti-Magic Aura; me field Hill Giant; me hand Anti-Magic Aura + Holy Strength; do Holy > Hill; do Anti-Magic > Hill; me grave Holy Strength; Hill Giant is 3/3
+Sword of the Ages; me field Sword of the Ages + Hill Giant + Craw Wurm; do {T} > 2 > Bob ~ Hill ~ Craw; foe life 11; me exile Sword of the Ages; me exile Hill Giant; me exile Craw Wurm
+Common Goal; me field Hill Giant + Grizzly Bears; foe field Craw Wurm; do > Hill & Grizzly > Craw; foe grave Craw Wurm; Hill Giant damage 0
+Fire Urchin; me field Fire Urchin; me hand Shock; do Shock > Bob; Fire Urchin is 2/3
+Blitz Leech; foe field Rampaging Monument; do ~ Rampaging; foe grave Rampaging Monument
+Blitz Leech; foe field Hill Giant; do ~ Hill; Hill Giant is 1/1
+Vedalken Anatomist; me field Vedalken Anatomist; foe field Hill Giant; do {2}{U} > Hill ~ Tap; Hill Giant is 2/2
+Thelonite Druid; me field Thelonite Druid + Forest*2 + Soul Warden; do {1}{G} ~ Soul; Forest is 2/3; Forest is Land; attack; foe life 16
+Sky Theater Strix; me field Sky Theater Strix; me hand Opt; do Opt; Sky Theater Strix is 2/2
+Symmetry Sage; me field Symmetry Sage + Craw Wurm; me hand Shock*2; do Shock > Bob ~ Symmetry; Symmetry Sage is 2/2; do Shock > Bob ~ Craw; Craw Wurm is 2/4
+Savage Offensive; me field Hill Giant; do > Yes; Hill Giant is 4/4; Hill Giant has First Strike
+Savage Offensive; me field Hill Giant; do > No; Hill Giant is 3/3; Hill Giant has First Strike
+Shape Stealer; me field Shape Stealer; foe field Craw Wurm; clash; me grave Shape Stealer; foe grave Craw Wurm
+Sages of the Anima; me field Sages of the Anima; me hand Divination; me lib Hill Giant + Shock + Forest + Craw Wurm + Grizzly Bears + Island; do Divination; me hand 3; me hand Hill Giant; me hand Craw Wurm; me lib 18
+Expedition Champion; me field Expedition Champion; Expedition Champion is 2/3
+Expedition Champion; me field Expedition Champion + Ahn-Crop Champion; Expedition Champion is 4/3
+Bioplasm; me field Bioplasm; me lib Craw Wurm; attack; Bioplasm is 10/8; foe life 10; me exile Craw Wurm
+Bioplasm; me field Bioplasm; me lib Shock; attack; foe life 16
+Wildwood Tracker; me field Wildwood Tracker + Hill Giant; attack ~ Wildwood; foe life 15
+Wildwood Tracker; me field Wildwood Tracker; attack; foe life 19
+Zenith Seeker; me field Zenith Seeker + Hill Giant; me hand Solar Blast; do Solar Blast: Cycling ~ Hill ~ No; Hill Giant has Flying
+Auriok Replica; me field Auriok Replica; me hand Shock*2; foe field Mons's Goblin Raiders; to foe main; wait; rich; do {W} ~ Mons; attack; me life 20
+Inquisitor's Ox; me field Inquisitor's Ox; me grave Forest + Shock + Hill Giant + Glorious Anthem; Inquisitor's Ox is 3/5; attack; Inquisitor's Ox untapped; foe life 17
+Eye of Singularity; me field Hill Giant*2 + Forest*2 + Craw Wurm; do; me grave Hill Giant 2; me field Forest 2; me field Craw Wurm
+Eye of Singularity; me field Eye of Singularity + Hill Giant; me hand Hill Giant; do Hill; me field Hill Giant; me grave Hill Giant
+Charge of the Forever-Beast; me hand Charge of the Forever-Beast + Craw Wurm; foe field Siege Mastodon; do > Siege ~ Craw; foe grave Siege Mastodon; me hand Craw Wurm
+Charge of the Forever-Beast; foe field Siege Mastodon; cannot Charge
+Unstable Shapeshifter; me field Unstable Shapeshifter; me hand Hill Giant + Craw Wurm; do Hill; Unstable Shapeshifter is 3/3; do Craw; Unstable Shapeshifter is 6/4
+Cleaving Skyrider; do > Yes ~ Bob; foe life 20; me field Cleaving Skyrider
+Erdwal Ripper; do; attack; foe life 18; Erdwal Ripper is 3/2
+Goldenhide Ox; foe field Soul Warden; me field Goldenhide Ox; me hand Glorious Anthem; do Glorious ~ Goldenhide; attack; foe grave Soul Warden; foe life 20
+Fencer's Magemark; me field Hill Giant + Soul Warden; do > Hill; Hill Giant is 4/4; Hill Giant has First Strike; Soul Warden is 1/1
+Brine Seer; poor; me field Brine Seer + Island*4; me hand Shock + Opt + Divination; foe field Mountain; foe hand Shock; to foe upkeep; to foe main; rich; foe push Shock > Bob; wait; cannot {X}
+Archdemon of Unx; me field Archdemon of Unx + Hill Giant; to foe main; to main ~ Hill; me grave Hill Giant; me tokens 1
+Archdemon of Unx; me field Archdemon of Unx; to foe main; to main; me grave Archdemon of Unx; me tokens 1
+Kor Hookmaster; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Riddleform; me field Riddleform; me hand Shock; do Shock > Bob ~ Yes; Riddleform is 3/3; Riddleform has Flying; attack; foe life 15
+Sarkhan's Dragonfire; me lib Shivan Dragon + Forest; do > Bob ~ Shivan; foe life 17; me hand Shivan Dragon; me lib 16
+Fell Shepherd; me field Fell Shepherd + Hill Giant; foe field Ogre Resister; do {B} > Ogre ~ Hill; Ogre Resister is 2/1; attack ~ Yes; foe life 12; me hand Hill Giant
+Bite Down on Crime; me field Hill Giant; me grave Craw Wurm; foe field Craw Wurm; do > Yes > Hill > Craw ~ Craw; Hill Giant is 5/3; foe grave Craw Wurm; me exile Craw Wurm
+Bite Down on Crime; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; foe grave Craw Wurm
+Reduce to Ashes; foe field Craw Wurm; do > Craw; foe exile Craw Wurm
+Corrupted Roots; foe field Forest + Mountain; me field Icy Manipulator; cannot Corrupted > Mountain; do > Forest; do Icy Manipulator: > Forest; foe life 18
+Devout Lightcaster; foe field Vampire Nighthawk; do ~ Vampire; foe exile Vampire Nighthawk
+Furious Assault; me field Furious Assault; me hand Hill Giant + Shock; do Hill ~ Bob; foe life 19; do Shock > Bob; foe life 17
+Glarewielder; foe field Hill Giant; do (evoke ~ Hill; me grave Glarewielder; foe field Hill Giant
+Glarewielder; foe field Hill Giant + Ogre Resister; do ~ Hill ~ Ogre; attack ~ Hill ~ Ogre; foe life 17
+Rivalry; me field Rivalry + Forest; to foe main; to main; me life 18; foe life 20
+Rivalry; me field Rivalry + Forest; foe field Forest; to foe main; to main; me life 20
+Swift Kick; me field Hill Giant; foe field Ogre Resister; do > Hill > Ogre; foe grave Ogre Resister; me grave Hill Giant
+Wasp of the Bitter End; me field Wasp of the Bitter End; foe field Hill Giant; me hand Nicol Bolas, Planeswalker + Shock; do Nicol ~ Yes ~ Hill; me grave Wasp of the Bitter End; foe grave Hill Giant
+Pigment Storm; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 18
+Frilled Sea Serpent; me field Frilled Sea Serpent; foe field Hill Giant; do {5}; attack ~ Hill; foe life 16
+Exert Influence; foe field Craw Wurm; do > Craw; foe field Craw Wurm
+Exert Influence; foe field Hill Giant; do > Hill; me field Hill Giant
+Exert Influence; poor; me field Island*5; foe field Grizzly Bears; do > Grizzly; foe field Grizzly Bears
+Tandem Tactics; me field Hill Giant + Soul Warden; do > Hill & Soul; Hill Giant is 4/5; Soul Warden is 2/3; me life 22
+Slag Fiend; me field Slag Fiend; me grave Ornithopter; foe grave Gilded Lotus; Slag Fiend is 2/2
+Furnace Gremlin; me field Furnace Gremlin; me hand Shock; do {1}{R}; do Shock > Furnace; me tokens 1; Incubator Token counters P1P1 2
+Harrier Griffin; me field Harrier Griffin; foe field Hill Giant; to foe main; to main ~ Hill; Hill Giant tapped
+Separatist Voidmage; foe field Hill Giant; do ~ Yes ~ Hill; foe hand Hill Giant
+Animate Artifact; me field Gilded Lotus; do > Gilded; Gilded Lotus is 5/5; Gilded Lotus is Creature
+Animate Artifact; me field Ornithopter; do > Ornithopter; Ornithopter is 0/2
+Void Stalker; me field Void Stalker; foe field Hill Giant; do {2}{U} > Hill; me field 0; foe field 0; me lib 16; foe lib 16
+Protection of the Hekma; foe field Protection of the Hekma; me hand Shock; do Shock > Bob; foe life 19
+Alabaster Dragon; me field Alabaster Dragon; me hand Murder; do Murder > Alabaster; me lib 16; me grave Alabaster Dragon 0
+Renowned Weaver; me field Renowned Weaver; do {1}{G}; me tokens 1; Spider Token is 1/3; Spider Token is Enchantment; Spider Token has Reach
+Heretic's Punishment; me field Heretic's Punishment; me lib Craw Wurm + Shock + Forest; do {3}{R} > Bob; foe life 14; me grave Craw Wurm
+Barishi; me field Barishi; me grave Hill Giant + Shock; me hand Murder; do Murder > Barishi; me exile Barishi; me lib 16; me grave Shock
+Cetacean Ops; me field Cetacean Ops; me hand Shock; do Shock > Bob; Cetacean Ops is 4/4
+Loxodon Sergeant; me field Hill Giant; do; Hill Giant has Vigilance; attack; Hill Giant untapped
+Anthroplasm; do; Anthroplasm is 2/2; to foe main; to main; rich; do {X} > 5; Anthroplasm is 5/5
+Festive Funeral; me grave Shock*3; foe field Craw Wurm; do > Craw; Craw Wurm is 3/1
+Giant Shark; do; me grave Giant Shark
+Giant Shark; me field Giant Shark + Island; attack; foe life 20
+Giant Shark; me field Giant Shark + Island; foe field Island + Craw Wurm; me hand Shock; do Shock > Craw; clash; foe grave Craw Wurm; foe life 16
+Genju of the Fields; me field Plains; me hand Genju of the Fields + Stone Rain; do Genju > Plains; do {2}; Plains is 2/5; attack; foe life 18; me life 22; do Stone > Plains ~ Yes; me hand Genju of the Fields
+Tamanoa; me field Tamanoa; me hand Shock; do Shock > Bob; me life 22; attack; me life 22; foe life 16
+Lust for War; foe field Hill Giant; do > Hill; to foe main; attack; foe life 17; me life 17
+Fervent Paincaster; me field Fervent Paincaster; foe field Soul Warden; do exert > Soul; foe grave Soul Warden; to foe main; to main; Fervent Paincaster tapped
+Fervent Paincaster; me field Fervent Paincaster; do {T} > Bob; foe life 19; to foe main; to main; Fervent Paincaster untapped
+Commander Raffi Musiker; foe grave Shock; do ~ xile ~ Shock; foe exile Shock; me life 22
+Commander Raffi Musiker; do ~ nvestigate; me tokens 1; me life 18
+Blood Age General; me field Blood Age General; do {T}; Blood Age General is 2/2
+Murk Strider; me hand Murk Strider + Swords to Plowshares; foe field Hill Giant + Soul Warden; do Swords > Soul; do Murk ~ Yes ~ Hill ~ Soul; foe grave Soul Warden; foe hand Hill Giant
