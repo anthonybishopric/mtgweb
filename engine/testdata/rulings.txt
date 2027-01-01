@@ -9988,3 +9988,94 @@ Rekindling Phoenix; me field Rekindling Phoenix; me hand Murder; do Murder > Rek
 Timber Paladin; me field Timber Paladin; me hand Crab Umbra*3; do Crab > Timber; Timber Paladin is 3/3; do Crab > Timber; Timber Paladin is 5/5; Timber Paladin has Vigilance; do Crab > Timber; Timber Paladin is 10/10; Timber Paladin has Trample
 Return from Extinction; me grave Hill Giant + Stone Giant + Soul Warden; do > share > Hill > Stone; me hand Hill Giant; me hand Stone Giant
 Tomik, Orzhov Lawmage; me field Tomik, Orzhov Lawmage + Herald of Ilharg; me hand Hill Giant; do Hill; do {T} > Herald; Herald of Ilharg has Flying
+Orchard Warden; me field Orchard Warden; me hand Bosk Banneret + Hill Giant; do Bosk ~ Yes; me life 23; do Hill; me life 23
+Ox Drover; me hand Ox Drover; do ~ Bob; foe tokens 1; me hand 1; to foe main; to main; clash; foe life 16; foe tokens 2; me hand 3
+Thunderous Snapper; me field Thunderous Snapper; me hand Lava Axe + Shock; do Lava > Bob; me hand 2; do Shock > Bob; me hand 1
+Spirit of Resilience; me field Spirit of Resilience; me hand Raise Dead; me grave Serra Angel + Forest; do Raise > Serra ~ Yes ~ Serra; Spirit of Resilience is 5/5; to foe main; Spirit of Resilience is 3/3
+The Antiquities War; me lib Forest*4 + Bonesplitter; me field Ornithopter; do ~ Bonesplitter; me hand Bonesplitter; to foe main; to main; to foe main; to main; Ornithopter is 5/5; to foe main; Ornithopter is 0/2
+Worm Harvest; me grave Worm Harvest + Forest; me hand Forest; do Worm; me tokens 2; me grave Worm Harvest
+Eccentric Apprentice; me hand Eccentric Apprentice; do ~ Mad; me life 21
+Grisly Spectacle; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe grave Darksteel Relic 3
+Fiery Annihilation; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Brightmare; foe field Serra Angel; do ~ Serra; Serra Angel tapped; me life 24
+Zephyrim; do > Yes > Yes > No; me tokens 2
+Promise of Bunrei; me field Promise of Bunrei + Hill Giant + Soul Warden; me hand Wrath of God; do Wrath; me tokens 4; me grave Promise of Bunrei
+Flourishing Bloom-Kin; me field Forest*3; me hand Flourishing Bloom-Kin; me lib Forest*2; do (face; do Turn ~ Forest ~ Forest; me field Forest 4; me hand Forest 1; Flourishing Bloom-Kin is 4/4
+Lidless Gaze; me lib Hill Giant; foe lib Lava Axe; do; do Lava > Bob; foe life 15; to foe main; to main; rich; do Hill; me field Hill Giant
+Underfoot Underdogs; me field Underfoot Underdogs; me field Soul Warden; foe field Hill Giant; do {1} > Soul; clash; foe life 19
+Underfoot Underdogs; do; me tokens 1
+Zabaz, the Glimmerwasp; me field Ornithopter; me hand Zabaz, the Glimmerwasp + Arcbound Worker; do Zabaz; do Arcbound; do {R} > Arcbound ~ Yes ~ Ornithopter; Ornithopter is 2/4; do {W}; Zabaz, the Glimmerwasp has Flying
+Goldnight Castigator; me field Goldnight Castigator; foe field Hill Giant; me hand Shock; do Shock > Goldnight; Goldnight Castigator damage 4; to foe main; attack; me life 14
+Stormbeacon Blade; me field Stormbeacon Blade + Hill Giant*2 + Soul Warden; do Equip > Hill; Hill Giant is 6/3; attack; me hand 1; foe life 10
+Stormbeacon Blade; me field Stormbeacon Blade + Hill Giant*2; do Equip > Hill; attack; me hand 0
+Edgar's Awakening; me grave Hill Giant; do > Hill; me field Hill Giant
+Edgar's Awakening; me grave Hill Giant; me hand Edgar's Awakening + Faithless Looting; do Faithless ~ Edgar ~ Darksteel ~ Yes ~ Hill; me hand Hill Giant
+Walltop Sentries; me field Walltop Sentries; me hand Murder; do Murder > Walltop; me life 20
+Inspiring Paladin; me field Inspiring Paladin + Herald of Ilharg; me hand Hill Giant; do Hill; Inspiring Paladin has First Strike; Herald of Ilharg has First Strike; to foe main; Inspiring Paladin lacks First Strike; Herald of Ilharg lacks First Strike
+Vantress Gargoyle; me field Vantress Gargoyle; do {T}; me grave 0; foe grave Darksteel Relic 1
+Vantress Gargoyle; me field Vantress Gargoyle; attack; foe life 20
+Vantress Gargoyle; me field Vantress Gargoyle; foe grave Forest*7; attack; foe life 15
+Amareth, the Lustrous; me field Amareth, the Lustrous; me lib Hill Giant; me hand Soul Warden; do Soul ~ Hill; me hand Hill Giant
+Amareth, the Lustrous; me field Amareth, the Lustrous; me lib Forest; me hand Soul Warden; do Soul ~ Yes; me hand 0
+Ascendant Spirit; me field Ascendant Spirit + Snow-Covered Island*9; do {S}{S}: ; Ascendant Spirit is 2/3; do {S}{S}{S}: ; Ascendant Spirit is 4/4; Ascendant Spirit has Flying; do {S}{S}{S}{S}: ; Ascendant Spirit is 6/6; attack; foe life 14; me hand 1
+Duelist's Flame; me field Hill Giant; cannot Duelist's Flame > 2 > Hill
+Molten Man, Inferno Incarnate; me field Mountain; me lib Mountain; me hand Molten Man, Inferno Incarnate + Murder; do Molten; Molten Man, Inferno Incarnate is 2/2; do Murder > Molten ~ Mountain; me field Mountain 1
+Lobber Crew; me field Lobber Crew; me hand Watchwolf; do {T}; foe life 19; Lobber Crew tapped; do Watchwolf; Lobber Crew untapped
+Drana, Kalastria Bloodchief; me field Drana, Kalastria Bloodchief; foe field Hill Giant; do {X} > 4 > Hill; foe grave Hill Giant; Drana, Kalastria Bloodchief is 8/4; do {X} > 3 > Drana; Drana, Kalastria Bloodchief is 11/1
+Heartwarming Redemption; me hand Heartwarming Redemption + Shock*2; do; me hand 3; me life 23; me grave Shock 2
+Loaming Shaman; foe grave Shock + Hill Giant + Forest; do ~ Bob ~ Shock ~ Hill; foe grave Shock 0; foe grave Hill Giant 0; foe grave Forest 1; foe lib 17
+Djeru, With Eyes Open; me lib Forest + Ajani Goldmane; do ~ Yes ~ Ajani; me hand Ajani Goldmane
+Djeru, With Eyes Open; me field Djeru, With Eyes Open + Ajani Goldmane; me hand Shock; do Shock > Ajani; Ajani Goldmane counters LOYALTY 3
+Gilt-Leaf Archdruid; me field Gilt-Leaf Archdruid*7; foe field Forest*2; do Tap > Bob; me field Forest 2; Gilt-Leaf Archdruid tapped
+Gilt-Leaf Archdruid; me field Gilt-Leaf Archdruid; me hand Llanowar Elves + Hill Giant; do Llanowar ~ Yes; me hand 2; do Hill ~ Yes; me hand 1
+Cut of the Profits; me field Hill Giant; do Cut > Yes > 2 ~ Hill; me hand 4; me life 16; me grave Hill Giant
+Cut of the Profits; do Cut > 3; me hand 3; me life 17
+Serum Sovereign; me field Serum Sovereign; me hand Shock + Hill Giant; do Shock > Bob; Serum Sovereign counters OIL 1; do Hill; Serum Sovereign counters OIL 1; do {U}; me hand 1; cannot {U}
+Repeal; foe field Hill Giant; do > 4 > Hill; foe hand Hill Giant; me hand 1
+Repeal; foe field Hill Giant; cannot Repeal > 3 > Hill
+Dueling Grounds; me field Dueling Grounds + Hill Giant; attack; foe life 17
+Dominus of Fealty; me field Dominus of Fealty; foe field Hill Giant; to foe main; to main ~ Hill ~ Yes; me field Hill Giant; Hill Giant has Haste; to foe main; foe field Hill Giant
+Alexi's Cloak; me field Hill Giant; me hand Alexi's Cloak + Shock; do Alexi > Hill; Hill Giant has Shroud; cannot Shock > Hill
+Ecological Appreciation; me lib Soul Warden + Grizzly Bears; me grave Llanowar Elves + Raging Goblin; do > 2 ~ Soul ~ Grizzly ~ Llanowar ~ Raging; me exile Ecological Appreciation
+Dovescape; me field Dovescape; me hand Lava Axe + Hill Giant; do Lava > Bob; foe life 20; me tokens 5; me grave Lava Axe; do Hill; me field Hill Giant; me tokens 5
+Corporeal Projection; me field Hill Giant; do Corporeal > Hill; attack; foe life 17; me tokens 0
+Witch-king, Sky Scourge; me field Witch-king, Sky Scourge; me lib Shock*5; attack; me exile Shock 5; do Shock > Bob; foe life 13
+Witch-king, Sky Scourge; me field Witch-king, Sky Scourge; me hand Murder*2; do Murder > Witch; Witch-king, Sky Scourge is 6/6; do Murder > Witch; me grave Witch-king, Sky Scourge
+Forum Filibuster; me field Forum Filibuster; me grave Bonesplitter; to foe main; to main ~ Bonesplitter; me tokens 1; Inkling Token is 4/1
+Research the Deep; me lib Hill Giant + Forest; do; me hand Forest; me hand Research the Deep
+Research the Deep; foe lib Hill Giant; do; me hand 1; me grave Research the Deep
+Eyes Everywhere; me field Eyes Everywhere; foe field Serra Angel; do {5}{U} > Serra; me field Serra Angel; foe field Eyes Everywhere
+Genesis Device; me lib Forest*3 + Island*2; do ~ Forest; me field Forest; to foe main; to main; rich; do {3}{G}{G} ~ Forest ~ Island; me field Forest 1; me grave Forest 1; me grave Genesis Device
+Deathgorge Scavenger; foe grave Hill Giant + Shock; do ~ Hill ~ Yes; me life 22; foe exile Hill Giant; Deathgorge Scavenger is 3/2
+Deathgorge Scavenger; me field Deathgorge Scavenger; foe grave Shock; attack ~ Shock ~ Yes; foe life 16
+Rockslide Sorcerer; me field Rockslide Sorcerer; me hand Shock + Prodigal Sorcerer + Hill Giant; do Shock > Bob ~ Bob; foe life 17; do Prodigal ~ Bob; foe life 16; do Hill; foe life 16
+Windrider Wizard; me field Windrider Wizard; me hand Shock + Forest; do Shock > Bob ~ Yes ~ Forest; me grave Forest; me hand 1
+Back for More; me grave Serra Angel; foe field Hill Giant; do > Serra ~ Hill; me field Serra Angel; Serra Angel damage 3; foe grave Hill Giant
+The Great Aurora; me field Hill Giant*3; foe field Forest; me hand The Great Aurora + Shock; do; me field 0; me hand 4; foe hand 1; me exile The Great Aurora
+Overwhelmed Apprentice; do; foe grave Darksteel Relic 2
+Carnival of Souls; me field Carnival of Souls; me hand Soul Warden; do Soul W; me life 19
+Fresh Meat; me field Hill Giant*2; foe field Serra Angel; me hand Fresh Meat + Wrath of God; do Wrath; do Fresh; me tokens 2
+Disciple of Griselbrand; me field Disciple of Griselbrand + Serra Angel; do {1} ~ Serra; me life 24
+Footbottom Feast; me grave Hill Giant + Serra Angel; do > Hill & Serra; me hand 1; me lib 16
+Footbottom Feast; do; me hand 1
+Deeproot Wayfinder; me field Deeproot Wayfinder; me lib Forest; attack ~ Forest ~ Yes; foe life 18; me field Forest; Forest tapped
+Crow of Dark Tidings; me hand Crow of Dark Tidings + Murder; do Crow; me grave Darksteel Relic 2; do Murder > Crow; me grave Darksteel Relic 4
+Flowerfoot Swordmaster; do > Yes; me tokens 1
+Flowerfoot Swordmaster; me field Flowerfoot Swordmaster; me hand Alexi's Cloak; do Alexi > Flowerfoot; Flowerfoot Swordmaster is 2/2
+Uldaros Theorix; me grave Shock + Lava Axe + Grizzly Bears; do ~ Shock ~ Grizzly ~ Bob; me exile Shock; me exile Grizzly Bears; foe life 18; me tokens 1
+Dark Apostle; me field Dark Apostle; me hand Lava Axe; me lib Forest + Shock + Forest; do {3}; do Lava > Bob ~ Yes ~ Bob; foe life 13
+Rubble Rouser; me hand Rubble Rouser + Forest; do Rubble ~ Yes ~ Forest; me hand 1; me grave Forest
+Rubble Rouser; me field Rubble Rouser; me grave Forest; do {T} ~ Forest; foe life 19; me exile Forest
+Monstrous Onslaught; me field Serra Angel; foe field Hill Giant + Soul Warden; do > Hill & Soul ~ 3; foe grave Soul Warden; foe grave Hill Giant
+Dream Halls; poor; me field Dream Halls; me hand Lava Axe + Shock; do Lava > Bob ~ Shock; foe life 15; me grave Shock
+Invincible Hymn; do; me life 15
+Corpse Harvester; me field Corpse Harvester + Soul Warden; me lib Swamp + Walking Corpse; do {1}{B} ~ Soul ~ Walking ~ Swamp; me hand Swamp; me hand Walking Corpse; me grave Soul Warden
+Spitemare; me field Spitemare; me hand Flame Slash; do Flame > Spitemare ~ Bob; foe life 16
+Wall of Mulch; me field Wall of Mulch; do {G}; me hand 1; me grave Wall of Mulch
+Ascendant Evincar; me field Ascendant Evincar + Typhoid Rats; foe field Soul Warden + Hill Giant + Typhoid Rats; foe grave Soul Warden; Typhoid Rats is 2/2; Hill Giant is 2/2; Ascendant Evincar is 3/3
+Atmospheric Greenhouse; me field Hill Giant + Serra Angel; do; Hill Giant is 4/4; do tation ~ Hill; do tation ~ Serra; Atmospheric Greenhouse counters CHARGE 9; Atmospheric Greenhouse is Creature
+Ashling the Pilgrim; me field Ashling the Pilgrim + Serra Angel; do {1}{R}; do {1}{R}; Ashling the Pilgrim is 3/3; do {1}{R}; foe life 17; me life 17; me grave Ashling the Pilgrim; Serra Angel damage 3
+Armed with Proof; me field Hill Giant; do; me tokens 2; do Equip > Hill; Hill Giant is 5/3; do acrifice; Hill Giant is 3/3; me hand 1
+Silas Renn, Seeker Adept; me field Silas Renn, Seeker Adept; me grave Bonesplitter; attack ~ Bonesplitter; foe life 18; do Bonesplitter; me field Bonesplitter
+Ashcloud Phoenix; me field Ashcloud Phoenix; me hand Murder; do Murder > Ashcloud; Ashcloud Phoenix is 2/2; do Turn; foe life 18; me life 18; Ashcloud Phoenix is 4/1
+Dovescape; me field Dovescape; me hand Blaze; do Blaze > 4 > Bob; foe life 20; me tokens 5

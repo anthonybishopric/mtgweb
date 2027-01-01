@@ -255,6 +255,7 @@ type Item struct {
 	TKey  string `json:"tkey,omitempty"` // which trigger of Def this is
 	Paid  []Ref  `json:"paid,omitempty"` // cards sacrificed or discarded as a cost
 	Mana  int    `json:"mana,omitempty"` // spent on activating it
+	MV    int    `json:"mv,omitempty"`   // the mana value of a spell that has left the stack
 	Own   []Ref  `json:"own,omitempty"`  // what a delayed trigger or lasting effect was set up with
 	Imp   []Ref  `json:"imp,omitempty"`  // and what it was set up with as well, under the other name for that
 	Hue   uint8  `json:"hue,omitempty"`  // the color that had been chosen then

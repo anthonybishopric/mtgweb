@@ -583,6 +583,8 @@ func (g *Game) asCard(r Ref) Ref {
 	if r.K == "s" {
 		if it := g.item(r); it != nil {
 			return it.Src
+		} else if it = g.left(r); it != nil {
+			return it.Src
 		}
 	}
 	return r

@@ -61,7 +61,7 @@ func TestReplay(t *testing.T) {
 		moves++
 	}
 	for _, ws := range seats {
-		until(t, ws, "the game", view)
+		turn = until(t, ws, "the game", view).View.State.Turn // the last move may have begun another one
 	}
 	say(t, seats[1], fromBrowser{T: "concede", Seat: 1})
 	moves++

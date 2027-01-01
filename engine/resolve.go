@@ -482,6 +482,13 @@ func (g *Game) laterItem(rc *rctx, a *Ability) Item {
 		if it.Own = slices.Clone(g.defined(rc, d)); d == "TriggeredCardLKICopy" {
 			it.Own = g.asTheyWere(rc, it.Own)
 		}
+		if d == "Targeted" { // "return target card to the battlefield. When you do, it fights …"
+			for i, r := range it.Own {
+				if r.K == "c" && g.S.Cards[r.I].Zone == Battlefield && g.S.Cards[r.I].Z == r.Z+1 {
+					it.Own[i] = g.ref(r.I)
+				}
+			}
+		}
 	}
 	return it
 }

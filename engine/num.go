@@ -245,7 +245,13 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 	case "CardSumPT":
 		return card(func(_ *Game, _ Ref, c *Chars) int { return c.P + c.T })
 	case "CardManaCost", "CardManaCostLKI":
-		return card(func(g *Game, r Ref, _ *Chars) int { return g.CMC(r.I) })
+		now := card(func(g *Game, r Ref, _ *Chars) int { return g.CMC(r.I) })
+		return func(g *Game, rc *rctx, r Ref) int {
+			if it := g.left(r); it != nil && it.Kind == "spell" {
+				return it.MV
+			}
+			return now(g, rc, r)
+		}
 	case "CardNumColors":
 		return card(func(_ *Game, _ Ref, c *Chars) int {
 			n := 0

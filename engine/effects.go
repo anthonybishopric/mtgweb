@@ -1141,8 +1141,8 @@ func init() {
 		n := g.amount(rc, a.P.or("Amount", "1"))
 		for _, r := range g.subjects(rc, a, "TriggeredSpellAbility") {
 			it := g.item(r)
-			if i := slices.IndexFunc(g.S.Gone, func(x Item) bool { return r.K == "s" && x.ID == r.I }); it == nil && i >= 0 {
-				it = &g.S.Gone[i] // countered by now, but what it was is known
+			if it == nil { // countered by now, but what it was is known
+				it = g.left(r)
 			}
 			if a.P["Defined"] == "Parent" { // the spell copies itself as it resolves
 				x := *rc.it
@@ -3497,13 +3497,22 @@ func (g *Game) item(r Ref) *Item {
 	return nil
 }
 
+// left is a spell or ability that has been countered, if it is still known.
+func (g *Game) left(r Ref) *Item {
+	if i := slices.IndexFunc(g.S.Gone, func(x Item) bool { return r.K == "s" && x.ID == r.I }); i >= 0 {
+		return &g.S.Gone[i]
+	}
+	return nil
+}
+
 // gone keeps what leaves the stack without resolving, for whatever it set off
 // and is still to come, such as an ability that copies it.
 func (g *Game) gone(it Item) {
 	s := g.S
 	about := func(x Item) bool { return x.Trig != nil && x.Trig.Item == it.ID }
-	if slices.ContainsFunc(s.Stack, about) || slices.ContainsFunc(s.Waiting, about) {
+	if slices.ContainsFunc(s.Stack, about) || slices.ContainsFunc(s.Waiting, about) || g.now != nil && about(*g.now) {
 		if it.Kind == "spell" {
+			it.MV = g.CMC(it.Src.I)
 			c := &s.Cards[it.Src.I]
 			it.X, it.Cast = c.X, c.Cast
 		}
