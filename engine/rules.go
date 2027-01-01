@@ -309,6 +309,12 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = e.Combat
 		case "act":
 			it := g.item(Ref{K: "s", I: e.Item})
+			if k == "ValidSAonCard" { // "your" is then about whoever cast it
+				x := *rc
+				x.you = e.Player
+				ok = it != nil && g.actOK(v, g.asAct(it), &x)
+				break
+			}
 			ok = it != nil && g.actOK(v, g.asAct(it), rc)
 		case "single":
 			ok = false
@@ -380,6 +386,8 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "aimer": // the spell or ability that has the target
 			if it := g.item(Ref{K: "s", I: e.Item}); it != nil && (strings.HasPrefix(v, "Spell") || strings.HasPrefix(v, "Ability.num") && it.Kind != "spell") {
 				ok = g.actOK(v, g.asAct(it), rc)
+			} else if who, gone := strings.CutPrefix(v, "SpellAbility"); gone && it == nil { // it has left the stack since
+				ok = getFilter("Player"+map[string]string{".YouCtrl": ".You", ".OppCtrl": ".Opponent"}[who]).player(g, e.Player, rc)
 			} else {
 				ok = e.Source != nil && ref(v, e.Source, g.lastOf(*e.Source) != nil)
 			}

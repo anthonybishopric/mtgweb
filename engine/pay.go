@@ -301,6 +301,8 @@ func (g *Game) manaSources(p, except int, sp *spend) (out []manaSource) {
 			}
 			if a.P.has("RestrictValid") {
 				rank = -1 // it is no use for much else
+			} else if sp != nil && sp.a != nil && sp.id == id && sp.a.API == "Animate" && !creature {
+				rank += 5 // a land about to become a creature would rather attack or block
 			}
 			need := a.Cost.Mana
 			if one { // each colour is an alternative
