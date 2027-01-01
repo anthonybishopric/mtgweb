@@ -93,16 +93,17 @@ type Card struct {
 	As      string `json:"as,omitempty"`   // the definition it is a copy of
 	Base    int    `json:"base,omitempty"` // who controls it when no effect says otherwise
 	Notes   *Notes `json:"notes,omitempty"`
-	From    Zone   `json:"from,omitempty"`  // where it was before
-	Since   int    `json:"since,omitempty"` // the turn it came to its zone
-	Did     uint16 `json:"did,omitempty"`   // what happened to it this turn
-	Mark    string `json:"mark,omitempty"`  // words such as foretold, plotted, monstrous or prepared; see marked
-	Down    int    `json:"down,omitempty"`  // face down, except to this player plus one
-	Hit     int    `json:"hit,omitempty"`   // the last turn it attacked on
-	Pair    *Ref   `json:"pair,omitempty"`  // the creature it is soulbonded with
-	Back    int    `json:"back,omitempty"`  // while phased out: whose untap step returns it, plus one
-	Guard   int    `json:"guard,omitempty"` // the player who protects this battle, plus one, if there are several to choose from
-	Parts   []int  `json:"parts,omitempty"` // the other cards that this permanent is made of, see merge.go
+	From    Zone   `json:"from,omitempty"`   // where it was before
+	Since   int    `json:"since,omitempty"`  // the turn it came to its zone
+	Did     uint16 `json:"did,omitempty"`    // what happened to it this turn
+	Mark    string `json:"mark,omitempty"`   // words such as foretold, plotted, monstrous or prepared; see marked
+	Down    int    `json:"down,omitempty"`   // face down, except to this player plus one
+	Hit     int    `json:"hit,omitempty"`    // the last turn it attacked on
+	Struck  bool   `json:"struck,omitempty"` // it has dealt combat damage since it came
+	Pair    *Ref   `json:"pair,omitempty"`   // the creature it is soulbonded with
+	Back    int    `json:"back,omitempty"`   // while phased out: whose untap step returns it, plus one
+	Guard   int    `json:"guard,omitempty"`  // the player who protects this battle, plus one, if there are several to choose from
+	Parts   []int  `json:"parts,omitempty"`  // the other cards that this permanent is made of, see merge.go
 	Mutated int    `json:"mut,omitempty"`
 	Grow    int    `json:"grow,omitempty"`  // by how much it has intensified, which lasts wherever it goes
 	Along   []Ref  `json:"along,omitempty"` // those that it was one permanent with, until one of them moves
@@ -207,6 +208,7 @@ type Player struct {
 	Skip      int            `json:"skip,omitempty"`      // turns to miss
 	SpellsWas int            `json:"spellsWas,omitempty"` // spells cast in the turn before this one
 	LostWas   int            `json:"lostWas,omitempty"`   // life lost in the turn before this one
+	Burnt     bool           `json:"burnt,omitempty"`     // was dealt noncombat damage in the turn before this one
 	Pool      [6]int         `json:"pool"`
 	Keep      [6]int         `json:"keep"`           // how much of it lasts until the turn ends
 	Fight     [6]int         `json:"fight,omitzero"` // and of that, only until combat does

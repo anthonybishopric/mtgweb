@@ -89,6 +89,7 @@ var artifactTypes = strings.Fields(`Attraction Blood Bobblehead Book Clue Commun
 	Powerstone Spacecraft Stone Treasure Vehicle Vibranium`)
 
 var notCreatureTypes = map[string]bool{}
+var walkerTypes = map[string]bool{} // those of planeswalkers
 
 // These are the types that a creature of every creature type does not have: every other type in Forge's TypeLists.txt.
 func init() {
@@ -98,13 +99,15 @@ func init() {
 		Adventure Arcane Chorus Lesson Omen Trap Vengeance
 		Aura Background Cartouche Case Class Curse Plan Role Room Rune Saga Shrine Shard
 		Siege
-		Undercity
-		Ajani Aminatou Angrath Arlinn Arzakon Ashiok Bahamut Basri Bolas Calix Chandra Comet Dack Dakkon Daretti Davriel Dellian Dihada Domri Dovin
+		Undercity`) {
+		notCreatureTypes[t] = true
+	}
+	for _, t := range strings.Fields(`Ajani Aminatou Angrath Arlinn Arzakon Ashiok Bahamut Basri Bolas Calix Chandra Comet Dack Dakkon Daretti Davriel Dellian Dihada Domri Dovin
 		Dyfed Ellywick Elminster Elspeth Estrid Feroz Freyalise Garruk Gideon Greensleeves Grist Guff Huatli Jace Jared Jaya Jeska Kaito Karn
 		Kasmina Kaya Kiora Koth Liliana Lolth Lukka Minsc Mordenkainen Nahiri Narset Niko Nissa Nixilis Oko Quintorius Ral Rowan Saheeli Samut
 		Sarkhan Serra Sifa Sivitri Sorin Szat Tamiyo Tasha Teferi Teyo Tezzeret Thomil Tibalt Tyvar Ugin Urza Venser Vivien Vraska Vronos Will
 		Windgrace Worzel Wrenn Xenagos Yanggu Yanling Zariel`) {
-		notCreatureTypes[t] = true
+		notCreatureTypes[t], walkerTypes[t] = true, true
 	}
 	for _, t := range artifactTypes {
 		notCreatureTypes[t] = true

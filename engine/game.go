@@ -243,6 +243,9 @@ func (g *Game) startTurn() {
 			s.Came = append(s.Came, *e.Card)
 		}
 	}
+	for i := range s.Players {
+		s.Players[i].Burnt = g.burnt(i)
+	}
 	s.Past, s.Combats, s.More, s.Queue, s.Lead = nil, 0, nil, nil, nil
 	for i := range s.Players {
 		p := &s.Players[i]
@@ -1105,7 +1108,9 @@ func (g *Game) priority(p int) {
 		g.untapByHand(p, o)
 	case "prepared": // it casts a copy of the spell
 		s.Cards[o.Ref.I].mark("prepared", false)
-		g.cast(p, g.newToken(g.side(o.Ref.I, 1).Key, p, Exile), way{}, true)
+		id := g.newToken(g.side(o.Ref.I, 1).Key, p, Exile)
+		s.Cards[id].mark("readied", true)
+		g.cast(p, id, way{}, true)
 	case "unlock":
 		d := g.door(o.Ref.I, o.N)
 		g.pay(p, o.Ref.I, g.unlockCost(p, d), true, &spend{id: o.Ref.I, d: d, a: &Ability{P: Params{}}})

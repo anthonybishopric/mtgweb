@@ -1184,6 +1184,7 @@ func init() {
 		"Discard":          {"cards", []Zone{Hand}, "Discard", func(g *Game, _, _ int, r Ref) { g.discard(r.I) }},
 		"Return":           {"cards", []Zone{Battlefield}, "Return", func(g *Game, _, _ int, r Ref) { g.put(r.I, Hand, false) }},
 		"ExileFromGrave":   {"cards", []Zone{Graveyard}, "Exile", exile},
+		"ExileFromStack":   {"cards", []Zone{StackZone}, "Exile", exile},
 		"ExileAnyGrave":    {"cards", []Zone{Graveyard}, "Exile", exile},
 		"ExileFromHand":    {"cards", []Zone{Hand}, "Exile", exile},
 		"Exile":            {"cards", []Zone{Battlefield}, "Exile", exile},
@@ -1239,7 +1240,7 @@ func isSelf(filter string) bool {
 func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []int) {
 	k := costKinds[part.Kind]
 	c := &g.S.Cards[src]
-	if isSelf(part.Filter) && part.Filter != "OriginalHost" {
+	if (isSelf(part.Filter) || part.Filter == "Card.Self") && part.Filter != "OriginalHost" {
 		if part.Kind == "Unattach" && c.Att == nil {
 			return nil
 		}

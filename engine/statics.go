@@ -86,6 +86,8 @@ func init() {
 		"CantRegenerate":                       "ValidCard:valid",
 		"CantPreventDamage":                    "ValidSource:valid IsCombat",
 		"IgnoreLegendRule":                     "ValidCard:valid",
+		"IgnorePlaneswalkerZeroLoyaltyRule":    "ValidCard:valid",
+		"CombatDamageNegatePower":              "ValidCard:valid",
 		"CantPutCounter":                       "ValidCard,ValidPlayer:valid CounterType:counter",
 		"CantSacrifice":                        "ActiveZones:zone ValidCard:valid ValidCause:sa ForCost",
 	} {

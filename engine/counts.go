@@ -30,6 +30,11 @@ func (g *Game) past(mode string, test func(e *Event) bool) (n int) {
 	return
 }
 
+// burnt reports whether a player was dealt noncombat damage this turn.
+func (g *Game) burnt(p int) bool {
+	return g.past("DamageDone", func(e *Event) bool { return *e.Target == PlayerRef(p) && !e.Combat }) > 0
+}
+
 // pastSum adds up their amounts instead.
 func (g *Game) pastSum(mode string, test func(e *Event) bool) (n int) {
 	g.past(mode, func(e *Event) bool {

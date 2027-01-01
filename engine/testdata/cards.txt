@@ -14671,3 +14671,223 @@ Zuko, Firebending Master; me field Zuko, Firebending Master; me hand Shock; to c
 Zurgo, Thunder's Decree; me field Zurgo, Thunder's Decree; attack; foe life 16; me tokens 2; to foe main; me tokens 2
 Timestream Navigator; me field Timestream Navigator + Forest*10; do {2}; to foe main; me hand 1; foe hand 0
 War Cadence; me field War Cadence + Hill Giant; foe field Serra Angel; do {X} > 3; clash; foe life 20; me field War Cadence
+Campus Crier; me field Campus Crier; Campus Crier is 3/1
+Campus Crier; me grave Campus Crier; do {1}; me exile Campus Crier; Jace Token counters LOYALTY 2
+Hexhaven Battalion; do; me field Cadet 3; Cadet is 2/2; Jace Token counters LOYALTY 2
+Hexhaven Battalion; me lib Plains; do landcycling ~ Plains; me hand Plains; me grave Hexhaven Battalion
+Predictive Preparations; me field Hill Giant + Bear Cub; do > Hill & Bear; Hill Giant is 4/4; Bear Cub is 3/3
+Predictive Preparations; me field Hill Giant; me grave Predictive Preparations; do Predictive > Hill; Hill Giant is 4/4; me exile Predictive Preparations
+Mindseeker Oculus; do; Jace Token counters LOYALTY 4; me field Jace Token 1
+Mindseeker Oculus; me field Mindseeker Oculus; me hand Keeper of the Quiet Hour; do Keeper; rich; Jace Token counters LOYALTY 2
+Protege's Awakening; do; Jace Token counters LOYALTY 6; me hand 1
+Protege's Awakening; me hand Mindseeker Oculus; do; do Mindseeker; me field Jace Token 1; Jace Token counters LOYALTY 10
+Protege's Awakening; do; do Jace Token: [−1]; Jace Token counters LOYALTY 5
+Solve for Disappointment; foe hand Hill Giant + Shock + Forest; do ~ Hill; foe grave Hill Giant; foe hand 2; Jace Token counters LOYALTY 1
+Solve for Disappointment; foe hand Shock + Forest; do; foe hand 2; Jace Token counters LOYALTY 1
+Arcane Amphisbaena; do; Arcane Amphisbaena has Deathtouch; Jace Token counters LOYALTY 2
+Bestial Incursion; do; Beast Token is 4/4; Beast Token has Trample
+Bestial Incursion; me grave Bestial Incursion; do; me tokens 1; me exile Bestial Incursion
+Inspired Tethermage; me field Inspired Tethermage; do {6}; Jace Token counters LOYALTY 2; Inspired Tethermage is 4/3
+Inspired Tethermage; me field Inspired Tethermage + Garruk, Curse Breaker; do [+2]; Inspired Tethermage is 4/3
+Tam's Resistance; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Vigilance; Jace Token counters LOYALTY 4
+Twinned Vision; do; me hand 1
+Twinned Vision; me grave Twinned Vision; me hand Forest; do; me hand 2; me grave Forest; me exile Twinned Vision
+Keeper of the Quiet Hour; do; Jace Token counters LOYALTY 2
+Keeper of the Quiet Hour; me field Inspired Tethermage; do; Inspired Tethermage is 4/3
+Overwrite the Multiverse; me field Hill Giant; foe field Bear Cub*2; do; me exile Hill Giant; foe exile Bear Cub 2; Jace Token counters LOYALTY 3
+Stingcaster Mage; me grave Shock; do ~ Shock; do Shock > Bob; foe life 18; me exile Shock
+Omnipresence; poor; me field Omnipresence + Bear Cub*3; me hand Hill Giant + Lightning Strike; cannot Hill Giant; do Lightning Strike > Bob; foe life 17
+Omnipresence; poor; me field Omnipresence + Bear Cub*4; me hand Hill Giant; do Hill Giant; me field Hill Giant
+Avatar of Burgeoning Echoes; me field Avatar of Burgeoning Echoes; me hand Forest; do Forest; Jace Token counters LOYALTY 2; cannot [−10]
+Avatar of Burgeoning Echoes; me field Avatar of Burgeoning Echoes + Hill Giant + Forest*2; me hand Jace's Machinations*2; do Machinations; rich; do Machinations; Jace Token counters LOYALTY 16; do [−10] > Hill; Hill Giant is 5/5; Jace Token counters LOYALTY 6
+Repurposed Enforcer; me field Repurposed Enforcer + Hill Giant; attack; Jace Token counters LOYALTY 2
+Theorist's Proxy; do; Jace Token counters LOYALTY 3
+Theorist's Proxy; me field Theorist's Proxy; me hand Hill Giant; foe hand Cancel; do {U}; push Hill; wait; foe do Cancel > Hill; me field Hill Giant; foe grave Cancel
+Theorist's Proxy; me field Theorist's Proxy; me hand Hill Giant + Bear Cub; foe hand Cancel; do {U}; do Hill; push Bear; wait; foe do Cancel > Bear; me grave Bear Cub
+Extrapolate the Impossible; do; me grave Extrapolate the Impossible; me hand 0
+Vraska's Final Mercy; foe field Hill Giant; do > Destroy > Hill; foe grave Hill Giant; me life 18
+Vraska's Final Mercy; do > Empower; Jace Token counters LOYALTY 6; me life 18
+Hungering Puppetbeast; do; me field Heartwood
+Hungering Puppetbeast; me field Hungering Puppetbeast + Mind Stone; do Hungering ~ Haste; Hungering Puppetbeast is 6/6; Hungering Puppetbeast has Haste; Hungering Puppetbeast lacks Trample; me grave Mind Stone
+Hungering Puppetbeast; me field Hungering Puppetbeast + Mind Stone; do Hungering ~ Trample; Hungering Puppetbeast has Trample; Hungering Puppetbeast lacks Haste
+Tenured Tethermage; me field Forest; do ~ Yes; me grave Forest; me field Heartwood 2; Heartwood tapped
+Tenured Tethermage; me field Forest; do ~ No; me field Forest; me tokens 0
+Tenured Tethermage; me field Tenured Tethermage + Mind Stone*2; do Tap; Tenured Tethermage is 3/3; Mind Stone tapped
+Theorist's Sanctum; do; Theorist's Sanctum tapped
+Theorist's Sanctum; me field The Theorist, Jace Beleren; do ~ Yes ~ Theorist; Theorist's Sanctum untapped
+Theorist's Sanctum; me hand The Theorist, Jace Beleren; do ~ Yes ~ Theorist; Theorist's Sanctum untapped; me hand The Theorist, Jace Beleren
+Theorist's Sanctum; me field Theorist's Sanctum; do {2}{U}; Jace Token counters LOYALTY 2; Theorist's Sanctum tapped
+Theorist's Sanctum; poor; me field Theorist's Sanctum; do Theorist's; me pool U
+Samut, Tyrant of Naktamun; me field Samut, Tyrant of Naktamun; me hand Lightning Strike; foe hand Cancel; push Strike > Bob; wait; cannot Cancel; pass; foe life 17
+Samut, Tyrant of Naktamun; me field Samut, Tyrant of Naktamun; me hand Hill Giant; foe hand Cancel; push Hill; wait; foe do Cancel > Hill; me grave Hill Giant
+Generous Revival; me grave Bear Cub + Hill Giant; cannot Generous > Hill; do > Bear; Bear Cub is 3/3
+Generous Revival; me grave Generous Revival + Bear Cub; do Generous > Bear; Bear Cub is 3/3; me exile Generous Revival
+Rewrite Regrets; me grave Craw Wurm; do > Craw; me field Craw Wurm; Jace Token counters LOYALTY 2
+Rewrite Regrets; me grave Garruk, Curse Breaker; do > Garruk; Garruk, Curse Breaker counters LOYALTY 5
+Recursive Recruitment; do; me field Cadet 2; Cadet is 2/2
+Recursive Recruitment; me grave Recursive Recruitment + Forest*6; do; me field Cadet 2; Cadet is 4/4; me exile Recursive Recruitment
+Hexhaven Dueling Arena; me field Hexhaven Dueling Arena + Stingerquill Voxmancer; do {4} > Sting; do Vicious > Bob; foe life 19
+Hexhaven Dueling Arena; me field Hexhaven Dueling Arena + Stingerquill Voxmancer; cannot {2} > Sting; attack; rich; do {2} > Sting; do Vicious > Bob; foe life 18
+Thalia, the Survivor; poor; me field Mountain*2; me hand Lightning Strike + Bear Cub; foe field Thalia, the Survivor; cannot Lightning Strike
+Thalia, the Survivor; poor; me field Mountain*3 + Thalia, the Survivor; me hand Lightning Strike; do Strike > Bob; foe life 17
+Way of the Healer; do; Jace Token counters LOYALTY 5; do Jace Token: [−2]; me field Cadet; Jace Token counters LOYALTY 3
+Tetsuko Umezawa, Fugitive; me field Tetsuko Umezawa, Fugitive; foe field Hill Giant; clash; foe life 19
+Yargle, Goliath of Otaria; do; me field Yargle, Goliath of Otaria
+Teyo, Diamondblade Mage; me field Hill Giant; do ~ Hill; Hill Giant is 4/4; Hill Giant has Deathtouch
+Teyo, Diamondblade Mage; me field Garruk, Curse Breaker; do ~ Garruk; Garruk, Curse Breaker counters LOYALTY 6
+Teyo, Lightshield Expert; me field Garruk, Curse Breaker; do ~ Garruk; Garruk, Curse Breaker counters LOYALTY 6; Garruk, Curse Breaker counters P1P1 0
+Way of the Deathbringer; me field Bear Cub; do; Jace Token counters LOYALTY 5; do Jace Token: [−2] ~ Yes; me grave Bear Cub; Beast Token is 4/4; Beast Token has Trample
+Way of the Deathbringer; do; do Jace Token: [−2]; me field Beast Token 0; Jace Token counters LOYALTY 3
+Way of the Necromancer; me field Hill Giant + Garruk, Curse Breaker; me hand Murder; do; Jace Token counters LOYALTY 2; do Murder > Hill; Jace Token counters LOYALTY 3; Garruk, Curse Breaker counters LOYALTY 6
+Way of the Warlord; foe field Bear Cub; do; do Jace Token: [−4] > Bear > Bob; foe grave Bear Cub; foe life 18; Jace Token counters LOYALTY 1
+Way of the Wildspeaker; do; Jace Token counters LOYALTY 7; do Jace Token: [−4]; Beast Token is 4/4; Beast Token has Trample; Jace Token counters LOYALTY 3
+Loot, the Nexus; poor; me field Loot, the Nexus + Hill Giant + Bear Cub + Craw Wurm; do Loot ~ green; me pool GGG
+Command the Stage; me hand Command the Stage; do; rich; me field Cadet; Cadet is 2/2
+Command the Stage; me grave Command the Stage; me hand Shock; do Shock > Bob; to foe upkeep; me hand Command the Stage
+Command the Stage; me grave Command the Stage; me field Hill Giant; attack; to foe main; me hand 0; me grave Command the Stage
+Command the Stage; me grave Command the Stage; me hand Shock; do Shock > Ann; to foe main; me grave Command the Stage
+Sanctum Lurker; do; Jace Token counters LOYALTY 1; do Jace Token: [−1]; me field Jace Token; Jace Token counters LOYALTY 0
+Sanctum Lurker; me hand Murder; do; do Jace Token: [−1]; do Murder > Lurker; me field Jace Token 0
+Ruric Thar, Magecrusher; foe hand Cancel; push; wait; foe do Cancel > Ruric; me field Ruric Thar, Magecrusher
+Ruric Thar, Magecrusher; foe field Ruric Thar, Magecrusher; me hand Murder; cannot Murder > Ruric
+Ruric Thar, Magecrusher; me field Ruric Thar, Magecrusher; foe hand Murder; attack; foe life 13; Ruric Thar, Magecrusher lacks Hexproof; to foe main; rich; foe do Murder > Ruric; me grave Ruric Thar, Magecrusher
+Sphinx's Approach; do; me hand 2; me grave Sphinx's Approach
+Sphinx's Approach; me grave Sphinx's Approach*4; me hand Sphinx's Approach; do ~ No; me exile Sphinx's Approach 0; me grave Sphinx's Approach 5
+Sphinx's Approach; me grave Sphinx's Approach*3; me hand Sphinx's Approach; do ~ Yes; me grave Sphinx's Approach 4
+Dragon's Approach; do; foe life 17
+Dragon's Approach; me grave Dragon's Approach*4; me lib Shivan Dragon; me hand Dragon's Approach; do ~ Yes ~ Shivan; foe life 17; me exile Dragon's Approach 5; me field Shivan Dragon
+Codie, Ravenous Codex; me field Codie, Ravenous Codex + Stingerquill Voxmancer + Hill Giant; do {W}; do Vicious > Bob; foe life 18
+Codie, Ravenous Codex; me field Codie, Ravenous Codex; me hand Shock; do Shock > Bob; foe life 18
+Tam, the Possibility; poor; me field Tam, the Possibility + Island*4; me hand Jace, Reality Sculptor + Hill Giant; do Jace, Reality; me field Jace, Reality Sculptor
+Tam, the Possibility; me field Tam, the Possibility + Garruk, Curse Breaker + Jace, Reality Sculptor; do {W} ~ Garruk; Garruk, Curse Breaker counters LOYALTY 7
+Loot, the Anomaly; me field Loot, the Anomaly; Loot, the Anomaly is -2/4; attack; foe life 18
+Loot, the Anomaly; me field Loot, the Anomaly + Bear Cub; me grave Forest*6; cannot Loot
+Loot, the Anomaly; me field Loot, the Anomaly + Bear Cub; me grave Forest*7; do Loot; me grave Bear Cub; Loot, the Anomaly is -4/4; attack; foe life 16
+Loot, the Anomaly; me field Loot, the Anomaly; foe field Bear Cub; clash; foe grave Bear Cub
+Whiplash Wordsmith; do; Whiplash Wordsmith lacks Flying; do Vicious > Bob; foe life 19; Whiplash Wordsmith has Flying; Whiplash Wordsmith has Haste; to foe main; Whiplash Wordsmith lacks Flying
+Grim Repriser; me field Grim Repriser; me hand Shock; do Shock > Bob; Grim Repriser is 3/3
+Grim Repriser; me grave Grim Repriser; me hand Shock; cannot Grim; do Shock > Bob; do Grim; Grim Repriser counters FINALITY 1
+Grim Repriser; me grave Grim Repriser; me hand Shock + Murder; do Shock > Bob; do Grim; do Murder > Grim; me exile Grim Repriser
+Nivmagus Elemental; me field Nivmagus Elemental; me hand Shock; push Shock > Bob; do Nivmagus; Nivmagus Elemental is 3/4; foe life 20; me exile Shock
+Nivmagus Elemental; me field Nivmagus Elemental; me hand Hill Giant; push Hill; cannot Nivmagus
+Academic Ascent; me field Bear Cub; do > Bear; Bear Cub is 4/4; Bear Cub has Flying; Jace Token counters LOYALTY 2
+Protege's Awakening; me lib Forest + Shock; do; me hand Shock; do [−3]; me hand Forest; Jace Token counters LOYALTY 3
+Tam's Resistance; do; Jace Token counters LOYALTY 4
+Hall of Echoes; me field Hall of Echoes + Tetsuko Umezawa, Fugitive; do {5} > Tetsuko; me grave Hall of Echoes 0; me grave Tetsuko Umezawa, Fugitive 0; to foe main; me field Hall of Echoes; me field Tetsuko Umezawa, Fugitive
+Hall of Echoes; me field Hall of Echoes + Hill Giant; do {5} > Hill; attack; foe life 14
+Jace, Reality Sculptor; me field Jace, Reality Sculptor + Island*3; do [+1]; Jace, Reality Sculptor counters LOYALTY 6; Jace Token counters LOYALTY 3
+Jace, Reality Sculptor; me field Jace, Reality Sculptor; foe field Craw Wurm; do [−3]; Jace, Reality Sculptor counters LOYALTY 2; to foe main; attack; me life 19
+Jace, Reality Sculptor; me field Jace, Reality Sculptor; me hand Jace's Machinations*3; do Machin; rich; do Machin; Jace Token counters LOYALTY 16; cannot [0]; rich; do Machin; do [0]; foe lib 1
+Countersculpt; foe hand Hill Giant; to foe main; rich; foe push Hill; wait; do > Hill; foe grave Hill Giant; Jace Token counters LOYALTY 1
+Countersculpt; me hand Countersculpt + The Theorist, Jace Beleren; foe hand Hill Giant; to foe main; rich; foe push Hill; wait; do > ehold > Hill ~ Theorist; foe grave Hill Giant; me hand The Theorist, Jace Beleren
+Way of the Cryomancer; me hand Lightning Strike; do; Jace Token counters LOYALTY 5; do [−3] When; Jace Token counters LOYALTY 2; do Strike > Bob ~ No; foe life 14
+Way of the Cryomancer; me hand Lightning Strike*2 + Hill Giant; do; do [−3] When; do Hill; me field Hill Giant 1; do Strike > Bob ~ No; rich; do Strike > Bob; foe life 11
+Way of the Cryomancer; me hand Lightning Strike; foe field Hill Giant; do; do [−3] When; do Strike > Bob ~ Yes ~ Hill; foe life 17; foe grave Hill Giant
+Way of the Paradox; me hand Forest + Island; do; Jace Token counters LOYALTY 5; do Forest; cannot Island; do Jace Token: [−1]; me life 21; do Island; me field Island
+Command the Stage; me field Mindseeker Oculus; me hand Hexhaven Battalion + Command the Stage; do Battalion; rich; do Stage; me field Cadet 4; me field Mindseeker Oculus
+Sanctum Lurker; me field Sanctum Lurker + Garruk, Curse Breaker; do [+2] Garruk; foe life 19; me life 21; Garruk, Curse Breaker counters LOYALTY 7
+Sphinx's Approach; me grave Sphinx's Approach*4; me lib Sphinx of Uthuun + Shock*2; me hand Sphinx's Approach; do ~ Yes ~ Sphinx of; me exile Sphinx's Approach 5; me field Sphinx of Uthuun; me hand Shock 2
+Zimone the Calculating; do; Zimone the Calculating is -1/4
+Zimone the Calculating; me field Zimone the Calculating; attack; foe life 19
+Synthesis Pod; me field Synthesis Pod; me hand Shock; foe lib Hill Giant + Bear Cub; push Shock > Bob; do Synthesis > Bob ~ Bear; me exile Shock; me field Bear Cub; foe life 20
+Ajani Resolute; me field Ajani Resolute; do [0]; me life 21; Ajani Resolute counters LOYALTY 3
+Ajani Resolute; me field Ajani Resolute; me hand Warrior's Blades*3; do Blades ~ Bob; rich; do Blades ~ Bob; Ajani Resolute counters LOYALTY 4; do [−4]; me field Ajani's Pridemate; Ajani's Pridemate is 2/2; rich; do Blades ~ Bob; Ajani's Pridemate is 3/3
+Budding Insurgent; me field Budding Insurgent; foe field Way of the Healer; do > Way; foe grave Way of the Healer; me hand 1
+Budding Insurgent; me field Budding Insurgent; foe field Mind Stone; do > Mind; foe grave Mind Stone; me hand 0; me grave Budding Insurgent
+Carnivorous Cultivator; do; Carnivorous Cultivator has Deathtouch; can Enroot
+Carnivorous Cultivator; me lib Forest; do; do Enroot ~ Forest; me grave Forest; cannot Enroot
+Chandra, Chill of Compliance; poor; me field Chandra, Chill of Compliance; me hand Memnite; do {U}; me pool +U; Chandra, Chill of Compliance counters LOYALTY 4
+Chandra, Chill of Compliance; poor; me field Chandra, Chill of Compliance; me hand Opt + Flying Men; do {U}; cannot Flying Men; can Opt
+Chandra, Torch of Defiance; me field Chandra, Torch of Defiance; foe field Hill Giant; do [−3] > Hill; foe grave Hill Giant; Chandra, Torch of Defiance counters LOYALTY 1
+Compel Brutality; me field Garruk, Curse Breaker; foe field Craw Wurm; do > lane > Garruk > Craw; foe grave Craw Wurm
+Craftwork Crusher; foe field Hill Giant; do ~ 4 damage ~ Cadet ~ Hill; foe grave Hill Giant; me field Cadet
+Craftwork Crusher; do ~ Cadet ~ Draw; me field Cadet; me hand 1
+Dedicated Commons; do; Dedicated Commons tapped
+Dedicated Commons; me field Garruk, Curse Breaker; do; Dedicated Commons untapped
+Fatehold Annex; do; Fatehold Annex tapped
+Fatehold Annex; me field Garruk, Curse Breaker; do; Fatehold Annex untapped
+Formidable Commons; do; Formidable Commons tapped
+Formidable Commons; me field Garruk, Curse Breaker; do; Formidable Commons untapped
+Innovative Commons; do; Innovative Commons tapped
+Innovative Commons; me field Garruk, Curse Breaker; do; Innovative Commons untapped
+Konstrari Annex; do; Konstrari Annex tapped
+Konstrari Annex; me field Garruk, Curse Breaker; do; Konstrari Annex untapped
+Meticulous Commons; do; Meticulous Commons tapped
+Meticulous Commons; me field Garruk, Curse Breaker; do; Meticulous Commons untapped
+Stingerquill Annex; do; Stingerquill Annex tapped
+Stingerquill Annex; me field Garruk, Curse Breaker; do; Stingerquill Annex untapped
+Theorix Annex; do; Theorix Annex tapped
+Theorix Annex; me field Garruk, Curse Breaker; do; Theorix Annex untapped
+Transformative Commons; do; Transformative Commons tapped
+Transformative Commons; me field Garruk, Curse Breaker; do; Transformative Commons untapped
+Vigorbloom Annex; do; Vigorbloom Annex tapped
+Vigorbloom Annex; me field Garruk, Curse Breaker; do; Vigorbloom Annex untapped
+Divining Duelist; me field Mind Stone + Loot, the Nexus; do Loot ~ green; do Divining ~ Untap ~ Loot; Loot, the Nexus untapped
+Divining Duelist; foe field Hill Giant; do ~ Tap ~ Hill; Hill Giant tapped
+Emrakul, the Exigent Doom; poor; me field Forest*3 + Island; do Exigent Doom: {3} > Island; do {C}{C}; me pool CC
+Emrakul, the Exigent Doom; me hand Murder; foe field Emrakul, the Exigent Doom; do Murder > Emrakul; foe field Emrakul, the Exigent Doom; me grave Murder
+Emrakul, the Exigent Doom; me field Forest*3; me hand Murder; foe field Emrakul, the Exigent Doom; do Murder > Emrakul ~ Yes; foe grave Emrakul, the Exigent Doom; me grave Forest 3
+Fblthp, Impossibly Lost; me field Fblthp, Impossibly Lost; attack; foe life 19; me hand 2; me field Fblthp, Impossibly Lost 0
+Garruk, Curse Breaker; me field Garruk, Curse Breaker + Forest*2 + Theorist's Sanctum; do Theorist's Sanctum: {2}; Theorist's Sanctum tapped; do Garruk, Curse Breaker: [+2] > Theorist's; Theorist's Sanctum untapped; Garruk, Curse Breaker counters LOYALTY 7
+Garruk, Curse Breaker; me field Garruk, Curse Breaker + Hill Giant; do [−4]; Garruk, Curse Breaker counters LOYALTY 1; attack; foe life 15
+Ghalta the Immovable; me field Ghalta the Immovable + Wall of Omens; attack; foe life 9
+Ghalta the Immovable; poor; me field Wall of Omens + Plains*5; do; me field Ghalta the Immovable
+Gideon the Oathless; me field Gideon the Oathless; foe field Garruk, Curse Breaker; to foe main; foe do [+2]; foe life 19
+Gideon the Oathless; me hand Murder; foe field Gideon the Oathless; do Murder > Gideon; foe field Gideon the Oathless
+Gideon the Oathless; me hand Murder + Forest; foe field Gideon the Oathless; do Murder > Gideon ~ Yes; foe grave Gideon the Oathless; me grave Forest
+Gideon's Memorial; poor; me field Gideon's Memorial; me hand Opt; do Gideon's ~ blue; me pool +U; cannot Opt
+Gideon's Memorial; me field Gideon's Memorial; me hand Hexhaven Battalion; do Battalion; Cadet is 3/2; Cadet has Vigilance
+Heartwood Crafter; poor; me field Heartwood Crafter; me hand Mind Stone; do Heartwood Crafter: {T}; me pool +C; cannot Mind Stone
+Icy Reception; foe hand Hill Giant; to foe main; rich; foe push Hill; wait; do > Counter > Hill ~ No; foe grave Hill Giant
+Icy Reception; foe field Hill Giant; do > -5 > Hill; Hill Giant is -2/3
+Infinite Coursework; foe field Serra Angel; do > Serra; Serra Angel tapped; Serra Angel lacks Flying; to foe main; Serra Angel tapped
+Jace's Machinations; me hand Shock; do; Jace Token counters LOYALTY 8; do Jace Token: [−3]; me hand 2; to foe main; cannot [−3]
+Jace's Machinations; to foe main; rich; wait; do; wait; do Jace Token: [−3]; me hand 1; Jace Token counters LOYALTY 5
+Kiora of Salt and Sand; me field Kiora of Salt and Sand + Garruk, Curse Breaker + Loot, the Nexus; foe field Hill Giant*2; do [+2]; clash ~ Kiora; foe life 18; me grave Loot, the Nexus
+Kiora of Salt and Sand; me field Kiora of Salt and Sand; me hand Jace's Machinations; do Machin; do [−8]; Leviathan Token is 8/8; Leviathan Token has Hexproof; me field Jace Token 0
+Konstrari Charm; poor; me field Mountain + Forest; do > {C}{C}{C}; me pool CCC
+Konstrari Charm; foe field Serra Angel + Hill Giant; cannot > 6 damage > Hill; do > 6 damage > Serra; foe grave Serra Angel
+Kwia Vigorbloom; me hand Murder; foe field Kwia Vigorbloom; do Murder > Kwia ~ Yes; foe grave Kwia Vigorbloom
+Mind Meanderer; me field Mind Meanderer; Mind Meanderer lacks Vigilance
+Mind Meanderer; me field Mind Meanderer; me hand Jace's Machinations; do Machin; Mind Meanderer has Vigilance
+Proctor of Potential; me grave Proctor of Potential; cannot Proctor
+Proctor of Potential; me grave Proctor of Potential; me hand Jace's Machinations; do Machin; do Jace Token: [−1]; do Proctor; me field Proctor of Potential; Proctor of Potential counters FINALITY 1
+Prudent Fateseer; do; do Peer; me field Cadet; Prudent Fateseer is 2/4; Cadet is 3/2
+Puppet Crafting; me field Mind Stone; do > Mind; Mind Stone is 5/5; me field Mind Stone
+Puppet Crafting; me grave Puppet Crafting; do {4}; me hand Puppet Crafting
+Ferocity of the Hunt; me field Hill Giant; do > Hill; Hill Giant is 4/3; Hill Giant has Deathtouch
+Ferocity of the Hunt; me field Hill Giant; me hand Ferocity of the Hunt + Murder; do Ferocity > Hill; do Murder > Hill; me field Hill Giant; Hill Giant tapped; me grave Ferocity of the Hunt
+Room of Refuge; poor; do ~ green; Room of Refuge tapped; to main; do Room; me pool G
+Ruric Thar, Biomagus; me field Ruric Thar, Biomagus; me hand Opt; do Opt; Ruric Thar, Biomagus is 6/8
+Semester Foreseer; do; do Peer; me field Cadet
+Stingerquill Charm; me field Bear Cub; do > irst strike > Bear; Bear Cub has First Strike; Bear Cub has Deathtouch
+Stingerquill Charm; do > Cadet; Cadet has Haste; attack; foe life 18
+The Echoverse Fulcrum; me lib Shock; do ~ Shock; me hand 0; me grave Shock
+The Echoverse Fulcrum; me field The Echoverse Fulcrum + Hill Giant; foe field Bear Cub; do {5}; me exile The Echoverse Fulcrum; me grave Hill Giant; foe grave Bear Cub
+The Theorist, Jace Beleren; me field The Theorist, Jace Beleren; do Beleren: [+1]; me field Illusion Token; Illusion Token is 1/1; The Theorist, Jace Beleren counters LOYALTY 4
+The Theorist, Jace Beleren; me field The Theorist, Jace Beleren + Hill Giant + Inspired Tethermage; cannot Beleren: [−6]; to main; do Beleren: [+1]; to main; do Beleren: [+1]; to main; do Beleren: [+1]; The Theorist, Jace Beleren counters LOYALTY 6
+Theorix Metamage; do; Theorix Metamage is 2/3; do Omit; me lib 12; Theorix Metamage lacks Flying
+Theorix Metamage; me grave Forest*4; do; do Omit; Theorix Metamage is 3/3; Theorix Metamage has Flying
+Void Extrapolator; me grave Forest*4; do; Void Extrapolator is 2/2; do Omit; Void Extrapolator is 3/3
+Tomik, Orzhov Lawmage; foe field Tomik, Orzhov Lawmage + Garruk, Curse Breaker; me field Hill Giant*2; to combat; me life 20
+Uldaros Theorix; me grave Mind Stone + Way of the Healer + Garruk, Curse Breaker; do ~ Mind ~ Way ~ Garruk; me exile Mind Stone; me exile Way of the Healer; me exile Garruk, Curse Breaker
+Unflinching Hortimancer; me hand Murder; foe field Unflinching Hortimancer; do Murder > Unfl ~ Yes; foe grave Unflinching Hortimancer
+Unflinching Hortimancer; me field Unflinching Hortimancer + Ajani Resolute; do [0]; Unflinching Hortimancer is 3/2
+Vinelasher Adept; me field Hill Giant; do ~ Hill; Hill Giant is 6/6
+Vinelasher Adept; me lib Forest; do landcycling ~ Forest; me hand Forest; me grave Vinelasher Adept
+Warrior's Blades; do ~ Bob; foe life 17; me life 23
+Wrecking Gecko; me hand Murder; foe field Wrecking Gecko; do Murder > Wreck ~ Yes; foe grave Wrecking Gecko
+Wrecking Gecko; me field Wrecking Gecko; do {6}; Wrecking Gecko is 9/9; Wrecking Gecko has Trample
+Yuriko, Blade of the Mighty; me field Yuriko, Blade of the Mighty; me hand Shock; to combat; rich; cannot Shock
+Yuriko, Blade of the Mighty; me field Yuriko, Blade of the Mighty + Loot, the Nexus + Tenured Tethermage + Mind Stone*2; to combat; cannot Tap
+Yuriko, Blade of the Mighty; me field Yuriko, Blade of the Mighty; attack; foe life 16
+Zimone the Calculating; me field Zimone the Calculating + Paradox Shaper; foe field Hill Giant; cannot Simple; to foe main; to main; rich; do Omit; do Simple > Hill; Hill Giant is 0/3; to foe main; Hill Giant is 0/3
+Ajani Resolute; me field Ajani Resolute + Way of the Necromancer + Bear Cub*8; me hand Wrath of God + Hill Giant; do Wrath; Ajani Resolute counters LOYALTY 10; do [−10]; do Hill; Hill Giant is 5/5; me field Ajani Resolute 0
+Chandra, Chill of Compliance; me field Chandra, Chill of Compliance + Way of the Necromancer + Bear Cub*4; me hand Wrath of God + Shock*2; do Wrath; do [−6]; Chandra, Chill of Compliance counters LOYALTY 1; do Shock > Bob; me hand 2; do Shock > Bob; me hand 2
+Chandra, Torch of Defiance; me field Chandra, Torch of Defiance + Way of the Necromancer + Bear Cub*4; me hand Wrath of God + Shock; do Wrath; do [−7]; do Shock > Bob ~ Bob; foe life 13
+Chandra, Torch of Defiance; me field Chandra, Torch of Defiance; me lib Hill Giant; do [+1] Exile ~ No; foe life 18; me exile Hill Giant
+The Theorist, Jace Beleren; me field The Theorist, Jace Beleren + Way of the Necromancer + Bear Cub*4; me hand Wrath of God + Hill Giant + Forest; do Wrath; do Hill; do Beleren: [−6]; me hand 4; Hill Giant is 7/7; The Theorist, Jace Beleren counters LOYALTY 1
+Fblthp, Impossibly Lost; me field Fblthp, Impossibly Lost; me hand Leveler; do Leveler; me lib 0; attack; me won
+Uldaros Theorix; me grave Bitterblossom + Way of the Healer + Invasion of Zendikar + Forest; do ~ Zendikar ~ Way ~ Bitter; me exile Invasion of Zendikar; me exile Bitterblossom; me exile Way of the Healer; me grave Forest
+Emrakul, the Exigent Doom; me field Forest*3; do Exigent Doom: {3} > Forest; can {C}{C}; rich; do Emrakul; me field Emrakul, the Exigent Doom; Forest untapped; cannot {C}{C}
+Rakish Revelers; me field Forest; do Rakish Revelers: {2} > Forest; can {W}/{R}/{G}; rich; do Rakish; me field Rakish Revelers; cannot {W}/{R}/{G}

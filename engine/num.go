@@ -406,6 +406,15 @@ func overRefs(what string) func(g *Game, rc *rctx, rs []Ref) int {
 			}
 			return
 		})
+	case "PlaneswalkerType":
+		return distinct(func(g *Game, r Ref) (out []string) {
+			for _, t := range g.charsLast(r).Types {
+				if walkerTypes[t] {
+					out = append(out, t)
+				}
+			}
+			return
+		})
 	case "DifferentCardNames":
 		return distinct(func(g *Game, r Ref) []string { return []string{g.name(r.I)} })
 	case "DifferentCardPower":

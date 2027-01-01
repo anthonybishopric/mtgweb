@@ -14,7 +14,8 @@ type cardTest = func(g *Game, id int, rc *rctx) bool
 
 // marks are the properties that are a designation on the card.
 var marks = map[string]string{"IsRenowned": "renowned", "IsMonstrous": "monstrous", "IsSolved": "solved", "IsSuspected": "suspected", "IsPrepared": "prepared",
-	"IsPlotted": "plotted", "IsForetold": "foretold", "IsHarnessed": "harnessed", "IsRingBearer": "ringbearer", "IsRingbearer": "ringbearer", "tributed": "tributed", "harnessed": "harnessed"}
+	"IsPlotted": "plotted", "IsForetold": "foretold", "IsHarnessed": "harnessed", "IsRingBearer": "ringbearer", "IsRingbearer": "ringbearer", "tributed": "tributed", "harnessed": "harnessed",
+	"prepared": "readied"} // a spell cast from a prepared creature
 
 func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) bool) (func(*Game, int, *rctx) bool, error),
 	castProp func(func(c *Cast) bool) (func(*Game, int, *rctx) bool, error), in func(string) (func(*Game, int, *rctx) bool, error)) cardTest {
@@ -373,6 +374,8 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 				return e.Source.I == id && e.Target.K == "p" && (e.Target.I != rc.you) == opp && (e.Combat || !strings.Contains(p, "Combat"))
 			}) > 0
 		}
+	case "dealtCombatDamagetoAny": // ever since it came
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Struck })
 	case "attackedLastTurn":
 		return cd(func(g *Game, c *Card, _ *rctx) bool { return c.Hit != 0 && c.Hit == g.S.Players[c.Ctrl].Prev })
 	case "attackingAlone":
@@ -945,6 +948,10 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 				return *e.Target == PlayerRef(x) && (e.Combat || !strings.Contains(p, "Combat")) && (!strings.Contains(p, "BySource") || e.Source.I == rc.src.I)
 			}) > 0
 		}
+	case "wasDealtNonCombatDamageThisTurn":
+		return func(g *Game, p int, _ *rctx) bool { return g.burnt(p) }
+	case "wasDealtNonCombatDamageLastTurn":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Burnt }
 	case "CompletedDungeon", "hasCompletedDungeon":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Marks["dungeons"] > 0 }
 	case "IsRingBearer":

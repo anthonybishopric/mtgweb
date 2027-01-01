@@ -1403,7 +1403,7 @@ func (g *Game) lift(id int) (from Zone) {
 	} else {
 		c.Was = c.Cast
 	}
-	c.As, c.Side, c.Mark, c.Down, c.From, c.Since, c.Pair, c.Hit, c.Back = "", 0, "", 0, from, s.Turn, nil, 0, 0
+	c.As, c.Side, c.Mark, c.Down, c.From, c.Since, c.Pair, c.Hit, c.Back, c.Struck = "", 0, "", 0, from, s.Turn, nil, 0, 0, false
 	c.Parts, c.Along, c.Mutated = nil, nil, 0
 	if from != StackZone {
 		c.X, c.Cast = 0, nil
@@ -1456,9 +1456,11 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 	if to == StackZone {
 		for i := range s.Lasting {
 			if l := &s.Lasting[i]; l.Follow {
-				if k := slices.Index(l.Item.Own, Ref{K: "c", I: id, Z: c.Z - 1}); k >= 0 {
-					l.Item.Own = slices.Clone(l.Item.Own)
-					l.Item.Own[k].Z++
+				for _, of := range []*[]Ref{&l.Item.Own, &l.Item.Imp} {
+					if k := slices.Index(*of, Ref{K: "c", I: id, Z: c.Z - 1}); k >= 0 {
+						*of = slices.Clone(*of)
+						(*of)[k].Z++
+					}
 				}
 			}
 		}
@@ -1807,7 +1809,7 @@ func sortedKeys[V any](m map[string]V) []string {
 // costVerbs say what the parts of a cost are: $n is how many and $x is of what.
 var costVerbs = map[string]string{
 	"Sac": "sacrifice $n $x", "SubCounter": "remove $n $x counter", "Discard": "discard $n $x", "AddCounter": "put $n $x counter on it",
-	"PayLife": "pay $n life", "tapXType": "tap $n $x", "ExileFromGrave": "exile $n $x from your graveyard", "PayEnergy": "pay $n energy", "PayShards": "pay $n mana shard",
+	"PayLife": "pay $n life", "tapXType": "tap $n $x", "ExileFromGrave": "exile $n $x from your graveyard", "ExileFromStack": "exile $n $x", "PayEnergy": "pay $n energy", "PayShards": "pay $n mana shard",
 	"Return": "return $n $x to hand", "Exile": "exile $n $x", "Reveal": "reveal $n $x", "Draw": "draw $n card", "RemoveAnyCounter": "remove $n counter",
 	"ExileFromHand": "exile $n $x from your hand", "Exert": "exert it", "Waterbend": "waterbend $n", "Blight": "blight $n", "DamageYou": "take $n damage",
 	"ExileAnyGrave": "exile $n $x from a graveyard", "CollectEvidence": "collect evidence $n", "Unattach": "unattach it", "Mill": "mill $n card",
@@ -2368,6 +2370,10 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 	if n <= 0 {
 		return 0
 	}
+	if combat && src.K == "c" && g.S.Cards[src.I].Z == src.Z && !g.S.Cards[src.I].Struck {
+		g.S.Cards[src.I].Struck = true
+		g.touch()
+	}
 	if to.K == "p" {
 		if sc.Has(Infect) {
 			g.playerCounters(to.I, "POISON", n)
@@ -2700,7 +2706,7 @@ func (g *Game) stateBased() bool {
 			did = true
 			ch = g.Chars(id)
 		}
-		if ch.Is("Planeswalker") && c.Counters["LOYALTY"] <= 0 {
+		if ch.Is("Planeswalker") && c.Counters["LOYALTY"] <= 0 && !g.restricted("IgnorePlaneswalkerZeroLoyaltyRule", id) {
 			gone = append(gone, id)
 			continue
 		}

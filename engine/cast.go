@@ -1193,9 +1193,11 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		g.asked = p + 1
 		g.slips(p, id)
 	}
+	ready := s.Cards[id].marked("readied")
 	g.put(id, StackZone, false)
 	c := &s.Cards[id]
 	c.Ctrl, c.Side, c.As, c.Cast, c.Did = p, w.Side, as, info, drawn
+	c.mark("readied", ready)
 	if w.How == "Fuse" || w.How == "Prototype" {
 		c.As = d.Key
 	}

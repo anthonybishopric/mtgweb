@@ -203,14 +203,13 @@ func (g *Game) toll(mode string, p, id int, at Ref) bool {
 	return true
 }
 
-// elsewhere narrows what a creature may attack to what the rules of a table of
-// several leave: a goaded creature attacks someone else than whoever goaded it if it
-// can, and some players can only be attacked by so many.
-func (g *Game) elsewhere(id int, at []Ref) []Ref {
-	at = slices.DeleteFunc(slices.Clone(at), func(r Ref) bool {
+// unfilled leaves of what a creature may attack the players and planeswalkers that
+// aren't under attack yet by as many creatures as can attack them.
+func (g *Game) unfilled(at []Ref) []Ref {
+	return slices.DeleteFunc(slices.Clone(at), func(r Ref) bool {
 		full := false
 		g.eachStatic("AttackRestrict", func(l *live) {
-			if !l.P.has("ValidDefender") || r.K != "p" || !g.about(l, "ValidDefender", r) {
+			if !l.P.has("ValidDefender") || !g.about(l, "ValidDefender", r) {
 				return
 			}
 			n := 0
@@ -223,6 +222,11 @@ func (g *Game) elsewhere(id int, at []Ref) []Ref {
 		})
 		return full
 	})
+}
+
+// elsewhere narrows what a creature may attack at a table of several: a goaded
+// creature attacks someone else than whoever goaded it if it can.
+func (g *Game) elsewhere(id int, at []Ref) []Ref {
 	by := map[int]bool{}
 	for _, e := range g.S.Effects {
 		if e.KW&Goaded != 0 && e.Ref == g.ref(id) {
@@ -290,21 +294,22 @@ func (g *Game) declareAttackers() {
 		going = nil
 	}
 	g.eachStatic("AttackRestrict", func(l *live) {
-		if len(s.Players) > 2 && l.P.has("ValidDefender") {
-			return // it depends on whom they attack
+		if l.P.has("ValidDefender") {
+			return // it depends on what they attack
 		}
-		if n := g.amount(&l.rc, l.P["MaxAttackers"]); g.about(l, "ValidDefender", PlayerRef(s.After(p))) && len(going) > n {
+		if n := g.amount(&l.rc, l.P["MaxAttackers"]); len(going) > n {
 			going = going[:max(0, n)]
 		}
 	})
 	extra := map[int][]*live{}
 	g.declared = going
 	for _, id := range going {
-		at := g.attackTargets(id)
+		at := g.unfilled(g.attackTargets(id))
+		if len(at) == 0 {
+			continue
+		}
 		if len(s.Players) > 2 {
-			if at = g.elsewhere(id, at); len(at) == 0 {
-				continue
-			}
+			at = g.elsewhere(id, at)
 		}
 		g.eachStatic("MustAttack", func(l *live) {
 			if !(l.P.has("ValidCreature") || l.src == id) || !g.about(l, "ValidCreature", g.ref(id)) || !l.P.has("MustAttack") {
@@ -604,7 +609,11 @@ func (g *Game) hits(id int) int {
 	if g.restricted("CombatDamageToughness", id) {
 		return g.Chars(id).T
 	}
-	return g.Chars(id).P
+	n := g.Chars(id).P
+	if n < 0 && g.restricted("CombatDamageNegatePower", id) {
+		return -n
+	}
+	return n
 }
 
 func (g *Game) assign(a Attack) (hits []hit) {
