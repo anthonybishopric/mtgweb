@@ -15313,3 +15313,74 @@ Aspect of Manticore; me field Hill Giant; do > Hill; Hill Giant is 5/3; Hill Gia
 Ondu Rising; me field Hill Giant + Forest; do (awaken > Forest; Forest is 4/4; attack; foe life 13; me life 27
 Khaaaaaaaaaaaannn!; foe field Craw Wurm; do > 2 > Craw; foe exile Craw Wurm
 Highly Illogical; me hand Highly Illogical + Hill Giant; push Hill; cannot Highly > No > Hill; do Highly > Yes > Hill; me grave Hill Giant
+Imaginary Pet; me field Imaginary Pet; me hand Shock; to foe main; to main; me hand Imaginary Pet
+Imaginary Pet; me field Imaginary Pet; to foe main; to upkeep; me field Imaginary Pet
+Underworld Cerberus; me field Underworld Cerberus; me hand Murder + Raise Dead; me grave Hill Giant; foe grave Grizzly Bears; cannot Raise; do Murder > Underworld; me exile Underworld Cerberus; me hand Hill Giant; foe hand Grizzly Bears
+Underworld Cerberus; me field Underworld Cerberus; foe field Hill Giant*2; attack ~ Hill; foe life 14
+Sun-Crested Pterodon; me field Sun-Crested Pterodon; attack; Sun-Crested Pterodon tapped
+Sun-Crested Pterodon; me field Sun-Crested Pterodon + Colossal Dreadmaw; attack; Sun-Crested Pterodon untapped
+Cone of Flame; foe field Hill Giant + Craw Wurm; do > Hill > Craw > Bob; Hill Giant damage 1; Craw Wurm damage 2; foe life 17
+Arrows of Justice; foe field Hill Giant; cannot Arrows; to foe main; foe field Hill Giant
+Salvage Scuttler; me field Salvage Scuttler + Gilded Lotus; attack; me hand Gilded Lotus; foe life 16
+Salvage Scuttler; me field Salvage Scuttler; attack; foe life 16
+Pride of Conquerors; me field Hill Giant; do; Hill Giant is 4/4
+Pride of Conquerors; me field Hill Giant + Forest*9; do; Hill Giant is 5/5
+B'Elanna Torres, Scrapper; me field B'Elanna Torres, Scrapper; me lib Forest; do {2} ~ No; B'Elanna Torres, Scrapper is 4/4; me hand 0
+B'Elanna Torres, Scrapper; me field B'Elanna Torres, Scrapper; do {2} ~ Yes; B'Elanna Torres, Scrapper is 2/2; me hand Darksteel Relic
+Mind Swords; me hand Mind Swords + Shock + Forest; foe hand Shock*3; do; me hand 0; foe hand 1; foe exile Shock 2
+Mind Swords; poor; me field Swamp + Soul Warden; foe hand Shock*3; do (for ~ Soul; me grave Soul Warden; foe hand 1
+Markov Crusader; me field Vampire Nighthawk; do; attack; foe life 14; me life 26
+Markov Crusader; do; attack; foe life 20
+Pitchburn Devils; me field Pitchburn Devils; me hand Murder; do Murder > Pitchburn ~ Bob; foe life 17
+Faceless Devourer; foe field Soltari Lancer; me hand Faceless Devourer + Murder; do Faceless ~ Soltari; foe exile Soltari Lancer; do Murder > Faceless; foe field Soltari Lancer
+Heart of Yavimaya; me field Forest + Hill Giant; do Heart ~ Forest; me grave Forest; me field Heart of Yavimaya; do {T} > Hill; Hill Giant is 4/4
+Heart of Yavimaya; me field Island; do Heart; me grave Heart of Yavimaya
+Desynchronize; foe field Hill Giant; do > Hill; foe field 0; foe lib 16
+Jaws of Stone; me field Mountain*4; foe field Hill Giant; do > Hill & Bob > 3; foe grave Hill Giant; foe life 19
+Azorius Aethermage; me field Azorius Aethermage + Hill Giant; me hand Unsummon; do Unsummon > Hill ~ Yes; me hand 2
+Azorius Aethermage; me field Azorius Aethermage; foe field Hill Giant; me hand Unsummon; do Unsummon > Hill ~ Yes; me hand 0
+Wrap in Flames; me field Craw Wurm; foe field Hill Giant + Ogre Resister; do > Hill & Ogre; Hill Giant damage 1; attack ~ Hill ~ Ogre; foe life 14
+Captain's Maneuver; me hand Captain's Maneuver + Shock; do Captain's > 3 > Ann > Bob; do Shock > Ann; me life 20; foe life 18
+Fire Shrine Keeper; me field Fire Shrine Keeper; foe field Hill Giant*2; do {7}{R} > Hill & Hill; foe grave Hill Giant 2
+Ixalan's Binding; foe field Hill Giant; me hand Ixalan's Binding + Disenchant; do Ixalan ~ Hill; foe exile Hill Giant; do Disenchant > Ixalan; foe field Hill Giant
+Shivan Wumpus; foe field Forest; do ~ No; me field Shivan Wumpus; foe field Forest
+Shivan Wumpus; foe field Forest; do ~ Yes; foe grave Forest; me lib 16
+Embereth Skyblazer; me field Embereth Skyblazer + Hill Giant; Embereth Skyblazer has Flying; attack ~ Yes; foe life 11; to foe main; Embereth Skyblazer lacks Flying
+Simian Grunts; do; to foe main; to main ~ No; me grave Simian Grunts
+Simian Grunts; me field Forest*3; do; to foe main; to main ~ Yes; me field Simian Grunts; to foe main; to main; me field Simian Grunts
+Hecatomb; me field Soul Warden*3; do; me grave Hecatomb; me field Soul Warden 3
+Hecatomb; me field Soul Warden*4 + Swamp; do ~ Yes ~ Soul ~ Soul ~ Soul ~ Soul; me field Hecatomb; me grave Soul Warden 4; do Tap > Bob; foe life 19; Swamp tapped
+Nettling Imp; me field Nettling Imp; cannot Nettling
+Nettling Imp; me field Nettling Imp; foe field Hill Giant; to foe main; wait; do {T} > Hill; to foe end; Nettling Imp tapped; to main; foe field Hill Giant; me life 17
+Rampaging Monument; me hand Rampaging Monument + Lightning Helix + Shock; do Rampaging; Rampaging Monument is 3/3; do Lightning > Bob; Rampaging Monument is 4/4; do Shock > Bob; Rampaging Monument is 4/4
+Rakdos Pit Dragon; me field Rakdos Pit Dragon; Rakdos Pit Dragon has Double Strike; do {R}{R}; Rakdos Pit Dragon has Flying; attack; foe life 14
+Rakdos Pit Dragon; me field Rakdos Pit Dragon; me hand Shock; Rakdos Pit Dragon lacks Double Strike; attack; foe life 17
+Primal Cocoon; me field Hill Giant; do > Hill; to foe main; to main; Hill Giant is 4/4; attack; me grave Primal Cocoon; foe life 16
+Brink of Disaster; foe field Hill Giant; me field Icy Manipulator; do > Hill; do Icy Manipulator: > Hill; foe grave Hill Giant; me grave Brink of Disaster
+Disciple of Phenax; foe hand Shock + Forest; do ~ Bob ~ Shock; foe grave Shock; foe hand 1
+Gaze of Justice; me field Soul Warden*3; foe field Hill Giant; do > Hill; foe exile Hill Giant; Soul Warden tapped; cannot Gaze
+Locthwain Gargoyle; me field Locthwain Gargoyle; do {4}; do {4}; Locthwain Gargoyle is 4/3; Locthwain Gargoyle has Flying
+Agoraphobia; foe field Craw Wurm; do > Craw; Craw Wurm is 1/4; do {2}{U}; me hand Agoraphobia; Craw Wurm is 6/4
+Task Force; me field Task Force; me hand Shock; do Shock > Task; Task Force is 1/6; Task Force damage 2
+Stitchwing Skaab; me grave Stitchwing Skaab; me hand Shock*2; do {1}{U} ~ Shock; me field Stitchwing Skaab; Stitchwing Skaab tapped; me grave Shock 2
+Akuta, Born of Ash; me grave Akuta, Born of Ash; me field Swamp; me hand Shock*3; to foe main; to main ~ Yes; me field Akuta, Born of Ash; me grave Swamp
+Akuta, Born of Ash; me grave Akuta, Born of Ash; me field Swamp; me hand Shock; foe hand Shock*2; to foe main; to main ~ Yes; me grave Akuta, Born of Ash
+Giant Space Amoeba; me field Giant Space Amoeba; foe field Hill Giant; attack ~ Hill; Hill Giant is 0/3; me tokens 1; foe life 17
+Giant Space Amoeba; me field Giant Space Amoeba; attack; me tokens 0; foe life 17
+Heal the Scars; me field Craw Wurm; me hand Heal the Scars + Murder; do Heal > Craw; me life 24; do Murder > Craw; me field Craw Wurm; Craw Wurm tapped
+Weapons Trainer; me field Weapons Trainer + Hill Giant + Bonesplitter*2; Hill Giant is 4/3; Weapons Trainer is 3/2
+Unraveling Mummy; me field Unraveling Mummy; cannot {1}{W}
+Fendeep Summoner; me field Fendeep Summoner + Swamp*2; do {T} > Swamp & Swamp; Swamp is 3/5; Swamp is Treefolk; Swamp is Land
+Ramosian Revivalist; me field Ramosian Revivalist; me grave Ramosian Sergeant + Hill Giant; cannot {6} > Hill; do {6} > Ramosian; me field Ramosian Sergeant
+Kirk, Commanding Officer; me field Kirk, Commanding Officer + Craw Wurm; me lib Forest; attack; me exile Forest; do Forest; me field Forest
+Kirk, Commanding Officer; me field Kirk, Commanding Officer; foe field Gilded Lotus; do {2} > Gilded; foe grave Gilded Lotus; me grave Kirk, Commanding Officer
+Zombie Musher; me field Zombie Musher; foe field Snow-Covered Forest + Hill Giant; attack ~ Hill; foe life 18
+Nemesis Trap; foe field Hill Giant; cannot Nemesis
+Highspire Infusion; me field Hill Giant; do > Hill; Hill Giant is 6/6
+Gigantiform; me field Hill Giant; do > No > Hill; Hill Giant is 8/8; Hill Giant has Trample
+Gigantiform; me field Hill Giant + Glorious Anthem; me hand Gigantiform; me lib Gigantiform; do > Yes > Hill ~ Gigantiform; Hill Giant is 9/9; me field Gigantiform 2
+Splinter; foe field Gilded Lotus; foe hand Gilded Lotus + Shock; foe grave Gilded Lotus; do > Gilded ~ Gilded ~ Gilded; foe exile Gilded Lotus 3
+Snow Day; foe field Hill Giant*2; me hand Snow Day + Shock; do > Hill & Hill ~ Shock; Hill Giant tapped; me hand 2; to foe main; Hill Giant tapped
+Silverquill Silencer; foe field Mountain; me hand Silverquill Silencer + Shock; foe hand Shock; do ~ Shock; to foe main; rich; foe do Shock > Ann; foe life 17; me hand 2; me life 18
+Crackleburr; me field Crackleburr + Gray Ogre + Goblin Piker; do {T} > Bob ~ Gray ~ Goblin; foe life 17; Gray Ogre tapped
+Crackleburr; me field Crackleburr + Merfolk Looter + Fugitive Wizard; foe field Hill Giant; attack; do {Q} > Hill ~ Merfolk ~ Fugitive; foe hand Hill Giant; Merfolk Looter untapped
