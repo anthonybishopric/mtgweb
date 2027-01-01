@@ -200,10 +200,12 @@ type permission struct {
 	any   bool   // mana of any type can be spent on it
 	raise string // paid as well
 	exile bool   // it is exiled when it leaves the stack
+	price bool   // it only changes the cost of a card that can be cast anyway
 }
 
 func (g *Game) permissions(p, id int) (out []permission) {
 	c := &g.S.Cards[id]
+	castable := c.Owner == p && (c.Zone == Hand || c.Zone == CommandZone || g.onAdventure(id) || g.warped(id))
 	g.anyStatic("Continuous", func(l *live) bool {
 		if v := l.P["ValidSA"]; v != "" && v != "Spell" {
 			return false // see mayCastFor
@@ -212,13 +214,10 @@ func (g *Game) permissions(p, id int) (out []permission) {
 			!g.about(l, "Affected", g.ref(id)) || !g.staticOn(&l.rc, l.P) {
 			return false
 		}
-		if l.P.is("MayPlayDontGrantZonePermissions") && (c.Owner != p || c.Zone != Hand && c.Zone != CommandZone) {
-			return false // it only changes the cost
-		}
 		if l.P.has("MayPlayPlayer") && c.Owner != p {
 			return false
 		}
-		m := permission{key: "may" + l.Def.Key + "|" + l.Key, src: l.rc.src.I, any: l.P.is("MayPlayIgnoreColor") || l.P.is("MayPlayIgnoreType"), exile: l.P.has("ReplaceGraveyard")}
+		m := permission{key: "may" + l.Def.Key + "|" + l.Key, src: l.rc.src.I, any: l.P.is("MayPlayIgnoreColor") || l.P.is("MayPlayIgnoreType"), exile: l.P.has("ReplaceGraveyard"), price: l.P.is("MayPlayDontGrantZonePermissions")}
 		if l.rc.it != nil {
 			m.key += strconv.Itoa(l.rc.it.Eff)
 		}
@@ -237,13 +236,34 @@ func (g *Game) permissions(p, id int) (out []permission) {
 			}
 		}
 		if !slices.ContainsFunc(out, func(x permission) bool {
-			return x.cost == m.cost && x.any == m.any && x.raise == m.raise && x.exile == m.exile
+			return x.cost == m.cost && x.any == m.any && x.raise == m.raise && x.exile == m.exile && x.price == m.price
 		}) {
 			out = append(out, m)
 		}
 		return false
 	})
+	if !castable {
+		if i := slices.IndexFunc(out, func(m permission) bool { return !m.price }); i < 0 {
+			return nil
+		} else if out[i].exile {
+			for j := range out {
+				out[j].exile = true
+			}
+		}
+	}
 	return
+}
+
+// onAdventure reports whether a card waits in exile to be cast as a creature.
+func (g *Game) onAdventure(id int) bool {
+	c := &g.S.Cards[id]
+	return c.Zone == Exile && c.marked("adventure")
+}
+
+// warped reports whether a card that left after being warped can be cast again.
+func (g *Game) warped(id int) bool {
+	c := &g.S.Cards[id]
+	return c.Zone == Exile && c.marked("warped") && c.Since < g.S.Turn
 }
 
 // mayCastFor reports whether an effect lets a card be cast from where it is, but
@@ -264,7 +284,7 @@ func (g *Game) ways(p, id int) (out []way) {
 		out = append(out, way{How: how})
 		switch d.AltMode {
 		case "Modal", "Split", "Adventure", "Omen":
-			if d.Alt == nil || d.AltMode == "Adventure" && c.Zone == Exile && c.marked("adventure") {
+			if d.Alt == nil || d.AltMode == "Adventure" && g.onAdventure(id) {
 				break
 			}
 			if _, ok := d.Alt.kwArg("Aftermath"); !ok {
@@ -292,8 +312,8 @@ func (g *Game) ways(p, id int) (out []way) {
 		}
 		sides("may:" + strconv.Itoa(i))
 	}
-	warped := c.Zone == Exile && mine && c.marked("warped") && c.Since < g.S.Turn
-	if c.Zone == Exile && mine && c.marked("adventure") || warped {
+	warped := mine && g.warped(id)
+	if mine && g.onAdventure(id) || warped {
 		sides("")
 		normal = true
 	}
