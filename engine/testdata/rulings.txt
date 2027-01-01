@@ -17056,3 +17056,74 @@ Shrike Harpy; foe field Hill Giant; do ~ Yes; foe field Hill Giant; Shrike Harpy
 Harvester Troll; me field Forest; do ~ Yes ~ Forest; Harvester Troll is 4/5; me grave Forest
 Rhystic Shield; me field Hill Giant; do ~ No; Hill Giant is 3/6
 Rhystic Shield; me field Hill Giant; do ~ Yes; Hill Giant is 3/4
+Knight of the Mists; foe field White Knight; do ~ White ~ No; foe grave White Knight
+Knight of the Mists; do ~ Knight ~ No; me grave Knight of the Mists
+Knight of the Mists; do ~ Knight ~ Yes; me field Knight of the Mists
+Deserter's Quarters; me field Deserter's Quarters; foe field Hill Giant; do {6} > Hill; to foe main; Hill Giant tapped; to main ~ Deserter; to foe main; Hill Giant tapped
+Deep Water; poor; me field Deep Water + Island + Mountain; me hand Opt; do {U}: Until; do Opt; Mountain tapped
+Nimana Skitter-Sneak; me field Nimana Skitter-Sneak; foe grave Forest*8; Nimana Skitter-Sneak is 4/4; Nimana Skitter-Sneak has Menace
+Nimana Skitter-Sneak; me field Nimana Skitter-Sneak; foe grave Forest*7; Nimana Skitter-Sneak is 3/4
+Planeswalker's Mirth; me field Planeswalker's Mirth; foe hand Craw Wurm; do {3}{W} > Bob; me life 26
+Planeswalker's Mirth; me field Planeswalker's Mirth; do {3}{W} > Bob; me life 20
+Wave of Terror; me field Wave of Terror + Forest*4; foe field Soul Warden + Grizzly Bears; to foe main; to upkeep ~ Yes; to main; foe grave Soul Warden; foe field Grizzly Bears
+Dromad Purebred; me field Dromad Purebred; me hand Shock; do Shock > Dromad; me life 21
+Corrupted Harvester; me field Corrupted Harvester + Ornithopter; me hand Shock*2; do {B} ~ Ornithopter; do Shock > Corrupted; do Shock > Corrupted; me field Corrupted Harvester
+Vedalken Dismisser; foe field Hill Giant; do ~ Hill; foe lib 16
+Stonefare Crocodile; me field Stonefare Crocodile; do {2}{B}; attack; me life 23
+Firebrand Ranger; me field Firebrand Ranger; me hand Forest*2 + Blood Crypt; do {G} ~ Forest; me field Forest; do Forest; me field Forest 2; me hand 1
+Seize the Initiative; me field Hill Giant; foe field Hill Giant; do > Hill; clash; me field Hill Giant; foe grave Hill Giant; Hill Giant damage 0
+Winter's Night; poor; me field Winter's Night + Snow-Covered Mountain; me hand Goblin Piker; do Goblin Piker; to foe main; to main; Snow-Covered Mountain tapped
+Peak Eruption; foe field Blood Crypt + Forest; cannot Peak > Forest; do > Blood; foe life 17; foe grave Blood Crypt
+Bog Down; foe hand Shock*4; me field Forest*2; do > Yes > Bob ~ Forest ~ Forest; foe hand 1; me grave Forest 2
+Bog Down; foe hand Shock*4; do > Bob; foe hand 2
+Sangrophage; me field Sangrophage; to foe main; to main ~ Yes; me life 18; Sangrophage untapped
+Sangrophage; me field Sangrophage; to foe main; to main ~ No; me life 20; Sangrophage tapped
+Craven Hulk; me field Hill Giant; foe field Craven Hulk; attack; foe life 17
+Nulltread Gargantuan; me field Hill Giant; do ~ Hill; me lib 16; me field Nulltread Gargantuan
+Nulltread Gargantuan; do; me lib 16
+Sentry Oak; me field Sentry Oak; me lib Craw Wurm; foe lib Forest; to combat ~ Yes; Sentry Oak is 5/5; Sentry Oak lacks Defender
+Knowledge and Power; me field Knowledge and Power; me hand Opt; me lib Forest; do Opt ~ Yes ~ Bob; foe life 18
+Amphibious Kavu; me field Amphibious Kavu; foe field Walking Corpse; clash; foe grave Walking Corpse; Amphibious Kavu is 5/5
+Amphibious Kavu; me field Amphibious Kavu; foe field Goblin Piker; clash; me grave Amphibious Kavu
+Rekindled Flame; do > Bob; foe life 16; to foe main; to main; me grave Rekindled Flame
+Rekindled Flame; me grave Rekindled Flame; to upkeep ~ Yes; me grave Rekindled Flame
+Nakaya Shade; me field Nakaya Shade; do {B} ~ No; Nakaya Shade is 2/2; do {B} ~ Yes; Nakaya Shade is 2/2
+Dwarven Patrol; me field Dwarven Patrol; me hand Shock + Opt; attack; rich; do Shock > Bob; Dwarven Patrol tapped; do Opt; Dwarven Patrol untapped
+Seasoned Marshal; me field Seasoned Marshal; foe field Hill Giant; attack ~ Hill ~ Yes; Hill Giant tapped
+Aisling Leprechaun; me field Aisling Leprechaun; foe field Hill Giant; clash; Hill Giant is green; to foe main; Hill Giant is green
+Sylvia Tilly, Joy of Discovery; me field Sylvia Tilly, Joy of Discovery; me grave Shock; to combat ~ Yes ~ Shock ~ Sylvia; Sylvia Tilly, Joy of Discovery is 3/3; me exile Shock
+Wall of Putrid Flesh; me field Wall of Putrid Flesh; foe field Hill Giant; to foe main; clash; Wall of Putrid Flesh damage 3
+Brawl-Bash Ogre; me field Brawl-Bash Ogre + Ornithopter; attack ~ Yes ~ Ornithopter; foe life 15; me grave Ornithopter
+Risen Riptide; me field Risen Riptide; me hand Pouncing Kavu*2; do Pouncing > No; Risen Riptide is 0/5; do Pouncing > Yes; Risen Riptide is 5/5
+Kolaghan Aspirant; me field Kolaghan Aspirant; foe field Soul Warden; clash; foe grave Soul Warden; me field Kolaghan Aspirant; foe life 20
+Nissa's Defeat; foe field Nissa, Worldwaker + Glorious Anthem; cannot Nissa's Defeat > Glorious; do > Nissa; foe grave Nissa, Worldwaker; me hand 1
+Nissa's Defeat; foe field Forest; do > Forest; foe grave Forest; me hand 0
+Wayward Angel; me field Wayward Angel + Ornithopter; me grave Forest*7; Wayward Angel is 7/7; Wayward Angel is black; to foe main; to main ~ Ornithopter; me grave Ornithopter
+Reckless Cohort; foe field Reckless Cohort; to foe main2; me life 18
+Gravelgill Duo; me field Gravelgill Duo; foe field Craw Wurm; me hand Opt + Cruel Finality; do Opt; Gravelgill Duo is 3/2; Gravelgill Duo lacks Fear; do Cruel > Craw; Gravelgill Duo has Fear
+Typhoon; foe field Island*3; do; foe life 17
+Vibrating Sphere; me field Vibrating Sphere + Hill Giant; Hill Giant is 5/3; to foe main; Hill Giant is 3/1
+Worldheart Phoenix; me grave Worldheart Phoenix; do Worldheart; Worldheart Phoenix is 4/4
+Erhnam Djinn; me field Erhnam Djinn; foe field Hill Giant; to foe main; to main; to foe main; Hill Giant has Landwalk:Forest; to main; me field Erhnam Djinn
+Instill Furor; foe field Hill Giant; do > Hill; to foe end; foe grave Hill Giant
+Instill Furor; me field Hill Giant; do > Hill; attack; to end; me field Hill Giant
+Jackal Familiar; me field Jackal Familiar; attack; foe life 20
+Jackal Familiar; me field Jackal Familiar + Hill Giant; attack; foe life 15
+Street Savvy; me field Forest + Siege Mastodon; foe field Shanodin Dryads; do > Siege; Siege Mastodon is 3/7; to foe main; clash; foe grave Shanodin Dryads; me life 20
+Pick the Brain; foe hand Shock*2; foe lib Shock; foe grave Shock; me grave Forest + Ornithopter + Opt; do > Bob ~ Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 4
+Pick the Brain; foe hand Shock*2; do > Bob ~ Shock; foe exile Shock; foe hand 1
+Rhonas's Stalwart; me field Rhonas's Stalwart; foe field Grizzly Bears; attack ~ Yes; foe life 17; to foe main; to main; Rhonas's Stalwart tapped
+Hagra Sharpshooter; me field Hagra Sharpshooter; foe field Soul Warden; do {4}{B} > Soul; foe grave Soul Warden
+Withstand; me hand Withstand + Lightning Bolt; do Withstand > Ann; do Lightning > Ann; me life 20; me hand 1
+Dukhara Peafowl; me field Dukhara Peafowl; do {U}; Dukhara Peafowl has Flying
+Farrel's Zealot; me field Farrel's Zealot; foe field Hill Giant; attack ~ Hill ~ Yes; foe grave Hill Giant; foe life 20
+Essence Flare; foe field Hill Giant; do > Hill; Hill Giant is 5/3; to foe main; Hill Giant is 5/2
+Broken Visage; foe field Hill Giant; cannot Broken > Hill
+Livonya Silone; me field Livonya Silone; foe field Hill Giant + Karakas; clash; foe life 16
+Ironclad Revolutionary; me field Ornithopter; do ~ Yes ~ Ornithopter; Ironclad Revolutionary is 6/6; foe life 18
+Tidal Influence; me field Fugitive Wizard; me hand Tidal Influence*2; do Tidal; Fugitive Wizard is -1/1; cannot Tidal Influence; to foe main; to main; Fugitive Wizard is 1/1; to foe main; to main; Fugitive Wizard is 3/1; to foe main; to main; Fugitive Wizard is 1/1
+Bloodletter Quill; me field Bloodletter Quill; do {2}; me hand 1; me life 19; do {U}{B}; Bloodletter Quill counters BLOOD 0
+Avizoa; me field Avizoa; do {0}; Avizoa is 4/4; cannot {0}; attack; foe life 16; to foe main; to main; Avizoa tapped; to foe main; to main; Avizoa untapped
+Magmatic Core; me field Magmatic Core + Forest*3; foe field Soul Warden; to foe main; to main ~ Yes; to end ~ Soul; foe grave Soul Warden
+Bone Mask; me field Bone Mask; foe field Hill Giant; to foe main; wait; rich; do {2} ~ Hill; attack; me life 20; me exile Darksteel Relic 3
+Beetleform Mage; me field Beetleform Mage; do {G}{U}; Beetleform Mage is 4/4; cannot {G}{U}
