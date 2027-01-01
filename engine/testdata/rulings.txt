@@ -8595,3 +8595,78 @@ Impending Flux; me field Misthollow Griffin; me hand Impending Flux + Swords to 
 Impending Flux; me hand Shock + Impending Flux; do Shock > Ann; do Impending; foe life 19
 Visions of Phyrexia; me field Visions of Phyrexia; me lib Darksteel Relic + Forest; to foe main; me tokens 1; to main; do Forest; to foe main; me tokens 1
 Visions of Phyrexia; me field Visions of Phyrexia; me hand Forest; to foe main; me tokens 1; to main; do Forest; to foe main; me tokens 2
+Technodrome; me field Technodrome + Bonesplitter; attack; foe life 20; rich; do {T} ~ Bonesplitter; me hand 1; Technodrome is 4/4
+Auramancer's Guise; me field Hill Giant; me hand Auramancer's Guise + Cathar's Call; do Auramancer > Hill; Hill Giant is 5/5; do Cathar > Hill; Hill Giant is 7/7; Hill Giant has Vigilance
+Convert to Slime; foe field Bonesplitter + Hill Giant + High Noon; me grave Shock + Divination + Forest + Ornithopter; do > Bonesplitter > Hill > High; foe grave Bonesplitter; foe grave Hill Giant; foe grave High Noon; me tokens 1; Ooze Token is 7/7
+Cryptic Annelid; do; me field Cryptic Annelid; me hand 0
+Flux; me hand Flux + Forest*2; do ~ Forest ~ Forest; me hand 3; me grave Forest 2
+Standstill; me hand Standstill; foe hand Shock; do; to foe main; rich; foe do Shock > Ann; me hand 3; me grave Standstill; me life 18
+Thieves' Guild Enforcer; me field Thieves' Guild Enforcer; me hand Thieves' Guild Enforcer; foe grave Shock*6; Thieves' Guild Enforcer is 1/1; do; Thieves' Guild Enforcer is 3/2; Thieves' Guild Enforcer has Deathtouch
+Fabrication Module; me field Fabrication Module + Hill Giant; do {4} ~ Hill; Hill Giant is 4/4
+Valley Flamecaller; me field Valley Flamecaller + Belligerent Yearling; attack; foe life 13
+Trapped in the Screen; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
+Party Dude; do; me tokens 1; foe tokens 1
+Party Dude; me field Party Dude; foe field Bonesplitter; me hand Shatter; do Party Dude: Level 2; do Shatter > Bonesplitter; me hand 1
+Garruk, Caller of Beasts; me field Garruk, Caller of Beasts; me lib Hill Giant*2 + Shock*3; do [+1]; me hand Hill Giant 2; me lib 18
+Garruk, Caller of Beasts; me field Garruk, Caller of Beasts; me hand Craw Wurm + Hill Giant; do [−3] ~ Craw; me field Craw Wurm
+Bloodspore Thrinax; me field Hill Giant*2; me hand Bloodspore Thrinax + Grizzly Bears; do Bloodspore ~ Hill ~ Hill; Bloodspore Thrinax is 4/4; do Grizzly; Grizzly Bears is 4/4
+Lavalanche; foe field Hill Giant + Serra Angel; me field Grizzly Bears; do > 3 > Bob; foe life 17; foe grave Hill Giant; foe field Serra Angel; me field Grizzly Bears
+Wildborn Preserver; me field Wildborn Preserver; me hand Hill Giant; do Hill ~ 3; Wildborn Preserver is 5/5
+Exclude; me hand Exclude; foe hand Hill Giant; to foe main; rich; foe push Hill; wait; do Exclude > Hill; foe grave Hill Giant; me hand 1
+Kraum, Violent Cacophony; me hand Kraum, Violent Cacophony + Shock*2; do Kraum; do Shock > Bob; Kraum, Violent Cacophony is 3/4; me hand 2; do Shock > Bob; me hand 1
+Legolas, Counter of Kills; me field Legolas, Counter of Kills; foe field Elvish Mystic; me hand Shock + Opt; attack; rich; do Shock > Elvish; Legolas, Counter of Kills is 3/4; do Opt ~ Yes; Legolas, Counter of Kills untapped
+Pyreswipe Hawk; me field Pyreswipe Hawk + Mirror Gallery; attack; foe life 11
+Pyreswipe Hawk; me field Pyreswipe Hawk; foe field Bonesplitter; me hand Craw Wurm; do Craw ~ Bonesplitter; me field Bonesplitter
+Twitch; foe field Hill Giant; do > Hill ~ Tap; Hill Giant tapped; me hand 1
+Sandstorm Salvager; do; me tokens 1; to foe main; to main; rich; do {2}; Golem Token is 4/4; Golem Token has Trample
+Ursine Monstrosity; me field Ursine Monstrosity; me grave Shock + Forest; attack; foe life 14
+Bonecache Overseer; me field Bonecache Overseer + Gingerbrute; cannot Bonecache; do Gingerbrute: {2}; can Bonecache; do Bonecache; me hand 1
+Neriv, Crackling Vanguard; me lib Shock; do; me tokens 2; to foe main; to main; attack; foe life 14
+Perilous Myr; me field Perilous Myr; me hand Shock; do Shock > Perilous ~ Bob; foe life 18
+Shantotto, Tactician Magician; me field Shantotto, Tactician Magician; me hand Shock; do Shock > Bob; Shantotto, Tactician Magician is 1/4; me hand 0
+Shantotto, Tactician Magician; me field Shantotto, Tactician Magician; me hand Sphinx's Revelation; do Sphinx > 1; me hand 2; Shantotto, Tactician Magician is 4/4
+Grove of the Guardian; poor; me field Grove of the Guardian + Forest*3 + Plains*2 + Hill Giant*2; do {3}{G}{W}; me tokens 1; Elemental Token is 8/8; Hill Giant tapped
+Saruli Caretaker; poor; me field Saruli Caretaker + Hill Giant; me hand Shock; do Saruli ~ Hill ~ red; do Shock > Bob; foe life 18; Hill Giant tapped
+Kunoros, Hound of Athreos; me field Kunoros, Hound of Athreos; me grave Hill Giant + Faithless Looting; me hand Reanimate; cannot Faithless; do Reanimate > Hill; me field Hill Giant 0
+Ruthless Knave; me field Ruthless Knave + Hill Giant*2; do {2}{B} ~ Hill; me tokens 2; do {2}{B} ~ Hill; me tokens 4; do acrifice 3; me hand 1; me tokens 1
+Kamahl, Fist of Krosa; me field Kamahl, Fist of Krosa + Forest; do {G}: > Forest; Forest is 1/1; do {2}{G}{G}{G}; Forest is 4/4; Kamahl, Fist of Krosa is 7/6
+Argothian Elder; me field Argothian Elder + Forest*2; do {T}: > Forest & Forest; Forest untapped; Argothian Elder tapped
+Curse of Bounty; me field Hill Giant; do > Bob; attack; foe life 17; Hill Giant untapped
+Sivitri, Dragon Master; me field Sivitri, Dragon Master; me lib Hoarding Dragon; do [−3] ~ Hoarding; me hand Hoarding Dragon
+Sivitri, Dragon Master; poor; me field Sivitri, Dragon Master; foe field Hill Giant; do [+1]; to foe main; attack ~ Yes; foe life 18; me life 17
+Another Chance; me lib Hill Giant + Serra Angel; do ~ Yes ~ Hill ~ Serra; me hand 2
+Inside Information; foe lib Shock + Divination; do > 2 > Bob; foe exile Shock; do Shock > Bob; foe life 18; me life 19
+Hell's Caretaker; me field Hell's Caretaker + Hill Giant; me grave Serra Angel; cannot {T}; to foe main; to upkeep; do {T} > Serra ~ Hill; me field Serra Angel
+Thieves' Auction; me field Forest; foe field Serra Angel; do ~ Serra; me field Serra Angel; Serra Angel tapped; foe field Forest
+Aphelia, Viper Whisperer; me field Aphelia, Viper Whisperer; do {4}{B}; attack ~ Yes; me tokens 1; foe life 9
+Treefolk Umbra; me field Serra Angel; do > Serra; Serra Angel is 4/6; attack; foe life 14
+Flameblast Dragon; me field Flameblast Dragon; attack ~ Bob ~ 3; foe life 12
+Capital Punishment; foe field Hill Giant*3; foe hand Shock*2; do ~ eath ~ eath; foe field Hill Giant 1
+Trepanation Blade; me field Trepanation Blade + Hill Giant; foe lib Forest + Shock*2; do Trepanation > Hill; attack; foe life 14; foe grave Shock 2; foe grave Forest
+Ghired's Belligerence; foe field Elvish Mystic; me hand Ghired's Belligerence + Raise the Alarm; do Raise; do Ghired > 1 > Elvish; foe grave Elvish Mystic; me tokens 3
+Dusk Rose Reliquary; me field Ornithopter; foe field Hill Giant; do ~ Ornithopter ~ Hill; foe exile Hill Giant; me grave Ornithopter
+Secret Plans; me field Secret Plans; me hand Broodhatch Nantuko; do (face; Broodhatch Nantuko is 2/3; do Turn; me hand 1; Broodhatch Nantuko is 1/1
+Sporoloth Ancient; me field Sporoloth Ancient; to foe main; to main; Sporoloth Ancient counters SPORE 1; to foe main; to main; do Remove; me tokens 1; Sporoloth Ancient counters SPORE 0
+Legolas, Master Archer; me field Legolas, Master Archer; foe field Hill Giant; me hand Giant Growth + Shock; do Giant Growth > Legolas; Legolas, Master Archer is 5/8; do Shock > Bob; foe field Hill Giant
+Legolas, Master Archer; me field Legolas, Master Archer; foe field Hill Giant; me hand Shock; do Shock > Hill ~ Hill; foe grave Hill Giant
+Technomancer; me grave Ornithopter + Perilous Myr + Arcbound Worker; do ~ Ornithopter ~ Perilous ~ Arcbound; me field Ornithopter; me field Perilous Myr; me field Arcbound Worker
+Forceful Denial; me hand Forceful Denial; me lib Divination; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do Forceful > Shock ~ Divination; me life 20; me hand 2
+Eater of Virtue; me field Eater of Virtue + Serra Angel + Hill Giant; me hand Murder; do Eater > Serra; Serra Angel is 6/4; do Murder > Serra; me exile Serra Angel; do Eater > Hill; Hill Giant has Flying; Hill Giant has Vigilance
+Storm Fleet Negotiator; me field Storm Fleet Negotiator; me lib Shock; attack; me hand 1; foe hand 1; me tokens 2
+Raven Eagle; me grave Hill Giant; do ~ Hill; me tokens 1; me exile Hill Giant
+Raven Eagle; me field Raven Eagle; me hand Divination*2; do Divination; foe life 19; me life 21; do Divination; foe life 19
+Soul of Eternity; do; Soul of Eternity is 20/20
+Crackling Spellslinger; me hand Crackling Spellslinger + Shock; do Crackling; do Shock > Bob ~ No; foe life 16
+Pillage the Bog; me field Forest; me lib Hill Giant + Shock; do ~ Shock; me hand Shock; me lib 16
+Cemetery Recruitment; me grave Gravecrawler; do > Grave; me hand 2
+Cemetery Recruitment; me grave Hill Giant; do > Hill; me hand 1
+Territory Culler; me field Territory Culler; me lib Hill Giant; me hand Forest; do Forest ~ Yes; me hand Hill Giant
+Muddle, the Ever-Changing; me field Muddle, the Ever-Changing + Serra Angel; me hand Shock; do Shock > Bob ~ Serra; Muddle, the Ever-Changing is 4/4; Muddle, the Ever-Changing has Flying; to foe main; Muddle, the Ever-Changing is 3/3
+Sierra, Nuka's Biggest Fan; me field Sierra, Nuka's Biggest Fan; attack; me tokens 1; Sierra, Nuka's Biggest Fan counters QUEST 1; rich; do Food ~ Sierra; me life 23; Sierra, Nuka's Biggest Fan is 4/5
+Gale's Redirection; me hand Gale's Redirection; foe hand Hill Giant; to foe main; rich; foe push Hill; wait; do Gale > Hill; foe exile Hill Giant; to main; rich; do Hill; me field Hill Giant
+Silverquill Lecturer; me field Silverquill Lecturer; me hand Hill Giant; do Hill ~ Yes; me field Hill Giant 2; foe field Hill Giant 1; me tokens 1
+Tolsimir Wolfblood; me field Tolsimir Wolfblood + Grizzly Bears + Serra Angel; Grizzly Bears is 3/3; Serra Angel is 5/5; do {T}; Voja is 4/4
+Dead Man's Chest; foe field Hill Giant; foe lib Shock*2 + Divination; me hand Dead Man's Chest + Murder; do Dead > Hill; do Murder > Hill; foe exile Shock 2; do Shock > Bob; foe life 18; do Divination; me hand 2
+Grapple with Death; foe field Hill Giant; do > Hill; foe grave Hill Giant; me life 21
+The Ur-Sphinx; me field The Ur-Sphinx; foe lib Shock; attack ~ Shock ~ Bob; foe life 8
+Cathodion; poor; me field Cathodion; foe hand Murder; to foe main; rich; foe do Murder > Cathodion; me grave Cathodion
