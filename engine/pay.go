@@ -1372,6 +1372,9 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 				return false
 			}
 		}
+		if part.N == "X" && c.Least > 0 {
+			part.N = strconv.Itoa(c.Least) // it will be chosen, and be at least this
+		}
 		if part.N == "Any" || part.N == "X" && g.rcDef(rc).payX() {
 			continue // it will be chosen
 		}

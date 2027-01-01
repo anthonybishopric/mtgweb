@@ -5586,3 +5586,114 @@ Nourishing Shoal; poor; me hand Nourishing Shoal + Craw Wurm; do ~ Craw; me life
 Sickening Shoal; poor; me hand Sickening Shoal + Grizzly Bears + Black Cat + Gray Merchant of Asphodel; foe field Hill Giant; do > 2 > Hill Giant ~ Black Cat; Hill Giant is 1/1; me exile Black Cat
 Knollspine Invocation; me field Knollspine Invocation; me hand Shock + Hill Giant; do {X} > 4 > Bob ~ Hill; foe life 16; me grave Hill Giant
 Disrupting Shoal; poor; me hand Disrupting Shoal + Divination; foe hand Hill Giant + Divination; to foe main; rich; foe push Divination; wait; do (for ~ Divination; foe lib 14; me exile Divination
+Rescuer Chwinga; me field Elvish Visionary; do ~ Elvish; me hand Elvish Visionary
+Iron Man, Modern Marvel; me field Iron Man, Modern Marvel + Ornithopter; attack; Ornithopter is 1/3; me hand 1; foe life 16
+Thicket Crasher; me field Thicket Crasher + Centaur Courser + Nectar Faerie + Bolt Hound; Bolt Hound has Trample; Centaur Courser lacks Trample
+Dire Fleet Poisoner; do; Dire Fleet Poisoner is 2/2
+Bounty Hunter; me field Bounty Hunter; foe field Hill Giant; do Put > Hill Giant; Hill Giant counters BOUNTY 1; to foe main; to main; do Destroy > Hill Giant; foe grave Hill Giant
+Captain Marvel, Earth's Protector; me field Captain Marvel, Earth's Protector; do {5}; Captain Marvel, Earth's Protector is 6/5; Captain Marvel, Earth's Protector has Indestructible; cannot {5}
+Primal Druid; me field Primal Druid; me hand Murder; me lib Forest; do Murder > Primal ~ Forest; me field Forest; Forest tapped
+Momo, Rambunctious Rascal; me field Wall of Stone; foe field Hill Giant; me hand Momo, Rambunctious Rascal + Minister of Impediments; to foe main; foe field Hill Giant; to main; foe field Hill Giant
+Seismic Strike; me field Mountain*3; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Do or Die; foe field Hill Giant; do > Bob
+Floriferous Vinewall; me lib Forest; do ~ Forest; me hand Forest; me lib 15
+Loran, Disciple of History; me grave Sol Ring; do ~ Sol Ring; me hand Sol Ring
+Plumecreed Mentor; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4
+Patch Up; me grave Llanowar Elves + Grizzly Bears + Hill Giant; do > Llanowar > Grizzly; me field Llanowar Elves; me field Grizzly Bears
+Dire Flail; me field Dire Flail + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/3
+Ore-Rich Stalactite; poor; me field Ore-Rich Stalactite; me hand Shock; do Shock > Bob; foe life 18
+Ore-Rich Stalactite; me field Ore-Rich Stalactite; me grave Shock*4; do Craft ~ Shock ~ Shock ~ Shock ~ Shock; me exile Shock 4; me grave 0
+Ore-Rich Stalactite; me field Ore-Rich Stalactite; me grave Shock*3; cannot Craft
+Master's Guide-Mural; do; Golem Token is 4/4
+Gates Ablaze; me field Gateway Plaza*3; foe field Hill Giant + Craw Wurm; do; foe grave Hill Giant; foe field Craw Wurm
+Blooming Stinger; me field Hill Giant; do ~ Hill Giant; Hill Giant has Deathtouch
+Rending Volley; foe field Trygon Predator + Hill Giant; do > Trygon; foe grave Trygon Predator; me hand Rending Volley 0
+Spider-Man, New Champion; me field Spider-Man, New Champion + Compulsion; me hand Shock; do iscard ~ Shock ~ Bob; foe life 19
+Righteous Aura; me field Righteous Aura; foe hand Shock; foe push Shock > Ann; wait; do {W} ~ Shock; me life 18
+Nimbus Swimmer; do > 3; Nimbus Swimmer is 3/3; Nimbus Swimmer has Flying
+Imagecrafter; me field Imagecrafter + Hill Giant; do {T} > Hill Giant ~ Goblin; Hill Giant is Goblin
+Wedgelight Rammer; do; Robot Token is 2/2
+Niblis of the Urn; me field Niblis of the Urn; foe field Hill Giant; attack ~ Hill Giant ~ Yes; Hill Giant tapped; foe life 19
+Harbinger of Night; me field Harbinger of Night; foe field Hill Giant; to foe main; to main; Hill Giant is 2/2; Harbinger of Night is 1/2
+Polukranos Reborn; me field Polukranos Reborn; do {6}; Polukranos Reborn is 6/6
+Voracious Varmint; me field Voracious Varmint; foe field Sol Ring; do {1} > Sol Ring; foe grave Sol Ring; me grave Voracious Varmint
+Borderland Behemoth; me field Borderland Behemoth + Hill Giant*2; Borderland Behemoth is 12/12
+Artifist Acumen; me field Hill Giant; do; Hill Giant has First Strike; me hand 1
+Root Elemental; me hand Root Elemental + Hill Giant; do Root Elemental (face down); do Turn ~ Hill Giant; me field Hill Giant
+Theorix Charm; foe field Grizzly Bears; do > -2/-2 > Grizzly; foe grave Grizzly Bears
+Theorix Charm; do > Mill; me lib 11; me hand 1
+Theorix Charm; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do > Counter > Shock ~ No; me life 20; foe grave Shock
+Spectral Snatcher; me lib Swamp; do Swampcycling ~ Swamp; me hand Swamp
+Vessel of Nascency; me field Vessel of Nascency; me lib Shock*3 + Hill Giant; do {1} ~ Hill Giant; me hand Hill Giant; me grave Shock 3
+Lake-town; me field Lake-town + Druid of the Cowl + Ironclad Slayer; do {2} > Ironclad; Ironclad Slayer is 5/4; me grave Lake-town
+Hazardroot Herbalist; me field Hazardroot Herbalist + Hill Giant; attack ~ Hill Giant; foe life 15; Hill Giant is 4/3; Hill Giant lacks Deathtouch
+Robot Domination; me field Robot Domination + Hill Giant; me hand Murder; do Murder > Hill Giant; me hand 1; me life 19; Robot Domination counters PLAN 1
+The Thing; me field The Thing; me hand Shock; do Shock > Bob; to combat; The Thing is 9/9
+The Thing; me field The Thing; to combat; The Thing is 5/5
+Recover; me grave Hill Giant; do > Hill Giant; me hand 2
+Wildwood Mentor; me field Wildwood Mentor + Hill Giant; me hand Servo Exhibition; do Servo; Wildwood Mentor is 3/3; attack ~ Hill Giant; foe life 11
+Wall of Lost Thoughts; do ~ Bob; foe lib 11
+Spineseeker Centipede; me lib Forest; do ~ Forest; me hand Forest; Spineseeker Centipede is 2/1
+Spineseeker Centipede; me field Spineseeker Centipede; me grave Forest + Shock + Hill Giant + Divination; Spineseeker Centipede is 3/3; Spineseeker Centipede has Vigilance
+Peel from Reality; me field Hill Giant; foe field Craw Wurm; do > Hill Giant > Craw Wurm; me hand Hill Giant; foe hand Craw Wurm
+Price of Loyalty; foe field Hill Giant; do > Hill Giant; me field Hill Giant; Hill Giant is 3/3; attack; foe life 17
+Soulmender; me field Soulmender; do {T}; me life 21
+Last Laugh; me field Last Laugh + Hill Giant + Craw Wurm; me hand Murder; do Murder > Craw Wurm; me life 19; foe life 19; me field Hill Giant; Hill Giant damage 1
+Last Laugh; me field Last Laugh + Hill Giant; me hand Murder; do Murder > Hill Giant; me grave Last Laugh
+Tectonic Instability; me field Tectonic Instability + Island; me hand Forest; do Forest; Forest tapped; Island tapped
+Gallifrey Stands; me grave The Tenth Doctor; do; me hand The Tenth Doctor; to foe main; to main ~ The Tenth; me field The Tenth Doctor
+Glass of the Guildpact; me field Glass of the Guildpact + Trygon Predator + Hill Giant; Trygon Predator is 3/4; Hill Giant is 3/3
+Hungry Ghoul; me field Hungry Ghoul + Hill Giant; do {1} ~ Hill Giant; Hungry Ghoul is 3/3
+Iron Hills Stalwart; me field Bonesplitter + Hill Giant; do ~ Bonesplitter ~ Hill Giant; Hill Giant is 5/3
+Memorial to War; me field Memorial to War; foe field Forest; do {4} > Forest; foe grave Forest
+Panicked Altisaur; me field Panicked Altisaur; do {T}; foe life 18
+Dora Milaje Elite; foe field Forest; do; Vibranium Token tapped
+Dora Milaje Elite; me field Dora Milaje Elite + Uril, the Miststalker; do acrifice; Uril, the Miststalker has Indestructible
+Penumbra Wurm; me field Penumbra Wurm; me hand Murder; do Murder > Penumbra; Wurm Token is 6/6; Wurm Token is black
+Prismite; poor; me field Prismite + Forest*2; do {2} ~ red; me pool R
+Sphere of the Suns; poor; me field Sphere of the Suns; cannot {T}
+Sphere of the Suns; do; Sphere of the Suns counters CHARGE 3; Sphere of the Suns tapped
+Greed's Gambit; do; me hand 3; me life 26; me tokens 3; to end; to foe upkeep; me hand 2; me life 24; me tokens 2
+Call to the Feast; do; me tokens 3; Vampire Token has Lifelink
+Snake Pit; me field Snake Pit; foe hand Opt; foe do Opt ~ Yes; me tokens 1
+Snake Pit; me field Snake Pit; foe hand Shock; foe do Shock > Ann ~ Yes; me tokens 0
+Druid of the Emerald Grove; me lib Forest*2; do ~ Forest ~ Forest; me lib 15
+Purple Pentapus; me grave Purple Pentapus; me field Hill Giant; do {2}{B} ~ Hill Giant; me field Purple Pentapus; Purple Pentapus tapped; Hill Giant tapped
+Vow to Erebor; me field Iron Hills Stalwart + Bonesplitter; do > Iron ~ Bonesplitter; Iron Hills Stalwart is 8/7
+Traveling Botanist; me field Traveling Botanist; me lib Forest; attack ~ Forest; me hand Forest
+Solarium Sentry; me field Solarium Sentry; foe hand Opt + Divination; foe do Opt; me life 22
+Aether Barrier; poor; me field Aether Barrier + Forest + Soulmender; me hand Llanowar Elves; do Forest; do Llanowar ~ Forest; me grave Forest
+Stark's Ingenuity; me field Hill Giant; do > Hill Giant ~ Yes ~ 2; me hand 2; Hill Giant is 5/5
+Hive Mind Coprocessor; me field Hive Mind Coprocessor; attack ~ Yes; me hand 1; me life 19
+Bigfin Bouncer; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant
+Servo Exhibition; do; me tokens 2; Servo Token is 1/1
+Vision Quest; me lib Ornithopter; do > 1 ~ Ornithopter; Ornithopter is 1/3
+Vision Quest; me grave Ticket Tortoise; do > 4 ~ Ticket; Ticket Tortoise is 7/5; Ticket Tortoise has Haste
+Ferocification; me field Ferocification + Hill Giant; to combat ~ +2/+0 ~ Hill Giant; Hill Giant is 5/3
+Ferocification; me field Ferocification + Hill Giant; to combat ~ menace ~ Hill Giant; Hill Giant has Menace
+Quarrel; me field Hill Giant; foe field Grizzly Bears; do > Hill Giant > Grizzly; foe grave Grizzly Bears
+Mabel's Mettle; me field Hill Giant + Grizzly Bears; do > Hill Giant > Grizzly; Hill Giant is 5/5; Grizzly Bears is 3/3
+Dire Fleet Neckbreaker; me field Dire Fleet Neckbreaker + Pirate Peddlers; attack; foe life 11
+Startled Awake; foe lib Forest; do > Bob; foe lib 3
+Startled Awake; me grave Startled Awake; do {3}; Startled Awake is 1/1
+Boar-q-pine; me field Boar-q-pine; me hand Shock; do Shock > Bob; Boar-q-pine is 3/3
+Wild Mongrel; me field Wild Mongrel; me hand Shock; do iscard ~ Shock ~ blue; Wild Mongrel is 3/3; Wild Mongrel is blue
+Elektra, Daughter of the Hand; foe field Hill Giant; do Elektra ~ Hill Giant; foe grave Hill Giant
+Out of Air; poor; me field Island*2; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do Out > Hill Giant; foe grave Hill Giant
+Fog of War; me field Hill Giant + Craw Wurm; do; me life 22; attack; foe life 14
+Appendage Amalgam; me field Appendage Amalgam; me lib Shock; attack ~ Shock; me grave Shock
+Princess Irulan Corrino; me field Princess Irulan Corrino; do {T} > Bob; me hand 2; foe hand 2; me life 22; foe life 18
+Knightfisher; me field Knightfisher; me hand Ravenhill Flock; do Ravenhill; me tokens 1; Fish Token is 1/1
+Primal Witchstalker; me lib Forest; do ~ Forest; me field Forest; Forest tapped; me lib 12
+Forgotten Monument; poor; me field Forgotten Monument + Pit of Offerings; do life ~ red; me life 19; me pool R
+Riling Dawnbreaker; me field Riling Dawnbreaker + Hill Giant; to combat ~ Hill Giant; Hill Giant is 4/3
+Sosuke's Summons; do; me tokens 2
+Sosuke's Summons; me grave Sosuke's Summons; me hand Orochi Leafcaller; do Orochi ~ Yes; me hand Sosuke's Summons
+Smoldering Spires; me field Hill Giant; foe field Craw Wurm; do ~ Craw Wurm; attack; foe life 17
+An Unearthly Child; me lib The Tenth Doctor + Shock; do; me hand The Tenth Doctor; me lib 16
+Twinblade Geist; me field Hill Giant; me grave Twinblade Geist; do Twinblade Invocation > Hill Giant; Hill Giant has Double Strike
+Ghostly Keybearer; me field Ghostly Keybearer; attack; foe life 17
+Mysterious Limousine; foe field Hill Giant; do ~ Hill Giant; foe exile Hill Giant
+Tenured Inkcaster; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; attack; foe life 15; me life 21
+Sunbird Standard; me field Sunbird Standard; me hand Shock; cannot Craft
+Kuldotha Rebirth; me hand Kuldotha Rebirth; cannot Kuldotha

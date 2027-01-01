@@ -430,8 +430,8 @@ func init() {
 			it.Kept = &Notes{Cards: slices.Clone(n.Cards), Player: n.Player, Name: n.Name, Vars: n.Vars}
 		}
 		if d, ok := a.P["RememberObjects"]; ok {
-			if it.Own = slices.Clone(g.defined(rc, d)); len(it.Own) == 0 {
-				return
+			if it.Own = slices.Clone(g.defined(rc, d)); len(it.Own) == 0 && (a.P.has("ForgetOnMoved") || a.P.has("ExileOnMoved") || a.P.has("ForgetCounter")) {
+				return // it would be about nothing
 			}
 			for i, r := range it.Own { // it was exiled just before, or to pay for this
 				if r.K == "c" && g.carried(rc, r) {
