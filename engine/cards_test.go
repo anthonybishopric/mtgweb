@@ -47,6 +47,7 @@ import (
 //	CARD is P/T    CARD has KEYWORD    CARD lacks KEYWORD
 //	CARD counters KIND N               CARD tapped|untapped     CARD damage N
 //	can LABEL      cannot LABEL        me|foe tokens N      me|foe pool WU2
+//	can LABEL > TARGET, and cannot, which goes that far on a copy of the game
 //	me|foe won
 func TestCards(t *testing.T) { playAll(t, "testdata/cards.txt") }
 
@@ -354,8 +355,22 @@ func look(t *testing.T, g *Game, name, p string) {
 	who := slices.Index([]string{"me", "foe"}, w[0])
 	switch {
 	case w[0] == "can" || w[0] == "cannot":
-		x := strings.Join(w[1:], " ")
-		if n := options(g, x); (n > 0) != (w[0] == "can") {
+		steps := strings.Split(strings.Join(w[1:], " "), " > ")
+		if len(steps) > 1 { // tried on a copy: is the last thing among the choices?
+			g = g.Fork()
+		}
+		n := options(g, steps[0])
+		for i, x := range steps[:len(steps)-1] {
+			if n == 0 {
+				break
+			}
+			at := slices.IndexFunc(g.D.Options, func(o Option) bool { return strings.Contains(o.Label, x) })
+			n = 0
+			if err := g.Submit(g.D.Player, Answer{Picks: []int{at}}); err == nil && g.D != nil {
+				n = options(g, steps[i+1])
+			}
+		}
+		if (n > 0) != (w[0] == "can") {
 			var have []string
 			for _, o := range g.D.Options {
 				have = append(have, o.Label)
