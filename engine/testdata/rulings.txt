@@ -17707,3 +17707,61 @@ Soul's Attendant; me grave Soul's Attendant + Grizzly Bears; me hand Living Deat
 Radiant Summit; me lib Radiant Summit; me hand Farseek + Rampant Growth; do Rampant Growth; me field Radiant Summit 0; do Farseek ~ Radiant Summit; me field Radiant Summit
 # It adds to other lands that may be played.
 Aesi, Tyrant of Gyre Strait; me field Aesi, Tyrant of Gyre Strait + Exploration; me hand Forest*4; do Forest; do Forest; do Forest; me field Forest 3
+# It looks at Mana values of 3, 2, 1 and 0, with one card each, and {X} counts as 0.
+Agadeem's Awakening; me grave Hill Giant + Serra Angel; do Agadeem's Awakening > 4 > Hill Giant; me field Hill Giant; me grave Serra Angel
+Agadeem's Awakening; me grave Ornithopter + Grizzly Bears; do Agadeem's Awakening > 0 > Ornithopter; me field Ornithopter; me grave Grizzly Bears
+# The token flies also if the creature is not legendary.
+Irenicus's Vile Duplication; me field Hill Giant; do > Hill Giant; me field Hill Giant 2; me tokens 1
+# Damage and payments of life make them lose life.
+Mindcrank; me field Mindcrank; me hand Shock; foe lib Island*3; do Shock > Bob; foe grave Island 2; foe lib 16
+# It triggers for each creature that comes at the same time.
+Essence Warden; me grave Essence Warden + Grizzly Bears + Hill Giant; me hand Living Death; do Living Death; me life 22
+# Two other cards have to be in the hand.
+Cathartic Reunion; me hand Cathartic Reunion + Shock; cannot Cathartic Reunion
+Cathartic Reunion; me hand Cathartic Reunion + Shock + Opt; do Cathartic Reunion; me hand 3
+# What triggers when the copied creature enters triggers, and the copy is a Shapeshifter Rogue too.
+Glasspool Mimic; me field Elvish Visionary; do Glasspool Mimic ~ Elvish Visionary; me hand 1; Glasspool Mimic is Rogue; Glasspool Mimic is 1/1
+# It can't return the artifact that is sacrificed for it.
+Goblin Engineer; me field Goblin Engineer + Sol Ring; cannot Goblin Engineer: {R}
+Goblin Engineer; me field Goblin Engineer + Sol Ring; me grave Arcane Signet; do Goblin Engineer: {R} > Arcane Signet ~ Sol Ring; me field Arcane Signet; me grave Sol Ring
+# Without its target no damage is dealt.
+Stump Stomp; me field Hill Giant; foe field Grizzly Bears; foe hand Murder; push Stump Stomp > Hill Giant > Grizzly Bears; foe do Murder > Hill Giant; foe field Grizzly Bears; Grizzly Bears damage 0
+Khalni Ambush; me field Hill Giant; foe field Grizzly Bears; foe hand Murder; push Khalni Ambush > Hill Giant > Grizzly Bears; foe do Murder > Hill Giant; foe field Grizzly Bears; Grizzly Bears damage 0
+# The copy comes first, and the opponent may pay.
+Wandering Archaic; poor; me field Wandering Archaic; foe field Island*3; foe hand Divination; to foe main; foe do Divination ~ Yes; me hand 2; foe hand 3
+# Damage that stays on a creature kills it once it can be destroyed.
+Lyra Dawnbringer; me field Lyra Dawnbringer + Serra Angel; me hand Lightning Strike + Shock + Murder; do Lightning Strike > Serra Angel; do Shock > Serra Angel; me grave Serra Angel
+Lyra Dawnbringer; me field Lyra Dawnbringer + Serra Angel; me hand Shock*2 + Murder; do Shock > Serra Angel; do Shock > Serra Angel; me field Serra Angel; do Murder > Lyra Dawnbringer; me grave Serra Angel
+# With X of 6 or more, twice X is divided. With one target gone, the other gets only its part.
+Shatterskull Smashing; foe field Darksteel Colossus; do Shatterskull Smashing > 6 > Darksteel Colossus; Darksteel Colossus damage 12
+# It triggers before the enchantment that is cast, and not for itself.
+Sigil of the Empty Throne; do; me tokens 0
+Sigil of the Empty Throne; me field Sigil of the Empty Throne; me hand Glorious Anthem; foe hand Counterspell; push Glorious Anthem; wait; foe do Counterspell > Glorious Anthem; me tokens 1; me grave Glorious Anthem
+# Its own trigger can resolve first. Nobody has to keep it.
+Shriekmaw; foe field Hill Giant; do Shriekmaw (evoke) ~ Hill Giant; foe grave Hill Giant; me grave Shriekmaw
+# A sacrifice as a cost counts, and the card comes before the spell resolves.
+Tergrid, God of Fright; me field Tergrid, God of Fright; foe field Hill Giant; foe hand Village Rites; foe do Village Rites ~ Hill Giant ~ Yes; me field Hill Giant
+# No card has to be discarded.
+Brass's Tunnel-Grinder; me hand Shock; do Brass's Tunnel-Grinder; me hand 2
+# It enters unattached.
+Masterwork of Ingenuity; me field Bonesplitter + Hill Giant; do Bonesplitter: > Hill Giant; do Masterwork of Ingenuity ~ Bonesplitter; me field Masterwork of Ingenuity; Hill Giant is 5/3
+# One creature is sacrificed as a cost.
+Kazuul's Fury; cannot Kazuul's Fury > Bob
+Kazuul's Fury; me field Hill Giant; foe hand Murder; push Kazuul's Fury > Bob ~ Hill Giant; me grave Hill Giant; pass; foe life 17
+# Two modes stay two, whatever happens to the Wizard.
+Flame of Anor; me field Fugitive Wizard; foe field Serra Angel + Sol Ring; foe hand Shock; push Flame of Anor > rtifact & 5 damage > Sol Ring > Serra Angel; foe do Shock > Fugitive Wizard; foe grave Sol Ring; foe grave Serra Angel
+# It counts when it resolves, face-down creatures too.
+Tomb of the Spirit Dragon; me field Tomb of the Spirit Dragon + Ornithopter*2 + Hill Giant; do Tomb of the Spirit Dragon: {2}; me life 22
+# One never draws the card that is cast, as it is shuffled in afterwards.
+Blue Sun's Zenith; me lib Island; do Blue Sun's Zenith > 2 > Ann; me hand 2; me grave Blue Sun's Zenith 0
+# Cards that come to the hand otherwise trigger nothing.
+Psychic Corrosion; me field Psychic Corrosion; me lib Sol Ring; me hand Demonic Tutor + Opt; do Demonic Tutor ~ Sol Ring; foe lib 15; do Opt; foe lib 13
+The Locust God; me field The Locust God; me lib Sol Ring; me hand Demonic Tutor + Opt; do Demonic Tutor ~ Sol Ring; me tokens 0; do Opt; me tokens 1
+# It returns at the next end step, and if it has left the graveyard it does not.
+The Locust God; me field The Locust God; me hand Murder; do Murder > The Locust God; me grave The Locust God; to end; pass; me hand The Locust God
+The Locust God; me field The Locust God; me hand Murder + Cremate; do Murder > The Locust God; do Cremate > The Locust God; to end; pass; me exile The Locust God; me hand The Locust God 0
+# The creatures that are here have to attack somebody else, or anybody if there is nobody else.
+Disrupt Decorum; foe field Hill Giant; do; to foe end; me life 17
+# It has two basic land types, but is not basic.
+Scorched Geyser; me lib Scorched Geyser; me hand Rampant Growth; do Rampant Growth; me field Scorched Geyser 0
+Festering Thicket; me lib Festering Thicket; me hand Rampant Growth + Farseek; do Rampant Growth; me field Festering Thicket 0; do Farseek ~ Festering Thicket; me field Festering Thicket
