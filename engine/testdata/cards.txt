@@ -9277,3 +9277,114 @@ Vitality Charm; me field Hill Giant; do > +1/+1 > Hill Giant; Hill Giant is 4/4;
 Vitality Charm; me field Baloth Null; me hand Vitality Charm + Murder; do Vitality > egenerate > Baloth; do Murder > Baloth; me field Baloth Null
 Wall of One Thousand Cuts; me field Wall of One Thousand Cuts; attack; foe life 20
 Wall of One Thousand Cuts; me field Wall of One Thousand Cuts; do {W}; attack; foe life 17
+Orcish Oriflamme; me field Orcish Oriflamme + Hill Giant*2; attack; foe life 12
+Arni, Renowned Champion; me field Arni, Renowned Champion; me hand Hill Giant; do Hill Giant; Arni, Renowned Champion is 4/5
+Revel of the Fallen God; do; me tokens 4; attack; foe life 12
+Font of Progress; do; Font of Progress counters OIL 2; do {3} > Bob; foe lib 13
+Urza's Guilt; me hand Urza's Guilt + Shock*3; do Urza's ~ Shock; me life 16; foe life 16; me hand 2; foe hand 0
+Slag Strider; me field Slag Strider + Sol Ring; do {1} > Bob ~ Sol Ring; foe life 19; me grave Sol Ring
+Slag Strider; poor; me field Mountain*2 + Ornithopter*5; do; me field Slag Strider
+Salvage; me grave Shock; do > Shock; me lib 16; me grave Shock 0
+Amrou Scout; me field Amrou Scout; me lib Aven Riftwatcher + Hill Giant; do {4} ~ Aven; me field Aven Riftwatcher
+Warmonger; me field Warmonger; foe field Llanowar Elves + Serra Angel; do {2}; foe life 19; me life 19; foe grave Llanowar Elves; Serra Angel damage 0; Warmonger damage 1
+Definitely Not a Turtle; me field Definitely Not a Turtle; me lib Forest; me hand Murder; do Murder > Definitely ~ Forest; me hand Forest
+Gutter Skulker; me field Gutter Skulker; attack; foe life 17
+Gutter Skulker; me field Hill Giant; me grave Gutter Skulker; do Gutter Shortcut > Hill Giant; me field Gutter Skulker; attack; foe life 17
+Denying Wind; foe lib Shock*7; do > Bob ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 7
+Startled Relic Sloth; me field Startled Relic Sloth; foe grave Shock; attack ~ Shock; foe exile Shock; me life 24; foe life 16
+Sewer Rats; me field Sewer Rats; do {B}; do {B}; do {B}; Sewer Rats is 4/1; me life 17; cannot {B}
+Serpent Assassin; foe field Hill Giant; do ~ Hill Giant ~ Yes; foe grave Hill Giant
+Quicksand Whirlpool; poor; me field Plains*3; foe field Hill Giant; me hand Quicksand Whirlpool; cannot Quicksand > Hill Giant
+Quicksand Whirlpool; foe field Hill Giant; do > Hill Giant; foe exile Hill Giant
+Origin of the Hulk; do; me tokens 1; to foe main; to main ~ Citizen; Citizen Token is 3/3; to foe main; to main ~ Citizen; Citizen Token is 6/6; Citizen Token has Trample
+Defang; me field Hill Giant; do > Hill Giant; attack; foe life 20
+Frillscare Mentor; me field Hill Giant; do ~ Hill Giant; Hill Giant has Menace; to foe main; to main; rich; do {2}{R}; Hill Giant is 4/4; Frillscare Mentor is 3/2
+Iceberg; do > 3; Iceberg counters ICE 3; do {3}; Iceberg counters ICE 4; do emove; Iceberg counters ICE 3
+Wall of Vapor; me field Hill Giant; foe field Wall of Vapor; clash; foe field Wall of Vapor; Wall of Vapor damage 0
+Veteran's Reflexes; me field Hill Giant; attack; rich; do > Hill Giant; Hill Giant is 4/4; Hill Giant untapped
+Enshrined Memories; me lib Hill Giant + Shock + Craw Wurm; do > 3; me hand Hill Giant; me hand Craw Wurm; me lib 16
+Dowsing Shaman; me field Dowsing Shaman; me grave Bad Moon; do {2}{G} > Bad Moon; me hand Bad Moon
+Tangle Golem; poor; me field Forest*4; do; me field Tangle Golem
+Caller of Gales; me field Caller of Gales + Hill Giant; do {1}{U} > Hill Giant; Hill Giant has Flying
+Rock Soldiers; foe field Sol Ring; do ~ Sol Ring; foe grave Sol Ring
+Elvish Hexhunter; me field Elvish Hexhunter; foe field Bad Moon; do acrifice > Bad Moon; foe grave Bad Moon; me grave Elvish Hexhunter
+Gravestone Strider; me grave Gravestone Strider; foe grave Shock; do {2} > Shock; foe exile Shock; me exile Gravestone Strider
+Gravestone Strider; poor; me field Gravestone Strider + Forest; do Gravestone ~ blue; me pool U
+Aven Riftwatcher; do; me life 22; Aven Riftwatcher counters TIME 3; to foe main; to main; to foe main; to main; to foe main; to main; me life 24; me grave Aven Riftwatcher
+Eager Glyphmage; do; me tokens 1; Inkling Token has Flying
+One Dozen Eyes; do > No > 5/5; me tokens 1; Beast Token is 5/5
+One Dozen Eyes; do > Yes > 5/5 & 1/1; me tokens 6
+Surveilling Sprite; me field Surveilling Sprite; me hand Shock; do Shock > Surveilling ~ Yes; me hand 1
+Phyrexian Colossus; me field Phyrexian Colossus; attack; foe life 12; to foe main; to main; Phyrexian Colossus tapped; do life; me life 12; Phyrexian Colossus untapped
+Coral Barrier; do; me tokens 1; Squid Token has Landwalk:Island
+Beastmaster's Magemark; me field Hill Giant*1 + Grizzly Bears; do > Hill Giant; Hill Giant is 4/4; Grizzly Bears is 2/2
+Shadewing Laureate; me field Shadewing Laureate + Serra Angel + Hill Giant; me hand Murder; do Murder > Serra ~ Hill Giant; Hill Giant is 4/4
+Marauder's Axe; me field Marauder's Axe + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/3
+Kessig Prowler; me field Kessig Prowler; do {4}{G}; Kessig Prowler is 4/4
+Grappling Sundew; me field Grappling Sundew; do {4}{G}; Grappling Sundew has Indestructible
+Ronin Cliffrider; me field Ronin Cliffrider; foe field Llanowar Elves; attack ~ Yes; foe grave Llanowar Elves; foe life 18
+Burrowing; me field Hill Giant; do > Hill Giant; Hill Giant has Landwalk:Mountain
+Battlegrowth; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4
+She-Hulk, Jennifer Walters; me field She-Hulk, Jennifer Walters + Forest; do {2}{R} ~ Forest; me hand 1; She-Hulk, Jennifer Walters is 5/5
+Ghostly Possession; me field Hill Giant; do > Hill Giant; Hill Giant has Flying; attack; foe life 20
+Frostwalla; poor; me field Frostwalla + Snow-Covered Forest*2; do {S}; Frostwalla is 4/4; cannot {S}
+Battleground Geist; me field Battleground Geist + Blinking Spirit; Blinking Spirit is 3/2; Battleground Geist is 3/3
+Relic Crush; foe field Sol Ring + Bad Moon; do > Sol Ring & Bad Moon; foe grave Sol Ring; foe grave Bad Moon
+Refute Destiny; foe field Craw Wurm; me lib Shock; do > Craw ~ Shock; foe exile Craw Wurm; me grave Shock
+Refute Destiny; foe field Hill Giant; cannot Refute > Hill Giant
+Bewitching Leechcraft; foe field Hill Giant; do > Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped
+Soldevi Digger; me field Soldevi Digger; me grave Shock + Forest; do {2}; me grave Forest 0; me lib 16; me grave Shock
+Mob Mentality; me field Hill Giant*2; do > Hill Giant; attack; foe life 12
+Possessed Goat; me field Possessed Goat; me hand Shock*2; do {3} ~ Shock; Possessed Goat is 4/4; Possessed Goat is Demon; Possessed Goat is black; cannot {3}
+Ray of Dissolution; foe field Bad Moon; do > Bad Moon; foe grave Bad Moon; me life 23
+Debris Beetle; do; me life 23; foe life 17
+Icefall; foe field Forest; do > Forest; foe grave Forest
+Icefall; me grave Icefall; me field Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; me hand Icefall
+Hercules, Prince of Power; me field Hercules, Prince of Power; do {4}{G}; Hercules, Prince of Power is 4/4; Hercules, Prince of Power has Vigilance; Hercules, Prince of Power has Indestructible; Hercules, Prince of Power has Haste
+Phyrexian Etchings; me field Phyrexian Etchings + Swamp*2; to foe main; to main ~ Yes; Phyrexian Etchings counters AGE 1; to end; to foe upkeep; me hand 2
+Assembly Specialist; do; me tokens 1
+Yuki-Onna; foe field Sol Ring; do ~ Sol Ring; foe grave Sol Ring
+Yuki-Onna; me field Yuki-Onna; me hand Strength of Cedars; do Strength > Yuki-Onna ~ Yes; me hand Yuki-Onna
+Ghirapur Gearcrafter; do; me tokens 1; Thopter Token has Flying
+Graveyard Marshal; me field Graveyard Marshal; me grave Hill Giant; do {2}{B} ~ Hill Giant; me tokens 1; Zombie Token tapped; me exile Hill Giant
+Pangosaur; me field Pangosaur; me hand Forest; do Forest; me hand Pangosaur
+Living Lies of Loki; me field Living Lies of Loki*2; me hand Shock*2; Living Lies of Loki is 2/3; do Shock > Living; do Shock > Living; me hand 1
+Easy Prey; foe field Grizzly Bears; do > Grizzly; foe grave Grizzly Bears
+Easy Prey; foe field Hill Giant; cannot Easy > Hill Giant
+Momentum Rumbler; me field Momentum Rumbler; attack; foe life 17; Momentum Rumbler has First Strike; to foe main; to main; attack; foe life 11
+Sapphire Drake; me field Sapphire Drake + Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill Giant; Hill Giant has Flying
+Valko Indorian; me field Valko Indorian + Phyrexian Colossus; Phyrexian Colossus has Menace; Phyrexian Colossus has Lifelink; Valko Indorian lacks Menace
+Leering Onlooker; me grave Leering Onlooker; do {2}{B}{B}; me tokens 2; Bat Token tapped; Bat Token has Flying
+Jangling Automaton; me field Jangling Automaton; foe field Hill Giant; me hand Repel the Darkness; do Repel > Hill Giant; Hill Giant tapped; attack; Hill Giant untapped
+Clash of Elements; foe field Hill Giant; do > Hill Giant ~ Yes; foe lib 16; foe life 18
+Clash of Elements; foe field Hill Giant; do > Hill Giant ~ No; foe lib 16; foe life 20
+Nature's Resurgence; me grave Hill Giant*2 + Forest; foe grave Hill Giant; do; me hand 2; foe hand 1
+Holistic Wisdom; me field Holistic Wisdom; me hand Shock; me grave Murder + Forest; do {2} > Murder ~ Shock; me hand Murder; me exile Shock
+Holistic Wisdom; me field Holistic Wisdom; me hand Shock; me grave Forest; do {2} > Forest ~ Shock; me hand 0; me exile Shock
+Hoof Skulkin; me field Hoof Skulkin + Grizzly Bears; do {3} > Grizzly; Grizzly Bears is 3/3
+Auger Spree; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Inspired Sprite; me field Inspired Sprite; me hand Azure Mage + Shock; do {T} ~ Shock; Inspired Sprite tapped; do Azure ~ Yes; Inspired Sprite untapped; me grave Shock
+Armus, Skin of Evil; me field Armus, Skin of Evil; foe hand Shock*2; to end ~ Bob; to foe upkeep; foe grave Shock 2
+Armus, Skin of Evil; foe field Hill Giant; do {2}{B} > Hill Giant; foe grave Hill Giant; me grave Armus, Skin of Evil
+Gravetiller Wurm; foe field Hill Giant; me hand Murder + Gravetiller Wurm; do Murder > Hill Giant; do Gravetiller; Gravetiller Wurm is 8/8
+Gravetiller Wurm; do; Gravetiller Wurm is 4/4
+Festival of Trokin; me field Hill Giant*3; do; me life 26
+Psionic Blast; do > Bob; foe life 16; me life 18
+Twist Allegiance; me field Grizzly Bears; foe field Hill Giant; do > Bob; me field Hill Giant; foe field Grizzly Bears; attack; foe life 17
+Iron Suitcase; me lib Forest; do ~ Forest; do {3}; Iron Suitcase is 3/3; Iron Suitcase has Flying
+Reparations; me field Reparations + Hill Giant; foe hand Shock; foe field Mountain; to foe main; foe do Shock > Ann ~ Yes; me hand 1
+Book Burning; do > Bob ~ No; foe lib 9
+Book Burning; do > Bob ~ Yes; foe lib 15
+Spire Barrage; me field Mountain*4; do > Bob; foe life 16
+Zuberi, Golden Feather; me field Zuberi, Golden Feather + Griffin Dreamfinder; Griffin Dreamfinder is 2/5; Zuberi, Golden Feather is 3/3
+Telim'Tor's Edict; me field Hill Giant; do > Hill Giant; me exile Hill Giant; to foe upkeep; to foe main; me hand 1
+Legion's Judgment; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Legion's Judgment; foe field Hill Giant; cannot Legion's > Hill Giant
+Phyrexian Snowcrusher; poor; me field Phyrexian Snowcrusher + Snow-Covered Forest*2; do {1}; Phyrexian Snowcrusher is 7/5
+Drowner Initiate; me field Drowner Initiate; me hand Divination; do Divination ~ Yes ~ Bob; foe lib 13
+Stun Sniper; me field Stun Sniper; foe field Hill Giant; do {1} > Hill Giant; Hill Giant damage 1; Hill Giant tapped
+Cobbled Lancer; me grave Hill Giant; do ~ Hill Giant; me exile Hill Giant; me field Cobbled Lancer
+Cobbled Lancer; me grave Cobbled Lancer; do {3}{U}; me hand 1; me exile Cobbled Lancer
+Chaos Maw; me field Hill Giant; foe field Craw Wurm; do; me grave Hill Giant; Craw Wurm damage 3; Chaos Maw damage 0
+Denizen of the Deep; me field Hill Giant; do; me hand Hill Giant; me field Denizen of the Deep
+Sif's Spearmaster; me field Sif's Spearmaster; do {T} > Bob; foe life 19
