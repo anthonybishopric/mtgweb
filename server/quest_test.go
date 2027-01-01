@@ -192,7 +192,7 @@ func (q *quester) further(x *adventure.Quest) {
 					continue
 				}
 				q.save.Gold = 100000
-				if err := q.save.Join(q.s.world, t); err != nil {
+				if err := q.save.Join(q.s.world, q.s.kit, t); err != nil {
 					q.t.Fatal(err)
 				}
 				for q.save.Inside.Bout != nil {
@@ -275,12 +275,7 @@ func floorDone(s *adventure.Save) *adventure.Done {
 }
 
 func newQuester(t *testing.T, s *Server, seed uint64) *quester {
-	var starter string
-	for n := range s.world.Starters {
-		starter = n
-		break
-	}
-	sv, err := adventure.New(s.world, seed, starter, s.world.Heroes[0])
+	sv, err := adventure.New(s.world, s.kit, seed, adventure.Choice{Level: "Normal", Mode: "Constructed", Color: "W", Hero: s.world.Heroes[0]})
 	if err != nil {
 		t.Fatal(err)
 	}

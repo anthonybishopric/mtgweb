@@ -1,7 +1,7 @@
 // The duel: draws the views the server sends, animates between them, and turns
 // clicks into answers. All rules live on the server; this only offers what the
 // current decision lists.
-import { h, toast, wait, calm, dialog, setting, setSetting } from './util.js';
+import { h, api, toast, wait, calm, dialog, setting, setSetting } from './util.js';
 import { avatar, dress as portray } from './avatar.js';
 import { lines, named } from './log.js';
 import { gaze } from './gaze.js';
@@ -309,6 +309,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     reel.moves = m.moves || [];
     reel.side ??= m.seat;
     reel.can = m.open;
+    reel.kept = m.kept;
     reel.busy = false;
     goTo(reel.at, true);
   }
@@ -363,7 +364,11 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       $.sides3.replaceChildren(...(reel.can ? [
         h('label', null, 'Seen by ', h('select', { onchange: e => { reel.side = +e.target.value; goTo(reel.at); } }, ...l.map((p, i) => h('option', { value: i, selected: i === reel.side }, p.name)))),
         h('label', null, h('input', { type: 'checkbox', checked: reel.open, onchange: e => { reel.open = e.target.checked; goTo(reel.at); } }), 'All hands open'),
-      ] : [h('p.muted', null, 'You see your own side until the tournament is over.')]));
+      ] : [h('p.muted', null, 'You see your own side until the tournament is over.')]),
+      h('label', { title: 'Other replays are deleted after 90 days' }, h('input', { type: 'checkbox', checked: !!reel.kept, onchange: async e => {
+        const box = e.target;
+        try { await api(`replays/${gameId}/keep`, { on: box.checked }); toast(box.checked ? 'This replay is kept for good' : 'This replay is deleted 90 days after the game'); } catch (x) { box.checked = !box.checked; toast(x.message); }
+      } }), 'Keep this replay'));
     }
     $.slide.max = steps();
     if (document.activeElement !== $.slide || reel.next == null) $.slide.value = reel.at;

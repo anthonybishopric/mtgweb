@@ -6,13 +6,15 @@ import (
 	"time"
 
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
+	"github.com/anthonybishopric/mtgweb/engine"
 )
 
 // Deck is one of a player's decks. Of the one in use, Save.Deck has the cards.
 type Deck struct {
-	Name string            `json:"name"`
-	Deck []string          `json:"deck"`
-	Worn map[string]string `json:"worn,omitempty"` // the id of the item in each slot
+	Name  string            `json:"name"`
+	Deck  []string          `json:"deck"`
+	Leads []engine.Lead     `json:"leads,omitempty"`
+	Worn  map[string]string `json:"worn,omitempty"` // the id of the item in each slot
 }
 
 // Item is something in the inventory. What it does is up to Forge's data.
@@ -28,6 +30,8 @@ const MaxDecks = 20
 // Brought says what came of bringing over a saved game of Forge.
 type Brought struct {
 	Name   string         `json:"name"`
+	Mode   string         `json:"mode,omitempty"`
+	Level  string         `json:"level,omitempty"`
 	Hero   string         `json:"hero"`
 	Gold   int            `json:"gold"`
 	Shards int            `json:"shards"`
@@ -49,7 +53,7 @@ type BroughtDeck struct {
 // Bring makes an adventure of a game saved by Forge: the character, with everything
 // that they have, in the world they were in. find gives the name of a card as it is here,
 // or "". Cards that are not here yet are kept apart, see Settle.
-func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[string]string, find func(string) string) (*Save, *World, *Brought) {
+func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[string]string, levels []forge.Level, find func(string) string) (*Save, *World, *Brought) {
 	var w *World
 	if f.World != nil {
 		w = FromForge(d, f.World, kinds)
@@ -58,6 +62,14 @@ func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[s
 	}
 	s := &Save{Seed: seed, Hero: "human_f", Name: f.Name, X: w.StartX, Y: w.StartY, Life: max(1, f.Life), Max: max(1, f.Max), Gold: max(0, f.Gold), Shards: max(0, f.Shards),
 		Cards: map[string]int{}, Lacks: map[string]int{}, Moved: time.Now(), Own: f.World != nil}
+	if f.Mode == "Commander" || f.Mode == "CommanderPrecon" {
+		s.Mode = "Commander"
+	}
+	for i := range levels {
+		if levels[i].Name == f.Level {
+			s.Level = levelOf(&levels[i])
+		}
+	}
 	if s.Own {
 		s.X, s.Y = w.near(f.World.X+Tile/2, f.World.Y-Tile/4) // where they were
 	}
@@ -65,7 +77,7 @@ func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[s
 	if f.Race >= 0 && f.Race < len(heroes) {
 		s.Hero = heroes[f.Race].Sheet(f.Female) // dragons and Phyrexians too, which a new adventure does not offer
 	}
-	r := &Brought{Name: f.Name, Hero: s.Hero, Gold: s.Gold, Shards: s.Shards, Life: s.Max, Decks: []BroughtDeck{}, Items: len(f.Items), Quests: len(f.Tasks)}
+	r := &Brought{Name: f.Name, Mode: s.Mode, Level: f.Level, Hero: s.Hero, Gold: s.Gold, Shards: s.Shards, Life: s.Max, Decks: []BroughtDeck{}, Items: len(f.Items), Quests: len(f.Tasks)}
 	for _, p := range w.Places {
 		if s.Own && !p.Hidden {
 			r.Places++
@@ -85,7 +97,18 @@ func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[s
 	}
 	for i, x := range f.Decks {
 		dk, b := Deck{Name: x.Name, Deck: []string{}}, BroughtDeck{Name: x.Name}
-		for _, l := range slices.Concat(x.Commander, x.Main) {
+		main := slices.Concat(x.Commander, x.Main)
+		if s.Commander() {
+			main = x.Main
+			for _, l := range x.Commander {
+				if n := find(l.Name); n != "" && len(dk.Leads) < 2 {
+					dk.Leads = append(dk.Leads, engine.Lead{Name: n})
+				} else {
+					b.Lacks += l.N
+				}
+			}
+		}
+		for _, l := range main {
 			n := find(l.Name)
 			if n == "" {
 				b.Lacks += l.N
@@ -101,7 +124,7 @@ func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[s
 			}
 			dk.Worn[slot] = itemID(id)
 		}
-		if b.Cards = len(dk.Deck); b.Cards == 0 || len(s.Decks) == MaxDecks {
+		if b.Cards = len(dk.Deck) + len(dk.Leads); b.Cards == 0 || len(s.Decks) == MaxDecks {
 			continue // an empty place for one
 		}
 		slices.Sort(dk.Deck)
@@ -114,7 +137,7 @@ func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[s
 	if len(s.Decks) == 0 {
 		s.Decks = []Deck{{Name: "First deck", Deck: []string{}}}
 	}
-	s.Deck = slices.Clone(s.Decks[s.Pick].Deck)
+	s.draw()
 	s.Flags = f.Flags
 	s.populate(d, w, nil, rand.New(rand.NewPCG(seed, 2)))
 	return s, w, r

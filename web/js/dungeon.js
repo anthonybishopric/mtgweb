@@ -2,7 +2,7 @@
 // and the server decides what comes of walking into something.
 import { h, api, guard, toast, calm } from './util.js';
 import { deckButton, guise, loadArt, loadTiles, image, figure, mix, spoils, DYE } from './map.js';
-import { talk, tracker } from './quests.js';
+import { rich, talk, tracker } from './quests.js';
 import { T, ground, over, route } from './way.js';
 
 const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔', quest: '!' };
@@ -127,7 +127,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
       [hero.x, hero.y] = back; way = [];
       call({ do: 'walk' }).catch(() => {});
     }
-    if (t.text) toast(t.text);
+    if (t.text) toast(rich(t.text).map(x => x.textContent ?? x).join(''));
     if (t.reward) {
       const r = t.reward;
       if (r.cards || r.items) await spoils(r, 'You get something');
@@ -370,7 +370,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   take(first.out, first.save, true);
   requestAnimationFrame(frame);
   (async () => {
-    if (save.reward) { await spoils(save.reward); api('adventure/seen', {}).catch(() => {}); }
+    if (save.reward) { await spoils(save.reward, '', save.level); api('adventure/seen', {}).catch(() => {}); }
     if (floor.fight) guard(() => fight(floor.fight))();
   })();
   return stop;

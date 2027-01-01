@@ -41,7 +41,7 @@ export function curve(cards) {
  * are not here. Such a deck may be saved unfinished, and save gets the name and what is missing too. Without
  * command it is one with up to four of each card, and size is the least it has.
  */
-export async function deckEditor({ title, owned = {}, find, deck: names, save, back, tools, extra, size: want = 40, exact, command, loose, art = {}, saveText = 'Save and close' }) {
+export async function deckEditor({ title, owned = {}, find, deck: names, save, back, tools, extra, size: want = 40, exact, command, own, loose, art = {}, saveText = 'Save and close' }) {
   let deck = count(names), query = '', dirty = false;
   let leads = command ? [...command.leads] : [];
   const LANDS = command ? [...BASICS, 'Wastes'] : BASICS;
@@ -66,7 +66,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   const bits = c => [1, 2, 4, 8, 16].filter(b => c & b).length;
   const free = c => c.partner === '*' || bits(c.identity || 0) < 2;
   const DOCTOR = 'the Doctor'; // what a Doctor's companion has for a partner
-  const pair = (a, b) => find ? strict(a, b) : easy(a, b);
+  const pair = (a, b) => find || own ? strict(a, b) : easy(a, b);
   const strict = (a, b) => a.name !== b.name && (a.leads === 2 || b.leads === 2 ? a.leads !== b.leads && /Choose a Background/.test((a.kw || '') + (b.kw || ''))
     : a.partner === DOCTOR || b.partner === DOCTOR ? !!(a.partner === DOCTOR && b.doctor || b.partner === DOCTOR && a.doctor) : !!a.partner && (a.partner === b.partner || a.partner === b.name));
   const easy = (a, b) => a.leads + b.leads < 4 && (a.leads === 2 ? free(b) : b.leads === 2 ? free(a) : a.partner === DOCTOR && b.doctor || b.partner === DOCTOR && a.doctor || a.partner && a.partner !== DOCTOR && (a.partner === b.name || a.partner === b.partner) || free(a) && free(b));
@@ -176,9 +176,9 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   }
   const more = { set: (l, c) => { deck = count(l); if (command) leads = c || []; changed(); }, store: async () => { if (dirty) await store(); }, forget: () => { dirty = false; }, own: o => { owned = o; sought = ''; draw(); } };
   function draw() {
-    const total = sum(deck);
+    const all = own && command ? leads.length : 0, total = sum(deck) + all; // with own, the commanders count
     if (find) { drawFaults(); seek(); } else sift();
-    size.textContent = find || loose && total < want ? command || total < want ? `${total + leads.length} of ${want} cards` : `${total} cards` : exact ? `${total} of ${want} cards` : total + ' cards';
+    size.textContent = find || loose && total < want ? command || total < want ? `${total - all + leads.length} of ${want} cards` : `${total} cards` : exact ? `${total} of ${want} cards` : total + ' cards';
     size.className = (find && command ? total + leads.length !== want : total < want || exact && total > want) ? 'dear' : '';
     if (command) drawChief();
     bars.replaceChildren(curve(deck));
@@ -206,10 +206,9 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   const page = h('div.sheet.wide.decks', null,
     h('header.bar', null, h('h1', null, title), h('div.buttons', null, ...(tools?.(more) || []),
       btn(saveText, async () => {
-        if (!loose && !find && sum(deck) < want || !find && exact && sum(deck) > want) { toast(`A deck needs ${exact ? 'exactly' : 'at least'} ${want} cards`); return; }
-        if (command && !leads.length && !find) { toast('Choose a commander'); return; }
+        if (!loose && !find && (sum(deck) < want || exact && sum(deck) > want)) { toast(`A deck needs ${exact ? 'exactly' : 'at least'} ${want} cards`); return; }
+        if (command && !leads.length && !find && !loose) { toast('Choose a commander'); return; }
         await store();
-        if (loose && sum(deck) < want) toast(`Saved. This deck needs ${want - sum(deck)} more card${want - sum(deck) > 1 ? 's' : ''} before you can play with it`);
         await back(true);
       }, '.main'),
       btn('Close without saving', () => { if (!dirty || confirm('Discard your changes?')) { dirty = false; return back(false); } }, '.quiet'))),

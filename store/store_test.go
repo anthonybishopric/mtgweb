@@ -102,12 +102,28 @@ func TestStore(t *testing.T) {
 		if len(games) != 1 || games[0] != "g" {
 			t.Errorf("open games are %v", games)
 		}
-		if l, err := s.PastGames("b", 5); err != nil || len(l) != 1 || l[0].ID != "h" || string(l[0].State) != "two" {
+		if l, err := s.PastGames("b"); err != nil || len(l) != 1 || l[0].ID != "h" || len(l[0].Meta) == 0 {
 			t.Errorf("past games: %+v %v", l, err)
 		}
-		if l, err := s.PastGames("a", 5); err != nil || len(l) != 1 {
+		if l, err := s.PastGames("a"); err != nil || len(l) != 1 {
 			t.Errorf("past games: %+v %v", l, err)
 		}
+		if err := s.Keep("g", "a", true); !errors.Is(err, ErrNotFound) {
+			t.Errorf("a game that goes on can be kept: %v", err)
+		}
+		if err := s.Keep("h", "nobody", true); !errors.Is(err, ErrNotFound) {
+			t.Errorf("anybody can keep a game: %v", err)
+		}
+		ok(t, s.Keep("h", "b", true))
+		ok(t, s.Keep("h", "a", false)) // what one player wants is not undone by another
+		ok(t, s.Prune(-time.Hour, time.Hour))
+		if l, err := s.PastGames("b"); err != nil || len(l) != 1 || !l[0].Kept {
+			t.Errorf("a game that somebody keeps: %+v %v", l, err)
+		}
+		if l, err := s.PastGames("a"); err != nil || len(l) != 1 || l[0].Kept {
+			t.Errorf("the same for the other: %+v %v", l, err)
+		}
+		ok(t, s.Keep("h", "b", false))
 		ok(t, s.Prune(-time.Hour, time.Hour))
 		if _, _, _, _, err := s.Game("h"); !errors.Is(err, ErrNotFound) {
 			t.Errorf("a finished game was kept: %v", err)

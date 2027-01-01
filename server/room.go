@@ -170,6 +170,7 @@ type toBrowser struct {
 	// before, and whether it has strayed from how it was.
 	Moves []replayMove `json:"moves,omitempty"`
 	Open  bool         `json:"open,omitempty"`
+	Kept  bool         `json:"kept,omitempty"` // the player keeps this replay
 	At    *int         `json:"at,omitempty"`
 	Jump  bool         `json:"jump,omitempty"`
 	Stray bool         `json:"stray,omitempty"`

@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
+	"github.com/anthonybishopric/mtgweb/engine"
 )
 
 // Kit is what the adventure needs to know about items, straight from Forge's data.
@@ -23,10 +24,14 @@ type Kit struct {
 	Sites  map[string]forge.Site
 	Floor  func(string) (*forge.Floor, error) // a map of a dungeon
 	Quests map[int]*forge.Quest
-	Tags   map[string][]string // of enemies, for quests
-	Folk   []string            // the enemies that have a deck
-	Names  map[string]string   // what they are called
-	Card   func(string) string // the key of a card or token in Forge's data, or "" if it is not here
+	Levels []forge.Level
+	Starts []Start
+	// Commander says what keeps a Commander deck from being played.
+	Commander func([]string, []engine.Lead) error
+	Tags      map[string][]string // of enemies, for quests
+	Folk      []string            // the enemies that have a deck
+	Names     map[string]string   // what they are called
+	Card      func(string) string // the key of a card or token in Forge's data, or "" if it is not here
 }
 
 // Magic is something that wears off.
@@ -387,7 +392,7 @@ func (s *Save) loot(k *Kit, enemy string, r *Reward) {
 		}
 		n := x.Count
 		if x.AddMaxCount > 0 {
-			n += rand.IntN(x.AddMaxCount + 1)
+			n += s.extra(x.AddMaxCount + 1)
 		}
 		s.take(k, x, n, r)
 	}

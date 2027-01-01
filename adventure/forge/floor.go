@@ -57,6 +57,7 @@ type Thing struct {
 	ID     int
 	Kind   string
 	Hidden bool
+	Not    [4]bool // on which levels it is not there; see Level.SpawnRank
 	// Of ways in and out.
 	To        string // another map, or "" for the world outside
 	Target    int    // where one arrives there
@@ -482,9 +483,8 @@ func (p *Plane) thing(f *Floor, dir string, o *tmxObject) (*Thing, string) {
 		f.points[strconv.Itoa(o.ID)] = [2]float64{t.X + t.W/2, t.Y + t.H}
 		return nil, ""
 	case "reward", "enemy":
-		// Forge's normal level.
-		if v["spawn.Normal"] == "false" {
-			return nil, ""
+		for i, l := range []string{"Easy", "Normal", "Hard", "Insane"} {
+			t.Not[i] = v["spawn."+l] == "false"
 		}
 	case "entry", "portal", "dialog", "inn", "exit", "shop", "spellsmith", "shardtrader":
 	case "quest":

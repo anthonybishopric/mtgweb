@@ -197,6 +197,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("GET /ws/watch/{code}", s.user(s.handleWatch))
 	m.HandleFunc("GET /ws/replay/{id}", s.user(s.handleReplay))
 	m.HandleFunc("GET /api/replays", s.user(s.handleReplays))
+	m.HandleFunc("POST /api/replays/{id}/keep", s.user(s.handleKeep))
 	m.HandleFunc("GET /api/admin/log/{id}", s.user(s.adminLog))
 	m.HandleFunc("GET /api/admin", s.onlyAdmin(s.adminLook))
 	m.HandleFunc("GET /api/admin/player/{id}", s.onlyAdmin(s.adminLook))
@@ -326,7 +327,7 @@ func newSeed() (n uint64) {
 }
 
 func (s *Server) handleStarters(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	reply(w, map[string]any{"decks": s.world.Starters, "heroes": s.world.Heroes}, nil)
+	reply(w, map[string]any{"decks": s.world.Starters, "heroes": s.world.Heroes, "starts": s.kit.Starts}, nil)
 }
 
 type face struct {

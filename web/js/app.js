@@ -144,31 +144,39 @@ function rename(now, title = 'Change your name') {
   name.select();
 }
 
-const COLORS = { White: 'w', Blue: 'u', Black: 'b', Red: 'r', Green: 'g' };
+const COLORS = { W: ['White', 'w'], U: ['Blue', 'u'], B: ['Black', 'b'], R: ['Red', 'r'], G: ['Green', 'g'] };
 const PLANS = {
   White: 'Small creatures that work together', Blue: 'Flyers, tricks and countermagic', Black: 'Removal, and value from the graveyard',
   Red: 'Burn and quick attacks', Green: 'The biggest creatures on the board',
+  Azorius: 'White and blue', Dimir: 'Blue and black', Rakdos: 'Black and red', Gruul: 'Red and green', Selesnya: 'Green and white',
+  Orzhov: 'White and black', Golgari: 'Black and green', Simic: 'Green and blue', Izzet: 'Blue and red', Boros: 'Red and white',
 };
-
-function starterPicker(decks, onpick) {
-  const cards = Object.keys(decks).map((c, i) => h('label.starter.' + COLORS[c], null,
-    h('input', { type: 'radio', name: 'starter', value: c, checked: i === 0, onchange: () => onpick(c) }), h('b', null, c), h('span', null, PLANS[c])));
-  onpick(Object.keys(decks)[0]);
-  return h('div.starters', null, ...cards);
-}
+const MODES = { Constructed: 'Decks of 40 cards or more, with up to four of each', Commander: 'Decks of 100 different cards with a commander. Enemies keep their usual decks' };
 
 async function newAdventure({ screen }) {
-  const [{ decks, heroes }, me] = await Promise.all([api('starters'), api('me')]);
-  let starter, hero = heroes.find(x => x === 'human_f') || heroes[0];
-  const sel = h('select', { id: 'hero', onchange: () => { hero = sel.value; } }, ...heroes.map(x => {
-    const [race, sex] = x.split('_');
-    return h('option', { value: x, selected: x === hero }, `${race[0].toUpperCase()}${race.slice(1)} (${sex === 'f' ? 'female' : 'male'})`);
-  }));
-  const picker = starterPicker(decks, c => { starter = c; });
-  screen(h('div.sheet', null, h('h1', null, 'New adventure'), h('h2', null, 'Starting deck'), picker, h('label', { htmlFor: 'hero' }, 'Your hero'), sel,
+  const [{ starts, heroes }, me] = await Promise.all([api('starters'), api('me')]);
+  const pick = { level: (starts.find(s => s.usual) || starts[0]).level, mode: 'Constructed', color: 'W', hero: heroes.find(x => x === 'human_f') || heroes[0] };
+  const choice = (key, options) => h('select', { id: key, onchange: e => { pick[key] = e.target.value; draw(); } }, ...options.map(([value, text]) => h('option', { value, selected: value === pick[key] }, text)));
+  const radios = (key, options) => options.map(([value, name, text, cls]) => h('label.starter' + (cls ? '.' + cls : ''), null,
+    h('input', { type: 'radio', name: key, value, checked: value === pick[key], onchange: () => { pick[key] = value; draw(); } }), h('b', null, name), h('span', null, text)));
+  const decks = h('div.starters'), about = h('p.muted', { role: 'status' });
+  const modes = h('div.starters', null, ...radios('mode', Object.entries(MODES).map(([m, text]) => [m, m, text])));
+  const people = choice('hero', heroes.map(x => { const [race, sex] = x.split('_'); return [x, `${race[0].toUpperCase()}${race.slice(1)} (${sex === 'f' ? 'female' : 'male'})`]; }));
+  const levels = choice('level', starts.map(s => [s.level, s.level]));
+  function draw() {
+    const s = starts.find(s => s.level === pick.level), foes = s.foes === 1 ? 'their usual life' : `${String(s.foes)} times their usual life`;
+    about.textContent = `You begin with ${s.life} life and ${s.gold} gold. Enemies have ${foes}.`;
+    decks.replaceChildren(...radios('color', Object.entries(COLORS).filter(([c]) => s.decks[`${pick.mode} ${c}`]).map(([c, [name, cls]]) => {
+      const n = s.decks[`${pick.mode} ${c}`], own = n.split(' ').pop();
+      return pick.mode === 'Commander' ? [c, name, n, cls] : [c, PLANS[own] ? own : name, PLANS[own] || n, cls];
+    })));
+  }
+  draw();
+  screen(h('div.sheet', null, h('h1', null, 'New adventure'), h('h2', null, 'How to play'), modes,
+    h('label', { htmlFor: 'level' }, 'Difficulty'), levels, about, h('h2', null, 'Starting deck'), decks, h('label', { htmlFor: 'hero' }, 'Your hero'), people,
     h('div.buttons', null, btn('Set out', async () => {
       if (me.adventure && !confirm('This replaces your current adventure. Continue?')) return;
-      await api('adventure/new', { starter, hero });
+      await api('adventure/new', pick);
       await go('/adventure', { replace: true });
     }, '.main'), btn('Import from Forge instead', () => go('/adventure/import'), '.quiet'), btn('Back', () => leave('/'), '.quiet'))));
 }
@@ -189,8 +197,9 @@ async function importAdventure({ screen }) {
   const show = (file, r) => {
     const lacks = Object.entries(r.lacks).sort(([a], [b]) => a.localeCompare(b)), n = lacks.reduce((s, [, k]) => s + k, 0);
     result.replaceChildren(h('h2', null, r.name || 'Your character'),
+      (r.mode || r.level) && h('p.muted', null, [r.mode, r.level && `${r.level} level`].filter(Boolean).join(', ')),
       h('p', null, `${r.life} life, ${r.gold.toLocaleString('en')} gold, ${r.shards} shards and ${cards(r.cards)}.`),
-      h('ul', null, ...r.decks.map(d => h('li', null, `${d.name}: ${cards(d.cards)}`, d.lacks ? h('span.dear', null, `, ${d.lacks} missing`) : '', d.cards < 40 ? h('span.dear', null, ' (add some: a deck needs 40)') : ''))),
+      h('ul', null, ...r.decks.map(d => h('li', null, `${d.name}: ${cards(d.cards)}`, d.lacks ? h('span.dear', null, `, ${d.lacks} missing`) : '', d.cards < (r.mode ? 100 : 40) ? h('span.dear', null, ` (add some: a deck needs ${r.mode ? 100 : 40})`) : ''))),
       h('p', null, r.places ? `Their world comes too, with ${r.places.toLocaleString('en')} places on the map.` : 'Their world could not be read, so they set out in a new one.'),
       ...(n ? [h('details', null, h('summary', null, `${cards(n)} not here yet`), h('p.muted', null, 'They are kept for you, and join your collection when they arrive.'), h('p', null, lacks.map(([c, k]) => k > 1 ? `${k} ${c}` : c).join(', ')))] : []),
       ...(r.items || r.quests ? [h('p', null, `They bring ${[some(r.items, 'item'), some(r.quests, 'quest')].filter(Boolean).join(' and ')}.`)] : []),
@@ -244,21 +253,31 @@ async function watch({ screen, onLeave, title }, code) {
 function replay({ screen, onLeave, title }, id) {
   const box = h('div.whole');
   screen(box);
-  onLeave(duel(box, id, { replay: true, title, onLeave: guard(() => leave(here().back || '/games')) }));
+  onLeave(duel(box, id, { replay: true, title, onLeave: guard(() => leave(here().back || (here().from?.startsWith('/games/') ? here().from : '/games'))) }));
 }
 
-/** Finished games. */
-async function pastGames({ screen }) {
-  const all = await api('replays'), l = new Intl.ListFormat('en');
+// The parts of the site that games belong to.
+const AREAS = { kept: 'Kept', drafts: 'Drafts with friends', friends: 'One-off games with friends', solo: 'Drafts on your own', decks: 'Constructed against the computer', adventure: 'Adventure' };
+
+/** Finished games, all or those of one area. */
+async function pastGames({ screen }, of = '') {
+  const { games: all, count } = await api('replays' + (of && '?of=' + of)), l = new Intl.ListFormat('en');
   const RESULT = { won: 'Won', lost: 'Lost', drawn: 'Drawn' };
   const foe = f => f.name + (f.leads ? ` (${shortly(f.leads)})` : '');
   screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Past games'), btn('Back', () => leave('/'), '.quiet')),
-    h('p.muted', null, 'Watch your games again, move by move. They are kept for 30 days.'),
+    h('p.muted', null, 'Watch your games again, move by move. They are deleted after 90 days, except for those that you keep with the ☆.'),
+    Object.keys(count).length > 1 || of ? h('nav.buttons.areas', { ariaLabel: 'Which games' }, ...[['', 'All', Object.entries(count).reduce((a, [k, n]) => k === 'kept' ? a : a + n, 0)], ...Object.entries(AREAS).map(([k, name]) => [k, name, count[k] || 0])]
+      .filter(([k, , n]) => n || k === of || !k).map(([k, name, n]) => h('button' + (k === of ? '.main' : ''), { type: 'button', 'aria-pressed': String(k === of), onclick: guard(() => go(k ? '/games/' + k : '/games', { replace: true })) }, `${name} ${n}`))) : null,
     all.length ? h('div.menu', null, ...all.map(g => {
       const b = btn(`${g.what} ${g.computer ? 'against' : 'with'} ${l.format(g.foes.map(foe))}`, () => go('/replay/' + g.id));
       b.append(h('small', null, [RESULT[g.result], g.for === 'pod' && 'Tournament', g.leads && `You played ${shortly(g.leads)}`, `${g.turn} turns`, ago(g.updated)].filter(Boolean).join(' · ')));
-      return b;
-    })) : h('p', null, 'Nothing yet. Games show up here once they are over.')));
+      const star = btn('', async () => { await api(`replays/${g.id}/keep`, { on: !g.kept }); await render(); }, '.quiet.end');
+      star.textContent = g.kept ? '★' : '☆';
+      star.title = star.ariaLabel = g.kept ? 'Kept for good. Click to let it be deleted after 90 days' : 'Keep this replay for good';
+      star.setAttribute('aria-pressed', String(!!g.kept));
+      return h('div.kept', null, b, star);
+    })) : h('p', null, of === 'kept' ? 'You keep no replays yet.' : 'Nothing yet. Games show up here once they are over.'),
+    all.length === 40 && h('p.muted', null, 'These are the latest 40.')));
 }
 
 // ---- towns
@@ -332,7 +351,7 @@ async function stall({ screen, title }, id) {
   }
   const first = await send({ do: 'look' });
   await draw(first);
-  if (first.save.reward) { await spoils(first.save.reward); await api('adventure/seen', {}); }
+  if (first.save.reward) { await spoils(first.save.reward, '', first.save.level); await api('adventure/seen', {}); }
 }
 
 // ---- items
@@ -374,13 +393,12 @@ async function items({ screen }, up) {
 
 // ---- decks
 
-const PRICE = { L: 0, C: 4, U: 13, R: 46, M: 106 };
-
 async function deckScreen({ screen }, up, selling) {
-  let { save } = await api('adventure');
+  let { save, out } = await api('adventure/deck', { look: true });
+  const command = save.mode === 'Commander' && { leads: save.leads || [], cards: out.cards };
   screen(await deckEditor({
-    title: deckName(save), owned: save.cards, deck: save.deck, back: () => leave(up),
-    loose: true,
+    title: deckName(save), owned: save.cards, deck: save.deck || [], loose: true, command, own: true, ...(command && { size: 100, exact: true }),
+    back: saved => { if (saved && out.lacks) toast(`Saved, but not ready to play: ${out.lacks}`); return leave(up); },
     tools: ed => {
       const decks = save.decks || [{ name: 'First deck' }], at = save.pick || 0, full = decks.length >= 20;
       const turn = async body => { await ed.store(); await api('adventure/deck', body); await render(); };
@@ -398,8 +416,8 @@ async function deckScreen({ screen }, up, selling) {
           ed.forget(); await api('adventure/deck', { drop: at }); await render();
         }, '.quiet')].filter(Boolean);
     },
-    save: async deck => { save = (await api('adventure/deck', { deck })).save; },
-    extra: selling && ((n, ed) => btn(`Sell ${PRICE[face(n).rarity]}`, async () => {
+    save: async (deck, leads) => { ({ save, out } = await api('adventure/deck', { deck, leads })); },
+    extra: selling && ((n, ed) => btn(`Sell ${out.prices[face(n).rarity] || 0}`, async () => {
       await ed.store();
       save = (await api('adventure/town', { do: 'sell', card: n })).save;
       ed.own(save.cards);
@@ -432,7 +450,7 @@ guard(async () => {
     { path: /^\/constructed\/([\w-]+)$/, show: built('open'), title: 'Deck', up: '/constructed' },
     { path: /^\/constructed\/([\w-]+)\/edit$/, show: built('edit'), title: 'Edit deck', up: '/constructed' },
     { path: /^\/game\/([\w-]+)$/, show: game, title: 'Duel' },
-    { path: /^\/games$/, show: pastGames, title: 'Past games' },
+    { path: /^\/games(?:\/(kept|drafts|friends|solo|decks|adventure))?$/, show: pastGames, title: 'Past games' },
     { path: /^\/replay\/([\w-]+)$/, show: replay, title: 'Replay', up: '/games' },
     { path: /^\/watch\/([\w-]+)$/, show: watch, title: 'Watch a game' },
     { path: /^\/account$/, show: page => account(page, config), title: 'Your account' },

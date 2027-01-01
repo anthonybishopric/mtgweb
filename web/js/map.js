@@ -1,7 +1,7 @@
 // The overworld: a canvas that scrolls over the generated map. The browser moves
 // the hero and the enemies; the server is told where the hero got to and decides
 // which enemies exist, what a duel is against, and what it pays.
-import { talk, tracker } from './quests.js';
+import { rich, talk, tracker } from './quests.js';
 import { h, api, guard, toast, dialog, calm } from './util.js';
 
 let sheets = null; // the pictures that cmd/sprites has put there, if any
@@ -64,8 +64,8 @@ export const deckName = save => save.decks ? save.decks[save.pick || 0].name : '
 
 /** The button that leads to the decks, with the one in use. */
 export function deckButton(save, onclick) {
-  const n = save.deck?.length || 0, short = n < 40;
-  return h('button.deckname' + (short ? '.short' : ''), { type: 'button', title: `Your decks. You play with ${deckName(save)}`, 'aria-label': `Decks. In use: ${deckName(save)}, ${n} cards`, onclick }, 'Deck', h('small', null, short ? `${deckName(save)} (${n} of 40)` : deckName(save)));
+  const want = save.mode === 'Commander' ? 100 : 40, n = (save.deck?.length || 0) + (save.leads?.length || 0), short = n < want;
+  return h('button.deckname' + (short ? '.short' : ''), { type: 'button', title: `Your decks. You play with ${deckName(save)}`, 'aria-label': `Decks. In use: ${deckName(save)}, ${n} cards`, onclick }, 'Deck', h('small', null, short ? `${deckName(save)} (${n} of ${want})` : deckName(save)));
 }
 
 export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onQuests, onMenu }) {
@@ -323,7 +323,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onQu
     const t = out?.turn || {}, r = t.reward;
     if (out?.talk) { held.clear(); goal = null; }
     talk(speech, out?.talk, answer);
-    if (t.text) toast(t.text);
+    if (t.text) toast(rich(t.text).map(x => x.textContent ?? x).join(''));
     if (r?.cards || r?.items) await spoils(r, 'You get something');
     else if (r && (r.gold || r.shards || r.life)) toast('You get ' + new Intl.ListFormat('en').format([r.gold && `${r.gold} gold`, r.shards && `${r.shards} mana shard${r.shards > 1 ? 's' : ''}`, r.life && `${r.life} more life for good`].filter(Boolean)));
   }
@@ -452,7 +452,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onQu
   requestAnimationFrame(frame);
   learn(world.quests); aim();
   const begin = () => { if (save.says?.length) ask({ do: 'look' }); };
-  if (save.reward) spoils(save.reward).then(() => api('adventure/seen', {})).then(begin).catch(() => {}); else begin();
+  if (save.reward) spoils(save.reward, '', save.level).then(() => api('adventure/seen', {})).then(begin).catch(() => {}); else begin();
 
   return stop;
 }
@@ -484,7 +484,7 @@ export function figure(c, sheet, anim, x, y, time, opts = {}) {
 export const DYE = { W: '#f8f3d6', U: '#3b8fd9', B: '#3a3340', R: '#d9442f', G: '#3a9a4f' };
 
 /** Shows what a duel or a find has brought, until the player has seen it. */
-export async function spoils(r, title) {
+export async function spoils(r, title, level) {
   const { fetchFaces, cardButton } = await import('./cards.js');
   await fetchFaces(r.cards || []);
   const list = l => new Intl.ListFormat('en').format(l.filter(Boolean));
@@ -492,7 +492,7 @@ export async function spoils(r, title) {
   await new Promise(done => {
     const d = dialog(h('h2', null, title || (r.won ? `You beat ${r.enemy}` : `${r.enemy} won`)),
       r.arena && h('p', null, { on: 'You are through to the next round.', won: 'You won the arena!', lost: 'You are out of the arena, but nothing else is lost.' }[r.arena]),
-      !title && !r.arena && h('p', null, r.won ? `You take ${r.gold} gold${r.cards ? ' and these cards' : ''}.${r.boss ? ' Your life total grows by 5.' : ''}` : `You lose ${-r.gold} gold and wake up in town, rested.`),
+      !title && !r.arena && h('p', null, r.won ? `You take ${r.gold} gold${r.cards ? ' and these cards' : ''}.${r.boss && !level ? ' Your life total grows by 5.' : ''}` : `You lose ${[-r.gold > 0 && `${-r.gold} gold`, r.hurt > 0 && `${r.hurt} life`].filter(Boolean).join(' and ') || 'nothing'}` + (r.hurt ? '.' : ', and wake up in town, rested.')),
       more.some(Boolean) && h('p', null, (title ? 'You get ' : 'You also get ') + list(more) + '.'),
       r.broke && h('p', null, `Your ${r.broke} cracked. It does nothing until you repair it, under Items.`),
       h('div.grid', null, ...(r.cards || []).map(n => cardButton(n))),

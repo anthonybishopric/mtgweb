@@ -41,7 +41,7 @@ Run one instance only: the games being played live in its memory (and are saved
 after every move, so a restart or deploy loses nothing).
 
 Drafted decks and their results are kept for good, under **Past drafts**, marked as solo or with friends.
-Finished games are deleted after 30 days, and unfinished ones after a day
+Finished games are deleted after 90 days unless one of their players keeps them, and unfinished ones after a day
 without a move, or 90 days for longplay. Games, drafts and lobbies can also be canceled from the first page. If the game waits for a person who has not been connected for 10
 minutes, the other player can claim the win, unless they
 chose longplay in their lobby.
@@ -81,7 +81,7 @@ A guest who signs up keeps their games, drafts and adventure.
 | `engine/` | Rules, card script parser, redacted views. Standard library only |
 | `ai/` | The computer opponent |
 | `limited/` | Boosters, drafts, sealed, the drafting and deck building AI |
-| `adventure/` | World generation, travel, shops, rewards, and characters brought over from Forge |
+| `adventure/` | World generation, travel, difficulty levels, Commander or constructed decks, shops, rewards, and characters brought over from Forge |
 | `adventure/forge/` | Reads Forge's saved games, and its own data files, which are in `data/adventure.zip` as they are |
 | `store/`, `server/` | Database, sign-in, HTTP and websockets |
 | `web/` | The page: plain ES modules, canvas and Web Animations |

@@ -218,7 +218,7 @@ func (s *Save) Walk(k *Kit, x, y float64, now time.Time) {
 
 // there tells whether something is still on the floor.
 func (s *Save) there(t *forge.Thing) bool {
-	return !slices.Contains(s.done().Gone, t.ID) && !slices.Contains(s.Inside.Slain, t.ID)
+	return !t.Not[s.rank()] && !slices.Contains(s.done().Gone, t.ID) && !slices.Contains(s.Inside.Slain, t.ID)
 }
 
 // asleep tells whether an enemy or a portal still waits for something to wake it.
@@ -605,7 +605,7 @@ func (s *Save) grant(k *Kit, cards Cards, l []forge.Reward, r *Reward) {
 		}
 		n := x.Count
 		if x.AddMaxCount > 0 {
-			n += rand.IntN(x.AddMaxCount)
+			n += s.extra(x.AddMaxCount)
 		}
 		take := func(from []string) {
 			for range min(n, 60) {
@@ -650,7 +650,7 @@ func (s *Save) Opponent(d *Data, w *World, k *Kit, id int) (name string, e Enemy
 	if s.Duel != nil || s.Inside == nil {
 		return "", e, me, foe, errors.New("there is nobody to fight")
 	}
-	if err := s.Ready(); err != nil {
+	if err := s.Ready(k); err != nil {
 		s.Inside.Fight = 0
 		return "", e, me, foe, err
 	}

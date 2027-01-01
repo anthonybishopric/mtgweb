@@ -386,6 +386,7 @@ type OpenGame struct {
 	ID          string
 	Meta, State []byte
 	Updated     time.Time
+	Kept        bool // by the player, for good
 }
 
 // LastGames is OpenGames with the games themselves.
@@ -405,21 +406,46 @@ func (s *Store) LastGames(player string, limit int) (out []OpenGame, err error) 
 	return out, rows.Err()
 }
 
-// PastGames lists a player's finished games that have a log, the latest first.
-func (s *Store) PastGames(player string, limit int) (out []OpenGame, err error) {
-	rows, err := s.db.Query(s.q(`SELECT g.id, g.meta, g.state, g.updated FROM games g JOIN seats s ON s.game = g.id WHERE s.player = ? AND g.over = 1 AND g.log IS NOT NULL ORDER BY g.updated DESC LIMIT ?`), player, limit)
+// PastGames lists a player's finished games that have a log, the latest first, without their state.
+func (s *Store) PastGames(player string) (out []OpenGame, err error) {
+	rows, err := s.db.Query(s.q(`SELECT g.id, g.meta, g.updated, s.kept FROM games g JOIN seats s ON s.game = g.id WHERE s.player = ? AND g.over = 1 AND g.log IS NOT NULL ORDER BY g.updated DESC`), player)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var g OpenGame
-		if err := rows.Scan(&g.ID, &g.Meta, &g.State, &g.Updated); err != nil {
+		kept := 0
+		if err := rows.Scan(&g.ID, &g.Meta, &g.Updated, &kept); err != nil {
 			return nil, err
 		}
+		g.Kept = kept != 0
 		out = append(out, g)
 	}
 	return out, rows.Err()
+}
+
+// Keep has a finished game stay for good, or no longer. It stays while any of its players wants it to.
+func (s *Store) Keep(game, player string, on bool) error {
+	n := 0
+	if on {
+		n = 1
+	}
+	res, err := s.db.Exec(s.q(`UPDATE seats SET kept = ? WHERE game = ? AND player = ? AND game IN (SELECT id FROM games WHERE over = 1)`), n, game, player)
+	if err != nil {
+		return err
+	}
+	if k, err := res.RowsAffected(); err == nil && k == 0 {
+		return ErrNotFound
+	}
+	return nil
+}
+
+// Kept tells whether a player keeps a game.
+func (s *Store) Kept(game, player string) (bool, error) {
+	n := 0
+	err := s.db.QueryRow(s.q(`SELECT kept FROM seats WHERE game = ? AND player = ?`), game, player).Scan(&n)
+	return n != 0, err
 }
 
 // IdleGames lists the unfinished games that nobody has played on for a while, without their state.
@@ -451,10 +477,10 @@ func (s *Store) DropGame(id string) error {
 	})
 }
 
-// Prune deletes the games that nobody has touched for a while: finished ones
-// after one time, and unfinished ones after another.
+// Prune deletes the games that nobody has touched for a while: finished ones that
+// nobody keeps after one time, and unfinished ones after another.
 func (s *Store) Prune(over, open time.Duration) error {
-	const which = `(over = 1 AND updated < ? OR over = 0 AND updated < ?)`
+	const which = `(over = 1 AND updated < ? AND NOT EXISTS (SELECT 1 FROM seats k WHERE k.game = games.id AND k.kept = 1) OR over = 0 AND updated < ?)`
 	now := time.Now().UTC()
 	a, b := now.Add(-over), now.Add(-open)
 	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {

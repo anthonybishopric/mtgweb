@@ -14,6 +14,7 @@ import (
 type Save struct {
 	Title  string // what the game was saved as
 	Name   string
+	Level  string // Easy, Normal, Hard or Insane
 	Mode   string // Standard, Constructed, Commander and others
 	Race   int
 	Female bool
@@ -188,6 +189,7 @@ func (s *Save) readPlayer(raw []byte) error {
 	}
 	s.Raw = raw
 	s.Name, s.Mode = v.text("name"), v.text("adventure_mode")
+	s.Level = v.text("difficultyName")
 	s.Race, s.Female = v.int("heroRace"), v.bool("isFemale")
 	s.Gold, s.Shards, s.Life, s.Max = v.int("gold"), v.int("shards"), v.int("life"), v.int("maxLife")
 	s.Cards = v.lines("cards")

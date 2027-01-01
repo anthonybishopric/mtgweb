@@ -149,7 +149,7 @@ func TestAdventureIsHidden(t *testing.T) {
 	boss, eve := h.adventurer("Ann"), h.browser("Eve")
 	type me struct{ Adventurer, Adventure bool }
 	var a, b me
-	boss.must("POST", "/api/adventure/new", map[string]string{"starter": "Green", "hero": "human_m"}, nil)
+	boss.must("POST", "/api/adventure/new", map[string]string{"level": "Easy", "mode": "Constructed", "color": "G", "hero": "human_m"}, nil)
 	boss.must("GET", "/api/me", nil, &a)
 	eve.must("GET", "/api/me", nil, &b)
 	if !a.Adventurer || !a.Adventure || b.Adventurer || b.Adventure {
@@ -183,7 +183,7 @@ func TestBringReal(t *testing.T) {
 			t.Fatal(err)
 		}
 		kinds, _ := h.s.plane.Kinds()
-		_, w, r := adventure.Bring(h.s.world, 1, x, heroes, kinds, h.s.forgeCard)
+		_, w, r := adventure.Bring(h.s.world, 1, x, heroes, kinds, nil, h.s.forgeCard)
 		k := map[string]int{}
 		for _, p := range w.Places {
 			k[p.Kind]++

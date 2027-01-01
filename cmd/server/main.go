@@ -64,7 +64,7 @@ func main() {
 	// may never run for a day.
 	const day = 24 * time.Hour
 	tidy := func() {
-		if err := errors.Join(st.Forget(), st.Prune(30*day, 90*day)); err != nil {
+		if err := errors.Join(st.Forget(), st.Prune(90*day, 90*day)); err != nil {
 			log.Printf("error: tidying the database: %v", err)
 		}
 	}

@@ -91,6 +91,8 @@ CREATE TABLE brought (
 `, `
 ALTER TABLE brought ADD COLUMN world BLOB; -- the adventure.World of it, compressed
 ALTER TABLE brought ADD COLUMN extra BLOB; -- what was done there and the scenery, as it was, compressed
+`, `
+ALTER TABLE seats ADD COLUMN kept INTEGER NOT NULL DEFAULT 0; -- the player wants the finished game to stay
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

@@ -302,8 +302,16 @@ func (s *Save) Rest() error {
 	return nil
 }
 
-// What a shard trader takes and gives for a handful, on Forge's normal level.
-const TradeShards, TradeCost, TradePays = 5, 100, 80
+// What a shard trader takes for a handful.
+const TradeShards, TradeCost = 5, 100
+
+// TradePays is what one gives for a handful.
+func (s *Save) TradePays() int {
+	if s.Level == nil {
+		return 80 // as on Forge's normal level
+	}
+	return int(math.Round(TradeCost * s.Level.Shards))
+}
 
 func (s *Save) TradeShards(buy bool) error {
 	if buy {
@@ -316,7 +324,7 @@ func (s *Save) TradeShards(buy bool) error {
 	if s.Shards < TradeShards {
 		return errors.New("you do not have that many shards")
 	}
-	s.Gold, s.Shards = s.Gold+TradePays, s.Shards-TradeShards
+	s.Gold, s.Shards = s.Gold+s.TradePays(), s.Shards-TradeShards
 	return nil
 }
 
@@ -405,7 +413,7 @@ type Bout struct {
 var errBout = errors.New("you are in the arena")
 
 // Join pays an arena's fee and draws the others.
-func (s *Save) Join(d *Data, t *forge.Thing) error {
+func (s *Save) Join(d *Data, k *Kit, t *forge.Thing) error {
 	if s.Inside.Bout != nil {
 		return nil
 	}
@@ -413,7 +421,7 @@ func (s *Save) Join(d *Data, t *forge.Thing) error {
 	if a == nil || a.Rounds < 1 || a.Rounds > 6 {
 		return errors.New("the arena is closed")
 	}
-	if err := s.Ready(); err != nil {
+	if err := s.Ready(k); err != nil {
 		return err
 	}
 	if s.Gold < a.EntryFee {
@@ -531,7 +539,7 @@ func (s *Save) Stall(d *Data, w *World, k *Kit, cards Cards, f *forge.Floor, t *
 	case "inn":
 		out.Price = s.room()
 	case "shardtrader":
-		out.Trade = []int{TradeShards, TradeCost, TradePays}
+		out.Trade = []int{TradeShards, TradeCost, s.TradePays()}
 	case "spellsmith":
 		out.Offer = s.Offer
 		g, sh := s.Fee(k, wish)

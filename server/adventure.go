@@ -23,13 +23,13 @@ import (
 )
 
 func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	var in struct{ Starter, Hero string }
+	var in adventure.Choice
 	if err := read(w, r, &in); err != nil {
 		reply(w, nil, err)
 		return
 	}
 	defer s.lockUser(p.ID)()
-	sv, err := adventure.New(s.world, newSeed()>>12, in.Starter, in.Hero)
+	sv, err := adventure.New(s.world, s.kit, newSeed()>>12, in)
 	if err != nil {
 		reply(w, nil, userError{err})
 		return
@@ -75,7 +75,7 @@ func (s *Server) handleBring(w http.ResponseWriter, r *http.Request, p *store.Pl
 		reply(w, nil, err)
 		return
 	}
-	sv, land, out := adventure.Bring(s.world, newSeed()>>12, f, heroes, kinds, s.forgeCard)
+	sv, land, out := adventure.Bring(s.world, newSeed()>>12, f, heroes, kinds, s.kit.Levels, s.forgeCard)
 	if f.World != nil {
 		sv.CatchUp(s.world, s.kit, f.World.Done(s.plane, s.kit.Sites))
 		sv.On(land).Tasks(s.kit, f)
@@ -343,15 +343,15 @@ func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
 		}
 	} else {
 		a.save.Move(s.world, a.world, s.kit, m.X, m.Y, time.Now())
-		name, e, err = a.save.Challenge(s.world, m.Roam)
+		name, e, err = a.save.Challenge(s.world, s.kit, m.Roam)
 		me, foe = a.save.Sides(s.kit)
 	}
 	if err != nil {
 		return nil, userError{err}
 	}
 	id, err := s.newGame(meta{Player: []string{a.p.ID, a.p.ID}, AI: 1, For: "adventure"},
-		[]engine.Seat{{Name: cmp.Or(a.save.Name, a.p.Name), Deck: a.save.Deck, Life: max(1, a.save.Life+me.Life), Field: me.Field, Command: me.Command, More: me.More, Shards: me.Shards},
-			{Name: e.Name, Deck: e.Deck, Life: max(1, e.Life+foe.Life), Field: foe.Field, Command: foe.Command, More: foe.More, Shards: foe.Shards}})
+		[]engine.Seat{{Name: cmp.Or(a.save.Name, a.p.Name), Deck: a.save.Deck, Leads: a.save.Leads, Life: max(1, a.save.Life+me.Life), Field: me.Field, Command: me.Command, More: me.More, Shards: me.Shards},
+			{Name: e.Name, Deck: e.Deck, Life: max(1, a.save.Against(e)+foe.Life), Field: foe.Field, Command: foe.Command, More: foe.More, Shards: foe.Shards}})
 	if err != nil {
 		return nil, err
 	}
@@ -439,7 +439,7 @@ func (s *Server) doStall(a *acting, in json.RawMessage) (any, error) {
 	case "take", "decline":
 		err = a.save.Decide(m.Do == "take")
 	case "join":
-		err = a.save.Join(s.world, t)
+		err = a.save.Join(s.world, s.kit, t)
 	case "quit":
 		got = &adventure.Reward{Won: true}
 		a.save.Quit(k, cards, t, got)
@@ -476,6 +476,13 @@ func (s *Server) outfit() (err error) {
 	if err = s.plane.JSON("config.json", &cfg); err != nil {
 		return
 	}
+	if k.Levels, err = s.plane.Levels(); err != nil {
+		return
+	}
+	if k.Starts, err = adventure.Starts(s.plane, k.Levels, s.forgeCard, func(n string) bool { return slices.Contains(limited.Basics[:], n) }); err != nil {
+		return
+	}
+	k.Commander = func(deck []string, leads []engine.Lead) error { return limited.CheckBrew(deck, leads, s.brewCard) }
 	if k.Quests, err = s.plane.Quests(); err != nil {
 		return
 	}
@@ -651,18 +658,20 @@ func (s *Server) doItems(a *acting, in json.RawMessage) (any, error) {
 
 func (s *Server) doDeck(a *acting, in json.RawMessage) (any, error) {
 	var m struct {
-		Deck []string
-		Pick *int    // another deck to turn to
-		Name *string // for the one in use
-		New  bool    // turn to a new one without cards
-		Drop *int    // throw this one away
+		Deck  []string
+		Leads []engine.Lead // of Deck
+		Look  bool          // only look at it, with what the cards are
+		Pick  *int          // another deck to turn to
+		Name  *string       // for the one in use
+		New   bool          // turn to a new one without cards
+		Drop  *int          // throw this one away
 	}
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
 	}
 	var err error
 	if m.Deck != nil {
-		err = a.save.SetDeck(cardInfo{s}, m.Deck)
+		err = a.save.SetDeck(cardInfo{s}, m.Deck, m.Leads)
 	}
 	if m.Name != nil && err == nil {
 		err = a.save.NameDeck(*m.Name)
@@ -679,7 +688,24 @@ func (s *Server) doDeck(a *acting, in json.RawMessage) (any, error) {
 	if err != nil {
 		return nil, userError{err}
 	}
-	return nil, nil
+	out := map[string]any{"prices": map[string]int{}}
+	for _, r := range []string{"C", "U", "R", "M"} {
+		out["prices"].(map[string]int)[r] = a.save.Worth(r)
+	}
+	if err := a.save.Ready(s.kit); err != nil {
+		out["lacks"] = err.Error()
+	}
+	if m.Look && a.save.Commander() {
+		cards := map[string]*limited.Card{}
+		for n := range a.save.Cards {
+			cards[n] = s.brewCard(n)
+		}
+		for _, n := range append(limited.Basics[:], "Wastes") {
+			cards[n] = s.brewCard(n)
+		}
+		out["cards"] = cards
+	}
+	return out, nil
 }
 
 // Find lists the cards that a reward of Forge can be. One that asks for a set that is

@@ -90,10 +90,14 @@ func (s *Server) seatFor(p *store.Player, name string) (seat engine.Seat, kind s
 		if err := json.Unmarshal(p.Adventure, &sv); err != nil {
 			return seat, "", err
 		}
-		if err := sv.Ready(); err != nil {
+		if err := sv.Ready(s.kit); err != nil {
 			return seat, "", userError{err}
 		}
 		seat.Deck = sv.Deck
+		if sv.Commander() {
+			seat.Leads, seat.Life = sv.Leads, 40
+			return seat, kindCommander, nil
+		}
 		return seat, kindRegular, nil
 	}
 	if d, ok := s.world.Starters[name]; ok {

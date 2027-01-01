@@ -1,6 +1,9 @@
 package server
 
 import (
+	"encoding/json"
+	"errors"
+	"fmt"
 	"testing"
 
 	"github.com/coder/websocket"
@@ -113,16 +116,66 @@ func TestReplay(t *testing.T) {
 		t.Error("it does not end as it did")
 	}
 	for b, want := range map[*browser]string{ann: "won", bob: "lost"} {
-		var l []pastGame
-		if b.must("GET", "/api/replays", nil, &l); len(l) != 1 || l[0].Result != want || l[0].ID != id {
+		var l pastGames
+		if b.must("GET", "/api/replays", nil, &l); len(l.Games) != 1 || l.Games[0].Result != want || l.Games[0].ID != id {
 			t.Errorf("past games are %+v", l)
 		}
 	}
 	if c := ann.do("GET", "/api/admin/log/"+id, nil, nil); c != 404 {
 		t.Errorf("anybody can have the log: %d", c)
 	}
-	var none []pastGame
-	if eve.must("GET", "/api/replays", nil, &none); len(none) != 0 {
+	var none pastGames
+	if eve.must("GET", "/api/replays", nil, &none); len(none.Games) != 0 {
 		t.Errorf("a stranger has %+v", none)
+	}
+}
+
+type pastGames struct {
+	Games []pastGame
+	Count map[string]int
+}
+
+// However many duels somebody had in the adventure, their games with friends can be found.
+func TestPastGamesOf(t *testing.T) {
+	h := newHost(t)
+	ann := h.adventurer("Ann")
+	id := meet(ann, h.browser("Bob"), "Red", "Blue")
+	mb, state, tape, _, err := h.s.store.Game(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m meta
+	json.Unmarshal(mb, &m)
+	add := func(id, of string) {
+		m.For = of
+		mb, _ := json.Marshal(m)
+		if err := errors.Join(h.s.store.AddGame(id, mb, state, tape, m.Player), h.s.store.EndGame(id)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	add("f", "friends")
+	add("b", "brew")
+	for i := range 45 {
+		add(fmt.Sprint("a", i), "adventure")
+	}
+	var l pastGames
+	ann.must("GET", "/api/replays", nil, &l)
+	if len(l.Games) != 40 || l.Count["adventure"] != 45 || l.Count["friends"] != 1 || l.Count["decks"] != 1 {
+		t.Errorf("%d games of %v", len(l.Games), l.Count)
+	}
+	l = pastGames{}
+	if ann.must("GET", "/api/replays?of=friends", nil, &l); len(l.Games) != 1 || l.Games[0].ID != "f" || l.Count["adventure"] != 45 {
+		t.Errorf("with friends: %+v", l)
+	}
+	ann.must("POST", "/api/replays/a3/keep", map[string]bool{"on": true}, nil)
+	l = pastGames{}
+	if ann.must("GET", "/api/replays?of=kept", nil, &l); len(l.Games) != 1 || l.Games[0].ID != "a3" || !l.Games[0].Kept || l.Count["kept"] != 1 {
+		t.Errorf("kept: %+v", l)
+	}
+	if c := h.browser("Eve").do("POST", "/api/replays/a3/keep", map[string]bool{"on": true}, nil); c != 422 {
+		t.Errorf("a stranger keeps a game: %d", c)
+	}
+	if c := ann.do("GET", "/api/replays?of=else", nil, nil); c != 422 {
+		t.Errorf("games of nothing: %d", c)
 	}
 }

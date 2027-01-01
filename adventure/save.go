@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
+	"github.com/anthonybishopric/mtgweb/engine"
 )
 
 // Cards is what the adventure needs to know about cards.
@@ -27,6 +28,8 @@ type Save struct {
 	Seed     uint64           `json:"seed"`
 	Own      bool             `json:"own,omitempty"` // the world is from Forge, and not made from the seed
 	Hero     string           `json:"hero"`
+	Mode     string           `json:"mode,omitempty"` // Commander, or none for a usual deck
+	Level    *Level           `json:"level,omitempty"`
 	Name     string           `json:"name,omitempty"` // the character's, if it has one of its own
 	X        float64          `json:"x"`
 	Y        float64          `json:"y"`
@@ -37,7 +40,8 @@ type Save struct {
 	Cards    map[string]int   `json:"cards"` // everything owned, the deck included
 	Deck     []string         `json:"deck"`  // the one in use
 	Decks    []Deck           `json:"decks,omitempty"`
-	Pick     int              `json:"pick,omitempty"` // which of Decks that is
+	Leads    []engine.Lead    `json:"leads,omitempty"` // and its commanders, which are not in it
+	Pick     int              `json:"pick,omitempty"`  // which of Decks that is
 	Items    []Item           `json:"items,omitempty"`
 	Magic    []Magic          `json:"magic,omitempty"`
 	Inside   *Inside          `json:"inside,omitempty"`
@@ -101,6 +105,8 @@ type Reward struct {
 	Life   int      `json:"life,omitempty"`
 	Items  []string `json:"items,omitempty"`
 	Broke  string   `json:"broke,omitempty"`
+	Hurt   int      `json:"hurt,omitempty"`  // the life that a defeat cost
+	Woke   bool     `json:"woke,omitempty"`  // the hero woke up in town
 	Arena  string   `json:"arena,omitempty"` // on, won or lost, after a duel there
 	kept   int      // how many of Cards the player has got already
 }
@@ -113,23 +119,6 @@ const (
 	sight   = 24.0 // how close a duel or a town must be, in units
 	maxCopy = 4
 )
-
-func New(d *Data, seed uint64, starter, hero string) (*Save, error) {
-	deck, ok := d.Starters[starter]
-	if !ok {
-		return nil, errors.New("no such starter deck")
-	}
-	if !slices.Contains(d.Heroes, hero) {
-		return nil, errors.New("no such hero")
-	}
-	w := Generate(d, seed)
-	s := &Save{Seed: seed, Hero: hero, X: w.StartX, Y: w.StartY, Life: 20, Max: 20, Gold: 100, Cards: map[string]int{}, Deck: slices.Clone(deck), Moved: time.Now()}
-	for _, c := range deck {
-		s.Cards[c]++
-	}
-	s.populate(d, w, nil, rand.New(rand.NewPCG(seed, 2)))
-	return s, nil
-}
 
 // Move walks the player towards x, y. The browser moves the hero itself and
 // reports where it got to; this holds it to the walking speed and dry land.
@@ -254,11 +243,11 @@ func (s *Save) populate(d *Data, w *World, k *Kit, r *rand.Rand) {
 
 // Challenge picks the roaming enemy that the player is fighting. Those in dungeons
 // have Opponent.
-func (s *Save) Challenge(d *Data, roam int) (name string, e Enemy, err error) {
+func (s *Save) Challenge(d *Data, k *Kit, roam int) (name string, e Enemy, err error) {
 	if s.Duel != nil || s.Inside != nil {
 		return "", e, errors.New("you are already in a duel")
 	}
-	if err := s.Ready(); err != nil {
+	if err := s.Ready(k); err != nil {
 		return "", e, err
 	}
 	i := slices.IndexFunc(s.Roam, func(r Roamer) bool { return r.ID == roam })
@@ -312,7 +301,9 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 		// Only what the arena itself pays, and nothing is lost but the round.
 		if won {
 			s.Wins++
-			s.Life = min(max(life, 1), s.Max)
+			if s.Level == nil {
+				s.Life = min(max(life, 1), s.Max)
+			}
 		} else {
 			s.Losses++
 		}
@@ -327,8 +318,20 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 			s.Leave(k)
 		}
 		r.Broke = s.crack(k, rand.IntN)
-		r.Gold = -s.Gold / 5
-		s.Gold += r.Gold
+		if l := s.Level; l == nil {
+			r.Gold = -s.Gold / 5
+			s.Gold += r.Gold
+		} else {
+			r.Gold = -int(float64(s.Gold) * l.GoldLoss)
+			s.Gold += r.Gold
+			r.Hurt = int(float64(s.Max) * l.LifeLoss)
+			if s.Life -= r.Hurt; s.Life > 0 {
+				s.populate(d, w, k, rand.New(rand.NewPCG(rand.Uint64(), 4)))
+				return
+			}
+			r.Hurt = 0
+		}
+		r.Woke = true
 		s.Life = s.Max
 		// Wake up in the nearest town.
 		best := math.Inf(1)
@@ -344,16 +347,19 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 		return
 	}
 	s.Wins++
-	s.Life = min(max(life, 1), s.Max)
+	if s.Level == nil {
+		s.Life = min(max(life, 1), s.Max)
+	}
 	r.Shards = 1
-	r.Gold = max(e.Gold, 10) + rand.IntN(max(e.GoldMore, 10)+1)
+	r.Gold = max(e.Gold, 10) + s.extra(max(e.GoldMore, 10)+1)
 	n := 2
 	if r.Boss {
 		s.Beaten = append(s.Beaten, du.Enemy)
-		s.Max += 5
-		s.Life = s.Max
-		r.Gold += 500
-		n = 5
+		if n = 5; s.Level == nil {
+			s.Max += 5
+			s.Life = s.Max
+			r.Gold += 500
+		}
 	}
 	s.Gold += r.Gold
 	bonus := 0
@@ -401,10 +407,10 @@ func pick(cards Cards, from []string, intn func(int) int) string {
 // Sell sells a card that is not in the deck.
 func (s *Save) Sell(cards Cards, name string) error {
 	// A copy that any of the decks needs is not spare.
-	used := count(s.Deck, name)
+	used := count(s.Deck, name) + led(s.Leads, name)
 	for i, d := range s.Decks {
 		if i != s.Pick {
-			used = max(used, count(d.Deck, name))
+			used = max(used, count(d.Deck, name)+led(d.Leads, name))
 		}
 	}
 	if s.Cards[name] <= used {
@@ -413,19 +419,28 @@ func (s *Save) Sell(cards Cards, name string) error {
 	if s.Cards[name]--; s.Cards[name] == 0 {
 		delete(s.Cards, name)
 	}
-	s.Gold += Price(cards.Rarity(name)) / 3
+	s.Gold += s.Worth(cards.Rarity(name))
 	return nil
 }
 
 // SetDeck checks and stores a deck. Basic lands are free. One with too few cards is kept
 // too, but cannot be played; see Ready.
-func (s *Save) SetDeck(cards Cards, deck []string) error {
+func (s *Save) SetDeck(cards Cards, deck []string, leads []engine.Lead) error {
+	if !s.Commander() {
+		leads = nil
+	}
+	if len(leads) > 2 {
+		return errors.New("a deck can have at most two commanders")
+	}
 	if len(deck) > maxDeck {
 		return fmt.Errorf("a deck can have at most %d cards", maxDeck)
 	}
 	n := map[string]int{}
 	for _, c := range deck {
 		n[c]++
+	}
+	for _, l := range leads {
+		n[l.Name]++
 	}
 	for c, k := range n {
 		if cards.Rarity(c) == "L" {
@@ -435,11 +450,11 @@ func (s *Save) SetDeck(cards Cards, deck []string) error {
 			return fmt.Errorf("you do not own %d of %s", k, c)
 		}
 		// Forge's starters may hold more copies of a card that allows it.
-		if k > maxCopy && k > count(s.Deck, c) {
+		if !s.Commander() && k > maxCopy && k > count(s.Deck, c) {
 			return fmt.Errorf("a deck can have only %d of %s", maxCopy, c)
 		}
 	}
-	s.Deck = slices.Sorted(slices.Values(deck))
+	s.Deck, s.Leads = slices.Sorted(slices.Values(deck)), leads
 	return nil
 }
 
@@ -452,11 +467,12 @@ func (s *Save) PickDeck(i int) error {
 	if i < 0 || i > len(s.Decks) || i >= MaxDecks {
 		return errors.New("there is no such deck")
 	}
-	s.Decks[s.Pick].Deck = s.Deck
+	s.Decks[s.Pick].Deck, s.Decks[s.Pick].Leads = s.Deck, s.Leads
 	if i == len(s.Decks) {
-		s.Decks = append(s.Decks, Deck{Name: fmt.Sprintf("Deck %d", i+1), Deck: slices.Clone(s.Deck), Worn: s.Decks[s.Pick].Worn})
+		s.Decks = append(s.Decks, Deck{Name: fmt.Sprintf("Deck %d", i+1), Deck: slices.Clone(s.Deck), Leads: slices.Clone(s.Leads), Worn: s.Decks[s.Pick].Worn})
 	}
-	s.Pick, s.Deck = i, slices.Clone(s.Decks[i].Deck)
+	s.Pick = i
+	s.draw()
 	return nil
 }
 
@@ -466,7 +482,8 @@ func (s *Save) EmptyDeck() error {
 	if err := s.PickDeck(len(s.Decks)); err != nil {
 		return err
 	}
-	s.Deck, s.Decks[s.Pick].Deck = []string{}, []string{}
+	s.Decks[s.Pick].Deck, s.Decks[s.Pick].Leads = []string{}, nil
+	s.draw()
 	return nil
 }
 
@@ -478,17 +495,35 @@ func (s *Save) DropDeck(i int) error {
 	if len(s.Decks) == 1 {
 		return errors.New("this is your only deck")
 	}
-	s.Decks[s.Pick].Deck = s.Deck
+	s.Decks[s.Pick].Deck, s.Decks[s.Pick].Leads = s.Deck, s.Leads
 	s.Decks = slices.Delete(s.Decks, i, i+1)
 	if s.Pick > i || s.Pick == len(s.Decks) {
 		s.Pick--
 	}
-	s.Deck = slices.Clone(s.Decks[s.Pick].Deck)
+	s.draw()
 	return nil
 }
 
+// draw takes the deck that is picked into use.
+func (s *Save) draw() {
+	d := s.Decks[s.Pick]
+	s.Deck, s.Leads = slices.Clone(d.Deck), slices.Clone(d.Leads)
+}
+
+func led(l []engine.Lead, name string) (n int) {
+	for _, x := range l {
+		if x.Name == name {
+			n++
+		}
+	}
+	return
+}
+
 // Ready tells what the deck in use lacks to be played.
-func (s *Save) Ready() error {
+func (s *Save) Ready(k *Kit) error {
+	if s.Commander() {
+		return k.Commander(s.Deck, s.Leads)
+	}
 	if n := minDeck - len(s.Deck); n > 0 {
 		return fmt.Errorf("your deck needs at least %d cards: %d to add", minDeck, n)
 	}

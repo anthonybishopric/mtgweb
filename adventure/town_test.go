@@ -94,7 +94,7 @@ func TestArena(t *testing.T) {
 		s.Duel = &Duel{Enemy: name, Roam: -1, Foe: &Foe{Thing: 3, Name: e.Name, Arena: true}}
 		s.Finish(d, w, k, noCards{}, won, 7, s.Shards)
 	}
-	if err := s.Join(d, f.Things[2]); err != nil || s.Gold != 900 || len(s.Inside.Bout.Field) != 7 {
+	if err := s.Join(d, k, f.Things[2]); err != nil || s.Gold != 900 || len(s.Inside.Bout.Field) != 7 {
 		t.Fatal(err, s.Gold, s.Inside.Bout)
 	}
 	if _, err := s.Touch(k, noCards{}, 1); err == nil {
@@ -109,7 +109,7 @@ func TestArena(t *testing.T) {
 	if s.Gold != 970 || s.Life != 7 || s.Reward.Arena != "won" {
 		t.Error(s.Gold, s.Life, s.Reward)
 	}
-	s.Join(d, f.Things[2])
+	s.Join(d, k, f.Things[2])
 	fight(true)
 	fight(false)
 	if s.Gold != 880 || s.Inside == nil || s.Inside.Bout != nil || s.Life != 7 || s.Reward.Arena != "lost" {

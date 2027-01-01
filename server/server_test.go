@@ -181,7 +181,7 @@ func newHost(t *testing.T) *host {
 func TestDuelSurvivesRestart(t *testing.T) {
 	h := newHost(t)
 	b := h.adventurer("Ann")
-	b.must("POST", "/api/adventure/new", map[string]string{"starter": "Green", "hero": "human_m"}, nil)
+	b.must("POST", "/api/adventure/new", map[string]string{"level": "Easy", "mode": "Constructed", "color": "G", "hero": "human_m"}, nil)
 	b.must("POST", "/api/adventure/dungeon", map[string]string{"do": "leave"}, nil)
 	var adv struct{ Save adventure.Save }
 	b.must("GET", "/api/adventure", nil, &adv)
@@ -380,7 +380,7 @@ func TestCheating(t *testing.T) {
 	if c := (&browser{t, &http.Client{}, &h.url}).do("GET", "/api/me", nil, nil); c != 401 {
 		t.Errorf("no session: %d", c)
 	}
-	b.must("POST", "/api/adventure/new", map[string]string{"starter": "Red", "hero": "human_f"}, nil)
+	b.must("POST", "/api/adventure/new", map[string]string{"level": "Easy", "mode": "Constructed", "color": "R", "hero": "human_f"}, nil)
 	b.must("POST", "/api/adventure/dungeon", map[string]string{"do": "leave"}, nil)
 	b.hush()
 	var before, after struct{ Save adventure.Save }
