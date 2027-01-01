@@ -77,7 +77,7 @@ var kwNames = map[string]KW{
 	"Banding": Banding, "Persist": Persist, "Undying": Undying, "CARDNAME can't be countered.": Uncounterable,
 	"This spell can't be countered.": Uncounterable, "CARDNAME can't attack or block alone.": NotAlone,
 	"CARDNAME can't attack alone.": LoneAttack, "CARDNAME can't block alone.": LoneBlock,
-	"Goaded": Goaded, "Saddled": Saddled, "Phasing": Phasing, "CARDNAME must be blocked if able.": LureOne, "All creatures able to block CARDNAME do so.": LureAll,
+	"Goaded": Goaded, "Saddled": Saddled, "Phasing": Phasing, "CARDNAME must be blocked if able.": LureOne, "MustBeBlockedBy Creature": LureOne, "All creatures able to block CARDNAME do so.": LureAll,
 	"You may choose not to untap CARDNAME during your untap step.": MayStay, "CARDNAME's power and toughness are switched": Swapped,
 }
 
@@ -109,8 +109,14 @@ func (k KW) Names() (out []string) {
 }
 
 // textKeywords are kept as text and read where they matter.
+// onlyAlone is the keyword of a creature that attacks by itself or not at all.
+const onlyAlone = "CARDNAME can only attack alone."
+
 func isTextKeyword(s string) bool {
 	if s == "Prismatic" { // see convert
+		return true
+	}
+	if s == onlyAlone {
 		return true
 	}
 	_, isLandwalk := landwalk(s)

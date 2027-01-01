@@ -113,10 +113,6 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 	case "madness":
 		return cs(func(c *Cast) bool { return c.How == "Madness" })
-	case "dealtCombatDamageThisTurn Player":
-		return func(g *Game, id int, _ *rctx) bool {
-			return g.past("DamageDone", func(e *Event) bool { return e.Source.I == id && e.Combat && e.Target.K == "p" }) > 0
-		}
 	case "Time Lord":
 		return typeTest("Lord")
 	case "powerGTbasePower":
@@ -148,7 +144,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			return c.Is("Legendary") && !c.Is("Villain") && c.Colors&(White|Red) != 0
 		}
 	case "CanBeSacrificedBy":
-		return func(g *Game, id int, _ *rctx) bool { return !g.restricted("CantSacrifice", id) }
+		return func(g *Game, id int, _ *rctx) bool { return !g.unsac(id, false) }
 	case "IsCommander":
 		return func(g *Game, id int, _ *rctx) bool { return g.commander(id) != nil }
 	case "CanBeCommander":
@@ -359,6 +355,11 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return func(g *Game, id int, rc *rctx) bool {
 			return slices.ContainsFunc(g.Abils(g.look(id, rc)), func(a *Ability) bool { return !isMana(a) })
 		}
+	case "equipping":
+		return func(g *Game, id int, rc *rctx) bool {
+			a := g.S.Cards[id].Att
+			return a != nil && a.K == "c" && g.look(id, rc).Is("Equipment")
+		}
 	case "canProduceMana", "hasManaAbility":
 		return func(g *Game, id int, rc *rctx) bool { return slices.ContainsFunc(g.Abils(g.look(id, rc)), isMana) }
 	case "dealtDamageThisTurn", "dealtDamagetoAny", "dealtDamageToAny":
@@ -527,11 +528,43 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			})
 		}
 	}
-	if who, ok := strings.CutPrefix(p, "doesNotShareNameWith "); ok {
-		if t, err := f.compileProp("sharesNameWith " + who); err == nil {
-			return func(g *Game, id int, rc *rctx) bool { return !t(g, id, rc) }
+	if w, ok := strings.CutPrefix(p, "dealtCombatDamageThisTurn "); ok { // to such a creature or player
+		if getFilter(w).err != nil {
+			return nil
 		}
-		return nil
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.past("DamageDone", func(e *Event) bool { return e.Source.I == id && e.Combat && g.refFits(w, e.Target, rc) }) > 0
+		}
+	}
+	if w, ok := strings.CutPrefix(p, "hasAbility "); ok {
+		if !getAct(w).ok {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc(g.Abils(g.look(id, rc)), func(a *Ability) bool {
+				return g.actOK(w, act{id: id, d: a.Def, a: a, kind: "Activated", by: g.lookCtrl(id, rc)}, rc)
+			})
+		}
+	}
+	if w, ok := strings.CutPrefix(p, "SharesColorWithOther "); ok { // another one than itself
+		if _, err := definedFunc(w); err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc(g.defined(rc, w), func(r Ref) bool {
+				return r.K == "c" && r.I != id && g.charsLast(r).Colors&g.look(id, rc).Colors != 0
+			})
+		}
+	}
+	if who, ok := strings.CutPrefix(p, "doesNotShareNameWith "); ok {
+		t, err := f.compileProp("sharesNameWith " + who)
+		if err != nil && getFilter(who).err == nil { // or cards of a kind
+			t, err = f.compileProp("sharesNameWith Valid " + who)
+		}
+		if err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool { return !t(g, id, rc) }
 	}
 	if n, ok := strings.CutPrefix(p, "numColorsEQ"); ok {
 		if k, err := strconv.Atoi(n); err == nil {
@@ -770,7 +803,31 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 			return !g.anyFoe(p, func(q int) bool { return n(q) > n(p) })
 		}
 	}
+	if w, ok := strings.CutPrefix(p, "NotedFor"); ok {
+		return func(g *Game, p int, rc *rctx) bool { return g.notes(rc.src).Vars[noted(w, p)] != 0 }
+	}
+	if r, ok := strings.CutPrefix(p, "wasDealtCombatDamageThisTurnBy "); ok { // by at least so many sources of a kind
+		i := strings.LastIndex(r, " ")
+		if i < 0 || len(r)-i < 4 || getFilter(r[:i]).err != nil {
+			return nil
+		}
+		f.use(r[i+3:])
+		return func(g *Game, p int, rc *rctx) bool {
+			by := map[Ref]bool{}
+			g.past("DamageDone", func(e *Event) bool {
+				if e.Combat && *e.Target == PlayerRef(p) && g.refFits(r[:i], e.Source, rc) {
+					by[*e.Source] = true
+				}
+				return false
+			})
+			return compare(g, rc, len(by), r[i+1:])
+		}
+	}
 	switch p {
+	case "IsTriggerRemembered":
+		return func(g *Game, p int, rc *rctx) bool {
+			return slices.Contains(g.defined(rc, "DelayTriggerRemembered"), PlayerRef(p))
+		}
 	case "CardOwner":
 		return func(g *Game, p int, rc *rctx) bool { return rc.src.K == "c" && g.S.Cards[rc.src.I].Owner == p }
 	case "attackedBySourceThisTurn":
@@ -902,6 +959,9 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 	return nil
 }
 
+// noted is the variable that says that a player has been noted for something.
+func noted(what string, p int) string { return "NotedFor:" + what + ":" + strconv.Itoa(p) }
+
 // ---- spells and abilities
 
 // act is a spell being cast, an ability being activated, or something on the stack.
@@ -936,6 +996,10 @@ func compileAct(s string) ([]actTest, []string, bool) {
 		kind, props, _ := strings.Cut(strings.TrimSpace(w), ".")
 		switch kind {
 		case "Static": // what does not use the stack
+			if props == "Unlock" { // see unlockCost
+				alts = append(alts, func(*Game, *act, *rctx) bool { return false })
+				continue
+			}
 			if props == "Plotting" {
 				alts = append(alts, func(_ *Game, x *act, _ *rctx) bool { return x.a != nil && x.a.P["MarkAs"] == "plotted" })
 				continue
@@ -1052,6 +1116,29 @@ func actProp(p string) (actTest, []string) {
 			}
 			return compare(g, rc, n, op)
 		}, used(op[2:])
+	}
+	if w, ok := strings.CutPrefix(p, "IsTargeting "); ok {
+		f, valid := strings.CutPrefix(w, "Valid ")
+		who, err := definedFunc(f)
+		if valid || err != nil {
+			if fl := getFilter(f); fl.err != nil {
+				return nil, nil
+			}
+			who = nil
+		}
+		return func(g *Game, x *act, rc *rctx) bool {
+			if x.it == nil {
+				return false
+			}
+			for _, part := range x.it.Parts {
+				for _, r := range part.Targets {
+					if who != nil && slices.Contains(who(g, rc), r) || who == nil && r.K != "s" && g.refFits(f, &r, rc) {
+						return true
+					}
+				}
+			}
+			return false
+		}, nil
 	}
 	if op, ok := strings.CutPrefix(p, "numTargets "); ok && len(op) > 2 {
 		return func(g *Game, x *act, rc *rctx) bool { return compare(g, rc, targets(x), op) }, used(op[2:])

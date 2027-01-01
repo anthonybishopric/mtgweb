@@ -131,6 +131,9 @@ func (g *Game) resolveTop() {
 		have = have || len(ts) > 0
 	}
 	fizzled := had && !have
+	if len(it.Parts) > 0 && d.Ability(it.Parts[0].Key) != nil && d.Ability(it.Parts[0].Key).P.is("CantFizzle") {
+		fizzled = false
+	}
 	g.event(Event{Mode: ternary(fizzled, "Fizzle", "Resolve"), Card: &it.Src, Player: it.Ctrl, Item: it.ID, Text: it.Text})
 
 	if it.Kind == "spell" {
@@ -320,6 +323,14 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 	case d.Back && d.AltMode == "Omen" && !fizzled && !c.Token:
 		g.put(id, Library, false)
 		g.shuffle(c.Owner)
+	case !fizzled && !c.Token && slices.Contains(d.Keywords, "Cipher"):
+		on := g.chooseCards(it.Ctrl, g.matching(&rctx{you: it.Ctrl, src: it.Src}, "Creature.YouCtrl", Battlefield), 0, 1, "copy", d.Name+": cipher: exile it encoded on a creature?", false)
+		if len(on) == 0 {
+			g.putFor(id, Graveyard, false, "resolve")
+			break
+		}
+		g.put(id, Exile, false)
+		g.last(Lasting{Item: Item{Kind: "trigger", Def: "rules", Src: g.ref(id), Ctrl: it.Ctrl, Own: []Ref{g.ref(on[0])}, Text: d.Name + " trigger"}, Trigs: []string{"V:Cipher"}, Until: "perm"})
 	default:
 		g.putFor(id, Graveyard, false, ternary(fizzled, "", "resolve"))
 	}

@@ -14095,3 +14095,227 @@ Jace Reawakened; me field Jace Reawakened; me hand Shock + Shivan Dragon; do You
 Elite Spellbinder; foe hand Shock; do ~ Shock; foe exile Shock
 Deep-Cavern Bat; foe hand Shock; do ~ Shock; foe exile Shock
 Arena of Glory; poor; me field Arena of Glory + Mountain*4; me hand Raging Goblin + Bear Cub + Hill Giant; do {R}, ; do Hill; Hill Giant has Haste
+Last Thoughts; me field Hill Giant; me lib Bear Cub + Shock + Forest; do Last ~ Hill; me exile Last Thoughts; me hand Forest; attack ~ Last; foe life 17; me hand 2; me hand Shock; me exile Last Thoughts
+Last Thoughts; me field Hill Giant; do Last ~ Hill; attack ~ nothing; me hand 1; me exile Last Thoughts
+Last Thoughts; me field Hill Giant; do Last ~ nothing; me grave Last Thoughts
+Last Thoughts; do Last; me grave Last Thoughts
+Call of the Nightwing; me field Hill Giant; do Call ~ Hill; me tokens 1; me exile Call of the Nightwing; attack ~ Call ~ nothing; me tokens 2
+Shadow Slice; me field Hill Giant; do Shadow ~ Hill; foe life 17; attack ~ Shadow; foe life 11
+Mental Vapors; me field Hill Giant; foe hand Shock + Forest; do Mental > Bob ~ Hill; foe hand 1; attack ~ Mental ~ Bob; foe hand 0
+Midnight Recovery; me field Hill Giant; me grave Bear Cub + Serra Angel; do Midnight > Bear ~ Hill; me hand Bear Cub; attack ~ Midnight; me hand Serra Angel
+Paranoid Delusions; me field Hill Giant; do Paranoid > Bob ~ Hill; foe lib 12; attack ~ Paranoid ~ Bob; foe lib 9
+Hands of Binding; me field Hill Giant; foe field Bear Cub; do Hands > Bear ~ Hill; Bear Cub tapped; to foe main; Bear Cub tapped
+Hidden Strings; me field Hill Giant; foe field Bear Cub + Serra Angel; do Hidden > Bear > Serra ~ Tap ~ Hill; Bear Cub tapped; Serra Angel tapped
+Voidwalk; me field Hill Giant; foe field Serra Angel; do Voidwalk > Serra ~ Hill; foe exile Serra Angel; me exile Voidwalk; to end; to foe upkeep; foe field Serra Angel
+Whispering Madness; me field Hill Giant; me hand Whispering Madness + Forest; foe hand Shock + Shock + Shock; do Whisp ~ Hill; me hand 3; foe hand 3; attack; me hand 3
+Writ of Return; me field Hill Giant; me grave Serra Angel; do Writ > Serra ~ Hill; me field Serra Angel; Serra Angel tapped
+Undercity Plague; me field Hill Giant; foe hand Shock; foe field Forest; do Under > Bob ~ Hill; foe life 19; foe hand 0; foe field Forest 0
+Stolen Identity; me field Hill Giant; foe field Serra Angel; do Stolen > Serra ~ Hill; me field Serra Angel; me exile Stolen Identity
+Arcane Heist; foe grave Divination; me field Hill Giant; do Arcane > Divin ~ Divin ~ Hill; me hand 2; foe exile Divination; me exile Arcane Heist
+Surging Flame; me hand Surging Flame; me lib Forest + Surging Flame + Shock + Forest; do Surging > Bob ~ Yes ~ Surging ~ Bob; foe life 16; me lib 18; me grave Surging Flame 2
+Surging Flame; me hand Surging Flame; me lib Forest + Surging Flame + Shock + Forest; do Surging > Bob ~ No; foe life 18
+Surging Sentinels; me hand Surging Sentinels; me lib Surging Sentinels + Forest*3; do ~ Yes ~ Surging; me field Surging Sentinels 2; Surging Sentinels has First Strike
+Surging Dementia; me hand Surging Dementia; foe hand Shock + Forest + Forest; me lib Surging Dementia + Shock; do > Bob ~ Yes ~ Surging ~ Bob; foe hand 1
+Surging Aether; foe field Bear Cub; do > Bear ~ No; foe hand Bear Cub
+Surging Might; me hand Surging Might; me field Bear Cub; me lib Surging Might; do > Bear ~ Yes ~ Surging ~ Bear; Bear Cub is 6/6
+Thrumming Stone; me field Thrumming Stone; me hand Shock; me lib Shock + Forest + Forest; do Shock > Bob ~ Yes ~ Shock ~ Bob; foe life 16
+Smoke; me field Smoke; foe field Hill Giant + Bear Cub; me hand Pyroclasm; do Pyroc; foe grave Bear Cub
+Winter Orb; poor; me field Winter Orb + Forest + Island + Plains; do Forest; do Island; do Plains; to foe main; to main ~ Island; cannot Forest; cannot Plains; can Island
+Winter Moon; poor; me field Winter Moon + Forgotten Cave + Urza's Mine + Forest; do Forest; do Cave; do Mine; to foe main; to main ~ Mine; can Forest; can Mine; cannot Cave
+Static Orb; me field Static Orb + Hill Giant + Bear Cub + Siege Mastodon; attack; to foe main; to main ~ Hill; Hill Giant untapped
+Smoke; me field Smoke + Hill Giant + Bear Cub + Siege Mastodon; attack; to foe main; to main ~ Hill; Hill Giant untapped; Bear Cub tapped; Siege Mastodon tapped
+Stoic Angel; me field Stoic Angel + Hill Giant + Bear Cub; attack; to foe main; to main ~ Hill; Stoic Angel untapped; Hill Giant untapped; Bear Cub tapped
+Damping Field; me field Damping Field + Manalith + Star Compass + Juggernaut; do Manalith; do Compass; to foe main; to main ~ Manalith; Manalith untapped; Star Compass tapped
+Imi Statue; me field Imi Statue + Manalith + Star Compass; do Manalith; do Compass; to foe main; to main ~ Manalith; Manalith untapped; Star Compass tapped
+Hokori, Dust Drinker; poor; me field Hokori, Dust Drinker + Forest + Island; do Forest; do Island; to foe main; to main ~ Island; can Island; cannot Forest
+Mungha Wurm; poor; me field Mungha Wurm + Forest + Island; do Forest; do Island; to foe main; to main ~ Island; can Island; cannot Forest; Mungha Wurm is 6/5
+Sigarda, Host of Herons; me field Sigarda, Host of Herons; foe hand Cruel Edict; to foe main; rich; foe do Cruel > Ann; me field Sigarda, Host of Herons
+Tajuru Preserver; me field Tajuru Preserver; foe hand Cruel Edict; to foe main; rich; foe do Cruel > Ann; me field Tajuru Preserver
+Tajuru Preserver; me field Tajuru Preserver; me hand Altar's Reap; do Altar ~ Tajuru; me grave Tajuru Preserver; me hand 2
+The Master, Multiplied; do; The Master, Multiplied is 4/3
+Gilded Drake; foe field Serra Angel; do ~ Serra; me field Serra Angel; foe field Gilded Drake
+Gilded Drake; do; me grave Gilded Drake
+Gilded Drake; foe field Serra Angel; foe hand Unsummon; push Gilded; wait; wait; push Serra; wait; rich; foe do Unsummon > Serra; foe hand Serra Angel; me grave Gilded Drake
+Volatile Stormdrake; foe field Serra Angel; do ~ Serra ~ No; foe field Volatile Stormdrake; me field Serra Angel 0; foe grave Serra Angel
+Volatile Stormdrake; foe field Bear Cub; do ~ Bear ~ Yes; foe field Volatile Stormdrake; me field Bear Cub
+Modify Memory; me field Bear Cub; foe field Serra Angel; do > Bear > Serra; me field Serra Angel; foe field Bear Cub; me hand 0
+Council's Judgment; foe field Serra Angel; do ~ Serra; foe exile Serra Angel
+Custodi Squire; me grave Serra Angel + Shock; do ~ Serra; me hand Serra Angel; me grave Shock
+Expropriate; foe field Serra Angel; do ~ time ~ money ~ Serra; me exile Expropriate
+Truth or Consequences; do ~ Truth; me hand 2; foe life 20
+Truth or Consequences; do ~ Conseq; me hand 0; foe life 14
+Vault 11: Voter's Dilemma; do; me tokens 1
+Elrond of the White Council; me field Bear Cub; foe field Serra Angel; do ~ fellowship ~ Serra; me field Serra Angel
+Elrond of the White Council; me field Bear Cub; do ~ Aid; Bear Cub counters P1P1 2; me hand 0
+Tempt with Bunnies; do ~ Yes; me hand 2; me tokens 2; foe hand 1; foe tokens 1
+Tempt with Bunnies; do ~ No; me hand 1; me tokens 1; foe hand 0; foe tokens 0
+Tempt with Glory; me field Bear Cub; foe field Hill Giant; do ~ Yes; Bear Cub is 4/4; Hill Giant is 4/4
+Tempt with Glory; me field Bear Cub; foe field Hill Giant; do ~ No; Bear Cub is 3/3; Hill Giant is 3/3
+Tempt with Reflections; me field Bear Cub; do > Bear ~ Yes; me tokens 2; foe tokens 1
+Tempt with Vengeance; do > 3 ~ Yes; me tokens 6; foe tokens 3
+Tempt with Vengeance; do > 3 ~ No; me tokens 3; foe tokens 0; attack; foe life 17
+Tempting Contract; me field Tempting Contract; to foe upkeep; foe tokens 0; to upkeep ~ Yes; foe tokens 1; me tokens 1
+Turtles in Time; me field Bear Cub; foe field Hill Giant; me hand Turtles in Time + Shock; do ~ Yes; me hand 7; foe hand 7; me exile Turtles in Time; me field 0
+Turtles in Time; me field Bear Cub; me hand Turtles in Time + Shock; do ~ NO,; me hand 2; foe hand 0
+Step Between Worlds; me grave Shock; foe grave Shock; do ~ Yes; me hand 7; foe hand 7; me grave Shock 0; me exile Step Between Worlds
+Borderland Explorer; me hand Borderland Explorer + Shock; me lib Forest + Shock; do ~ Shock ~ Forest; me grave Shock; me hand Forest
+Borderland Explorer; me hand Borderland Explorer + Shock; do ~ Do not; me hand Shock
+The Death of Gwen Stacy; foe field Hill Giant; foe hand Shock; do ~ Hill; foe grave Hill Giant
+The Death of Gwen Stacy; foe field Hill Giant; do ~ Hill; to foe main; to main ~ Do not; foe life 17; me life 17; me hand 1
+Seize the Spotlight; foe field Hill Giant; do ~ Fame ~ Hill; me field Hill Giant; attack; foe life 17; to foe main; foe field Hill Giant
+Seize the Spotlight; foe field Hill Giant; do ~ Fortune; me hand 1; me tokens 1; foe field Hill Giant
+Master of Ceremonies; me field Master of Ceremonies; to foe main; to main ~ Money; me tokens 1; foe tokens 1
+Master of Ceremonies; me field Master of Ceremonies; to foe main; to main ~ Secrets; me hand 2; foe hand 2
+Imposing Grandeur; me commander Shivan Dragon; me hand Imposing Grandeur + Forest; foe hand Shock; do ~ Yes; me hand 6; foe hand 0
+Mog, Moogle Warrior; me field Mog, Moogle Warrior; me hand Bear Cub; to end ~ Bear; to foe upkeep; me hand 1; me tokens 1; me grave Bear Cub
+Zagorka, Mother of Sanctum; me field Zagorka, Mother of Sanctum; to end ~ Yes; to foe upkeep; me tokens 1; foe tokens 1
+Archangel of Strife; me field Bear Cub; foe field Hill Giant; do ~ War; Bear Cub is 5/2; Hill Giant is 6/3; Archangel of Strife is 9/6
+Archangel of Strife; me field Bear Cub; foe field Hill Giant; do ~ Peace; Bear Cub is 2/5; Archangel of Strife is 6/9
+Ensoul Ring; foe field Serra Angel; do > Serra; foe field Serra Angel; Serra Angel lacks Flying; to foe main; foe do Sol Ring; foe pool CC
+Swift Reconfiguration; me field Serra Angel + Hill Giant*2; do > Serra; do Crew ~ Hill & Hill; Serra Angel is 4/4
+Minimus Containment; foe field Serra Angel; do > Serra; Serra Angel lacks Flying; to foe main; foe do {T}, sacrifice ~ green; foe pool G; foe grave Serra Angel
+Imposter Mech; foe field Serra Angel; do ~ Serra; me field Imposter Mech; Imposter Mech has Flying
+Machine God's Effigy; foe field Serra Angel; do ~ Serra; do Add {U}; me field Machine God's Effigy
+Flesh Duplicate; foe field Serra Angel; do ~ Serra; Flesh Duplicate is 4/4; Flesh Duplicate has Flying; Flesh Duplicate counters TIME 3
+Timely Ward; me commander Bear Cub; me field Hill Giant; do Bear Cub; to combat; rich; cannot Timely > Hill; do Timely > Bear; Bear Cub has Indestructible
+Timely Ward; me field Hill Giant; to combat; cannot Timely
+Timely Ward; me field Hill Giant; do > Hill; Hill Giant has Indestructible
+Flash Photography; me field Hill Giant; foe field Serra Angel; to combat; cannot Flash > Serra; do Flash > Hill; me tokens 1
+Flash Photography; foe field Serra Angel; do > Serra; me tokens 1; rich; do Flash > Serra; me tokens 2; me exile Flash Photography
+Errantry; me field Hill Giant; do > Hill; Hill Giant is 6/3; attack; foe life 14
+Master of Cruelties; me field Master of Cruelties; attack; foe life 1
+Master of Cruelties; me field Master of Cruelties + Hill Giant; attack ~ Hill; foe life 17
+Errantry; me field Hill Giant + Bear Cub; do > Hill; attack; foe life 18
+Ashiok, Dream Render; me field Ashiok, Dream Render; foe hand Sylvan Tutor; foe lib Shock; to foe main; rich; foe do Sylvan; foe hand 1
+Ashiok, Dream Render; foe grave Shock; do; do [−1] > Bob; foe exile Shock; foe grave 0; foe lib 11
+Blinkmoth Nexus; me field Blinkmoth Nexus*2; do {1}:; Blinkmoth Nexus is 1/1; Blinkmoth Nexus has Flying
+Blitzball; me field Blitzball; cannot {T}, Sac; cannot Goooo
+Brass Infiniscope; poor; me field Brass Infiniscope + Mountain*5; me hand Blaze; do {T}: Add {C}{C}; do Blaze > 4 > Bob; foe life 16; me life 22; me hand 1
+Capricopian; do > 3; Capricopian is 3/3
+Chandra's Incinerator; me field Chandra's Incinerator; foe field Serra Angel; me hand Lava Axe; do Lava > Bob ~ Serra; foe grave Serra Angel
+Chandra's Incinerator; me field Chandra's Incinerator; me hand Shock; foe field Hill Giant; do Shock > Bob ~ Hill; Hill Giant damage 2
+Cloaked Cadet; me field Cloaked Cadet; me hand Battlegrowth*2; do Battlegrowth > Cloaked; me hand 2; do Battlegrowth > Cloaked; me hand 1
+Confounding Conundrum; me field Confounding Conundrum; foe hand Forest; foe field Island; foe hand Explore + Forest*2; to foe main; rich; foe do Forest; foe field Forest; foe do Explore; foe do Forest ~ Island; foe hand Island
+Tunnel Ignus; me field Tunnel Ignus; foe hand Explore + Forest*2; to foe main; rich; foe do Forest; foe life 20; foe do Explore; foe do Forest; foe life 17
+Dance of the Manse; me grave Star Compass + Manalith + Howling Mine; do > 3 > Star & Manalith & Howl; me field Manalith; me field Howling Mine; me field Star Compass
+Dance of the Manse; me grave Star Compass + Manalith; do > 6 > Star & Manalith; Manalith is 4/4; Star Compass is 4/4
+Danitha, Sword of Hope; me field Danitha, Sword of Hope; me hand Battlegrowth*2; do Battle > Danitha; me hand 2; do Battle > Danitha; me hand 1
+Decoy Gambit; foe field Serra Angel; do > Serra ~ No; foe hand Serra Angel; me hand 0
+Decoy Gambit; foe field Serra Angel; do > Serra ~ Decoy; foe field Serra Angel; me hand 1
+Dovin Baan; foe field Serra Angel; do; do [+1] > Serra; Serra Angel is 1/4; to foe main; Serra Angel is 1/4
+Gavi, Nest Warden; poor; me field Gavi, Nest Warden; me hand Krosan Tusker; do Krosan ~ nothing; me grave Krosan Tusker; me hand 1
+Glarb, Calamity's Augur; me field Glarb, Calamity's Augur; me lib Serra Angel; do Serra; me field Serra Angel
+Glarb, Calamity's Augur; me field Glarb, Calamity's Augur; me lib Bear Cub; cannot Bear
+Glissa Sunseeker; poor; me field Glissa Sunseeker + Forest*3; foe field Manalith; do Forest; do {T}: Destroy > Manalith; foe field Manalith
+Dovin Baan; do; do [−1]; me life 22; me hand 1
+Gogo, Master of Mimicry; me field Prodigal Sorcerer + Gogo, Master of Mimicry; push {T}: Prodigal > Bob; do {X} > 2 > Prodigal ~ No; foe life 17
+Grindstone; me field Grindstone; foe lib Shock + Hill Giant + Lava Axe + Goblin Taskmaster; do {3} > Bob; foe lib 13
+Sphinx's Tutelage; me field Sphinx's Tutelage; me hand Divination; foe lib Hill Giant + Shock; push Divination; pass ~ Bob; pass ~ Bob; pass; foe lib 11
+Haakon, Stromgald Scourge; cannot Haakon
+Haakon, Stromgald Scourge; me grave Haakon, Stromgald Scourge + White Knight; cannot White; do Haakon; do White; me field White Knight
+Haakon, Stromgald Scourge; me field Haakon, Stromgald Scourge; me hand Murder; do Murder > Haakon; me life 18
+Hordewing Skaab; me field Hordewing Skaab; attack ~ Yes; foe life 17; me hand 0; me grave Darksteel Relic
+Horizon Stone; poor; me field Horizon Stone + Mountain; to combat; do Mountain; to main; me pool C
+Kruphix, God of Horizons; poor; me field Kruphix, God of Horizons + Forest; do Forest; to combat; me pool C
+Omnath, Locus of Mana; poor; me field Omnath, Locus of Mana + Forest*2 + Mountain; do Forest; do Mountain; Omnath, Locus of Mana is 2/2; to combat; me pool G; Omnath, Locus of Mana is 2/2; to foe main; Omnath, Locus of Mana is 2/2
+Omnath, Locus of the Void; poor; me field Omnath, Locus of the Void; me hand Forest; do Forest; me pool CC; Omnath, Locus of the Void is 8/8; to combat; Omnath, Locus of the Void is 8/8
+Inquisitive Glimmer; poor; me field Inquisitive Glimmer + Plains*2; me hand Pacifism + Divination; do Pacifism > Inquis; me field Pacifism
+Invisible Woman, Sue Storm; me field Invisible Woman, Sue Storm + Hill Giant; me hand Battlegrowth; do Battle > Hill; me tokens 0
+Kiora of Salt and Sand; do; me field Kiora of Salt and Sand
+Knight of the Ebon Legion; me field Knight of the Ebon Legion; do {2}{B}; Knight of the Ebon Legion is 4/5; attack; foe life 16; to end; to foe upkeep; Knight of the Ebon Legion counters P1P1 1
+Laboratory Drudge; me field Laboratory Drudge; to foe upkeep; me hand 0
+Light-Paws, Emperor's Voice; me field Light-Paws, Emperor's Voice; me hand Holy Strength; me lib Pacifism + Holy Strength + Spirit Link; do Holy > Light ~ Yes ~ Spirit; me field Spirit Link; Light-Paws, Emperor's Voice is 3/4
+Lost Monarch of Ifnir; me field Lost Monarch of Ifnir; attack ~ Yes; foe life 16; me grave Darksteel Relic 3
+Ludevic, Necro-Alchemist; me field Ludevic, Necro-Alchemist; me hand Shock; do Shock > Bob; to foe upkeep ~ Yes; me hand 1
+Lurrus of the Dream-Den; me field Lurrus of the Dream-Den; me grave Bear Cub*2 + Hill Giant; cannot Hill; do Bear; me field Bear Cub; cannot Bear
+Magewright's Stone; me field Magewright's Stone + Prodigal Sorcerer + Hill Giant; do Prodigal > Bob; cannot {1} > Hill; do {1} > Prodigal; do Prodigal > Bob; foe life 18
+Magus Lucea Kane; me field Magus Lucea Kane; to combat ~ Magus; Magus Lucea Kane counters P1P1 1
+Magus Lucea Kane; me field Magus Lucea Kane; me hand Blaze; do {T}: Add {C}{C}; do Blaze > 3 > Bob ~ No; foe life 14
+Malcolm, Keen-Eyed Navigator; me field Malcolm, Keen-Eyed Navigator; attack; foe life 18; me tokens 1
+Mari, the Killing Quill; me field Mari, the Killing Quill; foe field Hill Giant; me hand Murder; do Murder > Hill; foe exile Hill Giant; attack ~ Yes ~ Hill; me tokens 2; me hand 1
+Matzalantli, the Great Door; me field Matzalantli, the Great Door; me hand Forest; cannot {4}; do {T}: ~ Forest; me grave Forest; me hand 1
+Nahiri, Forged in Fury; me field Nahiri, Forged in Fury + Hill Giant + Loxodon Warhammer; me lib Divination; do quip > Hill; attack; foe life 9; me exile Divination; rich; do Divination; me hand 2
+Nils, Discipline Enforcer; me field Nils, Discipline Enforcer; foe field Hill Giant; to end ~ Nils ~ Hill; to foe upkeep; Hill Giant counters P1P1 1; Nils, Discipline Enforcer counters P1P1 1
+Nomad Mythmaker; me field Nomad Mythmaker + Hill Giant; foe grave Holy Strength; do {W} > Holy ~ Hill; Hill Giant is 4/5
+Laboratory Drudge; me field Laboratory Drudge; me grave Dregscape Zombie; do nearth; to foe upkeep; me hand 1
+Laboratory Drudge; me field Laboratory Drudge; me grave Think Twice; do Think; me hand 1; to foe upkeep; me hand 2
+Nahiri, Forged in Fury; poor; me field Loxodon Warhammer*3 + Plains*2 + Mountain; me hand Nahiri, Forged in Fury; can Nahiri
+Ojer Kaslem, Deepest Growth; me field Ojer Kaslem, Deepest Growth; me lib Hill Giant + Forest; attack ~ Hill ~ Forest; foe life 14; me field Hill Giant; me field Forest
+Ojer Kaslem, Deepest Growth; me field Ojer Kaslem, Deepest Growth; me hand Murder; do Murder > Ojer; Ojer Kaslem, Deepest Growth tapped; cannot {2}{G}
+One Last Job; me grave Serra Angel + Howling Mine; do > {2} > Serra; me field Serra Angel
+One Last Job; me grave Serra Angel + Holy Strength; do > Aura ~ nothing; me field Serra Angel 0
+Paradox Haze; do > Ann; me field Howling Mine 0
+Pariah's Shield; foe hand Lava Axe; me field Pariah's Shield + Siege Mastodon; do quip > Siege; to foe main; rich; foe do Lava > Ann; me life 20; me grave Siege Mastodon
+Phytotitan; me field Phytotitan; me hand Murder; do Murder > Phyto; to foe main; me grave Phytotitan; to main; me field Phytotitan; Phytotitan is 7/2
+Pippin, Guard of the Citadel; me field Pippin, Guard of the Citadel + Hill Giant; foe field Serra Angel; do {T} > Hill ~ Creature; attack; foe life 17
+Plague Reaver; me field Plague Reaver + Hill Giant; me hand Shock*2; do Plague ~ Shock & Shock ~ Bob; me grave Plague Reaver; to foe main; foe field Plague Reaver
+Plague Reaver; me field Plague Reaver + Hill Giant; to end; to foe upkeep; me field Plague Reaver; me grave Hill Giant
+Putrid Hexhag; me field Putrid Hexhag; foe field Hill Giant; me hand Battlegrowth + Murder; do Battle > Putrid ~ Hill; do Murder > Hill; foe life 18
+Quest for the Holy Relic; me field Quest for the Holy Relic; me hand Bear Cub; do Bear ~ Yes; Quest for the Holy Relic counters QUEST 1
+Quistis Trepe; poor; me field Island*4; foe grave Lightning Strike; do ~ Lightning ~ Bob; foe exile 0
+Reins of the Vinesteed; me field Bear Cub + Grizzly Bears; me hand Reins of the Vinesteed + Murder; do Reins > Cub; Bear Cub is 4/4; do Murder > Cub ~ Yes ~ Grizzly; Grizzly Bears is 4/4
+Retether; me grave Holy Strength + Pacifism + Wild Growth; me field Hill Giant; do ~ Hill; me field Holy Strength; me field Pacifism; me grave Wild Growth; Hill Giant is 4/5
+Serra Paragon; me field Serra Paragon; me grave Bear Cub + Forest + Hill Giant; me hand Murder; cannot Hill; do Bear; cannot Forest; do Murder > Bear; me exile Bear Cub; me life 22
+Serra Paragon; me field Serra Paragon; me grave Bear Cub + Forest; do Forest; me field Forest; cannot Bear
+Sphinx of the Second Sun; me field Sphinx of the Second Sun; attack; Sphinx of the Second Sun tapped; to end; me hand 1; Sphinx of the Second Sun untapped
+Shadow of the Second Sun; poor; me field Howling Mine; rich; do > Ann; to end; me hand 2
+Shadow of the Second Sun; me field Howling Mine; do > Ann; to foe main; to main; to end; me hand 6
+Paradox Haze; me field Phyrexian Arena; do > Ann; to foe main; to main; me life 18; me hand 3
+Sokrates, Athenian Teacher; me field Sokrates, Athenian Teacher + Siege Mastodon; do {T} > Siege; attack; foe life 20; me hand 1; foe hand 1
+Spellpyre Phoenix; me grave Krosan Tusker + Forgotten Cave + Renewed Faith; do ~ Yes ~ Renewed; me hand Renewed Faith
+Stalwart Successor; me field Stalwart Successor + Bear Cub; me hand Battlegrowth*2; do Battle > Bear; Bear Cub counters P1P1 2; do Battle > Bear; Bear Cub counters P1P1 3
+Danny Pink; me field Danny Pink + Bear Cub; me hand Battlegrowth*2; do Battle > Bear; me hand 2; do Battle > Bear; me hand 1
+Stonehewer Giant; me field Stonehewer Giant; me lib Loxodon Warhammer; do {1}{W} ~ Loxodon ~ Stonehewer; Stonehewer Giant is 7/4
+Storm Herald; me field Hill Giant; me grave Holy Strength; do ~ Holy ~ Hill; Hill Giant is 4/5; to end; to foe upkeep; me exile Holy Strength
+Strict Proctor; me field Strict Proctor; me hand Wood Elves; me lib Forest; do Wood ~ No; me field Forest 0
+Strict Proctor; me field Strict Proctor; me hand Wood Elves; me lib Forest; do Wood ~ Yes ~ Forest; me field Forest
+Summon: Esper Valigarmanda; foe grave Lightning Strike; me grave Shock; do ~ Shock ~ Lightning; me exile Shock; foe exile Lightning Strike
+Surge of Salvation; me field Hill Giant; me hand Surge of Salvation + Pyroclasm; do Surge; do Pyro; me field Hill Giant; Hill Giant damage 0
+Taskmaster, Mercenary Mimic; me field Taskmaster, Mercenary Mimic; foe field Serra Angel; to foe main; to main ~ Serra; Taskmaster, Mercenary Mimic is 4/4; Taskmaster, Mercenary Mimic has Flying
+The Apprentice's Folly; me field Hill Giant; do ~ Hill; me tokens 1; me field Hill Giant 2
+The Chain Veil; me field The Chain Veil; to end; to foe upkeep; me life 18
+The Chain Veil; me field The Chain Veil; me hand Dovin Baan; do Dovin; do [−1]; cannot [+1]; do {4}; do [+1] ~ nothing; cannot [+1]; to foe upkeep; me life 22
+The Eighth Doctor; me field The Eighth Doctor; me grave Manalith + Hill Giant + Howling Mine; cannot Hill; do Manalith; cannot Howling; me field Manalith
+The Eternal Wanderer; do; do [0]; me tokens 1
+The Eternal Wanderer; me field Hill Giant + Bear Cub; foe field Serra Angel; do; do [−4] ~ Hill ~ Serra; me field Hill Giant; me field Bear Cub 0
+The Fourth Doctor; me field The Fourth Doctor; me lib Manalith + Howling Mine; do Howling; me tokens 1; cannot Manalith
+The Masamune; me field The Masamune + Hill Giant; foe field Bear Cub; do quip > Hill; clash; foe grave Bear Cub; me field Hill Giant; Hill Giant damage 0
+Thirsting Axe; me field Thirsting Axe + Hill Giant; do quip > Hill; Hill Giant is 7/3; attack; to end; to foe upkeep; me grave Hill Giant
+Thirsting Axe; me field Thirsting Axe + Hill Giant; foe field Bear Cub; do quip > Hill; clash; to end; to foe upkeep; me field Hill Giant
+Thundermane Dragon; me field Thundermane Dragon; me lib Serra Angel; do Serra; Serra Angel has Haste
+Thundermane Dragon; me field Thundermane Dragon; me lib Hill Giant; cannot Hill
+Tinybones, the Pickpocket; me field Tinybones, the Pickpocket; foe grave Serra Angel; attack ~ Yes ~ Serra; me field Serra Angel
+Torchling; me field Torchling; foe field Hill Giant; do {1}: Torchling gets +1; Torchling is 4/2; do {1}: Torchling gets -1; Torchling is 3/3
+Torchling; me field Torchling; foe field Hill Giant; foe hand Murder; to foe main; rich; foe push Murder > Torch; wait; do {R}: Change > Murder ~ Hill; foe grave Hill Giant; me field Torchling
+Traumatic Prank; foe field Hill Giant; do > Hill; me field Hill Giant; Hill Giant has Haste; attack; foe life 17; to foe upkeep; to foe main; foe life 16
+Unbound Flourishing; me field Unbound Flourishing; me hand Blaze + Capricopian; do Capri > 2; Capricopian is 4/4
+Unbound Flourishing; me field Unbound Flourishing; me hand Blaze; do Blaze > 2 > Bob ~ No; foe life 16
+Glava, Five-Advents Mage; me field Glava, Five-Advents Mage; me hand Capricopian; do Capri > 1 ~ Yes; Capricopian is 5/5
+Wheel of Potential; me hand Wheel of Potential + Shock; foe hand Forest; do ~ 3 ~ Yes; me hand 3; foe hand 3; me exile Shock
+White Plume Adventurer; me field Hill Giant; do; me field White Plume Adventurer
+Witch-king of Angmar; me field Witch-king of Angmar; me hand Shock; do Discard ~ Shock; Witch-king of Angmar tapped; Witch-king of Angmar has Indestructible
+Xantcha, Sleeper Agent; do; foe field Xantcha, Sleeper Agent; do {3}; foe life 18; me hand 1
+Y'shtola Rhul; me field Y'shtola Rhul + Wall of Omens; to end ~ Wall; to foe upkeep ~ Wall; me hand 2
+Y'shtola, Night's Blessed; me field Y'shtola, Night's Blessed; me hand Divination + Shock; do Divin; foe life 18; me life 22; do Shock > Bob; foe life 16; to foe upkeep; me hand 3
+Zask, Skittering Swarmlord; me field Zask, Skittering Swarmlord; me grave Forest; do Forest; me field Forest
+Aboleth Spawn; me field Aboleth Spawn; foe hand Wall of Omens; to foe main; rich; foe do Wall ~ Yes; me hand 1; foe hand 2
+Admiral Beckett Brass; me field Admiral Beckett Brass + Goblin Trailblazer*2; foe field Serra Angel; Goblin Trailblazer is 3/2; attack; to end ~ Serra; to foe upkeep; me field Serra Angel
+Admiral Beckett Brass; me field Admiral Beckett Brass + Goblin Trailblazer; foe field Serra Angel; attack; to end; to foe upkeep; foe field Serra Angel
+Amy Pond; me field Amy Pond; me hand Rift Bolt; do Suspend; attack ~ Bob ~ Rift; foe life 15
+Arteeoh, Dread Scavenger; me field Arteeoh, Dread Scavenger + Manalith; foe field Star Compass + Howling Mine; attack ~ Manalith ~ Star ~ Yes; me field Star Compass; foe field Manalith; me tokens 1
+Bioessence Hydra; me field Jace Beleren; do; Bioessence Hydra is 7/7; do [+2]; Bioessence Hydra is 9/9
+Call Forth the Tempest; me lib Hill Giant + Forest + Bear Cub; foe field Serra Angel + Craw Wurm; do ~ Yes; me field Bear Cub; me field Hill Giant; foe grave Serra Angel; foe grave Craw Wurm
+Camellia, the Seedmiser; me field Camellia, the Seedmiser + Gilded Goose; me field Camellia, the Seedmiser
+Cyclonus, the Saboteur; me field Cyclonus, the Saboteur + Hill Giant; me hand Battlegrowth*3; do Battle > Cyc; do Battle > Cyc; do Battle > Cyc; attack; me field Cyclonus, the Saboteur
+Dragon Typhoon; me hand Dragon Typhoon; do Typhoon ~ nothing; me tokens 0
+Firebender Ascension; do; me tokens 1
+Head of the Class; poor; me field Head of the Class + Forest; me hand Ram Through + Battlegrowth; do Battle > Head; Head of the Class is 4/4
+Itazura, Lingering Wick; me field Itazura, Lingering Wick; to foe main; to upkeep ~ 3; me exile Darksteel Relic 2; foe life 17
+Raddic, Tal Zealot; me field Raddic, Tal Zealot; attack; me hand 1; foe life 16
+Sala, Deck Boss; me field Sala, Deck Boss + Hill Giant + Draconautics Engineer; Hill Giant lacks Haste; Draconautics Engineer has Haste
+Gavi, Nest Warden; me field Gavi, Nest Warden; me hand Divination; do Divin; me tokens 1
+Glarb, Calamity's Augur; me field Glarb, Calamity's Augur; do {T} ~ nothing; Glarb, Calamity's Augur tapped
+Biomancer's Familiar; me field Biomancer's Familiar + Aeromunculus; do Adapt; Aeromunculus counters P1P1 1; do Adapt; Aeromunculus counters P1P1 1; do {T} > Aero; do Adapt; Aeromunculus counters P1P1 2; do Adapt; Aeromunculus counters P1P1 2
+Advancing the Spirit; do; me hand 1
+Sala, Deck Boss; me field Sala, Deck Boss + Afterburner Expert; do {2}{G}{G}; Afterburner Expert counters P1P1 4; cannot {2}{G}{G}
+Advancing the Spirit; poor; me field Advancing the Spirit + Aerial Doombot; do Aerial; Aerial Doombot counters P1P1 3

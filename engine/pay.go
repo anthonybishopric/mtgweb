@@ -670,6 +670,7 @@ func (g *Game) payMana(p int, m ManaCost, src int, c Cost, sp *spend) (r receipt
 	before := pl.Pool
 	plan := g.bestPlan(p, f.mana, srcs, sp)
 	pl.Pool = plan.left
+	g.pooled()
 	r.n, r.life = f.mana.CMC(), f.life/2
 	from := func(k int) Ref {
 		if srcs[k].via == "held" {
@@ -1093,6 +1094,20 @@ func (g *Game) untapByHand(p int, o Option) {
 	g.touch()
 }
 
+// pooled is called as the mana in a pool has changed, which a few permanents count.
+func (g *Game) pooled() {
+	if slices.ContainsFunc(g.S.Field, func(id int) bool {
+		for _, v := range g.def(id).SVars {
+			if strings.HasPrefix(v, "Count$ManaPool:") {
+				return true
+			}
+		}
+		return false
+	}) {
+		g.touch()
+	}
+}
+
 // sameColor is units with one colour chosen for them all.
 func (g *Game) sameColor(p int, src Ref, units []uint8) []uint8 {
 	c := g.chooseColor(p, src, units[0]&^snowMana)
@@ -1111,6 +1126,7 @@ func (g *Game) addUnits(p int, src Ref, units []uint8) {
 			}
 		}
 	}
+	g.pooled()
 }
 
 // ---- everything else
@@ -1232,7 +1248,7 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 			case "ExileAnyGrave", "ExiledMoveToGrave":
 				mine = true
 			case "Sac":
-				mine = mine && !g.restricted("CantSacrifice", id)
+				mine = mine && !g.unsac(id, true)
 			case "tapXType", "Crew":
 				mine = mine && !c.Tapped && !(tapping && id == src) && !(strings.Contains(part.Filter, "!") && slices.Contains(g.declared, id)) && !(part.Kind == "Crew" && (id == src || g.restricted("CantCrew", id)))
 			case "untapYType":
@@ -1853,7 +1869,7 @@ func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool, all fu
 			}
 			break
 		}
-		if cost.Most > 0 && x > cost.Most {
+		if cost.Most > 0 && x > cost.Most || cost.Most < 0 && x > 0 {
 			break
 		}
 		if x >= cost.Least {

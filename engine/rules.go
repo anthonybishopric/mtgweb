@@ -29,7 +29,7 @@ var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "user": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num", "leftover": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "cycling": "flag", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
-	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag",
+	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag", "via": "sa", "hasx": "flag", "firstup": "flag", "tmode": "text", "tdest": "zone", "ownab": "flag", "invert": "flag",
 }
 
 type eventSpec struct{ spec spec }
@@ -45,31 +45,35 @@ func init() {
 	const common = " ThisTurn LifeTotal:who LifeAmount:cmp Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
 	for m, p := range map[string]string{
 		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ExcludedDestinations:notto ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard",
-		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by",
-		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount DelayedTriggerDefinedPlayer:onebig Revolt:None",
+		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by InvertValidCause:invert",
+		"AbilityTriggered":           "ValidMode:tmode ValidDestination:tdest ValidSource:user TriggeredOwnAbility:ownab",
+		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount FirstUpkeep:firstup DelayedTriggerDefinedPlayer:onebig Revolt:None",
 		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat ValidSource:text",
 		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked FirstCombat:firstcombat",
 		"AttackersDeclaredOneTarget": "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:target",
 		"Blocks":                     "ValidCard:card ValidBlocked:target",
 		"AttackerBlocked":            "ValidCard:card ValidBlocker:cards",
 		"AttackerBlockedByCreature":  "ValidCard:card ValidBlocker,ValidBlocked:target",
-		"AttackerUnblocked":          "ValidCard:card",
+		"AttackerUnblocked":          "ValidCard:card ValidDefender:target",
 		"AttackerUnblockedOnce":      "ValidAttackingPlayer:player ValidDefenders:unblocked",
 		"DamageDone":                 "ValidSource:source ValidTarget:target CombatDamage:combat DamageAmount:amt",
 		"DamageDoneOnce":             "ValidSource:cards ValidTarget:target CombatDamage:combat DamageAmount:amt ActiveZones:text",
 		"DamageDealtOnce":            "ValidSource:source ValidTarget:cards CombatDamage:combat DamageAmount:amt",
-		"SpellCast":                  "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ActivatorThisTurnCast:spells ValidSA,ValidSAonCard:act IsSingleTarget:single OrderDuplicates:text",
+		"SpellCast":                  "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ActivatorThisTurnCast:spells ValidSA,ValidSAonCard:act IsSingleTarget:single HasXManaCost:hasx OrderDuplicates:text",
 		"SpellCastOrCopy":            "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ValidSA,ValidSAonCard:act IsSingleTarget:single",
-		"SpellAbilityCast":           "ValidCard:user ValidActivatingPlayer:player TargetsValid:hits ValidSA:act IsSingleTarget:single",
+		"SpellAbilityCast":           "ValidCard:user ValidActivatingPlayer:player TargetsValid:hits ValidSA:act IsSingleTarget:single HasXManaCost:hasx",
 		"SpellCopy":                  "ValidCard:card ValidActivatingPlayer:player ValidSA:act",
 		"BecomesTarget":              "ValidTarget:target ValidSource:aimer",
 		"LifeGained":                 "ValidPlayer:player",
 		"LifeLost":                   "ValidPlayer:player",
 		"Drawn":                      "ValidCard:card ValidPlayer:player Number:nth FirstCardInDrawStep:firstdraw ForReveal:text",
 		"Sacrificed":                 "ValidCard:lki ValidPlayer:player Origin,Destination:text",
+		"SacrificedOnce":             "ValidCard:cards ValidPlayer:player",
+		"CounterAddedAll":            "Valid:cards ValidSource:source CounterType:ctype",
+		"CounterTypeAddedAll":        "ValidObject:object ValidSource:source CounterType:ctype",
 		"Discarded":                  "ValidCard:card ValidPlayer:player ValidCause:by",
 		"Cycled":                     "ValidCard:card ValidPlayer:player",
-		"LandPlayed":                 "ValidCard:card Origin:from ValidActivatingPlayer:player",
+		"LandPlayed":                 "ValidCard:card Origin:from ValidActivatingPlayer:player ValidSA:via",
 		"Taps":                       "ValidCard:card Attacker:combat",
 		"Untaps":                     "ValidCard:card",
 		"CounterAdded":               counters + "ValidCard:card CounterType:ctype CounterAmount:total Reaches:reach Chapter:text",
@@ -188,6 +192,7 @@ func init() {
 		"Counter":        "ValidCard:card ValidSA:act ValidCause:by",
 		"GameLoss":       "ValidPlayer:player ValidLoseReason:word",
 		"GameWin":        "ValidPlayer:player",
+		"LoseMana":       "ValidPlayer:player",
 		"BeginPhase":     "ValidPlayer:player Phase:phase",
 	} {
 		replaceEvents[m] = eventSpec{parseSpec(p + how)}
@@ -260,7 +265,31 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			if e.cause != nil {
 				by = e.cause
 			}
-			ok = by != nil && g.actOK(v, g.asAct(by), rc)
+			if ok = by != nil && g.actOK(v, g.asAct(by), rc); v == "LandAbility" { // a land that was played
+				ok = by == nil
+			}
+			ok = ok != p.is("InvertValidCause")
+		case "invert":
+		case "via": // by the leave of this very permanent
+			ok = e.Item == rc.src.I+1
+		case "hasx":
+			it := g.item(Ref{K: "s", I: e.Item})
+			ok = it != nil && g.actOK("SpellAbility.hasXCost", g.asAct(it), rc)
+		case "firstup":
+			ok = e.Phase == Upkeep && g.past("Began", func(x *Event) bool { return x.Phase == Upkeep }) <= 1
+		case "tmode", "tdest", "ownab": // what set off the trigger that this one is about
+			it := g.item(Ref{K: "s", I: e.Item})
+			if ok = it != nil && it.Trig != nil; !ok {
+				break
+			}
+			switch t := it.Trig; sp[k] {
+			case "tmode":
+				ok = slices.Contains(strings.Split(v, ","), g.DB.Get(it.Def).trigger(it.TKey).Mode)
+			case "tdest":
+				ok = zoneIn(v, t.To)
+			case "ownab":
+				ok = t.Card != nil && *t.Card == it.Src || slices.Contains(t.Cards, it.Src)
+			}
 		case "notfirst", "firstdraw": // the turn's ordinary draw
 			pl := &g.S.Players[e.Player]
 			first := g.S.Phase == Draw && g.S.Active == e.Player && pl.Drawn-pl.DrawnWas == ternary(e.Mode == "Drawn", 1, 0)
@@ -431,7 +460,7 @@ func zoneIn(list string, z Zone) bool {
 func (g *Game) fire(e Event) {
 	e.cause = g.now
 	e = g.event(e)
-	if e.Mode == "ChangesZone" || e.Mode == "DamageDone" || e.Mode == "Discarded" {
+	if e.Mode == "ChangesZone" || e.Mode == "DamageDone" || e.Mode == "Discarded" || e.Mode == "Sacrificed" {
 		g.batch = append(g.batch, e)
 	}
 	g.trigger(e)
@@ -473,6 +502,7 @@ func (g *Game) flush() {
 		group := func(mode string, same func(x Event) bool, card func(x Event) *Ref) {
 			n := e
 			n.Mode, n.N, n.Cards = mode, 0, nil
+			n.Seq = ternary(mode == "SacrificedOnce" || mode == "CounterAddedAll", g.S.Seq, n.Seq)
 			for j, x := range b[i:] {
 				if x.Mode == e.Mode && same(x) {
 					n.N += x.N
@@ -485,6 +515,14 @@ func (g *Game) flush() {
 				}
 			}
 			g.trigger(n)
+		}
+		if e.Mode == "Sacrificed" {
+			group("SacrificedOnce", func(x Event) bool { return x.Player == e.Player }, func(x Event) *Ref { return x.Card })
+			continue
+		}
+		if e.Mode == "CounterAddedOnce" {
+			group("CounterAddedAll", func(x Event) bool { return x.Text == e.Text && *x.Source == *e.Source }, func(x Event) *Ref { return x.Card })
+			continue
 		}
 		if e.Mode == "Discarded" {
 			group("DiscardedAll", func(x Event) bool { return x.Player == e.Player }, func(x Event) *Ref { return x.Card })
@@ -694,6 +732,11 @@ func (g *Game) narrow(t *Trigger, rc *rctx, e Event) Event {
 // castBy counts the spells a player has cast this turn that fit a filter. They
 // are looked at as they were cast, wherever they are now.
 func (g *Game) castBy(p int, fl *Filter, rc *rctx) (k int) {
+	g.eachCast(p, fl, rc, func(int) { k++ })
+	return
+}
+
+func (g *Game) eachCast(p int, fl *Filter, rc *rctx, f func(id int)) {
 	pl := &g.S.Players[p]
 	for i, r := range pl.Cast {
 		c := &g.S.Cards[r.I]
@@ -707,11 +750,10 @@ func (g *Game) castBy(p int, fl *Filter, rc *rctx) (k int) {
 			c.Zone = StackZone
 		}
 		if fl.card(g, r.I, rc) {
-			k++
+			f(r.I)
 		}
 		c.Ctrl, c.Side, c.Zone, c.Cast = was, side, zone, cast
 	}
-	return
 }
 
 // pull tests one trigger against an event and, if it matches, sets it off.
@@ -1655,19 +1697,25 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 }
 
 // chooseHost attaches an Aura that was not cast.
-func (g *Game) chooseHost(id int) {
+func (g *Game) chooseHost(id int) { g.chooseHostOf(id, "", nil) }
+
+// chooseHostOf is that among the permanents of a kind only, which an effect names.
+func (g *Game) chooseHostOf(id int, only string, by *rctx) {
 	c := &g.S.Cards[id]
 	kind := g.enchanting(id)
+	if kind == "" && only != "" { // it is Equipment
+		kind = "Permanent"
+	}
 	fl := getFilter(kind)
 	rc := &rctx{src: g.ref(id), you: c.Ctrl}
 	var rs []Ref
 	for _, x := range g.zoneCards(ternary(strings.Contains(kind, inGraveyard), Graveyard, Battlefield)) {
-		if x != id && fl.card(g, x, rc) && (g.S.Cards[x].Zone != Battlefield || !g.protected(x, g.ref(id), false) && !g.cantAttach(g.ref(id), g.ref(x))) {
+		if x != id && fl.card(g, x, rc) && (only == "" || getFilter(only).card(g, x, by)) && (g.S.Cards[x].Zone != Battlefield || !g.protected(x, g.ref(id), false) && !g.cantAttach(g.ref(id), g.ref(x))) {
 			rs = append(rs, g.ref(x))
 		}
 	}
 	for p := range g.S.Players {
-		if fl.player(g, p, rc) {
+		if only == "" && fl.player(g, p, rc) {
 			rs = append(rs, PlayerRef(p))
 		}
 	}
@@ -2162,9 +2210,13 @@ func (g *Game) addCounters(id int, kind string, n int) {
 		for i := range min(n, 100) {
 			g.trigger(Event{Mode: "CounterAdded", Card: refp(g.ref(id)), N: 1, Item: m[kind] - n + i + 1, Text: kind, Player: c.Ctrl, Seq: g.S.Seq, Source: refp(PlayerRef(g.actor))})
 		}
-		for _, m := range []string{"CounterAddedOnce", "CounterPlayerAddedAll"} {
-			g.trigger(Event{Mode: m, Card: refp(g.ref(id)), N: n, Text: kind, Player: c.Ctrl, Seq: g.S.Seq, Source: refp(PlayerRef(g.actor))})
+		e := Event{Card: refp(g.ref(id)), N: n, Text: kind, Player: c.Ctrl, Seq: g.S.Seq, Source: refp(PlayerRef(g.actor))}
+		for _, m := range []string{"CounterAddedOnce", "CounterPlayerAddedAll", "CounterTypeAddedAll"} {
+			e.Mode = m
+			g.trigger(e)
 		}
+		e.Mode = "CounterAddedOnce"
+		g.batch = append(g.batch, e)
 	}
 }
 

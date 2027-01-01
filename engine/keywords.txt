@@ -126,6 +126,9 @@ SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ Count
 # Cascade
 T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ @Dig | TriggerDescription$ Cascade
 SVar:@Dig:DB$ Discover | Cascade$ True | Num$ TriggeredCard$CardManaCost
+# Ripple
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ @Look | TriggerDescription$ Ripple
+SVar:@Look:DB$ Ripple | Num$ $1
 # Gift
 X:GiftAbility
 # Extort

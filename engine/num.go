@@ -419,10 +419,10 @@ func overRefs(what string) func(g *Game, rc *rctx, rs []Ref) int {
 			}
 			return most
 		}
-	case "CardTypes":
+	case "CardTypes", "CardTypesPermanent":
 		return distinct(func(g *Game, r Ref) (out []string) {
 			for _, t := range cardTypes {
-				if g.charsLast(r).Is(t) {
+				if g.charsLast(r).Is(t) && !(what != "CardTypes" && slices.Contains([]string{"Instant", "Sorcery", "Kindred", "Tribal"}, t)) {
 					out = append(out, t)
 				}
 			}
@@ -445,6 +445,11 @@ func compileBase(e string) *number {
 	kind, arg, _ := strings.Cut(e, "$")
 	n := &number{}
 	players, among := strings.CutPrefix(kind, "PlayerCountDefined")
+	if kind == "PlayerCountRememberedOwner" {
+		players, among = "RememberedOwner", true
+	} else if strings.HasPrefix(players, "Registered") { // all there are
+		among = false
+	}
 	if among {
 		if _, err := definedFunc(players); err != nil {
 			return badNumber(kind)
@@ -519,7 +524,7 @@ func compileBase(e string) *number {
 		n.f = func(*Game, *rctx) int { return 0 }
 		return n
 	case "PlayerCountPlayers", "PlayerCountOpponents", "PlayerCountPropertyYou", "PlayerCountRemembered", "PlayerCountRegisteredOpponents", "PlayerCountOther", "PlayerCountDefinedRegistered", "PlayerCountDefinedRegistered.Other", "PlayerCount":
-		who := map[string]string{"PlayerCountDefinedRegistered": "Player", "PlayerCount": "Player", "PlayerCountPlayers": "Player", "PlayerCountPropertyYou": "You", "PlayerCountRemembered": "Remembered"}[kind]
+		who := map[string]string{"PlayerCountDefinedRegistered": "Player", "PlayerCountDefinedRegistered.Other": "Player.Other", "PlayerCount": "Player", "PlayerCountPlayers": "Player", "PlayerCountPropertyYou": "You", "PlayerCountRemembered": "Remembered"}[kind]
 		if among {
 			who = players
 		} else if who == "" {
@@ -1008,6 +1013,6 @@ func castHow(how string) func(g *Game, rc *rctx) bool {
 }
 
 // durations maps Forge's Duration$ words to Until values. "host" lasts while the source stays.
-var durations = map[string]string{"": "eot", "Perpetual": "ever", "UntilUnattached": "unattached", "EOT": "eot", "Permanent": "perm", "UntilYourNextTurn": "next", "UntilEndOfCombat": "eoc", "UntilHostLeavesPlay": "host",
+var durations = map[string]string{"": "eot", "Perpetual": "ever", "UntilUnattached": "unattached", "EOT": "eot", "Permanent": "perm", "UntilYourNextTurn": "next", "UntilEndOfCombat": "eoc", "UntilHostLeavesPlayOrEndOfCombat": "eoc", "UntilHostLeavesPlay": "host",
 	"UntilEndOfTurn": "eot", "EndOfTurn": "eot", "AsLongAsInPlay": "host", "UntilHostLeavesPlayOrEOT": "eothost", "AsLongAsControl": "hostctl", "UntilTheEndOfYourNextTurn": "nextend", "UntilTheEndOfYourNextUntap": "nextuntap",
 	"UntilUntaps": "hosttap", "UntilYourNextEndStep": "nextstep", "UntilYourNextUpkeep": "nextup", "UntilLoseControlOfHost": "hostctl", "UntilTargetedUntaps": "tgttap"}

@@ -659,6 +659,8 @@ func builtin(key string) *CardDef {
 		d.SVars["DoRebound"] = "DB$ Play | Defined$ DelayTriggerRemembered | WithoutManaCost$ True | Optional$ True"
 		d.parseTrigger("V:Rebound", "Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | Execute$ DoRebound", 0)
 		d.parseStatic("V:Airbent", "Mode$ Continuous | Affected$ Card.IsRemembered | AffectedZone$ Exile | MayPlay$ True | MayPlayAltManaCost$ 2", 0)
+		d.SVars["DoCipher"] = "DB$ Play | Defined$ Self | CopyCard$ True | WithoutManaCost$ True | Optional$ True"
+		d.parseTrigger("V:Cipher", "Mode$ DamageDone | ValidSource$ Card.IsRemembered | ValidTarget$ Player | CombatDamage$ True | TriggerController$ DelayTriggerRememberedController | Execute$ DoCipher", 0)
 		d.SVars["DoEarth"] = "DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Graveyard,Exile | Destination$ Battlefield | Tapped$ True | GainControl$ True"
 		d.parseTrigger("V:EarthDies", "Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsRemembered | Execute$ DoEarth", 0)
 		d.parseTrigger("V:EarthExiled", "Mode$ ChangesZone | Origin$ Battlefield | Destination$ Exile | ValidCard$ Card.IsRemembered | Execute$ DoEarth", 0)

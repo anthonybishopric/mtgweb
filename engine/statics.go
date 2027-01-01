@@ -13,9 +13,9 @@ func init() {
 	const common = " EffectZone:ezone AffectedZone:zone "
 	for m, p := range map[string]string{
 		"Continuous": `SetName:text Affected:valid AffectedDefined:who AddPower,AddToughness,SetPower,SetToughness:num AddKeyword:kw RemoveKeyword:kwbits
-			AddType:types AddColor,SetColor:colors RemoveCreatureTypes,RemoveCardTypes,RemoveLandTypes,RemoveAllAbilities,CharacteristicDefining
+			AddType:types AddColor,SetColor:colors RemoveCreatureTypes,RemoveCardTypes,RemoveLandTypes,RemoveArtifactTypes,RemoveAllAbilities,CharacteristicDefining
 			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:who AddHiddenKeyword:kw CantHaveKeyword:kwbits RemoveType:types
-			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost MayPlayDontGrantZonePermissions
+			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost ValidAfterStack:sa MayPlayDontGrantZonePermissions
 			SetMaxHandSize:unlimited RaiseMaxHandSize:num AdjustLandPlays:unlimited MayPlay MayPlayWithoutManaCost MayLookAt:Player|You|True
 			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text Phases:phases
 			SharedKeywordsZone:zone SharedRestrictions:valid ValidSA:sa LethalDamageByPower LockInText MayPlayText,Duration:text`,
@@ -38,7 +38,7 @@ func init() {
 		"Panharmonicon":                        "ValidMode:text ValidCard,ValidCause,ValidTarget,ValidSource,ValidPlayer,ValidActivator:valid Origin,Destination,ValidZone:zone CombatDamage",
 		"DisableTriggers":                      "ValidMode:text ValidCard,ValidCause,ValidTarget,ValidSource:valid Origin,Destination:zone ValidTrigger:Triggered.Ward",
 		"OptionalAttackCost":                   "ValidCard:valid Cost:cost Trigger:sub",
-		"CantAttackUnless":                     "ValidCard:valid Target:valid Cost:cost",
+		"CantAttackUnless":                     "ValidCard:valid Target:valid Cost:cost RememberingAttacker",
 		"CantBlockUnless":                      "ValidCard,Attacker:valid Cost:cost",
 		"AssignNoCombatDamage":                 "ValidCard:valid",
 		"AssignCombatDamageAsUnblocked":        "ValidCard:valid Optional",
@@ -66,7 +66,8 @@ func init() {
 		"IgnoreHexproof":                       "Activator,ValidEntity:valid",
 		"NoCleanupDamage":                      "ValidCard:valid",
 		"BlockTapped":                          "ValidCard:valid",
-		"CantExile":                            "ValidCard:valid",
+		"CantExile":                            "ValidCard:valid ValidCause:sa ForCost",
+		"CanAdapt":                             "ValidCard:valid",
 		"MustBlock":                            "ValidCreature:valid",
 		"CantBlockBy":                          "ValidAttacker,ValidBlocker:valid",
 		"MinMaxBlocker":                        "ValidCard:valid Min,Max:num",
@@ -84,7 +85,7 @@ func init() {
 		"CantPreventDamage":                    "ValidSource:valid IsCombat",
 		"IgnoreLegendRule":                     "ValidCard:valid",
 		"CantPutCounter":                       "ValidCard,ValidPlayer:valid CounterType:counter",
-		"CantSacrifice":                        "ValidCard:valid",
+		"CantSacrifice":                        "ValidCard:valid ValidCause:sa ForCost",
 	} {
 		staticModes[m] = parseSpec(p + common)
 	}
@@ -139,7 +140,27 @@ func (g *Game) anyStaticOn(mode string, p, id int, d *CardDef, test func(l *live
 func (g *Game) restricted(mode string, id int) bool {
 	return g.anyStatic(mode, func(l *live) bool {
 		return (l.P.has("ValidCard") || l.P.has("ValidCreature") || l.src == id || mode == "IgnoreLegendRule") && // which Mirror Gallery lifts for all
-			g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidCreature", g.ref(id)) && (!l.P.has("ValidAttacked") || g.anyFoe(g.S.Active, func(q int) bool { return g.about(l, "ValidAttacked", PlayerRef(q)) })) && !l.P.has("Target") && !l.P.has("UnlessDefender")
+			g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidCreature", g.ref(id)) && (!l.P.has("ValidAttacked") || g.anyFoe(g.S.Active, func(q int) bool { return g.about(l, "ValidAttacked", PlayerRef(q)) })) && !l.P.has("Target") && !l.P.has("UnlessDefender") && !l.P.has("ForCost")
+	})
+}
+
+// unsac reports whether a permanent can't be sacrificed, to pay a cost or by what
+// resolves now.
+func (g *Game) unsac(id int, cost bool) bool {
+	return g.restricted("CantSacrifice", id) || g.kept("CantSacrifice", id, cost)
+}
+
+// kept reads what keeps a permanent from being sacrificed or exiled only by
+// certain spells and abilities, or only for costs or only by effects.
+func (g *Game) kept(mode string, id int, cost bool) bool {
+	return g.anyStatic(mode, func(l *live) bool {
+		if !l.P.has("ForCost") || l.P.is("ForCost") != cost || !g.about(l, "ValidCard", g.ref(id)) {
+			return false
+		}
+		if cost { // of a spell or an activated ability, not one that something asks for as it resolves
+			return g.owed == nil
+		}
+		return g.now != nil && g.actOK(l.P.or("ValidCause", "SpellAbility"), g.asAct(g.now), &l.rc)
 	})
 }
 
@@ -252,6 +273,9 @@ func (g *Game) seeker(p int) (who int, boss bool) {
 
 const cantSearch = "CantSearchLibrary"
 
+// ownSearch is that for what one's own spells and abilities would do.
+const ownSearch = "Spells and abilities you control can't cause you to search your library."
+
 // fewSearch has a player search only the top four cards.
 const fewSearch = "LimitSearchLibrary"
 
@@ -264,8 +288,13 @@ func (g *Game) inReach(p, id int) bool {
 }
 
 // searchless reports whether something keeps a player from searching libraries.
-func (g *Game) searchless(p int) bool {
+func (g *Game) searchless(p int) bool { return g.searchBan(p, cantSearch) }
+
+// selfSearchless is for what the player's own spells and abilities would have them search.
+func (g *Game) selfSearchless(p int) bool { return g.searchBan(p, ownSearch) }
+
+func (g *Game) searchBan(p int, k string) bool {
 	return g.anyStatic("Continuous", func(l *live) bool {
-		return l.P["AddKeyword"] == cantSearch && g.about(l, "Affected", PlayerRef(p))
+		return l.P["AddKeyword"] == k && g.about(l, "Affected", PlayerRef(p))
 	})
 }

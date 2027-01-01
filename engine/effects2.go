@@ -73,7 +73,51 @@ func title(s string) string { return strings.ToUpper(s[:1]) + s[1:] }
 
 func init() {
 	api("RollDice", "Sides,Amount:num ResultSubAbilities:ranges ResultSVar,ChosenSVar,OtherSVar:text Modifier:num", (*Game).rollDice)
-	api("Vote", "Choices:subs StoreVoteNum VoteTiedAbility:sub RememberVotedObjects:never", (*Game).vote)
+	api("Vote", "Choices:subs StoreVoteNum VoteTiedAbility,VoteSubAbility:sub RememberVotedObjects:never EachVote Secretly VoteCard:valid Zone:zone UpTo", (*Game).vote)
+	api("ChangeX", "Value:text", func(g *Game, rc *rctx, a *Ability) { // X of a spell or ability becomes something else
+		for _, r := range g.subjects(rc, a, "TriggeredSpellAbility") {
+			it := g.item(r)
+			if it == nil {
+				continue
+			}
+			x := it.X * 2
+			if v := a.P["Value"]; !strings.HasSuffix(v, ">Count$xPaid/Twice") {
+				x = g.amount(rc, v)
+			}
+			if it.X = x; it.Kind == "spell" {
+				g.S.Cards[it.Src.I].X = x
+			}
+			g.touch()
+		}
+	})
+	api("Ripple", "Num:num", func(g *Game, rc *rctx, a *Ability) {
+		n := g.amount(rc, a.P["Num"])
+		top := g.top(rc.you, n)
+		if len(top) == 0 || !g.yes(rc.you, "may", fmt.Sprintf("%s: reveal the top %d cards of your library?", g.name(rc.src.I), n), rc.src, false) {
+			return
+		}
+		name := g.name(rc.src.I)
+		for _, r := range g.defined(rc, "TriggeredCard") {
+			name = g.name(r.I)
+		}
+		g.reveal(rc.you, top, 0)
+		w, left := way{How: "free"}, slices.Clone(top)
+		for {
+			can := slices.DeleteFunc(slices.Clone(left), func(id int) bool { return g.name(id) != name || !g.castableNow(rc.you, id, w) })
+			pick := g.chooseCards(rc.you, can, 0, min(1, len(can)), "play", "Ripple: cast a spell without paying its mana cost", false)
+			if len(pick) == 0 {
+				break
+			}
+			left = remove(left, pick[0])
+			if !g.attempt(func() { g.cast(rc.you, pick[0], w, false) }) {
+				left = append(left, pick[0])
+				break
+			}
+		}
+		for _, id := range left {
+			g.put(id, Library, true)
+		}
+	})
 	api("VillainousChoice", "Choices:subs", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			g.trigger(Event{Mode: "FacesDilemma", Player: p})
@@ -252,8 +296,11 @@ func init() {
 			}
 		}
 	})
-	api("AddPhase", "ExtraPhase:Combat|Upkeep AfterPhase:EndCombat|Main2|Main1 FollowedBy:Main2|Main NumPhases:num ExtraPhaseDelayedTrigger:trigs ExtraPhaseDelayedTriggerExecute:sub BeforeFirstPostCombatMainEnd", func(g *Game, rc *rctx, a *Ability) {
-		then := []Phase{ternary(a.P["ExtraPhase"] == "Upkeep", Upkeep, BeginCombat)}
+	api("AddPhase", "ExtraPhase:Combat|Upkeep|Beginning|End_of_Turn AfterPhase:EndCombat|Main2|Main1|End_of_Turn FollowedBy:Main2|Main NumPhases:num ExtraPhaseDelayedTrigger:trigs ExtraPhaseDelayedTriggerExecute:sub BeforeFirstPostCombatMainEnd", func(g *Game, rc *rctx, a *Ability) {
+		then := map[string][]Phase{"Upkeep": {Upkeep}, "Beginning": {Untap, Upkeep, Draw}, "End of Turn": {End}}[a.P["ExtraPhase"]]
+		if then == nil {
+			then = []Phase{BeginCombat}
+		}
 		if a.P.has("FollowedBy") {
 			then = append(then, Main2)
 		}
@@ -307,7 +354,7 @@ func init() {
 		g.S.Stack, g.S.Waiting = nil, nil
 		g.S.Attacks, g.S.Fell, g.S.Phase = nil, nil, EndCombat
 	})
-	api("Bookkeeping", "RememberObjects,ForgetObjects,ImprintCards,ForgetImprinted:who RememberAll:valid RememberZone:zone NoteNumber:num", func(g *Game, rc *rctx, a *Ability) {
+	api("Bookkeeping", "RememberObjects,ForgetObjects,ImprintCards,ForgetImprinted:who RememberAll:valid RememberZone:zone NoteNumber:num NoteCards:Self NoteCardsFor,ClearNotedCardsFor:text", func(g *Game, rc *rctx, a *Ability) {
 		if v, ok := a.P["RememberObjects"]; ok {
 			g.remember(rc, g.defined(rc, v)...)
 		}
@@ -330,6 +377,18 @@ func init() {
 		}
 		if v, ok := a.P["NoteNumber"]; ok {
 			g.setVar(rc.src, "NotedNumber", g.amount(rc, v))
+		}
+		if v, ok := a.P["NoteCardsFor"]; ok { // whoever is meant has chosen this, see Player.NotedFor...
+			for _, p := range g.players(rc, a, "You") {
+				g.setVar(rc.src, noted(v, p), 1)
+			}
+		}
+		if v, ok := a.P["ClearNotedCardsFor"]; ok {
+			for _, w := range strings.Split(v, ",") {
+				for _, p := range g.players(rc, a, "You") {
+					g.setVar(rc.src, noted(w, p), 0)
+				}
+			}
 		}
 	})
 	const down = "Amount:num RememberManifested,RememberCloaked,Shuffle DefinedPlayer:who Choices:valid ChoiceZone:zone"
@@ -540,7 +599,7 @@ func init() {
 			}
 		}
 	})
-	api("DigMultiple", "DigNum:num ChangeValid:valid Reveal,RestRandomOrder Optional:optional DestinationZone,DestinationZone2:zone RememberChanged ChooseAmount:never", func(g *Game, rc *rctx, a *Ability) {
+	api("DigMultiple", "SourceZone:Library DigNum:num ChangeValid:valid Reveal,RestRandomOrder Optional:optional DestinationZone,DestinationZone2:zone RememberChanged ChooseAmount:never", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			top := g.top(p, g.amount(rc, a.P["DigNum"]))
 			g.reveal(p, top, ternary(a.P.is("Reveal"), 0, p+1))
@@ -722,7 +781,7 @@ func init() {
 		g.setDay(d)
 	})
 	api("ReplaceMana", "ReplaceType:text ReplaceMana:text ReplaceColor:text ReplaceAmount:num ReplaceOnly:text", nothing) // see produced
-	effects["ReplaceMana"].spec["ReplaceType"] = "W|U|B|R|G|C|Any"
+	effects["ReplaceMana"].spec["ReplaceType"] = "W|U|B|R|G|C|Red|Any"
 	effects["ReplaceMana"].spec["ReplaceMana"] = "W|U|B|R|G|C|Any"
 	effects["ReplaceMana"].spec["ReplaceColor"] = "W|U|B|R|G|C|Any"
 	effects["ReplaceMana"].spec["ReplaceOnly"] = "W|U|B|R|G|C"
@@ -841,22 +900,37 @@ func inRange(s string, n int) string {
 }
 
 func (g *Game) vote(rc *rctx, a *Ability) {
+	if a.P.has("VoteCard") {
+		g.voteCard(rc, a)
+		return
+	}
 	keys := names(a.P["Choices"])
 	var labels []string
 	for _, k := range keys {
 		labels = append(labels, a.Def.Ability("V:"+k).P.or("SpellDescription", k))
 	}
-	count := make([]int, len(keys))
+	count, by := make([]int, len(keys)), make([][]Ref, len(keys))
 	order := g.S.Around(rc.you)
 	ps := g.players(rc, a, "Player")
 	for _, p := range order {
 		if slices.Contains(ps, p) {
 			i := g.chooseN(p, "vote", g.name(rc.src.I)+": vote", rc.src, labels)
 			count[i]++
+			by[i] = append(by[i], PlayerRef(p))
 			g.event(Event{Mode: "Voted", Player: p, Text: labels[i]})
 		}
 	}
 	g.trigger(Event{Mode: "Vote", Player: rc.you})
+	if a.P.is("EachVote") { // once for each vote, about who cast it
+		for i, k := range keys {
+			for _, r := range by[i] {
+				g.remember(rc, r)
+				g.runSub(rc, "V:"+k)
+				g.memo(rc, func(m []Ref) []Ref { return slices.DeleteFunc(slices.Clone(m), func(x Ref) bool { return x == r }) })
+			}
+		}
+		return
+	}
 	if a.P.is("StoreVoteNum") {
 		for i, k := range keys {
 			if count[i] > 0 {
@@ -880,6 +954,46 @@ func (g *Game) vote(rc *rctx, a *Ability) {
 	for _, i := range won {
 		g.runSub(rc, "V:"+keys[i])
 	}
+}
+
+// voteCard has players vote for a card, and then something happens to those with
+// the most votes.
+func (g *Game) voteCard(rc *rctx, a *Ability) {
+	can := g.matching(rc, a.P["VoteCard"], zoneNames[a.P.or("Zone", "Battlefield")])
+	if len(can) == 0 {
+		return
+	}
+	ps, votes := g.players(rc, a, "Player"), map[int]int{}
+	var said []Event
+	for _, p := range g.S.Around(rc.you) {
+		if !slices.Contains(ps, p) {
+			continue
+		}
+		for _, id := range g.chooseCards(p, can, ternary(a.P.is("UpTo"), 0, 1), 1, "vote", g.name(rc.src.I)+": vote", true) {
+			votes[id]++
+			e := Event{Mode: "Voted", Player: p, Text: g.name(id)}
+			if said = append(said, e); !a.P.is("Secretly") {
+				g.event(e)
+			}
+		}
+	}
+	if a.P.is("Secretly") {
+		for _, e := range said {
+			g.event(e)
+		}
+	}
+	g.trigger(Event{Mode: "Vote", Player: rc.you})
+	most := 0
+	for _, n := range votes {
+		most = max(most, n)
+	}
+	for _, id := range can {
+		if most > 0 && votes[id] == most {
+			g.remember(rc, g.ref(id))
+		}
+	}
+	g.runSub(rc, "V:"+a.P["VoteSubAbility"])
+	g.memo(rc, func([]Ref) []Ref { return nil })
 }
 
 // discover is discover and cascade, which differ in what may be cast and where
@@ -957,6 +1071,10 @@ func (g *Game) protections(rc *rctx, a *Ability) (text []string) {
 	}
 	switch v := a.P["Gains"]; v {
 	case "Choice":
+		if a.P["Choices"] == "CardType" {
+			t := cardTypes[g.chooseN(rc.you, "type", g.name(rc.src.I)+": protection from which card type?", rc.src, cardTypes)]
+			return []string{"Protection:" + t + ":" + strings.ToLower(t) + "s"}
+		}
 		among, bare := strings.CutSuffix(a.P["Choices"], ",colorless")
 		add(g.chooseColor(rc.you, rc.src, parseColors(strings.Replace(among, "AnyColor", "All", 1))|ternary(bare, Colorless, 0)))
 	case "ChosenColor":
@@ -1037,7 +1155,7 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 	if f, ok := a.P["ValidCards"]; ok {
 		ids = slices.Clone(g.matching(rc, f, zoneNames[a.P.or("ValidZone", "Battlefield")]))
 	} else if f, ok := a.P["Choices"]; ok {
-		for _, id := range g.matching(rc, f, Battlefield) {
+		for _, id := range g.matching(rc, f, zoneNames[a.P.or("ChoiceZone", "Battlefield")]) {
 			if len(g.S.Cards[id].Counters) > 0 && (kind == "Any" || g.S.Cards[id].Counters[kind] > 0) {
 				ids = append(ids, id)
 			}

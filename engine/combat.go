@@ -171,9 +171,12 @@ func (g *Game) toll(mode string, p, id int, at Ref) bool {
 	var costs []string // all of them before any is paid, which may change what there is
 	g.eachStatic(mode, func(l *live) {
 		if (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Target", at) && g.about(l, "Attacker", at) {
-			cost := l.P["Cost"]
-			if _, isVar := g.rcDef(&l.rc).SVars[cost]; isVar {
-				cost = strconv.Itoa(g.amount(&l.rc, cost))
+			cost, rc := l.P["Cost"], l.rc
+			if l.P.is("RememberingAttacker") {
+				rc.own = []Ref{g.ref(id)}
+			}
+			if _, isVar := g.rcDef(&rc).SVars[cost]; isVar {
+				cost = strconv.Itoa(g.amount(&rc, cost))
 			}
 			costs = append(costs, cost)
 		}
@@ -256,6 +259,9 @@ func (g *Game) declareAttackers() {
 		if picked[id] || forced[id] {
 			going = append(going, id)
 		}
+	}
+	if len(going) > 1 {
+		going = slices.DeleteFunc(going, func(id int) bool { return g.hasKeyword(g.Chars(id), onlyAlone) })
 	}
 	if len(going) == 1 && g.Chars(going[0]).Has(NotAlone|LoneAttack) {
 		going = nil
@@ -501,7 +507,7 @@ func (g *Game) settleBlocks() {
 			g.fire(Event{Mode: "Blocks", Card: refp(b), Target: refp(a.Card), Player: g.Defends(a.Target)})
 			g.trigger(Event{Mode: "AttackerBlockedByCreature", Card: refp(a.Card), Target: refp(b), Player: s.Active})
 		}
-		g.fire(Event{Mode: ternary(a.Blocked, "AttackerBlocked", "AttackerUnblocked"), Card: refp(a.Card), Player: s.Active, N: len(a.Blockers), Cards: a.Blockers})
+		g.fire(Event{Mode: ternary(a.Blocked, "AttackerBlocked", "AttackerUnblocked"), Card: refp(a.Card), Target: refp(a.Target), Player: s.Active, N: len(a.Blockers), Cards: a.Blockers})
 	}
 	if slices.ContainsFunc(s.Attacks, func(a Attack) bool { return !a.Blocked }) {
 		g.trigger(Event{Mode: "AttackerUnblockedOnce", Player: s.Active, Seq: s.Seq})

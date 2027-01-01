@@ -41,3 +41,4 @@ Verdant Field | NumAtt$ +1 | NumAtt$ +1 | SpellDescription$ Target creature gets
 Hard Cover | SVar:ABDraw:AB$ Draw | SVar:ABDraw:AB$ Draw | SpellDescription$ Draw a card, then discard a card.
 Moratorium Stone | ValidTgts$ Card.nonLand+inZoneGraveyard | TgtZone$ Graveyard | ValidTgts$ Card.nonLand
 North Star | ForgetOnCast$ Card.IsRemembered | ForgetOnCast$ Card.YouCtrl
+Truth or Consequences | SubAbility$ DBChoose | AILogic$ Truth

@@ -85,6 +85,9 @@ func (g *Game) repls(c *Chars) []*Repl {
 
 var basicTypes = []string{"Plains", "Island", "Swamp", "Mountain", "Forest"}
 
+var artifactTypes = strings.Fields(`Attraction Blood Bobblehead Book Clue Communicator Equipment Food Fortification Gold Heartwood Incubator Infinity Junk Lander Map Mutagen
+	Powerstone Spacecraft Stone Treasure Vehicle Vibranium`)
+
 var notCreatureTypes = map[string]bool{}
 
 // These are the types that a creature of every creature type does not have: every other type in Forge's TypeLists.txt.
@@ -94,8 +97,6 @@ func init() {
 		Cave Desert Gate Lair Locus Mine Planet Power-Plant Sphere Tower Town Urza's
 		Adventure Arcane Chorus Lesson Omen Trap Vengeance
 		Aura Background Cartouche Case Class Curse Plan Role Room Rune Saga Shrine Shard
-		Attraction Blood Bobblehead Book Clue Communicator Equipment Food Fortification Gold Heartwood Incubator Infinity Junk Lander Map Mutagen
-		Powerstone Spacecraft Stone Treasure Vehicle Vibranium
 		Siege
 		Undercity
 		Ajani Aminatou Angrath Arlinn Arzakon Ashiok Bahamut Basri Bolas Calix Chandra Comet Dack Dakkon Daretti Davriel Dellian Dihada Domri Dovin
@@ -103,6 +104,9 @@ func init() {
 		Kasmina Kaya Kiora Koth Liliana Lolth Lukka Minsc Mordenkainen Nahiri Narset Niko Nissa Nixilis Oko Quintorius Ral Rowan Saheeli Samut
 		Sarkhan Serra Sifa Sivitri Sorin Szat Tamiyo Tasha Teferi Teyo Tezzeret Thomil Tibalt Tyvar Ugin Urza Venser Vivien Vraska Vronos Will
 		Windgrace Worzel Wrenn Xenagos Yanggu Yanling Zariel`) {
+		notCreatureTypes[t] = true
+	}
+	for _, t := range artifactTypes {
 		notCreatureTypes[t] = true
 	}
 }
@@ -678,7 +682,7 @@ func (x *change) typing() bool {
 		return e.Gone != nil || e.Drop || e.NoLand || e.NoCard || e.NonLeg || len(e.Types) > 0 || e.Color != 0 || e.Paint
 	}
 	p := x.l.P
-	return p.has("AddType") || p.has("AddColor") || p.has("SetColor") || p.has("RemoveCreatureTypes") || p.has("RemoveLandTypes") || p.has("RemoveCardTypes") || p.has("RemoveType")
+	return p.has("AddType") || p.has("AddColor") || p.has("SetColor") || p.has("RemoveCreatureTypes") || p.has("RemoveLandTypes") || p.has("RemoveArtifactTypes") || p.has("RemoveCardTypes") || p.has("RemoveType")
 }
 
 // allTypes applies what changes types, by timestamp, but an effect waits for
@@ -814,6 +818,9 @@ func (g *Game) changeTypes(x *change) {
 		c := g.alter(id)
 		if gone != nil {
 			c.without(func(t string) bool { return slices.Contains(gone, t) })
+		}
+		if p.is("RemoveArtifactTypes") {
+			c.without(func(t string) bool { return slices.Contains(artifactTypes, t) })
 		}
 		apply(c, p.is("RemoveCreatureTypes"), p.is("RemoveCardTypes"), p.is("RemoveLandTypes"), false, add, col, paint)
 	}
@@ -1072,7 +1079,13 @@ func (g *Game) keywordsAmong(in []*Chars, list string) string {
 
 // knowsKeyword reports whether a permanent can be granted a keyword.
 func (db *DB) knowsKeyword(k string) bool {
-	if _, ok := parseKW(k); ok || isTextKeyword(k) || k == cantSearch || k == fewSearch || k == "Protection from "+notCommander || k == "Suspend" {
+	if _, ok := parseKW(k); ok || isTextKeyword(k) || k == cantSearch || k == ownSearch || k == fewSearch || k == "Protection from "+notCommander || k == "Suspend" {
+		return true
+	}
+	if x, ok := strings.CutPrefix(k, "IfNew "); ok { // see Clone
+		return db.knowsKeyword(x)
+	}
+	if _, _, ok := untapAdjust(k); ok {
 		return true
 	}
 	n, _, _ := strings.Cut(k, ":")

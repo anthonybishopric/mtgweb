@@ -15,7 +15,7 @@ var kept = map[string]bool{}
 func init() {
 	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget
 		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime Investigated DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
-		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks TurnFaceUp Equip MilledOnce`) {
+		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce CounterTypeAddedAll PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast Countered Blocks TurnFaceUp Equip MilledOnce`) {
 		kept[m] = true
 	}
 }
@@ -123,6 +123,10 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 	case "ThisTurnActivated_Activated.Equip+YouCtrl":
 		return flat(func(g *Game, rc *rctx) int {
 			return g.past("Equip", func(e *Event) bool { return e.Player == rc.you })
+		})
+	case "FinishedEndOfTurnsThisTurn":
+		return flat(func(g *Game, _ *rctx) int {
+			return g.past("Began", func(e *Event) bool { return e.Phase == End }) - ternary(g.S.Phase == End, 1, 0)
 		})
 	case "Mutates":
 		return flat(func(*Game, *rctx) int { return 0 })
@@ -342,9 +346,18 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 			return g.S.Active == rc.you && (g.S.Phase == Main1 || g.S.Phase == Main2) && g.castOf(rc) != nil
 		}, arg[21:])
 	case strings.HasPrefix(arg, "ThisTurnCast_"), strings.HasPrefix(arg, "LastTurnCast_"):
-		fl := n.filter(arg[13:])
+		f, worth := strings.CutSuffix(arg[13:], "$CardManaCost") // what they cost together
+		fl := n.filter(f)
 		if arg[0] == 'L' {
 			return nil
+		}
+		if worth {
+			return flat(func(g *Game, rc *rctx) (k int) {
+				for p := range g.S.Players {
+					g.eachCast(p, fl, rc, func(id int) { k += g.CMC(id) })
+				}
+				return
+			})
 		}
 		return flat(func(g *Game, rc *rctx) (k int) {
 			for p := range g.S.Players {
@@ -358,6 +371,36 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		n.filter(f)
 		return flat(func(g *Game, rc *rctx) int {
 			return g.past("ChangesZone", func(e *Event) bool { return e.From == z && g.leftFits(f, e, rc) })
+		})
+	case strings.HasPrefix(arg, "ThisTurnActivated_"):
+		f := arg[len("ThisTurnActivated_"):]
+		f, grave := strings.CutSuffix(f, "+inZoneGraveyard") // where it was, and it may have left since
+		t := getAct(f)
+		if !t.ok || strings.Contains(f, "Targeting") || strings.Contains(f, "inZone") {
+			return nil
+		}
+		n.uses = append(n.uses, t.uses...)
+		return flat(func(g *Game, rc *rctx) int {
+			return g.past("AbilityCast", func(e *Event) bool {
+				a := g.AbilityOf(e.Card.I, e.Text)
+				return a != nil && (!grave || zoneIn(a.P["ActivationZone"], Graveyard)) && g.actOK(f, act{id: e.Card.I, d: g.def(e.Card.I), a: a, kind: "Activated", by: e.Player}, rc)
+			})
+		})
+	case strings.HasPrefix(arg, "ManaPool:"): // unspent mana of a color, or all
+		c := uint8(63)
+		if k := arg[len("ManaPool:"):]; k != "All" {
+			if c = colorNames[strings.ToLower(k)]; c == 0 {
+				return nil
+			}
+		}
+		return set(func(_ *Game, _ *rctx, me *Player) (n int) {
+			for i, k := range me.Pool {
+				n += ternary(c&(1<<i) != 0, k, 0)
+			}
+			for _, h := range me.Held {
+				n += ternary(c&(1<<h.C) != 0, h.N, 0)
+			}
+			return
 		})
 	case arg == "LeftGraveyardThisTurn":
 		return flat(func(g *Game, rc *rctx) int {
@@ -643,6 +686,10 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		}
 	case "AttackersDeclared":
 		return mine("Attacks", f)
+	case "NonCombatDamageDealtThisTurn":
+		return player(func(g *Game, _ *rctx, p int) int {
+			return g.pastSum("DamageDone", func(e *Event) bool { return *e.Target == PlayerRef(p) && !e.Combat })
+		})
 	case "DamageThisTurn":
 		return player(func(g *Game, _ *rctx, p int) int { return g.hurt(p) })
 	case "LifeLostLastTurn":

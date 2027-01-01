@@ -544,7 +544,7 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 
 // knownSubtypes guards against reading an unknown property as a type name. It is
 // filled from the types of the cards that are parsed.
-var knownSubtypes = map[string]bool{}
+var knownSubtypes = map[string]bool{"Blinkmoth": true}
 
 // RegisterSubtypes must be called with every parsed card's types before any filter is compiled.
 func RegisterSubtypes(types []string) {

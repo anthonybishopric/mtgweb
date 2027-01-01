@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"math/bits"
 	"regexp"
 	"runtime/debug"
 	"slices"
@@ -227,6 +228,92 @@ func identity(db *DB, deck []string) (c uint8) {
 		}
 	}
 	return
+}
+
+// startTurn is what happens once at the very beginning of a turn, before its untap step.
+func (g *Game) startTurn() {
+	s := g.S
+	me := &s.Players[s.Active]
+	me.LandsLeft = 1
+	me.Turns++
+	me.Prev, me.Now = me.Now, s.Turn
+	s.Past, s.Combats, s.More, s.Queue, s.Lead = nil, 0, nil, nil, nil
+	for i := range s.Players {
+		p := &s.Players[i]
+		p.SpellsWas, p.LostWas = p.Spells, p.Lost
+		p.Drawn, p.DrawnWas, p.Gained, p.Lost, p.Spells, p.Cast, p.Sides, p.Froms, p.Spent = 0, 0, 0, 0, 0, nil, nil, nil, 0
+	}
+	for i := range s.Cards {
+		c := &s.Cards[i]
+		c.Did = 0
+		if c.Used != nil {
+			maps.DeleteFunc(c.Used, func(k string, _ int) bool { return !strings.HasPrefix(k, "once:") })
+		}
+	}
+	g.endEffects(func(e *Effect) bool { return e.Until == "next" && e.By == s.Active })
+	s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == "next" && l.Item.Ctrl == s.Active })
+	for i := range s.Effects {
+		if e := &s.Effects[i]; e.Until == "nextend" && e.By == s.Active {
+			e.Until = "eot"
+		}
+	}
+	for i := range s.Lasting {
+		if l := &s.Lasting[i]; l.Until == "nextend" && l.Item.Ctrl == s.Active {
+			l.Until = "eot"
+		}
+	}
+	g.touch()
+	g.trigger(Event{Mode: "TurnBegin", Player: s.Active})
+}
+
+// nextDay is whether it is day or night from now on, by the spells of the turn before.
+func (g *Game) nextDay() string {
+	s := g.S
+	for i := range s.Players {
+		if p := &s.Players[i]; p.Now == s.Turn-1 && s.Turn > 1 {
+			if s.Day == "day" && p.Spells == 0 {
+				return "night"
+			} else if s.Day == "night" && p.Spells >= 2 {
+				return "day"
+			}
+		}
+	}
+	return s.Day
+}
+
+// untapLimits picks what stays tapped as players can't untap more than so many of a kind.
+func (g *Game) untapLimits(can []int) map[int]bool {
+	s, hold := g.S, map[int]bool{}
+	g.eachStatic("Continuous", func(l *live) {
+		f, n, ok := untapAdjust(l.P["AddKeyword"])
+		if !ok || !g.about(l, "Affected", PlayerRef(s.Active)) {
+			return
+		}
+		var of []int
+		for _, id := range can {
+			if !hold[id] && getFilter(f).card(g, id, &l.rc) {
+				of = append(of, id)
+			}
+		}
+		if len(of) <= n {
+			return
+		}
+		got := g.chooseCards(s.Active, of, n, n, "untap", l.Def.Name+": choose what to untap", false)
+		for _, id := range of {
+			hold[id] = !slices.Contains(got, id)
+		}
+	})
+	return hold
+}
+
+// untapAdjust reads "UntapAdjust:Land:1", a limit on what a player untaps.
+func untapAdjust(k string) (filter string, n int, ok bool) {
+	w := strings.Split(k, ":")
+	if len(w) != 3 || w[0] != "UntapAdjust" || getFilter(w[1]).err != nil {
+		return
+	}
+	n, err := strconv.Atoi(w[2])
+	return w[1], n, err == nil
 }
 
 // Version changes whenever a saved game would no longer mean the same thing.
@@ -616,67 +703,42 @@ func (g *Game) beginPhase() {
 			g.endEffects(func(e *Effect) bool { return e.Until == until && e.By == s.Active })
 			s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == until && l.Item.Ctrl == s.Active })
 		}
+		if s.Phase == Upkeep || s.Phase == End { // there may be more than one
+			s.Past = append(s.Past, Event{Mode: "Began", Phase: s.Phase, Player: s.Active, Seq: s.Seq})
+		}
 		// Untap clears turn-long state below before anything can trigger.
 		g.fire(Event{Mode: "Phase", Player: s.Active, Phase: s.Phase})
 	}
 	switch s.Phase {
 	case Untap:
-		me.LandsLeft = 1
-		me.Turns++
-		if s.Day != "" { // whoever's turn it was decides whether night falls
-			for i := range s.Players {
-				if p := &s.Players[i]; p.Now == s.Turn-1 && s.Turn > 1 {
-					if s.Day == "day" && p.Spells == 0 {
-						defer g.setDay("night")
-					} else if s.Day == "night" && p.Spells >= 2 {
-						defer g.setDay("day")
-					}
+		again := me.Now == s.Turn || len(s.Queue) > 0 // one that was added to the turn
+		if !again {
+			if s.Day != "" { // whoever's turn it was decides whether night falls
+				if d := g.nextDay(); d != s.Day {
+					defer g.setDay(d)
 				}
 			}
+			g.startTurn()
 		}
-		me.Prev, me.Now = me.Now, s.Turn
-		s.Past, s.Combats, s.More, s.Queue, s.Lead = nil, 0, nil, nil, nil
-		for i := range s.Players {
-			p := &s.Players[i]
-			p.SpellsWas, p.LostWas = p.Spells, p.Lost
-			p.Drawn, p.DrawnWas, p.Gained, p.Lost, p.Spells, p.Cast, p.Sides, p.Froms, p.Spent = 0, 0, 0, 0, 0, nil, nil, nil, 0
-		}
-		for i := range s.Cards {
-			c := &s.Cards[i]
-			c.Did = 0
-			if c.Used != nil {
-				maps.DeleteFunc(c.Used, func(k string, _ int) bool { return !strings.HasPrefix(k, "once:") })
-			}
-		}
-		g.endEffects(func(e *Effect) bool { return e.Until == "next" && e.By == s.Active })
-		s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == "next" && l.Item.Ctrl == s.Active })
-		for i := range s.Effects {
-			if e := &s.Effects[i]; e.Until == "nextend" && e.By == s.Active {
-				e.Until = "eot"
-			}
-		}
-		for i := range s.Lasting {
-			if l := &s.Lasting[i]; l.Until == "nextend" && l.Item.Ctrl == s.Active {
-				l.Until = "eot"
-			}
-		}
-		g.touch()
-		g.trigger(Event{Mode: "TurnBegin", Player: s.Active})
 		out := g.matching(&rctx{you: s.Active}, "Permanent.YouCtrl+withPhasing", Battlefield)
 		g.phaseIn(s.Active)
 		g.phaseOut(out)
+		untaps := func(id int) bool {
+			c := &s.Cards[id]
+			return c.Tapped && (c.Ctrl == s.Active || g.anyStatic("UntapOtherPlayer", func(l *live) bool {
+				return g.about(l, "ValidCard", g.ref(id)) && l.rc.you == c.Ctrl
+			})) && !(c.Ctrl == s.Active && g.Chars(id).Has(NoUntap|SkipUntap))
+		}
+		var hold map[int]bool
+		if !skip && g.anyStatic("Continuous", func(l *live) bool { return strings.HasPrefix(l.P["AddKeyword"], "UntapAdjust:") }) {
+			hold = g.untapLimits(slices.DeleteFunc(slices.Clone(s.Field), func(id int) bool { return !untaps(id) }))
+		}
 		var stay []int
 		for _, id := range slices.Clone(s.Field) {
-			c := &s.Cards[id]
-			mine := c.Ctrl == s.Active
-			if mine {
-				c.Sick = false
-			} else {
-				mine = g.anyStatic("UntapOtherPlayer", func(l *live) bool {
-					return g.about(l, "ValidCard", g.ref(id)) && l.rc.you == c.Ctrl
-				})
+			if s.Cards[id].Ctrl == s.Active && !again {
+				s.Cards[id].Sick = false
 			}
-			if mine && !skip && c.Tapped && !(c.Ctrl == s.Active && g.Chars(id).Has(NoUntap|SkipUntap)) && g.replace(&Event{Mode: "Untap", Card: refp(g.ref(id)), Player: s.Active}) {
+			if !skip && !hold[id] && untaps(id) && g.replace(&Event{Mode: "Untap", Card: refp(g.ref(id)), Player: s.Active}) {
 				if g.Chars(id).Has(MayStay) {
 					stay = append(stay, id)
 					continue
@@ -772,9 +834,24 @@ func (g *Game) nextPhase() {
 			return out
 		})
 	}
+	g.pooled()
 	if slices.Max(lost) > 0 && g.anyStatic("ManaBurn", func(*live) bool { return true }) {
 		for i, n := range lost {
 			g.loseLife(i, n)
+		}
+	}
+	for i, n := range lost { // "that mana becomes red instead"
+		if n > 0 {
+			for _, r := range g.replacements(&Event{Mode: "LoseMana", Player: i, N: n}, map[string]bool{}) {
+				if r.Body != nil && r.Body.API == "ReplaceMana" {
+					k := 5 // colorless
+					if c := parseColors(r.Body.P["ReplaceType"]) | colorOf(r.Body.P["ReplaceType"]); c != 0 {
+						k = bits.TrailingZeros8(c)
+					}
+					s.Players[i].Pool[k] += n
+					break
+				}
+			}
 		}
 	}
 	s.Began, s.Taps, s.Added = false, nil, 0
@@ -993,10 +1070,12 @@ func (g *Game) priority(p int) {
 		pass()
 		return
 	case "land":
+		via := 0 // what lets them play it
 		if n, ok := strings.CutPrefix(o.How, "may:"); ok {
 			i, _ := strconv.Atoi(n)
 			if m := g.permissions(p, o.Ref.I)[i]; m.src >= 0 {
 				s.Cards[m.src].Used = bump(s.Cards[m.src].Used, m.key)
+				via = m.src + 1
 			}
 		}
 		if n := g.tax(o.Ref.I); n > 0 {
@@ -1005,7 +1084,7 @@ func (g *Game) priority(p int) {
 		if m := g.commander(o.Ref.I); m != nil && s.Cards[o.Ref.I].Zone == CommandZone {
 			m.Casts++
 		}
-		g.playLand(p, o.Ref.I, o.Side)
+		g.playLand(p, o.Ref.I, o.Side, via)
 	case "cast":
 		g.cast(p, o.Ref.I, way{Side: o.Side, How: o.How, Exile: altCosts[o.How].exile}, true)
 	case "ability":
@@ -1023,7 +1102,7 @@ func (g *Game) priority(p int) {
 		g.cast(p, g.newToken(g.side(o.Ref.I, 1).Key, p, Exile), way{}, true)
 	case "unlock":
 		d := g.door(o.Ref.I, o.N)
-		g.pay(p, o.Ref.I, Cost{Mana: d.Cost}, true, &spend{id: o.Ref.I, d: d, a: &Ability{P: Params{}}})
+		g.pay(p, o.Ref.I, g.unlockCost(p, d), true, &spend{id: o.Ref.I, d: d, a: &Ability{P: Params{}}})
 		g.unlock(o.Ref.I, o.N)
 	case "faceup":
 		c, _ := g.faceUpCost(o.Ref.I)
@@ -1055,11 +1134,22 @@ func (g *Game) sorceryTime(p int) bool {
 	return s.Active == p && (s.Phase == Main1 || s.Phase == Main2) && len(s.Stack) == 0
 }
 
-func (g *Game) playLand(p, id, side int) {
+func (g *Game) playLand(p, id, side, via int) {
 	from := g.S.Cards[id].Zone
 	g.S.Players[p].LandsLeft--
 	g.enter(id, p, enterOpts{side: side})
-	g.fire(Event{Mode: "LandPlayed", Card: refp(g.ref(id)), Player: p, From: from})
+	g.fire(Event{Mode: "LandPlayed", Card: refp(g.ref(id)), Player: p, From: from, Item: via})
+}
+
+// unlockCost is what a player pays to unlock a door.
+func (g *Game) unlockCost(p int, d *CardDef) Cost {
+	c := Cost{Mana: d.Cost}
+	g.eachStatic("ReduceCost", func(l *live) {
+		if l.P["ValidSpell"] == "Static.Unlock" && g.about(l, "Activator", PlayerRef(p)) {
+			c.Mana.Generic = max(0, c.Mana.Generic-g.amount(&l.rc, l.P.or("Amount", "1")))
+		}
+	})
+	return c
 }
 
 // side is the definition of one face of a card.
@@ -1167,7 +1257,7 @@ func (g *Game) Actions(p int) (out []Option) {
 			}
 			if slow {
 				for _, n := range g.locked(id) {
-					if d := g.door(id, n); g.canPay(p, id, Cost{Mana: d.Cost}, &spend{id: id, d: d, a: &Ability{P: Params{}}}) {
+					if d := g.door(id, n); g.canPay(p, id, g.unlockCost(p, d), &spend{id: id, d: d, a: &Ability{P: Params{}}}) {
 						out = append(out, Option{Label: "Unlock " + d.Name, Act: "unlock", Ref: refp(g.ref(id)), N: n})
 					}
 				}
@@ -2333,6 +2423,9 @@ func (g *Game) stackTriggers() {
 		g.push(it)
 		g.event(Event{Mode: "Trigger", Card: &it.Src, Player: it.Ctrl, Text: it.Text, Aims: it.aims()})
 		g.targeted(s.Stack[len(s.Stack)-1])
+		if it.Trig != nil {
+			g.trigger(Event{Mode: "AbilityTriggered", Card: &it.Src, Player: it.Ctrl, Item: s.Stack[len(s.Stack)-1].ID, Seq: s.Seq})
+		}
 	}
 	s.Passes, s.Priority = 0, s.first()
 }

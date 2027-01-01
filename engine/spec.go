@@ -378,7 +378,14 @@ func (c *checker) value(kind, v string) {
 				c.bad("control until %s", w)
 			}
 		}
+	case "host":
+		if _, err := definedFunc(v); err != nil {
+			c.value("valid", v)
+		}
 	case "gains":
+		if v == "CardType" {
+			break
+		}
 		v = strings.TrimSuffix(v, ",colorless")
 		if v != "Choice" && v != "ChosenColor" && v != "AnyColor" && v != "TargetedCardColor" {
 			c.value("colors", v)
@@ -526,7 +533,7 @@ func (c *checker) value(kind, v string) {
 		}
 	case "produced":
 	default:
-		if !slices.Contains(strings.Split(kind, "|"), v) {
+		if !slices.Contains(strings.Split(kind, "|"), strings.ReplaceAll(v, " ", "_")) && !slices.Contains(strings.Split(kind, "|"), v) {
 			c.bad("%s value %s", c.at, v)
 		}
 	}
