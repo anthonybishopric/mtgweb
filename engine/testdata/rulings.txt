@@ -9807,3 +9807,88 @@ Scourge of the Skyclaves; me field Hill Giant; do > Yes; me life 10; foe life 10
 Scourge of the Skyclaves; do > No; me grave Scourge of the Skyclaves
 Verrak, Warped Sengir; me field Verrak, Warped Sengir + Hill Giant; me hand Shock; do Shock > Bob; me life 20
 Verrak, Warped Sengir; me field Verrak, Warped Sengir + Bayou + Evolving Wilds; do Evolving; me life 20
+Friendly Neighborhood; me field Forest + Hill Giant; do > Forest; me tokens 3; do {1}, > Hill; Hill Giant is 7/7
+Sculptor of Winter; me field Sculptor of Winter + Snow-Covered Forest + Icy Manipulator; do {1} > Snow; do Sculptor > Snow; Snow-Covered Forest untapped
+Teachings of the Archaics; foe hand Shock*2; do; me hand 2
+Teachings of the Archaics; foe hand Shock*4; do; me hand 3
+Teachings of the Archaics; do; me hand 0
+Confound; me hand Confound; foe hand Shock*2; me field Serra Angel; to foe upkeep; to foe main; rich; foe push Shock > Serra; wait; do Confound > Shock; Serra Angel damage 0; me hand 1
+Curse of the Nightly Hunt; foe field Hill Giant; do > Bob; to foe main; to foe main2; me life 17
+Ashiok, Sculptor of Fears; me field Ashiok, Sculptor of Fears; do [+2]; me hand 1; me grave Darksteel Relic 2; foe grave Darksteel Relic 2
+Giantfall; me field Serra Angel; foe field Hill Giant; do > creature > Serra > Hill; foe grave Hill Giant; Serra Angel damage 0
+Giantfall; foe field Bonesplitter; do > artifact > Bonesplitter; foe grave Bonesplitter
+Kalastria Highborn; me field Kalastria Highborn + Vampire Nighthawk; me hand Murder; do Murder > Nighthawk ~ Bob ~ Yes; foe life 18; me life 22
+Goblin Diplomats; me field Goblin Diplomats; foe field Hill Giant; to foe main; rich; wait; do {T}; attack; Hill Giant tapped; me life 17
+Worship; me field Worship + Ornithopter; me hand Hatred; do Hatred > 19 > Ornithopter; me life 1; to foe upkeep; to foe main; rich
+Worship; me field Worship + Ornithopter; foe field Craw Wurm*4; to foe main; attack; me life 1
+Mogg Maniac; me field Mogg Maniac; me hand Lava Axe + Flame Slash; do Flame > Mogg ~ Bob; foe life 16
+Pair o' Dice Lost; me grave Forest*2 + Shock; do ~ Forest ~ Forest ~ Shock; me hand 3; me exile Pair o' Dice Lost
+Gran Pulse Ochu; me field Gran Pulse Ochu; me grave Forest + Hill Giant + Shock; do {8}; Gran Pulse Ochu is 3/3
+Phantom Steed; me field Hill Giant; do ~ Hill; me exile Hill Giant; to foe main; to main; attack; foe life 13; me tokens 0
+Hired Claw; me field Hired Claw; cannot {1}{R}; attack; foe life 18; do {1}{R}; Hired Claw is 2/3; cannot {1}{R}
+Tome Scour; do > Bob; foe grave Darksteel Relic 5
+Durnan of the Yawning Portal; poor; me field Durnan of the Yawning Portal + Mountain*3; me lib Hill Giant; attack ~ Hill; me exile Hill Giant; do Hill; me field Hill Giant
+Battle at the Bridge; poor; me field Swamp + Bonesplitter*3; foe field Hill Giant; do > 3 > Hill; foe grave Hill Giant; me life 23
+Madame Web, Clairvoyant; me field Madame Web, Clairvoyant; me lib Shock*2; do Shock > Bob; foe life 18; attack ~ Yes; me grave Shock 2; foe life 14
+Long Goodbye; foe field Hill Giant + Grizzly Bears; cannot Long Goodbye > Hill; do > Grizzly; foe grave Grizzly Bears
+Wall of Limbs; me field Wall of Limbs; me hand Vampire's Kiss; do Vampire > Bob; Wall of Limbs is 1/4; do {5} > Bob; foe life 17
+Desecration Elemental; me field Desecration Elemental + Soul Warden; me hand Shock*2; do Shock > Bob ~ Soul; me grave Soul Warden; do Shock > Bob; me grave Desecration Elemental
+Stasis Snare; foe field Hill Giant; me hand Stasis Snare + Disenchant; do Stasis ~ Hill; foe exile Hill Giant; do Disenchant > Stasis; foe field Hill Giant
+Greater Sandwurm; me field Greater Sandwurm; foe field Soul Warden; clash; foe life 13
+Greater Sandwurm; do Greater Sandwurm: Cycling; me hand 1
+Jurati, Cordial Queen; me field Jurati, Cordial Queen + Ornithopter + Bonesplitter; me hand Wavesifter; do Wavesifter; do Equip > Ornithopter; attack ~ Clue; me tokens 3; foe life 15
+Chaotic Transformation; me field Hill Giant; foe field Bonesplitter; me lib Serra Angel + Shock; foe lib Ornithopter; do ~ Hill ~ Bonesplitter; me field Serra Angel; foe field Darksteel Relic 0; foe field Ornithopter
+Sarinth Greatwurm; me field Sarinth Greatwurm; me hand Forest; do Forest; me tokens 1; Powerstone Token tapped
+Tide Skimmer; me field Tide Skimmer + Serra Angel*2; attack; me hand 1
+Tide Skimmer; me field Tide Skimmer + Hill Giant; attack; me hand 0
+Blood Curdle; me field Soul Warden; foe field Hill Giant; do > Hill ~ Soul; foe grave Hill Giant; Soul Warden has Menace; Soul Warden counters Menace 1
+Guile; me field Guile; me hand Counterspell; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Counterspell > Lava ~ Yes ~ Lava ~ Bob; me life 20; foe life 15
+Guile; me field Guile; me hand Murder; do Murder > Guile; me grave Guile 0; me lib 16
+Krang & Shredder; me field Evolving Wilds + Forest; foe lib Shock; do Krang; foe exile Shock
+Krang & Shredder; me field Evolving Wilds + Forest; foe lib Shock; do Krang; do Evolving; to end ~ Shock ~ Bob; foe life 18
+Echo Storm; me field Bonesplitter; do > Bonesplitter; me tokens 1
+Echo Storm; me field Bonesplitter; me commander Hill Giant; me hand Echo Storm; do Hill; do Echo > Bonesplitter ~ No; me tokens 2
+Zimone, All-Questioning; me field Zimone, All-Questioning + Forest*2; me hand Forest; do Forest; to end; me tokens 1; Primo, the Indivisible is 3/3
+Zimone, All-Questioning; me field Zimone, All-Questioning + Forest*3; me hand Forest; do Forest; to end; me tokens 0
+Crab Umbra; me field Hill Giant + Icy Manipulator; me hand Crab Umbra + Murder; do Crab > Hill; do {1} > Hill; do {2}{U}; Hill Giant untapped; do Murder > Hill; me field Hill Giant; me grave Crab Umbra
+Choco-Comet; me hand Choco-Comet + Forest; do Choco > 3 > Bob; foe life 17; me tokens 1; do Forest; Bird Token is 3/2
+G'raha Tia; me field G'raha Tia + Hill Giant + Bonesplitter; me hand Murder + Disenchant; do Murder > Hill; me hand 2; do Disenchant > Bonesplitter; me hand 1
+Risky Move; me hand Risky Move; do; to foe main; foe field Risky Move
+Borrowed Knowledge; me hand Borrowed Knowledge + Shock; foe hand Shock*3; do > opponent > Bob; me hand 3; me grave Shock
+Borrowed Knowledge; me hand Borrowed Knowledge + Shock*2; do > this way; me hand 2; me grave Shock 2
+Spread the Sickness; me field Ajani Goldmane; foe field Hill Giant; do > Hill ~ Ajani; foe grave Hill Giant; Ajani Goldmane counters LOYALTY 5
+Narfi, Betrayer King; me field Snow-Covered Swamp*3; me grave Narfi, Betrayer King; do {S}; me field Narfi, Betrayer King; Narfi, Betrayer King tapped
+Riddle Gate Gargoyle; me field Hill Giant; do; attack ~ Yes ~ Hill; me life 23; foe life 17
+Beloved Princess; me field Beloved Princess; foe field Hill Giant; clash; foe life 19; me life 21
+Reckless Rage; me field Serra Angel; foe field Hill Giant; do > Hill > Serra; foe grave Hill Giant; Serra Angel damage 2
+Hollow Marauder; foe hand Shock; do ~ Bob; foe hand 0; me hand 1
+Hollow Marauder; foe hand Lava Axe; do ~ Bob; foe hand 0; me hand 0
+Lumbering Megasloth; poor; me field Ajani Goldmane + Forest*8; do Lumbering; me field Lumbering Megasloth; Lumbering Megasloth tapped
+Loot, the Key to Everything; me field Loot, the Key to Everything + Bonesplitter + High Noon; me lib Hill Giant*3; to foe main; to main; me exile Hill Giant 2; rich; do Hill; me field Hill Giant
+Chronomantic Escape; foe field Hill Giant; do Chronomantic Escape; me exile Chronomantic Escape; to foe main; to foe main2; me life 20
+Vedalken Shackles; me field Vedalken Shackles + Island*3; foe field Hill Giant + Serra Angel; do {2} > Hill; me field Hill Giant; to foe main; to main ~ Shackles; me field Hill Giant
+Vedalken Shackles; me field Vedalken Shackles + Island*3; foe field Hill Giant; do {2} > Hill; to foe main; to main ~ Yes; foe field Hill Giant
+Twinblade Paladin; me field Twinblade Paladin; me hand Revitalize*2; do Revitalize; Twinblade Paladin is 4/4; Twinblade Paladin lacks Double Strike; do Revitalize; Twinblade Paladin has Double Strike; attack; foe life 10
+Kazuul Warlord; me field Lantern Scout; do ~ Yes; Kazuul Warlord is 4/4; Lantern Scout is 4/3
+Primary Unimatrix Adjunct; me field Primary Unimatrix Adjunct + Ornithopter; Ornithopter has Double Strike
+Seismic Assault; me field Seismic Assault; me hand Forest + Shock; do Discard > Bob; foe life 18; cannot Discard
+Jace, Ingenious Mind-Mage; me field Jace, Ingenious Mind-Mage + Hill Giant + Icy Manipulator; do {1} > Hill; do Untap; Hill Giant untapped
+Backlash; foe field Hill Giant; do > Hill; Hill Giant tapped; foe life 17
+Commander Mustard; me field Commander Mustard + Elite Vanguard; Elite Vanguard has Haste; Elite Vanguard has Trample; do {2}{R}{W}; attack; foe life 11
+Thornplate Intimidator; do > No; foe life 17; me field Thornplate Intimidator
+Thornplate Intimidator; foe hand Shock; do > Yes ~ Discard; me tokens 1; Thornplate Intimidator is 4/3
+Fall of the Impostor; me field Soul Warden; foe field Hill Giant + Serra Angel; do ~ Soul; Soul Warden is 2/2; to foe main; to main ~ Soul; Soul Warden is 3/3; to foe main; to main ~ Bob; foe exile Serra Angel; foe field Hill Giant
+Price of Knowledge; me field Price of Knowledge; foe hand Shock*3; to foe main; foe life 17
+Vicious Battlerager; me field Vicious Battlerager; foe field Hill Giant; clash; foe life 15
+Stigma Lasher; me field Stigma Lasher; foe hand Revitalize; attack; foe life 18; to foe main; rich; foe do Revitalize; foe life 18
+Fire Nation Cadets; me field Fire Nation Cadets; do {2}; Fire Nation Cadets is 2/2
+Prehistoric Pet; me field Prehistoric Pet + Hill Giant; foe field Serra Angel; do {1}{W} > Hill; me hand Hill Giant
+Prehistoric Pet; me field Prehistoric Pet; foe field Serra Angel; clash; foe life 19
+Rift Elemental; me field Rift Elemental; me hand Chronomantic Escape; do Suspend; do {1}{R} ~ Chrono; Rift Elemental is 3/1
+Vadrik, Astral Archmage; poor; me field Vadrik, Astral Archmage + Island*2; me hand Divination; do Divination; me hand 2
+Codie, Vociferous Codex; me field Codie, Vociferous Codex; me hand Divination + Hill Giant; me lib Shock + Forest; cannot Hill
+The Trickster-God's Heist; me field Soul Warden; foe field Hill Giant; do ~ Soul ~ Hill ~ Yes; me field Hill Giant; foe field Soul Warden
+Setessan Tactics; me field Hill Giant + Soul Warden; foe field Centaur Courser; do > Hill & Soul; Hill Giant is 4/4; Soul Warden is 2/2; do Hill Giant > Centaur; foe grave Centaur Courser
+Myojin of Towering Might; me field Hill Giant; me hand Myojin of Towering Might; do; Myojin of Towering Might has Indestructible; do Myojin > Hill; Hill Giant is 11/11; Hill Giant has Trample; Myojin of Towering Might lacks Indestructible
+Intet, the Dreamer; me field Intet, the Dreamer; me lib Lava Axe; attack ~ Yes; foe life 14; do Lava > Bob; foe life 9
+Mind Sculpt; do > Bob; foe grave Darksteel Relic 7

@@ -1167,7 +1167,11 @@ func (g *Game) payer(p, src int) *rctx {
 // anyCounters lists the permanents that counters could be removed from for "remove a counter from ...".
 func (g *Game) anyCounters(p, src int, part CostPart) (ids []int, total int) {
 	kind, f, _ := strings.Cut(part.Filter, "/")
-	for _, id := range g.S.Field {
+	from := g.S.Field
+	if strings.Contains(f, "suspended") {
+		from = append(slices.Clip(from), g.S.Players[p].Exile...)
+	}
+	for _, id := range from {
 		if g.S.Cards[id].Ctrl != p || isSelf(f) && id != src || !isSelf(f) && !getFilter(strings.ReplaceAll(f, ";", ",")).card(g, id, g.payer(p, src)) {
 			continue
 		}

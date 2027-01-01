@@ -3346,6 +3346,14 @@ func (g *Game) digUntil(rc *rctx, a *Ability) {
 				g.forget(all)
 			}
 		}
+		if rc.src.K == "c" && zoneNames[a.P["FoundDestination"]] == Exile {
+			for _, id := range slices.Concat(rest, found) {
+				if g.S.Cards[id].Zone == Exile {
+					n := g.note(rc.src)
+					n.With = append(slices.Clone(n.With), g.ref(id))
+				}
+			}
+		}
 		if a.P.is("Shuffle") {
 			g.shuffle(p)
 		}
