@@ -11408,3 +11408,116 @@ Blood Rites; me field Blood Rites + Hill Giant; do {1}{R} > Bob ~ Hill Giant; fo
 Furnace Scamp; me field Furnace Scamp; attack ~ Yes; foe life 16; me grave Furnace Scamp
 Unyaro Bees; me field Unyaro Bees; do {G}:; do {G}:; Unyaro Bees is 2/3; do {3}{G} > Bob; foe life 18
 Viashino Shanktail; me field Viashino Shanktail; attack; foe life 17; Viashino Shanktail has First Strike
+Pious Warrior; me field Pious Warrior; foe field Wall of Swords; clash; me life 23; me grave Pious Warrior
+Pulse of the Dross; foe hand Shock*3; do > Bob ~ Shock ~ Shock ~ Shock; foe hand 2; foe grave Shock; me hand Pulse of the Dross
+Pulse of the Dross; foe hand Shock; me hand Pulse of the Dross + Forest*2; do Pulse > Bob ~ Shock; foe hand 0; me grave Pulse of the Dross
+Gargoyle Sentinel; me field Gargoyle Sentinel; do {3}; Gargoyle Sentinel lacks Defender; Gargoyle Sentinel has Flying; attack; foe life 17
+Doom Cannon; me hand Doom Cannon; me field Goblin Taskmaster + Hill Giant; do Doom ~ Goblin; do {3} > Bob ~ Taskmaster; foe life 17; me grave Goblin Taskmaster
+Dai Li Censor; me field Dai Li Censor + Hill Giant*2; do {1} ~ Hill Giant; Dai Li Censor is 4/3; cannot {1}
+War-Torch Goblin; me field War-Torch Goblin; foe field Hill Giant; cannot {R} > Hill Giant
+Youthful Scholar; me field Youthful Scholar; me hand Murder; do Murder > Youthful; me hand 2
+Mosquito Guard; me field Hill Giant; me hand Mosquito Guard; do einforce > Hill Giant; Hill Giant is 4/4; me grave Mosquito Guard
+Bloodcurdler; me field Bloodcurdler; to foe main; to main; me lib 13; Bloodcurdler is 1/1
+Bloodcurdler; me field Bloodcurdler; me grave Shock*8; Bloodcurdler is 2/2; to end ~ Shock ~ Shock; to foe upkeep ~ Shock ~ Shock; me exile Shock 2
+Student of Elements; me field Student of Elements; me hand Updraft; do Updraft > Student; Student of Elements is 3/3
+Hisoka, Minamo Sensei; me field Hisoka, Minamo Sensei; me hand Divination + Shock; foe hand Centaur Courser; to foe main; rich; foe push Centaur; wait; do {2}{U} > Centaur ~ Divination; foe grave Centaur Courser
+Hisoka, Minamo Sensei; me field Hisoka, Minamo Sensei; me hand Shock; foe hand Centaur Courser; to foe main; rich; foe push Centaur; wait; do {2}{U} > Centaur ~ Shock; wait; foe grave Centaur Courser 0
+Viashino Racketeer; me hand Viashino Racketeer + Shock; do Viashino ~ Yes ~ Shock; me grave Shock; me hand 1
+Armor Thrull; me field Armor Thrull + Hill Giant; do {T} > Hill Giant; Hill Giant is 4/5; me grave Armor Thrull
+Searing Barb; foe field Siege Mastodon; me field Hill Giant; do > Siege; Siege Mastodon damage 2; me tokens 1; clash; foe life 17
+Jund Battlemage; me field Jund Battlemage; do {B} > Bob; foe life 19
+Jund Battlemage; me field Jund Battlemage; do {G}; me tokens 1; Saproling Token is 1/1
+Ore-Scale Guardian; poor; me field Mountain*4; me grave Forest*3; do; me field Ore-Scale Guardian; Ore-Scale Guardian has Flying; Ore-Scale Guardian has Haste
+Aerial Engineer; me field Aerial Engineer + Sol Ring; Aerial Engineer is 4/4; Aerial Engineer has Flying
+Energy Bolt; do > 4 > deals X > Bob; foe life 16
+Energy Bolt; do > 4 > gains X > Ann; me life 24
+Vivid Flying Fish; me field Vivid Flying Fish; foe field Wall of Stone; Vivid Flying Fish lacks Flying; clash; foe life 19
+Gorilla Pack; me field Gorilla Pack + Forest; attack; foe life 20
+Gorilla Pack; me field Gorilla Pack + Forest; foe field Forest; attack; foe life 17
+Gorilla Pack; do; me grave Gorilla Pack
+Screeching Buzzard; me field Screeching Buzzard; foe hand Shock; me hand Murder; do Murder > Screeching; foe grave Shock
+Death of a Thousand Stings; do > Bob; foe life 19; me life 21
+Death of a Thousand Stings; me grave Death of a Thousand Stings; me hand Shock*3; to foe main; to main ~ Yes; me hand Death of a Thousand Stings
+Wind Dancer; me field Wind Dancer + Hill Giant; do {T} > Hill Giant; Hill Giant has Flying
+Aeronaut Tinkerer; me field Aeronaut Tinkerer; Aeronaut Tinkerer lacks Flying
+Aeronaut Tinkerer; me field Aeronaut Tinkerer + Sol Ring; Aeronaut Tinkerer has Flying
+Vampiric Embrace; me field Hill Giant; foe field Serra Angel; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Flying; clash; foe grave Serra Angel; Hill Giant is 6/6
+Doorman; me field Doorman + Hill Giant; foe field Wall of Stone; do {T} > Hill Giant; clash; foe life 17
+Artifact Possession; foe field Sol Ring; do > Sol Ring; to foe main; foe do Sol Ring; foe life 18
+Razorfield Rhino; me field Razorfield Rhino + Sol Ring; Razorfield Rhino is 4/4
+Razorfield Rhino; me field Razorfield Rhino + Sol Ring*2; Razorfield Rhino is 6/6
+Hipparion; foe field Hipparion; me field Grizzly Bears; clash; foe life 20
+Leeches; do > Bob; foe life 20
+Iron Star; me field Iron Star; me hand Shock; do Shock > Bob ~ Yes; me life 21
+Thermal Glider; me field Thermal Glider; me hand Shock; cannot Shock > Thermal; Thermal Glider has Flying
+Hunger of the Nim; me field Hill Giant + Sol Ring*2; do > Hill Giant; Hill Giant is 5/3
+Sengir Bats; me field Sengir Bats; foe field Wanted Griffin; me hand Shock; clash; me grave Sengir Bats
+Font of Ire; me field Font of Ire; do {3}{R} > Bob; foe life 15; me grave Font of Ire
+Pierce the Sky; foe field Serra Angel + Hill Giant; cannot Pierce > Hill Giant; do > Serra; foe grave Serra Angel
+DOT-7 Repair Squad; me field DOT-7 Repair Squad + Hill Giant; me hand Repel the Darkness; do Repel > Hill Giant; do {1}{W} > Hill Giant; Hill Giant untapped; cannot {1}{W}
+Sledding Otter-Penguin; me field Sledding Otter-Penguin; do {3}; do {3}; Sledding Otter-Penguin is 4/5
+Vessel of Ephemera; me field Vessel of Ephemera; do {2}{W}; me tokens 2; Spirit Token is 1/1; Spirit Token has Flying
+Diamond Kaleidoscope; poor; me field Diamond Kaleidoscope + Forest*3; do {3}; me tokens 1; Prism Token is 0/1; do acrifice ~ blue; me pool U; me tokens 0
+Woodcloaker; me field Hill Giant; do (face down); do Turn ~ Hill Giant; Woodcloaker is 3/3; Hill Giant has Trample
+Goblin Commando; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears
+Spock, Always Your Friend; me lib Shock + Forest*3; do ~ Shock; me hand Shock; me lib 18
+Creature Bond; foe field Siege Mastodon; me hand Creature Bond + Murder; do Creature Bond > Siege; do Murder > Siege; foe life 15
+Hand of Death; foe field Hill Giant + Deepwood Ghoul; cannot Hand > Deepwood; do > Hill Giant; foe grave Hill Giant
+Feral Throwback; me hand Feral Throwback + Simian Brawler; do Feral; Feral Throwback is 3/3
+Feral Throwback; me hand Feral Throwback + Goldmeadow Stalwart + Centaur Glade + Gumato*2; do Feral ~ Gumato ~ Gumato; Feral Throwback is 7/7
+Tears of Valakut; foe field Serra Angel + Hill Giant; cannot Tears > Hill Giant; do > Serra; foe grave Serra Angel
+Vexing Drone; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped
+Windgrace Acolyte; do; me lib 12; me life 23; Windgrace Acolyte has Flying
+Dwarven Soldier; me field Dwarven Soldier; foe field Headstrong Brute + Ironclaw Orcs; clash; Dwarven Soldier is 2/1
+Simic Basilisk; do; Simic Basilisk is 3/3; do {1}{G} > Simic; to foe main; to main; foe life 20
+Rabble-Rouser; do; Rabble-Rouser is 1/1
+Rabble-Rouser; me hand Rabble-Rouser + Shock; do Shock > Bob; do Rabble; Rabble-Rouser is 2/2
+Dawnhart Disciple; me field Dawnhart Disciple; me hand Shield Mate; do Shield; Dawnhart Disciple is 3/3
+Aven Warcraft; me field Hill Giant; do; Hill Giant is 3/5
+Aven Warcraft; me field Hill Giant; me grave Forest*7; me hand Aven Warcraft + Shock; do Aven ~ red; Hill Giant is 3/5; cannot Shock > Hill Giant
+Stinging Barrier; me field Stinging Barrier; do {U} > Bob; foe life 19
+Sever Soul; foe field Craw Wurm; do > Craw; foe grave Craw Wurm; me life 24
+Rag Man; me field Rag Man; foe hand Hill Giant + Shock; do {B}{B}{B} > Bob; foe grave Hill Giant; foe hand Shock
+Ghoulcaller's Accomplice; me grave Ghoulcaller's Accomplice; do {3}{B}; me tokens 1; Zombie Token is 2/2; me exile Ghoulcaller's Accomplice
+Silkwing Scout; me field Silkwing Scout; me lib Forest; do {G} ~ Forest; me field Forest; Forest tapped; me grave Silkwing Scout
+Gerrard's Wisdom; me hand Gerrard's Wisdom + Shock*3; do Gerrard; me life 26
+Twisted Justice; foe field Craw Wurm; do > Bob; foe grave Craw Wurm; me hand 6
+Leech Fanatic; me field Leech Fanatic; attack; me life 22; to foe main; Leech Fanatic lacks Lifelink
+Slaughter Drone; me field Slaughter Drone; do {C}; Slaughter Drone has Deathtouch
+Bant Battlemage; me field Bant Battlemage + Hill Giant; do {U} > Hill Giant; Hill Giant has Flying
+Bant Battlemage; me field Bant Battlemage + Hill Giant; do {G} > Hill Giant; Hill Giant has Trample
+Sinstriker's Will; me field Hill Giant; do > Hill Giant; cannot Hill Giant: > Hill Giant
+Lamplighter of Selhoff; me hand Lamplighter of Selhoff + Shock; me field Diver Skaab; do Lamplighter ~ Yes ~ Shock; me grave Shock; me hand 1
+Lamplighter of Selhoff; me hand Lamplighter of Selhoff + Shock; do Lamplighter; me hand Shock
+Daring Demolition; foe field Sky Cycle; do > Sky Cycle; foe grave Sky Cycle
+Monsoon; me field Monsoon + Island*2; to end; to foe upkeep; me life 18
+Ruinous Gremlin; me field Ruinous Gremlin; foe field Sol Ring; do {2}{R} > Sol Ring; foe grave Sol Ring
+Saru, Unthreatened; me field Hill Giant; do ~ Hill Giant; Hill Giant has Hexproof
+Walking Desecration; me field Walking Desecration + Hill Giant; do {B} ~ Giant; to combat; to main2; foe life 17
+Merfolk Seastalkers; me field Merfolk Seastalkers; foe field Hill Giant + Serra Angel; cannot {2}{U} > Serra; do {2}{U} > Hill Giant; Hill Giant tapped
+Towering Baloth; do (face down); do Turn; Towering Baloth is 7/6
+Mourner's Shield; me grave Shock; me field Hill Giant; me hand Mourner's Shield + Zap; do Mourner ~ Shock ~ Yes; push Zap > Hill Giant; do {2} ~ Zap; wait; Hill Giant damage 0
+Gobhobbler Rats; me field Gobhobbler Rats; Gobhobbler Rats is 3/2; can {B}
+Gobhobbler Rats; me field Gobhobbler Rats; me hand Shock; Gobhobbler Rats is 2/2; cannot {B}
+Incendiary Sabotage; me field Sol Ring; foe field Hill Giant; do ~ Sol Ring; foe grave Hill Giant; me grave Sol Ring
+Kami of Fire's Roar; me field Kami of Fire's Roar; foe field Siege Mastodon; me hand Unchecked Growth; do Unchecked > Kami ~ Siege; clash; foe life 14
+Rabid Bloodsucker; do; me life 18; foe life 18
+Mudbrawler Cohort; me field Mudbrawler Cohort + Hill Giant; Mudbrawler Cohort is 2/2; Mudbrawler Cohort has Haste
+Trained Pronghorn; me field Trained Pronghorn; me hand Forest + Shock; do iscard ~ Forest; do Shock > Trained; Trained Pronghorn damage 0
+Aurora Champion; me field Aurora Champion + Dawnhart Disciple + Mosquito Guard + Night Market Guard + Viashino Shanktail; foe field Hill Giant; attack ~ Hill Giant; Hill Giant tapped
+Aurora Champion; me field Aurora Champion; foe field Hill Giant; attack; Hill Giant untapped
+Shed Weakness; me field Hill Giant; me hand Shed Weakness + Instill Infection; do Instill > Hill Giant; do Shed > Hill Giant ~ Yes; Hill Giant is 5/5
+Pitchstone Wall; me field Pitchstone Wall + Trained Pronghorn; me hand Shock; do iscard ~ Shock ~ Yes; me hand Shock; me grave Pitchstone Wall
+Cho-Arrim Alchemist; me field Cho-Arrim Alchemist; me hand Shock + Forest; push Shock > Ann; do {1}{W}{W} ~ Forest ~ Shock; wait; me life 22
+Customs Depot; me field Customs Depot; me hand Hill Giant + Shock; do Hill Giant ~ Yes ~ Shock; me grave Shock; me hand 1
+Pteron Ghost; me field Pteron Ghost + Juggernaut; me hand Murder; do acrifice > Juggernaut; do Murder > Juggernaut; me field Juggernaut
+Temporary Insanity; foe field Hill Giant; me grave Shock*4; do > Hill Giant; me field Hill Giant; Hill Giant has Haste
+Temporary Insanity; foe field Hill Giant; me grave Shock*3; cannot Temporary > Hill Giant
+Krakilin; do > 4; Krakilin is 4/4; can {1}{G}
+Matsu-Tribe Birdstalker; me field Matsu-Tribe Birdstalker; do {G}; Matsu-Tribe Birdstalker has Reach
+Mockingbird, Bobbi Morse; me field Mockingbird, Bobbi Morse; me hand Shock; do Shock > Mockingbird; Mockingbird, Bobbi Morse is 4/4
+Cinder Hellion; do ~ Bob; foe life 18; Cinder Hellion has Trample
+Eye Spy; foe lib Shock; do > Bob ~ Shock ~ Yes; foe grave Shock
+Lore, Positronic Provocateur; me field Hill Giant; foe field Wall of Stone; do ~ arget creature ~ Hill Giant; Hill Giant is 4/3; clash; foe life 16
+Lore, Positronic Provocateur; me lib Shock*2; do ~ urveil ~ Shock ~ Shock; me grave Shock 2
+Funeral Pyre; foe grave Shock; do > Shock; foe exile Shock; foe tokens 1
