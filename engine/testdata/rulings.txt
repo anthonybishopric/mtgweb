@@ -11640,3 +11640,93 @@ Join the Collective; me field Hill Giant + Ornithopter; foe field Grizzly Bears;
 Seeds of Renewal; me grave Hill Giant + Shock; do > Hill & Shock; me hand 2; me exile Seeds of Renewal
 Slice in Twain; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter; me hand 1
 Sphinx-Bone Wand; me field Sphinx-Bone Wand; me hand Shock*2; do Shock > Bob ~ Yes ~ Bob; foe life 17; do Shock > Bob ~ Yes ~ Bob; foe life 13
+Mindmoil; me field Mindmoil; me hand Shock + Forest*2; do Shock > Bob; me hand Darksteel Relic 2; me lib Forest 2
+Dross Hopper; me field Dross Hopper + Soul Warden; do Sacrifice ~ Soul; Dross Hopper has Flying
+Warrior en-Kor; me field Warrior en-Kor + Hill Giant; me hand Shock; do {0} > Hill; do Shock > Warrior; Warrior en-Kor damage 1; Hill Giant damage 1
+Sigardian Zealot; me field Sigardian Zealot + Grizzly Bears; to combat ~ Sigardian ~ Grizzly; Sigardian Zealot is 6/6; Grizzly Bears is 5/5; Grizzly Bears has Vigilance
+Barbed Spike; do; me tokens 1; Thopter Token is 2/1
+Divine Offering; foe field Darksteel Relic + Gilded Lotus; do > Gilded; me life 25; foe grave Gilded Lotus
+Divine Offering; foe field Darksteel Ingot; do > Darksteel Ingot; me life 23; foe field Darksteel Ingot
+Winter, Cursed Rider; me field Winter, Cursed Rider + Ornithopter; foe field Hill Giant; me grave Bonesplitter*3; do {2}{U}{B} > 3 ~ Bonesplitter ~ Bonesplitter ~ Bonesplitter; foe grave Hill Giant; me field Ornithopter; Winter, Cursed Rider is 3/2; me exile Bonesplitter 3
+Xerex Strobe-Knight; me field Xerex Strobe-Knight; me hand Shock*2; cannot {T}; do Shock > Bob; do Shock > Bob; do {T}; me tokens 1
+Darkest Hour; foe field Hill Giant; do; Hill Giant is black
+Lightning Phoenix; me grave Lightning Phoenix; me hand Lightning Bolt; me field Mountain; do Lightning Bolt > Bob; to end ~ Yes; me field Lightning Phoenix
+Lightning Phoenix; me grave Lightning Phoenix; me hand Shock; me field Mountain; do Shock > Bob; to end ~ Yes; me grave Lightning Phoenix
+Barrage of Expendables; me field Barrage of Expendables + Soul Warden; do {R} > Bob ~ Soul; foe life 19
+Corpse Explosion; me grave Hill Giant + Shock; foe field Hill Giant + Craw Wurm; do ~ Hill; me exile Hill Giant; foe grave Hill Giant; Craw Wurm damage 3
+Golem Artisan; me field Golem Artisan; do gets > Golem; Golem Artisan is 4/4; do gains > Golem ~ flying; Golem Artisan has Flying; Golem Artisan lacks Trample
+Aether Sting; me field Aether Sting; foe hand Hill Giant; to foe main; rich; foe do Hill; foe life 19
+Wild Shape; me field Hill Giant; do > Spider > Hill; Hill Giant is 1/5; Hill Giant has Reach; Hill Giant is Spider
+Shreds of Sanity; me grave Shock + Divination; me hand Shreds of Sanity + Forest; do > Shock > Divination ~ Forest; me hand Shock; me hand Divination; me grave Forest; me exile Shreds of Sanity
+Shreds of Sanity; me grave Shock; do > Shock ~ Shock; me grave Shock; me hand 0
+Blink Dog; me field Blink Dog; do {3}{W}; me field Blink Dog 0; to foe main; to main; me field Blink Dog
+Cephalid Inkmage; me grave Forest*5; me lib Shock*3; do ~ Shock ~ Shock; me grave Shock 2; me lib 16
+Cephalid Inkmage; me grave Forest*7; me field Cephalid Inkmage; foe field Hill Giant; attack; foe life 18
+Salvager of Ruin; me field Salvager of Ruin + Soul Warden; me grave Forest; me hand Murder; do Murder > Soul; do Sacrifice > Soul; me hand Soul Warden
+Makindi Patrol; me field Hill Giant; do; Hill Giant has Vigilance; Makindi Patrol has Vigilance
+Lost Auramancers; me lib Honor of the Pure; me field Lost Auramancers; me hand Murder; do Murder > Lost ~ Yes ~ Honor; me field Honor of the Pure
+Lost Auramancers; me lib Honor of the Pure; me hand Lost Auramancers + Murder; do Lost; Lost Auramancers counters TIME 3; do Murder > Lost ~ Yes ~ Honor; me field Honor of the Pure 0
+Cosi's Trickster; me field Cosi's Trickster; foe hand Rampant Growth; foe lib Forest; to foe main; rich; foe do Rampant ~ Forest ~ Yes; Cosi's Trickster is 2/2
+Damping Matrix; me field Damping Matrix + Prodigal Pyromancer + Tormod's Crypt + Llanowar Elves; cannot Prodigal; cannot Tormod; do Llanowar Elves: Add
+Splitting Slime; me field Splitting Slime; do {4}{G}{G}; Splitting Slime is 6/6; me tokens 1
+Runeflare Trap; foe hand Shock*3; do > Bob; foe life 17
+Runeflare Trap; poor; me field Mountain + Island; foe hand Ancestral Recall + Shock; to foe main; rich; foe do Ancestral > Bob; wait; do > Bob; foe life 15
+Glimpse the Cosmos; me lib Shock; do ~ Shock; me hand Shock; me lib 15; cannot Glimpse
+Glimpse the Cosmos; poor; me field Island + Hill Giant; me grave Glimpse the Cosmos; me lib Shock; do ~ Shock; me hand Shock; me exile Glimpse the Cosmos
+Spoils of Blood; me field Soul Warden; foe field Hill Giant; me hand Spoils of Blood + Murder*2; do Murder > Soul; do Murder > Hill; do Spoils; Horror Token is 2/2
+Waker of Waves; me field Waker of Waves; foe field Hill Giant; Hill Giant is 2/3
+Waker of Waves; me lib Shock + Forest; do {1}{U} ~ Shock; me hand Shock; me grave Forest; me grave Waker of Waves
+Tawnos, Solemn Survivor; me field Tawnos, Solemn Survivor; me hand Servo Exhibition; do Servo; do {2} > Servo; me tokens 3; me grave Darksteel Relic 2
+Tawnos, Solemn Survivor; me field Tawnos, Solemn Survivor; me grave Serra Angel; me hand Servo Exhibition; do Servo; do {1}{W}{U}{B} ~ Servo ~ Servo ~ Serra; me tokens 1; Serra Angel is Artifact; me exile Serra Angel
+Cartouche of Ambition; me field Hill Giant; foe field Soul Warden; do > Hill ~ Yes ~ Soul; Hill Giant is 4/4; Hill Giant has Lifelink; foe grave Soul Warden
+Mercy Killing; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe tokens 3
+Detritivore; foe grave Wasteland*3 + Forest; me field Detritivore; Detritivore is 3/3
+Detritivore; foe field Wasteland + Mutavault; do Suspend > 2; to foe main; to main ~ Wasteland; foe grave Wasteland; to foe main; to main ~ Mutavault ~ Detritivore; foe grave Mutavault; me field Detritivore; Detritivore is 2/2
+Scourge of Skola Vale; me field Hill Giant; me hand Scourge of Skola Vale; do Scourge; Scourge of Skola Vale is 2/2; to foe main; to main; do {T} ~ Hill; Scourge of Skola Vale is 5/5
+The Five Doctors; me lib The Tenth Doctor + The Fugitive Doctor; do > No ~ Tenth ~ Fugitive; me hand 2
+The Five Doctors; me lib The Tenth Doctor; me grave The Fugitive Doctor; do > Yes ~ Tenth ~ Fugitive; me field The Tenth Doctor; me field The Fugitive Doctor
+Beast-Kin Ranger; me field Beast-Kin Ranger; me hand Hill Giant*2; do Hill; do Hill; Beast-Kin Ranger is 5/3
+Crush Underfoot; me field Hill Giant; foe field Grizzly Bears; do > Grizzly ~ Hill; foe grave Grizzly Bears
+Crush Underfoot; foe field Grizzly Bears; do > Grizzly; foe field Grizzly Bears
+Inexorable Blob; me field Inexorable Blob; me grave Forest + Shock + Divination + Hill Giant; attack; foe life 14; me tokens 1
+Inexorable Blob; me field Inexorable Blob; me grave Forest + Shock + Divination; attack; foe life 17; me tokens 0
+Long-Forgotten Gohei; poor; me field Long-Forgotten Gohei + Mountain + Drogskol Captain; foe field Hill Giant; me hand Glacial Ray; do Glacial > Bob; foe life 18; Drogskol Captain is 3/3
+Peacekeeper; me field Peacekeeper + Hill Giant + Plains*2; attack; foe life 20; to foe main; to main ~ Yes; me field Peacekeeper; to foe main; to main ~ No; me grave Peacekeeper
+Boneyard Mycodrax; me grave Hill Giant*3; me field Boneyard Mycodrax; Boneyard Mycodrax is 3/3
+Boneyard Mycodrax; me grave Hill Giant*3 + Boneyard Mycodrax; me field Grizzly Bears; do Scavenge > Grizzly; Grizzly Bears is 5/5
+The Flesh Is Weak; me field Hill Giant; foe field Grizzly Bears; do; Hill Giant is 4/4; Hill Giant is Artifact; Grizzly Bears is 1/1
+Fungal Infection; foe field Soul Warden; do > Soul; me tokens 1; foe grave Soul Warden
+Saltskitter; me field Saltskitter; me hand Hill Giant; do Hill; me exile Saltskitter; to end; me field Saltskitter
+Shagrat, Loot Bearer; me field Shagrat, Loot Bearer + Bonesplitter; attack ~ Bonesplitter; foe life 14; Orc Army Token is 1/1
+Sproutback Trudge; poor; me field Forest*3; me hand Chaplain's Blessing + Sproutback Trudge; me field Plains; do Chaplain; cannot Sproutback
+Sproutback Trudge; me grave Sproutback Trudge; me field Forest*4; me hand Chaplain's Blessing; do Chaplain; to end ~ Sproutback; me field Sproutback Trudge
+Kate Stewart; me field Kate Stewart; me hand Lost Auramancers; do Lost; me tokens 1; rich; attack ~ Yes; foe life 14
+Swerve; me field Hill Giant; me hand Swerve; foe hand Shock; to foe upkeep; to foe main; rich; foe push Shock > Hill; wait; do Swerve > Shock ~ Yes ~ Bob; foe life 18; Hill Giant damage 0
+Contract Killing; foe field Hill Giant; do > Hill; foe grave Hill Giant; me tokens 2
+Nighthaze; me field Hill Giant; do > Hill; Hill Giant has Landwalk:Swamp; me hand 1
+Renegade Rallier; me grave Grizzly Bears; me field Soul Warden; me hand Renegade Rallier + Murder; do Murder > Soul; do Renegade ~ Grizzly; me field Grizzly Bears
+Renegade Rallier; me grave Grizzly Bears; do ~ Grizzly; me grave Grizzly Bears
+Gearshift Ace; me field Gearshift Ace + Smuggler's Copter; do Crew ~ Gearshift; Smuggler's Copter has First Strike
+Patchwork Gnomes; me field Patchwork Gnomes; me hand Forest + Doom Blade; foe field Hill Giant; do Discard ~ Forest; me grave Forest; clash; me field Patchwork Gnomes; Patchwork Gnomes tapped
+Contraband Kingpin; me field Contraband Kingpin; me hand Ornithopter; me lib Shock; do Ornithopter ~ Shock; me lib 16
+Thunderscape Familiar; poor; me field Thunderscape Familiar + Forest; me hand Grizzly Bears; do Grizzly; me field Grizzly Bears
+Quick Draw; me field Hill Giant; foe field White Knight; do > Hill > Bob; Hill Giant is 4/4; Hill Giant has First Strike; White Knight lacks First Strike
+Predatory Focus; me field Craw Wurm; foe field Hill Giant; me hand Predatory Focus; do ~ Yes; clash ~ Yes; foe life 14
+Bonded Fetch; me field Bonded Fetch; me hand Forest; do {T} ~ Forest; me hand 1; me grave Forest
+Tzaangor Shaman; me field Tzaangor Shaman; me hand Shock*2; attack; do Shock > Bob ~ Yes ~ Bob; foe life 13; do Shock > Bob; foe life 11
+Orazca Relic; me field Orazca Relic + Forest*8; me hand Forest; cannot {T}, ; do Forest; do {T}, ; me life 23; me hand 1
+Urza's Sylex; me field Urza's Sylex + Forest*7 + Hill Giant + Plains*2; foe field Mountain*7; me lib Kaya, Ghost Assassin; do {2} ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest ~ Mountain ~ Mountain ~ Mountain ~ Mountain ~ Mountain ~ Mountain ~ Yes ~ Kaya; me field Forest 6; foe field Mountain 6; me grave Hill Giant; me hand Kaya, Ghost Assassin
+Ollenbock Escort; me field Ollenbock Escort + Hill Giant; me hand Burst of Strength; cannot Sacrifice; do Burst > Hill; do Sacrifice > Hill; Hill Giant has Lifelink; Hill Giant has Indestructible
+Noetic Scales; me field Noetic Scales + Hill Giant + Grizzly Bears; me hand Forest*2; to foe main; to main; me field Hill Giant 0; me field Grizzly Bears
+Salt Road Skirmish; foe field Hill Giant; do > Hill; me tokens 2; attack; foe life 18; to end; me tokens 0
+Bushmeat Poacher; me field Bushmeat Poacher + Hill Giant; do {1} ~ Hill; me life 23; me hand 1
+Malamet Battle Glyph; foe field Grizzly Bears; me hand Malamet Battle Glyph + Grizzly Bears; do Grizzly; do Malamet > Grizzly > Grizzly; foe grave Grizzly Bears; me field Grizzly Bears; Grizzly Bears is 3/3
+Chamber of Manipulation; me field Forest; me hand Chamber of Manipulation + Island; foe field Hill Giant; do Chamber > Forest; do Forest: {T} > Hill ~ Island; me field Hill Giant; to foe main; foe field Hill Giant
+Moira, Urborg Haunt; me field Moira, Urborg Haunt + Soul Warden; me hand Murder; do Murder > Soul; attack ~ Soul; me field Soul Warden; foe life 17
+Invoke the Firemind; do > 3 > Draw; me hand 3
+Invoke the Firemind; do > 3 > damage > Bob; foe life 17
+Boneyard Mycodrax; me grave Hill Giant*3 + Boneyard Mycodrax; me hand Reanimate; do Reanimate > Mycodrax; me life 17; me field Boneyard Mycodrax
+Mistform Ultimus; me lib Mistform Ultimus; me hand Goblin Matron; do Goblin Matron ~ Mistform ~ Yes; me hand Mistform Ultimus
+Tarmogoyf; me lib Tarmogoyf; me grave Shock + Forest; me hand Imperial Recruiter; do Imperial ~ Tarmogoyf ~ Yes; me hand Tarmogoyf
+Tarmogoyf; me lib Tarmogoyf; me grave Shock + Forest + Hill Giant; me hand Imperial Recruiter; do Imperial ~ Tarmogoyf ~ Yes; me hand 0
+Tarmogoyf; me hand Tarmogoyf; foe hand Essence Capture; me grave Shock + Forest + Hill Giant; do; Tarmogoyf is 3/4

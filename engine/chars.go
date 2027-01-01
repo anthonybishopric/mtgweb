@@ -154,15 +154,53 @@ func (g *Game) Chars(id int) *Chars {
 	if !g.fresh {
 		g.recompute()
 	}
-	if g.S.Cards[id].Zone != Battlefield && !g.off[id] {
-		return g.def(id).elsewhere()
+	if g.S.Cards[id].Zone != Battlefield {
+		if d := g.def(id); len(d.sizes) > 0 && !g.sized[id] {
+			g.size(id, d)
+		} else if !g.off[id] {
+			return d.elsewhere()
+		}
 	}
 	return &g.ch[id]
 }
 
-// awayChars is what "as long as this isn't on the battlefield" makes of a card.
+// size works out the power and toughness of a card whose own ability defines
+// them, which it has in every zone (rule 604.3).
+func (g *Game) size(id int, d *CardDef) {
+	if g.sized == nil {
+		g.sized = map[int]bool{}
+	}
+	g.sized[id] = true // first, as what it counts may look at it
+	g.alter(id)
+	for _, s := range d.sizes {
+		l := live{s, rctx{src: g.ref(id), you: g.S.Cards[id].Ctrl, def: s.Def}, 0, id}
+		if !g.staticOn(&l.rc, s.P) {
+			continue
+		}
+		if v, ok := s.P["SetPower"]; ok {
+			n := g.amountFor(&l, v, id)
+			g.ch[id].P, g.ch[id].BP = n, n
+		}
+		if v, ok := s.P["SetToughness"]; ok {
+			n := g.amountFor(&l, v, id)
+			g.ch[id].T, g.ch[id].BT = n, n
+		}
+	}
+}
+
+// awayChars is what "as long as this isn't on the battlefield" makes of a card,
+// or an ability that gives it more types wherever it is.
 func (d *CardDef) awayChars() *Chars {
 	for _, s := range d.Statics {
+		if s.P.is("CharacteristicDefining") && !s.P.has("IsPresent") && !s.P.has("Condition") && !strings.Contains(s.P["AddType"], "Type") {
+			c := d.base
+			if c.Types = union(c.Types, names(s.P["AddType"])); s.P.is("AddAllCreatureTypes") {
+				c.KW |= Changeling
+			}
+			if s.P.has("AddType") || c.KW != d.base.KW {
+				return &c
+			}
+		}
 		if s.P["ExcludeZone"] != "Battlefield" {
 			continue
 		}
@@ -244,6 +282,8 @@ func (g *Game) recompute() {
 	g.fresh = true // so that filters used below read the partial result
 	g.live = g.live[:0]
 	clear(g.off)
+	clear(g.sized)
+	defer func() { clear(g.sized) }() // what was asked for underway may have come too early
 	for _, id := range s.Field {
 		c := &s.Cards[id]
 		d := g.def(id)

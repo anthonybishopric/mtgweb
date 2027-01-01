@@ -204,6 +204,7 @@ type CardDef struct {
 
 	typeSet map[string]bool
 	base    Chars  // characteristics before anything changes them
+	sizes   []*Static // those that define its power and toughness, which it has in every zone
 	away    *Chars // and those it has everywhere but on the battlefield, if they differ
 	subs    map[string]*Ability
 	trigs   map[string]*Trigger
@@ -576,7 +577,12 @@ func (d *CardDef) finish(l lines) {
 		}
 	}
 	d.base = d.baseChars()
-	d.away = d.awayChars()
+	d.away, d.sizes = d.awayChars(), nil
+	for _, s := range d.Statics {
+		if z := s.P["EffectZone"]; s.P.is("CharacteristicDefining") && (s.P.has("SetPower") || s.P.has("SetToughness")) && (z == "" || z == "All") && !s.P.has("ExcludeZone") {
+			d.sizes = append(d.sizes, s)
+		}
+	}
 }
 
 func (d *CardDef) addBasicLandMana(abil *[]string) {

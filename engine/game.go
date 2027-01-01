@@ -83,6 +83,7 @@ type Game struct {
 	ch       []Chars      // computed characteristics of permanents, valid while fresh
 	live     []live       // static abilities that are working, likewise
 	off      map[int]bool // cards off the battlefield whose characteristics are in ch
+	sized    map[int]bool // those among them that have had the size that they define for themselves worked out
 	fresh    bool
 	batch    []Event         // events of this effect, for triggers that look at them together
 	leaving  []Ref           // permanents leaving at the same time, which see each other go
