@@ -104,6 +104,19 @@ func (x lineTest) fill(d *CardDef, line string) string {
 			l := strings.Split(w[1], "")
 			slices.SortFunc(l, func(a, b string) int { return strings.Index("WUBRGC", a) - strings.Index("WUBRGC", b) })
 			return "{" + strings.Join(l, "}/{") + "}"
+		case "land":
+			return basics[w[1]]
+		case "letter":
+			for l, c := range colors {
+				if c == w[1] {
+					return l
+				}
+			}
+		case "not": // another colour
+			if w[1] == "blue" {
+				return "green"
+			}
+			return "blue"
 		case "title":
 			for i := range w {
 				w[i] = strings.ToUpper(w[i][:1]) + w[i][1:]
