@@ -10338,3 +10338,76 @@ Simian Sling; me field Simian Sling; foe field Hill Giant; clash; foe life 19
 Oracle's Restoration; me field Hill Giant; do > Hill; Hill Giant is 4/4; me hand 1; me life 21
 Hand of Emrakul; me field Hand of Emrakul; foe field Forest*2; attack; foe life 13; foe field Forest 1
 Ormos, Archive Keeper; me field Ormos, Archive Keeper; me hand Shock*2 + Forest*2; cannot {1}{U}{U}
+Najal, the Storm Runner; me field Najal, the Storm Runner; me hand Lava Axe; attack ~ Yes; do Lava > Bob ~ Bob; foe life 5
+Scholarship Sponsor; foe field Forest*3; me field Forest; me lib Plains*3; do ~ Plains ~ Plains; me field Plains 2; Plains tapped
+Ancestral Blade; do; me tokens 1; Soldier Token is 2/2
+Extruder; me field Ornithopter + Hill Giant; me hand Extruder; do; do acrifice > Hill ~ Ornithopter; Hill Giant is 4/4; to foe main; to main ~ No; me grave Extruder
+Miasmic Mummy; me hand Miasmic Mummy + Shock; foe hand Shock*2; do; me grave Shock; foe hand 1
+Peema Aether-Seer; me field Craw Wurm; me hand Peema Aether-Seer; do; do Pay > Craw; do Pay > Craw; cannot Pay
+Chandra's Pyreling; me field Chandra's Pyreling; me hand Shock; do Shock > Bob; Chandra's Pyreling is 2/3; Chandra's Pyreling has Double Strike
+Taste of Death; me field Hill Giant*4; foe field Soul Warden; do; me tokens 3; foe grave Soul Warden; me field Hill Giant 1
+Words of Waste; me field Words of Waste; me hand Divination; foe hand Shock*2; do {1}; do Divination; foe hand 1; me hand 1
+Peer Past the Veil; me hand Peer Past the Veil + Shock + Forest + Hill Giant; do; me hand 3
+Gustha's Scepter; me field Gustha's Scepter; me hand Shock; do Exile ~ Shock; me exile Shock; to foe main; to main; do Return ~ Shock; me hand Shock
+Gustha's Scepter; me field Gustha's Scepter; me hand Shock + Disenchant; do Exile ~ Shock; do Disenchant > Gustha; me grave Shock
+Gaea's Herald; me field Gaea's Herald; me hand Counterspell; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Counterspell > Hill; foe field Hill Giant
+Skyfire Phoenix; me grave Skyfire Phoenix; me commander Isamaru, Hound of Konda; do Isamaru; me field Skyfire Phoenix
+Infernal Offering; me field Hill Giant; foe field Soul Warden; me grave Serra Angel; do ~ Serra ~ Soul; me field Serra Angel; me hand 2; foe hand 2; foe field Soul Warden
+Pest Summoning; me hand Pest Summoning + Murder; do Pest; me tokens 2; do Murder > Pest; me life 21
+Water Wings; me field Soul Warden; do > Soul; Soul Warden is 4/4; Soul Warden has Flying; Soul Warden has Hexproof
+Tempered in Solitude; me field Tempered in Solitude + Hill Giant; me lib Shock; attack; do Shock > Bob; foe life 15
+Tempered in Solitude; me field Tempered in Solitude + Hill Giant*2; me lib Shock; attack; me exile Shock 0
+Stalactite Stalker; me field Stalactite Stalker + Evolving Wilds; foe field Hill Giant; do Evolving; to end; Stalactite Stalker is 2/2; rich; do {2}{B} > Hill; Hill Giant is 1/1
+Aether Membrane; me field Aether Membrane; foe field Serra Angel; to foe main; clash; to foe main2; foe hand Serra Angel
+Bonecaller Cleric; me field Bonecaller Cleric; me grave Hill Giant; do {3}{B} > Hill; me field Hill Giant; me grave Bonecaller Cleric
+Pyromancer Ascension; me field Pyromancer Ascension; me hand Shock*4; do Shock > Bob; Pyromancer Ascension counters QUEST 0; do Shock > Bob ~ Yes; do Shock > Bob ~ Yes; Pyromancer Ascension counters QUEST 2; foe life 14; do Shock > Bob ~ Yes ~ Bob; foe life 10
+Popular Egotist; me field Popular Egotist + Soul Warden; do {1}{B} ~ Soul ~ Bob; foe life 19; me life 21; Popular Egotist has Indestructible; Popular Egotist tapped
+Kalonian Twingrove; me field Forest*3; do; Kalonian Twingrove is 3/3; Treefolk Warrior Token is 3/3
+Cephalopod Sentry; me field Cephalopod Sentry + Bonesplitter; Cephalopod Sentry is 2/5
+Myr Custodian; do; me field Myr Custodian
+Anticognition; me hand Anticognition; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Anticognition > Hill ~ Yes; foe field Hill Giant
+Anticognition; me hand Anticognition; foe hand Hill Giant; foe grave Forest*8; to foe upkeep; to foe main; rich; foe push Hill; wait; do Anticognition > Hill ~ Yes; foe grave Hill Giant
+Faith's Fetters; foe field Prodigal Sorcerer; do > Prodigal; me life 24; to foe main; rich; attack; me life 24
+Rosnakht, Heir of Rohgahh; me field Rosnakht, Heir of Rohgahh; me hand Giant Growth; do Giant > Rosnakht; me tokens 1; Rosnakht, Heir of Rohgahh is 3/4
+Caparocti Sunborn; me field Caparocti Sunborn + Soul Warden + Bonesplitter; me lib Shock; attack ~ Yes ~ Soul ~ Bone ~ Cast ~ Bob; Soul Warden tapped
+Glorious Decay; foe field Serra Angel + Hill Giant; do > flying > Serra; foe grave Serra Angel
+Glorious Decay; foe grave Shock; do > raveyard > Shock; foe exile Shock; me hand 1
+Gelatinous Cube; foe field Hill Giant; me hand Gelatinous Cube + Murder; do Gelatinous ~ Hill; foe exile Hill Giant; do {X}{B} > 4 > Hill; foe grave Hill Giant; do Murder > Gelatinous; foe field Hill Giant 0
+Firemind's Foresight; me lib Shock + Counterspell + Fiery Annihilation + Fire Covenant; do ~ Shock ~ Counterspell ~ Covenant; me hand Shock; me hand Counterspell
+Curse of the Bloody Tome; do > Bob; to foe main; foe grave Darksteel Relic 2
+Mortuary; me field Mortuary + Hill Giant; me hand Murder; do Murder > Hill; me grave Hill Giant 0; me lib 16
+Cataclysm; me field Hill Giant*2 + Forest*2 + Bonesplitter; foe field Serra Angel + Soul Warden; do ~ Serra; me field Hill Giant 1; me field Forest 1; me field Bonesplitter; foe field Serra Angel; foe grave Soul Warden
+Sphinx Summoner; me lib Ornithopter; do ~ Yes ~ Ornithopter; me hand Ornithopter
+Smash to Smithereens; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter; foe life 17
+Ryan Sinclair; me field Ryan Sinclair; me lib Shock + Forest; attack ~ Shock ~ Lava ~ Bob; foe life 16; me grave Shock
+Ryan Sinclair; me field Ryan Sinclair; me lib Lava Axe + Forest; attack ~ Shock ~ Lava ~ Bob; foe life 18; me lib 17
+Truefire Captain; me field Truefire Captain + Soul Warden; me hand Shock; attack ~ Soul; Soul Warden is 2/2; do Shock > Truefire ~ Bob; foe life 12
+Barge In; me field Hill Giant*2; to combat; attack; foe life 14
+Frenzied Gorespawn; me field Hill Giant; foe field Soul Warden; do ~ Soul; to foe main; attack; Soul Warden tapped
+Burn from Within; foe field Darksteel Myr; do > 2 > Darksteel; foe exile Darksteel Myr
+Blunt the Assault; me field Hill Giant; foe field Hill Giant; do; me life 22; attack; foe life 20
+Wilderland Scrounger; me field Wilderland Scrounger + Craw Wurm; attack; Wilderland Scrounger is 4/7; Craw Wurm is 7/5; foe life 9
+Runehorn Hellkite; me grave Runehorn Hellkite; me hand Shock; foe hand Shock; do {5}{R}; me hand 7; foe hand 7; me exile Runehorn Hellkite; me grave Shock
+Burning Prophet; me field Burning Prophet; me hand Shock; do Shock > Bob; Burning Prophet is 2/3
+Rosheen Meanderer; poor; me field Rosheen Meanderer + Mountain; me hand Blaze + Mobile Homestead; do Blaze > 4 > Bob; foe life 16
+Rosheen Meanderer; poor; me field Rosheen Meanderer; me hand Mobile Homestead; cannot Mobile
+Vraska's Contempt; foe field Hill Giant; do > Hill; foe exile Hill Giant; me life 22
+Soul-Scar Mage; me field Soul-Scar Mage; me hand Shock; foe field Hill Giant; do Shock > Hill; Hill Giant is 1/1; Hill Giant damage 0; Soul-Scar Mage is 2/3
+Spell Crumple; me hand Spell Crumple; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Spell > Lava; me life 20; foe grave Lava Axe 0; me grave Spell Crumple 0
+Logic Knot; me hand Logic Knot; me grave Forest*3; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Logic > 3 > Lava ~ No; me life 20
+Wicked Wolf; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears; Wicked Wolf damage 2
+Scattering Stroke; me hand Scattering Stroke; me lib Hill Giant; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Scattering > Lava; foe grave Lava Axe
+Knowledge Exploitation; foe lib Lava Axe; do > Bob ~ Lava ~ Yes ~ Bob; foe life 15; foe grave Lava Axe
+Voldaren Thrillseeker; me field Hill Giant; do ~ Hill; Hill Giant is 5/5; do {1} > Bob; foe life 15; me grave Hill Giant
+Aether Adept; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Infested Thrinax; me field Hill Giant; me hand Infested Thrinax + Murder; do Infested; do Murder > Hill; me tokens 3
+Mica, Reader of Ruins; me field Mica, Reader of Ruins + Bonesplitter; me hand Shock; do Shock > Bob ~ Yes ~ Bonesplitter ~ Bob; foe life 16; me grave Bonesplitter
+Fruit of the First Tree; me field Serra Angel; me hand Fruit of the First Tree + Murder; do Fruit > Serra; do Murder > Serra; me life 24; me hand 4
+Jirina Kudro; me commander Jirina Kudro; do Jirina; me tokens 1; Human Token is 3/1
+Havoc Jester; me field Havoc Jester + Mogg Fanatic; do acrifice > Bob ~ Bob; foe life 18
+Echoing Courage; me field Hill Giant*2 + Soul Warden; do > Hill; attack; foe life 9
+Edgewall Innkeeper; me field Edgewall Innkeeper; me hand Bonecrusher Giant + Hill Giant; do Bonecrusher; me hand 2; do Hill; me hand 1
+Emptiness; me grave Grizzly Bears; foe field Hill Giant; do ~ Grizzly ~ Hill; me field Emptiness
+Mutant's Prey; me field Hill Giant; foe field Grizzly Bears; cannot Mutant's Prey
+Mutant's Prey; me field Herald of Ilharg; me hand Grizzly Bears + Mutant's Prey; foe field Hill Giant; do Grizzly; do Mutant > Herald > Hill; foe grave Hill Giant
+Wretched Confluence; me grave Hill Giant; foe field Grizzly Bears; do > draws > Ann > gets > Grizzly > Return > Hill; me hand 2; me life 19; foe grave Grizzly Bears
