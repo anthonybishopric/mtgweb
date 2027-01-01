@@ -11239,3 +11239,78 @@ Brood Keeper; me field Brood Keeper; me hand Holy Strength; do Holy > Brood; me 
 Bramble Elemental; me field Bramble Elemental; me hand Holy Strength; do Holy > Bramble; me tokens 2
 Siona, Captain of the Pyleas; me field Siona, Captain of the Pyleas; me hand Holy Strength; do Holy > Siona; me tokens 1
 Metamorphic Alteration; foe field Serra Angel; me field Soul Warden; me hand Metamorphic Alteration + Natural State; do Metamorphic > Serra ~ Soul; do Natural > Metamorphic; Serra Angel is 4/4
+Resistance Reunited; me field Hill Giant + Soul Warden + Bonesplitter; me hand Resistance Reunited; do Equip > Hill; do Resistance > Soul; Hill Giant has Indestructible; Soul Warden is 3/3; Soul Warden lacks Indestructible
+Jace, the Living Guildpact; me field Jace, the Living Guildpact; me lib Shock + Forest; do [+1] ~ Shock; me grave Shock; me lib 16
+Jace, the Living Guildpact; me field Jace, the Living Guildpact; foe field Bonesplitter; do [−3] > Bonesplitter; foe hand Bonesplitter
+Glimmerpoint Stag; foe field Gilded Lotus; do ~ Gilded; foe exile Gilded Lotus; to end; foe field Gilded Lotus
+Illness in the Ranks; me field Illness in the Ranks + Hill Giant; me hand Raise the Alarm + Goblin Wizardry; do Raise; me tokens 0; Hill Giant is 3/3
+Gust of Wind; poor; me field Ornithopter + Island*2; foe field Hill Giant; do > Hill; foe hand Hill Giant; me hand 1
+Skyclave Shade; do > Yes; Skyclave Shade is 5/3
+Skyclave Shade; me grave Skyclave Shade; me hand Forest; cannot Skyclave; do Forest; do Skyclave > No; me field Skyclave Shade
+Chandra Ablaze; me field Chandra Ablaze; me hand Shock; do [+1] > Bob ~ Shock; foe life 16
+Chandra Ablaze; me field Chandra Ablaze; me hand Shock; foe hand Forest*5; do [−2]; me hand 3; foe hand 3
+Immortal Coil; me field Immortal Coil; me grave Forest*6; do {T} ~ Forest ~ Forest; me hand 1; me life 20
+Immortal Coil; me field Immortal Coil; me grave Forest*6; me hand Shock; do Shock > Ann; me life 20
+Immortal Coil; me grave Forest; me field Immortal Coil + Forest; foe field Hill Giant; to foe main; attack; foe won
+Greatbow Doyen; me field Greatbow Doyen + Norwood Archers; foe field Craw Wurm; Norwood Archers is 4/4
+Niambi, Esteemed Speaker; me field Hill Giant; do ~ Hill ~ Yes; me hand Hill Giant; me life 24
+Niambi, Esteemed Speaker; me field Niambi, Esteemed Speaker; me hand Kestia, the Cultivator; do {1}{W}{U} ~ Kestia; me hand 2
+Avacyn, Guardian Angel; me field Avacyn, Guardian Angel + Hill Giant; me hand Shock*2; do {1}{W} > Hill ~ red; do Shock > Hill; Hill Giant damage 0
+Avacyn, Guardian Angel; me field Avacyn, Guardian Angel; me hand Shock*2; do {5}{W}{W} > Ann ~ red; do Shock > Ann; me life 20
+Roots of Wisdom; me lib Forest + Shock*2; do ~ Forest; me hand Forest
+Roots of Wisdom; me lib Shock*3; do; me hand 1; me grave Shock 3
+Gideon's Avenger; me field Gideon's Avenger; foe field Hill Giant; me hand Downpour; do Downpour > Hill; Gideon's Avenger is 3/3
+Gluttonous Troll; do; me tokens 1; do {1}{G} ~ Food; Gluttonous Troll is 5/5
+Magmatic Channeler; me field Magmatic Channeler; me grave Shock*4; me hand Forest; me lib Divination + Hill Giant; Magmatic Channeler is 4/4; do {T} ~ Forest ~ Divination; do Divination; me hand 2
+Feast of Blood; foe field Hill Giant; cannot Feast
+Feast of Blood; foe field Hill Giant; me field Vampire Nighthawk*2; do > Hill; foe grave Hill Giant; me life 24
+Land Grant; poor; me lib Forest; me hand Land Grant + Shock; do Land ~ Forest; me hand Forest
+Land Grant; poor; me lib Forest; me hand Land Grant + Mountain; cannot Land
+Frilled Deathspitter; me field Frilled Deathspitter; me hand Shock; do Shock > Frilled ~ Bob; foe life 18
+Mirkwood Elk; me grave Llanowar Elves; do ~ Llanowar; me hand Llanowar Elves; me life 21
+Damia, Sage of Stone; me field Damia, Sage of Stone; to foe main; to main; me hand 7
+Orca, Siege Demon; me field Orca, Siege Demon + Soul Warden; me hand Murder*2; do Murder > Soul; Orca, Siege Demon is 6/6; do Murder > Orca ~ Bob ~ 6; foe life 14
+Embermaw Hellion; me field Embermaw Hellion; me hand Shock; do Shock > Bob; foe life 17
+Unhallowed Pact; foe field Hill Giant; me hand Unhallowed Pact + Murder; do Unhallowed > Hill; do Murder > Hill; me field Hill Giant
+Adventure Awaits; me lib Hill Giant; do ~ Hill; me hand Hill Giant; me lib 15
+Adventure Awaits; do; me hand 1; me lib 14
+Light of Judgment; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Basri's Acolyte; me field Hill Giant + Soul Warden; do ~ Hill ~ Soul; Hill Giant is 4/4; Soul Warden is 2/2
+Oviya Pashiri, Sage Lifecrafter; me field Oviya Pashiri, Sage Lifecrafter + Hill Giant; do {4}{G}; me tokens 1; Construct Token is 2/2
+Practiced Scrollsmith; me grave Shock; do ~ Shock; me exile Shock; do Shock > Bob; foe life 18
+Slum Reaper; me field Soul Warden; foe field Hill Giant; do ~ Soul; me grave Soul Warden; foe grave Hill Giant; me field Slum Reaper
+Cryoshatter; foe field Hill Giant; me hand Cryoshatter + Shock; do Cryoshatter > Hill; Hill Giant is -2/3; do Shock > Hill; foe grave Hill Giant
+Goatnap; foe field Hill Giant; do > Hill; attack; foe life 17
+Goatnap; foe field Avian Changeling; do > Avian; Avian Changeling is 5/2
+Delaying Shield; me field Delaying Shield; me hand Shock; do Shock > Ann; me life 20; Delaying Shield counters DELAY 2; to foe main; to main ~ No; me life 18; Delaying Shield counters DELAY 0
+Ravaging Blaze; me grave Shock*2; foe field Hill Giant; do > 3 > Hill; foe grave Hill Giant; foe life 17
+Ravaging Blaze; foe field Hill Giant; do > 3 > Hill; foe grave Hill Giant; foe life 20
+Sonar Strike; me field Vampire Bats; foe field Hill Giant; me hand Sonar Strike + Downpour; cannot Sonar; do Downpour > Hill; do Sonar > Hill; foe grave Hill Giant; me life 23
+Bond of Agony; do > 4; me life 16; foe life 16
+Cantankerous Keepers; poor; me field Llanowar Elves*2 + Forest*4; me lib Elvish Visionary + Shock + Elvish Visionary + Forest; do; me hand Elvish Visionary 2; me grave Shock
+Elspeth, Sun's Nemesis; me field Elspeth, Sun's Nemesis + Hill Giant; do [−1] > Hill; Hill Giant is 5/4
+Elspeth, Sun's Nemesis; me grave Elspeth, Sun's Nemesis + Forest*4; do ~ Forest ~ Forest ~ Forest ~ Forest; do [−2]; me tokens 2; me exile Forest 4; Elspeth, Sun's Nemesis counters LOYALTY 3
+Blight Herder; foe grave Shock*2; me hand Blight Herder + Tormod's Crypt; do Tormod; do {T} > Bob; do Blight ~ Yes ~ Shock ~ Shock; foe grave Shock 2; me tokens 3
+Heartless Pillage; me field Soul Warden; foe hand Shock*3; attack; do > Bob; foe hand 1; me tokens 1
+Feeling of Dread; foe field Hill Giant*2; do > Hill & Hill; Hill Giant tapped; do Feeling; me exile Feeling of Dread
+Harmonious Archon; me field Craw Wurm; do; me tokens 2; Craw Wurm is 3/3; Human Token is 3/3; Harmonious Archon is 4/5
+Sculpted Sunburst; me field Hill Giant + Craw Wurm; foe field Grizzly Bears + Serra Angel; do ~ Hill ~ Grizzly; me exile Craw Wurm; foe exile Serra Angel; me field Hill Giant; foe field Grizzly Bears
+Heart of Kiran; me field Heart of Kiran + Jace Beleren; do Heart ~ Jace; Jace Beleren counters LOYALTY 2; Heart of Kiran is Creature
+Harmonious Grovestrider; me field Harmonious Grovestrider + Forest*4; Harmonious Grovestrider is 4/4
+Tattered Mummy; me field Tattered Mummy; me hand Murder; do Murder > Tattered; foe life 18
+Pennon Blade; me field Pennon Blade + Hill Giant + Soul Warden; do Equip > Hill; Hill Giant is 5/5
+Priest of the Haunted Edge; me field Priest of the Haunted Edge + Snow-Covered Swamp*3; foe field Hill Giant; do {T} > Hill; foe grave Hill Giant
+Sanctuary Blade; me field Sanctuary Blade + Hill Giant; me hand Shock; do Equip > Hill ~ black; Hill Giant is 5/3; do Shock > Hill; Hill Giant damage 2
+Syr Carah, the Bold; me field Syr Carah, the Bold; me lib Shock; do {T} > Bob; foe life 19; do Shock > Bob; foe life 17
+Seven of Nine, Tertiary Adjunct; me field Seven of Nine, Tertiary Adjunct + Ornithopter; me hand Shock; do {T} ~ Shock ~ Ornithopter; me grave Shock; Ornithopter counters CHARGE 2
+Demonmail Hauberk; me field Demonmail Hauberk + Hill Giant + Soul Warden; do Equip > Hill ~ Soul; Hill Giant is 7/5; me grave Soul Warden
+Windbrisk Raptor; me field Windbrisk Raptor + Hill Giant; attack; foe life 12; me life 28
+Vault 13: Dweller's Journey; me field Hill Giant; foe field Serra Angel; do ~ Hill ~ Serra; me exile Hill Giant; foe exile Serra Angel; to foe main; to main; me life 22
+Act of Authority; foe field Bonesplitter; do ~ Yes ~ Bonesplitter; foe exile Bonesplitter
+Act of Authority; me field Act of Authority; foe field Bonesplitter; to foe main; to main ~ Yes ~ Bonesplitter; foe exile Bonesplitter; foe field Act of Authority
+Thran Quarry; me field Thran Quarry; to end; me grave Thran Quarry
+Renowned Weaponsmith; me field Renowned Weaponsmith; me lib Vial of Dragonfire; do {U} ~ Vial; me hand Vial of Dragonfire
+Dark Intimations; foe field Hill Giant; foe hand Shock; me grave Serra Angel; do ~ Serra ~ Hill ~ Shock; foe grave Hill Giant; foe grave Shock; me hand 2
+Lo and Li, Twin Tutors; me lib Accumulate Wisdom; do ~ Accumulate; me hand Accumulate Wisdom
+Heirloom Auntie; me field Soul Warden; me hand Heirloom Auntie + Murder; do Heirloom; Heirloom Auntie is 2/2; do Murder > Soul; Heirloom Auntie is 3/3
+Mold Adder; me field Mold Adder; foe hand Divination; to foe upkeep; to foe main; rich; foe push Divination ~ Yes; Mold Adder is 1/1
