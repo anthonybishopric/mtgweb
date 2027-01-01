@@ -1521,11 +1521,17 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 		}
 	}
 	g.touch()
-	arrival := Event{Mode: "ChangesZone", Card: refp(g.ref(id)), Player: ctrl, From: from, To: Battlefield}
-	if g.arrivals != nil {
-		*g.arrivals = append(*g.arrivals, arrival)
-	} else {
-		g.fire(arrival)
+	events := []Event{{Mode: "ChangesZone", Card: refp(g.ref(id)), Player: ctrl, From: from, To: Battlefield}}
+	if to := s.Cards[id].Att; to != nil {
+		r := *to
+		events = append([]Event{{Mode: "Attached", Card: refp(g.ref(id)), Source: refp(g.ref(id)), Target: &r, Player: ctrl}}, events...)
+	}
+	for _, e := range events {
+		if g.arrivals != nil {
+			*g.arrivals = append(*g.arrivals, e)
+		} else {
+			g.fire(e)
+		}
 	}
 	if c := &s.Cards[id]; g.def(id).Is("Room") && from == StackZone && c.Zone == Battlefield {
 		c.mark(ternary(c.Side == 1, "door2", "door1"), true)

@@ -11164,3 +11164,78 @@ Jace's Projection; me field Jace's Projection + Jace Beleren; me hand Divination
 Rakdos's Return; foe hand Shock*3; do > 2 > Bob; foe life 18; foe hand 1
 Phantom Nishoba; me hand Phantom Nishoba + Shock; do Phantom; Phantom Nishoba is 7/7; do Shock > Phantom; Phantom Nishoba is 6/6; Phantom Nishoba damage 0
 Urabrask's Forge; me field Urabrask's Forge; to combat; me tokens 1; attack; foe life 19; to end; me tokens 0; to foe main; to combat; attack; foe life 17
+Retro-Mutation; foe field Serra Angel; do > Serra; Serra Angel is 0/1; Serra Angel is Turtle; Serra Angel lacks Flying; to foe main; attack; me life 20
+Bark of Doran; me field Bark of Doran + Wall of Omens + Hill Giant; do Equip > Hill; attack; foe life 16; Hill Giant is 3/4
+Obliterating Bolt; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Shu Yun, the Silent Tempest; me field Shu Yun, the Silent Tempest; me hand Shock; do Shock > Bob ~ Shu ~ Yes; Shu Yun, the Silent Tempest is 4/3; Shu Yun, the Silent Tempest has Double Strike
+Tezzeret, Agent of Bolas; me field Tezzeret, Agent of Bolas + Darksteel Relic; do [−1] > Relic; Darksteel Relic is 5/5; Darksteel Relic is Artifact
+Tezzeret, Agent of Bolas; me field Tezzeret, Agent of Bolas; me lib Bonesplitter; do [+1] ~ Bonesplitter; me hand Bonesplitter
+Tezzeret, Agent of Bolas; me field Tezzeret, Agent of Bolas + Ornithopter + Bonesplitter; do [+1]; to foe main; to main; do [−4] > Bob; foe life 16; me life 24
+Seraphic Greatsword; me field Seraphic Greatsword + Hill Giant; do Equip > Hill; attack; me tokens 1; foe life 11
+Fall from Favor; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; me hand 2
+Incinerate; do > Bob; foe life 17
+Chandra Nalaar; me field Chandra Nalaar; foe field Hill Giant; do [−X] > 3 > Hill; foe grave Hill Giant; Chandra Nalaar counters LOYALTY 3
+Amarant Coral; me field Amarant Coral; attack; foe life 15
+Invade the City; me grave Shock*3; do; me tokens 1; Zombie Army Token is 3/3
+Essence Pulse; foe field Grizzly Bears + Hill Giant; do; me life 22; foe grave Grizzly Bears; Hill Giant is 1/1
+Wing Shards; foe field Hill Giant; me hand Wing Shards + Shock; to foe main; rich; to foe combat ~ Hill; me life 20
+Instruments of War; me field Hill Giant + Soul Warden; do ~ Giant; Hill Giant is 4/4; Soul Warden is 1/1
+A Little Chat; me field Soul Warden; me lib Shock + Forest; do > Yes ~ Soul ~ Shock; me hand 2; me grave Soul Warden
+Enigma Drake; me field Enigma Drake; me grave Shock*2 + Forest; Enigma Drake is 2/4
+Parcel Myr; me field Parcel Myr; Parcel Myr is Clue; do {2}; me hand 1; me grave Parcel Myr
+Boing!; foe field Hill Giant; do > Hill; foe hand Hill Giant
+Fatal Frenzy; me field Hill Giant; do > Hill; Hill Giant is 6/3; attack; foe life 14; to end; me grave Hill Giant
+Monument to Perfection; me field Monument to Perfection; me lib Forest; do {3}, {T} ~ Forest; me hand Forest; cannot {3}:
+Chimeric Mass; me hand Chimeric Mass + Giant Growth; do > 3; do {1}; Chimeric Mass is 3/3; do Giant > Chimeric; Chimeric Mass is 6/6
+Phthisis; foe field Craw Wurm; do > Craw; foe life 10; foe grave Craw Wurm
+Genemorph Imago; me field Genemorph Imago + Soul Warden; me hand Forest; do Forest ~ Soul; Soul Warden is 3/3
+Genemorph Imago; me field Genemorph Imago + Soul Warden + Forest*5; me hand Forest; do Forest ~ Soul; Soul Warden is 6/6
+Femeref Enchantress; me field Femeref Enchantress; foe field High Noon; me hand Natural State; do Natural > High; me hand 1
+Blink; foe field Hill Giant; do ~ Hill; foe field Hill Giant 0; foe tokens 1; to foe main; to main; me tokens 1; Alien Angel Token is 2/2
+Brambleguard Veteran; me field Brambleguard Veteran; me hand Hill Giant; do Hill; Brambleguard Veteran is 4/5; Brambleguard Veteran has Vigilance
+Smelting Vat; me field Smelting Vat + Gilded Lotus; me lib Bonesplitter + Short Sword; do {1} ~ Gilded ~ Bonesplitter ~ Short; me field Bonesplitter; me field Short Sword
+Twilight's Call; me grave Hill Giant; foe grave Serra Angel; do; me field Hill Giant; foe field Serra Angel
+Return Triumphant; me grave Grizzly Bears; do > Grizzly; me field Grizzly Bears; me tokens 1; to foe main; to main; attack; Grizzly Bears is 3/3
+Xantid Swarm; me field Xantid Swarm; attack; foe life 20
+Seize the Storm; me hand Seize the Storm; me grave Shock*2; do; me tokens 1; Elemental Token is 3/3; do Seize; me tokens 2; Elemental Token is 3/3
+Emblem of the Warmind; me field Hill Giant; me hand Emblem of the Warmind + Craw Wurm; do Emblem > Hill; do Craw; Craw Wurm has Haste
+Aegis of the Legion; me field Aegis of the Legion + Hill Giant + Soul Warden; do Equip > Hill; attack ~ Soul; Soul Warden is 2/2; Soul Warden counters SHIELD 1
+Harsh Annotation; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe tokens 1
+Contested War Zone; me field Contested War Zone; foe field Hill Giant; to foe main; attack; foe field Contested War Zone
+Elvish Vanguard; me field Elvish Vanguard; me hand Llanowar Elves; do Llanowar; Elvish Vanguard is 2/2
+Buzzard-Wasp Colony; me field Bonesplitter; do ~ Yes ~ Bonesplitter; me hand 1; me grave Bonesplitter
+Buzzard-Wasp Colony; me field Buzzard-Wasp Colony + Hill Giant; me hand Burst of Strength + Murder; do Burst > Hill; do Murder > Hill; Buzzard-Wasp Colony is 3/3
+Memory's Journey; foe grave Shock*3; do > Bob > Shock & Shock & Shock; foe grave 0; foe lib 18
+Summon Undead; me lib Serra Angel; do ~ Yes ~ Serra; me field Serra Angel
+Metamorphic Alteration; foe field Serra Angel; me field Soul Warden; do > Serra ~ Soul; Serra Angel is 1/1; Serra Angel lacks Flying
+Frilled Sparkshooter; me hand Frilled Sparkshooter + Shock; do Shock > Bob; do Frilled; Frilled Sparkshooter is 4/4
+Monoxa, Midway Manager; me field Monoxa, Midway Manager; do {6}; Monoxa, Midway Manager is 3/3
+Magus of the Future; me field Magus of the Future; me lib Shock; do Shock > Bob; foe life 18
+Warbeast of Gorgoroth; me field Warbeast of Gorgoroth + Craw Wurm; me hand Murder*2; do Murder > Craw; Orc Army Token is 2/2; do Murder > Warbeast; Orc Army Token is 4/4
+March of the Machines; me field March of the Machines + Gilded Lotus + Darksteel Citadel; Gilded Lotus is 5/5; me grave Darksteel Citadel
+Ashes to Ashes; foe field Hill Giant + Serra Angel; do > Hill & Serra; foe exile Hill Giant; foe exile Serra Angel; me life 15
+Predator's Rapport; me field Craw Wurm; do > Craw; me life 30
+Cut Short; foe field Hill Giant; me hand Cut Short + Downpour; cannot Cut; do Downpour > Hill; do Cut > Hill; foe grave Hill Giant
+Rosheen, Roaring Prophet; me lib Fireball + Shock; do ~ Fireball; me hand Fireball; me grave Shock
+Exit Specialist; me field Exit Specialist; foe field Hill Giant; clash; foe life 18
+Exit Specialist; foe field Hill Giant; do (face down); rich; do Turn ~ Hill; foe hand Hill Giant
+Sally Sparrow; me field Sally Sparrow + Soul Warden; me hand Murder; do Murder > Soul; me tokens 1
+Heartfire Immolator; me field Heartfire Immolator; foe field Grizzly Bears; do {R} > Grizzly; foe grave Grizzly Bears
+Galuf's Final Act; me field Hill Giant + Soul Warden; me hand Galuf's Final Act + Murder; do Galuf > Hill; do Murder > Hill ~ Soul; Soul Warden is 5/5
+Siani, Eye of the Storm; me field Siani, Eye of the Storm; me lib Shock; attack ~ Shock; foe life 17
+Citanul Flute; me field Citanul Flute; me lib Hill Giant; do {X} > 4 ~ Hill; me hand Hill Giant
+Thranduil's Decree; me hand Thranduil's Decree; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Thranduil > Hill; foe exile Hill Giant; to main; do Hill; me field Hill Giant
+Arms Dealer; me field Arms Dealer; foe field Hill Giant; do {1}{R} > Hill ~ Arms; foe grave Hill Giant; me grave Arms Dealer
+Reptilian Recruiter; foe field Hill Giant; do ~ Hill; foe field Hill Giant
+Reptilian Recruiter; foe field Grizzly Bears; do ~ Grizzly; me field Grizzly Bears; attack; foe life 18
+Angel of Flight Alabaster; me field Angel of Flight Alabaster; me grave Dauntless Bodyguard + Drogskol Cavalry; to foe main; to main ~ Drogskol; me hand Drogskol Cavalry
+Saint Traft and Rem Karolus; me field Saint Traft and Rem Karolus; me hand Stoke the Flames; attack; me tokens 1; foe life 17; do Stoke > Bob; Saint Traft and Rem Karolus untapped
+Mirror-Mad Phantasm; me field Mirror-Mad Phantasm; do {1}{U}; me field Mirror-Mad Phantasm
+Nissa's Triumph; me lib Forest*3; do ~ Forest ~ Forest; me hand Forest 2
+Martyr for the Cause; me field Martyr for the Cause + Hill Giant; me hand Burst of Strength + Murder; do Burst > Hill; do Murder > Martyr ~ Hill; Hill Giant is 5/5
+Turtle-Duck; me field Turtle-Duck; do {3}; Turtle-Duck is 4/4; Turtle-Duck has Trample
+Jalira, Master Polymorphist; me field Jalira, Master Polymorphist + Soul Warden; me lib Serra Angel + Shock; do {2}{U} ~ Soul; me field Serra Angel; me grave Soul Warden
+Brood Keeper; me field Brood Keeper; me hand Holy Strength; do Holy > Brood; me tokens 1; Dragon Token is 2/2
+Bramble Elemental; me field Bramble Elemental; me hand Holy Strength; do Holy > Bramble; me tokens 2
+Siona, Captain of the Pyleas; me field Siona, Captain of the Pyleas; me hand Holy Strength; do Holy > Siona; me tokens 1
+Metamorphic Alteration; foe field Serra Angel; me field Soul Warden; me hand Metamorphic Alteration + Natural State; do Metamorphic > Serra ~ Soul; do Natural > Metamorphic; Serra Angel is 4/4
