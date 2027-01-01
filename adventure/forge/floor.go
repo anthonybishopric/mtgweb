@@ -669,3 +669,14 @@ func (v values) set(k string) []any {
 	}
 	return nil
 }
+
+// Goes is which way somebody walks through an entry. Forge says on which side of it one arrives.
+func (t *Thing) Goes() string {
+	switch t.Direction {
+	case "down":
+		return "up"
+	case "left", "right":
+		return t.Direction
+	}
+	return "down"
+}

@@ -30,6 +30,7 @@ func floors() {
 		Y    float64 `json:"y"`
 		W    float64 `json:"w"`
 		H    float64 `json:"h"`
+		Out  bool    `json:"out"`
 	}
 	type floor struct {
 		Map    string       `json:"map"`
@@ -56,7 +57,7 @@ func floors() {
 					todo = append(todo, t.To)
 				}
 				if t.Kind != "enemy" && !t.Hidden {
-					out.Things = append(out.Things, thing{t.ID, t.Kind, t.X, t.Y, t.W, t.H})
+					out.Things = append(out.Things, thing{t.ID, t.Kind, t.X, t.Y, t.W, t.H, t.Kind == "entry" && t.To == ""})
 				}
 			}
 			all = append(all, out)
@@ -104,6 +105,8 @@ func towns(p *forge.Plane) {
 			Y    float64     `json:"y"`
 			W    float64     `json:"w"`
 			H    float64     `json:"h"`
+			Out  bool        `json:"out"`
+			Goes string      `json:"goes"`
 			Sign *[2]float64 `json:"sign"`
 		}
 		in := struct {
@@ -127,7 +130,7 @@ func towns(p *forge.Plane) {
 			if t.Kind == "Rotating" {
 				t.Kind = "shop"
 			}
-			in.Things = append(in.Things, thing{t.ID, t.Kind, t.X, t.Y, t.W, t.H, t.Sign})
+			in.Things = append(in.Things, thing{t.ID, t.Kind, t.X, t.Y, t.W, t.H, t.To == "", t.Goes(), t.Sign})
 		}
 		b, err := json.Marshal(in)
 		if err != nil {
@@ -146,6 +149,8 @@ func towns(p *forge.Plane) {
 		signs, pieces = signs+got.Signs, pieces+got.Pieces
 		if *picture != "" && strings.Contains(s.Map, *picture) {
 			shot("floor-" + strings.TrimSuffix(path.Base(s.Map), ".tmx"))
+			js(`(()=>{const d=document.querySelector('#floors');d.scrollTo(Math.max(0,2*window.wayOut[0]-innerWidth/2+d.firstChild.offsetLeft),2*window.wayOut[1]-innerHeight/2)})()`)
+			shot("out-" + strings.TrimSuffix(path.Base(s.Map), ".tmx"))
 		}
 	}
 	fmt.Printf("%d towns, %d signs on walls, %d pieces of paths put together\n", len(seen), signs, pieces)
@@ -166,10 +171,23 @@ const drawTown = `async s => {
 		signs += at[2];
 		if (at[2] && Math.hypot(at[0] - t.x - t.w / 2, at[1] - t.y - t.h / 2) > 24) off.push('sign of ' + t.id + ' at ' + at);
 	}
+	// With some of the dark around it, into which the ways out lead.
+	const ways = f.exits(floor, s.things), whole = document.createElement('canvas'), w = whole.getContext('2d');
+	whole.width = floor.picture.width + 96; whole.height = floor.picture.height + 96;
+	w.fillStyle = '#0b0d12'; w.fillRect(0, 0, whole.width, whole.height); w.translate(48, 48); w.drawImage(floor.picture, 0, 0);
+	let gates = 0;
+	for (const t of s.things.filter(t => t.kind === 'entry')) f.trail(w, floor, t, ways.get(t.id), 400, true);
+	for (const t of s.things.filter(t => t.kind === 'entry')) {
+		const way = ways.get(t.id);
+		f.pointer(w, t, way);
+		if (t.out && way.sign) { window.wayOut = [t.x + t.w / 2 + 48, t.y + t.h / 2 + 48]; gates++; }
+		if (way.sign && s.things.some(o => o.id !== t.id && spots.get(o.id) && Math.hypot(spots.get(o.id)[0] - way.sign[0], spots.get(o.id)[1] - way.sign[1]) < 12)) off.push('two signs at ' + way.sign);
+	}
+	if (gates !== 1 && s.things.some(t => t.out)) off.push(gates + ' signs to the way out');
 	const at = i => art.at('main.png', i), lack = s.tiles.filter(([name, n]) => name === 'main.png' && !at(n)).map(t => t[1]);
 	const path = n => [1073, 1077, 1680, 2308].some(p => n > p && (n - p) % 158 < 4 && n - p < 632);
 	for (const n of lack) if (path(n) && !f.joined(n, at)) off.push('piece ' + n);
 	let d = document.querySelector('#floors'); if (!d) { d = document.createElement('div'); d.id = 'floors'; d.style = 'position:fixed;inset:0;z-index:99;background:#000;overflow:auto'; document.body.append(d); }
-	floor.picture.style = 'width:' + 2 * floor.picture.width + 'px;image-rendering:pixelated'; d.replaceChildren(floor.picture);
+	whole.style = 'width:' + 2 * whole.width + 'px;image-rendering:pixelated'; d.replaceChildren(whole);
 	return JSON.stringify({ signs, pieces: lack.filter(n => f.joined(n, at)).length, off });
 }`

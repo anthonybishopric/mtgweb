@@ -769,6 +769,55 @@ func tap(kind string) {
 		const at={clientX:r.left+r.width/2+(t.x+t.w/2-i.x)*z,clientY:r.top+r.height/2+(t.y+t.h/2-i.y)*z,bubbles:true,pointerId:1};c.setPointerCapture=()=>{};c.dispatchEvent(new PointerEvent('pointerdown',at))});1`)
 }
 
+// walkOut leaves the capital by its gate: with a key, with a tap beyond the map, and with a finger
+// that is still down when the world is there, and goes back in.
+func walkOut() {
+	back := func() {
+		wait(`document.querySelector('.over:not(.under) .world')&&/Enter Ox/.test(document.querySelector('.enter:not([hidden])')?.textContent)`)
+		time.Sleep(700 * time.Millisecond)
+	}
+	in := func() {
+		js(`document.querySelector('.enter').click()`)
+		wait(`document.querySelector('.under .floorname')`)
+		time.Sleep(time.Second)
+		if js(`!!document.querySelector('.under .world')`) != "true" {
+			fail("out of the town again at once")
+		}
+	}
+	js(`dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown'}));1`)
+	wait(`document.querySelector('.over:not(.under) .world')`)
+	js(`dispatchEvent(new KeyboardEvent('keyup',{key:'ArrowDown'}));1`)
+	back()
+	in()
+	// gate touches a spot so far below the gate.
+	gate := func(kind string, below int) {
+		js(`fetch('/api/adventure/dungeon',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"do":"look"}'}).then(r=>r.json()).then(a=>{
+			const i=a.save.inside,t=a.out.scene.things.filter(t=>t.out).sort((a,b)=>b.w-a.w)[0],c=document.querySelector('.world'),r=c.getBoundingClientRect(),z=Math.max(2,Math.round(Math.min(r.width,r.height)/240));
+			const at={clientX:r.left+r.width/2+(t.x+t.w/2-i.x)*z,clientY:r.top+r.height/2+(t.y+t.h+` + fmt.Sprint(below) + `-i.y)*z,bubbles:true,pointerId:1,buttons:1};c.setPointerCapture=()=>{};c.dispatchEvent(new PointerEvent('` + kind + `',at))});1`)
+	}
+	gate("pointerdown", 25)
+	back()
+	in()
+	gate("pointerdown", -60)
+	time.Sleep(300 * time.Millisecond)
+	gate("pointermove", 25)
+	wait(`document.querySelector('.over:not(.under) .world')`)
+	js(`(()=>{window.hash=()=>fetch('/api/adventure').then(r=>r.json()).then(a=>window.spot=a.save.x+','+a.save.y);window.hash()})();1`)
+	time.Sleep(time.Second)
+	was := js(`window.spot`)
+	for i := range 10 { // the finger goes on over the map of the world
+		js(fmt.Sprintf(`document.querySelector('.world').dispatchEvent(new PointerEvent('pointermove',{clientX:%d,clientY:60,bubbles:true,pointerId:1,buttons:1}));1`, 60+i))
+		time.Sleep(200 * time.Millisecond)
+	}
+	js(`window.hash();1`)
+	time.Sleep(500 * time.Millisecond)
+	if now := js(`window.spot`); now != was {
+		fail("the finger that walked out walks on, from %s to %s", was, now)
+	}
+	back()
+	in()
+}
+
 // capital looks into the spell smith's, trades shards, and fights a round in the arena.
 func capital() {
 	click("Menu")
@@ -793,6 +842,7 @@ func capital() {
 	wait(`document.querySelector('.under .floorname')`)
 	time.Sleep(700 * time.Millisecond)
 	shot("capital")
+	walkOut()
 	// A tap on the speech bubble in the door of the big building leads there, however far that is.
 	tap("dialog")
 	for i := 0; i < 15 && js(`!document.querySelector('.speech:not([hidden])')`) == "true"; i++ {

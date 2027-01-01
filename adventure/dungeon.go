@@ -790,7 +790,8 @@ type (
 		Still  bool         `json:"still,omitempty"` // asleep or closed
 		Boss   bool         `json:"boss,omitempty"`
 		Way    [][3]float64 `json:"way,omitempty"`
-		Out    bool         `json:"out,omitempty"` // it leads outside
+		Out    bool         `json:"out,omitempty"`  // it leads outside
+		Goes   string       `json:"goes,omitempty"` // which way somebody walks through it: up, left or right, else down
 		Sign   *[2]float64  `json:"sign,omitempty"`
 	}
 )
@@ -853,7 +854,7 @@ func (s *Save) Scene(d *Data, w *World, k *Kit, all bool) (*Scene, error) {
 			if t.NoExit {
 				continue
 			}
-			a.Out = t.To == ""
+			a.Out, a.Goes = t.To == "", t.Goes()
 		case "reward":
 			a.Name = "card"
 			if len(t.Reward) > 0 {

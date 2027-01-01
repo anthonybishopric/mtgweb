@@ -37,8 +37,17 @@ function straight(g, x, y, t) {
   return null;
 }
 
-/** The shortest way to a spot, or to the closest one that can be reached. With door, the way ends where that is touched. */
-export function route(g, hero, x, y, door) {
+/** The shortest way to a spot, or to the closest one that can be reached. With door, the way ends where that is touched.
+    It goes around the things in shy, unless there is no other way. */
+export function route(g, hero, x, y, door, shy = []) {
+  shy = shy.filter(t => t !== door && !over(t, hero.x, hero.y));
+  const around = search(g, hero, x, y, door, shy);
+  if (!shy.length || around.there) return around.way;
+  const through = search(g, hero, x, y, door, []);
+  return through.there ? through.way : around.way;
+}
+
+function search(g, hero, x, y, door, shy) {
   if (door) { x = door.x + door.w / 2; y = door.y + door.h / 2; }
   const { w, h: ht, shut } = g, cell = (x, y) => Math.max(0, Math.min(ht - 1, Math.floor(y / C))) * w + Math.max(0, Math.min(w - 1, Math.floor(x / C)));
   const to = cell(x, y), tx = to % w, ty = Math.floor(to / w), from = new Int32Array(w * ht).fill(-1);
@@ -50,19 +59,19 @@ export function route(g, hero, x, y, door) {
   }
   const list = [start], at = n => [(n % w + 0.5) * C, (Math.floor(n / w) + 0.5) * C];
   from[start] = start;
-  let near = start, dist = Infinity, last = null;
+  let near = start, dist = Infinity, last = null, there = false;
   for (let i = 0; i < list.length; i++) {
     const n = list[i], ax = n % w, ay = Math.floor(n / w), [px, py] = at(n);
-    if (door && (over(door, px, py, 1) || over(door, px, py, -12) && (last = straight(g, px, py, door)))) { near = n; break; }
+    if (door && (over(door, px, py, 1) || over(door, px, py, -12) && (last = straight(g, px, py, door)))) { near = n; there = true; break; }
     const e = Math.hypot(ax - tx, ay - ty);
-    if (e < dist) { dist = e; near = n; if (!e && !door) break; }
+    if (e < dist) { dist = e; near = n; if (!e && !door) { there = true; break; } }
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
       const nx = ax + dx, ny = ay + dy, m = ny * w + nx;
-      if (nx < 0 || ny < 0 || nx >= w || ny >= ht || shut[m] || from[m] >= 0 || dx && dy && (shut[ay * w + nx] || shut[ny * w + ax])) continue;
+      if (nx < 0 || ny < 0 || nx >= w || ny >= ht || shut[m] || from[m] >= 0 || dx && dy && (shut[ay * w + nx] || shut[ny * w + ax]) || shy.some(t => over(t, ...at(m)))) continue;
       from[m] = n; list.push(m);
     }
   }
   const out = last ? [last] : [];
   for (let n = near; n !== start; n = from[n]) out.push(at(n));
-  return out.reverse();
+  return { way: out.reverse(), there };
 }

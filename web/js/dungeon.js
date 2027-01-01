@@ -5,16 +5,16 @@ import { keyed } from './keys.js';
 import { deckButton, large, guise, loadArt, loadTiles, image, figure, spoils, DYE } from './map.js';
 import { rich, talk, tracker } from './quests.js';
 import { T, ground, over, route } from './way.js';
-import { paint, posts, board, SIGNS } from './floor.js';
+import { paint, posts, board, exits, trail, pointer, SIGNS } from './floor.js';
 
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
 export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems, onQuests, onMenu }) {
   const [art] = await Promise.all([loadTiles(), loadArt()]);
   const first = await api('adventure/dungeon', { do: 'look' });
-  let save = first.save, info = first.out, floor, solid, picture, small, spots, things = new Map();
+  let save = first.save, info = first.out, floor, solid, picture, small, spots, ways, things = new Map();
   const hero = { x: 0, y: 0, dir: 'Down', moving: false };
-  let way = [], busy = false, stopped = false, back = null, touching = new Set(), fresh = 0, aim = 0;
+  let way = [], busy = false, stopped = false, back = null, touching = new Set(), fresh = 0, aim = 0, finger = null;
   const held = new Set(), magic = {};
   const under = kind => (magic[kind] || 0) > performance.now();
 
@@ -40,7 +40,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     ({ picture, small } = Object.assign(floor, paint(s, art, solid)));
     const k = Math.max(1, Math.floor(160 / Math.max(s.w, s.h)));
     mini.width = s.w * k; mini.height = s.h * k; mini.k = k;
-    things = new Map(); way = []; back = null; touching = new Set(); fresh = performance.now() + 700;
+    things = new Map(); way = []; back = null; touching = new Set(); fresh = performance.now() + 700; finger = null;
     name.replaceChildren(h('b', null, s.name || ''), ...(s.effects || []).map(t => h('span', null, t)));
   }
 
@@ -51,7 +51,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     const old = things;
     things = new Map();
     for (const t of s.things) things.set(t.id, Object.assign(old.get(t.id) || { px: t.x + t.w / 2, py: t.y + t.h, step: 0, rest: 0, awake: 0 }, { still: false }, t));
-    spots = posts(floor, things.values());
+    spots = posts(floor, things.values()); ways = exits(floor, things.values());
   }
 
   function take(out, s, place) {
@@ -65,8 +65,8 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     inn.hidden = !floor.town || !out.scene.things.some(t => t.kind === 'inn');
     if (place) {
       hero.x = s.inside.x; hero.y = s.inside.y;
-      // Whoever comes out of a shop stands in its door, and is not to go in again at once.
-      for (const t of things.values()) if (SIGNS[t.kind] && over(t, hero.x, hero.y)) touching.add(t.id);
+      // Whoever comes out of a shop stands in its door, and is not to go in again at once; nor out of a town.
+      for (const t of things.values()) if ((SIGNS[t.kind] || t.out) && over(t, hero.x, hero.y)) touching.add(t.id);
     }
     say(out.scene.talk);
   }
@@ -145,10 +145,17 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     // A tap on a shop or its sign means its door, and on a thing the thing.
     const on = t => { if (!SIGNS[t.kind]) return false; const [sx, sy] = post(t); return Math.abs(x - sx) < 9 && Math.abs(y - sy) < 9; };
     const door = [...things.values()].filter(t => (SIGNS[t.kind] || ['reward', 'entry', 'dialog', 'portal'].includes(t.kind)) && !(t.hidden && t.kind === 'dialog') && (on(t) || x > t.x - 6 && x < t.x + t.w + 6 && y > t.y - 12 && y < t.y + t.h + 6))
-      .sort((a, b) => Math.hypot(a.x + a.w / 2 - x, a.y + a.h / 2 - y) - Math.hypot(b.x + b.w / 2 - x, b.y + b.h / 2 - y))[0];
+      .sort((a, b) => Math.hypot(a.x + a.w / 2 - x, a.y + a.h / 2 - y) - Math.hypot(b.x + b.w / 2 - x, b.y + b.h / 2 - y))[0]
+      || [...things.values()].find(t => t.kind === 'entry' && t.out && beyond(t, x, y));
     aim = door?.id || 0;
     if (door) touching.delete(door.id);
-    way = route(solid, hero, x, y, door);
+    way = route(solid, hero, x, y, door, [...things.values()].filter(t => t.kind === 'entry' && t.out));
+  }
+
+  /** Whether a spot is where the way out t leads, off the map or close to it. */
+  function beyond(t, x, y) {
+    const { dx, dy, edge } = ways.get(t.id), far = dx ? (dx > 0 ? x - t.x - t.w : t.x - x) : dy > 0 ? y - t.y - t.h : t.y - y;
+    return far > 0 && (edge || far < 3 * T) && (dx ? y > t.y - 2 * T && y < t.y + t.h + 2 * T : x > t.x - 2 * T && x < t.x + t.w + 2 * T);
   }
 
   function update(dt, time) {
@@ -172,8 +179,8 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     hero.moving = hero.x !== ox || hero.y !== oy;
     if (dx || dy) hero.dir = DIRS[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8];
 
-    // On the way to something that was tapped, nobody turns in at another door.
-    const passes = t => (SIGNS[t.kind] || t.kind === 'entry') && walks && t.id !== aim;
+    // On the way to something that was tapped, nobody turns in at another door. Whoever walks out of the place does leave.
+    const passes = t => (SIGNS[t.kind] || t.kind === 'entry' && !t.out) && walks && t.id !== aim;
     const now = new Set();
     let hit = null;
     for (const t of things.values()) {
@@ -218,9 +225,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     const x = t.x + t.w / 2, y = t.y + t.h / 2;
     c.lineWidth = 1;
     if (t.kind === 'entry') {
-      c.fillStyle = t.out ? '#ffd75e40' : '#ffffff30'; c.fillRect(t.x, t.y, t.w, t.h);
-      c.strokeStyle = t.out ? '#ffd75e' : '#ffffffa0'; c.strokeRect(t.x + 0.5, t.y + 0.5, t.w - 1, t.h - 1);
-      c.font = '6px system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText(t.out ? 'Way out' : 'Door', x, y + 2);
+      pointer(c, t, ways.get(t.id));
     } else if (t.kind === 'portal') {
       c.beginPath(); c.ellipse(x, y, 6, 8, 0, 0, 7); c.fillStyle = t.still ? '#55505c' : '#7a3ff0'; c.fill(); c.strokeStyle = t.still ? '#8b8693' : '#d3b8ff'; c.stroke();
     } else if (t.kind === 'reward' && !t.hidden) {
@@ -253,6 +258,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     c.translate(-cam.x, -cam.y);
     c.drawImage(picture, 0, 0);
     if (way.length) { const [x, y] = way.at(-1); c.strokeStyle = '#ffffffb0'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, 3 + Math.sin(time / 120), 0, 7); c.stroke(); }
+    for (const t of things.values()) if (t.kind === 'entry') trail(c, floor, t, ways.get(t.id), time, calm());
     for (const t of things.values()) if (t.kind !== 'enemy') mark(t, time);
     const all = [...things.values()].filter(t => t.kind === 'enemy' && !t.still && !t.hidden).map(t => ({ y: t.py, f: () => {
       figure(c, t.sheet, t.moving ? 'Walk' : 'Idle', t.px, t.py - 3, time + t.id * 77, { flip: t.left, color: t.boss ? '#ff3b6b' : '#e4572e' });
@@ -268,11 +274,14 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     all.push({ y: hero.y, f: () => { c.globalAlpha = under('hide') ? 0.45 : 1; figure(c, guise(save.hero), (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y - 3, time); c.globalAlpha = 1; } });
     all.sort((a, b) => a.y - b.y).forEach(t => t.f());
     // What the closest door leads to.
-    const at = [...things.values()].filter(t => SIGNS[t.kind]).map(t => [Math.hypot(t.x + t.w / 2 - hero.x, t.y + t.h / 2 - hero.y), t]).filter(([d]) => d < 45).sort((a, b) => a[0] - b[0])[0]?.[1];
+    const off = (v, from, size) => Math.max(from - v, 0, v - from - size);
+    const at = [...things.values()].filter(t => SIGNS[t.kind] || t.kind === 'entry').map(t => [t.kind === 'entry' ? Math.hypot(off(hero.x, t.x, t.w), off(hero.y, t.y, t.h)) + 8 : Math.hypot(t.x + t.w / 2 - hero.x, t.y + t.h / 2 - hero.y), t]).filter(([d]) => d < 45).sort((a, b) => a[0] - b[0])[0]?.[1];
     if (at) {
       c.font = '6px system-ui, sans-serif'; c.textAlign = 'center';
-      const x = at.x + at.w / 2, y = Math.min(at.y - 7, post(at)[1] - 11), n = c.measureText(at.name).width + 6;
-      c.fillStyle = '#16242be8'; c.fillRect(x - n / 2, y - 7, n, 9); c.fillStyle = '#ffd75e'; c.fillText(at.name, x, y);
+      const text = at.kind !== 'entry' ? at.name : at.out ? 'Way out' : 'Door', n = c.measureText(text).width + 6, entry = at.kind === 'entry' && ways.get(at.id);
+      const keep = (v, from, size, a, b) => Math.max(from + a, Math.min(from + size - b, v));
+      const x = keep(at.x + at.w / 2, cam.x, vw, n / 2 + 2, n / 2 + 2), y = keep(!entry ? Math.min(at.y - 7, post(at)[1] - 11) : entry.dy < 0 ? at.y + at.h + 28 : at.y - (entry.dy ? 23 : 7), cam.y, vh, 9, 4);
+      c.fillStyle = '#16242be8'; c.fillRect(x - n / 2, y - 7, n, 9); c.fillStyle = '#ffd75e'; c.fillText(text, x, y);
     }
     const k = mini.k;
     m.imageSmoothingEnabled = false;
@@ -303,8 +312,8 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     looked = performance.now();
   };
   canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // or a held finger starts to select text on an iPhone
-  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); point(e); });
-  canvas.addEventListener('pointermove', e => { if (e.buttons && performance.now() - looked > 120) point(e); });
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); finger = e.pointerId; point(e); });
+  canvas.addEventListener('pointermove', e => { if (e.buttons && e.pointerId === finger && performance.now() - looked > 120) point(e); }); // a finger that came in with them, still down, leads nowhere
   addEventListener('keydown', down); addEventListener('keyup', up); addEventListener('blur', blur);
 
   let last = performance.now(), sent = last;

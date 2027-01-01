@@ -90,6 +90,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
   let roam = new Map();
   let goal = null, busy = false, stopped = false, near = null;
   const held = new Set();
+  let finger = null;
 
   const canvas = h('canvas.world', { tabIndex: 0, 'aria-label': 'World map. Move with the arrow keys or by clicking.' });
   const mini = h('canvas.mini', { width: N, height: N, 'aria-hidden': 'true' });
@@ -465,8 +466,8 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
     goal = { x: hero.x + (e.clientX - r.left - r.width / 2) / zoom, y: hero.y + (e.clientY - r.top - r.height / 2) / zoom };
   };
   canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // or a held finger starts to select text on an iPhone
-  canvas.addEventListener('pointerdown', e => { if (!speech.hidden) return; canvas.setPointerCapture(e.pointerId); point(e); });
-  canvas.addEventListener('pointermove', e => { if (e.buttons && speech.hidden) point(e); });
+  canvas.addEventListener('pointerdown', e => { if (!speech.hidden) return; canvas.setPointerCapture(e.pointerId); finger = e.pointerId; point(e); });
+  canvas.addEventListener('pointermove', e => { if (e.buttons && e.pointerId === finger && speech.hidden) point(e); }); // one that is still down from walking out of a town leads nowhere
   addEventListener('keydown', down); addEventListener('keyup', up); addEventListener('blur', blur);
 
   let last = performance.now(), sent = last;

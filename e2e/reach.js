@@ -18,10 +18,17 @@ async floors => {
       const x = list[i] % W + dx, y = Math.floor(list[i] / W) + dy, m = y * W + x;
       if (x >= 0 && y >= 0 && x < W && y < H && !seen[m] && g.open(x, y)) { seen[m] = 1; list.push(m); }
     }
+    const outs = f.things.filter(t => t.out), free = new Uint8Array(W * H), rest = [start.y * W + start.x]; // where one gets without leaving
+    free[rest[0]] = 1;
+    for (let i = 0; i < rest.length; i++) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const x = rest[i] % W + dx, y = Math.floor(rest[i] / W) + dy, m = y * W + x;
+      if (seen[m] && !free[m] && !outs.some(o => over(o, x, y, -2.5))) { free[m] = 1; rest.push(m); }
+    }
     for (const t of f.things) {
       if (!list.some(m => over(t, m % W, Math.floor(m / W)))) continue;
       tried++;
-      const way = route(g, start, 0, 0, t), [x, y] = way.at(-1) || [start.x, start.y];
+      const way = route(g, start, 0, 0, t, outs), [x, y] = way.at(-1) || [start.x, start.y];
+      if (!t.out && rest.some(m => over(t, m % W, Math.floor(m / W), 2)) && way.some(([x, y]) => outs.some(o => !over(o, start.x, start.y) && over(o, x, y)))) out.push(`${f.map}: leaves on the way to ${t.kind} ${t.id}`);
       if (over(t, x, y)) continue;
       if (t.kind === 'reward') treasures++; else out.push(`${f.map}: ${t.kind} ${t.id}`);
     }

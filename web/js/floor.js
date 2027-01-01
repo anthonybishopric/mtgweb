@@ -280,15 +280,89 @@ export function posts(floor, things) {
   return out;
 }
 
-/** A wooden board, on a post unless it hangs on a wall, with what it is for. */
-export function board(c, kind, x, y, hangs, still) {
+/** A wooden board, on a post unless it hangs on a wall. */
+function plank(c, x, y, hangs, still) {
   if (!hangs) { box(c, SHADE, x - 4, y + 8, 10, 1); framed(c, '#6b4a32', x - 1, y + 4, 2, 4); }
   c.fillStyle = LINE; c.fillRect(x - 7, y - 7, 14, 12); c.fillStyle = still ? '#8b8693' : '#b98a52'; c.fillRect(x - 6, y - 6, 12, 10);
   c.fillStyle = still ? '#a5a1ab' : '#d3a86c'; c.fillRect(x - 6, y - 6, 12, 1);
+}
+
+/** The board of a place, with what it is for. */
+export function board(c, kind, x, y, hangs, still) {
+  plank(c, x, y, hangs, still);
   if (kind === 'shop') { // a purse, since the cart can't be seen on wood
     box(c, LINE, x - 2, y - 5, 4, 2); box(c, '#7a1f3d', x - 1, y - 3, 2, 1);
     box(c, LINE, x - 4, y - 2, 8, 5); box(c, LINE, x - 3, y - 3, 6, 1); box(c, '#a33256', x - 3, y - 2, 6, 4); box(c, '#ffd75e', x - 1, y - 1, 2, 2);
     return;
   }
   c.font = '8px system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#16242b'; c.fillText(SIGNS[kind], x, y + 2);
+}
+
+const GOES = { up: [0, -1], left: [-1, 0], right: [1, 0], down: [0, 1] }, BEYOND = 2 * T;
+
+/** How the ways to somewhere else are drawn: for each where it goes, the color it fades into, and where its sign stands.
+    A way out along the side of a wider one, as at the gates of the capitals, leads away from that and has no sign. */
+export function exits(floor, things) {
+  const all = [...things].filter(t => t.kind === 'entry'), out = new Map(), pw = floor.w * T, ph = floor.h * T, px = floor.small.getContext('2d');
+  for (const t of all) {
+    const wide = t.out && t.h > t.w && all.find(o => o.out && o !== t && o.w > o.h && t.x < o.x + o.w + 2 * T && o.x < t.x + t.w + 2 * T && Math.abs(t.y + t.h - o.y) < 3 * T);
+    const [dx, dy] = wide ? [Math.sign(t.x + t.w / 2 - wide.x - wide.w / 2), 0] : GOES[t.goes] || GOES.down;
+    const edge = dx > 0 ? pw - t.x - t.w < T : dx < 0 ? t.x < T : dy > 0 ? ph - t.y - t.h < T : t.y < T; // it ends where the map does
+    const x = Math.floor((t.x + t.w / 2 + dx * (t.w / 2 + T / 2)) / T), y = Math.floor((t.y + t.h / 2 + dy * (t.h / 2 + T / 2)) / T);
+    let to = '11 13 18';
+    if (t.out) { // the land outside: what is beyond, or in the corner of the map
+      const at = [edge ? [0, 0] : [Math.max(0, Math.min(floor.w - 1, x)), Math.max(0, Math.min(floor.h - 1, y))], [floor.w - 1, floor.h - 1]].map(p => px.getImageData(...p, 1, 1).data).find(c => c[0] + c[1] + c[2] > 90);
+      if (at) to = [...at].slice(0, 3).join(' ');
+    }
+    let sign = null;
+    if (t.out && !wide) {
+      const off = t.w >= 40 ? 15 : 9, side = dy ? [[t.x + t.w + off, t.y - 6 * dy + (dy < 0 ? t.h : 0)], [t.x - off, t.y - 6 * dy + (dy < 0 ? t.h : 0)]] : [[t.x + (dx < 0 ? t.w + 6 : -6), t.y - 10], [t.x + (dx < 0 ? t.w + 6 : -6), t.y + t.h + 10]];
+      sign = side.find(([x, y]) => x > 8 && y > 8 && x < pw - 8 && y < ph - 8) || side[0];
+    }
+    out.set(t.id, { dx, dy, edge, to, sign, gate: t.out && !wide && dy !== 0 && t.w >= 40 });
+  }
+  return out;
+}
+
+/** A way to somewhere else: the ground goes on and is lost in the distance, and arrows drift along it. */
+export function trail(c, floor, t, { dx, dy, edge, to }, time, still) {
+  const along = dx ? t.w : t.h, [x, y, w, h] = [Math.max(0, t.x), Math.max(0, t.y), Math.min(t.w, floor.w * T - t.x), Math.min(t.h, floor.h * T - t.y)].map(Math.round);
+  const fade = (x, y, w, h, from, till) => {
+    const g = c.createLinearGradient(dx < 0 ? x + w : x, dy < 0 ? y + h : y, dx > 0 ? x + w : x, dy > 0 ? y + h : y);
+    g.addColorStop(0, from); g.addColorStop(1, till); c.fillStyle = g; c.fillRect(x, y, w, h);
+  };
+  if (edge) { // the last row of the map again, out into the dark
+    const pw = floor.w * T, ph = floor.h * T;
+    for (let i = 0; i < BEYOND; i += T) {
+      if (dy) c.drawImage(floor.picture, x, dy > 0 ? ph - T : 0, w, T, x, dy > 0 ? ph + i : -i - T, w, T);
+      else c.drawImage(floor.picture, dx > 0 ? pw - T : 0, y, T, h, dx > 0 ? pw + i : -i - T, y, T, h);
+    }
+    const from = `rgb(${to} / 0)`, mid = `rgb(${to} / 0.55)`;
+    const r = dy ? [x, dy > 0 ? y : -BEYOND, w, (dy > 0 ? ph - y : y + h) + BEYOND] : [dx > 0 ? x : -BEYOND, y, (dx > 0 ? pw - x : x + w) + BEYOND, h];
+    fade(...r, from, mid); fade(...r, '#0b0d1200', '#0b0d12');
+  } else fade(x, y, w, h, `rgb(${to} / 0)`, `rgb(${to} / 0.9)`);
+  const mx = t.x + t.w / 2, my = t.y + t.h / 2, run = Math.max(along, 12);
+  for (let i = 0; i < 2; i++) {
+    const p = still ? i / 2 + 0.25 : (time / 1600 + i / 2) % 1, go = (p - 0.5) * run;
+    c.save();
+    c.globalAlpha = still ? 0.8 : 0.9 * Math.sin(p * Math.PI);
+    c.translate(mx + dx * go, my + dy * go); c.rotate(Math.atan2(dy, dx));
+    c.lineCap = c.lineJoin = 'round';
+    for (const [color, width] of [['#16242b', 3.2], [t.out ? '#ffe9a8' : '#fff', 1.6]]) { c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.moveTo(-1.5, -3.5); c.lineTo(1.5, 0); c.lineTo(-1.5, 3.5); c.stroke(); }
+    c.restore();
+  }
+}
+
+/** The sign beside a way out, with an arrow, and the posts on either side of a wide one. */
+export function pointer(c, t, { dx, dy, sign, gate: wide }) {
+  if (wide) for (const x of [t.x - 2, t.x + t.w - 2]) {
+    const y = dy > 0 ? t.y + 4 : t.y + t.h + 2;
+    box(c, SHADE, x - 2, y, 9, 1); framed(c, '#8a5a34', x, y - 13, 4, 13); box(c, '#b98a52', x, y - 13, 1, 13); framed(c, '#b98a52', x - 1, y - 15, 6, 2);
+  }
+  if (!sign) return;
+  const [x, y] = sign.map(Math.round);
+  plank(c, x, y, false, false);
+  c.save(); c.translate(x, y - 1); c.rotate(Math.atan2(dy, dx));
+  c.fillStyle = '#3a2413'; c.beginPath(); c.moveTo(4, 0); c.lineTo(0, -4); c.lineTo(0, -1.3); c.lineTo(-4, -1.3); c.lineTo(-4, 1.3); c.lineTo(0, 1.3); c.lineTo(0, 4); c.closePath(); c.fill();
+  c.restore();
 }
