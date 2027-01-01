@@ -473,6 +473,44 @@ func (g *Game) castBefore(p int, l *live) bool {
 	})
 }
 
+// guess stands for a spell that is not on the stack yet, with X and what is paid for it.
+func guess(src Ref, p, x int, opts ...string) *Item {
+	return &Item{Kind: "spell", Src: src, Ctrl: p, X: x, Cast: &Cast{By: p, Opts: opts}}
+}
+
+// cheaper reports whether a spell that costs too much can be paid for by giving
+// up something that makes it cost less.
+func (g *Game) cheaper(p, id int, d *CardDef, full Cost, sp *spend) bool {
+	src := g.ref(id)
+	own := false // whether it says anything like that
+	for _, s := range d.Statics {
+		own = own || s.Mode == "ReduceCost" && s.P["ValidCard"] == "Card.Self" && (s.P.is("Relative") || s.P["ValidSpell"] == "Spell.Bargain")
+	}
+	if !own {
+		return false
+	}
+	for _, o := range g.optCosts(p, id, d) {
+		if o.name == "Bargain" {
+			x, err := d.costOf(o.cost)
+			if err == nil && g.canPay(p, id, g.adjust(p, id, d, nil, full.plus(x), guess(src, p, 0, o.name)), sp) {
+				return true
+			}
+		}
+	}
+	if full.Mana.X == 0 && full.hasX(d) {
+		for x := 1; x <= 20; x++ {
+			c := g.adjust(p, id, d, nil, full.withX(x), guess(src, p, x))
+			if !g.canPayParts(p, id, c) {
+				break
+			}
+			if g.canPay(p, id, c, sp) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // adjust applies what raises and lowers a cost. ts is what the spell or ability
 // targets; before that is known, reductions for targets it could have count.
 func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost {
@@ -513,7 +551,7 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 				if a != nil {
 					spell = a
 				}
-				if it != nil && !hit(ts) || it == nil && (!lower || spell == nil || !spell.P.has("ValidTgts") || !hit(g.legalTargets(&rctx{src: g.ref(id), you: p}, spell))) {
+				if built := it != nil && len(it.Parts) > 0; built && !hit(ts) || !built && (!lower || spell == nil || !spell.P.has("ValidTgts") || !hit(g.legalTargets(&rctx{src: g.ref(id), you: p}, spell))) {
 					return
 				}
 			}
@@ -752,6 +790,7 @@ func (g *Game) castableWith(p, id int, w way, alt string) bool {
 	if alts != nil && len(alts) == 0 {
 		return false
 	}
+	full := c
 	c = g.adjust(p, id, d, nil, c, nil)
 	if ids, worth := g.helpers(p, id, w.How); worth != nil {
 		if w.How != "Harmonize" && len(ids) == 0 {
@@ -770,7 +809,7 @@ func (g *Game) castableWith(p, id int, w way, alt string) bool {
 		}
 		c.Mana = c.Mana.less(best)
 	}
-	if !g.canPay(p, id, c, &spend{id: id, d: d, w: w}) || len(alts) > 0 && !slices.ContainsFunc(alts, func(a string) bool {
+	if sp := (&spend{id: id, d: d, w: w}); !g.canPay(p, id, c, sp) && !g.cheaper(p, id, d, full, sp) || len(alts) > 0 && !slices.ContainsFunc(alts, func(a string) bool {
 		x, err := d.costOf(a[2:])
 		return err == nil && g.canPay(p, id, c.plus(x), &spend{id: id, d: d, w: w})
 	}) {
@@ -971,7 +1010,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 			case "Optional", "Bargain", "Casualty", "Conspire", "Teamwork":
 				prompt = d.Name + ": pay the additional cost (" + o.name + ")?"
 			}
-			if !g.canPay(p, id, g.adjust(p, id, d, nil, cost.plus(x), nil), sp) || !g.yes(p, "kicker", prompt, it.Src, cancel) {
+			if !g.canPay(p, id, g.adjust(p, id, d, nil, cost.plus(x), guess(it.Src, p, 0, append(slices.Clone(info.Opts), o.name)...)), sp) || !g.yes(p, "kicker", prompt, it.Src, cancel) {
 				break
 			}
 			cost = cost.plus(x)
@@ -1004,8 +1043,8 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		}
 	}
 	if cost.hasX(d) {
-		it.X = g.chooseX(p, it.Src, cost, sp, cancel, func(c Cost) Cost {
-			c = g.adjust(p, id, d, nil, c, nil)
+		it.X = g.chooseX(p, it.Src, cost, sp, cancel, func(c Cost, x int) Cost {
+			c = g.adjust(p, id, d, nil, c, guess(it.Src, p, x, info.Opts...))
 			c.Mana = c.Mana.less(cut)
 			return c
 		})

@@ -7846,3 +7846,103 @@ Wickersmith's Tools; me field Wickersmith's Tools; foe field Hill Giant; me hand
 Tajic, Legion's Edge; me field Tajic, Legion's Edge + Hill Giant + Grizzly Bears; me hand Shock; do Shock > Hill; Hill Giant damage 0; attack ~ Grizzly; foe life 11; Grizzly Bears counters P1P1 1
 Minion of the Wastes; do ~ 7; me life 13; Minion of the Wastes is 7/7
 Turtleshell Changeling; me field Turtleshell Changeling; do {1}{U}; Turtleshell Changeling is 4/1; do {1}{U}; Turtleshell Changeling is 1/4
+Valiant Veteran; me field Valiant Veteran + Elite Vanguard; Elite Vanguard is 3/2; Valiant Veteran is 2/2
+Valiant Veteran; me field Elite Vanguard; me grave Valiant Veteran; do {3}{W}{W}; Elite Vanguard counters P1P1 1; me exile Valiant Veteran
+Surveyor's Scope; me field Surveyor's Scope + Forest; foe field Forest*3; me lib Island*2; do Surveyor ~ Island; me field Island; me exile Surveyor's Scope; me lib 16
+Surveyor's Scope; me field Surveyor's Scope + Forest; foe field Forest*2; me lib Island*2; do Surveyor; me field Island 0; me lib 17
+Wispdrinker Vampire; me field Wispdrinker Vampire + Grizzly Bears + Hill Giant; me hand Ornithopter; do Ornithopter; foe life 19; me life 21; do {5}; Grizzly Bears has Deathtouch; Hill Giant lacks Deathtouch
+Conjurer's Mantle; me field Conjurer's Mantle + Elite Vanguard; me lib Savannah Lions + Valiant Veteran; do Equip > Elite; attack ~ Valiant; me hand Valiant Veteran; foe life 17
+Ice Out; poor; me field Island*2 + Bonesplitter; me hand Ice Out; foe hand Ornithopter; to foe main; foe push Ornithopter; wait; do > Yes > Ornithopter ~ Bonesplitter; foe grave Ornithopter; me grave Bonesplitter
+Wedding Invitation; do; me hand 1
+Wedding Invitation; me field Wedding Invitation + Wispdrinker Vampire; do Wedding > Wispdrinker; Wispdrinker Vampire has Lifelink; me grave Wedding Invitation
+Way of the Pyromancer; poor; me field Mountain*2; do; me tokens 1; do [+1]; me pool R
+Sorin the Mirthless; me lib Hill Giant; do; do [+1] ~ Yes ~ Hill; me life 16; me hand Hill Giant
+Sorin the Mirthless; do; do [−2]; me tokens 1; Vampire Token is 2/3; Vampire Token has Lifelink
+Rem Karolus, Stalwart Slayer; me field Rem Karolus, Stalwart Slayer; me hand Shock*3; do Shock > Bob; foe life 17; do Shock > Ann; me life 20; do Shock > Rem; Rem Karolus, Stalwart Slayer damage 2
+Filigree Attendant; me field Filigree Attendant + Bonesplitter + Ornithopter; Filigree Attendant is 3/3
+Sacred Cat; me grave Sacred Cat; do; me tokens 1; me exile Sacred Cat; Sacred Cat is Zombie; Sacred Cat is white
+Leonardo, Cutting Edge; me field Leonardo, Cutting Edge; attack; me life 21; Leonardo, Cutting Edge is 2/2
+Jace's Phantasm; me field Jace's Phantasm; foe grave Shock*10; Jace's Phantasm is 5/5
+Jace's Phantasm; me field Jace's Phantasm; foe grave Shock*9; Jace's Phantasm is 1/1
+Hidetsugu and Kairi; me field Hidetsugu and Kairi; me lib Lava Axe; me hand Murder; do Murder > Hidetsugu ~ Bob ~ Lava; foe life 10; me exile Lava Axe 0
+Hidetsugu and Kairi; me hand Hidetsugu and Kairi + Shock; do ~ Shock ~ Relic; me hand 2; me lib 14
+Ajani, Mentor of Heroes; me field Hill Giant; do; do Distribute > Hill; Hill Giant is 6/6
+Ajani, Mentor of Heroes; me lib Hill Giant; do; do Look ~ Hill; me hand Hill Giant; me lib 15
+Faerie Fencing; foe field Serra Angel; do > 2 > Serra; Serra Angel is 2/2
+Faerie Fencing; me field Spellstutter Sprite; foe field Serra Angel; do > 1 > Serra; foe grave Serra Angel
+Mordenkainen; me hand Mordenkainen + Shock*3; do; do [−2]; Dog Illusion Token is 6/6; do Shock > Bob; Dog Illusion Token is 4/4
+Mordenkainen; do; do [+2] ~ Relic; me hand 1; me lib 14
+Ixidron; me field Hill Giant; foe field Serra Angel; do; Ixidron is 2/2; Hill Giant is 2/2; Serra Angel is 2/2; Serra Angel lacks Flying
+Saheeli Rai; do; do [+1]; foe life 19
+Saheeli Rai; me field Hill Giant; do; do [−2] > Hill; me field Hill Giant 2; me tokens 1; attack; foe life 14; to foe upkeep; me tokens 0
+Pirated Copy; me field Hill Giant; do ~ Yes ~ Hill; me field Pirated Copy; to foe main; to main; attack; foe life 14; me hand 3
+Dauntless Escort; me field Dauntless Escort + Hill Giant; me hand Day of Judgment; do Dauntless; do Day; me field Hill Giant; me grave Dauntless Escort
+Sphinx of the Final Word; me field Sphinx of the Final Word; me hand Divination; foe hand Counterspell; push Divination; foe do Counterspell > Divination; pass; me hand 2; foe grave Counterspell
+Acidic Soil; me field Forest*2; foe field Forest*5; do; me life 18; foe life 15
+Ran and Shaw; me grave Shivan Dragon*3; do; me field Ran and Shaw 2; do {3}{R}; attack; foe life 20
+Ran and Shaw; me grave Shivan Dragon*2; do; me field Ran and Shaw 1
+Eradicator Valkyrie; me field Eradicator Valkyrie + Ornithopter; foe field Hill Giant; attack; rich; do {1}{B} ~ Ornithopter; foe grave Hill Giant; cannot {1}{B}
+Herald of the Host; me field Herald of the Host; attack; foe life 16; me tokens 0
+Jaya's Phoenix; me field Jaya's Phoenix + Saheeli Rai; attack; do [+1] ~ No; foe life 15
+Jaya's Phoenix; me grave Jaya's Phoenix; me hand Saheeli Rai; do Saheeli ~ Yes; me field Jaya's Phoenix
+Scrying Sheets; poor; me field Scrying Sheets + Snow-Covered Forest*2; me lib Snow-Covered Forest; do {1}{S} ~ Yes ~ Snow; me hand Snow-Covered Forest
+Scrying Sheets; poor; me field Scrying Sheets + Snow-Covered Forest*2; me lib Forest; do {1}{S}; me hand 0
+Fortune, Loyal Steed; me field Fortune, Loyal Steed + Hill Giant; do Saddle ~ Hill; attack ~ Hill; foe life 18; Hill Giant untapped; Fortune, Loyal Steed untapped
+Showdown of the Skalds; me lib Shock + Forest*3; do; me exile Shock; me exile Forest 3; do Shock > Bob; do Forest; foe life 18
+Boggart Mischief; me field Hill Giant; do ~ Yes ~ Hill; me tokens 2; Hill Giant is 2/2
+Boggart Mischief; me field Boggart Mischief + Goblin Piker; me hand Shock; do Shock > Goblin; foe life 19; me life 21
+Primal Empathy; me field Primal Empathy + Hill Giant; to foe main; to main; me hand 2
+Primal Empathy; me field Primal Empathy + Hill Giant; foe field Serra Angel; to foe main; to main ~ Hill; me hand 1; Hill Giant is 4/4
+Hazezon, Shaper of Sand; me field Hazezon, Shaper of Sand; me grave Hashep Oasis; do Hashep; me field Hashep Oasis; me tokens 2
+Volcanic Salvo; poor; me field Serra Angel + Dragonlord Kolaghan + Mountain*2; foe field Serra Angel + Hill Giant; do > Serra & Hill; foe grave Hill Giant
+Dargo, the Shipwrecker; poor; me field Ornithopter*3 + Mountain; do ~ Ornithopter ~ Ornithopter ~ Ornithopter; me field Dargo, the Shipwrecker; me grave Ornithopter 3
+Floodpits Drowner; me field Floodpits Drowner; me hand Floodpits Drowner; foe field Hill Giant; do Floodpits Drowner ~ Hill; Hill Giant tapped; do {1}{U} > Hill; foe field Hill Giant 0; me field Floodpits Drowner 1; foe lib 16
+Ill-Timed Explosion; foe field Serra Angel; me hand Ill-Timed Explosion + Hill Giant + Shock; do ~ Yes ~ Hill ~ Shock; foe grave Serra Angel; me hand 2
+Drowner of Hope; foe field Hill Giant; do; me tokens 2; do Sacrifice > Hill; Hill Giant tapped; me tokens 1
+Super Combo; me field Hill Giant; foe field Serra Angel + Grizzly Bears; do > Yes > No > Hill > Serra ~ Yes ~ Hill ~ Grizzly; Serra Angel damage 3; foe grave Grizzly Bears
+Tanazir Quandrix; me field Hill Giant; me hand Tanazir Quandrix + Travel Preparations; do Travel > Hill; do Tanazir ~ Hill; Hill Giant counters P1P1 2
+Tanazir Quandrix; me field Tanazir Quandrix + Grizzly Bears; attack ~ Yes; foe life 12
+Pendelhaven; me field Pendelhaven + Elvish Mystic; do Pendelhaven > Elvish; Elvish Mystic is 2/3
+Sphinx of Foresight; me field Sphinx of Foresight; attack; foe life 16
+Leadership Vacuum; foe commander Hill Giant; do > Bob; me hand 1
+Embrace the Paradox; me hand Embrace the Paradox + Forest; do ~ Yes ~ Forest; me field Forest; Forest tapped; me hand 3
+Belbe, Corrupted Observer; poor; me field Belbe, Corrupted Observer; attack; me pool CC
+Ultima; me field Hill Giant + Bonesplitter; foe field Serra Angel + Forest; do; me field Hill Giant 0; me field Bonesplitter 0; foe field Serra Angel 0; foe field Forest; me exile Ultima
+Devourer of Destiny; foe field Serra Angel + Ornithopter; do ~ Serra; foe exile Serra Angel; me field Devourer of Destiny
+Feasting Troll King; do; me tokens 3
+Feasting Troll King; me field Feasting Troll King; me hand Feasting Troll King + Murder; do Murder > Feasting; do Feasting; do Sacrifice ~ Food ~ Food ~ Food; me field Feasting Troll King 2
+Poetic Ingenuity; me field Poetic Ingenuity + Bellowing Aegisaur; me hand Ornithopter*2; attack; me tokens 1; rich; do Ornithopter; do Ornithopter; me tokens 2
+Minwu, White Mage; me field Minwu, White Mage; attack; me life 23; Minwu, White Mage is 4/4
+Fallen Ideal; me field Hill Giant + Ornithopter; do > Hill; do Hill ~ Ornithopter; Hill Giant is 5/4; Hill Giant has Flying
+Fallen Ideal; me field Hill Giant; me hand Fallen Ideal + Murder; do Fallen > Hill; do Murder > Hill; me hand Fallen Ideal
+Backdraft Hellkite; me field Backdraft Hellkite; me grave Shock; attack; rich; do Shock > Bob; foe life 14; me exile Shock
+Mirko, Obsessive Theorist; me field Mirko, Obsessive Theorist + Uurg, Spawn of Turg; me grave Savannah Lions + Serra Angel; to foe main; to main; to foe main ~ Savannah; Mirko, Obsessive Theorist counters P1P1 1
+Gandalf's Sanction; me grave Shock*5; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 18
+Kheru Spellsnatcher; me hand Kheru Spellsnatcher; foe hand Divination; do (face; to foe main; rich; foe push Divination; wait; push Turn; pass; foe exile Divination; to main; do Divination; me hand 3
+Drumhunter; me field Drumhunter + Dragonlord Kolaghan; to foe main ~ Yes; me hand 1
+Arthur, Marigold Knight; me field Arthur, Marigold Knight + Hill Giant; me lib Serra Angel; attack ~ Serra; foe life 9; me hand Serra Angel
+Cave of the Frost Dragon; me field Cave of the Frost Dragon; do {4}; attack; foe life 17
+Grim Poppet; foe field Hill Giant; do; Grim Poppet is 1/1; do Remove > Hill; Grim Poppet is 2/2; Hill Giant is 2/2
+Hardbristle Bandit; me field Hardbristle Bandit; me hand Shock*2; do Hardbristle; Hardbristle Bandit tapped; do Shock > Bob; Hardbristle Bandit untapped
+Guardian Idol; do; Guardian Idol tapped; do {2}; Guardian Idol is 2/2; Guardian Idol is Golem
+Hidden Stockpile; me field Hidden Stockpile + Hill Giant; do {1} ~ Hill; to foe main; me tokens 1
+Hidden Stockpile; me field Hidden Stockpile + Hill Giant; to foe main; me tokens 0
+Ebony Fly; me field Ebony Fly; do {4} ~ Yes; Ebony Fly is Insect; Ebony Fly has Flying
+Worldfire; me field Hill Giant; foe field Serra Angel + Forest; foe hand Shock; foe grave Shock; do; me life 1; foe life 1; foe hand 0; foe exile Shock 2; foe exile Forest; me grave Worldfire
+Razortrap Gorge; do; Razortrap Gorge tapped
+Razortrap Gorge; me hand Razortrap Gorge + Lava Axe*2; do Lava > Bob; do Lava > Bob; do Razortrap; Razortrap Gorge untapped
+Conflux; me lib Serra Angel + Divination + Murder + Shock + Grizzly Bears; do ~ Serra ~ Divination ~ Murder ~ Shock ~ Grizzly; me hand 5
+Aryel, Knight of Windgrace; me field Aryel, Knight of Windgrace; do {2}{W}; me tokens 1; Knight Token is 2/2
+Aryel, Knight of Windgrace; me field Aryel, Knight of Windgrace + Elite Vanguard + Knight Exemplar; foe field Elvish Mystic; do {B} > 1 > Elvish ~ Exemplar; Knight Exemplar tapped; foe grave Elvish Mystic
+Gorilla Shaman; me field Gorilla Shaman; foe field Bonesplitter + Ornithopter; do {X}{X}{1} > 1 > Bonesplitter; foe grave Bonesplitter
+Nantuko Vigilante; foe field Bonesplitter; do (face; do Turn ~ Bonesplitter; foe grave Bonesplitter; Nantuko Vigilante is 3/2
+Goblin War Party; me field Hill Giant; do > Yes; me tokens 3; attack; foe life 10
+Goblin War Party; do > No > three; me tokens 3; Goblin Token is 1/1
+Valgavoth's Onslaught; me lib Hill Giant*4; do > 2 ~ Hill; me grave Hill Giant 2; me lib 15; attack; foe life 20
+Nettling Nuisance; me field Nettling Nuisance; attack; foe life 17; foe tokens 1
+Yisan, the Wanderer Bard; me field Yisan, the Wanderer Bard; me lib Savannah Lions + Grizzly Bears; do Yisan ~ Savannah; me field Savannah Lions; Yisan, the Wanderer Bard counters VERSE 1
+Midnight Crusader Shuttle; me field Midnight Crusader Shuttle + Hill Giant; foe field Serra Angel; do Crew ~ Hill; attack ~ acrifices; foe grave Serra Angel; foe life 17
+Dargo, the Shipwrecker; poor; me field Ornithopter*2 + Mountain; cannot Dargo
+Gorex, the Tombshell; poor; me field Swamp*2; me grave Hill Giant*4; do > 3 ~ Hill ~ Hill ~ Hill; me field Gorex, the Tombshell; me exile Hill Giant 3
+Rottenmouth Viper; poor; me field Swamp*4 + Ornithopter*2; do ~ Ornithopter ~ Ornithopter; me field Rottenmouth Viper; me grave Ornithopter 2
+Hamlet Glutton; poor; me field Forest*5 + Bonesplitter; do > Yes ~ Bonesplitter; me field Hamlet Glutton; me life 23

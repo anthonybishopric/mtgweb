@@ -1019,7 +1019,7 @@ func (g *Game) replace(e *Event) bool {
 			g.busy[r.key] = true
 			if b := r.Body; b.Cost.Must && b.Cost.hasX(b.Def) { // any amount of life
 				sp := &spend{id: r.rc.src.I, d: g.def(r.rc.src.I), a: b}
-				it.X = g.chooseX(it.Ctrl, it.Src, b.Cost, sp, false, func(c Cost) Cost { return c })
+				it.X = g.chooseX(it.Ctrl, it.Src, b.Cost, sp, false, func(c Cost, _ int) Cost { return c })
 				g.pay(it.Ctrl, it.Src.I, b.Cost.withX(it.X), false, sp)
 			}
 			g.runParts(&it, 0)

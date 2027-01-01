@@ -1542,7 +1542,7 @@ func (g *Game) activate(p, id int, key string) {
 	cost := a.Cost
 	sp := &spend{id: id, d: d, a: a}
 	if cost.hasX(a.Def) {
-		it.X = g.chooseX(p, it.Src, cost, sp, true, func(c Cost) Cost { return g.adjust(p, id, d, a, c, nil) })
+		it.X = g.chooseX(p, it.Src, cost, sp, true, func(c Cost, _ int) Cost { return g.adjust(p, id, d, a, c, nil) })
 		cost = cost.withX(it.X)
 	}
 	g.buildParts(&it, a, true)

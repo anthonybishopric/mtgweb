@@ -174,7 +174,7 @@ func (g *Game) resolveTop() {
 			if a.Cost.hasX(d) && g.S.Cards[it.Src.I].X == 0 { // X is chosen now
 				sp := &spend{id: it.Src.I, d: g.def(it.Src.I), a: a}
 				if ok = g.canPay(it.Ctrl, it.Src.I, a.Cost.withX(0), sp) && g.yes(it.Ctrl, "pay", prompt, it.Src, false); ok {
-					it.X = g.chooseX(it.Ctrl, it.Src, a.Cost, sp, false, func(c Cost) Cost { return c })
+					it.X = g.chooseX(it.Ctrl, it.Src, a.Cost, sp, false, func(c Cost, _ int) Cost { return c })
 					paid = g.pay(it.Ctrl, it.Src.I, a.Cost.withX(it.X), false, sp)
 				}
 			} else {
