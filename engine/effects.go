@@ -372,6 +372,16 @@ func init() {
 		if a.P.is("NextTurn") {
 			l.Turn++
 		}
+		if a.P["Mode"] == "ChangesZone" && a.P["RememberObjects"] == "Targeted" && a.P["Destination"] == "Battlefield" {
+			// "Return target card to the battlefield. When it enters, …": it just has
+			for i := len(g.S.Events) - 1; i >= 0 && len(l.Item.Own) == 1; i-- {
+				if e := g.S.Events[i]; e.Mode == "ChangesZone" && e.To == Battlefield && e.Card != nil && *e.Card == l.Item.Own[0] {
+					rc := g.lastingCtx(&l)
+					g.pull(rc.def.trigger(a.Key), rc, e, &l)
+					return
+				}
+			}
+		}
 		g.last(l)
 	})
 	api("ImmediateTrigger", "Execute:sub RememberObjects:who TriggerAmount:num RememberEach RememberDiscarded RememberSVarAmount:num", func(g *Game, rc *rctx, a *Ability) {

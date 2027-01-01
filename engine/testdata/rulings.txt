@@ -10411,3 +10411,92 @@ Emptiness; me grave Grizzly Bears; foe field Hill Giant; do ~ Grizzly ~ Hill; me
 Mutant's Prey; me field Hill Giant; foe field Grizzly Bears; cannot Mutant's Prey
 Mutant's Prey; me field Herald of Ilharg; me hand Grizzly Bears + Mutant's Prey; foe field Hill Giant; do Grizzly; do Mutant > Herald > Hill; foe grave Hill Giant
 Wretched Confluence; me grave Hill Giant; foe field Grizzly Bears; do > draws > Ann > gets > Grizzly > Return > Hill; me hand 2; me life 19; foe grave Grizzly Bears
+Descent of the Dragons; me field Soul Warden; foe field Hill Giant + Darksteel Myr; do > Soul & Hill & Darksteel; me tokens 1; foe tokens 1; foe field Darksteel Myr
+Icefeather Aven; foe field Hill Giant; me hand Icefeather Aven; do (face; do Turn ~ Hill ~ Yes; foe hand Hill Giant
+Galea, Kindler of Hope; me field Galea, Kindler of Hope + Hill Giant; me lib Forest + Bonesplitter; do Bonesplitter ~ Hill; Hill Giant is 5/3
+Svogthos, the Restless Tomb; me field Svogthos, the Restless Tomb; me grave Hill Giant*3; do {3}{B}{G}; Svogthos, the Restless Tomb is 3/3; Svogthos, the Restless Tomb is Zombie; Svogthos, the Restless Tomb is Land
+Spectral Arcanist; foe grave Shock + Lava Axe; do ~ Shock ~ Bob; foe life 18; foe exile Shock
+Lie in Wait; me grave Serra Angel; foe field Hill Giant; do > Serra > Hill; me hand Serra Angel; foe grave Hill Giant
+Dual Casting; me field Hill Giant; me hand Dual Casting + Shock; do Dual > Hill; push Shock > Bob; do {R} > Shock ~ Yes ~ Bob; foe life 16
+Whirlpool Whelm; foe field Hill Giant; do > Hill; foe hand Hill Giant
+Whirlpool Whelm; foe field Hill Giant; me lib Serra Angel; do > Hill ~ No ~ Hill; foe hand 0; foe lib 16
+Psemilla, Meletian Poet; me field Psemilla, Meletian Poet; me hand High Noon*2; do High; me tokens 1
+Psemilla, Meletian Poet; me field Psemilla, Meletian Poet + High Noon*5; to combat; Psemilla, Meletian Poet is 5/5; Psemilla, Meletian Poet has Lifelink
+Linvala, the Preserver; foe field Hill Giant*2; me hand Linvala, the Preserver + Shock; do Shock > Ann; do Linvala; me life 23; me tokens 1
+Linvala, the Preserver; foe field Hill Giant; do; me life 20; me tokens 0
+Coastal Breach; poor; me field Island*6 + Hill Giant; foe field Bonesplitter; do; me field Island 6; me hand Hill Giant; foe hand Bonesplitter
+Balustrade Spy; foe lib Shock + Forest + Shock*2; do ~ Bob; foe grave Shock 2; foe grave Forest
+Lampad of Death's Vigil; me field Lampad of Death's Vigil + Soul Warden; do {1} ~ Soul; foe life 19; me life 21
+Pore Over the Pages; me field Forest*2; do ~ Darksteel; me hand 2; me grave Darksteel Relic
+Take for a Ride; foe field Hill Giant; do > Hill; attack; foe life 17; to foe main; foe field Hill Giant
+Simic Manipulator; me field Simic Manipulator; me hand Hill Giant*2; foe field Grizzly Bears; do Hill; do Hill; Simic Manipulator is 2/3; do {T} > 2 > Grizzly; me field Grizzly Bears; Simic Manipulator is 0/1
+Pippin's Bravery; me field Hill Giant; do > Hill; Hill Giant is 5/5
+Pippin's Bravery; me field Hill Giant; me hand Savvy Hunter + Taste of Death + Pippin's Bravery; do Pippin > Hill; Hill Giant is 5/5
+Bounty of the Luxa; me field Bounty of the Luxa; to foe main; to main; me hand 2; Bounty of the Luxa counters FLOOD 1; to foe main; to main; Bounty of the Luxa counters FLOOD 0; me hand 3
+Llanowar Mentor; me field Llanowar Mentor; me hand Forest; do {G} ~ Forest; me tokens 1; Llanowar Elves is 1/1
+Grim Return; foe field Hill Giant; me hand Murder + Grim Return; foe grave Serra Angel; do Murder > Hill; cannot Grim > Serra; do Grim > Hill; me field Hill Giant
+Patchwork Beastie; me field Patchwork Beastie; attack; foe life 20
+Patchwork Beastie; me field Patchwork Beastie; me grave Forest + Shock + Hill Giant + Divination; attack; foe life 17
+Leitmotif Composer; me field Leitmotif Composer; me hand Lava Axe; do Lava > Bob; me tokens 1; attack; me hand 1
+Burning Vengeance; me field Burning Vengeance; me hand Forest; me grave Flame Jab; do Flame > Bob ~ Bob; foe life 17
+Gilded Scuttler; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1
+Promise of Power; do > No > draw; me hand 5; me life 15
+Promise of Power; do > Yes > draw & reate; me hand 5; me life 15; me tokens 1; Demon Token is 5/5
+Captain Kathryn Janeway; me field Captain Kathryn Janeway; me hand Hill Giant + Forest*2; me lib Forest; do Hill; me hand 3; Hill Giant is 3/3; do Forest; do Forest; me field Forest 2
+Captain Kathryn Janeway; me field Captain Kathryn Janeway; me hand Hill Giant; me lib Shock; do Hill ~ Shock; Hill Giant is 4/4
+Galvanoth; me field Galvanoth; me lib Lava Axe; to foe main; to upkeep ~ Yes ~ Lava ~ Bob; to main; foe life 15
+Bloodvial Purveyor; me field Bloodvial Purveyor; foe hand Shock; to foe main; rich; foe do Shock > Bob; foe tokens 1; to main; attack; foe life 12
+Herald of Dromoka; me field Herald of Dromoka + Elite Vanguard + Bold Impaler; Elite Vanguard lacks Vigilance; Bold Impaler lacks Vigilance
+Storm of Memories; me hand Storm of Memories + Shock; do Shock > Bob; do Storm ~ Shock ~ Bob; foe life 16; me exile Shock
+Twisted Abomination; me field Twisted Abomination; me hand Murder; do {B}; do Murder > Twisted; me field Twisted Abomination; Twisted Abomination tapped
+Twisted Abomination; me lib Swamp; do Twisted Abomination: ~ Swamp; me hand Swamp
+Cryptoplasm; me field Cryptoplasm; foe field Serra Angel; to foe main; to main ~ Serra ~ Yes; Cryptoplasm is 4/4; Cryptoplasm has Flying; to foe main; to main; Cryptoplasm is 4/4
+Nomads en-Kor; me field Nomads en-Kor + Hill Giant; me hand Shock; do {0} > Hill; do {0} > Hill; do Shock > Nomads; Hill Giant damage 2; me field Nomads en-Kor
+Swell of Growth; me field Hill Giant; me hand Swell of Growth + Forest; do Swell > Hill ~ Forest; Hill Giant is 5/5; me field Forest
+Azula, Ruthless Firebender; me field Azula, Ruthless Firebender; me hand Shock; attack ~ Shock; me grave Shock; do {2}{B}; Azula, Ruthless Firebender is 4/4; Azula, Ruthless Firebender has Menace
+Descend upon the Sinful; me field Hill Giant; foe field Hill Giant; me grave Forest + Shock + Bonesplitter + Serra Angel; do; me exile Hill Giant; foe exile Hill Giant; me tokens 1
+Descend upon the Sinful; me grave Forest + Shock + Serra Angel; do; me tokens 0
+Dream Pillager; me field Dream Pillager; me lib Shock*4; attack; me exile Shock 4; do Shock > Bob; foe life 14
+Toshiro Umezawa; me field Toshiro Umezawa; me hand Murder; foe field Hill Giant*2; me grave Shock; do Murder > Hill ~ Shock ~ Bob ~ Yes; foe life 18; me exile Shock
+Ashnod's Transmogrant; me field Ashnod's Transmogrant + Hill Giant; do {T} > Hill; Hill Giant is 4/4; Hill Giant is Artifact
+Showstopping Surprise; me field Hill Giant + Soul Warden; foe field Grizzly Bears; do > Hill; me grave Soul Warden; foe grave Grizzly Bears; Hill Giant damage 0
+Showstopping Surprise; me hand Brine Elemental + Showstopping Surprise; foe field Serra Angel; do (face; do Showstopping > Face; foe grave Serra Angel; Brine Elemental is 5/4
+Bard's Company; me field Hill Giant; me hand Bard's Company + Shock; do Bard ~ Shock; Hill Giant is 4/4; me tokens 1; me hand 1
+Boiling Rock Rioter; me field Boiling Rock Rioter; foe grave Shock; do Tap > Shock; foe exile Shock; Boiling Rock Rioter tapped
+Eastfarthing Farmer; do ~ Eastfarthing; me tokens 1; Eastfarthing Farmer is 3/4
+Lich's Mirror; me field Lich's Mirror + Ornithopter; me hand Hatred; foe hand Shock; do Hatred > 19 > Ornithopter; to foe main; rich; foe do Shock > Ann; me life 20; me hand 7; me field Lich's Mirror 0
+Dynamite Diver; me field Dynamite Diver + Mobile Garrison; do Crew ~ Dynamite; Mobile Garrison is Creature
+Dynamite Diver; me field Dynamite Diver; me hand Murder; do Murder > Dynamite ~ Bob; foe life 19
+Sorin's Vengeance; do > Bob; foe life 10; me life 30
+Wall of Nets; me field Wall of Nets; foe field Hill Giant; me hand Disenchant; to foe main; clash; to foe main2; foe exile Hill Giant
+The First Doctor; me field Hill Giant; me hand The First Doctor + Bloodbraid Elf; me lib Shock; do The First; do Bloodbraid ~ Hill ~ Bob; Hill Giant is 4/4
+Dauntless Dourbark; me field Dauntless Dourbark + Forest*3; Dauntless Dourbark is 4/4; Dauntless Dourbark lacks Trample
+Dauntless Dourbark; me field Dauntless Dourbark + Forest*3 + Bosk Banneret; Dauntless Dourbark is 5/5; Dauntless Dourbark has Trample
+Wispweaver Angel; me field Hill Giant; do ~ Hill ~ Yes; me field Hill Giant; Hill Giant untapped
+Gutless Plunderer; me field Hill Giant; me lib Shock*3; me hand Gutless Plunderer; attack; do ~ Shock; me grave Shock 2; me lib 16
+Gutless Plunderer; me lib Shock*3; do; me grave Shock 0
+Phyrexian Ingester; foe field Serra Angel; do ~ Serra ~ Yes; foe exile Serra Angel; Phyrexian Ingester is 7/7
+Erase; foe field High Noon; do > High; foe exile High Noon
+Chitin Gravestalker; poor; me field Swamp*4; me grave Ornithopter + Hill Giant + Shock; do Chitin; me field Chitin Gravestalker
+Kor Skyfisher; me field Forest; do ~ Forest; me hand Forest
+Embalmer's Tools; me field Embalmer's Tools + Walking Corpse; do Tap > Bob; foe grave Darksteel Relic 1; Walking Corpse tapped
+Impending Disaster; me field Impending Disaster + Forest*4; foe field Forest*3; to foe main; to main; me grave Impending Disaster; me field Forest 0; foe field Forest 0
+Impending Disaster; me field Impending Disaster + Forest*3; foe field Forest*3; to foe main; to main; me field Impending Disaster; me field Forest 3
+Mirror-Style Master; me field Hill Giant; do ~ Hill; Hill Giant is 4/4; attack; foe life 13; me tokens 0
+Part in Friendship; me field Part in Friendship + Hill Giant + Forest*5; me hand Murder; me lib Serra Angel + Shock; do Murder > Hill; me field Serra Angel
+Part in Friendship; me field Part in Friendship + Hill Giant; me hand Murder; me lib Serra Angel + Shock; do Murder > Hill; me hand Serra Angel
+Scout's Warning; me hand Scout's Warning + Hill Giant*2; to foe main; rich; wait; do Scout; wait; do Hill; me field Hill Giant; wait; cannot Hill
+Jailbreak; foe grave Hill Giant; me grave Hill Giant + Serra Angel; do > Hill ~ Hill; foe field Hill Giant; me field Hill Giant
+Slitherwisp; me field Slitherwisp; me hand Glamer Gifter + Hill Giant; do Glamer; foe life 19; me hand 2; do Hill; foe life 19
+Sporogenic Infection; foe field Hill Giant + Grizzly Bears; me hand Sporogenic Infection + Shock; do Sporogenic > Hill ~ Bob; foe grave Grizzly Bears; do Shock > Hill; foe grave Hill Giant
+Night Market Lookout; me field Night Market Lookout; attack; foe life 18; me life 21
+Spawnwrithe; me field Spawnwrithe; attack; foe life 18; me tokens 1
+Preston Garvey, Minuteman; me field Preston Garvey, Minuteman + Forest; to combat ~ Forest; me tokens 1
+Bleed Dry; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Huatli, Warrior Poet; me field Huatli, Warrior Poet + Serra Angel; do [+2]; me life 24
+Huatli, Warrior Poet; me field Huatli, Warrior Poet; do [0]; me tokens 1; Dinosaur Token has Trample
+Huatli, Warrior Poet; me field Huatli, Warrior Poet; foe field Hill Giant; do [−X] > 3 > Hill; foe grave Hill Giant; me field Huatli, Warrior Poet 0
+Severed Strands; me field Hill Giant; foe field Serra Angel; do > Serra ~ Hill; me life 23; foe grave Serra Angel
+Unscrupulous Contractor; me field Hill Giant; do ~ Yes ~ Hill ~ Ann; me hand 2; me life 18
+Campaign of Vengeance; me field Campaign of Vengeance + Hill Giant*2; attack; foe life 12; me life 22
+Jailbreak; foe grave Hill Giant; me grave Serra Angel; do > Hill; foe field Hill Giant; me field Serra Angel 0; me tokens 0
