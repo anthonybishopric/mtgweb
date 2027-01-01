@@ -270,8 +270,8 @@ func targets(rc *rctx, from int, only string) []Ref {
 	return nil
 }
 
-// chosen is targets together with those of the parts just before that only
-// choose targets: "up to one target artifact, up to one target creature, …".
+// chosen is targets, or for a part that has none of its own the targets of all
+// that lead to it: "up to one target artifact, up to one target creature, …".
 func chosen(only string) who {
 	return func(g *Game, rc *rctx) []Ref {
 		out := targets(rc, rc.part, only)
@@ -290,26 +290,29 @@ func chosen(only string) who {
 				}
 			}
 		}
-		only1 := func(i int) bool {
-			if i < 0 {
-				return false
-			}
-			a := g.DB.Get(rc.it.Def).Ability(rc.it.Parts[i].Key)
-			return a != nil && a.API == "TargetOnly"
-		}
-		for i >= 0 && len(rc.it.Parts[i].Targets) == 0 && !only1(i) {
-			i--
-		}
-		if !only1(i) || !only1(i-1) {
+		if i < 0 {
 			return out
 		}
-		out = nil
-		for ; only1(i); i-- {
-			for _, r := range rc.it.Parts[i].Targets {
-				if (only == "" || r.K == only) && !slices.Contains(out, r) {
-					out = append([]Ref{r}, out...)
+		at := func(i int) *Ability { return g.DB.Get(rc.it.Def).Ability(rc.it.Parts[i].Key) }
+		if a := at(i); i < rc.part || a == nil || a.P.has("ValidTgts") && a.API != "TargetOnly" {
+			return out
+		}
+		var all []Ref
+		for ; i >= 0; i-- {
+			for _, r := range slices.Backward(rc.it.Parts[i].Targets) {
+				if (only == "" || r.K == only) && !slices.Contains(all, r) {
+					all = append([]Ref{r}, all...)
 				}
 			}
+			if i == 0 {
+				break
+			}
+			if a := at(i - 1); a == nil || "V:"+a.P["SubAbility"] != rc.it.Parts[i].Key { // another mode, or what a keyword adds
+				break
+			}
+		}
+		if len(all) > 0 {
+			return all
 		}
 		return out
 	}
