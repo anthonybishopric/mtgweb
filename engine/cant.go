@@ -134,7 +134,7 @@ func (g *Game) beside(p, id int, opts []Option) (out []Cant) {
 func (g *Game) whyNot(p, id int, a *Ability, slow bool) string {
 	c := &g.S.Cards[id]
 	if g.canActivate(p, id, a, slow) {
-		cost := g.adjust(p, id, g.def(id), a, a.Cost, nil)
+		cost := g.adjust(p, id, g.def(id), a, g.ownCost(p, id, a), nil)
 		if !g.canPayParts(p, id, cost) {
 			return ternary(a.P.is("Planeswalker"), "not enough loyalty", "you cannot pay its cost")
 		} else if !g.canPay(p, id, cost, &spend{id: id, d: g.def(id), a: a}) {

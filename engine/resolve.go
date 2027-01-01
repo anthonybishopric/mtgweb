@@ -170,7 +170,7 @@ func (g *Game) resolveTop() {
 			prompt := d.Name + ": " + payText(a.P["Cost"]) + "?"
 			var ok bool
 			var paid []Ref
-			if a.Cost.hasX(d) && g.S.Cards[it.Src.I].X == 0 { // X is chosen now
+			if a.Cost.hasX(d) && !(a.Cost.Mana.X > 0 && d.setX()) && g.S.Cards[it.Src.I].X == 0 { // X is chosen now
 				sp := &spend{id: it.Src.I, d: g.def(it.Src.I), a: a}
 				if ok = g.canPay(it.Ctrl, it.Src.I, a.Cost.withX(0), sp) && g.yes(it.Ctrl, "pay", prompt, it.Src, false); ok {
 					it.X = g.chooseX(it.Ctrl, it.Src, a.Cost, sp, false, func(c Cost, _ int) Cost { return c })

@@ -16742,3 +16742,89 @@ Gurzigost; me field Gurzigost; me grave Shock*2; to foe main; to main ~ Yes ~ Sh
 Gurzigost; me field Gurzigost; foe field Craw Wurm; me hand Shock; do {G}{G} ~ Yes ~ Shock; clash ~ Yes; foe life 14
 Goblin Brawler; me field Goblin Brawler + Bonesplitter; do Equip > Goblin; Goblin Brawler is 2/2
 Tempest Owl; foe field Hill Giant + Craw Wurm + Forest; do > Yes ~ Hill ~ Craw ~ Forest; Hill Giant tapped; Craw Wurm tapped; Forest tapped
+Labyrinth Guardian; me field Labyrinth Guardian; me hand Burst of Strength; do Burst > Labyrinth; me grave Labyrinth Guardian; do Embalm; me tokens 1
+Juju Bubble; me field Juju Bubble; me hand Forest; do {2}; me life 21; do Forest; me grave Juju Bubble
+Juju Bubble; me field Juju Bubble; me hand Shock; do Shock > Bob; me grave Juju Bubble
+Toxic Iguanar; me field Toxic Iguanar; Toxic Iguanar lacks Deathtouch
+Toxic Iguanar; me field Toxic Iguanar + Grizzly Bears; Toxic Iguanar has Deathtouch
+Emperor Crocodile; do; me grave Emperor Crocodile
+Emperor Crocodile; me field Soul Warden; me hand Emperor Crocodile + Shock; do Emperor; me field Emperor Crocodile; do Shock > Soul; me grave Emperor Crocodile
+Ghoulflesh; foe field Hill Giant; do > Hill; Hill Giant is 2/2; Hill Giant is Zombie; Hill Giant is Giant; Hill Giant is black; Hill Giant is red
+Mogg Bombers; me field Mogg Bombers; me hand Hill Giant; do Hill ~ Bob; foe life 17; me grave Mogg Bombers
+Centaur Chieftain; me field Hill Giant; me grave Forest*7; do; Hill Giant is 4/4; Centaur Chieftain is 4/4; Hill Giant has Trample
+Centaur Chieftain; me field Hill Giant; me grave Forest*6; do; Hill Giant is 3/3
+Chimeric Coils; me field Chimeric Coils; do {X} > 4; Chimeric Coils is 4/4; attack; foe life 16; to end; me grave Chimeric Coils
+Chimeric Coils; me field Chimeric Coils; do {X} > 0; me grave Chimeric Coils
+Inventive Wingsmith; me field Inventive Wingsmith; to end; Inventive Wingsmith has Flying; to foe main; to end; Inventive Wingsmith has Flying
+Inventive Wingsmith; me field Inventive Wingsmith; me hand Shock; do Shock > Bob; to end; Inventive Wingsmith lacks Flying
+Wishful Merfolk; me field Wishful Merfolk; do {1}{U}; Wishful Merfolk is Human; attack; foe life 17; to foe main; Wishful Merfolk is Merfolk; Wishful Merfolk has Defender
+Fairgrounds Patrol; me grave Fairgrounds Patrol; do {1}{W}; me tokens 1; me exile Fairgrounds Patrol
+Soul Reap; foe field Hill Giant + Grizzly Bears; cannot Soul > Grizzly; do > Hill; foe grave Hill Giant; foe life 20
+Soul Reap; foe field Hill Giant*2; me hand Murder + Soul Reap; do Murder > Hill; do Soul > Hill; foe life 17
+Unliving Psychopath; me field Unliving Psychopath; foe field Grizzly Bears; cannot {T} > Grizzly; do {B}: Unl; do {B}: Unl; do {B}: Unl; Unliving Psychopath is 3/1; do {B}, {T} > Grizzly; foe grave Grizzly Bears
+Mage-Ring Bully; me field Mage-Ring Bully; me hand Shock; do Shock > Bob; Mage-Ring Bully is 3/3
+Yawgmoth Demon; me field Yawgmoth Demon; to foe main; to main; me life 18; Yawgmoth Demon tapped
+Yawgmoth Demon; me field Yawgmoth Demon + Ornithopter; to foe main; to main ~ Yes ~ Ornithopter; me life 20; me grave Ornithopter; Yawgmoth Demon untapped
+Ouphe Vandals; me field Ouphe Vandals + Icy Manipulator + Hill Giant; push Icy Manipulator: > Hill; do {G} > Icy; Hill Giant untapped; me grave Icy Manipulator; me grave Ouphe Vandals
+Territorial Dispute; me field Territorial Dispute + Forest; me hand Island; cannot Island; to foe main; to main ~ Yes ~ Forest; me grave Forest; me field Territorial Dispute; to foe main; to main; me grave Territorial Dispute
+Pouncing Kavu; do > Yes; Pouncing Kavu is 3/3; attack; foe life 17; to foe main; Pouncing Kavu has Haste
+Pouncing Kavu; do > No; Pouncing Kavu is 1/1; Pouncing Kavu lacks Haste
+Puppet Conjurer; me field Puppet Conjurer; do {U}; me tokens 1; to foe main; to main; me tokens 0; me field Puppet Conjurer
+Conjurer's Ban; me hand Conjurer's Ban + Forest; do ~ Forest; cannot Forest; me hand 2; to foe main; to main; do Forest; me field Forest
+Idle Thoughts; me field Idle Thoughts; do {2}; me hand 1; do {2}; me hand 1
+Lumbering Laundry; do (face down; Lumbering Laundry is 2/2; do Turn; Lumbering Laundry is 4/5
+Rising Miasma; me field Forest; foe field Soul Warden + Hill Giant; do (awaken > Forest; foe grave Soul Warden; Hill Giant is 1/1; Forest is 3/3
+Spire Mangler; me field Serra Angel; do ~ Serra; Serra Angel is 6/4
+Balduvian Horde; do; me grave Balduvian Horde
+Balduvian Horde; me hand Balduvian Horde + Shock; do Balduvian ~ Yes; me field Balduvian Horde; me grave Shock
+Diplomacy of the Wastes; foe hand Shock + Forest; do > Bob ~ Shock; foe grave Shock; foe life 20
+Diplomacy of the Wastes; me field Mardu Hordechief; foe hand Forest; do > Bob; foe hand Forest; foe life 18
+Nacatl Hunt-Pride; me field Nacatl Hunt-Pride + Siege Mastodon; foe field Hill Giant; do {R} > Hill; attack ~ Siege; foe life 17
+Inescapable Brute; me field Inescapable Brute; foe field Craw Wurm; attack; foe life 20; Craw Wurm is 3/1
+Eye Gouge; foe field Cyclops Gladiator + Hill Giant; do > Cyclops; foe grave Cyclops Gladiator
+Eye Gouge; foe field Hill Giant; do > Hill; Hill Giant is 2/2
+Veteran's Voice; me field Hill Giant + Grizzly Bears; do > Hill; do ap > Grizzly; Grizzly Bears is 4/3; Hill Giant tapped; cannot Veteran
+Shapeshifter; do ~ 5; Shapeshifter is 5/2; to foe main; to main ~ Yes ~ 3; Shapeshifter is 3/4
+Sanctifier of Souls; me field Sanctifier of Souls; me grave Hill Giant; do {2}{W}; me tokens 1; Sanctifier of Souls is 3/4; me exile Hill Giant
+Gore Vassal; me field Gore Vassal + Hill Giant; me hand Murder; do acrifice > Hill; Hill Giant is 2/2; do Murder > Hill; me field Hill Giant; Hill Giant tapped
+Dragonsoul Knight; me field Dragonsoul Knight; do {W}{U}; Dragonsoul Knight is 7/5; Dragonsoul Knight is Dragon; Dragonsoul Knight has Flying; to foe main; Dragonsoul Knight is 2/2
+Puppet Master; me field Hill Giant; me hand Puppet Master + Murder; do Puppet > Hill; do Murder > Hill ~ Yes; me hand 2
+Triton Waverider; me field Triton Waverider; me hand Glorious Anthem; do Glorious; Triton Waverider has Flying
+Foreshadow; foe lib Shock; me hand Foreshadow + Shock; do > Bob ~ Shock; foe grave Shock; me hand 2; to foe main; me hand 3
+Foreshadow; foe lib Forest; me hand Foreshadow + Shock; do > Bob ~ Shock; foe grave Forest; me hand 1; to foe main; me hand 2
+Grotag Thrasher; me field Grotag Thrasher; foe field Craw Wurm; clash ~ Craw; foe life 17
+Sludge Strider; me field Sludge Strider; me hand Ornithopter + Shock; do Ornithopter ~ Bob ~ Yes; foe life 19; me life 21; do Shock > Ornithopter ~ Bob ~ Yes; foe life 18; me life 22
+Pursuit of Flight; me field Hill Giant; do > Hill; Hill Giant is 5/5; do {U}; Hill Giant has Flying
+Somberwald Vigilante; me field Somberwald Vigilante; foe field Soul Warden; clash; foe grave Soul Warden; me field Somberwald Vigilante
+Springmantle Cleric; do; Springmantle Cleric is 7/8
+Springmantle Cleric; poor; me field Forest*5; do; Springmantle Cleric is 3/4
+Orcish Farmer; me field Orcish Farmer; foe field Forest; do {T} > Forest; Forest is Swamp; to foe main; Forest is Forest
+Martyr's Cry; me field Soul Warden; foe field Serra Angel*2 + Hill Giant; do; me hand 1; foe hand 2; foe field Hill Giant; foe exile Serra Angel 2
+Pheres-Band Brawler; foe field Hill Giant; do ~ Hill; foe grave Hill Giant; Pheres-Band Brawler damage 3
+Spock, Voice of Reason; me field Spock, Voice of Reason; me hand Ornithopter*2 + Raise the Alarm; do Ornithopter; do Ornithopter; do Raise; do {2}; me hand 2
+Touch of the Eternal; me field Touch of the Eternal + Forest*3; to foe main; to main; me life 4
+Parallax Nexus; foe hand Shock*2; do; Parallax Nexus counters FADE 5; do emove > Bob; foe exile Shock; do emove > Bob; foe hand 0
+Banshee; me field Banshee; do {X} > 5 > Bob; foe life 18; me life 17
+Ghosts of the Innocent; me field Ghosts of the Innocent + Hill Giant; me hand Lightning Bolt; do Lightning > Bob; foe life 19; attack; foe life 16
+Battlefield Scrounger; me field Battlefield Scrounger; me grave Forest*7; do ut ~ Forest ~ Forest ~ Forest; Battlefield Scrounger is 6/6; me grave Forest 4; cannot three
+Battlefield Scrounger; me field Battlefield Scrounger; me grave Forest*6; cannot three
+Weldfast Monitor; me field Weldfast Monitor; do {R}; Weldfast Monitor has Menace
+Undercity Scavenger; me field Soul Warden; do ~ Yes ~ Soul; Undercity Scavenger is 5/5; me grave Soul Warden
+Undercity Scavenger; do; Undercity Scavenger is 3/3
+Aven Trailblazer; me field Aven Trailblazer + Forest*2 + Blood Crypt; Aven Trailblazer is 2/3
+Turn the Tide; foe field Hill Giant; do; Hill Giant is 1/3
+Living Artifact; foe field Gilded Lotus; me hand Living Artifact + Shock; do Living > Gilded; do Shock > Ann; Living Artifact counters VITALITY 2; to foe main; to main ~ Yes; me life 19; Living Artifact counters VITALITY 1
+Hound of the Farbogs; me field Hound of the Farbogs; me grave Forest + Shock + Ornithopter; Hound of the Farbogs has Menace
+Voodoo Doll; me field Voodoo Doll + Icy Manipulator; do Icy Manipulator: > Voodoo; to foe main; to main; Voodoo Doll counters PIN 1; to end; me life 19; me grave Voodoo Doll
+Voodoo Doll; me field Voodoo Doll + Icy Manipulator; do Icy Manipulator: > Voodoo; to foe main; to main; rich; do {X}{X} > Bob; foe life 19; to end; me life 20; me field Voodoo Doll
+Burn the Impure; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 20
+Burn the Impure; foe field Plague Stinger; do > Plague; foe grave Plague Stinger; foe life 17
+Call for Blood; me field Hill Giant; foe field Ogre Resister; do > Ogre ~ Hill; foe grave Ogre Resister
+Swimmer in Nightmares; me field Swimmer in Nightmares; foe grave Forest*10; Swimmer in Nightmares is 4/4
+Swimmer in Nightmares; me field Swimmer in Nightmares; me grave Forest*5; foe grave Forest*5; Swimmer in Nightmares is 1/4
+Solfatara; me hand Solfatara + Forest; do > Ann; cannot Forest; to foe main; me hand 2; to main; do Forest; me field Forest
+Sunflare Shaman; me field Sunflare Shaman; me grave Inner-Flame Igniter + Flamekin Harbinger*2; do {1}{R} > Bob; foe life 17; me grave Sunflare Shaman
+Lichenthrope; me field Lichenthrope; me hand Shock; do Shock > Lichenthrope; Lichenthrope is 3/3; Lichenthrope damage 0; to foe main; to main; Lichenthrope is 4/4
+Voodoo Doll; poor; me field Voodoo Doll + Icy Manipulator + Forest*4; do Icy Manipulator: > Voodoo; to foe main; to main; to foe main; to main; cannot {X}{X}
+Prototype Portal; me hand Prototype Portal + Bonesplitter; do ~ Bonesplitter; to foe main; to main; cannot {X}
+Tomakul Phoenix; me hand Tomakul Phoenix + Murder; do Tomakul; do Murder > Tomakul; to foe main; to main; rich; to combat ~ Yes; Tomakul Phoenix is 4/4

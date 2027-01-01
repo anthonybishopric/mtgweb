@@ -605,6 +605,13 @@ func (d *CardDef) xByTargets() bool {
 	return strings.HasPrefix(x, "Targeted$Amount") || strings.HasPrefix(x, "TargetedObjects$Amount") || strings.HasPrefix(x, "AllTargeted$")
 }
 
+// setX reports whether the card itself says what X is, so that nobody gets to
+// choose it: "X is the number of pin counters on Voodoo Doll".
+func (d *CardDef) setX() bool {
+	x, ok := d.SVars["X"]
+	return ok && !strings.Contains(x, "xPaid") && !d.xByTargets() && !strings.HasPrefix(x, "Targeted$") && !strings.HasPrefix(x, "SVar$")
+}
+
 func (c Cost) withX(x int) Cost {
 	if c.Mana.Hue != 0 {
 		c.Mana.Pips = append(slices.Clone(c.Mana.Pips), slices.Repeat([]uint8{c.Mana.Hue}, x*c.Mana.X)...)

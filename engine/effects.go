@@ -1505,6 +1505,8 @@ func init() {
 				if a.P.is("RememberCountered") || a.P.is("RememberForCounter") {
 					g.remember(rc, g.ref(it.Src.I))
 				}
+			} else if a.P.is("RememberCountered") { // what the ability is of
+				g.remember(rc, it.Src)
 			}
 		}
 	})

@@ -1126,7 +1126,7 @@ func (g *Game) Actions(p int) (out []Option) {
 			if auto && a.Cost.Mana.CMC() == 0 || !zoneIn(a.P.or("ActivationZone", "Battlefield"), z) || !g.canActivate(p, id, a, slow) {
 				continue
 			}
-			cost, sp := g.adjust(p, id, g.def(id), a, a.Cost, nil), &spend{id: id, d: g.def(id), a: a}
+			cost, sp := g.adjust(p, id, g.def(id), a, g.ownCost(p, id, a), nil), &spend{id: id, d: g.def(id), a: a}
 			if a.byTarget() {
 				if len(g.withinReach(p, id, a, g.legalTargets(&rctx{src: g.ref(id), you: p, def: a.Def}, a))) == 0 {
 					continue
@@ -1384,6 +1384,14 @@ func (a *Ability) byTarget() bool {
 	return strings.HasPrefix(a.Def.SVars["X"], "Targeted$") && slices.ContainsFunc(a.Cost.Parts, func(p CostPart) bool { return strings.Contains(p.Filter, "cmcEQX") })
 }
 
+// ownCost is the cost of an ability, with X filled in if the card says what it is.
+func (g *Game) ownCost(p, id int, a *Ability) Cost {
+	if a.Cost.Mana.X > 0 && a.Def.setX() {
+		return a.Cost.withX(max(0, g.amount(&rctx{src: g.ref(id), you: p, def: a.Def}, "X")))
+	}
+	return a.Cost
+}
+
 // costFor is the cost of such an ability with a target.
 func (g *Game) costFor(p, id int, a *Ability, r Ref) Cost {
 	it := Item{Def: a.Def.Key, Src: g.ref(id), Ctrl: p, Parts: []Part{{Key: a.Key, Targets: []Ref{r}}}}
@@ -1584,7 +1592,7 @@ func (g *Game) activate(p, id int, key string) {
 	a := g.AbilityOf(id, key)
 	d := g.def(id)
 	it := Item{Kind: "ability", Def: a.Def.Key, Src: g.ref(id), Ctrl: p, Text: g.name(id), Cast: s.Cards[id].Cast}
-	cost := a.Cost
+	cost := g.ownCost(p, id, a)
 	sp := &spend{id: id, d: d, a: a}
 	if cost.hasX(a.Def) {
 		it.X = g.chooseX(p, it.Src, cost, sp, true, func(c Cost, _ int) Cost { return g.adjust(p, id, d, a, c, nil) })

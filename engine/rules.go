@@ -1833,7 +1833,7 @@ func (g *Game) offer(p, src int, cost, prompt string) (bool, []Ref) {
 		return false, nil
 	}
 	x, rc := g.S.Cards[src].X, g.payer(p, src)
-	if d := g.rcDef(rc); !d.payX() && slices.ContainsFunc(c.Parts, func(p CostPart) bool { return p.N == "X" }) {
+	if d := g.rcDef(rc); c.Mana.X > 0 && d.setX() || !d.payX() && slices.ContainsFunc(c.Parts, func(p CostPart) bool { return p.N == "X" }) {
 		x = g.amount(rc, "X") // what the card says X is
 		parts := costParts(cost)
 		for i, p := range parts {
