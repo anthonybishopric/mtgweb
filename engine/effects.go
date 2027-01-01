@@ -2631,10 +2631,13 @@ func (g *Game) transform(id int) bool {
 	return g.turnOver(id)
 }
 
+// turns tells whether a card has two faces it can turn between.
+func (d *CardDef) turns() bool { return d.AltMode == "DoubleFaced" || d.AltMode == "Modal" }
+
 func (g *Game) turnOver(id int) bool {
 	c := &g.S.Cards[id]
 	d := g.def(id)
-	if c.Zone != Battlefield || d.Alt == nil || d.AltMode != "DoubleFaced" && d.AltMode != "Flip" || d.AltMode == "Flip" && d.Back || !d.Alt.IsPermanent() {
+	if c.Zone != Battlefield || d.Alt == nil || !d.turns() && d.AltMode != "Flip" || d.AltMode == "Flip" && d.Back || !d.Alt.IsPermanent() {
 		return false
 	}
 	if c.As != "" {
@@ -2970,7 +2973,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 					g.put(id, to, a.P["LibraryPosition"] == "-1")
 					continue
 				}
-				if o.side == 1 && (g.def(id).Alt == nil || g.def(id).AltMode != "DoubleFaced") {
+				if o.side == 1 && (g.def(id).Alt == nil || !g.def(id).turns()) {
 					continue
 				}
 				ctrl := s.Cards[id].Owner

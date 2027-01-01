@@ -1123,8 +1123,10 @@ func (g *Game) shuffle(p int) {
 			g.mixed[id] = g.S.Cards[id].Def
 		}
 	}
+	held := slices.Clone(l) // which slot's contents each now has
 	for i := len(l) - 1; i > 0; i-- {
 		j := g.S.rand(i + 1)
+		held[i], held[j] = held[j], held[i]
 		a, b := &g.S.Cards[l[i]], &g.S.Cards[l[j]]
 		a.Def, b.Def, a.Art, b.Art = b.Def, a.Def, b.Art, a.Art
 		a.Grow, b.Grow = b.Grow, a.Grow
@@ -1137,7 +1139,46 @@ func (g *Game) shuffle(p int) {
 		}
 	}
 	if g.S.Setup == 0 {
+		g.followNotes(l, held)
 		g.fire(Event{Mode: "Shuffled", Player: p})
+	}
+}
+
+// followNotes keeps what an ability remembers about cards in a library right as
+// they are shuffled: the card that was in held[i] is in l[i] now.
+func (g *Game) followNotes(l, held []int) {
+	var to map[int]int
+	follow := func(rs []Ref) []Ref {
+		if !slices.ContainsFunc(rs, func(r Ref) bool { return r.K == "c" && g.ref(r.I) == r && slices.Contains(l, r.I) }) {
+			return rs
+		}
+		if to == nil {
+			to = map[int]int{}
+			for i, id := range held {
+				to[id] = l[i]
+			}
+		}
+		rs = slices.Clone(rs)
+		for i, r := range rs {
+			if at, ok := to[r.I]; ok && r.K == "c" && g.ref(r.I) == r {
+				rs[i] = g.ref(at)
+			}
+		}
+		return rs
+	}
+	for i := range g.S.Cards {
+		c := &g.S.Cards[i]
+		if c.Notes != nil {
+			n := *c.Notes
+			n.Mem, n.Imp, n.Cards = follow(n.Mem), follow(n.Imp), follow(n.Cards)
+			c.Notes = &n
+		}
+		if c.Last != nil && c.Last.Notes != nil {
+			x, n := *c.Last, *c.Last.Notes
+			n.Mem, n.Imp, n.Cards = follow(n.Mem), follow(n.Imp), follow(n.Cards)
+			x.Notes = &n
+			c.Last = &x
+		}
 	}
 }
 
