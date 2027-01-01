@@ -12637,3 +12637,116 @@ Swift Maneuver; me hand Swift Maneuver + Shock; do Swift > Ann; do Shock > Ann; 
 Kruge, Genesis Seeker; me field Kruge, Genesis Seeker + Munitions Enthusiast + Hill Giant; attack; foe life 10
 Undead Executioner; me field Undead Executioner; foe field Grizzly Bears; me hand Murder; do Murder > Undead ~ Grizzly ~ Yes; foe grave Grizzly Bears
 Deception; foe hand Shock*3; do > Bob ~ Shock ~ Shock; foe hand 1
+Disciple of the Old Ways; me field Disciple of the Old Ways; do {R}; Disciple of the Old Ways has First Strike
+Ephara's Warden; me field Ephara's Warden; foe field Hill Giant + Craw Wurm; cannot {T} > Craw; do {T} > Hill Giant; Hill Giant tapped
+Akki Underling; me field Akki Underling; me hand Shock*7; Akki Underling is 4/2; Akki Underling has First Strike
+Akki Underling; me field Akki Underling; Akki Underling is 2/1; Akki Underling lacks First Strike
+Greater Realm of Preservation; me field Greater Realm of Preservation; me hand Shock; push Shock > Ann; do {1}{W} ~ Shock; wait; me life 20
+Victorious Destruction; foe field Forest; do > Forest; foe grave Forest; foe life 19
+Freyalise's Charm; me field Freyalise's Charm; foe hand Deepwood Ghoul; to foe main; rich; foe do Deepwood ~ Yes; me hand 1
+Freyalise's Charm; me field Freyalise's Charm; do {G}{G}; me hand Freyalise's Charm
+Balduvian War-Makers; me field Balduvian War-Makers; attack; foe life 17; Balduvian War-Makers has Haste
+Gustcloak Runner; me field Gustcloak Runner; foe field Hill Giant; clash ~ Yes; me field Gustcloak Runner; Gustcloak Runner untapped
+Ogre Arsonist; foe field Forest; do ~ Forest; foe grave Forest
+Ghost Warden; me field Ghost Warden + Hill Giant; do {T} > Hill Giant; Hill Giant is 4/4
+Crabapple Cohort; me field Crabapple Cohort; Crabapple Cohort is 4/4
+Crabapple Cohort; me field Crabapple Cohort + Grizzly Bears; Crabapple Cohort is 5/5
+Mending Hands; me hand Mending Hands + Hammer of Bogardan; do Mending > Ann; do Hammer > Ann; me life 20
+Sandbar Crocodile; me field Sandbar Crocodile; to foe main; to main; me field Sandbar Crocodile 0; to foe main; to main; me field Sandbar Crocodile
+Kami of the Tended Garden; me field Kami of the Tended Garden; me grave Hearth Kami; to foe main; to main ~ Hearth ~ Yes; me grave Kami of the Tended Garden; me hand Hearth Kami
+Kami of the Tended Garden; me field Kami of the Tended Garden + Forest; to foe main; to main ~ Yes; me field Kami of the Tended Garden
+Trapmaker's Snare; me lib Pitfall Trap; do ~ Pitfall; me hand Pitfall Trap
+Vacuumelt; foe field Hill Giant; do > No > Hill Giant; foe hand Hill Giant
+Vacuumelt; foe field Hill Giant*2; do > Yes > No > Hill Giant ~ Hill Giant; foe hand Hill Giant
+Magnify; me field Hill Giant; foe field Grizzly Bears; do; Hill Giant is 4/4; Grizzly Bears is 3/3
+Noble Panther; me field Noble Panther; do {1}; Noble Panther has First Strike
+Veldt; poor; me field Veldt; do Veldt ~ white; me pool W; Veldt counters DEPLETION 1; to foe main; to main; Veldt tapped
+Healer's Headdress; me field Healer's Headdress + Hill Giant; me hand Shock; do {W}{W} > Hill Giant; Hill Giant is 3/5; do Hill Giant: > Ann; do Shock > Ann; me life 19
+Masked Gorgon; me field Masked Gorgon; me hand Battlegrowth; can Battlegrowth > Masked
+Masked Gorgon; me field Masked Gorgon; me grave Shock*7; me hand Battlegrowth; cannot Battlegrowth > Masked
+Keen Glidemaster; me field Keen Glidemaster + Hill Giant; do {2}{U} > Hill Giant; Hill Giant has Flying
+Dwarven Song; me field Grizzly Bears + Serra Angel; do > Grizzly & Serra; Grizzly Bears is red; Serra Angel is red
+Disciple of Tevesh Szat; me field Disciple of Tevesh Szat; foe field Hill Giant; do 1/-1 > Hill Giant; Hill Giant is 2/2
+Disciple of Tevesh Szat; me field Disciple of Tevesh Szat; foe field Craw Wurm; do {4}{B}{B} > Craw; foe grave Craw Wurm; me grave Disciple of Tevesh Szat
+Fire Snake; me field Fire Snake; foe field Forest; me hand Murder; do Murder > Fire ~ Forest; foe grave Forest
+Stature, Young Avenger; me field Stature, Young Avenger; me hand Sol Ring; do Sol Ring; Stature, Young Avenger is 4/4; to foe main; Stature, Young Avenger is 2/2
+Mistform Wall; me field Mistform Wall; Mistform Wall has Defender; do {1} ~ Goblin; Mistform Wall is Goblin; Mistform Wall lacks Defender
+Wurmskin Forger; do ~ Wurmskin ~ 3; Wurmskin Forger is 5/5
+Winnow; foe field Hill Giant*2 + Grizzly Bears; do > Hill Giant; foe grave Hill Giant; me hand 1
+Winnow; foe field Grizzly Bears; do > Grizzly; foe field Grizzly Bears; me hand 1
+Nightscape Master; me field Nightscape Master; foe field Hill Giant; do {U}{U} > Hill Giant; foe hand Hill Giant
+Nightscape Master; me field Nightscape Master; foe field Hill Giant; do {R}{R} > Hill Giant; Hill Giant damage 2
+Zhang Liao, Hero of Hefei; me field Zhang Liao, Hero of Hefei; foe hand Shock; attack; foe grave Shock
+Mystic Restraints; foe field Hill Giant; do > Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped
+Cabaretti Initiate; me field Cabaretti Initiate; do {2}; Cabaretti Initiate has Double Strike
+Outbreak; foe field Grizzly Bears; me field Hill Giant; do ~ Bear; Grizzly Bears is 1/1; Hill Giant is 3/3
+Outbreak; poor; foe field Jackal Pup; me hand Outbreak + Swamp; do ( ~ Swamp ~ Jackal; foe grave Jackal Pup; me grave Swamp
+Tel-Jilad Chosen; me field Tel-Jilad Chosen; foe field Juggernaut; clash; foe life 18
+Kitsune Riftwalker; me field Kitsune Riftwalker; me hand Unchecked Growth + Battlegrowth; cannot Unchecked > Kitsune; can Battlegrowth > Kitsune
+Illustrious Historian; me grave Illustrious Historian; do {5}; me tokens 1; Spirit Token is 3/2; Spirit Token tapped; me exile Illustrious Historian
+Freyalise Supplicant; me field Freyalise Supplicant + Craw Wurm + Serra Angel; do {T} > Bob ~ Serra; foe life 18; me grave Serra Angel
+Scorching Winds; cannot Scorching
+Revenant Patriarch; me field Plains*5; do ~ Bob; Revenant Patriarch is 4/3
+Gustcloak Sentinel; me field Gustcloak Sentinel; foe field Craw Wurm; clash ~ Yes; me field Gustcloak Sentinel; Gustcloak Sentinel untapped
+Mistfolk; me field Mistfolk; foe hand Murder; to foe main; rich; foe push Murder > Mistfolk; wait; do {U} > Murder; foe grave Murder; me field Mistfolk
+Ribbons of Night; poor; me field Swamp*4 + Island; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant; me life 24; me hand 1
+Ribbons of Night; poor; me field Swamp*5; foe field Hill Giant; do > Hill Giant; me life 24; me hand 0
+Jolrael's Centaur; me field Jolrael's Centaur; foe field Jackal Pup; Jolrael's Centaur has Shroud; clash; foe grave Jackal Pup; me field Jolrael's Centaur
+Goretusk Firebeast; do ~ Bob; foe life 16
+Odious Trow; me field Odious Trow; me hand Murder; do {1}; do Murder > Odious; me field Odious Trow
+Ghost Hounds; me field Ghost Hounds; foe field Exorcist; clash; foe grave Exorcist; me field Ghost Hounds
+Granulate; foe field Sol Ring + Juggernaut + Darksteel Citadel + Flowstone Thopter; do; foe grave Sol Ring; foe grave Juggernaut; foe field Darksteel Citadel; foe field Flowstone Thopter
+Verdant Automaton; me field Verdant Automaton; do {3}{G}; do {3}{G}; Verdant Automaton is 3/4
+Needle Storm; foe field Serra Angel + Hill Giant; do; foe grave Serra Angel; Hill Giant damage 0
+Magma Rift; me field Forest; foe field Hill Giant; do > Hill Giant ~ Forest; foe grave Hill Giant; me grave Forest
+Earthlink; me field Earthlink; foe field Hill Giant + Forest; me hand Murder; do Murder > Hill Giant; foe grave Forest; to foe main; to main ~ No; me grave Earthlink
+Cyclopean Snare; me field Cyclopean Snare; foe field Hill Giant; do {3} > Hill Giant; Hill Giant tapped; me hand Cyclopean Snare
+Hypochondria; me field Hypochondria; me hand Forest + Hammer of Bogardan; do iscard > Ann ~ Forest; do Hammer > Ann; me life 20
+Hypochondria; me field Hypochondria; me hand Hammer of Bogardan; do acrifice > Ann; do Hammer > Ann; me life 20; me grave Hypochondria
+Orc General; me field Orc General + Orcish Bloodpainter + Goblin Commando; do General ~ Goblin; Orcish Bloodpainter is 3/2; Orc General is 2/2; me grave Goblin Commando
+Photosynthetic Physician; me grave Photosynthetic Physician; do {G}; me tokens 1; Officer Token is 1/1; me exile Photosynthetic Physician
+Uproot; foe field Forest; do > Forest; foe lib 16
+Hired Muscle; me field Hired Muscle; me hand Unchecked Growth*2; do Unchecked > Hired ~ Yes; do Unchecked > Hired ~ Yes; to end ~ Yes; to foe upkeep ~ Yes; Hired Muscle is 4/4
+Aegis of the Meek; me field Aegis of the Meek + Ghost Warden + Hill Giant; cannot {1} > Hill Giant; do {1} > Ghost; Ghost Warden is 2/3
+Rhythmic Water Vortex; foe field Hill Giant*2; me lib Mu Yanling, Celestial Wind; do > Hill Giant & Hill Giant ~ Yes; foe hand Hill Giant 2
+Rhythmic Water Vortex; me lib Mu Yanling; do ~ Yes ~ Mu Yanling; me hand Mu Yanling
+Sphere of Truth; me field Sphere of Truth; foe field Serra Angel; to foe main; attack; me life 18
+Brokers Initiate; me field Brokers Initiate; do {4}; Brokers Initiate is 5/5
+Ornery Kudu; do ~ Ornery; Ornery Kudu is 2/3
+Mystic Crusader; me field Mystic Crusader; me hand Shock + Murder; cannot Shock > Mystic; cannot Murder > Mystic; Mystic Crusader is 2/1
+Mystic Crusader; me field Mystic Crusader; me grave Shock*7; Mystic Crusader is 3/2; Mystic Crusader has Flying
+Desperate Research; me hand Desperate Research + Shock; me lib Shock*2 + Hill Giant*5; do Desperate ~ Shock; me hand Shock 3; me exile Hill Giant 5
+Maw of Kozilek; me field Maw of Kozilek; do {C}; Maw of Kozilek is 4/3
+Shinen of Flight's Wings; me field Hill Giant; do {U} > Hill Giant; Hill Giant has Flying; me grave Shinen of Flight's Wings
+Calciderm; do; Calciderm counters TIME 4; Calciderm has Shroud; to foe main; to main; Calciderm counters TIME 3
+Rushwood Legate; poor; me field Forest; foe field Island; do (; me field Rushwood Legate; Forest untapped
+War Chariot; me field War Chariot + Hill Giant; do {3} > Hill Giant; Hill Giant has Trample
+Phyrexian Defiler; me field Phyrexian Defiler; foe field Hill Giant; do {T} > Hill Giant; foe grave Hill Giant; me grave Phyrexian Defiler
+Stand; me field Hill Giant; me hand Stand + Shock; do Stand > Hill Giant; do Shock > Hill Giant; Hill Giant damage 0
+Vampiric Touch; do > Bob; foe life 18; me life 22
+Mists of Littjara; foe field Hill Giant; do > Hill Giant; Hill Giant is 0/3
+Mortiphobia; me field Mortiphobia; me hand Forest; foe grave Shock*2; do iscard > Shock ~ Forest; do acrifice > Shock; foe exile Shock 2; me grave Mortiphobia
+Bubbling Beebles; me field Bubbling Beebles; foe field Wall of Stone + Bad Moon; clash; foe life 17
+Bubbling Beebles; me field Bubbling Beebles; foe field Wall of Stone; clash; foe life 20
+Town Gossipmonger; me field Town Gossipmonger + Hill Giant; do {T} ~ Hill Giant; Town Gossipmonger is 2/3; Hill Giant tapped
+Nim Lasher; me field Nim Lasher + Sol Ring*2; Nim Lasher is 3/1
+Vampire Hounds; me field Vampire Hounds; me hand Hill Giant; do iscard ~ Hill Giant; Vampire Hounds is 4/4; me grave Hill Giant
+Hostile Realm; me field Forest + Hill Giant; foe field Siege Mastodon; do > Forest; do arget creature > Siege; clash; foe life 17
+Haazda Shield Mate; me field Haazda Shield Mate; me hand Shock; push Shock > Ann; do {W} ~ Shock; wait; me life 20; to foe main; to main; me grave Haazda Shield Mate
+Jungle Creeper; me grave Jungle Creeper; do {3}{B}{G}; me hand Jungle Creeper
+Cabal Surgeon; me field Cabal Surgeon; me grave Shock*2 + Hill Giant; do {2}{B}{B} > Hill Giant ~ Shock ~ Shock; me hand Hill Giant; me exile Shock 2
+Intrusive Packbeast; foe field Hill Giant*2; do ~ Hill Giant ~ Hill Giant; Hill Giant tapped; Intrusive Packbeast has Vigilance
+Clear a Path; foe field Wall of Stone + Hill Giant; cannot Clear > Hill Giant; do > Wall; foe grave Wall of Stone
+Shriek of Dread; me field Hill Giant; do > Hill Giant; Hill Giant has Fear
+Cat Burglar; me field Cat Burglar; foe hand Shock; do {2}{B} > Bob; foe grave Shock
+Caustic Rain; foe field Forest; do > Forest; foe exile Forest
+Vodalian Knights; me field Vodalian Knights + Island; attack; foe life 20
+Vodalian Knights; me field Vodalian Knights + Island; foe field Island; do {U}: ; Vodalian Knights has Flying; attack; foe life 18
+Vodalian Knights; do; me grave Vodalian Knights
+Rollick of Abandon; me field Craw Wurm; foe field Grizzly Bears; do; Craw Wurm is 8/2; foe grave Grizzly Bears
+Teferi's Sentinel; me field Teferi's Sentinel; Teferi's Sentinel is 2/6
+Teferi's Sentinel; me field Teferi's Sentinel; me hand Teferi, Timebender; do Teferi; Teferi's Sentinel is 6/6
+Squadron Hawk; me lib Squadron Hawk*3; me hand Squadron Hawk; do ~ Yes ~ Squadron ~ Squadron ~ Squadron; me hand Squadron Hawk 3
+Sphere of Reason; me field Sphere of Reason; foe field Trygon Predator; to foe main; attack ~ No; me life 20
+Wing Snare; foe field Serra Angel + Hill Giant; cannot Wing > Hill Giant; do > Serra; foe grave Serra Angel
+Moriok Scavenger; me grave Juggernaut + Hill Giant; do ~ Juggernaut ~ Yes; me hand Juggernaut

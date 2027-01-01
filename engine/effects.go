@@ -2576,7 +2576,7 @@ func (g *Game) chooseColor(p int, src Ref, among uint8) uint8 {
 	return bits[g.chooseN(p, "color", g.name(src.I)+": choose a color", src, opts)]
 }
 
-// creatureTypes lists the types a player may name, those of their own cards first.
+// creatureTypes lists the types a player may name: those of their own cards first, what else lies in sight last.
 func (g *Game) creatureTypes(p int) []string {
 	n := map[string]int{}
 	for i := range g.S.Cards {
@@ -2593,6 +2593,17 @@ func (g *Game) creatureTypes(p int) []string {
 	}
 	out := sortedKeys(n)
 	slices.SortStableFunc(out, func(a, b string) int { return n[b] - n[a] })
+	for _, id := range slices.Concat(g.zoneCards(Battlefield), g.zoneCards(Graveyard)) {
+		types := g.DB.Get(g.S.Cards[id].Def).Types
+		if g.S.Cards[id].Zone == Battlefield { // what it is now: nobody is told what lies face down
+			types = g.Chars(id).Types
+		}
+		for _, t := range types {
+			if creatureType(t) && !slices.Contains(out, t) {
+				out = append(out, t)
+			}
+		}
+	}
 	return out
 }
 
