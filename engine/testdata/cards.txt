@@ -6257,3 +6257,121 @@ Demon Wall; me field Demon Wall; do {5}; Demon Wall is 5/5; attack; foe life 15
 Demon Wall; me field Demon Wall; attack; foe life 20
 Dennick, Pious Apprentice; me grave Dennick, Pious Apprentice; me field Hill Giant; me hand Murder; do Dennick, Pious Apparition; Dennick, Pious Apprentice is 3/2; do Murder > Hill Giant; me field Clue Token
 Dorothea, Vengeful Victim; me grave Dorothea, Vengeful Victim; me field Hill Giant; do Dorothea's Retribution > Hill Giant; attack; foe life 13
+Angelic Curator; me field Angelic Curator; foe field Juggernaut; Angelic Curator has Flying
+Bird Admirer; do; Bird Admirer is 1/4; Bird Admirer has Reach; to foe main; to main; Bird Admirer is 3/5
+Burly Breaker; do; to foe main; to main; Burly Breaker is 8/7
+Debt to the Kami; foe field Hill Giant + Bad Moon; do > creature > Bob; foe exile Hill Giant
+Debt to the Kami; foe field Hill Giant + Bad Moon; do > enchantment > Bob; foe exile Bad Moon
+Dromar's Charm; do > gain; me life 25
+Dromar's Charm; foe field Grizzly Bears; do > -2/-2 > Grizzly; foe grave Grizzly Bears
+Dromar's Charm; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Counter > Hill Giant; foe grave Hill Giant
+Ultra Magnus, Tactician; me field Ultra Magnus, Tactician; me hand Juggernaut; attack ~ Juggernaut; foe life 8
+Edge Rover; me field Edge Rover; me hand Murder; do Murder > Edge; me field Lander Token; foe field Lander Token
+Era of Enlightenment; do; to foe main; to main; me life 22
+Watcher of the Wayside; do ~ Bob; foe lib 13; me life 22
+Silvanus's Invoker; me field Silvanus's Invoker + Forest; do {8} > Forest; Forest is 8/8; attack; foe life 9
+Wanderer's Twig; me field Wanderer's Twig; me lib Forest; do {1} ~ Forest; me hand Forest
+Pack's Betrayal; foe field Hill Giant; do > Hill Giant; attack; foe life 17; to end; to foe upkeep; foe field Hill Giant
+Clay Revenant; do; Clay Revenant tapped
+Clay Revenant; me grave Clay Revenant; do {2}; me hand Clay Revenant
+Myr Incubator; me field Myr Incubator; me lib Sol Ring*3; do {6} ~ Sol Ring ~ Sol Ring ~ Sol Ring; me tokens 3; me exile Sol Ring 3
+Gate to Phyrexia; me field Gate to Phyrexia + Hill Giant; cannot acrifice
+Ambitious Assault; me field Hill Giant; do; Hill Giant is 5/3; me hand 0
+Ambitious Assault; me field Hill Giant; me hand Ambitious Assault + Burst of Strength; do Burst > Hill Giant; do Ambitious; Hill Giant is 6/4; me hand 1
+Shefet Archfiend; foe field Grizzly Bears + Hill Giant; do Shefet Archfiend; foe grave Grizzly Bears; Hill Giant is 1/1; Shefet Archfiend is 5/5
+Grond, the Gatebreaker; me field Grond, the Gatebreaker + Hill Giant; do Crew ~ Hill Giant; attack; foe life 15
+Falcon's Wing Harness; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; Hill Giant has Flying
+Return of the Mole Man; me field Return of the Mole Man; me hand Forest; do Forest ~ Yes; me lib 13
+Return of the Mole Man; me field Return of the Mole Man; me grave Forest + Hill Giant + Shock; do {5}; me tokens 3; me field Moloid 3
+Sleeper's Robe; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant; attack ~ Yes; foe life 17; me hand 1
+Qiqirn Merchant; me field Qiqirn Merchant; me hand Shock; do {1} ~ Shock; me grave Shock; me hand 1
+Qiqirn Merchant; me field Qiqirn Merchant; do {7}; me hand 3
+Scion Summoner; do; Eldrazi Scion Token is 1/1
+Iron Man, Futurist Paragon; me field Iron Man, Futurist Paragon + Sol Ring; to combat ~ Sol Ring; Sol Ring is 5/5; Sol Ring has Flying
+Stealth Mission; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant; Hill Giant is 5/5; attack; foe life 15
+Mouth; do Mouth; Hippo Token is 3/3
+Iroh, Firebending Instructor; me field Iroh, Firebending Instructor + Hill Giant; attack; foe life 13
+Indrik Stomphowler; foe field Sol Ring; do ~ Sol Ring; foe grave Sol Ring
+Hatut Zeraze Strike Force; foe field Sol Ring; do ~ Sol Ring; foe grave Sol Ring; me tokens 0
+Primal Order; me field Primal Order; foe field Ebon Stronghold*2 + Forest; to foe main; foe life 18; to main; me life 20
+Demon's Due; do; me hand 2; me life 18
+Callous Oppressor; me field Callous Oppressor; foe field Hill Giant; do {T} > Hill Giant; me field Hill Giant
+Simic Cluestone; me field Simic Cluestone; do {G}{U}; me hand 1
+Antagonist Incorporator; me field Antagonist Incorporator + Forest; attack ~ Yes; me tokens 1
+Fire Nation Sentinels; me field Fire Nation Sentinels + Hill Giant; foe field Grizzly Bears; me hand Murder; do Murder > Grizzly; Fire Nation Sentinels is 5/5; Hill Giant is 4/4
+Whirlwind; foe field Serra Angel + Hill Giant; do; foe grave Serra Angel; foe field Hill Giant
+Wildfire Wickerfolk; me field Wildfire Wickerfolk; me grave Forest + Hill Giant + Shock + Divination; Wildfire Wickerfolk is 4/3; Wildfire Wickerfolk has Trample
+Wildfire Wickerfolk; me field Wildfire Wickerfolk; me grave Forest + Hill Giant + Shock; Wildfire Wickerfolk is 3/2
+Heron's Grace Champion; me field Archivist; do; Archivist is 2/2; Archivist has Lifelink; Heron's Grace Champion is 3/3
+Grim Discovery; me grave Hill Giant + Forest; do > creature & land > Hill Giant > Forest; me hand 2
+Pestered Wellguard; me field Pestered Wellguard; attack; me tokens 1; foe life 17
+Team Tactics; me field Hill Giant + Llanowar Elves; do > Yes > Hill Giant ~ Llanowar; Hill Giant has Double Strike; Hill Giant has Trample; Llanowar Elves tapped
+Tooth of Chiss-Goria; poor; me field Sol Ring*3 + Hill Giant; do Tooth; do Tooth > Hill Giant; Hill Giant is 4/3
+Restore with Empathy; me grave Hill Giant; do > Hill Giant; me hand Hill Giant; me life 24
+Okoye, Dora Milaje Leader; do; me tokens 2; to foe main; to main; attack; foe life 15
+Reconnaissance Partition; do; Reconnaissance Partition counters CHARGE 2; to foe main; to main; do {T} > Draw; me hand 2; Reconnaissance Partition counters CHARGE 1
+Harsh Sustenance; me field Hill Giant*3; do > Bob; foe life 17; me life 23
+Centaur Omenreader; poor; me field Centaur Omenreader + Forest*2; me hand Hill Giant; cannot Hill Giant; me field Centaur Omenreader
+Quicksand; me field Quicksand; cannot {T},
+Thanos, Death's Consort; me field Thanos, Death's Consort + Hill Giant; me hand Murder; do Murder > Hill Giant; Thanos, Death's Consort is 4/4
+Abzan Banner; me field Abzan Banner; do {W}{B}{G}; me hand 1; me grave Abzan Banner
+Merciless Enforcers; me field Merciless Enforcers; do {3}; foe life 19; me life 21
+Coward; foe field Siege Mastodon; me field Hill Giant; do Coward > Siege; Siege Mastodon is Coward; attack; foe life 17
+Swift Response; me field Hill Giant; attack; rich; do > Hill Giant; me grave Hill Giant
+Rotlung Reanimator; me field Rotlung Reanimator; me hand Murder; do Murder > Rotlung; Zombie Token is 2/2
+Archive Dragon; me lib Shock; do; me lib 16
+Guerrilla Gorilla; me field Guerrilla Gorilla; foe field Sol Ring; do acrifice > Sol Ring; foe grave Sol Ring; me grave Guerrilla Gorilla
+Shinen of Life's Roar; me field Hill Giant*2; foe field Siege Mastodon; do Shinen of Life's Roar: > Hill Giant; attack; foe life 17
+Nuisance Engine; me field Nuisance Engine; do {2}; Pest Token is 0/1
+Dissection Practice; me field Hill Giant; foe field Llanowar Elves; do > Bob > Hill Giant > Llanowar; foe grave Llanowar Elves; Hill Giant is 4/4; foe life 19; me life 21
+Give; me field Hill Giant; do Give > Hill Giant; Hill Giant is 6/6
+White Widow, Yelena Belova; me field White Widow, Yelena Belova; attack; White Widow, Yelena Belova is 2/3
+Black Dragon; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant
+Lieutenant Kirtar; me field Lieutenant Kirtar; cannot {1}{W}
+Silver Surfer, Cosmic Voyager; me field Elvish Visionary + Forest; do ~ Elvish ~ Forest; me exile Elvish Visionary; to end; to foe upkeep; me field Forest; Forest tapped; me hand 1
+Gustcloak Savior; me field Gustcloak Savior + Hill Giant; foe field Siege Mastodon; attack; foe life 14; me field Hill Giant
+Fungal Reaches; poor; me field Fungal Reaches + Forest; do {1}, {T}; Fungal Reaches counters STORAGE 1
+Destructor Dragon; me field Destructor Dragon; foe field Sol Ring; me hand Murder; do Murder > Destructor ~ Sol Ring; foe grave Sol Ring
+Undead Hand Ninja; me field Undead Hand Ninja; me grave Hill Giant; me hand Recover; do Recover > Hill Giant; foe life 19; me life 21
+Selesnya Cluestone; me field Selesnya Cluestone; do {G}{W}; me hand 1
+Fear; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant; attack; foe life 17
+Charmed Sleep; foe field Hill Giant; do > Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped
+Vivien's Stampede; me field Hill Giant; do; Hill Giant has Trample; Hill Giant has Vigilance; attack; me hand 1; foe life 16
+Intimidation; me field Intimidation + Hill Giant; foe field Siege Mastodon; attack; foe life 17
+Bard, Heir of Girion; me field Bard, Heir of Girion + Hill Giant; attack; foe life 12; me hand 1
+Sludge Titan; me lib Hill Giant + Forest + Shock; do ~ Hill Giant ~ Forest; me hand 2; me lib 13
+Truce; do ~ 2; me hand 2; foe hand 2; me life 20
+Truce; do ~ 1; me hand 1; foe hand 1; me life 22; foe life 22
+Soul Salvage; me grave Hill Giant + Craw Wurm; do > Hill Giant & Craw Wurm; me hand 2
+Hammerhead, Maggia Boss; me field Hammerhead, Maggia Boss + Sol Ring; do acrifice ~ Sol Ring; Hammerhead, Maggia Boss is 3/2
+Reason; do Reason; me lib 15
+Shade's Form; foe field Hill Giant; me hand Shade's Form + Murder; do Shade > Hill Giant; do Murder > Hill Giant; me field Hill Giant
+Shade's Form; me field Hill Giant; do > Hill Giant; do {B}; Hill Giant is 4/4
+Murdock's Crusade; foe field Craw Wurm; do > Street > Craw Wurm; foe exile Craw Wurm
+Murdock's Crusade; me field Autochthon Wurm; foe field Craw Wurm + Intimidation; do > Yes > Street & Legal > Craw Wurm > Intimidation ~ Autochthon; foe exile Intimidation; foe exile Craw Wurm; Autochthon Wurm tapped
+Winter Eladrin; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant
+Archaeomender; me grave Sol Ring; do ~ Sol Ring; me hand Sol Ring
+Efflorescence; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant lacks Trample
+Efflorescence; me field Hill Giant; me hand Efflorescence + Chaplain's Blessing; do Chaplain; do Efflor > Hill Giant; Hill Giant has Trample; Hill Giant has Indestructible
+Netherborn Phalanx; foe field Hill Giant*3; do; foe life 17
+Netherborn Phalanx; me lib Baleful Strix + Archive Dragon; do Transmute ~ Archive; me hand Archive Dragon
+Struggle; me field Forest*3; foe field Hill Giant; do Struggle > Hill Giant; foe grave Hill Giant
+Mogg Raider; me field Mogg Raider + Hill Giant + Goblin Piker; do acrifice > Hill Giant ~ Goblin Piker; Hill Giant is 4/4; me grave Goblin Piker
+Picnic Ruiner; me field Picnic Ruiner + Craw Wurm; attack; foe life 10
+Picnic Ruiner; me field Picnic Ruiner + Hill Giant; attack; foe life 15
+Iron Man, Tony Stark; me field Iron Man, Tony Stark + Hill Giant; me hand Shock; do Shock > Bob; me tokens 1; attack; foe life 10
+Krosan Colossus; do Krosan Colossus (face down); do Turn; Krosan Colossus is 9/9
+Symbiote Spawn; me field Symbiote Spawn; me hand Murder; do Murder > Symbiote; foe life 18; me life 22
+Soulgorger Orgg; me hand Soulgorger Orgg + Murder; do Soulgorger; me life 1; do Murder > Soulgorger; me life 20
+Break Ties; foe field Sol Ring; do > artifact > Sol Ring; foe grave Sol Ring
+Break Ties; foe grave Shock; do > card > Shock; foe exile Shock
+Break Ties; me field Hill Giant; do einforce > Hill Giant; Hill Giant is 4/4
+Soul Read; do > Draw; me hand 2
+Soul Read; foe field Mountain*4; poor; me field Island*4; foe hand Hill Giant; to foe main; foe push Hill Giant; wait; do > Counter > Hill Giant; foe grave Hill Giant
+Vigorbloom Vanguard; do; Vigorbloom Vanguard lacks Vigilance; do Seed > Vigorbloom; Vigorbloom Vanguard is 3/3; Vigorbloom Vanguard has Vigilance; me life 21
+Pompous Battlemage; me hand Pompous Battlemage + Shock; do Pompous; do Improvised ~ Shock; me hand 1; me grave Shock
+Coward; foe field Hill Giant*2 + Siege Mastodon; do Killer > Hill Giant; foe grave Hill Giant 2; foe field Siege Mastodon
+Give; me field Hill Giant; me hand Burst of Strength*2 + Give; do Burst > Hill Giant; do Take > Hill Giant; me hand 2; Hill Giant is 3/3
+Mouth; me grave Mouth; me field Hill Giant*2; do Feed; me hand 2; me exile Mouth
+Struggle; me grave Struggle + Shock*3; foe grave Shock; do Survive; me grave 0; foe grave 0; me exile Struggle; me lib 18
+Reason; me grave Reason; me lib Hill Giant; do Believe ~ Hill Giant; me field Hill Giant
