@@ -657,6 +657,12 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 	if a == nil && !strings.HasPrefix(d.Key, "facedown") {
 		if x, ok := g.kwArg(id, d, "Affinity"); ok {
 			f, _, _ := strings.Cut(x, ":")
+			switch f {
+			case "Affinity":
+				f = "Permanent.withAffinity"
+			case "Outlaw", "Historic":
+				f = "Permanent." + f
+			}
 			down += g.countValid(&rctx{src: g.ref(id), you: p}, f+map[bool]string{true: "+", false: "."}[strings.Contains(f, ".")]+"YouCtrl", Battlefield)
 		}
 		if _, ok := g.kwArg(id, d, "Undaunted"); ok {

@@ -11314,3 +11314,91 @@ Dark Intimations; foe field Hill Giant; foe hand Shock; me grave Serra Angel; do
 Lo and Li, Twin Tutors; me lib Accumulate Wisdom; do ~ Accumulate; me hand Accumulate Wisdom
 Heirloom Auntie; me field Soul Warden; me hand Heirloom Auntie + Murder; do Heirloom; Heirloom Auntie is 2/2; do Murder > Soul; Heirloom Auntie is 3/3
 Mold Adder; me field Mold Adder; foe hand Divination; to foe upkeep; to foe main; rich; foe push Divination ~ Yes; Mold Adder is 1/1
+Glimpse of Tomorrow; me field Hill Giant + Soul Warden; me hand Glimpse of Tomorrow; do Suspend; me exile Glimpse of Tomorrow
+Verdant Rebirth; me field Hill Giant; me hand Verdant Rebirth + Murder; do Verdant > Hill; do Murder > Hill; me hand 2; me hand Hill Giant
+Proctor's Gaze; foe field Hill Giant; me lib Forest; do > Hill ~ Forest; foe hand Hill Giant; me field Forest; Forest tapped
+Soul Exchange; me field Basal Thrull; me grave Hill Giant; do > Hill ~ Basal; me field Hill Giant; Hill Giant is 5/5; me exile Basal Thrull
+Soul Exchange; me field Soul Warden; me grave Hill Giant; do > Hill ~ Soul; Hill Giant is 3/3
+Seraph of the Masses; me field Seraph of the Masses + Hill Giant*2; Seraph of the Masses is 3/3
+Mesmerizing Benthid; do; me tokens 2; Mesmerizing Benthid has Hexproof
+Brass Herald; me field Hill Giant; me lib Hill Giant + Shock; do ~ Giant; me hand Hill Giant; Hill Giant is 4/4; me lib 16
+Hedgewitch's Mask; me field Hedgewitch's Mask + Hill Giant; foe field Craw Wurm; do Equip > Hill; attack; foe life 16
+Aurelia's Vindicator; foe field Hill Giant; me hand Aurelia's Vindicator + Murder; do (face down); rich; do Turn > 1 ~ Hill; foe exile Hill Giant; do Murder > Aurelia ~ Yes; foe hand Hill Giant
+Frog Tongue; me field Hill Giant; do > Hill; Hill Giant has Reach; me hand 1
+Tocatli Honor Guard; me field Tocatli Honor Guard + Soul Warden; me hand Elvish Visionary; do Elvish; me hand 0; me life 20
+Muck Drubb; me field Hill Giant; me hand Muck Drubb; foe hand Shock; to foe upkeep; to foe main; rich; foe push Shock > Hill; wait; do Muck ~ Shock; Muck Drubb damage 2; Hill Giant damage 0
+Kayla's Command; me field Hill Giant; do > Construct & double ~ Hill; me tokens 1; Hill Giant is 4/4; Hill Giant has Double Strike
+Malevolent Whispers; foe field Hill Giant; do > Hill; attack; foe life 15
+Graceful Adept; me field Graceful Adept; me hand Forest*9; to foe upkeep; me hand 9
+Archon of Redemption; me hand Archon of Redemption + Serra Angel; do Archon ~ Yes; me life 23; do Serra ~ Yes; me life 27
+Kraul Harpooner; me grave Hill Giant*2; foe field Serra Angel; do ~ Serra ~ Yes; foe grave Serra Angel; me grave Kraul Harpooner
+Sarkhan, the Dragonspeaker; me field Sarkhan, the Dragonspeaker; do [+1]; Sarkhan, the Dragonspeaker is 4/4; Sarkhan, the Dragonspeaker has Flying; attack; foe life 16; Sarkhan, the Dragonspeaker counters LOYALTY 5
+Sarkhan, the Dragonspeaker; me field Sarkhan, the Dragonspeaker; foe field Hill Giant; do [−3] > Hill; foe grave Hill Giant
+Djinn of Infinite Deceits; me field Djinn of Infinite Deceits + Soul Warden; foe field Serra Angel; do {T} > Soul & Serra; me field Serra Angel; foe field Soul Warden
+Seraph of the Sword; me field Seraph of the Sword; foe field Serra Angel; attack; foe life 17; to foe main; attack; me life 16
+Forsaken Wastes; me field Forsaken Wastes; me hand Chaplain's Blessing + Natural State; do Chaplain; me life 20; do Natural > Forsaken; me life 15
+Forsaken Wastes; me field Forsaken Wastes; to foe main; foe life 19
+Road Rage; foe field Craw Wurm; me field Heart of Kiran; do > Craw; Craw Wurm damage 3
+Fearsome Awakening; me grave Shivan Dragon; do > Shivan; Shivan Dragon is 7/7
+Pulling Teeth; foe hand Shock*3; do > Bob; foe hand 2
+Pulling Teeth; foe hand Shock*3; me lib Hill Giant; do > Bob; foe hand 1
+Drizzt Do'Urden; me hand Drizzt Do'Urden + Murder; foe field Craw Wurm; do Drizzt; me tokens 1; do Murder > Craw; Drizzt Do'Urden is 6/6
+Arc Blade; do > Bob; foe life 18; me exile Arc Blade; to foe main; to main; to foe main; to main; to foe main; to main ~ Arc ~ Bob; foe life 16
+Fires of Invention; poor; me field Fires of Invention + Plains*5; me hand Serra Angel + Shock*2; do Serra; do Shock > Bob; cannot Shock; foe life 18
+Obsessive Skinner; do ~ Obsessive; Obsessive Skinner is 2/2
+Curse of Inertia; me field Soul Warden + Hill Giant; me hand Curse of Inertia; foe field Serra Angel; do > Bob; attack ~ Yes ~ Serra; Serra Angel tapped; foe life 16
+Malevolent Witchkite; me field Bonesplitter*2; do ~ Bonesplitter ~ Bonesplitter; me hand 2; me grave Bonesplitter 2
+Banish to Another Universe; poor; me field Plains*3 + Bonesplitter*2; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
+Malfegor; me hand Malfegor + Forest*2; foe field Hill Giant*3; do Malfegor ~ Hill ~ Hill; foe grave Hill Giant 2; me hand 0
+Faerie Impostor; me field Soul Warden; do ~ Yes ~ Soul; me hand Soul Warden; me field Faerie Impostor
+Faerie Impostor; do; me grave Faerie Impostor
+Chandra's Embercat; me field Chandra's Embercat; me hand Air Elemental; do Air; me field Air Elemental
+Ulamog's Nullifier; me field Tormod's Crypt; foe grave Shock*2; foe hand Hill Giant; me hand Ulamog's Nullifier; do {T} > Bob; to foe upkeep; to foe main; rich; foe push Hill; wait; do Ulamog ~ Yes ~ Shock ~ Shock ~ Hill; foe grave Hill Giant; foe grave Shock 2
+Dire Undercurrents; me field Dire Undercurrents; foe hand Shock; me hand Baleful Strix; do Baleful ~ Yes ~ Bob; foe hand 1
+Fell Beast's Shriek; foe field Hill Giant; do ~ Hill; Hill Giant tapped
+Nefarious Lich; me field Nefarious Lich; me grave Forest*3; me hand Shock + Chaplain's Blessing; do Shock > Ann; me life 20; me exile Forest 2; do Chaplain; me hand 5
+Nefarious Lich; me field Nefarious Lich; me hand Shock; do Shock > Ann; foe won
+Foolish Fate; foe field Hill Giant; me hand Foolish Fate + Chaplain's Blessing; do Chaplain; do Foolish > Hill; foe life 17; foe grave Hill Giant
+Sawblade Skinripper; me field Sawblade Skinripper + Soul Warden; do {2} ~ Soul; Sawblade Skinripper is 4/3; to end ~ Bob; foe life 19
+Deliver from Chaos; foe field Hill Giant; do > Hill; foe exile Hill Giant; me tokens 4
+Ogre-Head Helm; me field Ogre-Head Helm; me hand Forest; attack ~ Yes; foe life 18; me hand 3; me grave Ogre-Head Helm
+Erudite Wizard; me field Erudite Wizard; me hand Divination; do Divination; Erudite Wizard is 3/4
+Sydri, Galvanic Genius; me field Sydri, Galvanic Genius + Gilded Lotus; do {U} > Gilded; Gilded Lotus is 5/5; do {W}{B} > Gilded; Gilded Lotus has Deathtouch; Gilded Lotus has Lifelink
+Dominion Saboteur; foe field Hill Giant; me hand Dominion Saboteur + Burst of Strength; do Burst > Hill; do Dominion ~ Yes ~ Hill; Dominion Saboteur is 4/4
+Capricious Hellraiser; poor; me field Mountain*3; me grave Divination*9; do ~ Divination ~ Yes; me hand 2; me exile Divination 3
+Ajani, Inspiring Leader; me field Ajani, Inspiring Leader + Hill Giant; do [+2] > Hill; me life 22; Hill Giant is 5/5
+Ajani, Inspiring Leader; me field Ajani, Inspiring Leader; foe field Hill Giant; do [−3] > Hill; foe exile Hill Giant; foe life 22
+Inscription of Insight; foe field Hill Giant*2; do > No > Return > Hill & Hill; foe hand 2
+Inscription of Insight; me hand Inscription of Insight + Forest*2; do Inscription > Yes > Scry & creates > Ann; me hand 4; me tokens 1; Illusion Token is 4/4
+Demon of Wailing Agonies; me commander Isamaru, Hound of Konda; me field Demon of Wailing Agonies; Demon of Wailing Agonies is 4/4
+Nissa Revane; me field Nissa Revane + Llanowar Elves*2; do [+1] You gain; me life 24
+Nissa Revane; me field Nissa Revane; me lib Nissa's Chosen; do [+1] Search ~ Nissa's; me field Nissa's Chosen
+Fishing Pole; me field Fishing Pole + Hill Giant; do Equip > Hill; do {1}; Fishing Pole counters BAIT 1; Fishing Pole tapped; to foe main; to main; me tokens 1; Fishing Pole counters BAIT 0
+Phyrexian Devourer; me field Phyrexian Devourer; me lib Hill Giant; do Exile; Phyrexian Devourer is 5/5; do Exile; Phyrexian Devourer is 5/5
+Phyrexian Devourer; me field Phyrexian Devourer; me lib Craw Wurm; do Exile; me grave Phyrexian Devourer
+Cathartic Parting; foe field Bonesplitter; me grave Shock*2; do > Bonesplitter > Shock & Shock ~ Yes; foe lib 16; me lib 17
+Wargling; me field Wargling + Craw Wurm; attack; Wargling is 3/2; Craw Wurm has Trample; foe life 11
+Isareth the Awakener; me field Isareth the Awakener; me grave Hill Giant; attack ~ Yes ~ 4 ~ Hill; me field Hill Giant; Hill Giant counters CORPSE 1
+Rope; me field Rope + Hill Giant; do Equip > Hill; Hill Giant is 4/5; Hill Giant has Reach; do {2}; me hand 1
+Mindswipe; me hand Mindswipe; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Mindswipe > 3 > Hill ~ No; foe grave Hill Giant; foe life 17
+Pizza Face, Gastromancer; me field Soul Warden + Hill Giant; me hand Pizza Face, Gastromancer + Murder; do Pizza; me tokens 1; do Murder > Soul; to end ~ Hill; Hill Giant is 6/6
+Majestic Myriarch; me field Majestic Myriarch + Serra Angel; Majestic Myriarch is 4/4; to combat; Majestic Myriarch has Flying; Majestic Myriarch has Vigilance
+Alabaster Host Intercessor; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
+Alabaster Host Intercessor; me lib Plains; do Alabaster Host Intercessor: ~ Plains; me hand Plains
+Abzan Monument; me field Craw Wurm; me lib Forest; do ~ Forest; me hand Forest; do {1}{W}{B}{G}; me tokens 1; Spirit Token is 4/4
+Infernal Genesis; me field Infernal Genesis; foe lib Hill Giant + Shock; to foe main; foe tokens 1
+Falkenrath Aristocrat; me field Falkenrath Aristocrat + Elite Vanguard; do Sacrifice ~ Vanguard; Falkenrath Aristocrat is 5/2; Falkenrath Aristocrat has Indestructible
+Sage of the Falls; me hand Sage of the Falls + Forest; do Sage ~ Yes ~ Forest; me hand 1; me grave Forest
+U.S.S. Prometheus, Prototype; me field U.S.S. Prometheus, Prototype + Craw Wurm; do Station ~ Craw; U.S.S. Prometheus, Prototype counters CHARGE 6; U.S.S. Prometheus, Prototype is Creature; U.S.S. Prometheus, Prototype has Flying
+Shifting Shadow; me field Hill Giant; me lib Serra Angel + Shock; do > Hill; Hill Giant has Haste; to foe main; to main; me grave Hill Giant; me field Serra Angel; me field Shifting Shadow; Serra Angel has Haste
+Doomskar Warrior; me field Hill Giant; me lib Forest; do ~ Hill; Hill Giant is 4/4; Hill Giant has Trample; attack ~ Forest; me hand Forest
+Memorial Vault; me field Memorial Vault + Bonesplitter; me lib Shock*2; do {T} ~ Bonesplitter; me exile Shock 2; do Shock > Bob; foe life 18
+Break the Spell; me field High Noon; do > High; me hand 1; me grave High Noon
+Break the Spell; foe field High Noon; do > High; me hand 0; foe grave High Noon
+Abyssal Gorestalker; foe field Hill Giant*3; me field Soul Warden*2; do ~ Hill ~ Hill ~ Soul ~ Soul; foe grave Hill Giant 2; me grave Soul Warden 2; me field Abyssal Gorestalker
+Faerie Macabre; foe grave Shock*2; do Discard > Shock & Shock; foe exile Shock 2; me grave Faerie Macabre
+Seasoned Warrenguard; me field Seasoned Warrenguard; me hand Raise the Alarm; do Raise; attack; foe life 17
+Quark, Humble Proprietor; me field Quark, Humble Proprietor; to foe main; me tokens 1; to main; me tokens 2
+Hellspur Brute; poor; me field Mountain + Wily Goblin*4; do; me field Hellspur Brute
+Sojourner's Enforcermite; poor; me field Frogmite*6; do; me field Sojourner's Enforcermite
+Sojourner's Enforcermite; me lib Frogmite; do Sojourner's Enforcermite: ~ Frogmite; me hand Frogmite

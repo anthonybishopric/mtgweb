@@ -399,8 +399,10 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 		ct := args[0]
 		if ct == "Basic" {
 			ct = "Land.Basic"
+		} else if ct == "Affinity" {
+			ct = "Card.withAffinity"
 		}
-		l.abil = append(l.abil, "AB$ ChangeZone | Cost$ "+args[1]+" Discard<1/CARDNAME> | ActivationZone$ Hand | Origin$ Library | Destination$ Hand | ChangeType$ "+ct+" | ChangeNum$ 1 | Cycling$ True | SpellDescription$ "+ct+"cycling")
+		l.abil = append(l.abil, "AB$ ChangeZone | Cost$ "+args[1]+" Discard<1/CARDNAME> | ActivationZone$ Hand | Origin$ Library | Destination$ Hand | ChangeType$ "+ct+" | ChangeNum$ 1 | Cycling$ True | SpellDescription$ "+ternary(args[0] == "Basic", "Basic land", args[0])+"cycling")
 	case "Chapter": // Chapter:3:DBOne,DBTwo,DBThree
 		d.SVars["KwLore"] = "DB$ PutCounter | Defined$ Self | CounterType$ LORE | CounterNum$ 1"
 		saga := func(f, with string) string {
