@@ -93,6 +93,16 @@ ALTER TABLE brought ADD COLUMN world BLOB; -- the adventure.World of it, compres
 ALTER TABLE brought ADD COLUMN extra BLOB; -- what was done there and the scenery, as it was, compressed
 `, `
 ALTER TABLE seats ADD COLUMN kept INTEGER NOT NULL DEFAULT 0; -- the player wants the finished game to stay
+`, `
+CREATE TABLE shelf ( -- the adventures of a player besides the one in players
+	id        TEXT PRIMARY KEY,
+	player    TEXT NOT NULL REFERENCES players(id),
+	adventure BLOB NOT NULL,
+	data      BLOB, -- these three as in brought
+	world     BLOB,
+	extra     BLOB
+);
+CREATE INDEX shelf_player ON shelf(player);
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

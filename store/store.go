@@ -206,10 +206,28 @@ func (s *Store) SaveAdventure(player string, b []byte) error {
 	return s.exec(`UPDATE players SET adventure = ? WHERE id = ?`, b, player)
 }
 
-// Bring replaces a player's adventure with one brought from Forge, and keeps what it was made of.
-func (s *Store) Bring(player string, adventure, from, world, extra []byte) error {
+// shelve puts the adventure that a player is in, if any, on the shelf.
+func shelve(exec func(string, ...any) error, id, player string) error {
+	if err := exec(`INSERT INTO shelf (id, player, adventure, data, world, extra) SELECT CAST(? AS TEXT), p.id, p.adventure, b.data, b.world, b.extra FROM players p LEFT JOIN brought b ON b.player = p.id WHERE p.id = ? AND p.adventure IS NOT NULL`, id, player); err != nil {
+		return err
+	}
+	return exec(`DELETE FROM brought WHERE player = ?`, player)
+}
+
+// Begin gives a player a new adventure. The one they are in goes on the shelf with the given id.
+func (s *Store) Begin(player, shelf string, adventure []byte) error {
 	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
-		if err := exec(`DELETE FROM brought WHERE player = ?`, player); err != nil {
+		if err := shelve(exec, shelf, player); err != nil {
+			return err
+		}
+		return exec(`UPDATE players SET adventure = ? WHERE id = ?`, adventure, player)
+	})
+}
+
+// Bring is Begin with an adventure from Forge, and keeps what it was made of.
+func (s *Store) Bring(player, shelf string, adventure, from, world, extra []byte) error {
+	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
+		if err := shelve(exec, shelf, player); err != nil {
 			return err
 		}
 		if err := exec(`INSERT INTO brought (player, data, world, extra) VALUES (?, ?, ?, ?)`, player, from, world, extra); err != nil {
@@ -217,6 +235,72 @@ func (s *Store) Bring(player string, adventure, from, world, extra []byte) error
 		}
 		return exec(`UPDATE players SET adventure = ? WHERE id = ?`, adventure, player)
 	})
+}
+
+// Shelved is an adventure that a player is not in at the moment.
+type Shelved struct {
+	ID        string
+	Adventure []byte
+}
+
+// Shelf lists them.
+func (s *Store) Shelf(player string) (out []Shelved, err error) {
+	rows, err := s.db.Query(s.q(`SELECT id, adventure FROM shelf WHERE player = ? ORDER BY id`), player)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var x Shelved
+		if err := rows.Scan(&x.ID, &x.Adventure); err != nil {
+			return nil, err
+		}
+		out = append(out, x)
+	}
+	return out, rows.Err()
+}
+
+// Take has a player go on with an adventure from the shelf. The one they are in takes its place, as shelf.
+func (s *Store) Take(player, id, shelf string) error {
+	return s.tx(func(exec func(string, ...any) error, row func(string, ...any) *sql.Row) error {
+		var adventure, data, world, extra []byte
+		err := row(`SELECT adventure, data, world, extra FROM shelf WHERE id = ? AND player = ?`, id, player).Scan(&adventure, &data, &world, &extra)
+		if errors.Is(err, sql.ErrNoRows) {
+			return ErrNotFound
+		}
+		if err == nil {
+			err = shelve(exec, shelf, player)
+		}
+		if err == nil && data != nil {
+			err = exec(`INSERT INTO brought (player, data, world, extra) VALUES (?, ?, ?, ?)`, player, data, world, extra)
+		}
+		if err == nil {
+			err = exec(`UPDATE players SET adventure = ? WHERE id = ?`, adventure, player)
+		}
+		if err == nil {
+			err = exec(`DELETE FROM shelf WHERE id = ?`, id)
+		}
+		return err
+	})
+}
+
+// SaveShelved changes an adventure on the shelf.
+func (s *Store) SaveShelved(player, id string, b []byte) error {
+	return s.exec(`UPDATE shelf SET adventure = ? WHERE id = ? AND player = ?`, b, id, player)
+}
+
+// DropShelved deletes one.
+func (s *Store) DropShelved(player, id string) error {
+	return s.exec(`DELETE FROM shelf WHERE id = ? AND player = ?`, id, player)
+}
+
+// ShelvedLand is Land for an adventure on the shelf.
+func (s *Store) ShelvedLand(player, id string) (b []byte, err error) {
+	err = s.db.QueryRow(s.q(`SELECT world FROM shelf WHERE id = ? AND player = ?`), id, player).Scan(&b)
+	if errors.Is(err, sql.ErrNoRows) || err == nil && b == nil {
+		err = ErrNotFound
+	}
+	return
 }
 
 // Land is the world that a player has brought from Forge.

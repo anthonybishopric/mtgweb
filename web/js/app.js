@@ -70,13 +70,13 @@ function tableLine(t, item, cls) {
 async function home({ screen }) {
   const me = await api('me');
   const [games, open] = await Promise.all([me.games?.length ? api('games') : [], api('waiting')]);
-  const adv = me.adventure ? (await api('adventure')).save : null;
+  const all = me.adventure ? await api('adventures') : [], adv = all.find(a => !a.id);
   const item = (name, what, f, cls) => { const b = btn(name, f, cls); b.append(h('small', null, ...[what].flat())); return b; };
   screen(h('div.sheet.home', null,
     brand(),
     h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
-    ...underway(games.filter(g => g.id !== adv?.duel?.game), open, item),
+    ...underway(games.filter(g => g.id !== adv?.duel), open, item),
     h('h2', null, 'With friends'),
     h('div.menu', null,
       item('Draft with friends', 'Up to 8 players draft a set or a cube, then play a tournament. The computer fills empty seats.', draftFriends),
@@ -89,7 +89,8 @@ async function home({ screen }) {
       item('60-card constructed', 'Your own and tournament decks, against the computer.', () => go('/sixty'))),
     // Only for the admin until it is ready; the server keeps others out.
     ...(me.adventurer ? [h('h2', null, 'Adventure'), h('div.menu', null,
-      adv && item('Continue your adventure', `${adv.life}/${adv.max} life · ${adv.gold.toLocaleString('en')} gold · ${adv.wins} won`, () => go('/adventure')),
+      adv && item('Continue your adventure', about(adv), () => go('/adventure')),
+      all.length > 1 && item('Your adventures', `You have ${all.length}. Go on with another one.`, () => go('/adventures')),
       item('New adventure', 'Choose a hero and a starting deck, and set out into a new world.', () => go('/adventure/new')),
       item('Import from Forge', 'Bring a character over from a saved game (.sav).', () => go('/adventure/import')))] : []),
     h('h2', null, 'Look back'),
@@ -153,19 +154,39 @@ const PLANS = {
 };
 const MODES = { Constructed: 'Decks of 40 cards or more, with up to four of each', Commander: 'Decks of 100 different cards with a commander. Enemies keep their usual decks' };
 
+const heroName = x => { const [race, sex] = x.split('_'); return `${race[0].toUpperCase()}${race.slice(1)} (${sex === 'f' ? 'female' : 'male'})`; };
+const about = a => [a.mode, a.level, `${a.life}/${a.max} life`, `${a.gold.toLocaleString('en')} gold`, `${a.wins} won`].filter(Boolean).join(' · ');
+
+/** All adventures of the player, to go on with any of them. */
+async function adventures({ screen }) {
+  const all = await api('adventures');
+  screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Your adventures'), btn('Back', () => leave('/'), '.quiet')),
+    h('p.muted', null, 'Each has its own character and world, and waits for you where you left it.'),
+    h('div.menu', null, ...all.map(a => {
+      const name = a.name || heroName(a.hero);
+      const b = btn(name, async () => { if (a.id) await api('adventures', { take: a.id }); await go('/adventure'); }, a.id ? '' : '.main');
+      b.append(h('small', null, [!a.id && 'You are here', a.forge && 'From Forge', about(a), a.duel && 'In a duel', ago(a.played)].filter(Boolean).join(' · ')));
+      if (!a.id) return b;
+      const end = btn('×', async () => { if (!confirm(`Delete the adventure of ${name} with ${a.gold.toLocaleString('en')} gold and ${a.wins} won duels? This cannot be undone.`)) return; await api('adventures', { drop: a.id }); await render(); }, '.quiet.end');
+      end.title = end.ariaLabel = `Delete the adventure of ${name}`;
+      return h('div.kept', null, b, end);
+    })),
+    h('div.buttons', null, btn('New adventure', () => go('/adventure/new')), btn('Import from Forge', () => go('/adventure/import')))));
+}
+
 async function newAdventure({ screen }) {
-  const [{ starts, heroes }, me] = await Promise.all([api('starters'), api('me')]);
+  const { starts, heroes } = await api('starters');
   const pick = { level: (starts.find(s => s.usual) || starts[0]).level, mode: 'Constructed', color: 'W', hero: heroes.find(x => x === 'human_f') || heroes[0] };
   const choice = (key, options) => h('select', { id: key, onchange: e => { pick[key] = e.target.value; draw(); } }, ...options.map(([value, text]) => h('option', { value, selected: value === pick[key] }, text)));
   const radios = (key, options) => options.map(([value, name, text, cls]) => h('label.starter' + (cls ? '.' + cls : ''), null,
     h('input', { type: 'radio', name: key, value, checked: value === pick[key], onchange: () => { pick[key] = value; draw(); } }), h('b', null, name), h('span', null, text)));
-  const decks = h('div.starters'), about = h('p.muted', { role: 'status' });
+  const decks = h('div.starters'), says = h('p.muted', { role: 'status' });
   const modes = h('div.starters', null, ...radios('mode', Object.entries(MODES).map(([m, text]) => [m, m, text])));
-  const people = choice('hero', heroes.map(x => { const [race, sex] = x.split('_'); return [x, `${race[0].toUpperCase()}${race.slice(1)} (${sex === 'f' ? 'female' : 'male'})`]; }));
+  const people = choice('hero', heroes.map(x => [x, heroName(x)]));
   const levels = choice('level', starts.map(s => [s.level, s.level]));
   function draw() {
     const s = starts.find(s => s.level === pick.level), foes = s.foes === 1 ? 'their usual life' : `${String(s.foes)} times their usual life`;
-    about.textContent = `You begin with ${s.life} life and ${s.gold} gold. Enemies have ${foes}.`;
+    says.textContent = `You begin with ${s.life} life and ${s.gold} gold. Enemies have ${foes}.`;
     decks.replaceChildren(...radios('color', Object.entries(COLORS).filter(([c]) => s.decks[`${pick.mode} ${c}`]).map(([c, [name, cls]]) => {
       const n = s.decks[`${pick.mode} ${c}`], own = n.split(' ').pop();
       return pick.mode === 'Commander' ? [c, name, n, cls] : [c, PLANS[own] ? own : name, PLANS[own] || n, cls];
@@ -173,9 +194,8 @@ async function newAdventure({ screen }) {
   }
   draw();
   screen(h('div.sheet', null, h('h1', null, 'New adventure'), h('h2', null, 'How to play'), modes,
-    h('label', { htmlFor: 'level' }, 'Difficulty'), levels, about, h('h2', null, 'Starting deck'), decks, h('label', { htmlFor: 'hero' }, 'Your hero'), people,
+    h('label', { htmlFor: 'level' }, 'Difficulty'), levels, says, h('h2', null, 'Starting deck'), decks, h('label', { htmlFor: 'hero' }, 'Your hero'), people,
     h('div.buttons', null, btn('Set out', async () => {
-      if (me.adventure && !confirm('This replaces your current adventure. Continue?')) return;
       await api('adventure/new', pick);
       await go('/adventure', { replace: true });
     }, '.main'), btn('Import from Forge instead', () => go('/adventure/import'), '.quiet'), btn('Back', () => leave('/'), '.quiet'))));
@@ -191,7 +211,6 @@ async function sendSave(file, keep) {
 }
 
 async function importAdventure({ screen }) {
-  const me = await api('me');
   const result = h('div', { role: 'status' });
   const cards = n => `${n.toLocaleString('en')} card${n === 1 ? '' : 's'}`, some = (n, what) => n > 0 && `${n} ${what}${n > 1 ? 's' : ''}`;
   const show = (file, r) => {
@@ -204,7 +223,6 @@ async function importAdventure({ screen }) {
       ...(n ? [h('details', null, h('summary', null, `${cards(n)} not here yet`), h('p.muted', null, 'They are kept for you, and join your collection when they arrive.'), h('p', null, lacks.map(([c, k]) => k > 1 ? `${k} ${c}` : c).join(', ')))] : []),
       ...(r.items || r.quests ? [h('p', null, `They bring ${[some(r.items, 'item'), some(r.quests, 'quest')].filter(Boolean).join(' and ')}.`)] : []),
       h('div.buttons', null, btn('Play on with this character', async () => {
-        if (me.adventure && !confirm('This replaces your current adventure. Continue?')) return;
         await sendSave(file, true);
         await go('/adventure', { replace: true });
       }, '.main')));
@@ -217,7 +235,7 @@ async function importAdventure({ screen }) {
   } });
   const path = (os, p) => [h('dt', null, os), h('dd', null, h('code', null, p))];
   screen(h('div.sheet', null, h('h1', null, 'Bring your adventure from Forge'),
-    h('p', null, 'Your character comes along with their life, gold, shards, cards and decks, and goes on where they stood, in the same world. What they did in dungeons counts, and quests go on. Your game in Forge stays as it is.'),
+    h('p', null, 'Your character comes along with their life, gold, shards, cards and decks, and goes on where they stood, in the same world. What they did in dungeons counts, and quests go on. Your game in Forge stays as it is, and so do your other adventures here.'),
     h('label', { htmlFor: 'save' }, 'A saved game (.sav)'), input,
     h('details', null, h('summary', null, 'Where Forge keeps them'), h('dl', null, ...path('Mac', '~/Library/Application Support/Forge/adventure'), ...path('Windows', '%APPDATA%\\Forge\\adventure'), ...path('Linux', '~/.forge/adventure')),
       h('p.muted', null, 'There is a folder for each world, such as Shandalar. On a Mac, press Shift-Command-G in the file dialog to go there.')),
@@ -462,6 +480,7 @@ guard(async () => {
     { path: /^\/friend$/, show: newLobby, title: 'Play with friends' },
     { path: /^\/friend\/(\w+)$/, show: friend, title: 'Play with friends' },
     { path: /^\/adventure$/, show: map, title: 'Adventure' },
+    { path: /^\/adventures$/, show: adventures, title: 'Your adventures' },
     { path: /^\/adventure\/new$/, show: newAdventure, title: 'New adventure' },
     { path: /^\/adventure\/import$/, show: importAdventure, title: 'Import from Forge', up: '/' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },

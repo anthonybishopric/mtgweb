@@ -155,6 +155,8 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/adventure/new", s.adventurer(s.handleNew))
 	m.HandleFunc("POST /api/adventure/bring", s.adventurer(s.handleBring))
 	m.HandleFunc("GET /api/adventure", s.adventurer(s.handleAdventure))
+	m.HandleFunc("GET /api/adventures", s.adventurer(s.handleShelf))
+	m.HandleFunc("POST /api/adventures", s.adventurer(s.handleTake))
 	m.HandleFunc("POST /api/adventure/move", s.adventure(s.doMove))
 	m.HandleFunc("POST /api/adventure/duel", s.adventure(s.doDuel))
 	m.HandleFunc("POST /api/adventure/town", s.adventure(s.doTown))
@@ -366,7 +368,7 @@ func (s *Server) lockUser(id string) func() {
 }
 
 // worldOf is the world that somebody's adventure is in.
-func (s *Server) worldOf(player string, sv *adventure.Save) (*adventure.World, error) {
+func (s *Server) worldOf(player, shelf string, sv *adventure.Save) (*adventure.World, error) {
 	if !sv.Own {
 		return s.worldFor(sv.Seed), nil
 	}
@@ -376,7 +378,13 @@ func (s *Server) worldOf(player string, sv *adventure.Save) (*adventure.World, e
 	if w != nil {
 		return w, nil
 	}
-	b, err := s.store.Land(player)
+	var b []byte
+	var err error
+	if shelf != "" {
+		b, err = s.store.ShelvedLand(player, shelf)
+	} else {
+		b, err = s.store.Land(player)
+	}
 	if err != nil {
 		return nil, err
 	}

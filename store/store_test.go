@@ -65,13 +65,40 @@ func TestStore(t *testing.T) {
 		if _, err := s.Brought("a"); err != ErrNotFound {
 			t.Errorf("before anything was brought: %v", err)
 		}
-		ok(t, s.Bring("a", []byte("x"), []byte("old"), nil, nil))
-		ok(t, s.Bring("a", []byte("y"), []byte{9, 0, 255}, []byte("land"), nil))
+		ok(t, s.Bring("a", "s1", []byte("x"), []byte("old"), nil, nil))
+		ok(t, s.Bring("a", "s2", []byte("y"), []byte{9, 0, 255}, []byte("land"), nil))
 		if b, err := s.Land("a"); err != nil || string(b) != "land" {
 			t.Errorf("land %q, %v", b, err)
 		}
 		if b, err := s.Brought("a"); err != nil || string(b) != "\x09\x00\xff" {
 			t.Errorf("brought %v, %v", b, err)
+		}
+		// x is on the shelf now; y goes there and comes back with its world.
+		ok(t, s.Begin("a", "s3", []byte("z")))
+		if _, err := s.Land("a"); err != ErrNotFound {
+			t.Errorf("a new adventure has the world of another: %v", err)
+		}
+		if b, err := s.ShelvedLand("a", "s3"); err != nil || string(b) != "land" {
+			t.Errorf("land on the shelf %q, %v", b, err)
+		}
+		if err := s.Take("b", "s3", "s4"); err != ErrNotFound {
+			t.Errorf("somebody else took it: %v", err)
+		}
+		ok(t, s.SaveShelved("a", "s3", []byte("yy")))
+		ok(t, s.Take("a", "s3", "s4"))
+		if p, err := s.Player("a"); err != nil || string(p.Adventure) != "yy" {
+			t.Errorf("took %q, %v", p.Adventure, err)
+		}
+		if b, err := s.Land("a"); err != nil || string(b) != "land" {
+			t.Errorf("land after that %q, %v", b, err)
+		}
+		if l, err := s.Shelf("a"); err != nil || len(l) != 2 || string(l[0].Adventure) != "x" || string(l[1].Adventure) != "z" {
+			t.Errorf("the shelf has %v, %v", l, err)
+		}
+		ok(t, s.DropShelved("b", "s2"))
+		ok(t, s.DropShelved("a", "s4"))
+		if l, err := s.Shelf("a"); err != nil || len(l) != 1 || l[0].ID != "s2" {
+			t.Errorf("the shelf has %v, %v", l, err)
 		}
 		ok(t, s.SaveAdventure("a", []byte{0, 1, 255}))
 		ok(t, s.AddGame("g", []byte("meta"), []byte("one"), nil, []string{"a", "a"}))

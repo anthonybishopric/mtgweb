@@ -55,7 +55,7 @@ chose longplay in their lobby.
    `-url http://localhost:8080`.
 3. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
-A guest who signs up keeps their games, drafts and adventure.
+A guest who signs up keeps their games, drafts and adventures. A player can have up to ten adventures and go from one to another.
 
 ## How it works
 

@@ -37,7 +37,10 @@ func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Play
 	sv.On(adventure.Generate(s.world, sv.Seed)).Begin(s.kit)
 	b, err := json.Marshal(sv)
 	if err == nil {
-		err = s.store.SaveAdventure(p.ID, b)
+		err = s.space(p.ID)
+	}
+	if err == nil {
+		err = s.store.Begin(p.ID, newID(12), b)
 	}
 	reply(w, nil, err)
 }
@@ -97,7 +100,10 @@ func (s *Server) handleBring(w http.ResponseWriter, r *http.Request, p *store.Pl
 		b, err = json.Marshal(sv)
 	}
 	if err == nil {
-		err = s.store.Bring(p.ID, b, pack(f.Raw), world, extra)
+		err = s.space(p.ID)
+	}
+	if err == nil {
+		err = s.store.Bring(p.ID, newID(12), b, pack(f.Raw), world, extra)
 	}
 	reply(w, out, err)
 }
@@ -140,7 +146,7 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 			return
 		}
 	}
-	wd, err := s.worldOf(p.ID, &sv)
+	wd, err := s.worldOf(p.ID, "", &sv)
 	if err != nil {
 		reply(w, nil, err)
 		return
@@ -182,6 +188,7 @@ type acting struct {
 	p     *store.Player
 	save  *adventure.Save
 	world *adventure.World
+	shelf string // where it is, if it is not the one that the player is in
 }
 
 // adventure wraps a handler that changes the adventure. The reply always holds
@@ -197,6 +204,11 @@ func (s *Server) adventure(f func(*acting, json.RawMessage) (any, error)) http.H
 		a, err := s.load(p.ID)
 		if err != nil {
 			reply(w, nil, err)
+			return
+		}
+		// A page that was open when the player went on with another adventure.
+		if on := r.Header.Get("X-Adventure"); on != "" && on != strconv.FormatUint(a.save.Seed, 10) {
+			reply(w, nil, fail("you have switched to another adventure, so reload this page"))
 			return
 		}
 		out, err := f(a, in)
@@ -225,11 +237,15 @@ func (s *Server) load(id string) (*acting, error) {
 	if p.Adventure == nil {
 		return nil, fail("you have not started an adventure")
 	}
-	a := &acting{p: p, save: &adventure.Save{}}
-	if err := json.Unmarshal(p.Adventure, a.save); err != nil {
+	return s.resume(p, "", p.Adventure)
+}
+
+func (s *Server) resume(p *store.Player, shelf string, b []byte) (a *acting, err error) {
+	a = &acting{p: p, save: &adventure.Save{}, shelf: shelf}
+	if err := json.Unmarshal(b, a.save); err != nil {
 		return nil, err
 	}
-	if a.world, err = s.worldOf(id, a.save); err != nil {
+	if a.world, err = s.worldOf(p.ID, shelf, a.save); err != nil {
 		return nil, err
 	}
 	a.save.Settle(s.forgeCard) // it is saved with whatever is done next
@@ -242,6 +258,9 @@ func (s *Server) keep(a *acting) error {
 	b, err := json.Marshal(a.save)
 	if err != nil {
 		return err
+	}
+	if a.shelf != "" {
+		return s.store.SaveShelved(a.p.ID, a.shelf, b)
 	}
 	return s.store.SaveAdventure(a.p.ID, b)
 }
@@ -368,7 +387,10 @@ func (s *Server) settleDuel(rm *room) error {
 		return err
 	}
 	if a.save.Duel == nil || a.save.Duel.Game != rm.id {
-		return nil
+		// The player may have gone on with another adventure in the meantime.
+		if a, err = s.dueling(a.p, rm.id); a == nil {
+			return err
+		}
 	}
 	me := rm.g.S.Players[0]
 	a.save.Finish(s.world, a.world, s.kit, cardInfo{s}, rm.g.S.Winner == 0, me.Life, me.Shards)

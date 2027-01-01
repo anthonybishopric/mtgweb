@@ -659,6 +659,27 @@ func adventure(where string) {
 	click("Menu")
 	at("/", `document.querySelector('.home .menu')`)
 	led()
+	several()
+}
+
+// several goes from one adventure to another, which is as it was, and deletes one.
+func several() {
+	js(`location.href='/'`)
+	at("/", `document.querySelector('.home .menu')`)
+	click("Your adventures")
+	at("/adventures", `document.querySelectorAll('.menu .end').length>1`)
+	time.Sleep(300 * time.Millisecond)
+	shot("adventures")
+	js(`window.confirm=()=>true`)
+	n := js(`document.querySelectorAll('.menu .end').length`)
+	said := js(`(()=>{const t=document.querySelector('.menu .kept small').textContent;return /[\d,]+ gold/.exec(t)[0]})()`)
+	js(`document.querySelector('.menu .kept button').click()`)
+	at("/adventure", `document.querySelector('.world')`)
+	js(`location.href='/adventures'`)
+	at("/adventures", `document.querySelector('.menu button.main')?.textContent.includes(`+fmt.Sprintf("%q", said)+`)`)
+	js(`window.confirm=()=>true`)
+	js(`document.querySelector('.menu .end').click()`)
+	wait(`document.querySelectorAll('.menu .end').length==` + n + `-1`)
 }
 
 // led begins another adventure with a commander, looks at the deck, and begins a duel.

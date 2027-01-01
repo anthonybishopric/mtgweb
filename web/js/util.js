@@ -16,14 +16,18 @@ export function h(spec, props, ...kids) {
   return el;
 }
 
+// The adventure that this page shows, so that it cannot change another one.
+let on = '';
+
 export async function api(path, body) {
   // A phone that was away may wait forever on a connection that is long dead.
   const signal = AbortSignal.timeout?.(20000);
   const res = await fetch('/api/' + path, body === undefined ? { signal } : {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal,
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...(on && path.startsWith('adventure/') && { 'X-Adventure': on }) }, body: JSON.stringify(body), signal,
   }).catch(e => { throw e.name === 'TimeoutError' ? new Error('the server did not answer, so try again') : e; });
   const out = await res.json().catch(() => ({ error: 'the server sent something unreadable' }));
   if (!res.ok) throw Object.assign(new Error(out.error || 'the request failed'), { status: res.status });
+  if (path === 'adventure') on = String(out.save.seed);
   return out;
 }
 

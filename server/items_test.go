@@ -127,12 +127,12 @@ func TestItems(t *testing.T) {
 	// Into the town, and shopping: the first shop that has something for sale.
 	ann.must("POST", "/api/adventure/dungeon", map[string]any{"do": "enter"}, nil)
 	f, _ := h.s.kit.Floor("maps/map/main_story/plains_capital.tmx")
-	bought := false
+	bought, walked := false, false // shops may be close to each other
 	for _, x := range f.Things {
 		if x.Kind != "shop" || bought {
 			continue
 		}
-		if ann.do("POST", "/api/adventure/stall", map[string]any{"do": "look", "id": x.ID}, nil) != 422 {
+		if !walked && ann.do("POST", "/api/adventure/stall", map[string]any{"do": "look", "id": x.ID}, nil) != 422 {
 			t.Error("a shop far away can be used")
 		}
 		var me struct{ ID string }
@@ -142,6 +142,7 @@ func TestItems(t *testing.T) {
 			t.Fatal(err)
 		}
 		a.save.Inside.X, a.save.Inside.Y = x.X+8, x.Y+20
+		walked = true
 		if err := h.s.keep(a); err != nil {
 			t.Fatal(err)
 		}
