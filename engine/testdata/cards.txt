@@ -13814,3 +13814,132 @@ Treetop Defense; me field Hill Giant; cannot Treetop
 Shoreline Salvager; me field Shoreline Salvager + Island; attack ~ Yes; me hand 1
 Shoreline Salvager; me field Shoreline Salvager; attack; me hand 0
 Revered Elder; me field Revered Elder; me hand Shock; do {1}; do Shock > Revered; Revered Elder damage 1
+Centaur Veteran; me field Centaur Veteran; me hand Shock + Murder; do {G} ~ Shock; do Murder > Centaur; me field Centaur Veteran; me grave Shock
+Cut the Tethers; poor; foe field Blinking Spirit + Hill Giant; me field Island*4; do; foe hand Blinking Spirit; foe field Hill Giant
+Cut the Tethers; foe field Blinking Spirit + Forest*3; do ~ Yes; foe field Blinking Spirit
+Vodalian Hypnotist; me field Vodalian Hypnotist; foe hand Shock; do {2}{B} > Bob; foe grave Shock
+Treacherous Vampire; me field Treacherous Vampire; me grave Shock; attack ~ Yes; foe life 16; me exile Shock
+Treacherous Vampire; me field Treacherous Vampire; attack; foe life 20; me grave Treacherous Vampire
+Treacherous Vampire; me field Treacherous Vampire; me grave Shock*7; me hand Recoil; Treacherous Vampire is 6/6
+Treacherous Vampire; me field Treacherous Vampire; me grave Shock*7; me hand Damnation; do Damnation; me grave Treacherous Vampire; me life 14
+Endangered Armodon; me field Endangered Armodon; me hand Grizzly Bears; do Grizzly; me grave Endangered Armodon
+Endangered Armodon; me field Endangered Armodon + Hill Giant; me field Endangered Armodon
+Tribal Golem; me field Tribal Golem + Berserk Murlodont + Goblin Commando; Tribal Golem has Trample; Tribal Golem has Haste; Tribal Golem lacks First Strike; Tribal Golem lacks Flying
+Tribal Golem; me field Tribal Golem + Shield Mate + Merfolk Seer + Diver Skaab; me hand Murder; Tribal Golem has First Strike; Tribal Golem has Flying; do {B}; do Murder > Tribal; me field Tribal Golem
+Mountain Titan; me field Mountain Titan; me hand Deepwood Ghoul*2; do {1}{R}{R}; do Deepwood; Mountain Titan is 3/3; do Deepwood; Mountain Titan is 4/4
+Trip Wire; foe field Wu Light Cavalry + Hill Giant; cannot Trip > Hill Giant; do > Wu; foe grave Wu Light Cavalry
+Henchfiend of Ukor; do; do {BR}; Henchfiend of Ukor is 4/2; attack; foe life 16; to foe main; to main ~ No; me grave Henchfiend of Ukor
+Shore Snapper; me field Shore Snapper; foe field Island + Wall of Stone; do {U}; clash; foe life 18
+Enchanted Being; me field Enchanted Being; foe field Hill Giant; me hand Patriarch's Desire; do Patriarch > Hill Giant; clash; me field Enchanted Being; Enchanted Being damage 0
+Enchanted Being; me field Enchanted Being; foe field Hill Giant; clash; me grave Enchanted Being
+Wave Elemental; me field Wave Elemental; foe field Hill Giant + Jackal Pup + Serra Angel; do {U} > Hill Giant & Jackal; Hill Giant tapped; Jackal Pup tapped; me grave Wave Elemental
+Andromedan Automatons; me lib Andromedan Automatons*2; me hand Andromedan Automatons; do ~ Yes ~ Andromedan ~ Andromedan; me hand Andromedan Automatons 2
+Karstoderm; me hand Karstoderm + Sol Ring; do Karstoderm; Karstoderm is 5/5; do Sol Ring; Karstoderm is 4/4
+Dega Disciple; me field Dega Disciple; foe field Hill Giant; do {B} > Hill Giant; Hill Giant is 1/3
+Dega Disciple; me field Dega Disciple + Hill Giant; do {R} > Hill Giant; Hill Giant is 5/3
+Balshan Griffin; me field Balshan Griffin; me hand Shock; do {1}{U} ~ Shock; me hand Balshan Griffin; me grave Shock
+Heart Wolf; me field Heart Wolf + Duergar Cave-Guard + Hill Giant; cannot {T} > Duergar; to combat; cannot {T} > Hill Giant; do {T} > Duergar; Duergar Cave-Guard is 3/3; Duergar Cave-Guard has First Strike
+Graxiplon; me field Graxiplon; foe field Wall of Stone; clash; foe life 17
+Graxiplon; me field Graxiplon; foe field Wall of Stone*3; clash; foe life 20
+Mystic Visionary; me field Mystic Visionary; Mystic Visionary lacks Flying
+Mystic Visionary; me field Mystic Visionary; me grave Shock*7; Mystic Visionary has Flying
+Stalking Bloodsucker; me field Stalking Bloodsucker; me hand Shock; do {1}{B} ~ Shock; Stalking Bloodsucker is 6/6; me grave Shock
+Vindictive Mob; me field Hill Giant; do ~ Hill Giant; me grave Hill Giant; me field Vindictive Mob
+Vindictive Mob; me hand Vindictive Mob + Sprout; do Sprout; do Vindictive ~ Saproling; me field Vindictive Mob; me tokens 0
+Reckless Ogre; me field Reckless Ogre; attack; foe life 14
+Reckless Ogre; me field Reckless Ogre + Grizzly Bears; attack; foe life 15
+Crowd Favorites; me field Crowd Favorites; foe field Hill Giant; do ap target > Hill Giant; Hill Giant tapped
+Crowd Favorites; me field Crowd Favorites; do Crowd Favorites gets; Crowd Favorites is 4/9
+Hedge Troll; me field Hedge Troll; me hand Murder; Hedge Troll is 2/2; do {W}; do Murder > Hedge; me field Hedge Troll
+Hedge Troll; me field Hedge Troll + Plains; Hedge Troll is 3/3
+Blaster Mage; me field Blaster Mage; me hand Shock; foe field Wall of Stone + Hill Giant; cannot {R} > Hill Giant; do {R} > Wall ~ Shock; foe grave Wall of Stone; me grave Shock
+Minotaur Tactician; me field Minotaur Tactician; Minotaur Tactician is 1/1; Minotaur Tactician has Haste
+Minotaur Tactician; me field Minotaur Tactician + Serra Angel; Minotaur Tactician is 2/2
+Minotaur Tactician; me field Minotaur Tactician + Serra Angel + Merfolk Seer; Minotaur Tactician is 3/3
+Spined Basher; do (face down); do Turn; Spined Basher is 3/1
+Nim Abomination; me field Nim Abomination; to end; to foe upkeep; me life 17
+Nim Abomination; me field Nim Abomination; attack; to end; to foe upkeep; me life 20; foe life 17
+Bog Gnarr; me field Bog Gnarr; me hand Deepwood Ghoul; do Deepwood; Bog Gnarr is 4/4
+Trained Cheetah; me field Trained Cheetah; foe field Wall of Stone; clash; Wall of Stone damage 3
+Drake Hatchling; me field Drake Hatchling; do {U}; Drake Hatchling is 2/3; cannot {U}
+Tombfire; foe grave Firebolt*2 + Shock; do > Bob; foe exile Firebolt 2; foe grave Shock
+Viridian Scout; me field Viridian Scout; foe field Serra Angel + Hill Giant; cannot {2}{G} > Hill Giant; do {2}{G} > Serra; Serra Angel damage 2; me grave Viridian Scout
+Junún Efreet; me field Junún Efreet; to foe main; to main; me grave Junún Efreet
+Junún Efreet; me field Junún Efreet + Swamp*2; to foe main; to main ~ Yes; me field Junún Efreet
+Shambling Strider; me field Shambling Strider; do {R}{G}; Shambling Strider is 6/4
+Daru Cavalier; me lib Daru Cavalier; me hand Daru Cavalier; do ~ Yes ~ Daru; me hand Daru Cavalier; Daru Cavalier has First Strike
+Wormwood Dryad; me field Wormwood Dryad; foe field Forest + Wall of Stone; do {G}; me life 19; clash; foe life 17
+Wormwood Dryad; me field Wormwood Dryad; foe field Swamp + Wall of Stone; do {B}; me life 19; clash; foe life 17
+Extravagant Spirit; me field Extravagant Spirit; me hand Shock; to foe main; to main; me grave Extravagant Spirit
+Extravagant Spirit; me field Extravagant Spirit + Island*2; me hand Shock; to foe main; to main ~ Yes; me field Extravagant Spirit
+Neurok Prodigy; me field Neurok Prodigy; me hand Sol Ring; do iscard ~ Sol Ring; me hand Neurok Prodigy; me grave Sol Ring
+Melting; me field Karplusan Giant + Snow-Covered Forest; do; cannot Tap a snow
+Mind Burst; foe hand Shock*2 + Forest; foe grave Mind Burst; me hand Mind Burst; do > Bob ~ Shock ~ Shock; foe hand Forest; foe grave Shock 2
+Volcano Imp; me field Volcano Imp; do {1}{R}; Volcano Imp has First Strike
+Lead Golem; me field Lead Golem; attack; foe life 17; to foe main; to main; Lead Golem tapped; to foe main; to main; Lead Golem untapped
+Marsh Lurker; me field Marsh Lurker + Swamp; do acrifice ~ Swamp; Marsh Lurker has Fear; me grave Swamp
+Fault Riders; me field Fault Riders + Forest*2; do acrifice ~ Forest; Fault Riders is 4/2; Fault Riders has First Strike; cannot acrifice
+Kjeldoran War Cry; me field Hill Giant; foe grave Kjeldoran War Cry; me hand Kjeldoran War Cry; do; Hill Giant is 5/5
+Skyrider Trainee; me field Skyrider Trainee; me hand Web; Skyrider Trainee lacks Flying; do Web > Skyrider; Skyrider Trainee has Flying
+Indentured Oaf; me field Indentured Oaf; foe field Hill Giant; clash; Hill Giant damage 0; me grave Indentured Oaf
+Deepwood Tantiv; me field Deepwood Tantiv; foe field Wall of Stone; clash; me life 22
+Tar Pit Warrior; me field Tar Pit Warrior; me hand Battlegrowth; do Battlegrowth > Tar; me grave Tar Pit Warrior
+Town Sentry; foe field Town Sentry; me field Hill Giant; clash; foe field Town Sentry; Hill Giant damage 2
+Soul Shred; foe field Hill Giant + Deepwood Ghoul; cannot Soul > Deepwood; do > Hill Giant; foe grave Hill Giant; me life 23
+Canyon Drake; me field Canyon Drake; me hand Shock; do {1}; Canyon Drake is 3/2; me grave Shock
+Crimson Roc; foe field Crimson Roc; me field Hill Giant; clash; foe field Crimson Roc; me grave Hill Giant
+Crimson Roc; foe field Crimson Roc; me field Trained Condor; clash; foe life 20; foe grave Crimson Roc; me grave Trained Condor
+Trustworthy Scout; me grave Trustworthy Scout; me lib Trustworthy Scout; do {1}{W} ~ Trustworthy; me hand Trustworthy Scout; me exile Trustworthy Scout
+Mtenda Lion; me field Mtenda Lion; foe field Island; attack ~ Yes; foe life 20
+Mtenda Lion; me field Mtenda Lion; foe field Island; attack ~ No; foe life 18
+Tethered Skirge; me field Tethered Skirge; me hand Battlegrowth; do Battlegrowth > Tethered; me life 19; Tethered Skirge is 3/3
+Orcish Healer; me field Orcish Healer; me hand Murder; foe field Drudge Skeletons + Swamp; do {R}{R} > Drudge; do Murder > Drudge ~ Yes; foe grave Drudge Skeletons
+Orcish Healer; me field Orcish Healer + Grizzly Bears + Hill Giant; me hand Murder; cannot {B}{B}{R} > Hill Giant; do {B}{B}{R} > Grizzly; do Murder > Grizzly; me field Grizzly Bears
+Orcish Healer; me field Orcish Healer + Grizzly Bears; me hand Murder; do {R}{G}{G} > Grizzly; do Murder > Grizzly; me field Grizzly Bears
+Ceremonial Guard; me field Ceremonial Guard; attack; foe life 17; me grave Ceremonial Guard
+Megatherium; poor; me field Forest*4; me hand Megatherium + Shock*2; do Megatherium; me grave Megatherium
+Megatherium; poor; me field Forest*5; me hand Megatherium + Shock*2; do Megatherium ~ Yes; me field Megatherium
+Spur Grappler; me field Spur Grappler; Spur Grappler is 4/2
+Spur Grappler; me field Spur Grappler + Mountain; Spur Grappler is 2/1
+Cursed Monstrosity; me field Cursed Monstrosity; me hand Battlegrowth; do Battlegrowth > Cursed; me grave Cursed Monstrosity
+Cursed Monstrosity; me field Cursed Monstrosity; me hand Battlegrowth + Forest; do Battlegrowth > Cursed ~ Yes ~ Forest; Cursed Monstrosity is 5/4; me grave Forest
+Noggle Bridgebreaker; me field Forest; do ~ Forest; me hand Forest
+Charging Slateback; foe field Charging Slateback; me field Hill Giant; clash; foe life 17
+Charging Slateback; do (face down); do Turn; Charging Slateback is 4/3
+Whimwader; me field Whimwader; attack; foe life 20
+Whimwader; me field Whimwader; foe field Merfolk Seer; attack; foe life 14
+Shauku's Minion; me field Shauku's Minion; foe field Serra Angel + Hill Giant; cannot {B}{R} > Hill Giant; do {B}{R} > Serra; Serra Angel damage 2
+Screeching Griffin; me field Screeching Griffin; foe field Serra Angel; do {R} > Serra; clash; foe life 18
+Rend Spirit; foe field Blinking Spirit + Hill Giant; cannot Rend > Hill Giant; do > Blinking; foe grave Blinking Spirit
+Llanowar Cavalry; me field Llanowar Cavalry; do {W}; Llanowar Cavalry has Vigilance
+Ogre Recluse; me field Ogre Recluse; me hand Shock; do Shock > Bob; Ogre Recluse tapped
+Parapet Watchers; me field Parapet Watchers; do {WU}; Parapet Watchers is 2/3
+Groffskithur; me field Groffskithur; me grave Groffskithur; foe field Wall of Stone; clash ~ Groffskithur ~ Yes; me hand Groffskithur
+Flowstone Charger; me field Flowstone Charger; attack; foe life 15; Flowstone Charger is 5/2
+Flowstone Salamander; me field Flowstone Salamander; foe field Hill Giant; cannot {R} > Hill Giant
+Spirit Weaver; me field Spirit Weaver + Grizzly Bears + Hill Giant; cannot {2} > Hill Giant; do {2} > Grizzly; Grizzly Bears is 2/3
+Lurker; me field Lurker; me hand Shock; cannot Shock > Lurker; attack; rich; do Shock > Lurker; Lurker damage 2
+Silkenfist Fighter; me field Silkenfist Fighter; foe field Wall of Stone; clash; Silkenfist Fighter untapped
+Foxfire Oak; me field Foxfire Oak; do {RG}{RG}{RG}; Foxfire Oak is 6/6
+Nettletooth Djinn; me field Nettletooth Djinn; to foe main; to main; me life 19
+Possessed Nomad; me field Possessed Nomad; Possessed Nomad is 3/3; Possessed Nomad is white; Possessed Nomad has Vigilance; cannot {2}{B}
+Possessed Nomad; me field Possessed Nomad; me grave Shock*7; foe field Serra Angel; Possessed Nomad is 4/4; Possessed Nomad is black; do {2}{B} > Serra; foe grave Serra Angel
+Cinder Crawler; me field Cinder Crawler; cannot {R}
+Segmented Wurm; me field Segmented Wurm; me hand Shock; do Shock > Segmented; Segmented Wurm is 4/4; Segmented Wurm damage 2
+Skyshroud Sentinel; me lib Skyshroud Sentinel*3; me hand Skyshroud Sentinel; do ~ Yes ~ Skyshroud ~ Skyshroud ~ Skyshroud; me hand Skyshroud Sentinel 3
+Stormcloud Djinn; me field Stormcloud Djinn; do {R}{R}; Stormcloud Djinn is 5/3; me life 19
+Stormcloud Djinn; foe field Stormcloud Djinn; me field Hill Giant; clash; foe life 17
+Talonrend; me field Talonrend; do {UR}; Talonrend is 1/4; Talonrend has Flying
+Sawback Manticore; me field Sawback Manticore; foe field Hill Giant; do {4}; Sawback Manticore has Flying; cannot {1} > Hill Giant
+Urborg Phantom; me field Urborg Phantom; do {U}; attack; foe life 20
+Urborg Phantom; foe field Urborg Phantom; me field Hill Giant; clash; foe life 17
+Pyric Salamander; me field Pyric Salamander; do {R}; Pyric Salamander is 2/1; to end; to foe upkeep; me grave Pyric Salamander
+Loch Korrigan; me field Loch Korrigan; do {UB}; Loch Korrigan is 2/2
+Furnace Brood; me field Furnace Brood; foe field Drudge Skeletons; me hand Murder; do {R} > Drudge; do Murder > Drudge ~ Yes; foe grave Drudge Skeletons
+Raging Spirit; me field Raging Spirit + Hate Weaver; can Hate > Raging; do Raging; cannot Hate > Raging
+Krovikan Elementalist; me field Krovikan Elementalist + Hill Giant; do {2}{R} > Hill Giant; Hill Giant is 4/3; do {U}{U} > Hill Giant; Hill Giant has Flying; to end; to foe upkeep; me grave Hill Giant
+Shadowstorm; foe field Soltari Foot Soldier + Jackal Pup; do; foe grave Soltari Foot Soldier; Jackal Pup damage 0
+Flailing Drake; me field Flailing Drake; foe field Serra Angel; clash; Serra Angel is 5/5
+Viashino Grappler; me field Viashino Grappler; do {G}; Viashino Grappler has Trample
+Silkenfist Order; me field Silkenfist Order; foe field Wall of Stone; clash; Silkenfist Order untapped
+Bone Shaman; me field Bone Shaman; foe field Drudge Skeletons; do {B}; clash; foe grave Drudge Skeletons
