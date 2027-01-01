@@ -212,6 +212,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("GET /api/admin/event/{id}", s.onlyAdmin(s.adminDraft))
 	m.HandleFunc("GET /api/admin/brew/{id}", s.onlyAdmin(s.adminBrew))
 	m.HandleFunc("GET /", s.handlePage)
+	version := s.version()
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
 		h.Set("X-Content-Type-Options", "nosniff")
@@ -219,8 +220,28 @@ func (s *Server) Handler() http.Handler {
 		// Card pictures come from Scryfall, and only the AI worker needs WebAssembly.
 		h.Set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; "+
 			"img-src 'self' data: https://cards.scryfall.io; frame-ancestors 'none'")
+		if strings.HasPrefix(r.URL.Path, "/api/") {
+			h.Set("X-Version", version) // so that a page that stays open notices that it is old
+		}
 		m.ServeHTTP(w, r)
 	})
+}
+
+// version stands for the files of the site as they were when the server started.
+func (s *Server) version() string {
+	sum := sha256.New()
+	fs.WalkDir(s.pages, ".", func(name string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || path.Ext(name) == ".png" {
+			return nil
+		}
+		if f, err := s.pages.Open(name); err == nil {
+			io.WriteString(sum, name)
+			io.Copy(sum, f)
+			f.Close()
+		}
+		return nil
+	})
+	return hex.EncodeToString(sum.Sum(nil)[:8])
 }
 
 func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {

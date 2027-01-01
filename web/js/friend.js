@@ -141,6 +141,7 @@ export async function friend({ screen, current, onLeave, title }, code) {
     long.disabled = friendly.disabled = going;
     radios.forEach(r => { r.input.checked = r.k === v.kind; r.input.disabled = going || !!v.inn; });
     invite.hidden = n === v.seats.length;
+    quit.textContent = n > 1 ? 'Leave or close' : 'Close lobby';
     deck.disabled = ready || going;
     readyBtn.textContent = starts() ? v.kind === 'draft' ? n === v.seats.length ? v.sealed ? 'Start the tournament' : 'Start the draft' : `Start with ${v.seats.length - n} computer player${v.seats.length - n > 1 ? 's' : ''}` : `Start with ${n} players` : ready ? 'Not ready after all' : 'I’m ready';
     readyBtn.classList.toggle('main', !ready || starts());
@@ -163,11 +164,11 @@ export async function friend({ screen, current, onLeave, title }, code) {
     seats.hidden = going;
   }
 
-  function shut({ t: why, title: what, in: who, again: can, by }) {
+  function shut({ t: why, title: what, in: who, again: can, by, mine }) {
     title(what);
     stop();
     screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, ({ full: 'This lobby is full', started: 'This draft has started' })[why] || 'This lobby has closed')),
-      h('p', null, ({ full: 'Everybody who fits is in it already.', started: `This link was for “${what}”. ${new Intl.ListFormat('en').format(who || [])} ${who?.length > 1 ? 'have' : 'has'} begun, so nobody else can join, but you can open a lobby of your own.` })[why] || (can ? `${by || 'You'} closed “${what}”. You can open it again, with the same link.` : 'Somebody closed it, or nobody came back for a long time.')),
+      h('p', null, ({ full: 'Everybody who fits is in it already.', started: `This link was for “${what}”. ${new Intl.ListFormat('en').format(who || [])} ${who?.length > 1 ? 'have' : 'has'} begun, so nobody else can join, but you can open a lobby of your own.` })[why] || (can ? `${by || mine ? `${by || 'You'} closed “${what}”.` : `“${what}” is closed, or nobody came back to it for a long time.`} You can open it again, with the same link.` : 'Somebody closed it, or nobody came back for a long time.')),
       h('div.buttons', null, can && btn('Reopen it', () => reopen(code), '.main'), btn('Open your own lobby', () => go('/friend', { replace: true }), can ? '' : '.main'), why === 'full' && btn('Try again', () => go(location.pathname)), btn('Back', () => leave('/'), '.quiet'))));
   }
 
@@ -197,6 +198,11 @@ export async function friend({ screen, current, onLeave, title }, code) {
   function stop() { over = true; clearInterval(poll); clearTimeout(again); ws?.close(); document.removeEventListener('visibilitychange', back); }
 
   const heading = h('h1');
+  const quit = btn('Close', async () => {
+    if (!await quitLobby(code, others().map(x => x.name), now.inn)) return;
+    stop();
+    await leave('/');
+  }, '.quiet');
   const kinds = h('div', null, h('p.muted', null, 'Two to four can play, or up to eight draft. Anyone here can change this.'), h('div.starters', null, ...radios.map(r => r.el)));
   const first = await api(`lobby/${code}/enter`, {});
   if (!current()) { stop(); return; }
@@ -207,11 +213,8 @@ export async function friend({ screen, current, onLeave, title }, code) {
     h('label.starter.long', null, friendly, h('b', null, 'Free first mulligan'), h('span', null, 'Your first new hand costs no card. With three or four players in a game, it never does.')), ofLabel, of];
   const choice = [deckLabel, deck, note, toDraft], sitting = [seats, later, startRow, playing, busy];
   screen(h('div.sheet.mid.lobby', null, h('header.bar', null, heading,
-    btn('Leave', async () => {
-      if (others().length) { if (!await quitLobby(code, others().map(x => x.name))) return; } else await api(`lobby/${code}/leave`, {});
-      stop();
-      await leave('/');
-    }, '.quiet')),
+    btn('Back', async () => { stop(); await leave('/'); }), // which keeps one's seat
+    quit),
   lost, ...(first.you === first.seats.findIndex(Boolean) ? [invite, ...settings, ...choice, ...sitting] : [...choice, ...sitting, invite, ...settings])));
   onLeave(stop);
   document.addEventListener('visibilitychange', back);
@@ -225,11 +228,10 @@ export async function reopen(code) {
   await go('/friend/' + code);
 }
 
-/** Opens a lobby, or goes to the one that somebody is in already. */
+/** Opens a lobby for a game, or goes to the one that somebody is in already. */
 export async function newLobby({ current }) {
   const last = setting('friendKind', 'commander'), kind = last === 'draft' ? 'commander' : last;
-  const { code, kind: now, seats } = await api('lobby', { kind, of: setting('friendOf', '') });
-  if (now === 'draft' && seats?.filter(Boolean).length === 1) await api('lobby', { kind, set: true }); // it was left open, and nobody else is there
+  const { code } = await api('lobby', { kind, of: setting('friendOf', '') });
   if (current()) await go('/friend/' + code, { replace: true });
 }
 

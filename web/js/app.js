@@ -1,5 +1,5 @@
 // The screens, and the addresses they are at.
-import { h, api, btn, guard, toast, dialog, ago } from './util.js';
+import { h, api, btn, guard, toast, dialog, ago, outdated, setSetting } from './util.js';
 import { fetchFaces, face, cardButton, symbols } from './cards.js';
 import { keyed } from './keys.js';
 import { deckEditor } from './decks.js';
@@ -55,7 +55,7 @@ function gameLine(g, item, cls) {
 function tableLine(t, item, cls) {
   if (t.t === 'done') return item(t.with.length ? `${t.what} with ${new Intl.ListFormat('en').format(t.with)}` : t.what, [mark(t.solo), ' · Complete · See the results'], () => go('/deck/' + t.id), cls);
   const what = () => {
-    if (t.t === 'lobby') return [t.mine ? 'Say that you are ready' : 'You are ready', `${t.ready} of ${t.with.length + 1} ready`, 'not started yet'];
+    if (t.t === 'lobby') return t.with.length || t.long ? [t.mine ? 'Say that you are ready' : 'You are ready', `${t.ready} of ${t.with.length + 1} ready`, 'not started yet'] : ['Open lobby', 'nobody else is here yet'];
     switch (t.stage) {
       case 'draft': return [t.long && 'Longplay', !t.mine ? 'No pack for you at the moment' : t.packs ? `${t.packs} pack${t.packs > 1 ? 's' : ''} to pick from` : 'Your pick'];
       case 'build': return [t.long && 'Longplay', 'Build your deck'];
@@ -67,8 +67,11 @@ function tableLine(t, item, cls) {
   const name = t.t === 'lobby' && !t.with.length ? t.what.replace(/ with Friends$/, '') : t.t === 'lobby' ? t.what.replace(/Friends$/, l.format(t.with)) : t.with.length ? `${t.what} with ${l.format(t.with)}` : t.what;
   const text = what().filter(Boolean).join(' · ');
   return withQuit(item(name, t.t === 'lobby' ? text : [mark(t.solo), ' · ' + text], () => go((t.t === 'lobby' ? '/friend/' : '/pod/') + t.id), cls), name,
-    () => t.t === 'lobby' ? quitLobby(t.id, t.with) : quitPod(t.id, t.with, t.stage), render);
+    () => t.t === 'lobby' ? quitLobby(t.id, t.with, t.inn) : quitPod(t.id, t.with, t.stage), render);
 }
+
+// Somebody who comes back to the start page sees how things are now.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && location.pathname === '/' && !document.querySelector('dialog[open]') && document.querySelector('.home')) render(); });
 
 /** Lobbies that were closed, which can be opened again for a day. */
 function closed(tables, item) {
@@ -80,13 +83,14 @@ function closed(tables, item) {
 async function home({ screen }) {
   const me = await api('me');
   const [games, open] = await Promise.all([me.games?.length ? api('games') : [], api('waiting')]);
+  if (outdated()) { setSetting('renewed', Date.now()); location.reload(); return; } // nothing is lost here
   const all = me.adventure ? await api('adventures') : [], adv = all.find(a => !a.id);
   const item = (name, what, f, cls) => { const b = btn(name, f, cls); b.append(h('small', null, ...[what].flat())); return b; };
   screen(h('div.sheet.home', null,
     brand(),
     h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
-    ...underway(games.filter(g => g.id !== adv?.duel), open.filter(t => t.t !== 'shut'), item),
+    ...underway(games.filter(g => g.id !== adv?.duel), open.filter(t => ['lobby', 'pod', 'done'].includes(t.t)), item),
     ...closed(open.filter(t => t.t === 'shut'), item),
     h('h2', null, 'With friends'),
     h('div.menu', null,

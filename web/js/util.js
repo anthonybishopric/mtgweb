@@ -19,12 +19,19 @@ export function h(spec, props, ...kids) {
 // The adventure that this page shows, so that it cannot change another one.
 let on = '';
 
+// The version of the site that this page came with, and the one that the server has now.
+let mine = null, served = null;
+/** Whether the page is older than the server, so that it should be loaded anew. Not again within a minute, as two servers take turns during an update. */
+export const outdated = () => mine !== served && Date.now() - setting('renewed', 0) > 60000;
+
 export async function api(path, body) {
   // A phone that was away may wait forever on a connection that is long dead.
   const signal = AbortSignal.timeout?.(20000);
   const res = await fetch('/api/' + path, body === undefined ? { signal } : {
     method: 'POST', headers: { 'Content-Type': 'application/json', ...(on && path.startsWith('adventure/') && { 'X-Adventure': on }) }, body: JSON.stringify(body), signal,
   }).catch(e => { throw e.name === 'TimeoutError' ? new Error('the server did not answer, so try again') : e; });
+  served = res.headers.get('X-Version') || served;
+  mine ??= served;
   const out = await res.json().catch(() => ({ error: 'the server sent something unreadable' }));
   if (!res.ok) throw Object.assign(new Error(out.error || 'the request failed'), { status: res.status });
   if (/^adventure(\?|$)/.test(path)) on = String(out.save.seed);

@@ -434,7 +434,11 @@ func TestLongDraft(t *testing.T) {
 		t.Error("Bob cannot open another lobby while he waits")
 	}
 	var wait []openTable
-	if bob.must("GET", "/api/waiting", nil, &wait); len(wait) != 1 || wait[0].T != "lobby" || wait[0].Mine || wait[0].Ready != 2 || len(wait[0].With) != 2 {
+	if bob.must("GET", "/api/waiting", nil, &wait); len(wait) != 2 { // with the other lobby
+		t.Errorf("Bob waits for %+v", wait)
+	}
+	wait = slices.DeleteFunc(wait, func(x openTable) bool { return x.ID == other.Code })
+	if len(wait) != 1 || wait[0].T != "lobby" || wait[0].Mine || wait[0].Ready != 2 || len(wait[0].With) != 2 {
 		t.Errorf("Bob waits for %+v", wait)
 	}
 	v = lobbyView{}

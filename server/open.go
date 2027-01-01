@@ -157,6 +157,7 @@ type openTable struct {
 	What  string     `json:"what"`
 	Long  bool       `json:"long,omitempty"`
 	Solo  bool       `json:"solo,omitempty"` // a draft that began without other people
+	Inn   bool       `json:"inn,omitempty"`  // a lobby for an event of an adventure
 	With  []string   `json:"with"`
 	Mine  bool       `json:"mine,omitempty"`  // there is something for the player to do
 	Stage string     `json:"stage,omitempty"` // draft, build, play or wait, for the next round
@@ -173,7 +174,7 @@ func (s *Server) shutLobbies(player string) (out []openTable, err error) {
 	all, err := s.store.Lobbies()
 	for _, x := range all {
 		var l savedLobby
-		if json.Unmarshal(x.Data, &l) != nil || l.Shut == nil || !l.Shut.sat(player) || time.Since(l.Shut.At) > holdShut {
+		if json.Unmarshal(x.Data, &l) != nil || l.Shut == nil || l.Shut.By == "" || !l.Shut.sat(player) || time.Since(l.Shut.At) > holdShut {
 			continue
 		}
 		v := openTable{T: "shut", ID: x.Code, What: s.lobbyTitle(l.Kind, l.Of, l.Long, l.Sealed), Long: l.Long, With: []string{}, At: &l.Shut.At, By: l.Shut.by(player)}
@@ -188,7 +189,7 @@ func (s *Server) shutLobbies(player string) (out []openTable, err error) {
 	return out[:min(len(out), 3)], err
 }
 
-// handleWaiting lists the lobbies for long games and the drafts that a player is in.
+// handleWaiting lists the lobbies and the drafts that a player is in.
 // A match of a draft that has begun is among their games instead.
 func (s *Server) handleWaiting(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	out := []openTable{}
@@ -198,21 +199,25 @@ func (s *Server) handleWaiting(w http.ResponseWriter, r *http.Request, p *store.
 		return
 	}
 	for _, l := range lobbies {
-		if !l.Long || l.Game != "" {
+		if l.Game != "" {
 			continue
 		}
-		v := openTable{T: "lobby", ID: l.code, What: s.lobbyTitle(l.Kind, l.Of, l.Long, l.Sealed), Long: true, With: []string{}, Mine: l.Seats[l.at].Deck == ""}
+		v := openTable{T: "lobby", ID: l.code, What: s.lobbyTitle(l.Kind, l.Of, l.Long, l.Sealed), Long: l.Long, Inn: l.Event != "", With: []string{}}
 		for i, x := range l.Seats {
 			if x.Player == "" {
 				continue
 			}
-			if x.Deck != "" {
+			ready := x.Deck != "" && (l.Long || x.Here || time.Since(x.Left) < holdReady)
+			if ready {
 				v.Ready++
 			}
 			if i != l.at {
 				v.With = append(v.With, x.Name)
+			} else {
+				v.Mine = !ready
 			}
 		}
+		v.Mine = v.Mine && (l.Long || len(v.With) > 0) // else they only wait for somebody to come
 		out = append(out, v)
 	}
 	shut, err := s.shutLobbies(p.ID)

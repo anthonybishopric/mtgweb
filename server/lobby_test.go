@@ -151,11 +151,12 @@ func TestOldLobbiesClose(t *testing.T) {
 	h.stop()
 	h.start()
 	h.s.sweepLobbies()
-	if l, err := h.st.Lobbies(); err != nil || len(l) != 1 || l[0].Code != w.Code {
-		t.Fatalf("left are %v %v", l, err)
-	}
 	ann.must("POST", "/api/lobby/"+v.Code+"/enter", map[string]any{}, &v)
 	if v.T != "gone" {
 		t.Errorf("the old lobby is still there: %+v", v)
+	}
+	bob.must("POST", "/api/lobby/"+w.Code+"/enter", map[string]any{}, &w)
+	if w.T != "lobby" {
+		t.Errorf("the other lobby closed too: %+v", w)
 	}
 }
