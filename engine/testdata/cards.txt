@@ -11967,3 +11967,111 @@ Goblin Dynamo; me field Goblin Dynamo; do {X}{R} > 5 > Bob; foe life 15; me grav
 Ant-Man's Air Force; me field Ant-Man's Air Force; foe field Hill Giant; attack ~ Hill Giant; Hill Giant is 2/3
 Charm Peddler; me field Charm Peddler + Hill Giant; me hand Shock + Forest; push Shock > Hill Giant; do {W} > Hill Giant ~ Forest ~ Shock; wait; Hill Giant damage 0
 Fortress Cyclops; me field Fortress Cyclops; attack; foe life 14; Fortress Cyclops is 6/3
+Tyrant's Machine; me field Tyrant's Machine; foe field Hill Giant; do {4} > Hill Giant; Hill Giant tapped
+Skullmane Baku; me field Skullmane Baku; foe field Hill Giant; me hand Unchecked Growth*2; do Unchecked > Skullmane ~ Yes; do Unchecked > Skullmane ~ Yes; do {1} > 2 > Hill Giant; Hill Giant is 1/1; Skullmane Baku counters KI 0
+Sawtooth Thresher; do; Sawtooth Thresher is 6/6; do emove; Sawtooth Thresher is 8/8
+Magefire Wings; me field Hill Giant; do > Hill Giant; Hill Giant is 5/3; Hill Giant has Flying
+Veteran Brawlers; me field Veteran Brawlers; foe field Forest; attack; foe life 20
+Veteran Brawlers; me field Veteran Brawlers; attack; foe life 16
+Kami of the Hunt; me field Kami of the Hunt + Hill Giant; me hand Unchecked Growth; do Unchecked > Hill Giant; Kami of the Hunt is 3/3
+Buoyancy; me field Hill Giant; do > Hill Giant; Hill Giant has Flying
+Barbarian Riftcutter; me field Barbarian Riftcutter; foe field Forest; do {R} > Forest; foe grave Forest; me grave Barbarian Riftcutter
+Desiccated Naga; me field Desiccated Naga; cannot {3}{B}
+Desiccated Naga; me field Desiccated Naga; me hand Liliana of the Veil; do Liliana; do {3}{B} > Bob; foe life 18; me life 22
+Cackling Witch; me field Cackling Witch + Hill Giant; me hand Shock; do {X}{B} > 4 > Hill Giant ~ Shock; Hill Giant is 7/3; me grave Shock
+Aven Archer; me field Aven Archer; foe field Hill Giant; cannot {2}{W} > Hill Giant
+Bear's Companion; do; me tokens 1; Bear Token is 4/4
+Stern Mentor; me field Hill Giant; do ~ Yes ~ Hill Giant; do Hill Giant: > Bob; foe lib 13
+Cho-Arrim Legate; poor; me field Plains; foe field Swamp; do (; me field Cho-Arrim Legate; Plains untapped
+Headlong Rush; me field Hill Giant; do; Hill Giant lacks First Strike
+Keeper of the Cadence; me field Keeper of the Cadence; foe grave Shock; do {3} > Shock; foe lib 16
+Horror of Horrors; me field Horror of Horrors + Swamp + Deepwood Ghoul + Hill Giant; me hand Pyroclasm; cannot acrifice > Hill Giant; do acrifice > Deepwood ~ Swamp; do Pyroclasm; me field Deepwood Ghoul; me grave Swamp
+Hustle; me field Hill Giant; do > Hill Giant; to combat; to main2; foe life 17
+Thoughtcutter Agent; me field Thoughtcutter Agent; do {U}{B} > Bob; foe life 19
+Aven Liberator; me field Hill Giant; me hand Aven Liberator + Shock; do Aven Liberator (face down); do Turn ~ Hill Giant ~ red; cannot Shock > Hill Giant; Aven Liberator is 2/3
+Feedback; foe field Ivory Mask; do > Ivory; to foe main; foe life 19
+Smolder Initiate; me field Smolder Initiate; me hand Divination + Cruel Edict; do Cruel > Bob ~ Bob ~ Yes; foe life 19
+Intrepid Ace; me field Intrepid Ace; Intrepid Ace is 4/1; attack; foe life 18
+Nim Shrieker; me field Nim Shrieker + Sol Ring*2; Nim Shrieker is 2/1; Nim Shrieker has Flying
+Mossdog; me field Mossdog; foe hand Shock; me hand Battlegrowth; do Battlegrowth > Mossdog; Mossdog is 2/2; to foe main; rich; foe do Shock > Mossdog; me field Mossdog; Mossdog is 3/3
+Murasa Behemoth; me field Murasa Behemoth; Murasa Behemoth is 5/5
+Murasa Behemoth; me field Murasa Behemoth; me grave Forest; Murasa Behemoth is 8/8
+Nacre Talisman; me field Nacre Talisman + Hill Giant; me hand Repel the Darkness; do Repel > Hill Giant ~ Hill Giant ~ Yes; Hill Giant tapped
+Headless Specter; me field Headless Specter; foe hand Shock; attack; foe grave Shock
+Headless Specter; me field Headless Specter; me hand Forest; foe hand Shock; attack; foe hand Shock
+Force Void; foe hand Divination; to foe main; rich; foe push Divination; wait; do Force > Divination ~ No; foe grave Divination; foe hand 1
+Bogardan Lancer; me hand Bogardan Lancer + Shock; do Shock > Bob; do Bogardan; Bogardan Lancer is 2/2
+Cinder Cloud; foe field Serra Angel; do > Serra; foe grave Serra Angel; foe life 16
+Cinder Cloud; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant; foe life 20
+Arcum's Sleigh; me field Arcum's Sleigh + Hill Giant; foe field Snow-Covered Forest; cannot {2}; to combat; do {2} > Hill Giant; Hill Giant has Vigilance
+Guardian of the Guildpact; me field Guardian of the Guildpact; me hand Shock + Terminate; cannot Shock > Guardian; can Terminate > Guardian
+Irini Sengir; poor; me field Irini Sengir + Forest*2; me hand Web + Battlegrowth; cannot Web; can Battlegrowth
+Irini Sengir; poor; me field Irini Sengir + Forest*3 + Hill Giant; me hand Web; do Web > Hill Giant; Hill Giant has Reach
+Psychic Allergy; foe field Hill Giant*2 + Serra Angel; do ~ red; to foe main; foe life 18; to main; me grave Psychic Allergy
+Psychic Allergy; me field Island*2; do ~ red; to foe main; to main ~ Yes ~ Island ~ Island; me field Psychic Allergy; me grave Island 2
+Battle Cry; me field Serra Angel + Hill Giant; me hand Battle Cry + Shoving Match + Repel the Darkness; do Repel > Serra; Serra Angel tapped; do Battle Cry; Serra Angel untapped
+Land Cap; poor; me field Land Cap; do Land Cap ~ blue; me pool U; Land Cap counters DEPLETION 1; to foe main; to main; Land Cap tapped
+Wooden Cane; do; me tokens 1; Mutant Token is 4/3
+Freewind Equenaut; me field Freewind Equenaut; me hand Web; do Web > Freewind; cannot {T} > Freewind; Freewind Equenaut has Flying
+Joven's Tools; me field Joven's Tools + Hill Giant; foe field Siege Mastodon; do {4} > Hill Giant; clash; foe life 17
+Martyrs' Tomb; me field Martyrs' Tomb + Hill Giant; me hand Shock; do Pay 2 > Hill Giant; do Shock > Hill Giant; Hill Giant damage 1; me life 18
+Induce Despair; me hand Induce Despair + Hill Giant; foe field Siege Mastodon; do > Siege ~ Hill Giant; Siege Mastodon is -1/1
+Last Caress; do > Bob; foe life 19; me life 21; me hand 1
+Blood-Toll Harpy; do; me life 19; foe life 19; Blood-Toll Harpy has Flying
+Air Marshal; me field Air Marshal + Shield Mate; do {3} > Shield; Shield Mate has Flying
+Nearheath Chaplain; me grave Nearheath Chaplain; do {2}{W}; me tokens 2; Spirit Token is 1/1; me exile Nearheath Chaplain
+Subterranean Spirit; me field Subterranean Spirit; me hand Shock; foe field Hill Giant + Serra Angel; cannot Shock > Subterranean; do {T}; Hill Giant damage 1; Serra Angel damage 0; Subterranean Spirit damage 0
+Grave Bramble; foe field Diver Skaab; me field Grave Bramble; to foe main; attack; Grave Bramble has Defender
+Petravark; foe field Forest; me hand Petravark + Murder; do Petravark ~ Forest; foe exile Forest; do Murder > Petravark; foe field Forest
+Burrenton Bombardier; me field Hill Giant; me hand Burrenton Bombardier; do einforce > Hill Giant; Hill Giant is 5/5
+Voice of Reason; me field Voice of Reason; me hand Unsummon; cannot Unsummon > Voice; Voice of Reason has Flying
+Vraska's Conquistador; me field Vraska's Conquistador; attack; foe life 18; me life 20
+Stalking Tiger; me field Stalking Tiger; attack; foe life 17
+Ravenous Harpy; me field Ravenous Harpy + Hill Giant; do {1} ~ Hill Giant; Ravenous Harpy is 2/3; me grave Hill Giant
+Spiteflame Witch; me field Spiteflame Witch; do {B}{R}; me life 19; foe life 19
+Mist Dragon; me field Mist Dragon; do gains; Mist Dragon has Flying; do loses; Mist Dragon lacks Flying
+Sima Yi, Wei Field Marshal; me field Sima Yi, Wei Field Marshal + Swamp*3; Sima Yi, Wei Field Marshal is 3/4
+Tek; me field Tek + Plains + Island + Swamp; Tek is 4/4; Tek has Flying; Tek lacks Trample; Tek lacks First Strike
+Tek; me field Tek + Mountain + Forest; Tek is 2/2; Tek has Trample; Tek has First Strike
+Rotcrown Ghoul; me field Rotcrown Ghoul; me hand Murder; do Murder > Rotcrown ~ Bob; foe lib 10
+Wyluli Wolf; me field Wyluli Wolf + Hill Giant; do {T} > Hill Giant; Hill Giant is 4/4
+Venomous Dragonfly; me field Venomous Dragonfly; foe field Serra Angel; clash; foe grave Serra Angel
+Lady Evangela; me field Lady Evangela + Hill Giant; do {W}{B} > Hill Giant; attack; foe life 20
+Mystic Familiar; me field Mystic Familiar; Mystic Familiar is 1/2
+Mystic Familiar; me field Mystic Familiar; me grave Forest*7; me hand Murder; Mystic Familiar is 2/3; cannot Murder > Mystic
+Gravebane Zombie; me field Gravebane Zombie; me hand Murder; do Murder > Gravebane; me lib 16; me grave Gravebane Zombie 0
+Sky Scourer; me field Sky Scourer; me hand Sol Ring; do Sol Ring; Sky Scourer is 2/2
+Shrouded Serpent; me field Shrouded Serpent; foe field Wall of Stone; attack ~ No; foe life 16
+Desert Sandstorm; me field Hill Giant; foe field Jackal Pup; do; Hill Giant damage 1; foe grave Jackal Pup
+Krark-Clan Grunt; me field Krark-Clan Grunt + Sol Ring; do acrifice ~ Sol Ring; Krark-Clan Grunt is 3/2; Krark-Clan Grunt has First Strike
+Sage's Knowledge; me grave Divination + Shock; cannot Sage > Shock; do > Divination; me hand Divination
+Garza Zol, Plague Queen; me field Garza Zol, Plague Queen; attack ~ Yes; foe life 15; me hand 1
+Garza Zol, Plague Queen; me field Garza Zol, Plague Queen; foe field Serra Angel; clash; foe grave Serra Angel; Garza Zol, Plague Queen is 6/6
+Sabertooth Nishoba; me field Sabertooth Nishoba; me hand Shock + Unsummon; cannot Shock > Sabertooth; cannot Unsummon > Sabertooth; Sabertooth Nishoba has Trample
+Fylamarid; me field Fylamarid; foe field Serra Angel; do {U} > Serra; Serra Angel is blue; clash; foe life 19
+Riptide Chronologist; me field Riptide Chronologist + Hill Giant; me hand Repel the Darkness; do Repel > Hill Giant; Hill Giant tapped; do {U} ~ Giant; Hill Giant untapped
+Stingmoggie; foe field Forest + Sol Ring; do; Stingmoggie is 2/2; do {3}{R} > Forest; Stingmoggie is 1/1; foe grave Forest
+Guan Yu's 1,000-Li March; me field Hill Giant; foe field Craw Wurm; me hand Guan Yu's 1,000-Li March + Repel the Darkness; do Repel > Craw; do Guan; foe grave Craw Wurm; me field Hill Giant
+Vortex Runner; me field Vortex Runner + Forest*8; foe field Wall of Stone; Vortex Runner is 3/3; clash; foe life 17
+Vortex Runner; me field Vortex Runner + Forest*7; foe field Wall of Stone; Vortex Runner is 2/3; clash; foe life 20
+Hit; foe field Hill Giant; me hand Hit; do Hit > Bob; foe grave Hill Giant; foe life 16
+La Forge, Perceptive Engineer; poor; me field La Forge, Perceptive Engineer; me hand Sol Ring + Shock; can Sol Ring; do Sol Ring; me field Sol Ring; La Forge, Perceptive Engineer tapped
+Ruby Leech; poor; me field Ruby Leech + Mountain; me hand Shock; cannot Shock > Bob
+Ruby Leech; poor; me field Ruby Leech + Mountain*2; me hand Shock; do Shock > Bob; foe life 18
+Keldon Battlewagon; me field Keldon Battlewagon + Hill Giant; do ap ~ Hill Giant; Keldon Battlewagon is 3/3; attack; foe life 17; me grave Keldon Battlewagon
+Sejiri Merfolk; me field Sejiri Merfolk; Sejiri Merfolk lacks Lifelink
+Sejiri Merfolk; me field Sejiri Merfolk + Plains; Sejiri Merfolk has Lifelink; Sejiri Merfolk has First Strike
+Living Lightning, Charged Up; me field Living Lightning, Charged Up + Hill Giant; to combat ~ Hill Giant; Hill Giant is 4/3; Hill Giant has Haste
+Plow Through Reito; me field Plains*3 + Hill Giant; do > Hill Giant ~ Plains ~ Plains; me hand Plains 2; Hill Giant is 5/5
+Touch of Death; do > Bob; foe life 19; me life 21; to foe main; me hand 1
+Earthshaker; me field Earthshaker; me hand Unchecked Growth; foe field Grizzly Bears + Serra Angel; do Unchecked > Earthshaker; foe grave Grizzly Bears; Serra Angel damage 0; Earthshaker damage 2
+Brush with Death; do > Yes > Bob; foe life 18; me life 22; me hand Brush with Death
+Child of Thorns; me field Child of Thorns + Hill Giant; do acrifice > Hill Giant; Hill Giant is 4/4
+Silent Attendant; me field Silent Attendant; do {T}; me life 21
+Soltari Emissary; me field Soltari Emissary; foe field Hill Giant; do {W}; Soltari Emissary has Shadow; clash; foe life 18
+Living Armor; me field Living Armor + Hill Giant; do {T} > Hill Giant; Hill Giant is 3/7
+Will Riker, Assuming Command; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4
+Terashi's Cry; foe field Hill Giant*3; do > Hill Giant & Hill Giant & Hill Giant; Hill Giant tapped
+Titan of Eternal Fire; me field Titan of Eternal Fire + Shield Mate; do Shield Mate: {R} > Bob; foe life 19
+Boggart Loggers; me field Boggart Loggers; foe field Forest + Island; cannot {2}{B} > Island; do {2}{B} > Forest; foe grave Forest
+Hail Storm; me field Hill Giant; foe field Grizzly Bears; do; me life 19; Hill Giant damage 1; Grizzly Bears damage 0
