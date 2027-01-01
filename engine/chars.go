@@ -279,6 +279,11 @@ func (g *Game) recompute() {
 		}
 	}
 	var cs []change
+	for i := range s.Stack { // what is cast bestowed is an Aura and no creature (rule 702.103b)
+		if it := &s.Stack[i]; it.Kind == "spell" && it.Cast != nil && it.Cast.How == "Bestow" {
+			cs = append(cs, change{e: &Effect{Ref: it.Src, Gone: []string{"Creature"}, Types: []string{"Aura"}}, hit: []int{it.Src.I}, ready: true})
+		}
+	}
 	var set []int // copies with a power and toughness that the effect gives them, and not the ability that says so on the card
 	for i := range s.Effects {
 		e := &s.Effects[i]
@@ -580,6 +585,18 @@ func parseColors(s string) (c uint8) {
 	return
 }
 
+// without takes card types away, and with them the subtypes that only those have (rule 205.1a).
+func (c *Chars) without(gone func(t string) bool) {
+	was := *c
+	c.Types = slices.DeleteFunc(slices.Clone(c.Types), gone)
+	if was.Is("Creature") && !c.Is("Creature") && !c.Is("Kindred") {
+		c.Types = dropCreatureTypes(c.Types)
+	}
+	if was.Is("Land") && !c.Is("Land") {
+		c.Types = slices.DeleteFunc(c.Types, landType)
+	}
+}
+
 func dropCreatureTypes(l []string) []string {
 	return slices.DeleteFunc(slices.Clone(l), creatureType)
 }
@@ -680,8 +697,8 @@ func (g *Game) changeTypes(x *change) {
 			c.Types = dropCreatureTypes(c.Types)
 		}
 		if noCard {
-			c.Types = slices.DeleteFunc(slices.Clone(c.Types), func(t string) bool {
-				return slices.Contains([]string{"Creature", "Artifact", "Enchantment", "Land", "Planeswalker"}, t)
+			c.without(func(t string) bool {
+				return slices.Contains([]string{"Creature", "Artifact", "Enchantment", "Land", "Planeswalker", "Battle", "Kindred"}, t) && !slices.Contains(add, t)
 			})
 		}
 		if noLand {
@@ -706,7 +723,7 @@ func (g *Game) changeTypes(x *change) {
 	if e := x.e; e != nil {
 		if e.Gone != nil {
 			c := g.alter(e.Ref.I)
-			c.Types = slices.DeleteFunc(slices.Clone(c.Types), func(t string) bool { return slices.Contains(e.Gone, t) })
+			c.without(func(t string) bool { return slices.Contains(e.Gone, t) })
 		}
 		if x.typing() {
 			apply(g.alter(e.Ref.I), e.Drop, e.NoCard, e.NoLand, e.NonLeg, e.Types, e.Color, e.Paint)
@@ -730,7 +747,7 @@ func (g *Game) changeTypes(x *change) {
 	for _, id := range g.affected(x) {
 		c := g.alter(id)
 		if gone != nil {
-			c.Types = slices.DeleteFunc(slices.Clone(c.Types), func(t string) bool { return slices.Contains(gone, t) })
+			c.without(func(t string) bool { return slices.Contains(gone, t) })
 		}
 		apply(c, p.is("RemoveCreatureTypes"), p.is("RemoveCardTypes"), p.is("RemoveLandTypes"), false, add, col, paint)
 	}

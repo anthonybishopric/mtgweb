@@ -2438,6 +2438,9 @@ func (g *Game) stateBased() bool {
 			}
 		}
 		aura := ch.Is("Aura")
+		if _, ok := g.kwArg(id, g.def(id), "Bestow"); ok { // it stays, as a creature (rule 702.103f)
+			aura = false
+		}
 		if aura || c.Att != nil {
 			ok := g.hosted(id)
 			if ok && c.Att.K == "c" {

@@ -1116,6 +1116,9 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 		m.Casts++
 	}
 	g.push(it)
+	if w.How == "Bestow" {
+		g.touch() // the spell is an Aura now
+	}
 	s.Players[p].Spells++
 	s.Players[p].Casts++
 	s.Players[p].Cast = append(slices.Clip(s.Players[p].Cast), g.ref(id))

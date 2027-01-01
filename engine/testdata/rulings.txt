@@ -11002,3 +11002,82 @@ Shadow Kin; me field Shadow Kin; me lib Shock + Shock + Hill Giant; to foe main;
 Taster of Wares; foe hand Shock*2; do ~ Shock ~ Shock; foe exile Shock
 Tomakul Scrapsmith; me lib Bonesplitter + Shock*2; do ~ Bonesplitter; me hand Bonesplitter
 Town Greeter; me lib Forest + Shock*3; do ~ Forest; me hand Forest
+Mourner's Surprise; me grave Hill Giant; do > Hill; me hand Hill Giant; me tokens 1
+White Glove Gourmand; me hand White Glove Gourmand + Murder; do White; me tokens 2; do Murder > Soldier; to end; me tokens 2
+Sigil of Distinction; me field Hill Giant; do > 3; do Equip > Hill; Sigil of Distinction counters CHARGE 2; Hill Giant is 5/5
+Curse of Chaos; me field Hill Giant; me hand Curse of Chaos + Forest; do Curse > Bob; attack ~ Yes ~ Forest; me hand 1; me grave Forest
+Howl of the Horde; me hand Howl of the Horde + Shock; do Howl; do Shock > Bob ~ Yes ~ Bob; foe life 16
+Howl of the Horde; me field Hill Giant; me hand Howl of the Horde + Shock; attack; do Howl; do Shock > Bob ~ Yes ~ Bob; foe life 11
+Battle of Wits; me field Battle of Wits; to foe main; to main; me life 20
+Wail of the Forgotten; foe field Hill Giant; do > owner > Hill; foe hand Hill Giant
+Wail of the Forgotten; me grave Forest*8; foe field Hill Giant; foe hand Shock; do > owner & discards & Look > Hill > Bob ~ Shock ~ Darksteel; me hand 1; foe hand 1
+Kestia, the Cultivator; me field Hill Giant; do (bestow > Hill; Hill Giant is 7/7; attack; Kestia, the Cultivator is Aura; me hand 1; foe life 13
+Stonework Packbeast; poor; me field Stonework Packbeast + Forest*2; me hand Elite Vanguard; Stonework Packbeast is Wizard; do Stonework Packbeast ~ W; me pool W
+Rotten Reunion; foe grave Shock; do > Shock; foe exile Shock; me tokens 1; do Rotten; me tokens 2; me exile Rotten Reunion
+Dimir Spybug; me field Dimir Spybug; me hand Consider; do Consider; Dimir Spybug is 2/2
+Drogskol Cavalry; me field Drogskol Cavalry; do {3}{W}; me tokens 1; me life 22
+Ochran Assassin; me field Ochran Assassin; foe field Hill Giant*2; clash; me grave Ochran Assassin; foe grave Hill Giant
+Raiders' Spoils; me field Raiders' Spoils + Mardu Woe-Reaper; attack ~ Yes; foe life 17; me life 19; me hand 1
+In Bolas's Clutches; foe field Hill Giant; do > Hill; me field Hill Giant; Hill Giant is Legendary
+Maturation Chamber; me field Maturation Chamber; me hand Ornithopter*2; do Ornithopter; do Ornithopter; Maturation Chamber counters CHARGE 2; do {4}; me tokens 2
+Change the Equation; me hand Change the Equation; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Change > red > Hill; foe grave Hill Giant
+Change the Equation; me hand Change the Equation; foe hand Serra Angel; to foe upkeep; to foe main; rich; foe push Serra; wait; cannot Change
+Ajani, Wise Counselor; me field Ajani, Wise Counselor + Hill Giant; do [+2]; me life 21
+Ajani, Wise Counselor; me field Ajani, Wise Counselor + Hill Giant; do [−3]; Hill Giant is 5/5
+Blot Out; foe field Hill Giant + Serra Angel; do > Bob; foe exile Serra Angel; foe field Hill Giant
+Uyo, Silent Prophet; me field Uyo, Silent Prophet + Forest*2; me hand Shock; push Shock > Bob; do {2} > Shock ~ Yes ~ Bob ~ Forest ~ Forest; foe life 16; me hand Forest 2
+Hit It!; me field Hill Giant; me lib Forest + Shock; do ~ Forest; me field Forest; Forest tapped; me grave Shock; Hill Giant has Haste
+Gor Muldrak, Amphinologist; me field Gor Muldrak, Amphinologist; to end; foe tokens 1; me tokens 0
+Crackdown Construct; me field Crackdown Construct + Prodigal Sorcerer; do Prodigal > Bob; Crackdown Construct is 3/3
+Goremand; me field Soul Warden; foe field Hill Giant; do ~ Soul; me grave Soul Warden; foe grave Hill Giant
+Garruk's Harbinger; me field Garruk's Harbinger; me lib Hill Giant; attack ~ Hill; me hand Hill Giant; foe life 16
+Garruk's Harbinger; foe field Garruk's Harbinger; me hand Murder + Shock; cannot Murder > Garruk; do Shock > Garruk; Garruk's Harbinger damage 2
+Sugar Coat; foe field Serra Angel; do > Serra; Serra Angel is Artifact; Serra Angel is Food; Serra Angel lacks Flying
+Order of Whiteclay; me field Order of Whiteclay; me grave Hill Giant + Grizzly Bears; cannot {1}{W}{W}; attack; do {1}{W}{W} > Grizzly; me field Grizzly Bears; Order of Whiteclay untapped
+Ashes of the Fallen; me grave Hill Giant; do ~ Goblin; me grave Hill Giant
+Sifter Wurm; me lib Hill Giant; do; me life 24
+Bravado; me field Hill Giant*3; do > Hill; Hill Giant is 5/5
+Glaive of the Guildpact; me field Glaive of the Guildpact + Hill Giant + Azorius Guildgate*2; do Equip > Hill; Hill Giant is 5/3; Hill Giant has Vigilance; Hill Giant has Menace
+Green Dragon; foe field Craw Wurm; me hand Green Dragon + Shock; do Green; do Shock > Craw; foe grave Craw Wurm
+Tempest Djinn; me field Tempest Djinn + Island*3 + Breeding Pool; Tempest Djinn is 3/4
+Khalni Hydra; poor; me field Grizzly Bears*6 + Forest*2; do; me field Khalni Hydra
+Giant's Amulet; do ~ Yes; me tokens 1; Giant Wizard Token is 4/5
+Sandstorm Crasher; me field Sandstorm Crasher; attack ~ Yes ~ Sandstorm; me tokens 1; foe life 14; to end; me tokens 0
+Cloister Gargoyle; do; Cloister Gargoyle is 0/4; Cloister Gargoyle lacks Flying
+Roon of the Hidden Realm; me field Roon of the Hidden Realm; foe field Hill Giant; do {2} > Hill; foe exile Hill Giant; to end; foe field Hill Giant
+Gamekeeper; me field Gamekeeper; me hand Murder; me lib Serra Angel + Shock; do Murder > Gamekeeper ~ Yes; me exile Gamekeeper; me field Serra Angel; me grave Shock
+Frantic Firebolt; me grave Shock*2; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Switcheroo; me field Soul Warden; foe field Serra Angel; do > Soul & Serra; me field Serra Angel; foe field Soul Warden
+Sanguine Spy; me field Sanguine Spy + Soul Warden; me lib Shock; do {1} ~ Shock ~ Soul; me grave Shock
+Sanguine Spy; me field Sanguine Spy; me grave Ornithopter + Shock + Grizzly Bears + Hill Giant + Serra Angel; to end ~ Yes; me hand 1; me life 18
+Harness by Force; foe field Hill Giant*2; do > Hill & Hill; attack; foe life 14
+Deadeye Tracker; me field Deadeye Tracker; foe grave Shock*2; me lib Forest; do {1}{B} > Shock & Shock; foe exile Shock 2; me hand Forest
+Natural State; foe field Bonesplitter + Gilded Lotus; cannot > Gilded; do > Bonesplitter; foe grave Bonesplitter
+Rust-Shield Rampager; do > Yes; me tokens 1; Rust-Shield Rampager is 4/4
+Nightmare; me field Nightmare + Swamp*3 + Overgrown Tomb; Nightmare is 4/4
+Surtland Flinger; me field Surtland Flinger + Hill Giant; to combat; attack ~ Yes ~ Hill ~ Bob; foe life 10
+Risona, Asari Commander; me field Risona, Asari Commander; foe field Hill Giant; attack; foe life 17; Risona, Asari Commander counters Indestructible 1; to foe main; attack; me life 17; Risona, Asari Commander counters Indestructible 0
+Fool's Demise; foe field Hill Giant; me hand Fool's Demise + Murder; do Fool > Hill; do Murder > Hill; me field Hill Giant; me hand Fool's Demise
+Avalanche Caller; me field Avalanche Caller + Snow-Covered Island; do {2} > Snow; Snow-Covered Island is 4/4; Snow-Covered Island has Hexproof; Snow-Covered Island is Land
+Structural Assault; me field Bonesplitter*2 + Hill Giant; foe field Craw Wurm + Gilded Lotus; do; me grave Hill Giant; foe grave Gilded Lotus; Craw Wurm damage 3
+Boneyard Wurm; me field Boneyard Wurm; me grave Hill Giant*3; Boneyard Wurm is 3/3
+Confession Dial; me field Confession Dial; me grave Ashling, the Extinguisher + Forest*3; do {T} > Ashling; do Ashling ~ Forest ~ Forest ~ Forest; me field Ashling, the Extinguisher; me exile Forest 3
+Living End; me grave Hill Giant; me field Soul Warden; foe grave Serra Angel; foe field Grizzly Bears; do Suspend; to foe main; to main; to foe main; to main; to foe main; to main ~ Living; me field Hill Giant; foe field Serra Angel; me grave Soul Warden; foe grave Grizzly Bears
+Artificer's Epiphany; do; me hand 1
+Artificer's Epiphany; me field Ornithopter; do; me hand 2
+Archfiend's Vessel; do; me tokens 0; me field Archfiend's Vessel
+Archfiend's Vessel; me grave Archfiend's Vessel; me hand Reanimate; do Reanimate > Archfiend; me tokens 1; me exile Archfiend's Vessel
+Woodland Champion; me field Woodland Champion; me hand Raise the Alarm; do Raise; Woodland Champion is 4/4
+Grindclock; me field Grindclock; do Put; Grindclock counters CHARGE 1; to foe main; to main; do mills > Bob; foe grave Darksteel Relic
+Etherium Spinner; me field Etherium Spinner; me hand Hill Giant + Shock; do Shock > Bob; me tokens 0; do Hill; me tokens 1
+Founding the Third Path; me hand Founding the Third Path + Shock; do ~ 1 ~ Shock ~ Bob; foe life 18; Founding the Third Path counters LORE 1
+Scurrid Colony; me field Scurrid Colony + Forest*8; Scurrid Colony is 4/4
+Surestrike Trident; me field Surestrike Trident + Hill Giant; do Equip > Hill; do {T} > Bob; foe life 17; Hill Giant lacks First Strike
+Blizzard Specter; me field Blizzard Specter; foe field Hill Giant; attack ~ returns ~ Hill; foe hand Hill Giant; foe life 18
+Wurmquake; do; me tokens 1; Phyrexian Wurm Token is 6/6
+Tumbleweed Rising; me field Craw Wurm; do; Elemental Token is 6/6
+Aurification; me field Aurification; foe field Hill Giant; to foe main; attack; me life 17; Hill Giant is Wall; Hill Giant has Defender; Hill Giant counters GOLD 1
+Nyxborn Unicorn; me field Soul Warden + Hill Giant; me hand Nyxborn Unicorn + Day of Judgment; do (bestow > Hill; Nyxborn Unicorn is Aura; me life 20; do Day; me field Nyxborn Unicorn; Nyxborn Unicorn is Creature
+Nyxborn Unicorn; me field Hill Giant; me hand Nyxborn Unicorn + Murder; do (bestow > Hill; cannot Murder > Nyxborn; do Murder > Hill; me field Nyxborn Unicorn; Nyxborn Unicorn is Creature; Nyxborn Unicorn is Unicorn; attack; foe life 20
+Nyxborn Unicorn; me field Hill Giant + Monastery Swiftspear; me hand Nyxborn Unicorn; do (bestow > Hill; Monastery Swiftspear is 2/3
+Imprisoned in the Moon; foe field Serra Angel; do > Serra; Serra Angel is Land; Serra Angel lacks Flying

@@ -96,6 +96,8 @@ SVar:@Draw:DB$ Draw
 # Warp
 T:Mode$ Phase | Phase$ End of Turn | TriggerZones$ Battlefield | IsPresent$ Card.Self+cast_Warp | Execute$ @Away | TriggerDescription$ Warp
 SVar:@Away:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | MarkAs$ warped
+# Bestow
+S:Mode$ Continuous | Affected$ Card.Self+AttachedTo Creature | RemoveType$ Creature | AddType$ Aura
 # Impending
 R:Event$ Moved | ValidCard$ Card.Self+cast_Impending | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ @In | Description$ Impending
 SVar:@In:DB$ PutCounter | Defined$ Self | CounterType$ TIME | CounterNum$ $1 | ETB$ True
