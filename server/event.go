@@ -99,6 +99,7 @@ type eventView struct {
 	Solo    bool                     `json:"solo,omitempty"`   // only the computer drafted along
 	People  []int                    `json:"people,omitempty"` // the other seats of people
 	Fresh   bool                     `json:"fresh,omitempty"`  // see limited.Event
+	Prize   bool                     `json:"prize,omitempty"`  // the player has prizes to take in their adventure
 	Table   *podTable                `json:"table,omitempty"`  // how everybody did, for a deck that is looked at again
 }
 
@@ -374,7 +375,7 @@ func (s *Server) handleNewEvent(w http.ResponseWriter, r *http.Request, p *store
 	}
 	d.Long = true
 	d.Line(s.limitedCard)
-	id, err := s.addPod(d)
+	id, err := s.addPod(d, "")
 	if err != nil {
 		reply(w, nil, err)
 		return
@@ -394,6 +395,7 @@ func (s *Server) handleEvent(w http.ResponseWriter, r *http.Request, p *store.Pl
 	}
 	v := s.viewEvent(r.PathValue("id"), e)
 	v.Table, err = s.podTable(e, p.ID, true)
+	v.Prize = e.Pod != "" && v.Stage == "over" && contestOf(p).Pod == e.Pod
 	reply(w, v, err)
 }
 

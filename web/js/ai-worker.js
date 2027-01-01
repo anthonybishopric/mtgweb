@@ -6,7 +6,7 @@ const queue = [];
 
 function decide({ op, id, data, view, budget }) {
   if (op) {
-    const out = aiDraft(op, JSON.stringify(data));
+    const out = (op === 'learn' || op === 'find' ? aiFind : aiDraft)(op, JSON.stringify(data));
     postMessage(typeof out === 'string' ? { id, result: JSON.parse(out) } : { id, error: out.error });
     return;
   }

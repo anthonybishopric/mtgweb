@@ -5,25 +5,9 @@ import { fetchFaces, face, printed, cardButton, pip } from './cards.js';
 import { deckEditor, line, curve, count } from './decks.js';
 import { go, leave, back, rename, here, render } from './router.js';
 import { rate, RATE, standings, round, mark } from './standings.js';
+import { think } from './think.js';
 import { quitEvent, quitPod, withQuit } from './quit.js';
 
-// The drafting AI runs in a worker, in this browser. It is the same code that
-// picks for the other seats on the server.
-let worker = null, asked = 0;
-const waiting = new Map();
-function think(op, data) {
-  if (!worker) {
-    worker = new Worker('/js/ai-worker.js');
-    worker.onmessage = ({ data: m }) => {
-      const [ok, no] = waiting.get(m.id) || [];
-      waiting.delete(m.id);
-      if (m.fatal) { waiting.forEach(([, n]) => n(new Error(m.error))); waiting.clear(); worker = null; } else if (m.error) no?.(new Error(m.error)); else ok?.(m.result);
-    };
-  }
-  const id = ++asked;
-  worker.postMessage({ op, id, data });
-  return new Promise((ok, no) => waiting.set(id, [ok, no]));
-}
 const known = (e, l) => l.map(p => e.cards[p.s + '|' + p.n]);
 
 const STAGE = { draft: e => `picking, ${e.picks} cards so far`, build: () => 'building a deck', play: e => `${e.won} won, ${e.lost} lost`, over: e => `finished, ${e.won} won and ${e.lost} lost` };
@@ -96,6 +80,7 @@ export function limited({ screen, title: setTitle }) {
     screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, leadNames(e.leads?.[0]) || title(e)), btn('Back', () => e.fresh ? leave('/') : back('/decks'), '.quiet')),
       h('p', null, mark(e.solo)),
       outcome(e.table),
+      e.prize && h('div.buttons', null, btn('Take your prizes', () => go('/adventure/event'), '.main')),
       !e.solo && e.stage === 'over' && h('div.buttons', null, btn('Play friends with it', () => playFriend(e.kind === 'commander' ? 'cube' : 'regular', 'event:' + id))),
       h('p', null, leads.length ? title(e) + '. ' : '', e.format.games > 1 ? `Matches: ${e.won} won, ${e.lost} lost. ` : '', `Games: ${e.games[0]} won, ${e.games[1]} lost, ${e.games[2]} drawn.`, rate(e.games) && ` Win rate: ${rate(e.games)}.`),
       e.stage === 'play' && h('div.buttons', null, btn('Continue this event', () => go('/event/' + id), '.main')),

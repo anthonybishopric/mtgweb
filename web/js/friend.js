@@ -75,7 +75,7 @@ export async function friend({ screen, current, onLeave, title }, code) {
     if (kind === 'draft') {
       deck.replaceChildren();
       deck.hidden = deckLabel.hidden = true;
-      note.replaceChildren('The computer takes the seats that are left at the table of eight. Everybody builds a deck, and then plays three rounds.');
+      note.replaceChildren((now.sealed ? 'Everybody opens six packs. ' : '') + 'The computer takes the seats that are left at the table of eight. Everybody builds a deck, and then plays three rounds.');
       return;
     }
     const groups = shelf[kind].filter(([, l]) => l.length);
@@ -118,17 +118,18 @@ export async function friend({ screen, current, onLeave, title }, code) {
     now = v;
     title(v.title);
     heading.textContent = v.title;
+    kinds.hidden = !!v.inn;
     if (v.game && was && was.game !== v.game) { enter(v.game).catch(e => toast(e.message)); return; }
     if (v.pod && was && was.pod !== v.pod) { go('/pod/' + v.pod).catch(e => toast(e.message)); return; }
     if (v.kind === 'draft' && !v.of && !asked && v.you === v.seats.findIndex(Boolean)) guard(say)({ of: setting('friendOf', sets[0].code) });
-    if (v.of) { of.value = v.of; setSetting('friendOf', v.of); }
+    if (v.of) { of.value = v.of; if (!v.inn) setSetting('friendOf', v.of); }
     if (was?.of && was.of !== v.of && document.activeElement !== of) toast(`Now to draft: ${of.selectedOptions[0]?.textContent}`);
-    of.disabled = !!(v.game || v.busy);
+    of.disabled = !!(v.game || v.busy || v.inn);
     longName.textContent = 'Longplay';
     longWhat.textContent = v.kind === 'draft' ? 'Take as long as you like for every pick and game, even days. Packs line up for you, so you can make several picks at once. Otherwise there is a clock, and all pick together.' : 'Play when you have time, even over days. Nobody loses because they are away.';
     toDraft.hidden = !v.pod;
     if (was?.kind !== v.kind) {
-      setSetting('friendKind', v.kind);
+      if (!v.inn) setSetting('friendKind', v.kind);
       stock(v.kind);
       if (was && asked !== v.kind) toast(`The game is now ${KINDS[v.kind][0]}`);
     }
@@ -138,10 +139,10 @@ export async function friend({ screen, current, onLeave, title }, code) {
     friendly.checked = !!v.friendly;
     const going = !!(v.game || v.busy), ready = mine().ready, n = others().length + 1;
     long.disabled = friendly.disabled = going;
-    radios.forEach(r => { r.input.checked = r.k === v.kind; r.input.disabled = going; });
+    radios.forEach(r => { r.input.checked = r.k === v.kind; r.input.disabled = going || !!v.inn; });
     invite.hidden = n === v.seats.length;
     deck.disabled = ready || going;
-    readyBtn.textContent = starts() ? v.kind === 'draft' ? n === v.seats.length ? 'Start the draft' : `Start with ${v.seats.length - n} computer player${v.seats.length - n > 1 ? 's' : ''}` : `Start with ${n} players` : ready ? 'Not ready after all' : 'I’m ready';
+    readyBtn.textContent = starts() ? v.kind === 'draft' ? n === v.seats.length ? v.sealed ? 'Start the tournament' : 'Start the draft' : `Start with ${v.seats.length - n} computer player${v.seats.length - n > 1 ? 's' : ''}` : `Start with ${n} players` : ready ? 'Not ready after all' : 'I’m ready';
     readyBtn.classList.toggle('main', !ready || starts());
     readyBtn.disabled = !canPlay();
     const rest = v.seats.length - n;
@@ -196,11 +197,12 @@ export async function friend({ screen, current, onLeave, title }, code) {
   function stop() { over = true; clearInterval(poll); clearTimeout(again); ws?.close(); document.removeEventListener('visibilitychange', back); }
 
   const heading = h('h1');
+  const kinds = h('div', null, h('p.muted', null, 'Two to four can play, or up to eight draft. Anyone here can change this.'), h('div.starters', null, ...radios.map(r => r.el)));
   const first = await api(`lobby/${code}/enter`, {});
   if (!current()) { stop(); return; }
   if (first.t !== 'lobby') { show(first); return; }
   // Who opened the lobby begins with what to play, and who was invited with being ready for it.
-  const settings = [h('h2', null, 'What to play'), h('p.muted', null, 'Two to four can play, or up to eight draft. Anyone here can change this.'), h('div.starters', null, ...radios.map(r => r.el)),
+  const settings = [h('h2', null, 'What to play'), kinds,
     h('label.starter.long', null, long, longName, longWhat),
     h('label.starter.long', null, friendly, h('b', null, 'Free first mulligan'), h('span', null, 'Your first new hand costs no card. With three or four players in a game, it never does.')), ofLabel, of];
   const choice = [deckLabel, deck, note, toDraft], sitting = [seats, later, startRow, playing, busy];

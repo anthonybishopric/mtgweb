@@ -130,9 +130,12 @@ type lobby struct {
 	friendly bool         // likewise
 	seats    [8]lobbySeat // of which there are fewer unless they draft, see room
 	of       string       // the set or cube to draft
-	pod      string       // the draft that they went to last
-	game     string       // that they play now
-	in       []string     // who does
+	event    string       // the id that the draft gets, if it is an event at an inn
+	host     string       // and who has paid for that
+	sealed   bool
+	pod      string   // the draft that they went to last
+	game     string   // that they play now
+	in       []string // who does
 	watches  map[*watch]bool
 	used     time.Time
 }
@@ -162,6 +165,8 @@ type lobbyView struct {
 	You      int          `json:"you"`
 	Seats    []*seatState `json:"seats"` // nil where nobody sits
 	Of       string       `json:"of,omitempty"`
+	Inn      bool         `json:"inn,omitempty"` // an event of an adventure, so it cannot be changed
+	Sealed   bool         `json:"sealed,omitempty"`
 	Pod      string       `json:"pod,omitempty"`
 	Game     string       `json:"game,omitempty"`
 	Busy     bool         `json:"busy,omitempty"` // the others play a game that this one is not in
@@ -235,9 +240,9 @@ func (l *lobby) view(player string) lobbyView {
 		if slices.Contains(l.in, player) {
 			return lobbyView{T: "draft", Pod: l.pod}
 		}
-		return lobbyView{T: "started", Kind: l.kind, Of: l.of, Long: l.long}
+		return lobbyView{T: "started", Kind: l.kind, Of: l.of, Long: l.long, Sealed: l.sealed}
 	}
-	v := lobbyView{T: "lobby", Code: l.code, Kind: l.kind, Long: l.long, Friendly: l.friendly, You: l.seat(player), Seats: make([]*seatState, l.room()), Of: l.of}
+	v := lobbyView{T: "lobby", Code: l.code, Kind: l.kind, Long: l.long, Friendly: l.friendly, You: l.seat(player), Seats: make([]*seatState, l.room()), Of: l.of, Inn: l.event != "", Sealed: l.sealed}
 	if v.You < 0 {
 		return lobbyView{T: "gone"}
 	}
@@ -283,6 +288,9 @@ type savedLobby struct {
 	Long     bool        `json:"long,omitempty"`
 	Friendly bool        `json:"friendly,omitempty"`
 	Of       string      `json:"of,omitempty"`
+	Event    string      `json:"event,omitempty"`
+	Host     string      `json:"host,omitempty"`
+	Sealed   bool        `json:"sealed,omitempty"`
 	Pod      string      `json:"pod,omitempty"`
 	Game     string      `json:"game,omitempty"`
 	In       []string    `json:"in,omitempty"`
@@ -305,7 +313,7 @@ type savedSeat struct {
 }
 
 func (l *lobby) save() ([]byte, error) {
-	v := savedLobby{Kind: l.kind, Long: l.long, Friendly: l.friendly, Of: l.of, Pod: l.pod, Game: l.game, In: l.in, Used: l.used}
+	v := savedLobby{Kind: l.kind, Long: l.long, Friendly: l.friendly, Of: l.of, Event: l.event, Host: l.host, Sealed: l.sealed, Pod: l.pod, Game: l.game, In: l.in, Used: l.used}
 	for _, x := range l.seats {
 		v.Seats = append(v.Seats, savedSeat{x.player, x.name, x.avatar, x.deck, x.left, x.player != "" && l.here(x.player)})
 	}
@@ -320,6 +328,7 @@ func (l *lobby) load(b []byte, started time.Time) error {
 		return err
 	}
 	l.kind, l.long, l.friendly, l.of, l.pod, l.game, l.in, l.used = v.Kind, v.Long, v.Friendly, v.Of, v.Pod, v.Game, v.In, v.Used
+	l.event, l.host, l.sealed = v.Event, v.Host, v.Sealed
 	l.seats = [8]lobbySeat{}
 	for i, x := range v.Seats[:min(len(v.Seats), len(l.seats))] {
 		if x.Here && x.Left.Before(started) {
@@ -576,7 +585,7 @@ func (s *Server) enter(code string, p *store.Player) (v lobbyView, err error) {
 		return lobbyView{T: "full"}, nil
 	} else if v.T != "lobby" {
 		if v.T == "started" {
-			v.Title = s.lobbyTitle(v.Kind, v.Of, v.Long)
+			v.Title = s.lobbyTitle(v.Kind, v.Of, v.Long, v.Sealed)
 			for _, id := range in {
 				if q, err := s.store.Player(id); err == nil {
 					v.In = append(v.In, q.Name)
@@ -623,7 +632,7 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 		return
 	}
 	for _, m := range mine {
-		if m.booked() {
+		if m.booked() || m.Event != "" {
 			continue
 		}
 		err := s.withLobby(m.code, func(l *lobby) error {
@@ -647,6 +656,12 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 		}
 	}
 	l := &lobby{kind: in.Kind, of: in.Of}
+	err = s.openLobby(l, p)
+	reply(w, s.titled(l.view(p.ID)), err)
+}
+
+// openLobby gives a new lobby a code, and a seat in it to who opens it.
+func (s *Server) openLobby(l *lobby, p *store.Player) error {
 	for _, b := range newID(8)[:6] {
 		l.code += string(codeLetters[int(b)%len(codeLetters)])
 	}
@@ -655,14 +670,17 @@ func (s *Server) handleNewLobby(w http.ResponseWriter, r *http.Request, p *store
 	if err == nil {
 		err = s.store.AddLobby(l.code, b)
 	}
-	reply(w, s.titled(l.view(p.ID)), err)
+	return err
 }
 
 // lobbyTitle says what a lobby is for.
-func (s *Server) lobbyTitle(kind, of string, long bool) string {
+func (s *Server) lobbyTitle(kind, of string, long, sealed bool) string {
 	what := map[string]string{kindCommander: "Commander", kindSixty: "60-Card Magic", kindCube: "Commander Cube Game", kindRegular: "Magic", kindDraft: "Draft"}[kind]
 	if kind == kindDraft && of != "" {
 		what = s.setName(of) + " Draft"
+		if sealed {
+			what = s.setName(of) + " Sealed"
+		}
 	}
 	if long {
 		what = "Longplay: " + what
@@ -672,7 +690,7 @@ func (s *Server) lobbyTitle(kind, of string, long bool) string {
 
 func (s *Server) titled(v lobbyView) lobbyView {
 	if v.T == "lobby" {
-		v.Title = s.lobbyTitle(v.Kind, v.Of, v.Long)
+		v.Title = s.lobbyTitle(v.Kind, v.Of, v.Long, v.Sealed)
 	}
 	return v
 }
@@ -681,6 +699,9 @@ func (s *Server) titled(v lobbyView) lobbyView {
 func (l *lobby) set(kind, of string, long, friendly bool) error {
 	if l.kind == kind && l.of == of && l.long == long && l.friendly == friendly || l.game != "" {
 		return nil
+	}
+	if l.event != "" && (kind != l.kind || of != l.of) {
+		return fail("the inn has chosen what is played")
 	}
 	if at := l.taken(); kind != kindDraft && len(at) > engine.MaxPlayers {
 		return fail("a game is for four at most")
@@ -992,7 +1013,7 @@ func (s *Server) invitation(page []byte, code string) []byte {
 	if err != nil || json.Unmarshal(x.Data, &l) != nil {
 		return page
 	}
-	title := html.EscapeString(s.lobbyTitle(l.Kind, l.Of, l.Long))
+	title := html.EscapeString(s.lobbyTitle(l.Kind, l.Of, l.Long, l.Sealed))
 	what := "Open the link to join."
 	if l.sent() {
 		title += " (already started)"

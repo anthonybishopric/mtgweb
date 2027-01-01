@@ -173,6 +173,9 @@ func (x *pod) here(player string) bool {
 
 // startPod seats the people of a lobby, which is locked, for a draft.
 func (s *Server) startPod(l *lobby) error {
+	if l.host != "" && l.seat(l.host) < 0 {
+		return fail("this is the event of somebody who is not here")
+	}
 	var people []limited.Person
 	for _, i := range l.taken() {
 		people = append(people, limited.Person{ID: l.seats[i].player, Name: l.seats[i].name})
@@ -184,7 +187,7 @@ func (s *Server) startPod(l *lobby) error {
 		if x == nil || !x.Draftable() {
 			return fail("choose what to draft")
 		}
-		sets = []*limited.Set{x, x, x}
+		sets = packs(x, l.sealed)
 	}
 	p, err := limited.NewPod(people, sets, cube, mrand.New(mrand.NewPCG(newSeed(), newSeed())), s.limitedCard)
 	if err != nil {
@@ -194,7 +197,7 @@ func (s *Server) startPod(l *lobby) error {
 	if p.Long = l.long; p.Long {
 		p.Line(s.limitedCard)
 	}
-	id, err := s.addPod(p)
+	id, err := s.addPod(p, l.event)
 	if err != nil {
 		return err
 	}
@@ -206,10 +209,20 @@ func (s *Server) startPod(l *lobby) error {
 	return nil
 }
 
-// addPod begins a draft, with an event for each person in it.
-func (s *Server) addPod(p *limited.Pod) (id string, err error) {
+// packs are those that somebody opens of a set.
+func packs(x *limited.Set, sealed bool) []*limited.Set {
+	if sealed {
+		return []*limited.Set{x, x, x, x, x, x}
+	}
+	return []*limited.Set{x, x, x}
+}
+
+// addPod begins a draft, with an event for each person in it. An event at an inn brings its id.
+func (s *Server) addPod(p *limited.Pod, id string) (string, error) {
 	p.Due = time.Now().Add(p.Clock() + settleIn)
-	id = newID(9)
+	if id == "" {
+		id = newID(9)
+	}
 	var events []store.Event
 	for i, who := range p.People {
 		if who == "" {

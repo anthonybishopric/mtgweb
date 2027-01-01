@@ -326,8 +326,17 @@ async function stall({ screen, title }, id) {
         h('div.buttons', null, x.fresh > 0 && unless(btn(`Ask for other wares, ${shards(x.fresh)}`, () => act({ do: 'restock' })), x.fresh > (save.shards || 0)), btn('Sell cards', () => go('/adventure/town/deck'))),
         h('p.muted', null, 'New wares come in after every third duel you win.')];
     },
-    inn: (save, x) => [h('p', null, save.life < save.max ? 'A warm meal and a bed bring you back to full life.' : 'You are well rested.'),
-      h('div.buttons', null, unless(btn(`Rest for ${gold(x.price)}`, () => act({ do: 'rest' }, 'You are well rested'), '.main'), save.life >= save.max || save.gold < x.price))],
+    async inn(save, x) {
+      const e = x.event, pay = (what, name, can) => unless(btn(what, async () => { await send({ do: 'compete', with: name }); await go('/adventure/event'); }, name === 'gold' ? '.main' : ''), !can);
+      return [h('p', null, save.life < save.max ? 'A warm meal and a bed bring you back to full life.' : 'You are well rested.'),
+      h('div.buttons', null, unless(btn(`Rest for ${gold(x.price)}`, () => act({ do: 'rest' }, 'You are well rested'), '.main'), save.life >= save.max || save.gold < x.price)),
+        h('section.contest', null, h('h2', null, save.contest ? 'Your event' : e ? `Tonight: ${contestName(e)}` : 'Events'),
+          save.contest ? [h('p', null, `You have entered a ${contestName(save.contest)}${save.contest.inn ? ` in ${save.contest.inn}` : ''}.`), h('div.buttons', null, btn('Go to your event', () => go('/adventure/event'), '.main'))]
+            : e ? [h('p', null, e.kind === 'sealed' ? 'Open six packs, build a deck from them and play three matches.' : 'Draft three packs at a table of eight, build a deck and play three matches.', ' Play it alone with the computer, or ask friends to the table. Your own deck, your life and what you wear play no part in it.'),
+              prizeList(e),
+              h('div.buttons', null, pay(`Enter for ${gold(e.gold)}`, 'gold', save.gold >= e.gold), pay(`Enter for ${shards(e.shards)}`, 'shards', (save.shards || 0) >= e.shards), e.have && pay(`Enter with a ${e.coin}`, 'coin', true))]
+              : h('p', null, 'There is no event here at the moment. Come back another day, or try another town.'))];
+    },
     shardtrader: (save, x) => [h('p', null, 'Mana shards power what you carry, and pay for new wares in shops.'),
       h('div.buttons', null, unless(btn(`Buy ${shards(x.trade[0])} for ${gold(x.trade[1])}`, () => act({ do: 'trade' }), '.main'), save.gold < x.trade[1]),
         unless(btn(`Sell ${shards(x.trade[0])} for ${gold(x.trade[2])}`, () => act({ do: 'trade', shards: true })), (save.shards || 0) < x.trade[0]))],
@@ -370,6 +379,35 @@ async function stall({ screen, title }, id) {
   const first = await send({ do: 'look' });
   await draw(first);
   if (first.save.reward) { await spoils(first.save.reward, '', first.save.level); await api('adventure/seen', {}); }
+}
+
+// ---- drafts and sealed tournaments at inns
+
+const contestName = e => `${e.name || ''} ${e.kind === 'sealed' ? 'sealed tournament' : 'draft'}`.trim();
+const prizeList = e => h('ul.prizes', null, h('li', null, 'No match won: a booster pack'), h('li', null, 'One: two booster packs'), h('li', null, `Two: two booster packs and a ${e.kind === 'sealed' ? 'Silver ' : ''}Challenge Coin, which pays for another ${e.kind === 'sealed' ? 'sealed tournament' : 'draft'}`),
+  h('li', null, `All three: all that, and you keep ${e.kind === 'sealed' ? 'every card you opened' : 'the deck you drafted'}`));
+
+async function contest({ screen, title }) {
+  const send = what => api('adventure/event', { do: what });
+  const { out: v } = await send('look');
+  title(contestName(v));
+  const prizes = async () => {
+    const { out } = await send('prizes');
+    if (out?.got) await spoils(out.got, 'Your prizes');
+    await leave('/adventure');
+  };
+  const wins = `${v.won} match${v.won === 1 ? '' : 'es'}`;
+  const body = {
+    new: () => [h('p', null, 'Your place is paid for. Whom do you want to play with?'), prizeList(v), h('div.buttons', null,
+      btn('Play with the computer', async () => { const { out } = await send('alone'); await go(out.stage === 'draft' ? '/pod/' + out.pod : '/event/' + out.event); }, '.main'),
+      btn('Invite friends', async () => { const { out } = await send('friends'); await go('/friend/' + out.lobby); })),
+      h('p.muted', null, 'Friends need no adventure of their own and pay nothing. The prizes are yours. The computer takes the seats that stay empty.')],
+    lobby: () => [h('p', null, 'Your friends can join in the lobby. The event starts there.'), h('div.buttons', null, btn('Go to the lobby', () => go('/friend/' + v.lobby), '.main'))],
+    on: () => [h('p', null, `It is going on. You have won ${wins} so far.`), prizeList(v), h('div.buttons', null, btn('Go on playing', () => go('/pod/' + v.pod), '.main'))],
+    over: () => [h('p', null, `It is over. You won ${wins}.`), h('div.buttons', null, btn('Take your prizes', prizes, '.main'))],
+    left: () => [h('p', null, 'You gave up your seat, so there are no prizes.'), h('div.buttons', null, btn('All right', prizes, '.main'))],
+  }[v.stage]();
+  screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, contestName(v)), btn('Back to the adventure', () => leave('/adventure'), '.quiet')), ...body));
 }
 
 // ---- items
@@ -485,7 +523,8 @@ guard(async () => {
     { path: /^\/adventure\/import$/, show: importAdventure, title: 'Import from Forge', up: '/' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
     { path: /^\/adventure\/place\/(\d+)$/, show: stall, title: 'Shop', up: '/adventure' },
-    { path: /^\/adventure\/quests$/, show: page => questLog(page, () => leave('/adventure')), title: 'Quests', up: '/adventure' },
+    { path: /^\/adventure\/quests$/, show: page => questLog(page, () => leave('/adventure'), () => go('/adventure/event')), title: 'Quests', up: '/adventure' },
+    { path: /^\/adventure\/event$/, show: contest, title: 'Event', up: '/adventure' },
     { path: /^\/adventure\/items$/, show: page => items(page, '/adventure'), title: 'Items', up: '/adventure' },
     { path: /^\/adventure\/town\/deck$/, show: page => deckScreen(page, '/adventure', true), title: 'Deck', up: '/adventure' },
   ], signIn);

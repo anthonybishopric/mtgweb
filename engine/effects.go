@@ -1511,7 +1511,7 @@ func init() {
 	api("ChangeZone", `Origin,Destination:zone ChangeType:each ChangeNum:num GainControl:whoflag Hidden,Mandatory,Tapped,Shuffle,ShuffleNonMandatory,Reveal,NoReveal
 		RememberChanged LibraryPosition:libpos DefinedPlayer,Chooser:who ChangeTypeDesc:text NoLooking WithCountersType:counter WithCountersAmount:num TgtZone:zone
 		ForgetOtherRemembered ExileFaceDown Optional:optional StaticEffect:stats Duration:dur Imprint Transformed AtRandom Attacking:whoflag FaceDown LeaveBattlefield:Exile AttachedTo:who NumCards:text
-		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber ShareLandType Unimprint,ImprintLast WithTotalCMC:num`, (*Game).changeZone)
+		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber ShareLandType Unimprint,ImprintLast WithTotalCMC:num ReturnAbility:sub ReturnValid:valid`, (*Game).changeZone)
 	api("ChangeZoneAll", `Origin,Destination:zone ChangeType:valid Tapped,GainControl,Shuffle,RememberChanged,ExileFaceDown,RandomOrder,ForgetOtherRemembered,ForgetChanged Imprint
 		UseAllOriginZones RememberLKI LibraryPosition:libpos Duration:dur DefinedPlayer:who WithCountersType:counter WithCountersAmount:num StaticEffect:stats`, (*Game).changeZoneAll)
 	api("Dig", `ExileWithCounters:counter RevealOptional ChangeType:text DigNum:num ChangeNum:numany ChangeValid:valid ChangeValidDesc:text DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
@@ -1903,7 +1903,7 @@ func init() {
 			g.runSub(rc, "V:"+n)
 		}
 	})
-	api("SetState", "Mode:Transform|Flip|TurnFaceUp|TurnFaceDown RememberChanged Optional:optional Choices:valid ChoiceTitle:text", (*Game).setState)
+	api("SetState", "Mode:Transform|Flip|TurnFaceUp|TurnFaceDown RememberChanged Mandatory Optional:optional Choices:valid ChoiceTitle:text", (*Game).setState)
 	api("Assimilate", "", (*Game).assimilate)
 	const newValue = "VarName:DamageAmount|LifeGained|Amount|Num|Number|TokenNum|CounterNum VarValue:num VarType:Amount"
 	api("ReplaceEffect", newValue, func(g *Game, rc *rctx, a *Ability) {
@@ -2517,7 +2517,13 @@ func (g *Game) moved(rc *rctx, a *Ability, r Ref, from Zone) {
 		}
 	}
 	if d := durations[a.P["Duration"]]; a.P.has("Duration") && d != "perm" {
-		g.addEffect(Effect{Ref: r, Back: from}, rc, a)
+		e := Effect{Ref: r, Back: from}
+		if n := a.P["ReturnAbility"]; n != "" {
+			it := g.laterItem(rc, a)
+			it.Exec = "V:" + n
+			e.Then, e.Fits = &it, a.P.or("ReturnValid", "Card")
+		}
+		g.addEffect(e, rc, a)
 	}
 	if n := a.P["StaticEffect"]; n != "" && c.Zone == Battlefield {
 		g.last(Lasting{Item: Item{Kind: "effect", Def: a.Def.Key, Src: rc.src, Ctrl: rc.you, Own: []Ref{r}, Eff: 1}, Stats: []string{"V:" + n}, Until: "perm", While: refp(r)})

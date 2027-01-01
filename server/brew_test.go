@@ -113,7 +113,6 @@ func TestFindLikeScryfall(t *testing.T) {
 	var r struct {
 		Cards []*limited.Card
 		Total int
-		Names []string
 	}
 	b.must("POST", "/api/cards", map[string]any{"q": `t:elf mv=1 produces:g id<=g`}, &r)
 	if len(r.Cards) < 3 || r.Total < len(r.Cards) || !slices.ContainsFunc(r.Cards, func(c *limited.Card) bool { return c.Name == "Llanowar Elves" }) {
@@ -123,9 +122,24 @@ func TestFindLikeScryfall(t *testing.T) {
 	if n := len(data.Sets()[slices.IndexFunc(data.Sets(), func(s *limited.Set) bool { return s.Code == "LTR" })].Cards["M"]); r.Total != n {
 		t.Errorf("found %d mythics, not %d", r.Total, n)
 	}
-	b.must("POST", "/api/cards", map[string]any{"q": "c:r -t:creature", "among": []string{"Shock", "Llanowar Elves", "Krenko, Mob Boss"}}, &r)
-	if !slices.Equal(r.Names, []string{"Shock"}) {
-		t.Errorf("found %v", r.Names)
+	// Among their own cards, browsers look by themselves with what they get here.
+	own := []string{"Shock", "Llanowar Elves", "Krenko, Mob Boss", "No Such Card"}
+	var x struct {
+		Cards map[string]find.Source
+		Sets  map[string]string
+	}
+	b.must("POST", "/api/sources", map[string]any{"names": own, "sets": true}, &x)
+	var pool find.Pool
+	if err := pool.Learn(x.Cards, x.Sets); err != nil || len(x.Cards) != 3 {
+		t.Fatal(len(x.Cards), err)
+	}
+	for q, want := range map[string]string{"c:r -t:creature": "Shock", "t:elf": "Llanowar Elves", "t:goblin is:commander r>=rare": "Krenko, Mob Boss", "s:foundations t:elf": "Llanowar Elves"} {
+		if l, err := pool.Find(q, own); err != nil || !slices.Equal(l, []string{want}) {
+			t.Errorf("%s found %v, %v", q, l, err)
+		}
+	}
+	if _, err := pool.Find("usd<5", own); err == nil {
+		t.Error("the price can be asked for")
 	}
 	if c := b.do("POST", "/api/cards", map[string]any{"q": "usd<5"}, nil); c != 422 {
 		t.Errorf("status %d", c)
@@ -139,7 +153,7 @@ func BenchmarkFind(b *testing.B) {
 		b.Fatal(err)
 	}
 	all := s.search()[limited.Sixty]
-	q, _ := find.Parse(`o:"no such words" or zzz`, s.setCode)
+	q, _ := find.Parse(`o:"no such words" or zzz`, func(n string) string { return find.SetCode(s.setNames(), n) })
 	for b.Loop() {
 		for _, c := range all {
 			q.Match(c)

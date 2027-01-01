@@ -5289,3 +5289,15 @@ Dawn Charm; me hand Dawn Charm + Shock; push Shock > Ann; do Dawn Charm > Counte
 Claim Jumper; me hand Claim Jumper; me lib Plains + Forest + Plains; foe field Wastes*3; do ~ Yes ~ Plains; me field Plains 2
 A Good Day to Die; foe field Grizzly Bears; do > Grizzly Bears; Grizzly Bears is 4/2
 Triskelion; me field Dress Down; me hand Triskelion; do Triskelion; me field Triskelion; Triskelion counters P1P1 0
+# Different controllers; the counters are for what returns under your control, even if she has lost her abilities.
+Lagrella, the Magpie; me field Grizzly Bears; foe field Hill Giant; me hand Murder; do ~ Grizzly ~ Hill; me exile Grizzly Bears; foe exile Hill Giant; do Murder > Lagrella; me field Grizzly Bears; foe field Hill Giant; Grizzly Bears is 4/4; Hill Giant is 3/3
+Lagrella, the Magpie; me field Grizzly Bears; me hand Murder; do ~ Grizzly; me exile Grizzly Bears; do Murder > Lagrella; Grizzly Bears is 4/4
+Lagrella, the Magpie; me field Grizzly Bears; foe field Hill Giant; me hand Murder + Act of Treason; do Act of Treason > Hill; do ~ Hill; foe exile Hill Giant; do Murder > Lagrella; foe field Hill Giant; Hill Giant is 3/3
+Lagrella, the Magpie; me field Grizzly Bears; do; me field Grizzly Bears; Grizzly Bears is 2/2
+Lagrella, the Magpie; me field Grizzly Bears; me hand Murder + Turn to Frog; do ~ Grizzly; do Turn to Frog > Lagrella; do Murder > Lagrella; Grizzly Bears is 4/4
+# One mode or the other; the token is chosen as it resolves, and may be an older one.
+Sunder the Gateway; foe field Sol Ring; do ~ Destroy ~ Sol; foe grave Sol Ring; me tokens 1; Incubator Token counters P1P1 2
+Sunder the Gateway; do ~ Incubate 2, then; me tokens 1; Incubator Token is 2/2
+Sunder the Gateway; me hand Sunder the Gateway*2; foe field Sol Ring; do Sunder the Gateway > Destroy > Sol; do Sunder the Gateway > Incubate 2, then ~ Incubator; me tokens 2; Incubator Token is 2/2
+# Without its target nothing happens, and there is no token.
+Sunder the Gateway; foe field Sol Ring; me hand Disenchant; push Sunder the Gateway > Destroy > Sol; do Disenchant > Sol; me tokens 0; me grave Sunder the Gateway

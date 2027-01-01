@@ -8,6 +8,7 @@ import (
 	"math"
 	"math/rand/v2"
 	"slices"
+	"time"
 
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
 )
@@ -509,6 +510,7 @@ type Stall struct {
 	Rounds int              `json:"rounds,omitempty"`
 	Prizes [][]string       `json:"prizes,omitempty"`
 	Closed bool             `json:"closed,omitempty"`
+	Event  *Tonight         `json:"event,omitempty"`
 }
 
 type Fighter struct {
@@ -537,7 +539,7 @@ func (s *Save) Stall(d *Data, w *World, k *Kit, cards Cards, f *forge.Floor, t *
 			}
 		}
 	case "inn":
-		out.Price = s.room()
+		out.Price, out.Event = s.room(), s.Tonight(k, time.Now())
 	case "shardtrader":
 		out.Trade = []int{TradeShards, TradeCost, s.TradePays()}
 	case "spellsmith":

@@ -56,6 +56,9 @@ chose longplay in their lobby.
 3. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
 A guest who signs up keeps their games, drafts and adventures. A player can have up to ten adventures and go from one to another.
+Inns hold drafts and sealed tournaments for gold, shards or a challenge coin, as in Forge.
+They are played as every draft here is, alone or in a lobby with friends, and the prizes
+go to the adventure of whoever entered.
 
 ## How it works
 
@@ -68,6 +71,8 @@ A guest who signs up keeps their games, drafts and adventures. A player can have
 - The **server** owns every game. It asks a player for a decision, checks the
   answer against the rules, saves, and sends each seat a view with hidden cards
   removed.
+- **Searches among one's own cards**, drafted or from the adventure, run in the browser,
+  with the server's own code for them (`find/`). The server checks every deck that is saved.
 - The **computer opponent** runs in a Web Worker in the player's browser. It gets
   its seat's view and answers over the same socket as a person, so the server
   spends no time thinking.

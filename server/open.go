@@ -179,7 +179,7 @@ func (s *Server) handleWaiting(w http.ResponseWriter, r *http.Request, p *store.
 		if !l.Long || l.Game != "" {
 			continue
 		}
-		v := openTable{T: "lobby", ID: l.code, What: s.lobbyTitle(l.Kind, l.Of, l.Long), Long: true, With: []string{}, Mine: l.Seats[l.at].Deck == ""}
+		v := openTable{T: "lobby", ID: l.code, What: s.lobbyTitle(l.Kind, l.Of, l.Long, l.Sealed), Long: true, With: []string{}, Mine: l.Seats[l.at].Deck == ""}
 		for i, x := range l.Seats {
 			if x.Player == "" {
 				continue

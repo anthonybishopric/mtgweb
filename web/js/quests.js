@@ -62,8 +62,9 @@ export function tracker(onclick) {
   return line;
 }
 
-export async function questLog({ screen }, back) {
-  const act = async body => draw((await api('adventure/quests', body)).out);
+export async function questLog({ screen }, back, toEvent) {
+  let contest;
+  const act = async body => { const r = await api('adventure/quests', body); contest = r.save.contest; draw(r.out); };
   const show = q => h('article.thing' + (q.track ? '.worn' : ''), null,
     h('header', null, h('h3', null, q.name), h('small', null, [q.story ? 'Story' : q.from && `From ${q.from}`, q.track && 'followed'].filter(Boolean).join(' · '))),
     q.text && h('p', null, ...rich(q.text)),
@@ -73,6 +74,7 @@ export async function questLog({ screen }, back) {
       !q.story && btn('Abandon', () => confirm(`Abandon ${q.name}? The place that gave it to you will think less of you.`) && act({ do: 'abandon', n: q.n }), '.quiet')));
   function draw(quests) {
     screen(h('div.sheet.wide', null, h('header.bar', null, h('h1', null, 'Quests'), btn('Back', back, '.quiet')),
+      contest && h('section', null, h('p', null, `You have entered a ${contest.kind === 'sealed' ? 'sealed tournament' : 'draft'}${contest.inn ? ` in ${contest.inn}` : ''}.`), h('div.buttons', null, btn('Go to your event', toEvent, '.main'))),
       quests.length ? h('p.muted', null, 'The one that you follow has an arrow on the map, if it is known where to go.') : h('p', null, 'Nothing to do right now. Look for a board with a “!” in towns.'),
       h('div.things', null, ...quests.map(show))));
   }

@@ -26,6 +26,7 @@ type Kit struct {
 	Quests map[int]*forge.Quest
 	Levels []forge.Level
 	Starts []Start
+	Sets   [4][]Pack // for contests: those of Standard, and older ones
 	// Commander says what keeps a Commander deck from being played.
 	Commander func([]string, []engine.Lead) error
 	Tags      map[string][]string // of enemies, for quests

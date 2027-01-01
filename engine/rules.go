@@ -2160,6 +2160,13 @@ func (g *Game) endEffects(over func(e *Effect) bool) (any bool) {
 		} else if e.Back != NoZone {
 			g.put(e.Ref.I, e.Back, false)
 		}
+		if r := g.ref(e.Ref.I); e.Then != nil && s.Cards[r.I].Zone == e.Back {
+			it := *e.Then
+			it.Own, it.Trig = []Ref{r}, &Event{Mode: "ChangesZone", Card: &r, Player: s.Cards[r.I].Ctrl, From: Exile, To: e.Back}
+			if getFilter(e.Fits).card(g, r.I, &rctx{src: it.Src, you: it.Ctrl, it: &it}) {
+				s.Waiting = append(s.Waiting, it)
+			}
+		}
 	}
 	return true
 }

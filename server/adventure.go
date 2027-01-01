@@ -222,6 +222,11 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 	if r.URL.Query().Get("have") != strconv.FormatUint(sv.Seed, 10) {
 		out["map"] = wd.Map()
 	}
+	large(w, r, out) // a world from Forge is
+}
+
+// large answers with something that is worth packing.
+func large(w http.ResponseWriter, r *http.Request, out any) {
 	if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 		reply(w, out, nil)
 		return
@@ -234,7 +239,7 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Content-Encoding", "gzip")
 	w.Header().Set("Cache-Control", "no-store")
-	w.Write(pack(b)) // a world from Forge is large
+	w.Write(pack(b))
 }
 
 // acting is one player's adventure, locked while a request changes it.
@@ -480,6 +485,7 @@ func (s *Server) doStall(a *acting, in json.RawMessage) (any, error) {
 		Do     string
 		Slot   int
 		Shards bool
+		With   string
 		Wish   adventure.Wish
 	}
 	if json.Unmarshal(in, &m) != nil {
@@ -491,7 +497,7 @@ func (s *Server) doStall(a *acting, in json.RawMessage) (any, error) {
 		return nil, userError{err}
 	}
 	var got *adventure.Reward
-	kind := map[string]string{"buy": "shop", "restock": "shop", "rest": "inn", "trade": "shardtrader", "pull": "spellsmith", "take": "spellsmith", "decline": "spellsmith", "join": "arena", "quit": "arena"}[m.Do]
+	kind := map[string]string{"buy": "shop", "restock": "shop", "rest": "inn", "trade": "shardtrader", "pull": "spellsmith", "take": "spellsmith", "decline": "spellsmith", "join": "arena", "quit": "arena", "compete": "inn"}[m.Do]
 	if m.Do != "look" && kind != t.Kind && !(kind == "shop" && t.Kind == "Rotating") {
 		return nil, fail("bad request")
 	}
@@ -508,6 +514,8 @@ func (s *Server) doStall(a *acting, in json.RawMessage) (any, error) {
 		}
 	case "rest":
 		err = a.save.Rest()
+	case "compete":
+		err = a.save.Compete(a.world, k, m.With, newID(9), time.Now())
 	case "trade":
 		err = a.save.TradeShards(!m.Shards)
 	case "pull":
@@ -548,7 +556,7 @@ func (s *Server) outfit() (err error) {
 		return f, nil
 	}
 	// Cards that Forge keeps out of rewards and shops.
-	var cfg struct{ RestrictedCards []string }
+	var cfg struct{ RestrictedCards, RestrictedEditions, RestrictedEvents []string }
 	if err = s.plane.JSON("config.json", &cfg); err != nil {
 		return
 	}
@@ -572,6 +580,7 @@ func (s *Server) outfit() (err error) {
 		}
 	}
 	slices.Sort(k.Folk)
+	k.Sets = s.contestSets(slices.Concat(cfg.RestrictedEditions, cfg.RestrictedEvents))
 	s.barred = map[string]bool{}
 	for _, n := range cfg.RestrictedCards {
 		s.barred[n] = true

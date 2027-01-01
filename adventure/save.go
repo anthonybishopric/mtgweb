@@ -30,6 +30,8 @@ type Save struct {
 	Hero     string           `json:"hero"`
 	Mode     string           `json:"mode,omitempty"` // Commander, or none for a usual deck
 	Level    *Level           `json:"level,omitempty"`
+	Contest  *Contest         `json:"contest,omitempty"`
+	Held     map[int]int      `json:"held,omitempty"` // until which day inns have no other contest
 	Name     string           `json:"name,omitempty"` // the character's, if it has one of its own
 	X        float64          `json:"x"`
 	Y        float64          `json:"y"`

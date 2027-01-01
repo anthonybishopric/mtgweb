@@ -514,28 +514,50 @@ func (s *Server) searchables() map[string][]*find.Card {
 	return out
 }
 
-// setCode finds a set by its code or name, or "".
-func (s *Server) setCode(name string) string {
-	if c := strings.ToUpper(name); s.sets[c] != nil {
-		return c
-	}
+// setNames are the names of all sets, by code.
+func (s *Server) setNames() map[string]string {
+	out := map[string]string{}
 	for c, x := range s.sets {
-		if strings.EqualFold(c, name) || limited.Plain(x.Name) == limited.Plain(name) {
-			return c
-		}
+		out[c] = x.Name
 	}
-	return ""
+	return out
 }
 
-// handleCards finds cards within a colour identity, or among those of a pool; see
+// handleSources gives the cards that somebody's browser is to look through by itself.
+func (s *Server) handleSources(w http.ResponseWriter, r *http.Request, p *store.Player) {
+	var in struct {
+		Names []string
+		Sets  bool
+	}
+	if err := read(w, r, &in); err != nil {
+		reply(w, nil, err)
+		return
+	}
+	want := map[string]bool{}
+	for _, n := range in.Names[:min(len(in.Names), 1000)] {
+		want[n] = true
+	}
+	cards := map[string]find.Source{}
+	for _, x := range s.search()[limited.Sixty] { // which has every card
+		if want[x.Def.Name] {
+			cards[x.Def.Name] = x.Source()
+		}
+	}
+	out := map[string]any{"cards": cards}
+	if in.Sets {
+		out["sets"] = s.setNames()
+	}
+	large(w, r, out)
+}
+
+// handleCards finds cards within a colour identity; see
 // package find. Without a query they are the most played ones.
 func (s *Server) handleCards(w http.ResponseWriter, r *http.Request, p *store.Player) {
 	var in struct {
 		Q      string
 		Colors *uint8 // any if there are none
 		Not    []string
-		Among  []string // then only their names are returned, but of all that are found
-		Format string   // as in limited.Brew
+		Format string // as in limited.Brew
 	}
 	if err := read(w, r, &in); err != nil {
 		reply(w, nil, err)
@@ -546,17 +568,10 @@ func (s *Server) handleCards(w http.ResponseWriter, r *http.Request, p *store.Pl
 		reply(w, nil, fail("that is too long to search for"))
 		return
 	}
-	query, err := find.Parse(in.Q, s.setCode)
+	query, err := find.Parse(in.Q, func(n string) string { return find.SetCode(s.setNames(), n) })
 	if err != nil {
 		reply(w, nil, userError{err})
 		return
-	}
-	among, format := map[string]bool{}, in.Format
-	if in.Among != nil {
-		format = limited.Sixty // which has every card
-		for _, n := range in.Among {
-			among[n] = true
-		}
 	}
 	not := map[string]bool{}
 	for _, n := range in.Not {
@@ -564,9 +579,9 @@ func (s *Server) handleCards(w http.ResponseWriter, r *http.Request, p *store.Pl
 	}
 	var named, rest []string
 	const most = 60
-	for _, x := range s.search()[format] {
+	for _, x := range s.search()[in.Format] {
 		n := x.Def.Name
-		if in.Among != nil && !among[n] || in.Colors != nil && x.Identity&^*in.Colors != 0 || not[n] || query.Empty && in.Among == nil && x.Def.Is("Basic") || !query.Match(x) {
+		if in.Colors != nil && x.Identity&^*in.Colors != 0 || not[n] || query.Empty && x.Def.Is("Basic") || !query.Match(x) {
 			continue
 		}
 		if query.Named(x) {
@@ -576,10 +591,6 @@ func (s *Server) handleCards(w http.ResponseWriter, r *http.Request, p *store.Pl
 		}
 	}
 	all := append(named, rest...)
-	if in.Among != nil {
-		reply(w, map[string]any{"names": append([]string{}, all...)}, nil)
-		return
-	}
 	out := []*limited.Card{}
 	for _, n := range all[:min(len(all), most)] {
 		out = append(out, s.brewCard(n))

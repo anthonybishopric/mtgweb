@@ -12,6 +12,7 @@ import (
 
 	"github.com/anthonybishopric/mtgweb/ai"
 	"github.com/anthonybishopric/mtgweb/engine"
+	"github.com/anthonybishopric/mtgweb/find"
 	"github.com/anthonybishopric/mtgweb/limited"
 )
 
@@ -78,6 +79,33 @@ func main() {
 			a = limited.RankCommander(in.Pack, in.Pool)
 		case "build commander":
 			a = limited.BuildCommander(in.Pool)
+		}
+		b, _ := json.Marshal(a)
+		return string(b)
+	}))
+	// aiFind("learn", json) reads cards, and aiFind("find", json) looks for some among them.
+	var pool find.Pool
+	js.Global().Set("aiFind", js.FuncOf(func(_ js.Value, args []js.Value) (out any) {
+		defer func() {
+			if r := recover(); r != nil {
+				out = map[string]any{"error": "the search failed"}
+			}
+		}()
+		var in struct {
+			Cards map[string]find.Source
+			Sets  map[string]string
+			Q     string
+			Names []string
+		}
+		err := json.Unmarshal([]byte(args[1].String()), &in)
+		var a []string
+		if err == nil && args[0].String() == "learn" {
+			err = pool.Learn(in.Cards, in.Sets)
+		} else if err == nil {
+			a, err = pool.Find(in.Q, in.Names)
+		}
+		if err != nil {
+			return map[string]any{"error": err.Error()}
 		}
 		b, _ := json.Marshal(a)
 		return string(b)

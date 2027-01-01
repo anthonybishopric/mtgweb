@@ -1,5 +1,6 @@
 // The deck editor, for the adventure and for drafts alike.
 import { api, h, btn, toast } from './util.js';
+import { findAmong } from './think.js';
 import { fetchFaces, face, printed, costPips, hidePreview, previewOn } from './cards.js';
 
 export const BASICS = ['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'];
@@ -154,7 +155,7 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
       } catch (e) { if (turn === asked) say(e.message); }
     }, query ? 250 : 0);
   }
-  /** Whether a search is more than words, so that the server has to look; see package find. */
+  /** Whether a search is more than words; see package find. */
   const asks = q => /[:<>=!"()]|(^|\s)(-[a-z("]|or\s)/.test(q);
   let among = null; // the cards of one's own that such a search finds
   function sift() {
@@ -166,13 +167,13 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
     if (!key) { among = null; say(''); return; }
     timer = setTimeout(async () => {
       try {
-        const { names } = await api('cards', { q: key, among: Object.keys(owned) });
+        const names = await findAmong(key, Object.keys(owned), api);
         if (turn !== asked) return;
         among = new Set(names);
         say('');
         draw();
       } catch (e) { if (turn === asked) say(e.message); }
-    }, 250);
+    }, 150);
   }
   const more = { set: (l, c) => { deck = count(l); if (command) leads = c || []; changed(); }, store: async () => { if (dirty) await store(); }, forget: () => { dirty = false; }, own: o => { owned = o; sought = ''; draw(); } };
   function draw() {

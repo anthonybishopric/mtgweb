@@ -911,7 +911,7 @@ func broughtOver() {
 	bring([]byte("not a save"))
 	wait(`/not a saved game/.test(document.querySelector('[role=status]').textContent)`)
 	bring(forgetest.Save("quick save", map[string]any{
-		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 7, "isFemale": false, "gold": 1234, "shards": 56, "life": 9, "maxLife": 12,
+		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 7, "isFemale": false, "gold": 1234, "shards": 156, "life": 9, "maxLife": 12,
 		"cards":     []string{"4 Shock|FDN|[12]", "2 Lightning Bolt|A25|[141]", "2 No Such Card|XXX|[1]"},
 		"deckCount": 2, "selectedDeckIndex": 1, "deckName": "Burn", "deckCards": []string{"4 Shock|FDN|[12]", "2 No Such Card|XXX|[1]", "40 Mountain|FDN|[280]"},
 		"deck_name_0": "Trees", "deck_0": []string{"50 Forest|FDN|[281]"},
@@ -930,6 +930,14 @@ func broughtOver() {
 	js(`(()=>{const s=document.querySelector('select[aria-label="Deck in use"]');s.value=0;s.dispatchEvent(new Event('change'));return 1})()`)
 	wait(`document.querySelector('.decks h1')?.textContent==='Trees'`)
 	shot("bring-deck")
+	// One's own cards are searched here, without the server.
+	for q, want := range map[string]string{"c:r t:instant mv=1 ": "2", "t:elf ": "0"} {
+		js(`(()=>{const s=document.querySelector('.decks input[type=search]');s.value=` + fmt.Sprintf("%q", q) + `;s.dispatchEvent(new Event('input'))})()`)
+		wait(`document.querySelectorAll('.decks section:last-child .cards .nm').length===` + want)
+	}
+	if js(`performance.getEntriesByType('resource').filter(e=>/\/api\/cards$/.test(e.name)).length+' '+performance.getEntriesByType('resource').filter(e=>/\/api\/sources$/.test(e.name)).length`) != "0 1" {
+		fail("the server searches among one's own cards")
+	}
 	click("Close without saving")
 	at("/adventure", `document.querySelector('.world')`)
 	// Put everything on, heal with the staff, look into the town, and take it all to a duel.
@@ -966,6 +974,8 @@ func broughtOver() {
 	click("Inn")
 	at("/adventure/place/", `/Inn/.test(document.querySelector('.bar h1')?.textContent)`)
 	shot("inn")
+	contest()
+	at("/adventure/place/", `document.querySelector('.contest')`)
 	js(`[...document.querySelectorAll('.bar button')].find(b=>/Back to/.test(b.textContent)).click()`)
 	at("/adventure", `document.querySelector('.under .floorname')`)
 	click("Leave")
@@ -980,6 +990,32 @@ func broughtOver() {
 	wait(`document.querySelector('.world')&&document.querySelector('dialog')`)
 	shot("items-after")
 	js(`document.querySelector('dialog')?.close()`)
+}
+
+// contest enters the draft or sealed tournament at the inn, looks into a lobby for
+// friends, and begins alone.
+func contest() {
+	inn := js(`location.pathname`)
+	js(`[...document.querySelectorAll('.contest button')].find(b=>/Enter for .* shards/.test(b.textContent)).click()`)
+	at("/adventure/event", `/Play with the computer/.test(document.body.innerText)`)
+	shot("contest")
+	click("Invite friends")
+	at("/friend/", `document.querySelector('.seat')&&!document.querySelector('.starters').getClientRects().length&&document.querySelector('#of').disabled`)
+	shot("contest-lobby")
+	click("Leave")
+	at("/", `document.querySelector('.home')`)
+	js(`location.href='/adventure/quests'`)
+	at("/adventure/quests", `/You have entered a/.test(document.body.innerText)`)
+	click("Go to your event")
+	at("/adventure/event", `/Play with the computer/.test(document.body.innerText)`)
+	click("Play with the computer")
+	wait(`/^\/(pod|event)\//.test(location.pathname)&&document.querySelector('.card')`)
+	time.Sleep(time.Second)
+	shot("contest-begun")
+	js(`location.href='/adventure/event'`)
+	at("/adventure/event", `/It is going on/.test(document.body.innerText)`)
+	shot("contest-on")
+	js(`location.href=` + "'" + inn + "'")
 }
 
 // constructed brings a deck that needs fixing, and plays it.

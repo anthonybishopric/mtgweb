@@ -284,8 +284,10 @@ type Effect struct {
 	While   *Ref     `json:"while,omitempty"` // it ends when this permanent leaves
 	Held    string   `json:"held,omitempty"`  // more ways for it to end: Untap or LoseControl of While
 	Back    Zone     `json:"back,omitempty"`  // where Ref returns to when it ends
-	Was     *string  `json:"was,omitempty"`   // what Ref was a copy of before
-	Until   string   `json:"until"`           // "eot", "eoc" (end of combat), "next" (By's next turn) or "perm"
+	Then    *Item    `json:"then,omitempty"`  // triggers as Ref returns, if it is Fits then
+	Fits    string   `json:"fits,omitempty"`
+	Was     *string  `json:"was,omitempty"` // what Ref was a copy of before
+	Until   string   `json:"until"`         // "eot", "eoc" (end of combat), "next" (By's next turn) or "perm"
 	By      int      `json:"by"`
 	TS      int      `json:"ts"`
 	Blk     *Ref     `json:"blk,omitempty"`    // Ref must block this if it can

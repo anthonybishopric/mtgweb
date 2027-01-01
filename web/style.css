@@ -188,6 +188,7 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .speech { position: absolute; left: 50%; bottom: 1rem; translate: -50% 0; width: min(40rem, calc(100% - 20px)); max-height: 60%; overflow: auto; background: var(--deep); color: var(--text); padding: 1rem 1.2rem; } .speech h2 { margin: 0 0 .4rem; } .speech p { margin: 0 0 .8rem; white-space: pre-line; } .speech[hidden] { display: none; }
 
 .wish { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; } .wish label { display: grid; gap: .3rem; } .wish select { max-width: 16rem; } .dyes { display: flex; gap: .3rem; } .dye { opacity: .45; } .dye.on { opacity: 1; outline: 2px solid currentColor; }
+.prizes { margin: .6em 0; }
 .prizes li.won { text-decoration: line-through; color: var(--dim); }
 
 /* decks */
