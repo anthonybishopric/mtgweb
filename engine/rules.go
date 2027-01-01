@@ -83,6 +83,7 @@ func init() {
 		"TapsForMana":                "ValidCard:card Activator:player Produced:madecolor",
 		"Exerted":                    "ValidCard:card",
 		"PlayerCounter":              "ValidPlayer:player CounterType:ctype",
+		"Mutates":                    "ValidCard:card",
 		"TurnFaceUp":                 "ValidCard:card ValidPlayer:player ValidCause:blame",
 		"Crewed":                     "ValidVehicle:card ValidCrew:cards",
 		"Saddled":                    "ValidSaddled:card ValidCrew:cards",
@@ -1144,6 +1145,7 @@ func (g *Game) lift(id int) (from Zone) {
 		c.Was = c.Cast
 	}
 	c.As, c.Side, c.Mark, c.Down, c.From, c.Since, c.Pair, c.Hit, c.Back = "", 0, "", 0, from, s.Turn, nil, 0, 0
+	c.Parts, c.Along, c.Mutated = nil, nil, 0
 	if from != StackZone {
 		c.X, c.Cast = 0, nil
 	}
@@ -1185,7 +1187,7 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 			}
 		}
 	}
-	down := c.Down
+	down, parts := c.Down, c.Parts
 	from := g.lift(id)
 	if to == Hand || to == Library {
 		c.Counters = nil
@@ -1256,12 +1258,15 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 		c.From = from
 		c.Zone = NoZone
 	}
+	if parts != nil {
+		g.part(id, parts, to, bottom, why)
+	}
 }
 
 // asItIs is what will be known about a permanent after it has left.
 func (g *Game) asItIs(id int) *Last {
 	c := &g.S.Cards[id]
-	return &Last{Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark}
+	return &Last{Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark, Mutated: c.Mutated}
 }
 
 // putAll moves permanents at the same moment, so they see each other leave.
@@ -1313,6 +1318,7 @@ type enterOpts struct {
 	fx       []Effect
 	mark     string // a designation it enters with
 	with     []Ref  // what was exiled to craft it
+	parts    []int  // the cards it has melded with
 }
 
 // atOnce runs something that may put several permanents onto the battlefield at
@@ -1343,6 +1349,7 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 	g.actor = ctrl // who puts the counters on it that it enters with
 	from := g.lift(id)
 	c.Side, c.As, c.Down, c.Mark = o.side, o.as, o.down, o.mark
+	c.Parts = o.parts
 	if len(o.with) > 0 {
 		c.Notes = &Notes{With: o.with}
 	}

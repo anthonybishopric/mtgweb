@@ -271,6 +271,9 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 	case "Bestow":
 		d.SVars["Bestow"] = "SP$ Attach | ValidTgts$ Creature"
 		l.also = append(l.also, "Bestow")
+	case "Mutate":
+		d.SVars["Mutate"] = "SP$ Pump | ValidTgts$ Creature.nonHuman+YouOwn | TgtPrompt$ Choose a creature to mutate with"
+		l.also = append(l.also, "Mutate")
 	}
 	if _, ok := readOnCast[name]; ok && name != "Awaken" && name != "Replicate" {
 		if _, more := keywordLines[name]; !more {

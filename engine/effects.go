@@ -2788,6 +2788,9 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		what = g.defined(rc, a.P["Defined"])
 	}
 	what = slices.Clone(what) // they may be what it is about to forget
+	if !a.P.has("ValidTgts") {
+		what = g.along(what)
+	}
 	if a.P.is("ForgetOtherRemembered") {
 		g.memo(rc, func([]Ref) []Ref { return nil })
 	}

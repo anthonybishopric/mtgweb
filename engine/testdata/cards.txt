@@ -691,3 +691,35 @@ Swift Silence; me hand Swift Silence; foe hand Lightning Bolt; foe push Lightnin
 Summary Dismissal; me hand Summary Dismissal; foe hand Lightning Bolt; foe push Lightning > Ann; wait; do Summary; me life 20; foe exile Lightning Bolt
 Cmdr. Troi, Outgoing Empath; me field Cmdr. Troi, Outgoing Empath; foe hand Lightning Bolt; to foe upkeep; to foe main; wait; do Cmdr ~ Ann ~ Lightning ~ Ann; me life 14
 Finale of Promise; me grave Lightning Bolt; do > 10 > Lightning ~ Lightning ~ Bob; foe life 11; me exile Lightning Bolt
+
+# Mutate and meld: several cards as one permanent.
+Gemrazer; me field Grizzly Bears; foe field Sol Ring; me hand Gemrazer + Murder; do (mutate) > Grizzly ~ top ~ Sol; foe grave Sol Ring; Grizzly Bears is 4/4; Grizzly Bears has Trample; do Murder > Gemrazer; me grave Grizzly Bears; me grave Gemrazer
+Gemrazer; me field Serra Angel; do (mutate) > Serra ~ Under; Serra Angel is 4/4; Serra Angel has Flying; Serra Angel has Trample; Serra Angel has Reach
+Gemrazer; me field Grizzly Bears; do Gemrazer; me field Gemrazer; Grizzly Bears is 2/2
+Gemrazer; me field Elvish Mystic + Isamaru, Hound of Konda; do (mutate) > Elvish ~ top; can Gemrazer: Add {G}
+Gemrazer; me field Savannah Lions; me hand Gemrazer; foe hand Lightning Bolt; push (mutate) > Savannah; foe do Lightning > Savannah; me grave Savannah Lions; me field Gemrazer
+Cubwarden; me field Grizzly Bears; do (mutate) > Grizzly ~ top; me tokens 2; Grizzly Bears is 3/5; Grizzly Bears has Lifelink
+Archipelagore; me field Grizzly Bears; me hand Archipelagore + Gemrazer; foe field Hill Giant + Serra Angel; do Gemrazer (mutate) > Grizzly ~ top; do Archipelagore (mutate) > Gemrazer ~ top ~ Hill; Hill Giant tapped; to foe upkeep; to foe main; Hill Giant tapped
+Zagoth Mamba; me field Zagoth Mamba; me hand Cubwarden; foe field Hill Giant; do Cubwarden (mutate) > Zagoth ~ Under ~ Hill; Hill Giant is 1/1; me tokens 2
+Essence Symbiote; me field Essence Symbiote + Grizzly Bears; me hand Cubwarden; do Cubwarden (mutate) > Grizzly ~ top; me life 22; Grizzly Bears is 4/6
+Sea-Dasher Octopus; me field Grizzly Bears; do (mutate) > Grizzly ~ Under; attack; foe life 18; me hand 1
+Pouncing Shoreshark; me field Grizzly Bears; foe field Hill Giant; do (mutate) > Grizzly ~ top ~ yes ~ Hill; foe hand Hill Giant
+Brokkos, Apex of Forever; me field Grizzly Bears; me grave Brokkos, Apex of Forever; do (mutate) > Grizzly ~ top; Grizzly Bears is 6/6
+Nethroi, Apex of Death; me field Grizzly Bears; me grave Hill Giant + Serra Angel; do (mutate) > Grizzly ~ top ~ Hill; me field Hill Giant
+Glowstone Recluse; me field Grizzly Bears; do (mutate) > Grizzly ~ Under; Grizzly Bears is 4/4
+Cubwarden; me field Grizzly Bears; me hand Cubwarden + Cloudshift; do (mutate) > Grizzly ~ top; do Cloudshift > Cubwarden; me field Grizzly Bears; me field Cubwarden; Grizzly Bears is 2/2; Cubwarden is 3/5
+Cubwarden; me field Grizzly Bears; me hand Cubwarden + Clone; do (mutate) > Grizzly ~ Under; do Clone ~ Grizzly; Clone has Lifelink; Clone is 2/2
+Cubwarden; me field Grizzly Bears; me hand Cubwarden + Unsummon; do (mutate) > Grizzly ~ top; do Unsummon > Cubwarden; me hand 2
+Auspicious Starrix; me field Grizzly Bears; me lib Island + Serra Angel; do (mutate) > Grizzly ~ top; me field Serra Angel
+Vadrok, Apex of Thunder; me field Grizzly Bears; me grave Lightning Bolt; do (mutate) > Grizzly ~ top ~ Lightning ~ yes ~ Bob; foe life 17
+Cubwarden; me field Grizzly Bears; me hand Cubwarden + Gemrazer + Act of Treason; foe field Sol Ring; do Cubwarden (mutate) > Grizzly ~ top; do Gemrazer (mutate) > Cubwarden ~ Under ~ Sol; me tokens 4; foe grave Sol Ring; Grizzly Bears is 3/5; Grizzly Bears has Reach
+Cubwarden; me field Grizzly Bears; me hand Cubwarden + Path to Exile; do (mutate) > Grizzly ~ top; do Path > Cubwarden; me exile Grizzly Bears; me exile Cubwarden
+Gisela, the Broken Blade; me field Gisela, the Broken Blade + Bruna, the Fading Light; me hand Murder; to end; pass; Gisela, the Broken Blade is 9/10; to foe upkeep; to upkeep; rich; do Murder > Brisela; me grave Gisela, the Broken Blade; me grave Bruna, the Fading Light
+Gisela, the Broken Blade; me field Gisela, the Broken Blade; to end; Gisela, the Broken Blade is 4/3
+Gisela, the Broken Blade; cannot Brisela; can Gisela
+Mishra, Claimed by Gix; me field Mishra, Claimed by Gix + Phyrexian Dragon Engine; attack ~ Creatures you control gain ~ 3 damage ~ Create ~ Bob; Mishra, Claimed by Gix is 9/9; Mishra, Claimed by Gix tapped; me life 22
+Urza, Lord Protector; me field Urza, Lord Protector + The Mightstone and Weakstone; do Urza; can [+2]; do [+2]; can [+1]; do 0; me tokens 2; cannot [0]
+Hanweir Battlements; me field Hanweir Battlements + Hanweir Garrison; do Hanweir Battlements: {3}; Hanweir Battlements is 7/4
+Graf Rats; me field Graf Rats + Midnight Scavengers; to combat; pass; Graf Rats is 5/6
+Titania, Voice of Gaea; me field Forest + Titania, Voice of Gaea + Argoth, Sanctum of Nature; me grave Forest*4; to foe upkeep; to upkeep; to draw; Titania, Voice of Gaea has Trample
+Vanille, Cheerful l'Cie; me field Vanille, Cheerful l'Cie + Fang, Fearless l'Cie; to foe upkeep; to draw; pass; rich; pass ~ yes; Vanille, Cheerful l'Cie is 7/6

@@ -211,6 +211,13 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 	id := it.Src.I
 	c := &g.S.Cards[id]
 	bestowed := it.Cast != nil && it.Cast.How == "Bestow"
+	if it.Cast != nil && it.Cast.How == "Mutate" {
+		if !fizzled {
+			g.mutate(it)
+			return
+		}
+		bestowed = true // it is an ordinary creature spell then
+	}
 	_, rebound := g.kwArg(id, d, "Rebound")
 	if rebound = rebound && !fizzled && it.Cast != nil && it.Cast.From == Hand && !c.Token; rebound && d.IsPermanent() {
 		g.rebound(it, d)
@@ -235,7 +242,7 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 				o.with = append(o.with, g.ref(x.I))
 			}
 		}
-		if len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 && (d.Is("Aura") || bestowed) {
+		if len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 && (d.Is("Aura") || it.Cast != nil && it.Cast.How == "Bestow") {
 			o.att = &it.Parts[0].Targets[0]
 		}
 		for _, e := range g.Chars(id).Extra { // a keyword that only the spell was given, and whose cost was paid

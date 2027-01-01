@@ -547,6 +547,7 @@ func init() {
 		}
 	})
 	api("StoreSVar", "SVar:text VarIs:num", func(g *Game, rc *rctx, a *Ability) { g.setVar(rc.src, a.P["SVar"], g.amount(rc, a.P["VarIs"])) })
+	api("Meld", "Name,Primary,Secondary,SecondaryType:text Tapped Attacking", (*Game).meld)
 	api("BecomeMonarch", "", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			g.takeTitle(p, rc.src, "monarch")

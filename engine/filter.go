@@ -525,6 +525,12 @@ func (g *Game) CMC(id int) int {
 		d = d.Alt // a transformed permanent has its front's mana value
 	}
 	n := d.Cost.CMC()
+	if d.AltMode == "Meld" && c.Zone == Battlefield && c.As == "" && c.Side == 1 { // what its two halves have together
+		n = d.Alt.Cost.CMC()
+		for _, x := range c.Parts {
+			n += g.DB.Get(g.S.Cards[x].Def).Cost.CMC()
+		}
+	}
 	if d.AltMode == "Split" && c.Zone != StackZone && c.As == "" {
 		n += d.Alt.Cost.CMC()
 	}

@@ -662,6 +662,13 @@ func compileCount(arg string) *number {
 		return n
 	}
 	switch arg {
+	case "TimesMutated":
+		return set(func(g *Game, rc *rctx, _ *Player) int {
+			if l := g.lastOf(rc.src); l != nil {
+				return l.Mutated
+			}
+			return g.S.Cards[rc.src.I].Mutated
+		})
 	case "xPaid":
 		return set(func(g *Game, rc *rctx, _ *Player) int {
 			if rc.it != nil && (rc.it.Kind != "trigger" || rc.it.X > 0) {

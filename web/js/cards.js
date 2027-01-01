@@ -57,7 +57,16 @@ function colorsOf(f) {
   return c;
 }
 
-export const face = key => faces.get(key);
+/** What several cards make as one creature: the first with the rules of the others. */
+function merged(key) {
+  const [top, ...rest] = key.split('//&').filter(Boolean).map(k => faces.get(k));
+  if (!top || rest.some(f => !f)) return;
+  const f = { ...top, other: undefined, text: [top.text, ...rest.map(x => `Under it, ${x.name}: ${x.text}`)].filter(Boolean).join('\n') };
+  faces.set(key, f);
+  return f;
+}
+
+export const face = key => faces.get(key) || (key?.endsWith('//&') ? merged(key) : undefined);
 
 /** A face as it is on a certain printing: art is one of Scryfall's pictures. */
 const printings = new WeakMap(); // by face, then by picture

@@ -115,7 +115,7 @@ func init() {
 			c := &g.S.Cards[id]
 			return c.marked("plotted") && c.Since < g.S.Turn
 		}},
-		"Evoke": {}, "Dash": {}, "Blitz": {}, "Overload": {}, "Cleave": {}, "Emerge": {}, "Bestow": {}, "Warp": {}, "Prototype": {}, "Impending": {arg: 1}, "Awaken": {arg: 1},
+		"Evoke": {}, "Dash": {}, "Blitz": {}, "Overload": {}, "Cleave": {}, "Emerge": {}, "Bestow": {}, "Mutate": {}, "Warp": {}, "Prototype": {}, "Impending": {arg: 1}, "Awaken": {arg: 1},
 		"Bargained": {},
 		"Spectacle": {when: func(g *Game, p, _ int) bool { return g.anyFoe(p, func(q int) bool { return g.S.Players[q].Lost > 0 }) }},
 		"Surge":     {when: func(g *Game, p, _ int) bool { return g.S.Players[p].Spells > 0 }},
@@ -743,7 +743,10 @@ func (g *Game) castableNow(p, id int, w way) bool {
 	if !g.canPay(p, id, c, &spend{id: id, d: d, w: w}) {
 		return false
 	}
-	if w.How == "Overload" || w.How == "Bestow" || strings.HasPrefix(d.Key, "facedown") {
+	if w.How == "Mutate" && !g.targetable(p, id, d.Ability("V:Mutate"), true) {
+		return false
+	}
+	if w.How == "Mutate" || w.How == "Overload" || w.How == "Bestow" || strings.HasPrefix(d.Key, "facedown") {
 		return true
 	}
 	if d.Spell == nil || g.targetable(p, id, d.Spell, d.Is("Instant") || d.Is("Sorcery")) {
@@ -839,7 +842,7 @@ var readOnCast = map[string]string{ // to the kinds of their arguments
 	"Kicker": "cost,cost", "Multikicker": "cost", "Buyback": "cost", "Entwine": "cost", "Bargain": "", "Strive": "cost", "Escalate": "cost", "Fuse": "", "Offering": "valid", "Rebound": "", "Spree": "", "Tiered": "",
 	"AlternateAdditionalCost": "cost,cost,cost,cost", "MayFlashCost": "cost", "Convoke": "", "Improvise": "", "Delve": "", "Affinity": "valid,text", "Undaunted": "", "Teamwork": "num", "MayEffectFromOpeningHand": "text,text",
 	"Splice": "valid,cost", "Flashback": "cost", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Cleave": "cost", "Emerge": "cost",
-	"Spectacle": "cost", "Surge": "cost", "Prowl": "cost", "Freerunning": "cost", "Web-slinging": "cost", "More Than Meets the Eye": "cost", "Bestow": "cost", "Sneak": "cost", "Prototype": "cost,text,text",
+	"Spectacle": "cost", "Surge": "cost", "Prowl": "cost", "Freerunning": "cost", "Web-slinging": "cost", "More Than Meets the Eye": "cost", "Bestow": "cost", "Mutate": "cost", "Sneak": "cost", "Prototype": "cost,text,text",
 }
 
 func (c Cost) plus(o Cost) Cost {
@@ -978,8 +981,8 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	case down != "" || w.How == "Overload" && d.Spell == nil:
 	case w.How == "Overload":
 		it.Parts = flatten(d.Spell)
-	case w.How == "Bestow":
-		g.buildParts(&it, d.Ability("V:Bestow"), cancel)
+	case w.How == "Bestow" || w.How == "Mutate":
+		g.buildParts(&it, d.Ability("V:"+w.How), cancel)
 		it.Def = d.Key
 	case d.Spell != nil:
 		g.buildParts(&it, d.Spell, cancel)

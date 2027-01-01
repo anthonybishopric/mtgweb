@@ -144,7 +144,7 @@ func TestLines(t *testing.T) {
 	sort.Strings(names)
 	for _, n := range names {
 		d := db.Get(n)
-		if d.Token || d.Back || d.Oracle == "" || strings.Contains(n, "//+") || len(db.Validate(d)) > 0 {
+		if d.Token || d.Back || d.Oracle == "" || strings.Contains(n, "//+") || strings.HasSuffix(n, "//&") || len(db.Validate(d)) > 0 {
 			continue
 		}
 		lines, hits := ruleLines(d), 0

@@ -683,6 +683,9 @@ func (db *DB) Get(key string) *CardDef {
 		return d
 	}
 	if d = db.spliced(key); d == nil {
+		d = db.merged(key)
+	}
+	if d == nil {
 		d = builtin(key)
 	}
 	if d == nil {
@@ -733,6 +736,10 @@ func (db *DB) Has(key string) bool { return db.Cards[key] != nil }
 func (db *DB) Closure(keys []string) map[string]string {
 	out := map[string]string{}
 	for len(keys) > 0 {
+		if ks := mergedOf(keys[0]); ks != nil {
+			keys = append(keys[1:], ks...)
+			continue
+		}
 		k, more, _ := strings.Cut(keys[0], splicedOn)
 		if keys = keys[1:]; more != "" {
 			keys = append(keys, strings.Split(more, splicedOn)...)
