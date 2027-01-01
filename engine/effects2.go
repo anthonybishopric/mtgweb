@@ -607,6 +607,11 @@ func init() {
 			kinds := names(a.P["CounterType"])
 			if a.P.is("EachExistingCounter") {
 				kinds = sortedKeys(g.S.Cards[r.I].Counters)
+			} else if len(kinds) == 0 { // one of those that are on it
+				if kinds = sortedKeys(g.S.Cards[r.I].Counters); len(kinds) > 1 {
+					i := g.chooseN(p, "counter", g.name(rc.src.I)+": choose a counter on "+g.name(r.I), r, kinds)
+					kinds = kinds[i : i+1]
+				}
 			}
 			for _, k := range kinds {
 				if g.S.Cards[r.I].Counters[k] == 0 || g.chooseN(p, "mode", g.name(r.I)+": "+strings.ToLower(k)+" counters", r, []string{"Add", "Remove"}) == 0 {

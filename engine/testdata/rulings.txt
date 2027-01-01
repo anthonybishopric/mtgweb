@@ -17932,3 +17932,48 @@ Misleading Signpost; do; me field Misleading Signpost
 Lae'zel's Acrobatics; me field Hill Giant; me hand Lae'zel's Acrobatics + Pacifism + Travel Preparations; do Pacifism > Hill Giant; do Travel Preparations > Hill Giant; do Lae'zel's Acrobatics; to end; me grave Pacifism; Hill Giant counters P1P1 0
 # Ribbit.
 Yargle and Multani; me field Yargle and Multani; Yargle and Multani is 18/6
+# It can untap itself.
+Seeker of Skybreak; me field Seeker of Skybreak; do Seeker of Skybreak: > Seeker of Skybreak; Seeker of Skybreak untapped
+# A land that is played or a land card with {X} doesn't matter; a card with {X} counts as 0.
+Starfield Shepherd; me lib Hangarback Walker; do Starfield Shepherd; me hand 1
+# Creatures that were declared count even if one is gone as it resolves, those that enter attacking don't.
+Legion's Landing; me field Legion's Landing + Hill Giant*2; attack; rich; cannot Adanto, the First Fort: {2}{W}
+Legion's Landing; me field Legion's Landing + Hill Giant*3; attack; rich; can Adanto, the First Fort: {2}{W}
+# A legendary land is not cast.
+Traxos, Scourge of Kroog; me field Traxos, Scourge of Kroog; me hand Urborg, Tomb of Yawgmoth; attack; do Urborg; Traxos, Scourge of Kroog tapped
+Traxos, Scourge of Kroog; me field Traxos, Scourge of Kroog; me hand Ornithopter; attack; do Ornithopter; Traxos, Scourge of Kroog untapped
+# The copy has the same X.
+Expansion; me hand Expansion + Volcanic Geyser; push Volcanic Geyser > 2 > Bob; do Expansion > Volcanic Geyser ~ No; foe life 16
+# One spell with one target triggers it once.
+Unsettled Mariner; me field Unsettled Mariner; foe hand Shock; foe field Mountain; poor; to foe main; foe do Shock > Unsettled Mariner; me field Unsettled Mariner
+# The seventh card has to come from its own trigger or be there by the next upkeep.
+Search for Azcanta; me field Search for Azcanta; me grave Shock*6; me hand Opt; do Opt; me field Search for Azcanta
+# It can't return itself.
+Doomed Necromancer; me field Doomed Necromancer; cannot Doomed Necromancer:
+# It doesn't matter whether the Frog is still there.
+Lilypad Village; poor; me field Lilypad Village; cannot Lilypad Village: {U}
+# It matters only whose graveyard it goes to.
+Viridian Revel; me field Viridian Revel; foe field Sol Ring; me hand Disenchant; do Disenchant > Sol Ring ~ Yes; me hand 1
+Viridian Revel; me field Viridian Revel + Sol Ring; me hand Disenchant; do Disenchant > Sol Ring ~ Yes; me hand 0
+# A copy of the Mimic is a Spirit too, and what the copied creature does as it enters happens.
+Mirrorhall Mimic; me field Elvish Visionary; do Mirrorhall Mimic ~ Yes ~ Elvish Visionary; Mirrorhall Mimic is 1/1; me hand 1
+# Both are returned if they go together.
+Journey to Eternity; me field Hill Giant; me hand Journey to Eternity + Murder; do Journey to Eternity > Hill Giant; do Murder > Hill Giant; me field Hill Giant; me field Journey to Eternity; rich; can Atzal, Cave of Eternity:
+# A permanent without a counter: nothing happens.
+Clockspinning; me field Hill Giant; do Clockspinning > No > Hill Giant; Hill Giant counters P1P1 0
+Clockspinning; me field Vivien Reid; do Clockspinning > No > Vivien Reid ~ Add; Vivien Reid counters LOYALTY 6
+Clockspinning; me field Vivien Reid; do Clockspinning > No > Vivien Reid ~ Remove; Vivien Reid counters LOYALTY 4
+Clockspinning; me field Triskelion; me hand Shock; do Clockspinning > No > Triskelion; Triskelion counters P1P1 0
+# The draw and the damage are one: nobody can empty the hand in between.
+Fevered Visions; me field Fevered Visions; foe hand Hill Giant*4; to foe end; pass; foe life 18
+Fevered Visions; me field Fevered Visions; foe hand Hill Giant; to foe end; pass; foe life 20
+# The abilities of one's own creatures can still target it, those of opponents not.
+Canopy Cover; me field Hill Giant; me hand Canopy Cover + Giant Growth; do Canopy Cover > Hill Giant; do Giant Growth > Hill Giant; Hill Giant is 6/6
+Canopy Cover; me field Hill Giant; foe hand Shock; do Canopy Cover > Hill Giant; to foe main; rich; cannot Shock > Hill Giant
+# Two kinds of affinity count twice.
+Sami, Wildcat Captain; poor; me field Sami, Wildcat Captain + Ornithopter*3; me hand Hill Giant; cannot Hill Giant
+# It is a token that is made although the Vampire is gone.
+Mavren Fein, Dusk Apostle; me field Mavren Fein, Dusk Apostle + Vampire Nighthawk; attack; me tokens 1
+# Extra damage from a bonus is not lasting.
+Maja, Bretagard Protector; me field Maja, Bretagard Protector + Grizzly Bears; me hand Shock + Murder; do Shock > Grizzly Bears; me field Grizzly Bears; do Murder > Maja; me field Grizzly Bears 0
+King of the Pride; me field King of the Pride + Savannah Lions; Savannah Lions is 4/2
