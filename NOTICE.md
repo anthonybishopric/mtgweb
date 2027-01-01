@@ -11,8 +11,11 @@ licensed, like Forge, under the GNU General Public License v3 (see `LICENSE`).
 - **Card scripts and world data** (`data/cards.txt.gz`, `data/world.json`), and
   the **sets, boosters and draft rankings** (`data/sets.json`), are generated from Forge commit `3b6f7dec` by `cmd/forge-import`.
 - **Sprites** are not in this repository, because their licenses do not allow
-  passing them on by themselves. The build fetches from Forge only those that
-  `data/art.json` clears, and puts them into the game (`cmd/sprites`). It lists
+  passing them on by themselves. The finished pictures are in a private repository,
+  from which the build of the live site downloads them. Without access to it, the build
+  fetches from Forge only those that `data/art.json` clears, and puts them into the
+  game (`cmd/sprites`). Where Forge's own picture is not cleared, another by the same
+  artists stands in: `data/art.json` has them under `extra` and `like`. It lists
   where each one is from, with the terms: pixel art by Aleksandr Makarov
   (IKnowKingRabbit), https://iknowkingrabbit.itch.io/, by Elthen,
   https://elthen.itch.io/, and by artists of https://opengameart.org, foremost

@@ -5,7 +5,10 @@ import (
 	"image"
 	"image/color"
 	"maps"
+	"net/http"
+	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -27,6 +30,7 @@ func TestList(t *testing.T) {
 	}
 	all := maps.Clone(l.Sheets)
 	maps.Copy(all, l.Tiles)
+	maps.Copy(all, l.Extra)
 	for n, s := range all {
 		if len(s.Packs) == 0 || len(s.Frames)+len(s.Cells) == 0 || len(s.Sum) != 64 {
 			t.Errorf("%s: %d packs, %d animations, sum %q", n, len(s.Packs), len(s.Frames), s.Sum)
@@ -36,6 +40,63 @@ func TestList(t *testing.T) {
 				t.Errorf("%s is from %s, of which not enough is known", n, p)
 			}
 		}
+	}
+}
+
+// What stands in for a picture has to be there, and nothing stands in for one that is.
+func TestStandIns(t *testing.T) {
+	b, err := os.ReadFile("../../data/art.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var l list
+	if err := json.Unmarshal(b, &l); err != nil {
+		t.Fatal(err)
+	}
+	for n := range l.Extra {
+		if _, ok := l.Sheets[n]; ok {
+			t.Errorf("%s has a picture of its own", n)
+		}
+	}
+	for n, like := range l.Like {
+		_, a := l.Sheets[like]
+		_, b := l.Extra[like]
+		_, c := l.Sheets[n]
+		_, d := l.Extra[n]
+		if !a && !b || c || d {
+			t.Errorf("%s is to look like %s", n, like)
+		}
+	}
+	if len(l.Art.Commit) != 40 || len(l.Art.Files) < 4 {
+		t.Errorf("the finished pictures are at %q, %d files", l.Art.Commit, len(l.Art.Files))
+	}
+}
+
+func TestDownload(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/o/r/abc/a.png" || r.Header.Get("Authorization") != "Bearer key" {
+			http.NotFound(w, r)
+			return
+		}
+		w.Write([]byte("picture"))
+	}))
+	defer srv.Close()
+	dir := filepath.Join(t.TempDir(), "art")
+	s := store{Repo: "o/r", Commit: "abc", Files: map[string]string{"a.png": sum([]byte("picture"))}}
+	if err := s.download(srv.URL, "key", dir); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(filepath.Join(dir, "a.png")); string(b) != "picture" {
+		t.Errorf("got %q", b)
+	}
+	for _, bad := range []map[string]string{{"a.png": sum(nil)}, {"../a.png": sum([]byte("picture"))}, {}} {
+		s.Files = bad
+		if s.download(srv.URL, "key", dir) == nil {
+			t.Errorf("%v was taken", bad)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(dir, "a.png")); err != nil {
+		t.Error("a failed download took the pictures away")
 	}
 }
 

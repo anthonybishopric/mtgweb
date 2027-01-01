@@ -16,6 +16,8 @@ To play from a phone on the same network, listen on every address with
 
 The build fetches the adventure's sprites from Forge, those of them that may be
 used (see `NOTICE.md`). Where there is none, or no connection, plain shapes stand in.
+The live site has a few more: with `ART_TOKEN`, a token that may read our private
+repository of finished pictures, the build downloads those, and fails if it can't.
 
 | Flag | Environment | |
 | --- | --- | --- |

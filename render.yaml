@@ -24,6 +24,8 @@ services:
       # Whoever signs in with Google as this address can open /admin.
       - key: ADMIN_EMAIL
         sync: false
+      - key: ART_TOKEN # may read the private repository with the sprites; the build uses it
+        sync: false
 
 databases:
   - name: mtgweb-db

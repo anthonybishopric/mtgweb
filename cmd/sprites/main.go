@@ -2,8 +2,14 @@
 // server contains when it is built. The pictures are not in this repository, because
 // their licenses do not allow them to be passed on by themselves (see NOTICE.md).
 //
-//	sprites                            fetches from Forge what data/art.json clears
-//	sprites -clear PACKS -forge FORGE  writes data/art.json anew
+//	sprites                            downloads the finished pictures, if ART_TOKEN may read our
+//	                                   private repository, or else fetches from Forge what
+//	                                   data/art.json clears
+//	sprites -packs PACKS               puts the finished pictures together, with those of our own
+//	                                   choice ("extra") from the packs
+//	sprites -pin COMMIT                notes in data/art.json which commit of the private
+//	                                   repository has the pictures that are in web/forge-art/
+//	sprites -clear PACKS -forge FORGE  writes what data/art.json clears anew
 //
 // Forge does not say where each picture is from. To clear one, it has to be found in
 // one of the packs that artists offer: PACKS holds a directory for each pack that
@@ -52,6 +58,9 @@ type list struct {
 	Packs  map[string]pack    `json:"packs"`
 	Sheets map[string]cleared `json:"sheets"`
 	Tiles  map[string]cleared `json:"tiles"` // what floors are made of, by the name of the picture
+	Extra  map[string]cleared `json:"extra"` // other pictures for sheets of Forge that are not cleared; the path is in the pack
+	Like   map[string]string  `json:"like"`  // the sheet that stands in for one that is not cleared
+	Art    store              `json:"art"`
 }
 
 type cleared struct {
@@ -74,6 +83,8 @@ func main() {
 	packs := flag.String("clear", "", "folder with the artists' packs: find out which pictures are theirs")
 	forge := flag.String("forge", "", "path to a Forge checkout, with -clear")
 	least := flag.Float64("share", 0.8, "with -clear, how much of a picture has to be the artist's; the licenses allow changes")
+	from := flag.String("packs", "", "folder with the artists' packs: put the finished pictures together")
+	commit := flag.String("pin", "", "commit of the private repository that has the pictures in web/forge-art")
 	flag.Parse()
 	const file = "data/art.json"
 	var l list
@@ -84,8 +95,14 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if *packs != "" {
-		if err := l.clear(*packs, *forge, *least); err != nil {
+	dir := filepath.Join("web", "forge-art")
+	if *packs != "" || *commit != "" {
+		if *packs != "" {
+			err = l.clear(*packs, *forge, *least)
+		} else {
+			err = l.Art.pin(*commit, dir)
+		}
+		if err != nil {
 			log.Fatal(err)
 		}
 		b, err := json.Marshal(l)
@@ -99,7 +116,14 @@ func main() {
 		}
 		return
 	}
-	if err := l.fetch(filepath.Join("web", "forge-art")); err != nil {
+	if token := os.Getenv("ART_TOKEN"); token != "" && *from == "" {
+		if err := l.Art.download("https://raw.githubusercontent.com", token, dir); err != nil {
+			log.Fatal(err)
+		}
+		log.Printf("sprites: %d files of %s", len(l.Art.Files), l.Art.Repo)
+		return
+	}
+	if err := l.fetch(dir, *from); err != nil {
 		log.Fatal(err)
 	}
 }
@@ -209,8 +233,9 @@ func (l *list) clear(packs, forge string, least float64) error {
 	return nil
 }
 
-// fetch gets the sheets from Forge and puts the cleared pictures, and nothing else, onto one sheet.
-func (l *list) fetch(dir string) error {
+// fetch gets the sheets from Forge, and the extra ones from the packs if there are
+// any, and puts the cleared pictures, and nothing else, onto one sheet.
+func (l *list) fetch(dir, packs string) error {
 	if err := os.RemoveAll(dir); err != nil { // nothing that is no longer cleared stays behind
 		return err
 	}
@@ -218,8 +243,12 @@ func (l *list) fetch(dir string) error {
 		m   image.Image
 		err error
 	}
-	names := make([]string, 0, len(l.Sheets))
-	for n := range l.Sheets {
+	sheets := maps.Clone(l.Sheets)
+	if packs != "" {
+		maps.Copy(sheets, l.Extra)
+	}
+	names := make([]string, 0, len(sheets))
+	for n := range sheets {
 		names = append(names, n)
 	}
 	slices.Sort(names)
@@ -229,7 +258,11 @@ func (l *list) fetch(dir string) error {
 	for range 8 {
 		wg.Go(func() {
 			for i := range next {
-				res[i].m, res[i].err = l.get(l.Sheets[names[i]])
+				if c, ok := l.Extra[names[i]]; ok && packs != "" {
+					res[i].m, res[i].err = c.local(packs)
+				} else {
+					res[i].m, res[i].err = l.get(l.Sheets[names[i]])
+				}
 			}
 		})
 	}
@@ -256,8 +289,8 @@ func (l *list) fetch(dir string) error {
 		}
 		s := sheet{Img: "sprites.png", Frames: frames{}}
 		at := map[[4]int][4]int{} // the same picture may stand in several animations
-		for _, a := range slices.Sorted(maps.Keys(l.Sheets[n].Frames)) {
-			for _, r := range l.Sheets[n].Frames[a] {
+		for _, a := range slices.Sorted(maps.Keys(sheets[n].Frames)) {
+			for _, r := range sheets[n].Frames[a] {
 				t, ok := at[r]
 				if !ok {
 					if x+r[2] > width {
@@ -272,6 +305,11 @@ func (l *list) fetch(dir string) error {
 			}
 		}
 		atlas[n] = s
+	}
+	for n, like := range l.Like {
+		if s, ok := atlas[like]; ok && atlas[n].Img == "" {
+			atlas[n] = s
+		}
 	}
 	if err := errors.Join(errs...); err != nil {
 		return fmt.Errorf("%d of %d sheets are missing: %w", len(errs), len(names), err)
@@ -312,7 +350,7 @@ func (l *list) get(c cleared) (image.Image, error) {
 	for try := range 3 {
 		time.Sleep(time.Duration(try) * 2 * time.Second)
 		var b []byte
-		if b, err = load("https://raw.githubusercontent.com/Card-Forge/forge/" + l.Forge + "/" + strings.ReplaceAll(c.Path, " ", "%20")); err != nil {
+		if b, err = load("https://raw.githubusercontent.com/Card-Forge/forge/"+l.Forge+"/"+strings.ReplaceAll(c.Path, " ", "%20"), ""); err != nil {
 			continue
 		}
 		if sum := sha256.Sum256(b); hex.EncodeToString(sum[:]) != c.Sum {
@@ -323,14 +361,14 @@ func (l *list) get(c cleared) (image.Image, error) {
 	return nil, err
 }
 
-func load(url string) ([]byte, error) {
-	res, err := client.Get(url)
+func fetchBody(req *http.Request) ([]byte, error) {
+	res, err := client.Do(req)
 	if err != nil {
 		return nil, err
 	}
 	defer res.Body.Close()
 	if res.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("%s: %s", url, res.Status)
+		return nil, fmt.Errorf("%s: %s", req.URL, res.Status)
 	}
 	return io.ReadAll(io.LimitReader(res.Body, 16<<20))
 }

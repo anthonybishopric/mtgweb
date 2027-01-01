@@ -187,6 +187,12 @@
    "url": "https://iknowkingrabbit.itch.io/has-starter-pack",
    "license": "Any project, with credit; not to be passed on by itself"
   },
+  "iknowkingrabbit__hasvania": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Heroic Asset Series: Vania",
+   "url": "https://iknowkingrabbit.itch.io/hasvania",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
   "iknowkingrabbit__heroic-building-pack": {
    "artist": "Aleksandr Makarov (IKnowKingRabbit)",
    "name": "Heroic Asset Series: Buildings Pack",
@@ -209,6 +215,18 @@
    "artist": "Aleksandr Makarov (IKnowKingRabbit)",
    "name": "Heroic Asset Series: Overworld",
    "url": "https://iknowkingrabbit.itch.io/heroic-overworld",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__las-alchemistlaboratory": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Legendary Asset Series: Alchemist Laboratory",
+   "url": "https://iknowkingrabbit.itch.io/las-alchemistlaboratory",
+   "license": "Any project, with credit; not to be passed on by itself"
+  },
+  "iknowkingrabbit__pangea": {
+   "artist": "Aleksandr Makarov (IKnowKingRabbit)",
+   "name": "Pangea",
+   "url": "https://iknowkingrabbit.itch.io/pangea",
    "license": "Any project, with credit; not to be passed on by itself"
   },
   "opengameart__buddha-statues-16x16": {
@@ -1876,6 +1894,422 @@
    "sha256": "255bc15d09a9845493484d394fdfb3a015d1ae2cb9ae2acd5748e3033fae50da",
    "packs": ["iknowkingrabbit__heroic-overworld"],
    "cells": [505,506,509,510]
+  }
+ },
+ "extra": {
+  "arcane_golem": {
+   "path": "Enemy/GolemAllFrames.png",
+   "sha256": "5fe969358b1786c5bcfb884e6ca76c52bab59aa0b790c1eb85139538df73f09a",
+   "packs": ["iknowkingrabbit__las-alchemistlaboratory"],
+   "frames": {
+    "Idle": [[4,178,40,35],[52,178,40,35],[100,178,40,35],[148,178,40,35]],
+    "Walk": [[196,178,40,35],[244,178,40,35],[292,178,40,35],[340,178,40,35]]
+   }
+  },
+  "archmage": {
+   "path": "NPC/AlchemistAllFrames.png",
+   "sha256": "69516e1078daaab98ef8f1ac0bd482359c3bd4734dfa2441b84881e66360de65",
+   "packs": ["iknowkingrabbit__las-alchemistlaboratory"],
+   "frames": {
+    "Idle": [[4,116,24,21],[36,116,24,21],[68,116,24,21],[100,116,24,21]],
+    "Walk": [[132,116,24,21],[164,116,24,21],[196,116,24,21],[228,116,24,21]]
+   }
+  },
+  "bandit": {
+   "path": "NPC/NPC.png",
+   "sha256": "64353ba7b356a5dd01a6907b2fc0b1c4f414f191ea8d43911fa49f1a0c4cbc7a",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[48,0,24,24]]
+   }
+  },
+  "barbarian": {
+   "path": "Pangea/Units/Militia.png",
+   "sha256": "ea5c03c4fa2ac68541001943d6b95cae11733b80d2d7926960ba32a4b4b6da79",
+   "packs": ["iknowkingrabbit__pangea"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "bloodiedskeleton": {
+   "path": "Enemies/BloodySkeletonSpriteSheet.png",
+   "sha256": "fb3e89ccf7ebb46cb272009ca509ebb8f0afca7136448f04680eea13b29b21bb",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]],
+    "Walk": [[96,24,24,24],[120,24,24,24],[144,24,24,24],[168,24,24,24]]
+   }
+  },
+  "blue_wiz2": {
+   "path": "NPC/ApprenticeAlchemistAllFrames.png",
+   "sha256": "8d733288fd895c10b37bdf5058f5107949a962a8ad6ce98a59359715c842db0f",
+   "packs": ["iknowkingrabbit__las-alchemistlaboratory"],
+   "frames": {
+    "Idle": [[4,116,24,21],[36,116,24,21],[68,116,24,21],[100,116,24,21]],
+    "Walk": [[132,116,24,21],[164,116,24,21],[196,116,24,21],[228,116,24,21]]
+   }
+  },
+  "caracal": {
+   "path": "NPC/CatsAllFrames.png",
+   "sha256": "95a4725584ed73492c59a03d47e5bca1e0073d8e654baf87ffc45bf755d513dd",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]],
+    "Walk": [[192,24,24,24],[216,24,24,24],[240,24,24,24],[264,24,24,24]]
+   }
+  },
+  "cat": {
+   "path": "NPC/CatsAllFrames.png",
+   "sha256": "95a4725584ed73492c59a03d47e5bca1e0073d8e654baf87ffc45bf755d513dd",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,72,24,24],[24,72,24,24],[48,72,24,24],[72,72,24,24]],
+    "Walk": [[192,72,24,24],[216,72,24,24],[240,72,24,24],[264,72,24,24]]
+   }
+  },
+  "cathar": {
+   "path": "Pangea/Units/Cavalry.png",
+   "sha256": "05bccbb72181b9c0db59571a2922a07771640755c4a68ae9a38bec1c306dc926",
+   "packs": ["iknowkingrabbit__pangea"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "challenger": {
+   "path": "Pangea/Units/Legion.png",
+   "sha256": "a1670fe01f08876e8c5b25cec18cc7f219a2529947d4a5f1596daebaf600271e",
+   "packs": ["iknowkingrabbit__pangea"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "chandra": {
+   "path": "NPC/NPC.png",
+   "sha256": "64353ba7b356a5dd01a6907b2fc0b1c4f414f191ea8d43911fa49f1a0c4cbc7a",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[72,0,24,24]]
+   }
+  },
+  "earthelemental": {
+   "path": "Enemies/DirtGolemSpriteSheet.png",
+   "sha256": "3d8aef1f8fd7142c4a16f757d8bd7432edb63bf979d0b2d31c6c6670a791a62b",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]],
+    "Walk": [[96,24,24,24],[120,24,24,24],[144,24,24,24],[168,24,24,24]]
+   }
+  },
+  "ghost_3": {
+   "path": "Enemies/GhostSpriteSheet.png",
+   "sha256": "cd11a37710b014ffb33b4ed763c9be30d7d612139da3f0fed8468d69856defd6",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]],
+    "Walk": [[96,24,24,24],[120,24,24,24],[144,24,24,24],[168,24,24,24]]
+   }
+  },
+  "goblin_bomber": {
+   "path": "Enemy/GremlinAllFrames.png",
+   "sha256": "3500aeeb7d9974b5125b71273c88c7cbbbadbb879b8f459b0bdc53040e5bc356",
+   "packs": ["iknowkingrabbit__las-alchemistlaboratory"],
+   "frames": {
+    "Idle": [[4,116,24,21],[36,116,24,21],[68,116,24,21],[100,116,24,21]],
+    "Walk": [[132,116,24,21],[164,116,24,21],[196,116,24,21],[228,116,24,21]]
+   }
+  },
+  "humanbard": {
+   "path": "NPC/NPC.png",
+   "sha256": "64353ba7b356a5dd01a6907b2fc0b1c4f414f191ea8d43911fa49f1a0c4cbc7a",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24]]
+   }
+  },
+  "jace": {
+   "path": "NPC/NPC.png",
+   "sha256": "64353ba7b356a5dd01a6907b2fc0b1c4f414f191ea8d43911fa49f1a0c4cbc7a",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,48,24,24]]
+   }
+  },
+  "merfolk": {
+   "path": "Enemies/MermanSpriteSheet.png",
+   "sha256": "bb1e37d07b2a38ab00d9debc04933d6c941638366fd48a4d2f0785a8b130781f",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]],
+    "Walk": [[96,24,24,24],[120,24,24,24],[144,24,24,24],[168,24,24,24]]
+   }
+  },
+  "mummy": {
+   "path": "Enemies/MummySpriteSheet.png",
+   "sha256": "0c051fcf5ec4d0f5b715570fddb993651a1bb5fa76f8534510346ff37c18d043",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]],
+    "Walk": [[96,24,24,24],[120,24,24,24],[144,24,24,24],[168,24,24,24]]
+   }
+  },
+  "paladin_large": {
+   "path": "Pangea/Units/Knight.png",
+   "sha256": "fc77e1721192f24d1b8da070f2695de6ae46b9608759b9871758001808a07f62",
+   "packs": ["iknowkingrabbit__pangea"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "pirate": {
+   "path": "Pangea/Units/Musketeer.png",
+   "sha256": "e4f51cf71b32076e21a3ebb85afa3554d7a014b11bdf9f7b7d13dacb8786a8df",
+   "packs": ["iknowkingrabbit__pangea"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "plant": {
+   "path": "Enemies/EvilFlowerSpriteSheet.png",
+   "sha256": "61ba668cd5a1c150df411103221febdce51691fb9230a7295b29d6597dac42dd",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]]
+   }
+  },
+  "priest": {
+   "path": "Pangea/Units/Settlers.png",
+   "sha256": "a788c154f0ff6abf422a685e928ff9ab343e1b8b232b463f58a463d1de6e929b",
+   "packs": ["iknowkingrabbit__pangea"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  },
+  "raven": {
+   "path": "Enemies/CrowSpriteSheet.png",
+   "sha256": "a948ca2d1d8292ae8b372a4b1ffcb73b2c3ca9f6c37efe07e7c34d96ea82aa75",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]],
+    "Walk": [[96,24,24,24],[120,24,24,24],[144,24,24,24],[168,24,24,24]]
+   }
+  },
+  "rogue": {
+   "path": "NPC/NPC.png",
+   "sha256": "64353ba7b356a5dd01a6907b2fc0b1c4f414f191ea8d43911fa49f1a0c4cbc7a",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[24,0,24,24]]
+   }
+  },
+  "shaman": {
+   "path": "NPC/NPC.png",
+   "sha256": "64353ba7b356a5dd01a6907b2fc0b1c4f414f191ea8d43911fa49f1a0c4cbc7a",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[72,24,24,24]]
+   }
+  },
+  "smallworm": {
+   "path": "Enemies/WormSpriteSheet.png",
+   "sha256": "e84a29f795246dddfd902085c7485445eee8789bd9123bccb9b1bc6d6691daf5",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]],
+    "Walk": [[96,24,24,24],[120,24,24,24],[144,24,24,24],[168,24,24,24]]
+   }
+  },
+  "unholyskull": {
+   "path": "Enemies/GhostHeadSpriteSheet.png",
+   "sha256": "79bdb42f8e2c45b51ebcab4da0063addb00b4ffdb1f7c4188d28a2be60f79b32",
+   "packs": ["iknowkingrabbit__hasvania"],
+   "frames": {
+    "Idle": [[0,24,24,24],[24,24,24,24],[48,24,24,24],[72,24,24,24]],
+    "Walk": [[96,24,24,24],[120,24,24,24],[144,24,24,24],[168,24,24,24]]
+   }
+  },
+  "warrior": {
+   "path": "Pangea/Units/Phalanx.png",
+   "sha256": "d672a05e0f9432f40295765404f8fd52b93330a0fa19b3a1b04d991907179f24",
+   "packs": ["iknowkingrabbit__pangea"],
+   "frames": {
+    "Idle": [[0,0,16,16],[16,0,16,16],[32,0,16,16],[48,0,16,16]],
+    "Walk": [[0,16,16,16],[16,16,16,16],[32,16,16,16],[48,16,16,16]]
+   }
+  }
+ },
+ "like": {
+  "abyssalbaron": "demon_5",
+  "adultgreendragon": "ancient",
+  "aerie_guard": "harpy_2",
+  "akroma": "angel_1",
+  "amonkhet_minotaur": "minotaurlarge",
+  "amphin_warrior": "merfolk",
+  "ancientsilverdragon": "ancient",
+  "angelwarrior": "angel_1",
+  "archfiend": "devil_2",
+  "archivist": "runescribe",
+  "artifactsoldier": "golem_3",
+  "ascendedtitan": "titan",
+  "banditarcher": "archer_2",
+  "banditleader": "swordsman_3",
+  "banditslingshot": "rogue",
+  "bandittorturer": "false_monk",
+  "bandittrapster": "rogue",
+  "basilisk": "basilisk_2",
+  "beholder": "eye",
+  "big_snake": "big_snake_2",
+  "black_wiz3": "black_wiz2",
+  "bonedragon": "dragon",
+  "cacodaemon": "demon_2",
+  "cleric": "white_wiz2",
+  "cleric_orzhov": "false_monk",
+  "cobradungeon": "snake_cobra",
+  "conjurer": "enchanter",
+  "copperhostbrutalizer": "golem_green",
+  "corrupted_bluewiz": "dimir_wiz",
+  "corrupted_cleric": "high_cultist",
+  "corrupted_greenwiz": "druid",
+  "dawnhart_witch": "flyingwitch",
+  "deathknightidle": "death_knight",
+  "demon_3": "demon_2",
+  "dinosaur_raptor": "ancient",
+  "djinn": "efreet_2",
+  "djinn_2": "efreet_2",
+  "dog": "fox",
+  "drake": "ancient_2",
+  "drossgladiator": "golem_black",
+  "drossgrimnarch": "zombie",
+  "dwarf_3": "dwarf_2",
+  "dwarf_4": "dwarf_m",
+  "dwarf_5": "dwarf_f",
+  "dwarf_6": "dwarf_m",
+  "dwarf_7": "dwarf_2",
+  "dwarf_8": "dwarf_m",
+  "dwarfpilot": "dwarf_f",
+  "faerie_dragon": "ancient",
+  "fallen_angel": "harpy",
+  "fanatic_priest": "high_cultist",
+  "firedragon": "dragon",
+  "firegiant": "cyclops",
+  "flesh_horror": "shardsoul_slayer",
+  "forestgiant": "cyclops",
+  "froghemoth": "frog",
+  "furnacegoblin": "goblin_2",
+  "furnacetormentor": "magmaelemental",
+  "garruk": "warden_2",
+  "geistmage": "dimir_wiz",
+  "genie": "efreet_2",
+  "ghalta": "ancient",
+  "ghoul": "ghoullarge",
+  "giant_slime": "ooze",
+  "giantfly": "dragonfly",
+  "gianttoad": "frog",
+  "gitaxianscientist": "esper_artificer",
+  "gitaxianunderling": "golem_blue",
+  "goblin_4": "goblin",
+  "goblinzombie": "goblin",
+  "godlytitan": "titan",
+  "gorgone": "gorgonen",
+  "graverevenant": "ghost",
+  "gravetitan": "titan",
+  "green_wiz1": "druid",
+  "green_wiz2": "druid",
+  "green_wiz3": "druid_2",
+  "griffin_2": "griffin",
+  "griselbrand": "demon_4",
+  "hellhound": "hellhound_2",
+  "hermitcrab": "crab",
+  "homarid": "crab",
+  "horsearabian": "cavalier_2",
+  "horseblack": "cavalier",
+  "hulkingbrute": "troll",
+  "iceelemental": "crystalelemental",
+  "iceelemental2": "crystalelemental",
+  "jackalwarrior": "fox",
+  "kavu": "ancient_2",
+  "king_large": "paladin_2",
+  "kiora": "merfolk",
+  "kobolddragoncaller": "ancient_2",
+  "korred": "satyr",
+  "krampus": "satyr_2",
+  "lathiss": "dragon",
+  "lightningelemental": "airelemental",
+  "lorthos": "octopus",
+  "maelstrom_angel": "angel_1",
+  "mageripper": "shardsoul_slayer",
+  "merfolk_lord": "merfolk",
+  "mermaid": "merfolk",
+  "mindflayer": "walkingbrain",
+  "mineguard": "swordsman",
+  "minotaur": "minotaurlarge",
+  "myr": "golem",
+  "naga": "dreamwalker",
+  "nagawarrior": "dreamwalker_2",
+  "nahiri": "swordsman",
+  "nakedmolerat": "brainmole",
+  "ogre_large": "troll",
+  "orc_brute": "battler",
+  "orc_hunter": "battler",
+  "orc_warrior": "battler",
+  "owl": "bat",
+  "peerlesssolar": "angel_1",
+  "pharaoh": "mummy",
+  "phyrexianangel": "angel_1",
+  "phyrexianduelist": "golem_4",
+  "pirate2": "pirate",
+  "pirate3": "pirate",
+  "pirate_captain": "pirate",
+  "pixie": "pixie_2",
+  "pixie_dimir": "pixie_2",
+  "prototype_blue": "golem_blue",
+  "prototype_green": "golem_green",
+  "pyromancer": "red_wiz2",
+  "rakdos_wiz": "corrupted_redwiz",
+  "red_wiz3": "red_wiz2",
+  "sandelemental": "golem_2",
+  "sandwurm2": "sandwurm",
+  "scorpion": "basilisk_2",
+  "scourgemaster": "demon_4",
+  "seraphim": "angel_1",
+  "shade": "ghost",
+  "simic_wiz": "blue_wiz2",
+  "slobad": "goblinking",
+  "sorin": "vampire_2",
+  "spider_black": "spider_purple",
+  "spider_cave": "spider_purple",
+  "stormtitan": "titan",
+  "swamptroll": "troll",
+  "teferi": "runescribe",
+  "tibalt": "devil_m",
+  "tiger": "lion",
+  "treant_large": "treant_2",
+  "undeadroamer": "zombie_2",
+  "vampire_4": "vampire_3",
+  "wanderinggiant": "cyclops",
+  "wasp": "dragonfly",
+  "waterelemental": "crystalelemental",
+  "waterelemental_3": "crystalelemental",
+  "white_wiz3": "white_wiz2",
+  "wolf": "hellhound_2",
+  "wolfcub": "fox",
+  "wraith": "ghost",
+  "wurm": "sandwurm",
+  "zedru": "satyr"
+ },
+ "art": {
+  "repo": "anthonybishopric/mtgweb-art",
+  "commit": "4719f53b3bc331afb8e3552a524af50569aaa012",
+  "files": {
+   "atlas.json": "c251538d14563e3fe1c50104ad26b5da015ebfe7aedacb48f3abca69f03f82b3",
+   "sprites.png": "841db7c648d5340c1a682bc68c123f0b33b919711a47c413e0ce9907f58e4c59",
+   "tiles.json": "77954a80061c7a8842cc20e4d3f19ebd11a44155fd02153bc465ebcbcc6b1b6d",
+   "tiles.png": "4228f150cffd2b044881bed76e7d86c5abd08a42bbf00ef70def67050b80bb5b"
   }
  }
 }
