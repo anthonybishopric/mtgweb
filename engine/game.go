@@ -96,6 +96,7 @@ type Game struct {
 	mixed    map[int]string  // which cards these were before a library was shuffled in this step
 	now      *Item           // what is resolving
 	owed     *Item           // what is asking for a cost as it resolves
+	owedAt   int             // and which part of it
 	before   map[int]*Last   // what leaves together, as it was before any of it did
 	arrivals *[]Event        // what enters together, while it does
 	asking   *rctx           // the part of a spell or ability that is being chosen for or carried out
@@ -1434,6 +1435,7 @@ func (g *Game) aimable(p, id int, a *Ability, it *Item) bool {
 		}
 		return n >= g.amount(rc, a.P.or("MinCharmNum", a.P.or("CharmNum", "1")))
 	}
+	self := a.Kind == "SP" && g.S.Cards[id].Zone != StackZone // it will not be where it is now
 	for ; a != nil; a = a.Sub {
 		if a.P.has("ValidTgts") {
 			need := a.P.or("TargetMin", "1")
@@ -1447,8 +1449,14 @@ func (g *Game) aimable(p, id int, a *Ability, it *Item) bool {
 				if !g.targetableX(p, id, a, c, need) {
 					return false
 				}
-			} else if ts, n := g.legalTargets(rc, a), g.amount(rc, need); len(ts) < n || n > 1 && !fit(g.together(rc, a), nil, ts, n) {
-				return false
+			} else {
+				ts, n := g.legalTargets(rc, a), g.amount(rc, need)
+				if self {
+					ts = slices.DeleteFunc(slices.Clone(ts), func(r Ref) bool { return r.K == "c" && r.I == id })
+				}
+				if len(ts) < n || n > 1 && !fit(g.together(rc, a), nil, ts, n) {
+					return false
+				}
 			}
 		}
 	}

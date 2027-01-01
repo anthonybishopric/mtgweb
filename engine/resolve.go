@@ -167,7 +167,7 @@ func (g *Game) resolveTop() {
 	}
 	if len(it.Parts) > 0 && it.Kind == "trigger" {
 		if a := d.Ability(it.Parts[0].Key); a.Kind == "AB" && a.P.has("Cost") && a.P["Cost"] != "0" {
-			g.owed = &it
+			g.owed, g.owedAt = &it, 0
 			prompt := d.Name + ": " + payText(a.P["Cost"]) + "?"
 			var ok bool
 			var paid []Ref
@@ -343,12 +343,12 @@ func (g *Game) runParts(it *Item, from int) {
 				}
 				return s
 			})
-			for _, r := range g.defined(rc, a.P.or("UnlessPayer", ternary(a.API == "Counter", "TargetedController", "You"))) {
+			for _, r := range g.defined(rc, a.P.or("UnlessPayer", "TargetedController")) {
 				if r.K == "p" && !paid {
 					if _, isVar := g.rcDef(rc).SVars[u]; isVar || u == "X" {
 						u = fmt.Sprint(g.amount(rc, u))
 					}
-					g.owed = it
+					g.owed, g.owedAt = it, i
 					ok, gave := g.offer(r.I, it.Src.I, u, g.name(it.Src.I)+": "+payText(u)+"?")
 					g.owed = nil
 					if paid = ok; len(gave) > 0 {

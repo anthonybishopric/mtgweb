@@ -1151,7 +1151,7 @@ func (p CostPart) power() int {
 func (g *Game) payer(p, src int) *rctx {
 	rc := &rctx{src: g.ref(src), you: p}
 	if it := g.owed; it != nil && it.Src.I == src {
-		rc.it = it
+		rc.it, rc.part = it, g.owedAt
 	}
 	return rc
 }

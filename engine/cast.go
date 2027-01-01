@@ -323,9 +323,9 @@ func (g *Game) ways(p, id int) (out []way) {
 			face(1, d.Alt)
 		}
 	}
-	if normal {
+	if normal || c.Zone == Graveyard && mine {
 		g.eachStaticOn("AlternativeCost", p, id, d, func(l *live) {
-			if g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidPlayer", PlayerRef(p)) && g.about(l, "Activator", PlayerRef(p)) &&
+			if (normal || l.P["EffectZone"] == "Graveyard") && g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidPlayer", PlayerRef(p)) && g.about(l, "Activator", PlayerRef(p)) &&
 				(!l.P.has("ValidSA") || g.actOK(l.P["ValidSA"], act{id: id, d: d, kind: "Spell", by: p}, &l.rc)) {
 				out = append(out, way{How: "alt:" + l.Def.Key + "|" + l.Key})
 			}
