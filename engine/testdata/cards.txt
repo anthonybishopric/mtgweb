@@ -5811,3 +5811,118 @@ Worzel, the Protector; do; do [0]; me tokens 1
 Worzel, the Protector; me lib Plains; do; do −1 ~ Plains; me hand Plains
 Deadly Plot; foe field Hill Giant; do > Destroy > Hill Giant; foe grave Hill Giant
 Deadly Plot; me grave Withered Wretch; do > eturn > Withered; me field Withered Wretch; Withered Wretch tapped
+Glittermonger; me field Glittermonger; do {T}; me field Treasure Token
+Akki War Paint; me field Hill Giant; do > Hill Giant; Hill Giant is 5/4
+The Black Arrow; foe field Ancestor Dragon; do ~ Ancestor; foe grave Ancestor Dragon
+The Black Arrow; me field The Black Arrow + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/4; Hill Giant has Reach
+Desperate Bloodseeker; do ~ Bob; foe lib 13
+Sage of Lat-Nam; me field Sage of Lat-Nam + Sol Ring; do {T}, ~ Sol Ring; me hand 1; me grave Sol Ring
+Prodigious Growth; me field Hill Giant; do > Hill Giant; Hill Giant is 10/10; Hill Giant has Trample
+Thor, Guardian of Midgard; me field Thor, Guardian of Midgard; me hand Shock; me lib Forest; do Shock > Bob ~ Yes; me exile Forest; do Forest; me field Forest
+Zeriam, Golden Wind; me field Zeriam, Golden Wind; attack; Griffin Token is 2/2
+Saber-Tooth Moose-Lion; me lib Forest; do Forestcycling ~ Forest; me hand Forest
+Runed Stalactite; me field Runed Stalactite + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/4; Hill Giant is Goblin
+Hunted Wumpus; foe hand Hill Giant; do ~ Hill Giant; foe field Hill Giant
+Void Snare; foe field Sol Ring; do > Sol Ring; foe hand Sol Ring
+Viv Vision, Teen Synthezoid; me field Viv Vision, Teen Synthezoid; do {7}; Viv Vision, Teen Synthezoid is 4/4; attack; me hand 1
+Viv Vision, Teen Synthezoid; me field Viv Vision, Teen Synthezoid; attack; me hand 0
+Darksteel Pendant; me field Darksteel Pendant; me hand Demolish; me lib Shock; do {1} ~ Shock; do Demolish > Darksteel Pendant; me field Darksteel Pendant
+Cabaretti Ascendancy; me field Cabaretti Ascendancy; me lib Forest + Hill Giant; to foe main; to main ~ Hill Giant; me hand Hill Giant; me hand 2
+Extract; foe lib Forest; do > Bob ~ Forest; foe exile Forest
+Chittering Skitterling; me field Chittering Skitterling + Sol Ring; cannot acrifice
+Spirit of the Hunt; me field Bolt Hound + Primal Witchstalker; do; Primal Witchstalker is 2/4; Bolt Hound is 2/2; Spirit of the Hunt is 3/3
+Gargoyle Castle; me field Gargoyle Castle; do {5}; Gargoyle Token is 3/4; Gargoyle Token has Flying
+Imaryll, Elfhame Elite; me field Imaryll, Elfhame Elite + Llanowar Elves; attack; foe life 15
+Stingerquill Charm; do > damage > Bob; foe life 17
+Stingerquill Charm; do > Cadet; Cadet is 2/2; Cadet has Haste
+Driven; me field Hill Giant; do; Hill Giant has Trample; attack; me hand 1
+Gastal Thrillroller; do; Gastal Thrillroller is Creature; attack; foe life 16
+Gastal Thrillroller; me grave Gastal Thrillroller; me hand Shock; do {2} ~ Shock; me field Gastal Thrillroller; Gastal Thrillroller counters FINALITY 1
+Kellan, Daring Traveler; me field Kellan, Daring Traveler; me lib Grizzly Bears; attack; me hand Grizzly Bears
+Sage Owl; me lib Shock + Forest; me hand Sage Owl + Divination; do Sage Owl ~ Forest ~ Shock; do Divination; me hand Forest; me hand Shock
+Knucklebone Witch; me field Knucklebone Witch + Goblin Piker; me hand Murder; do Murder > Goblin Piker ~ Yes; Knucklebone Witch is 2/2
+Kruphix's Insight; me lib Bad Moon + Shock + Raised by Wolves; do ~ Bad Moon ~ Raised; me hand 2; me grave Shock
+Knotvine Mystic; poor; me field Knotvine Mystic + Forest; do {1}; me pool WRG
+Biblioplex Assistant; me grave Shock; do ~ Shock; me grave 0; me lib 16
+Gruul Locket; me field Gruul Locket; do acrifice; me hand 2; me grave Gruul Locket
+Sea Scryer; poor; me field Sea Scryer + Forest; do {1}; me pool U
+Atog; me field Atog + Sol Ring; do acrifice ~ Sol Ring; Atog is 3/4
+Soratami Savant; poor; me field Soratami Savant + Forest*3; foe field Island*3; foe hand Divination; to foe main; foe push Divination; wait; do {3} > Divination ~ Forest; foe grave Divination; foe hand 1; me hand Forest
+Mouser Foundry; me hand Mouser Foundry; foe field Hill Giant; do Mouser; me tokens 1; do {4}{R} > Hill Giant; me tokens 2; foe grave Hill Giant
+Search for Dagger; me commander Okoye, Mighty and Adored; me field Search for Dagger; me lib Uril, the Miststalker; do Okoye ~ Uril; me hand Uril, the Miststalker
+Escape from Orthanc; me field Hill Giant; do > Hill Giant; Hill Giant is 4/6; Hill Giant has Flying
+Omen of the Sun; do; me tokens 2; me life 22; do {2}; me grave Omen of the Sun
+Gift of Fangs; me field Desperate Bloodseeker; do > Desperate; Desperate Bloodseeker is 4/4
+Gift of Fangs; foe field Hill Giant; do > Hill Giant; Hill Giant is 1/1
+Hulk, Brutal Brawler; me field Hulk, Brutal Brawler + Hill Giant; attack; foe life 12
+Nurturing Pixie; me field Hill Giant; do ~ Hill Giant; me hand Hill Giant; Nurturing Pixie is 2/2
+Nurturing Pixie; do; Nurturing Pixie is 1/1
+Shuri, the Black Panther; me field Shuri, the Black Panther + Sol Ring*6; attack; me hand 1; foe life 16; me life 24
+Shuri, the Black Panther; me field Shuri, the Black Panther + Sol Ring*3; attack; me hand 1; foe life 18
+Shuri, the Black Panther; me field Shuri, the Black Panther + Sol Ring*2; attack; me hand 0
+Rolling Stones; me field Rolling Stones + Floriferous Vinewall + Geist of the Archives; attack; Floriferous Vinewall tapped; Geist of the Archives untapped
+Granite Grip; me field Hill Giant + Mountain*3; do > Hill Giant; Hill Giant is 6/3
+Sarkhan's Resolve; me field Hill Giant; do > +3/+3 > Hill Giant; Hill Giant is 6/6
+Sarkhan's Resolve; foe field Serra Angel; do > Destroy > Serra; foe grave Serra Angel
+Commune with Spirits; me lib Forest; do ~ Forest; me hand Forest; me lib 15
+Tidal Terror; me field Tidal Terror + Wall of Stone*2; foe field Siege Mastodon; attack ~ Yes ~ Wall of Stone ~ Wall of Stone; foe life 15; Wall of Stone tapped
+Volshe Tideturner; poor; me field Volshe Tideturner; me hand Opt; do Opt; me grave Opt
+Vermin Gorger; me field Vermin Gorger + Hill Giant; do {T}, ~ Hill Giant; foe life 18; me life 22
+Jewel-Eyed Cobra; me field Jewel-Eyed Cobra; me hand Murder; do Murder > Jewel; me field Treasure Token
+Susurian Dirgecraft; foe field Hill Giant; do; foe grave Hill Giant
+Honor the Fallen; me grave Hill Giant + Shock; foe grave Grizzly Bears; do; me life 22; me exile Hill Giant; foe exile Grizzly Bears; me grave Shock
+Boil; foe field Island*2 + Forest; do; foe grave Island 2; foe field Forest
+Unstoppable Ash; me field Ironclad Slayer; do ~ Ironclad; me exile Ironclad Slayer
+Unstoppable Ash; me field Unstoppable Ash; foe field Hill Giant; clash; foe life 18; Unstoppable Ash is 5/10
+Brawler's Plate; me field Brawler's Plate + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/5; Hill Giant has Trample
+Carrion Cruiser; me lib Hill Giant + Shock; do ~ Hill Giant; me hand Hill Giant; me grave Shock
+Whispers of the Muse; do > Yes; me hand 2; me hand Whispers of the Muse
+Whispers of the Muse; do > No; me hand 1; me grave Whispers of the Muse
+Reclamation Specialist; me field Reclamation Specialist + Ornithopter; do {1} ~ Ornithopter; me hand 1; me grave Ornithopter
+Yuriko, Hope from the Shadows; me grave Shock*2; foe field Hill Giant; do ~ -X ~ Hill Giant; Hill Giant is 1/3
+Yuriko, Hope from the Shadows; me lib Shock*2; do ~ urveil ~ Shock ~ Shock; me grave Shock 2
+Potion of Healing; do; me hand 1
+Potion of Healing; me field Potion of Healing; do {W}; me life 23; me grave Potion of Healing
+Michelangelo, On the Scene; me field Forest*3; me hand Michelangelo, On the Scene + Murder; do Michelangelo; Michelangelo, On the Scene is 5/5; do Murder > Michelangelo; me hand Michelangelo, On the Scene
+Quicksilver, Speedster; me field Quicksilver, Speedster; me hand Hill Giant; attack; foe life 14; to foe main; rich; wait; do Hill Giant; me field Hill Giant
+Quicksilver, Speedster; me field Quicksilver, Speedster; me hand Hill Giant; to foe main; rich; wait; cannot Hill Giant
+Final Payment; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant; me life 15
+Final Payment; me field Bad Moon; foe field Hill Giant; do > acrifice > Hill Giant ~ Bad Moon; foe grave Hill Giant; me life 20; me grave Bad Moon
+Immolating Souleater; me field Immolating Souleater; do {R; Immolating Souleater is 2/1
+Sleep-Cursed Faerie; do; Sleep-Cursed Faerie tapped; Sleep-Cursed Faerie counters STUN 3; do {1}{U}; Sleep-Cursed Faerie counters STUN 2; Sleep-Cursed Faerie tapped
+Systems Override; foe field Hill Giant; do > Hill Giant; me field Hill Giant; attack; foe life 17; to end; to foe upkeep; foe field Hill Giant
+Systems Override; foe field Susurian Dirgecraft; do > Susurian; Susurian Dirgecraft counters CHARGE 10; to end; to foe upkeep; Susurian Dirgecraft counters CHARGE 0
+Resplendent Mentor; me field Resplendent Mentor; do {T}; me life 21
+Old Fat Spider Can't See Me; me field Hill Giant; do ~ Hill Giant; Hill Giant has Hexproof
+Maeve, Insidious Singer; me field Maeve, Insidious Singer; foe field Hill Giant; do {2} > Hill Giant; Hill Giant has Goaded
+Living Phone; me field Living Phone; me lib Grizzly Bears; me hand Murder; do Murder > Living ~ Grizzly; me hand Grizzly Bears
+Flourishing Hunter; me field Siege Mastodon + Hill Giant; do; me life 25
+Sokka and Suki; me field Bonesplitter; do ~ Bonesplitter; Sokka and Suki is 5/3
+Sokka and Suki; me field Sokka and Suki; me hand Bonesplitter; do Bonesplitter; me tokens 1; Ally Token is 1/1
+Invasion of Kaladesh; do; Thopter Token is 1/1
+Pestilent Cauldron; me field Pestilent Cauldron; me hand Shock; do iscard ~ Shock; Pest Token is 1/1
+Pestilent Cauldron; me field Pestilent Cauldron; me hand Chaplain's Blessing; do Chaplain; do {1}; foe lib 10
+Pestilent Cauldron; me field Pestilent Cauldron; foe grave Shock*4; do {4} > Shock > Shock > Shock > Shock; foe exile Shock 4; me hand 1
+Raven Clan War-Axe; me field Raven Clan War-Axe + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/3; Hill Giant has Trample
+Lotleth Troll; me field Lotleth Troll; me hand Hill Giant + Murder; do iscard ~ Hill Giant; Lotleth Troll is 3/2; do {B}; do Murder > Lotleth; me field Lotleth Troll; Lotleth Troll tapped
+Imperious Mindbreaker; me field Hill Giant; do ~ Hill Giant; attack; foe lib 12
+Simic Locket; me field Simic Locket; do acrifice; me hand 2
+Pollenbright Wings; me field Hill Giant; do > Hill Giant; Hill Giant has Flying; attack; me tokens 3
+Howl from Beyond; me field Hill Giant; do > 3 > Hill Giant; Hill Giant is 6/3
+Kraven's Last Hunt; me lib Hill Giant; foe field Siege Mastodon; do ~ Siege; Siege Mastodon damage 3; me lib 11
+Ancient Runes; me field Ancient Runes + Sol Ring; foe field Sol Ring*2; to foe main; foe life 18; to main; me life 19
+Thornbow Archer; me field Thornbow Archer; attack; foe life 18
+Thornbow Archer; me field Thornbow Archer; foe field Llanowar Elves; attack; foe life 19
+Reclusive Taxidermist; me field Reclusive Taxidermist; me grave Hill Giant*4; Reclusive Taxidermist is 4/4
+Flying Octobot; me field Flying Octobot; me hand Madame Hydra + Machinesmith Automaton; do Madame; Flying Octobot is 2/2; do Machinesmith; Flying Octobot is 2/2
+Repentance; foe field Hill Giant + Craw Wurm; do > Craw Wurm; foe grave Craw Wurm
+Selesnya Locket; me field Selesnya Locket; do acrifice; me hand 2
+Mirri, Cat Warrior; me field Mirri, Cat Warrior; foe field Forest + Siege Mastodon; attack; foe life 18; Mirri, Cat Warrior untapped
+Hunted Lammasu; do ~ Bob; foe tokens 1; Horror Token is 4/4
+Strangle; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Spider-Man, To the Rescue; me field Hill Giant; do ~ Yes ~ Hill Giant; Hill Giant has Indestructible; Spider-Man, To the Rescue tapped
+Human Torch; me field Human Torch; me hand Shock; do Shock > Bob; to combat; Human Torch has Flying; Human Torch has Double Strike
+Weed Strangle; foe field Hill Giant; me lib Craw Wurm; do > Hill Giant; foe grave Hill Giant; me life 23
+Xande, Dark Mage; me field Xande, Dark Mage; me grave Shock + Sol Ring + Forest; Xande, Dark Mage is 5/5
+Sneaky Snacker; me grave Sneaky Snacker; me hand Divination*2; do Divination; me grave Sneaky Snacker; do Divination; me field Sneaky Snacker; Sneaky Snacker tapped
+Infirmary Healer; do; do Stream > 3 > Ann; me life 23
