@@ -889,7 +889,7 @@ func (g *Game) replacements(e *Event, used map[string]bool) (out []foundRepl) {
 		if used[key] {
 			return
 		}
-		if r.P.is("Prevent") && g.unpreventable(e) {
+		if prevents(r) && !r.P.is("AlwaysReplace") && g.unpreventable(e) {
 			return
 		}
 		if g.eventOK(replaceEvents[r.Event].spec, r.P, &rc, e) && g.presentOK(&rc, r.P) {
@@ -1021,6 +1021,11 @@ func (g *Game) replace(e *Event) bool {
 			e.upd = true
 		}
 		if r.Body != nil {
+			real, sure := e, prevents(r.Repl) && g.unpreventable(e)
+			if sure { // the damage is dealt, but what else the effect does happens as well (rule 615.12)
+				x := *e
+				e = &x
+			}
 			c := &g.S.Cards[r.rc.src.I]
 			it := Item{Kind: "replace", X: c.X, Cast: c.Cast}
 			if r.l != nil {
@@ -1041,6 +1046,10 @@ func (g *Game) replace(e *Event) bool {
 			}
 			g.runParts(&it, 0)
 			g.busy = was
+			if sure {
+				e = real
+				continue
+			}
 			if !e.upd && r.P["ReplacementResult"] != "Updated" {
 				return false
 			}
@@ -1050,6 +1059,9 @@ func (g *Game) replace(e *Event) bool {
 		}
 	}
 }
+
+// prevents reports whether a replacement effect is one that prevents damage.
+func prevents(r *Repl) bool { return r.P.is("Prevent") || r.P.is("PreventionEffect") }
 
 // towards is the next of the effects to apply. Of several that have damage dealt to
 // something else, whoever would be dealt it chooses the one that decides.

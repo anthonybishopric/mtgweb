@@ -15059,3 +15059,82 @@ Hunt the Hunter; me field Grizzly Bears; foe field Elvish Warrior + Hill Giant; 
 Battlefield Medic; me field Battlefield Medic + Hill Giant + Cabal Archon; me hand Shock; do {T} > Hill; do Shock > Hill; Hill Giant damage 0
 Persecute; foe hand Shock*2 + Forest; do > Bob ~ red; foe hand 1; foe grave Shock 2
 Enthralling Hold; me field Icy Manipulator; foe field Hill Giant; cannot Enthralling > Hill; do Icy Manipulator: > Hill; do Enthralling > Hill; me field Hill Giant
+Kessig Malcontents; me field Elite Vanguard; do ~ Bob; foe life 18
+Dark Supplicant; me field Dark Supplicant + Cabal Archon*3; me lib Scion of Darkness; do {T} ~ Cabal ~ Cabal ~ Cabal ~ Scion; me field Scion of Darkness; me grave Cabal Archon 3
+Rallying Roar; me field Hill Giant; attack; do; Hill Giant is 4/4; Hill Giant untapped
+Inventor's Goggles; me field Inventor's Goggles; me hand Kenku Artificer; do Kenku ~ Yes; Kenku Artificer is 2/3
+Serum-Core Chimera; me field Serum-Core Chimera; foe field Hill Giant; me hand Shock*4; do Shock > Bob; do Shock > Bob; do Shock > Bob; Serum-Core Chimera counters OIL 3; do Serum-Core Chimera: ~ Yes ~ Shock ~ Hill; foe grave Hill Giant
+Unstable Footing; me field Plated Pegasus; me hand Unstable Footing + Shock; do Unstable > No; do Shock > Bob; foe life 18
+Unstable Footing; do > Yes > Bob; foe life 15
+Gate Smasher; me field Gate Smasher + Siege Mastodon + Hill Giant; do Equip > Siege; Siege Mastodon is 6/5; Siege Mastodon has Trample; do Equip > Hill; Hill Giant is 3/3
+Might of the Old Ways; me field Hill Giant + Soul Warden + Grizzly Bears; do > Hill; Hill Giant is 5/5; me hand 1
+Might of the Old Ways; me field Hill Giant + Soul Warden; do > Hill; Hill Giant is 5/5; me hand 0
+Choking Vines; cannot Choking
+Tower Above; me field Hill Giant; foe field Ogre Resister; do > Hill; Hill Giant is 7/7; attack ~ Ogre; foe grave Ogre Resister; foe life 16
+Desperate Futurescribe; me field Desperate Futurescribe + Hill Giant; attack ~ Hill; foe life 13; to foe main; Hill Giant is 3/3
+Desperate Futurescribe; me field Desperate Futurescribe + Hill Giant; me hand Opt; do Opt; attack ~ Hill; Hill Giant counters P1P1 1
+Exploding Borders; me field Mountain; me lib Forest; do > Bob ~ Forest; me field Forest; foe life 18
+Leave in the Dust; foe field Hill Giant; do > Hill; foe hand Hill Giant; me hand 1
+Firefist Adept; me field Fugitive Wizard; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears
+Brothers Yamazaki; me field Brothers Yamazaki*2; Brothers Yamazaki is 4/3; attack; foe life 12
+Indestructible Aura; me field Hill Giant; me hand Indestructible Aura + Shock; do Indestructible > Hill; do Shock > Hill; Hill Giant damage 0
+Hail of Arrows; cannot Hail > 1 > Hill
+Aether Storm; me field Aether Storm; me hand Hill Giant; cannot Hill; do Pay; me life 16; me grave Aether Storm; do Hill; me field Hill Giant
+Sentinel of the Pearl Trident; me field Gilded Lotus; do ~ Yes ~ Gilded; me exile Gilded Lotus; to end; me field Gilded Lotus
+Gwyndala, the Progeny; do; me tokens 1; Gwyndala, the Progeny is 2/2
+Cease-Fire; me hand Cease-Fire + Hill Giant; do Cease > Ann; cannot Hill; me hand 2
+Shinechaser; me field Shinechaser + Bonesplitter; Shinechaser is 2/2
+Shinechaser; me field Shinechaser + Bonesplitter + Glorious Anthem; Shinechaser is 4/4
+Soltari Lancer; me field Soltari Lancer; foe field Hill Giant; Soltari Lancer lacks First Strike; attack; foe life 18
+Foul-Tongue Invocation; foe field Hill Giant; me field Shivan Dragon; do > Bob; foe grave Hill Giant; me life 24
+Foul-Tongue Invocation; foe field Hill Giant; do > Bob; foe grave Hill Giant; me life 20
+Picard, Leading by Example; me field Picard, Leading by Example + Hill Giant; do {1} > Hill; Hill Giant is 5/5
+Slow Motion; foe field Hill Giant; do > Hill; to foe main; foe grave Hill Giant; me hand Slow Motion
+Rhystic Deluge; me field Rhystic Deluge; foe field Hill Giant; do {U} > Hill ~ No; Hill Giant tapped
+Messenger Hawk; me field Messenger Hawk; me hand Divination; Messenger Hawk is 1/2; do Divination; Messenger Hawk is 3/2
+Messenger Hawk; do; me tokens 1; Clue Token is Clue
+Q, Your Illustrious Host; me field Q, Your Illustrious Host + Spellstutter Sprite*3; me lib Shock + Forest; do Tap ~ Bob ~ Shock ~ Sprite ~ Sprite ~ Sprite; me exile Forest; foe life 18
+Polis Crusher; me field Polis Crusher; foe field Glorious Anthem; do {4}{R}{G}; Polis Crusher is 7/7; attack ~ Glorious; foe life 13; foe grave Glorious Anthem
+Grip of Desolation; foe field Hill Giant + Forest; do > Hill > Forest; foe exile Hill Giant; foe exile Forest
+Reckless Amplimancer; me field Reckless Amplimancer; do {4}{G}; Reckless Amplimancer is 4/4; do {4}{G}; Reckless Amplimancer is 8/8
+Samite Elder; me field Samite Elder + Hill Giant + Lightning Angel; me hand Shock; do {T} > Lightning; cannot Shock > Hill
+Duskmourn's Domination; foe field Serra Angel; do > Serra; me field Serra Angel; Serra Angel is 1/4; Serra Angel lacks Flying
+Novice Knight; me field Novice Knight; attack; foe life 20
+Novice Knight; me field Novice Knight + Bonesplitter; do Equip > Novice; attack; foe life 16
+Void; foe field Hill Giant + Gilded Lotus + Grizzly Bears; foe hand Craw Wurm + Centaur Courser; do > Bob ~ 4; foe grave Hill Giant; foe field Grizzly Bears; foe hand 2
+Void; foe field Grizzly Bears; foe hand Divination + Divination + Shock; do > Bob ~ 3; foe grave Divination 2; foe field Grizzly Bears; foe hand Shock
+Tribble Cluster; me field Tribble Cluster; me hand Murder; attack; Tribble Cluster is 2/2; do Murder > Tribble; me tokens 2
+Spara's Adjudicators; foe field Hill Giant; do ~ Hill; to foe main; attack; me life 20
+Spara's Adjudicators; me field Mountain; do Spara's Adjudicators: > Mountain; can Mountain: Add {W}/{U}/{G}; do Spara; me field Spara's Adjudicators
+Expel the Unworthy; foe field Craw Wurm + Grizzly Bears; do > Yes > Craw; foe exile Craw Wurm; foe life 26
+Expel the Unworthy; foe field Craw Wurm + Grizzly Bears; cannot Expel > No > Craw; do > No > Grizzly; foe exile Grizzly Bears; foe life 22
+Nantuko Mentor; me field Nantuko Mentor + Hill Giant; do {2}{G} > Hill; Hill Giant is 6/6
+Boilerbilges Ripper; me field Soul Warden; do ~ Yes ~ Soul ~ Bob; me grave Soul Warden; foe life 18
+Drakestown Forgotten; me grave Hill Giant*2; foe grave Hill Giant*2; foe field Soul Warden; do; Drakestown Forgotten is 4/4; do {2}{B} > Soul; foe grave Soul Warden; Drakestown Forgotten is 3/3
+Kes, Evolving Telepath; me field Kes, Evolving Telepath; to end; me hand 1; Kes, Evolving Telepath counters TIME 1
+Iwamori of the Open Fist; foe hand Isamaru, Hound of Konda + Hill Giant; do ~ Isamaru; foe field Isamaru, Hound of Konda; foe hand 1
+Last Breath; foe field Grizzly Bears + Hill Giant; cannot Last > Hill; do > Grizzly; foe exile Grizzly Bears; foe life 24
+Descent into Madness; me field Descent into Madness + Hill Giant; foe field Craw Wurm; to foe main; to main ~ Hill ~ Craw; Descent into Madness counters DESPAIR 1; me exile Hill Giant; foe exile Craw Wurm
+Ray of Frost; foe field Shivan Dragon; do > Shivan; Shivan Dragon tapped; Shivan Dragon lacks Flying; to foe main; Shivan Dragon tapped
+Ray of Frost; foe field Serra Angel; do > Serra; Serra Angel untapped; Serra Angel has Flying
+Thought Gorger; me hand Thought Gorger + Shock*2 + Murder; do Thought; Thought Gorger is 5/5; me hand 0; me grave Murder
+Tenured Oilcaster; me field Tenured Oilcaster; foe grave Shock*7; attack; foe grave Darksteel Relic; me grave Darksteel Relic; foe life 15
+Elderwood Scion; poor; me field Elderwood Scion + Forest; me hand Giant Growth + Rancor; do Giant Growth > Elderwood; Elderwood Scion is 7/7
+Elderwood Scion; poor; foe field Elderwood Scion; me field Swamp*5; me hand Murder + Holy Strength; do Murder > Elderwood; foe grave Elderwood Scion; cannot Swamp
+Rushing River; me field Forest; foe field Hill Giant + Craw Wurm; do > Yes > Hill & Craw ~ Forest; foe hand 2; me grave Forest
+Rushing River; foe field Hill Giant + Craw Wurm; do > Hill; foe hand 1
+Spreading Algae; foe field Swamp; me field Icy Manipulator; do > Swamp; do Icy Manipulator: > Swamp; foe grave Swamp; me hand Spreading Algae
+Bond of Passion; foe field Hill Giant; do > Hill > Bob; foe life 18; attack; foe life 15
+Torture; foe field Hill Giant; do > Hill; do {1}{B}; Hill Giant is 2/2
+Vineshaper Mystic; me field Merfolk Looter; do ~ Merfolk ~ Vineshaper; Merfolk Looter is 2/2; Vineshaper Mystic is 2/4
+Eradicate; foe field Hill Giant; foe hand Hill Giant; foe grave Hill Giant; foe lib Hill Giant; do > Hill ~ Hill ~ Hill ~ Hill; foe exile Hill Giant 4
+Magus of the Mind; me field Magus of the Mind; me lib Shock*17; me hand Lava Dart; do {U}; me lib 31
+Danitha, Spear of Agony; me field Danitha, Spear of Agony; me hand Shock*2; do Shock > Bob; Danitha, Spear of Agony is 3/3; do Shock > Ann; Danitha, Spear of Agony is 3/3
+Nature's Wrath; me field Nature's Wrath; me hand Merfolk Looter; do Merfolk; me grave Merfolk Looter
+Living Lore; me grave Lava Axe; do ~ Lava; Living Lore is 5/5; me exile Lava Axe
+Geralf's Masterpiece; me field Geralf's Masterpiece; me hand Shock*2; Geralf's Masterpiece is 5/5
+Geralf's Masterpiece; me grave Geralf's Masterpiece; me hand Shock*3; do {3}{U} ~ Shock; me field Geralf's Masterpiece; Geralf's Masterpiece tapped; me grave Shock 3
+Nightcreep; me field Hill Giant + Forest; do; Hill Giant is black; Forest is Swamp
+Phantom Nishoba; me hand Phantom Nishoba + Unstable Footing + Shock*2; do Phantom; do Shock > Phantom; Phantom Nishoba is 6/6; Phantom Nishoba damage 0; do Unstable > No; do Shock > Phantom; Phantom Nishoba is 5/5; Phantom Nishoba damage 2
+Phantom Centaur; me hand Phantom Centaur + Unstable Footing + Shock; do Phantom; Phantom Centaur is 5/3; do Unstable > No; do Shock > Phantom; me grave Phantom Centaur
+Probe; do > No; me hand 1

@@ -1831,6 +1831,9 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 			continue
 		}
 		rc := &rctx{src: it.Src, you: it.Ctrl, it: it, part: len(it.Parts) - 1}
+		if a.P["Condition"] == "Kicked" && !conditions["Kicked"](g, rc) {
+			continue
+		}
 		g.asking = rc
 		lo, hi := g.amount(rc, a.P.or("TargetMin", "1")), g.amount(rc, a.P.or("TargetMax", "1"))
 		cand := g.legalTargets(rc, a)
