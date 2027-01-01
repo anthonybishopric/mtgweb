@@ -156,6 +156,9 @@ func (g *Game) Chars(id int) *Chars {
 	}
 	if g.S.Cards[id].Zone != Battlefield {
 		if d := g.def(id); len(d.sizes) > 0 && !g.sized[id] {
+			if id >= len(g.ch) { // made since
+				g.recompute()
+			}
 			g.size(id, d)
 		} else if !g.off[id] {
 			return d.elsewhere()

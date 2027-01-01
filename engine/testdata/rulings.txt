@@ -12197,3 +12197,76 @@ Shackles of Treachery; foe field Hill Giant; do > Hill; attack; foe life 17; to 
 Center Soul; me field Hill Giant; me hand Center Soul + Shock; do > Hill ~ red; cannot Shock > Hill; me exile Center Soul
 Incite Rebellion; me field Hill Giant; foe field Hill Giant + Craw Wurm*2; do; me life 19; foe life 17; foe grave Hill Giant; Hill Giant damage 1; Craw Wurm damage 3
 Wild Nacatl; me field Wild Nacatl + Mountain + Plains; Wild Nacatl is 3/3
+Vulturous Zombie; me field Vulturous Zombie; foe field Hill Giant; me hand Murder; do Murder > Hill; Vulturous Zombie is 4/4
+Goblin Champion; me field Hill Giant; do; Goblin Champion has Haste
+Goblin Champion; me field Goblin Champion; attack; foe life 19
+Form of the Dragon; me field Form of the Dragon; foe field Hill Giant + Wind Drake; to end; me life 5; to foe main; attack; me life 3; to main ~ Bob; foe life 15; me life 5
+Covetous Elegy; me field Hill Giant*3; foe field Hill Giant*3; do ~ Hill ~ Hill; me field Hill Giant 2; foe field Hill Giant 2; me tokens 2
+Cloud of Darkness; me grave Hill Giant + Forest + Shock; foe field Craw Wurm; do ~ Craw; Craw Wurm is 4/2
+Become the Pilot; foe field Hill Giant + Craw Wurm; do > Hill; me field Hill Giant; Hill Giant is 5/5
+Tentative Connection; poor; me field Mountain + Nighthowl Pursuer; foe field Hill Giant; do > Hill; attack; foe life 16
+Welding Sparks; me field Ornithopter; foe field Siege Mastodon; do > Siege; Siege Mastodon damage 4
+Sudden Demise; foe field Hill Giant + Craw Wurm; do > 3 ~ red; foe grave Hill Giant; Craw Wurm damage 0
+Griffin Guide; me field Hill Giant; me hand Griffin Guide + Murder; do Griffin > Hill; Hill Giant is 5/5; do Murder > Hill; me tokens 1
+Safewright Cavalry; me field Safewright Cavalry + Llanowar Elves; do {5} > Llanowar; Llanowar Elves is 3/3
+Mark of Asylum; me field Mark of Asylum + Soul Warden; me hand Shock; do Shock > Soul; me field Soul Warden
+Battle of Frost and Fire; foe field Grizzly Bears + Hill Giant; do; foe grave Grizzly Bears; foe field Hill Giant; to foe main; to main; to foe main; to main; me grave Battle of Frost and Fire
+Battle of Frost and Fire; me hand Battle of Frost and Fire + Gilded Lotus; do; to foe main; to main; to foe main; to main; rich; do Gilded ~ Darksteel; me grave Darksteel Relic
+Radiant Strike; foe field Gilded Lotus; do > Gilded; foe grave Gilded Lotus; me life 23
+Vindictive Triumph; foe field Grizzly Bears; do > Grizzly; me field Grizzly Bears; Grizzly Bears tapped; to end; foe exile Grizzly Bears
+Vindictive Triumph; foe field Craw Wurm; do > Craw; foe exile Craw Wurm; me field Craw Wurm 0
+Sandbender Scavengers; me field Sandbender Scavengers + Dross Hopper + Soul Warden; me hand Murder; do Sacrifice ~ Soul; Sandbender Scavengers is 2/2; do Murder > Sandbender ~ Yes ~ Soul; me field Soul Warden; me exile Sandbender Scavengers
+Battle-Scarred Goblin; me field Battle-Scarred Goblin; foe field Soul Warden; clash; foe grave Soul Warden; me field Battle-Scarred Goblin
+Wildfire Eternal; me field Wildfire Eternal; foe field Hill Giant; clash; foe life 16
+Wildfire Eternal; me field Wildfire Eternal; me hand Shock; attack ~ Shock ~ Bob; foe life 17
+Waker of the Wilds; me field Waker of the Wilds + Forest; do {X}{G}{G} > 3 > Forest; Forest is 3/3; Forest has Haste
+Archwing Dragon; do; attack; foe life 16; to end; me hand Archwing Dragon
+Midnight Oil; do; Midnight Oil counters HOUR 7; to foe main; to main; me hand 2; Midnight Oil counters HOUR 5
+Expose the Culprit; me hand Expose the Culprit + Timebender; do Timebender (face down); do Expose > up > Face; Timebender is 1/1
+Skyship Plunderer; me field Skyship Plunderer + Hill Giant; me hand Burst of Strength; do Burst > Hill; attack ~ Hill; Hill Giant is 5/5
+Adanto Vanguard; me field Adanto Vanguard; attack; Adanto Vanguard is 1/1; foe life 17; do Pay 4; me life 16; Adanto Vanguard has Indestructible
+Rakdos the Defiler; me field Rakdos the Defiler + Forest*3; foe field Island*5; attack ~ Forest ~ Forest ~ Island ~ Island ~ Island; me field Forest; me grave Forest 2; foe grave Island 3
+Spelljack; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; foe exile Hill Giant; to main; do Hill; me field Hill Giant
+Congregation Gryff; me field Congregation Gryff + Hill Giant; do Saddle ~ Hill; attack; foe life 18; me life 22; Congregation Gryff is 2/5
+Aetherborn Marauder; me field Hill Giant; me hand Aetherborn Marauder + Burst of Strength; do Burst > Hill; do Aetherborn ~ 1 ~ Hill; Aetherborn Marauder is 3/3; Hill Giant is 3/3
+Provoke; me field Hill Giant; foe field Craw Wurm; do > Craw; me hand 1; attack; foe life 20; me grave Hill Giant
+Light of the Legion; me field Light of the Legion + Elite Vanguard; me hand Murder; attack ~ Elite; Elite Vanguard is 3/2; do Murder > Light; Elite Vanguard is 4/3
+Nahiri's Warcrafting; foe field Hill Giant; me lib Shock + Forest; do > Hill ~ Shock; foe grave Hill Giant; me exile Shock; do Shock > Bob; foe life 18; me lib 16
+Armored Kincaller; do; me life 20
+Armored Kincaller; me hand Armored Kincaller*2; do ~ Armored ~ Yes; me life 23
+Dimir Strandcatcher; me field Dimir Strandcatcher; me lib Shock; attack ~ Shock; me grave Shock; foe life 17; to end; me hand 0
+Neheb, the Worthy; me field Neheb, the Worthy; me hand Shock; foe hand Forest; Neheb, the Worthy is 4/2; attack; foe life 16; me hand 0; foe hand 0
+Nylea's Presence; poor; me field Forest + Forest*2; do > Forest; me hand 1; Forest is Swamp; Forest is Plains
+Counterlash; me hand Counterlash + Craw Wurm; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Counterlash > Hill ~ Craw; foe grave Hill Giant; me field Craw Wurm
+Underworld Sentinel; me field Underworld Sentinel; me grave Hill Giant; me hand Murder; attack ~ Hill; me exile Hill Giant; do Murder > Underworld; me field Hill Giant
+Arni Brokenbrow; me field Arni Brokenbrow + Craw Wurm; attack; rich; do {1} ~ Yes; Arni Brokenbrow is 7/3
+Heir of the Wilds; me field Heir of the Wilds + Craw Wurm; attack; Heir of the Wilds is 3/3; foe life 11
+Riverwise Augur; do ~ Darksteel ~ Darksteel; me hand 1; me lib 14
+Knight of Doves; me field Knight of Doves + Seal of Primordium; foe field Bonesplitter; do Sacrifice > Bonesplitter; me tokens 1
+True Love's Kiss; foe field Bonesplitter; do > Bonesplitter; foe exile Bonesplitter; me hand 1
+Benalish Sleeper; me field Soul Warden; foe field Hill Giant; do > Yes ~ Soul ~ Hill; me grave Soul Warden; foe grave Hill Giant; me field Benalish Sleeper
+Neyam Shai Murad; me field Neyam Shai Murad; me grave Craw Wurm; foe grave Forest; attack ~ Forest ~ Yes ~ Craw; foe hand Forest; me field Craw Wurm
+Mirror of Fate; me field Mirror of Fate; me exile Shock 0; do {T}; me lib 0
+Fiery Encore; foe field Hill Giant; me hand Fiery Encore + Craw Wurm; do ~ Craw ~ Hill; foe grave Hill Giant; me hand 1
+Savage Swipe; me field Grizzly Bears; foe field Hill Giant; do > Grizzly > Hill; foe grave Hill Giant; Grizzly Bears is 4/4; me field Grizzly Bears
+Mistmeadow Skulk; me field Mistmeadow Skulk; me hand Murder + Shock; cannot Murder > Mistmeadow; do Shock > Mistmeadow; me grave Mistmeadow Skulk
+Garrulous Sycophant; me field Garrulous Sycophant; foe field Craw Wurm; me hand Feast of Succession; do Feast; me field Garrulous Sycophant 0
+Garrulous Sycophant; me hand Feast of Succession + Garrulous Sycophant; do Feast; do Garrulous; to end; foe life 19; me life 21
+Prismatic Geoscope; do; Prismatic Geoscope tapped
+Q, Stacking the Deck; me lib Shock + Forest; me hand Q, Stacking the Deck; do; me lib 16
+Captain Ripley Vance; me field Captain Ripley Vance; me hand Shock*3; do Shock > Bob; do Shock > Bob; do Shock > Bob ~ Bob; Captain Ripley Vance is 4/3; foe life 10
+Reweave; me field Hill Giant; me lib Craw Wurm + Shock; do > Hill; me grave Hill Giant; me field Craw Wurm
+Extractor Demon; me field Extractor Demon + Soul Warden; me hand Murder; do Murder > Soul ~ Bob ~ Yes; foe grave Darksteel Relic 2
+Aether Shockwave; foe field Hill Giant + Drogskol Captain; do > Spirits; Drogskol Captain tapped; Hill Giant untapped
+Aether Shockwave; foe field Hill Giant + Drogskol Captain; do > non-Spirit; Drogskol Captain untapped; Hill Giant tapped
+Brood of Cockroaches; me field Brood of Cockroaches; me hand Murder; do Murder > Brood; me grave Brood of Cockroaches; to end; me hand Brood of Cockroaches; me life 19
+Izzet Staticaster; me field Izzet Staticaster; foe field Soul Warden*3 + Grizzly Bears; do {T} > Soul; foe grave Soul Warden 3; Grizzly Bears damage 0
+Larceny; me field Larceny + Hill Giant*2; foe hand Shock*3; attack; foe hand 1
+Courageous Goblin; me field Courageous Goblin + Craw Wurm; attack; Courageous Goblin is 3/2; Courageous Goblin has Menace; foe life 11
+Nihiloor; me field Hill Giant; foe field Grizzly Bears; do ~ Hill ~ Grizzly; me field Grizzly Bears; Hill Giant tapped
+Second Wind; me field Hill Giant; foe field Craw Wurm; do > Craw; do {T}: Tap; Craw Wurm tapped
+Nahiri, the Unforgiving; me field Nahiri, the Unforgiving; me hand Forest; do Discard ~ Forest; me hand 1; me grave Forest; Nahiri, the Unforgiving counters LOYALTY 6
+Nahiri, the Unforgiving; me field Nahiri, the Unforgiving; me grave Hill Giant; do [0] > Hill; me tokens 1; me exile Hill Giant; attack; foe life 17; to end; me tokens 0
+Angel of the Dawn; me field Hill Giant; do; Hill Giant is 4/4; Hill Giant has Vigilance
+Resourceful Return; me grave Hill Giant; me field Ornithopter; do > Hill; me hand 2
+Boon Satyr; me field Hill Giant; me hand Boon Satyr + Murder; do (bestow ~ Hill; Hill Giant is 7/5; do Murder > Hill; Boon Satyr is 4/2

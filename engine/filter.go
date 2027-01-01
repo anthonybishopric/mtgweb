@@ -81,6 +81,7 @@ func compileReferred(s, who string) *Filter {
 	}
 	f.alts = []cardAlt{{func(g *Game, id int, rc *rctx) bool {
 		return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool {
+			r = g.asCard(r)
 			as := *rc
 			as.def, as.src = g.rcDef(rc), r
 			return r.K == "c" && in.card(g, id, &as)
@@ -438,8 +439,10 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 			}
 			return func(g *Game, id int, rc *rctx) bool {
 				x := ternary(w == "OwnedBy ", g.S.Cards[id].Owner, g.lookCtrl(id, rc))
-				return slices.ContainsFunc(who(g, rc), func(r Ref) bool {
-					return r == PlayerRef(x) || r.K == "c" && g.ctrlLast(r) == x // "that player or that planeswalker's controller"
+				rs := who(g, rc)
+				player := slices.ContainsFunc(rs, func(r Ref) bool { return r.K == "p" })
+				return slices.ContainsFunc(rs, func(r Ref) bool {
+					return r == PlayerRef(x) || r.K == "c" && !player && g.ctrlLast(r) == x // "that player or that planeswalker's controller"
 				})
 			}, nil
 		}

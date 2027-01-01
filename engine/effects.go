@@ -3536,11 +3536,15 @@ func (g *Game) left(r Ref) *Item {
 }
 
 // gone keeps what leaves the stack without resolving, for whatever it set off
-// and is still to come, such as an ability that copies it.
+// and is still to come, such as an ability that copies it, or for what does
+// more than countering it.
 func (g *Game) gone(it Item) {
 	s := g.S
 	about := func(x Item) bool { return x.Trig != nil && x.Trig.Item == it.ID }
-	if slices.ContainsFunc(s.Stack, about) || slices.ContainsFunc(s.Waiting, about) || g.now != nil && about(*g.now) {
+	aimed := func(x Item) bool { // what countered it has more to say about it
+		return slices.ContainsFunc(x.Parts, func(p Part) bool { return slices.Contains(p.Targets, Ref{K: "s", I: it.ID}) })
+	}
+	if slices.ContainsFunc(s.Stack, about) || slices.ContainsFunc(s.Waiting, about) || g.now != nil && (about(*g.now) || aimed(*g.now)) {
 		if it.Kind == "spell" {
 			it.MV = g.CMC(it.Src.I)
 			c := &s.Cards[it.Src.I]
