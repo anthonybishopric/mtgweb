@@ -8232,3 +8232,120 @@ Graviton, Fundamental Force; me field Graviton, Fundamental Force + Hill Giant; 
 Eel-Hounds; me field Eel-Hounds + Hill Giant; attack ~ Hill Giant; foe life 11; Hill Giant has Trample
 Painwracker Oni; me field Painwracker Oni; to foe main; to main; me grave Painwracker Oni
 Torch Breath; poor; me field Mountain*2; foe field Mist Raven; do > 3 > Mist; foe grave Mist Raven
+Vine Gecko; poor; me field Vine Gecko + Mountain*4; me hand Burst Lightning; do Burst > Yes > Bob; foe life 16; Vine Gecko is 3/3
+Burdened Stoneback; do; Burdened Stoneback is 2/2; do {1}{W} > Burdened; Burdened Stoneback is 3/3; Burdened Stoneback has Indestructible
+Malevolent Chandelier; me field Malevolent Chandelier; foe grave Shock; do {2} > Shock; foe grave Shock 0; foe lib 16
+Initiate's Companion; me field Initiate's Companion; attack ~ Initiate; foe life 17; Initiate's Companion untapped
+Thunderbolt; do > player > Bob; foe life 17
+Thunderbolt; foe field Serra Angel; do > flying > Serra; foe grave Serra Angel
+Dragoon's Wyvern; do; me tokens 1
+Blind with Anger; foe field Hill Giant; do > Hill Giant; me field Hill Giant; attack; foe life 17; to foe main; foe field Hill Giant
+Hopeful Vigil; me lib Shock*2; do; me tokens 1; do {2}{W} ~ Shock; me grave Hopeful Vigil
+Diamond Faerie; poor; me field Diamond Faerie + Snow-Covered Forest*2 + Hill Giant; do {1}; Diamond Faerie is 4/4; Hill Giant is 3/3
+Bringer of the Red Dawn; me field Bringer of the Red Dawn; foe field Hill Giant; to foe main; to main ~ Hill Giant ~ Yes; me field Hill Giant; Hill Giant has Haste
+Dismissive Pyromancer; me field Dismissive Pyromancer; me hand Shock; do {R} ~ Shock; me hand 1; me grave Shock
+Dismissive Pyromancer; me field Dismissive Pyromancer; foe field Hill Giant; do {2}{R} > Hill Giant; foe grave Hill Giant
+HYDRA Troopers; do; me tokens 0; me lib 13
+HYDRA Troopers; me grave Hill Giant*2; do; me tokens 1; Villain Token tapped
+Blood Price; me lib Shock*2 + Forest*2; do ~ Shock ~ Shock; me hand Shock 2; me life 18; me lib 17
+Seismic Wave; foe field Llanowar Elves + Ornithopter; do > Bob > Bob; foe life 18; foe grave Llanowar Elves; foe field Ornithopter
+Mindleech Ghoul; me field Hill Giant; foe hand Shock; do ~ Hill Giant ~ Shock; foe exile Shock; me grave Hill Giant
+Esquire of the King; me field Esquire of the King + Hill Giant; do {4}{W}; Hill Giant is 4/4
+Esquire of the King; poor; me field Esquire of the King + Xira Arien + Plains*3; do {4}{W}; Xira Arien is 2/3
+Ragefire Hellkite; me field Ragefire Hellkite + Llanowar Elves; attack ~ Llanowar; foe life 10; me grave Llanowar Elves
+Spitting Spider; me field Spitting Spider + Forest; foe field Serra Angel + Mist Raven; do acrifice ~ Forest; Serra Angel damage 1; me grave Forest
+Stuffed Bear; me field Stuffed Bear; do {2}; Stuffed Bear is 4/4; Stuffed Bear is green; to foe main; Stuffed Bear is Artifact
+Stromgald Cabal; me field Stromgald Cabal; foe hand Serra Angel; to foe main; rich; foe push Serra; wait; do {T} > Serra; foe grave Serra Angel; me life 19
+Tidal Visionary; me field Tidal Visionary + Hill Giant; do {T} > Hill Giant ~ blue; Hill Giant is blue
+Primal Whisperer; me field Primal Whisperer; me hand Fathom Seer; do Fathom Seer (face down); Primal Whisperer is 4/4
+Mysterious Tome; me field Mysterious Tome; do {2}; me hand 1
+Ritual of Restoration; me grave Sol Ring; do > Sol Ring; me hand Sol Ring
+Latulla's Orders; me field Hill Giant; foe field Sol Ring; do > Hill Giant; attack ~ Sol Ring ~ Yes; foe grave Sol Ring; foe life 17
+Black Panther, Vanguard; me field Black Panther, Vanguard; me hand Hero in Training; do Hero ~ Create; me tokens 1
+Black Panther, Vanguard; me field Black Panther, Vanguard; me hand Hero in Training; do Hero ~ +1/+1; Hero in Training is 3/3
+Ondu Knotmaster; me field Ondu Knotmaster + Hill Giant; me hand Burst of Strength + Murder; do Burst > Hill Giant; do Murder > Hill Giant; Ondu Knotmaster is 4/4
+Crushing Vines; foe field Serra Angel; do > flying > Serra; foe grave Serra Angel
+Crushing Vines; foe field Sol Ring; do > artifact > Sol Ring; foe grave Sol Ring
+Scarab Feast; foe grave Shock + Forest; do Scarab Feast > Shock > Forest; foe exile Shock; foe exile Forest
+Scarab Feast; do Cycling; me hand 1
+Surly Farrier; me field Surly Farrier + Hill Giant; do {T} > Hill Giant; Hill Giant is 4/4; Hill Giant has Vigilance
+Hibernation; me field Grizzly Bears; foe field Llanowar Elves + Hill Giant; do; me hand Grizzly Bears; foe hand Llanowar Elves; foe field Hill Giant
+Wandering Musicians; me field Wandering Musicians + Hill Giant; attack; foe life 13
+Dominion Supervisor; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; Hill Giant has Trample; Dominion Supervisor lacks Trample
+Discordant Piper; me field Discordant Piper; me hand Shock; do Shock > Discordant; me tokens 1
+Black Widow, Daring Operative; me lib Hill Giant*3; do; me grave Hill Giant 3; to foe main; to main; attack; foe life 14
+Cloud Cover; me field Cloud Cover + Hill Giant; foe hand Shock; to foe main; rich; foe do Shock > Hill Giant ~ Yes; me hand Hill Giant
+Flashfreeze; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant; foe grave Hill Giant
+Odric's Outrider; me field Odric's Outrider + Hill Giant; me hand Murder; do Murder > Hill Giant ~ Odric; Odric's Outrider is 3/5
+Starling, Aerial Ally; me field Hill Giant; do ~ Hill Giant; Hill Giant has Flying
+Valor of the Worthy; me field Hill Giant; me hand Valor of the Worthy + Recoil; do Valor > Hill Giant; Hill Giant is 4/4; do Recoil > Hill Giant ~ Hill Giant; me tokens 1
+Dragonbroods' Relic; poor; me field Dragonbroods' Relic + Hill Giant; do Dragonbroods ~ blue ~ Hill Giant; me pool U; Hill Giant tapped
+Dragonbroods' Relic; me field Dragonbroods' Relic; do {3} ~ Bob; foe life 17; me field Reliquary Dragon
+Furnace Host Charger; do Furnace Host Charger; attack; foe life 15
+Fathom Seer; me field Island*2; do Fathom Seer (face down); do Turn ~ Island ~ Island; me hand 4; Fathom Seer is 1/3
+Gamma Grotesque; me field Gamma Grotesque + Hill Giant; me hand Burst of Strength; do Burst > Hill Giant; do {4}; Gamma Grotesque is 6/6; me hand 2
+Cenn's Heir; me field Cenn's Heir + Goldmeadow Harrier*2; attack; Cenn's Heir is 3/3
+Foundry Helix; me field Sol Ring; do > Bob ~ Sol Ring; foe life 16; me life 24
+Foundry Helix; me field Forest; do > Bob ~ Forest; foe life 16; me life 20
+Goblin Soothsayer; me field Goblin Soothsayer + Hill Giant; do {R} ~ Goblin; Hill Giant is 4/4; me grave Goblin Soothsayer
+Sparksmith; me field Sparksmith + Goblin Settler; foe field Siege Mastodon; do {T} > Siege; Siege Mastodon damage 2; me life 18
+Rimefur Reindeer; me field Rimefur Reindeer; me hand Bad Moon; foe field Hill Giant; do Bad Moon ~ Hill Giant; Hill Giant tapped
+Seal of Strength; me field Seal of Strength + Hill Giant; do acrifice > Hill Giant; Hill Giant is 6/6
+Mind Harness; foe field Hill Giant + Serra Angel; cannot > Serra; do > Hill Giant; me field Hill Giant
+Eternal Warrior; me field Hill Giant; do > Hill Giant; Hill Giant has Vigilance
+Prismatic Boon; me field Hill Giant*2; me hand Prismatic Boon + Shock; do Prismatic > 2 > Hill Giant & Hill Giant ~ red; cannot Shock > Hill Giant
+Earth Tremor; me field Forest*3; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Tideshaper Mystic; me field Tideshaper Mystic + Forest; do {T} > Forest ~ Island; Forest is Island
+Invasion of Xerex; foe field Hill Giant; do ~ Bob ~ Hill Giant; foe hand Hill Giant
+Invader Parasite; foe field Forest; foe hand Forest; do ~ Forest; foe exile Forest; to foe main; foe do Forest; foe life 18
+Carrion Locust; foe grave Hill Giant; do ~ Hill Giant; foe exile Hill Giant; foe life 19
+Ant-Man's Army; do ~ Treasure; me field Treasure Token
+Cabal Conditioning; me field Grizzly Bears; me hand Cabal Conditioning + Shock*3; foe hand Shock*3; do > Bob; foe hand 1; me hand 3
+Vampire Sovereign; do ~ Bob; foe life 17; me life 23
+Thrashing Wumpus; me field Thrashing Wumpus; foe field Llanowar Elves; do {B}; foe grave Llanowar Elves; me life 19; foe life 19; Thrashing Wumpus damage 1
+Tragic Banshee; foe field Hill Giant; do ~ Hill Giant; Hill Giant is 2/2
+Tragic Banshee; me field Llanowar Elves; me hand Shock + Tragic Banshee; foe field Craw Wurm; do Shock > Llanowar; do Tragic ~ Craw; foe grave Craw Wurm
+Goblin Settler; foe field Forest; do ~ Forest; foe grave Forest
+Halls of Mist; me field Halls of Mist + Hill Giant + Forest*3; to foe main; to main ~ Yes; attack; foe life 17; to foe main; to main ~ Yes; me field Halls of Mist; attack; foe life 17
+Paladin's Shield; me field Hill Giant; do ~ Hill Giant; Hill Giant is 3/5
+Tidewater Minion; me field Tidewater Minion; do {4}; Tidewater Minion lacks Defender; attack; foe life 16
+Tidewater Minion; me field Tidewater Minion + Forest; do Forest; do {T}: Untap > Forest; Forest untapped
+Mistform Warchief; poor; me field Mistform Warchief + Forest*3; me hand Hill Giant + Impossible Man; do {T} ~ Giant; Mistform Warchief is Giant; cannot Hill Giant
+Mistform Warchief; poor; me field Mistform Warchief + Mountain*3; me hand Hill Giant; do {T} ~ Giant; do Hill Giant; me field Hill Giant
+Phantatog; me field Phantatog + Bad Moon; me hand Shock; do iscard ~ Shock; Phantatog is 2/3; do acrifice ~ Bad Moon; Phantatog is 3/4
+Slumbering Cerberus; me field Slumbering Cerberus; attack; to foe main; to main; Slumbering Cerberus tapped
+Slumbering Cerberus; me field Slumbering Cerberus + Hill Giant; me hand Murder; attack; rich; do Murder > Hill Giant; to end; to foe upkeep; Slumbering Cerberus untapped
+Festerleech; me field Festerleech; do {1}{B}; Festerleech is 3/3; cannot {1}{B}; attack; me lib 13; foe life 17
+Supply; do Supply > 3; me tokens 3
+Chain of Plasma; do > Bob ~ No; foe life 17
+Chain of Plasma; foe hand Shock; do > Bob ~ Shock ~ Yes ~ Ann; foe life 17; me life 17
+Goblin Marshal; do; me tokens 2
+Goblin Marshal; me field Goblin Marshal; me hand Murder; do Murder > Goblin; me tokens 2
+Glacial Plating; poor; me field Hill Giant + Snow-Covered Plains*4; do > Hill Giant; Hill Giant is 3/3; to foe main; to main ~ Yes; Hill Giant is 6/6
+Gallant Fowlknight; me field Hill Giant + Goldmeadow Harrier; do; Hill Giant is 4/3; Hill Giant lacks First Strike; Goldmeadow Harrier has First Strike; Gallant Fowlknight is 4/4
+Stand Up for Yourself; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Professional Wrestler; do; me field Treasure Token
+Arcane Spyglass; me field Arcane Spyglass + Forest; do {2} ~ Forest; me hand 1; Arcane Spyglass counters CHARGE 1; me grave Forest
+Grim Harvest; me grave Hill Giant; do > Hill Giant; me hand Hill Giant
+Grim Harvest; me grave Grim Harvest; me field Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; me hand Grim Harvest
+Riptide Shapeshifter; me field Riptide Shapeshifter; me lib Hill Giant + Shock; do {2} ~ Giant; me field Hill Giant; me lib 16
+Aviation Pioneer; do; me tokens 1
+Mohiam, Imperial Truthsayer; me field Mohiam, Imperial Truthsayer; foe lib Shock; do {T} > Bob ~ Shock ~ Yes; foe grave Shock
+Drownyard Amalgam; do ~ Bob; foe lib 12
+Renet, Temporal Apprentice; me field Hill Giant; me hand Renet, Temporal Apprentice + Sol Ring + Forest; do Forest; do Sol Ring; do Renet; me hand Sol Ring; me field Hill Giant; me field Forest
+Weight of Memory; do > Bob; me hand 3; foe lib 12
+Chrome Steed; me field Chrome Steed + Sol Ring; Chrome Steed is 2/2
+Chrome Steed; me field Chrome Steed + Sol Ring*2; Chrome Steed is 4/4
+Flesh; me field Hill Giant; foe grave Craw Wurm; do Flesh > Craw > Hill Giant; Hill Giant is 9/9; foe exile Craw Wurm
+Flesh; me field Hill Giant; do Blood > Hill Giant > Bob; foe life 17
+Thran Foundry; me field Thran Foundry; foe grave Shock*3; do {1} > Bob; foe lib 18; foe grave 0
+McCoy, Not a Bricklayer; me field Hill Giant; do; Hill Giant is 4/4; Hill Giant has Lifelink; McCoy, Not a Bricklayer is 1/5
+Grimclaw Bats; me field Grimclaw Bats; do {B}; Grimclaw Bats is 2/2; me life 19
+Storm Seeker; foe hand Shock*3; do > Bob; foe life 17
+Mechanized Ninja Cavalry; do; me tokens 1
+Healing Salve; do > gains > Ann; me life 23
+Healing Salve; me hand Healing Salve + Shock*2; do Healing > Prevent > Bob; do Shock > Bob; do Shock > Bob; foe life 19
+Thoughtflare; me hand Thoughtflare + Shock*2; do ~ Shock ~ Shock; me hand 4; me grave Shock 2
+Mysterious Tome; me field Mysterious Tome; foe field Hill Giant; do {2}; to foe main; to main; rich; do {1} > Hill Giant; Hill Giant tapped; to foe main; to main; rich; do {2}; me hand 4
+Ondu Knotmaster; me field Hill Giant*2; do Throw > Hill Giant & Hill Giant; Hill Giant is 4/4
+Supply; me lib Xira Arien; do Demand ~ Xira; me hand Xira Arien
