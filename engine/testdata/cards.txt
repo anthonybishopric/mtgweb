@@ -6488,3 +6488,117 @@ Devils' Playground; do; me tokens 4
 Collision; me field Hill Giant; do Colossus > Hill Giant; Hill Giant is 7/5; Hill Giant has Trample
 Spring; me grave Spring; do Mind; me hand 2; me exile Spring
 Profane Procession; me field Profane Procession; foe field Hill Giant*3; do {3} > Hill Giant; do {3} > Hill Giant; do {3} > Hill Giant; Profane Procession is Land; do {2} ~ Hill Giant; me field Hill Giant
+Ichor Drinker; me grave Ichor Drinker; do {B}; me exile Ichor Drinker; Incubator Token counters P1P1 2
+Asgardian Inspiration; me lib Hill Giant; do; me exile Hill Giant; do Hill Giant; me field Hill Giant
+Asgardian Inspiration; me grave Asgardian Inspiration; me hand Shock; do Shock > Bob ~ Yes; me hand Asgardian Inspiration; foe life 18
+Soul Channeling; me field Hill Giant; me hand Soul Channeling + Murder; do Soul > Hill Giant; do life; me life 18; do Murder > Hill Giant; me field Hill Giant
+Rustvine Cultivator; me field Rustvine Cultivator + Forest; do {T}; Rustvine Cultivator counters OIL 1; to foe main; to main; do Forest; do emove > Forest; Forest untapped
+Punishing Punch; poor; me field Forest + Hill Giant; me grave Hill Giant*2; foe field Craw Wurm; do > Hill Giant > Craw Wurm; foe grave Craw Wurm
+Punishing Punch; poor; me field Forest*2 + Hill Giant; me grave Hill Giant; foe field Craw Wurm; cannot Punishing
+Wary Watchdog; me lib Shock; do ~ Shock; me grave Shock
+Blood Vassal; poor; me field Blood Vassal; do acrifice; me pool BB; me grave Blood Vassal
+Yuyan Archers; me hand Yuyan Archers + Shock; do ~ Shock; me grave Shock; me hand 1
+Ready; me field Hill Giant; attack; rich; do Ready; Hill Giant untapped; Hill Giant has Indestructible
+Terrapact Intimidator; do ~ Yes; me tokens 2; Terrapact Intimidator is 2/1
+Terrapact Intimidator; do ~ counters; me tokens 0; Terrapact Intimidator is 4/3
+Hydraulic Helper; poor; me field Hydraulic Helper; me hand Llawan, Cephalid Empress + Sol Ring; cannot Llawan; do Sol Ring; me field Sol Ring
+Dreg Recycler; me field Dreg Recycler + Sol Ring; do {T} ~ Sol Ring; foe life 19; me life 21; me grave Sol Ring
+First Responder; me field First Responder + Hill Giant; to end ~ Hill Giant; to foe upkeep ~ Hill Giant; me hand Hill Giant; First Responder is 6/6
+Rescue; me field Hill Giant; do Rescue > Hill Giant; me hand Hill Giant
+Professor of Zoomancy; me hand Professor of Zoomancy + Shock; do Professor; do Shock > Pest; me life 21
+Songbird, Sonic Screamer; me field Songbird, Sonic Screamer; me hand Shock; do iscard ~ Shock; Songbird, Sonic Screamer has Flying
+Giant Harbinger; me lib Shock*2 + Hill Giant; do ~ Hill Giant ~ Yes; me lib 18
+Saproling Cluster; me field Saproling Cluster; me hand Shock; foe hand Shock; do {1} ~ Shock; me tokens 1; to foe main; rich; foe do {1} ~ Shock; foe tokens 1
+Arachnoform; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Reach; Hill Giant is Goblin; Hill Giant is Spider
+Dragon Shadow; me grave Dragon Shadow; me hand Craw Wurm; do Craw Wurm ~ Yes; Craw Wurm is 7/4; Craw Wurm has Fear
+Radiant's Judgment; foe field Craw Wurm; do Radiant's Judgment > Craw Wurm; foe grave Craw Wurm
+Radiant's Judgment; foe field Hill Giant; cannot Radiant's Judgment > Hill Giant
+Treetop Freedom Fighters; do; me tokens 1; Treetop Freedom Fighters has Haste
+Captain America, Unbowed; me field Hill Giant; do; Captain America, Unbowed has Indestructible; Hill Giant lacks Indestructible
+Weird Harvest; me lib Hill Giant + Craw Wurm; foe lib Grizzly Bears; do > 2 ~ Hill Giant ~ Craw Wurm ~ Grizzly; me hand 2; foe hand 1
+Deny Entry; me hand Deny Entry + Forest; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do Deny > Hill Giant ~ Forest; foe grave Hill Giant; me grave Forest; me hand 1
+Oreplate Pangolin; me field Oreplate Pangolin; me hand Sol Ring; do Sol Ring ~ Yes; Oreplate Pangolin is 3/3
+Assassinate; foe field Hill Giant; cannot Assassinate
+Scale of Chiss-Goria; poor; me field Sol Ring*3 + Hill Giant; do Scale; do Scale > Hill Giant; Hill Giant is 3/4
+Fell Horseman; me field Fell Horseman; me hand Murder; do Murder > Fell; me grave Fell Horseman 0; me lib 16
+Siege Rhino; do; me life 23; foe life 17
+Vinebred Brawler; me field Vinebred Brawler + Llanowar Elves; attack ~ Llanowar; foe life 13
+Ride's End; poor; me field Plains*2; foe field Hill Giant; cannot Ride > Hill Giant
+Ride's End; foe field Goliath Truck; do > Goliath; foe exile Goliath Truck
+Assimilate Essence; poor; me field Island*2; foe field Mountain*4; foe hand Hill Giant; to foe main; foe push Hill Giant; wait; do > Hill Giant; foe grave Hill Giant; me tokens 0
+Assimilate Essence; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant ~ Yes; foe field Hill Giant; Incubator Token counters P1P1 2
+Swarm Culler; me field Swarm Culler + Sol Ring; attack ~ Sol Ring; me grave Sol Ring; me hand 1
+Broodmate Dragon; do; Dragon Token is 4/4; Dragon Token has Flying
+Brotherhood Patriarch; me field Brotherhood Patriarch; me hand Murder; do Murder > Brotherhood; foe life 18; me life 22
+Soratami Rainshaper; me field Soratami Rainshaper + Hill Giant + Forest; do {3} > Hill Giant ~ Forest; Hill Giant has Shroud; me hand Forest
+Compelling Argument; do Compelling Argument > Bob; foe lib 10
+Compelling Argument; do Cycling; me hand 1
+Prickly Pair; me field Hill Giant; do; me tokens 1; to foe main; to main; do Mercenary > Hill Giant; Hill Giant is 4/3
+Sphinx of Magosi; me field Sphinx of Magosi; do {2}{U}; me hand 1; Sphinx of Magosi is 7/7
+Angelic Armaments; me field Angelic Armaments + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/5; Hill Giant has Flying; Hill Giant is Angel; Hill Giant is Giant; Hill Giant is white
+Blinkmoth Well; me field Blinkmoth Well; foe field Sol Ring; do {2} > Sol Ring; Sol Ring tapped
+Invasion of Belenon; do; Knight Token is 2/2; Knight Token has Vigilance
+Midnight Mangler; me field Midnight Mangler; to foe main; Midnight Mangler is 3/3; Midnight Mangler is Creature
+Apothecary Stomper; do ~ gain; me life 24
+Apothecary Stomper; me field Hill Giant; do ~ +1/+1 ~ Hill Giant; Hill Giant is 5/5
+Edgar, Ancient Bloodlord; me field Edgar, Ancient Bloodlord + Hill Giant; do {2} ~ Hill Giant; Edgar, Ancient Bloodlord is 3/4; Edgar, Ancient Bloodlord has Menace; me life 21
+Tangled Skyline; do; me life 25; Incubator Token counters P1P1 5; do {2}; Incubator Token is 5/5; Incubator Token has Reach
+Sky Crier; me field Sky Crier; do {3} > Bob; me hand 1; foe hand 1
+Short Sword; me field Short Sword + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/4
+You're Confronted by Robbers; do > Call; me tokens 3
+You're Confronted by Robbers; foe field Hill Giant*3; do > Stall > Hill Giant & Hill Giant & Hill Giant; Hill Giant tapped
+Arcanist's Owl; me lib Sol Ring + Shock*3; do ~ Sol Ring; me hand Sol Ring
+Valakut Invoker; me field Valakut Invoker; do {8} > Bob; foe life 17
+Heightened Reflexes; me field Hill Giant; do > Hill Giant; Hill Giant is 4/3; Hill Giant has First Strike
+Krovikan Mist; me field Krovikan Mist*2; Krovikan Mist is 2/2
+Dragon's Prey; poor; me field Swamp*3; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Sentinel Totem; me grave Shock; foe grave Shock; me field Sentinel Totem; do {T}; me exile Shock; foe exile Shock; me exile Sentinel Totem
+Siege Dragon; foe field Wall of Stone; do; foe grave Wall of Stone
+Siege Dragon; me field Siege Dragon; foe field Grizzly Bears + Serra Angel; attack; foe grave Grizzly Bears; foe field Serra Angel
+Gargoyle Flock; me field Gargoyle Flock; to end; to foe upkeep; me tokens 0
+Gargoyle Flock; do; to end; to foe upkeep; me tokens 1
+Thopter Squadron; do; Thopter Squadron is 3/3; do emove; Thopter Squadron is 2/2; me tokens 1; do nother ~ Token; Thopter Squadron is 3/3; me tokens 0
+Bespoke Bō; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant
+Medusa, Inhuman Queen; me field Medusa, Inhuman Queen; me hand Shock; do Shock > Bob; Medusa, Inhuman Queen is 3/3
+Crude Bent Blade; foe field Hill Giant; do ~ Bob; foe grave Hill Giant
+Neglected Heirloom; me field Neglected Heirloom + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/4
+Mabel, Valley Hero; me field Mabel, Valley Hero; me hand Hill Giant; do Hill Giant ~ Hill Giant; Hill Giant is 4/4
+Moonglove Changeling; me field Moonglove Changeling; do {B}; Moonglove Changeling has Deathtouch; Moonglove Changeling is Goblin
+Silent Submersible; me field Silent Submersible + Hill Giant; do Crew ~ Hill Giant; attack; foe life 18; me hand 1
+Cathartic Adept; me field Cathartic Adept; do {T} > Bob; foe lib 14
+Malakir Cullblade; me field Malakir Cullblade; foe field Hill Giant; me hand Murder; do Murder > Hill Giant; Malakir Cullblade is 2/2
+Dauntless Veteran; me field Dauntless Veteran + Hill Giant; attack; foe life 13
+S.H.I.E.L.D. Spy Kit; me field S.H.I.E.L.D. Spy Kit + Hill Giant; do Equip > Hill Giant; attack; foe life 16; Hill Giant untapped
+Patient Naturalist; me lib Forest + Shock*2; do ~ Forest; me hand Forest; me grave Shock 2; me tokens 0
+Patient Naturalist; me lib Shock*3; do; me grave Shock 3; me field Treasure Token
+Crenellated Wall; me field Crenellated Wall + Hill Giant; do {T} > Hill Giant; Hill Giant is 3/7
+Black Poplar Shaman; me field Black Poplar Shaman; me hand Murder; do {2} > Black Poplar; do Murder > Black Poplar; me field Black Poplar Shaman
+Spinebiter; me field Spinebiter; foe field Hill Giant; attack; foe poison 3
+Urn of Godfire; me field Urn of Godfire; foe field Hill Giant; do {6} > Hill Giant; foe grave Hill Giant
+Urn of Godfire; poor; me field Urn of Godfire + Sol Ring; do Sol Ring; do {2} ~ blue; me pool U
+Talrand's Invocation; do; me tokens 2; Drake Token is 2/2
+Wreck Remover; foe grave Shock; do ~ Shock; foe exile Shock; me life 21
+Salt Road Packbeast; poor; me field Hill Giant*5 + Plains; do; me hand 1
+Namor, Scourge of the Seas; me field Namor, Scourge of the Seas + Cephalid Inkshrouder; me hand Shock; to combat ~ Namor ~ Shock; Namor, Scourge of the Seas is 5/5
+Insatiable Skittermaw; me field Insatiable Skittermaw + Hill Giant; me hand Murder; do Murder > Hill Giant; to end; to foe upkeep; Insatiable Skittermaw is 3/3
+Insatiable Skittermaw; me field Insatiable Skittermaw + Hill Giant; to end; to foe upkeep; Insatiable Skittermaw is 2/2
+Grafted Skullcap; me field Grafted Skullcap; to foe main; to main; me hand 2; to end; to foe upkeep; me hand 0
+Falkenrath Marauders; me field Falkenrath Marauders; attack; foe life 18; Falkenrath Marauders is 4/4
+Mindshrieker; me field Mindshrieker; foe lib Hill Giant; do {2} > Bob; Mindshrieker is 5/5; foe grave Hill Giant
+Deepchannel Duelist; me field Deepchannel Duelist + Cephalid Inkshrouder + Inkfathom Infiltrator; Inkfathom Infiltrator is 3/2; attack; foe life 13; to end ~ Inkfathom; to foe upkeep ~ Inkfathom; Inkfathom Infiltrator untapped
+Patriot, Shield Wielder; me field Patriot, Shield Wielder + Hill Giant; do {2} > Hill Giant; Hill Giant is 5/3; Hill Giant has Hexproof
+Wander in Death; me grave Hill Giant + Craw Wurm; do Wander in Death > Hill Giant & Craw Wurm; me hand 2
+Birthing Hulk; do; me tokens 2
+Saheeli, Consul of Oversight; me field Saheeli, Consul of Oversight; me hand Reason*2; do Reason; me tokens 1; do Reason; me tokens 1
+Tales of Master Seshiro; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; Hill Giant has Vigilance
+Deathbloom Thallid; me field Deathbloom Thallid; me hand Murder; do Murder > Deathbloom; me tokens 1
+Invasion of Eldraine; foe hand Shock*2 + Forest; do ~ Bob ~ Shock ~ Shock; foe hand 1
+Witchbane Orb; me field Witchbane Orb; foe hand Shock; to foe main; rich; foe push Shock > Bob; foe life 20
+Stingerquill Voxmancer; me field Stingerquill Voxmancer; to foe main; to main; rich; do Vicious > Bob; foe life 19
+Ready; me field Hill Giant; do Willing; Hill Giant has Deathtouch; Hill Giant has Lifelink
+Ready; me field Hill Giant; do Ready (fuse); Hill Giant has Indestructible; Hill Giant has Deathtouch
+Landscape Painter; do; do Vibrant; me hand 2
+Neglected Heirloom; me field Neglected Heirloom + Deathbonnet Sprout; me grave Hill Giant*3; do Equip > Deathbonnet; to foe main; to main; Deathbonnet Sprout is 6/6; Deathbonnet Sprout has First Strike
+Tales of Master Seshiro; me field Hill Giant; do ~ Hill Giant; to foe main; to main ~ Hill Giant; to foe main; to main; Tales of Master Seshiro is 5/5; Hill Giant is 5/5
+Invasion of Belenon; me field Hill Giant*2; do; attack ~ Invasion; Hill Giant is 4/4
+Invasion of Eldraine; me field Craw Wurm; do ~ Bob; attack ~ Invasion; Invasion of Eldraine is 2/2
