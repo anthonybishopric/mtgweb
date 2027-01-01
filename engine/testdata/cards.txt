@@ -7489,3 +7489,108 @@ Aerie Auxiliary; me field Hill Giant*2; do ~ Hill Giant ~ Hill Giant; Hill Giant
 Despondency; foe field Hill Giant; me hand Despondency + Murder; do Despondency > Hill Giant; Hill Giant is 1/3; do Murder > Hill Giant; me hand Despondency
 Mistford River Turtle; me field Mistford River Turtle + Hill Giant; attack ~ Hill Giant; foe life 16
 Queen's Commission; do; me tokens 2; Vampire Token has Lifelink
+Exile; foe field Hill Giant; cannot Exile
+Invasion of Ulgrotha; do ~ Bob; foe life 17; me life 23
+Temporary Truce; do ~ 2; me hand 2; foe hand 2; me life 20
+Temporary Truce; do ~ 0; me hand 0; foe hand 0; me life 24; foe life 24
+Rakka Mar; do; do {R}; Elemental Token is 3/1; Elemental Token has Haste
+Sibsig Appraiser; me lib Hill Giant + Shock; do ~ Hill Giant; me hand Hill Giant; me grave Shock
+Lifeforce; me field Lifeforce; foe hand Murder; me field Hill Giant; to foe main; rich; foe push Murder > Hill Giant; wait; do {G}{G} > Murder; me field Hill Giant; foe grave Murder
+Vikya, Scorching Stalwart; me field Vikya, Scorching Stalwart + Hill Giant; attack; Vikya, Scorching Stalwart is 3/5; foe life 14
+Defenestrate; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Loki, God of Lies; me field Loki, God of Lies; me hand Coming In Hot; foe field Hill Giant; do Coming > Hill Giant; attack; foe life 13
+Falkenrath Exterminator; me field Falkenrath Exterminator; foe field Hill Giant; attack; rich; Falkenrath Exterminator is 2/2; do {2}{R} > Hill Giant; Hill Giant damage 1
+Elder Pine of Jukai; me field Elder Pine of Jukai; me hand Loam Dweller; me lib Forest*2 + Shock; do Loam; me hand Forest 2; me lib 16
+Lava Axe; do > Bob; foe life 15
+Nightmares and Daydreams; me hand Nightmares and Daydreams + Divination; do Nightmares; do Divination ~ Bob; foe lib 12
+News Helicopter; do; me tokens 1
+Tilonalli's Crown; me field Hill Giant; do > Hill Giant; Hill Giant is 6/3; Hill Giant damage 1; Hill Giant has Trample
+Goblin Firebomb; me field Goblin Firebomb; foe field Forest; do {7} > Forest; foe grave Forest
+Invasion of Azgol; foe field Hill Giant; do ~ Bob; foe grave Hill Giant; foe life 19
+Morphling; me field Morphling; do +1/-1; Morphling is 4/2; do -1/+1; Morphling is 3/3; do flying; Morphling has Flying; do shroud; Morphling has Shroud
+Loporrit Scout; me field Loporrit Scout; me hand Hill Giant; do Hill Giant; Loporrit Scout is 4/3
+Blood Bairn; me field Blood Bairn + Hill Giant; do acrifice ~ Hill Giant; Blood Bairn is 4/4
+Take Flight; me field Hill Giant; do > Hill Giant; attack; foe life 16; me hand 1
+Entomber Exarch; me grave Hill Giant; do ~ Return ~ Hill Giant; me hand Hill Giant
+Entomber Exarch; foe hand Shock + Hill Giant; do ~ reveals ~ Bob ~ Shock; foe grave Shock
+Jeskai Monument; me lib Island; do ~ Island; me hand Island
+Jeskai Monument; me field Jeskai Monument; do {1}; me tokens 2
+Paradox Shaper; me field Paradox Shaper; me grave Shock; do {2} > Shock; me lib 16
+Whispering Wizard; me field Whispering Wizard; me hand Shock*2; do Shock > Bob; me tokens 1; do Shock > Bob; me tokens 1
+Captain Kirk, Boldly Going; me lib Forest; do ~ Forest ~ Yes; me hand Forest
+Origin Spellbomb; me field Origin Spellbomb; do {1} ~ Yes; me tokens 1; me hand 1
+Ooze Patrol; me lib Hill Giant + Sol Ring; do; Ooze Patrol is 4/4
+Orcish Settlers; me field Orcish Settlers; foe field Forest*2; do {X} > 2 > Forest & Forest; foe grave Forest 2
+Salvage Scout; me field Salvage Scout; me grave Sol Ring; do {W} > Sol Ring; me hand Sol Ring
+Piracy Charm; foe hand Shock; do > discards > Bob; foe grave Shock
+Piracy Charm; foe field Llanowar Elves; do > +2/-1 > Llanowar; foe grave Llanowar Elves
+Piracy Charm; me field Hill Giant; do > islandwalk > Hill Giant; Hill Giant has Landwalk:Island
+Glimmer Bairn; me field Glimmer Bairn; me hand Sprout; do Sprout; do acrifice ~ Saproling; Glimmer Bairn is 3/4
+Jessica Jones, Private Eye; me field Jessica Jones, Private Eye; me lib Shock*2; do {T}; me exile Shock 2; do Shock > Bob; foe life 18; Jessica Jones, Private Eye counters STUN 1
+Prophetic Ravings; me field Hill Giant; me hand Prophetic Ravings + Shock; do Prophetic > Hill Giant; Hill Giant has Haste; do Hill Giant: ~ Shock; me hand 1
+Elderleaf Mentor; do; me tokens 1
+Vault Plunderer; do ~ Ann; me hand 1; me life 19
+Seton, Krosan Protector; poor; me field Seton, Krosan Protector; do Seton; me pool G
+Unholy Officiant; me field Unholy Officiant; do {4}; Unholy Officiant is 2/3
+Thrash; me field Hill Giant; foe field Grizzly Bears; do Thrash > Hill Giant > Grizzly; foe grave Grizzly Bears; Hill Giant damage 0
+Extended Absence; foe field Hill Giant; do > Hill Giant; foe exile Hill Giant; foe life 19; me life 21
+Fin Fang Foom; me field Fin Fang Foom; foe field Sol Ring + Juggernaut; me hand Smash; do Smash > Sol Ring ~ Yes ~ Jugger; foe grave Juggernaut; foe grave Sol Ring; me hand 2; Fin Fang Foom is 5/7
+Sinister Possession; me field Hill Giant; do > Hill Giant; attack; me life 18; foe life 17
+Festering Goblin; me field Festering Goblin; foe field Llanowar Elves; me hand Shock; do Shock > Festering ~ Llanowar; foe grave Llanowar Elves
+Disappearing Act; me field Forest; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant ~ Forest; foe grave Hill Giant; me hand Forest
+Captain America, Steve Rogers; me field Captain America, Steve Rogers + Hill Giant; attack ~ Hill Giant; foe life 12; me life 24; Hill Giant has Indestructible
+Make Mischief; do > Bob; foe life 19; me tokens 1
+Hamlet Vanguard; me field Archivist + Inspired Insurgent; do; Hamlet Vanguard is 5/5
+Kiora of Fire and Ashes; do; me tokens 1; do {8}; me tokens 2; Dragon Token is 5/5
+Bio-Asset Allocator; me field Bio-Asset Allocator; attack; foe life 16; me life 21
+Indomitable Will; me field Hill Giant; do > Hill Giant; Hill Giant is 4/5
+Boiling Blood; foe field Hill Giant; do > Hill Giant; me hand 1
+Olag and Miau, New Friends; me field Olag and Miau, New Friends; me hand Withered Wretch; do Withered ~ Olag; Olag and Miau, New Friends is 4/4; attack; to end; to foe upkeep; foe life 15
+Cytoplast Root-Kin; me field Hill Giant; me hand Burst of Strength + Cytoplast Root-Kin; do Burst > Hill Giant; do Cytoplast; Hill Giant is 5/5; do {2} > Hill Giant; Hill Giant is 4/4; Cytoplast Root-Kin is 5/5
+Composite Golem; poor; me field Composite Golem; do acrifice; me pool WUBRG
+Konda's Hatamoto; me field Konda's Hatamoto + Nagao, Bound by Honor; Konda's Hatamoto is 2/4; Konda's Hatamoto has Vigilance
+Thomil, the Destroyer; do; do +2; me tokens 1
+Thomil, the Destroyer; do; do 0 ~ Yes ~ No; Thomil, the Destroyer counters LOYALTY 4
+Lo and Li, Royal Advisors; me field Lo and Li, Royal Advisors; do {2} > Bob; foe lib 11; Lo and Li, Royal Advisors is 4/4
+Eagle of the Great Shelf; me field Eagle of the Great Shelf + Hill Giant*2; attack; foe life 10
+Reciprocate; foe field Hill Giant; to foe main; attack; rich; wait; do > Hill Giant; foe exile Hill Giant; me life 17
+Binding Negotiation; foe hand Shock; do > Bob ~ Shock; foe grave Shock
+Megatog; me field Megatog + Sol Ring; do acrifice ~ Sol Ring; Megatog is 6/7; Megatog has Trample
+Viper's Kiss; foe field Archivist; do > Archivist; foe grave Archivist
+Quest for Ancient Secrets; me field Quest for Ancient Secrets; me hand Shock; do Shock > Bob ~ Yes; Quest for Ancient Secrets counters QUEST 1
+Ronin, Shadow Stalker; me field Ronin, Shadow Stalker + Short Sword; foe field Siege Mastodon; do Equip > Ronin; do {T} > Siege ~ Short; Siege Mastodon is -1/1; me grave Short Sword
+Super Speed; me field Hill Giant; do > Hill Giant; Hill Giant is 4/3; Hill Giant has Haste; Hill Giant has First Strike
+Heirloom Mirror; me field Heirloom Mirror; me hand Shock; do {1} ~ Shock; me life 19; me hand 1; me lib 13; Heirloom Mirror counters RITUAL 1
+Magnificent End; poor; me field Plains*2 + Hill Giant; attack; do > Hill Giant; me grave Hill Giant
+Chisei, Heart of Oceans; me field Chisei, Heart of Oceans; to foe main; to main; me grave Chisei, Heart of Oceans
+Latchkey Faerie; do; me hand 0; Latchkey Faerie has Flying
+Ambassador Laquatus; me field Ambassador Laquatus; do {3} > Bob; foe lib 12
+Raucous Entertainer; me field Raucous Entertainer; me hand Hill Giant; do Hill Giant; do {1}; Hill Giant is 4/4; Raucous Entertainer is 2/2
+Attended Knight; do; me tokens 1
+Dinotomaton; me field Hill Giant; do ~ Hill Giant; Hill Giant has Menace
+Floating-Dream Zubera; me field Floating-Dream Zubera*2; foe field Hill Giant; me hand Shock*2; do Shock > Floating; me hand 2; do Shock > Floating; me hand 3
+Kithkin Harbinger; me lib Shock*2 + Wizened Cenn; do ~ Wizened ~ Yes; me lib 18
+Sudden Salvation; me field Hill Giant; foe field Hill Giant; me hand Sudden Salvation + Devastation; do Devastation; do Sudden > Hill Giant & Hill Giant; me field Hill Giant; foe field Hill Giant; me hand 1; Hill Giant tapped
+Shredder's Armor; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/4
+Teardrop Kami; me field Teardrop Kami; foe field Hill Giant; do acrifice > Hill Giant ~ Tap; Hill Giant tapped
+March of Souls; me field Hill Giant; foe field Hill Giant*2; do; me tokens 1; foe tokens 2; foe grave Hill Giant 2
+Tricks of the Trade; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant; clash; foe life 15
+Temporal Anomaly; me field Temporal Anomaly; me lib Hill Giant + Shock*3; do {3} ~ Hill Giant; me hand Hill Giant; me field New Planet; New Planet tapped
+Invasion of Lorwyn; me field Forest*3; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant
+Knife; me field Knife + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/3; Hill Giant has First Strike; to foe main; Hill Giant is 3/3
+Wickerfolk Indomitable; me grave Wickerfolk Indomitable; me field Sol Ring; do Wickerfolk ~ Sol Ring; me field Wickerfolk Indomitable; me life 18; me grave Sol Ring
+Panic Spellbomb; me field Panic Spellbomb + Hill Giant; foe field Siege Mastodon; do {T} > Siege ~ Yes; me hand 1; clash; foe life 17
+Sidequest: Card Collection; me hand Sidequest: Card Collection + Shock; do ~ Shock ~ Darksteel; me hand 2; me grave Shock
+Sunset Saboteur; me field Sunset Saboteur; foe field Hill Giant; attack ~ Hill Giant; Hill Giant is 4/4; foe life 16
+Spider-Slayer, Hatred Honed; me grave Spider-Slayer, Hatred Honed; do {6}; me tokens 2; Robot Token tapped
+Spider-Slayer, Hatred Honed; me field Spider-Slayer, Hatred Honed; foe field Snarespinner; clash; foe grave Snarespinner
+Ghoulraiser; me grave Withered Wretch + Hill Giant; do; me hand Withered Wretch
+Hamato Guardian Stance; me field Hill Giant; me lib Shock; do > Hill Giant ~ Shock; Hill Giant is 4/6; Hill Giant has Flying
+Bone Dragon; me grave Bone Dragon + Shock*7; do {3}; me field Bone Dragon; me exile Shock 7; Bone Dragon tapped
+Storm Skreelix; poor; me field Storm Skreelix + Island*2; me hand Divination; do Divination; me hand 2; Storm Skreelix is 4/4
+Paradox Shaper; me field Paradox Shaper; to foe main; to main; rich; do Omit; me lib 11
+Fatehold Chronologist; do; do Peer; me field Cadet
+Thrash; do Threat; Beast Token is 4/4; Beast Token has Trample
+Emergency Phytomedic; do; do Seed > Emergency; Emergency Phytomedic is 2/2; me life 21
+Heirloom Mirror; me field Heirloom Mirror; me hand Shock*3; do {1} ~ Shock; to foe main; to main; rich; do {1} ~ Shock; to foe main; to main; rich; do {1} ~ Shock; Heirloom Mirror is 4/4; Heirloom Mirror has Flying
+Sidequest: Card Collection; me field Sidequest: Card Collection; me grave Shock*8; to end; to foe upkeep; Sidequest: Card Collection is Vehicle
