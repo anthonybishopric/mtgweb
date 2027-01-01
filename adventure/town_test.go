@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
+	"github.com/anthonybishopric/mtgweb/engine"
 )
 
 // inTown is somebody at a shop of White's equipment, with an arena next door.
@@ -114,5 +115,27 @@ func TestArena(t *testing.T) {
 	fight(false)
 	if s.Gold != 880 || s.Inside == nil || s.Inside.Bout != nil || s.Life != 7 || s.Reward.Arena != "lost" {
 		t.Error(s.Gold, s.Life, s.Reward)
+	}
+}
+
+func TestSell(t *testing.T) {
+	_, _, _, s, _ := inTown()
+	s.Gold, s.Level = 0, nil
+	s.Cards = map[string]int{"Ox": 5, "Ant": 1, "Chief": 1, "Elk": 2}
+	s.Deck, s.Leads = []string{"Ox"}, []engine.Lead{{Name: "Chief"}}
+	s.Decks, s.Pick = []Deck{{Deck: []string{"Ox", "Ox", "Ox", "Ox"}}, {Deck: []string{"Ox", "Ox"}}}, 0 // what is in use is not up to date in the list
+	if u := s.Used(); u["Ox"] != 2 || u["Chief"] != 1 || u["Ant"] != 0 {
+		t.Error(u)
+	}
+	for _, bad := range []map[string]int{{"Elk": 2, "Ox": 4}, {"Chief": 1}, {"Elk": 3}, {"Elk": 1, "Ant": -1}, {"Nobody": 1}, {"Ant": 0}} {
+		if err := s.Sell(noCards{}, bad); err == nil || s.Gold != 0 || s.Cards["Elk"] != 2 || s.Cards["Ox"] != 5 || s.Cards["Ant"] != 1 {
+			t.Errorf("sold %v: %v, %d gold, %v", bad, err, s.Gold, s.Cards)
+		}
+	}
+	if err := s.Sell(noCards{}, map[string]int{"Ox": 3, "Elk": 2}); err != nil || s.Gold != 5*4 || s.Cards["Ox"] != 2 {
+		t.Error(err, s.Gold, s.Cards)
+	}
+	if _, ok := s.Cards["Elk"]; ok {
+		t.Error("the last one is gone")
 	}
 }

@@ -8,7 +8,7 @@ const COLORS = ['White', 'Blue', 'Black', 'Red', 'Green'];
 export const count = l => l.reduce((m, c) => { m[c] = (m[c] || 0) + 1; return m; }, {});
 export const flat = m => Object.entries(m).flatMap(([n, k]) => Array(k).fill(n));
 const sum = m => Object.values(m).reduce((a, b) => a + b, 0);
-const byCost = (a, b) => (face(a).cmc - face(b).cmc) || a.localeCompare(b);
+export const byCost = (a, b) => (face(a).cmc - face(b).cmc) || a.localeCompare(b);
 
 /** One line of a list of cards. */
 export function line(name, n, onclick, extra, art) {
@@ -18,6 +18,47 @@ export function line(name, n, onclick, extra, art) {
   previewOn(b, () => f);
   return h('li', null, b, extra);
 }
+
+/** Whether a search is more than words; see package find. */
+const asks = q => /[:<>=!"()]|(^|\s)(-[a-z("]|or\s)/.test(q);
+
+/**
+ * Searches among one's own cards, whose names names() gives. look(query) begins, and calls found() once there is an
+ * answer that had to be waited for; fits(name, query) tells what it is. again() is for when the cards have changed.
+ */
+export function sifter(names, found, say) {
+  let among = null, sought = '', asked = 0, timer = null;
+  return {
+    look(query) {
+      const key = asks(query) ? query : '';
+      if (key === sought) return;
+      sought = key;
+      clearTimeout(timer);
+      const turn = ++asked;
+      if (!key) { among = null; say(''); return; }
+      timer = setTimeout(async () => {
+        try {
+          const l = await findAmong(key, names(), api);
+          if (turn !== asked) return;
+          among = new Set(l);
+          say('');
+          found();
+        } catch (e) { if (turn === asked) say(e.message); }
+      }, 150);
+    },
+    fits: (n, query) => !query || (asks(query) ? !among || among.has(n) : (n + face(n).types + face(n).text).toLowerCase().includes(query)),
+    again() { sought = ''; },
+  };
+}
+
+const EXAMPLES = [['t:elf', 'Type. Quotes keep words together: t:"legendary creature"'], ['o:"draw a card"', 'Rules text, with ~ for the card’s own name'], ['c:rg', 'Colors: at least red and green. c=rg is exactly those, c:c is colorless'],
+  ['id<=wub', 'Color identity, as for a commander'], ['mv<=3', 'Mana value. Also pow, tou and loy, as in pow>=4 or pow>tou'], ['m:{g}{g}', 'Mana cost'], ['kw:flying', 'Keyword'], ['produces:g', 'Mana it makes'],
+  ['r>=rare', 'Rarity: common, uncommon, rare or mythic'], ['s:ltr', 'Set, by its code or name, if it can be drafted here'], ['is:commander', 'Also permanent, historic, vanilla, party, split, adventure, dfc, hybrid and more'],
+  ['t:elf -c:g', 'A minus leaves things out'], ['(t:elf or t:goblin) mv<3', 'Either of several, with brackets'], ['!"lightning bolt"', 'Exactly this name']];
+
+/** What can be searched for, with examples that set(query) puts into the search. */
+export const syntaxHelp = set => h('details.syntax', null, h('summary', null, 'Search like on Scryfall'), h('dl', null, ...EXAMPLES.flatMap(([q, what]) =>
+  [h('dt', null, h('button', { type: 'button', title: 'Search for this', onclick: () => set(q) }, q)), h('dd', null, what)])));
 
 /** How many cards there are of each cost, as bars. */
 export function curve(cards) {
@@ -33,7 +74,7 @@ export function curve(cards) {
 /**
  * Builds the editor's element.
  * owned: cards by name; deck: names; save(names) keeps the deck; back() leaves;
- * tools: more buttons, given set(names, leads) to change the deck; extra(name): something beside each spare card.
+ * tools: more buttons, given set(names, leads) to change the deck.
  * art: the pictures of cards, by name, for those that are not to have the usual one.
  * size: how many cards a deck has at least, or exactly. command: for decks with commanders, the
  * leads there are ({ name, color }) and what is known of the cards; save then gets the leads as well.
@@ -42,7 +83,7 @@ export function curve(cards) {
  * are not here. Such a deck may be saved unfinished, and save gets the name and what is missing too. Without
  * command it is one with up to four of each card, and size is the least it has.
  */
-export async function deckEditor({ title, owned = {}, find, deck: names, save, back, tools, extra, size: want = 40, exact, command, own, loose, art = {}, saveText = 'Save and close' }) {
+export async function deckEditor({ title, owned = {}, find, deck: names, save, back, tools, size: want = 40, exact, command, own, loose, art = {}, saveText = 'Save and close' }) {
   let deck = count(names), query = '', dirty = false;
   let leads = command ? [...command.leads] : [];
   const LANDS = command ? [...BASICS, 'Wastes'] : BASICS;
@@ -155,37 +196,18 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
       } catch (e) { if (turn === asked) say(e.message); }
     }, query ? 250 : 0);
   }
-  /** Whether a search is more than words; see package find. */
-  const asks = q => /[:<>=!"()]|(^|\s)(-[a-z("]|or\s)/.test(q);
-  let among = null; // the cards of one's own that such a search finds
-  function sift() {
-    const key = asks(query) ? query : '';
-    if (key === sought) return;
-    sought = key;
-    clearTimeout(timer);
-    const turn = ++asked;
-    if (!key) { among = null; say(''); return; }
-    timer = setTimeout(async () => {
-      try {
-        const names = await findAmong(key, Object.keys(owned), api);
-        if (turn !== asked) return;
-        among = new Set(names);
-        say('');
-        draw();
-      } catch (e) { if (turn === asked) say(e.message); }
-    }, 150);
-  }
-  const more = { set: (l, c) => { deck = count(l); if (command) leads = c || []; changed(); }, store: async () => { if (dirty) await store(); }, forget: () => { dirty = false; }, own: o => { owned = o; sought = ''; draw(); } };
+  const sift = sifter(() => Object.keys(owned), () => draw(), say);
+  const more = { set: (l, c) => { deck = count(l); if (command) leads = c || []; changed(); }, store: async () => { if (dirty) await store(); }, forget: () => { dirty = false; } };
   function draw() {
     const all = own && command ? leads.length : 0, total = sum(deck) + all; // with own, the commanders count
-    if (find) { drawFaults(); seek(); } else sift();
+    if (find) { drawFaults(); seek(); } else sift.look(query);
     size.textContent = find || loose && total < want ? command || total < want ? `${total - all + leads.length} of ${want} cards` : `${total} cards` : exact ? `${total} of ${want} cards` : total + ' cards';
     size.className = (find && command ? total + leads.length !== want : total < want || exact && total > want) ? 'dear' : '';
     if (command) drawChief();
     bars.replaceChildren(curve(deck));
     left.replaceChildren(...Object.keys(deck).sort(byCost).map(n => line(n, deck[n], () => drop(n), command && star(n), art[n])));
     const free = Object.keys(owned).map(n => [n, owned[n] - (deck[n] || 0) - leads.filter(l => l.name === n).length])
-      .filter(([n, k]) => k > 0 && !LANDS.includes(n) && (!query || (asks(query) ? !among || among.has(n) : (n + face(n).types + face(n).text).toLowerCase().includes(query))));
+      .filter(([n, k]) => k > 0 && !LANDS.includes(n) && sift.fits(n, query));
     const lands = LANDS.filter(basicOk);
     if (find) {
       const spares = hits.filter(n => (!most(n) || (deck[n] || 0) < most(n)) && !LANDS.includes(n) && !leads.some(l => l.name === n));
@@ -195,14 +217,9 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
       return;
     }
     spare.textContent = `Not in your deck (${free.reduce((a, [, k]) => a + k, 0)})`;
-    right.replaceChildren(...(query ? [] : lands.map(n => line(n, '∞', () => add(n), null, art[n]))), ...free.sort((a, b) => byCost(a[0], b[0])).map(([n, k]) => line(n, k, () => add(n), command ? star(n) : extra?.(n, more), art[n])));
+    right.replaceChildren(...(query ? [] : lands.map(n => line(n, '∞', () => add(n), null, art[n]))), ...free.sort((a, b) => byCost(a[0], b[0])).map(([n, k]) => line(n, k, () => add(n), command && star(n), art[n])));
   }
-  const EXAMPLES = [['t:elf', 'Type. Quotes keep words together: t:"legendary creature"'], ['o:"draw a card"', 'Rules text, with ~ for the card’s own name'], ['c:rg', 'Colors: at least red and green. c=rg is exactly those, c:c is colorless'],
-    ['id<=wub', 'Color identity, as for a commander'], ['mv<=3', 'Mana value. Also pow, tou and loy, as in pow>=4 or pow>tou'], ['m:{g}{g}', 'Mana cost'], ['kw:flying', 'Keyword'], ['produces:g', 'Mana it makes'],
-    ['r>=rare', 'Rarity: common, uncommon, rare or mythic'], ['s:ltr', 'Set, by its code or name, if it can be drafted here'], ['is:commander', 'Also permanent, historic, vanilla, party, split, adventure, dfc, hybrid and more'],
-    ['t:elf -c:g', 'A minus leaves things out'], ['(t:elf or t:goblin) mv<3', 'Either of several, with brackets'], ['!"lightning bolt"', 'Exactly this name']];
-  const help = h('details.syntax', null, h('summary', null, 'Search like on Scryfall'), h('dl', null, ...EXAMPLES.flatMap(([q, what]) =>
-    [h('dt', null, h('button', { type: 'button', title: 'Search for this', onclick: () => { search.value = query = q; draw(); search.focus(); } }, q)), h('dd', null, what)])));
+  const help = syntaxHelp(q => { search.value = query = q; draw(); search.focus(); });
   draw();
   const page = h('div.sheet.wide.decks', null,
     h('header.bar', null, h('h1', null, title), h('div.buttons', null, ...(tools?.(more) || []),

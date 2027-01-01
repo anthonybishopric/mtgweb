@@ -535,19 +535,27 @@ func (s *Server) playable(id string) bool {
 	return err == nil
 }
 
-// doTown sells a card. Everybody in a town buys them.
-func (s *Server) doTown(a *acting, in json.RawMessage) (any, error) {
-	var m struct{ Do, Card string }
-	if json.Unmarshal(in, &m) != nil || m.Do != "sell" {
+// doCards is the collection: what may be sold, and for how much. Everybody in a town buys cards.
+func (s *Server) doCards(a *acting, in json.RawMessage) (any, error) {
+	var m struct{ Sell map[string]int }
+	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
 	}
-	if _, err := a.save.Town(a.world); err != nil {
-		return nil, userError{err}
+	_, far := a.save.Town(a.world)
+	if len(m.Sell) > 0 {
+		err := far
+		if err == nil {
+			err = a.save.Sell(cardInfo{s}, m.Sell)
+		}
+		if err != nil {
+			return nil, userError{err}
+		}
 	}
-	if err := a.save.Sell(cardInfo{s}, m.Card); err != nil {
-		return nil, userError{err}
+	prices := map[string]int{}
+	for _, r := range []string{"C", "U", "R", "M"} {
+		prices[r] = a.save.Worth(r)
 	}
-	return nil, nil
+	return map[string]any{"used": a.save.Used(), "prices": prices, "town": far == nil}, nil
 }
 
 // doStall is everything at a shop, an inn, a spell smith, a shard trader or an arena.
@@ -845,10 +853,7 @@ func (s *Server) doDeck(a *acting, in json.RawMessage) (any, error) {
 	if err != nil {
 		return nil, userError{err}
 	}
-	out := map[string]any{"prices": map[string]int{}}
-	for _, r := range []string{"C", "U", "R", "M"} {
-		out["prices"].(map[string]int)[r] = a.save.Worth(r)
-	}
+	out := map[string]any{}
 	if err := a.save.Ready(s.kit); err != nil {
 		out["lacks"] = err.Error()
 	}

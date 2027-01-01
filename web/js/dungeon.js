@@ -37,7 +37,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   const name = h('div.floorname', { role: 'status' }), now = tracker(() => away(onQuests));
   root.replaceChildren(h('div.over.under', null, canvas,
     h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards),
-      deckButton(save, () => away(() => onDeck(floor.town))), h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => away(onQuests) }, 'Quests'), inn,
+      deckButton(save, () => away(() => onDeck())), h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => away(onQuests) }, 'Quests'), inn,
       h('button', { type: 'button', title: 'Go back to the world map', onclick: () => leave() }, 'Leave'), h('button', { type: 'button', onclick: () => away(onMenu) }, 'Menu'), now),
     mini, name, knacks, speech));
   const c = canvas.getContext('2d'), m = mini.getContext('2d');

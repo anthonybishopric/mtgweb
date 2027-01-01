@@ -165,6 +165,28 @@ func TestItems(t *testing.T) {
 	if !bought {
 		t.Error("no shop sells cards")
 	}
+	var sale struct {
+		Save adventure.Save
+		Out  struct {
+			Used, Prices map[string]int
+			Town         bool
+		}
+	}
+	ann.must("POST", "/api/adventure/cards", map[string]any{}, &sale)
+	for n, k := range sale.Save.Cards {
+		if k > sale.Out.Used[n] && sale.Out.Town {
+			had := sale.Save.Gold
+			var after struct{ Save adventure.Save }
+			ann.must("POST", "/api/adventure/cards", map[string]any{"sell": map[string]int{n: k - sale.Out.Used[n]}}, &after)
+			if got := after.Save.Gold - had; got <= 0 || after.Save.Cards[n] != sale.Out.Used[n] {
+				t.Errorf("sold %s for %d", n, got)
+			}
+			break
+		}
+	}
+	if !sale.Out.Town {
+		t.Error("nobody buys cards in a town")
+	}
 	ann.must("POST", "/api/adventure/dungeon", map[string]any{"do": "leave"}, nil)
 	var a struct {
 		Save   adventure.Save

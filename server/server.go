@@ -162,7 +162,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/adventures", s.user(s.handleTake))
 	m.HandleFunc("POST /api/adventure/move", s.adventure(s.doMove))
 	m.HandleFunc("POST /api/adventure/duel", s.adventure(s.doDuel))
-	m.HandleFunc("POST /api/adventure/town", s.adventure(s.doTown))
+	m.HandleFunc("POST /api/adventure/cards", s.adventure(s.doCards))
 	m.HandleFunc("POST /api/adventure/stall", s.adventure(s.doStall))
 	m.HandleFunc("POST /api/adventure/event", s.handleContest)
 	m.HandleFunc("POST /api/adventure/deck", s.adventure(s.doDeck))

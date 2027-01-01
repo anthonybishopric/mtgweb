@@ -414,22 +414,48 @@ func pick(cards Cards, from []string, intn func(int) int) string {
 	return c
 }
 
-// Sell sells a card that is not in the deck.
-func (s *Save) Sell(cards Cards, name string) error {
-	// A copy that any of the decks needs is not spare.
-	used := count(s.Deck, name) + led(s.Leads, name)
-	for i, d := range s.Decks {
-		if i != s.Pick {
-			used = max(used, count(d.Deck, name)+led(d.Leads, name))
+// Used is how many copies of each card the decks need: as many as the one that has the most.
+func (s *Save) Used() map[string]int {
+	used := map[string]int{}
+	add := func(deck []string, leads []engine.Lead) {
+		n := map[string]int{}
+		for _, c := range deck {
+			n[c]++
+		}
+		for _, l := range leads {
+			n[l.Name]++
+		}
+		for c, k := range n {
+			used[c] = max(used[c], k)
 		}
 	}
-	if s.Cards[name] <= used {
-		return errors.New("you have no spare copy of that: your decks use them")
+	add(s.Deck, s.Leads)
+	for i, d := range s.Decks {
+		if i != s.Pick { // that is Deck
+			add(d.Deck, d.Leads)
+		}
 	}
-	if s.Cards[name]--; s.Cards[name] == 0 {
-		delete(s.Cards, name)
+	return used
+}
+
+// Sell sells so many copies of each card, all of them or none. Those that a deck needs stay.
+func (s *Save) Sell(cards Cards, many map[string]int) error {
+	used, gold := s.Used(), 0
+	for c, n := range many {
+		if n < 1 {
+			return errors.New("sell one card at least")
+		}
+		if n > s.Cards[c]-used[c] {
+			return fmt.Errorf("you have not so many spare copies of %s", c)
+		}
+		gold += n * s.Worth(cards.Rarity(c))
 	}
-	s.Gold += s.Worth(cards.Rarity(name))
+	for c, n := range many {
+		if s.Cards[c] -= n; s.Cards[c] == 0 {
+			delete(s.Cards, c)
+		}
+	}
+	s.Gold += gold
 	return nil
 }
 
@@ -518,15 +544,6 @@ func (s *Save) DropDeck(i int) error {
 func (s *Save) draw() {
 	d := s.Decks[s.Pick]
 	s.Deck, s.Leads = slices.Clone(d.Deck), slices.Clone(d.Leads)
-}
-
-func led(l []engine.Lead, name string) (n int) {
-	for _, x := range l {
-		if x.Name == name {
-			n++
-		}
-	}
-	return
 }
 
 // Ready tells what the deck in use lacks to be played.

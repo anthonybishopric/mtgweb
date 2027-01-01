@@ -48,7 +48,6 @@ func TestCommanderAdventure(t *testing.T) {
 		Out  struct {
 			Game, Lacks string
 			Cards       map[string]json.RawMessage
-			Prices      map[string]int
 		}
 	}
 	deck := func(in map[string]any) (a answer) {
@@ -57,8 +56,22 @@ func TestCommanderAdventure(t *testing.T) {
 	}
 	a := deck(map[string]any{"look": true})
 	s := a.Save
-	if len(s.Deck) != 99 || len(s.Leads) != 1 || a.Out.Lacks != "" || a.Out.Cards[s.Leads[0].Name] == nil || a.Out.Cards["Wastes"] == nil || a.Out.Prices["R"] != 35 {
-		t.Fatalf("%d cards, led by %v, lacks %q, prices %v", len(s.Deck), s.Leads, a.Out.Lacks, a.Out.Prices)
+	if len(s.Deck) != 99 || len(s.Leads) != 1 || a.Out.Lacks != "" || a.Out.Cards[s.Leads[0].Name] == nil || a.Out.Cards["Wastes"] == nil {
+		t.Fatalf("%d cards, led by %v, lacks %q", len(s.Deck), s.Leads, a.Out.Lacks)
+	}
+	// The collection can be looked at anywhere, and sold in towns. What the deck needs stays.
+	var c struct {
+		Out struct {
+			Used, Prices map[string]int
+			Town         bool
+		}
+	}
+	b.must("POST", "/api/adventure/cards", map[string]any{}, &c)
+	if c.Out.Prices["R"] != 35 || c.Out.Used[s.Leads[0].Name] != 1 || c.Out.Town {
+		t.Errorf("the collection: %+v", c.Out)
+	}
+	if c := b.do("POST", "/api/adventure/cards", map[string]any{"sell": map[string]int{s.Deck[0]: 1}}, nil); c != 422 {
+		t.Errorf("sold in the wild: %d", c)
 	}
 	// Without its commander a deck is kept, but not played.
 	if a = deck(map[string]any{"deck": s.Deck}); a.Out.Lacks == "" || a.Save.Leads != nil {

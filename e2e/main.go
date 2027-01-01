@@ -961,6 +961,8 @@ func broughtOver() {
 	at("/adventure/place/", `document.querySelector('.sheet .bar h1')`)
 	time.Sleep(500 * time.Millisecond)
 	shot("shop")
+	purchase()
+	collection()
 	reload()
 	at("/adventure/place/", `document.querySelector('.sheet .bar .quiet')`)
 	js(`[...document.querySelectorAll('.bar button')].find(b=>/Back to/.test(b.textContent)).click()`)
@@ -986,6 +988,55 @@ func broughtOver() {
 	wait(`document.querySelector('.world')&&document.querySelector('dialog')`)
 	shot("items-after")
 	js(`document.querySelector('dialog')?.close()`)
+}
+
+// purchase buys the first thing in a shop that can be paid for. A tap only asks, and two in a row buy nothing.
+func purchase() {
+	wait(`document.querySelector('.shop .card:not(:disabled), .thing .main:not(:disabled)')`)
+	purse := js(`document.querySelector('.bar span').textContent`)
+	first := `document.querySelector('.shop .card:not(:disabled), .thing .main:not(:disabled)')`
+	js(first + `.click()`)
+	wait(`document.querySelector('dialog.offer')`)
+	js(`[...document.querySelectorAll('dialog.offer button')].find(b=>b.textContent==='Buy').click()`)
+	time.Sleep(700 * time.Millisecond)
+	shot("shop-offer")
+	if got := js(`document.querySelector('.bar span').textContent`); got != purse || js(`!!document.querySelector('dialog.offer')`) != "true" {
+		fail("bought by tapping twice: %s, then %s", purse, got)
+	}
+	js(`[...document.querySelectorAll('dialog.offer button')].find(b=>b.textContent==='Cancel').click()`)
+	wait(`!document.querySelector('dialog.offer')`)
+	js(first + `.click()`)
+	wait(`[...document.querySelectorAll('dialog.offer button')].some(b=>b.textContent==='Buy'&&!b.disabled)`)
+	js(`(()=>{const b=[...document.querySelectorAll('dialog.offer button')].find(b=>b.textContent==='Buy');b.click();b.click()})()`)
+	wait(fmt.Sprintf(`!document.querySelector('dialog.offer')&&/Bought/.test(document.querySelector('#toast').textContent)&&document.querySelector('.bar span').textContent!==%q`, purse))
+	js(`document.querySelector('dialog')?.close()`)
+}
+
+// collection marks two cards, sells them in one go, and comes back to the shop.
+func collection() {
+	shop := js(`location.pathname`)
+	click("Sell cards")
+	at("/adventure/cards", `document.querySelector('.own li')`)
+	time.Sleep(300 * time.Millisecond)
+	shot("collection")
+	js(`(()=>{const s=document.querySelector('.look input');s.value='lightning b';s.dispatchEvent(new Event('input'))})()`)
+	wait(`document.querySelectorAll('.own li').length===1`)
+	js(`document.querySelector('.own .step button:last-child').click()`)
+	js(`document.querySelector('.own li>button').click()`)
+	wait(`/^2 cards marked/.test(document.querySelector('.till b').textContent)&&document.querySelector('.own .step button:last-child').disabled`)
+	reload() // what is marked stays so
+	at("/adventure/cards", `/^2 cards marked/.test(document.querySelector('.till b')?.textContent)`)
+	js(`(()=>{const s=document.querySelector('.look select');s.value='marked';s.dispatchEvent(new Event('change'))})()`)
+	wait(`document.querySelectorAll('.own li').length===1`)
+	shot("collection-marked")
+	purse := js(`document.querySelector('.bar span').textContent`)
+	js(`document.querySelector('.till .main').click()`)
+	wait(`[...document.querySelectorAll('dialog button')].some(b=>b.textContent==='Sell'&&!b.disabled)`)
+	shot("collection-sell")
+	js(`[...document.querySelectorAll('dialog button')].find(b=>b.textContent==='Sell').click()`)
+	wait(fmt.Sprintf(`!document.querySelector('dialog')&&/Sold 2 cards/.test(document.querySelector('#toast').textContent)&&document.querySelector('.bar span').textContent!==%q&&!document.querySelector('.own li')`, purse))
+	click("Back")
+	at(shop, `document.querySelector('.sheet .bar h1')`)
 }
 
 // contest enters the draft or sealed tournament at the inn, looks into a lobby for

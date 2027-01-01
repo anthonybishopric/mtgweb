@@ -187,6 +187,26 @@ export function cardButton(f, props, rarity) {
   return el;
 }
 
+/** A card that can be read, as drawn here. */
+function drawLarge(f, extra) {
+  const card = h('div', null,
+    h('div.top', null, h('b', null, f.name), costPips(f.cost)),
+    h('div.art', null, art(f)),
+    h('div.type', null, f.types),
+    h('div.rules', null, ...rules(f.text || ''), extra ? h('p.now', null, extra) : null),
+    f.other ? h('div.other', null, h('b', null, f.other.name, ' ', costPips(f.other.cost)), h('small', null, f.other.types + (f.other.pt ? ' ' + f.other.pt : '')), ...rules(f.other.text || '')) : null,
+    f.pt || f.loy ? h('div.pt', null, f.pt || f.loy) : null);
+  card.className = 'big ' + frameColor(f);
+  return card;
+}
+
+/** A card that can be read, to put on a page: the printed one once that has loaded. */
+export function largeCard(f) {
+  const box = h('div.large', null, drawLarge(f));
+  photo(f, null, all => box.replaceChildren(all));
+  return box;
+}
+
 const HOLD = 350; // milliseconds of touching a card before it is shown large
 let press = null; // the touch that may become a long press, or has
 // What a long press shows stays until the next touch, which does nothing else.
@@ -229,16 +249,7 @@ export function previewOn(el, getFace, getExtra) {
     const f = getFace();
     if (!f) return false;
     const extra = getExtra?.();
-    const card = h('div');
-    card.className = 'big ' + frameColor(f);
-    card.append(...[
-      h('div.top', null, h('b', null, f.name), costPips(f.cost)),
-      h('div.art', null, art(f)),
-      h('div.type', null, f.types),
-      h('div.rules', null, ...rules(f.text || ''), extra ? h('p.now', null, extra) : null),
-      f.other ? h('div.other', null, h('b', null, f.other.name, ' ', costPips(f.other.cost)), h('small', null, f.other.types + (f.other.pt ? ' ' + f.other.pt : '')), ...rules(f.other.text || '')) : null,
-      ...(f.pt || f.loy ? [h('div.pt', null, f.pt || f.loy)] : []),
-    ].filter(Boolean));
+    const card = drawLarge(f, extra);
     box.replaceChildren(card);
     box.hidden = false;
     box.hidePopover?.(); // shown again, it is above any dialog

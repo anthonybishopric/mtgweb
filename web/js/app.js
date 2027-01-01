@@ -13,6 +13,8 @@ import { admin, adminDraft, adminBrew } from './admin.js';
 import { quitGame, quitLobby, quitPod, withQuit } from './quit.js';
 import { duel } from './duel.js';
 import { questLog } from './quests.js';
+import { collection } from './collection.js';
+import { offer } from './shop.js';
 import { deckName, overworld, spoils, unfold } from './map.js';
 import { dungeon } from './dungeon.js';
 import { start, render, go, leave, here } from './router.js';
@@ -291,7 +293,7 @@ async function map({ screen, onLeave }) {
   if (save.inside?.bout) { await go('/adventure/place/' + save.inside.bout.thing, { replace: true }); return; } // so has a visit to an arena
   const again = () => go('/adventure', { replace: true });
   const to = { onDuel: id => go('/game/' + id, { back: '/adventure' }), onDeck: () => go('/adventure/deck'), onWorldPage: () => go('/adventure/world'), onItems: () => go('/adventure/items'), onQuests: () => go('/adventure/quests'), onMenu: () => leave('/') };
-  onLeave(save.inside ? await dungeon(box, { ...to, onWorld: again, onDeck: town => go(town ? '/adventure/town/deck' : '/adventure/deck'), onPlace: id => go('/adventure/place/' + id) }) : await overworld(box, { ...to, world, onDungeon: again }));
+  onLeave(save.inside ? await dungeon(box, { ...to, onWorld: again, onPlace: id => go('/adventure/place/' + id) }) : await overworld(box, { ...to, world, onDungeon: again }));
 }
 
 function game({ screen, onLeave }, id) {
@@ -345,8 +347,9 @@ async function pastGames({ screen }, of = '') {
 async function stall({ screen, title }, id) {
   const wish = { set: '', rarity: '', colors: '', cost: '' };
   const send = body => api('adventure/stall', { id: +id, wish, ...body });
-  const act = async (body, said) => {
-    const r = await send(body), got = r.out.got;
+  const act = async (body, said) => shown(await send(body), body, said);
+  const shown = async (r, body, said) => {
+    const got = r.out.got;
     if (said) toast(said);
     await draw(r);
     if (got && (got.cards || got.items || got.gold || got.shards)) await spoils(got, body.do === 'quit' ? 'Your winnings' : 'You open the pack');
@@ -355,15 +358,18 @@ async function stall({ screen, title }, id) {
     async shop(save, x) {
       const cards = x.wares.map((w, i) => [w, i]).filter(([w]) => w.kind === 'card'), rest = x.wares.map((w, i) => [w, i]).filter(([w]) => w.kind !== 'card');
       await fetchFaces([...cards.map(([w]) => w.name), ...Object.values(x.about || {}).flatMap(a => a.cards || [])]);
-      const buy = (w, i) => unless(btn(w.owned ? 'You have one' : w.sold ? 'Sold' : `Buy for ${gold(w.price)}`, () => act({ do: 'buy', slot: i }, `Bought ${w.name}`), '.main'), w.owned || w.sold || w.price > save.gold);
+      // Nothing is bought without a question. Packs open after it has gone.
+      const ask = (w, i, more) => offer({ name: w.name, price: w.price, ...more }, save.gold, async () => { const body = { do: 'buy', slot: i }, r = await send(body); setTimeout(guard(() => shown(r, body, `Bought ${w.name}`))); });
+      const buy = (w, i, text) => unless(btn(w.owned ? 'You have one' : w.sold ? 'Sold' : `Buy for ${gold(w.price)}`, () => ask(w, i, { text }), '.main'), w.owned || w.sold || w.price > save.gold);
+      const PACK = 'A booster pack. You open it at once, and the cards go to your collection.', LIFE = 'Your life total grows by 1 for the rest of the adventure.', what = w => w.kind === 'pack' ? PACK : LIFE;
       return [
-        rest.length > 0 && h('div.things', null, ...rest.map(([w, i]) => w.kind === 'item' ? thing(x.about[w.name], buy(w, i)) :
-          h('article.thing', null, h('header', null, h('h3', null, w.name)), h('p', null, w.kind === 'pack' ? 'A booster pack. You open it at once, and the cards go to your collection.' : 'Your life total grows by 1 for the rest of the adventure.'), h('div.buttons', null, buy(w, i))))),
+        rest.length > 0 && h('div.things', null, ...rest.map(([w, i]) => w.kind === 'item' ? thing(x.about[w.name], buy(w, i, x.about[w.name].text)) :
+          h('article.thing', null, h('header', null, h('h3', null, w.name)), h('p', null, what(w)), h('div.buttons', null, buy(w, i, what(w)))))),
         cards.length > 0 && h('div.grid.shop', null, ...cards.map(([w, i]) => h('div.ware', null,
-          cardButton(w.name, { disabled: w.sold || w.price > save.gold, onclick: guard(() => act({ do: 'buy', slot: i }, `Bought ${w.name}`)) }),
+          cardButton(w.name, { disabled: w.sold, onclick: () => ask(w, i, { card: true }) }),
           h('span' + (w.price > save.gold ? '.dear' : ''), null, w.sold ? 'Sold' : gold(w.price))))),
         !x.wares.length && h('p', null, 'The shelves are empty today.'),
-        h('div.buttons', null, x.fresh > 0 && unless(btn(`Ask for other wares, ${shards(x.fresh)}`, () => act({ do: 'restock' })), x.fresh > (save.shards || 0)), btn('Sell cards', () => go('/adventure/town/deck'))),
+        h('div.buttons', null, x.fresh > 0 && unless(btn(`Ask for other wares, ${shards(x.fresh)}`, () => act({ do: 'restock' })), x.fresh > (save.shards || 0)), btn('Sell cards', () => go('/adventure/cards'))),
         h('p.muted', null, 'New wares come in after every third duel you win.')];
     },
     async inn(save, x) {
@@ -491,7 +497,7 @@ async function items({ screen }, up) {
 
 // ---- decks
 
-async function deckScreen({ screen }, up, selling) {
+async function deckScreen({ screen }, up) {
   let { save, out } = await api('adventure/deck', { look: true });
   const command = save.mode === 'Commander' && { leads: save.leads || [], cards: out.cards };
   screen(await deckEditor({
@@ -508,18 +514,13 @@ async function deckScreen({ screen }, up, selling) {
         const d = dialog(h('h2', null, 'New deck'), h('p', null, 'All decks share your cards. You play with the deck that you picked last.'),
           h('div.buttons', null, btn('Start empty', () => { d.close(); return turn({ new: true }); }, '.main'), btn(`Copy ${decks[at].name}`, () => { d.close(); return turn({ pick: decks.length }); }), btn('Cancel', () => d.close(), '.quiet')));
       };
-      return [sel, btn('New deck', fresh), btn('Rename', async () => { const name = prompt('Name of the deck', decks[at].name); if (name?.trim()) await turn({ name }); }, '.quiet'),
+      return [sel, btn('All cards', async () => { await ed.store(); await go('/adventure/cards'); }), btn('New deck', fresh), btn('Rename', async () => { const name = prompt('Name of the deck', decks[at].name); if (name?.trim()) await turn({ name }); }, '.quiet'),
         decks.length > 1 && btn('Delete', async () => {
           if (!confirm(`Delete the deck ${decks[at].name}? You keep its cards.`)) return;
           ed.forget(); await api('adventure/deck', { drop: at }); await render();
         }, '.quiet')].filter(Boolean);
     },
     save: async (deck, leads) => { ({ save, out } = await api('adventure/deck', { deck, leads })); },
-    extra: selling && ((n, ed) => btn(`Sell ${out.prices[face(n).rarity] || 0}`, async () => {
-      await ed.store();
-      save = (await api('adventure/town', { do: 'sell', card: n })).save;
-      ed.own(save.cards);
-    }, '.sell')),
   }));
 }
 
@@ -570,7 +571,7 @@ guard(async () => {
     { path: /^\/adventure\/quests$/, show: page => questLog(page, () => leave('/adventure'), () => go('/adventure/event')), title: 'Quests', up: '/adventure' },
     { path: /^\/adventure\/event$/, show: contest, title: 'Event', up: '/adventure' },
     { path: /^\/adventure\/items$/, show: page => items(page, '/adventure'), title: 'Items', up: '/adventure' },
-    { path: /^\/adventure\/town\/deck$/, show: page => deckScreen(page, '/adventure', true), title: 'Deck', up: '/adventure' },
+    { path: /^\/adventure\/cards$/, show: collection, title: 'Your cards', up: '/adventure' },
   ], signIn);
   if (q.has('welcome')) rename((await api('me')).name, 'Welcome');
   if (q.get('signin') === 'failed') toast('Signing in with Google did not work. Please try again.');

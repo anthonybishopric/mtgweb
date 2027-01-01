@@ -194,8 +194,17 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 /* decks */
 .decks { height: 100%; grid-template-rows: auto 1fr; } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; min-height: 0; } .cols section { display: flex; flex-direction: column; gap: .5rem; min-height: 0; } .cols h2 { margin: 0; } .decks section { overflow: auto; } .decks section > .cards { min-height: 12rem; }
 .cards { list-style: none; padding: 0; overflow: auto; display: grid; gap: 2px; align-content: start; } .cards li { display: flex; gap: 4px; } .cards li > button:first-child { flex: 1; display: grid; grid-template-columns: 2ch 1fr auto auto; gap: .6rem; text-align: left; background: var(--panel); padding: .35rem .6rem; box-shadow: none; border-left: 4px solid var(--k, #89979b); min-width: 0; }
-.cards .n { color: var(--dim); text-align: right; } .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r-U { --k: #a9d3e6; } .r-R { --k: #e6c65c; } .r-M { --k: #ee7f3b; } .sell { padding: .2rem .6rem; font-size: .85rem; }
+.cards .n { color: var(--dim); text-align: right; } .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r-U { --k: #a9d3e6; } .r-R { --k: #e6c65c; } .r-M { --k: #ee7f3b; } 
 .curve { display: flex; align-items: flex-end; gap: 4px; font-size: .75rem; color: var(--dim); } .curve span { display: grid; justify-items: center; align-content: end; width: 26px; } .curve i { width: 18px; background: var(--act); } .curve .lands { width: auto; margin-left: 10px; }
+
+/* the collection, and what is bought and sold */
+.collection { padding-bottom: 0; } .look { display: flex; flex-wrap: wrap; gap: .6rem; } .look input { flex: 1 1 14rem; width: auto; min-width: 0; } .look select { width: auto; }
+.own { overflow: visible; max-height: none; gap: 4px; } .own li { align-items: stretch; } .own li > button:first-child { align-items: center; } .own li.marked { outline: 2px solid var(--act); }
+.sale { display: flex; align-items: center; justify-content: space-between; gap: .8rem; width: 21rem; background: var(--panel); padding: 0 0 0 .8rem; } .sale small { color: var(--dim); }
+.step { display: flex; align-items: center; } .step button { width: 44px; min-height: 44px; padding: 0; font-size: 1.2rem; box-shadow: none; } .step b { min-width: 2.2ch; text-align: center; }
+.till { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1rem; margin: 0 -1.25rem; padding: .8rem 1.25rem calc(.8rem + env(safe-area-inset-bottom)); background: var(--deep); border-top: 3px solid var(--line); z-index: 3; } .till small { display: block; color: var(--dim); }
+.plain { list-style: none; margin: 0; padding: 0; } .offer { text-align: center; justify-items: center; } .offer p { margin: 0; max-width: 30rem; } .large { text-align: left; } .large .photos { --w: min(300px, 52vh); }
+@media (max-width: 700px) { .own li { flex-wrap: wrap; gap: 0; } .own li > button:first-child { flex-basis: 100%; } .sale { width: 100%; } }
 
 /* limited */
 a { color: var(--act); } a.button { display: block; text-align: center; text-decoration: none; padding: .7rem .9rem; background: var(--act); color: var(--act-ink); font-weight: 650; box-shadow: inset 0 -3px #0004; }
