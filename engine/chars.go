@@ -28,6 +28,7 @@ type Chars struct {
 	Never  KW       `json:"-"`              // keywords it can't have, whatever would give them
 	Text   []string `json:"text,omitempty"` // protection, landwalk
 	Def    string   `json:"def,omitempty"`
+	Name   string   `json:"name,omitempty"` // in place of its own
 	Extra  []Grant  `json:"extra,omitempty"`
 	NoAbil bool     `json:"noabil,omitempty"`
 	Lost   string   `json:"lost,omitempty"` // a triggered ability that a copy lacks
@@ -85,7 +86,7 @@ var notCreatureTypes = map[string]bool{}
 
 // These are the types that a creature of every creature type does not have: every other type in Forge's TypeLists.txt.
 func init() {
-	for _, t := range strings.Fields(`Creature Artifact Enchantment Land Instant Sorcery Planeswalker Battle Dungeon Legendary Basic Snow World Kindred Tribal Token Permanent Card Outlaw
+	for _, t := range strings.Fields(`Creature Artifact Enchantment Land Instant Sorcery Planeswalker Battle Dungeon Legendary Basic Snow World Kindred Tribal Token Permanent Card Outlaw Party
 		Plains Island Swamp Mountain Forest
 		Cave Desert Gate Lair Locus Mine Planet Power-Plant Sphere Tower Town Urza's
 		Adventure Arcane Chorus Lesson Omen Trap Vengeance
@@ -695,6 +696,10 @@ func (g *Game) changeTypes(x *change) {
 func (g *Game) typeNames(rc *rctx, s string) (out []string) {
 	for _, t := range names(s) {
 		switch t {
+		case "ChosenType2":
+			if n := g.notes(rc.src).Type2; n != "" {
+				out = append(out, n)
+			}
 		case "ChosenType":
 			if n := g.notes(rc.src).Type; n != "" {
 				out = append(out, n)
@@ -740,6 +745,14 @@ func (g *Game) changeAbilities(x *change) {
 		return
 	}
 	p := x.l.P
+	if n := p["SetName"]; n != "" {
+		if n == "ChosenName" {
+			n = g.notes(x.l.rc.src).Name
+		}
+		for _, id := range g.affected(x) {
+			g.alter(id).Name = n
+		}
+	}
 	has := false
 	for _, k := range []string{"AddKeyword", "RemoveKeyword", "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect", "RemoveAllAbilities", "AddHiddenKeyword", "CantHaveKeyword", "GainsAbilitiesOf", "GainsTriggerAbsOf", "Goad", "AddAllCreatureTypes"} {
 		has = has || p.has(k)

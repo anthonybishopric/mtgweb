@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"math/bits"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -1071,7 +1072,7 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 		}
 		return
 	}
-	fl := getFilter(strings.ReplaceAll(part.Filter, ";", ","))
+	fl := getFilter(strings.ReplaceAll(totalPower.ReplaceAllString(part.Filter, ""), ";", ","))
 	rc := g.payer(p, src)
 	for _, z := range k.zone {
 		for _, id := range g.zoneCards(z) {
@@ -1096,6 +1097,17 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 		}
 	}
 	return
+}
+
+var totalPower = regexp.MustCompile(`\+withTotalPowerGE(\d+)`)
+
+// power is how much power the cards that pay for a part need to have together.
+func (p CostPart) power() int {
+	if m := totalPower.FindStringSubmatch(p.Filter); m != nil {
+		n, _ := strconv.Atoi(m[1])
+		return n
+	}
+	return 0
 }
 
 // payer is who pays a cost and for what: when something that is resolving asks
@@ -1160,6 +1172,15 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 	rc := g.payer(p, src)
 	pl := &g.S.Players[p]
 	for _, part := range c.Parts {
+		if need := part.power(); need > 0 {
+			sum := 0
+			for _, id := range g.costCandidates(p, src, part, c.Tap) {
+				sum += max(0, g.Chars(id).P)
+			}
+			if sum < need {
+				return false
+			}
+		}
 		if part.N == "Any" || part.N == "X" && g.rcDef(rc).payX() {
 			continue // it will be chosen
 		}
@@ -1436,6 +1457,14 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 				cand = nil
 			} else if len(cand) > lo {
 				cand = pick(strings.ToLower(k.verb), fmt.Sprintf("%s %s", strings.ToLower(k.verb), ternary(lo < n, "any number", strconv.Itoa(n))), lo, n, part.Kind != "Reveal" && part.Kind != "Behold", cand)
+			}
+			if need := part.power(); need > 0 {
+				for _, id := range cand {
+					need -= g.Chars(id).P
+				}
+				if need > 0 {
+					panic(undo{ErrIllegal})
+				}
 			}
 			for _, r := range g.refs(cand) {
 				paid = append(paid, r)

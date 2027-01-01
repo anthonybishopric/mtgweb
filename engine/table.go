@@ -223,7 +223,7 @@ func (g *Game) leaves(p int, why string) {
 	s.Waiting = slices.DeleteFunc(slices.Clone(s.Waiting), func(it Item) bool { return it.Ctrl == p })
 	s.Lasting = slices.DeleteFunc(slices.Clone(s.Lasting), func(l Lasting) bool { return l.Item.Ctrl == p })
 	s.Effects = slices.DeleteFunc(slices.Clone(s.Effects), func(e Effect) bool {
-		return e.Ctl == p+1 || e.Ref == PlayerRef(p) || e.Ref.K == "c" && s.Cards[e.Ref.I].Owner == p || e.By == p && (e.Until == "next" || e.Until == "nextup" || e.Until == "nextstep" || e.Until == "nextend")
+		return e.Ctl == p+1 || e.Ref == PlayerRef(p) || e.Ref.K == "c" && s.Cards[e.Ref.I].Owner == p || e.By == p && (e.Until == "next" || e.Until == "nextup" || e.Until == "nextstep" || e.Until == "nextend" || e.Until == "nextuntap")
 	})
 	s.Attacks = slices.DeleteFunc(slices.Clone(s.Attacks), func(a Attack) bool {
 		return s.Cards[a.Card.I].Owner == p || g.Defends(a.Target) == p

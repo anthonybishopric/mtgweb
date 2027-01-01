@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -327,6 +328,9 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 			d.vars[v] = true
 		}
 	}
+	if n := p["ExtraTurnDelayedTrigger"]; n != "" && !strings.Contains(d.SVars[n], "Execute$") {
+		d.SVars[n] += " | Execute$ " + p["ExtraTurnDelayedTriggerExecute"]
+	}
 	d.follow(effects[a.API].spec, p, depth)
 	if s := p["SubAbility"]; s != "" {
 		a.Sub = d.subs["V:"+s]
@@ -501,6 +505,12 @@ func (d *CardDef) finish(l lines) {
 		}
 	}
 	for i, x := range l.abil {
+		if cleaved(x) { // see cleave
+			if m := regexp.MustCompile(`\| Cost\$ ([^|]*)`).FindStringSubmatch(x); m != nil {
+				d.Keywords = append(d.Keywords, "Cleave:"+strings.TrimSpace(m[1]))
+			}
+			continue
+		}
 		a := d.parseAbility("A"+strconv.Itoa(i), x, 0)
 		if a.Kind == "SP" {
 			if d.Spell != nil {
@@ -644,6 +654,10 @@ func (db *DB) Add(key string, d *CardDef) {
 	}
 	if f := d.fuse(); f != nil {
 		f.name(key + fused)
+		db.Cards[f.Key] = f
+	}
+	if f := d.cleave(); f != nil {
+		f.name(key + cleft)
 		db.Cards[f.Key] = f
 	}
 }

@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"math/bits"
 	"slices"
 	"strconv"
 	"strings"
@@ -195,7 +196,25 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "blockedByRemembered", "isBlockedByRemembered":
 		return func(g *Game, id int, rc *rctx) bool {
 			i := g.attackIndex(id)
-			return i >= 0 && slices.ContainsFunc(g.defined(rc, "Remembered"), func(r Ref) bool { return r.K == "c" && g.blocking(r.I) == i })
+			return slices.ContainsFunc(g.defined(rc, "Remembered"), func(r Ref) bool {
+				if r.K != "c" {
+					return false
+				}
+				if b := g.blocking(r.I); i >= 0 && b >= 0 {
+					return b == i
+				}
+				// one of them has left combat since
+				return g.past("Blocks", func(e *Event) bool { return e.Card.I == r.I && e.Target.I == id }) > 0
+			})
+		}
+	case "blockedRemembered":
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc(g.defined(rc, "Remembered"), func(r Ref) bool {
+				if r.K != "c" {
+					return false
+				}
+				return g.past("Blocks", func(e *Event) bool { return e.Card.I == id && e.Target.I == r.I }) > 0
+			})
 		}
 	case "DrawnThisTurn":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&WasDrawn != 0 })
@@ -235,6 +254,11 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return extreme("greatestCMC", p[len("greatestCMC_"):], nil)
 	case "wasCast":
 		return cs(func(c *Cast) bool { return c.From != NoZone })
+	case "ThisTurnCast":
+		return func(g *Game, id int, rc *rctx) bool {
+			c := g.lookCast(id, rc)
+			return c != nil && c.From != NoZone && g.past("SpellCast", func(e *Event) bool { return e.Card.I == id }) > 0
+		}
 	case "wasCastByYou":
 		return func(g *Game, id int, rc *rctx) bool {
 			c := g.lookCast(id, rc)
@@ -299,6 +323,12 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == Battlefield })
 	case "hasABasicLandType":
 		return func(g *Game, id int, rc *rctx) bool { return slices.ContainsFunc(basicTypes, g.look(id, rc).Is) }
+	case "Party":
+		return func(g *Game, id int, rc *rctx) bool {
+			return slices.ContainsFunc([]string{"Cleric", "Rogue", "Warrior", "Wizard"}, g.look(id, rc).Is)
+		}
+	case "spectacle":
+		return cs(func(c *Cast) bool { return c.How == "Spectacle" })
 	case "Outlaw":
 		return func(g *Game, id int, rc *rctx) bool {
 			return slices.ContainsFunc([]string{"Assassin", "Mercenary", "Pirate", "Rogue", "Warlock"}, g.look(id, rc).Is)
@@ -369,7 +399,14 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			}
 			return f != "" && getFilter(f).card(g, a.I, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner})
 		}
-	case "CanEnchantRemembered", "CanEnchantTargeted":
+	case "CanEnchantRemembered":
+		return func(g *Game, id int, rc *rctx) bool {
+			f := g.def(id).enchants()
+			return f != "" && slices.ContainsFunc(g.defined(rc, "Remembered"), func(r Ref) bool {
+				return r.K == "c" && g.onField(r) && getFilter(f).card(g, r.I, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner}) && !g.protected(r.I, g.ref(id), false)
+			})
+		}
+	case "CanEnchantTargeted":
 		return nil
 	case "CrewedThisTurn":
 		return func(g *Game, id int, rc *rctx) bool {
@@ -460,6 +497,52 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			return func(g *Game, id int, rc *rctx) bool { return !t(g, id, rc) }
 		}
 		return nil
+	}
+	if n, ok := strings.CutPrefix(p, "numColorsEQ"); ok {
+		if k, err := strconv.Atoi(n); err == nil {
+			return func(g *Game, id int, rc *rctx) bool { return bits.OnesCount8(g.look(id, rc).Colors&31) == k }
+		}
+	}
+	// "blocked" is that it blocked such a creature, and "blockedBy" that one blocked it.
+	for w, by := range map[string]bool{"blockedValidThisTurn ": false, "blockedByValidThisTurn ": true} {
+		if what, ok := strings.CutPrefix(p, w); ok {
+			fl := getFilter(what)
+			if fl.err != nil {
+				return nil
+			}
+			f.uses = append(f.uses, fl.uses...)
+			return func(g *Game, id int, rc *rctx) bool {
+				return g.past("Blocks", func(e *Event) bool {
+					me, it := *e.Card, *e.Target
+					if by {
+						me, it = it, me
+					}
+					if me.I != id {
+						return false
+					}
+					x := *rc
+					x.last = !g.onField(it)
+					return fl.card(g, it.I, &x)
+				}) > 0
+			}
+		}
+	}
+	if what, ok := strings.CutPrefix(p, "DamagedBy"); ok && what != "" && what[0] != ' ' { // any of several kinds of sources
+		fl := getFilter(strings.NewReplacer("Spell.YouCtrl", "Instant.YouCtrl,Sorcery.YouCtrl", ";", ",").Replace(what))
+		if fl.err != nil {
+			return nil
+		}
+		f.uses = append(f.uses, fl.uses...)
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.past("DamageDone", func(e *Event) bool {
+				if e.Target.K != "c" || e.Target.I != id || e.Source == nil || e.Source.K != "c" {
+					return false
+				}
+				x := *rc
+				x.last = g.lastOf(*e.Source) != nil
+				return fl.card(g, e.Source.I, &x)
+			}) > 0
+		}
 	}
 	for _, w := range []string{"DamagedBy", "sharesCreatureTypeWith", "sharesNameWith", "sharesColorWith", "SharesColorWith", "sharesCardTypeWith", "sharesCMCWith", "SharesCMCWith", "sharesPermanentTypeWith", "AttachedTo", "EnchantedBy", "EquippedBy", "sharesOwnerWith", "sharesControllerWith"} {
 		who, ok := strings.CutPrefix(p, w)
@@ -823,7 +906,7 @@ func compileAct(s string) ([]actTest, []string, bool) {
 				continue
 			}
 			return nil, nil, false
-		case "Spell", "Activated", "Triggered", "SpellAbility", "Instant", "Sorcery":
+		case "Spell", "Activated", "Triggered", "Ability", "SpellAbility", "Instant", "Sorcery":
 		default:
 			return nil, nil, false
 		}
@@ -840,6 +923,10 @@ func compileAct(s string) ([]actTest, []string, bool) {
 		alts = append(alts, func(g *Game, x *act, rc *rctx) bool {
 			if kind == "Instant" || kind == "Sorcery" {
 				if x.kind != "Spell" || !x.d.Is(kind) {
+					return false
+				}
+			} else if kind == "Ability" {
+				if x.kind == "Spell" {
 					return false
 				}
 			} else if kind != "SpellAbility" && kind != x.kind {

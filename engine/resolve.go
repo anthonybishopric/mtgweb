@@ -52,6 +52,12 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 	if c, ok := p["If"]; ok && !conditions[c](g, rc) {
 		return false
 	}
+	if v, ok := p["ConditionPlayerDefined"]; ok {
+		f := getFilter(p.or("ConditionPlayerContains", "Player"))
+		if !slices.ContainsFunc(g.defined(rc, v), func(r Ref) bool { return r.K == "p" && f.player(g, r.I, rc) }) {
+			return false
+		}
+	}
 	if f, ok := p["ConditionPresent"]; ok {
 		n := 0
 		if d, ok := p["ConditionDefined"]; ok {

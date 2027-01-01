@@ -162,7 +162,7 @@ func (db *DB) names() []string {
 	defer db.mu.RUnlock()
 	return slices.DeleteFunc(sortedKeys(db.Cards), func(k string) bool {
 		return strings.HasPrefix(k, "token:") || strings.HasPrefix(k, "kw:") || strings.HasPrefix(k, "facedown") || strings.HasPrefix(k, ExtraKey("")) ||
-			strings.HasSuffix(k, "//2") || strings.HasSuffix(k, "//f") || db.Cards[k].Raw == ""
+			strings.HasSuffix(k, "//2") || strings.HasSuffix(k, fused) || strings.HasSuffix(k, cleft) || db.Cards[k].Raw == ""
 	})
 }
 
@@ -171,6 +171,9 @@ func (d *CardDef) Books() (out [][]string) {
 	for _, a := range d.subs {
 		if n := a.P["Name"]; a.API == "MakeCard" && n != "" && n != "ChosenName" {
 			out = append(out, []string{n})
+		}
+		if n := a.P["ChooseFromList"]; n != "" && a.API == "NameCard" && a.P.is("AtRandom") {
+			out = append(out, names(n))
 		}
 		for _, k := range []string{"Names", "Spellbook"} {
 			if l := splitBook(a.P[k]); len(l) > 0 && (a.API == "MakeCard" || a.API == "Draft") {
@@ -197,6 +200,9 @@ func (d *CardDef) Conjures() (out []string) {
 					out = append(out, n)
 				}
 				out = append(append(out, splitBook(a.P["Spellbook"])...), splitBook(a.P["Names"])...)
+			}
+			if a.API == "NameCard" {
+				out = append(out, names(a.P["ChooseFromList"])...)
 			}
 		}
 	}

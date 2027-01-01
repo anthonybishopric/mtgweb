@@ -470,7 +470,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     if (!now) return led.join(', ');
     const cnt = Object.entries(c.cnt || {}).map(([k, n]) => `${n} ${COUNTERS[k] || k.toLowerCase()} counter${n > 1 ? 's' : ''}`);
     const creature = now.types?.includes('Creature');
-    return [creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, ...led, ...(c.mark || '').split(' ').filter(m => m && !m.startsWith('door')), now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
+    return [now.name ? `Now named ${now.name}` : '', creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, ...led, ...(c.mark || '').split(' ').filter(m => m && !m.startsWith('door')), now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
   }
 
   function layout(v) {
@@ -655,7 +655,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     e.classList.toggle('mine', c.ctl === me);
     const lead = (v.state.commanders || []).find(m => m.c === id);
     e.classList.toggle('leader', !!lead);
-    e.setAttribute('aria-label', face(defOf(c))?.name || 'Hidden card');
+    e.setAttribute('aria-label', now?.name || face(defOf(c))?.name || 'Hidden card');
     e.querySelector('.badges')?.remove();
     e.querySelector('.from')?.remove();
     const away = e.parentElement === $.hand && c.zone !== Z.HAND;

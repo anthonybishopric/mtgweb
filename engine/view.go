@@ -27,6 +27,7 @@ type Now struct {
 	KW    []string `json:"kw,omitempty"`
 	Sick  bool     `json:"sick,omitempty"`
 	Color uint8    `json:"col,omitempty"`
+	Name  string   `json:"name,omitempty"` // if it is not the one on the card
 }
 
 // redact blanks every card that p may not see and has not seen. The cards offered in p's own
@@ -62,6 +63,10 @@ func (g *Game) redact(s *State, p int, d *Decision) *State {
 	n.Events = slices.DeleteFunc(n.Events, func(e Event) bool { return e.Only != 0 && e.Only != p+1 })
 	for i := range n.Cards {
 		c := &n.Cards[i]
+		if c.Notes != nil && c.Notes.Hush != 0 && c.Notes.Hush != p+1 {
+			x := *c.Notes
+			x.N, c.Notes = 0, &x
+		}
 		c.Seen &= 1 << p // what others know is a secret too
 		if c.Down != 0 && c.Down != p+1 && !show[i] {
 			c.Def, c.Art, c.Last, c.Side = "", "", nil, 0
@@ -118,6 +123,11 @@ func (g *Game) ViewFor(p int, known map[string]bool) *View {
 		c := g.Chars(id)
 		v.Now[id] = Now{P: c.P, T: c.T, Color: c.Colors, Types: c.Types, KW: append(c.KW.Names(), c.Text...),
 			Sick: g.S.Cards[id].Sick && c.Is("Creature") && !c.Has(Haste)}
+		if n := g.name(id); n != g.def(id).Name {
+			x := v.Now[id]
+			x.Name = n
+			v.Now[id] = x
+		}
 	}
 	var keys []string
 	need := func(k string) {

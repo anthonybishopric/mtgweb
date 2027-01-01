@@ -12,7 +12,7 @@ var staticModes = map[string]spec{}
 func init() {
 	const common = " EffectZone:ezone AffectedZone:zone "
 	for m, p := range map[string]string{
-		"Continuous": `Affected:valid AffectedDefined:who AddPower,AddToughness,SetPower,SetToughness:num AddKeyword:kw RemoveKeyword:kwbits
+		"Continuous": `SetName:text Affected:valid AffectedDefined:who AddPower,AddToughness,SetPower,SetToughness:num AddKeyword:kw RemoveKeyword:kwbits
 			AddType:types AddColor,SetColor:colors RemoveCreatureTypes,RemoveCardTypes,RemoveLandTypes,RemoveAllAbilities,CharacteristicDefining
 			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:who AddHiddenKeyword:kw CantHaveKeyword:kwbits RemoveType:types
 			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost MayPlayDontGrantZonePermissions
@@ -48,6 +48,7 @@ func init() {
 		"IgnoreLandWalk":                       "ValidAttacker,ValidBlocker:valid ValidKeyword:text",
 		"CantDraw":                             "ValidPlayer:valid DrawLimit:num",
 		"CantAttach":                           "ValidCard,Target:valid",
+		"ManaBurn":                             "",
 		"UnspentMana":                          "ValidPlayer:valid ManaType:colors",
 		"AttackRestrict":                       "MaxAttackers:num ValidDefender:valid",
 		"BlockRestrict":                        "MaxBlockers:num ValidDefender:valid",

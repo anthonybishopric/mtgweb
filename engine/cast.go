@@ -115,7 +115,7 @@ func init() {
 			c := &g.S.Cards[id]
 			return c.marked("plotted") && c.Since < g.S.Turn
 		}},
-		"Evoke": {}, "Dash": {}, "Blitz": {}, "Overload": {}, "Emerge": {}, "Bestow": {}, "Warp": {}, "Prototype": {}, "Impending": {arg: 1}, "Awaken": {arg: 1},
+		"Evoke": {}, "Dash": {}, "Blitz": {}, "Overload": {}, "Cleave": {}, "Emerge": {}, "Bestow": {}, "Warp": {}, "Prototype": {}, "Impending": {arg: 1}, "Awaken": {arg: 1},
 		"Bargained": {},
 		"Spectacle": {when: func(g *Game, p, _ int) bool { return g.anyFoe(p, func(q int) bool { return g.S.Players[q].Lost > 0 }) }},
 		"Surge":     {when: func(g *Game, p, _ int) bool { return g.S.Players[p].Spells > 0 }},
@@ -366,6 +366,9 @@ func (g *Game) face(id int, w way) *CardDef {
 	if w.How == "Fuse" {
 		return g.DB.Get(g.defKey(id) + fused)
 	}
+	if w.How == "Cleave" {
+		return g.DB.Get(g.defKey(id) + cleft)
+	}
 	return g.side(id, w.Side)
 }
 
@@ -382,6 +385,9 @@ func (g *Game) castCost(p, id int, w way) (Cost, bool) {
 		c.Mana = ManaCost{Generic: 3}
 	case strings.HasPrefix(w.How, "cost:"):
 		c, err = d.costOf(w.How[5:])
+	case strings.HasPrefix(w.How, "less:"):
+		n, _ := strconv.Atoi(w.How[5:])
+		c.Mana.Generic = max(0, c.Mana.Generic-n)
 	case strings.HasPrefix(w.How, "alt:"):
 		def, key, _ := strings.Cut(w.How[4:], "|")
 		if s := g.DB.Get(def).static(key); s != nil {
@@ -502,6 +508,9 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 			rc := l.rc
 			if l.P.is("Relative") {
 				rc.src, rc.it = g.ref(id), it
+				if x := d.Spell; it == nil && a == nil && lower && x != nil && x.P.has("TargetValidTargeting") { // it could be any of them
+					rc.it = &Item{Src: g.ref(id), Ctrl: p, Parts: []Part{{Key: x.Key, Targets: g.legalTargets(&rctx{src: g.ref(id), you: p}, x)}}}
+				}
 			}
 			n := 1
 			v := l.P.or("Amount", "1")
@@ -542,7 +551,7 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 			if lower {
 				down += n
 			} else {
-				up += n
+				up += max(0, n) // one more for each target but the first, and there may be none
 			}
 		}
 		if a == nil {
@@ -829,7 +838,7 @@ func (g *Game) optCosts(p, id int, d *CardDef) (out []optCost) {
 var readOnCast = map[string]string{ // to the kinds of their arguments
 	"Kicker": "cost,cost", "Multikicker": "cost", "Buyback": "cost", "Entwine": "cost", "Bargain": "", "Strive": "cost", "Escalate": "cost", "Fuse": "", "Offering": "valid", "Rebound": "", "Spree": "", "Tiered": "",
 	"AlternateAdditionalCost": "cost,cost,cost,cost", "MayFlashCost": "cost", "Convoke": "", "Improvise": "", "Delve": "", "Affinity": "valid,text", "Undaunted": "", "Teamwork": "num", "MayEffectFromOpeningHand": "text,text",
-	"Splice": "valid,cost", "Flashback": "cost", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Emerge": "cost",
+	"Splice": "valid,cost", "Flashback": "cost", "Beam me up": "cost", "Harmonize": "cost", "Jump-start": "", "Retrace": "", "Aftermath": "", "Escape": "cost", "Disturb": "cost", "Mayhem": "cost", "Overload": "cost", "Cleave": "cost", "Emerge": "cost",
 	"Spectacle": "cost", "Surge": "cost", "Prowl": "cost", "Freerunning": "cost", "Web-slinging": "cost", "More Than Meets the Eye": "cost", "Bestow": "cost", "Sneak": "cost", "Prototype": "cost,text,text",
 }
 

@@ -14,7 +14,7 @@ const fused = "//f"
 // scriptKey is the card whose script holds a definition: one script has both
 // faces and what they are when fused.
 func scriptKey(k string) string {
-	return strings.TrimSuffix(strings.TrimSuffix(k, "//2"), fused)
+	return strings.TrimSuffix(strings.TrimSuffix(strings.TrimSuffix(k, "//2"), fused), cleft)
 }
 
 // rename gives a line of a script another name everywhere it is meant, which is
@@ -71,6 +71,37 @@ func (d *CardDef) fuse() *CardDef {
 	f.CostStr = d.CostStr + " " + d.Alt.CostStr
 	f.Colors = d.Colors | d.Alt.Colors
 	f.base = f.baseChars()
+	return f
+}
+
+// A spell cast for its cleave cost does without the words in square brackets.
+// Forge has that as a second spell ability, and here it is a definition of its own.
+
+const cleft = "//c"
+
+func cleaved(line string) bool {
+	return strings.Contains(line, "SP$") && strings.Contains(line, "PrecostDesc$ Cleave")
+}
+
+var cleaveOnly = regexp.MustCompile(`\| (Cost|PrecostDesc|CostDesc|NonBasicSpell)\$ [^|]*`)
+
+func (d *CardDef) cleave() *CardDef {
+	if _, ok := d.kwArg("Cleave"); !ok {
+		return nil
+	}
+	var out []string
+	for _, l := range strings.Split(d.Raw, "\n") {
+		if cleaved(l) {
+			l = strings.TrimSpace(cleaveOnly.ReplaceAllString(l, ""))
+		} else if strings.HasPrefix(l, "A:SP$") {
+			continue
+		}
+		out = append(out, l)
+	}
+	f, err := parseFace(strings.Join(out, "\n"))
+	if err != nil {
+		return nil
+	}
 	return f
 }
 

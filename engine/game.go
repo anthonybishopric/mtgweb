@@ -589,7 +589,7 @@ func (g *Game) openingHand() {
 func (g *Game) beginPhase() {
 	s := g.S
 	me := &s.Players[s.Active]
-	skip := s.Phase != Cleanup && !g.replace(&Event{Mode: "BeginPhase", Player: s.Active, Phase: s.Phase})
+	skip := s.Phase == Untap && me.Asleep == s.Turn && s.Turn > 0 || s.Phase != Cleanup && !g.replace(&Event{Mode: "BeginPhase", Player: s.Active, Phase: s.Phase})
 	if s.Phase != Untap {
 		if skip {
 			if s.Phase == BeginCombat {
@@ -679,7 +679,10 @@ func (g *Game) beginPhase() {
 				}
 			}
 		}
-		g.endEffects(func(e *Effect) bool { return e.KW&SkipUntap != 0 && s.Cards[e.Ref.I].Ctrl == s.Active })
+		g.endEffects(func(e *Effect) bool {
+			return e.KW&SkipUntap != 0 && s.Cards[e.Ref.I].Ctrl == s.Active || e.Until == "nextuntap" && e.By == s.Active
+		})
+		s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == "nextuntap" && l.Item.Ctrl == s.Active })
 		g.event(Event{Mode: "Turn", Player: s.Active, N: s.Turn})
 	case Upkeep:
 		if s.Holder == s.Active+1 {
@@ -726,6 +729,7 @@ func (g *Game) beginPhase() {
 
 func (g *Game) nextPhase() {
 	s := g.S
+	lost := make([]int, len(s.Players))
 	for i := range s.Players {
 		p := &s.Players[i]
 		for c := range p.Pool {
@@ -733,6 +737,7 @@ func (g *Game) nextPhase() {
 				p.Keep[c] = 0
 			}
 			if p.Keep[c] = min(p.Keep[c], p.Pool[c]); p.Pool[c] > p.Keep[c] && !g.keepsMana(i, 1<<c) {
+				lost[i] += p.Pool[c] - p.Keep[c]
 				p.Pool[c] = p.Keep[c]
 			}
 		}
@@ -740,8 +745,15 @@ func (g *Game) nextPhase() {
 	for i := range s.Players {
 		p := &s.Players[i]
 		p.Held = slices.DeleteFunc(p.Held, func(h Held) bool {
-			return !(h.Keep && s.Phase != Cleanup) && !g.keepsMana(i, 1<<h.C)
+			out := !(h.Keep && s.Phase != Cleanup) && !g.keepsMana(i, 1<<h.C)
+			lost[i] += ternary(out, h.N, 0)
+			return out
 		})
+	}
+	if slices.Max(lost) > 0 && g.anyStatic("ManaBurn", func(*live) bool { return true }) {
+		for i, n := range lost {
+			g.loseLife(i, n)
+		}
 	}
 	s.Began, s.Taps, s.Added = false, nil, 0
 	g.touch()
@@ -798,6 +810,10 @@ func (g *Game) nextPhase() {
 			if g.replace(&Event{Mode: "BeginTurn", Player: next, Alone: extra}) { // Alone here means "an extra one"
 				if extra {
 					s.Players[next].Extras++
+					if s.Players[next].Drowsy > 0 {
+						s.Players[next].Drowsy--
+						s.Players[next].Asleep = s.Turn
+					}
 				}
 				break
 			}
@@ -899,6 +915,11 @@ func (g *Game) name(id int) string {
 	for _, e := range g.S.Effects {
 		if e.Name != "" && e.Ref == g.ref(id) {
 			return e.Name
+		}
+	}
+	if g.S.Cards[id].Zone == Battlefield {
+		if n := g.Chars(id).Name; n != "" {
+			return n
 		}
 	}
 	return g.def(id).Name

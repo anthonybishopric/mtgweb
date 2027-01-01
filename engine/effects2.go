@@ -83,6 +83,10 @@ func init() {
 	api("Discover", "Num:num Cascade RememberDiscovered", (*Game).discover)
 	api("NameCard", "ValidCards:valid ChooseFromList,SelectPrompt:text AtRandom", func(g *Game, rc *rctx, a *Ability) {
 		if a.P.is("AtRandom") {
+			if l := slices.DeleteFunc(names(a.P["ChooseFromList"]), func(k string) bool { return !g.DB.Has(k) }); len(l) > 0 {
+				g.note(rc.src).Name = l[g.S.rand(len(l))]
+				return
+			}
 			g.note(rc.src).Name = g.anyCard(rc, a.P.or("ValidCards", "Card"))
 			return
 		}

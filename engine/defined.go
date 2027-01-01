@@ -85,6 +85,21 @@ func compileDefined(name string) who {
 		}
 	}
 	if k, f, ok := strings.Cut(name, " "); ok {
+		if k == "ValidStack" && f != "Spell.IsRemembered" { // the spells and abilities themselves, but what is remembered is the card
+			alts, _, ok := compileAct(f)
+			if !ok {
+				return nil
+			}
+			return func(g *Game, rc *rctx) (out []Ref) {
+				for i := range g.S.Stack {
+					x := g.asAct(&g.S.Stack[i])
+					if slices.ContainsFunc(alts, func(t actTest) bool { return t(g, &x, rc) }) {
+						out = append(out, Ref{K: "s", I: g.S.Stack[i].ID})
+					}
+				}
+				return
+			}
+		}
 		z, ok := strings.CutPrefix(k, "Valid")
 		zone := Battlefield
 		if z != "" {
@@ -383,11 +398,29 @@ func init() {
 		"TriggeredDefendingPlayer": func(g *Game, rc *rctx) []Ref { return g.defender(rc, true) },
 		"TriggeredDefender":        trig(func(e *Event) *Ref { return e.Target }),
 		"TriggeredSpellAbility":    trig(func(e *Event) *Ref { return &Ref{K: "s", I: e.Item} }),
-		"Enchanted":                attached,
-		"Equipped":                 attached,
-		"Remembered":               remembered,
-		"RememberedCard":           only(remembered, "c"),
-		"RememberedPlayer":         only(remembered, "p"),
+		"TargetedObjects": func(_ *Game, rc *rctx) (out []Ref) { // all targets of the whole spell
+			if rc.it != nil {
+				for _, x := range rc.it.Parts {
+					out = append(out, x.Targets...)
+				}
+			}
+			return
+		},
+		"TargetedByTarget": func(g *Game, rc *rctx) (out []Ref) { // what the spell or ability that is the target has as its targets
+			for _, r := range targets(rc, 0, "s") {
+				if it := g.item(r); it != nil {
+					for _, x := range it.Parts {
+						out = append(out, x.Targets...)
+					}
+				}
+			}
+			return
+		},
+		"Enchanted":        attached,
+		"Equipped":         attached,
+		"Remembered":       remembered,
+		"RememberedCard":   only(remembered, "c"),
+		"RememberedPlayer": only(remembered, "p"),
 		"DelayTriggerRemembered": func(_ *Game, rc *rctx) []Ref {
 			if rc.it != nil {
 				return rc.it.Own
@@ -630,11 +663,28 @@ func (g *Game) players(rc *rctx, a *Ability, def string) (out []int) {
 // permanents keeps the subjects that are still the same objects on the battlefield.
 func (g *Game) permanents(rc *rctx, a *Ability, def string) (out []int) {
 	for _, r := range g.subjects(rc, a, def) {
+		if r.K == "c" && !g.onField(r) && g.returned(rc, r) {
+			r = g.ref(r.I)
+		}
 		if r.K == "c" && g.onField(r) {
 			out = append(out, r.I)
 		}
 	}
 	return
+}
+
+// returned reports whether a target was put onto the battlefield by an earlier
+// part of what is resolving, which can go on about it.
+func (g *Game) returned(rc *rctx, r Ref) bool {
+	if c := &g.S.Cards[r.I]; rc.it == nil || c.Zone != Battlefield || c.Z != r.Z+1 {
+		return false
+	}
+	for _, x := range rc.it.Parts[:min(rc.part, len(rc.it.Parts))] {
+		if a := g.rcDef(rc).Ability(x.Key); a != nil && a.API == "ChangeZone" && a.P["Destination"] == "Battlefield" && slices.Contains(x.Targets, r) {
+			return true
+		}
+	}
+	return false
 }
 
 // among is what an effect about all of something is about: when it is aimed at a

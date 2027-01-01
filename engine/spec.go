@@ -55,7 +55,7 @@ var turnConds = map[string]bool{"Threshold": true, "Hellbent": true, "Metalcraft
 var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub Defined:who ValidTgts:valid TargetMin,TargetMax:num TargetUnique,ThisDefinedAndTgts:tgt
 	SorcerySpeed,PlayerTurn,OpponentTurn ActivationZone:azone ActivationLimit:num Planeswalker,Ultimate:text
 	IsPresent,IsPresent2:valid PresentCompare,PresentCompare2:cmp PresentZone:zone PresentDefined:who CheckSVar:num SVarCompare:cmp
-	ConditionPresent:valid ConditionDefined:who ConditionCompare,ConditionSVarCompare:cmp ConditionZone:zone ConditionCheckSVar:num Condition:cond
+	ConditionPlayerDefined:who ConditionPlayerContains:valid ConditionPresent:valid ConditionDefined:who ConditionCompare,ConditionSVarCompare:cmp ConditionZone:zone ConditionCheckSVar:num Condition:cond
 	Cycling Optional:optional OptionalDecider:optional UnlessCost:cost UnlessPayer:who UnlessSwitched UnlessTimes:num RememberTargets IsCurse
 	Activator:valid ActivationPhases:phases GameActivationLimit:num Activation:cond Special,AsCast,Exhaust,Boast,Crew,Saddle,Station,Ninjutsu,Equip ReduceCost:num ModeCost:cost
 	RoomName,NextRoom,Pawprint,SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
@@ -74,6 +74,10 @@ var commonParams = parseSpec(`SP,AB,DB,Mode,Event:text Cost:text SubAbility:sub 
 func (db *DB) Validate(d *CardDef) []string {
 	c := &checker{db: db}
 	c.face(d)
+	if f := d.cleave(); f != nil {
+		f.Key = d.Key + cleft
+		c.face(f)
+	}
 	if d.Alt != nil {
 		switch d.AltMode {
 		case "DoubleFaced", "Modal", "Split", "Adventure", "Omen", "Flip", "Prepare", "Meld":
@@ -347,7 +351,7 @@ func (c *checker) value(kind, v string) {
 		}
 	case "zone":
 		for _, z := range strings.Split(v, ",") {
-			if _, ok := zoneNames[z]; !ok && z != "Any" && z != "All" && z != "Command" {
+			if _, ok := zoneNames[z]; !ok && z != "Any" && z != "All" && z != "Command" && z != "Ante" {
 				c.bad("zone %s", z)
 			}
 		}
@@ -403,7 +407,7 @@ func (c *checker) value(kind, v string) {
 		}
 	case "counter":
 		for _, k := range strings.Split(v, ",") {
-			if !knowsCounter(k) {
+			if !knowsCounter(k) && !(k == "ChosenFromList" && c.p.has("TypeList")) {
 				c.bad("counter %s", k)
 			}
 		}
@@ -422,12 +426,16 @@ func (c *checker) value(kind, v string) {
 		}
 	case "types":
 		for _, t := range names(v) {
-			if (strings.Contains(t, "Chosen") || strings.HasPrefix(t, "All") && t != "Ally") && t != "ChosenType" && t != "AllBasicLandType" && t != "AllNonBasicLandType" {
+			if (strings.Contains(t, "Chosen") || strings.HasPrefix(t, "All") && t != "Ally") && t != "ChosenType" && t != "ChosenType2" && t != "AllBasicLandType" && t != "AllNonBasicLandType" {
 				c.bad("chosen type")
 			}
 		}
 	case "aimer":
-		c.value(ternary(strings.HasPrefix(v, "Spell"), "sa", "valid"), v)
+		c.value(ternary(strings.HasPrefix(v, "Spell") || strings.HasPrefix(v, "Ability.num"), "sa", "valid"), v)
+	case "step":
+		if v != "You" && v != "Player.Activator" {
+			c.bad("step of %s", v)
+		}
 	case "made":
 		if v != "C" {
 			c.value("colors", v)
@@ -525,6 +533,7 @@ func (c *checker) cost(k Cost) {
 			if k.kind == "lib" {
 				_, f, _ = strings.Cut(f, "/")
 			}
+			f = totalPower.ReplaceAllString(f, "")
 			if f != "" && !isSelf(f) && f != "Random" && f != "Hand" {
 				c.value("valid", f)
 			}
@@ -563,7 +572,7 @@ func knowsCounter(k string) bool {
 	case "", "ANY", "ALL", "TICKET":
 		return false
 	}
-	if counterWords[k] != "" {
+	if counterWords[k] != "" || k == "Shield" {
 		return true
 	}
 	if _, ok := kwNames[k]; ok {

@@ -587,3 +587,107 @@ Champion of the Clachan; me hand Champion of the Clachan + Goldmeadow Harrier + 
 Champion of the Clachan; me field Goldmeadow Harrier; to foe main; wait; rich; can Champion of the Clachan
 Frozen in Ice; foe field Hill Giant; me hand Frozen in Ice + Twiddle; do Frozen in Ice > Hill Giant; Hill Giant tapped; do Twiddle > Hill Giant ~ Untap; Hill Giant tapped; to foe main; Hill Giant tapped
 Basalt Monolith; me field Basalt Monolith; do Basalt Monolith: Add; do Basalt Monolith: {3}; Basalt Monolith untapped
+
+# Cards that came in on 2027-01-01, and what they turned up in older ones.
+Postmortem Lunge; me grave Hill Giant; do > 4 > Hill; Hill Giant has Haste; to foe upkeep; me exile Hill Giant
+Defy Death; me grave Serra Angel; do > Serra; Serra Angel is 6/6
+Macabre Mockery; foe grave Hill Giant; do > Hill; Hill Giant is 5/3
+Can't Stay Away; me grave Grizzly Bears; me hand Can't Stay Away + Murder; do Can't > Grizzly; do Murder > Grizzly; me exile Grizzly Bears
+Scout for Survivors; me grave Grizzly Bears; do > Grizzly; Grizzly Bears is 3/3
+Uvilda, Dean of Perfection; me field Uvilda, Dean of Perfection + Island; me hand Divination; do ~ Divination; to foe upkeep; to upkeep; to draw; me exile Divination; to foe upkeep; to upkeep; to draw; to foe upkeep; to upkeep ~ Divination; me grave Divination
+Gaze of the Gorgon; me field Walking Corpse; foe field Wall of Omens; me hand Gaze of the Gorgon; do > Walking; clash; to main2; foe grave Wall of Omens; me field Walking Corpse
+Agrus Kos, Eternal Soldier; me field Forest
+Time to Reflect; me hand Time to Reflect; foe field Hill Giant; me field Walking Corpse; clash; rich; do > Hill; foe exile Hill Giant
+You Cannot Pass!; me hand You Cannot Pass! + Shock; foe field Serra Angel + Hill Giant; me field Isamaru, Hound of Konda; clash; rich
+Not of This World; poor; me field Colossal Dreadmaw + Darksteel Colossus; me hand Not of This World; foe hand Afflict; foe field Swamp*3; wait
+Venomous Breath; foe field Serra Angel; me field Hill Giant; me hand Venomous Breath; do > Hill; clash; foe grave Serra Angel
+Spectral Force; me field Spectral Force; attack; to foe upkeep; to upkeep; to main; Spectral Force tapped
+Spectral Force; me field Spectral Force; foe field Walking Corpse; attack; to foe upkeep; to upkeep; to main; Spectral Force untapped
+Joven's Ferrets; me field Joven's Ferrets; foe field Wall of Omens; clash; Wall of Omens tapped; to foe upkeep; to foe main; Wall of Omens tapped
+Siege Striker; me field Siege Striker; attack; foe life 18
+Officious Interrogation; me hand Officious Interrogation; foe field Grizzly Bears*2; me field Hill Giant; do > Bob & Ann; me tokens 3
+Three Tree Scribe; me field Three Tree Scribe; me hand Murder; do Murder > Three; me grave Three Tree Scribe
+Shelob, Child of Ungoliant; me field Shelob, Child of Ungoliant; foe field Hill Giant; clash; me tokens 1
+Mathas, Fiend Seeker; me field Mathas, Fiend Seeker; foe field Hill Giant; to end ~ Hill; pass ~ Hill; Hill Giant counters BOUNTY 1
+Samite Alchemist; me field Samite Alchemist + Hill Giant; me hand Lightning Bolt; do Samite > Hill; Hill Giant tapped; do Lightning > Hill; me field Hill Giant
+God-Eternal Kefnet; me field God-Eternal Kefnet; me hand Murder; do Murder > God; me grave God-Eternal Kefnet 0
+Riftmarked Knight; me hand Riftmarked Knight; do Suspend; me exile Riftmarked Knight
+Plargg, Dean of Chaos; me field Plargg, Dean of Chaos; me lib Grizzly Bears + Forest; do Reveal ~ Grizzly; me field Grizzly Bears
+Fierce Retribution; foe field Hill Giant; do (cleave) > Hill; foe grave Hill Giant
+Path of Peril; foe field Hill Giant + Grizzly Bears; do; foe grave Grizzly Bears; foe field Hill Giant
+Path of Peril; foe field Hill Giant + Grizzly Bears; do (cleave); foe grave Grizzly Bears; foe grave Hill Giant
+Dig Up; me lib Shock; do (cleave) ~ Shock; me hand Shock
+Alchemist's Gambit; do; me exile Alchemist's Gambit
+Winged Portent; me field Grizzly Bears + Serra Angel; do; me hand 1
+Winged Portent; me field Grizzly Bears + Serra Angel; do (cleave); me hand 2
+Lantern Flare; foe field Hill Giant; do (cleave) > 3 > Hill; foe grave Hill Giant; me life 23
+Khorvath's Fury; me hand Khorvath's Fury + Forest*2; foe hand Island*3; do; foe life 17; me hand 3
+Pir's Whim; me lib Forest; foe field Sol Ring; do ~ Forest; me field Forest; foe grave Sol Ring
+Master of the Wild Hunt; me field Master of the Wild Hunt; foe field Hill Giant; to foe upkeep; to upkeep; to main; me tokens 1; do > Hill; Hill Giant damage 2; me tokens 0
+Alchemist's Gambit; do (cleave); to draw; foe life 20; me life 20; to foe upkeep; me life 20
+Witness Protection; foe field Serra Angel; do > Serra; Serra Angel is 1/1
+Honest Work; foe field Serra Angel; do > Serra; Serra Angel is 1/1
+Agrus Kos, Eternal Soldier; me field Agrus Kos, Eternal Soldier + Hill Giant + Grizzly Bears; me hand Rancor; do Rancor > Agrus
+Really Charming Prince; do ~ Charm; me field Really Charming Prince
+The Toymaker's Trap; me field The Toymaker's Trap; to foe upkeep; to upkeep ~ 2; to draw ~ 2; me grave The Toymaker's Trap
+Menacing Ogre; do ~ 3; foe life 17; me life 17; Menacing Ogre counters P1P1 2
+Princess Yue; me field Princess Yue; me hand Murder; do Murder > Princess; Princess Yue tapped
+Vision Charm; foe field Forest; do > land type ~ Forest ~ Island; foe field Forest
+Mossbridge Troll; me field Mossbridge Troll; me hand Murder + Damnation; do Murder > Mossbridge; me field Mossbridge Troll; Mossbridge Troll tapped; do Damnation; me grave Mossbridge Troll
+Fireball; foe field Grizzly Bears + Hill Giant; do > 6 > Grizzly & Hill & Bob; foe life 18; foe grave Grizzly Bears; Hill Giant damage 2
+Fireball; do > 5 > Bob; foe life 15
+Fireball; poor; me field Mountain*5; foe field Grizzly Bears; cannot nothing; do > 2 > Bob & Grizzly; foe life 19; Grizzly Bears damage 1; me field Mountain 5
+Fireball; poor; me field Mountain*5; do > 4 > Bob; foe life 16
+Savor the Moment; me field Forest + Prodigal Sorcerer; do Prodigal > Bob; do Savor; to upkeep; Prodigal Sorcerer tapped
+Arwen, Mortal Queen; me field Grizzly Bears; me hand Arwen, Mortal Queen; do Arwen; Arwen, Mortal Queen has Indestructible; do Arwen > Grizzly; Grizzly Bears is 3/3; Grizzly Bears has Indestructible; Grizzly Bears has Lifelink; Arwen, Mortal Queen is 3/3; Arwen, Mortal Queen lacks Indestructible
+Mossbridge Troll; me field Mossbridge Troll + Colossal Dreadmaw*2 + Hill Giant; do Mossbridge > Dreadmaw & Dreadmaw; Mossbridge Troll is 25/25
+Clergy of the Holy Nimbus; me field Clergy of the Holy Nimbus; foe hand Shock*2; foe do Shock > Clergy; me field Clergy of the Holy Nimbus; Clergy of the Holy Nimbus tapped
+Aegar, the Freezing Flame; me field Aegar, the Freezing Flame; foe field Hill Giant; me hand Lightning Bolt; do Lightning > Hill; me hand 0
+Angel of Unity; me hand Angel of Unity + Savannah Lions + Elvish Visionary + Fugitive Wizard; do Angel ~ Fugitive; do Fugitive; Fugitive Wizard is 2/2
+Bontu's Last Reckoning; me field Forest; foe field Grizzly Bears; do; foe grave Grizzly Bears
+Chandra, Flameshaper; me field Chandra, Flameshaper; me lib Shock + Mountain + Grizzly Bears; do +2 ~ Shock; me exile Shock; me exile Mountain; do Shock > Bob; foe life 18; cannot Mountain
+Cinder Marsh; poor; me field Cinder Marsh; do {B}; to foe upkeep; to upkeep; to main; Cinder Marsh tapped; to foe upkeep; to upkeep; to main; Cinder Marsh untapped
+Devout Invocation; me field Grizzly Bears + Hill Giant; do ~ Grizzly; me tokens 1
+Divine Intervention; do; to foe upkeep; to upkeep; to draw; Divine Intervention counters INTERVENTION 1
+Dour Port-Mage; me field Dour Port-Mage + Grizzly Bears + Hill Giant; me hand Murder + Unsummon; do Murder > Grizzly; me hand 1; do Unsummon > Hill; me hand 2
+Dreams of the Dead; me field Dreams of the Dead; me grave Savannah Lions; me hand Murder; do Dreams > Savannah; me field Savannah Lions; do Murder > Savannah; me exile Savannah Lions
+Elspeth Resplendent; me field Elspeth Resplendent + Grizzly Bears; do > Grizzly ~ lifelink; Grizzly Bears is 3/3; Grizzly Bears has Lifelink; Grizzly Bears lacks Flying
+Elspeth Resplendent; me field Elspeth Resplendent; me lib Grizzly Bears; do Look ~ Grizzly; Grizzly Bears counters SHIELD 1
+Emrakul, the World Anew; foe field Grizzly Bears; do ~ Bob; me field Grizzly Bears
+Guild Summit; me field Azorius Guildgate + Boros Guildgate; do ~ yes ~ Azorius; Azorius Guildgate tapped; Boros Guildgate untapped; me hand 1
+Harmony of Nature; me field Grizzly Bears; do ~ Grizzly; me life 24
+Invasion of Ravnica; foe field Grizzly Bears + Watchwolf; do ~ Grizzly; foe exile Grizzly Bears
+Jaddi Lifestrider; me field Grizzly Bears; do ~ yes ~ Grizzly; me life 22
+Kefnet's Last Word; foe field Hill Giant; me field Island; do > Hill; me field Hill Giant; me field Island
+Marshaling the Troops; me field Grizzly Bears; do ~ Grizzly; me life 24
+Niv-Mizzet, Supreme; me field Niv-Mizzet, Supreme; me grave Lightning Helix + Shock; me hand Forest; can Helix; cannot Shock
+Oketra's Last Mercy; foe hand Shock; foe do Shock > Ann; do Oketra; me life 20
+Orcish Mine; foe field Forest; do > Forest; to foe upkeep; to upkeep; to draw; Orcish Mine counters ORE 2
+Rafter Demon; foe hand Forest*2; do; foe hand 2
+Reveka, Wizard Savant; me field Reveka, Wizard Savant; do > Bob; foe life 18; to foe upkeep; to upkeep; to main; Reveka, Wizard Savant tapped
+Rhonas's Last Stand; me field Forest; do; me tokens 1
+Rix Maadi Reveler; me hand Rix Maadi Reveler + Forest*2; do; me hand 2; me grave Forest
+Shadow of the Goblin; me field Shadow of the Goblin; me grave Think Twice; do Think; foe life 19
+Strongbox Raider; me field Grizzly Bears; me lib Shock + Mountain; attack; do Strongbox ~ Shock; do Shock > Bob; foe life 16
+Taeko, the Patient Avalanche; me field Taeko, the Patient Avalanche + Grizzly Bears + Hill Giant; me hand Murder + Unsummon; do Murder > Grizzly; Taeko, the Patient Avalanche is 4/5; do Unsummon > Hill; Taeko, the Patient Avalanche is 5/6
+Imperial Cosmographer; me field Imperial Cosmographer + Hill Giant; me hand Unsummon; do Unsummon > Hill; Imperial Cosmographer is 4/5
+Three Tree Scribe; me field Three Tree Scribe + Hill Giant; me hand Unsummon; do Unsummon > Hill ~ Three; Three Tree Scribe is 3/4
+Urge to Feed; me field Vampire Nighthawk; foe field Hill Giant; do > Hill ~ yes ~ Vampire; foe grave Hill Giant; Vampire Nighthawk is 3/4
+Yurlok of Scorch Thrash; poor; me field Yurlok of Scorch Thrash + Forest; do {G}; to combat; me life 17
+Deep Spawn; me field Deep Spawn; do Deep; Deep Spawn tapped; Deep Spawn has Shroud; to foe upkeep; to upkeep; to main; Deep Spawn tapped; to foe upkeep; to upkeep; to main; Deep Spawn untapped
+Homarid Warrior; me field Homarid Warrior; do Homarid; to foe upkeep; to upkeep; to main; Homarid Warrior tapped
+Rafter Demon; foe hand Forest*2; me hand Rafter Demon + Shock; do Shock > Bob; do (spectacle); foe hand 1
+Rix Maadi Reveler; me hand Rix Maadi Reveler + Forest*2 + Shock; do Shock > Bob; do (spectacle); me hand 3; me grave Forest 2
+Firestorm; me hand Firestorm + Forest*2; foe field Hill Giant; do > Hill & Bob; foe life 18; Hill Giant damage 2
+Crystalline Giant; me field Crystalline Giant; to foe upkeep; to upkeep; to main; attack
+Mossbridge Troll; me field Mossbridge Troll + Colossal Dreadmaw + Hill Giant; cannot Mossbridge Troll
+Hallow; me field Grizzly Bears; me hand Hallow; foe hand Lightning Bolt; foe push Lightning > Ann; wait; do Hallow > Lightning; me life 23
+Feldon, Ronom Excavator; me field Feldon, Ronom Excavator; me lib Shock + Mountain; foe hand Shock; foe do Shock > Feldon ~ Mountain; me exile Mountain
+Sovereigns of Lost Alara; me field Sovereigns of Lost Alara + Hill Giant; me lib Rancor + Forest; attack ~ Hill ~ Rancor
+Glen Elendra's Answer; me hand Glen Elendra's Answer; foe hand Lightning Bolt; foe push Lightning > Ann; wait; do Glen; me life 20; me tokens 1; foe grave Lightning Bolt
+Arbalest Elite; me field Arbalest Elite + Savannah Lions; foe field Hill Giant; to foe upkeep; to upkeep; to main; Arbalest Elite untapped
+Expert-Level Safe; do ~ 1; do ~ 1; me grave Expert-Level Safe; me hand 2
+Swift Silence; me hand Swift Silence; foe hand Lightning Bolt; foe push Lightning > Ann; wait; do Swift; me life 20; me hand 1; me grave Swift Silence
+Summary Dismissal; me hand Summary Dismissal; foe hand Lightning Bolt; foe push Lightning > Ann; wait; do Summary; me life 20; foe exile Lightning Bolt
+Cmdr. Troi, Outgoing Empath; me field Cmdr. Troi, Outgoing Empath; foe hand Lightning Bolt; to foe upkeep; to foe main; wait; do Cmdr ~ Ann ~ Lightning ~ Ann; me life 14
+Finale of Promise; me grave Lightning Bolt; do > 10 > Lightning ~ Lightning ~ Bob; foe life 11; me exile Lightning Bolt

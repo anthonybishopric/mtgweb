@@ -27,9 +27,9 @@ func (g *Game) event(e Event) Event {
 // effect against an event, and the kind of value each holds. eventOK runs them.
 var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
-	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num",
+	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num", "leftover": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
-	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "You",
+	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag",
 }
 
 type eventSpec struct{ spec spec }
@@ -42,9 +42,9 @@ var replaceEvents = map[string]eventSpec{}
 
 func init() {
 	const counters = "ValidCard:card CounterType:ctype ValidSource,ValidPlayer:source "
-	const common = " Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
+	const common = " ThisTurn Execute:sub TriggerZones:zone NoResolvingCheck Static OneOff FirstTime,Valiant TriggerController:who "
 	for m, p := range map[string]string{
-		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard",
+		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ExcludedDestinations:notto ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard",
 		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by",
 		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount DelayedTriggerDefinedPlayer:onebig Revolt:None",
 		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat ValidSource:text",
@@ -86,7 +86,7 @@ func init() {
 		"TurnFaceUp":                 "ValidCard:card ValidPlayer:player ValidCause:blame",
 		"Crewed":                     "ValidVehicle:card ValidCrew:cards",
 		"Saddled":                    "ValidSaddled:card ValidCrew:cards",
-		"CounterRemoved":             "ValidCard:card CounterType:ctype LastOne:last ValidPlayer:object",
+		"CounterRemoved":             "ValidCard:card CounterType:ctype LastOne:last NewCounterAmount:leftover ValidPlayer:object",
 		"AbilityCast":                "ValidCard:card ValidActivatingPlayer:player ValidSA:act TargetsValid:hits",
 		"RolledDie":                  "ValidPlayer:player ValidResult:die Number:rolls ValidSides:sides",
 		"RolledDieOnce":              "ValidPlayer:player ValidResult:die",
@@ -170,7 +170,7 @@ func init() {
 		"ProduceMana":    "ValidCard:card ValidActivator,ValidPlayer:player ValidAbility:act",
 		"BeginTurn":      "ValidPlayer:player ExtraTurn:alone",
 		"TurnFaceUp":     "ValidCard:card",
-		"Destroy":        "ValidCard:card",
+		"Destroy":        "ValidCard:card Regeneration:regen",
 		"Transform":      "ValidCard:card",
 		"Scry":           "ValidPlayer:player",
 		"Mill":           "ValidPlayer:player",
@@ -233,7 +233,7 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "getter": // a player gets counters, not one of their permanents
 			ok = e.Card == nil && getFilter(v).player(g, e.Player, rc)
 		case "ownstep": // the untap step of its controller
-			ok = e.Player == g.S.Cards[e.Card.I].Ctrl
+			ok = e.Player == ternary(v == "You", g.S.Cards[e.Card.I].Ctrl, rc.you)
 		case "found":
 			ok = g.found == (v == "True")
 		case "notself": // something else than this very ability did it
@@ -372,8 +372,10 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = c&uint8(e.N) != 0
 		case "unblocked":
 			ok = slices.ContainsFunc(g.S.Attacks, func(a Attack) bool { return !a.Blocked && ref(v, &a.Target, false) })
+		case "regen": // it is regenerated instead, unless it can't be
+			ok = e.Text != "bury" && g.regenerable(e.Card.I)
 		case "aimer": // the spell or ability that has the target
-			if it := g.item(Ref{K: "s", I: e.Item}); it != nil && strings.HasPrefix(v, "Spell") {
+			if it := g.item(Ref{K: "s", I: e.Item}); it != nil && (strings.HasPrefix(v, "Spell") || strings.HasPrefix(v, "Ability.num") && it.Kind != "spell") {
 				ok = g.actOK(v, g.asAct(it), rc)
 			} else {
 				ok = e.Source != nil && ref(v, e.Source, g.lastOf(*e.Source) != nil)
@@ -383,6 +385,8 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			x := *rc
 			x.def, x.src, x.last = g.rcDef(rc), *e.Card, left
 			ok = compare(g, rc, g.amount(&x, what), op)
+		case "leftover":
+			ok = g.S.Cards[e.Card.I].Counters[e.Text] == g.amount(rc, v)
 		case "last":
 			ok = g.S.Cards[e.Card.I].Counters[e.Text] == 0
 		case "phase":
@@ -396,7 +400,7 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 }
 
 func zoneIn(list string, z Zone) bool {
-	return list == "Any" || list == "All" || slices.ContainsFunc(strings.Split(list, ","), func(n string) bool { return zoneNames[n] == z })
+	return list == "Any" || list == "All" || slices.ContainsFunc(strings.Split(list, ","), func(n string) bool { return n != "Ante" && zoneNames[n] == z })
 }
 
 // fire records an event that has happened and sets off what triggers on it.
@@ -2088,7 +2092,7 @@ func (g *Game) shield(to Ref, n int) int {
 func (g *Game) destroy(ids []int, noRegen bool) {
 	var gone []int
 	for _, id := range ids {
-		if c := &g.S.Cards[id]; c.Zone != Battlefield || g.Chars(id).Has(Indestructible) || !noRegen && g.regenerate(id) || !g.replace(&Event{Mode: "Destroy", Card: refp(g.ref(id)), Player: c.Ctrl}) || g.S.Cards[id].Zone != Battlefield {
+		if c := &g.S.Cards[id]; c.Zone != Battlefield || g.Chars(id).Has(Indestructible) || !noRegen && g.regenerate(id) || !g.replace(&Event{Mode: "Destroy", Card: refp(g.ref(id)), Player: c.Ctrl, Text: ternary(noRegen, "bury", "")}) || g.S.Cards[id].Zone != Battlefield {
 			continue
 		} else if c.Counters["SHIELD"] > 0 {
 			g.addCounters(id, "SHIELD", -1)
@@ -2149,16 +2153,25 @@ func (g *Game) regenerate(id int) bool {
 	if i < 0 || s.Cards[id].Zone != Battlefield {
 		return false
 	}
-	if g.anyStatic("CantRegenerate", func(l *live) bool { return getFilter(l.P.or("ValidCard", "Card")).card(g, id, &l.rc) }) {
+	if !g.regenerable(id) {
 		return false
 	}
 	s.Effects = slices.Delete(s.Effects, i, i+1)
-	c := &s.Cards[id]
+	g.mend(id)
+	return true
+}
+
+func (g *Game) regenerable(id int) bool {
+	return !g.anyStatic("CantRegenerate", func(l *live) bool { return getFilter(l.P.or("ValidCard", "Card")).card(g, id, &l.rc) })
+}
+
+// mend is what happens to a permanent instead of being destroyed as it regenerates.
+func (g *Game) mend(id int) {
+	r, c := g.ref(id), &g.S.Cards[id]
 	c.Tapped, c.Dmg, c.DT = true, 0, false
 	g.leaveCombat(id)
 	g.touch()
 	g.event(Event{Mode: "Regenerated", Card: &r, Player: c.Ctrl})
-	return true
 }
 
 // endEffects removes the effects that are over, and undoes the two kinds that
@@ -2382,7 +2395,8 @@ func (g *Game) stateBased() bool {
 		}
 		// What dies of damage and what goes for another reason leave together.
 		for _, id := range die {
-			if !g.regenerate(id) && !g.umbra(id) && g.S.Cards[id].Counters["SHIELD"] == 0 {
+			if !g.regenerate(id) && !g.umbra(id) && g.S.Cards[id].Counters["SHIELD"] == 0 &&
+				g.replace(&Event{Mode: "Destroy", Card: refp(g.ref(id)), Player: g.S.Cards[id].Ctrl}) && g.S.Cards[id].Zone == Battlefield {
 				gone, rs = append(gone, id), append(rs, g.ref(id))
 			}
 		}

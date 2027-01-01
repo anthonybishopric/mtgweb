@@ -163,6 +163,9 @@ func protectionFrom(s string) (p protection, ok bool) {
 		if colorNames[strings.ToLower(x)] != 0 {
 			x = strings.ToLower(x)
 		}
+		if x == "Spell" || strings.HasPrefix(x, "Spell.") { // whatever is on the stack
+			x = strings.Replace(strings.Replace(x, ".", "+", 1), "Spell", "Card.inRealZoneStack", 1)
+		}
 		if x == "nonColorless" || x == "Colorless" || x == "ChosenColor" || colorNames[x] != 0 {
 			x = "Card." + x
 		}

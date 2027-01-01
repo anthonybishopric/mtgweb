@@ -32,7 +32,7 @@ import (
 //	         everything resolve, with options that contain WORD where there are
 //	         some. "do" by itself casts the card.
 //	push ... the same, but leave it on the stack
-//	foe do   as Bob, who gets priority first
+//	foe do|push   as Bob, who gets priority first
 //	pass     let the stack resolve, or with it empty, a step go by
 //	wait     pass once, so that the other player has priority
 //	rich     have plenty of mana again
@@ -180,11 +180,11 @@ func play(t *testing.T, name string, parts []string) {
 // act does what a part says, if it is something to do.
 func act(t *testing.T, g *Game, name, p string) bool {
 	t.Helper()
-	if x, ok := strings.CutPrefix(p, "foe do"); ok {
+	if x, ok := strings.CutPrefix(p, "foe "); ok && (strings.HasPrefix(x, "do") || strings.HasPrefix(x, "push")) {
 		for g.D != nil && g.D.Player != 1 {
 			do(t, g, "Pass")
 		}
-		p = "do" + x
+		p = x
 	}
 	p, words, _ := strings.Cut(p, " ~ ")
 	var say []string

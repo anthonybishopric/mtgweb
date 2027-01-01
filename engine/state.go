@@ -141,8 +141,10 @@ type Notes struct {
 	Player int            `json:"p,omitempty"` // the chosen player, plus one
 	Color  uint8          `json:"col,omitempty"`
 	Type   string         `json:"type,omitempty"`
+	Type2  string         `json:"type2,omitempty"`
 	Name   string         `json:"name,omitempty"`
 	N      int            `json:"n,omitempty"`
+	Hush   int            `json:"hush,omitempty"` // the one player who knows N, plus one
 	Vars   map[string]int `json:"vars,omitempty"` // amounts its abilities have stored; replaced, never written in place
 }
 
@@ -212,6 +214,8 @@ type Player struct {
 	Turns     int            `json:"turns,omitempty"`  // turns taken, this one included
 	Extra     int            `json:"extra,omitempty"`  // extra turns to come
 	Extras    int            `json:"extras,omitempty"` // extra turns begun, this one included
+	Drowsy    int            `json:"drowsy,omitempty"` // extra turns to come without an untap step
+	Asleep    int            `json:"asleep,omitempty"` // the turn whose untap step is skipped
 	Casts     int            `json:"casts,omitempty"`  // spells cast this game
 	Spent     int            `json:"spent,omitempty"`  // mana spent this turn
 	Dungeon   string         `json:"dungeon,omitempty"`
@@ -327,6 +331,7 @@ type Lasting struct {
 	Tapped bool     `json:"tapped,omitempty"` // and only while that stays tapped
 	Name   string   `json:"name,omitempty"`   // for an emblem
 	Extra  bool     `json:"extra,omitempty"`  // it waits for the phase that was added together with it, see State.Added
+	Late   bool     `json:"late,omitempty"`   // it is for an extra turn, which other ones may still come before
 	Need   string   `json:"need,omitempty"`   // it ends when Item.Own has none of these counters
 	Follow bool     `json:"fol,omitempty"`    // it goes on being about a card of Item.Own that is cast
 	TS     int      `json:"ts"`
