@@ -557,8 +557,8 @@ func replay() {
 		fail("the replay is too wide")
 	}
 	backs := `[...document.querySelectorAll('.hand.opp .card')].filter(c=>c.textContent).length`
-	// A card that the opponent has shown, as after a search, stays open.
-	if n := js(backs); n != "0" && js(`[...document.querySelectorAll('.log li')].some(l=>/ shows /.test(l.textContent))`) != "true" {
+	// A card that the opponent has shown, as after a search, stays open, and so does one that came from where all could see it.
+	if n := js(backs); n != "0" && js(`[...document.querySelectorAll('.log li')].some(l=>/ shows | goes? from .* to hand/.test(l.textContent))`) != "true" {
 		fail("%s cards of the opponent are open", n)
 	}
 	if *phone {
