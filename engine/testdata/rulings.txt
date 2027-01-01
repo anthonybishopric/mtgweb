@@ -16062,3 +16062,76 @@ Sudden Storm; foe field Hill Giant + Craw Wurm; do > Hill & Craw; Hill Giant tap
 Swift Reckoning; me field Icy Manipulator; foe field Hill Giant; cannot Swift > Hill; do Icy Manipulator: > Hill; do Swift > Hill; foe grave Hill Giant
 Swift Reckoning; me grave Shock*2; foe field Hill Giant; to foe main; attack; wait; rich; do Swift > Hill; foe grave Hill Giant
 Undo; me field Soul Warden; foe field Hill Giant; do > Soul & Hill; me hand 1; foe hand 1
+Cockatrice; me field Cockatrice; foe field Serra Angel; clash; foe grave Serra Angel
+Make a Wish; me grave Shock + Forest; do; me hand 2; me grave Make a Wish
+Bewilder; foe field Hill Giant; do > Hill; Hill Giant is 0/3; me hand 1
+Cut In; me field Soul Warden; foe field Hill Giant; do > Hill > Soul; foe grave Hill Giant; me field Young Hero; to foe main; to main; attack; Soul Warden is 2/2
+The City on the Edge of Forever; me field Hill Giant; foe field Ornithopter + Forest; do; me tokens 1; foe field Forest; foe field Ornithopter 0; to foe main; foe field Ornithopter 0; to main; me life 18; foe life 18; me hand 3; to foe main; to main; me life 23; me tokens 0; to foe main; foe field Ornithopter
+Wrack with Madness; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Crafty Pathmage; me field Crafty Pathmage + Grizzly Bears; foe field Craw Wurm; me hand Burst of Strength; do {T} > Grizzly; do Burst > Grizzly; attack ~ Grizzly ~ Craw; foe life 17
+Shimatsu the Bloodcloaked; me field Forest*3; do ~ Forest ~ Forest; Shimatsu the Bloodcloaked is 2/2; me grave Forest 2
+Verdant Touch; me field Forest; do > Yes > Forest; Forest is 2/2; me hand Verdant Touch; to foe main; Forest is 2/2; Forest is Land
+Skarrgan Pit-Skulk; me hand Skarrgan Pit-Skulk + Shock; do Shock > Bob; do Skarrgan; Skarrgan Pit-Skulk is 2/2
+Skarrgan Pit-Skulk; do; Skarrgan Pit-Skulk is 1/1
+War-Name Aspirant; do; War-Name Aspirant is 2/1
+War-Name Aspirant; me field Hill Giant; foe field Soul Warden; attack; do; War-Name Aspirant is 3/2; to foe main; to main; attack ~ War-Name ~ Soul; foe life 12
+Wavecrash Triton; me field Wavecrash Triton; foe field Hill Giant; me hand Burst of Strength; do Burst > Wavecrash ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Caprichrome; me field Ornithopter*2; do ~ Ornithopter ~ Ornithopter; Caprichrome is 4/4; me grave Ornithopter 2
+Molten Firebird; me field Molten Firebird; me hand Murder; do Murder > Molten; me grave Molten Firebird; to end; me field Molten Firebird; to foe main; to main; me hand 0; to foe main; to main; me hand 1
+Molten Firebird; me field Molten Firebird; do {4}{R}; me exile Molten Firebird
+Deathless Ancient; me field Vampire Nighthawk*3; me grave Deathless Ancient; do Tap; me hand Deathless Ancient; Vampire Nighthawk tapped
+Pooling Venom; me field Icy Manipulator; foe field Forest; do > Forest; do Icy Manipulator: > Forest; foe life 18; do {3}{B}; foe grave Forest; me grave Pooling Venom
+Scroll of Griselbrand; me field Scroll of Griselbrand; foe hand Shock; do {1} > Bob; foe hand 0; foe life 20
+Code of Constraint; foe field Hill Giant; do > Hill; Hill Giant is -1/3; Hill Giant tapped; me hand 1; to foe main; Hill Giant tapped
+Code of Constraint; foe field Hill Giant; to foe main; wait; rich; do > Hill; Hill Giant is -1/3; Hill Giant untapped
+Ritual of Subdual; poor; me field Ritual of Subdual + Forest*3; me hand Grizzly Bears + Darksteel Relic; cannot Grizzly
+Fire Dragon; me field Mountain*3; foe field Hill Giant; do ~ Hill; foe grave Hill Giant
+Fire Dragon; me field Mountain*3; do; Fire Dragon damage 3
+Chemister's Trick; foe field Hill Giant; me field Siege Mastodon; do Chemister's Trick > Hill; Hill Giant is 1/3
+Chemister's Trick; foe field Hill Giant + Craw Wurm; do (overload; Hill Giant is 1/3; Craw Wurm is 4/4
+Eyekite; me hand Eyekite + Divination; do Eyekite; Eyekite is 1/2; do Divination; Eyekite is 3/2
+Carry Away; me field Hill Giant; foe field Bonesplitter; do > Bonesplitter; me field Bonesplitter; do Bonesplitter: Equip > Hill; Hill Giant is 5/3
+Goblin Bird-Grabber; me field Goblin Bird-Grabber; cannot {R}
+Goblin Bird-Grabber; me field Goblin Bird-Grabber + Ornithopter; do {R}; Goblin Bird-Grabber has Flying
+Ornate Kanzashi; me field Ornate Kanzashi; foe lib Shock; do {2} > Bob; foe exile Shock; do Shock > Bob; foe life 18; foe grave Shock
+Secure the Scene; foe field Hill Giant; do > Hill; foe exile Hill Giant; foe tokens 1
+Maulfist Doorbuster; me field Maulfist Doorbuster; foe field Hill Giant; attack; foe life 16
+Isolation Zone; foe field Hill Giant; me hand Isolation Zone + Disenchant; do Isolation ~ Hill; foe exile Hill Giant; do Disenchant > Isolation; foe field Hill Giant
+Feral Animist; me field Feral Animist; do {3}; Feral Animist is 4/1; do {3}; Feral Animist is 8/1
+Slaughter Games; foe hand Hill Giant; foe grave Hill Giant; foe lib Hill Giant; me field Hill Giant; do > Bob ~ Hill ~ Hill ~ Hill; foe exile Hill Giant 3
+Bereavement; me field Bereavement; foe field Grizzly Bears + Hill Giant; foe hand Forest*2; me hand Murder*2; do Murder > Hill; foe hand 2; do Murder > Grizzly; foe hand 1
+Rhystic Lightning; do > Bob ~ No; foe life 16
+Rhystic Lightning; foe field Forest*2; do > Bob ~ Yes; foe life 18
+Backstreet Bruiser; me field Backstreet Bruiser; attack; foe life 20
+Backstreet Bruiser; me field Backstreet Bruiser; me hand Burst of Strength*2; do Burst > Backstreet; do Burst > Backstreet; attack; foe life 15
+Hollowborn Barghest; me field Hollowborn Barghest; foe hand Shock; to foe main; foe life 20; to main; foe life 18
+Hour of Glory; foe field Hill Giant; foe hand Hill Giant; do > Hill; foe exile Hill Giant; foe hand Hill Giant
+Akron Legionnaire; me field Akron Legionnaire*2 + Hill Giant; attack ~ Akron ~ Akron; foe life 4; Hill Giant untapped
+Shipwreck Singer; me field Shipwreck Singer; foe field Soul Warden; to foe main; wait; rich; do {1}{U} > Soul; to foe main2; me life 19
+De-evolve; foe field Craw Wurm; do > Craw; Craw Wurm is 2/4; Craw Wurm is Salamander; to foe main; foe field Craw Wurm
+De-evolve; foe field Craw Wurm; me grave Forest*7; do > Craw; to foe main; foe exile Craw Wurm
+Mycoid Shepherd; me field Mycoid Shepherd + Craw Wurm + Hill Giant; me hand Murder*3; do Murder > Hill; me life 20; do Murder > Craw ~ Yes; me life 25; do Murder > Mycoid ~ Yes; me life 30
+Shadowfeed; foe grave Shock; do > Shock; foe exile Shock; me life 23
+Lucid Dreams; me grave Shock + Ornithopter + Forest; do; me hand 4
+Explosive Revelation; me lib Hill Giant + Forest*2; do > Bob; foe life 16; me hand Hill Giant; me lib 17
+Hasran Ogress; me field Hasran Ogress; attack ~ No; me life 17; foe life 17
+Hasran Ogress; me field Hasran Ogress + Forest*2; attack ~ Yes; me life 20; foe life 17
+Gaea's Avenger; me field Gaea's Avenger + Ornithopter; foe field Ornithopter*2; Gaea's Avenger is 3/3
+Circle of Affliction; foe field Hill Giant; me field Forest; do ~ red; to foe main; attack ~ Hill ~ Yes ~ Bob; me life 18; foe life 19
+Boulder Salvo; poor; me field Mountain*3; me hand Boulder Salvo + Shock; foe field Hill Giant; do Shock > Bob; to foe main; to main; cannot Boulder
+Boulder Salvo; poor; me field Mountain*3; me hand Boulder Salvo + Shock; foe field Siege Mastodon; cannot Boulder; do Shock > Bob; do Boulder; Siege Mastodon damage 4
+Sizzling Barrage; foe field Hill Giant; cannot Sizzling
+Sizzling Barrage; me field Siege Mastodon; foe field Craw Wurm; clash; do > Craw; foe grave Craw Wurm
+Spelleater Wolverine; me field Spelleater Wolverine; me grave Shock*3; Spelleater Wolverine has Double Strike
+Spelleater Wolverine; me field Spelleater Wolverine; me grave Shock*2; Spelleater Wolverine lacks Double Strike
+Path of Peace; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 24
+Hand of Justice; me field Hand of Justice + Soul Warden*3; foe field Craw Wurm; do {T} > Craw; foe grave Craw Wurm; Soul Warden tapped
+Yeva's Forcemage; me field Hill Giant; do ~ Hill; Hill Giant is 5/5
+Fearsome Temper; me field Hill Giant; foe field Craw Wurm; do > Hill; Hill Giant is 5/5; do {2}{R} > Craw; attack ~ Hill ~ Craw; foe life 15
+Blinding Spray; foe field Hill Giant; do; Hill Giant is -1/3; me hand 1
+Crater Elemental; me field Crater Elemental; foe field Hill Giant; cannot {2}{R}; do {R} > Hill; foe grave Hill Giant; me grave Crater Elemental
+Crater Elemental; me field Crater Elemental + Craw Wurm + Grizzly Bears; do {2}{R}; Crater Elemental is 8/6
+Pyroconvergence; me field Pyroconvergence; me hand Lightning Helix; do Lightning > Bob ~ Bob; foe life 15
+Shrine of Limitless Power; me field Shrine of Limitless Power; me hand Murder; foe field Hill Giant; foe hand Shock*2 + Forest; do Murder > Hill; Shrine of Limitless Power counters CHARGE 1; to foe main; to main; Shrine of Limitless Power counters CHARGE 2; rich; do {4} > Bob; foe hand 2
+Psychic Miasma; foe hand Forest; do > Bob; foe grave Forest; me hand Psychic Miasma
+Psychic Miasma; foe hand Shock; do > Bob; foe grave Shock; me grave Psychic Miasma
