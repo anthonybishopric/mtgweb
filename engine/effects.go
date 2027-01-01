@@ -410,6 +410,14 @@ func init() {
 			if it.Own = slices.Clone(g.defined(rc, d)); len(it.Own) == 0 {
 				return
 			}
+			for i, r := range it.Own { // it was exiled to pay for this
+				if r == rc.src && slices.Contains(rc.it.Paid, r) && g.S.Cards[r.I].Z == r.Z+1 {
+					it.Own[i].Z++
+					if k := slices.Index(it.Imp, r); k >= 0 {
+						it.Imp[k].Z++
+					}
+				}
+			}
 			if strings.Contains(d, "LKI") { // it is about the card where it is now
 				for i, r := range it.Own {
 					if r.K == "c" && g.S.Cards[r.I].Z == r.Z+1 {

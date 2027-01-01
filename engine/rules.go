@@ -985,7 +985,7 @@ func (g *Game) replace(e *Event) bool {
 		if v := r.P["Optional"]; v != "" && !g.yes(r.rc.you, "may", g.name(r.rc.src.I)+": "+strings.TrimSuffix(g.called(describe(r.P, r.Body), r.rc.src.I), ".")+"?", r.rc.src, false) {
 			continue
 		}
-		if r.P.is("Prevent") {
+		if r.P.is("Prevent") && r.Body == nil { // otherwise that takes its place
 			e.Item, e.N = e.N, 0
 			e.upd = true
 		}

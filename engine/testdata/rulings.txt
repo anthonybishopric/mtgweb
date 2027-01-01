@@ -5808,3 +5808,102 @@ Reunion of the House; me grave Craw Wurm*2 + Serra Angel; do > Craw > Serra; me 
 Pugnacious Hammerskull; me field Pugnacious Hammerskull; attack; Pugnacious Hammerskull counters STUN 1; to foe upkeep; to upkeep; to main; Pugnacious Hammerskull tapped; Pugnacious Hammerskull counters STUN 0
 Pugnacious Hammerskull; me field Pugnacious Hammerskull + Colossal Dreadmaw; attack; Pugnacious Hammerskull counters STUN 0
 Evercoat Ursine; me lib Hill Giant*6; do ~ Hill ~ Hill; me exile Hill Giant 2; to foe upkeep; to upkeep; to main; attack ~ Hill; me field Hill Giant
+Song of the Worldsoul; me field Song of the Worldsoul; me hand Raise the Alarm + Shock; do Raise the Alarm; me tokens 2; do Shock > Bob; me tokens 3
+Turtle Lair; poor; me field Turtle Lair; me hand Savannah Lions; cannot X
+Nissa, Vital Force; me field Nissa, Vital Force + Forest; do Untap > Forest; attack; foe life 15; to foe main; Forest is 5/5; to upkeep; Forest is Land
+Nissa, Vital Force; me field Nissa, Vital Force; me grave Hill Giant; do Return > Hill; me hand 1
+Pyrokinesis; poor; me hand Pyrokinesis + Shock; foe field Hill Giant*2; do Pyrokinesis > Hill ~ 4 ~ Shock; foe grave Hill Giant 1; me exile Shock
+All-Fates Scroll; me field All-Fates Scroll + Forest*2 + Island; do All-Fates Scroll: {7}; me hand 2
+Helm of the Gods; me field Helm of the Gods + Hill Giant + Glorious Anthem + Ajani's Welcome; do Equip > Hill; Hill Giant is 6/6
+Ashcoat of the Shadow Swarm; me field Ashcoat of the Shadow Swarm + Typhoid Rats; attack; foe life 14; Ashcoat of the Shadow Swarm is 3/4
+Ashcoat of the Shadow Swarm; me field Ashcoat of the Shadow Swarm; me lib Typhoid Rats*3; to end ~ Yes ~ Typhoid ~ Typhoid; pass; me hand 2; me grave Typhoid Rats
+Restless Bivouac; me field Restless Bivouac + Hill Giant; do Restless Bivouac: {1}; attack ~ Hill; foe life 14; to foe main; Restless Bivouac is Land
+Witherbloom, the Balancer; poor; me field Grizzly Bears*6 + Swamp + Forest; do; me field Witherbloom, the Balancer
+Witherbloom, the Balancer; poor; me field Witherbloom, the Balancer + Grizzly Bears*2 + Mountain; me hand Lava Axe; cannot Lava
+Witherbloom, the Balancer; poor; me field Witherbloom, the Balancer + Grizzly Bears*3 + Mountain; me hand Lava Axe; do Lava Axe > Bob; foe life 15
+Chromatic Sphere; me field Chromatic Sphere; do Chromatic Sphere:; me hand 1; me grave Chromatic Sphere
+Lumbering Falls; me field Lumbering Falls; do Lumbering Falls: {2}; Lumbering Falls has Hexproof; attack; foe life 17; Lumbering Falls is green
+Batterskull; me hand Batterskull; do Batterskull; Phyrexian Germ Token is 4/4; Phyrexian Germ Token has Vigilance; to foe upkeep; to upkeep; to main; rich; attack; me life 24; rich; do Return; me hand 2; me tokens 0
+Soul of Windgrace; foe grave Forest; do ~ Yes ~ Forest; me field Forest; Forest tapped
+Soul of Windgrace; me field Soul of Windgrace; me hand Forest*3; do Soul of Windgrace: {G}; me life 23; do Soul of Windgrace: {1}; me hand 2; do Soul of Windgrace: {2}; Soul of Windgrace has Indestructible; Soul of Windgrace tapped
+Ashling, the Limitless; poor; me field Ashling, the Limitless + Mountain*4; me hand Air Elemental; do Air Elemental; me tokens 1; me grave Air Elemental
+God-Eternal Rhonas; me field Hill Giant; do; Hill Giant is 6/3; Hill Giant has Vigilance; God-Eternal Rhonas is 5/5
+God-Eternal Rhonas; me field God-Eternal Rhonas; me hand Murder; do Murder > Rhonas ~ Yes; me lib 16; to foe upkeep; to upkeep; to main; to foe upkeep; to upkeep; to main; me hand 2; to foe upkeep; to upkeep; to main; me lib 13; me hand 3
+Broadside Bombardiers; me field Broadside Bombardiers + Sol Ring; attack; rich; foe life 18; do Broadside Bombardiers: > Bob ~ Sol; foe life 15; cannot Broadside
+Digsite Engineer; me field Digsite Engineer; me hand Sol Ring; do Sol Ring ~ Yes; me tokens 1; Construct Token is 2/2
+Artificer's Assistant; me field Artificer's Assistant; me lib Forest; me hand Sol Ring; do Sol Ring ~ Bottom ~ Forest; to foe upkeep; to upkeep; to main; me hand 1; me field Forest 0
+Gaze of Granite; me field Hill Giant + Sol Ring + Forest; foe field Serra Angel + Grizzly Bears; do > 3; me grave Sol Ring; foe grave Grizzly Bears; foe field Serra Angel; me field Hill Giant; me field Forest
+Verdant Command; do > creates & gains > Ann > Bob; me tokens 2; foe life 23
+Infesting Radroach; me field Infesting Radroach; attack; foe life 18; to foe main; foe grave Darksteel Relic 2
+Infesting Radroach; me grave Infesting Radroach; me hand Tome Scour; do Tome Scour > Bob ~ Yes; me hand 1
+Cut Down; foe field Hill Giant; cannot Cut Down
+Cut Down; foe field Grizzly Bears; do > Grizzly; foe grave Grizzly Bears
+Phenax, God of Deception; me field Phenax, God of Deception + Hill Giant; do Hill Giant: > Bob; foe lib 12; Phenax, God of Deception is Enchantment
+Hithlain Rope; me field Hithlain Rope; do Hithlain Rope: {2}; me hand 1; foe field Hithlain Rope
+Impolite Entrance; me field Hill Giant; do > Hill; me hand 1; Hill Giant has Haste; Hill Giant has Trample
+Valley Mightcaller; me field Valley Mightcaller; me hand Storm Crow; do Storm Crow; Valley Mightcaller is 1/1
+Doran, the Siege Tower; me field Doran, the Siege Tower + Wall of Stone + Hill Giant; attack; foe life 12
+Doran, Besieged by Time; poor; me field Doran, Besieged by Time + Forest; me hand Giant Spider; cannot X
+Doran, Besieged by Time; me field Doran, Besieged by Time; attack; foe life 15; Doran, Besieged by Time is 5/10
+Chains of Custody; me field Hill Giant; foe field Serra Angel; me hand Chains of Custody + Disenchant; do Chains of Custody > Hill ~ Serra; foe exile Serra Angel; do Disenchant > Chains; foe field Serra Angel
+Flayer of the Hatebound; me field Flayer of the Hatebound; me grave Hill Giant; me hand Reanimate + Murder; do Reanimate > Hill ~ Bob; foe life 17; do Murder > Flayer ~ Bob; foe life 12; Flayer of the Hatebound is 5/3
+Kroxa, Titan of Death's Hunger; foe hand Forest; do; foe life 17; me grave Kroxa, Titan of Death's Hunger
+Kroxa, Titan of Death's Hunger; foe hand Shock; me grave Kroxa, Titan of Death's Hunger + Forest*5; do ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest; foe life 20; me field Kroxa, Titan of Death's Hunger
+Ragost, Deft Gastronaut; me field Ragost, Deft Gastronaut + Sol Ring*2; do Sol Ring: {2}; me life 23; do Ragost, Deft Gastronaut: ~ Sol; foe life 17; to end; pass; Ragost, Deft Gastronaut untapped
+Trespasser's Curse; foe hand Hill Giant; do > Bob; to foe main; rich; foe do Hill Giant; foe life 19; me life 21
+Judith, Carnage Connoisseur; me field Judith, Carnage Connoisseur; foe field Craw Wurm; me hand Shock*2; do Shock > Craw ~ That; foe grave Craw Wurm; me life 22; do Shock > Bob ~ Create; me tokens 1
+Toby, Beastie Befriender; do; me tokens 1; to foe upkeep; to upkeep; to main; attack; foe life 15
+Lightning Runner; me field Lightning Runner; attack; foe life 16
+Mona Lisa, Science Geek; poor; me field Mona Lisa, Science Geek; me hand Llanowar Elves; do Llanowar Elves; me field Llanowar Elves
+Mistcutter Hydra; do > 3; Mistcutter Hydra is 3/3; attack; foe life 17
+Cadric, Soul Kindler; me field Cadric, Soul Kindler; me hand Isamaru, Hound of Konda; do Isamaru ~ Yes; me tokens 1; me field Isamaru, Hound of Konda 2; to end; pass; me tokens 0
+Oona, Queen of the Fae; me field Oona, Queen of the Fae; foe lib Shock*2 + Forest; do Oona, Queen of the Fae: > 3 > Bob ~ red; me tokens 2; foe exile Shock 2
+Sauron, Lord of the Rings; me grave Serra Angel; do ~ Serra; me field Serra Angel; me tokens 1; Orc Army Token is 5/5
+Reverse the Polarity; me field Giant Spider; do > Switch; Giant Spider is 4/2
+Reverse the Polarity; me field Hill Giant; foe field Serra Angel; do > be blocked; clash; foe life 17
+Perplex; me hand Perplex; me lib Hill Giant + Trained Armodon; do Perplex: ~ Trained; me hand 1
+Brass Knuckles; me field Hill Giant; do; me field Brass Knuckles 2; do Equip > Hill; do Equip > Hill; attack
+Beastcaller Savant; poor; me field Beastcaller Savant + Forest; me hand Grizzly Bears; do Grizzly Bears; me field Grizzly Bears
+Beastcaller Savant; poor; me field Beastcaller Savant; me hand Shock; cannot Shock
+Ruin Grinder; me field Ruin Grinder; me hand Murder + Forest; foe hand Shock; do Murder > Ruin ~ Yes; me hand 7; foe hand 7
+Looter il-Kor; me field Looter il-Kor; foe field Hill Giant; clash; foe life 19; me hand 0; me grave Darksteel Relic
+Death's Presence; me field Death's Presence + Hill Giant + Grizzly Bears; me hand Murder; do Murder > Hill ~ Grizzly; Grizzly Bears is 5/5
+Sand Scout; foe field Forest; me lib Desert; do ~ Desert; me field Desert; Desert tapped
+Rakdos, the Muscle; me field Rakdos, the Muscle + Hill Giant; foe lib Grizzly Bears*4; do Rakdos, the Muscle: ~ Bob ~ Hill; foe exile Grizzly Bears 4; Rakdos, the Muscle has Indestructible; do Grizzly Bears; me field Grizzly Bears
+Faerie Conclave; me field Faerie Conclave; do Faerie Conclave: {1}; attack; foe life 18
+Goblin Chainwhirler; foe field Llanowar Elves + Hill Giant; do; foe grave Llanowar Elves; Hill Giant damage 1; foe life 19
+Skyknight Squire; me field Skyknight Squire; me hand Raise the Alarm + Hill Giant; do Raise the Alarm; Skyknight Squire lacks Flying; do Hill Giant; Skyknight Squire is 4/4; Skyknight Squire has Flying; Skyknight Squire is Knight
+Splinter Twin; me field Wall of Omens; do > Wall; do Wall of Omens:; me tokens 1; me hand 1; to end; pass; me tokens 0
+Harmless Offering; me field Hill Giant; do > Bob > Hill; foe field Hill Giant
+Ob Nixilis, the Ascended; foe field Serra Angel; me hand Ob Nixilis, the Ascended; do; foe field Serra Angel
+Progenitor's Icon; poor; me field Progenitor's Icon; me hand Savannah Lions; do Savannah Lions; me field Savannah Lions
+Bard, King of Dale; me field Bard, King of Dale; me hand Raise the Alarm + Opt; do Raise the Alarm; me tokens 4; do Opt; me hand 2; to foe upkeep; to upkeep; to main; me hand 3
+Tannuk, Steadfast Second; poor; me field Tannuk, Steadfast Second + Mountain*3; me hand Shivan Dragon; do Shivan Dragon; Shivan Dragon has Haste; to end; pass; me exile Shivan Dragon; to upkeep; to main; rich; do Shivan Dragon; me field Shivan Dragon; to foe main; me field Shivan Dragon
+Kotis, the Fangkeeper; me field Kotis, the Fangkeeper; foe lib Hill Giant + Grizzly Bears; attack ~ Grizzly; me field Grizzly Bears; foe exile Hill Giant
+Generous Pup; me field Generous Pup + Hill Giant; me hand Burst of Strength*2; do Burst of Strength > Generous; Hill Giant is 4/4; do Burst of Strength > Generous; Hill Giant is 4/4
+Arvinox, the Mind Flail; me field Arvinox, the Mind Flail; Arvinox, the Mind Flail is Enchantment; foe lib 15; to end; pass; foe lib 14
+Grasslands; me field Grasslands; me lib Plains; do Grasslands: ~ Plains; me field Plains; Plains untapped; me grave Grasslands
+Elemental Teachings; me lib Plains + Island + Swamp + Forest; do ~ Plains ~ Island ~ Swamp ~ Forest; me lib 15
+Manaform Hellkite; me field Manaform Hellkite; me hand Lava Axe; do Lava Axe > Bob; me tokens 1; Dragon Illusion Token is 5/5; to end; pass; me tokens 0
+Gatta and Luzzu; me field Hill Giant; me hand Gatta and Luzzu + Lava Axe + Shock; do Gatta ~ Hill; do Shock > Hill; Hill Giant is 5/5; Hill Giant damage 0
+Oblivion Ring; foe field Hill Giant; me hand Oblivion Ring + Disenchant; do Oblivion Ring ~ Hill; foe exile Hill Giant; do Disenchant > Oblivion; foe field Hill Giant
+Emrakul, the Exigent Doom; me field Forest; do Emrakul, the Exigent Doom: {3} > Forest; me exile Emrakul, the Exigent Doom; rich; do Emrakul; me field Emrakul, the Exigent Doom
+Go-Shintai of Life's Origin; me grave Glorious Anthem; do; me tokens 1; to foe upkeep; to upkeep; to main; rich; do Go-Shintai of Life's Origin: > Glorious; me field Glorious Anthem
+Steady Progress; me field Walking Ballista; do; me hand 1
+Sword of Hours; me field Sword of Hours + Hill Giant; do Equip > Hill; attack; foe life 16
+Jubilation; me field Hill Giant; do; Hill Giant is 5/5; Jubilation is 7/7; Hill Giant has Trample
+Jubilation; me grave Jubilation; do Jubilation:; me tokens 1; Jubilation is 7/7; attack; foe life 13; to end; pass; me tokens 0
+Bigger on the Inside; me field Forest; me lib Grizzly Bears; me hand Bigger on the Inside + Hill Giant; do Bigger > Forest; do Forest: {T}: Target > Ann ~ {R}; do Hill Giant ~ Grizzly; me field Grizzly Bears; me field Hill Giant
+Sweet-Gum Recluse; me lib Grizzly Bears; do ~ Grizzly ~ Grizzly; me field Grizzly Bears
+Black Sun's Twilight; me grave Hill Giant; foe field Craw Wurm; do > 5 > Craw ~ Hill; me field Hill Giant; Hill Giant tapped; foe grave Craw Wurm
+Black Sun's Twilight; me grave Hill Giant; foe field Craw Wurm; do > 4 > Craw; foe grave Craw Wurm; me grave Hill Giant
+Xenagos, the Reveler; me field Xenagos, the Reveler; do Satyr; me tokens 1; attack; foe life 18
+Akroma, Vision of Ixidor; me field Akroma, Vision of Ixidor + Serra Angel + Hill Giant; to combat; pass; Serra Angel is 6/6; Hill Giant is 3/3
+Forbidden Alchemy; me lib Hill Giant*4; do ~ Hill; me hand 1; me grave Hill Giant 3; do Forbidden Alchemy; me exile Forbidden Alchemy
+Cloudsteel Kirin; me field Cloudsteel Kirin + Hill Giant; do {5} > Hill; Hill Giant has Flying; attack; foe life 17
+Kulrath Knight; me field Kulrath Knight; foe field Hill Giant; me hand Burst of Strength; do Burst of Strength > Hill; clash; foe life 17
+Life of the Party; do; foe tokens 1; attack; foe life 19; to foe upkeep; me tokens 0
+Vastwood Surge; me field Hill Giant; me lib Forest*2; do > Yes ~ Forest ~ Forest; me field Forest 2; Hill Giant is 5/5
+Ayula, Queen Among Bears; me field Ayula, Queen Among Bears; foe field Hill Giant; me hand Grizzly Bears*2; do Grizzly Bears ~ Put ~ Ayula; Ayula, Queen Among Bears is 4/4; do Grizzly Bears ~ fights ~ Ayula ~ Hill; foe grave Hill Giant
+Curse of the Restless Dead; foe hand Forest; do > Bob; to foe main; foe do Forest; me tokens 1
+Oft-Nabbed Goat; foe field Oft-Nabbed Goat; do Oft-Nabbed Goat:; me field Oft-Nabbed Goat; me hand 1; Oft-Nabbed Goat is -1/4; cannot Oft-Nabbed

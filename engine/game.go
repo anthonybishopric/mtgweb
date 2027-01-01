@@ -1279,7 +1279,8 @@ func (g *Game) canActivate(p, id int, a *Ability, slow bool) bool {
 	}
 	rc := &rctx{src: g.ref(id), you: p, def: a.Def}
 	if w, ok := a.P["Activator"]; ok {
-		if !getFilter(w).player(g, p, rc) {
+		// "You" is whoever controls it, whoever may use it.
+		if !getFilter(w).player(g, p, &rctx{src: rc.src, you: c.Ctrl, def: a.Def}) {
 			return false
 		}
 	} else if c.Zone == Battlefield && c.Ctrl != p {
