@@ -2239,3 +2239,113 @@ Barbarian Ring; poor; me field Barbarian Ring; do Barbarian; me pool R; me life 
 Barbarian Ring; me field Barbarian Ring; cannot {R} > Bob
 Barbarian Ring; me field Barbarian Ring; me grave Shock*7; do {R} > Bob; foe life 18
 Psychotic Fury; me field Hill Giant + General Ferrous Rokiric; cannot Psychotic > Hill Giant; do > General; General Ferrous Rokiric has Double Strike; me hand 1
+Blazing Firesinger; poor; me field Mountain*6; me hand Blazing Firesinger; do; do Seething Song; me pool RRRRR
+Keep Watch; me field Hill Giant*2; do; me hand 0
+Omen Hawker; poor; me field Omen Hawker + Cryogen Relic; me hand Opt; cannot Opt; do Cryogen; me grave Cryogen Relic; Omen Hawker tapped
+Hobbit Hole; me field Hobbit Hole; me lib Forest; do acrifice ~ Forest; me field Forest; Forest tapped; me grave Hobbit Hole
+Hobbit Hole; me lib Flowering of the White Tree + Frodo Baggins; do Hobbit Hole: Halflingcycling ~ Frodo; me hand Frodo Baggins
+Fell Specter; foe hand Shock; do ~ Bob ~ Shock; foe hand 0; foe life 18
+Continue?; me field Hill Giant + Craw Wurm; me grave Llanowar Elves; me hand Continue? + Star of Extinction; me field Forest; do Star of Extinction > Forest; do Continue? > Hill Giant & Craw Wurm; me field Hill Giant; me field Craw Wurm; me grave Llanowar Elves
+Sudden Breakthrough; me field Hill Giant; do > Hill Giant; Hill Giant is 5/3; Hill Giant has First Strike; me tokens 1
+Betor, Ancestor's Voice; me field Betor, Ancestor's Voice + Hill Giant; me hand Chaplain's Blessing; do Chaplain's; to end ~ Hill Giant; to foe upkeep ~ Hill Giant; Hill Giant is 8/8
+Betor, Ancestor's Voice; me field Betor, Ancestor's Voice; me hand Dusk Legion Zealot*3; me grave Grizzly Bears; do Dusk; do Dusk; to end ~ Grizzly; to foe upkeep ~ Grizzly; me field Grizzly Bears
+Esper Origins; me lib Shock; do ~ Shock; me life 22; me grave Esper Origins; me grave Shock
+Esper Origins; me grave Esper Origins; do Esper Origins; me field Esper Origins; Esper Origins counters FINALITY 1; me life 22
+Boon of the Spirit Realm; me hand Boon of the Spirit Realm + Glorious Anthem; me field Hill Giant; do Boon; Hill Giant is 4/4; do Glorious Anthem; Hill Giant is 6/6; Boon of the Spirit Realm counters BLESSING 2
+Tithing Blade; foe field Hill Giant; do; foe grave Hill Giant
+Tithing Blade; me field Tithing Blade + Hill Giant; do Tithing Blade ~ Hill Giant; me exile Hill Giant; me field Tithing Blade
+Combat Tutorial; me field Hill Giant; do > Ann > Hill Giant; me hand 2; Hill Giant is 4/4
+Quandrix Campus; me field Quandrix Campus; me lib Shock + Opt; do {4} ~ Opt; to foe main; to main; me hand Shock
+Quandrix Campus; do; Quandrix Campus tapped
+Cryptolith Fragment; do; Cryptolith Fragment tapped; to foe main; to main; do {T}: > red; me life 19; foe life 19; me pool R
+Nightshade Harvester; me field Nightshade Harvester; foe hand Forest; to foe main; foe do Forest; foe life 19; Nightshade Harvester is 3/3
+Fateful Discovery; me field Fateful Discovery; me hand Mind Stone; do Mind Stone; me hand 1
+Cavalier of Thorns; me hand Cavalier of Thorns + Murder; me lib Forest + Shock*4; do Cavalier ~ Forest; me field Forest; me grave Shock 4; do Murder > Cavalier ~ Yes ~ Shock; me exile Cavalier of Thorns; me grave Shock 3; me lib Shock
+Lupinflower Village; me field Lupinflower Village; me lib Hare Apparent + Shock; do acrifice ~ Hare; me hand Hare Apparent
+Two-Headed Hellkite; me field Two-Headed Hellkite; attack; me hand 2; foe life 15
+Glimpse the Unthinkable; do > Bob; foe grave Darksteel Relic 10
+Toralf, God of Fury; me field Toralf, God of Fury; foe field Llanowar Elves; me hand Shock; do Shock > Llanowar ~ Bob; foe life 19
+Stonehoof Chieftain; me field Stonehoof Chieftain + Hill Giant; attack; Hill Giant has Trample; Hill Giant has Indestructible
+Hidden Lair; poor; me field Hidden Lair; to foe main; to main; cannot {U}/{B}
+Hidden Lair; poor; me field Hidden Lair + Forest; to foe main; to main; do {U}/{B} > blue; me pool U
+Open the Gates; me lib Sea Gate; do ~ Sea Gate; me hand Sea Gate
+Morcant's Loyalist; me field Morcant's Loyalist + Llanowar Elves; me grave Elvish Mystic; me hand Murder; Llanowar Elves is 2/2; do Murder > Morcant's ~ Elvish; me hand Elvish Mystic; Llanowar Elves is 1/1
+South Pole Voyager; me hand South Pole Voyager*2; do South; me life 21; me hand 1; do South; me life 23; me hand 1
+Terra, Magical Adept; me lib Glorious Anthem + Shock*4; do ~ Glorious; me hand Glorious Anthem; me grave Shock 4
+Terra, Magical Adept; me field Terra, Magical Adept; do {4}{R}{G}; Terra, Magical Adept is Saga
+Rhet-Tomb Mystic; me field Rhet-Tomb Mystic; me hand Hill Giant + Shock; do Hill Giant: Cycling; me grave Hill Giant; me hand 2; cannot Shock: Cycling
+Gilt-Leaf Palace; do; Gilt-Leaf Palace tapped
+Gilt-Leaf Palace; me hand Gilt-Leaf Palace + Llanowar Elves; do Gilt-Leaf ~ Yes ~ Llanowar; Gilt-Leaf Palace untapped
+Wolfwillow Haven; poor; me field Forest*2; me hand Wolfwillow Haven; do > Forest; to foe main; to main; do Forest; me pool GG
+Wolfwillow Haven; me field Forest; do > Forest; do {4}{G}; Wolf Token is 2/2
+United Front; me field Hill Giant; do > 2; me tokens 2; Ally Token is 2/2; Hill Giant is 4/4
+Reclaim; me grave Hill Giant; do > Hill Giant; me lib Hill Giant; to foe main; to main; me hand Hill Giant
+Gavel of the Righteous; me field Gavel of the Righteous + Hill Giant; attack; Gavel of the Righteous counters CHARGE 1; rich; do Equip ~ Hill Giant; Hill Giant is 4/4
+Hexhaven Invigorator; me field Hexhaven Invigorator; me hand Shock; me lib Forest*2; do Shock > Hexhaven ~ Yes ~ Forest ~ Forest; me field Forest 2; Forest tapped
+Temmet, Naktamun's Will; me field Temmet, Naktamun's Will; me hand Shock; attack ~ Shock; foe life 15; me grave Shock
+On the Trail; me field On the Trail; me hand Divination + Forest; do Divination ~ Yes ~ Forest; me field Forest; Forest tapped
+Elenda, Saint of Dusk; me field Elenda, Saint of Dusk; foe hand Shock; me hand Chaplain's Blessing*2; Elenda, Saint of Dusk is 4/4; do Chaplain's; Elenda, Saint of Dusk is 5/5; Elenda, Saint of Dusk has Menace; do Chaplain's; Elenda, Saint of Dusk is 10/10; to foe main; rich
+Angel of Despair; foe field Forest; do ~ Forest; foe grave Forest
+Entropic Battlecruiser; me field Entropic Battlecruiser + Autochthon Wurm; foe hand Shock; do Station ~ Autochthon; attack ~ Shock; foe hand 0; foe life 14
+Sliver Overlord; me field Sliver Overlord; foe field Metallic Sliver; me lib Muscle Sliver; do earch ~ Muscle; me hand Muscle Sliver; do Gain > Metallic; me field Metallic Sliver
+Pilgrim's Eye; me lib Forest; do ~ Yes ~ Forest; me hand Forest
+Eshki, Temur's Roar; me field Eshki, Temur's Roar; me hand Hill Giant + Ogre Resister + Craw Wurm; do Hill Giant; Eshki, Temur's Roar is 3/3; me hand 2; do Ogre Resister; me hand 2; do Craw Wurm; me hand 2; foe life 15
+Prophet of the Scarab; me field Carrion Feeder; me grave Noxious Ghoul*3; do; me hand 3
+Savage Order; me field Craw Wurm; me lib Rampaging Brontodon; do ~ Craw Wurm ~ Rampaging; me field Rampaging Brontodon; Rampaging Brontodon has Indestructible; me grave Craw Wurm; to foe main; Rampaging Brontodon has Indestructible
+Savage Order; me field Hill Giant; cannot Savage Order
+Serah Farron; poor; me field Serah Farron + Plains*1; me hand Théoden, King of Rohan + Yoshimaru, Ever Faithful*2; do Yoshimaru; me field Yoshimaru, Ever Faithful
+Serah Farron; me field Serah Farron + Isamaru, Hound of Konda + Aunt May; attack ~ Yes; Serah Farron is Legendary
+Bant Panorama; me field Bant Panorama; me lib Mountain + Island; do {1} ~ Island; me field Island; Island tapped
+Wave of Reckoning; me field Hill Giant; foe field Siege Mastodon; do; me grave Hill Giant; Siege Mastodon damage 3
+Shelinda, Yevon Acolyte; me field Shelinda, Yevon Acolyte; me hand Hill Giant + Llanowar Elves; do Hill Giant; Shelinda, Yevon Acolyte is 3/3; do Llanowar; Llanowar Elves is 2/2
+Necron Deathmark; foe field Hill Giant; do ~ Hill Giant ~ Bob; foe grave Hill Giant; foe grave Darksteel Relic 3
+Spider-Ham, Peter Porker; me field Ravenous Squirrel + Hill Giant; do; me field Food Token; Ravenous Squirrel is 2/2; Hill Giant is 3/3
+Instant Ramen; do; me hand 1; do {2}; me life 23
+Craterclaw Colossus; me field Hill Giant + Sol Ring; do; Hill Giant is 5/3; Hill Giant has Trample; Craterclaw Colossus is 7/5
+Transit Mage; me lib Honor-Worn Shaku + Ultima Weapon + Scroll of Fate + Lux Cannon; do ~ Yes ~ Lux Cannon; me hand Lux Cannon
+Doomed Traveler; me field Doomed Traveler; me hand Shock; do Shock > Doomed; Spirit Token is 1/1; Spirit Token has Flying
+Oriq Loremage; me field Oriq Loremage; me lib Shock; do Oriq ~ Shock; me grave Shock; Oriq Loremage is 4/4
+Oriq Loremage; me field Oriq Loremage; me lib Hill Giant; do Oriq ~ Hill Giant; me grave Hill Giant; Oriq Loremage is 3/3
+Memnarch, the Warden; do; me tokens 2
+Memnarch, the Warden; me field Memnarch, the Warden + Sol Ring; attack; me hand 2
+Olivia, Crimson Bride; me field Olivia, Crimson Bride; me grave Craw Wurm; attack ~ Craw Wurm; foe life 11; Craw Wurm tapped
+Storm of Souls; me grave Craw Wurm + Hill Giant; do; Craw Wurm is 1/1; Hill Giant has Flying; Hill Giant is Spirit; Hill Giant is Giant; me exile Storm of Souls
+Rampart Architect; me hand Rampart Architect + Shock*2; me lib Forest; do Rampart; Wall Token is 1/3; do Shock > Wall; do Shock > Wall ~ Yes ~ Forest; me field Forest; Forest tapped
+Cruel Somnophage; me grave Hill Giant; foe grave Craw Wurm*2; do; Cruel Somnophage is 3/3
+Unstable Obelisk; me field Unstable Obelisk; foe field Forest; do {7} > Forest; foe grave Forest
+Mire Triton; do; me life 22; me grave Darksteel Relic 2
+Roiling Dragonstorm; me hand Roiling Dragonstorm + Shock + Rapacious Dragon; do Roiling ~ Shock; me hand 3; do Rapacious; me hand Roiling Dragonstorm
+Pacifism; foe field Hill Giant; do > Hill Giant; to foe main; attack; me life 20
+Robe of the Archmagi; me field Robe of the Archmagi + Vedalken Archmage + Hill Giant; do {4} > Hill Giant; attack; me hand 3
+Robe of the Archmagi; poor; me field Robe of the Archmagi + Vedalken Archmage + Hill Giant + Forest; cannot Equip > Hill Giant; can Equip > Vedalken
+Scour from Existence; foe field Forest; do > Forest; foe exile Forest
+Coretapper; me field Coretapper + Sol Ring; do {T}: > Sol Ring; Sol Ring counters CHARGE 1; do acrifice > Sol Ring; Sol Ring counters CHARGE 3
+Secluded Glen; do; Secluded Glen tapped
+Secluded Glen; me hand Secluded Glen + Scion of Oona; do Secluded ~ Yes ~ Scion; Secluded Glen untapped
+Caltrops; me field Caltrops + Hill Giant; attack; Hill Giant damage 1
+Rot Hulk; me grave Noxious Ghoul*2; do ~ Noxious; me field Noxious Ghoul 1; me grave Noxious Ghoul 1
+Remorseful Cleric; me field Remorseful Cleric; foe grave Shock*2; do Remorseful > Bob; foe exile Shock 2
+Nahiri's Resolve; me field Nahiri's Resolve + Hill Giant; Hill Giant is 4/3; Hill Giant has Haste; to end ~ Hill Giant; to foe upkeep ~ Hill Giant; me exile Hill Giant; to main; me field Hill Giant
+Capture of Jingzhou; do; to foe main; me hand 1; foe hand 0
+Hall of Oracles; me field Hall of Oracles + Hill Giant; me hand Opt; cannot Put > Hill Giant; do Opt; do Put > Hill Giant; Hill Giant is 4/4
+Wisdom of Ages; me grave Shock*2 + Hill Giant; do; me hand Shock 2; me grave Hill Giant; me exile Wisdom of Ages
+Ring of Valkas; me field Ring of Valkas + Hill Giant; do Equip > Hill Giant; Hill Giant has Haste; to foe main; to main; Hill Giant is 4/4
+Ranger's Path; me lib Forest + Taiga; do ~ Forest ~ Taiga; me field Forest; me field Taiga; Taiga tapped
+Sab-Sunen, Luxa Embodied; me field Sab-Sunen, Luxa Embodied; to foe main; to main; Sab-Sunen, Luxa Embodied is 7/7; me hand 3
+Accumulate Wisdom; me lib Shock + Opt + Forest; do ~ Shock; me hand Shock; me hand 1
+Accumulate Wisdom; me lib Shock + Opt + Forest; me grave Octopus Form*3; do; me hand 3
+Utopia Mycon; me field Utopia Mycon; to foe main; to main; to foe main; to main; to foe main; to main; do emove; me tokens 1; do acrifice > red ~ Saproling; me pool R
+Proteus Staff; me field Proteus Staff; foe field Hill Giant; foe lib Craw Wurm; do Proteus > Hill Giant; foe field Craw Wurm; foe lib Hill Giant
+Contraband Livestock; foe field Hill Giant; do > Hill Giant; foe exile Hill Giant; foe tokens 1
+The Kami War; foe field Hill Giant + Sol Ring; foe hand Shock; do ~ Hill Giant; foe exile Hill Giant; to foe main; to main ~ Sol Ring ~ Shock; foe hand 2
+Undergrowth Recon; me field Undergrowth Recon; me grave Forest; to foe main; to main ~ Forest; me field Forest; Forest tapped
+Hoard Hauler; me field Hoard Hauler + Hill Giant; foe field Sol Ring*2; do Crew ~ Hill Giant; attack; me tokens 2
+The Everflowing Well; do; me hand 2; me grave Darksteel Relic 2
+The Everflowing Well; me field The Everflowing Well; me grave Hill Giant*8; to foe main; to main; The Everflowing Well is Land
+Mind Spring; do > 3; me hand 3
+Universal Surveillance; do > 3; me hand 3
+Telepathy; me field Telepathy; foe hand Shock; foe hand Shock
+Emeritus of Ideation; me hand Emeritus of Ideation; do; do Ancestral Recall > Ann; me hand 3
+Emeritus of Ideation; me field Emeritus of Ideation; me grave Shock*8; attack ~ Yes ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock; foe life 15; me exile Shock 8; rich; do Ancestral Recall > Ann; me hand 3
+Emeritus of Abundance; me grave Shock; do; do Regrowth > Shock; me hand Shock
+Emeritus of Abundance; me grave Shock; me field Emeritus of Abundance + Forest*8; attack; rich; do Regrowth > Shock; me hand Shock
