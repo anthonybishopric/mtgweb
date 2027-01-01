@@ -4593,3 +4593,113 @@ Moonring Island; me field Moonring Island + Apprentice Wizard*2; can Look > Bob
 Pyre Rhymer; poor; me field Mountain*5; do Pyre; do Molten Tide; do Mountain; me pool RR
 Jadzi, Steward of Fate; me hand Jadzi, Steward of Fate + Shock*2; do Jadzi ~ Shock ~ Shock; do Oracle's Gift > 2; me tokens 2; Fractal Token is 2/2
 Elite Interceptor; me field Hill Giant; foe field Craw Wurm; do Elite; do Rejoinder > Craw Wurm ~ Yes ~ Tap; Craw Wurm tapped; me hand 1
+Theft of Dreams; foe field Hill Giant*2; to foe main; attack; to main; rich; do > Bob; me hand 3
+Mark of Sakiko; poor; me field Hill Giant + Forest*2; do > Hill Giant; attack; me pool GGG
+Clockwork Fox; me field Clockwork Fox; me hand Murder; do Murder > Clockwork; me hand 2; foe hand 1
+Root Snare; me field Hill Giant; to foe main; to main; rich; do; attack; foe life 20
+Dark Privilege; me field Hill Giant + Llanowar Elves; me hand Dark Privilege + Murder; do Dark > Hill Giant; Hill Giant is 4/4; do acrifice ~ Llanowar; do Murder > Hill Giant; me field Hill Giant
+Ravages of War; me field Forest; foe field Plains*2; do; me grave Forest; foe grave Plains 2
+Gather the Townsfolk; do; me tokens 2; Human Token is 1/1
+Eldritch Pact; me grave Shock*4; do > Ann; me hand 4; me life 16
+Ethereal Absolution; me field Ethereal Absolution + Hill Giant; foe field Craw Wurm; foe grave Grizzly Bears; Hill Giant is 4/4; Craw Wurm is 5/3; do {2}{W}{B} > Grizzly; foe exile Grizzly Bears; Spirit Token is 2/2
+Ferocious Pup; do; Wolf Token is 2/2
+Elder Owyn Lyons; me grave Sol Ring; do ~ Sol Ring; me hand Sol Ring
+Elder Owyn Lyons; me field Elder Owyn Lyons; me grave Sol Ring; me hand Murder; do Murder > Elder ~ Sol Ring; me hand Sol Ring
+Deathleaper, Terror Weapon; me field Hill Giant; do; Deathleaper, Terror Weapon has Double Strike; Hill Giant lacks Double Strike; attack; foe life 11
+Kyodai, Soul of Kamigawa; me field Hill Giant; do ~ Hill Giant; Hill Giant has Indestructible; do {W}{U}{B}{R}{G}; Kyodai, Soul of Kamigawa is 8/8
+Nanoform Sentinel; me field Nanoform Sentinel + Sol Ring; do Sol Ring; attack ~ Sol Ring; Sol Ring untapped
+Thwip!; me field Hill Giant + Penumbra Spider; me hand Thwip!*2; do Thwip! > Hill Giant; Hill Giant is 5/5; Hill Giant has Flying; me life 20; do Thwip! > Penumbra; me life 22
+Ticket Booth; me lib Shock + Opt; do Ticket ~ Opt; me grave Shock
+Mind Twist; foe hand Shock*4; do > 3 > Bob; foe hand 1; foe grave Shock 3
+Root Manipulation; me field Hill Giant*2; do; Hill Giant is 5/5; Hill Giant has Menace; attack; me life 22; foe life 10
+Glare of Subdual; me field Glare of Subdual + Hill Giant; foe field Craw Wurm; do Glare > Craw Wurm ~ Hill Giant; Craw Wurm tapped; Hill Giant tapped
+Chaos Terminator Lord; me field Chaos Terminator Lord + Hill Giant; attack ~ Hill Giant; foe life 11; Hill Giant has Double Strike
+Raccoon Rallier; me field Raccoon Rallier; me hand Hill Giant; do Hill Giant; do Raccoon > Hill Giant; attack; foe life 17
+Barrier Breach; foe field Bad Moon; me field Insight; do Barrier > Bad Moon & Insight; foe exile Bad Moon; me exile Insight
+Kemba, Kha Enduring; me field Bonesplitter; do ~ Bonesplitter; Kemba, Kha Enduring is 5/3; do {3}{W}{W}; Cat Token is 2/2
+Reroute Systems; me field Hill Giant; do > indestructible > Hill Giant; Hill Giant has Indestructible
+Reroute Systems; foe field Grizzly Bears; to foe main; attack; wait; rich; do > damage > Grizzly; foe grave Grizzly Bears
+Nova Hellkite; foe field Llanowar Elves; do Nova Hellkite ~ Llanowar; foe grave Llanowar Elves; attack; foe life 16
+Avatar of Growth; poor; me field Forest*5; me lib Plains*2; foe lib Island*2; do ~ Plains ~ Plains ~ Island ~ Island; me field Plains 2; foe field Island 2
+Stable Wormhole; me field Stable Wormhole + Hill Giant; attack; New Planet tapped
+War Squeak; me field Hill Giant; foe field Wall of Stone; do > Hill Giant ~ Wall; Hill Giant is 4/4; Hill Giant has Haste; attack; foe life 16
+Hidden Footblade; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/3; Hill Giant has First Strike; Hill Giant has Haste
+Kianne, Corrupted Memory; me field Kianne, Corrupted Memory; me hand Divination + Grizzly Bears; to foe main; wait; rich; cannot Grizzly; do Divination; Kianne, Corrupted Memory is 4/4
+Gahiji, Honored One; me field Gahiji, Honored One + Hill Giant; attack; foe life 9
+Elemental Spectacle; me field Hill Giant + Grizzly Bears; do; me tokens 2; me life 24
+Clammy Prowler; me field Clammy Prowler + Hill Giant; foe field Wall of Stone; attack ~ Hill Giant; foe life 15
+Cruel Truths; me lib Shock + Opt; do ~ Shock ~ Opt; me grave Shock; me grave Opt; me hand 2; me life 18
+Match the Odds; foe field Hill Giant*3; do; Ally Token is 4/4
+Distorted Curiosity; do; me hand 2
+Dismiss; me hand Divination; foe hand Dismiss; push Divination; foe do Dismiss > Divination; me grave Divination; foe hand 1; me hand 0
+Hydro-Channeler; poor; me field Hydro-Channeler; me hand Opt + Llanowar Elves; cannot Llanowar; do Opt; me hand 2
+Lyra, Tolarian Archangel; me field Lyra, Tolarian Archangel; me hand Overflowing Insight; do Overflowing > Ann; to end; to foe upkeep; Angel Token is 3/3
+Lyra, Tolarian Archangel; me field Lyra, Tolarian Archangel; do {3}{U}{U}; attack; me hand 2
+Hymn of the Faller; me lib Shock; do ~ Shock; me grave Shock; me hand 1; me life 19
+Hymn of the Faller; me field Hill Giant; me hand Hymn of the Faller + Murder; do Murder > Hill Giant; do Hymn; me hand 2
+Cursecatcher; foe field Cursecatcher; me hand Divination; push Divination; foe do Cursecatcher > Divination ~ No; me grave Divination; me hand 0
+Council's Deliberation; me field Island; me grave Council's Deliberation; me hand Serum Visionary; do Serum ~ Council's ~ Yes; me hand 2; me exile Council's Deliberation
+Pyreheart Wolf; me field Pyreheart Wolf + Hill Giant; foe field Wall of Stone; attack; foe life 16; Hill Giant has Menace
+Pyreheart Wolf; me field Pyreheart Wolf; me hand Murder; do Murder > Pyreheart; Pyreheart Wolf is 2/2
+Monica Rambeau; me field Monica Rambeau; do {2}{R}{W}{W}; cannot {2}{R}{W}{W}
+Dragon Egg; me field Dragon Egg; me hand Murder; do Murder > Dragon Egg; Dragon Token has Flying; do {R}; Dragon Token is 3/2
+Skyboon Evangelist; me field Hill Giant + Craw Wurm; do ~ Hill Giant ~ Craw Wurm; Hill Giant is 4/4; Craw Wurm is 7/5; attack; Hill Giant has Flying
+The Long Reach of Night; foe field Hill Giant; do; foe grave Hill Giant
+The Long Reach of Night; foe field Hill Giant; foe hand Shock; do ~ Yes ~ Shock; foe field Hill Giant; foe grave Shock
+Starlit Sanctum; me field Starlit Sanctum + Apprentice Wizard + Withered Wretch; do {W} ~ Withered; me life 22
+Starlit Sanctum; me field Starlit Sanctum + Withered Wretch; do {B} > Bob ~ Withered; foe life 18
+Face of Divinity; me field Hill Giant; me hand Face of Divinity + Aspect of Mongoose; do Face > Hill Giant; Hill Giant is 5/5; Hill Giant lacks Lifelink; do Aspect > Hill Giant; Hill Giant has Lifelink; Hill Giant has First Strike
+Pride of the Perfect; me field Pride of the Perfect + Llanowar Elves + Hill Giant; Llanowar Elves is 3/1; Hill Giant is 3/3
+Quiet Speculation; me lib Think Twice*3; do > Ann ~ Think Twice ~ Think Twice ~ Think Twice; me grave Think Twice 3
+Armor Wars; me field Sol Ring*3; do ~ Yes; me hand 3; foe hand 1
+Jocasta, Automaton Avenger; me field Jocasta, Automaton Avenger; attack; foe life 18; Jocasta, Automaton Avenger is 2/2
+Living Hive; me field Living Hive; attack; me tokens 6; foe life 14
+Procrastinate; foe field Hill Giant; do > 2 > Hill Giant; Hill Giant tapped; Hill Giant counters STUN 4
+Spider-Girl, Legacy Hero; me field Spider-Girl, Legacy Hero; me hand Murder; Spider-Girl, Legacy Hero has Flying; do Murder > Spider-Girl; Human Citizen Token is 1/1
+Parallax Wave; foe field Hill Giant; me hand Parallax Wave + Disenchant; do Parallax; Parallax Wave counters FADE 5; do Remove > Hill Giant; foe exile Hill Giant; do Disenchant > Parallax; foe field Hill Giant
+Ravenous Rats; foe hand Shock; do ~ Bob; foe grave Shock
+Eater of Days; do; to foe main; to main; to main; me hand 0; to main; foe hand 3; me hand 1
+The Needs of the Many; me field Hill Giant + Llanowar Elves; do ~ Llanowar; Hill Giant has Hexproof; Hill Giant has Indestructible; me exile The Needs of the Many; me grave Llanowar Elves
+Rover Blades; me field Rover Blades + Hill Giant; do Equip > Hill Giant; Hill Giant has Double Strike; attack; foe life 14
+Reckless Blaze; poor; me field Hill Giant + Llanowar Elves + Mountain*5; foe field Craw Wurm; do; me pool RR; foe grave Craw Wurm
+Goggles of Night; me field Goggles of Night + Hill Giant; do Equip > Hill Giant; attack; me hand 1
+Elite Guardmage; do; me hand 1; me life 23
+Boneclub Berserker; me field Boneclub Berserker + Goblin Piker*2; Boneclub Berserker is 6/4
+Nori, Teller of Tales; me field Nori, Teller of Tales + Hill Giant; attack ~ Hill Giant; Hill Giant has First Strike
+Lunatic Pandora; me field Lunatic Pandora; foe field Sol Ring; do {6} > Sol Ring; foe grave Sol Ring; me grave Lunatic Pandora
+Vow of Flight; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Flying
+Incubation; me lib Hill Giant + Shock; do Incubation ~ Hill Giant; me hand Hill Giant; me lib 16
+Goldbug, Humanity's Ally; me field Goldbug, Humanity's Ally; me hand Shock*2; do Shock > Bob; do Shock > Bob; attack; foe life 15
+Exdeath, Void Warlock; do; me life 23
+Exdeath, Void Warlock; me field Exdeath, Void Warlock; me grave Forest*6; to end; to foe upkeep
+Hookblade; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/3; Hill Giant has Flying; to foe upkeep; Hill Giant lacks Flying
+Blanchwood Prowler; me lib Forest; do ~ Forest; me hand Forest; Blanchwood Prowler is 1/1
+Blanchwood Prowler; do; Blanchwood Prowler is 2/2; me lib 12
+Scout the City; me lib Forest; do > Mill ~ Forest; me hand Forest; me life 23
+Scout the City; foe field Trygon Predator; do > Destroy > Trygon; foe grave Trygon Predator
+Flamescroll Celebrant; foe field Flamescroll Celebrant; me field Brave-Kin Duo; do {1} > Brave-Kin; me life 19
+Savageborn Hydra; do > 2; Savageborn Hydra is 2/2; do Put; Savageborn Hydra is 3/3
+Staunch Crewmate; me lib Sol Ring; do ~ Sol Ring; me hand Sol Ring
+Grafted Growth; poor; me field Forest*3 + Hill Giant; do > Forest ~ Hill Giant; Hill Giant is 4/4
+Righteous Cause; me field Righteous Cause + Hill Giant*2; attack; me life 22
+Dwarven Miner; me field Dwarven Miner; foe field Ebon Stronghold; do {2}{R} > Ebon; foe grave Ebon Stronghold
+Ulvenwald Bear; me field Hill Giant; do ~ Hill Giant; Hill Giant is 3/3
+Ulvenwald Bear; me field Hill Giant + Grizzly Bears; me hand Ulvenwald Bear + Murder; do Murder > Grizzly; do Ulvenwald ~ Hill Giant; Hill Giant is 5/5
+The Lion-Turtle; do; me life 23
+The Lion-Turtle; me field The Lion-Turtle; attack; foe life 20
+The Lion-Turtle; me field The Lion-Turtle; me grave Yip Yip!*3; attack; foe life 17
+Alicia Masters, Skilled Sculptor; me field Alicia Masters, Skilled Sculptor; me hand Shock; do Shock > Bob; attack; me field Treasure Token
+Mirran Crusader; me field Mirran Crusader; me hand Murder + Shock; cannot Murder > Mirran; can Shock > Mirran
+Hollowhead Sliver; me field Hollowhead Sliver; me hand Shock; do Hollowhead ~ Shock; me hand 1; me grave Shock
+Visions of Villainy; poor; me field Madame Hydra + Swamp*2; do; me hand 2; me life 18
+Lotus Ring; me field Lotus Ring + Hill Giant; do Equip > Hill Giant; Hill Giant is 6/6; Hill Giant has Vigilance; Lotus Ring has Indestructible
+Ransack the Lab; me lib Shock + Opt; do ~ Opt; me hand Opt; me grave Shock; me lib 14
+Sphinx of False Conclusions; me field Sphinx of False Conclusions; me hand Shock; attack ~ Shock; me hand 1; me grave Shock; foe life 16
+Sphinx of False Conclusions; me field Sphinx of False Conclusions; me hand Murder*2; do Murder > Sphinx; me tokens 1; do Murder > Sphinx; me tokens 0
+Ancient Amphitheater; me hand Ancient Amphitheater + Hill Giant; do Ancient ~ Hill Giant; Ancient Amphitheater untapped
+Ancient Amphitheater; do; Ancient Amphitheater tapped
+Chain Devil; me field Llanowar Elves; foe field Hill Giant; do ~ Llanowar; me grave Llanowar Elves; foe grave Hill Giant
+Nest Invader; do; Eldrazi Spawn Token is 0/1
+Kyoshi Warriors; do; Ally Token is 1/1
+Riftstone Portal; poor; me grave Riftstone Portal; me field Island; do {W}/{G} ~ white; me pool W
+Curse of Silence; do > Bob ~ Darksteel Relic; me field Curse of Silence
