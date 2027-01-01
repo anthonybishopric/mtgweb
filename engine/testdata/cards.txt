@@ -8462,3 +8462,113 @@ Disturbed Slumber; me field Forest; do > Forest; Forest is 4/4; Forest has Haste
 Vedalken Infiltrator; me field Vedalken Infiltrator + Sol Ring*3; foe field Siege Mastodon; attack; foe life 18
 Honorbound Page; do; do Forum's > Honorbound; Honorbound Page is 4/3; Honorbound Page has Flying
 Bushi Tenderfoot; me field Bushi Tenderfoot + Hill Giant; foe field Grizzly Bears; to foe main; attack; me life 18
+Velukan Dragon; me field Velukan Dragon; attack; me field Velukan Dragon; Velukan Dragon tapped
+Wirefly Hive; me field Wirefly Hive; do {3}; Wirefly Hive tapped
+Arms of Hadar; foe field Hill Giant + Grizzly Bears; do > Bob; foe grave Grizzly Bears; Hill Giant is 1/1
+Pit Keeper; me grave Hill Giant*4; do ~ Hill Giant ~ Yes; me hand Hill Giant
+Pit Keeper; me grave Hill Giant*3; do; me hand 0
+Endless Scream; me field Hill Giant; do > 3 > Hill Giant; Hill Giant is 6/3
+Psychic Barrier; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant; foe grave Hill Giant; foe life 19
+Death Ward; me field Hill Giant; me hand Death Ward + Murder; do Death Ward > Hill Giant; do Murder > Hill Giant; me field Hill Giant
+Flurry of Horns; do; me tokens 2; attack; foe life 16
+Night Dealings; me field Night Dealings; me hand Shock; me lib Grizzly Bears; do Shock > Bob; Night Dealings counters THEFT 2; do {2} > 2 ~ Grizzly; me hand Grizzly Bears
+Trusty Packbeast; me grave Sol Ring; do ~ Sol Ring; me hand Sol Ring
+Time Bomb; me field Time Bomb; to foe main; to main; Time Bomb counters TIME 1; rich; do {1}; me life 19; foe life 19
+Kindled Heroism; me field Hill Giant; me lib Shock; do > Hill Giant; Hill Giant is 4/3; Hill Giant has First Strike
+Enrage; me field Hill Giant; do > 4 > Hill Giant; Hill Giant is 7/3
+Viper, Cruel Conspirator; me field Viper, Cruel Conspirator; cannot +1/+1
+Ancient Spring; do; Ancient Spring tapped
+Ancient Spring; poor; me field Ancient Spring; do acrifice; me pool WB; me grave Ancient Spring
+Entrails Feaster; me field Entrails Feaster; foe grave Hill Giant; to foe main; to main ~ Hill Giant; Entrails Feaster is 2/2; foe exile Hill Giant
+Entrails Feaster; me field Entrails Feaster; to foe main; to main; Entrails Feaster is 1/1; Entrails Feaster tapped
+Old-Growth Dryads; foe lib Forest; do ~ Forest; foe field Forest; Forest tapped
+Unwilling Ingredient; me grave Unwilling Ingredient; do {2}; me hand 1; me life 19; me exile Unwilling Ingredient
+Raging Gorilla; me field Raging Gorilla; foe field Wall of Stone; clash; Wall of Stone damage 4; Raging Gorilla is 4/1
+Nefashu; me field Nefashu; foe field Llanowar Elves*2; attack ~ Llanowar ~ Llanowar; foe grave Llanowar Elves 2; foe life 15
+Sleeper's Guile; me field Hill Giant; me hand Sleeper's Guile + Murder; do Sleeper > Hill Giant; Hill Giant has Fear; do Murder > Hill Giant; me hand Sleeper's Guile
+Symbiotic Beast; me field Symbiotic Beast; me hand Murder; do Murder > Symbiotic; me tokens 4
+Douse; me field Douse; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do {1}{U} > Hill Giant; foe grave Hill Giant
+Nimble Thopterist; do; me tokens 1
+Disruptive Student; me field Disruptive Student; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do {T} > Hill Giant ~ No; foe grave Hill Giant
+Saurian Symbiote; do ~ Put; Saurian Symbiote is 3/4
+Saurian Symbiote; do ~ Create; me tokens 1
+Skull Collector; me field Skull Collector; to foe main; to main; me hand Skull Collector
+Skull Collector; me field Skull Collector; me hand Dark Banishing + Devastation; do {1}{B}; do Devastation; me field Skull Collector
+Oakenform; me field Hill Giant; do > Hill Giant; Hill Giant is 6/6
+Order of the Sacred Torch; me field Order of the Sacred Torch; foe hand Murder; to foe main; rich; foe push Murder > Order; wait; do {T} > Murder; foe grave Murder; me field Order of the Sacred Torch; me life 19
+March of the Returned; me grave Hill Giant*2; do > Hill Giant & Hill Giant; me hand Hill Giant 2
+Skarrg Goliath; do Skarrg Goliath; attack; me field Skarrg Goliath
+Gravpack Monoist; me field Gravpack Monoist; me hand Shock; do Shock > Gravpack; me tokens 1; Robot Token tapped
+Hulkling, Burgeoning Bruiser; me field Hulkling, Burgeoning Bruiser; me hand Hill Giant + Llanowar Elves; do Llanowar; Hulkling, Burgeoning Bruiser is 2/3; do Hill Giant; Hulkling, Burgeoning Bruiser is 3/4
+Pursuit of Knowledge; me field Pursuit of Knowledge; me hand Divination*2; do Divination ~ Yes; Pursuit of Knowledge counters STUDY 2; do Divination ~ Yes; do emove; me hand 7; me grave Pursuit of Knowledge
+Briarbridge Tracker; do; me field Clue Token; Briarbridge Tracker is 4/3
+Irreverent Revelers; foe field Sol Ring; do ~ Destroy ~ Sol Ring; foe grave Sol Ring
+Irreverent Revelers; do ~ haste; attack; foe life 18
+Bringer of the White Dawn; me field Bringer of the White Dawn; me grave Sol Ring; to foe main; to main ~ Sol Ring ~ Yes; me field Sol Ring
+Envelop; foe hand Divination; to foe main; rich; foe push Divination; wait; do > Divination; foe grave Divination; foe hand 1
+Fetid Imp; me field Fetid Imp; do {B}; Fetid Imp has Deathtouch
+Righteous Fury; me field Hill Giant; foe field Grizzly Bears; attack; rich; do; me grave Hill Giant; me life 22; foe field Grizzly Bears
+Reef Shaman; me field Reef Shaman; foe field Forest; do {T} > Forest ~ Island; Forest is Island
+Beckoning Will-o'-Wisp; me field Beckoning Will-o'-Wisp + Hill Giant; to combat ~ Bob; attack; foe life 14
+Frontier Seeker; me lib Plains; do ~ Plains; me hand Plains
+Lightning Reaver; me field Lightning Reaver; attack; Lightning Reaver counters CHARGE 1; to end; to foe upkeep; foe life 16
+Photon, Lady of Light; me field Photon, Lady of Light + Elvish Visionary; attack ~ Elvish; me hand 1; me field Elvish Visionary
+Set Phasers to . . .; foe field Hill Giant; do > Stun > Hill Giant; Hill Giant tapped; Hill Giant counters STUN 1
+Fulminous Forte; foe field Llanowar Elves*2; me field Llanowar Elves; do > each; foe grave Llanowar Elves 2; me field Llanowar Elves
+Fulminous Forte; foe field Craw Wurm; do > 5 damage > Craw; foe grave Craw Wurm
+Reave Soul; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Idol of the Deep King; do ~ Bob; foe life 18
+Shrine of Burning Rage; me field Shrine of Burning Rage; me hand Shock; do Shock > Bob; Shrine of Burning Rage counters CHARGE 1; do {3} > Bob; foe life 17
+Oblivion Strike; foe field Hill Giant; do > Hill Giant; foe exile Hill Giant
+Harvester Druid; poor; me field Harvester Druid + Island + Forest; do Harvester ~ blue; me pool U
+Horde of Boggarts; me field Hill Giant*2; do; Horde of Boggarts is 3/3
+Battlesong Berserker; me field Battlesong Berserker + Hill Giant; attack ~ Hill Giant; foe life 13; Hill Giant has Menace
+Reprisal; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Crossbow Infantry; me field Crossbow Infantry; cannot {T}
+Kessig Wolfrider; me field Kessig Wolfrider; me grave Shock*3; do {2}{R} ~ Shock ~ Shock ~ Shock; Wolf Token is 3/2; me exile Shock 3
+Suq'Ata Firewalker; me field Suq'Ata Firewalker; me hand Shock; cannot Shock > Suq; do {T} > Bob; foe life 19
+Downwind Ambusher; foe field Llanowar Elves; do ~ -1/-1 ~ Llanowar; foe grave Llanowar Elves
+Downwind Ambusher; foe field Siege Mastodon; me hand Downwind Ambusher + Shock; do Shock > Siege; do Downwind ~ Destroy ~ Siege; foe grave Siege Mastodon
+Skull Skaab; me field Hill Giant; do ~ Hill Giant; me grave Hill Giant; me tokens 1
+L'Rell, Fierce Visionary; me field L'Rell, Fierce Visionary + Sol Ring; me lib Shock; do {2} ~ Sol Ring ~ Shock; me grave Shock; to combat; me tokens 1; to end; to foe upkeep; me tokens 0
+You Hear Something on Watch; me field Hill Giant; do > Rouse; Hill Giant is 4/4
+Axiom Engraver; do; Axiom Engraver counters OIL 2
+Axiom Engraver; me hand Axiom Engraver + Shock; do Axiom; to foe main; to main; do {T} ~ Shock; me hand 2; Axiom Engraver counters OIL 1; me grave Shock
+Balancing Act; me field Forest*2; foe field Hill Giant; do ~ Forest ~ Hill Giant; me field Forest; me grave Forest; foe field Hill Giant
+Dragon Tyrant; me field Dragon Tyrant; do {R}; Dragon Tyrant is 7/6; attack; foe life 6; to foe main; to main; me grave Dragon Tyrant
+Beacon Hawk; me field Beacon Hawk; do {W}; Beacon Hawk is 1/2; attack ~ Beacon ~ Yes; Beacon Hawk untapped
+Deal Gone Bad; foe field Hill Giant; do > Hill Giant > Bob; foe grave Hill Giant; foe lib 12
+Thundersong Trumpeter; me field Thundersong Trumpeter + Hill Giant; do {T} > Hill Giant; attack; foe life 20
+Repulsor Bots; foe field Hill Giant + Sol Ring; do ~ Hill Giant ~ Sol Ring; foe hand Hill Giant; foe hand Sol Ring
+Favorable Destiny; me field Hill Giant; do > Hill Giant; Hill Giant is 3/3; Hill Giant lacks Shroud
+Favorable Destiny; me field Serra Angel + Hill Giant; do > Serra; Serra Angel is 5/6; Serra Angel has Shroud
+Monastery Messenger; me grave Shock; do ~ Shock; me lib 16
+Experimental Aviator; do; me tokens 2
+Reckless Air Strike; foe field Serra Angel; do > damage > Serra; Serra Angel damage 3
+Reckless Air Strike; foe field Sol Ring; do > Destroy > Sol Ring; foe grave Sol Ring
+Ambush Gigapede; foe field Hill Giant; do ~ Hill Giant; Hill Giant is 1/1
+S.H.I.E.L.D. Helicarrier; do; me tokens 2
+Dredge; me field Forest; do ~ Forest; me grave Forest; me hand 1
+Mercadian Bazaar; do; Mercadian Bazaar tapped; to foe main; to main; do torage; Mercadian Bazaar counters STORAGE 1
+Chilling Shade; poor; me field Chilling Shade + Snow-Covered Forest; do gets; Chilling Shade is 2/2
+Machinate; me field Sol Ring*3; me lib Shock + Forest*2; do ~ Shock ~ Forest; me hand Shock; me lib 17
+Oasis; me field Oasis + Hill Giant; me hand Shock; do {T} > Hill Giant; do Shock > Hill Giant; Hill Giant damage 1
+Sluggishness; foe field Hill Giant; do > Hill Giant; me field Sluggishness
+Sluggishness; foe field Hill Giant; me hand Sluggishness + Murder; do Sluggishness > Hill Giant; do Murder > Hill Giant; me hand Sluggishness
+Speakeasy Server; me field Hill Giant*2; do; me life 22
+Trip Up; foe field Hill Giant; do Trip Up > Hill Giant ~ Top; foe lib 16
+Hallway Heckler; me field Hallway Heckler; me hand Shock; do iscard ~ Shock; me hand 1; me grave Shock
+Kobold Drill Sergeant; me field Kobold Drill Sergeant + Crimson Kobolds; Crimson Kobolds is 0/2; Crimson Kobolds has Trample
+Voltstorm Angel; do; to foe main ~ No; to main; attack ~ Yes ~ Voltstorm; foe life 16; me life 24; Voltstorm Angel untapped
+Spellrune Painter; me field Spellrune Painter; me hand Shock; do Shock > Bob; Spellrune Painter is 3/4
+Senate Guildmage; me field Senate Guildmage; do {W}; me life 22
+Senate Guildmage; me field Senate Guildmage; me hand Shock; do {U} ~ Shock; me hand 1; me grave Shock
+Contemplation; me field Contemplation; me hand Shock; do Shock > Bob; me life 21
+Escape Artist; me field Escape Artist; me hand Shock; foe field Siege Mastodon; attack; foe life 19; rich; do {U} ~ Shock; me hand Escape Artist; me grave Shock
+Hostile Takeover; foe field Craw Wurm + Llanowar Elves; me field Grizzly Bears; do > Craw > Grizzly; foe grave Craw Wurm; foe grave Llanowar Elves; Grizzly Bears is 4/4; Grizzly Bears damage 3
+Spiraling Embers; me hand Spiraling Embers + Forest*3; do Spiraling > Bob; foe life 17
+Flaming Fist Officer; me field Flaming Fist Officer + Hill Giant; me hand Recoil; do Recoil > Hill Giant ~ Hill Giant; Flaming Fist Officer is 3/3
+Glitterfang; do; attack; foe life 19; to end; to foe upkeep; me hand Glitterfang
+Skyway Sniper; me field Skyway Sniper; foe field Serra Angel; do {2}{G} > Serra; Serra Angel damage 1
+Hallway Heckler; do; do Vicious > Bob; foe life 19
+Idol of the Deep King; me field Idol of the Deep King + Sol Ring + Hill Giant; do Craft ~ Sol Ring ~ Hill Giant; Hill Giant is 5/3; me exile Sol Ring
