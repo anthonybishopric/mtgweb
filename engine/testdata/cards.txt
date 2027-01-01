@@ -6935,3 +6935,126 @@ Winter Sky; do; me grave Winter Sky
 Spiritcall Enthusiast; me field Spiritcall Enthusiast + Hill Giant; me hand Dragon Trainer; do Dragon Trainer; do Scrollboost > Hill Giant & Spiritcall; Hill Giant is 5/5; Spiritcall Enthusiast is 5/5
 Quill-Blade Laureate; do; do Twofold > Quill; Quill-Blade Laureate is 2/1
 Refuse; me grave Refuse; me hand Shock; push Shock > Bob; do Cooperate > Shock ~ No; foe life 16; me exile Refuse
+Fear of Being Hunted; me field Fear of Being Hunted; foe field Hill Giant; clash; foe life 20; me grave Fear of Being Hunted
+Electric Seaweed; foe field Llanowar Elves + Hill Giant; do; do {T} > Llanowar; foe grave Llanowar Elves; Hill Giant damage 1; Electric Seaweed damage 0
+Grey Knight Paragon; foe field Hill Giant; do; foe field Hill Giant; Grey Knight Paragon is 4/4
+Mischievous Poltergeist; me field Mischievous Poltergeist; me hand Shock; do life; do Shock > Mischievous; me field Mischievous Poltergeist; me life 19
+Thrasher Brute; me field Thrasher Brute; me hand Mardu Woe-Reaper; do Mardu ~ Bob; foe life 19; me life 21
+Possessed Portal; me field Possessed Portal; foe field Forest; me hand Divination + Shock; do Divination; me hand 1; to end ~ Shock ~ Forest; to foe upkeep ~ Shock ~ Forest; me grave Shock; foe grave Forest; to foe main; foe hand 0
+Pet Avengers; me field Pet Avengers; do {6}; Pet Avengers is 5/5; Hero Token is 3/2
+Thoughtpicker Witch; me field Thoughtpicker Witch + Hill Giant; foe lib Shock*2; do {1} > Bob ~ Hill Giant ~ Shock; foe exile Shock; foe lib 16
+Hedron Matrix; me field Hedron Matrix + Hill Giant; do Equip > Hill Giant; Hill Giant is 7/7
+Bloodbond March; me field Bloodbond March; me grave Hill Giant; foe grave Hill Giant; me hand Hill Giant; do Hill Giant; me field Hill Giant 2; foe field Hill Giant
+War Priest of Thune; foe field Bad Moon; do ~ Bad Moon ~ Yes; foe grave Bad Moon
+Kiku, Night's Flower; me field Kiku, Night's Flower; foe field Hill Giant; do {2} > Hill Giant; foe grave Hill Giant
+Dwarven Castle Guard; me field Dwarven Castle Guard; me hand Shock; do Shock > Dwarven; Hero Token is 1/1
+Gaea's Embrace; me field Hill Giant; me hand Gaea's Embrace + Murder; do Gaea > Hill Giant; Hill Giant is 6/6; do {G}; do Murder > Hill Giant; me field Hill Giant
+Trade Route Envoy; do; me hand 0; Trade Route Envoy is 5/4
+Trade Route Envoy; me field Hill Giant; me hand Burst of Strength + Trade Route Envoy; do Burst > Hill Giant; do Trade; me hand 1; Trade Route Envoy is 4/3
+Abandon the Post; foe field Siege Mastodon*2; me field Hill Giant; do > Siege & Siege; clash; foe life 17
+Abandon the Post; me grave Abandon the Post; foe field Siege Mastodon; do > Siege; me exile Abandon the Post
+Captain of Umbar; me field Captain of Umbar; me hand Shock; do {1} ~ Shock; me hand 1; me grave Shock
+Skeletal Swarming; me field Skeletal Swarming; to end; to foe upkeep; me tokens 1; Skeleton Token is 1/1; Skeleton Token tapped
+Skeletal Swarming; me field Skeletal Swarming + Hill Giant; me hand Murder; do Murder > Hill Giant; to end; to foe upkeep; me tokens 2; Skeleton Token is 2/1; Skeleton Token has Trample
+Banishment; foe field Hill Giant*2 + Siege Mastodon; do ~ Hill Giant; foe exile Hill Giant 2; foe field Siege Mastodon
+Sasaya, Orochi Ascendant; me field Sasaya, Orochi Ascendant; me hand Forest*7; do eveal; Sasaya, Orochi Ascendant is Enchantment
+Sasaya, Orochi Ascendant; me field Sasaya, Orochi Ascendant; me hand Forest*6; do eveal; Sasaya, Orochi Ascendant is Creature
+Mysterio's Phantasm; me field Mysterio's Phantasm; attack; foe life 19; me lib 14; Mysterio's Phantasm untapped
+Clairvoyance; do > Bob; me hand 0; to foe main; me hand 1
+Changeling Hero; me field Hill Giant; do ~ Hill Giant; me exile Hill Giant; Changeling Hero has Lifelink
+Leave; me field Hill Giant + Forest; do Leave > Hill Giant & Forest; me hand 2
+Barrow Naughty; me field Barrow Naughty; Barrow Naughty lacks Lifelink; do {2}; Barrow Naughty is 2/3
+Barrow Naughty; me field Barrow Naughty*2; Barrow Naughty has Lifelink
+Blazing Salvo; foe field Hill Giant; do > Hill Giant ~ No; foe grave Hill Giant; foe life 20
+Blazing Salvo; foe field Hill Giant; do > Hill Giant ~ Yes; foe field Hill Giant; foe life 15
+Agents of HYDRA; me field Agents of HYDRA; me hand Shock; do Shock > Agents; Villain Token is 2/1; Villain Token has Menace
+Synapse Necromage; me field Synapse Necromage; me hand Shock; do Shock > Synapse; me tokens 2; Fungus Token is 1/1
+Predator's Howl; do; me tokens 1
+Predator's Howl; me field Hill Giant; me hand Murder + Predator's Howl; do Murder > Hill Giant; do Predator; me tokens 3
+Sky-Blessed Samurai; poor; me field Bad Moon*6 + Plains; do; me field Sky-Blessed Samurai
+Death Wind; foe field Hill Giant; do > 3 > Hill Giant; foe grave Hill Giant
+Lightning Spear; me field Lightning Spear + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/3; Hill Giant has Trample; do {2}{R} > Bob; foe life 17
+Excavation; me field Excavation + Forest; foe field Forest; do {1} ~ Forest; me hand 1; to foe main; rich; foe do {1} ~ Forest; foe hand 2
+Mystery Key; me field Mystery Key + Hill Giant; do Equip > Hill Giant; attack; me hand 3; me grave Mystery Key
+Immortus, Master of Eternity; poor; me field Immortus, Master of Eternity + Island*3; me hand Divination + Opt; do Divination; do Opt; me hand 3
+Immortus, Master of Eternity; me field Immortus, Master of Eternity; me hand Shock; foe grave Shock; do {5}; me hand 7; foe hand 7; foe grave 0; Immortus, Master of Eternity is 3/3
+Krark-Clan Shaman; me field Krark-Clan Shaman + Sol Ring; foe field Llanowar Elves + Serra Angel; do acrifice ~ Sol Ring; foe grave Llanowar Elves; me grave Krark-Clan Shaman; Serra Angel damage 0
+Skybox Ferry; do Cycling; me hand 1
+Skybox Ferry; me field Skybox Ferry + Hill Giant; do Crew ~ Hill Giant; attack; foe life 16
+Beetle, Legacy Criminal; me grave Beetle, Legacy Criminal; me field Hill Giant; do {1} > Hill Giant; Hill Giant is 4/4; Hill Giant has Flying
+Gift of Strands; me field Hill Giant; do > Hill Giant; Hill Giant is 6/6
+Fast; me hand Fast + Shock; do Fast ~ Shock; me hand 2; me grave Shock
+Life of Toshiro Umezawa; do ~ gain; me life 22; to foe main; to main ~ gain; me life 24; to foe main; to main; Life of Toshiro Umezawa is 2/3
+Wither and Bloom; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Wither and Bloom; me grave Wither and Bloom; me field Hill Giant; do {1} > Hill Giant; Hill Giant is 4/4; me exile Wither and Bloom
+Karn, Gilded Guardian; me field Baleful Strix; do; me hand 2
+Skyseer's Chariot; poor; me field Bubbling Cauldron + Hill Giant + Plains*2; do ~ Bubbling Cauldron; cannot {1}
+Traxos, Scourge Eternal; me field Traxos, Scourge Eternal; me hand Sol Ring; attack; foe life 15; to foe main; to main; Traxos, Scourge Eternal tapped; rich; do Sol Ring; Traxos, Scourge Eternal untapped
+Questing Phelddagrif; me field Questing Phelddagrif; do {G} > Bob; Questing Phelddagrif is 5/5; foe tokens 1; do {W} > Bob; foe life 22; do {U} > Bob; Questing Phelddagrif has Flying; foe hand 1
+Zephid's Embrace; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Flying; Hill Giant has Shroud
+Ostrich-Horse; me lib Forest + Shock*2; do ~ Forest; me hand Forest; Ostrich-Horse is 3/1
+Ostrich-Horse; me lib Shock*3; do; Ostrich-Horse is 4/2
+Dragon's Smile; me field Dragon's Smile + Autochthon Wurm; foe lib Forest*3 + Craw Wurm; do Crew ~ Autochthon; attack; foe life 16; foe exile Craw Wurm; foe exile Forest 3
+Skyswimmer Koi; me field Skyswimmer Koi; me hand Sol Ring + Shock; do Sol Ring ~ Yes ~ Shock; me hand 1; me grave Shock
+Path of Mettle; me field Arc Runner + Llanowar Elves; foe field Llanowar Elves; do Path of Mettle; me field Arc Runner; me grave Llanowar Elves; foe grave Llanowar Elves
+Path of Mettle; me field Path of Mettle + Serra Angel*2; attack; Path of Mettle is Land
+Psychic Membrane; me field Psychic Membrane; foe field Hill Giant; to foe main; clash ~ Yes; me hand 1
+Cactuar; me field Cactuar; to end; to foe upkeep; me hand Cactuar
+Cactuar; do; to end; to foe upkeep; me field Cactuar
+Thoughtweft Lieutenant; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; Hill Giant has Trample
+Yavimaya Sapherd; do; me tokens 1
+Ethereal Usher; me field Ethereal Usher + Hill Giant; do {U} > Hill Giant; attack; foe life 17
+Ethereal Usher; me lib Archive Dragon; do Transmute ~ Archive; me hand Archive Dragon
+Blessing of the Nephilim; me field Trygon Predator; do > Trygon; Trygon Predator is 4/5
+Disaster Radius; me hand Disaster Radius + Hill Giant; foe field Siege Mastodon + Craw Wurm; do ~ Hill Giant; foe grave Craw Wurm; foe field Siege Mastodon; me hand Hill Giant
+Beck; me hand Beck + Hill Giant; do Beck; do Hill Giant ~ Yes; me hand 1
+Mardu Charm; foe field Hill Giant; do > damage > Hill Giant; foe grave Hill Giant
+Mardu Charm; do > Create; me tokens 2; Warrior Token has First Strike
+Mardu Charm; foe hand Shock + Hill Giant; do > reveals > Bob ~ Shock; foe grave Shock
+Blight Sickle; me field Blight Sickle + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/3; Hill Giant has Wither
+Zamriel, Seraph of Steel; me field Zamriel, Seraph of Steel + Short Sword + Hill Giant; do Equip > Hill Giant; Hill Giant has Indestructible; to foe main; Hill Giant lacks Indestructible
+Clearwater Goblet; me field Clearwater Goblet; to foe main; to main; me life 20
+Sentinel of the Eternal Watch; me field Sentinel of the Eternal Watch; foe field Hill Giant; to foe main; to foe combat ~ Hill Giant; Hill Giant tapped
+Shriekhorn; do; Shriekhorn counters CHARGE 3; do {T} > Bob; foe lib 13; Shriekhorn counters CHARGE 2
+Cerebral Confiscation; foe hand Shock*2 + Forest; do > two > Bob ~ Shock ~ Shock; foe hand 1
+Cerebral Confiscation; foe hand Shock*2 + Forest; do > reveals > Bob ~ Shock; foe hand 2
+Bloodshot Cyclops; me field Bloodshot Cyclops + Craw Wurm; do {T} > Bob ~ Craw; foe life 14
+Mysterio's Mirage; me field Mysterio's Mirage; me hand One with Nothing + Shock; do One; to end; to foe upkeep; Illusion Villain Token is 3/3
+Mysterio's Mirage; me field Mysterio's Mirage; to end; to foe upkeep; me tokens 0
+Way of the Thief; me field Hill Giant + Simic Guildgate; foe field Siege Mastodon; do > Hill Giant; clash; foe life 15
+Guardian of the Halls; me field Guardian of the Halls; do {5}; Guardian of the Halls is 5/5
+Vodalian Arcanist; poor; me field Vodalian Arcanist + Island*2; me hand Divination + Captain of Umbar; cannot Captain; do Divination; me hand 3
+Trusted Pegasus; me field Trusted Pegasus + Hill Giant; attack ~ Hill Giant; Hill Giant has Flying
+Chimney Rabble; do; me tokens 1
+Bedhead Beastie; me lib Mountain; do Mountaincycling ~ Mountain; me hand Mountain
+Tsagan, Raider Warlord; me field Tsagan, Raider Warlord + Hill Giant; attack; foe life 12
+Choke; me field Choke; foe field Island + Forest; to foe main; foe field Island; Island untapped
+Molten Influence; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do > Shock ~ No; me life 20; foe grave Shock; foe life 20
+Molten Influence; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do > Shock ~ Yes; me life 18; foe life 16
+Quake, Agent of S.H.I.E.L.D.; me field Quake, Agent of S.H.I.E.L.D.; foe field Hill Giant; me hand Sol Ring; do Sol Ring ~ Hill Giant; Hill Giant tapped
+Cloudspire Skycycle; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/5
+Herald of Faith; me field Herald of Faith; attack; me life 22; foe life 16
+Safewright Quest; me lib Forest; do ~ Forest; me hand Forest
+Arc Spitter; me field Arc Spitter + Hill Giant; do quip > Hill Giant; cannot Hill Giant:
+Hellish Sideswipe; me field Sol Ring; foe field Hill Giant; do > Hill Giant ~ Sol Ring; foe grave Hill Giant; me hand 0; me grave Sol Ring
+Hellish Sideswipe; me field Goliath Truck; foe field Hill Giant; do > Hill Giant ~ Goliath; foe grave Hill Giant; me hand 1
+Ghastly Death Tyrant; foe field Bad Moon; do ~ Disint ~ Bad Moon; foe grave Bad Moon; me life 18
+Ghastly Death Tyrant; me field Hill Giant; do ~ Death Ray; Hill Giant has Deathtouch
+Keldon Firebombers; me field Forest*5; foe field Forest*4; do; me field Forest 3; foe field Forest 3
+Dutiful Knowledge Seeker; me field Dutiful Knowledge Seeker; me grave Shock; do {3} > Shock; Dutiful Knowledge Seeker is 3/3; me lib 16
+The Fantastic Four; do ~ 3 damage; foe life 17
+The Fantastic Four; me field The Fantastic Four; me hand Hill Giant; do Hill Giant ~ Draw; me hand 1
+Titania's Chosen; me field Titania's Chosen; me hand Sprout; do Sprout; Titania's Chosen is 2/2
+Uneasy Alliance; foe field Hill Giant; do > Hill Giant; do {5}; foe exile Hill Giant; Ninja Token is 1/1
+Ravenous Baloth; me field Ravenous Baloth; do acrifice; me life 24
+Spire Tracer; me field Spire Tracer; foe field Hill Giant; clash; foe life 19
+Bonepicker Skirge; me field Bonepicker Skirge; Bonepicker Skirge lacks Lifelink
+Obstinate Familiar; me field Obstinate Familiar; me hand Divination; do Divination ~ Yes; me hand 0; me lib 15
+Obstinate Familiar; me field Obstinate Familiar; me hand Divination; do Divination ~ No; me hand 2
+Path of Mettle; me field Path of Mettle + Serra Angel*2; attack; rich; do {1}{R}; foe life 10
+Life of Toshiro Umezawa; foe field Llanowar Elves; do ~ -1/-1 ~ Llanowar; foe grave Llanowar Elves
+Beck; do Call; me tokens 4
+Beck; do Beck (fuse) ~ Yes; me tokens 4; me hand 4
+Fast; me field Hill Giant*3; foe field Serra Angel; do Furious; me grave Hill Giant 3; Serra Angel damage 0
+Leave; me grave Leave; me hand Shock*2; do Chance ~ Shock ~ Shock; me hand 2; me grave Shock 2
+Sasaya, Orochi Ascendant; poor; me field Sasaya, Orochi Ascendant + Forest*3; me hand Forest*7; do eveal; do Forest: ; me pool GGG

@@ -1035,6 +1035,9 @@ func (g *Game) replace(e *Event) bool {
 			continue
 		}
 		if r.P.is("Prevent") && r.Body == nil { // otherwise that takes its place
+			if e.N == 0 { // not an amount but, for example, a draw: it just does not happen
+				return false
+			}
 			e.Item, e.N = e.N, 0
 			e.upd = true
 		}
