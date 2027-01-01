@@ -14692,3 +14692,86 @@ Bearer of Silence; foe field Hill Giant; do ~ Yes ~ Bob; foe grave Hill Giant
 Kolaghan Forerunners; me field Hill Giant; do; Kolaghan Forerunners is 2/3
 Psychic Pickpocket; foe field Hill Giant; me lib Shock; do ~ Hill ~ Shock; Psychic Pickpocket is 4/3; foe hand Hill Giant
 Hazezon Tamar; me field Forest*3; me hand Hazezon Tamar + Murder; do Hazezon; me tokens 0; to foe main; to main; me tokens 3; rich; do Murder > Hazezon; me tokens 0
+Cyclops Electromancer; me grave Shock*3 + Forest; foe field Ogre Resister; do ~ Ogre; foe grave Ogre Resister
+Cyclops Electromancer; me grave Shock*2; foe field Ogre Resister; do ~ Ogre; Ogre Resister damage 2
+Ayumi, the Last Visitor; me field Ayumi, the Last Visitor; foe field Hill Giant + Pendelhaven; attack; foe life 13
+Quirion Trailblazer; me lib Forest; do ~ Yes ~ Forest; me field Forest; Forest tapped
+Equipoise; me field Equipoise + Soul Warden; foe field Forest + Bonesplitter + Hill Giant; to foe main; to main ~ Bob; foe field Forest 0; foe field Bonesplitter 0; foe field Hill Giant
+Quickchange; me field Hill Giant; do > Hill ~ blue; Hill Giant is blue; me hand 1
+Mortus Strider; me field Mortus Strider; me hand Murder; do Murder > Mortus; me hand Mortus Strider
+Burning-Tree Shaman; me field Burning-Tree Shaman + Prodigal Sorcerer + Llanowar Elves; do Prodigal Sorcerer: > Bob; foe life 19; me life 19; do Llanowar; me life 19
+Boarded Window; me field Boarded Window; foe field Hill Giant; to foe main; attack; me life 18; to foe end; me field Boarded Window
+Boarded Window; me field Boarded Window; foe field Craw Wurm; to foe main; attack; me life 15; to foe end; me exile Boarded Window
+Urborg Justice; me field Soul Warden; foe field Hill Giant + Craw Wurm; me hand Urborg Justice + Shock; do Shock > Soul; do Urborg > Bob ~ Hill; foe grave Hill Giant; foe field Craw Wurm
+Idol of Endurance; me grave Grizzly Bears + Craw Wurm; me hand Idol of Endurance + Disenchant; do Idol; me exile Grizzly Bears; me grave Craw Wurm; do {1}{W}; do Grizzly; me field Grizzly Bears
+Idol of Endurance; me grave Grizzly Bears; me hand Idol of Endurance + Disenchant; do Idol; do Disenchant > Idol; me grave Grizzly Bears
+Salvage Titan; poor; me field Ornithopter*3; do ~ Ornithopter; me field Salvage Titan; me grave Ornithopter 3
+Salvage Titan; me grave Salvage Titan + Ornithopter*3; do Salvage ~ Ornithopter ~ Ornithopter ~ Ornithopter; me hand Salvage Titan; me exile Ornithopter 3
+Edifice of Authority; me field Edifice of Authority; foe field Hill Giant; do {1} > Hill; Edifice of Authority counters BRICK 1; to foe main; attack; me life 17
+Specimen Collector; me hand Specimen Collector + Murder; do Specimen; me tokens 2; do Murder > Specimen ~ Crab; me tokens 3
+Bonded Construct; me field Bonded Construct; attack; foe life 20
+Bonded Construct; me field Bonded Construct + Soul Warden; attack; foe life 17
+Befoul; foe field Forest + Vampire Nighthawk; cannot Befoul > Vampire; do > Forest; foe grave Forest
+Advice from the Fae; me field Hill Giant; me lib Shock*5; do ~ Shock ~ Shock; me hand 2; me lib 18
+Advice from the Fae; me lib Shock*5; do ~ Shock; me hand 1; me lib 19
+Howlgeist; me field Howlgeist; foe field Hill Giant; me hand Murder; attack; foe life 16; do Murder > Howlgeist; Howlgeist is 5/3
+Ghitu Fire; do > 3 > Bob; foe life 17
+Ghitu Fire; to foe upkeep; to foe main; wait; rich; do > 3 > Bob; foe life 17
+Thornmantle Striker; me field Llanowar Elves; foe field Hill Giant; do ~ -X/-X ~ Hill; Hill Giant is 1/1
+Storm Fleet Swashbuckler; me field Forest*9; do; Storm Fleet Swashbuckler has Double Strike
+Storm Fleet Swashbuckler; me field Forest*3; do; Storm Fleet Swashbuckler lacks Double Strike
+Guul Draz Vampire; me field Guul Draz Vampire; me hand Lava Axe*2; do Lava Axe > Bob; Guul Draz Vampire is 1/1; do Lava Axe > Bob; Guul Draz Vampire is 3/2; Guul Draz Vampire has Intimidate
+Healing Grace; me hand Healing Grace + Shock; me field Hill Giant; push Shock > Hill; do Healing > Hill ~ Shock; Hill Giant damage 0; me life 23
+Magus of the Unseen; me field Magus of the Unseen; foe field Gilded Lotus; do {1}{U} > Gilded; me field Gilded Lotus; to foe main; foe field Gilded Lotus
+Sunfire Torch; me field Sunfire Torch + Hill Giant; do Equip > Hill; attack ~ Yes ~ Bob; foe life 15; me grave Sunfire Torch
+Mage-Ring Responder; me field Mage-Ring Responder; foe field Craw Wurm; attack ~ Craw; foe grave Craw Wurm; foe life 13; to foe main; to main; Mage-Ring Responder tapped; rich; do {7}; Mage-Ring Responder untapped
+Iname as One; me lib Kami of Lunacy; me hand Iname as One + Murder; do Iname ~ Yes ~ Kami; me field Kami of Lunacy
+Uneasy Partings; foe field Hill Giant; do > Hill ~ bottom; foe lib 16
+Reckless Racer; me field Reckless Racer; me hand Shock; attack ~ Yes ~ Shock; me grave Shock; me hand 1
+Tidy Conclusion; me field Bonesplitter*2; foe field Hill Giant; do > Hill; foe grave Hill Giant; me life 22
+Stagecoach Security; me field Hill Giant; do; Hill Giant is 4/4; Hill Giant has Vigilance; Stagecoach Security is 5/6
+Needlebite Trap; do > Bob; foe life 15; me life 25
+Needlebite Trap; poor; me field Swamp; foe hand Healing Salve; cannot Needlebite
+Orcish Captain; me field Orcish Captain; me hand Shock; do {1} > Orcish
+Hurloon Battle Hymn; foe field Hill Giant; do > Yes > Hill; foe grave Hill Giant; me life 24
+Hurloon Battle Hymn; foe field Hill Giant; do > No > Hill; foe grave Hill Giant; me life 20
+Vodalian Mystic; me field Vodalian Mystic; me hand Shock; push Shock > Bob; do {T} > Shock ~ blue; foe life 18
+Mage Tower Referee; me field Mage Tower Referee; me hand Lightning Helix + Shock; do Lightning Helix > Bob; do Shock > Bob; Mage Tower Referee is 3/2
+Tromp the Domains; me field Hill Giant + Forest + Island + Taiga; do; Hill Giant is 6/6; Hill Giant has Trample
+Rakish Revelers; me field Island; do Rakish Revelers: > Island; can Island: Add {W}/{R}/{G}; do Rakish; me field Rakish Revelers; me tokens 1
+Crumble; foe field Gilded Lotus; do > Gilded; foe grave Gilded Lotus; foe life 25
+Kumano, Master Yamabushi; me field Kumano, Master Yamabushi; foe field Soul Warden; do {1}{R} > Soul; foe exile Soul Warden
+Unification; foe field Hill Giant; do ~ Hill; foe hand 2; foe field Hill Giant 0
+Geistblast; me grave Geistblast; me hand Shock; push Shock > Bob; do {2}{U} > Shock ~ Bob; foe life 16; me exile Geistblast
+Geistblast; do > Bob; foe life 18
+Deathless Knight; me grave Deathless Knight; me hand Chaplain's Blessing; do Chaplain; me hand Deathless Knight
+Deathless Knight; me field Deathless Knight; me hand Chaplain's Blessing*2 + Murder; do Chaplain; do Murder > Deathless; do Chaplain; me grave Deathless Knight
+Merfolk Wayfinder; me lib Island*2 + Shock; do; me hand Island 2; me lib 16
+Divine Presence; me field Divine Presence; me hand Lava Axe; do Lava Axe > Bob; foe life 17
+Hunting Cheetah; me field Hunting Cheetah; me lib Taiga; attack ~ Yes ~ Taiga; me hand Taiga
+Plague Boiler; me field Plague Boiler + Forest; foe field Hill Giant; do {1}{B}{G} ~ Put; do {1}{B}{G} ~ Put; do {1}{B}{G} ~ Put; foe grave Hill Giant; me grave Plague Boiler; me field Forest
+Molting Snakeskin; me field Hill Giant; me hand Molting Snakeskin + Murder; do Molting > Hill; Hill Giant is 5/3; do {2}{B}; do Murder > Hill; me field Hill Giant
+Diviner Spirit; me field Diviner Spirit; attack; me hand 2; foe hand 2
+Heal; me hand Heal + Shock; me field Hill Giant; do Heal > Hill; do Shock > Hill; Hill Giant damage 1; me hand 0; to foe main; me hand 1
+Platypus-Bear; do; me grave Darksteel Relic 2; Platypus-Bear has Defender
+Ichor Shade; me field Ichor Shade + Soul Warden; me hand Shock; do Shock > Soul; to end; Ichor Shade is 3/4
+Ichorid; me grave Ichorid + Vampire Nighthawk; to foe main; to main ~ Yes ~ Vampire; me field Ichorid; me exile Vampire Nighthawk; to end; me grave Ichorid
+Pyromancer's Assault; me field Pyromancer's Assault; me hand Shock*2; do Shock > Bob; foe life 18; do Shock > Bob ~ Bob; foe life 14
+Stormfront Riders; me field Hill Giant + Soul Warden; do ~ Hill ~ Soul; me hand 2; me tokens 2
+Dizzying Gaze; me field Hill Giant; foe field Serra Angel; do > Hill; do {R} > Serra; Serra Angel damage 1
+Emrakul's Influence; me field Emrakul's Influence; me hand Ulamog's Crusher; do Ulamog; me hand 2
+Sudden Insight; me grave Shock*2 + Craw Wurm + Ornithopter + Forest; do; me hand 3
+Mouth of the Storm; foe field Craw Wurm; do; Craw Wurm is 3/4; to foe main; Craw Wurm is 3/4
+Quiet Disrepair; me field Bonesplitter; do > Bonesplitter; to foe main; to main ~ gain; me life 22
+Quiet Disrepair; foe field Gilded Lotus; do > Gilded; to foe main; to main ~ Destroy; foe grave Gilded Lotus; me grave Quiet Disrepair
+Inspiring Captain; me field Hill Giant; do; Hill Giant is 4/4; Inspiring Captain is 4/4
+Aim for the Head; foe hand Shock*3; do > exiles two > Bob ~ Shock; foe exile Shock 2
+Aim for the Head; foe field Scathe Zombies; do > Zombie > Scathe; foe exile Scathe Zombies
+Huddle Up; do > Ann & Bob; me hand 1; foe hand 1
+Acrobatic Cheerleader; me field Acrobatic Cheerleader; attack; Acrobatic Cheerleader has Flying
+Blastfire Bolt; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Fretwork Colony; me field Fretwork Colony; to foe main; to main; Fretwork Colony is 2/2; me life 19
+Roving Actuator; me field Soul Warden; me hand Roving Actuator + Unsummon; do Unsummon > Soul; do Roving ~ Unsummon ~ Yes ~ Roving; me hand Roving Actuator
+Roving Actuator; me grave Shock; do; me grave Shock; foe life 20
+Illusory Angel; me hand Illusory Angel + Shock; cannot Illusory; do Shock > Bob; do Illusory; me field Illusory Angel
+Dread Defiler; me field Dread Defiler; me grave Craw Wurm; do {3}{C} > Bob ~ Craw; foe life 14; me exile Craw Wurm
