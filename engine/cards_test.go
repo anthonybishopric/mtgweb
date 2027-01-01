@@ -43,7 +43,7 @@ import (
 //
 // And what is true then, where the checks and the steps can take turns:
 //
-//	me|foe life|hand|lib N             me|foe field|grave|exile CARD [N]
+//	me|foe life|hand|lib|energy N      me|foe field|grave|exile CARD [N]
 //	CARD is P/T    CARD has KEYWORD    CARD lacks KEYWORD
 //	CARD counters KIND N               CARD tapped|untapped     CARD damage N
 //	can LABEL      cannot LABEL        me|foe tokens N      me|foe pool WU2
@@ -425,6 +425,8 @@ func look(t *testing.T, g *Game, name, p string) {
 			if got != w[2] && (got != "" || w[2] != "none") {
 				t.Errorf("there is %q", got)
 			}
+		case "energy":
+			want(t, "energy", pl.Counters["ENERGY"], num(w[2]))
 		case "poison":
 			want(t, "poison", pl.Poison, num(w[2]))
 		default:

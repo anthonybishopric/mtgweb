@@ -17867,3 +17867,68 @@ Turbulent Moor; me lib Turbulent Moor; me hand Farseek; do Farseek ~ Turbulent M
 Turbulent Fen; me lib Turbulent Fen; me hand Farseek; do Farseek ~ Turbulent Fen; me field Turbulent Fen
 # The guide is an Ally itself.
 Great Divide Guide; poor; me field Great Divide Guide; me hand Llanowar Elves; can Llanowar Elves
+# Damage that was not lethal becomes lethal when the bonus goes.
+Chief of the Foundry; me field Chief of the Foundry + Ornithopter; me hand Shock + Murder; do Shock > Ornithopter; me field Ornithopter; do Murder > Chief of the Foundry; me field Ornithopter 0
+Empyrean Eagle; me field Empyrean Eagle + Serra Angel; me hand Lightning Strike + Shock + Murder; do Lightning Strike > Serra Angel; do Shock > Empyrean Eagle; me field Serra Angel
+Legion Lieutenant; me field Legion Lieutenant + Vampire Nighthawk; me hand Lightning Strike + Shock; do Lightning Strike > Vampire Nighthawk; me field Vampire Nighthawk; do Shock > Legion Lieutenant; me field Vampire Nighthawk 0
+Tempered Steel; me field Tempered Steel + Ornithopter; me hand Lightning Strike + Disenchant; do Lightning Strike > Ornithopter; me field Ornithopter; do Disenchant > Tempered Steel; me field Ornithopter 0
+Master of the Pearl Trident; me field Master of the Pearl Trident + Merfolk of the Pearl Trident; me hand Murder; do Murder > Master of the Pearl Trident; Merfolk of the Pearl Trident is 1/1
+# Only creatures you control as it resolves are indestructible.
+Emeria's Call; me field Hill Giant; me hand Emeria's Call + Serra Angel; do Emeria's Call; do Serra Angel; Hill Giant has Indestructible; Serra Angel lacks Indestructible
+# The mana of an extra cost counts as well, colorless does not.
+Crystalline Crawler; poor; me field Plains + Island + Swamp + Mountain; do Crystalline Crawler; Crystalline Crawler counters P1P1 4
+Crystalline Crawler; poor; me field Plains + Island + Wastes*2; do Crystalline Crawler; Crystalline Crawler counters P1P1 2
+# Two of them give nine times the mana.
+Virtue of Strength; poor; me field Virtue of Strength*2 + Forest; do Forest: Add; me pool GGGGGGGGG
+# A creature that came this turn can be tapped for it.
+Holdout Settlement; me field Holdout Settlement; me hand Grizzly Bears; do Grizzly Bears; can Holdout Settlement: {T}, tap
+# An Aura or a spell of a low mana value can't touch it, one of a higher can.
+Reaver Titan; me field Reaver Titan; me hand Murder + Hero's Downfall; cannot Murder > Reaver Titan
+# It can be exiled from the stack even if it can't be countered.
+Aang, Swift Savior; foe field Forest*6; foe hand Carnage Tyrant; to foe main; rich; foe push Carnage Tyrant; wait; do Aang, Swift Savior ~ Carnage Tyrant; foe exile Carnage Tyrant; foe field Carnage Tyrant 0
+# A card with {X} reveals as 0.
+Counterbalance; me field Counterbalance; me lib Hangarback Walker; foe hand Ornithopter; to foe main; foe do Ornithopter ~ Yes; foe field Ornithopter 0
+Counterbalance; me field Counterbalance; me lib Shock; foe hand Ornithopter; to foe main; foe do Ornithopter ~ Yes; foe field Ornithopter
+# A counterspell may target it but does not counter it.
+Surrak Dragonclaw; me field Surrak Dragonclaw; me hand Hill Giant; foe hand Counterspell; push Hill Giant; wait; foe do Counterspell > Hill Giant; me field Hill Giant; foe grave Counterspell
+# The spell leaves the stack without being countered.
+Commit; me hand Commit; foe hand Carnage Tyrant; to foe main; rich; foe push Carnage Tyrant; wait; do Commit > Carnage Tyrant; foe field Carnage Tyrant 0; foe grave Carnage Tyrant 0
+# A legendary land is played, not cast.
+Rona, Herald of Invasion; me field Rona, Herald of Invasion; me hand Urborg, Tomb of Yawgmoth; do Rona, Herald of Invasion: {T} ~ Urborg; me grave Urborg, Tomb of Yawgmoth
+Rona, Herald of Invasion; me field Rona, Herald of Invasion; me hand Urborg, Tomb of Yawgmoth; do Rona, Herald of Invasion: {T} ~ Darksteel Relic; do Urborg; Rona, Herald of Invasion tapped
+Rona, Herald of Invasion; me field Rona, Herald of Invasion; me hand Isamaru, Hound of Konda; do Rona, Herald of Invasion: {T} ~ Darksteel Relic; do Isamaru; Rona, Herald of Invasion untapped
+# A token has the mana value 0.
+Ulamog's Dreadsire; me field Ulamog's Dreadsire; do Ulamog's Dreadsire: {T}; me tokens 1
+# Nothing discarded, nothing drawn.
+Joshua, Phoenix's Dominant; me hand Joshua, Phoenix's Dominant + Shock; do ~ No ~ Done; me hand 1; me grave Shock 0
+# It counts itself and everything that goes at the same time, tokens too.
+Aetherworks Marvel; me field Aetherworks Marvel + Hill Giant; me hand Raise the Alarm + Wrath of God; do Raise the Alarm; do Wrath of God; me energy 3
+Aetherworks Marvel; me field Aetherworks Marvel; me hand Disenchant; do Disenchant > Aetherworks Marvel; me energy 1
+# Creatures that came this turn can be tapped for it.
+Harmonized Trio; me field Harmonized Trio; me hand Grizzly Bears + Hill Giant; do Grizzly Bears; do Hill Giant; can Harmonized Trio: {T}, tap
+# The creature keeps hexproof but can be targeted, one that comes later as well.
+Detection Tower; me field Detection Tower; foe field Slippery Bogle; me hand Shock; cannot Shock > Slippery Bogle; do Detection Tower: {1}; Slippery Bogle has Hexproof; do Shock > Slippery Bogle; foe field Slippery Bogle 0
+# It triggers again for the damage of the regular step.
+Storm the Vault; me field Storm the Vault + White Knight + Hill Giant; attack; me tokens 2
+# Cards put into the hand without being drawn don't count.
+Nekusar, the Mindrazer; me field Nekusar, the Mindrazer; foe hand Opt; foe lib Hill Giant; to foe main; foe life 18; rich; foe do Opt; foe life 17
+# Without a commander nothing happens.
+Loyal Guardian; me field Loyal Guardian; to combat; Loyal Guardian counters P1P1 0
+# Its power as it last was on the battlefield counts.
+Vincent Valentine; me field Vincent Valentine; foe field Hill Giant; me hand Murder + Giant Growth; do Giant Growth > Hill Giant; do Murder > Hill Giant; Vincent Valentine counters P1P1 6
+# What was cast before it came counts.
+Alisaie Leveilleur; poor; me field Plains*3 + Forest; me hand Alisaie Leveilleur + Elvish Visionary; do Alisaie Leveilleur; can Elvish Visionary
+# It triggers for itself and for other Dragons.
+Bloomvine Regent; do; me life 23
+# Creatures that attack a player with a Curse trigger it once.
+Curse of Verbosity; me field Hill Giant*2; do Curse of Verbosity > Bob; attack; me hand 1
+# The mana ability that the land gives is its own, whatever the type.
+Turbulent Steppe; me lib Turbulent Steppe; me hand Farseek; do Farseek ~ Turbulent Steppe; me field Turbulent Steppe
+Turbulent Wilderness; me lib Turbulent Wilderness; me hand Rampant Growth; do Rampant Growth; me field Turbulent Wilderness 0
+Turbulent Shore; me lib Turbulent Shore; me hand Farseek; do Farseek ~ Turbulent Shore; me field Turbulent Shore
+# It may come outside of combat; then nothing triggers.
+Misleading Signpost; do; me field Misleading Signpost
+# Auras go to the graveyard and counters are gone when the creature returns.
+Lae'zel's Acrobatics; me field Hill Giant; me hand Lae'zel's Acrobatics + Pacifism + Travel Preparations; do Pacifism > Hill Giant; do Travel Preparations > Hill Giant; do Lae'zel's Acrobatics; to end; me grave Pacifism; Hill Giant counters P1P1 0
+# Ribbit.
+Yargle and Multani; me field Yargle and Multani; Yargle and Multani is 18/6
