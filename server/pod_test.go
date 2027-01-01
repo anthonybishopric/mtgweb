@@ -137,6 +137,30 @@ func TestPodTournament(t *testing.T) {
 			t.Errorf("the computer plays the deck of a person: %d", c)
 		}
 	}
+	// Whoever changes their deck is not ready any more, and so no game starts with the old one.
+	match := func(v podView) *podPair {
+		for i, m := range v.Rounds[0] {
+			if slices.Contains(m.Seats[:], v.You) {
+				return &v.Rounds[0][i]
+			}
+		}
+		return nil
+	}
+	ann.must("POST", at, yes, nil)
+	v := look(ann)
+	if m := match(v); !m.Ready[slices.Index(m.Seats[:], v.You)] {
+		t.Fatalf("Ann is not ready: %+v", m)
+	}
+	var mine eventView
+	ann.must("GET", "/api/event/"+v.Event, nil, &mine)
+	ann.must("POST", "/api/event/"+v.Event+"/deck", map[string]any{"deck": mine.Deck}, nil)
+	if m := match(look(ann)); m.Ready[0] || m.Ready[1] {
+		t.Errorf("Ann changed her deck and is still ready: %+v", m)
+	}
+	bob.must("POST", at, yes, nil)
+	if m := match(look(bob)); m.Game != "" {
+		t.Error("a game starts while Ann changes her deck")
+	}
 	db := data.Load().DB
 	met := false
 	end := time.Now().Add(4 * time.Minute)

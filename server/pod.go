@@ -368,6 +368,34 @@ func (s *Server) ready(x *pod, seat int, on, alone bool) error {
 	return nil
 }
 
+// unready sees to it that nobody in a tournament is ready with a deck that they are changing. It comes
+// before the handler that changes it, since pods are locked before players.
+func (s *Server) unready(next http.HandlerFunc) http.HandlerFunc {
+	return s.user(func(w http.ResponseWriter, r *http.Request, p *store.Player) {
+		if e, err := s.loadEvent(r.PathValue("id"), p.ID); err == nil && e.Pod != "" {
+			err := s.withPod(e.Pod, func(x *pod) (bool, error) {
+				me := x.p.Seat(p.ID)
+				if me < 0 || x.p.Stage != "play" {
+					return false, nil
+				}
+				m := x.p.Pair(me)
+				if m == nil || m.Game != "" {
+					return false, nil
+				}
+				at := slices.Index(m.Seats[:], me)
+				was := m.Ready[at]
+				m.Ready[at] = false
+				return was, nil
+			})
+			if err != nil && !errors.As(err, &userError{}) { // the draft may be long gone
+				reply(w, nil, err)
+				return
+			}
+		}
+		next(w, r)
+	})
+}
+
 // patience is how long one who is ready has to wait before starting without the other.
 func (x *pod) patience(m *limited.Pair) time.Duration {
 	return max(0, grace-time.Since(m.Since))

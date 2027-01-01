@@ -177,7 +177,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/events", s.user(s.handleNewEvent))
 	m.HandleFunc("GET /api/event/{id}", s.user(s.handleEvent))
 	m.HandleFunc("POST /api/event/{id}/pick", s.event(s.doPick))
-	m.HandleFunc("POST /api/event/{id}/deck", s.event(s.doEventDeck))
+	m.HandleFunc("POST /api/event/{id}/deck", s.unready(s.event(s.doEventDeck)))
 	m.HandleFunc("POST /api/event/{id}/play", s.event(s.doPlay))
 	m.HandleFunc("POST /api/event/{id}/rival", s.event(s.doRival))
 	m.HandleFunc("POST /api/event/{id}/seen", s.event(func(_ *store.Player, _ string, e *limited.Event, _ json.RawMessage) (any, error) {

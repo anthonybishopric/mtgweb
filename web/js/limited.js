@@ -296,6 +296,10 @@ export function limited({ screen, title: setTitle }) {
 
   async function build(e) {
     const first = e.stage === 'build';
+    if (!first && e.pod) { // nobody is ready while they change their deck, and if the game has just begun it is too late
+      const v = await api('pod/' + e.pod, { ready: false }).catch(() => null), m = v?.stage === 'play' && v.rounds.at(-1).find(m => m.seats.includes(v.you));
+      if (m?.game) { toast('Your game has begun'); await go('/pod/' + e.pod, { replace: true }); return; }
+    }
     const best = () => think(e.format.leads ? 'build commander' : 'build', { pool: known(e, e.pool) });
     const { deck, leads } = e.deck?.length ? { deck: e.deck, leads: e.leads?.[0] } : await best().catch(() => ({ deck: [] }));
     screen(await deckEditor({

@@ -418,8 +418,29 @@ func draft(menu string, n int) {
 	js(`history.back()`)
 	wait(`window.asked===2&&!document.querySelector('.decks')`)
 	at("/pod/", `document.querySelector('.next .main')`)
+	unready()
 	js(`document.querySelector('.next .main').click()`)
 	midgame()
+}
+
+// unready checks that nobody stays ready while they change their deck. The opponent is made out to be
+// a person who is still building, in what the server says to the page.
+func unready() {
+	js(`(()=>{const plain=fetch;window.sure=false;sockets.forEach(s=>s.onmessage=s.onclose=null);window.WebSocket=class{close(){}send(){}};
+		window.fetch=async(u,o)=>{if(!/api.pod/.test(u))return plain(u,o);const b=JSON.parse(o.body);if('ready' in b)window.sure=b.ready;
+			const v=await plain(u,{...o,body:'{}'}).then(r=>r.json()),m=v.rounds.at(-1).find(m=>m.seats.includes(v.you)),me=m.seats.indexOf(v.you);
+			Object.assign(v.seats[m.seats[1-me]],{person:true,busy:true,name:'Sean'});m.ready[me]=window.sure;return new Response(JSON.stringify(v))}})()`)
+	wait(`[...document.querySelectorAll('button')].some(b=>b.textContent==='I’m ready')`) // which the page asks for now and then
+	click("I’m ready")
+	wait(`/Waiting for Sean, who is still building/.test(document.querySelector('.next').textContent)`)
+	shot("pod-sure")
+	click("Change your deck")
+	at("/event/", `location.pathname.endsWith('/deck')&&document.querySelector('.decks .cards button')&&!window.sure&&/not ready any more/.test(document.querySelector('#toast').textContent)`)
+	shot("pod-unready")
+	reload()
+	wait(`document.querySelector('.decks .cards button')`)
+	js(`history.back()`)
+	at("/pod/", `document.querySelector('.next .main')`)
 }
 
 func commander() {

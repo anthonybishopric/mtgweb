@@ -157,7 +157,11 @@ export async function pod(page, id) {
     draw(h('div.sheet.mid.pod', null, h('header.bar', null, h('h1', null, v.sets.join(', ')), btn('Back', () => leave('/'), '.quiet')), lost,
       next(v),
       h('div.buttons', null,
-        !v.seats[v.you].busy && v.stage === 'play' && !m.game && btn('Change your deck', () => go(`/event/${v.event}/deck`)),
+        !v.seats[v.you].busy && v.stage === 'play' && !m.game && btn('Change your deck', async () => {
+          const ready = m.ready[m.seats.indexOf(v.you)];
+          await go(`/event/${v.event}/deck`);
+          if (ready) toast('You are not ready any more. Say so again when your deck is done.');
+        }),
         !v.seats[v.you].busy && btn('See your deck', () => go('/deck/' + v.event))),
 
       h('h2', null, 'Standings'), standings(rows),
