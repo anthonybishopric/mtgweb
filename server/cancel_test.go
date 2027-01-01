@@ -42,6 +42,9 @@ func TestCancel(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer ws.CloseNow()
+	if _, err := next(ws); err != nil { // she is in it now
+		t.Fatal(err)
+	}
 	bob.must("POST", "/api/game/"+game+"/cancel", none, nil)
 	told := false
 	for !told {

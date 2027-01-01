@@ -203,11 +203,13 @@ func (v *View) Open(db *DB) (*Game, bool) {
 				ok = false
 			}
 		}()
+		g.guess = true
 		g.advance()
+		g.guess = false
 		return g.D != nil && v.Decision != nil && g.D.Kind == v.Decision.Kind && g.D.Why == v.Decision.Why &&
 			g.D.Player == v.Decision.Player && len(g.D.Options) == len(v.Decision.Options) && len(g.ans) == len(v.Ans)
 	}()
-	g.D = v.Decision
+	g.D, g.guess = v.Decision, false
 	if !ok {
 		g.S, g.base = v.State.Clone(), v.State
 	}

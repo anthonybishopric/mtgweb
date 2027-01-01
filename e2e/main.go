@@ -1414,6 +1414,21 @@ func friendly(post func(path, body string) string) {
 	}
 	click("Not ready after all")
 	seat(0, "Choose a deck")
+
+	// The friend closes it by mistake, and it is opened again from the start page.
+	post(lobby, `{"close":true}`)
+	wait(`/Absent closed “/.test(document.body.innerText)&&[...document.querySelectorAll('button')].some(b=>b.textContent==='Reopen it')`)
+	shot("lobby-closed")
+	click("Back")
+	wait(`location.pathname==='/'&&[...document.querySelectorAll('button')].some(b=>/^Reopen .*with Absent/.test(b.textContent))`)
+	js(`[...document.querySelectorAll('h2')].find(x=>x.textContent==='Closed lobbies').scrollIntoView()`)
+	shot("lobby-reopen")
+	js(`[...document.querySelectorAll('button')].find(b=>/^Reopen .*with Absent/.test(b.textContent)).click()`)
+	at("/friend/"+code, `document.querySelector('#link')`)
+	seat(0, "Choose a deck")
+	seat(1, "Absent")
+	js(`(()=>{const d=document.querySelector('#deck');d.value='precon:Draconic Destruction';d.dispatchEvent(new Event('change'))})()`)
+
 	post(lobby, `{"ready":{"deck":"precon:Token Triumph"}}`)
 	seat(1, "Ready")
 	click("Start with 2 players")

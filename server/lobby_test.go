@@ -107,7 +107,9 @@ func TestLobbySurvivesRestart(t *testing.T) {
 			}
 			ann.must("POST", at+"/leave", map[string]any{}, nil)
 			bob.must("POST", at+"/leave", map[string]any{}, nil)
-			if l, err := h.st.Lobbies(); err != nil || len(l) != 0 {
+			l, err := h.st.Lobbies() // it only waits to be opened again
+			var x savedLobby
+			if err != nil || len(l) != 1 || json.Unmarshal(l[0].Data, &x) != nil || x.Shut == nil {
 				t.Errorf("an empty lobby stays: %v %v", l, err)
 			}
 		})

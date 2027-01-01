@@ -208,7 +208,10 @@ func (s *Server) handleSocket(w http.ResponseWriter, r *http.Request, p *store.P
 	defer cancel()
 	faces := s.faces(rm.meta)
 	c := newConn(p.ID, len(rm.meta.Player), cancel)
-	if rm = s.lockRoom(rm); rm == nil {
+	if rm = s.lockRoom(rm); rm == nil { // it was canceled just now
+		b, _ := json.Marshal(toBrowser{T: "gone", Error: errGone.Error()})
+		ws.Write(ctx, websocket.MessageText, b)
+		ws.Close(websocket.StatusNormalClosure, "")
 		return
 	}
 	rm.conns[c] = true

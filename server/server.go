@@ -197,6 +197,7 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/lobby/{code}", s.user(s.handleLobby))
 	m.HandleFunc("POST /api/lobby/{code}/enter", s.user(s.handleEnter))
 	m.HandleFunc("POST /api/lobby/{code}/leave", s.user(s.handleQuitLobby))
+	m.HandleFunc("POST /api/lobby/{code}/reopen", s.user(s.handleReopen))
 	m.HandleFunc("POST /api/pod/{id}", s.user(s.handlePod))
 	m.HandleFunc("GET /ws/pod/{id}", s.user(s.handlePodSocket))
 	m.HandleFunc("GET /ws/lobby/{code}", s.user(s.handleLobbySocket))

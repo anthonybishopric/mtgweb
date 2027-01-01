@@ -152,18 +152,40 @@ func (s *Server) whatIsPlayed(p *store.Player, m meta, leads bool) string {
 
 // openTable is a lobby or a draft with others to go back to.
 type openTable struct {
-	T     string   `json:"t"`  // lobby, pod or done
-	ID    string   `json:"id"` // for the address
-	What  string   `json:"what"`
-	Long  bool     `json:"long,omitempty"`
-	Solo  bool     `json:"solo,omitempty"` // a draft that began without other people
-	With  []string `json:"with"`
-	Mine  bool     `json:"mine,omitempty"`  // there is something for the player to do
-	Stage string   `json:"stage,omitempty"` // draft, build, play or wait, for the next round
-	Ready int      `json:"ready,omitempty"` // how many are, in a lobby
-	Packs int      `json:"packs,omitempty"` // to choose from
-	Round int      `json:"round,omitempty"`
-	Foe   string   `json:"foe,omitempty"`
+	T     string     `json:"t"`  // lobby, pod, done, or shut for a lobby that can be opened again
+	ID    string     `json:"id"` // for the address
+	What  string     `json:"what"`
+	Long  bool       `json:"long,omitempty"`
+	Solo  bool       `json:"solo,omitempty"` // a draft that began without other people
+	With  []string   `json:"with"`
+	Mine  bool       `json:"mine,omitempty"`  // there is something for the player to do
+	Stage string     `json:"stage,omitempty"` // draft, build, play or wait, for the next round
+	Ready int        `json:"ready,omitempty"` // how many are, in a lobby
+	Packs int        `json:"packs,omitempty"` // to choose from
+	Round int        `json:"round,omitempty"`
+	Foe   string     `json:"foe,omitempty"`
+	At    *time.Time `json:"at,omitempty"` // when it was shut
+	By    string     `json:"by,omitempty"` // and who did, if it was somebody else
+}
+
+// shutLobbies are the last ones that were closed on a player, or by them, and can be opened again.
+func (s *Server) shutLobbies(player string) (out []openTable, err error) {
+	all, err := s.store.Lobbies()
+	for _, x := range all {
+		var l savedLobby
+		if json.Unmarshal(x.Data, &l) != nil || l.Shut == nil || !l.Shut.sat(player) || time.Since(l.Shut.At) > holdShut {
+			continue
+		}
+		v := openTable{T: "shut", ID: x.Code, What: s.lobbyTitle(l.Kind, l.Of, l.Long, l.Sealed), Long: l.Long, With: []string{}, At: &l.Shut.At, By: l.Shut.by(player)}
+		for _, y := range l.Shut.Seats {
+			if y.Player != "" && y.Player != player {
+				v.With = append(v.With, y.Name)
+			}
+		}
+		out = append(out, v)
+	}
+	slices.SortFunc(out, func(a, b openTable) int { return b.At.Compare(*a.At) })
+	return out[:min(len(out), 3)], err
 }
 
 // handleWaiting lists the lobbies for long games and the drafts that a player is in.
@@ -193,6 +215,12 @@ func (s *Server) handleWaiting(w http.ResponseWriter, r *http.Request, p *store.
 		}
 		out = append(out, v)
 	}
+	shut, err := s.shutLobbies(p.ID)
+	if err != nil {
+		reply(w, nil, err)
+		return
+	}
+	out = append(out, shut...)
 	events, err := s.store.Events(p.ID, 12)
 	if err != nil {
 		reply(w, nil, err)

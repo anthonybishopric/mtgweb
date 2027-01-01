@@ -5,7 +5,7 @@ import { keyed } from './keys.js';
 import { deckEditor } from './decks.js';
 import { limited } from './limited.js';
 import { brews } from './brews.js';
-import { friend, newLobby, draftFriends } from './friend.js';
+import { friend, newLobby, draftFriends, reopen } from './friend.js';
 import { pod } from './pod.js';
 import { mark } from './standings.js';
 import { account } from './account.js';
@@ -70,6 +70,13 @@ function tableLine(t, item, cls) {
     () => t.t === 'lobby' ? quitLobby(t.id, t.with) : quitPod(t.id, t.with, t.stage), render);
 }
 
+/** Lobbies that were closed, which can be opened again for a day. */
+function closed(tables, item) {
+  const l = new Intl.ListFormat('en');
+  return tables.length ? [h('h2', null, 'Closed lobbies'), h('div.menu', null, ...tables.map(t => item('Reopen ' + (t.with.length ? t.what.replace(/Friends$/, l.format(t.with)) : t.what.replace(/ with Friends$/, '')),
+    `${t.by || 'You'} closed it ${ago(t.at)}. The link works again once it is open.`, () => reopen(t.id))))] : [];
+}
+
 async function home({ screen }) {
   const me = await api('me');
   const [games, open] = await Promise.all([me.games?.length ? api('games') : [], api('waiting')]);
@@ -79,7 +86,8 @@ async function home({ screen }) {
     brand(),
     h('button.hello', { type: 'button', title: 'Your account', onclick: guard(() => go('/account')) }, avatar(me.avatar, me.name), h('span', null, `Welcome back, ${me.name}.`, h('small', null, 'Your account'))),
     me.guest && config.google ? h('p.muted', null, 'You are a guest, known only to this browser. ', h('a', { href: '/auth/google' }, 'Sign up with Google'), ' to keep your progress and play from anywhere.') : null,
-    ...underway(games.filter(g => g.id !== adv?.duel), open, item),
+    ...underway(games.filter(g => g.id !== adv?.duel), open.filter(t => t.t !== 'shut'), item),
+    ...closed(open.filter(t => t.t === 'shut'), item),
     h('h2', null, 'With friends'),
     h('div.menu', null,
       item('Draft with friends', 'Up to 8 players draft a set or a cube, then play a tournament. The computer fills empty seats.', draftFriends),

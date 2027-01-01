@@ -69,9 +69,10 @@ type Game struct {
 	S  *State
 	D  *Decision // what the game is waiting for, nil once it is over
 
-	base *State // the state when the current step began
-	ans  []Answer
-	pos  int
+	base  *State // the state when the current step began
+	ans   []Answer
+	guess bool // it is only how a player who can't see everything pictures the game, so it may not add up
+	pos   int
 
 	// Agent, if set, answers every decision at once. Simulations use it to
 	// avoid unwinding and copying.
@@ -554,7 +555,7 @@ func (g *Game) guard() (stopped bool, err error) {
 		case undo:
 			err = r.err
 		default:
-			if g.DB.Fault == nil {
+			if g.DB.Fault == nil || g.guess {
 				panic(r)
 			}
 			g.DB.Fault(r, debug.Stack())

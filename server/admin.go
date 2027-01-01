@@ -250,7 +250,12 @@ func (s *Server) adminLook(r *http.Request) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	v.Lobbies = len(lobbies)
+	for _, x := range lobbies {
+		var l savedLobby
+		if json.Unmarshal(x.Data, &l) == nil && l.Shut == nil {
+			v.Lobbies++
+		}
+	}
 
 	for _, p := range players {
 		at := seen[p.ID]
