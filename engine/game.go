@@ -1056,7 +1056,7 @@ func (g *Game) priority(p int) {
 		return
 	}
 	acts := g.Actions(p)
-	floats := s.Players[p].Pool != [6]int{} && slices.ContainsFunc(s.Taps, func(t Tap) bool { return t.Player == p })
+	floats := (s.Players[p].Pool != [6]int{} || len(s.Players[p].Held) > 0) && slices.ContainsFunc(s.Taps, func(t Tap) bool { return t.Player == p })
 	if !s.Players[p].Full && !floats && !slices.ContainsFunc(acts, func(o Option) bool { return o.Act != "mana" || o.N == 1 }) {
 		pass()
 		return

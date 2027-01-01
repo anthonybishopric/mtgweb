@@ -1036,21 +1036,21 @@ func (g *Game) tapForMana(p, id int, a *Ability) {
 }
 
 // taps are the mana abilities that paying would use by itself, for a player who
-// wants to use them first, and the ones that can still be taken back. Mana that
-// is only for some things is left to the payer, as the pool does not know of that.
+// wants to use them first, and the ones that can still be taken back.
 func (g *Game) taps(p int) (out []Option) {
 	for _, t := range g.S.Taps {
 		if t.Player == p && t.Undo {
 			out = append(out, Option{Label: "Untap " + g.name(t.Card.I), Act: "untap", Ref: refp(t.Card), Key: t.Key})
 		}
 	}
+	var some []Option // only for some things: last, so that what was picked in older games stays the same
 	for _, id := range g.S.Field {
 		if g.S.Cards[id].Ctrl != p {
 			continue
 		}
 		var seen []string
 		for _, a := range g.Abils(g.Chars(id)) {
-			if !automatic(a) || a.Cost.Mana.CMC() > 0 || a.P.has("RestrictValid") || !g.canActivate(p, id, a, false) {
+			if !automatic(a) || a.Cost.Mana.CMC() > 0 || !g.canActivate(p, id, a, false) {
 				continue
 			}
 			k := g.abilityKey(id, a)
@@ -1061,7 +1061,7 @@ func (g *Game) taps(p int) (out []Option) {
 			how, text := "use", g.abilityText(id, a) // it costs or does something else as well
 			if len(g.manaCost(id, a).Parts) == 0 && a.Sub == nil {
 				how = "tap"
-				if units := g.makes(&rctx{src: g.ref(id), you: p, def: a.Def}, a); len(units) > 0 && len(units) < 5 && !oneColor(a, nil, units) {
+				if units := g.makes(&rctx{src: g.ref(id), you: p, def: a.Def}, a); len(units) > 0 && len(units) < 5 && !a.P.has("RestrictValid") && !oneColor(a, nil, units) {
 					text = "Add "
 					for _, u := range units {
 						var l []string
@@ -1074,19 +1074,32 @@ func (g *Game) taps(p int) (out []Option) {
 					}
 				}
 			}
-			out = append(out, Option{Label: g.name(id) + ": " + text, Act: "mana", Ref: refp(g.ref(id)), Key: k, How: how})
+			o := Option{Label: g.name(id) + ": " + text, Act: "mana", Ref: refp(g.ref(id)), Key: k, How: how}
+			if a.P.has("RestrictValid") {
+				some = append(some, o)
+			} else {
+				out = append(out, o)
+			}
 		}
 	}
-	return
+	return append(out, some...)
 }
 
 func (g *Game) tapByHand(p int, o Option) {
 	pl := &g.S.Players[p]
-	had, kept, life, waiting := pl.Pool, pl.Keep, pl.Life, len(g.S.Waiting)
+	had, held, kept, life, waiting := pl.Pool, slices.Clone(pl.Held), pl.Keep, pl.Life, len(g.S.Waiting)
 	g.tapForMana(p, o.Ref.I, g.AbilityOf(o.Ref.I, o.Key))
 	t := Tap{Player: p, Card: *o.Ref, Key: o.Key, Mana: pl.Pool}
 	for i, n := range had {
 		t.Mana[i] -= n
+	}
+	for _, h := range pl.Held {
+		if i := slices.IndexFunc(held, func(x Held) bool { x.N = h.N; return x == h }); i >= 0 {
+			h.N -= held[i].N
+		}
+		if h.N > 0 {
+			t.Held = append(t.Held, h)
+		}
 	}
 	t.Undo = o.How == "tap" && pl.Keep == kept && pl.Life == life && len(g.S.Waiting) == waiting && g.ref(o.Ref.I) == *o.Ref
 	g.S.Taps = append(g.S.Taps, t)
@@ -1100,6 +1113,15 @@ func (g *Game) untapByHand(p int, o Option) {
 	for c, n := range t.Mana {
 		g.S.Players[p].Pool[c] -= n
 	}
+	pl := &g.S.Players[p]
+	for _, h := range t.Held {
+		for i := range pl.Held {
+			if x := pl.Held[i]; x.Src == h.Src && x.Key == h.Key && x.Def == h.Def && x.C == h.C {
+				pl.Held[i].N -= h.N
+			}
+		}
+	}
+	pl.Held = slices.DeleteFunc(pl.Held, func(h Held) bool { return h.N <= 0 })
 	c := &g.S.Cards[t.Card.I]
 	c.Tapped = false
 	c.Used[t.Key]--

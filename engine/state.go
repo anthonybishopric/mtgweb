@@ -327,6 +327,7 @@ type Tap struct {
 	Card   Ref    `json:"card"`
 	Key    string `json:"key"`
 	Mana   [6]int `json:"mana"`
+	Held   []Held `json:"held,omitempty"` // what it made that is only for some things
 	Undo   bool   `json:"undo,omitempty"` // nothing has happened since that it could matter to
 }
 

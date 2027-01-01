@@ -69,3 +69,43 @@ func TestTapsThatStay(t *testing.T) {
 	want(t, "red", g.S.Players[0].Pool[3], 1)
 	want(t, "blue", g.S.Players[0].Pool[1], 0)
 }
+
+// held is how much mana a player has that is only for some things.
+func held(g *Game) (n int) {
+	for _, h := range g.S.Players[0].Held {
+		n += h.N
+	}
+	return
+}
+
+// Mana that is only for some things can be made by hand as well (#43).
+func TestTapForSomeThings(t *testing.T) {
+	g := board(t, side{field: []string{"Hydro-Channeler"}, hand: []string{"Opt", "Bear Cub"}}, side{})
+	want(t, "ways to tap it alone", options(g, "Hydro-Channeler: "), 1)
+	want(t, "its free ability says what it is for", options(g, "only to cast an instant or sorcery"), 1)
+	pick(t, g, "Hydro-Channeler: {T}: Add {U}")
+	want(t, "held", held(g), 1)
+	want(t, "the pool", g.S.Players[0].Pool[1], 0)
+	pick(t, g, "Untap Hydro-Channeler")
+	want(t, "held after it was taken back", held(g), 0)
+	if g.S.Cards[find(t, g, "Hydro-Channeler")].Tapped {
+		t.Error("it is still tapped")
+	}
+	pick(t, g, "Hydro-Channeler: {T}: Add {U}")
+	pick(t, g, "Opt")
+	want(t, "held after it was spent", held(g), 0)
+
+	g = table(t, side{field: []string{"Hydro-Channeler", "Island", "Mountain"}}, side{})
+	want(t, "ways to tap it with lands", options(g, "Hydro-Channeler: "), 2)
+	pick(t, g, "Hydro-Channeler: {1}", "green")
+	want(t, "held", held(g), 1)
+	want(t, "taken back though it cost mana", options(g, "Untap Hydro"), 0)
+
+	g = board(t, side{field: []string{"Hydro-Channeler", "Forest"}, hand: []string{"Llanowar Elves"}}, side{})
+	pick(t, g, "Hydro-Channeler: {T}: Add {U}")
+	pick(t, g, "Llanowar Elves") // not with that
+	want(t, "held", held(g), 1)
+
+	g = table(t, side{field: []string{"Cavern of Souls"}}, side{})
+	want(t, "ways to tap a cavern", options(g, "Cavern of Souls: "), 2)
+}

@@ -2705,7 +2705,7 @@ Necklace of Girion; me field Necklace of Girion + Hill Giant; me hand Llanowar E
 Villainous Hideout; me field Villainous Hideout + Norman Osborn; me hand Shock; do {3} > Norman ~ Shock; Norman Osborn is 2/2; me grave Shock
 Armillary Sphere; me field Armillary Sphere; me lib Forest + Island; do Armillary ~ Forest ~ Island; me hand Forest; me hand Island
 Kotori, Pilot Prodigy; me field Kotori, Pilot Prodigy + Hoard Hauler + Grizzly Bears; do Crew ~ Grizzly; Hoard Hauler is Creature; attack ~ Hoard; Hoard Hauler has Lifelink; Hoard Hauler has Vigilance
-Rockface Village; me field Rockface Village + Frog Butler + Hare Apparent; cannot {R} > Frog Butler
+Rockface Village; me field Rockface Village + Frog Butler + Hare Apparent; cannot {R}, > Frog Butler
 The Swarmweaver; do; me tokens 2; Insect Token has Flying; Insect Token is 1/1
 The Swarmweaver; me grave Shock + Divination + Hill Giant + Sol Ring; do; Insect Token is 2/2; Insect Token has Deathtouch
 Dictate of Karametra; poor; me field Dictate of Karametra + Forest; do Forest; me pool GG

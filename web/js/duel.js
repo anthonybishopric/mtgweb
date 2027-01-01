@@ -1185,7 +1185,8 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     }
     // What a card can do beside this is shown if there would be no way back, or a creature would be lost.
     const cant = view.beside?.[id];
-    if (opts.length === 1 && opts[0][0].how !== 'use' && !cant) { pick(opts[0][1]); return; }
+    const costs = o => o.how === 'use' || o.act === 'mana' && !o.how; // more than a tap
+    if (opts.length === 1 && !costs(opts[0][0]) && !cant) { pick(opts[0][1]); return; }
     const m = dialog(h('h2', null, face(defOf(c)).name), h('div.buttons.tall', null, ...among(opts.map(([o, i]) => button(o.label, () => { m.close(); pick(i); })), cant), button('Never mind', () => m.close(), '.quiet')));
   }
   function clickPlayer(p) {
