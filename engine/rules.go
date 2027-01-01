@@ -388,7 +388,7 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "regen": // it is regenerated instead, unless it can't be
 			ok = e.Text != "bury" && g.regenerable(e.Card.I)
 		case "aimer": // the spell or ability that has the target
-			if it := g.item(Ref{K: "s", I: e.Item}); it != nil && (strings.HasPrefix(v, "Spell") || strings.HasPrefix(v, "Ability.num") && it.Kind != "spell") {
+			if it := g.item(Ref{K: "s", I: e.Item}); it != nil && (strings.HasPrefix(v, "Spell") || (strings.HasPrefix(v, "Ability.num") || v == "Ability.YouCtrl") && it.Kind != "spell") {
 				ok = g.actOK(v, g.asAct(it), rc)
 			} else if who, gone := strings.CutPrefix(v, "SpellAbility"); gone && it == nil { // it has left the stack since
 				ok = getFilter("Player"+map[string]string{".YouCtrl": ".You", ".OppCtrl": ".Opponent"}[who]).player(g, e.Player, rc)

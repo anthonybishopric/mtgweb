@@ -99,8 +99,21 @@ func compileFilter(s string) *Filter {
 		base, props, _ := strings.Cut(strings.TrimSpace(alt), ".")
 		switch base {
 		case "Any":
-			f.alts = append(f.alts, cardAlt{typeTest("Creature")}, cardAlt{typeTest("Planeswalker")})
-			f.players = append(f.players, func(*Game, int, *rctx) bool { return true })
+			players := playerAlt(func(*Game, int, *rctx) bool { return true })
+			var more cardAlt
+			if props != "" {
+				t, err := f.compileProp(props)
+				if f.err = err; err == nil {
+					more = cardAlt{t}
+				}
+				if t := f.playerProp(props); t != nil {
+					players = t
+				}
+			}
+			for _, t := range []string{"Creature", "Planeswalker", "Battle"} {
+				f.alts = append(f.alts, append(cardAlt{typeTest(t)}, more...))
+			}
+			f.players = append(f.players, players)
 			continue
 		case "NonChosenPlayer":
 			f.players = append(f.players, func(g *Game, p int, rc *rctx) bool { return g.picked(rc).Player != p+1 })
@@ -321,6 +334,9 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		return in("ExiledWith")
 	case "targetedBy":
 		return in("Targeted")
+	case "NotDefinedParentTarget":
+		is, err := in("ParentTarget")
+		return func(g *Game, id int, rc *rctx) bool { return !is(g, id, rc) }, err
 	case "Attached":
 		return func(g *Game, id int, rc *rctx) bool {
 			if l := g.lastOf(rc.src); l != nil && slices.Contains(l.Worn, g.ref(id)) { // as it was
