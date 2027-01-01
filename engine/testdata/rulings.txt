@@ -6753,3 +6753,100 @@ Chandra, Dressed to Kill; me field Chandra, Dressed to Kill; me lib Grizzly Bear
 Herigast, Erupting Nullkite; do Herigast ~ Yes; me hand 3
 Grip of Amnesia; me hand Grip of Amnesia; foe hand Hill Giant; foe grave Shock*3; to foe main; rich; foe push Hill Giant; wait; do Grip of Amnesia > Hill ~ Yes; foe exile Shock 3; foe field Hill Giant; me hand 1
 Grip of Amnesia; me hand Grip of Amnesia; foe hand Hill Giant; foe grave Shock*3; to foe main; rich; foe push Hill Giant; wait; do Grip of Amnesia > Hill ~ No; foe grave Hill Giant; foe grave Shock 3; me hand 1
+Primal Growth; me field Elvish Mystic; me lib Forest*3; do > Yes ~ Elvish ~ Forest ~ Forest; me field Forest 2; Forest untapped
+Primal Growth; me lib Forest*3; do ~ Forest ~ Forest; me field Forest 1
+Ruins of Oran-Rief; me field Ruins of Oran-Rief + Howling Golem; me hand Solemn Simulacrum; do Solemn; do Ruins of Oran-Rief: > Solemn; Solemn Simulacrum is 3/3
+Ruins of Oran-Rief; me field Ruins of Oran-Rief; me hand Hill Giant; do Hill Giant; cannot Ruins of Oran-Rief: {T}: Put
+Maelstrom Archangel; me field Maelstrom Archangel; me hand Shock + Terastodon; poor; attack ~ Terastodon; me field Terastodon; foe life 15
+Dream-Thief's Bandana; me field Dream-Thief's Bandana + Hill Giant; foe lib Grizzly Bears; do Equip > Hill; attack; rich; do Grizzly Bears; me field Grizzly Bears
+Atarka's Command; me field Hill Giant; me hand Forest; do > land & Creatures ~ Forest; me field Forest; Hill Giant is 4/4; Hill Giant has Reach
+Atarka's Command; do > 3 damage & gain life; foe life 17
+Galvanic Discharge; foe field Hill Giant; do > Hill ~ 3; foe grave Hill Giant
+Galvanic Discharge; foe field Hill Giant; do > Hill ~ 1; Hill Giant damage 1
+Cindervines; me field Cindervines; foe field Sol Ring; do Cindervines: > Sol; foe grave Sol Ring; foe life 18
+Cindervines; me field Cindervines; foe hand Shock; to foe main; rich; foe do Shock > Ann; foe life 19
+Blech, Loafing Pest; me field Blech, Loafing Pest + Skyfisher Spider + Hill Giant; me hand Revitalize; do Revitalize; Skyfisher Spider is 4/4; Blech, Loafing Pest is 4/5; Hill Giant is 3/3
+Roiling Canopy; me field Roiling Canopy + Forest*5 + Hill Giant; me hand Forest; do Forest ~ Hill; Hill Giant is 6/6
+Roiling Canopy; me field Roiling Canopy + Forest*3 + Hill Giant; me hand Forest; do Forest; Hill Giant is 3/3
+Momo, Friendly Flier; poor; me field Momo, Friendly Flier + Island; me hand Storm Crow*2; do Storm Crow; me field Storm Crow; Momo, Friendly Flier is 2/2
+Kimahri, Valiant Guardian; me field Kimahri, Valiant Guardian; foe field Serra Angel; to combat ~ Serra ~ Yes; Serra Angel tapped; Kimahri, Valiant Guardian is 5/5; Kimahri, Valiant Guardian has Flying
+Arcum Dagsson; me field Arcum Dagsson + Howling Golem; me lib Sol Ring; do Arcum Dagsson: > Howling ~ Yes ~ Sol; me field Sol Ring; me grave Howling Golem
+Howling Golem; me field Howling Golem; attack; me hand 1; foe hand 1
+Shaman of Forgotten Ways; me field Shaman of Forgotten Ways + Colossal Dreadmaw; do Shaman of Forgotten Ways: {9}; me life 2; foe life 0; me won
+Banishing Knack; me field Hill Giant; foe field Sol Ring; do > Hill; do Hill Giant: > Sol; foe hand 1; Hill Giant tapped
+Legions to Ashes; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Pitiless Carnage; me field Sol Ring*3; do ~ Sol ~ Sol; me grave Sol Ring 2; me hand 2
+Pitiless Carnage; do Plot; me exile Pitiless Carnage; to foe main; to main; do Pitiless Carnage; me grave Pitiless Carnage
+Scute Mob; me field Scute Mob + Forest*5; to foe main; to main; Scute Mob is 5/5
+Scute Mob; me field Scute Mob + Forest*4; to foe main; to main; Scute Mob is 1/1
+Cathedral Acolyte; me field Cathedral Acolyte; me hand Hill Giant; foe hand Shock; do Hill Giant; do Cathedral Acolyte: > Hill; Hill Giant is 4/4; to foe main; rich; foe do Shock > Hill ~ No; Hill Giant damage 0
+Emmara, Soul of the Accord; me field Emmara, Soul of the Accord; attack; me tokens 1; Soldier Token has Lifelink
+Skullsnatcher; me field Skullsnatcher; foe grave Shock*3; attack ~ Shock ~ Shock; foe exile Shock 2
+Nadaar, Selfless Paladin; do ~ Lost ~ Cave
+Sprouting Goblin; me lib Plains; do > Yes ~ Plains; me hand Plains
+Sprouting Goblin; me field Sprouting Goblin + Forest; do Sprouting Goblin: ~ Forest; me hand 1; me grave Forest
+The Peregrine Dynamo; me field The Peregrine Dynamo + Olivia Voldaren; foe field Colossal Dreadmaw; push Olivia Voldaren: {1} > Colossal; do The Peregrine Dynamo: > Olivia ~ No; Colossal Dreadmaw damage 2
+Glimmerpost; me field Glimmerpost; foe field Glimmerpost; me hand Glimmerpost; do Glimmerpost; me life 23
+Prey Upon; me field Hill Giant; foe field Grizzly Bears; do > Hill > Grizzly; foe grave Grizzly Bears; Hill Giant damage 2
+Wharf Infiltrator; me field Wharf Infiltrator; me hand Hill Giant; attack ~ Yes ~ Hill ~ Yes; foe life 19; me grave Hill Giant; me tokens 1
+Wharf Infiltrator; me field Wharf Infiltrator; me hand Hill Giant + Faithless Looting; do Faithless Looting ~ Hill ~ Relic ~ Yes; me tokens 1
+Tainted Remedy; me field Tainted Remedy; foe hand Revitalize; to foe main; rich; foe do Revitalize; foe life 17
+Requiem Monolith; me field Requiem Monolith + Hill Giant; do Requiem Monolith: > Hill ~ Yes; me hand 1; me life 19; Hill Giant damage 1
+Carnage, Crimson Chaos; me grave Grizzly Bears; do ~ Grizzly; me field Grizzly Bears; to foe main; to main; attack; foe life 14; me grave Grizzly Bears
+Stoic Rebuttal; poor; me field Island*2 + Sol Ring + Mind Stone + Darksteel Relic; me hand Stoic Rebuttal; foe field Mountain; foe hand Shock; to foe main; foe push Shock > Ann; wait; do Stoic Rebuttal > Shock; me life 20
+Regal Bunnicorn; me field Regal Bunnicorn + Sol Ring + Forest; Regal Bunnicorn is 2/2
+Court of Bounty; me hand Court of Bounty + Serra Angel; do Court of Bounty; to foe main; to main ~ Serra; me field Serra Angel
+Harabaz Druid; poor; me field Harabaz Druid*2; me hand Hill Giant; do Hill Giant; me field Hill Giant
+Benevolent Offering; do; me tokens 3; foe tokens 3; me life 26; foe life 26
+Drana, the Last Bloodchief; me field Drana, the Last Bloodchief; me grave Hill Giant; attack ~ Hill; me field Hill Giant; Hill Giant is 4/4; Hill Giant is Vampire
+Aatchik, Emerald Radian; me grave Hill Giant + Sol Ring + Shock; me hand Aatchik, Emerald Radian + Shock; do Aatchik; me tokens 2; do Shock > Insect; Aatchik, Emerald Radian is 4/4; foe life 19
+Sapling of Colfenor; me field Sapling of Colfenor; me lib Wall of Stone; attack; me life 28; me hand Wall of Stone
+Electrostatic Infantry; me field Electrostatic Infantry; me hand Shock; do Shock > Bob; Electrostatic Infantry is 2/3
+Vault 12: The Necropolis; me lib Plains*9; foe lib Plains*9; do; to foe main; to main; me tokens 6; to foe main; to main; Zombie Mutant Token is 4/4
+Hungry Lynx; me field Hungry Lynx; me hand Shock; to end; pass; foe tokens 1; to foe main; rich; wait; do Shock > Rat; Hungry Lynx is 3/3
+Kaervek, the Punisher; me field Kaervek, the Punisher; me grave Dark Ritual + Sign in Blood; me hand Shock; do Shock > Bob ~ Sign ~ Yes ~ Ann; me hand 2; me life 16; me exile Sign in Blood
+Curse of Fool's Wisdom; foe hand Divination; do > Bob; to foe draw; to foe main; foe life 18; me life 22
+Koll, the Forgemaster; me field Koll, the Forgemaster + Hill Giant + Bonesplitter; me hand Murder + Raise the Alarm; do Equip > Hill; do Murder > Hill; me hand Hill Giant
+Command the Dreadhorde; me grave Hill Giant; foe grave Serra Angel; do > Hill & Serra; me life 11; me field Hill Giant; me field Serra Angel
+Krile Baldesion; me field Krile Baldesion; me grave Elvish Mystic; me hand Shock; do Shock > Bob ~ Elvish; me hand Elvish Mystic
+Klauth's Will; me field Hill Giant + Serra Angel; foe field Sol Ring; do > 3 > Breathe; me grave Hill Giant; me field Serra Angel; foe field Sol Ring
+Fuel for the Cause; me field Ajani Resolute; me hand Fuel for the Cause; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do Fuel for the Cause > Shock ~ Ajani; me life 20; Ajani Resolute counters LOYALTY 3
+Ochre Jelly; me hand Ochre Jelly + Murder; do Ochre Jelly > 5; Ochre Jelly is 5/5; do Murder > Ochre; to end; pass; me tokens 1; Ochre Jelly is 2/2
+Halo Forager; foe grave Shock; do ~ 1 ~ Shock ~ Yes ~ Bob; foe life 18; foe exile Shock
+Ajani, Sleeper Agent; me field Ajani, Sleeper Agent; me lib Hill Giant; do Reveal the top; me hand Hill Giant; Ajani, Sleeper Agent counters LOYALTY 5
+Ajani, Sleeper Agent; poor; me field Forest + Plains*2; do; Ajani, Sleeper Agent counters LOYALTY 2; me life 18
+Vivien, Monsters' Advocate; me field Vivien, Monsters' Advocate; do Create ~ trample; Beast Token has Trample
+Vivien, Monsters' Advocate; me field Vivien, Monsters' Advocate; me lib Elvish Mystic + Hill Giant; do When you cast; do Hill Giant ~ Elvish; me field Elvish Mystic; me field Hill Giant
+Kudo, King Among Bears; me field Kudo, King Among Bears + Hill Giant; foe field Elvish Mystic; Hill Giant is 2/2; Elvish Mystic is 2/2; Elvish Mystic is Bear; Elvish Mystic is Elf
+Chaos Channeler; me field Chaos Channeler; me lib Hill Giant*3; attack; rich; do Hill Giant; me field Hill Giant
+Esoteric Duplicator; me field Esoteric Duplicator + Mind Stone; do Mind Stone: {1} ~ Yes; to end; pass; me field Mind Stone; me tokens 1
+Kinscaer Sentry; me field Kinscaer Sentry + Hill Giant; me hand Grizzly Bears; attack ~ Grizzly; foe life 13; me field Grizzly Bears; me life 22
+Kinscaer Sentry; me field Kinscaer Sentry; me hand Hill Giant; attack; foe life 18; me field Hill Giant 0
+Solstice Revelations; me field Mountain*5; me lib Hill Giant + Forest; do ~ Hill; me field Hill Giant; me exile Forest
+Solstice Revelations; me field Mountain*4; me lib Hill Giant; do; me hand Hill Giant
+Progenitus; me field Progenitus; me hand Shock + Day of Judgment; cannot Shock > Progenitus; do Day of Judgment; me grave Progenitus 0; me lib 16
+Plague Drone; me field Plague Drone; foe hand Revitalize; to foe main; rich; foe do Revitalize; foe life 17
+Memory Jar; me field Memory Jar; me hand Shock*2; do Memory Jar:; me hand 7; foe hand 7; to end; pass; me hand Shock 2; me hand 2; foe hand 0
+Fangren Marauder; me field Fangren Marauder + Mind Stone; do Mind Stone: {1} ~ Yes; me life 25
+Cosmic Rebirth; me grave Grizzly Bears; do > Grizzly ~ Yes; me field Grizzly Bears; me life 23
+Cosmic Rebirth; me grave Hill Giant; do > Hill; me hand Hill Giant; me life 23
+Bloodtracker; me field Bloodtracker; me hand Murder; do Bloodtracker:; do Bloodtracker:; Bloodtracker is 4/4; me life 16; do Murder > Bloodtracker; me hand 2
+The Sixth Doctor; me field The Sixth Doctor; me hand Sol Ring + Mind Stone; do Sol Ring; me field Sol Ring 2; do Mind Stone; me field Mind Stone 1
+Five Hundred Year Diary; poor; me field Five Hundred Year Diary + Candy Trail; do Five Hundred Year Diary: Add; me pool UU
+Five Hundred Year Diary; me field Five Hundred Year Diary; do Five Hundred Year Diary: {2}; me hand 1; me grave Five Hundred Year Diary
+Armory Automaton; me field Bonesplitter*2; do ~ Bonesplitter ~ Bonesplitter; Armory Automaton is 6/2
+Balan, Wandering Knight; me field Balan, Wandering Knight + Bonesplitter*2; Balan, Wandering Knight lacks Double strike; do Balan, Wandering Knight:; Balan, Wandering Knight is 7/3; Balan, Wandering Knight has Double Strike
+Teysa, Opulent Oligarch; me field Teysa, Opulent Oligarch; me hand Shock; do Shock > Bob; to end; pass; me field Clue Token; to foe main; rich; wait; do Clue Token:; me field Spirit Token
+Caustic Bronco; me field Caustic Bronco; me lib Hill Giant; attack; me life 16; me hand Hill Giant; foe life 18
+Caustic Bronco; me field Caustic Bronco + Hill Giant; me lib Hill Giant; do Saddle ~ Hill; attack; me life 20; foe life 14
+Spider-Man, Miles Morales; me field Hill Giant; do; Hill Giant is 4/4; Hill Giant has Trample; Spider-Man, Miles Morales is 5/5
+Warkite Marauder; me field Warkite Marauder; foe field Serra Angel; attack ~ Serra; Serra Angel is 0/1; Serra Angel lacks Flying; foe life 18; to foe main; Serra Angel is 4/4; Serra Angel has Flying
+Stormscape Familiar; poor; me field Stormscape Familiar + Swamp; me hand Sign in Blood; cannot Sign
+Stormscape Familiar; poor; me field Stormscape Familiar + Swamp*2; me hand Murder; do Murder > Stormscape; me grave Stormscape Familiar
+Cloud, Planet's Champion; poor; me field Cloud, Planet's Champion + Lightning Greaves + Vulshok Morningstar; do Vulshok Morningstar: > Cloud; Cloud, Planet's Champion is 6/6; Cloud, Planet's Champion has Double Strike; Cloud, Planet's Champion has Indestructible; to foe main; Cloud, Planet's Champion lacks Indestructible
+Raubahn, Bull of Ala Mhigo; me field Raubahn, Bull of Ala Mhigo + Bonesplitter; attack ~ Bonesplitter ~ Raubahn; foe life 16
+Raubahn, Bull of Ala Mhigo; me field Raubahn, Bull of Ala Mhigo; foe hand Shock; to foe main; rich; foe do Shock > Raubahn ~ Yes; foe life 18; me grave Raubahn, Bull of Ala Mhigo
+Magister Sphinx; do ~ Bob; foe life 10
+Fatespinner; me field Fatespinner; to foe upkeep ~ draw; to foe main; foe hand 0
+Protean Hydra; me hand Protean Hydra + Shock; do Protean Hydra > 4; do Shock > Protean; Protean Hydra is 2/2; to end; pass; Protean Hydra is 6/6
+Orcish Mine; foe field Forest; do > Forest; to foe main; to main; to foe main; to main; to foe main; to main; foe grave Forest; foe life 18

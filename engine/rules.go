@@ -387,9 +387,9 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			x.def, x.src, x.last = g.rcDef(rc), *e.Card, left
 			ok = compare(g, rc, g.amount(&x, what), op)
 		case "leftover":
-			ok = g.S.Cards[e.Card.I].Counters[e.Text] == g.amount(rc, v)
+			ok = e.Item == g.amount(rc, v)
 		case "last":
-			ok = g.S.Cards[e.Card.I].Counters[e.Text] == 0
+			ok = e.Item == 0
 		case "phase":
 			ok = slices.ContainsFunc(strings.Split(v, ","), func(n string) bool { return phaseIs(n, e.Phase) })
 		}
@@ -1907,7 +1907,7 @@ func (g *Game) untap(id int) {
 
 func (g *Game) addCounters(id int, kind string, n int) {
 	c := &g.S.Cards[id]
-	if c.Zone != Battlefield && c.Zone != Exile || n == 0 {
+	if c.Zone != Battlefield && c.Zone != Exile || n == 0 || n < 0 && c.Counters[kind] == 0 {
 		return
 	}
 	if n < 0 && !g.replace(&Event{Mode: "RemoveCounter", Card: refp(g.ref(id)), Player: c.Ctrl, N: -n, Text: kind}) {
@@ -1930,16 +1930,21 @@ func (g *Game) addCounters(id int, kind string, n int) {
 	for k, v := range c.Counters {
 		m[k] = v
 	}
-	if m[kind] = max(0, m[kind]+n); m[kind] == 0 {
+	had := m[kind]
+	if m[kind] = max(0, had+n); m[kind] == 0 {
 		delete(m, kind)
 	}
 	c.Counters = m
 	g.touch()
 	g.event(Event{Mode: "Counter", Card: refp(g.ref(id)), N: n, Text: kind, Player: c.Ctrl})
 	if n < 0 {
-		for _, m := range []string{"CounterRemoved", "CounterRemovedOnce"} {
-			g.trigger(Event{Mode: m, Card: refp(g.ref(id)), N: -n, Text: kind, Player: c.Ctrl, Seq: g.S.Seq, Source: refp(PlayerRef(g.actor))})
+		e := Event{Mode: "CounterRemoved", Card: refp(g.ref(id)), N: 1, Text: kind, Player: c.Ctrl, Seq: g.S.Seq, Source: refp(PlayerRef(g.actor))}
+		for i := range min(had-m[kind], 100) { // each by itself, with how many are left, then all together
+			e.Item = max(had-i-1, m[kind])
+			g.trigger(e)
 		}
+		e.Mode, e.N, e.Item = "CounterRemovedOnce", had-m[kind], m[kind]
+		g.trigger(e)
 	}
 	if n > 0 {
 		// Each counter by itself, with which one it is, then all together. Nothing

@@ -466,7 +466,9 @@ func (g *Game) laterItem(rc *rctx, a *Ability) Item {
 	it := Item{Kind: "trigger", Def: a.Def.Key, Src: rc.src, Ctrl: rc.you, Text: g.name(rc.src.I) + " trigger",
 		Trig: rc.it.Trig, X: rc.it.X, Cast: g.castOf(rc), Paid: rc.it.Paid}
 	if d, ok := a.P["RememberObjects"]; ok {
-		it.Own = slices.Clone(g.defined(rc, d))
+		if it.Own = slices.Clone(g.defined(rc, d)); d == "TriggeredCardLKICopy" {
+			it.Own = g.asTheyWere(rc, it.Own)
+		}
 	}
 	return it
 }
