@@ -4816,3 +4816,112 @@ Abigale, Poet Laureate; me field Abigale, Poet Laureate; me hand Hill Giant; do 
 Variable Chaser; me hand Variable Chaser + Shock; do Variable; do Arc of Fortune ~ Yes ~ Yes; me hand 7; foe hand 7; me grave Shock
 Leech Collector; me field Leech Collector; me hand Chaplain's Blessing; do Chaplain's; do Bloodletting; foe life 18
 Budoka Gardener; me field Budoka Gardener + Forest*9; me hand Forest; do {T} ~ Forest; Budoka Gardener is 3/3
+Bjorna, Nightfall Alchemist; me field Bjorna, Nightfall Alchemist + Sol Ring; foe field Hill Giant; do Bjorna > Hill Giant ~ Sol Ring; Hill Giant damage 1; Hill Giant has Goaded; me grave Sol Ring
+Glimmerburst; do; me hand 2; Glimmer Token is 1/1
+You're Not Alone; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5
+You're Not Alone; me field Hill Giant + Llanowar Elves*2; do > Hill Giant; Hill Giant is 7/7
+Undercity Scrounger; me field Undercity Scrounger + Llanowar Elves; me hand Murder; cannot {T}: Create; do Murder > Llanowar; do Undercity; me field Treasure Token
+Slumbering Keepguard; me field Slumbering Keepguard + Bad Moon*2; do {2}{W}; Slumbering Keepguard is 3/3
+Slumbering Keepguard; me field Slumbering Keepguard; me lib Shock; me hand Bad Moon; do Bad Moon ~ Shock; me lib 16
+Sandstone Bridge; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; Hill Giant has Vigilance; Sandstone Bridge tapped
+Invert; me field Craw Wurm + Wall of Stone; do Invert > Craw Wurm & Wall; Craw Wurm is 4/6; me grave Wall of Stone
+Ebony Owl Netsuke; me field Ebony Owl Netsuke; foe hand Shock*7; to foe main; foe life 16
+Ebony Owl Netsuke; me field Ebony Owl Netsuke; foe hand Shock*6; to foe main; foe life 20
+Jet, Rebel Leader; me field Jet, Rebel Leader; me lib Grizzly Bears; attack ~ Grizzly; foe life 15; Grizzly Bears tapped
+Flayed One; do; me lib 12
+Compleated Huntmaster; me field Compleated Huntmaster + Sol Ring; do {1} ~ Sol Ring; Incubator Token counters P1P1 3
+Peer Pressure; me field Hill Giant*2; foe field Hill Giant; do ~ Giant; me field Hill Giant 3
+Peer Pressure; me field Hill Giant; foe field Hill Giant; do ~ Giant; foe field Hill Giant
+Evil Eye of Urborg; me field Evil Eye of Urborg + Hill Giant; foe field Craw Wurm; attack ~ Craw Wurm; foe life 14
+Infernal Sovereign; me field Infernal Sovereign; me hand Shock + Forest; do Shock > Bob; me hand 2; me life 19; do Forest; me hand 2; me life 18; to foe main; to main; me hand 2
+Stimulus Package; do; me tokens 2; do acrifice a; Citizen Token is 1/1
+Overburden; foe field Overburden; me field Forest; me hand Hill Giant; do Hill Giant; me hand Forest
+Heaven Sent; do; me field Clue Token; to foe main; to main; me field Clue Token 2
+Mischievous Catgeist; me field Mischievous Catgeist; attack; me hand 1
+Pygmy Kavu; foe field Withered Wretch*2 + Hill Giant; do; me hand 2
+Warg Tactics; foe field Trygon Predator; do > Destroy > Trygon; foe grave Trygon Predator
+Warg Tactics; me field Hill Giant; do > counter > Hill Giant; Hill Giant is 4/4; Hill Giant has Trample; Hill Giant has Hexproof
+Ent's Fury; me field Craw Wurm; foe field Hill Giant; do > Craw Wurm > Hill Giant; Craw Wurm is 8/6; foe grave Hill Giant
+Ent's Fury; me field Hill Giant; foe field Wall of Stone; do > Hill Giant > Wall; Hill Giant is 4/4; Hill Giant counters P1P1 0; Wall of Stone damage 4
+Doc Ock, Sinister Scientist; me field Doc Ock, Sinister Scientist; me grave Shock*8; Doc Ock, Sinister Scientist is 8/8; Doc Ock, Sinister Scientist lacks Hexproof
+Doc Ock, Sinister Scientist; me field Doc Ock, Sinister Scientist + Madame Hydra; Doc Ock, Sinister Scientist has Hexproof; Doc Ock, Sinister Scientist is 4/5
+Malanthrope; foe grave Hill Giant*2 + Shock; do ~ Bob; Malanthrope is 4/4; foe exile Shock
+Glory; me field Hill Giant; me grave Glory; do {2}{W} ~ red; cannot Shock > Hill Giant
+Glory; me field Glory; cannot {2}{W}
+Renegade Reaper; me lib Angelic Guardian; do; me life 24; me lib 12
+Renegade Reaper; do; me life 20; me lib 11
+Haruspex; poor; me field Haruspex + Swamp*3 + Hill Giant; me hand Murder; do Murder > Hill Giant; Haruspex is 3/3
+Candlestick; me field Candlestick + Hill Giant; me lib Shock + Opt; do Equip > Hill Giant; Hill Giant is 4/4; attack ~ Shock ~ Opt; me grave Shock; me grave Opt
+Candlestick; me field Candlestick; do acrifice; me hand 1; me grave Candlestick
+Oko, Lorwyn Liege; me field Oko, Lorwyn Liege + Hill Giant; do +2 > Hill Giant; Hill Giant is Elf; Hill Giant is Goblin
+Oko, Lorwyn Liege; me field Oko, Lorwyn Liege; foe field Hill Giant; do +1 > Hill Giant; Hill Giant is 1/3
+Drake Hatcher; me field Drake Hatcher; me hand Burst of Strength*2; do Burst > Drake; do Burst > Drake; attack; Drake Hatcher counters INCUBATION 5
+Miriam, Herd Whisperer; me field Miriam, Herd Whisperer + Bessie, the Doctor's Roadster + Hill Giant; Bessie, the Doctor's Roadster has Hexproof; do Crew ~ Hill Giant; attack; Bessie, the Doctor's Roadster is 4/5
+Grey Host Reinforcements; me grave Hill Giant*2; do ~ Ann; Grey Host Reinforcements is 3/3; me exile Hill Giant 2
+Loxodon Gatekeeper; foe field Loxodon Gatekeeper; me hand Hill Giant + Forest; do Hill Giant; Hill Giant tapped; do Forest; Forest tapped
+Towering Gibbon; me field Towering Gibbon + Craw Wurm; Towering Gibbon is 6/4
+Molimo, Maro-Sorcerer; me field Molimo, Maro-Sorcerer + Forest*3; Molimo, Maro-Sorcerer is 3/3
+Age of Ultron; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant; to foe main; to main; Robot Villain Token is 2/2; to foe main; to main; Robot Villain Token is 3/3
+Sunpearl Kirin; me field Sol Ring; do ~ Sol Ring; me hand Sol Ring; me hand 1
+Moonstone Harbinger; me field Moonstone Harbinger; me hand Chaplain's Blessing*2; do Chaplain's; Moonstone Harbinger is 2/3; do Chaplain's; Moonstone Harbinger is 2/3
+Abolish; poor; foe field Sol Ring; me hand Abolish + Plains; do (for > Sol Ring ~ Plains; foe grave Sol Ring; me grave Plains
+Franklin Richards, Ascendant; me field Franklin Richards, Ascendant; me hand Shock; me lib Hill Giant; do Shock > Bob; attack ~ Hill Giant; me field Hill Giant
+Season of Renewal; me grave Hill Giant + Bad Moon; do > creature & enchantment > Hill Giant > Bad Moon; me hand 2
+Sage of the Skies; me hand Sage of the Skies + Shock; do Shock > Bob; do Sage; me tokens 1; me field Sage of the Skies 2
+Morbius the Living Vampire; me grave Morbius the Living Vampire; me lib Shock + Opt; do {U}{B} ~ Shock; me hand Shock; me exile Morbius the Living Vampire; me lib 16
+Crackdown; me field Crackdown + Hill Giant; attack; to foe main; to main; Hill Giant tapped
+Wirewood Savage; me field Wirewood Savage; me hand Rampaging Baloths; do Rampaging ~ Yes; me hand 1
+Novice Occultist; me field Novice Occultist; me hand Murder; do Murder > Novice; me hand 1; me life 19
+Boulderborn Dragon; me field Boulderborn Dragon; me lib Shock; attack ~ Shock; me grave Shock; Boulderborn Dragon untapped
+Sadistic Glee; me field Hill Giant + Llanowar Elves; me hand Sadistic Glee + Murder; do Sadistic > Hill Giant; do Murder > Llanowar; Hill Giant is 4/4
+Road; me lib Forest; do Road ~ Forest; Forest tapped
+Pyrostatic Pillar; me field Pyrostatic Pillar; me hand Shock + Craw Wurm; do Shock > Bob; me life 18; do Craw Wurm; me life 18
+Salvaging Station; me field Salvaging Station + Hill Giant; me grave Sol Ring; me hand Murder; do Salvaging > Sol Ring; me field Sol Ring; Salvaging Station tapped; do Murder > Hill Giant ~ Yes; Salvaging Station untapped
+Voldaren Pariah; me field Voldaren Pariah + Llanowar Elves*3; foe field Craw Wurm*3; do acrifice ~ Llanowar ~ Llanowar ~ Llanowar; foe grave Craw Wurm 3
+Angelic Guardian; me field Angelic Guardian + Hill Giant; attack; Hill Giant has Indestructible; foe life 12
+Hunted Phantasm; do ~ Bob; foe tokens 5; Goblin Token is 1/1
+Skittering Surveyor; me lib Forest; do ~ Forest; me hand Forest
+Glamermite; foe field Hill Giant; do ~ Tap ~ Hill Giant; Hill Giant tapped
+Misty Knight, Hero for Hire; me field Misty Knight, Hero for Hire; me hand Tormenting Voice + Shock*2; do Tormenting ~ Shock; do {2} ~ Shock; me hand 4
+Downhill Charge; poor; me field Mountain*3 + Hill Giant; do (for > Hill Giant ~ Mountain; Hill Giant is 5/3; me grave Mountain
+Angelic Purge; me field Forest; foe field Hill Giant; do > Hill Giant ~ Forest; me grave Forest; foe exile Hill Giant
+Dark Matter Manipulator; me grave Shock*6; do; me lib 12; Dark Matter Manipulator is 3/2
+High Stride; me field Hill Giant; attack; rich; do > Hill Giant; Hill Giant is 4/6; Hill Giant has Reach; Hill Giant untapped
+From the Ashes; me field Forest; foe field Ebon Stronghold; foe lib Swamp; do ~ Yes ~ Swamp; foe grave Ebon Stronghold; foe field Swamp; me field Forest
+The Thanos-Copter; me field Conqueror's Galleon; do; The Thanos-Copter is Creature; attack; me hand 2; foe life 13
+Soulless One; me field Soulless One + Withered Wretch; foe grave Gray Merchant of Asphodel; Soulless One is 3/3
+Imposing Sovereign; foe field Imposing Sovereign; me hand Hill Giant + Sol Ring; do Hill Giant; Hill Giant tapped; do Sol Ring; Sol Ring untapped
+Cheering Crowd; poor; me field Cheering Crowd; to foe main ~ No; to main ~ Yes; Cheering Crowd is 3/3; me pool C
+Rambunctious Mutt; foe field Sol Ring; do ~ Sol Ring; foe grave Sol Ring
+Wand of Vertebrae; me field Wand of Vertebrae; do {T}: Mill; me lib 14
+Wand of Vertebrae; me field Wand of Vertebrae; me grave Shock + Opt; do {2} > Shock & Opt; me lib 17; me exile Wand of Vertebrae
+Photon, Mighty Marvel; poor; me field Photon, Mighty Marvel; attack ~ blue; me pool UU
+Unbridled Growth; poor; me field Forest*2; do > Forest; me grave 0
+Unbridled Growth; me field Forest; do > Forest; do acrifice; me hand 1; me grave Unbridled Growth
+Tidus, Blitzball Star; me field Tidus, Blitzball Star; foe field Hill Giant; me hand Sol Ring; do Sol Ring; Tidus, Blitzball Star is 3/2; attack ~ Hill Giant; Hill Giant tapped; foe life 17
+Summoning Station; me field Summoning Station + Sol Ring; me hand Shatter; do Summoning; Pincher Token is 2/2; do Shatter > Sol Ring ~ Yes; Summoning Station untapped
+Eagle of Deliverance; me field Grizzly Bears; do ~ Grizzly; Grizzly Bears has Indestructible; me hand 1
+Rashel, Fist of Torm; me field Rashel, Fist of Torm; me hand Vow of Flight; do Vow > Rashel; attack; foe life 10
+Gravedig; me grave Hill Giant; do > Yes > Zombie & Return > Ann > Hill Giant; Zombie Token is 2/2; me hand Hill Giant
+Duskmantle, House of Shadow; me field Duskmantle, House of Shadow; do {U}{B} > Bob; foe lib 14
+Beneath the Sands; me lib Forest; do Beneath the Sands ~ Forest; Forest tapped
+Piranha Marsh; do ~ Bob; foe life 19; Piranha Marsh tapped
+Insolent Neonate; me field Insolent Neonate; me hand Shock; do iscard ~ Shock; me hand 1; me grave Insolent Neonate; me grave Shock
+Earth's Mightiest Heroes; me lib Hill Giant + Craw Wurm; do ~ Craw Wurm; me field Craw Wurm; me grave Hill Giant; me lib 9
+Lab Rats; do > Yes; Rat Token is 1/1; me hand Lab Rats
+Cecily, Haunted Mage; me field Cecily, Haunted Mage; attack; me hand 1; me life 19; foe life 17
+Cerebral Vortex; do > Bob; foe hand 2; foe life 18
+Mischievous Pup; me field Sol Ring; do ~ Sol Ring; me hand Sol Ring
+Underwater Tunnel; me lib Shock + Opt; do Underwater ~ Shock ~ Opt; me grave Shock; me grave Opt
+School Daze; do > Homework; me hand 3
+School Daze; me hand Divination; foe hand School Daze; push Divination; foe do School > Fight > Divination; me grave Divination; foe hand 1; me hand 0
+Peerless Samurai; poor; me field Peerless Samurai + Island*2; me hand Divination; attack; do Divination; me hand 2
+Katara, Heroic Healer; me field Hill Giant; do; Hill Giant is 4/4; Katara, Heroic Healer is 2/3
+Kor Celebrant; me field Kor Celebrant; me hand Hill Giant; do Hill Giant; me life 21
+Valkyrie Aerial Unit; poor; me field Sol Ring*5 + Island*2; me lib Shock; do ~ Shock; me grave Shock
+Nature's Spiral; me grave Forest; do > Forest; me hand Forest
+Venomized Cat; do; me lib 13
+Pictures of Spider-Man; me lib Hill Giant + Craw Wurm + Shock; do ~ Hill Giant ~ Craw Wurm; me hand 2; do {1}; me field Treasure Token
+Ancestral Reminiscence; me hand Ancestral Reminiscence + Shock; do ~ Shock; me hand 3; me grave Shock
+Mind Rot; foe hand Shock*3; do > Bob; foe hand 1
+Cheerful Osteomancer; me grave Hill Giant; do Cheerful; do Raise Dead > Hill Giant; me hand Hill Giant
