@@ -12973,3 +12973,124 @@ Argothian Pixies; me field Argothian Pixies; foe field Juggernaut; clash; foe li
 Pyromania; me field Pyromania; me hand Shock; do iscard > Bob; do acrifice > Bob; foe life 18; me grave Shock; me grave Pyromania
 Chasm Drake; me field Chasm Drake + Hill Giant; attack ~ Hill Giant; Hill Giant has Flying
 Lifesmith; me field Lifesmith; me hand Sol Ring; do Sol Ring ~ Yes; me life 23
+Flailing Manticore; me field Flailing Manticore; do +1/+1; Flailing Manticore is 4/4; do -1/-1; do -1/-1; Flailing Manticore is 2/2
+Flailing Manticore; foe field Flailing Manticore; do -1/-1; Flailing Manticore is 2/2
+Starlight; foe field Deepwood Ghoul*2 + Hill Giant; do > Bob; me life 26
+River Merfolk; me field River Merfolk; do {U}; River Merfolk has Landwalk:Mountain
+Crossroads Consecrator; me field Crossroads Consecrator + Shield Mate; cannot {G} > Shield
+Elixir of Vitality; do; Elixir of Vitality tapped
+Elixir of Vitality; me field Elixir of Vitality; do {T}; me life 24; me grave Elixir of Vitality
+Elixir of Vitality; me field Elixir of Vitality; do {8}; me life 28
+Woodripper; foe field Sol Ring; do; Woodripper counters FADE 3; do {1} > Sol Ring; foe grave Sol Ring; Woodripper counters FADE 2
+Troublesome Spirit; me field Troublesome Spirit + Forest*2; to end; to foe upkeep; Forest tapped
+Mind Knives; foe hand Shock; do > Bob; foe grave Shock
+Carapace Forger; me field Carapace Forger + Sol Ring*3; Carapace Forger is 4/4
+Carapace Forger; me field Carapace Forger + Sol Ring*2; Carapace Forger is 2/2
+Mask of Intolerance; me field Mask of Intolerance; foe field Forest + Island + Swamp + Mountain; to foe main; foe life 17; to main; me life 20
+Phyrexian Reaper; me field Phyrexian Reaper; foe field Autochthon Wurm; clash; foe grave Autochthon Wurm
+Phyrexian Reaper; me field Phyrexian Reaper; foe field Siege Mastodon; clash; foe field Siege Mastodon
+Greater Werewolf; me field Greater Werewolf; foe field Wall of Stone; clash; Wall of Stone is 0/6
+Morale; me field Hill Giant; do; Hill Giant is 3/3
+Aurochs Herd; me lib Bull Aurochs; do ~ Yes ~ Bull; me hand Bull Aurochs
+Aurochs Herd; me field Aurochs Herd + Bull Aurochs; attack; foe life 12
+Cave People; me field Cave People; attack; foe life 18; Cave People is 2/2
+Cave People; me field Cave People + Hill Giant; do {1}{R}{R} > Hill Giant; Hill Giant has Landwalk:Mountain
+Melesse Spirit; me field Melesse Spirit; me hand Murder; cannot Murder > Melesse; Melesse Spirit has Flying
+School of Piranha; me field School of Piranha; to foe main; to main; me grave School of Piranha
+School of Piranha; me field School of Piranha + Island*2; to foe main; to main ~ Yes; me field School of Piranha
+Temporal Eddy; foe field Forest; do > Forest; foe lib 16
+Heavy Infantry; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped
+Mercenary Knight; me hand Mercenary Knight + Shock; do Mercenary; me grave Mercenary Knight; me hand Shock
+Mercenary Knight; me hand Mercenary Knight + Hill Giant; do Mercenary ~ Yes ~ Hill Giant; me field Mercenary Knight; me grave Hill Giant
+Prowling Pangolin; foe field Hill Giant*2; do ~ Yes ~ Hill Giant ~ Hill Giant; me grave Prowling Pangolin; foe grave Hill Giant 2
+Prowling Pangolin; foe field Hill Giant*2; do ~ No; me field Prowling Pangolin; foe field Hill Giant 2
+Stasis Cell; foe field Hill Giant + Craw Wurm; me hand Stasis Cell + Repel the Darkness; do Repel > Craw; do Stasis > Hill Giant; do {3}{U} > Craw; to foe main; Craw Wurm tapped
+Raving Oni-Slave; me hand Raving Oni-Slave + Murder; do Raving; me life 17; do Murder > Raving; me life 14
+Raving Oni-Slave; me field Scourge of Numai; do; me life 20
+Cloudreach Cavalry; me field Cloudreach Cavalry; Cloudreach Cavalry is 1/1
+Cloudreach Cavalry; me field Cloudreach Cavalry + Squadron Hawk; Cloudreach Cavalry is 3/3; Cloudreach Cavalry has Flying
+Backwoods Survivalists; me field Backwoods Survivalists; Backwoods Survivalists is 4/3
+Backwoods Survivalists; me field Backwoods Survivalists; me grave Shock + Divination + Forest + Hill Giant; Backwoods Survivalists is 5/4; Backwoods Survivalists has Trample
+Balshan Beguiler; me field Balshan Beguiler; foe lib Shock + Forest; attack ~ Shock; foe life 19; foe grave Shock; foe lib 16
+Tonic Peddler; me field Tonic Peddler; me hand Shock; do {W} > Ann ~ Shock; me life 23
+Inertia Bubble; foe field Sol Ring; do > Sol Ring; to foe main; foe do Sol Ring; to main; to foe main; Sol Ring tapped
+Phyrexian Slayer; me field Phyrexian Slayer; foe field Serra Angel; clash; foe grave Serra Angel
+Veldrane of Sengir; me field Veldrane of Sengir; do {1}{B}{B}; Veldrane of Sengir is 2/5; Veldrane of Sengir has Landwalk:Forest
+Iron-Heart Chimera; me field Iron-Heart Chimera + Lead-Belly Chimera; do Iron > Lead; Lead-Belly Chimera is 4/4; Lead-Belly Chimera has Vigilance; Lead-Belly Chimera has Trample
+Burning Fields; do > Bob; foe life 15
+Deepwood Drummer; me field Deepwood Drummer + Hill Giant; me hand Shock; do {G} > Hill Giant ~ Shock; Hill Giant is 5/5
+Kagemaro's Clutch; foe field Craw Wurm; me hand Kagemaro's Clutch + Shock*2; do Kagemaro > Craw; Craw Wurm is 4/2
+Serene Heart; me field Hill Giant + Bad Moon; me hand Serene Heart + Web; do Web > Hill Giant; do Serene; me grave Web; me field Bad Moon
+Zombie Assassin; me field Zombie Assassin; me grave Shock*2; foe field Hill Giant; do {T} > Hill Giant ~ Shock ~ Shock; foe grave Hill Giant; me exile Zombie Assassin; me exile Shock 2
+Mantis Engine; me field Mantis Engine; do flying; do strike; Mantis Engine has Flying; Mantis Engine has First Strike
+Teferi's Honor Guard; me field Teferi's Honor Guard; do {U}{U}; me field Teferi's Honor Guard 0
+Pit Imp; me field Pit Imp; do {B}; do {B}; Pit Imp is 2/1; cannot {B}
+Hallowed Ground; me field Hallowed Ground + Forest + Snow-Covered Forest; cannot {W}{W} > Snow; do {W}{W} > Forest; me hand Forest
+Brothers of Fire; me field Brothers of Fire; do {1}{R}{R} > Bob; foe life 19; me life 19
+Relentless Hunter; me field Relentless Hunter; do {1}{R}{G}; Relentless Hunter is 4/4; Relentless Hunter has Trample
+Bull Elephant; me field Forest*2; do ~ Yes ~ Forest ~ Forest; me field Bull Elephant; me hand Forest 2
+Bull Elephant; me field Forest; do; me grave Bull Elephant
+Foul Presence; me field Hill Giant; foe field Grizzly Bears; do > Hill Giant; Hill Giant is 2/2; do Hill Giant: > Grizzly; Grizzly Bears is 1/1
+Jungle Patrol; me field Jungle Patrol; do {1}{G}; me tokens 1; Wood is 0/1; do acrifice; me tokens 0
+Devotee of Strength; me field Devotee of Strength; do {4}{G} > Devotee; Devotee of Strength is 5/4
+Sigiled Contender; me field Sigiled Contender; me hand Battlegrowth; Sigiled Contender lacks Lifelink; do Battlegrowth > Sigiled; Sigiled Contender has Lifelink
+Self-Inflicted Wound; foe field Serra Angel + Hill Giant; do > Bob; foe grave Serra Angel; foe life 18
+Self-Inflicted Wound; foe field Hill Giant; do > Bob; foe life 20; foe field Hill Giant
+Bog Elemental; me field Bog Elemental + Forest; to foe main; to main ~ Yes ~ Forest; me field Bog Elemental; me grave Forest
+Bog Elemental; me field Bog Elemental; to foe main; to main; me grave Bog Elemental
+Phantasmal Sphere; me field Phantasmal Sphere + Forest; to foe main; to main ~ Yes; Phantasmal Sphere is 1/2
+Phantasmal Sphere; me field Phantasmal Sphere; to foe main; to main ~ Bob; me grave Phantasmal Sphere; foe tokens 1; Orb Token is 1/1
+Deathcurse Ogre; me field Deathcurse Ogre; me hand Murder; do Murder > Deathcurse; me life 17; foe life 17
+Goblin War Wagon; me field Goblin War Wagon + Forest*2; attack; to foe main; to main ~ Yes; Goblin War Wagon untapped
+Goblin War Wagon; me field Goblin War Wagon; attack; to foe main; to main; Goblin War Wagon tapped
+Rainbow Crow; me field Rainbow Crow; do {1} ~ red; Rainbow Crow is red
+Cruel Fate; foe lib Shock + Forest*4; do > Bob ~ Shock; foe grave Shock; foe lib 19
+Soul Nova; foe field Hill Giant; cannot Soul > Hill Giant
+Lead-Belly Chimera; me field Lead-Belly Chimera + Iron-Heart Chimera; do Lead > Iron; Iron-Heart Chimera is 4/4; Iron-Heart Chimera has Trample
+Rebel Informer; me field Rebel Informer; foe field Ramosian Lieutenant + Hill Giant; me hand Swords to Plowshares; cannot Swords > Rebel; cannot {3} > Hill Giant; do {3} > Ramosian; foe lib 16
+Elvish Handservant; me field Elvish Handservant; me hand Hill Giant; do Hill Giant ~ Yes; Elvish Handservant is 2/2
+Ravaging Horde; foe field Forest; do ~ Forest; foe grave Forest
+Geist Trappers; me field Hill Giant; do ~ Yes ~ Hill Giant; Hill Giant has Reach; Geist Trappers has Reach
+Granger Guildmage; me field Granger Guildmage; do {R} > Bob; foe life 19; me life 19
+Granger Guildmage; me field Granger Guildmage + Hill Giant; do {W} > Hill Giant; Hill Giant has First Strike
+Brass-Talon Chimera; me field Brass-Talon Chimera + Iron-Heart Chimera; do Brass > Iron; Iron-Heart Chimera is 4/4; Iron-Heart Chimera has First Strike
+Deepwood Wolverine; me field Deepwood Wolverine; foe field Hill Giant; clash; foe grave Hill Giant
+Hunding Gjornersen; me field Hunding Gjornersen; foe field Wall of Stone; clash; Wall of Stone damage 5
+Fledgling Osprey; me field Fledgling Osprey; me hand Web; Fledgling Osprey lacks Flying; do Web > Fledgling; Fledgling Osprey has Flying
+Research Assistant; me field Research Assistant; me hand Shock; do {3}{U} ~ Shock; me hand 1; me grave Shock
+Whip Sergeant; me field Whip Sergeant + Hill Giant; do {R} > Hill Giant; Hill Giant has Haste
+Singe; foe field Hill Giant; do > Hill Giant; Hill Giant damage 1; Hill Giant is black
+Gavony Ironwright; me field Gavony Ironwright + Hill Giant; me hand Hammer of Bogardan*5; Hill Giant is 3/3; do Hammer > Ann; do Hammer > Ann; do Hammer > Ann; do Hammer > Ann; do Hammer > Ann; Hill Giant is 4/7
+Cunning; me field Hill Giant; do > Hill Giant; Hill Giant is 6/6; attack; foe life 14; to foe upkeep; me grave Cunning
+Night Revelers; me field Night Revelers; Night Revelers lacks Haste
+Night Revelers; me field Night Revelers; foe field Shield Mate; Night Revelers has Haste
+Dwarven Strike Force; me field Dwarven Strike Force; me hand Shock; do iscard; Dwarven Strike Force has First Strike; Dwarven Strike Force has Haste; me grave Shock
+Sphere of Purity; me field Sphere of Purity; foe field Juggernaut; to foe main; attack; me life 16
+Unchained Berserker; me field Unchained Berserker; attack; foe life 17; me field Unchained Berserker
+Tin-Wing Chimera; me field Tin-Wing Chimera + Iron-Heart Chimera; do Tin > Iron; Iron-Heart Chimera is 4/4; Iron-Heart Chimera has Flying
+Primeval Force; me field Forest*3; do ~ Yes ~ Forest ~ Forest ~ Forest; me field Primeval Force; me grave Forest 3
+Primeval Force; me field Forest*2; do; me grave Primeval Force; me field Forest 2
+Dread Wight; me field Dread Wight; foe field Wall of Stone; clash; Wall of Stone tapped; Wall of Stone counters PARALYZATION 1; to foe main; Wall of Stone tapped
+Fire-Omen Crane; me field Fire-Omen Crane; foe field Hill Giant; attack ~ Hill Giant; Hill Giant damage 1; foe life 17
+Earthlore; me field Forest; do > Forest; me field Earthlore
+Spiritual Sanctuary; me field Spiritual Sanctuary + Plains; to foe main; to main; me life 21; foe life 20
+Dracoplasm; me field Hill Giant + Craw Wurm; do ~ Hill Giant ~ Craw; Dracoplasm is 9/7; do {R}; Dracoplasm is 10/7; Dracoplasm has Flying
+Kumano's Blessing; me field Hill Giant; foe field Centaur Courser; do > Hill Giant; clash; foe exile Centaur Courser
+Skirk Volcanist; me field Mountain*2; foe field Hill Giant; do (face down); do Turn ~ Mountain ~ Mountain ~ Hill Giant ~ 3; foe grave Hill Giant; me grave Mountain 2
+Foothill Guide; me field Foothill Guide; foe field Goblin Commando; clash; foe life 19
+Foothill Guide; do (face down); do Turn; Foothill Guide is 1/1
+An-Havva Constable; me field An-Havva Constable + Grizzly Bears; foe field Grizzly Bears; An-Havva Constable is 2/4
+Volrath's Gardens; me field Volrath's Gardens + Hill Giant; do {2} ~ Hill Giant; me life 22; Hill Giant tapped
+Whalebone Glider; me field Whalebone Glider + Hill Giant + Craw Wurm; cannot {2} > Craw; do {2} > Hill Giant; Hill Giant has Flying
+Scaled Hulk; me field Scaled Hulk + Hill Giant; me hand Unchecked Growth; do Unchecked > Hill Giant; Scaled Hulk is 6/6
+Escape Routes; me field Escape Routes + Serra Angel + Hill Giant; cannot {2}{U} > Hill Giant; do {2}{U} > Serra; me hand Serra Angel
+Psychic Overload; foe field Sol Ring; do > Sol Ring; Sol Ring tapped; to foe main; Sol Ring tapped
+Bog Serpent; me field Bog Serpent + Swamp; attack; foe life 20
+Bog Serpent; me field Bog Serpent + Swamp; foe field Swamp; attack; foe life 15
+Bog Serpent; do; me grave Bog Serpent
+Champion Lancer; me field Champion Lancer; foe field Craw Wurm; clash; Champion Lancer damage 0; me field Champion Lancer
+Chaos Harlequin; me field Chaos Harlequin; me lib Shock; do {R}; Chaos Harlequin is 4/4; me exile Shock
+Chaos Harlequin; me field Chaos Harlequin; me lib Forest; do {R}; Chaos Harlequin is -2/4
+Possessed Aven; me field Possessed Aven; Possessed Aven is 3/3; cannot {2}{B}
+Possessed Aven; me field Possessed Aven; me grave Shock*7; foe field Trygon Predator; Possessed Aven is 4/4; Possessed Aven is black; do {2}{B} > Trygon; foe grave Trygon Predator
+Swooping Talon; me field Swooping Talon; foe field Hill Giant; do {1}; Swooping Talon lacks Flying; clash ~ Yes ~ Hill Giant; Hill Giant damage 2
