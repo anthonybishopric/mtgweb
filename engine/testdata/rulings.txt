@@ -17548,3 +17548,77 @@ Phantasmal Fiend; me field Phantasmal Fiend; do {1}{U}; Phantasmal Fiend is 5/1;
 Savage Gorilla; me field Savage Gorilla; foe field Hill Giant; do {U}{B} > Hill; foe grave Hill Giant; me hand 1; me grave Savage Gorilla
 Hollow Warrior; foe field Hollow Warrior; me field Hill Giant; attack; foe life 17
 Herald of Vengeance; me hand Herald of Vengeance; foe field Hill Giant*2 + Grizzly Bears; to foe main; attack ~ Hill; to main; rich; do Herald; foe grave Hill Giant 2
+# Reality Fracture
+# Each target illegal as the spell resolves: it won't resolve, and you won't empower Jace.
+Academic Ascent; me field Bear Cub; me hand Shock; push > Bear; do Shock > Bear; me tokens 0; me grave Academic Ascent
+# Empower Jace won't put loyalty counters on nontoken Jace planeswalkers.
+Campus Crier; me field The Theorist, Jace Beleren; me grave Campus Crier; do {1}; The Theorist, Jace Beleren counters LOYALTY 3; Jace Token counters LOYALTY 2
+# Only one loyalty ability of each planeswalker each turn, no matter how many it has gained.
+Way of the Healer; me field Way of the Wildspeaker; do; me hand 0; do Jace Token: [−2]; cannot Jace Token
+# A spell cast with flashback is exiled even if it is countered.
+Bestial Incursion; me grave Bestial Incursion; foe hand Cancel; push; wait; foe do Cancel > Bestial; me exile Bestial Incursion; me tokens 0
+# A sorcery with flashback can be cast only when a sorcery could be.
+Recursive Recruitment; me grave Recursive Recruitment; to foe main; rich; cannot Recursive Recruitment
+# A creature without a prepare spell can't become prepared.
+Hexhaven Dueling Arena; me field Hexhaven Dueling Arena + Hill Giant; do {4} > Hill; cannot Hill Giant
+# A prepare spell without a legal target does nothing, and the creature is no longer prepared.
+Zimone the Calculating; me field Zimone the Calculating + Paradox Shaper; me hand Murder; foe field Hill Giant; to foe main; to main; rich; do Omit; push Simple > Hill; do Murder > Hill; cannot Simple
+# A preparation card is a creature card in the graveyard, which Stingcaster Mage can't target.
+Stingcaster Mage; me grave Semester Foreseer; do; cannot Semester; cannot Peer
+# A creature can't be prepared twice at once.
+Codie, Ravenous Codex; me field Codie, Ravenous Codex + Hexhaven Dueling Arena + Stingerquill Voxmancer; do {W}; rich; do {4} > Sting; do Vicious > Bob; foe life 18; cannot Vicious
+# A prepared creature that loses all abilities stays prepared; one that becomes unprepared does not.
+Infinite Coursework; me field Codie, Ravenous Codex + Stingerquill Voxmancer; do {W}; can Vicious; rich; do > Sting; cannot Vicious
+# Teyo's target that is both a creature and a planeswalker gets both counters.
+Teyo, Lightshield Expert; me field Gideon Blackblade; do ~ Gideon; Gideon Blackblade counters LOYALTY 5; Gideon Blackblade counters P1P1 1
+# Lifelink of two creatures at once triggers twice.
+Ajani Resolute; me field Ajani Resolute + Ajani's Pridemate + Vampire Nighthawk*2; to combat; attack; Ajani Resolute counters LOYALTY 4; Ajani's Pridemate is 4/4
+Unflinching Hortimancer; me field Unflinching Hortimancer + Vampire Nighthawk*2; attack; Unflinching Hortimancer is 4/3
+# A land exiled with Chandra can't be played, and she deals 2 damage.
+Chandra, Torch of Defiance; me field Chandra, Torch of Defiance; me lib Forest; do [+1] Exile ~ Yes; foe life 18; me exile Forest
+Chandra, Torch of Defiance; me field Chandra, Torch of Defiance; me lib Hill Giant; do [+1] Exile ~ Hill ~ Yes; foe life 20; me field Hill Giant
+# The creature's power counts as Compel Brutality resolves; without the creature no damage is dealt.
+Compel Brutality; me field Hill Giant; me hand Giant Growth; foe field Craw Wurm; push > creature > Hill > Craw; do Giant Growth > Hill; foe grave Craw Wurm
+Compel Brutality; me field Hill Giant; me hand Shock*2; foe field Craw Wurm; push > creature > Hill > Craw; push Shock > Hill; do Shock > Hill; Craw Wurm damage 0
+# Emrakul removed from exile without being cast: the land keeps the ability.
+Emrakul, the Exigent Doom; me field Forest; me hand Riftsweeper; do Exigent Doom: {3} > Forest; do Riftsweeper ~ Emrakul; me exile Emrakul, the Exigent Doom 0; can {C}{C}
+# The land's mana can pay for Emrakul.
+Emrakul, the Exigent Doom; poor; me field Forest*12; do Exigent Doom: {3} > Forest; cannot Emrakul
+Emrakul, the Exigent Doom; poor; me field Mountain*3 + Forest*9; do Exigent Doom: {3} > Forest; do Emrakul; me field Emrakul, the Exigent Doom
+# Ghalta's cost can't go below {W}, and her ability changes no power.
+Ghalta the Immovable; poor; me field Indomitable Ancients + Plains; do; me field Ghalta the Immovable
+Ghalta the Immovable; poor; me field Indomitable Ancients + Forest; cannot Ghalta
+Ghalta the Immovable; me field Ghalta the Immovable; foe field Hill Giant; me hand Compel Brutality; do Compel > creature > Ghalta > Hill; Hill Giant damage 0
+# Grim Repriser need not have been in the graveyard when the damage was dealt.
+Grim Repriser; me field Grim Repriser; me hand Shock + Murder; do Shock > Bob; do Murder > Grim; do Grim; me field Grim Repriser
+# Hall of Echoes doesn't enter, so nothing that happens as the creature enters does.
+Hall of Echoes; me field Hall of Echoes + Mindseeker Oculus; do {5} > Mind; me tokens 0
+# When the legend rule applies again, all but one go, if the copy outlasts the land's own.
+Hall of Echoes; me field Hall of Echoes + Tetsuko Umezawa, Fugitive; me hand Tetsuko Umezawa, Fugitive; do {5} > Tetsuko; do Tetsuko; me field Tetsuko Umezawa, Fugitive 2; to foe main; me field Tetsuko Umezawa, Fugitive 1; me field Hall of Echoes
+# Jace's Machinations: still only one loyalty ability of each that turn.
+Jace's Machinations; do; do Jace Token: [−1]; cannot Jace Token
+# Loot's real power counts for everything but combat damage.
+Loot, the Anomaly; me field Loot, the Anomaly; me hand Compel Brutality; foe field Hill Giant; do Compel > creature > Loot > Hill; Hill Giant damage 0
+# Damage by toughness uses Loot's toughness, even with negative power.
+Loot, the Anomaly; me field Loot, the Anomaly + Ghalta the Immovable; to combat; attack; foe life 9
+# X is 0 in a spell cast without paying, additional costs must be paid, and timing stays.
+Omnipresence; poor; me field Omnipresence + Bear Cub*3; me hand Blaze; do Blaze ~ Bob; foe life 20; me grave Blaze
+Omnipresence; poor; me field Omnipresence + Bear Cub*3; me hand Tormenting Voice; cannot Tormenting Voice
+Omnipresence; poor; me field Omnipresence + Bear Cub*3; me hand Tormenting Voice + Forest; do Tormenting; me hand 2; me grave Forest
+Omnipresence; poor; me field Omnipresence + Bear Cub*3; me hand Shock + Bear Cub; to foe main; wait; can Shock; cannot Bear Cub
+# Split second leaves triggers and what is on the stack alone, and ends with the spell.
+Samut, Tyrant of Naktamun; me field Samut, Tyrant of Naktamun; me hand Shock; foe field Guttersnipe; foe hand Shock*2; push Shock > Bob; wait; cannot Shock; pass; foe life 18; me life 20
+Samut, Tyrant of Naktamun; me field Samut, Tyrant of Naktamun + Guttersnipe; me hand Shock; do Shock > Bob; foe life 16
+# At zero loyalty, what adds counters as a cost can still be activated.
+Sanctum Lurker; do; do Jace Token: [−1]; to main; do Jace Token: [+2]; Jace Token counters LOYALTY 2; foe life 19
+# Proliferating gives every kind of counter, and may choose nothing.
+Tam, the Possibility; me field Tam, the Possibility + Garruk, Curse Breaker; do {W} ~ nothing; Tam, the Possibility is 2/4
+# X is counted once: types, not planeswalkers.
+Tam, the Possibility; me field Tam, the Possibility + Garruk, Curse Breaker + Garruk, Cursed Huntsman + Chandra, Torch of Defiance; do {W} ~ Chandra; Chandra, Torch of Defiance counters LOYALTY 6
+# Shrinking a creature that is already blocked does not unblock it, and the copy is not cast.
+Way of the Cryomancer; me field Guttersnipe; me hand Shock; do; do [−3] When; do Shock > Bob ~ No; foe life 14
+# The copy has the same X and the same mode.
+Way of the Cryomancer; me hand Blaze; do; do [−3] When; do Blaze > 3 > Bob ~ No; foe life 14
+Way of the Cryomancer; me hand Stingerquill Charm; do; do [−3] When; do Charm > Cadet; me field Cadet 2
+# The emblem's ability resolves even if the spell is countered.
+Chandra, Torch of Defiance; me field Chandra, Torch of Defiance + Way of the Necromancer + Bear Cub*4; me hand Wrath of God + Hill Giant; foe hand Cancel; do Wrath; do [−7]; push Hill > Bob; wait; foe do Cancel > Hill; me grave Hill Giant; foe life 15
