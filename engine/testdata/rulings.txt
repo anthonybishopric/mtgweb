@@ -13742,3 +13742,85 @@ Master of Winds; me hand Master of Winds + Shock; do Master ~ Shock; me hand 2; 
 Master of Winds; me field Master of Winds; me hand Shock; do Shock > Bob ~ Yes ~ 4/1; Master of Winds is 4/1
 Stone Calendar; poor; me field Stone Calendar + Forest*5; me hand Craw Wurm; do Craw; me field Craw Wurm
 Flitting Guerrilla; me field Flitting Guerrilla; me hand Murder; me grave Hill Giant; do Murder > Flitting ~ Yes ~ Hill; me lib Hill Giant; me exile Flitting Guerrilla; foe grave Darksteel Relic 2
+Goblin Glory Chaser; me field Goblin Glory Chaser; Goblin Glory Chaser lacks Menace; attack; Goblin Glory Chaser is 2/2; Goblin Glory Chaser has Menace
+Hero of Oxid Ridge; me field Hero of Oxid Ridge + Soul Warden; foe field Llanowar Elves; clash; foe life 14
+Sharkey, Tyrant of the Shire; me field Sharkey, Tyrant of the Shire; foe field Nantuko Monastery + Mutavault; do Sharkey, Tyrant of the Shire:; Sharkey, Tyrant of the Shire is 2/2
+Vengeance Mission; me field Vengeance Mission; foe field Soul Warden; me hand Shock; do Shock > Soul ~ Bob; Vengeance Mission counters QUEST 1; foe life 19
+Jaya's Greeting; foe field Hill Giant; me lib Shock; do > Hill ~ Shock; foe grave Hill Giant; me lib 16
+Chain to Memory; foe field Craw Wurm; do > Craw; Craw Wurm is 2/4
+Paralyze; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main ~ No; Hill Giant tapped
+Paralyze; foe field Hill Giant + Forest*4; do > Hill; to foe main ~ Yes; Hill Giant untapped
+Skewer Slinger; me field Skewer Slinger; foe field Siege Mastodon; clash; Siege Mastodon damage 2
+Madame Vastra; me lib Jenny Flint; do ~ Ann ~ Yes ~ Jenny; me hand Jenny Flint
+Madame Vastra; me field Madame Vastra; foe field Grizzly Bears; attack; foe grave Grizzly Bears; me tokens 2; me field Food Token; me field Clue Token
+Angelic Captain; me field Angelic Captain + Hada Freeblade*2; attack; foe life 14
+Blessings of Nature; me field Hill Giant + Soul Warden; do > Hill & Soul > 3; Hill Giant is 6/6; Soul Warden is 2/2
+Undercity's Embrace; me field Craw Wurm; foe field Hill Giant; do > Bob; foe grave Hill Giant; me life 24
+Undercity's Embrace; me field Hill Giant; foe field Hill Giant; do > Bob; foe grave Hill Giant; me life 20
+Distant Memories; me lib Shock; do ~ Shock ~ Yes; me hand Shock; me hand 1
+Distant Memories; me lib Shock; do ~ Shock ~ No; me exile Shock; me hand 3
+Sigarda's Imprisonment; foe field Hill Giant; do > Hill; do {4}{W}; foe exile Hill Giant; me field Blood Token
+Bristlebane Outrider; me field Bristlebane Outrider; foe field Grizzly Bears; me hand Soul Warden; Bristlebane Outrider is 3/5; do Soul; Bristlebane Outrider is 5/5; clash; foe life 15
+Yannik, Scavenging Sentinel; me field Hill Giant; do ~ Hill ~ Yannik; me exile Hill Giant; Yannik, Scavenging Sentinel is 6/6
+Aether Gust; foe field Llanowar Elves; do > Llanowar ~ Top; foe lib Llanowar Elves
+Aether Gust; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; foe lib Hill Giant; foe field Hill Giant 0
+Suncleanser; me field Support Mission + Hill Giant; me hand Suncleanser + Burst of Strength; do Suncleanser ~ Remove ~ Hill; do Burst > Hill; Hill Giant is 3/3
+Heated Argument; foe field Craw Wurm; me grave Shock; do > Craw ~ Yes ~ Shock; foe grave Craw Wurm; foe life 18; me exile Shock
+Kapsho Kitefins; foe field Hill Giant; do ~ Hill; Hill Giant tapped
+Blaze Commando; me field Blaze Commando; me hand Shock; do Shock > Bob; me tokens 2; Soldier Token is 1/1; Soldier Token has Haste
+Stensia Banquet; me field Vampire Nighthawk*2; do > Bob; foe life 18; me hand 1
+Livio, Oathsworn Sentinel; me field Livio, Oathsworn Sentinel + Hill Giant; do {1}{W} > Hill ~ Yes; me exile Hill Giant; do {2}{W}; me field Hill Giant
+Flamespeaker's Will; me field Hill Giant; foe field Bonesplitter; do > Hill; attack ~ Yes ~ Bonesplitter; foe life 16; foe grave Bonesplitter; me grave Flamespeaker's Will
+Merfolk Thaumaturgist; me field Merfolk Thaumaturgist + Craw Wurm; do {T} > Craw; Craw Wurm is 4/6
+Lost in the Woods; me field Lost in the Woods; me lib Forest; foe field Hill Giant; to foe main; attack; me life 20; Hill Giant tapped
+Spotter Thopter; do (prototype; Spotter Thopter is 2/3; Spotter Thopter has Flying
+Cursebreak; foe field Glorious Anthem; do > Glorious; foe grave Glorious Anthem; me life 22
+Riverwheel Sweep; foe field Hill Giant; me lib Shock + Forest; do > Hill ~ Shock; Hill Giant counters STUN 3; do Shock > Bob; foe life 18; me exile Forest
+Bristlepack Sentry; me field Bristlepack Sentry; attack; foe life 20
+Bristlepack Sentry; me field Bristlepack Sentry + Craw Wurm; attack; foe life 11
+Perilous Voyage; foe field Hill Giant; do > Hill; foe hand Hill Giant
+Treefolk Seedlings; me field Treefolk Seedlings + Forest*4; Treefolk Seedlings is 2/4
+Swallow Whole; me field Hill Giant + Puppeteer; foe field Craw Wurm; do {U} > Craw ~ Tap; do Swallow > Craw ~ Hill; foe exile Craw Wurm; Hill Giant is 4/4; Hill Giant tapped
+Golgari Decoy; me grave Golgari Decoy; me field Hill Giant; do {3}{G}{G} > Hill; Hill Giant is 5/5; me exile Golgari Decoy
+Golgari Decoy; me field Golgari Decoy; foe field Soul Warden*2; attack; me grave Golgari Decoy
+Mystical Tether; foe field Hill Giant; me hand Mystical Tether + Naturalize; do Mystical ~ Hill; foe exile Hill Giant; do Naturalize > Mystical; foe field Hill Giant
+Take Heart; me field Hill Giant; do > Hill; Hill Giant is 5/5; me life 20
+Heated Debate; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Quick-Draw Dagger; me field Hill Giant; do ~ Hill; Hill Giant is 4/4; Hill Giant has First Strike; to foe main; Hill Giant lacks First Strike; Hill Giant is 4/4
+Vicious Clown; me field Vicious Clown; me hand Soul Warden + Hill Giant; do Soul; Vicious Clown is 4/3; do Hill; Vicious Clown is 4/3
+Selfcraft Mechan; me field Bonesplitter + Hill Giant; do ~ Yes ~ Bonesplitter ~ Hill; me grave Bonesplitter; Hill Giant is 4/4; me hand 1
+Flameblade Angel; me field Flameblade Angel; foe hand Shock; foe do Shock > Ann ~ Yes; foe life 19; me life 18
+Ronin Warclub; me field Ronin Warclub; me hand Hill Giant; do Hill; Hill Giant is 5/4
+Mischievous Chimera; me field Mischievous Chimera; me hand Shock*2; do Shock > Bob; foe life 18; to foe main; wait; rich; do Shock > Bob; foe life 15
+Petrifying Meddler; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1; me field Petrifying Meddler
+Eldrazi Obligator; foe field Craw Wurm; do ~ Yes ~ Craw; me field Craw Wurm; attack; foe life 11
+Devour Flesh; foe field Craw Wurm; do > Bob; foe grave Craw Wurm; foe life 24
+Carnage Gladiator; me field Carnage Gladiator; foe field Siege Mastodon; clash; foe life 19
+Covenant of Minds; me lib Shock*3; do > Bob ~ Yes; me hand 3; me hand Shock 3
+Covenant of Minds; me lib Shock*3; do > Bob ~ If; me hand 5; me grave Shock 3
+Dramatic Rescue; foe field Hill Giant; do > Hill; foe hand Hill Giant; me life 22
+The Caretaker; me field The Caretaker; foe lib Hill Giant + Forest; me hand Test of Loyalty; me grave Soul Warden; do Test > Return > Soul; to end ~ Bob ~ Hill; me field Hill Giant; foe exile Forest
+The Caretaker; me field The Caretaker; foe lib Hill Giant; to end ~ Bob ~ Hill; foe lib Hill Giant
+Dreampod Druid; me field Dreampod Druid; me hand Treetop Bracers; do Treetop > Dreampod; to foe main; me tokens 1; to main; me tokens 2
+Flight Spellbomb; me field Flight Spellbomb + Hill Giant; do {T} > Hill ~ Yes; Hill Giant has Flying; me hand 1
+Kishla Trawlers; me grave Hill Giant + Shock; do ~ Yes ~ Hill ~ Shock; me exile Hill Giant; me hand Shock
+Sower of Chaos; me field Sower of Chaos; foe field Hill Giant; do {2}{R} > Hill; clash; foe life 16
+Excavating Anurid; me field Forest; do ~ Yes ~ Forest; me hand 1; me grave Forest; Excavating Anurid is 4/4
+Excavating Anurid; me field Excavating Anurid; me grave Shock*7; Excavating Anurid is 5/5; Excavating Anurid has Vigilance
+Ancestral Memories; me lib Shock + Forest; do ~ Shock ~ Forest; me hand Shock; me hand Forest; me grave Darksteel Relic 5
+Bramble Armor; me field Hill Giant; do ~ Hill; Hill Giant is 5/4
+Mesmeric Fiend; foe hand Shock + Forest; me hand Mesmeric Fiend + Murder; do Mesmeric ~ Bob ~ Shock; foe exile Shock; do Murder > Mesmeric; foe hand Shock
+Patchwork Crawler; me field Patchwork Crawler; me grave Prodigal Pyromancer; do {2}{U} > Prodigal; Patchwork Crawler is 2/3; do {T} > Bob; foe life 19
+The Crowd Goes Wild; me field Hill Giant + Soul Warden; do > 2 > Hill & Soul; Hill Giant is 4/4; Soul Warden has Trample
+Ballista Charger; me field Ballista Charger + Hill Giant; foe field Soul Warden; do Crew ~ Hill; attack ~ Soul; foe grave Soul Warden; foe life 14
+Mongrel Pack; me field Mongrel Pack; foe field Hill Giant; clash; me tokens 4
+Mongrel Pack; me field Mongrel Pack; me hand Murder; do Murder > Mongrel; me tokens 0
+Arm with Aether; me field Hill Giant; foe field Soul Warden; do; attack ~ Yes ~ Soul; foe hand Soul Warden
+Lieutenant Hikaru Sulu; me field Lieutenant Hikaru Sulu; me lib Forest; attack; me hand Forest; foe life 17
+Thicket Elemental; me lib Hill Giant + Forest; do > Yes ~ Yes; me field Hill Giant; me lib 16
+Thicket Elemental; me lib Hill Giant + Forest; do > No; me field Hill Giant 0
+Excalbian Gamemaster; me field Forest*2 + Island; do; me tokens 2; Officer Token is 1/1
+Vile Aggregate; me field Vile Aggregate + Ornithopter; Vile Aggregate is 2/5; attack; foe life 18; foe exile Darksteel Relic
+Witherscale Wurm; me field Witherscale Wurm; foe field Siege Mastodon; clash; Witherscale Wurm is 6/6
+Magma Pummeler; me hand Magma Pummeler + Shock; do Magma > 4; Magma Pummeler is 4/4; do Shock > Magma ~ Bob; Magma Pummeler is 2/2; Magma Pummeler damage 0; foe life 18
+Thunderkin Awakener; me field Thunderkin Awakener; me grave Spark Elemental; attack ~ Spark; foe life 16; me field Spark Elemental; to end; me grave Spark Elemental

@@ -2063,7 +2063,7 @@ func init() {
 			if a.P.is("AtRandom") {
 				i = g.S.rand(len(keys))
 			} else {
-				i = g.chooseN(p, "mode", g.name(rc.src.I)+": choose", rc.src, labels)
+				i = g.chooseN(p, "mode", g.name(rc.src.I)+": "+g.called(a.P.or("ChoicePrompt", "choose"), rc.src.I), rc.src, labels)
 			}
 			if a.P.is("SetChosenMode") {
 				g.setVar(rc.src, "mode:"+keys[i][2:], 1)
@@ -2907,14 +2907,14 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 	if d := durations[a.P["Duration"]]; (d == "host" || d == "eothost" || d == "hostctl") && !g.onField(rc.src) {
 		return
 	}
-	if a.P.is("Unimprint") {
-		g.imprints(rc, func([]Ref) []Ref { return nil })
-	}
 	what := g.subjects(rc, a, "Self")
 	if a.P.is("Hidden") && a.P.has("Defined") { // the target only has a say in it
 		what = g.defined(rc, a.P["Defined"])
 	}
 	what = slices.Clone(what) // they may be what it is about to forget
+	if a.P.is("Unimprint") {
+		g.imprints(rc, func([]Ref) []Ref { return nil })
+	}
 	if !a.P.has("ValidTgts") {
 		what = g.along(what)
 	}
