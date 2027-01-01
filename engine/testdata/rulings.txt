@@ -14993,3 +14993,69 @@ Press into Service; foe field Hill Giant; me field Soul Warden; do > Hill & Soul
 Cerebral Eruption; foe lib Lava Axe; foe field Hill Giant; do > Bob; foe life 15; foe grave Hill Giant; me grave Cerebral Eruption
 Cerebral Eruption; foe lib Forest; do > Bob; foe life 20; me hand Cerebral Eruption
 Fallaji Archaeologist; me lib Forest*3; do; Fallaji Archaeologist is 1/4
+Fungusaur; me field Fungusaur; me hand Lava Dart; do Lava Dart > Fungusaur; Fungusaur is 3/3; Fungusaur damage 1
+Whetstone; me field Whetstone; do {3}; me grave Darksteel Relic 2; foe grave Darksteel Relic 2
+Aggravate; foe field Hill Giant + Soul Warden; do > Bob; foe grave Soul Warden; Hill Giant damage 1
+Madrush Cyclops; me hand Madrush Cyclops + Hill Giant; do Madrush; do Hill Giant; attack; foe life 14
+Withdraw; foe field Hill Giant + Craw Wurm; do > Hill > Craw ~ No; foe hand 2
+Withdraw; foe field Hill Giant + Craw Wurm; do > Hill > Craw ~ Yes; foe hand Hill Giant
+Poisoner's Apprentice; foe field Craw Wurm; me hand Poisoner's Apprentice + Chaplain's Blessing; do Chaplain; do Poisoner ~ Craw; foe grave Craw Wurm
+Poisoner's Apprentice; foe field Craw Wurm; do ~ Craw; Craw Wurm is 6/4
+Awaken the Sky Tyrant; me field Awaken the Sky Tyrant; foe field Hill Giant; to foe main; attack; me life 17; me grave Awaken the Sky Tyrant; me tokens 1; Dragon Token is 5/5
+Rosethorn Halberd; me field Hill Giant; do ~ Hill; Hill Giant is 5/4
+Hellkite Whelp; me field Hellkite Whelp; foe field Soul Warden; attack ~ Soul; foe grave Soul Warden; foe life 17
+Dream Leash; me field Icy Manipulator; foe field Hill Giant; cannot Dream > Hill; do Icy Manipulator: > Hill; do Dream > Hill; me field Hill Giant; Hill Giant tapped
+Coralhelm Chronicler; me lib Pouncing Wurm + Shock*3; do ~ Pouncing; me hand Pouncing Wurm; do Pouncing > Yes ~ Relic; me hand 0; me grave Darksteel Relic
+Savage Silhouette; me field Hill Giant; me hand Savage Silhouette + Murder; do Savage > Hill; Hill Giant is 5/5; do {1}{G}; do Murder > Hill; me field Hill Giant; Hill Giant tapped
+Take into Custody; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Loathsome Curator; me field Soul Warden; foe field Grizzly Bears; do ~ Yes ~ Soul ~ Grizzly; foe grave Grizzly Bears; me grave Soul Warden
+Thassa's Bounty; do > Bob; me hand 3; foe grave Darksteel Relic 3
+Spiritmonger; me field Spiritmonger; foe field Hill Giant; clash; Spiritmonger is 7/7; do {G} ~ blue; Spiritmonger is blue
+Spiritmonger; me field Spiritmonger; me hand Day of Judgment; do {B}; do Day; me field Spiritmonger; Spiritmonger tapped
+Thought Prison; foe hand Shock; me hand Thought Prison + Lava Axe; do Thought ~ Yes ~ Bob ~ Shock; foe exile Shock; do Lava Axe > Bob; me life 18
+Vizier of Deferment; foe field Hill Giant; to foe main; attack; wait; rich; do ~ Yes ~ Hill; foe exile Hill Giant; me life 17; to foe end; foe field Hill Giant
+Sumala Sentry; me field Sumala Sentry; me hand Battering Craghorn; do (face down; do Turn; Battering Craghorn is 4/2; Sumala Sentry is 2/4
+Riding the Dilu Horse; me field Hill Giant; foe field Craw Wurm; do > Hill; Hill Giant is 5/5; attack; foe life 15; to foe main; Hill Giant is 5/5
+Rusted Slasher; me field Rusted Slasher + Bonesplitter; me hand Shock; do acrifice ~ Bonesplitter; do Shock > Rusted; me field Rusted Slasher
+Mysterious Pathlighter; me field Mysterious Pathlighter; me hand Bonecrusher Giant + Hill Giant; do Bonecrusher; Bonecrusher Giant is 5/4; do Hill Giant; Hill Giant is 3/3
+Lure of Prey; cannot Lure
+Giant Oyster; me field Giant Oyster + Icy Manipulator; foe field Craw Wurm; do Icy Manipulator: > Craw; do Giant Oyster: > Craw; to foe main; Craw Wurm tapped; to main ~ Giant Oyster; Craw Wurm is 5/3
+Rage Nimbus; me field Rage Nimbus; foe field Hill Giant; to foe upkeep; wait; rich; do {1}{R} > Hill; to foe main2; Hill Giant tapped
+Soul Search; foe hand Shock + Craw Wurm; do > Bob ~ Shock; foe exile Shock; me tokens 1
+Soul Search; foe hand Shock + Craw Wurm; do > Bob ~ Craw; foe exile Craw Wurm; me tokens 0
+Domri, City Smasher; me field Domri, City Smasher + Hill Giant; do [+2]; Hill Giant is 4/4; Hill Giant has Haste
+Domri, City Smasher; me field Domri, City Smasher; do [−3] > Bob; foe life 17
+Gideon's Triumph; foe field Hill Giant; to foe main; attack; wait; rich; do > Bob; foe grave Hill Giant
+Bazaar Trademage; me hand Bazaar Trademage + Shock; do ~ Shock ~ Relic ~ Relic; me hand 0; me grave Shock
+Planebound Accomplice; me field Planebound Accomplice; me hand Domri, City Smasher; do {R} ~ Domri; me field Domri, City Smasher; to end; me grave Domri, City Smasher
+Leonin Bola; me field Leonin Bola + Hill Giant; foe field Craw Wurm; do Equip > Hill; do Hill Giant: > Craw; Craw Wurm tapped; Hill Giant tapped; me field Leonin Bola
+Conversion Chamber; me field Conversion Chamber; foe grave Bonesplitter; do {2} > Bonesplitter; foe exile Bonesplitter; Conversion Chamber counters CHARGE 1; to foe main; to main; rich; do remove a charge; me tokens 1
+Deviant Glee; me field Hill Giant; do > Hill; Hill Giant is 5/4; do {R}; Hill Giant has Trample
+Spiteful Squad; me field Hill Giant; me hand Spiteful Squad + Murder; do Spiteful; Spiteful Squad is 2/2; do Murder > Spiteful ~ Hill; Hill Giant is 5/5
+Argivian Phalanx; poor; me field Plains*3 + Soul Warden*3; do; me field Argivian Phalanx
+Gift of Tusks; foe field Serra Angel; do > Serra; Serra Angel is 3/3; Serra Angel lacks Flying; Serra Angel is Elephant; Serra Angel is green
+Forked-Branch Garami; me field Forked-Branch Garami; me grave Kami of Ancient Law*2; me hand Murder; do Murder > Forked ~ Yes ~ Kami; me hand Kami of Ancient Law
+Burrenton Forge-Tender; me field Burrenton Forge-Tender; me hand Lava Axe; push Lava Axe > Ann; do acrifice ~ Lava; me life 20
+Temporal Aperture; me field Temporal Aperture; me lib Shock*16; do {5}; me lib 31
+Mtenda Griffin; me field Mtenda Griffin; me grave Mtenda Griffin; cannot {W}
+Retributive Wand; me field Retributive Wand; me hand Disenchant; do {3} > Bob; foe life 19; do Disenchant > Retributive ~ Bob; foe life 14
+Suspicious Detonation; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Tezzeret's Touch; me field Gilded Lotus; me hand Tezzeret's Touch + Disenchant; do Tezzeret > Gilded; Gilded Lotus is 5/5; do Disenchant > Gilded; me hand Gilded Lotus
+Assassin's Strike; foe field Hill Giant; foe hand Shock; do > Hill; foe grave Hill Giant; foe grave Shock
+Aether Rift; me field Aether Rift; me hand Hill Giant; to foe main; to main ~ No; me field Hill Giant
+Tactical Officer; me field Tactical Officer + Craw Wurm; attack; Tactical Officer is 3/2; Tactical Officer untapped; foe life 11
+Imaginary Threats; foe field Hill Giant; to foe upkeep; wait; rich; do > Bob; to foe main2; Hill Giant tapped; me life 17; to main; to foe main; Hill Giant tapped
+Summoner's Bane; me hand Summoner's Bane + Hill Giant; push Hill Giant; do Summoner > Hill; me grave Hill Giant; me tokens 1; Illusion Token is 2/2
+Primal Clay; do ~ 2/2; Primal Clay is 2/2; Primal Clay has Flying
+Primal Clay; do ~ 1/6; Primal Clay is 1/6; Primal Clay is Wall; Primal Clay has Defender
+Judge Unworthy; cannot Judge
+Deity of Scars; do; Deity of Scars is 5/5; do {BG}; Deity of Scars is 6/6
+Trophy Hunter; me field Trophy Hunter; foe field Suntail Hawk; do {1}{G} > Suntail; foe grave Suntail Hawk; Trophy Hunter is 3/4
+Primitive Etchings; me field Primitive Etchings; me lib Hill Giant; to foe main; me hand 0; to main; me hand 2
+The End; foe field Hill Giant; foe hand Hill Giant; foe grave Hill Giant; foe lib Hill Giant; do > Hill ~ Hill ~ Hill ~ Hill; foe exile Hill Giant 4; foe hand 1
+Melt Terrain; foe field Forest; do > Forest; foe grave Forest; foe life 18
+Simic Fluxmage; me field Simic Fluxmage + Grizzly Bears; me hand Hill Giant; do Hill Giant; Simic Fluxmage is 2/3; do {1}{U} > Grizzly; Simic Fluxmage is 1/2; Grizzly Bears is 3/3
+Hunt the Hunter; me field Grizzly Bears; foe field Elvish Warrior + Hill Giant; cannot Hunt > Grizzly > Hill; do > Grizzly > Elvish; foe grave Elvish Warrior; Grizzly Bears is 4/4
+Battlefield Medic; me field Battlefield Medic + Hill Giant + Cabal Archon; me hand Shock; do {T} > Hill; do Shock > Hill; Hill Giant damage 0
+Persecute; foe hand Shock*2 + Forest; do > Bob ~ red; foe hand 1; foe grave Shock 2
+Enthralling Hold; me field Icy Manipulator; foe field Hill Giant; cannot Enthralling > Hill; do Icy Manipulator: > Hill; do Enthralling > Hill; me field Hill Giant

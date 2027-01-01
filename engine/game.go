@@ -2107,6 +2107,13 @@ func (g *Game) legalTargets(rc *rctx, a *Ability) (out []Ref) {
 
 // untargetable looks for static abilities that stop something from being targeted.
 func (g *Game) untargetable(r Ref, rc *rctx) bool {
+	if rc.src.K == "c" && r.K == "c" && !slices.Contains([]Zone{Battlefield, StackZone, NoZone}, g.S.Cards[rc.src.I].Zone) {
+		for _, x := range g.def(rc.src.I).Statics { // what a spell says about its own target counts only as it is cast
+			if x.Mode == "CantTarget" && x.P["EffectZone"] == "Stack" && getFilter(x.P["ValidTarget"]).card(g, r.I, rc) {
+				return true
+			}
+		}
+	}
 	return g.anyStatic("CantTarget", func(l *live) bool {
 		if v, ok := l.P["ValidSA"]; ok {
 			x := act{id: rc.src.I, d: g.rcDef(rc), kind: "Activated", by: rc.you}
