@@ -17206,3 +17206,83 @@ Tainted Specter; me field Tainted Specter + Hill Giant; foe hand Shock; do {1}{B
 Horizon Drake; me field Horizon Drake; Horizon Drake has Flying
 Scalding Tongs; me field Scalding Tongs; to foe main; to main ~ Bob; foe life 19
 Scalding Tongs; me field Scalding Tongs; me hand Shock*4; to foe main; to main ~ Bob; foe life 20
+Tizerus Charger; me grave Tizerus Charger + Forest*5; do (escape ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest ~ flying; me field Tizerus Charger; me exile Forest 5; Tizerus Charger has Flying
+Arc Mage; me field Arc Mage; me hand Forest; foe field Soul Warden; do {2}{R} > Soul & Bob; foe grave Soul Warden; foe life 19; me grave Forest
+Lurking Arynx; me field Lurking Arynx + Craw Wurm; foe field Hill Giant; do {2}{G} > Hill; attack ~ Lurking; foe grave Hill Giant
+Lurking Arynx; me field Lurking Arynx; foe field Hill Giant; cannot {2}{G} > Hill
+Squealing Devil; me field Hill Giant; do ~ Hill ~ Yes ~ 3; Hill Giant is 6/3; me field Squealing Devil
+Squealing Devil; poor; me field Mountain*2; do; me grave Squealing Devil
+Woodland Sleuth; me field Hill Giant; me hand Woodland Sleuth + Murder; do Murder > Hill; do Woodland; me hand Hill Giant
+Woodland Sleuth; me grave Hill Giant; do; me hand 0
+Pillar of War; me field Pillar of War; attack; foe life 20
+Pillar of War; me field Pillar of War; me hand Grounded; do Grounded > Pillar; attack; foe life 17
+Spirit Flare; me field Hill Giant; foe field Grizzly Bears; cannot Spirit Flare
+Drifting Djinn; me field Drifting Djinn; to foe main; to main; me grave Drifting Djinn
+Drifting Djinn; me field Drifting Djinn + Island*2; to foe main; to main ~ Yes; me field Drifting Djinn
+Bartel Runeaxe; me field Bartel Runeaxe; me hand Pacifism + Shock; cannot Pacifism > Bartel; do Shock > Bartel; Bartel Runeaxe damage 2
+Prismwake Merrow; me field Ornithopter; do ~ Ornithopter ~ red ~ blue; Ornithopter is red; Ornithopter is Artifact
+Celestus Sanctifier; me field Celestus Sanctifier; me lib Forest + Shock*3; to foe main; to main; me hand 1
+Controlled Instincts; foe field Hill Giant + Serra Angel; me field Icy Manipulator; cannot Controlled > Serra; do > Hill; do Icy Manipulator: > Hill; to foe main; Hill Giant tapped
+Jorubai Murk Lurker; me field Jorubai Murk Lurker + Swamp; Jorubai Murk Lurker is 2/4; do {1}{B} > Jorubai; attack; me life 22
+Flameborn Hellion; do; attack; foe life 15
+Joint Assault; me field Hill Giant; do > Hill; Hill Giant is 5/5
+Joint Assault; me field Hill Giant; me hand Diregraf Escort + Joint Assault; do Diregraf ~ Yes ~ Hill; do Joint > Hill; Hill Giant is 5/5; Diregraf Escort is 3/3
+Llanowar Behemoth; me field Llanowar Behemoth + Hill Giant; do ap ~ Hill; Llanowar Behemoth is 5/5; Hill Giant tapped
+Grixis Sojourners; foe grave Shock; do Cycling ~ Shock ~ Yes; foe exile Shock; me hand 1
+Daring Leap; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Flying; Hill Giant has First Strike
+Berserkers of Blood Ridge; foe field Berserkers of Blood Ridge; to foe main2; me life 16
+Opal Guardian; me field Opal Guardian; foe hand Hill Giant; to foe main; rich; foe do Hill; Opal Guardian is 3/4; Opal Guardian has Flying; to main; Opal Guardian is 3/4
+Wind Shear; me field Serra Angel; do; Serra Angel is 4/4; Serra Angel has Flying
+Phyrexian Gremlins; me field Phyrexian Gremlins; foe field Gilded Lotus; do {T} > Gilded; to foe main; Gilded Lotus tapped; to main ~ Phyrexian; to foe main; Gilded Lotus tapped; to main; to foe main; Gilded Lotus untapped
+Purging Scythe; me field Purging Scythe; foe field Hill Giant + Grizzly Bears; to foe main; to main; foe grave Grizzly Bears; Hill Giant damage 0
+Manticore of the Gauntlet; do ~ Manticore ~ Bob; Manticore of the Gauntlet is 4/3; foe life 17
+Blade-Tribe Berserkers; me field Ornithopter*3; do; Blade-Tribe Berserkers is 6/6; attack; foe life 14
+Blade-Tribe Berserkers; me field Ornithopter*2; do; Blade-Tribe Berserkers is 3/3
+Jade Statue; me field Jade Statue; cannot {2}; to combat; do {2}; Jade Statue is 3/6; to main2; Jade Statue is Artifact
+Tarox Bladewing; me field Tarox Bladewing; me hand Tarox Bladewing; do iscard; Tarox Bladewing is 8/7
+Waterspout Elemental; me field Hill Giant; foe field Craw Wurm; do > Yes; me hand Hill Giant; foe hand Craw Wurm; me field Waterspout Elemental
+Waterspout Elemental; foe field Craw Wurm; do > No; foe field Craw Wurm
+Opal Acrolith; me field Opal Acrolith; foe hand Hill Giant; to foe main; rich; foe do Hill; Opal Acrolith is 2/4; to main; do {0}; Opal Acrolith is Enchantment; attack; foe life 20
+Cinder Seer; me field Cinder Seer; me hand Shock*2 + Forest; do {2}{R} > Bob ~ Shock ~ Shock; foe life 18; me hand 3
+Ral's Staticaster; me field Ral's Staticaster; me hand Shock*2; attack; foe life 17
+Ral's Staticaster; me field Ral's Staticaster + Ral Zarek; me hand Shock*2; attack; foe life 15
+Leeching Bite; me field Hill Giant; foe field Soul Warden; do > Hill > Soul; Hill Giant is 4/4; foe grave Soul Warden
+Leeching Bite; me field Hill Giant; cannot Leeching
+Cultbrand Cinder; foe field Hill Giant; do ~ Hill; Hill Giant is 2/2
+Cultbrand Cinder; do; Cultbrand Cinder is 2/2
+Grotag Siege-Runner; me field Grotag Siege-Runner; foe field Wall of Stone + Hill Giant; cannot {R} > Hill; do {R} > Wall; foe grave Wall of Stone; foe life 18
+Scared Stiff; me field Scared Stiff; Scared Stiff lacks Menace
+Raka Sanctuary; me field Raka Sanctuary + Soul Warden; foe field Hill Giant; to foe main; to main ~ Hill; Hill Giant damage 1
+Raka Sanctuary; me field Raka Sanctuary + Soul Warden + Fugitive Wizard; foe field Hill Giant; to foe main; to main ~ Hill; foe grave Hill Giant
+Blurred Mongoose; me field Blurred Mongoose; me hand Shock; cannot Shock > Blurred
+Wretched Banquet; foe field Hill Giant + Grizzly Bears; me hand Wretched Banquet*2; do Wretched > Hill; foe field Hill Giant; do Wretched > Grizzly; foe grave Grizzly Bears
+Opal Champion; me field Opal Champion; foe hand Hill Giant; to foe main; rich; foe do Hill; Opal Champion is 3/3; Opal Champion has First Strike
+Talara's Bane; foe hand Siege Mastodon + Hill Giant; do > Bob ~ Siege; foe grave Siege Mastodon; me life 25
+Suicidal Charge; me field Suicidal Charge; foe field Soul Warden + Hill Giant; to foe upkeep; wait; do acrifice; foe grave Soul Warden; to foe main2; me life 18
+Fumarole; foe field Hill Giant + Forest; do > Hill > Forest; foe grave Hill Giant; foe grave Forest; me life 17
+Fumarole; foe field Hill Giant; cannot Fumarole
+Bold Defense; me field Hill Giant; do > No; Hill Giant is 4/4; Hill Giant lacks First Strike
+Bold Defense; me field Hill Giant; do > Yes; Hill Giant is 5/5; Hill Giant has First Strike
+Lost Hours; foe hand Shock + Forest; do > Bob ~ Shock; foe hand 1; foe lib 16; to foe main; foe hand Shock 0; to main; to foe main; to main; to foe main; foe hand Shock
+Erg Raiders; me field Erg Raiders; to end; me life 18
+Erg Raiders; me field Erg Raiders; attack; to end; me life 20
+Erg Raiders; do; to end; me life 20
+Vivien's Jaguar; me grave Vivien's Jaguar; cannot {2}{G}
+Vivien's Jaguar; me grave Vivien's Jaguar; me field Vivien Reid; do {2}{G}; me hand Vivien's Jaguar
+Elkin Bottle; me field Elkin Bottle; me lib Shock; do {3}; me exile Shock; to foe main; rich; wait; do Shock > Bob; foe life 18
+Elkin Bottle; me field Elkin Bottle; me lib Shock; do {3}; to foe main; to main; cannot Shock; me exile Shock
+Pinnacle of Rage; foe field Hill Giant; do > Hill & Bob; foe grave Hill Giant; foe life 17
+Hunting Drake; foe field Hill Giant + Serra Angel; do ~ Hill; foe lib 16; foe field Serra Angel
+Laquatus's Disdain; foe grave Smiting Helix; to foe upkeep; to foe main; rich; foe push Smiting > Ann; wait; do Laquatus > Smiting; me life 20; me hand 1
+Ward of Piety; me field Hill Giant; me hand Ward of Piety + Shock; do Ward > Hill; do {1}{W} > Bob; do Shock > Hill; Hill Giant damage 1; foe life 19
+Skulking Ghost; me field Skulking Ghost; me hand Burst of Strength; do Burst > Skulking; me grave Skulking Ghost
+Dinosaur Hunter; me field Dinosaur Hunter; foe field Ancient Brontodon; clash; foe grave Ancient Brontodon
+Juniper Order Advocate; me field Juniper Order Advocate + Grizzly Bears + Hill Giant; Grizzly Bears is 3/3; Hill Giant is 3/3; attack ~ Juniper; Grizzly Bears is 2/2
+Spiraling Duelist; me field Spiraling Duelist + Ornithopter*3; attack ~ Spiraling; foe life 14
+Spiraling Duelist; me field Spiraling Duelist; attack; foe life 17
+King Cheetah; to foe main; wait; rich; do; me field King Cheetah
+Giant Ambush Beetle; foe field Hill Giant; do ~ Hill ~ Yes; attack; foe life 20; foe grave Hill Giant
+Search the City; me hand Search the City + Shock; me lib Shock; do Search; do Shock > Bob ~ Yes ~ Shock; me hand Shock
+Petrahydrox; me field Petrahydrox; me hand Shock; do Shock > Petrahydrox; me hand Petrahydrox
+Deft Dismissal; foe field Hill Giant; cannot Deft > Hill
+Agent of Horizons; me field Agent of Horizons; foe field Hill Giant; do {2}{U}; clash; foe life 17
