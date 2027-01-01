@@ -92,7 +92,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
   $.lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   $.lines.setAttribute('class', 'lines');
   $.table = h('section.table', null,
-    $.chips, $.far, $.middle = h('div.middle', null, $.phases, $.strip = h('div.ask.strip', { hidden: true })), $.me.creatures, $.me.lands,
+    $.chips, $.far, $.middle = h('div.middle', null, $.sky = h('button.sky', { type: 'button', hidden: true, onclick: () => toast($.sky.title) }), $.phases, $.strip = h('div.ask.strip', { hidden: true })), $.me.creatures, $.me.lands,
     h('div.edge.own', null, $.me.bar, $.hand, h('div.piles', null, $.me.command, $.me.library, $.me.grave)), $.lines);
   const full = h('input', { type: 'checkbox', onchange: () => send({ t: 'full', seat: me, on: full.checked }) });
   const artBox = h('input', { type: 'checkbox', checked: setting('art', true), onchange: () => { setSetting('art', artBox.checked); els.forEach(e => { e.def = null; }); if (view) layout(view); } });
@@ -604,9 +604,18 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     $.phases.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', PHASES[i][1].includes(s.phase)));
     $.phases.classList.toggle('mine', s.active === me);
     drawMenu();
-    $.table.classList.toggle('night', s.day === 'night');
-    $.table.classList.toggle('day', s.day === 'day');
+    drawSky(s.day);
     drawLines();
+  }
+
+  /** Shows whether it is day or night, if the game keeps track of it. */
+  function drawSky(day) {
+    $.table.classList.toggle('night', day === 'night');
+    $.table.classList.toggle('day', day === 'day');
+    $.sky.hidden = !day;
+    if (!day) return;
+    $.sky.replaceChildren(h('i', { 'aria-hidden': 'true' }, day === 'night' ? '☾' : '☀'), h('span', null, day === 'night' ? 'Night' : 'Day'));
+    $.sky.title = day === 'night' ? 'It is night. It becomes day next turn if the player whose turn it is casts two or more spells during it.' : 'It is day. It becomes night next turn if the player whose turn it is casts no spells during it.';
   }
 
   /** Lets a row scroll if its cards do not fit, keeping it where it was. */
@@ -765,6 +774,12 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
           const c = v.state.cards[e.cards?.[i]?.i]; // which may be another card by now
           await announce(printed(face(def), c?.def === def ? c.art : ''), pause);
         }
+      } else if (e.m === 'Day') {
+        if (events.slice(0, i).some(x => x.m === 'Turn')) await pause(450); // whose turn it is can be read first
+        drawSky(e.text);
+        if (!calm()) $.sky.animate({ scale: [1, 1.5, 1] }, { duration: beat(600), easing: 'ease-out' });
+        banner(e.text === 'night' ? '☾ Night falls' : '☀ It is day');
+        await pause(700);
       } else if (e.m === 'Left') {
         banner(e.text);
         await pause(700);

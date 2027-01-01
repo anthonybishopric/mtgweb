@@ -8,6 +8,7 @@
 //	make e2e ARGS=commander     a draft of the Commander cube, then one game
 //	make e2e ARGS="-phone commander"
 //	make e2e ARGS=constructed   an imported Commander deck: fixing it, and a game against a precon
+//	make e2e ARGS=sky           werewolves, until night falls
 //	make e2e ARGS=people        a game against somebody who does not show up
 //	make e2e ARGS=pod           a draft with three others and its tournament; "-cube pod" for a cube
 //	make e2e ARGS=long          two people get ready for a longplay draft, close it, and draft in turns
@@ -1172,6 +1173,43 @@ func sixty() {
 	fmt.Println("played a deck of 60 cards")
 }
 
+// sky plays werewolves until night has fallen, and looks at how the page tells.
+func sky() {
+	click("60-card constructed")
+	at("/sixty", `document.querySelector('.past button')`)
+	click("Import a deck")
+	wait(`document.querySelector('#list')`)
+	js(`document.querySelector('#list').value="4 Tavern Ruffian\n4 Village Watch\n4 Harvesttide Infiltrator\n4 Spellrune Painter\n4 Fearful Villager\n4 Weaver of Blossoms\n24 Mountain\n12 Forest"`)
+	click("Import")
+	wait(`document.querySelector('.brew select')`)
+	click("Play")
+	at("/game/", `document.querySelector('.prompt')`)
+	day := false
+	for range 1500 {
+		// by day, doing nothing makes it night
+		if t := js(`document.querySelector('.table.day')&&!document.querySelector('dialog[open]')&&/^Your main/.test(document.querySelector('.prompt').textContent)?([...document.querySelectorAll('.ask .main')].at(-1)?.click(),'passed'):` + move); strings.HasPrefix(t, "OVER") {
+			fail("the game was over before night fell")
+		}
+		if !day && js(`!!document.querySelector('.banner')&&/day/.test(document.querySelector('.banner').textContent)`) == "true" {
+			day = true
+			shot("sky-day-banner")
+		}
+		if js(`!!document.querySelector('.banner')&&/Night/.test(document.querySelector('.banner').textContent)`) == "true" {
+			shot("sky-night-banner")
+			break
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	wait(`document.querySelector('.table.night .sky:not([hidden])')?.textContent.includes('Night')`)
+	wait(`[...document.querySelectorAll('.log li')].some(x=>x.textContent==='It becomes day')&&[...document.querySelectorAll('.log li')].some(x=>/^It becomes night: .* no spells$/.test(x.textContent))`)
+	time.Sleep(1200 * time.Millisecond)
+	shot("sky-night")
+	js(`document.querySelector('.sky').click()`)
+	wait(`/two or more spells/.test(document.querySelector('#toast.on')?.textContent)`)
+	shot("sky-why")
+	fmt.Println("night fell")
+}
+
 // wide looks at a table with more on it than fits.
 func wide() {
 	js(`window.unwiden=(()=>{const p=JSON.parse;JSON.parse=(...a)=>{const r=p(...a);const s=r?.view?.state;if(s&&!r.ai){const me=r.view.you,c=s.cards.find(c=>c.def&&c.own===me&&c.zone===6||c.def&&c.own===me);for(let i=0;i<24;i++){const id=s.cards.length;s.cards.push({...c,id,zone:3,ctl:me,tok:true,tap:i%3===0});s.field.push(id);r.view.now[id]={types:['Creature'],p:2,t:2,kw:[]}}}return r};return()=>{JSON.parse=p}})()`)
@@ -1727,6 +1765,8 @@ func main() {
 		constructed()
 	case "sixty":
 		sixty()
+	case "sky":
+		sky()
 	case "people":
 		people(addr)
 	case "watch":

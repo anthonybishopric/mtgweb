@@ -69,7 +69,14 @@ export function lines(events, v) {
     Regenerated: e => `${name(e.c)} regenerates`, Reveal: e => `${who(e.p)} shows ${list((e.defs || []).map(d => face(d)?.name))}`,
     RoomEntered: e => `${who(e.p)} enters ${e.text}`, DungeonCompleted: e => `${who(e.p)} completes a dungeon`,
     Shuffled: e => `${who(e.p)} shuffles`,
+    Day: e => (e.text === 'night' ? 'It becomes night' : 'It becomes day') + why(e),
   };
+  /** Why it became day or night, if that was for the spells of the turn before and not for a card. */
+  function why(e) {
+    const turn = events.findLast(x => x.m === 'Turn' && x.seq < e.seq);
+    if (!turn || events.some(x => x.seq > turn.seq && x.seq < e.seq && ['SpellCast', 'Ability', 'Trigger', 'LandPlayed'].includes(x.m))) return '';
+    return e.text === 'night' ? ': last turn’s player cast no spells' : ': last turn’s player cast two or more spells';
+  }
   // These are told together when several follow one another.
   const GROUP = {
     ChangesZone: moved,
