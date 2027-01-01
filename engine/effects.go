@@ -1168,6 +1168,11 @@ func init() {
 			if it == nil { // countered by now, but what it was is known
 				it = g.left(r)
 			}
+			if it == nil && r.K == "c" { // "the spell countered this way"
+				if i := slices.IndexFunc(g.S.Gone, func(x Item) bool { return x.Src.K == "c" && x.Src.I == r.I }); i >= 0 {
+					it = &g.S.Gone[i]
+				}
+			}
 			if a.P["Defined"] == "Parent" { // the spell copies itself as it resolves
 				x := *rc.it
 				it = &x
