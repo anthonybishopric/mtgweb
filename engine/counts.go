@@ -581,7 +581,8 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 				c, x := &g.S.Cards[i], *rc
 				on := func(a *Ref) bool { return a != nil && a.K == r.K && a.I == r.I && (a.Z == r.Z || a.Z == r.Z-1) }
 				x.last = c.Last != nil && on(c.Last.Att)
-				if (x.last || c.Zone == Battlefield && on(c.Att)) && fl.card(g, i, &x) {
+				was := g.lastOf(r)
+				if (x.last || c.Zone == Battlefield && (on(c.Att) || was != nil && slices.Contains(was.Worn, g.ref(i)))) && fl.card(g, i, &x) {
 					n++
 				}
 			}

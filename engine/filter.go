@@ -306,6 +306,9 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		return in("Targeted")
 	case "Attached":
 		return func(g *Game, id int, rc *rctx) bool {
+			if l := g.lastOf(rc.src); l != nil && slices.Contains(l.Worn, g.ref(id)) { // as it was
+				return true
+			}
 			at := g.S.Cards[id].Att
 			return at != nil && at.K == "c" && at.I == rc.src.I
 		}, nil

@@ -1295,7 +1295,13 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 // asItIs is what will be known about a permanent after it has left.
 func (g *Game) asItIs(id int) *Last {
 	c := &g.S.Cards[id]
-	return &Last{Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark, Mutated: c.Mutated}
+	var worn []Ref
+	for _, x := range g.S.Field {
+		if a := g.S.Cards[x].Att; a != nil && a.K == "c" && a.I == id {
+			worn = append(worn, g.ref(x))
+		}
+	}
+	return &Last{Worn: worn, Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark, Mutated: c.Mutated}
 }
 
 // putAll moves permanents at the same moment, so they see each other leave.

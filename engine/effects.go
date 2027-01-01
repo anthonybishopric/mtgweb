@@ -1466,14 +1466,25 @@ func init() {
 	api("Attach", "Curse Object:who Optional:optional Choices:valid ChoiceTitle:text RememberAttached:text", func(g *Game, rc *rctx, a *Ability) {
 		objs := g.defined(rc, a.P.or("Object", "Self"))
 		var to []Ref
-		if f, ok := a.P["Choices"]; ok {
+		asked := false
+		if f, ok := a.P["Choices"]; ok && !a.P.has("Object") { // these are what is attached
+			if to = g.subjects(rc, a, "Self"); len(to) == 0 {
+				return
+			}
+			ids := slices.DeleteFunc(slices.Clone(g.matching(rc, f, Battlefield)), func(id int) bool { return g.cantAttach(g.ref(id), to[0]) })
+			asked = a.P.is("Optional")
+			if len(ids) > 0 {
+				ids = g.chooseCards(rc.you, ids, ternary(asked, 0, 1), 1, "target", g.name(rc.src.I)+": attach what to "+g.name(to[0].I)+"?", false)
+			}
+			objs = g.refs(ids)
+		} else if ok {
 			if ids := g.matching(rc, f, Battlefield); len(ids) > 0 {
 				to = g.refs(g.chooseCards(rc.you, ids, 1, 1, "target", g.name(rc.src.I)+": attach to", a.P.has("Curse")))
 			}
 		} else {
 			to = g.subjects(rc, a, "Self")
 		}
-		if len(to) == 0 || to[0].K == "c" && !g.onField(to[0]) || a.Def != nil && !a.P.is("AsCast") && len(objs) == 1 && g.cantAttach(objs[0], to[0]) || !g.optional(rc, a, rc.you) {
+		if len(to) == 0 || to[0].K == "c" && !g.onField(to[0]) || a.Def != nil && !a.P.is("AsCast") && len(objs) == 1 && g.cantAttach(objs[0], to[0]) || !asked && !g.optional(rc, a, rc.you) {
 			return
 		}
 		for _, o := range objs {

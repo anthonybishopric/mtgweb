@@ -165,6 +165,7 @@ type Last struct {
 	Cast     *Cast          `json:"cast,omitempty"`
 	X        int            `json:"x,omitempty"`
 	Mark     string         `json:"mark,omitempty"`
+	Worn     []Ref          `json:"worn,omitempty"` // what was attached to it
 }
 
 // Held is mana in a pool that may be spent only on some things.

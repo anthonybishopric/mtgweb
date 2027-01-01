@@ -6089,3 +6089,90 @@ Clear the Land; me lib Forest*2; foe lib Island*3; do; me field Forest 2; foe fi
 Gate to the Aether; me field Gate to the Aether; foe lib Hill Giant*2; to foe upkeep; to foe draw ~ Yes ~ Hill; foe field Hill Giant; me field Hill Giant 0
 Guild Feud; me field Guild Feud; me lib Serra Angel; foe lib Hill Giant*2; to foe upkeep; to foe main; to upkeep ~ Hill ~ Serra; to draw ~ Hill ~ Serra; foe grave Hill Giant; me field Serra Angel; Serra Angel damage 3
 Vaevictis Asmadi, the Dire; me field Vaevictis Asmadi, the Dire + Sol Ring; foe field Mind Stone; me lib Forest; foe lib Island; attack ~ Sol ~ Mind; me grave Sol Ring; foe grave Mind Stone; me field Forest; foe field Island; me field Island 0
+Narset, Enlightened Exile; me field Narset, Enlightened Exile; foe grave Shock; attack ~ Shock ~ Shock ~ Bob; foe life 14; foe exile Shock
+Mobilizer Mech; me field Mobilizer Mech + Hill Giant + Aerial Surveyor; do Mobilizer Mech: ~ Hill ~ Aerial; Aerial Surveyor is Creature; Mobilizer Mech is Creature
+Winternight Stories; me lib Plains*5; do ~ Plains ~ Plains; me hand 1; me grave Plains 2
+Winternight Stories; me lib Hill Giant + Plains*2; do ~ Hill; me hand 2; me grave Hill Giant
+Praetor's Counsel; me grave Shock*9; do; me hand 9; me exile Praetor's Counsel; to end; pass; to upkeep; me hand 9
+The Watcher in the Water; do; The Watcher in the Water tapped; The Watcher in the Water counters STUN 9; to foe upkeep; to upkeep; to main; The Watcher in the Water counters STUN 8
+Hindering Light; me field Hill Giant; me hand Hindering Light; foe hand Shock; to foe main; rich; foe push Shock > Hill; wait; do Hindering Light > Shock; foe grave Shock; me hand 1; Hill Giant damage 0
+Summons of Saruman; me lib Lava Axe; do > 5 ~ Lava ~ Bob; me tokens 1; Orc Army Token is 5/5; foe life 15
+Rush of Dread; foe field Hill Giant*3; foe hand Shock*3; do > sacrifices & discards & loses > Bob > Bob > Bob; foe field Hill Giant 1; foe hand 1; foe life 10
+Into the Story; poor; foe grave Shock*7; me field Island*4; do; me hand 4
+Into the Story; poor; foe grave Shock*6; me field Island*4; cannot Into
+Djeru and Hazoret; me field Djeru and Hazoret; me lib Isamaru, Hound of Konda; Djeru and Hazoret has Haste; attack ~ Isamaru; rich; do Isamaru; me field Isamaru, Hound of Konda
+Grimoire of the Dead; me field Grimoire of the Dead; me hand Shock; do Grimoire of the Dead:; Grimoire of the Dead counters STUDY 1; me grave Shock
+Leyline of Resonance; me field Leyline of Resonance + Hill Giant; me hand Giant Growth; do Giant Growth > Hill; Hill Giant is 9/9
+Celestial Colonnade; me field Celestial Colonnade; do Celestial Colonnade: {3}; Celestial Colonnade is 4/4; attack; foe life 16; Celestial Colonnade untapped
+Karoo; me field Plains; do ~ Yes ~ Plains; me field Karoo; me hand 1
+Karoo; do; me grave Karoo
+Agent of the Shadow Thieves; me field Agent of the Shadow Thieves; me commander Isamaru, Hound of Konda; do Isamaru; to foe upkeep; to upkeep; to main; attack; Isamaru, Hound of Konda is 3/3; Isamaru, Hound of Konda has Indestructible
+Anikthea, Hand of Erebos; me grave Glorious Anthem; do ~ Glorious; me tokens 1; me exile Glorious Anthem; Glorious Anthem is Zombie
+Skinrender; foe field Hill Giant; do ~ Hill; foe grave Hill Giant
+Skinrender; do ~ Skinrender; me grave Skinrender
+Progenitor Mimic; me field Hill Giant; do ~ Yes ~ Hill; Progenitor Mimic is 3/3; to foe upkeep; to upkeep; to main; me tokens 1; to foe upkeep; to upkeep; to main; me tokens 2
+Sunderflock; poor; me field Air Elemental + Island*2; foe field Hill Giant; cannot Sunderflock
+Sunderflock; poor; me field Air Elemental + Island*4; foe field Hill Giant; do; foe hand 1; me field Air Elemental
+Riddlesmith; me field Riddlesmith; me hand Sol Ring; do Sol Ring ~ Yes; me hand 0; me grave Darksteel Relic
+Najeela, the Blade-Blossom; me field Najeela, the Blade-Blossom; attack ~ Yes; me tokens 1; foe life 16
+Pest Rescuer; me field Pest Rescuer; me hand Revitalize; do Revitalize; me life 24; to foe upkeep; to foe main; me tokens 1; to upkeep; to main; me tokens 1
+Hope Estheim; me field Hope Estheim; attack; me life 22; to end; pass; foe lib 13
+Glamdring; me field Glamdring + Hill Giant; me grave Opt*2; me hand Lava Axe; do Equip > Hill; Hill Giant is 5/3; attack ~ Lava ~ Bob; foe life 10
+Phyrexian Revoker; foe field Sol Ring; me field Mind Stone; do ~ Mind Stone; cannot Mind Stone
+Endless Sands; me field Endless Sands + Serra Angel; do Endless Sands: {2} > Serra; me exile Serra Angel; to foe upkeep; to upkeep; to main; rich; do Endless Sands: {4}; me field Serra Angel
+Change of Fortune; me hand Change of Fortune + Shock*3; do Change of Fortune; me hand 3; me grave Shock 3
+Magebane Lizard; me field Magebane Lizard; me hand Shock*2; do Shock > Bob; me life 19; do Shock > Bob; me life 17
+Ruinous Intrusion; me field Grizzly Bears; foe field Mind Stone; do > Mind > Grizzly; Grizzly Bears is 4/4; foe exile Mind Stone
+Nicanzil, Current Conductor; me field Nicanzil, Current Conductor; me lib Forest; me hand Jadelight Ranger; do Jadelight Ranger ~ Forest; me field Forest
+Tomb Tyrant; me field Tomb Tyrant + Walking Corpse; me grave Walking Corpse*3; Walking Corpse is 3/3; do Tomb Tyrant: ~ Walking; me field Walking Corpse; me grave Walking Corpse 3
+Tomb Tyrant; me field Tomb Tyrant + Walking Corpse; me grave Walking Corpse*2; cannot Tomb
+Vial Smasher the Fierce; me field Vial Smasher the Fierce; me hand Hill Giant*2; do Hill Giant; foe life 16; do Hill Giant; foe life 16
+Thopter Assembly; me field Thopter Assembly; to foe upkeep; to upkeep; to draw; me tokens 5; me hand 2
+Lantern of Insight; me field Lantern of Insight; do Lantern of Insight: > Bob; me grave Lantern of Insight
+Hellrider; me field Hellrider + Hill Giant; attack; foe life 12
+Ramirez DePietro, Pillager; me field Ramirez DePietro, Pillager; foe lib Hill Giant; attack; rich; do Hill Giant; me field Hill Giant
+Ramirez DePietro, Pillager; do; me life 18; me tokens 2
+The Infamous Cruelclaw; me field The Infamous Cruelclaw; me hand Shock; me lib Hill Giant + Plains; attack ~ Hill ~ Shock; me field Hill Giant; me grave Shock; me exile Plains
+Agent Venom; me field Agent Venom + Hill Giant; me hand Murder; do Murder > Hill; me hand 1; me life 19
+Cast Out; foe field Hill Giant; do ~ Hill; foe exile Hill Giant
+Cast Out; do Cycling; me hand 1
+Spellshock; me field Spellshock; me hand Shock; do Shock > Bob; me life 18
+Troyan, Gutsy Explorer; poor; me field Troyan, Gutsy Explorer; me hand Grizzly Bears; cannot Grizzly
+Ivory Tower; me field Ivory Tower; me hand Shock*6; to foe upkeep; to upkeep; to draw; me life 22
+Liesa, Shroud of Dusk; me commander Liesa, Shroud of Dusk; me hand Murder; do Liesa; me life 20; do Murder > Liesa ~ Yes; me life 18; do Liesa; me life 16
+Thieving Amalgam; me field Thieving Amalgam; to foe upkeep; to foe draw; me field Darksteel Relic
+Kangee, Sky Warden; me field Kangee, Sky Warden + Storm Crow; attack; foe life 12
+Cavalier of Night; me field Hill Giant; foe field Serra Angel; do ~ Yes ~ Hill ~ Serra; foe grave Serra Angel
+Cavalier of Night; me field Cavalier of Night; me grave Grizzly Bears + Hill Giant; me hand Murder; do Murder > Cavalier ~ Grizzly; me field Grizzly Bears
+Summon: Kujata; foe field Hill Giant; do ~ Hill; foe grave Hill Giant; attack; foe life 13
+Tishana, Voice of Thunder; me hand Tishana, Voice of Thunder + Shock*3; me field Hill Giant; do Tishana; me hand 5; Tishana, Voice of Thunder is 5/5
+Mocking Doppelganger; foe field Hill Giant; do ~ Yes ~ Hill; Mocking Doppelganger is 3/3
+Armadillo Cloak; me field Hill Giant; do > Hill; attack; foe life 15; me life 25
+Chain Lightning; do > Bob ~ Yes; foe life 17
+G'raha Tia, Scion Reborn; me field G'raha Tia, Scion Reborn; me hand Lava Axe*2; do Lava Axe > Bob ~ Yes; me life 15; me tokens 1; Hero Token is 6/6; do Lava Axe > Bob; me life 15
+Alpha Deathclaw; foe field Forest*2; do ~ Forest; foe grave Forest; do Alpha Deathclaw: ~ Forest; foe grave Forest 2; Alpha Deathclaw is 10/10
+Abstruse Archaic; me field Abstruse Archaic + Triskelion; me hand Triskelion; do Triskelion; push Triskelion: > Bob; do Abstruse Archaic: > Triskelion ~ Bob; foe life 18
+Vastwood Hydra; me field Hill Giant; me hand Vastwood Hydra + Murder; do Vastwood Hydra > 3; Vastwood Hydra is 3/3; do Murder > Vastwood ~ Yes ~ Hill ~ 3; Hill Giant is 6/6
+Raul, Trouble Shooter; me field Raul, Trouble Shooter; me lib Grizzly Bears*2; do Raul, Trouble Shooter:; do Grizzly Bears; me field Grizzly Bears; foe grave Darksteel Relic
+Introduction to Annihilation; foe field Hill Giant; do > Hill; foe exile Hill Giant; foe hand 1
+Slimefoot, the Stowaway; me field Slimefoot, the Stowaway; me hand Shock; do Slimefoot, the Stowaway:; me tokens 1; do Shock > Saproling; foe life 19; me life 21
+Hollowhenge Overlord; me field Hollowhenge Overlord; to foe upkeep; to upkeep; to main; me tokens 1; to foe upkeep; to upkeep; to main; me tokens 3
+Roar of Resistance; me field Roar of Resistance; me hand Raise the Alarm; do Raise the Alarm; Soldier Token has Haste; attack ~ Yes; foe life 14
+Gornog, the Red Reaper; me field Gornog, the Red Reaper; foe field Hill Giant; clash ~ Hill; foe life 17; Hill Giant is Coward
+Qasali Slingers; foe field Sol Ring; do ~ Sol ~ Yes; foe grave Sol Ring
+Aether Refinery; me field Aether Refinery; do Aether Refinery: ~ Yes ~ 2; me tokens 1; Aetherborn Token is 2/2
+Yuffie, Materia Hunter; foe field Bonesplitter; do ~ Bonesplitter ~ Yes ~ Bonesplitter; me field Bonesplitter; Yuffie, Materia Hunter is 5/3
+Verdant Force; me field Verdant Force; to foe upkeep; to foe main; me tokens 1; to upkeep; to main; me tokens 2
+Silumgar, the Drifting Death; me field Silumgar, the Drifting Death; foe field Hill Giant; attack; Hill Giant is 2/2; foe life 17
+Barbed Servitor; me hand Barbed Servitor + Lightning Bolt; do Barbed Servitor; Barbed Servitor has Menace; do Lightning Bolt > Barbed ~ Bob; foe life 17; me field Barbed Servitor
+Strength-Testing Hammer; me field Strength-Testing Hammer + Hill Giant; do Equip > Hill; attack; me hand 1
+Verge Rangers; me field Verge Rangers; foe field Forest; me lib Plains; do Plains; me field Plains
+Verge Rangers; me field Verge Rangers; me lib Plains; cannot Plains
+Nahiri, Heir of the Ancients; me field Nahiri, Heir of the Ancients + Bonesplitter; do Kor ~ Bonesplitter; Kor Warrior Token is 3/1
+Nahiri, the Lithomancer; me field Nahiri, the Lithomancer + Bonesplitter; do Kor ~ Bonesplitter; Kor Soldier Token is 3/1
+Resolute Strike; me field Elvish Warrior + Bonesplitter; do > Elvish ~ Bonesplitter; Elvish Warrior is 6/5
+Unexpected Request; me field Bonesplitter; foe field Hill Giant; do > Hill ~ Bonesplitter; me field Hill Giant; Hill Giant is 5/3; to foe main; foe field Hill Giant; Hill Giant is 3/3
+Reckless Crew; me field Bonesplitter*2; do ~ Bonesplitter ~ Bonesplitter; me tokens 2
+Zack Fair; me field Bonesplitter + Hill Giant; do Zack Fair; do Equip > Zack; Zack Fair is 3/2; do Zack Fair: > Hill ~ Bonesplitter; Hill Giant is 6/4; Hill Giant has Indestructible
+Winter Soldier, Icy Assassin; me grave Winter Soldier, Icy Assassin; me field Bonesplitter; do Winter Soldier, Icy Assassin: ~ Bonesplitter; me field Winter Soldier, Icy Assassin; attack
+Gilgamesh, Master-at-Arms; me lib Bonesplitter; do ~ Bonesplitter ~ Gilgamesh; me field Bonesplitter
