@@ -26,7 +26,8 @@ type Chars struct {
 	Types  []string `json:"types,omitempty"`
 	Colors uint8    `json:"col,omitempty"`
 	KW     KW       `json:"kw,omitempty"`
-	Never  KW       `json:"-"`              // keywords it can't have, whatever would give them
+	Never  KW       `json:"-"` // keywords it can't have, whatever would give them
+	swaps  int      // how often power and toughness are switched
 	Text   []string `json:"text,omitempty"` // protection, landwalk
 	Def    string   `json:"def,omitempty"`
 	Name   string   `json:"name,omitempty"` // in place of its own
@@ -442,7 +443,7 @@ func (g *Game) recompute() {
 		}
 	}
 	for _, id := range s.Field {
-		if c := &g.ch[id]; c.Has(Swapped) {
+		if c := &g.ch[id]; c.swaps%2 == 1 {
 			c.P, c.T = c.T, c.P
 		}
 	}
@@ -766,6 +767,9 @@ func (g *Game) changeAbilities(x *change) {
 		if lose {
 			c.NoAbil, c.KW, c.Text = true, 0, nil
 			c.Extra = slices.DeleteFunc(slices.Clone(c.Extra), func(e Grant) bool { return !strings.HasPrefix(e.Def, "kw:Basic ") })
+		}
+		if kw&Swapped != 0 {
+			c.swaps++
 		}
 		c.Never |= never
 		c.KW = (c.KW&^loseKW | kw) &^ c.Never

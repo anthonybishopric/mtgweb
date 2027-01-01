@@ -526,6 +526,9 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 			}
 			n := 1
 			v := l.P.or("Amount", "1")
+			if perCard(v) {
+				rc.def, rc.src = g.rcDef(&l.rc), g.ref(id)
+			}
 			if !lower || v != "Undaunted" {
 				n = g.amount(&rc, v)
 			}
