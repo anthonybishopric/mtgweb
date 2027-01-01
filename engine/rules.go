@@ -1425,7 +1425,7 @@ func (g *Game) asItIs(id int) *Last {
 			worn = append(worn, g.ref(x))
 		}
 	}
-	return &Last{Worn: worn, Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark, Down: c.Down, Mutated: c.Mutated}
+	return &Last{Worn: worn, Ctrl: c.Ctrl, Chars: *g.Chars(id), Counters: c.Counters, Tapped: c.Tapped, Att: c.Att, Z: c.Z, Notes: c.Notes, Cast: c.Cast, X: c.X, Mark: c.Mark, Down: c.Down, Did: c.Did, Mutated: c.Mutated}
 }
 
 // putAll moves permanents at the same moment, so they see each other leave.
@@ -1735,7 +1735,7 @@ func costText(s string) string {
 		switch {
 		case p == "T" || p == "Q":
 			mana += ternary(mana == "", "{", ", {") + p + "}"
-		case p == "Mandatory":
+		case p == "Mandatory", strings.HasPrefix(p, "XMin"):
 		case p == "Untap":
 			mana += ternary(mana == "", "{Q}", ", {Q}")
 		case verb == "" && !called:

@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -628,10 +629,14 @@ func (c Cost) withX(x int) Cost {
 		if c.Parts[i].N == "X" {
 			c.Parts[i].N = strconv.Itoa(x)
 		}
+		c.Parts[i].Filter = worthX.ReplaceAllString(c.Parts[i].Filter, "cmcEQ"+strconv.Itoa(x))
 	}
 	return c
 }
 
+// worthX is in a cost such as "discard a card with mana value X".
+var worthX = regexp.MustCompile(`\bcmcEQX\b`)
+
 func (c Cost) hasX(d *CardDef) bool {
-	return c.Mana.X > 0 || d.payX() && slices.ContainsFunc(c.Parts, func(p CostPart) bool { return p.N == "X" })
+	return c.Mana.X > 0 || d.payX() && slices.ContainsFunc(c.Parts, func(p CostPart) bool { return p.N == "X" || worthX.MatchString(p.Filter) })
 }

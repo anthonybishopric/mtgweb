@@ -166,6 +166,7 @@ type Last struct {
 	X        int            `json:"x,omitempty"`
 	Mark     string         `json:"mark,omitempty"`
 	Down     int            `json:"down,omitempty"`
+	Did      uint16         `json:"did,omitempty"`
 	Worn     []Ref          `json:"worn,omitempty"` // what was attached to it
 }
 

@@ -366,11 +366,11 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 			return len(has) > 0
 		})
 	case "attackedThisTurn":
-		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidAttack != 0 })
+		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.did(rc)&DidAttack != 0 })
 	case "blockedThisTurn":
-		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidBlock != 0 })
+		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.did(rc)&DidBlock != 0 })
 	case "wasDealtDamageThisTurn":
-		return card(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&WasDamaged != 0 })
+		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.did(rc)&WasDamaged != 0 })
 	case "attackingYou":
 		return func(g *Game, id int, rc *rctx) bool {
 			a := g.attackOf(id)
@@ -630,4 +630,12 @@ func ForgetFilters() {
 	numberCache.Clear()
 	whoCache.Clear()
 	actCache.Clear()
+}
+
+// did is what happened to a card this turn, or had happened when it left the battlefield.
+func (c *Card) did(rc *rctx) uint16 {
+	if rc.last && c.Last != nil {
+		return c.Last.Did
+	}
+	return c.Did
 }

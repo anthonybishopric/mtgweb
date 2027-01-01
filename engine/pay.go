@@ -1375,6 +1375,10 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 		if part.N == "Any" || part.N == "X" && g.rcDef(rc).payX() {
 			continue // it will be chosen
 		}
+		if g.rcDef(rc).payX() { // so will this
+			part.Filter = strings.ReplaceAll(part.Filter, "+cmcEQX", "")
+			part.Filter = strings.ReplaceAll(part.Filter, ".cmcEQX", "")
+		}
 		n := g.amount(rc, part.N)
 		switch part.Kind {
 		case "PayLife":
@@ -1804,9 +1808,13 @@ func (g *Game) playerCounters(p int, kind string, n int) {
 func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool, all func(Cost, int) Cost) int {
 	srcs := g.manaSources(p, ternary(cost.Tap, src.I, -1), sp)
 	var opts []Option
+	given := slices.ContainsFunc(cost.Parts, func(p CostPart) bool { return worthX.MatchString(p.Filter) }) // what is given up says which X there can be
 	for x := 0; x <= 60; x++ {
 		c := all(cost.withX(x), x)
 		if !g.canPayParts(p, src.I, c) {
+			if given && x < 20 {
+				continue
+			}
 			break
 		}
 		if m := g.convert(p, g.withWater(c), sp); !c.free() && len(g.affordable(p, m, g.sparing(p, src.I, c, m, srcs))) == 0 {
@@ -1818,7 +1826,7 @@ func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool, all fu
 		if x >= cost.Least {
 			opts = append(opts, Option{Label: fmt.Sprint(x), N: x})
 		}
-		if x > 0 && cost.Mana.X == 0 && !slices.ContainsFunc(cost.Parts, func(c CostPart) bool { return c.N == "X" }) {
+		if x > 0 && cost.Mana.X == 0 && !given && !slices.ContainsFunc(cost.Parts, func(c CostPart) bool { return c.N == "X" }) {
 			break
 		}
 	}
