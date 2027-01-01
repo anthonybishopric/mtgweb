@@ -172,9 +172,20 @@ func init() {
 		g.phaseOut(ids)
 	})
 	api("ChooseSource", "Choices:valid RememberChosen", func(g *Game, rc *rctx, a *Ability) {
-		ids := slices.Concat(g.matching(rc, strings.TrimSuffix(a.P.or("Choices", "Card"), ",Emblem"), Battlefield), g.matching(rc, strings.TrimSuffix(a.P.or("Choices", "Card"), ",Emblem"), StackZone))
-		if len(ids) > 0 {
-			got := g.refs(g.chooseCards(rc.you, ids, 1, 1, "card", g.name(rc.src.I)+": choose a source of damage", true))
+		f := strings.TrimSuffix(a.P.or("Choices", "Card"), ",Emblem")
+		rs := g.refs(slices.Concat(g.matching(rc, f, Battlefield), g.matching(rc, f, StackZone)))
+		for i := range g.S.Stack { // and what an ability came from, wherever that is now
+			r := g.S.Stack[i].Src
+			if r.K != "c" || slices.Contains(rs, r) {
+				continue
+			}
+			as := *rc
+			if as.last = g.lastOf(r) != nil; (as.last || g.S.Cards[r.I].Z == r.Z) && getFilter(f).card(g, r.I, &as) {
+				rs = append(rs, r)
+			}
+		}
+		if len(rs) > 0 {
+			got := g.chooseRef(Decision{Player: rc.you, Why: "card", Prompt: g.name(rc.src.I) + ": choose a source of damage", Min: 1, Max: 1, Harm: true}, rs)
 			g.note(rc.src).Cards = got
 			if a.P.is("RememberChosen") {
 				g.remember(rc, got...)

@@ -10976,3 +10976,109 @@ Titanium Man; me field Titanium Man; attack ~ 1 damage ~ Bob; foe life 16
 Titanium Man; me field Titanium Man; attack ~ flying; Titanium Man has Flying; foe life 17
 Boreal Griffin; me field Boreal Griffin + Snow-Covered Forest; do {S}; Boreal Griffin has First Strike
 Mindblaze; me hand Mindblaze + Shock; foe lib Shock*3; do Mindblaze > Bob ~ Shock ~ 3; foe life 12
+Vile Deacon; me field Vile Deacon + Cabal Slaver; attack; foe life 14
+Benthic Criminologists; me field Sol Ring; do ~ Yes ~ Sol Ring; me hand 1; me grave Sol Ring
+Mercurial Geists; me field Mercurial Geists; me hand Shock; do Shock > Bob; Mercurial Geists is 4/3
+Claim of Erebos; me field Hill Giant; do > Hill Giant; do Hill Giant: > Bob; foe life 18
+Snow Fortress; me field Snow Fortress; do +1/+0; do +0/+1; Snow Fortress is 1/5
+Builder's Bane; foe field Sol Ring*2; do > 2 > Sol Ring & Sol Ring; foe grave Sol Ring 2; foe life 18; me life 20
+Seraph of New Capenna; me field Seraph of New Capenna; do {4}; Seraph of New Capenna is 3/3
+Sanctuary Raptor; me field Sanctuary Raptor; me hand Take Up Arms; do Take; attack; foe life 16; Sanctuary Raptor has First Strike
+Sanctuary Raptor; me field Sanctuary Raptor; attack; foe life 18
+Zahid, Djinn of the Lamp; poor; me field Forest*2 + Island*2 + Cultist's Staff; do (; me field Zahid, Djinn of the Lamp; Cultist's Staff tapped
+Redcap Melee; me field Forest; foe field Siege Mastodon; do > Siege; Siege Mastodon damage 4; me grave Forest
+Redcap Melee; me field Forest; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant; me field Forest
+Griffin Rider; me field Griffin Rider; Griffin Rider is 1/1
+Griffin Rider; me field Griffin Rider + Wanted Griffin; Griffin Rider is 4/4; Griffin Rider has Flying
+Flare; do > Bob; foe life 19; me hand 0; to foe upkeep; wait; me hand 1
+Armed Response; me field Hill Giant + Cultist's Staff; cannot Armed > Hill Giant
+Timbermaw Larva; me field Timbermaw Larva + Forest*3; attack; foe life 15
+Drogskol Shieldmate; me field Hill Giant; do; Hill Giant is 3/4; Drogskol Shieldmate is 2/3
+Gravity Negator; me field Gravity Negator + Hill Giant + Sol Ring; attack ~ Hill Giant ~ Yes; Hill Giant has Flying; foe life 15
+An-Havva Inn; me field Grizzly Bears; foe field Centaur Courser; do; me life 23
+Donald Blake, Guise of Thor; me field Donald Blake, Guise of Thor; do {4}{W}{W}; Donald Blake, Guise of Thor is 3/5; Donald Blake, Guise of Thor has Flying; Donald Blake, Guise of Thor is God
+Raft Security Officer; poor; me field Raft Security Officer + Forest; foe field Hill Giant + Craw Wurm; do {T}: > Hill Giant; Hill Giant tapped
+Leonin Battlemage; me field Leonin Battlemage + Hill Giant; me hand Shock; do {T} > Hill Giant; Hill Giant is 4/4; do Shock > Bob ~ Yes; Leonin Battlemage untapped
+Squeeze; poor; me field Squeeze + Island*3; me hand Divination; cannot Divination
+Squeeze; poor; me field Squeeze + Island*6; me hand Divination; do Divination; me hand 2
+War Screecher; me field War Screecher + Hill Giant; do {5}{W}; Hill Giant is 4/4; War Screecher is 1/3
+Tobias, Doomed Conqueror; me field Tobias, Doomed Conqueror + Hill Giant; me hand Murder*2; do Murder > Hill Giant; do Murder > Tobias; me tokens 2; Zombie Token is 2/2
+Sacred Rites; me field Hill Giant; me hand Sacred Rites + Shock*2; do Sacred ~ Shock ~ Shock; me grave Shock 2; Hill Giant is 3/5
+Nameless One; foe field Third Path Savant; do; Nameless One is 2/2
+Nameless One; foe field Third Path Savant; do (face down); do Turn; Nameless One is 2/2
+Stand Firm; me field Hill Giant; me lib Shock*2; do > Hill Giant ~ Shock ~ Shock; Hill Giant is 4/4; me lib 17
+Chameleon Blur; me field Hill Giant; me hand Chameleon Blur + Shock; do Chameleon; attack; foe life 20; do Shock > Bob; foe life 18
+Crackling Club; me field Hill Giant; foe field Jackal Pup; do > Hill Giant; Hill Giant is 4/3; do acrifice > Jackal; foe grave Jackal Pup
+Goldmeadow Lookout; me field Goldmeadow Lookout; me hand Shock; do {W} ~ Shock; me tokens 1; Goldmeadow Harrier is 1/1
+Jolrael's Favor; me field Hill Giant; me hand Jolrael's Favor + Murder; do Jolrael > Hill Giant; do {1}{G}; do Murder > Hill Giant; me field Hill Giant
+Woebearer; me field Woebearer; me grave Hill Giant; attack ~ Hill Giant ~ Yes; me hand Hill Giant; foe life 18
+Tainted Well; me field Forest; do > Forest; me hand 1; Forest is Swamp
+Gerrard's Verdict; foe hand Forest*2; do > Bob; foe hand 0; me life 26
+Gerrard's Verdict; foe hand Forest + Shock + Hill Giant; do > Bob ~ Shock ~ Hill Giant; foe hand Forest; me life 20
+Identity Crisis; foe hand Shock*2; foe grave Hill Giant; do > Bob; foe exile Shock 2; foe exile Hill Giant; foe hand 0
+Voracious Vampire; me field Crossway Vampire; do ~ Crossway; Crossway Vampire is 4/3; Crossway Vampire has Menace
+Excoriate; foe field Hill Giant; me hand Excoriate + Repel the Darkness; cannot Excoriate > Hill Giant; do Repel > Hill Giant; do Excoriate > Hill Giant; foe exile Hill Giant
+Glory Bearers; me field Glory Bearers + Hill Giant; attack; Hill Giant is 3/4; Glory Bearers is 3/4
+Rouse; poor; me field Swamp + Hill Giant; do ( > Hill Giant; Hill Giant is 5/3; me life 18
+Crocodile of the Crossing; me field Grizzly Bears; do ~ Grizzly; Grizzly Bears is 1/1; Crocodile of the Crossing has Haste
+Orim, Samite Healer; me field Orim, Samite Healer + Hill Giant; me hand Shock; do {T} > Hill Giant; do Shock > Hill Giant; Hill Giant damage 0
+Heartstring Puller; do; me tokens 1; Cadet is 2/2
+Vedalken Entrancer; me field Vedalken Entrancer; do {U} > Bob; foe lib 13
+Bionic Blow; me field Hill Giant; foe field Siege Mastodon; do > 2 > Hill Giant > Siege; foe grave Siege Mastodon; Hill Giant is 5/3
+Ubul Sar Gatekeepers; me field Boros Guildgate*2; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears
+Spreading Rot; foe field Forest; do > Forest; foe grave Forest; foe life 18
+Soaring Stoneglider; me grave Shock*2; do > xile ~ Shock ~ Shock; me exile Shock 2; Soaring Stoneglider has Flying
+Soaring Stoneglider; poor; me field Plains*5; do; me field Soaring Stoneglider; cannot Soaring
+Half-Elf Monk; me field Half-Elf Monk; foe field Hill Giant; do {1}{W} > Hill Giant; Hill Giant tapped
+Benalish Honor Guard; me field Benalish Honor Guard + Orim, Samite Healer; Benalish Honor Guard is 3/2
+Excavation Mole; do; me lib 12; Excavation Mole has Trample
+Soulshriek; me field Hill Giant; me grave Grizzly Bears*2; do > Hill Giant; Hill Giant is 5/3; to end; to foe upkeep; me grave Hill Giant
+Schismotivate; me field Hill Giant; foe field Craw Wurm; do > Hill Giant > Craw; Hill Giant is 7/3; Craw Wurm is 2/4
+Riding Red Hare; me field Hill Giant; do > Hill Giant; Hill Giant is 6/6; Hill Giant has Horsemanship
+Onakke Javelineer; me field Onakke Javelineer; do {T} > Bob; foe life 18
+Stench of Evil; foe field Plains*2; do ~ No; foe grave Plains 2; foe life 18
+Stench of Evil; me field Plains; do ~ Yes; me grave Plains; me life 20
+Shuttle Crew; foe field Hill Giant; me hand Shuttle Crew + Repel the Darkness; do Repel > Hill Giant; do Shuttle ~ Hill Giant; foe grave Hill Giant
+War Machine, James Rhodes; me field War Machine, James Rhodes; foe field Hill Giant; attack ~ Hill Giant; Hill Giant tapped; foe life 17
+Courier's Briefcase; do; me tokens 1; Citizen Token is 1/1; do {W}{U}{B}{R}{G}; me hand 3
+Silver Seraph; me field Silver Seraph + Hill Giant; me grave Shock*7; Hill Giant is 5/5; Silver Seraph is 6/6
+Gloomwidow's Feast; foe field Trygon Predator; do > Trygon; foe grave Trygon Predator; me tokens 1; Spider Token is 1/2; Spider Token has Reach
+Gloomwidow's Feast; foe field Serra Angel + Hill Giant; cannot Gloomwidow > Hill Giant; do > Serra; foe grave Serra Angel; me tokens 0
+Flitwing, Lyev Detective; me field Flitwing, Lyev Detective; me hand Take Up Arms; do Take ~ Yes; me field Clue Token 3
+Run Afoul; foe field Serra Angel + Hill Giant; do > Bob; foe grave Serra Angel; foe field Hill Giant
+Cabal Executioner; me field Cabal Executioner; foe field Hill Giant; attack; foe life 18; foe grave Hill Giant
+Cabal Executioner; do (face down); do Turn; Cabal Executioner is 2/2
+Cranial Extraction; foe hand Hill Giant; foe lib Hill Giant; foe grave Hill Giant; do > Bob ~ Hill Giant ~ Hill Giant ~ Hill Giant ~ Hill Giant; foe exile Hill Giant 3
+Briarberry Cohort; me field Briarberry Cohort; Briarberry Cohort is 1/1
+Briarberry Cohort; me field Briarberry Cohort + Trygon Predator; Briarberry Cohort is 2/2
+Ghitu War Cry; me field Ghitu War Cry + Hill Giant; do {R} > Hill Giant; Hill Giant is 4/3
+Forget; foe hand Shock*3; do > Bob; foe hand 3; foe grave Shock 2; foe lib 13
+Wakandan Shield Guard; do; me tokens 1; Soldier Token is 1/1
+Toadstool Admirer; me field Toadstool Admirer; do {3}{G}; Toadstool Admirer is 2/2
+Kemuri-Onna; foe hand Shock; do ~ Bob; foe grave Shock
+Kemuri-Onna; me field Kemuri-Onna + Hill Giant; me hand Unchecked Growth; do Unchecked > Hill Giant ~ Yes; me hand Kemuri-Onna
+Vial of Dragonfire; me field Vial of Dragonfire; foe field Grizzly Bears; do {2} > Grizzly; foe grave Grizzly Bears
+Thorned Moloch; me field Thorned Moloch; me hand Shock; do Shock > Bob; Thorned Moloch is 3/3; Thorned Moloch lacks First Strike
+Myrkul's Invoker; me field Myrkul's Invoker + Hill Giant; do {8}; Hill Giant is 5/3; Hill Giant has Menace
+Venser's Diffusion; foe field Hill Giant + Forest; cannot Venser > Forest; do > Hill Giant; foe hand Hill Giant
+Reinforced Bulwark; me field Reinforced Bulwark; me hand Shock; do {T}; do Shock > Ann; me life 19
+Ms. Marvel, Elastic Ally; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/3; attack; foe life 15; me hand 1
+Splatter Goblin; me field Splatter Goblin; foe field Jackal Pup; me hand Murder; do Murder > Splatter ~ Jackal; foe grave Jackal Pup
+Orcish Vandal; me field Orcish Vandal + Sol Ring; do {T}, > Bob ~ Sol Ring; foe life 18; me grave Sol Ring
+Sky Cycle; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears
+Baloth Pup; me field Baloth Pup; me hand Battlegrowth; Baloth Pup lacks Trample; do Battlegrowth > Baloth; Baloth Pup has Trample
+Necromentia; foe hand Hill Giant; foe grave Hill Giant; foe lib Hill Giant; do > Bob ~ Hill Giant ~ Hill Giant ~ Hill Giant ~ Hill Giant; foe exile Hill Giant 3; foe tokens 1
+Spike Drone; me field Hill Giant; do; do {2} > Hill Giant; Hill Giant is 4/4; me grave Spike Drone
+Circle of Protection: Artifacts; me field Circle of Protection: Artifacts + Explosive Apparatus; push {3} > Ann; do {2} ~ Explosive; wait; me life 20
+Ore Gorger; me field Ore Gorger; foe field Darksteel Citadel + Dryad Arbor; me hand Unchecked Growth; do Unchecked > Ore ~ Dryad ~ Yes; foe grave Dryad Arbor
+Wreak Havoc; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring
+Facevaulter; me field Facevaulter + Goblin Taskmaster; do {B} ~ Taskmaster; Facevaulter is 3/3
+Laboratory Brute; do; me lib 11
+Extra Arms; me field Hill Giant; do > Hill Giant; attack ~ Bob; foe life 15
+Mesa Lynx; me field Mesa Lynx; Mesa Lynx is 2/1; to foe main; Mesa Lynx is 2/3
+Village Cannibals; me field Village Cannibals; foe field Shield Mate; me hand Murder; do Murder > Shield; Village Cannibals is 3/3
+The Wasp, Janet Van Dyne; foe field Hill Giant; me hand The Wasp, Janet Van Dyne + Repel the Darkness; do Repel > Hill Giant; do Wasp ~ Hill Giant; foe grave Hill Giant
+Heavy Mattock; me field Heavy Mattock + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/4
+Heavy Mattock; me field Heavy Mattock + Shield Mate; do Equip > Shield; Shield Mate is 3/3
+Flying Carpet; me field Flying Carpet + Hill Giant; do {2} > Hill Giant; Hill Giant has Flying
+Towashi Songshaper; me field Towashi Songshaper; me hand Sol Ring; do Sol Ring; Towashi Songshaper is 3/2
