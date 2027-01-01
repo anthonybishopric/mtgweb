@@ -9606,3 +9606,112 @@ Swashbuckling; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Gia
 Briarknit Kami; me field Briarknit Kami; me hand Joyous Respite; do Joyous ~ Briarknit; Briarknit Kami is 4/4
 Ravenous Intruder; me field Ravenous Intruder + Sol Ring; do acrifice ~ Sol Ring; Ravenous Intruder is 3/4
 Covetous Castaway; me grave Covetous Castaway + Shock*2; do (disturb ~ Shock ~ Shock; me field Covetous Castaway; me grave Shock 0
+Spike-Tailed Ceratops; foe field Spike-Tailed Ceratops; me field Hill Giant; clash; me grave Hill Giant; Spike-Tailed Ceratops damage 3
+Anurid Swarmsnapper; me field Anurid Swarmsnapper; do {1}{G}; Anurid Swarmsnapper is 1/4; Anurid Swarmsnapper has Reach
+Harsh Justice; cannot Harsh
+Stampede; me field Hill Giant; do; Hill Giant is 3/3; me grave Stampede
+Deftblade Elite; me field Deftblade Elite; foe field Siege Mastodon; do {1}{W}; clash; me field Deftblade Elite; Siege Mastodon damage 0
+Punk Frogs; me field Punk Frogs; foe hand Murder; to foe main; rich; foe do Murder > Punk ~ No; me field Punk Frogs; foe grave Murder
+Thoughtweft Gambit; me field Hill Giant; foe field Craw Wurm; attack; rich; do; Hill Giant untapped; Craw Wurm tapped
+Gustha Ebbasdotter; me field Gustha Ebbasdotter; me hand Shock; me lib Forest; to foe main; rich; wait; do Shock > Bob ~ Forest; me hand 1; foe life 18
+Wormfang Crab; me field Sol Ring; me hand Wormfang Crab + Murder; do Wormfang ~ Sol Ring; me exile Sol Ring; do Murder > Wormfang; me field Sol Ring
+The Wrath of Khan; foe field Craw Wurm; do ~ Craw; foe grave Craw Wurm
+The Wrath of Khan; foe field Autochthon Wurm; do ~ Autochthon; Autochthon Wurm damage 4; attack; foe life 11
+Wall of Deceit; me field Wall of Deceit; do {3}; Wall of Deceit is 2/2; do Turn; Wall of Deceit is 0/5
+Backfire; foe field Hill Giant; do > Hill Giant; me grave Backfire 0
+Ravenous Necrotitan; me field Hill Giant; do ~ Hill Giant; me grave Hill Giant; me field Ravenous Necrotitan
+Ingenious Leonin; me field Ingenious Leonin + Hill Giant; cannot {3}{W} > Hill Giant
+Bison Whistle; me field Bison Whistle; me lib Hill Giant; do {1} ~ Hill Giant ~ Yes; me hand Hill Giant
+Bison Whistle; me field Bison Whistle; me lib Shock; do {1} ~ Shock ~ Yes; me grave Shock
+Zephyr Scribe; me field Zephyr Scribe; me hand Shock + Divination; do {U} ~ Shock; me grave Shock; Zephyr Scribe tapped; do Divination; Zephyr Scribe untapped
+Mantle of Leadership; me field Hill Giant; me hand Mantle of Leadership + Grizzly Bears; do Mantle > Hill Giant; do Grizzly; Hill Giant is 5/5
+Pick Up the Pace; me field Pick Up the Pace; me hand Giant Solifuge; me lib Shock; do Giant; attack; me exile Shock; foe life 16; rich; do Shock > Bob; foe life 14
+Klaw, Sonic Subjugator; foe hand Shock + Forest; me grave Hill Giant; do ~ Bob ~ Shock; foe grave Shock; foe hand 1
+Dawnglare Invoker; me field Dawnglare Invoker; foe field Hill Giant + Craw Wurm; do {8} > Bob; Hill Giant tapped; Craw Wurm tapped
+Dark Betrayal; foe field Deepwood Ghoul; do > Deepwood; foe grave Deepwood Ghoul
+Roar of Reclamation; me grave Sol Ring; foe grave Juggernaut; do; me field Sol Ring; foe field Juggernaut
+Woodcutter's Grit; me field Hill Giant; do > Hill Giant; Hill Giant is 6/6; Hill Giant has Hexproof
+Sylvok Explorer; poor; me field Sylvok Explorer; foe field Island; do Sylvok; me pool U
+Worlds Within Worlds; me field Hill Giant; foe field Craw Wurm; me hand Worlds Within Worlds + Grizzly Bears; do Worlds ~ Grizzly; me hand Hill Giant; foe hand Craw Wurm; me field Grizzly Bears; me exile Worlds Within Worlds
+Prying Eyes; me hand Prying Eyes + Shock*2; do Prying ~ Shock ~ Shock; me hand 4; me grave Shock 2
+Kianne, Dean of Substance; me field Kianne, Dean of Substance; me lib Forest; do {T}; me hand Forest
+Kianne, Dean of Substance; me field Kianne, Dean of Substance; me lib Shock; do {T}; me exile Shock; do {4}{G}; me tokens 1; Fractal Token is 1/1
+Greatsword; me field Greatsword + Hill Giant; do Equip > Hill Giant; Hill Giant is 6/3
+Cursed Flesh; foe field Hill Giant; do > Hill Giant; Hill Giant is 2/2; Hill Giant has Fear
+Eternal Student; me grave Eternal Student; do {1}{B}; me tokens 2; me exile Eternal Student
+Tangle Asp; me field Craw Wurm; foe field Tangle Asp; clash; me grave Craw Wurm
+Skirk Shaman; me field Skirk Shaman; foe field Goblin Tinkerer; clash; Skirk Shaman damage 1
+Elite Archers; me field Elite Archers; foe field Hill Giant; cannot {T} > Hill Giant
+Dathon and Picard at El-Adrel; me field Hill Giant; do > Temba > Hill Giant; Hill Giant is 6/6; Hill Giant has Trample
+Dathon and Picard at El-Adrel; foe field Sol Ring; do > Shaka; foe grave Sol Ring
+Pierce Strider; do ~ Bob; foe life 17
+Test of Identity; me field Kor, Cause of Vengeance; do > Klingon > Kor; Kor, Cause of Vengeance is 5/5; Kor, Cause of Vengeance has Double Strike
+Test of Identity; me hand Test of Identity + Shock; do Test > Starfleet ~ Shock; me hand 2; me grave Shock
+Soliton; me field Soliton; attack; Soliton tapped; rich; do {U}; Soliton untapped
+Amrou Seekers; me field Amrou Seekers; foe field Serra Angel; clash; me grave Amrou Seekers
+Ascendant Dustspeaker; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4
+Ascendant Dustspeaker; me field Ascendant Dustspeaker; foe grave Shock; to combat ~ Shock; foe exile Shock
+Blessed Light; foe field Bad Moon; do > Bad Moon; foe exile Bad Moon
+Sandstorm; me field Hill Giant; do; Hill Giant damage 0
+Spellkeeper Weird; me field Spellkeeper Weird; me grave Shock; do {2} > Shock; me hand Shock; me grave Spellkeeper Weird
+Sawblade Slinger; foe field Sol Ring; do ~ estroy ~ Sol Ring; foe grave Sol Ring
+Sawblade Slinger; foe field Deepwood Ghoul; do ~ fights ~ Deepwood; foe grave Deepwood Ghoul; Sawblade Slinger damage 2
+Isao, Enlightened Bushi; me field Isao, Enlightened Bushi; me hand Murder; do {2} > Isao; do Murder > Isao; me field Isao, Enlightened Bushi
+Mjölnir's Might; me hand Mjölnir's Might; me lib Shock; do > Bob; foe life 16; do Shock > Bob; foe life 14
+Vine Mare; me field Vine Mare; Vine Mare has Hexproof; attack; foe life 15
+Urbis Protector; do; me tokens 1; Angel Token is 4/4; Angel Token has Flying
+Marsh Viper; me field Marsh Viper; attack; foe poison 2; foe life 19
+Spiritualize; me field Hill Giant; do > Hill Giant; me hand 1; attack; me life 23
+Dwell on the Past; me grave Shock + Forest; do > Ann > Shock & Forest; me lib 17
+Oakshade Stalker; me hand Oakshade Stalker; to foe main; rich; wait; do; me field Oakshade Stalker
+Oakshade Stalker; do; to foe main; to main; Oakshade Stalker is 6/3
+Nimana Skydancer; do ~ Bob; foe lib 13
+Nearheath Pilgrim; me field Hill Giant; do ~ Yes ~ Hill Giant; Hill Giant has Lifelink; Nearheath Pilgrim has Lifelink
+Mythic Proportions; me field Hill Giant; do > Hill Giant; Hill Giant is 11/11; Hill Giant has Trample
+Exhilarating Elocution; me field Hill Giant + Grizzly Bears; do > Hill Giant; Hill Giant is 5/5; Grizzly Bears is 3/3
+Ephara's Radiance; me field Hill Giant; do > Hill Giant; do Hill Giant:; me life 23
+Roving Keep; me field Roving Keep; attack; foe life 20
+Roving Keep; me field Roving Keep; do {7}; Roving Keep has Trample; attack; foe life 13
+Bargain; do > Bob; foe hand 1; me life 27
+Shaleskin Bruiser; me field Shaleskin Bruiser*1 + Roaring Slagwurm + Helium Squirter; attack; foe life 10
+Divine Light; me field Hill Giant; me hand Divine Light + Shock; do Divine; do Shock > Hill Giant; Hill Giant damage 0
+Jace's Defeat; foe hand Azure Mage; to foe main; rich; foe push Azure; wait; do > Azure; foe grave Azure Mage
+Heir of Falkenrath; me field Heir of Falkenrath; me hand Shock*2; do iscard ~ Shock; Heir of Falkenrath is 3/2; Heir of Falkenrath has Flying
+Thundering Broodwagon; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant
+Thundering Broodwagon; me field Thundering Broodwagon + Craw Wurm; do Crew ~ Craw; attack; foe life 14
+Simic Ragworm; me field Simic Ragworm; attack; Simic Ragworm tapped; rich; do {U}; Simic Ragworm untapped
+Aerial Maneuver; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Flying; Hill Giant has First Strike
+Sporeback Wolf; me field Sporeback Wolf; Sporeback Wolf is 2/4; to foe main; Sporeback Wolf is 2/2
+Tidal Courier; me lib Jace's Sentinel + Shock*3; do; me hand 1; me hand Jace's Sentinel
+Tidal Courier; me field Tidal Courier; do {3}{U}; Tidal Courier has Flying
+Infinity Formula; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/5; attack; me life 22
+Thijarian Witness; me field Thijarian Witness + Grizzly Bears; foe field Siege Mastodon; me hand Murder; do Murder > Grizzly; me tokens 0; me grave Grizzly Bears
+Infested Roothold; me field Infested Roothold; foe hand Sol Ring; to foe main; rich; foe do Sol Ring ~ Yes; me tokens 1
+Myr Prototype; me field Myr Prototype; to foe main; to main; Myr Prototype is 3/3
+S.H.I.E.L.D. Deployment Drone; do; me tokens 1
+Opal Lake Gatekeepers; me field Gate to Manorborn*2; do ~ Yes; me hand 1
+Thopter Architect; me field Thopter Architect + Hill Giant; me hand Sol Ring; do Sol Ring ~ Hill Giant; Hill Giant has Flying
+Magnetic Mountain; me field Azure Mage; me hand Magnetic Mountain + Repel the Darkness; do Magnetic; do Repel > Azure; to foe main; to main ~ No; Azure Mage tapped
+Equal Treatment; me hand Equal Treatment + Inescapable Blaze; do Equal; me hand 2; do Inescapable > Bob; foe life 18
+Flora Colossus; me field Flora Colossus + Forest*5; Flora Colossus is 5/5; Flora Colossus has Hexproof
+Silent Specter; me field Silent Specter; foe hand Shock*2; attack; foe life 16; foe grave Shock 2
+Silent Specter; do (face down); do Turn; Silent Specter is 4/4
+Duskrider Falcon; me field Duskrider Falcon; me hand Murder; cannot Murder > Duskrider; Duskrider Falcon has Flying
+Strongarm Monk; me field Strongarm Monk + Hill Giant; me hand Divination; do Divination; Hill Giant is 4/4; Strongarm Monk is 4/4
+Disruptor Wanderglyph; me field Disruptor Wanderglyph; foe grave Shock; attack ~ Shock; foe exile Shock; foe life 17
+Alaborn Zealot; me field Craw Wurm; foe field Alaborn Zealot; clash; me grave Craw Wurm; foe grave Alaborn Zealot
+Grandmother Goby; me field Grandmother Goby; me hand Divination; do Divination; me grave Divination; me tokens 3; me hand 0
+Tall as a Beanstalk; me field Grizzly Bears; do > Grizzly; Grizzly Bears is 5/5; Grizzly Bears has Reach; Grizzly Bears is Giant
+Tidal Control; me field Tidal Control; foe hand Grizzly Bears; to foe main; rich; foe push Grizzly; wait; do {2} > Grizzly; foe grave Grizzly Bears
+Wormfang Newt; me field Forest; me hand Wormfang Newt + Murder; do Wormfang ~ Forest; me exile Forest; do Murder > Wormfang; me field Forest
+Govern the Guildless; foe field Hill Giant; do > Hill Giant; me field Hill Giant
+Govern the Guildless; foe field Juggernaut; cannot Govern > Juggernaut
+Desecration Plague; foe field Forest; do > Forest; foe grave Forest
+Guild Thief; me field Guild Thief; do {3}{U}; attack; foe life 19; Guild Thief is 2/2
+Durable Coilbug; me grave Durable Coilbug; do {4}{B}; me hand Durable Coilbug
+Woodborn Behemoth; me field Woodborn Behemoth + Forest*8; Woodborn Behemoth is 8/8; Woodborn Behemoth has Trample
+Woodborn Behemoth; me field Woodborn Behemoth + Forest*7; Woodborn Behemoth is 4/4
+Wine of Blood and Iron; me field Wine of Blood and Iron + Hill Giant; do {4} > Hill Giant; Hill Giant is 6/3; to end; to foe upkeep; me grave Wine of Blood and Iron
+Hearts on Fire; me field Hill Giant + Grizzly Bears; do > Hill Giant & Grizzly; Hill Giant is 5/4; Grizzly Bears is 4/3
+Herald of the Sun; me field Herald of the Sun + Serra Angel; do {3}{W} > Serra; Serra Angel is 5/5
+Temporal Adept; me field Temporal Adept; foe field Forest; do {U}{U}{U} > Forest; foe hand Forest
