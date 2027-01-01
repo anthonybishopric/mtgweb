@@ -150,6 +150,7 @@ Land/ When ~ enters, sacrifice it\. When you do, search your library for a basic
 Land/ As ~ enters, choose a color other than (\w+)\. => poor; do ~~ [not $1]; to foe main; to main; do ~: > $1; me pool [letter $1]
 Artifact,Land/ Indestructible => me field ~; ~ has Indestructible
 Artifact,Creature,Enchantment/ Artifact spells you cast cost \{1\} less to cast\. => poor; me field ~ + Wastes; me hand Mind Stone; do Mind Stone; me field Mind Stone
+Land/ \{T\}: Add \{(.)\} or one mana of the chosen color\. => poor; do ~~ [unlike $1]; to foe main; to main; do ~: > [color $1]; me pool $1
 
 # These have more on them that gets in the way: a condition, a cost, another effect.
 ! Agony Warp

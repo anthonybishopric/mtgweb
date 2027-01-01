@@ -631,8 +631,8 @@ type spentTrigger struct {
 	src Ref
 }
 
-func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
-	srcs := g.manaSources(p, except, sp)
+func (g *Game) payMana(p int, m ManaCost, src int, c Cost, sp *spend) (r receipt) {
+	srcs := g.sparing(p, src, c, m, g.manaSources(p, ternary(c.Tap, src, -1), sp))
 	fs := g.affordable(p, m, srcs)
 	if len(fs) == 0 {
 		panic(undo{errors.New("you cannot pay for that")})
@@ -1500,7 +1500,44 @@ func (g *Game) canPay(p, src int, c Cost, sp *spend) bool {
 	if !g.canPayParts(p, src, c) {
 		return false
 	}
-	return c.free() || len(g.affordable(p, g.convert(p, g.withWater(c), sp), g.manaSources(p, ternary(c.Tap, src, -1), sp))) > 0
+	if c.free() {
+		return true
+	}
+	m := g.convert(p, g.withWater(c), sp)
+	return len(g.affordable(p, m, g.sparing(p, src, c, m, g.manaSources(p, ternary(c.Tap, src, -1), sp)))) > 0
+}
+
+// sparing leaves out the sources of mana that have to stay untapped because
+// tapping them for themselves is another part of the cost, if it can be paid so.
+func (g *Game) sparing(p, src int, c Cost, m ManaCost, srcs []manaSource) []manaSource {
+	for _, part := range c.Parts {
+		if part.Kind != "tapXType" || part.N == "Any" || part.power() > 0 || m.CMC() == 0 {
+			continue
+		}
+		need := g.amount(g.payer(p, src), part.N)
+		var both []int // those that make mana as well
+		for _, id := range g.costCandidates(p, src, part, c.Tap) {
+			if slices.ContainsFunc(srcs, func(s manaSource) bool { return s.card == id }) {
+				both = append(both, id)
+			} else {
+				need--
+			}
+		}
+		for _, id := range both {
+			if need <= 0 {
+				break
+			}
+			rest := slices.DeleteFunc(slices.Clone(srcs), func(s manaSource) bool { return s.card == id })
+			if len(g.affordable(p, m, rest)) > 0 {
+				srcs = rest
+				need--
+			}
+		}
+		if need > 0 {
+			return nil
+		}
+	}
+	return srcs
 }
 
 // withWater is a cost's mana, waterbending included.
@@ -1516,7 +1553,7 @@ func (g *Game) withWater(c Cost) ManaCost {
 
 func (g *Game) payFor(p, src int, c Cost, cancel bool, sp *spend) (r receipt) {
 	if m := g.convert(p, g.withWater(c), sp); m.CMC() > 0 {
-		r := g.payMana(p, m, ternary(c.Tap, src, -1), sp)
+		r := g.payMana(p, m, src, c, sp)
 		printed := 0 // other symbols may have been paid with life as well, see forLife
 		for _, x := range c.Mana.Pips {
 			printed += ternary(x&phyrexian != 0, 1, 0)
@@ -1746,7 +1783,7 @@ func (g *Game) chooseX(p int, src Ref, cost Cost, sp *spend, cancel bool, all fu
 		if !g.canPayParts(p, src.I, c) {
 			break
 		}
-		if !c.free() && len(g.affordable(p, g.convert(p, g.withWater(c), sp), srcs)) == 0 {
+		if m := g.convert(p, g.withWater(c), sp); !c.free() && len(g.affordable(p, m, g.sparing(p, src.I, c, m, srcs))) == 0 {
 			if cost.Mana.X == 0 && x < 20 { // giving up more may make it cheaper
 				continue
 			}

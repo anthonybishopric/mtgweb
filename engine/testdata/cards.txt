@@ -1663,3 +1663,122 @@ Vat of Rebirth; me field Vat of Rebirth + Hill Giant*4; me hand Damnation; do Da
 Meekstone; me field Meekstone + Hill Giant + Grizzly Bears; attack; to foe main; to main; Hill Giant tapped; Grizzly Bears untapped
 Price of Progress; me field Taiga + Forest; foe field Taiga*3; do; me life 18; foe life 14
 Thousand Moons Smithy; poor; me field Thousand Moons Smithy + Darksteel Relic*5; me hand Voltaic Key + Ornithopter; to foe main; to upkeep; to main ~ Yes ~ Darksteel ~ Darksteel ~ Darksteel ~ Darksteel ~ Darksteel; do Voltaic Key; me tokens 1; do Ornithopter; me tokens 1
+Nalfeshnee; me field Nalfeshnee; me hand Beanstalk Giant; me lib Forest; do Fertile Footsteps ~ Forest; do Beanstalk Giant; me tokens 1; Beanstalk Giant has Haste; to end; pass; me tokens 0
+Malevolent Rumble; me lib Hill Giant + Shock; do ~ Hill Giant; me hand Hill Giant; me grave Shock; me tokens 1; Eldrazi Spawn Token is 0/1
+Archenemy's Charm; foe field Hill Giant; do > Exile > Hill Giant; foe exile Hill Giant
+Archenemy's Charm; me grave Hill Giant + Jace Beleren; do > Return > Hill Giant & Jace; me hand Hill Giant; me hand Jace Beleren
+Archenemy's Charm; me field Hill Giant; do > counters > Hill Giant; Hill Giant is 5/5; Hill Giant has Lifelink
+Octopus Form; me field Hill Giant; attack; rich; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Hexproof; Hill Giant untapped
+Spectacular Spider-Man; me field Spectacular Spider-Man + Hill Giant; do gains flying; Spectacular Spider-Man has Flying; do acrifice; Hill Giant has Hexproof; Hill Giant has Indestructible
+Curious Altisaur; me field Curious Altisaur + Hill Giant; attack; me hand 1; foe life 15
+Orcish Lumberjack; poor; me field Orcish Lumberjack + Forest; do Orcish > red > red > green ~ Forest; me pool RRG; me grave Forest
+Bitter Reunion; me hand Bitter Reunion + Shock; do Bitter Reunion ~ Yes ~ Shock; me hand 2; me grave Shock
+Bitter Reunion; me field Bitter Reunion; me hand Hill Giant; do Hill Giant; do acrifice; attack; foe life 17
+Shadow Rift; me field Hill Giant; foe field Giant Spider; do > Hill Giant; me hand 1; clash; foe life 17
+Kuja, Genome Sorcerer; me field Kuja, Genome Sorcerer; me hand Shock; to foe upkeep; me tokens 1; Wizard Token tapped; Wizard Token is 0/1; wait; rich; do Shock > Bob; foe life 17
+Vedalken Archmage; me field Vedalken Archmage; me hand Ornithopter; do Ornithopter; me hand 1
+Elvish Harbinger; me lib Llanowar Elves + Forest; do ~ Yes ~ Llanowar; to foe main; to main; me hand Llanowar Elves
+Elvish Harbinger; poor; me field Elvish Harbinger; do Elvish > red; me pool R
+Sulfuric Vortex; me field Sulfuric Vortex; me hand Chaplain's Blessing; do Chaplain's; me life 20; to foe main; foe life 18; to main; me life 18
+Charred Foyer; me hand Charred Foyer; me lib Hill Giant + Darksteel Relic; do Charred Foyer; to foe main; to main; rich; me exile Hill Giant 0; me exile Darksteel Relic
+Vorpal Sword; me field Vorpal Sword + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/3; Hill Giant has Deathtouch; do {5}{B}{B}{B}; attack; me won
+Transcendent Envoy; poor; me field Transcendent Envoy + Plains; me hand Holy Strength + Unquestioned Authority; do Holy Strength > Transcendent; Transcendent Envoy is 2/4
+Alseid of Life's Bounty; me field Alseid of Life's Bounty + Hill Giant; me hand Shock; do Alseid > Hill Giant ~ red; cannot Shock > Hill Giant; me grave Alseid of Life's Bounty
+Shoreline Looter; me field Shoreline Looter; me hand Shock; attack ~ Shock; me hand 1; me grave Shock
+Shoreline Looter; me field Shoreline Looter; me grave Shock*7; attack; me hand 1; foe life 19
+Tooth and Nail; me hand Tooth and Nail; me lib Hill Giant + Craw Wurm; do > Yes ~ Hill Giant ~ Craw Wurm; me field Hill Giant; me field Craw Wurm
+Tooth and Nail; me lib Hill Giant + Craw Wurm; do > No > Search ~ Hill Giant ~ Craw Wurm; me hand Hill Giant; me hand Craw Wurm
+Royal Treatment; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Hexproof; me field Royal
+Olivia's Wrath; me field Bloodline Keeper*3; foe field Hill Giant; do; foe grave Hill Giant; Bloodline Keeper is 3/3
+Miscast; me hand Divination; foe hand Miscast; push Divination; foe do Miscast > Divination ~ No; me grave Divination; me hand 0
+Canopy Gargantuan; me field Canopy Gargantuan + Hill Giant; to foe main; to main; Hill Giant is 6/6; Canopy Gargantuan is 7/7; to foe main; to main; Hill Giant is 12/12
+Nirkana Revenant; poor; me field Nirkana Revenant + Swamp; do Swamp; me pool BB; do Nirkana; Nirkana Revenant is 5/5
+Mass Hysteria; me field Mass Hysteria; me hand Hill Giant; do Hill Giant; attack; foe life 17
+Finale of Glory; do > 3; me tokens 3; Soldier Token is 2/2; Soldier Token has Vigilance
+Finale of Glory; do > 10; me tokens 20; Angel Token is 4/4; Angel Token has Flying
+Tasha's Hideous Laughter; foe lib Craw Wurm*5; do; foe exile Craw Wurm 4; foe lib 16
+Sylvan Anthem; me field Sylvan Anthem + Llanowar Elves + Hill Giant; me hand Grizzly Bears; me lib Shock + Forest; Llanowar Elves is 2/2; Hill Giant is 3/3; do Grizzly Bears ~ Forest; to foe main; to main; me hand Shock
+Hammer of Purphoros; me field Hammer of Purphoros + Forest; do Hammer ~ Forest; me tokens 1; Golem Token is 3/3; Golem Token is Enchantment; Golem Token has Haste; me grave Forest
+Scheming Silvertongue; me field Scheming Silvertongue; attack; to main2; me life 21
+Basilisk Gate; me field Basilisk Gate + Sea Gate + Hill Giant; do {2} > Hill Giant; Hill Giant is 5/5
+Spikefield Hazard; foe field Llanowar Elves; do > Llanowar; foe exile Llanowar Elves
+Spikefield Hazard; do > Bob; foe life 19
+Thraben Charm; me field Hill Giant*2; foe field Siege Mastodon; do > damage > Siege Mastodon; Siege Mastodon damage 4
+Thraben Charm; foe grave Shock; me grave Shock; do > graveyards > Bob; foe grave 0; me grave Shock
+Thraben Charm; foe field Glorious Anthem; do > enchantment > Glorious Anthem; foe grave Glorious Anthem
+Repercussion; me field Repercussion; foe field Craw Wurm; me hand Shock; do Shock > Craw Wurm; foe life 18
+Ulvenwald Hydra; me field Forest*3; me lib Taiga; do ~ Yes ~ Taiga; Taiga tapped; Ulvenwald Hydra is 4/4
+Glasswing Grace; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Flying; Hill Giant has Lifelink
+Marang River Regent; foe field Hill Giant + Sol Ring; do ~ Hill Giant ~ Sol Ring; foe hand Hill Giant; foe hand Sol Ring
+Virtue of Strength; poor; me field Virtue of Strength + Forest + Taiga; do Forest; me pool GGG
+Virtue of Strength; me hand Virtue of Strength; me grave Hill Giant; do Garenbrig Growth > Hill Giant; me hand Hill Giant; me exile Virtue of Strength
+Mogg War Marshal; do; me tokens 1; to foe main; to main ~ No; me grave Mogg War Marshal; me tokens 2
+Legion Loyalty; me field Legion Loyalty + Hill Giant; attack; foe life 17
+Defend the Rider; me field Forest; do > hexproof > Forest; Forest has Indestructible
+Defend the Rider; do > Pilot; me tokens 1; Pilot Token is 1/1
+Songs of the Damned; poor; me field Swamp; me grave Hill Giant*3 + Shock; do; me pool BBB
+Unholy Annex; me hand Unholy Annex; do Unholy Annex; to end; to foe upkeep; me life 18; me hand 1
+Unholy Annex; me hand Unholy Annex; me field Bloodthirster; do Unholy Annex; to end; to foe upkeep; me life 22; foe life 18
+Mudflat Village; me field Mudflat Village; me grave Ravenous Squirrel + Hill Giant; cannot acrifice > Hill Giant; do acrifice > Ravenous; me hand Ravenous Squirrel
+Strength of Will; me field Craw Wurm; me hand Strength of Will + Shock; do Strength of Will > Craw Wurm; do Shock > Craw Wurm; Craw Wurm is 8/6; Craw Wurm has Indestructible
+Samut, Hazoret's Champion; me field Samut, Hazoret's Champion; me hand Hill Giant; do Hill Giant; attack; foe life 15
+Weapons Manufacturing; me field Weapons Manufacturing; me hand Ornithopter + Shatter; do Ornithopter; me field Munitions; do Shatter > Munitions ~ Bob; foe life 18
+Power Conduit; me field Power Conduit + Hill Giant + Mikaeus, the Lunarch*0; me hand Burst of Strength; do Burst > Hill Giant; do Power Conduit > +1/+1 > Hill Giant ~ Hill Giant; Hill Giant is 4/4
+Inspirit, Flagship Vessel; me field Inspirit, Flagship Vessel + Autochthon Wurm + Ornithopter; do Station ~ Autochthon; Inspirit, Flagship Vessel is Creature; Ornithopter has Hexproof; Ornithopter has Indestructible; attack ~ Ornithopter ~ +1/+1; Ornithopter is 1/3
+Lagomos, Hand of Hatred; me field Lagomos, Hand of Hatred; attack; foe life 17; me tokens 1; cannot Lagomos; to foe upkeep; me tokens 0
+Gimli of the Glittering Caves; me field Gimli of the Glittering Caves; me hand Isamaru, Hound of Konda; do Isamaru; Gimli of the Glittering Caves is 2/2; attack; foe life 16; me field Treasure Token 2
+Shambling Ghast; me field Shambling Ghast; foe field Llanowar Elves; me hand Shock; do Shock > Shambling ~ Brave ~ Llanowar; foe grave Llanowar Elves
+Shambling Ghast; me field Shambling Ghast; me hand Shock; do Shock > Shambling ~ Search; me tokens 1
+Welding Jar; me field Welding Jar + Sol Ring; me hand Shatter; do Welding Jar > Sol Ring; do Shatter > Sol Ring; me field Sol Ring; Sol Ring tapped
+Chivalric Alliance; me field Chivalric Alliance + Hill Giant*2; attack; me hand 1
+Chivalric Alliance; me field Chivalric Alliance; me hand Shock; do Chivalric ~ Shock; Knight Token is 2/2; Knight Token has Vigilance
+Blanchwood Armor; me field Hill Giant + Forest*3; do > Hill Giant; Hill Giant is 6/6
+Mirror Room; me field Hill Giant; do Mirror Room ~ Hill Giant; me field Hill Giant 2; Hill Giant is 3/3
+Keen Duelist; me field Keen Duelist; me lib Hill Giant; foe lib Shock + Darksteel Relic; to foe main; to main ~ Bob; me life 19; foe life 16; me hand Hill Giant; foe hand Shock
+Daily Bugle Building; me field Daily Bugle Building + Isamaru, Hound of Konda; do menace > Isamaru; Isamaru, Hound of Konda has Menace
+Selfless Savior; me field Selfless Savior + Hill Giant; do Selfless > Hill Giant; Hill Giant has Indestructible; me grave Selfless Savior
+Mindsplice Apparatus; poor; me field Mindsplice Apparatus + Island*1; me hand Divination; to foe main; to main; cannot Divination; to foe main; to main; do Divination; me grave Divination
+Heartless Hidetsugu; me field Heartless Hidetsugu; me hand Shock; do Shock > Bob; do Heartless; me life 10; foe life 9
+O'aka, Traveling Merchant; me field O'aka, Traveling Merchant + Jace Beleren; do O'aka; me hand 1; Jace Beleren counters LOYALTY 2
+Clive, Ifrit's Dominant; me hand Clive, Ifrit's Dominant + Shock; do Clive ~ Yes; me hand 2; me grave Shock
+Clive, Ifrit's Dominant; me field Clive, Ifrit's Dominant; do {4}{R}{R}; me field Clive, Ifrit's Dominant; Clive, Ifrit's Dominant is Saga
+Eaten Alive; me field Ornithopter; foe field Hill Giant; do > acrifice > Hill Giant ~ Ornithopter; foe exile Hill Giant; me grave Ornithopter
+Eaten Alive; poor; me field Swamp*5; foe field Hill Giant; do > Hill Giant; foe exile Hill Giant
+Eaten Alive; poor; me field Swamp*4; foe field Hill Giant; cannot Eaten Alive
+Treasure Map; me field Treasure Map; do Treasure Map; Treasure Map counters LANDMARK 1; to foe main; to main; rich; do Treasure Map; to foe main; to main; rich; do Treasure Map; me tokens 3; Treasure Map is Land
+Blighted Agent; me field Blighted Agent; foe field Giant Spider; clash; foe life 20
+Chitterspitter; me field Chitterspitter; do Chitterspitter; Squirrel Token is 1/1; to foe main; to main ~ No; rich; do Chitterspitter; to foe main; to main ~ Yes ~ Squirrel; Squirrel Token is 2/2
+Lunarch Veteran; me field Lunarch Veteran; me hand Hill Giant; do Hill Giant; me life 21
+Lunarch Veteran; me grave Lunarch Veteran; do Luminous; me field Lunarch Veteran; Lunarch Veteran has Flying
+Serra's Sanctum; poor; me field Serra's Sanctum + Glorious Anthem*2 + Hill Giant; do Serra; me pool WW
+Ravenous Squirrel; me field Ravenous Squirrel + Ornithopter; do Ravenous ~ Ornithopter; me life 21; me hand 1; Ravenous Squirrel is 2/2
+Windgrace's Judgment; foe field Hill Giant + Forest; do > Hill Giant; foe grave Hill Giant
+Alpha Authority; me field Hill Giant; me hand Alpha Authority + Shock; do Alpha Authority > Hill Giant; cannot Shock > Alpha; Hill Giant has Hexproof
+Oppression; me field Oppression; me hand Shock + Opt; do Shock > Bob ~ Opt; me hand 0; me grave Opt; foe life 18
+Command Bridge; do; me grave Command Bridge
+Command Bridge; me field Hill Giant; do ~ Yes ~ Hill Giant; me field Command Bridge; Hill Giant tapped; Command Bridge tapped
+Favorable Winds; me field Favorable Winds + Ornithopter + Hill Giant; Ornithopter is 1/3; Hill Giant is 3/3
+Tiller Engine; me field Tiller Engine; me hand Khalni Garden; do Khalni Garden ~ Untap; Khalni Garden untapped; me tokens 1
+Tiller Engine; me field Tiller Engine; me hand Khalni Garden; foe field Hill Giant; do Khalni Garden ~ Tap target ~ Hill Giant; Khalni Garden tapped; Hill Giant tapped
+The Ten Rings; me field The Ten Rings; me hand Shock; to foe main; me hand 10
+Khalni Garden; do; Khalni Garden tapped; Plant Token is 0/1
+Sigil of Sleep; me field Hill Giant; foe field Craw Wurm; do > Hill Giant; attack ~ Craw Wurm; foe hand Craw Wurm
+Shielded by Faith; me field Hill Giant; me hand Shielded by Faith + Craw Wurm; do Shielded > Hill Giant; Hill Giant has Indestructible; do Craw Wurm ~ Yes; Craw Wurm has Indestructible; Hill Giant lacks Indestructible
+Damnable Pact; do > 3 > Bob; foe hand 3; foe life 17
+Ghost Vacuum; me field Ghost Vacuum; foe grave Craw Wurm; do {T}: > Craw Wurm; foe exile Craw Wurm; to foe main; to main; rich; do {6}; me field Craw Wurm; Craw Wurm is 1/1; Craw Wurm has Flying; Craw Wurm is Spirit
+Tenuous Truce; do > Bob; to foe end; to upkeep; me hand 1; foe hand 2
+Tenuous Truce; me field Hill Giant; do > Bob; attack; me grave Tenuous Truce
+Overmaster; me hand Overmaster + Divination; foe hand Counterspell; do Overmaster; me hand 2; push Divination; foe do Counterspell > Divination; pass; me hand 3
+Vincent Valentine; me field Vincent Valentine; foe field Craw Wurm; me hand Murder; do Murder > Craw Wurm; Vincent Valentine is 8/8
+Eiganjo Castle; me field Eiganjo Castle + Isamaru, Hound of Konda; me hand Shock; do {W} > Isamaru; do Shock > Isamaru; me field Isamaru, Hound of Konda
+Heap Gate; poor; me field Heap Gate*2 + Wastes; do Create ~ Heap; me tokens 1
+Heap Gate; poor; me field Heap Gate + Wastes; do any color > blue; me pool U
+Hashaton, Scarab's Fist; me field Hashaton, Scarab's Fist; me hand Big Score + Llanowar Elves; do Big Score ~ Llanowar ~ Yes; Llanowar Elves is 4/4; Llanowar Elves is Zombie; Llanowar Elves tapped
+Duress; foe hand Shock + Hill Giant + Forest; do > Bob ~ Forest ~ Hill Giant ~ Shock; foe grave Shock; foe hand 2
+On Wings of Gold; me field On Wings of Gold + Carrion Feeder + Hill Giant; Carrion Feeder is 2/2; Carrion Feeder has Flying; Hill Giant lacks Flying
+On Wings of Gold; me field On Wings of Gold; me grave Reassembling Skeleton; do Reassembling; me tokens 1; Zombie Token is 2/2
+Keeper of Secrets; me field Keeper of Secrets; me grave Lunarch Veteran; do Luminous ~ Bob; foe life 19
+Heap Gate; me field Heap Gate*2; do Create ~ Heap; me tokens 1
+Heap Gate; poor; me field Heap Gate*2 + Wastes; do Create; me tokens 1
+Heap Gate; poor; me field Heap Gate + Basilisk Gate + Wastes; do Create ~ Basilisk; me tokens 1
+Heap Gate; poor; me field Heap Gate + Basilisk Gate; cannot Create

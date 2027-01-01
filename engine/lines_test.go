@@ -112,11 +112,10 @@ func (x lineTest) fill(d *CardDef, line string) string {
 					return l
 				}
 			}
+		case "unlike": // the word for a colour that isn't this one
+			return ternaryWord(w[1] == "U", "green", "blue")
 		case "not": // another colour
-			if w[1] == "blue" {
-				return "green"
-			}
-			return "blue"
+			return ternaryWord(w[1] == "blue", "green", "blue")
 		case "title":
 			for i := range w {
 				w[i] = strings.ToUpper(w[i][:1]) + w[i][1:]
