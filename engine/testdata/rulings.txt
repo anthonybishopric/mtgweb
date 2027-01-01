@@ -6395,3 +6395,84 @@ Phyrexian Soulgorger; me field Phyrexian Soulgorger + Elvish Mystic; to foe main
 Thorn Mammoth; me field Thorn Mammoth; foe field Hill Giant; me hand Elvish Mystic; do Elvish Mystic ~ Hill; foe grave Hill Giant; Thorn Mammoth damage 3
 Rogue Class; me field Rogue Class + Hill Giant; foe lib Grizzly Bears; do Rogue Class: Level 2; Hill Giant has Menace; attack; rich; do Rogue Class: Level 3; do Grizzly Bears; me field Grizzly Bears
 Dark Tutelage; me field Dark Tutelage; me lib Hill Giant*3; to foe main; to draw; me life 16; me hand Hill Giant 2
+Chakram Retriever; me field Chakram Retriever; me hand Opt; attack; rich; do Opt ~ Chakram; Chakram Retriever untapped
+Flopsie, Bumi's Buddy; me field Hill Giant; do; Hill Giant is 4/4; Flopsie, Bumi's Buddy is 5/5
+Thieves' Tools; me field Hill Giant; foe field Hill Giant; do; me tokens 1; do Equip > Hill; to combat; clash; foe life 17
+Dream Trawler; me field Dream Trawler; attack; foe life 16; me life 24; me hand 1; do Dream Trawler: ~ Relic; Dream Trawler has Hexproof
+Liliana, Waker of the Dead; me field Liliana, Waker of the Dead; me hand Shock; foe hand Shock; do Each player; me hand 0; foe hand 0; foe life 20
+Liliana, Waker of the Dead; me field Liliana, Waker of the Dead; do Each player; foe life 17; me life 20
+Liliana, Waker of the Dead; me field Liliana, Waker of the Dead; me grave Shock*3; foe field Hill Giant; do Target creature gets > Hill; foe grave Hill Giant
+Esix, Fractal Bloom; me field Esix, Fractal Bloom; me hand Raise the Alarm*2; foe field Serra Angel; do Raise the Alarm ~ Yes ~ Serra; me tokens 2; do Raise the Alarm; me tokens 4; foe field Serra Angel
+Horde of Notions; me field Horde of Notions; me grave Air Elemental; do Horde of Notions: > Air ~ Yes ~ Air; me field Air Elemental
+The Mycotyrant; me field The Mycotyrant + Tendershoot Dryad; me hand Disfigure; The Mycotyrant is 1/1
+Obeka, Splitter of Seconds; me field Obeka, Splitter of Seconds + Verdant Force; attack; foe life 11; me tokens 2
+Vona, Butcher of Magan; me field Vona, Butcher of Magan; foe field Serra Angel; do Vona, Butcher of Magan: > Serra; foe grave Serra Angel; me life 13
+Nissa of Shadowed Boughs; me field Nissa of Shadowed Boughs; me hand Forest + Hill Giant; do Forest; Nissa of Shadowed Boughs counters LOYALTY 5; do Untap target > Forest ~ Yes; Forest is 3/3; Forest has Menace
+Nissa of Shadowed Boughs; me field Nissa of Shadowed Boughs + Forest*3; me hand Forest + Hill Giant; do Forest; do You may put a creature ~ Hill; Hill Giant is 5/5
+Sarkhan's Unsealing; me field Sarkhan's Unsealing; me hand Serra Angel; do Serra Angel ~ Bob; foe life 16
+Sarkhan's Unsealing; me field Sarkhan's Unsealing + Hill Giant; me hand Leveler; foe field Hill Giant; do Leveler; foe life 16; foe grave Hill Giant; me field Hill Giant
+Nutrient Block; me field Nutrient Block; do Nutrient Block:; me life 23; me hand 1
+Chandra, Legacy of Fire; me field Chandra, Legacy of Fire + Chandra, Acolyte of Flame; to end; pass; foe life 18
+Chandra, Legacy of Fire; poor; me field Chandra, Legacy of Fire + Chandra, Acolyte of Flame; do Add {R}; me pool RR
+Chandra, Legacy of Fire; me field Chandra, Legacy of Fire + Chandra, Acolyte of Flame; me lib Hill Giant*2; do Remove a loyalty ~ Legacy ~ Acolyte; me exile Hill Giant 2; do Hill Giant; me field Hill Giant
+Mindblade Render; me field Mindblade Render + Elvish Warrior; attack; me hand 1; me life 19; foe life 17
+Wall of Junk; me field Wall of Junk; foe field Hill Giant; to foe main
+Magmatic Insight; me hand Magmatic Insight + Shock; cannot Magmatic Insight
+Magmatic Insight; me hand Magmatic Insight + Forest; do; me hand 2; me grave Forest
+On Serra's Wings; me field Hill Giant*2; do > Hill; Hill Giant is 4/4; Hill Giant has Lifelink; me field Hill Giant 2
+Incremental Blight; foe field Hill Giant*2; cannot Incremental
+Incremental Blight; foe field Serra Angel + Hill Giant + Colossal Dreadmaw; do > Serra > Hill > Colossal; Serra Angel is 3/3; Hill Giant is 1/1; Colossal Dreadmaw is 3/3
+Rite of Passage; me field Rite of Passage + Hill Giant; me hand Shock; do Shock > Hill; Hill Giant is 4/4; Hill Giant damage 2
+Siren's Ruse; me field Kitesail Freebooter; do > Kitesail; me field Kitesail Freebooter; me hand 1
+Siren's Ruse; me field Hill Giant; do > Hill; me field Hill Giant; me hand 0
+Varchild, Betrayer of Kjeldor; me field Varchild, Betrayer of Kjeldor; me hand Murder; attack; foe tokens 3; rich; do Murder > Varchild; me tokens 3; foe tokens 0
+Thought Collapse; me hand Thought Collapse; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do Thought Collapse > Hill; foe grave Hill Giant; foe grave Darksteel Relic 3
+Gwaihir, Greatest of the Eagles; me field Gwaihir, Greatest of the Eagles; me hand Revitalize; do Revitalize; to end; pass; me tokens 1; Bird Token has Flying
+Michiko Konda, Truth Seeker; me field Michiko Konda, Truth Seeker; foe field Hill Giant; foe hand Shock; to foe main; rich; foe do Shock > Ann ~ Hill; me life 18; foe grave Hill Giant
+Strength Bobblehead; me field Strength Bobblehead*2 + Hill Giant; do Strength Bobblehead: {3} > Hill; Hill Giant is 5/5
+Vraska, the Silencer; me field Vraska, the Silencer; foe field Hill Giant; me hand Murder; do Murder > Hill ~ Yes; me field Hill Giant; Hill Giant is Treasure; Hill Giant is Artifact; Hill Giant tapped
+Shambling Vent; me field Shambling Vent; do Shambling Vent: {1}; attack; foe life 18; me life 22
+Palace Siege; do ~ Dragons; to foe main; to upkeep; to main; foe life 18; me life 22
+Palace Siege; me grave Hill Giant; do ~ Khans; to foe main; to upkeep ~ Hill; to main; me hand Hill Giant
+Corsairs of Umbar; me field Corsairs of Umbar; foe field Hill Giant; do Corsairs of Umbar: > Corsairs; clash; foe life 17; Orc Army Token is 3/3
+Phoenix Chick; me grave Phoenix Chick; me field Hill Giant*3; attack ~ Yes; foe life 9; me field Phoenix Chick
+Deeproot Elite; me field Deeproot Elite; me hand Merfolk Trickster; do Merfolk Trickster ~ Merfolk ~ Merfolk; Merfolk Trickster is 3/3
+Ninja Teen; me field Ninja Teen + Hill Giant; me hand Shock*2; do Ninja Teen: Level 2; Hill Giant is 4/3; do Shock > Hill; do Shock > Hill; foe life 19
+Scion of the Ur-Dragon; me field Scion of the Ur-Dragon; me lib Worldgorger Dragon; do Scion of the Ur-Dragon: ~ Worldgorger; Scion of the Ur-Dragon is 7/7; me grave Worldgorger Dragon; to foe main; Scion of the Ur-Dragon is 4/4
+Heartless Conscription; foe field Hill Giant; me field Serra Angel; do; me exile Serra Angel; foe exile Hill Giant; me exile Heartless Conscription; do Hill Giant; me field Hill Giant
+Boundless Realms; me field Forest*2; me lib Plains*4; do ~ Plains ~ Plains; me field Plains 2; Plains tapped
+Faerie Vandal; me field Faerie Vandal; me hand Divination*2; do Divination; Faerie Vandal is 2/3; do Divination; Faerie Vandal is 2/3
+Kari Zev, Skyship Raider; me field Kari Zev, Skyship Raider; attack; foe life 17; me tokens 0
+Savra, Queen of the Golgari; me field Savra, Queen of the Golgari + Carrion Feeder + Elvish Mystic + Walking Corpse; foe field Hill Giant*2; do Carrion Feeder: ~ Elvish ~ Yes; me life 22; do Carrion Feeder: ~ Walking ~ Yes ~ Hill; foe grave Hill Giant; me life 20
+Cruel Ultimatum; foe field Hill Giant; foe hand Shock*3; me grave Serra Angel; do > Bob ~ Serra; foe grave Hill Giant; foe hand 0; foe life 15; me hand 4; me life 25
+Liliana's Standard Bearer; me field Elvish Mystic; me hand Liliana's Standard Bearer + Shock; do Shock > Elvish; do Liliana's Standard Bearer; me hand 1
+Itzquinth, Firstborn of Gishath; me field Colossal Dreadmaw; foe field Serra Angel; do ~ Yes ~ Colossal ~ Serra; foe grave Serra Angel
+Chocobo Kick; me field Hill Giant + Forest; foe field Colossal Dreadmaw; do > Yes > Hill > Colossal ~ Forest; foe grave Colossal Dreadmaw; me hand Forest
+Chocobo Kick; me field Hill Giant + Forest; foe field Colossal Dreadmaw; do > No > Hill > Colossal; Colossal Dreadmaw damage 3
+Defiant Bloodlord; me field Defiant Bloodlord; me hand Revitalize; do Revitalize ~ Bob; foe life 17
+Rodolf Duskbringer; me field Rodolf Duskbringer; me grave Hill Giant; attack; Rodolf Duskbringer has Indestructible; rich; to end ~ Yes ~ Hill; pass
+Prismatic Undercurrents; me field Hill Giant; me lib Forest*3; do ~ Forest ~ Forest; me hand Forest 2; do Forest; do Forest; me field Forest 2
+Minion of the Mighty; me field Minion of the Mighty + Colossal Dreadmaw; me hand Shivan Dragon; attack ~ Shivan; foe life 9
+Honor; me field Hill Giant; do > Hill; Hill Giant is 4/4; me hand 1
+Price of Freedom; foe field Sol Ring; foe lib Forest; do > Sol ~ Yes ~ Forest; foe field Forest; Forest tapped; me hand 1
+Mazemind Tome; me field Mazemind Tome; do Mazemind Tome: {2}; me hand 1; Mazemind Tome counters PAGE 1
+Ixalli's Lorekeeper; poor; me field Ixalli's Lorekeeper; me hand Elvish Mystic + Savage Stomp; cannot Elvish Mystic
+Chandra, Spark Hunter; me field Chandra, Spark Hunter; me hand Shock; do You may sacrifice ~ Yes ~ Shock; me grave Shock; me hand 1
+Chandra, Spark Hunter; me field Chandra, Spark Hunter; do Create a; me tokens 1; attack ~ Vehicle; foe life 17
+Worldgorger Dragon; me field Hill Giant; me hand Worldgorger Dragon + Murder; do Worldgorger Dragon; me exile Hill Giant; do Murder > Worldgorger; me field Hill Giant
+Ruxa, Patient Professor; me field Hill Giant; me grave Grizzly Bears + Serra Angel; do ~ Grizzly; me hand Grizzly Bears; Hill Giant is 4/4
+Ruxa, Patient Professor; me field Ruxa, Patient Professor + Hill Giant; foe field Serra Angel; attack; foe life 12
+Bladehold War-Whip; do; me tokens 1; Rebel Token has Double Strike
+Foray of Orcs; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears; Orc Army Token is 2/2
+Invoke the Divine; foe field Sol Ring; do > Sol; foe grave Sol Ring; me life 24
+Golden Argosy; me field Golden Argosy + Hill Giant; do Golden Argosy: ~ Hill; to combat ~ Argosy; attack; me exile Hill Giant; to end; pass; me field Hill Giant; Hill Giant tapped
+Blessed Sanctuary; me field Blessed Sanctuary + Serra Angel; me hand Hill Giant; foe hand Shock*2; do Hill Giant; me tokens 1; Unicorn Token is 2/2; to foe main; rich; foe do Shock > Ann; me life 20; foe do Shock > Hill; Hill Giant damage 0
+Summoning Materia; me field Summoning Materia + Hill Giant; me lib Grizzly Bears; do Equip > Hill; Hill Giant is 5/5; do Grizzly Bears; me field Grizzly Bears
+Summoning Materia; me field Summoning Materia + Hill Giant; me lib Grizzly Bears; cannot Grizzly
+Iron Apprentice; me field Hill Giant; me hand Iron Apprentice + Shock; do Iron Apprentice; do Shock > Iron ~ Hill; Hill Giant is 4/4
+Monastery Siege; do ~ Khans; to foe main; to main; me hand 1; me grave Darksteel Relic
+Monastery Siege; foe hand Shock; foe field Mountain*3; do ~ Dragons; to foe main; foe do Shock > Ann; me life 18; Mountain tapped
+Meriadoc Brandybuck; me field Meriadoc Brandybuck; attack; me tokens 1
+Kagha, Shadow Archdruid; me field Kagha, Shadow Archdruid; me lib Hill Giant*2; attack; me grave Hill Giant 2; rich; do Hill Giant; me field Hill Giant; cannot Hill
+Steel Golem; me field Steel Golem; me hand Hill Giant; cannot Hill
+Garnet, Princess of Alexandria; me field Garnet, Princess of Alexandria; me hand Summon: Kujata + Summon: Shiva; do Summon: Kujata; do Summon: Shiva; attack ~ Kujata ~ Shiva; Garnet, Princess of Alexandria counters P1P1 2

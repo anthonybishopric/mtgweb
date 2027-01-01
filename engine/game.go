@@ -1436,6 +1436,8 @@ func (g *Game) aimable(p, id int, a *Ability, it *Item) bool {
 		return n >= g.amount(rc, a.P.or("MinCharmNum", a.P.or("CharmNum", "1")))
 	}
 	self := a.Kind == "SP" && g.S.Cards[id].Zone != StackZone // it will not be where it is now
+	var sets [][]Ref                                          // the candidates of each single target
+	var others []bool                                         // whether it has to be another one than those before it
 	for ; a != nil; a = a.Sub {
 		if a.P.has("ValidTgts") {
 			need := a.P.or("TargetMin", "1")
@@ -1457,10 +1459,37 @@ func (g *Game) aimable(p, id int, a *Ability, it *Item) bool {
 				if len(ts) < n || n > 1 && !fit(g.together(rc, a), nil, ts, n) {
 					return false
 				}
+				if n == 1 {
+					sets, others = append(sets, ts), append(others, a.P.is("TargetUnique"))
+				}
 			}
 		}
 	}
-	return true
+	return !slices.Contains(others, true) || apart(sets, others, make([]Ref, 0, len(sets)))
+}
+
+// apart reports whether each of the sets can give a target that is not among
+// those before it, where that is asked.
+func apart(sets [][]Ref, others []bool, had []Ref) bool {
+	k := len(had)
+	if k == len(sets) {
+		return true
+	}
+	if len(sets[k]) >= len(sets) && k == len(sets)-1 {
+		return true
+	}
+	for i, r := range sets[k] {
+		if i > len(sets) { // one of so many is as good as another
+			break
+		}
+		if others[k] && slices.Contains(had, r) {
+			continue
+		}
+		if apart(sets, others, append(had, r)) {
+			return true
+		}
+	}
+	return false
 }
 
 func bump(m map[string]int, k string) map[string]int {

@@ -1013,6 +1013,9 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 		}
 		if num != "Any" {
 			most := g.amount(rc, a.P.or("ChoiceNum", "1"))
+			if a.P.is("ChoiceOptional") && !a.P.has("ChoiceNum") { // from any number of them
+				most = len(ids)
+			}
 			if len(ids) < most && a.P.has("ChoiceNum") && !a.P.is("ChoiceOptional") {
 				ids = nil // it takes that many
 			}
