@@ -272,7 +272,8 @@ type Effect struct {
 	Ref     Ref      `json:"ref"`
 	P       int      `json:"p,omitempty"`
 	T       int      `json:"t,omitempty"`
-	Set     bool     `json:"set,omitempty"` // P and T replace the base values
+	Set     bool     `json:"set,omitempty"`  // P and T replace the base values
+	Half    string   `json:"half,omitempty"` // only one of them does: "P" or "T"
 	KW      KW       `json:"kw,omitempty"`
 	Text    []string `json:"text,omitempty"` // protection and landwalk
 	Types   []string `json:"types,omitempty"`

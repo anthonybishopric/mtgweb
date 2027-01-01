@@ -452,7 +452,12 @@ func (g *Game) recompute() {
 			if x.e != nil {
 				if x.e.Set && !cda {
 					c := g.alter(x.e.Ref.I)
-					c.P, c.T = x.e.P, x.e.T
+					if x.e.Half != "T" {
+						c.P = x.e.P
+					}
+					if x.e.Half != "P" {
+						c.T = x.e.T
+					}
 				}
 				continue
 			}

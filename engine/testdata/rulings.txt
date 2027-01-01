@@ -14605,3 +14605,90 @@ Raze to the Ground; foe field Bonesplitter; do > Bonesplitter; foe grave Bonespl
 Raze to the Ground; foe field Gilded Lotus; do > Gilded; foe grave Gilded Lotus; me hand 0
 Ancestral Vengeance; me field Soul Warden; foe field Hill Giant; do > Hill ~ Soul; Hill Giant is 2/2; Soul Warden is 2/2
 One with the Stars; foe field Hill Giant; do > Hill; Hill Giant is Enchantment; to foe main; attack; me life 20
+Scion of Vitu-Ghazi; do; me tokens 2
+Tibor and Lumia; me field Tibor and Lumia; foe field Soul Warden; me hand Opt + Shock; do Opt ~ Tibor; Tibor and Lumia has Flying; do Shock > Bob; foe grave Soul Warden; Tibor and Lumia damage 0
+Pharika's Cure; foe field Grizzly Bears; do > Grizzly; foe grave Grizzly Bears; me life 22
+Island of Wak-Wak; me field Island of Wak-Wak + Glorious Anthem + Serra Angel; do {T} > Serra; Serra Angel is 1/5
+Illusory Gains; foe field Hill Giant; foe hand Craw Wurm; do > Hill; me field Hill Giant; to foe main; rich; foe do Craw Wurm; me field Craw Wurm; foe field Hill Giant
+Ambuscade Shaman; me field Ambuscade Shaman; me hand Hill Giant; do Hill Giant; Hill Giant is 5/5
+Ambuscade Shaman; do (dash; Ambuscade Shaman is 4/4; attack; foe life 16; to end; me hand Ambuscade Shaman
+Tail Slash; me field Craw Wurm; foe field Hill Giant; do > Craw > Hill; foe grave Hill Giant; Craw Wurm damage 0
+Pixie Illusionist; me field Forest; do > Yes; Pixie Illusionist is 3/3
+Pixie Illusionist; me field Pixie Illusionist + Forest; do {T} > Forest ~ Island; Forest is Island
+Skull Raid; foe hand Shock; do > Bob; foe hand 0; me hand 1
+Skull Raid; foe hand Shock*3; do > Bob; foe hand 1; me hand 0
+Rush of Battle; me field Elite Vanguard + Elvish Warrior; do; Elvish Warrior is 4/4; Elvish Warrior has Lifelink; Elite Vanguard is 4/2; Elite Vanguard lacks Lifelink
+In Thrall to the Pit; foe field Hill Giant; do > Yes > Hill; attack; foe life 17; to end; foe grave Hill Giant
+In Thrall to the Pit; foe field Hill Giant; do > No > Hill; attack; foe life 17; to foe main; foe field Hill Giant
+Mantle of Tides; me field Mantle of Tides + Hill Giant; me hand Divination; do Divination ~ Hill; Hill Giant is 4/5
+Furious Forebear; me grave Furious Forebear; me field Soul Warden; me hand Shock; do Shock > Soul ~ Yes; me hand Furious Forebear
+Hero of the Nyxborn; me hand Hero of the Nyxborn + Burst of Strength; do Hero; me tokens 1; do Burst > Hero; Hero of the Nyxborn is 4/3; Human Soldier Token is 2/1
+Dominator Drone; do; foe life 20
+Dominator Drone; me field Ornithopter; do; foe life 18
+Retaliator Griffin; me field Retaliator Griffin; foe field Hill Giant; to foe main; attack ~ Yes; me life 17; Retaliator Griffin counters P1P1 3
+Demonspine Whip; me field Demonspine Whip + Hill Giant; do Demonspine Whip: Equip {1} > Hill; do {X} > 3; Hill Giant is 6/3
+Interdict; me field Prodigal Sorcerer; push Prodigal Sorcerer: > Bob; do Interdict > Prodigal; foe life 20; me hand 1
+Bag End Porter; me field Bag End Porter + Isamaru, Hound of Konda; attack; Bag End Porter is 5/5; foe life 13
+Sarcophagus, Ship of the Dead; me field Sarcophagus, Ship of the Dead + Hill Giant + Soul Warden; me hand Shock; Hill Giant is 4/3; do Shock > Soul; Sarcophagus, Ship of the Dead counters CHARGE 1; do Station ~ Hill; Sarcophagus, Ship of the Dead counters CHARGE 5
+Armament of Nyx; me field Nyxborn Unicorn; do > Nyxborn; Nyxborn Unicorn has Double Strike; attack; foe life 16
+Armament of Nyx; me field Hill Giant; do > Hill; Hill Giant lacks Double Strike; attack; foe life 20
+Nissa's Judgment; me field Hill Giant + Soul Warden; foe field Craw Wurm; do > Hill & Soul > Craw; foe grave Craw Wurm; Hill Giant is 4/4
+Sins of the Past; me grave Shock; do > Shock; do Shock > Bob; foe life 18; me exile Shock; me exile Sins of the Past
+Initiates of the Ebon Hand; poor; me field Initiates of the Ebon Hand + Forest; do Initiates; me pool B
+Splashy Spellcaster; me field Splashy Spellcaster + Hill Giant; me hand Shock; do Shock > Bob ~ Hill; Hill Giant is 4/4; me tokens 1
+Rimescale Dragon; me field Rimescale Dragon + Snow-Covered Forest*3; foe field Hill Giant; do {2}{S} > Hill; Hill Giant tapped; Hill Giant counters ICE 1; to foe main; Hill Giant tapped
+Teferi's Response; me field Forest; foe hand Stone Rain; to foe upkeep; to foe main; rich; foe push Stone Rain > Forest; wait; rich; do > Stone; me hand 2; to foe main2; me field Forest; foe grave Stone Rain
+Archangel of Wrath; do > Yes > Yes ~ Bob; foe life 16
+Archangel of Wrath; do > Yes > No ~ Bob; foe life 18
+Maddening Imp; me field Maddening Imp; foe field Hill Giant; to foe upkeep; wait; do {T}; to foe main2; Hill Giant tapped; me life 17; to foe end; foe field Hill Giant
+Hedron-Field Purists; me field Hedron-Field Purists; me hand Shock; do Level; Hedron-Field Purists is 1/4; do Shock > Hedron; Hedron-Field Purists damage 1
+Ceta Sanctuary; me field Ceta Sanctuary + Hill Giant; to foe main; to main ~ Relic; me hand 1; me grave Darksteel Relic
+Ceta Sanctuary; me field Ceta Sanctuary + Hill Giant + Grizzly Bears; to foe main; to main ~ Relic; me hand 2
+Jett Reno, Problem Solver; me field Jett Reno, Problem Solver; me lib Shock; attack ~ Shock; me grave Shock
+Jett Reno, Problem Solver; me field Jett Reno, Problem Solver + Glorious Anthem*3; attack; me hand 1
+Phyrexian Splicer; me field Phyrexian Splicer + Hill Giant; foe field Serra Angel; do {2} > Serra > Hill; Serra Angel lacks Flying; Hill Giant has Flying
+Worf, Defiant Commander; do; me tokens 1; Klingon Warrior Token is 2/1
+Worf, Defiant Commander; me field Worf, Defiant Commander; me lib Shock; attack; me exile Shock; do Shock > Bob; foe life 15
+Restore the Peace; foe field Hill Giant + Soul Warden; to foe main; attack; wait; rich; do; foe hand Hill Giant; foe hand Soul Warden
+U.S.S. Reliant, From Hell's Heart; me grave Hill Giant; do ~ Hill; me field Hill Giant; Hill Giant counters FINALITY 1
+Mystic Veil; me field Hill Giant; do > Hill; Hill Giant has Shroud; to foe main; me field Mystic Veil
+Mystic Veil; me field Hill Giant; to foe upkeep; to foe main; wait; rich; do > Hill; to main; me grave Mystic Veil
+Auntie's Snitch; me field Goblin Piker; me grave Auntie's Snitch; attack ~ Yes; me hand Auntie's Snitch; rich; do (prowl; me field Auntie's Snitch
+Basri, Devoted Paladin; me field Basri, Devoted Paladin + Hill Giant; do [+1] > Hill; Hill Giant is 4/4; Hill Giant has Vigilance
+Basri, Devoted Paladin; me field Basri, Devoted Paladin + Hill Giant; do [−1]; attack; foe life 16
+House Guildmage; me field House Guildmage + Hill Giant; foe field Forest + Craw Wurm; do {1}{U} > Hill; attack; to foe main; to main; Hill Giant tapped
+House Guildmage; me field House Guildmage; me lib Shock + Forest; do {2}{B} ~ Shock ~ Forest; me grave Shock; me grave Forest
+Quarry Beetle; me grave Forest; do ~ Yes ~ Forest; me field Forest
+Dimensional Breach; me field Hill Giant; foe field Forest; do; me exile Hill Giant; foe exile Forest; to foe main; foe field Forest; to main; me field Hill Giant
+Kiri-Onna; me hand Kiri-Onna + Kami of Lunacy; foe field Hill Giant; do Kiri-Onna ~ Hill; foe hand Hill Giant; do Kami ~ Yes; me hand Kiri-Onna
+Nessian Game Warden; me field Forest*3; me lib Hill Giant + Shock*2; do ~ Hill; me hand Hill Giant; me lib 17
+Tracker's Instincts; me lib Hill Giant + Shock*3; do ~ Hill; me hand Hill Giant; me grave Shock 3
+Rubble Reading; foe field Forest; do > Forest; foe grave Forest
+Daily Regimen; me field Hill Giant; do > Hill; do {1}{W}; Hill Giant is 4/4
+Might Makes Right; me field Might Makes Right + Craw Wurm; foe field Hill Giant; attack ~ Hill; foe life 11; to foe main; foe field Hill Giant
+Might Makes Right; me field Might Makes Right + Soul Warden; foe field Hill Giant; attack; foe life 19
+Ajani's Last Stand; me field Ajani's Last Stand + Soul Warden; me hand Shock; do Shock > Soul ~ Yes; me tokens 1; Avatar Token is 4/4; me grave Ajani's Last Stand
+Ajani's Last Stand; me field Plains; me hand Ajani's Last Stand; foe hand Mind Rot; to foe main; rich; foe do Mind Rot > Ann; me tokens 1
+Cloven Casting; me field Cloven Casting; me hand Lightning Helix + Shock; do Lightning Helix > Bob ~ Yes ~ Bob; foe life 14; me life 26; do Shock > Bob; foe life 12
+Dead Reckoning; me grave Craw Wurm; foe field Ogre Resister; do > Craw > Ogre ~ Yes; foe grave Ogre Resister; me lib 16
+Phantasmal Bear; me field Phantasmal Bear; me hand Burst of Strength; do Burst > Phantasmal; me grave Phantasmal Bear
+Olog-hai Crusher; foe field Olog-hai Crusher; me field Hill Giant; attack; foe life 17
+Olog-hai Crusher; foe field Olog-hai Crusher + Goblin Piker; me field Hill Giant; clash; me grave Hill Giant
+Vedalken Heretic; me field Vedalken Heretic; attack ~ Yes; me hand 1
+Lose Calm; foe field Hill Giant + Craw Wurm; do > Hill; Hill Giant has Menace; attack; foe life 17
+Sorcerer's Broom; me field Sorcerer's Broom + Cabal Archon; do {B} > Bob ~ Archon ~ Yes; me tokens 1; Sorcerer's Broom is 2/1
+Arms Race; me field Arms Race; me hand Su-Chi; do {3}{R} ~ Su-Chi; me field Su-Chi; attack; foe life 16; to end; me grave Su-Chi
+Frostwielder; me field Frostwielder; foe field Hill Giant; me hand Shock; do {T} > Hill; do Shock > Hill; foe exile Hill Giant
+Heavy Arbalest; me field Heavy Arbalest + Hill Giant; do Equip > Hill; do Hill Giant: > Bob; foe life 18; to foe main; to main; Hill Giant tapped
+Makeshift Battalion; me field Makeshift Battalion + Soul Warden*2; attack; Makeshift Battalion is 4/3; foe life 14
+Makeshift Battalion; me field Makeshift Battalion + Soul Warden; attack; foe life 16
+Spidery Grasp; me field Hill Giant; do > Hill; Hill Giant is 5/7; Hill Giant has Reach
+Rutherford, Upgraded Ensign; me lib Bonesplitter + Shock*2; do ~ Bonesplitter; me hand Bonesplitter; me lib 17
+Eye of Doom; foe field Hill Giant; me hand Eye of Doom; do ~ Hill; Hill Giant counters DOOM 2; do {2}; foe grave Hill Giant
+Petals of Insight; do ~ Yes; me hand Petals of Insight; me lib 15
+Petals of Insight; do ~ Otherwise; me hand 3; me grave Petals of Insight
+Savage Surge; me field Hill Giant; do > Hill; Hill Giant is 5/5
+Bearer of Silence; foe field Hill Giant; do ~ Yes ~ Bob; foe grave Hill Giant
+Kolaghan Forerunners; me field Hill Giant; do; Kolaghan Forerunners is 2/3
+Psychic Pickpocket; foe field Hill Giant; me lib Shock; do ~ Hill ~ Shock; Psychic Pickpocket is 4/3; foe hand Hill Giant
+Hazezon Tamar; me field Forest*3; me hand Hazezon Tamar + Murder; do Hazezon; me tokens 0; to foe main; to main; me tokens 3; rich; do Murder > Hazezon; me tokens 0

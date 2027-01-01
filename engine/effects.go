@@ -2461,13 +2461,16 @@ func (g *Game) animate(rc *rctx, a *Ability, ids []int) {
 	for _, id := range ids {
 		e.Ref = g.ref(id)
 		if p.has("Power") || p.has("Toughness") {
-			c := g.Chars(id)
-			e.Set, e.P, e.T = true, c.P, c.T
+			e.Set, e.Half = true, ""
 			if v, ok := p["Power"]; ok {
 				e.P = g.amount(rc, v)
+			} else {
+				e.Half = "T"
 			}
 			if v, ok := p["Toughness"]; ok {
 				e.T = g.amount(rc, v)
+			} else {
+				e.Half = "P"
 			}
 		}
 		g.addEffect(e, rc, a)
