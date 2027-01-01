@@ -656,19 +656,10 @@ func (g *Game) payMana(p int, m ManaCost, except int, sp *spend) (r receipt) {
 		}
 		return g.ref(srcs[k].card)
 	}
-	var units []uint8
-	for i, n := range before {
-		if n > plan.left[i] {
-			units = append(units, 1<<i)
-		}
-	}
 	for _, k := range plan.use {
-		for _, u := range srcs[k].units {
-			units = append(units, u&^onlyPips)
-		}
 		r.from = append(r.from, from(k))
 	}
-	slices.SortFunc(units, func(a, b uint8) int { return bits.OnesCount8(a) - bits.OnesCount8(b) })
+	units := spentUnits(before, plan, srcs)
 	for i, u := range units { // a unit that could be several colours is a new one if it can
 		if i >= r.n {
 			break
@@ -775,6 +766,52 @@ func (g *Game) wants(p int, sp *spend) (out []want) {
 	return
 }
 
+// spentUnits is the mana a plan spends, what could be fewest colors first.
+func spentUnits(before [6]int, plan manaPlan, srcs []manaSource) (units []uint8) {
+	for i, n := range before {
+		for range n - plan.left[i] {
+			units = append(units, 1<<i)
+		}
+	}
+	for _, k := range plan.use {
+		for _, u := range srcs[k].units {
+			units = append(units, u&^onlyPips)
+		}
+	}
+	slices.SortFunc(units, func(a, b uint8) int { return bits.OnesCount8(a) - bits.OnesCount8(b) })
+	return
+}
+
+// asksColors is how well a spell that looks at the colors of the mana spent on
+// it is served: by many colors (converge, sunburst) or by three of one (adamant).
+func asksColors(sp *spend) func(units []uint8, n int) int {
+	if sp == nil || sp.d == nil || sp.a != nil {
+		return nil
+	}
+	if strings.Contains(sp.d.Raw, "Count$Converge") || strings.Contains(sp.d.Raw, "Sunburst") {
+		return func(units []uint8, n int) int {
+			var got uint8
+			for i, u := range units {
+				if x := u & AnyColor &^ got; i < n {
+					got |= x & -x
+				}
+			}
+			return bits.OnesCount8(got)
+		}
+	}
+	for i, c := range []string{"white", "blue", "black", "red", "green"} {
+		if strings.Contains(sp.d.Raw, "at least three "+c+" mana") {
+			return func(units []uint8, n int) (k int) {
+				for _, u := range units {
+					k += int(u >> i & 1)
+				}
+				return min(k, 3)
+			}
+		}
+	}
+	return nil
+}
+
 // bestPlan pays for m, which must be possible, with what leaves the player best
 // off: able to cast the most of what they have, then with the most mana, and
 // then with the most colours. It starts from the usual plan and holds back one
@@ -797,7 +834,8 @@ func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPla
 		return best
 	}
 	wants := g.wants(p, sp)
-	type score struct{ price, worth, mana, colors int }
+	type score struct{ price, asks, worth, mana, colors int }
+	asks := asksColors(sp)
 	rate := func(pl manaPlan) (v score) {
 		used := map[int]bool{}
 		for _, k := range pl.use {
@@ -818,6 +856,9 @@ func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPla
 				}
 			}
 		}
+		if asks != nil {
+			v.asks = asks(spentUnits(pool, pl, srcs), m.CMC())
+		}
 		for _, w := range wants {
 			if _, ok := planMana(w.mana, pl.left, rest); ok {
 				v.worth += w.worth
@@ -826,7 +867,7 @@ func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPla
 		return
 	}
 	better := func(a, b score) bool {
-		return a.price <= b.price && cmp.Or(a.worth-b.worth, a.mana-b.mana, a.colors-b.colors) > 0
+		return a.price <= b.price && cmp.Or(a.asks-b.asks, a.worth-b.worth, a.mana-b.mana, a.colors-b.colors) > 0
 	}
 	top, tried := rate(best), slices.Clone(srcs)
 	for range 4 {

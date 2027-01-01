@@ -14282,3 +14282,73 @@ Time to Feed; me field Craw Wurm; foe field Hill Giant; do > Hill > Craw; foe gr
 Madcap Experiment; me lib Bonesplitter + Shock*2; do; me field Bonesplitter; me life 17
 Bill Ferny, Bree Swindler; me field Bill Ferny, Bree Swindler; foe field Siege Mastodon; clash ~ Create; me tokens 1; me grave Bill Ferny, Bree Swindler
 Accursed Horde; me field Accursed Horde; foe field Hill Giant; cannot {1}{B}
+Armored Skaab; do; me grave Darksteel Relic 4
+Bottled Cloister; me field Bottled Cloister; me hand Shock*2; to foe main; me hand 0; me exile Shock 2; to main; me hand Shock 2; me hand 4
+Travel Preparations; me field Hill Giant + Soul Warden; me hand Travel Preparations; do Travel > Hill & Soul; Hill Giant is 4/4; do Travel > Hill & Soul; Soul Warden is 3/3; me exile Travel Preparations
+Hold for Questioning; foe field Prodigal Pyromancer; do > Prodigal; Prodigal Pyromancer tapped; me field Clue Token; to foe main; Prodigal Pyromancer tapped
+Haunted Plate Mail; me field Haunted Plate Mail; do {0}; Haunted Plate Mail is 4/4; Haunted Plate Mail is Spirit; attack; foe life 16
+Haunted Plate Mail; me field Haunted Plate Mail + Hill Giant; cannot {0}; do Equip > Hill; Hill Giant is 7/7
+Dragonscale Boon; me field Hill Giant; attack; do > Hill; Hill Giant is 5/5; Hill Giant untapped
+Lassoed by the Law; me hand Lassoed by the Law + Naturalize; foe field Hill Giant; do Lassoed ~ Hill; foe exile Hill Giant; me tokens 1; do Naturalize > Lassoed; foe field Hill Giant
+Lurebound Scarecrow; me field Llanowar Elves; me hand Lurebound Scarecrow + Shock; do Lurebound ~ green; me field Lurebound Scarecrow; do Shock > Llanowar; me grave Lurebound Scarecrow
+Keldon Warcaller; me field Keldon Warcaller; me hand Chainer's Torment; do Chainer's; attack ~ Chainer; Chainer's Torment counters LORE 2; foe life 14
+Evil Presence; foe field Forest; do > Forest; Forest is Swamp
+Festering Newt; me field Festering Newt; foe field Soul Warden; me hand Shock; do Shock > Festering ~ Soul; foe grave Soul Warden
+Saprazzan Heir; me field Saprazzan Heir; foe field Hill Giant; clash ~ Yes; me hand 3
+Lumaret's Favor; me field Hill Giant; do > Hill; Hill Giant is 5/7
+Lumaret's Favor; me field Hill Giant; me hand Lumaret's Favor + Chaplain's Blessing; do Chaplain's; do Lumaret > Hill ~ Yes ~ Hill; Hill Giant is 7/11
+Thalia's Geistcaller; me field Thalia's Geistcaller; me grave Rally the Peasants; do Rally; me tokens 1; Spirit Token is 3/1; do acrifice; me tokens 0; Thalia's Geistcaller has Indestructible
+Gossamer Chains; me field Gossamer Chains; foe field Hill Giant; to foe upkeep; wait; cannot Gossamer
+Unruly Krasis; me field Unruly Krasis + Soul Warden; do {3}{G}{U}; Unruly Krasis is 7/7; attack ~ Soul ~ Yes; Soul Warden is 7/7; foe life 6
+Befuddle; foe field Craw Wurm; do > Craw; Craw Wurm is 2/4; me hand 1
+Kiyomaro, First to Stand; me field Kiyomaro, First to Stand; me hand Shock*7; Kiyomaro, First to Stand is 7/7; Kiyomaro, First to Stand has Vigilance; attack; foe life 13; me life 27
+Kiyomaro, First to Stand; me field Kiyomaro, First to Stand; me hand Shock*3; Kiyomaro, First to Stand lacks Vigilance; attack; foe life 17; me life 20
+Blue, Loyal Raptor; me field Blue, Loyal Raptor; me hand Burst of Strength + Colossal Dreadmaw; do Burst > Blue; do Colossal; Colossal Dreadmaw is 7/7
+Thrull Wizard; me field Thrull Wizard; foe hand Murder; foe field Hill Giant; to foe upkeep; to foe main; rich; foe push Murder > Thrull; wait; do {1}{B} > Murder ~ No; me field Thrull Wizard; foe grave Murder
+Novijen Sages; do; Novijen Sages is 4/4; do {1} ~ Novijen; Novijen Sages is 2/2; me hand 1
+Sunmane Pegasus; me field Sunmane Pegasus; do {1}{W}; attack; me life 22; Sunmane Pegasus untapped
+Startling Development; foe field Craw Wurm; do > Craw; Craw Wurm is 4/4; Craw Wurm is blue; Craw Wurm is Serpent
+Startling Development; do {1}; me hand 1
+Forge Devil; foe field Soul Warden; do ~ Soul; foe grave Soul Warden; me life 19
+Fight with Fire; foe field Craw Wurm; do > No > Craw; foe grave Craw Wurm
+Fight with Fire; foe field Craw Wurm; do > Yes > Craw & Bob > 4; foe grave Craw Wurm; foe life 14
+Loyal Gryff; me field Hill Giant; do ~ Yes ~ Hill; me hand Hill Giant
+Burn Away; foe field Hill Giant; foe grave Shock; do > Hill; foe exile Hill Giant; foe exile Shock
+Glint Hawk; me field Bonesplitter; do ~ Yes ~ Bonesplitter; me hand Bonesplitter; me field Glint Hawk
+Glint Hawk; do; me grave Glint Hawk
+Evolved Spinoderm; do; Evolved Spinoderm counters OIL 4; Evolved Spinoderm has Hexproof; Evolved Spinoderm lacks Trample; to foe main; to main; to foe main; to main; Evolved Spinoderm has Trample; Evolved Spinoderm lacks Hexproof
+Red Herring; me field Red Herring; do {2}; me hand 1; me grave Red Herring
+Time Reaper; me field Time Reaper; me hand Gild; foe field Hill Giant; do Gild > Hill; attack ~ Hill; foe life 16; me life 23; foe lib Hill Giant; foe exile Hill Giant 0
+Mistmoon Griffin; me field Mistmoon Griffin; me grave Craw Wurm + Hill Giant + Shock; me hand Murder; do Murder > Mistmoon; me exile Mistmoon Griffin; me field Hill Giant; me grave Craw Wurm
+Rayami, First of the Fallen; me field Rayami, First of the Fallen; foe field Serra Angel; me hand Murder; do Murder > Serra; foe exile Serra Angel; Rayami, First of the Fallen has Flying; Rayami, First of the Fallen has Vigilance
+Touch of Moonglove; me field Soul Warden; foe field Craw Wurm; do > Soul; Soul Warden is 2/1; clash; foe grave Craw Wurm; foe life 18
+Wolfkin Bond; me field Hill Giant; do > Hill; Hill Giant is 5/5; me tokens 1; Wolf Token is 2/2
+Countryside Crusher; me field Countryside Crusher; me lib Shock + Forest + Island; to foe main; to main; me grave Forest; me grave Island; me hand Shock; Countryside Crusher is 5/5
+Altar of Shadows; me field Altar of Shadows; foe field Hill Giant; do {7} > Hill; foe grave Hill Giant; Altar of Shadows counters CHARGE 1
+Necratog; me field Necratog; me grave Craw Wurm + Hill Giant; do Exile; Necratog is 3/4; me exile Hill Giant; do Exile; Necratog is 5/6; cannot Exile
+Vampire Lacerator; me field Vampire Lacerator; to foe main; to main; me life 19
+Offspring's Revenge; me field Offspring's Revenge; me grave Hill Giant; attack ~ Hill; me exile Hill Giant; me tokens 1; Hill Giant is 1/1; foe life 19
+Skizzik; do > No; attack; foe life 15; to end; me grave Skizzik
+Skizzik; do > Yes; to end; me field Skizzik
+Mirkwood Meditator; me field Mirkwood Meditator; me hand Forest; do Forest ~ Yes; Mirkwood Meditator is 4/2
+Parasitic Implant; foe field Hill Giant; do > Hill; to foe main; to main; foe grave Hill Giant; me tokens 1
+Vein Drinker; me field Vein Drinker; foe field Hill Giant; do {R} > Hill; foe grave Hill Giant; Vein Drinker is 5/5; Vein Drinker damage 3
+Ardent Dustspeaker; me field Ardent Dustspeaker; me grave Shock; me lib Lightning Strike + Forest; attack ~ Yes ~ Shock; me exile Forest; do Lightning > Bob; foe life 14; do Forest
+Ravenous Gigantotherium; me field Soul Warden; foe field Hill Giant; do ~ Soul ~ Hill; Ravenous Gigantotherium is 6/6; foe grave Hill Giant; Ravenous Gigantotherium damage 3
+Memory Vampire; me field Memory Vampire; attack ~ Bob; foe life 16; foe grave Darksteel Relic 4
+Forgestoker Dragon; me field Forgestoker Dragon; foe field Hill Giant; cannot {1}{R}
+H.M.S. Bounty, Unlikely Timeship; me field Craw Wurm + Hill Giant; do; do Station ~ Craw; do Station ~ Hill; H.M.S. Bounty, Unlikely Timeship counters CHARGE 9; H.M.S. Bounty, Unlikely Timeship has Flying
+Avenging Druid; me field Avenging Druid; me lib Forest + Shock; attack ~ Yes; me field Forest; me grave Shock; foe life 19
+Krond the Dawn-Clad; me field Krond the Dawn-Clad; foe field Hill Giant; me hand Treetop Bracers; do Treetop > Krond; attack ~ Hill; foe exile Hill Giant; foe life 13
+Krond the Dawn-Clad; me field Krond the Dawn-Clad; foe field Hill Giant; attack ~ Hill; foe field Hill Giant
+Mild-Mannered Librarian; me field Mild-Mannered Librarian; do {3}{G}; Mild-Mannered Librarian is 3/3; Mild-Mannered Librarian is Werewolf; me hand 1; cannot {3}{G}
+Sleep of the Dead; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Sleep of the Dead; me grave Sleep of the Dead + Shock*3; foe field Hill Giant; do Sleep > Hill ~ Shock; Hill Giant tapped; me exile Shock 3
+Kujar Seedsculptor; do ~ Kujar; Kujar Seedsculptor is 2/3
+Havoc Demon; me field Havoc Demon + Hill Giant; foe field Craw Wurm; me hand Murder; do Murder > Havoc; me grave Hill Giant; foe grave Craw Wurm
+Sweep the Skies; poor; me field Island*3 + Forest + Swamp; do > 2; me tokens 3; Thopter Token has Flying
+Stonefury; me field Forest*3; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Slaying Fire; poor; me field Forest*2 + Mountain*3; do > Bob; foe life 16
+Slaying Fire; poor; me field Forest*2 + Mountain*2; do > Bob; foe life 17
+Slaying Fire; poor; me field Mountain*3; do Mountain: Add; do Mountain: Add; do Mountain: Add; do Slaying > Bob; foe life 16
+Arcbound Wanderer; poor; me field Forest*5 + Island + Swamp + Plains; do; Arcbound Wanderer is 4/4
