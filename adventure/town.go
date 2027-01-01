@@ -285,22 +285,14 @@ func (s *Save) Restock(t *forge.Thing, x Trade) error {
 	return nil
 }
 
-const InnPrice = 15
-
-// room is what a night here costs.
-func (s *Save) room() int { return int(math.Round(InnPrice * s.standing())) }
-
-func (s *Save) Rest() error {
-	if s.Life >= s.Max {
-		return errors.New("you are already well rested")
+// Heal brings the player back to full life in a town, and tells whether there was
+// something to heal. More life than the maximum stays.
+func (s *Save) Heal(w *World) bool {
+	if s.Inside == nil || s.Inside.Bout != nil || s.Duel != nil || s.Life >= s.Max || !w.place(s.Inside.Place).town() {
+		return false
 	}
-	price := s.room()
-	if s.Gold < price {
-		return errors.New("you cannot afford a room")
-	}
-	s.Gold -= price
 	s.Life = s.Max
-	return nil
+	return true
 }
 
 // What a shard trader takes for a handful.
@@ -499,7 +491,7 @@ type Stall struct {
 	Wares  []Ware           `json:"wares,omitempty"`
 	About  map[string]About `json:"about,omitempty"` // of the items among them
 	Fresh  int              `json:"fresh,omitempty"`
-	Price  int              `json:"price,omitempty"` // of a room, or to enter
+	Price  int              `json:"price,omitempty"` // to enter
 	Trade  []int            `json:"trade,omitempty"`
 	Offer  *Offer           `json:"offer,omitempty"`
 	Fee    []int            `json:"fee,omitempty"` // gold and shards for what was asked
@@ -539,7 +531,7 @@ func (s *Save) Stall(d *Data, w *World, k *Kit, cards Cards, f *forge.Floor, t *
 			}
 		}
 	case "inn":
-		out.Price, out.Event = s.room(), s.Tonight(k, time.Now())
+		out.Event = s.Tonight(k, time.Now())
 	case "shardtrader":
 		out.Trade = []int{TradeShards, TradeCost, s.TradePays()}
 	case "spellsmith":

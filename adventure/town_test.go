@@ -139,3 +139,37 @@ func TestSell(t *testing.T) {
 		t.Error("the last one is gone")
 	}
 }
+
+func TestHeal(t *testing.T) {
+	_, w, k, s, f := inTown()
+	s.Inside = nil
+	f.Things = append(f.Things, &forge.Thing{ID: 4, Kind: "entry", Spawn: true})
+	w.Places = append(w.Places, Place{Kind: "cave", Name: "Cc", Biome: 1, X: 30, Y: 30})
+	k.Sites = map[string]forge.Site{}
+	for i := range w.Places {
+		p := &w.Places[i]
+		p.ID = i
+		if p.Type == "" {
+			p.Type = p.Name
+		}
+		k.Sites[p.Type] = forge.Site{Map: "m"}
+		for _, c := range []struct{ life, want int }{{1, 20}, {20, 20}, {25, 25}} {
+			s.Inside, s.Life, s.Gold = nil, c.life, 7
+			s.X, s.Y = (float64(p.X)+.5)*Tile, (float64(p.Y)+1)*Tile
+			if err := s.Enter(w, k); err != nil {
+				t.Fatal(p.Kind, err)
+			}
+			if p.Kind == "cave" {
+				c.want = c.life
+			}
+			if s.Life != c.want || s.Gold != 7 {
+				t.Errorf("%s with %d life: %d, want %d", p.Kind, c.life, s.Life, c.want)
+			}
+		}
+	}
+	// Somebody who was there already.
+	s.Inside, s.Life = &Inside{Place: 1}, 3
+	if !s.Heal(w) || s.Life != 20 || s.Heal(w) {
+		t.Error("not healed in a town:", s.Life)
+	}
+}

@@ -1,29 +1,17 @@
 // The inside of a dungeon or castle. As on the world map, the browser moves everybody,
 // and the server decides what comes of walking into something.
 import { h, api, guard, toast, calm } from './util.js';
-import { deckButton, guise, loadArt, loadTiles, image, figure, mix, spoils, DYE } from './map.js';
+import { deckButton, guise, loadArt, loadTiles, image, figure, spoils, DYE } from './map.js';
 import { rich, talk, tracker } from './quests.js';
 import { T, ground, over, route } from './way.js';
+import { paint, posts, board, SIGNS } from './floor.js';
 
-/** Parts of small shops of which there is no picture that may be used: the wing beside the door, and a narrow house. */
-const WING = { 1175: 'roof', 1203: 'wall', 1109: 'gable', 1137: 'front' };
-function wing(g, part) { // on the cell around the origin
-  const box = (c, ...r) => { g.fillStyle = c; g.fillRect(...r); };
-  if (part === 'roof') { box('#14161c', -8, 0, 13, 8); box('#6d2a38', -8, 1, 12, 7); box('#8a3a47', -8, 1, 12, 1); box('#4f1e2a', -6, 4, 4, 1); box('#4f1e2a', 0, 4, 3, 1); return; }
-  if (part === 'gable') {
-    for (let i = 0; i < 12; i++) { const w = Math.min(7, 1 + Math.floor(i * 0.6)); box('#14161c', -w - 1, i - 4, 2 * w + 2, 1); box(i % 4 === 3 ? '#4f1e2a' : '#6d2a38', -w, i - 4, 2 * w, 1); }
-    return;
-  }
-  if (part === 'front') { box('#14161c', -8, -8, 16, 15); box('#a08a6c', -7, -8, 14, 14); box('#7c6850', -7, 3, 14, 3); box('#14161c', -3, -2, 6, 8); box('#3a2a22', -2, -1, 4, 7); box('#00000038', -7, 7, 16, 1); return; }
-  box('#14161c', -8, -8, 14, 11); box('#5b4a42', -8, -8, 12, 9); box('#76625a', -8, -1, 12, 2); box('#00000038', -7, 3, 14, 1);
-}
-const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔', quest: '!' };
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
 export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems, onQuests, onMenu }) {
   const [art] = await Promise.all([loadTiles(), loadArt()]);
   const first = await api('adventure/dungeon', { do: 'look' });
-  let save = first.save, info = first.out, floor, solid, picture, small, things = new Map();
+  let save = first.save, info = first.out, floor, solid, picture, small, spots, things = new Map();
   const hero = { x: 0, y: 0, dir: 'Down', moving: false };
   let way = [], busy = false, stopped = false, back = null, touching = new Set(), fresh = 0, aim = 0;
   const held = new Set(), magic = {};
@@ -48,69 +36,21 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     floor = s;
     floor.pw = s.w * T; floor.ph = s.h * T;
     solid = ground(s);
-    picture = Object.assign(document.createElement('canvas'), { width: floor.pw, height: floor.ph });
-    const g = picture.getContext('2d');
-    small = Object.assign(document.createElement('canvas'), { width: s.w, height: s.h });
-    const l = small.getContext('2d'), d = l.createImageData(s.w, s.h);
-    g.fillStyle = '#0b0d12'; g.fillRect(0, 0, floor.pw, floor.ph);
-    // Layer by layer: the tile where there is a picture of it, and otherwise its average color.
-    const kinds = (s.tiles || []).map(([name, n, r, gr, b, a]) => ({ at: art.at(name, n), rgb: [r, gr, b], a, wing: name === 'buildings.png' && art.image && WING[n] }));
-    floor.wings = new Set();
-    const bare = new Uint8Array(s.w * s.h).fill(1); // where walls are not to be seen in a picture
-    for (const layer of (s.layers || []).map(l => Uint8Array.from(atob(l), x => x.charCodeAt(0)))) {
-      for (let i = 0; i < s.w * s.h; i++) {
-        const v = layer[2 * i] | layer[2 * i + 1] << 8, k = kinds[(v & 0x1fff) - 1], x = i % s.w, y = Math.floor(i / s.w);
-        if (!k) continue;
-        if (k.at || k.wing) {
-          g.save();
-          g.translate(x * T + T / 2, y * T + T / 2);
-          if (v & 0x8000) g.scale(-1, 1);
-          if (v & 0x4000) g.scale(1, -1);
-          if (v & 0x2000) g.transform(0, 1, 1, 0, 0, 0);
-          if (k.at) g.drawImage(art.image, ...k.at, T, T, -T / 2, -T / 2, T, T);
-          else { wing(g, k.wing); if (k.wing === 'wall') floor.wings.add(i); }
-          g.restore();
-          bare[i] = 0;
-        } else {
-          g.fillStyle = `rgb(${k.rgb.join(' ')} / ${k.a / 255})`; g.fillRect(x * T, y * T, T, T);
-          if (k.a > 200 && !art.image) { g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff0d' : '#00000014'; g.fillRect(x * T, y * T, T, T); }
-          if (k.a > 60) bare[i] = 1;
-        }
-        const o = d.data.subarray(4 * i, 4 * i + 4);
-        for (let j = 0; j < 3; j++) o[j] = (k.rgb[j] * k.a + o[j] * (255 - k.a)) / 255;
-        o[3] = Math.max(o[3], k.a);
-      }
-    }
-    g.save();
-    g.beginPath();
-    for (let i = 0; i < bare.length; i++) if (bare[i]) g.rect(i % s.w * T, Math.floor(i / s.w) * T, T, T);
-    g.clip();
-    g.fillStyle = '#0b0d12a8';
-    g.beginPath();
-    for (const r of s.walls || []) g.rect(...r.map(v => v / 10));
-    g.fill('nonzero');
-    // A lighter edge on top of each wall, where there is ground above it.
-    g.fillStyle = '#ffffff2e';
-    for (const r of s.walls || []) { const [x, y, w] = r.map(v => v / 10); for (let i = 0; i < w; i += 2) if (!wall(x + i, y - 2, 2, 1)) g.fillRect(x + i, y, 2, 1); }
-    g.restore();
-    l.putImageData(d, 0, 0);
-    l.fillStyle = '#0b0d1299';
-    l.beginPath();
-    for (const r of s.walls || []) l.rect(...r.map(v => v / 10 / T));
-    l.fill('nonzero');
+    ({ picture, small } = Object.assign(floor, paint(s, art, solid)));
     const k = Math.max(1, Math.floor(160 / Math.max(s.w, s.h)));
     mini.width = s.w * k; mini.height = s.h * k; mini.k = k;
     things = new Map(); way = []; back = null; touching = new Set(); fresh = performance.now() + 700;
     name.replaceChildren(h('b', null, s.name || ''), ...(s.effects || []).map(t => h('span', null, t)));
   }
 
-  const wall = (...a) => solid.wall(...a), open = (x, y) => solid.open(x, y);
+  const open = (x, y) => solid.open(x, y);
 
   /** What the server says is on the floor. Whoever was there already keeps walking where they are. */
   function people(s) {
     const old = things;
     things = new Map();
     for (const t of s.things) things.set(t.id, Object.assign(old.get(t.id) || { px: t.x + t.w / 2, py: t.y + t.h, step: 0, rest: 0, awake: 0 }, { still: false }, t));
+    spots = posts(floor, things.values());
   }
 
   function take(out, s, place) {
@@ -271,12 +211,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
 
   // --- drawing
 
-  /** The middle of a sign: on the wall beside the door, where Forge has a post for it, or above the door. */
-  function post(t) {
-    const x = t.x + t.w / 2, y = t.y + t.h / 2, cx = Math.floor(x / T), cy = Math.floor(y / T);
-    for (const d of [1, -1]) if (floor.wings.has(cy * floor.w + cx + d)) return [(cx + d) * T + 8 - d * 2, cy * T + 4];
-    return t.sign ? [t.sign[0] + 8, t.sign[1] + 8] : t.kind === 'quest' ? [x, y] : [x, y - 15];
-  }
+  const post = t => spots.get(t.id);
 
   function mark(t, time) {
     const x = t.x + t.w / 2, y = t.y + t.h / 2;
@@ -299,9 +234,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
       for (let i = 2; i < t.w; i += 4) { c.beginPath(); c.moveTo(t.x + i, t.y); c.lineTo(t.x + i, t.y + t.h); c.stroke(); }
       c.beginPath(); c.moveTo(t.x, t.y + 4); c.lineTo(t.x + t.w, t.y + 4); c.stroke();
     } else if (SIGNS[t.kind]) {
-      const [sx, sy] = post(t);
-      c.fillStyle = t.still ? '#8b8693' : '#f2b632'; c.strokeStyle = '#16242b'; c.beginPath(); c.roundRect(sx - 6, sy - 6, 12, 12, 2.5); c.fill(); c.stroke();
-      c.font = '8px system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#16242b'; c.fillText(SIGNS[t.kind], sx, sy + 3);
+      board(c, t.kind, ...post(t), t.still);
     } else if (t.kind === 'dialog' && !t.hidden) {
       c.fillStyle = '#ffffffd0'; c.beginPath(); c.roundRect(x - 6, y - 5, 12, 8, 3); c.fill();
       c.fillStyle = '#16242b'; c.font = 'bold 7px system-ui, sans-serif'; c.textAlign = 'center'; c.fillText('…', x, y + 1);
@@ -392,6 +325,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   function away(then) { if (stopped) return; stop(); then(); }
 
   take(first.out, first.save, true);
+  if (first.out.turn?.text) toast(first.out.turn.text);
   requestAnimationFrame(frame);
   (async () => {
     if (save.reward) { await spoils(save.reward, '', save.level); api('adventure/seen', {}).catch(() => {}); }

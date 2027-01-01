@@ -259,7 +259,7 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 		places[i].Look = s.kit.Look(&places[i])
 		places[i].Hidden = sv.Hidden(s.kit, &places[i])
 	}
-	out := map[string]any{"save": sv, "quests": sv.On(wd).Log(s.kit), "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "places": places, "biomes": bs, "inn": adventure.InnPrice,
+	out := map[string]any{"save": sv, "quests": sv.On(wd).Log(s.kit), "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "places": places, "biomes": bs,
 		"pace": sv.Pace(s.kit), "sight": sv.Sight(s.kit), "knacks": sv.Knacks(s.kit)}
 	if sv.Realm != "" {
 		with, err := s.company(p.ID, sv.Realm)
@@ -577,7 +577,7 @@ func (s *Server) doStall(a *acting, in json.RawMessage) (any, error) {
 		return nil, userError{err}
 	}
 	var got *adventure.Reward
-	kind := map[string]string{"buy": "shop", "restock": "shop", "rest": "inn", "trade": "shardtrader", "pull": "spellsmith", "take": "spellsmith", "decline": "spellsmith", "join": "arena", "quit": "arena", "compete": "inn"}[m.Do]
+	kind := map[string]string{"buy": "shop", "restock": "shop", "trade": "shardtrader", "pull": "spellsmith", "take": "spellsmith", "decline": "spellsmith", "join": "arena", "quit": "arena", "compete": "inn"}[m.Do]
 	if m.Do != "look" && kind != t.Kind && !(kind == "shop" && t.Kind == "Rotating") {
 		return nil, fail("bad request")
 	}
@@ -592,8 +592,6 @@ func (s *Server) doStall(a *acting, in json.RawMessage) (any, error) {
 		} else {
 			err = a.save.Restock(t, x)
 		}
-	case "rest":
-		err = a.save.Rest()
 	case "compete":
 		err = a.save.Compete(a.world, k, m.With, newID(9), time.Now())
 	case "trade":
@@ -742,14 +740,18 @@ func (s *Server) doDungeon(a *acting, in json.RawMessage) (any, error) {
 		}
 	}
 	turn, err := &adventure.Turn{}, error(nil)
-	all := false
+	all, life := false, a.save.Life
 	switch m.Do {
 	case "walk":
 		return nil, nil
 	case "look":
-		all = true
+		if all = true; a.save.Heal(a.world) {
+			turn.Text = "You are back to full life."
+		}
 	case "enter":
-		err, all = a.save.Enter(a.world, k), true
+		if err, all = a.save.Enter(a.world, k), true; a.save.Life > life {
+			turn.Text = "You are back to full life."
+		}
 	case "touch":
 		turn, err = a.save.Touch(k, cardInfo{s}, m.ID)
 	case "answer":

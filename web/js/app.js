@@ -374,9 +374,7 @@ async function stall({ screen, title }, id) {
     },
     async inn(save, x) {
       const e = x.event, pay = (what, name, can) => unless(btn(what, async () => { await send({ do: 'compete', with: name }); await go('/adventure/event'); }, name === 'gold' ? '.main' : ''), !can);
-      return [h('p', null, save.life < save.max ? 'A warm meal and a bed bring you back to full life.' : 'You are well rested.'),
-      h('div.buttons', null, unless(btn(`Rest for ${gold(x.price)}`, () => act({ do: 'rest' }, 'You are well rested'), '.main'), save.life >= save.max || save.gold < x.price)),
-        h('section.contest', null, h('h2', null, save.contest ? 'Your event' : e ? `Tonight: ${contestName(e)}` : 'Events'),
+      return [h('section.contest', null, h('h2', null, save.contest ? 'Your event' : e ? `Tonight: ${contestName(e)}` : 'Events'),
           save.contest ? [h('p', null, `You have entered a ${contestName(save.contest)}${save.contest.inn ? ` in ${save.contest.inn}` : ''}.`), h('div.buttons', null, btn('Go to your event', () => go('/adventure/event'), '.main'))]
             : e ? [h('p', null, e.kind === 'sealed' ? 'Open six packs, build a deck from them and play three matches.' : 'Draft three packs at a table of eight, build a deck and play three matches.', ' Play it alone with the computer, or ask friends to the table. Your own deck, your life and what you wear play no part in it.'),
               prizeList(e),

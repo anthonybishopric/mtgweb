@@ -119,6 +119,7 @@ func (s *Save) Enter(w *World, k *Kit) error {
 		return err
 	}
 	s.Magic = nil
+	s.Heal(w)
 	s.happen(k, event{kind: "enter"})
 	return nil
 }

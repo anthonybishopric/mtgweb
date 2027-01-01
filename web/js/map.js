@@ -441,7 +441,8 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
     try {
       const { save: s, out } = await walked();
       if (out) { await heard(s, out); if (out.talk) return; } // first hear them out
-      await api('adventure/dungeon', { do: 'enter' });
+      const { out: town } = await api('adventure/dungeon', { do: 'enter' });
+      if (town.turn?.text) toast(town.turn.text);
       leave(onDungeon);
     } finally { busy = false; }
   });
