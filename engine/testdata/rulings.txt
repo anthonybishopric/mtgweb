@@ -16209,3 +16209,71 @@ Skyshroud War Beast; foe field Blood Crypt*2 + Forest; do; Skyshroud War Beast i
 See Red; me field Hill Giant; do > Hill; Hill Giant is 5/4; to end; me grave See Red
 See Red; me field Hill Giant; do > Hill; attack; to end; me field See Red
 Witch's Mist; me field Witch's Mist; foe field Craw Wurm; me hand Shock; cannot {2}{B}; do Shock > Craw; do {2}{B} > Craw; foe grave Craw Wurm
+Resolute Rider; me field Resolute Rider; me hand Murder; do {WB}{WB}{WB}; do Murder > Resolute; me field Resolute Rider; do {WB}{WB}:; attack; me life 24
+Dwarven Catapult; foe field Hill Giant + Grizzly Bears + Soul Warden; do > 7 > Bob; foe grave Soul Warden; foe grave Grizzly Bears; Hill Giant damage 2
+Dwarven Catapult; foe field Hill Giant + Grizzly Bears; do > 1 > Bob; Hill Giant damage 0; Grizzly Bears damage 0
+Cursed Scroll; me field Cursed Scroll; me hand Shock; do {3} > Bob ~ Shock; foe life 18
+Cursed Scroll; me field Cursed Scroll; me hand Shock; foe field Hill Giant; do {3} > Bob ~ Hill; foe life 20
+Sigardian Priest; me field Sigardian Priest; foe field Hill Giant + Soul Warden; cannot {1} > Soul; do {1} > Hill; Hill Giant tapped
+Soul Strings; me grave Hill Giant + Craw Wurm; do > 2 > Hill & Craw ~ No; me hand 2
+Soul Strings; me grave Hill Giant + Craw Wurm; do > 2 > Hill & Craw ~ Yes; me hand 0
+Ghostfire; me field Mirran Crusader; foe field Hill Giant; do > Bob; foe life 17
+Barl's Cage; me field Barl's Cage + Icy Manipulator; foe field Hill Giant; do Icy Manipulator: > Hill; do {3} > Hill; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant untapped
+Tome Anima; me field Tome Anima; foe field Craw Wurm; me hand Divination; do Divination; attack ~ Craw; foe life 17
+Tome Anima; me field Tome Anima; foe field Craw Wurm; clash; foe life 20
+Tahngarth's Rage; me field Hill Giant; do > Hill; Hill Giant is 1/2; attack; foe life 14; to end; Hill Giant is 1/2
+Marauding Knight; me field Marauding Knight + Plains; foe field Plains*2; Marauding Knight is 4/4
+Treetop Ambusher; me field Hill Giant; do (dash; attack ~ Hill ~ Treetop ~ Hill; foe life 14; to end; me hand Treetop Ambusher
+Cavalry Master; me field Cavalry Master; foe field Siege Mastodon; clash; Siege Mastodon is 2/4
+Plow Under; foe field Forest + Island; do > Forest & Island; foe lib 17; foe field 0
+Will of the Naga; poor; me field Island*3; me grave Shock*3; foe field Hill Giant; do > Hill ~ Shock ~ Shock ~ Shock; Hill Giant tapped; me exile Shock 3; to foe main; Hill Giant tapped
+Knight of Old Benalia; me field Hill Giant; do; Hill Giant is 4/4; Knight of Old Benalia is 3/3
+Legion's End; foe field Grizzly Bears*2 + Hill Giant; foe hand Grizzly Bears; foe grave Grizzly Bears; cannot Legion > Hill; do > Grizzly; foe exile Grizzly Bears 4; foe field Hill Giant
+Soulblade Corrupter; me field Soulblade Corrupter + Hill Giant; me hand Burst of Strength; foe field Craw Wurm; do Burst > Hill; attack; Hill Giant has Deathtouch
+Soulblade Corrupter; me lib Soulblade Renewer; do ~ Ann ~ Yes ~ Soulblade Renewer; me hand Soulblade Renewer
+Crovax the Cursed; do; Crovax the Cursed is 4/4; to foe main; to main ~ No; Crovax the Cursed is 3/3; rich; do {B}; Crovax the Cursed has Flying
+Crovax the Cursed; me field Soul Warden; do; to foe main; to main ~ Yes ~ Soul; Crovax the Cursed is 5/5; me grave Soul Warden
+Gaea's Balance; me field Wastes*5; me lib Plains + Island + Swamp + Mountain + Forest; do ~ Plains ~ Island ~ Swamp ~ Mountain ~ Forest; me grave Wastes 5; me field Plains; me field Island; me field Swamp; me field Mountain; me field Forest
+Scent of Jasmine; me hand Scent of Jasmine + Pacifism + Serra Angel + Shock; do ~ Pacifism ~ Serra; me life 24
+Vizier of the Anointed; me lib Angel of Sanctions; do ~ Yes ~ Angel; me grave Angel of Sanctions; do Embalm; me hand 1; me tokens 1
+Kitsune Palliator; me field Kitsune Palliator + Hill Giant; me hand Shock*2; do {T}; do Shock > Hill; Hill Giant damage 1; do Shock > Bob; foe life 19
+Yawgmoth's Agenda; me field Yawgmoth's Agenda; me grave Shock*2 + Forest; do Forest; do Shock > Bob; foe life 18; me exile Shock; cannot Shock
+Landslide; me field Mountain*4; do > Bob ~ Mountain ~ Mountain ~ Mountain; foe life 17; me grave Mountain 3; me field Mountain
+Sand Strangler; me field Desert; foe field Hill Giant; do ~ Hill ~ Yes; foe grave Hill Giant
+Sand Strangler; foe field Hill Giant; do; foe field Hill Giant
+Bone Flute; me field Bone Flute + Hill Giant; foe field Craw Wurm; do {2}; Hill Giant is 2/3; Craw Wurm is 5/4
+Touch of the Void; foe field Craw Wurm; me hand Touch of the Void + Shock; do Touch > Craw; do Shock > Craw; foe exile Craw Wurm
+Time Elemental; me field Time Elemental; attack; me life 15; me grave Time Elemental
+Time Elemental; me field Time Elemental; foe field Hill Giant; me hand Pacifism; do Pacifism > Hill; cannot {2}{U}{U} > Hill; do {2}{U}{U} > Pacifism; me hand Pacifism
+Behemoth's Herald; me field Behemoth's Herald + Hill Giant + Soul Warden; me lib Godsire; do {2}{G} ~ Hill ~ Behemoth ~ Soul ~ Godsire; me field Godsire; me grave Hill Giant; me grave Soul Warden; me grave Behemoth's Herald
+Phantom Centaur; me hand Phantom Centaur + Shock; do Phantom; Phantom Centaur is 5/3; do Shock > Phantom; Phantom Centaur is 4/2; Phantom Centaur damage 0
+Mystic of the Hidden Way; me field Mystic of the Hidden Way; foe field Craw Wurm; attack ~ Craw; foe life 17
+Furious Spinesplitter; me field Furious Spinesplitter; attack; to end; Furious Spinesplitter is 4/4; to foe main; to end; Furious Spinesplitter is 4/4
+Walking Sponge; me field Walking Sponge; foe field Serra Angel; do {T} > Serra ~ lying; Serra Angel lacks Flying
+Rally Maneuver; me field Hill Giant + Soul Warden; do > Hill > Soul; Hill Giant is 5/3; Hill Giant has First Strike; Soul Warden is 1/3; Soul Warden has Lifelink
+Throwing Knife; me field Throwing Knife + Hill Giant; do Equip > Hill; Hill Giant is 5/3; attack ~ Yes ~ Bob; foe life 15; me grave Throwing Knife
+Corrosion; me field Corrosion + Forest*2; foe field Ornithopter + Bonesplitter + Gilded Lotus; to foe main; to main ~ Yes ~ Bob; foe grave Ornithopter; foe grave Bonesplitter; Gilded Lotus counters RUST 1
+Pattern Matcher; me field Hill Giant; me lib Hill Giant; do ~ Yes ~ Hill; me hand Hill Giant
+Harmonic Convergence; me field Glorious Anthem; foe field Propaganda; do; me lib 16; foe lib 16
+Mightstone; me field Mightstone + Hill Giant; attack; foe life 16
+Wild Instincts; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; foe grave Craw Wurm; me grave Hill Giant
+Wild Instincts; me field Siege Mastodon; foe field Hill Giant; do > Siege > Hill; foe grave Hill Giant; Siege Mastodon is 5/7; Siege Mastodon damage 3
+Molder Beast; me field Molder Beast + Ornithopter; me hand Disenchant; do Disenchant > Ornithopter; Molder Beast is 7/3
+Ethereal Guidance; me field Hill Giant; do; Hill Giant is 5/4
+Wizard Mentor; me field Wizard Mentor + Hill Giant; do {T} > Hill; me hand 2; me field 0
+Kjeldoran Gargoyle; me field Kjeldoran Gargoyle; attack; me life 23; foe life 17
+Singing Tree; me field Singing Tree; cannot {T}
+Purge the Profane; foe hand Shock; do > Bob; foe hand 0; me life 22
+Thousand Moons Crackshot; me field Thousand Moons Crackshot + Plains*3; foe field Craw Wurm; attack ~ Yes ~ Craw; foe life 18; Craw Wurm tapped
+Hedron Alignment; me field Hedron Alignment; me lib Shock; do {1}{U} ~ Shock; me lib 16
+Kheru Lich Lord; me field Kheru Lich Lord + Swamp*3; me grave Hill Giant; to foe main; to main ~ Yes; me field Hill Giant; Hill Giant has Flying; Hill Giant has Haste; to end; me exile Hill Giant
+Cryotheory Adept; me grave Cryotheory Adept; foe field Hill Giant; do {3}{U} > Hill; Hill Giant tapped; Hill Giant counters STUN 1; to foe main; Hill Giant tapped; Hill Giant counters STUN 0
+Protective Parents; me field Protective Parents + Hill Giant; me hand Murder; do Murder > Protective ~ Hill; me field Young Hero; to foe main; to main; attack; Hill Giant is 4/4
+Hunt Down; me field Soul Warden; foe field Hill Giant; do > Soul > Hill; attack; foe life 20; me grave Soul Warden
+Natural Emergence; me field Forest + Fervor; do ~ Fervor; me hand Fervor; Forest is 2/2; Forest has First Strike; Forest is Land
+Sinuous Benthisaur; me field Captivating Cave*3; me lib Shock + Forest + Hill Giant; do ~ Shock ~ Hill; me hand Shock; me hand Hill Giant; me lib 16
+Species 8472; me field Forest*2 + Island; do; me life 22
+Axgard Braggart; me field Axgard Braggart; cannot {1}{W}; attack; do {1}{W}; Axgard Braggart untapped; Axgard Braggart is 4/4; cannot {1}{W}
+Sewer Crocodile; poor; me field Sewer Crocodile + Island; cannot {3}{U}
+Sewer Crocodile; poor; me field Sewer Crocodile + Island; foe field Craw Wurm; me grave Forest + Shock + Grizzly Bears + Gilded Lotus + Craw Wurm; do {3}{U}; attack ~ Craw; foe life 16
+Dream Coat; me field Hill Giant; do > Hill; do {0} ~ green; Hill Giant is green; cannot {0}; to foe main; Hill Giant is green
