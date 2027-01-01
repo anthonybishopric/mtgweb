@@ -1192,6 +1192,16 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 		}
 		return
 	}
+	if part.akin() {
+		part.Filter = strings.TrimSuffix(part.Filter, akin)
+		all := g.costCandidates(p, src, part, tapping)
+		for _, id := range all {
+			if len(g.kin(id, all)) > 0 {
+				out = append(out, id)
+			}
+		}
+		return
+	}
 	fl := getFilter(strings.ReplaceAll(totalPower.ReplaceAllString(part.Filter, ""), ";", ","))
 	rc := g.payer(p, src)
 	for _, z := range k.zone {
@@ -1273,6 +1283,17 @@ func (g *Game) powerOf(ids []int) (n int) {
 
 // apart tells whether the cards that pay this must have different names.
 func (c CostPart) apart() bool { return strings.HasSuffix(c.Filter, "WithDifferentNames") }
+
+const akin = ".sharesCreatureTypeWith"
+
+// akin tells whether the two creatures that pay this must share a creature type.
+func (c CostPart) akin() bool { return c.N == "2" && strings.HasSuffix(c.Filter, akin) }
+
+// kin are the others of some creatures that share a creature type with one.
+func (g *Game) kin(id int, all []int) []int {
+	fl := getFilter("Creature.Other+sharesCreatureTypeWith Self")
+	return slices.DeleteFunc(slices.Clone(all), func(x int) bool { return !fl.card(g, x, &rctx{src: g.ref(id)}) })
+}
 
 // crewPower is a creature's power for crewing, saddling and stationing.
 func (g *Game) crewPower(id int) int {
@@ -1649,6 +1670,12 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 					cand = append(cand, id)
 					left = slices.DeleteFunc(left, func(x int) bool { return g.name(x) == g.name(id) })
 				}
+			} else if part.akin() && len(cand) > lo {
+				one := func(among []int) int {
+					return pick(strings.ToLower(k.verb), strings.ToLower(k.verb)+" two that share a creature type", 1, 1, true, among)[0]
+				}
+				id := one(cand)
+				cand = []int{id, one(g.kin(id, cand))}
 			} else if len(cand) > lo {
 				cand = pick(strings.ToLower(k.verb), fmt.Sprintf("%s %s", strings.ToLower(k.verb), ternary(lo < n, "any number", strconv.Itoa(n))), lo, n, part.Kind != "Reveal" && part.Kind != "Behold", cand)
 			}

@@ -15594,3 +15594,85 @@ Awe for the Guilds; me field Hill Giant; foe field Ogre Resister; do; attack ~ O
 Tuskeri Firewalker; me field Tuskeri Firewalker; me lib Forest; cannot {1}; attack; do {1}; me exile Forest; do Forest; me field Forest; cannot {1}
 Quirion Dryad; me field Quirion Dryad; me hand Shock + Giant Growth + Lightning Helix; do Giant > Quirion; Quirion Dryad is 4/4; do Shock > Bob; Quirion Dryad is 5/5; do Lightning > Bob; Quirion Dryad is 6/6
 Yavimaya Sojourner; poor; me field Forest*4 + Island + Swamp; do; me field Yavimaya Sojourner
+Will of the All-Hunter; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant counters P1P1 0
+Duergar Mine-Captain; me field Duergar Mine-Captain + Hill Giant; cannot {1}; attack; Duergar Mine-Captain tapped; do {1}; Duergar Mine-Captain untapped
+Flames of the Blood Hand; foe hand Chaplain's Blessing; do > Bob; foe life 16; to foe main; rich; foe do Chaplain; foe life 21
+Flames of the Blood Hand; me hand Flames of the Blood Hand + Chaplain's Blessing; do Flames > Ann; me life 16; do Chaplain; me life 16
+Ambush Krotiq; me field Hill Giant; do; me hand Hill Giant
+Ambush Krotiq; do; me field Ambush Krotiq
+Multani's Presence; me field Multani's Presence; me hand Shock + Counterspell; push Shock > Bob; do Counterspell > Shock; me hand 1; foe life 20
+Bright Reprisal; foe field Hill Giant; cannot Bright
+Tenured Concocter; me field Tenured Concocter; me hand Chaplain's Blessing; do Chaplain; Tenured Concocter is 6/5
+Tenured Concocter; foe field Tenured Concocter; me hand Shock; do Shock > Tenured ~ Yes; foe hand 1
+Final-Sting Faerie; foe field Craw Wurm + Hill Giant; me hand Final-Sting Faerie + Shock; do Shock > Craw; do Final ~ Craw; foe grave Craw Wurm; foe field Hill Giant
+Geist-Fueled Scarecrow; poor; me field Geist-Fueled Scarecrow + Plains; me hand Soul Warden; cannot Soul
+Geist-Fueled Scarecrow; poor; me field Geist-Fueled Scarecrow + Plains*2; me hand Soul Warden; do Soul; me field Soul Warden
+Battle Brawler; me field Battle Brawler; Battle Brawler is 2/2; Battle Brawler lacks First Strike
+Battle Brawler; me field Battle Brawler + Hill Giant; Battle Brawler is 3/2; Battle Brawler has First Strike
+Angelic Protector; me field Angelic Protector; me hand Lightning Bolt; do Lightning > Angelic; Angelic Protector is 2/5; Angelic Protector damage 3
+Rally the Forces; me field Hill Giant; do; Hill Giant is 3/3
+Ogre Marauder; me field Ogre Marauder; foe field Hill Giant; attack ~ No ~ Hill; foe life 17
+Ogre Marauder; me field Ogre Marauder; foe field Hill Giant; attack ~ Yes ~ Hill; foe grave Hill Giant; foe life 17
+Fit of Rage; me field Hill Giant; do > Hill; Hill Giant is 6/6; Hill Giant has First Strike; to foe main; Hill Giant is 3/3
+Right of Vengeance; foe field Hill Giant; to foe main; wait; rich; do; attack; foe grave Hill Giant; me tokens 1; me life 17
+The Doctor, EMH; me field Hill Giant; do ~ Hill; Hill Giant is 5/5; The Doctor, EMH is 3/3
+Soul Net; me field Soul Net + Hill Giant; me hand Murder; do Murder > Hill ~ Yes; me life 21
+Grave Exchange; me grave Hill Giant; foe field Craw Wurm; do > Hill > Bob; me hand Hill Giant; foe grave Craw Wurm
+Grave Exchange; foe field Craw Wurm; cannot Grave
+Thunder Strike; me field Hill Giant; do > Hill; Hill Giant is 5/3; Hill Giant has First Strike
+Rhox Pummeler; me hand Rhox Pummeler + Lightning Bolt*2; do Rhox; Rhox Pummeler has Trample; do Lightning > Rhox; me field Rhox Pummeler; Rhox Pummeler lacks Trample; do Lightning > Rhox; me grave Rhox Pummeler
+Blastoneuron; me grave Hill Giant; do ~ Hill; me grave Hill Giant; me tokens 0; me life 20
+Blastoneuron; me grave Soul Warden; do ~ Soul; me exile Soul Warden; me tokens 1; foe life 19; me life 21; Soul Warden has Haste; to end; me tokens 0
+Ashnod's Cylix; me field Ashnod's Cylix; me lib Shock + Forest + Swamp; do {3} > Ann ~ Shock; me exile Forest; me exile Swamp; me lib 16
+Weight of Conscience; me field Hill Giant + Soul Warden; foe field Craw Wurm; do > Craw; cannot Weight
+Weight of Conscience; me field Hill Giant*2 + Soul Warden; foe field Craw Wurm; do > Craw; do Weight ~ Hill ~ Hill; foe exile Craw Wurm; me grave Weight of Conscience; Soul Warden untapped
+Gerrard's Command; me field Hill Giant + Icy Manipulator; do Icy Manipulator: > Hill; do > Hill; Hill Giant untapped; Hill Giant is 6/6
+Academy Researchers; me hand Academy Researchers + Eldrazi Conscription; do Academy ~ Yes ~ Eldrazi; Academy Researchers is 12/12
+Master Skald; me grave Hill Giant + Gilded Lotus; do ~ Yes ~ Gilded ~ Hill; me hand Gilded Lotus; me exile Hill Giant
+Ignorant Bliss; me hand Ignorant Bliss + Shock + Forest; do Ignorant; me hand 0; me exile Shock; to end; me hand 3
+Fateful End; do > Bob; foe life 17
+Invert the Skies; poor; me field Island*2 + Forest*2 + Hill Giant; foe field Serra Angel; do; Serra Angel lacks Flying; Hill Giant has Flying
+Invert the Skies; poor; me field Island*4 + Hill Giant; foe field Serra Angel; do; Serra Angel has Flying; Hill Giant has Flying
+Hundred-Battle Veteran; me grave Hundred-Battle Veteran; me hand Murder; do Hundred; Hundred-Battle Veteran is 4/2; Hundred-Battle Veteran counters FINALITY 1; do Murder > Hundred; me exile Hundred-Battle Veteran
+Evidence Examiner; me field Evidence Examiner; me grave Craw Wurm; attack ~ Yes ~ Craw ~ Evidence; me exile Craw Wurm; me tokens 1
+Rusted Relic; me field Rusted Relic + Ornithopter*2; Rusted Relic is 5/5; attack; foe life 15
+Arctic Aven; me field Arctic Aven + Plains; do {W}; do {W}; attack; foe life 17; me life 23
+Reclusive Artificer; me field Ornithopter*3; foe field Hill Giant; do ~ Yes ~ Hill; foe grave Hill Giant
+Iridescent Angel; me field Iridescent Angel; me hand Shock + Murder; cannot Shock > Iridescent; cannot Murder > Iridescent
+Goblin Scouts; do; me tokens 3; Goblin Scout Token is 1/1; Goblin Scout Token has Landwalk:Mountain
+Brightspear Zealot; me field Brightspear Zealot; me hand Shock*2; do Shock > Bob; Brightspear Zealot is 2/4; do Shock > Bob; Brightspear Zealot is 4/4
+Favor of the Woods; me field Siege Mastodon; foe field Hill Giant; do > Siege; to foe main; clash; me life 23
+Everflame Eidolon; me field Hill Giant; do (bestow > Hill; Hill Giant is 4/4; do {R}; Hill Giant is 5/4
+Everflame Eidolon; me field Everflame Eidolon; do {R}; Everflame Eidolon is 2/1
+Tiger-Tribe Hunter; me field Tiger-Tribe Hunter + Craw Wurm; foe field Ogre Resister; attack ~ Yes ~ Ogre ~ Craw; foe grave Ogre Resister; me grave Craw Wurm; foe life 16
+Storm Entity; me hand Storm Entity + Shock*2; do Shock > Bob; do Shock > Bob; do Storm; Storm Entity is 3/3
+Bloodshot Trainee; me field Bloodshot Trainee; foe field Craw Wurm; cannot {T}
+Bloodshot Trainee; me field Bloodshot Trainee + Bonesplitter; foe field Craw Wurm; do Equip > Bloodshot; do {T} > Craw; foe grave Craw Wurm
+Sunscourge Champion; do; me life 22
+Sunscourge Champion; me grave Sunscourge Champion; me hand Shock; do {2}{W}{W} ~ Shock; me tokens 1; me life 24; me exile Sunscourge Champion; me grave Shock
+Nahiri's Stoneblades; me field Hill Giant + Soul Warden; do > Hill & Soul; Hill Giant is 5/3; Soul Warden is 3/1
+Rimehorn Aurochs; me field Rimehorn Aurochs*2; attack; foe life 12
+Final Flare; me field Soul Warden; foe field Ogre Resister; do > Ogre ~ Soul; foe grave Ogre Resister; me grave Soul Warden
+Final Flare; foe field Ogre Resister; cannot Final
+Miles O'Brien, Transporter Ops; me field Hill Giant; do ~ Hill; me hand Hill Giant; to end; me hand 2
+Miles O'Brien, Transporter Ops; do; to end; me hand 0
+Demonic Rising; me field Demonic Rising + Hill Giant; to end; me tokens 1
+Demonic Rising; me field Demonic Rising; to end; me tokens 0
+Kathari Bomber; me field Kathari Bomber; attack; foe life 18; me tokens 2; me grave Kathari Bomber; rich; do {3}{B}{R}; to end; me exile Kathari Bomber
+Hideous Visage; me field Hill Giant; do; Hill Giant has Intimidate
+Containment Membrane; foe field Hill Giant; me field Icy Manipulator; do > Hill; do Icy Manipulator: > Hill; to foe main; Hill Giant tapped
+Goblin Pyromancer; me field Goblin Piker; do; Goblin Piker is 5/1; Goblin Pyromancer is 5/2; to end; me grave Goblin Piker; me grave Goblin Pyromancer
+Nether Spirit; me grave Nether Spirit; to foe main; to main ~ Yes; me field Nether Spirit
+Nether Spirit; me grave Nether Spirit + Hill Giant; to foe main; to main ~ Yes; me grave Nether Spirit
+Freyalise's Winds; me field Freyalise's Winds + Hill Giant; attack; Hill Giant counters WIND 1; to foe main; to main; Hill Giant tapped; Hill Giant counters WIND 0; to foe main; to main; Hill Giant untapped
+Wei Night Raiders; me field Wei Night Raiders; foe field Hill Giant; foe hand Shock; attack ~ Hill ~ Shock; foe life 18; foe grave Shock
+Angelic Voices; me field Angelic Voices + Soul Warden + Ornithopter; Soul Warden is 2/2; Ornithopter is 1/3
+Angelic Voices; me field Angelic Voices + Soul Warden + Hill Giant; Soul Warden is 1/1
+Crypt Creeper; me field Crypt Creeper; foe grave Shock; do acrifice > Shock; foe exile Shock; me grave Crypt Creeper
+Crypt Creeper; me field Crypt Creeper; cannot acrifice
+Alert Heedbonder; me field Alert Heedbonder + Serra Angel + Hill Giant; to end; me life 22
+Devouring Hellion; me field Hill Giant + Soul Warden; do ~ Hill ~ Soul; Devouring Hellion is 6/6; me grave Hill Giant
+Abyssal Hunter; me field Abyssal Hunter; foe field Hill Giant; do {B} > Hill; Hill Giant tapped; Hill Giant damage 1
+Morkrut Banshee; foe field Hill Giant; me field Soul Warden; me hand Morkrut Banshee + Murder; do Murder > Soul; do Morkrut ~ Hill; foe grave Hill Giant
+Morkrut Banshee; foe field Hill Giant; do; foe field Hill Giant
+Inheritance; me field Inheritance + Hill Giant; me hand Murder; do Murder > Hill ~ Yes; me hand 1
