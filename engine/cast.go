@@ -201,6 +201,7 @@ type permission struct {
 	raise string // paid as well
 	exile bool   // it is exiled when it leaves the stack
 	price bool   // it only changes the cost of a card that can be cast anyway
+	other bool   // it is for the Adventure of the card only
 }
 
 func (g *Game) permissions(p, id int) (out []permission) {
@@ -211,13 +212,17 @@ func (g *Game) permissions(p, id int) (out []permission) {
 			return false // see mayCastFor
 		}
 		if !l.P.is("MayPlay") || l.rc.you != p && !l.P.has("MayPlayPlayer") || !zoneIn(l.P.or("AffectedZone", "Battlefield"), c.Zone) ||
-			!g.about(l, "Affected", g.ref(id)) || !g.staticOn(&l.rc, l.P) {
+			!g.staticOn(&l.rc, l.P) {
+			return false
+		}
+		adventure := strings.HasSuffix(l.P["Affected"], "+Adventure")
+		if adventure && !getFilter(l.P["Affected"]+"Card").card(g, id, &l.rc) || !adventure && !g.about(l, "Affected", g.ref(id)) {
 			return false
 		}
 		if l.P.has("MayPlayPlayer") && c.Owner != p {
 			return false
 		}
-		m := permission{key: "may" + l.Def.Key + "|" + l.Key, src: l.rc.src.I, any: l.P.is("MayPlayIgnoreColor") || l.P.is("MayPlayIgnoreType"), exile: l.P.has("ReplaceGraveyard"), price: l.P.is("MayPlayDontGrantZonePermissions")}
+		m := permission{key: "may" + l.Def.Key + "|" + l.Key, src: l.rc.src.I, any: l.P.is("MayPlayIgnoreColor") || l.P.is("MayPlayIgnoreType"), exile: l.P.has("ReplaceGraveyard"), price: l.P.is("MayPlayDontGrantZonePermissions"), other: adventure}
 		if l.rc.it != nil {
 			m.key += strconv.Itoa(l.rc.it.Eff)
 		}
@@ -236,7 +241,7 @@ func (g *Game) permissions(p, id int) (out []permission) {
 			}
 		}
 		if !slices.ContainsFunc(out, func(x permission) bool {
-			return x.cost == m.cost && x.any == m.any && x.raise == m.raise && x.exile == m.exile && x.price == m.price
+			return x.cost == m.cost && x.any == m.any && x.raise == m.raise && x.exile == m.exile && x.price == m.price && x.other == m.other
 		}) {
 			out = append(out, m)
 		}
@@ -301,13 +306,17 @@ func (g *Game) ways(p, id int) (out []way) {
 		}
 	}
 	for i, m := range g.permissions(p, id) {
-		if m.cost == "" && !m.any && m.raise == "" {
+		if m.cost == "" && !m.any && m.raise == "" && !m.other {
 			if normal {
 				continue
 			}
 			normal = true
 		}
 		if m.cost != "" && d.Is("Land") {
+			continue
+		}
+		if m.other {
+			out = append(out, way{Side: 1, How: "may:" + strconv.Itoa(i)})
 			continue
 		}
 		sides("may:" + strconv.Itoa(i))
@@ -797,8 +806,9 @@ func (g *Game) hushed() bool {
 // castableNow reports whether a card could be cast now, apart from timing.
 func (g *Game) castableNow(p, id int, w way) bool { return g.castableWith(p, id, w, "") }
 
-// castableWith is castableNow with one of the alternates, or with "" any of them.
-func (g *Game) castableWith(p, id int, w way, alt string) bool {
+// castableWith is castableNow with one of the alternates, or with "" any of them,
+// and perhaps with costs to be paid on top.
+func (g *Game) castableWith(p, id int, w way, alt string, extra ...string) bool {
 	d := g.face(id, w)
 	if d.Is("Land") || g.hushed() || g.anyStaticOn("CantBeCast", p, id, d, func(l *live) bool {
 		if n, ok := l.P["NumLimitEachTurn"]; ok && g.S.Players[p].Spells < g.amount(&l.rc, n) {
@@ -821,7 +831,10 @@ func (g *Game) castableWith(p, id int, w way, alt string) bool {
 	}
 	if n, ok := strings.CutPrefix(w.How, "may:"); ok {
 		i, _ := strconv.Atoi(n)
-		if r := g.permissions(p, id)[i].raise; r != "" {
+		extra = append(extra, g.permissions(p, id)[i].raise)
+	}
+	for _, r := range extra {
+		if r != "" {
 			if x, err := d.costOf(r); err == nil {
 				c = c.plus(x)
 			}

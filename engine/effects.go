@@ -445,7 +445,7 @@ func init() {
 					}
 				}
 			}
-			if strings.Contains(d, "LKI") { // it is about the card where it is now
+			if strings.Contains(d, "LKI") || a.P["ForgetOnMoved"] == "Graveyard" { // it is about the card where it is now
 				for i, r := range it.Own {
 					if r.K == "c" && g.S.Cards[r.I].Z == r.Z+1 {
 						it.Own[i].Z++

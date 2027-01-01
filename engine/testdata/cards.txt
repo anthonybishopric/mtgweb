@@ -3359,3 +3359,127 @@ Iron Man Armor; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/4; Hill Gi
 Iron Man Armor; me field Iron Man Armor + Sol Ring; do Iron Man Armor: {2}: If; Iron Man Armor is 2/2; Iron Man Armor has Flying
 Tlincalli Hunter; poor; me field Tlincalli Hunter + Forest*2; me hand Tlincalli Hunter; me grave Hill Giant; do Retrieve Prey > Hill Giant; do Hill Giant; me field Hill Giant
 One with the Multiverse; poor; me field One with the Multiverse; me lib Craw Wurm; do Craw Wurm; me field Craw Wurm
+Callous Bloodmage; do ~ Pest; Pest Token is 1/1
+Callous Bloodmage; do ~ draw; me hand 1; me life 19
+Callous Bloodmage; foe grave Shock*3; do ~ Exile ~ Bob; foe exile Shock 3
+Dáin Ironfoot; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/3; attack; foe life 16
+Dáin Ironfoot; me field Dáin Ironfoot + Bone Saw; do Equip > Dáin; attack; foe life 16
+Arcbound Shikari; me field Ornithopter; do; Ornithopter is 1/3; Arcbound Shikari is 2/2
+Jagged-Scar Archers; me field Jagged-Scar Archers + Llanowar Elves*2; foe field Trygon Predator; Jagged-Scar Archers is 3/3; do Jagged > Trygon; foe grave Trygon Predator
+Rally at the Hornburg; do; me tokens 2; Human Soldier Token has Haste
+Shred Memory; foe grave Shock*2 + Opt; do > Shock > Shock > Opt; foe exile Shock 2; foe exile Opt
+Shred Memory; me lib Grizzly Bears; do Transmute ~ Grizzly Bears; me hand Grizzly Bears
+Isperia, Supreme Judge; me field Isperia, Supreme Judge; foe field Hill Giant*2; to foe main; attack ~ Yes; me hand 2
+Dr. Eggman; me field Dr. Eggman; foe hand Shock; to end ~ discard ~ Shock; to foe upkeep ~ discard ~ Shock; foe grave Shock; me hand 1
+Transguild Promenade; do ~ Yes; Transguild Promenade tapped
+Transguild Promenade; do ~ No; me grave Transguild Promenade
+Crystalline Armor; me field Forest*3 + Hill Giant; do > Hill Giant; Hill Giant is 6/6; Hill Giant has Trample
+H.E.R.B.I.E., Lovable Robot; me field H.E.R.B.I.E., Lovable Robot; me lib Forest + Shock; me hand Shatter + Sol Ring; do Sol Ring; attack ~ Shock; me grave Shock
+Avatar Enthusiasts; me field Avatar Enthusiasts; me hand Invasion Reinforcements; do Invasion; Avatar Enthusiasts is 4/4
+Chalice of Life; me field Chalice of Life; do Chalice; me life 21
+Golgari Germination; me field Golgari Germination + Hill Giant; me hand Murder; do Murder > Hill Giant; Saproling Token is 1/1
+Rat King, Pale Piper; me field Rat King, Pale Piper + Hill Giant; me hand Murder; do Murder > Hill Giant; Rat Token is 1/1; do {2} ~ Rat Token; me hand 1; me tokens 0
+Panther Robot; poor; me field Sol Ring*6 + Forest*4; do; me field Panther Robot
+Tegwyll's Scouring; me field Hill Giant; do; me grave Hill Giant; me tokens 3; Faerie Rogue Token has Flying
+Tegwyll's Scouring; me field Trygon Predator*3; to foe main; wait; rich; do ~ Trygon ~ Trygon ~ Trygon; me grave Trygon Predator 3; me tokens 3
+Uglúk of the White Hand; me field Uglúk of the White Hand + Hill Giant + Goblin Motivator; me hand Murder*2; do Murder > Hill Giant; Uglúk of the White Hand is 4/4; do Murder > Goblin; Uglúk of the White Hand is 6/6
+Crumbling Vestige; poor; do ~ red; Crumbling Vestige tapped; me pool R
+Rout; foe field Hill Giant; do; foe grave Hill Giant
+Rout; foe field Hill Giant; to foe main; wait; rich; do ~ Yes; foe grave Hill Giant
+Rout; poor; me field Plains*5; to foe main; wait; cannot Rout
+Voltaic Construct; me field Voltaic Construct + Ornithopter; attack; rich; do Voltaic > Ornithopter; Ornithopter untapped
+Hobgoblin, Mantled Marauder; me field Hobgoblin, Mantled Marauder; me hand Tormenting Voice + Shock; do Tormenting ~ Shock; Hobgoblin, Mantled Marauder is 3/2
+Eclipsed Flamekin; me lib Mountain; do ~ Mountain; me hand Mountain
+Doc Samson, Super Psychiatrist; poor; me field Doc Samson, Super Psychiatrist; do > red; me pool RRR
+Doc Samson, Super Psychiatrist; me field Doc Samson, Super Psychiatrist; me hand Burst of Strength; do Burst > Doc; Doc Samson, Super Psychiatrist is 5/8
+Havenwood Battleground; do; Havenwood Battleground tapped
+Havenwood Battleground; poor; me field Havenwood Battleground; do acrifice; me pool GG; me grave Havenwood Battleground
+Thorin, Mountain-king; me field Bone Saw; foe field Grizzly Bears; do ~ Bone Saw ~ Grizzly Bears ~ Thorin; Thorin, Mountain-king is 4/4; foe grave Grizzly Bears
+Krydle of Baldur's Gate; me field Krydle of Baldur's Gate; attack ~ Yes ~ Krydle; foe life 18; foe lib 14; me life 21
+Storm's Wrath; foe field Hill Giant + Craw Wurm + Autochthon Wurm; do; foe grave Hill Giant; foe grave Craw Wurm; Autochthon Wurm damage 4
+Doctor Doom; do; me tokens 2; Doombot is 3/3; Doctor Doom has Indestructible; to end; to foe upkeep; me hand 1; me life 19
+Izzet Locket; me field Izzet Locket; do acrifice; me hand 2; me grave Izzet Locket
+Izzet Locket; poor; me field Izzet Locket; do Izzet > ed; me pool R
+You Look Upon the Tarrasque; me field Hill Giant; do > Gather > Hill Giant; Hill Giant is 8/8; Hill Giant has Indestructible
+You Look Upon the Tarrasque; foe field Craw Wurm; to foe main; wait; rich; do > Run; attack; me life 20
+Desolation of Smaug; foe field Hill Giant + Red Dragon; do ~ red ~ red ~ red ~ red; foe grave Hill Giant; Red Dragon damage 0
+Ice-Fang Coatl; do; me hand 1; Ice-Fang Coatl lacks Deathtouch
+Ice-Fang Coatl; me field Ice-Fang Coatl*4; Ice-Fang Coatl has Deathtouch
+Osgir, the Reconstructor; me field Osgir, the Reconstructor; me grave Ornithopter; do {X} > 0 ~ Ornithopter; me tokens 2; Ornithopter is 0/2
+Osgir, the Reconstructor; me field Osgir, the Reconstructor + Sol Ring; do {1} > Osgir ~ Sol Ring; Osgir, the Reconstructor is 6/4; me grave Sol Ring
+Swallowed by Leviathan; me hand Divination; foe hand Swallowed by Leviathan; foe lib Shock + Opt; push Divination; foe do Swallowed > Divination ~ Shock ~ Opt ~ No; me grave Divination; me hand 0
+Pyrite Spellbomb; me field Pyrite Spellbomb; do {R} > Bob; foe life 18; me grave Pyrite Spellbomb
+Pyrite Spellbomb; me field Pyrite Spellbomb; do {1}; me hand 1
+Fascination; do > 3 > draws; me hand 3; foe hand 3
+Fascination; do > 3 > mills; me lib 12; foe lib 12
+Armaggon, Future Shark; foe field Hill Giant*2 + Craw Wurm; do ~ Hill Giant ~ Hill Giant ~ Craw Wurm; foe grave Hill Giant 2; foe grave Craw Wurm
+Nurgle's Rot; foe field Hill Giant; me hand Nurgle's Rot + Murder; do Nurgle's > Hill Giant; do Murder > Hill Giant; me hand Nurgle's Rot; me tokens 1; Plaguebearer of Nurgle is 1/3
+Ghost Lantern; me field Ghost Lantern + Hill Giant + Llanowar Elves; me hand Murder; do Equip > Hill Giant; do Murder > Llanowar; Hill Giant is 4/4
+Ghost Lantern; me grave Hill Giant; do Bind Spirit > Hill Giant; me hand Hill Giant; me exile Ghost Lantern
+Zhur-Taa Ancient; poor; me field Zhur-Taa Ancient + Forest; do Forest; me pool GG
+Invasion of Tarkir; me hand Invasion of Tarkir + Red Dragon; do Invasion ~ Red Dragon ~ Bob; foe life 17
+Doctor Doom, Unrivaled; me field Doctor Doom, Unrivaled; do {T}; me hand 1; me life 19
+Essence Anchor; me field Essence Anchor; me grave Hill Giant; me hand Evil Reawakened; cannot Essence; do Evil > Hill Giant; do Essence; Zombie Druid Token is 2/2
+Dwarven Ruins; do; Dwarven Ruins tapped
+Dwarven Ruins; poor; me field Dwarven Ruins; do acrifice; me pool RR; me grave Dwarven Ruins
+Ethereal Haze; foe field Craw Wurm; to foe main; wait; rich; do; attack; me life 20
+Treefolk Harbinger; me lib Forest; do ~ Yes ~ Forest; to foe main; to main; me hand Forest
+Blight Rot; foe field Craw Wurm; do > Craw Wurm; foe grave Craw Wurm
+Mosswood Dreadknight; me field Mosswood Dreadknight; me hand Murder; do Murder > Mosswood ~ Yes; do Dread Whispers; me hand 1; me life 19
+Master's Rebuke; me field Hill Giant; foe field Grizzly Bears; do > Hill Giant > Grizzly Bears; foe grave Grizzly Bears
+Spellgyre; me lib Shock; do > Surveil ~ Shock; me grave Shock; me hand 2
+Spellgyre; me hand Divination; foe hand Spellgyre; push Divination; foe do Spellgyre > Counter > Divination; me grave Divination; me hand 0
+Winding Way; me lib Forest + Hill Giant + Craw Wurm; do ~ creature; me hand 2; me grave Forest
+Ardent Elementalist; me grave Shock; do ~ Shock; me hand Shock
+The Notary Hobbits; poor; me field Forest*5; do; me tokens 2
+Fluctuator; poor; me field Fluctuator; me hand Lull; do Cycling; me hand 1
+Bladestitched Skaab; me field Bladestitched Skaab + Geralf's Messenger; Geralf's Messenger is 4/2; Bladestitched Skaab is 2/3
+Lluwen, Imperfect Naturalist; me lib Hill Giant; do ~ Hill Giant; me lib 13; to foe main; to main; me hand Hill Giant
+Lluwen, Imperfect Naturalist; me field Lluwen, Imperfect Naturalist; me grave Forest; me hand Mountain; do {2} ~ Mountain; me tokens 2
+Bilbo, Luckwearer; me field Bilbo, Luckwearer; foe field Hill Giant; clash ~ Darksteel; foe life 19; me grave Darksteel Relic
+Essence of Orthodoxy; do; me field Incubator Token; Incubator Token counters P1P1 2
+Entangler; foe field Hill Giant; me field Hill Giant*2; foe hand Entangler; to foe main; rich; foe do Entangler > Hill Giant; to main; attack; foe life 14
+Arlinn Kord; me field Arlinn Kord + Hill Giant; do [+1] > Hill Giant; Hill Giant is 5/5; Hill Giant has Vigilance; Hill Giant has Haste
+Arlinn Kord; me field Arlinn Kord; do [0]; Wolf Token is 2/2; cannot [+1]
+Revivify; me field Hill Giant; me hand Revivify + Murder; do Murder > Hill Giant; do Revivify; me grave Hill Giant 0
+Hexavus; me field Hill Giant; do; Hexavus is 6/6; do {1}, remove a +1/+1 > Hill Giant; Hill Giant has Flying; Hexavus is 5/5
+Epic Fight; me field Hill Giant; foe field Grizzly Bears; do > Double & fights > Hill Giant > Hill Giant > Grizzly Bears; foe grave Grizzly Bears; Hill Giant is 6/6
+Energy Chamber; me field Energy Chamber + Ornithopter; to foe main; to upkeep ~ artifact creature ~ Ornithopter; to main; Ornithopter is 1/3
+Venerable Warsinger; me field Venerable Warsinger; me grave Grizzly Bears; attack ~ Yes ~ Grizzly Bears; me field Grizzly Bears; foe life 17
+Adventurous Impulse; me lib Forest; do ~ Forest; me hand Forest
+University Campus; me field University Campus; me lib Shock; do {4} ~ Shock; me grave Shock
+Diviner of Mist; me field Diviner of Mist; me lib Shock; attack ~ Shock ~ Bob; foe life 14; me exile Shock
+Drogskol Captain; me field Drogskol Captain + Mausoleum Wanderer; Mausoleum Wanderer is 2/2; Mausoleum Wanderer has Hexproof; Drogskol Captain lacks Hexproof
+Kessig Naturalist; poor; me field Kessig Naturalist; attack ~ red; me pool R; foe life 18
+Eriette's Tempting Apple; foe field Craw Wurm; do ~ Craw Wurm; attack; foe life 14
+Eriette's Tempting Apple; me field Eriette's Tempting Apple; do loses > Bob; foe life 17
+Eriette's Tempting Apple; me field Eriette's Tempting Apple; do You gain; me life 23
+Melded Moxite; me hand Melded Moxite + Shock; do ~ Yes ~ Shock; me hand 2; me grave Shock; do {3}; Robot Token tapped
+Ruination; me field Forest; foe field Cabal Pit; do; foe grave Cabal Pit; me field Forest
+Hei Bai, Forest Guardian; me lib The Spirit Oasis; do ~ Yes; me field The Spirit Oasis
+Hei Bai, Forest Guardian; me field Hei Bai, Forest Guardian + The Spirit Oasis + Honden of Life's Web; do {W}{U}; me tokens 2
+Invasion of Kaldheim; me hand Invasion of Kaldheim + Shock + Opt; me lib Hill Giant; do Invasion; me hand 2; me exile Shock; do Shock > Bob; foe life 18
+Bruce Banner; me field Bruce Banner; do {X}{X} > 2; me hand 2
+Bruce Banner; me field Bruce Banner; do {2}{R}; Bruce Banner is Berserker
+Eddie Brock; me grave Leonin Elder; do ~ Leonin Elder; me field Leonin Elder
+Leonin Abunas; me field Leonin Abunas + Sol Ring; Sol Ring has Hexproof
+Arcbound Mouser; me field Ornithopter; me hand Arcbound Mouser + Murder; do Arcbound; Arcbound Mouser is 1/1; do Murder > Arcbound ~ Yes ~ Ornithopter; Ornithopter is 1/3
+Vitu-Ghazi, the City-Tree; me field Vitu-Ghazi, the City-Tree; do {2}{G}{W}; Saproling Token is 1/1
+Mirran Spy; me field Mirran Spy + Hill Giant; me hand Sol Ring; attack; rich; do Sol Ring ~ Yes ~ Hill Giant; Hill Giant untapped
+Careening Mine Cart; me field Careening Mine Cart + Hill Giant; do Crew ~ Hill Giant; attack; me field Treasure Token; foe life 17
+Radha, Heart of Keld; me field Radha, Heart of Keld; me lib Forest; Radha, Heart of Keld has First Strike; do Forest; me field Forest; do {4}; Radha, Heart of Keld is 4/4
+Mila, Crafty Companion; me field Mila, Crafty Companion; foe hand Shock; to foe main; rich; foe do Shock > Mila ~ Yes; me hand 1
+Pest Mascot; me field Pest Mascot; me hand Chaplain's Blessing; do Chaplain's; Pest Mascot is 3/4
+Spider-Man Noir; me field Spider-Man Noir; me lib Shock; attack ~ Shock; foe life 15; me grave Shock
+Mephitic Draught; me hand Mephitic Draught + Shatter; do Mephitic; me hand 2; me life 19; do Shatter > Mephitic; me hand 2; me life 18
+Spider-Rex, Daring Dino; foe field Spider-Rex, Daring Dino; me hand Murder; do Murder > Spider-Rex ~ No; foe field Spider-Rex, Daring Dino; me grave Murder
+Sonic the Hedgehog; me field Sonic the Hedgehog + Hill Giant; me hand Shock; attack; foe life 14; rich; do Shock > Sonic; Treasure Token tapped
+Scaled Herbalist; me field Scaled Herbalist; me hand Forest; do Scaled ~ Forest; me field Forest
+The Autonomous Furnace; do; The Autonomous Furnace tapped
+The Autonomous Furnace; me field The Autonomous Furnace; do {1}{R}; me hand 1; me grave The Autonomous Furnace
+Abstract Paintmage; poor; me field Abstract Paintmage; me hand Opt + Sol Ring; to foe main; to main; cannot Sol Ring; do Opt; me hand 3
+The Tabernacle at Pendrell Vale; poor; me field The Tabernacle at Pendrell Vale + Hill Giant; to foe main; to upkeep; to main; me grave Hill Giant
+The Tabernacle at Pendrell Vale; poor; me field The Tabernacle at Pendrell Vale + Hill Giant + Forest; to foe main; to upkeep ~ Yes; to main; me field Hill Giant; Forest tapped
+Ironheart, Clever Champion; poor; me field Ironheart, Clever Champion + Sol Ring*3; me hand Crystal Ball; do Crystal; me field Crystal Ball
+Mosswood Dreadknight; me field Mosswood Dreadknight; me hand Murder; do Murder > Mosswood; me grave Mosswood Dreadknight; do Dread Whispers
+Hildibrand Manderville; me field Hildibrand Manderville; me hand Murder; do Murder > Hildibrand; do Gentleman's Rise; me tokens 1

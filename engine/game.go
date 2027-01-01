@@ -1086,13 +1086,12 @@ func (g *Game) Actions(p int) (out []Option) {
 					continue
 				}
 			} else {
-				if !g.castableNow(p, id, w) {
-					continue
+				more, ok := "", slow || g.fast(p, id, w)
+				if !ok && w.How == "" {
+					more, ok = g.flashCost(id, d)
 				}
-				if !slow && !g.fast(p, id, w) {
-					if _, ok := g.flashCost(id, d); !ok || w.How != "" {
-						continue
-					}
+				if !ok || !g.castableWith(p, id, w, "", more) {
+					continue
 				}
 				if l := g.howLabel(p, id, w); l != "" {
 					o.Label += " (" + l + ")"
