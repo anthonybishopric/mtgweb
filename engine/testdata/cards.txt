@@ -7801,3 +7801,108 @@ Goldenglow Moth; me field Goldenglow Moth; foe field Hill Giant; to foe main; cl
 Shared Discovery; me field Hill Giant*4; do ~ Hill Giant ~ Hill Giant ~ Hill Giant ~ Hill Giant; me hand 3; Hill Giant tapped
 Anchor to the Aether; foe field Hill Giant; do > Hill Giant; foe lib 16
 Hero of the Dunes; me grave Grizzly Bears; do ~ Grizzly; Grizzly Bears is 3/2
+Mana-Charged Dragon; poor; me field Mana-Charged Dragon + Forest*3; attack ~ 2; foe life 13
+Windstorm; foe field Serra Angel + Hill Giant; do > 4; foe grave Serra Angel; Hill Giant damage 0
+Deface; foe field Wall of Stone; do > defender > Wall; foe grave Wall of Stone
+Deface; foe field Sol Ring; do > artifact > Sol Ring; foe grave Sol Ring
+HYDRA Infiltration; foe hand Shock*2; do ~ Bob; foe grave Shock 2
+HYDRA Infiltration; me field HYDRA Infiltration + Hill Giant; attack ~ Bob; foe life 16; me life 21
+Impossible Man; me field Impossible Man + Hill Giant; do {2}{U} > Hill Giant; Impossible Man is 3/3; to foe main; Impossible Man is 1/4
+Black Bolt, Inhuman King; me field Black Bolt, Inhuman King; foe field Sol Ring; foe hand Shock; to foe main; rich; foe do Shock > Black Bolt ~ Sol Ring; foe grave Sol Ring
+Black Bolt, Inhuman King; me field Black Bolt, Inhuman King; me hand Shock; do Shock > Bob; Black Bolt, Inhuman King is 5/5
+Gobbling Ooze; me field Gobbling Ooze + Hill Giant; do {G} ~ Hill Giant; Gobbling Ooze is 4/4
+False Floor; do; False Floor tapped; me field False Floor
+False Floor; me field False Floor + Hill Giant; foe field Hill Giant; me hand Grizzly Bears; do Grizzly; Grizzly Bears tapped; do {2}; me exile Hill Giant; foe exile Hill Giant; me field Grizzly Bears; me exile False Floor
+Cephalid Looter; me field Cephalid Looter; me hand Shock; do {T} > Ann ~ Shock; me hand 1; me grave Shock
+Primal Forcemage; me field Primal Forcemage; me hand Hill Giant; do Hill Giant; Hill Giant is 6/6
+Discerning Peddler; me hand Discerning Peddler + Shock; do ~ Shock; me hand 1; me grave Shock
+Abzan Runemark; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant lacks Vigilance
+Abzan Runemark; me field Hill Giant + Grizzly Bears; do > Hill Giant; Hill Giant has Vigilance
+Banish from Edoras; poor; me field Plains*3 + Hill Giant; attack; do > Hill Giant; me exile Hill Giant
+Ghost, Spectral Saboteur; me field Ghost, Spectral Saboteur; attack; foe life 18
+Tocasia, Dig Site Mentor; me field Tocasia, Dig Site Mentor + Hill Giant; me lib Shock; Hill Giant has Vigilance; do Hill Giant: ~ Shock; me grave Shock
+Tocasia, Dig Site Mentor; me grave Tocasia, Dig Site Mentor + Sol Ring + Juggernaut; do {2} > Sol Ring > Juggernaut; me field Sol Ring; me field Juggernaut
+Stick, Fearless Mentor; me field Stick, Fearless Mentor; me hand Shock; me lib Forest; do Shock > Ann; me exile Forest; do Forest; me field Forest
+Kodama of the South Tree; me field Kodama of the South Tree + Hill Giant; me hand Loam Dweller; do Loam; Hill Giant is 4/4; Hill Giant has Trample; Kodama of the South Tree is 4/4
+Shapers of Nature; me field Shapers of Nature; do {3}{G} > Shapers; Shapers of Nature is 4/4; do {2}{U} ~ Shapers; me hand 1; Shapers of Nature is 3/3
+Garza's Assassin; me field Garza's Assassin; foe field Hill Giant; do acrifice > Hill Giant; foe grave Hill Giant; me grave Garza's Assassin
+Garza's Assassin; me grave Garza's Assassin; me field Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; me hand Garza's Assassin; me life 10
+Phyrexian Vault; me field Phyrexian Vault + Hill Giant; do {2} ~ Hill Giant; me hand 1; me grave Hill Giant
+Mine Layer; me field Mine Layer; foe field Forest; do {1}{R} > Forest; Forest counters MINE 1; to foe main; foe do Forest; foe grave Forest
+Hour of Defeat; foe field Hill Giant; me lib Shock; do > Hill Giant ~ Shock; foe grave Hill Giant; me grave Shock
+Trailblazing Historian; me field Trailblazing Historian + Hill Giant; do {T} > Hill Giant; Hill Giant has Haste
+Skymarch Bloodletter; do ~ Bob; foe life 19; me life 21
+Soratami Mindsweeper; me field Soratami Mindsweeper + Forest; do {2} > Bob ~ Forest; foe lib 13; me hand Forest
+Paragon of Eternal Wilds; me field Paragon of Eternal Wilds + Grizzly Bears; Grizzly Bears is 3/3; do {G} > Grizzly; Grizzly Bears has Trample
+Cho-Manno, Revolutionary; me field Cho-Manno, Revolutionary; me hand Shock; do Shock > Cho; me field Cho-Manno, Revolutionary; Cho-Manno, Revolutionary damage 0
+Dakkon Blackblade; me field Dakkon Blackblade + Forest*3; Dakkon Blackblade is 3/3
+Grafted Identity; me field Llanowar Elves; foe field Hill Giant; do > Hill Giant ~ Llanowar; me field Hill Giant; Hill Giant is 4/4; me grave Llanowar Elves
+Subspace Anomaly; me field Subspace Anomaly; do {4}; me tokens 3; me field New Planet; New Planet tapped
+Flayer Drone; me field Flayer Drone; me hand Ornithopter; do Ornithopter ~ Bob; foe life 19
+Vanishment; foe field Sol Ring; do > Sol Ring; foe lib 16
+Porcelain Zealot; me field Porcelain Zealot + Hill Giant; to combat ~ Hill Giant; Hill Giant is 4/4
+Jinx; foe field Forest; do > Forest ~ Island; Forest is Island; to foe main; me hand 1
+Death Pits of Rath; me field Death Pits of Rath; foe field Craw Wurm; me hand Shock; do Shock > Craw; foe grave Craw Wurm
+Stone-Giant of High Pass; do; me field Stone Boulder; do {2} > Bob ~ Stone Boulder; foe life 16
+Shinewend; do; Shinewend is 1/1
+Shinewend; foe field Bad Moon; do; do {1}{W} > Bad Moon; foe grave Bad Moon; me grave Shinewend
+Synod Sanctum; me field Synod Sanctum + Elvish Visionary; do {2}, {T} > Elvish; me exile Elvish Visionary; do acrifice; me field Elvish Visionary; me hand 1
+Lashknife; poor; me field Plains + Hill Giant*2; do (for > Hill Giant ~ Hill Giant; me field Lashknife
+Spawning Grounds; me field Forest; do > Forest; do Create; Beast Token is 5/5
+Mycosynth Fiend; me field Mycosynth Fiend; Mycosynth Fiend is 2/2
+Plated Onslaught; poor; me field Sol Ring*3 + Plains*2 + Hill Giant; do; Hill Giant is 5/4
+Intrepid Trufflesnout; me field Intrepid Trufflesnout; attack; me field Food Token
+Vraska, Regal Gorgon; me field Hill Giant; do; do +2 > Hill Giant; Hill Giant is 4/4; Hill Giant has Menace
+Vraska, Regal Gorgon; foe field Hill Giant; do; do −3 > Hill Giant; foe grave Hill Giant
+Call the Cavalry; do; me tokens 2
+Namazu Trader; do; me life 19; me field Treasure Token
+Shell Skulkin; me field Shell Skulkin + Data, New Life; do {3} > Data; Data, New Life has Shroud
+Graceful Restoration; me grave Hill Giant; do > counter > Hill Giant; Hill Giant is 4/4
+Graceful Restoration; me grave Grizzly Bears*2; do > up to two > Grizzly & Grizzly; me field Grizzly Bears 2
+Powerstone Fracture; me field Sol Ring; foe field Hill Giant; do > Hill Giant ~ Sol Ring; foe grave Hill Giant; me grave Sol Ring
+Triton Tactics; me field Hill Giant*2; attack; rich; do > Hill Giant & Hill Giant; Hill Giant is 3/6; Hill Giant untapped
+Unblinking Bleb; do Unblinking Bleb (face down); do Turn; Unblinking Bleb is 1/3
+Zephyr Sentinel; me field Protector of Gondor; do ~ Protector; me hand Protector of Gondor; Zephyr Sentinel is 3/2
+Zephyr Sentinel; me field Elvish Visionary; do ~ Elvish; me hand Elvish Visionary; Zephyr Sentinel is 2/1
+Raven Wings; me field Raven Wings + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/3; Hill Giant has Flying; Hill Giant is Bird
+Daring Sleuth; me field Daring Sleuth; me hand Thraben Inspector; do Thraben; do {2}; Daring Sleuth is 3/2
+Tilling Treefolk; me grave Forest*2; do ~ Forest ~ Forest; me hand 2
+Temur Monument; me lib Island; do ~ Island; me hand Island
+Temur Monument; me field Temur Monument; do {3}; Elephant Token is 5/5
+Deathmark; foe field Serra Angel; do > Serra; foe grave Serra Angel
+Hero's Demise; foe field Xira Arien; do > Xira; foe grave Xira Arien
+Zealous Lorecaster; me grave Shock; do ~ Shock; me hand Shock
+Seeds of Innocence; me field Sol Ring; foe field Juggernaut; do; me life 21; foe life 24; me grave Sol Ring; foe grave Juggernaut
+Baseball Bat; me field Hill Giant; foe field Siege Mastodon; do ~ Hill Giant; Hill Giant is 4/4; attack ~ Siege; Siege Mastodon tapped; foe life 16
+Riddlemaster Sphinx; foe field Hill Giant; do ~ Hill Giant ~ Yes; foe hand Hill Giant
+Candlelight Vigil; me field Hill Giant; do > Hill Giant; Hill Giant is 6/5; Hill Giant has Vigilance
+Markov Waltzer; me field Markov Waltzer + Hill Giant; to combat ~ Markov ~ Hill Giant; Markov Waltzer is 2/3; Hill Giant is 4/3
+Molder Slug; me field Molder Slug; foe field Sol Ring; to foe main; foe grave Sol Ring
+Mind Shatter; foe hand Shock*3; do > 2 > Bob; foe hand 1
+Rushwood Grove; do; Rushwood Grove tapped; to foe main; to main; do torage; Rushwood Grove counters STORAGE 1
+Arcane Teachings; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; do Hill Giant: > Bob; foe life 19
+Fblthp, Knows the Way; me field Forest + Island; me lib Forest + Island + Swamp; do > 2 ~ Forest ~ Swamp; me hand Forest; me hand Swamp; Fblthp, Knows the Way is 2/2
+Luxurious Libation; me field Hill Giant; do > 2 > Hill Giant; Hill Giant is 5/5; me tokens 1
+Memory Trap; foe field Sol Ring; do ~ Sol Ring; foe exile Sol Ring
+Spark Elemental; me hand Spark Elemental; do Spark; attack; foe life 17; to end; to foe upkeep; me grave Spark Elemental
+Wand of Denial; me field Wand of Denial; foe lib Shock; do {T} > Bob ~ Yes; me life 18; foe grave Shock
+Super Villain Lockup; foe field Hill Giant; me hand Super Villain Lockup + Depose; do Depose > Hill Giant; do Super ~ Hill Giant; foe exile Hill Giant
+Untamed Hunger; me field Hill Giant; do > Hill Giant; Hill Giant is 5/4; Hill Giant has Menace
+Beskir Shieldmate; me field Beskir Shieldmate; me hand Shock; do Shock > Beskir; me tokens 1
+Gaseous Anomaly; me field Gaseous Anomaly; do {5}; me hand 2; me field New Planet
+Makeshift Mannequin; me grave Hill Giant; me hand Makeshift Mannequin + Shock; do Makeshift > Hill Giant; Hill Giant counters MANNEQUIN 1; do Shock > Hill Giant; me grave Hill Giant
+Black Tom Cassidy; poor; me field Black Tom Cassidy + Forest; do Black Tom; me pool G; me life 20
+Neko-Te; me field Neko-Te + Hill Giant; do Equip > Hill Giant; attack; foe life 16
+Panther Pounce; me field Hill Giant; attack; rich; do > Ann > Hill Giant; Hill Giant is 4/3; Hill Giant untapped; me field Clue Token
+Augury Adept; me field Augury Adept; me lib Craw Wurm; attack; me hand Craw Wurm; me life 26
+Wight; do; Wight tapped
+Wight; me field Wight; foe field Grizzly Bears; clash; foe exile Grizzly Bears; Zombie Token tapped
+Iceridge Serpent; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant
+Gift of Wrath; me field Hill Giant; me hand Gift of Wrath + Murder; do Gift > Hill Giant; Hill Giant is 5/5; do Murder > Hill Giant; me tokens 1
+Pristine Angel; me field Pristine Angel; me hand Shock; cannot Shock > Pristine; attack; Pristine Angel tapped; rich; do Shock > Bob ~ Yes; Pristine Angel untapped
+Nissa's Chosen; me field Nissa's Chosen; me hand Murder; do Murder > Nissa; me lib 16; me grave Nissa's Chosen 0
+Thaumaton Torpedo; me field Thaumaton Torpedo; foe field Sol Ring; do {6} > Sol Ring; foe grave Sol Ring
+Atogatog; me field Atogatog + Megatog; do acrifice ~ Megatog; Atogatog is 8/8
+Rootwater Thief; me field Rootwater Thief; foe lib Shock; do {U}; Rootwater Thief has Flying; attack ~ Yes ~ Shock; foe exile Shock
+Hellspark Elemental; me grave Hellspark Elemental; do {1}{R}; attack; foe life 17; to end; to foe upkeep; me exile Hellspark Elemental
+Order; me field Hill Giant; foe field Siege Mastodon; do Chaos; attack; foe life 17
