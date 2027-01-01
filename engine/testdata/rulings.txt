@@ -12681,3 +12681,85 @@ Frost Trickster; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main
 Elven Bow; do ~ Yes; me tokens 1; Elf Warrior Token is 2/3; Elf Warrior Token has Reach
 Bladewing's Thrall; me grave Bladewing's Thrall; me hand Shivan Dragon; do Shivan ~ Yes; me field Bladewing's Thrall; Bladewing's Thrall has Flying
 Eureka; me hand Eureka + Hill Giant + Craw Wurm; foe hand Serra Angel; do ~ Hill ~ Craw ~ Serra; me field Hill Giant; me field Craw Wurm; foe field Serra Angel
+Unforgiving One; me field Unforgiving One; me hand Burst of Strength; me grave Soul Warden; do Burst > Unforgiving; attack ~ Soul; me field Soul Warden; foe life 17
+Diminishing Returns; me hand Diminishing Returns + Shock; foe hand Shock; me lib Forest*5; do ~ 7; me hand 7; foe hand 7; me lib 4
+Meddling Mage; me hand Meddling Mage + Shock; do Meddling ~ Shock; cannot Shock
+Angel of Salvation; me hand Angel of Salvation + Shock; do Angel ~ Angel ~ 5; do Shock > Angel; Angel of Salvation damage 0
+Master Trinketeer; me field Master Trinketeer; do {3}{W}; Servo Token is 2/2
+Academic Dispute; foe field Hill Giant; do > Hill ~ Yes; Hill Giant has Reach
+Scuttling Sentinel; me field Hill Giant; do ~ Hill; Hill Giant is 4/4; Hill Giant is blue; Hill Giant is Crab; Hill Giant is Giant; Hill Giant has Hexproof
+Ornamental Courage; me field Hill Giant; attack; rich; do > Hill; Hill Giant untapped; Hill Giant is 4/6
+Prismabasher; me field Soul Warden + Hill Giant; do ~ Soul ~ Hill; Soul Warden is 4/4; Hill Giant is 6/6
+Death-Rattle Oni; me field Prodigal Sorcerer; foe field Hill Giant + Craw Wurm; do Prodigal > Hill; do; foe grave Hill Giant; foe field Craw Wurm
+Death-Rattle Oni; poor; me field Swamp*5; foe field Soul Warden; cannot Death
+Esgaroth Garrison; me field Soul Warden; me hand Esgaroth Garrison + Shock; do ~ Shock; me tokens 1; Esgaroth Garrison is 3/5
+Geistflame Reservoir; me field Geistflame Reservoir; me hand Shock*2; do Shock > Bob; do Shock > Bob; Geistflame Reservoir counters CHARGE 2; do remove X > 2 > Bob; foe life 14
+Geistflame Reservoir; me field Geistflame Reservoir; me lib Shock; do xile the top; me exile Shock; do Shock > Bob; foe life 18
+Vhati il-Dal; me field Vhati il-Dal; foe field Craw Wurm; do {T} > Craw ~ tough; Craw Wurm is 6/1
+Clockwork Hydra; do; Clockwork Hydra is 4/4; to foe main; to main; attack ~ Bob; foe life 16; Clockwork Hydra is 3/3; to foe main; to main; do {T}; Clockwork Hydra is 4/4
+Gollum the Abandoned; foe grave Shock; do ~ Shock; foe exile Shock; foe life 18
+Gollum the Abandoned; me grave Gollum the Abandoned; me field Soul Warden; do {2} ~ Soul; me hand Gollum the Abandoned
+Ajani, Valiant Protector; me field Ajani, Valiant Protector; me lib Hill Giant + Shock; do [+1]; me hand Hill Giant; me hand 1
+Ajani, Valiant Protector; me field Ajani, Valiant Protector + Hill Giant; do [+2] > Hill; Hill Giant is 5/5
+Untamed Wilds; me lib Forest; do ~ Forest; me field Forest; Forest untapped
+Flaring Pain; me field Mark of Asylum + Soul Warden; me hand Flaring Pain + Shock; do Flaring; do Shock > Soul; me grave Soul Warden
+Macabre Mockery; foe grave Hill Giant; do > Hill; me field Hill Giant; Hill Giant is 5/3; attack; foe life 15; to end; foe grave Hill Giant
+Lightning Rift; me field Lightning Rift; me hand Ichor Slick; do Ichor Slick: Cycling ~ Bob ~ No; foe life 20
+Lightning Rift; me field Lightning Rift; me hand Undead Gladiator; do Undead Gladiator: Cycling ~ Bob ~ Yes; foe life 18
+Georgiou, Terran Emperor; me field Georgiou, Terran Emperor; to end; me life 17; me hand 1; me tokens 0
+Neighborhood Guardian; me field Neighborhood Guardian; me hand Soul Warden + Hill Giant; do Soul ~ Neigh; Neighborhood Guardian is 3/3; do Hill; Neighborhood Guardian is 3/3
+Stromkirk Condemned; me field Stromkirk Condemned + Vampire Nighthawk; me hand Forest*2; do Discard ~ Forest; Stromkirk Condemned is 3/3; Vampire Nighthawk is 3/4; cannot Discard
+Thornscape Familiar; poor; me field Thornscape Familiar + Mountain + Plains*3; me hand Hill Giant; do Hill; me field Hill Giant
+Spite of Mogis; me grave Shock*3; foe field Hill Giant; me lib Shock; do > Hill ~ Shock; foe grave Hill Giant; me lib 16
+Immersturm Skullcairn; me field Immersturm Skullcairn; foe hand Shock; do {1}{B}{R}{R} > Bob; foe life 17; foe hand 0
+Immersturm Skullcairn; do; Immersturm Skullcairn tapped
+Liliana's Scrounger; me field Liliana's Scrounger + Liliana of the Veil + Hill Giant; me hand Murder; do Murder > Hill; to end ~ Yes; Liliana of the Veil counters LOYALTY 4
+Tomorrow, Azami's Familiar; me field Tomorrow, Azami's Familiar; me lib Shock + Forest + Ponder; me hand Divination; do Divination ~ Ponder ~ Shock; me hand 2; me hand Ponder
+Obzedat's Aid; me grave Craw Wurm; do > Craw; me field Craw Wurm
+Cryptborn Horror; me hand Cryptborn Horror + Shock; do Shock > Bob; do Cryptborn; Cryptborn Horror is 2/2
+Cryptborn Horror; do; me grave Cryptborn Horror
+Declaration of Naught; foe hand Shock; me hand Declaration of Naught + Shock; do ~ Shock; to foe upkeep; to foe main; rich; foe push Shock > Ann; wait; do {U} > Shock; me life 20; foe grave Shock
+Thoughtweft Charge; me field Hill Giant; do > Hill; Hill Giant is 6/6; me hand 0
+Thoughtweft Charge; me hand Thoughtweft Charge + Soul Warden; do Soul; do Thoughtweft > Soul; me hand 1
+Humiliate; me field Hill Giant; foe hand Shock; do > Bob ~ Shock; foe grave Shock; Hill Giant is 4/4
+Tangle Tumbler; me field Tangle Tumbler; me hand Raise the Alarm; do Raise; do Tap; Tangle Tumbler is 6/6; Tangle Tumbler is Creature; attack; foe life 14
+Tangle Tumbler; me field Tangle Tumbler + Hill Giant; do {3} > Hill; Hill Giant is 4/4
+Ob Nixilis's Cruelty; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Dodgy Jalopy; me field Dodgy Jalopy + Craw Wurm; Dodgy Jalopy is 6/5
+Dodgy Jalopy; me grave Dodgy Jalopy; me field Craw Wurm; do {2}{G} > Craw; Craw Wurm is 12/10
+Detainment Spell; me field Prodigal Sorcerer*2; foe field Llanowar Elves; do > Llanowar; do {1}{W} > Prodigal
+Gorilla War Cry; me field Hill Giant; cannot Gorilla; to combat; rich; do; Hill Giant has Menace; to foe main; me hand 1
+Flame-Blessed Bolt; foe field Grizzly Bears; do > Grizzly; foe exile Grizzly Bears
+Loan Shark; me hand Loan Shark + Shock; do Shock > Bob; do Loan; me hand 1
+Loan Shark; do; me hand 0
+Loan Shark; do Plot; me exile Loan Shark; to foe main; to main; do; me field Loan Shark
+Master the Way; me hand Master the Way + Forest*3; do > Bob; foe life 16; me hand 4
+Captain Pike, Fullness of Time; me field Captain Pike, Fullness of Time + Forest + Island; me lib Swamp; Captain Pike, Fullness of Time is 2/2; do Swamp; Captain Pike, Fullness of Time is 3/3
+Sigil of the New Dawn; me field Sigil of the New Dawn + Hill Giant; me hand Murder; do Murder > Hill ~ Yes; me hand Hill Giant
+Djinn Illuminatus; me field Djinn Illuminatus; me hand Shock; do Shock > Yes > Yes > No > Bob ~ No; foe life 14
+Flawless Forgery; foe grave Shock; do > Shock ~ Shock ~ Bob; foe exile Shock; foe life 18
+Bond of Flourishing; me lib Hill Giant; do ~ Hill; me hand Hill Giant; me life 23
+Witness the Future; foe grave Shock; me lib Ponder; do > Bob > Shock ~ Ponder; foe lib 16; me hand Ponder
+Armasaur Guide; me field Armasaur Guide + Hill Giant*2; attack ~ Armasaur; Armasaur Guide is 5/5; Armasaur Guide untapped; foe life 9
+Echo Circlet; me field Echo Circlet + Hill Giant; do Echo Circlet: Equip > Hill
+The Caves of Androzani; do; to foe main; to main; to foe main; to main; to foe main; to main; me grave The Caves of Androzani
+Crackling Perimeter; me field Crackling Perimeter + Boros Guildgate*2; do Tap; do Tap; foe life 18; Boros Guildgate tapped
+Frost Breath; foe field Hill Giant + Craw Wurm; do > Hill & Craw; Hill Giant tapped; to foe main; Craw Wurm tapped; to main; to foe main; Craw Wurm untapped
+Ertai, the Corrupted; me field Ertai, the Corrupted + Soul Warden; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do {U} > Hill ~ Soul; foe grave Hill Giant; me grave Soul Warden
+Annie Flash, the Veteran; me grave Soul Warden; do ~ Soul; Soul Warden tapped
+Annie Flash, the Veteran; me field Annie Flash, the Veteran; me lib Shock*2; attack; me exile Shock 2; rich; do Shock > Bob; foe life 14
+Life Goes On; do; me life 24
+Life Goes On; foe field Hill Giant; me hand Life Goes On + Murder; do Murder > Hill; do Life; me life 28
+Nissa's Revelation; me lib Craw Wurm; do; me hand 6; me life 24
+Ivorytusk Fortress; me field Ivorytusk Fortress + Hill Giant; me hand Burst of Strength; do Burst > Hill; attack; to foe main; Hill Giant untapped; Ivorytusk Fortress tapped
+Graceful Reprieve; me field Hill Giant; me hand Graceful Reprieve + Murder; do Graceful > Hill; do Murder > Hill; me field Hill Giant
+Aquatic Incursion; do; me tokens 2; do {3}{U} > Merfolk; Merfolk Token has Hexproof
+Dire Downdraft; foe field Hill Giant; do > Hill ~ ottom; foe lib Hill Giant
+Goblin Festival; me field Goblin Festival; do {2} > Bob; foe life 19
+Ral's Outburst; me lib Shock + Ponder; do > Bob ~ Shock; foe life 17; me hand Shock; me grave Ponder
+Battlefield Promotion; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has First Strike; me life 22
+Aven Brigadier; me field Aven Brigadier + Wind Drake + Elite Vanguard; Aven Brigadier is 3/5; Elite Vanguard is 3/2
+Snake Basket; me field Snake Basket; do {X} > 4; me tokens 4; me grave Snake Basket
+Cemetery Desecrator; foe grave Craw Wurm; foe field Craw Wurm; do ~ Craw ~ Target ~ Craw; foe exile Craw Wurm; foe grave Craw Wurm
+Sheriff of Safe Passage; me field Hill Giant*2; do; Sheriff of Safe Passage is 3/3
+Savior of Ollenbock; me field Savior of Ollenbock + Hill Giant; foe field Craw Wurm; me hand Murder; attack ~ Craw; foe exile Craw Wurm; rich; do Murder > Savior; foe field Craw Wurm
