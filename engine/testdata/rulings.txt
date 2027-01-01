@@ -13413,3 +13413,90 @@ Crystal Slipper; me field Crystal Slipper; me hand Hill Giant; do Hill; do Equip
 Tezzeret, Master of Metal; me field Tezzeret, Master of Metal; me lib Bonesplitter + Shock; do [+1]; me hand Bonesplitter; me lib 16
 Tezzeret, Master of Metal; me field Tezzeret, Master of Metal + Bonesplitter*2; do [−3] > Bob; foe life 18
 Kayla's Music Box; me field Kayla's Music Box; me lib Shock; do {W}; me exile Shock; to foe main; to main; rich; do {T}: Until; do Shock > Bob; foe life 18
+Grip of Amnesia; foe hand Hill Giant; foe grave Shock; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill ~ Yes; foe exile Shock; to foe main2; foe field Hill Giant; me hand 1
+Grip of Amnesia; foe hand Hill Giant; foe grave Shock; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill ~ No; foe grave Shock; foe grave Hill Giant; me hand 1
+Suit Up; me field Hill Giant; do > Hill; Hill Giant is 4/5; Hill Giant is Artifact; me hand 1
+Send to Sleep; foe field Hill Giant + Craw Wurm; me grave Shock*2; do > Hill & Craw; to foe main; Hill Giant tapped; Craw Wurm tapped
+Send to Sleep; foe field Hill Giant + Craw Wurm; do > Hill & Craw; Hill Giant tapped; to foe main; Hill Giant untapped
+Nemesis of Mortals; poor; me field Forest*4; me grave Hill Giant*2; do; me field Nemesis of Mortals
+Nemesis of Mortals; poor; me field Nemesis of Mortals + Forest*7; me grave Hill Giant*2; do {7}; Nemesis of Mortals is 10/10
+Battle-Rattle Shaman; me field Battle-Rattle Shaman + Hill Giant; to combat ~ Hill ~ Yes; Hill Giant is 5/3
+Venerable Knight; me field Venerable Knight + Corpse Knight; me hand Murder; do Murder > Venerable ~ Corpse; Corpse Knight counters P1P1 1
+Slaughter-Priest of Mogis; me field Slaughter-Priest of Mogis + Soul Warden; do {2} ~ Soul; Slaughter-Priest of Mogis is 4/2; Slaughter-Priest of Mogis has First Strike
+Carapace; me field Hill Giant; me hand Carapace + Murder; do Carapace > Hill; Hill Giant is 3/5; do acrifice; do Murder > Hill; me field Hill Giant; me grave Carapace
+Gift of Growth; me field Hill Giant; attack; do > No > Hill; Hill Giant is 5/5; Hill Giant untapped
+Gift of Growth; me field Hill Giant; do > Yes > Hill; Hill Giant is 7/7
+Tajuru Archer; me field Hada Freeblade; foe field Wind Drake; do ~ Wind ~ Yes; foe grave Wind Drake
+Kin-Tree Invocation; me field Siege Mastodon; do; Spirit Warrior Token is 5/5
+Revoke Demise; poor; me field Swamp*3; me grave Soul Warden; do > Soul; me field Soul Warden; me life 22
+Revoke Demise; poor; me field Swamp*3; me grave Hill Giant; cannot Revoke
+Fear of Falling; me field Fear of Falling; foe field Wind Drake; attack ~ Wind; Wind Drake is 0/2; Wind Drake lacks Flying; to foe main; Wind Drake lacks Flying; to main; Wind Drake has Flying
+Destroy the Evidence; foe field Forest; foe lib Shock*2 + Island + Shock*2; do > Forest; foe grave Forest; foe grave Island; foe grave Shock 2; foe lib 17
+Lin Sivvi, Defiant Hero; me field Lin Sivvi, Defiant Hero; me lib Amrou Scout; do {X} > 2 ~ Amrou; me field Amrou Scout
+Lin Sivvi, Defiant Hero; me field Lin Sivvi, Defiant Hero; me grave Amrou Scout; do {3} > Amrou; me lib Amrou Scout
+Shield of the Avatar; me field Shield of the Avatar + Hill Giant + Soul Warden; me hand Shock; do Equip > Hill; do Shock > Hill; Hill Giant damage 0
+Dathon, His Heart Open; me field Dathon, His Heart Open; me hand Glorious Anthem + The Eldest Reborn; do Glorious; me hand 2; foe life 20; do The Eldest; foe life 18; do {2} > The Eldest; The Eldest Reborn counters LORE 2
+Leyline Invocation; me field Forest*3; do; Fractal Token is 3/3
+Seven of Nine; me field Seven of Nine; me hand Make It So; do Make > Create; me hand 3
+Relic's Roar; me field Bonesplitter; do > Bonesplitter; Bonesplitter is 4/3; Bonesplitter is Dinosaur; Bonesplitter is Equipment
+Grave-Shell Scarab; me field Grave-Shell Scarab; do {1} ~ Yes ~ Grave; me hand Grave-Shell Scarab; me grave Darksteel Relic
+Craftwork Crusher; do ~ Create ~ Draw; me tokens 1; me hand 1
+Assembled Alphas; me field Assembled Alphas; foe field Siege Mastodon; clash; foe life 17; foe grave Siege Mastodon
+Subtle Strike; me field Hill Giant; foe field Soul Warden; do > -1/-1 & counter > Soul > Hill; foe grave Soul Warden; Hill Giant is 4/4
+Revenant; me grave Hill Giant*3; do; Revenant is 3/3
+Reg Barclay, Fidgety Fantasist; me field Reg Barclay, Fidgety Fantasist + Hill Giant; me hand Divination; do Divination ~ Hill; me tokens 1; attack; foe life 13; to end; me tokens 0
+Iona's Blessing; me field Hill Giant; do > Hill; Hill Giant is 5/5; attack; Hill Giant untapped
+Planar Guide; me field Planar Guide + Hill Giant; foe field Craw Wurm; do {3}{W}; me exile Hill Giant; foe exile Craw Wurm; me exile Planar Guide; to end; me field Hill Giant; foe field Craw Wurm; me exile Planar Guide
+Sigil of the Nayan Gods; me field Hill Giant*1 + Soul Warden; do > Hill; Hill Giant is 5/5
+Sigil of the Nayan Gods; do Sigil of the Nayan Gods: Cycling; me hand 1
+Koya, Death from Above; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; to end ~ No; foe field Hill Giant
+Koya, Death from Above; foe field Hill Giant; do ~ Hill; rich; to end ~ Yes; foe exile Hill Giant
+Skarrg Guildmage; me field Skarrg Guildmage + Forest; do Skarrg Guildmage: {R}; Skarrg Guildmage has Trample; do {1}{R}{G} > Forest; Forest is 4/4; Forest is Elemental; Forest is Forest
+Unsubtle Mockery; foe field Siege Mastodon; me lib Shock; do > Siege ~ Shock; Siege Mastodon damage 4; me grave Shock
+Hold for Ransom; foe field Hill Giant; do > Hill; to foe main; attack; me life 20; to main; to foe main; rich; foe do {7}; me grave Hold for Ransom; me hand 2
+Drownyard Behemoth; me field Hill Giant; me hand Drownyard Behemoth; do (emerge ~ Hill; me field Drownyard Behemoth; me grave Hill Giant; Drownyard Behemoth has Hexproof; to foe main; Drownyard Behemoth lacks Hexproof
+Bloodrage Brawler; me hand Bloodrage Brawler + Forest; do Bloodrage; me grave Forest
+Blackmail; foe hand Shock + Forest; do > Bob ~ Shock; foe grave Shock; foe hand Forest
+Rise of the Hobgoblins; do ~ Yes ~ 3; me tokens 3; do {RW}; Goblin Soldier Token has First Strike
+Deus of Calamity; me field Deus of Calamity; foe field Forest; attack ~ Forest; foe life 14; foe grave Forest
+Sleep with the Fishes; foe field Hill Giant; do > Hill; Hill Giant tapped; me tokens 1; to foe main; Hill Giant tapped
+Stream of Consciousness; me grave Shock + Hill Giant; do > Ann > Shock & Hill; me grave Shock 0; me lib 17
+Heart-Piercer Manticore; me field Craw Wurm; do ~ Yes ~ Craw ~ Bob; foe life 14
+Heart-Piercer Manticore; me grave Heart-Piercer Manticore; do Embalm ~ No; me tokens 1; Heart-Piercer Manticore is white
+Giant's Grasp; me field Hill Giant; foe field Craw Wurm; me hand Giant's Grasp + Naturalize; do Giant's > Hill ~ Craw; me field Craw Wurm; do Naturalize > Giant's; foe field Craw Wurm
+Roots of Life; foe field Island; do ~ Island; to foe main; foe do Island; me life 21
+Bomb Squad; me field Bomb Squad; foe field Hill Giant; do {T} > Hill; Hill Giant counters FUSE 1; to foe main; to main; Hill Giant counters FUSE 2; do {T} > Hill; Hill Giant counters FUSE 3; to foe main; to main; foe grave Hill Giant; foe life 16
+Digsite Conservator; me field Digsite Conservator; foe grave Shock + Hill Giant; me lib Grizzly Bears; do acrifice > Shock > Hill ~ Yes ~ Grizzly; foe exile Shock; foe exile Hill Giant; me field Grizzly Bears
+Bronze Cudgels; me field Bronze Cudgels + Hill Giant; do Equip > Hill; do {2}; Hill Giant is 4/3; do {2}; Hill Giant is 6/3
+Draconic Roar; me hand Draconic Roar + Shivan Dragon; foe field Hill Giant; do Draconic > Yes > Hill ~ Shivan; foe grave Hill Giant; foe life 17
+Draconic Roar; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 20
+Mind Transfer Protocol; me field Bonesplitter; do > Bonesplitter; Bonesplitter is 4/5; me hand 1
+Doomgape; me field Doomgape + Siege Mastodon; to foe main; to main ~ Siege; me life 25; me field Doomgape
+Doomgape; me field Doomgape; to foe main; to main; me life 30; me grave Doomgape
+Bounty of Might; me field Hill Giant + Soul Warden; do > Hill > Hill > Soul; Hill Giant is 9/9; Soul Warden is 4/4
+Inevitable End; foe field Hill Giant + Soul Warden; do > Hill; to foe main ~ Soul; foe grave Soul Warden
+Mudslide; me field Mudslide + Hill Giant; attack; to foe main; to main; Hill Giant tapped
+Mudslide; me field Mudslide + Hill Giant + Forest*2; attack; to foe main; to main ~ Hill ~ Yes; Hill Giant untapped
+Indrik Umbra; me field Hill Giant; me hand Indrik Umbra + Murder; do Indrik > Hill; Hill Giant is 7/7; Hill Giant has First Strike; do Murder > Hill; me field Hill Giant; me grave Indrik Umbra
+Toolcraft Exemplar; me field Toolcraft Exemplar + Bonesplitter; to combat; Toolcraft Exemplar is 3/2; Toolcraft Exemplar lacks First Strike
+Toolcraft Exemplar; me field Toolcraft Exemplar + Bonesplitter*3; to combat; Toolcraft Exemplar has First Strike
+Henchbots; foe field Hill Giant; to foe combat; attack; to main; rich; do Henchbots; foe exile Hill Giant
+Nivix, Aerie of the Firemind; me field Nivix, Aerie of the Firemind; me lib Shock; do {2}{U}{R}; me exile Shock; do Shock > Bob; foe life 18
+Vivien, Nature's Avenger; me field Vivien, Nature's Avenger + Hill Giant; do [+1] > Hill; Hill Giant is 6/6
+Vivien, Nature's Avenger; me field Vivien, Nature's Avenger; me lib Craw Wurm + Shock; do [−1]; me hand Craw Wurm; me lib 16
+Ichorplate Golem; me field Ichorplate Golem; me hand Hill Giant; do Hill; Hill Giant is 3/3
+Built to Last; me field Ornithopter; do > Ornithopter; Ornithopter is 2/4; Ornithopter has Indestructible
+Built to Last; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant lacks Indestructible
+Bounteous Kirin; me field Bounteous Kirin; me hand Kami of Ancient Law; do Kami ~ Yes; me life 22
+Splicer's Skill; do; me tokens 1; Phyrexian Golem Token is 3/3
+Splicer's Skill; me hand Splicer's Skill + Shock; do Shock > Bob ~ Yes ~ Splicer; foe life 18; me tokens 1; me hand Splicer's Skill
+Herald of Torment; me field Soul Warden; do (bestow > Soul; Soul Warden is 4/4; Soul Warden has Flying; to foe main; to main; me life 19
+Cinderheart Giant; me field Cinderheart Giant; foe field Hill Giant; me hand Murder; do Murder > Cinderheart; foe grave Hill Giant
+Ironshell Beetle; do ~ Ironshell; Ironshell Beetle is 2/2
+Oathsworn Knight; me hand Oathsworn Knight + Shock; do Oathsworn; Oathsworn Knight is 4/4; do Shock > Oathsworn; Oathsworn Knight is 3/3; Oathsworn Knight damage 0
+League Guildmage; me field League Guildmage; do {3}{U}; me hand 1
+Spell Blast; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > 4 > Hill; foe grave Hill Giant
+Drown in Sorrow; me field Soul Warden; foe field Hill Giant; me lib Shock; do ~ Shock; me grave Soul Warden; Hill Giant is 1/1; me lib 16
+Seven of Nine; me field Seven of Nine; me hand Craftwork Crusher; do Craftwork ~ Create ~ Draw; me tokens 1; me hand 2
+Seven of Nine; me field Seven of Nine; me hand Shock; do Shock > Bob; me hand 0
+Silumgar's Scorn; me hand Silumgar's Scorn + Shivan Dragon; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Silumgar > Yes > Lava ~ Shivan; me life 20; foe grave Lava Axe

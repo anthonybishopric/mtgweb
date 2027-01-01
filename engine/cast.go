@@ -1048,6 +1048,12 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 			}
 		}
 	}
+	for _, o := range g.optCosts(p, id, d) { // "if you revealed a Dragon card or controlled a Dragon as you cast this spell"
+		if t, ok := strings.CutPrefix(o.cost, "Reveal<1/"); ok && o.name == "Optional" &&
+			(info.times("Optional") > 0 || g.countValid(&rctx{src: it.Src, you: p}, strings.TrimSuffix(t, ">")+".YouCtrl", Battlefield) > 0) {
+			info.Opts = append(slices.Clone(info.Opts), "Presence")
+		}
+	}
 	var cut ManaCost
 	if ids, worth := g.helpers(p, id, w.How); len(ids) > 0 {
 		lo := ternary(w.How == "Harmonize", 0, 1)

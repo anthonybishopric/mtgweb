@@ -264,9 +264,9 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 			return g.past("Attacks", func(e *Event) bool { return g.refFits(arg[26:], e.Card, rc) })
 		})
 	case strings.HasPrefix(arg, "Presence_"):
-		t, rest, _ := strings.Cut(arg[9:], ".")
+		_, rest, _ := strings.Cut(arg, ".")
 		return choice(func(g *Game, rc *rctx) bool {
-			return g.countValid(rc, t+".YouCtrl", Battlefield) > 0 || g.castOf(rc).times("Presence") > 0
+			return g.castOf(rc).times("Presence") > 0
 		}, rest)
 	case strings.HasPrefix(arg, "PromisedGift."), strings.HasPrefix(arg, "OptionalGenericCostPaid."):
 		k, rest, _ := strings.Cut(arg, ".")

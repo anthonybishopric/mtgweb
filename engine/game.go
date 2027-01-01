@@ -1715,99 +1715,108 @@ func (g *Game) targeted(it Item) {
 	}
 }
 
-// buildParts chooses modes and targets, in the order they are written.
-func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
-	if a.API == "Charm" {
-		rc := &rctx{src: it.Src, you: it.Ctrl, it: it}
-		hi := g.amount(rc, a.P.or("CharmNum", "1"))
-		lo := g.amount(rc, a.P.or("MinCharmNum", a.P.or("CharmNum", "1")))
-		var opts []Option
-		var modes []*Ability
-		for _, m := range a.Modes {
-			if g.aimable(it.Ctrl, it.Src.I, m, it) {
-				opts = append(opts, Option{Label: modeText(g, it, m), Key: m.Key})
-				modes = append(modes, m)
-			}
+// buildModes chooses the modes of an ability that has some, and their targets.
+func (g *Game) buildModes(it *Item, a *Ability, cancel bool) {
+	rc := &rctx{src: it.Src, you: it.Ctrl, it: it}
+	hi := g.amount(rc, a.P.or("CharmNum", "1"))
+	lo := g.amount(rc, a.P.or("MinCharmNum", a.P.or("CharmNum", "1")))
+	var opts []Option
+	var modes []*Ability
+	for _, m := range a.Modes {
+		if g.aimable(it.Ctrl, it.Src.I, m, it) {
+			opts = append(opts, Option{Label: modeText(g, it, m), Key: m.Key})
+			modes = append(modes, m)
 		}
-		if a.P.is("Random") {
-			for _, i := range g.random(seq(len(modes)), min(hi, len(modes))) {
-				g.buildParts(it, modes[i], cancel)
-			}
-			return
-		}
-		if v, ok := a.P["ChoiceRestriction"]; ok {
-			pre := ternary(v == "ThisGame", "once:M", "M")
-			used := g.S.Cards[it.Src.I].Used
-			modes = slices.DeleteFunc(slices.Clone(modes), func(m *Ability) bool { return used[pre+m.Key] > 0 })
-			if len(modes) == 0 {
-				panic(undo{ErrIllegal})
-			}
-			cant := g.noMode(it, a.Modes, modes, "no legal target")
-			for i := range cant {
-				if used[pre+a.Modes[cant[i].At].Key] > 0 {
-					cant[i].Why = "chosen before"
-				}
-			}
-			opts = nil
-			for i, l := range modeLabels(g, it, modes) {
-				opts = append(opts, Option{Label: l, N: i})
-			}
-			i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: g.name(it.Src.I) + ": choose one", Options: opts, Cant: cant, Min: 1, Max: 1, Source: &it.Src}).Picks[0]
-			g.S.Cards[it.Src.I].Used = bump(used, pre+modes[i].Key)
+	}
+	if a.P.is("Random") {
+		for _, i := range g.random(seq(len(modes)), min(hi, len(modes))) {
 			g.buildParts(it, modes[i], cancel)
-			return
 		}
-		if it.Cast.times("Entwine") > 0 {
-			lo, hi = len(modes), len(modes)
-		}
-		if len(modes) < lo && !(a.P.is("CanRepeatModes") && len(modes) > 0) {
+		return
+	}
+	if v, ok := a.P["ChoiceRestriction"]; ok {
+		pre := ternary(v == "ThisGame", "once:M", "M")
+		used := g.S.Cards[it.Src.I].Used
+		modes = slices.DeleteFunc(slices.Clone(modes), func(m *Ability) bool { return used[pre+m.Key] > 0 })
+		if len(modes) == 0 {
 			panic(undo{ErrIllegal})
 		}
 		cant := g.noMode(it, a.Modes, modes, "no legal target")
-		if v, ok := a.P["Pawprint"]; ok { // each mode has a price, and there is so much to spend
-			for left := g.amount(&rctx{src: it.Src, you: it.Ctrl, it: it}, v); left > 0; {
-				var can []*Ability
-				var labels []Option
-				for i, m := range modes {
-					if n, _ := strconv.Atoi(m.P["Pawprint"]); n <= left {
-						o := opts[i]
-						o.Label = strings.Repeat("🐾", n) + " " + o.Label
-						can, labels = append(can, m), append(labels, o)
-					}
-				}
-				cant := g.noMode(it, a.Modes, can, "costs more than is left")
-				for i := range cant {
-					if m := a.Modes[cant[i].At]; !slices.Contains(modes, m) {
-						cant[i].Why = "no legal target"
-					}
-				}
-				if len(can) == 0 {
-					break
-				}
-				i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: fmt.Sprintf("%s: choose modes (%d left)", g.name(it.Src.I), left), Options: labels, Cant: cant, Max: 1, Cancel: cancel && left == 5, Source: &it.Src}).Picks
-				if len(i) == 0 || len(can) == 0 {
-					break
-				}
-				n, _ := strconv.Atoi(can[i[0]].P["Pawprint"])
-				left -= max(1, n)
-				g.buildParts(it, can[i[0]], cancel)
+		for i := range cant {
+			if used[pre+a.Modes[cant[i].At].Key] > 0 {
+				cant[i].Why = "chosen before"
 			}
-			return
 		}
-		if a.P.is("CanRepeatModes") {
-			for n := 0; n < hi; n++ {
-				i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: fmt.Sprintf("%s: choose (%d of %d)", g.name(it.Src.I), n+1, hi), Options: opts, Cant: cant, Min: ternary(n < lo, 1, 0), Max: 1, Cancel: cancel, Source: &it.Src}).Picks
-				if len(i) == 0 {
-					break
+		opts = nil
+		for i, l := range modeLabels(g, it, modes) {
+			opts = append(opts, Option{Label: l, N: i})
+		}
+		i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: g.name(it.Src.I) + ": choose one", Options: opts, Cant: cant, Min: 1, Max: 1, Source: &it.Src}).Picks[0]
+		g.S.Cards[it.Src.I].Used = bump(used, pre+modes[i].Key)
+		g.buildParts(it, modes[i], cancel)
+		return
+	}
+	if it.Cast.times("Entwine") > 0 {
+		lo, hi = len(modes), len(modes)
+	}
+	if len(modes) < lo && !(a.P.is("CanRepeatModes") && len(modes) > 0) {
+		panic(undo{ErrIllegal})
+	}
+	cant := g.noMode(it, a.Modes, modes, "no legal target")
+	if v, ok := a.P["Pawprint"]; ok { // each mode has a price, and there is so much to spend
+		for left := g.amount(&rctx{src: it.Src, you: it.Ctrl, it: it}, v); left > 0; {
+			var can []*Ability
+			var labels []Option
+			for i, m := range modes {
+				if n, _ := strconv.Atoi(m.P["Pawprint"]); n <= left {
+					o := opts[i]
+					o.Label = strings.Repeat("🐾", n) + " " + o.Label
+					can, labels = append(can, m), append(labels, o)
 				}
-				g.buildParts(it, modes[i[0]], cancel)
 			}
-			return
+			cant := g.noMode(it, a.Modes, can, "costs more than is left")
+			for i := range cant {
+				if m := a.Modes[cant[i].At]; !slices.Contains(modes, m) {
+					cant[i].Why = "no legal target"
+				}
+			}
+			if len(can) == 0 {
+				break
+			}
+			i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: fmt.Sprintf("%s: choose modes (%d left)", g.name(it.Src.I), left), Options: labels, Cant: cant, Max: 1, Cancel: cancel && left == 5, Source: &it.Src}).Picks
+			if len(i) == 0 || len(can) == 0 {
+				break
+			}
+			n, _ := strconv.Atoi(can[i[0]].P["Pawprint"])
+			left -= max(1, n)
+			g.buildParts(it, can[i[0]], cancel)
 		}
-		picks := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: g.name(it.Src.I) + ": choose", Options: opts, Cant: cant, Min: lo, Max: hi, Cancel: cancel, Source: &it.Src}).Picks
-		picks = slices.Sorted(slices.Values(picks))
-		for _, i := range picks {
-			g.buildParts(it, modes[i], cancel)
+		return
+	}
+	if a.P.is("CanRepeatModes") {
+		for n := 0; n < hi; n++ {
+			i := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: fmt.Sprintf("%s: choose (%d of %d)", g.name(it.Src.I), n+1, hi), Options: opts, Cant: cant, Min: ternary(n < lo, 1, 0), Max: 1, Cancel: cancel, Source: &it.Src}).Picks
+			if len(i) == 0 {
+				break
+			}
+			g.buildParts(it, modes[i[0]], cancel)
+		}
+		return
+	}
+	picks := g.ask(Decision{Player: it.Ctrl, Kind: "choose", Why: "mode", Prompt: g.name(it.Src.I) + ": choose", Options: opts, Cant: cant, Min: lo, Max: hi, Cancel: cancel, Source: &it.Src}).Picks
+	picks = slices.Sorted(slices.Values(picks))
+	for _, i := range picks {
+		g.buildParts(it, modes[i], cancel)
+	}
+}
+
+// buildParts chooses modes and targets, in the order they are written.
+func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
+	if a.API == "Charm" {
+		n := len(it.Parts)
+		g.buildModes(it, a, cancel)
+		if len(it.Parts) > n {
+			g.trigger(Event{Mode: "FacesDilemma", Player: it.Ctrl})
 		}
 		return
 	}
