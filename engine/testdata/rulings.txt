@@ -15384,3 +15384,83 @@ Snow Day; foe field Hill Giant*2; me hand Snow Day + Shock; do > Hill & Hill ~ S
 Silverquill Silencer; foe field Mountain; me hand Silverquill Silencer + Shock; foe hand Shock; do ~ Shock; to foe main; rich; foe do Shock > Ann; foe life 17; me hand 2; me life 18
 Crackleburr; me field Crackleburr + Gray Ogre + Goblin Piker; do {T} > Bob ~ Gray ~ Goblin; foe life 17; Gray Ogre tapped
 Crackleburr; me field Crackleburr + Merfolk Looter + Fugitive Wizard; foe field Hill Giant; attack; do {Q} > Hill ~ Merfolk ~ Fugitive; foe hand Hill Giant; Merfolk Looter untapped
+Asmira, Holy Avenger; me field Asmira, Holy Avenger + Hill Giant; foe field Craw Wurm; me hand Murder*2; do Murder > Hill; do Murder > Craw; to end; Asmira, Holy Avenger is 3/4
+Foriysian Interceptor; me field Foriysian Interceptor; attack; foe life 20
+Exemplar of Strength; do ~ Exemplar; Exemplar of Strength is 1/1; to foe main; to main; attack; me life 21; foe life 18; Exemplar of Strength is 2/2
+Grim Captain's Call; me grave Kitesail Freebooter + Vampire Nighthawk + Colossal Dreadmaw + Merfolk Looter + Hill Giant; do ~ Kitesail ~ Vampire ~ Colossal ~ Merfolk; me hand 4; me grave Hill Giant
+Fiery Justice; foe field Hill Giant; do > Hill & Bob > 3 > Bob; foe grave Hill Giant; foe life 23
+Ferocious Colonist; me field Ferocious Colonist; attack; foe life 18; Ferocious Colonist is 1/2
+Strength of the Coalition; me field Hill Giant + Soul Warden; do > Yes > Hill; Hill Giant is 6/6; Soul Warden is 2/2
+Strength of the Coalition; me field Hill Giant + Soul Warden; do > No > Hill; Hill Giant is 5/5; Soul Warden is 1/1
+Mythos of Vadrok; foe field Craw Wurm + Soul Warden; do > Craw & Soul > 3; foe grave Soul Warden; Craw Wurm damage 3; to foe main; attack; me life 20
+Mythos of Vadrok; poor; me field Mountain*4; foe field Craw Wurm + Hill Giant; do > Craw & Hill > 3; to foe main; attack; me life 11
+Jaya's Firenado; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Chronicler of Heroes; do; me hand 0
+Chronicler of Heroes; me field Rampaging Monument + Hill Giant; me hand Chronicler of Heroes + Burst of Strength; do Burst > Hill; do Chronicler; me hand 1
+Dawnfeather Eagle; me field Hill Giant; do; Dawnfeather Eagle is 4/4; Hill Giant is 4/4; attack; Hill Giant untapped
+Meddling Youths; me field Meddling Youths + Hill Giant*2; attack; me tokens 1
+Meddling Youths; me field Meddling Youths + Hill Giant; attack; me tokens 0
+Draugr's Helm; do ~ Yes; me tokens 1; Zombie Berserker Token is 4/4; Zombie Berserker Token has Menace
+Draugr's Helm; do ~ No; me tokens 0
+Infernal Reckoning; foe field Hill Giant + Ornithopter; cannot Infernal > Hill; do > Ornithopter; foe exile Ornithopter; me life 20
+Jean-Luc, Mon Capitaine; me field Jean-Luc, Mon Capitaine + Hill Giant; me hand Spellstutter Sprite + Faerie Miscreant; do Faerie; Faerie Miscreant counters P1P1 3
+Graceful Takedown; me field Hill Giant + Grizzly Bears; foe field Craw Wurm; me hand Holy Strength + Graceful Takedown; do Holy > Grizzly; do Graceful > Grizzly > Hill > Craw; foe grave Craw Wurm
+Graceful Takedown; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; Craw Wurm damage 3
+Inferno Hellion; me field Inferno Hellion; attack; foe life 13; to end; me field 0; me lib 16
+Inferno Hellion; me field Inferno Hellion; to end; me field Inferno Hellion
+Blitz Hellion; do; attack; foe life 13; to end; me lib 16
+Vengeant Earth; me field Forest; foe field Soul Warden; do > Forest; Forest is 4/4; attack; foe grave Soul Warden
+Mercadian Atlas; me field Mercadian Atlas; to end ~ Yes; me hand 1
+Mercadian Atlas; me field Mercadian Atlas; me hand Forest; do Forest; to end ~ Yes; me hand 0
+Frontier Mastodon; do; Frontier Mastodon is 3/2
+Frontier Mastodon; me field Craw Wurm; do; Frontier Mastodon is 4/3
+Bloodfire Infusion; me field Craw Wurm; foe field Ogre Resister + Hill Giant; cannot Bloodfire > Hill; do > Craw; do {R}; foe grave Ogre Resister; me grave Bloodfire Infusion
+Cascade Seer; me lib Shock + Forest; do ~ Forest; me lib 17
+Felhide Brawler; foe field Felhide Brawler; me field Hill Giant; attack ~ Felhide; foe life 17
+Felhide Brawler; foe field Felhide Brawler + Felhide Minotaur; me field Hill Giant; clash; foe life 20
+So Tiny; foe field Craw Wurm; do > Craw; Craw Wurm is 4/4
+So Tiny; foe field Craw Wurm; foe grave Shock*7; do > Craw; Craw Wurm is 0/4
+Certain Death; foe field Hill Giant; do > Hill; foe grave Hill Giant; foe life 18; me life 22
+Grotag Bug-Catcher; me field Grotag Bug-Catcher; attack; foe life 18
+Scarecrow; me field Scarecrow; foe field Serra Angel + Hill Giant; to foe main; wait; rich; do {6}; attack; me life 17
+Keldon Warlord; me field Keldon Warlord + Hill Giant + Wall of Stone; Keldon Warlord is 2/2
+Gloom; poor; me field Gloom + Plains*3; me hand Soul Warden; cannot Soul
+Gloom; poor; me field Gloom + Plains*4; me hand Soul Warden; do Soul; me field Soul Warden
+Solar Blast; me field Mountain*3; do Cycling ~ Yes ~ Bob; foe life 19; me hand 1
+Solar Blast; do > Bob; foe life 17
+Thalakos Dreamsower; me field Thalakos Dreamsower; foe field Hill Giant; attack ~ Hill; foe life 19; Hill Giant tapped; to foe main; Hill Giant tapped; to main ~ Thalakos; to foe main; Hill Giant tapped
+Fall of the Gavel; me hand Fall of the Gavel + Hill Giant; push Hill; do Fall > Hill; me grave Hill Giant; me life 25
+Guan Yu, Sainted Warrior; me field Guan Yu, Sainted Warrior; me hand Murder; do Murder > Guan ~ Yes; me lib 16; me grave Guan Yu, Sainted Warrior 0
+Tolarian Entrancer; me field Tolarian Entrancer; foe field Hill Giant; clash; me field Hill Giant; me grave Tolarian Entrancer
+Flame-Kin Zealot; me field Hill Giant; do; Hill Giant is 4/4; attack; foe life 13
+Tower Geist; me lib Shock + Forest; do ~ Shock; me hand Shock; me grave Forest
+Pardic Miner; me field Pardic Miner; me hand Forest; do acrifice > Ann; cannot Forest; me hand Forest
+Maraxus of Keld; me field Maraxus of Keld + Forest + Gilded Lotus + Ornithopter; Maraxus of Keld is 4/4
+Baron Sengir; me field Baron Sengir + Vampire Nighthawk; me hand Murder; cannot {T} > Baron; do {T} > Vampire; do Murder > Vampire; me field Vampire Nighthawk; Vampire Nighthawk tapped
+Baron Sengir; me field Baron Sengir; foe field Serra Angel; clash; foe grave Serra Angel; Baron Sengir is 7/7
+Psychic Symbiont; do ~ Bob; me hand 1; foe hand 0
+Locked in the Cemetery; foe field Hill Giant; do > Hill; Hill Giant untapped
+Locked in the Cemetery; foe field Hill Giant; me grave Shock*5; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Warren Pilferers; me grave Goblin Piker; do ~ Goblin; me hand Goblin Piker; Warren Pilferers has Haste
+Warren Pilferers; me grave Hill Giant; do ~ Hill; me hand Hill Giant; Warren Pilferers lacks Haste
+Afiya Grove; me field Hill Giant; do; Afiya Grove counters P1P1 3; to foe main; to main; Hill Giant is 4/4; to foe main; to main; to foe main; to main; Hill Giant is 6/6; me grave Afiya Grove
+Flaying Tendrils; me field Craw Wurm; foe field Grizzly Bears; me hand Flaying Tendrils + Murder; do Flaying; foe exile Grizzly Bears; Craw Wurm is 4/2; do Murder > Craw; me exile Craw Wurm
+Maraleaf Rider; me field Maraleaf Rider + Gingerbrute + Witch's Oven; foe field Soul Warden; do Witch's Oven: ~ Gingerbrute; do acrifice > Soul; attack; foe grave Soul Warden; foe life 20
+Gravity Sphere; me field Serra Angel; me hand Gravity Sphere + Jump; do Gravity; Serra Angel lacks Flying; do Jump > Serra; Serra Angel has Flying
+Hellhole Flailer; do ~ Yes; Hellhole Flailer is 4/3; do {2}{B}{R} > Bob; foe life 16
+Lifecraft Awakening; me field Gilded Lotus; do > 3 > Gilded; Gilded Lotus is 3/3; Gilded Lotus is Construct
+Lifecraft Awakening; me field Ornithopter; do > 3 > Ornithopter; Ornithopter is 3/5
+Skirsdag Flayer; me field Skirsdag Flayer + Hill Giant; foe field Craw Wurm; do {3}{B} > Craw; foe grave Craw Wurm; me grave Skirsdag Flayer
+Mystic Skyfish; me field Mystic Skyfish; me hand Divination; Mystic Skyfish lacks Flying; do Divination; Mystic Skyfish has Flying
+Haunting Figment; me field Haunting Figment; foe field Hill Giant; me hand Opt; do Opt; attack ~ Hill; foe life 18
+River Heralds' Boon; me field Merfolk Looter; do > Merfolk > Merfolk; Merfolk Looter is 3/3
+River Heralds' Boon; me field Merfolk Looter + Hill Giant; do > Hill > Merfolk; Hill Giant is 4/4; Merfolk Looter is 2/2
+Mistform Sliver; me field Mistform Sliver; do {1} ~ Goblin; Mistform Sliver is Goblin; Mistform Sliver is Sliver
+Streetwise Negotiator; me field Siege Mastodon; do ~ Siege; Siege Mastodon is 4/6; attack; foe life 14
+Streetwise Negotiator; me field Streetwise Negotiator; attack; foe life 18
+Ballroom Brawlers; me field Ballroom Brawlers + Hill Giant; attack ~ ifelink ~ Hill; me life 26; foe life 14
+Arena Athlete; me field Arena Athlete; foe field Hill Giant; me hand Jump; do Jump > Arena ~ Hill; attack ~ Hill; foe life 18
+Skyrider Elf; do > 3; Skyrider Elf is 5/5
+Skyrider Elf; poor; me field Forest*3 + Island*2; do > 3; Skyrider Elf is 2/2
+Firespout; poor; me field Forest*2 + Mountain*2; foe field Serra Angel + Hill Giant; do; foe grave Hill Giant; Serra Angel damage 3
+Mythos of Nethroi; poor; me field Swamp*2 + Forest*2 + Plains; foe field Gilded Lotus; do > Gilded; foe grave Gilded Lotus

@@ -784,8 +784,8 @@ func spentUnits(before [6]int, plan manaPlan, srcs []manaSource) (units []uint8)
 
 // askColors turns generic mana in the cost of a spell that looks at the colors
 // of the mana spent on it into the colors that serve it, as far as they are to be
-// had without giving up more: many different ones (converge, sunburst), or three
-// of one (adamant).
+// had without giving up more: many different ones (converge, sunburst), three of
+// one (adamant) or those that it names ("if {R} was spent to cast this spell").
 func askColors(m ManaCost, pool [6]int, srcs []manaSource, sp *spend) ManaCost {
 	if sp == nil || sp.d == nil || sp.a != nil || m.Generic == 0 {
 		return m
@@ -805,6 +805,19 @@ func askColors(m ManaCost, pool [6]int, srcs []manaSource, sp *spend) ManaCost {
 			}
 		}
 	}
+	for s := sp.d.Raw; ; {
+		var ok bool
+		if _, s, ok = strings.Cut(s, "ManaSpent$ "); !ok {
+			break
+		}
+		v, _, _ := strings.Cut(s, "|")
+		v, _, _ = strings.Cut(v, "\n")
+		for _, x := range strings.Fields(v) {
+			if i := strings.Index("WUBRG", x); i >= 0 && len(x) == 1 && !slices.Contains(m.Pips, 1<<i) {
+				ask = append(ask, 1<<i)
+			}
+		}
+	}
 	price := func(pl manaPlan) (n int) {
 		for _, k := range pl.use {
 			n += max(0, srcs[k].rank)
@@ -817,12 +830,15 @@ func askColors(m ManaCost, pool [6]int, srcs []manaSource, sp *spend) ManaCost {
 	pl, _ := planMana(m, pool, srcs)
 	most := price(pl)
 	for _, c := range ask {
-		if m.Generic == 0 {
-			break
-		}
 		x := m
-		x.Generic--
-		x.Pips = append(slices.Clone(m.Pips), c)
+		x.Pips = slices.Clone(m.Pips)
+		if i := slices.IndexFunc(x.Pips, func(h uint8) bool { return h&c != 0 && h != c }); i >= 0 { // either of two
+			x.Pips[i] = c
+		} else if m.Generic == 0 {
+			break
+		} else {
+			x.Generic, x.Pips = m.Generic-1, append(x.Pips, c)
+		}
 		if pl, ok := planMana(x, pool, srcs); ok && price(pl) <= most {
 			m = x
 		}
