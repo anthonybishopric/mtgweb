@@ -100,10 +100,48 @@ Instant/ Counter target creature spell\. => me hand Hill Giant; foe hand ~; push
 Instant/ Counter target noncreature spell\. => me hand Divination; foe hand ~; push Divination; foe do ~ > Divination; me hand 0
 Instant/ Counter target spell unless its controller pays \{(\d)\}\. => poor; me field Island*3; me hand Divination; foe field Island*2 + Mountain*2 + Swamp*2 + Plains*2 + Forest*2; foe hand ~; push Divination; foe do ~ > Divination; me hand 0
 
+Creature/ ~ can't block\. => foe field ~; me field Grizzly Bears; attack; foe life 18
+Creature/ ~ can block only creatures with flying\. => foe field ~; me field Grizzly Bears; attack; foe life 18
+Creature/ (Swamp|Island|Forest|Mountain|Plains)walk => me field ~; foe field $1 + Giant Spider; clash; foe life [20-$P]
+Creature/ Bushido (\d+) => me field ~; foe field Autochthon Wurm; clash; me grave ~; Autochthon Wurm damage [$P+$1]
+Creature/ Soulshift (\d+) => me field ~; me grave Kami of Old Stone; me hand Damnation; do Damnation ~~ Yes ~~ Kami; me grave ~
+Creature/ ~ attacks each combat if able\. => foe field ~; to foe main2; me life [20-$P]
+Creature/ Changeling => me field ~; ~ is Goblin; ~ is Elf
+Creature/ Echo \{.*\} => do; to foe main; to main; me grave ~
+/ When ~ enters, create a Treasure token\. => do; me field Treasure Token
+Creature/ \{.\}, \{T\}: Tap target creature\. => me field ~; foe field Hill Giant; do ~: > Hill Giant; Hill Giant tapped; ~ tapped
+Creature/ \{\d\}\{.\}, \{T\}: Tap target creature\. => me field ~; foe field Hill Giant; do ~: > Hill Giant; Hill Giant tapped; ~ tapped
+Creature/ \{T\}: Prevent the next 1 damage that would be dealt to any target this turn\. => me field ~; me hand Shock; do ~: > Ann; do Shock > Ann; me life 19
+Creature/ ~ can't attack unless defending player controls an Island\. => me field ~ + Island; attack; foe life 20
+Creature/ ~ can't attack unless defending player controls an Island\. => me field ~ + Island; foe field Island; attack; foe life [20-$P]
+Creature/ When ~ enters, draw a card, then discard a card\. => me lib Forest; do ~~ Forest; me hand 0; me grave Forest
+Creature/ \{.\}: ~ gets \+(\d)/-(\d) until end of turn\. => me field ~; do +$1/-$2; ~ is [$P+$1]/[$T-$2]
+Creature/ Bloodthirst (\d+) => me hand ~ + Shock; do Shock > Bob; do ~; ~ is [$P+$1]/[$T+$1]
+Creature/ Bloodthirst (\d+) => do; ~ is $P/$T
+Creature/ \{\d\}\{.\}: Creatures you control get \+(\d)/\+(\d) until end of turn\. => me field ~ + Hill Giant; do +$1/+$2; Hill Giant is [3+$1]/[3+$2]; ~ is [$P+$1]/[$T+$2]
+Creature/ When ~ enters, it deals (\d+) damage to any target\. => do ~~ Bob; foe life [20-$1]
+Creature/ Whenever ~ deals combat damage to a player, put a \+1/\+1 counter on it\. => me field ~; attack; ~ is [$P+1]/[$T+1]
+Creature/ Whenever ~ deals combat damage to a player, draw a card\. => me field ~; me lib Forest; attack ~~ Yes; me hand Forest
+Instant,Sorcery/ ~ deals (\d+) damage to target attacking or blocking creature\. => me hand ~; foe field Hill Giant; cannot ~ > Hill Giant
+Creature/ Exalted => me field ~; attack; ~ is [$P+1]/[$T+1]
+Creature/ \{\d\}\{.\}: ~ gets \+(\d)/\+(\d) until end of turn\. Activate only once each turn\. => me field ~; do ~:; ~ is [$P+$1]/[$T+$2]; cannot ~:
+Creature/ Threshold — ~ gets \+(\d)/\+(\d) as long as there are seven or more cards in your graveyard\. => me field ~; me grave Forest*7; ~ is [$P+$1]/[$T+$2]
+Creature/ Threshold — ~ gets \+(\d)/\+(\d) as long as there are seven or more cards in your graveyard\. => me field ~; me grave Forest*6; ~ is $P/$T
+Creature/ \{.\}: ~ gains (flying) until end of turn\. => me field ~; do gains flying; ~ has Flying; to foe upkeep; ~ lacks Flying
+Creature/ When ~ enters, each opponent discards a card\. => foe hand Shock*2; do ~~ Shock; foe hand 1
+Creature/ During your turn, ~ has first strike\. => me field ~; ~ has First Strike; to foe main; ~ lacks First Strike
+Creature/ Whenever ~ becomes the target of a spell or ability, sacrifice it\. => me field ~; me hand Shock; do Shock > ~; me grave ~
+Creature/ ~ doesn't untap during your untap step\. => me field ~; attack; to foe main; to main; ~ tapped
+Instant,Sorcery/ Destroy target creature or planeswalker\. => foe field Darksteel Colossus + Hill Giant; do > Hill Giant; foe grave Hill Giant
+Artifact/ Crew (\d+) => me field ~ + Autochthon Wurm; do Crew ~~ Autochthon Wurm; ~ is Creature; ~ is $P/$T; Autochthon Wurm tapped
+/ \{\d\}, \{T\}: Add one mana of any color\. => poor; me field ~ + Wastes*3; do ~: > green; me pool G; ~ tapped
+/ \{\d\}, Sacrifice ~: Draw a card\. => me field ~; do acrifice; me hand 1; me grave ~
+
 # These have more on them that gets in the way: a condition, a cost, another effect.
 ! Agony Warp
 ! Animate Dead
 ! Apocalypse Demon
+! Araba Mothrider
 ! Arcades Sabboth
 ! Arcum's Astrolabe
 ! Arid Archway
@@ -116,7 +154,9 @@ Instant/ Counter target spell unless its controller pays \{(\d)\}\. => poor; me 
 ! Broodstar
 ! Cackling Flames
 ! Cantivore
+! Capashen Standard
 ! Cartouche of Ambition
+! Champion of the Clachan
 ! Chilling Shade
 ! Cognivore
 ! Command Bridge
@@ -125,6 +165,7 @@ Instant/ Counter target spell unless its controller pays \{(\d)\}\. => poor; me 
 ! Cosmic Rebirth
 ! Crystal Fragments
 ! Cultivator Colossus
+! Darksteel Hydra
 ! Dash Hopes
 ! Demonmail Hauberk
 ! Dimir Aqueduct
@@ -141,19 +182,26 @@ Instant/ Counter target spell unless its controller pays \{(\d)\}\. => poor; me 
 ! Flora Colossus
 ! Gate Smasher
 ! Golgari Rot Farm
+! Grave-Shell Scarab
 ! Grim Wanderer
 ! Grixis Sojourners
 ! Gruul Turf
+! Guardians of Akrasa
 ! Guildless Commons
 ! Hailstorm Valkyrie
+! Hand of Cruelty
+! Harbor Serpent
 ! Hypnotic Pattern
+! Illuminated Wings
 ! Infuse with Vitality
 ! Inventor's Axe
 ! Iron Man Armor
+! Island Fish Jasconius
 ! Izzet Boilerworks
 ! Jokulmorder
 ! Jungle Basin
 ! Karoo
+! Konda, Lord of Eiganjo
 ! Krovod Haunch
 ! Lead Pipe
 ! Lightning Spear
@@ -162,50 +210,67 @@ Instant/ Counter target spell unless its controller pays \{(\d)\}\. => poor; me 
 ! Lt. Arex, Ever-Adapting
 ! Lumra, Bellow of the Woods
 ! Magnivore
+! Marjhan
+! Markov Blademaster
 ! Martial Glory
+! Meandering Towershell
 ! Minion of the Wastes
 ! Molimo, Maro-Sorcerer
 ! Mortivore
+! Mothrider Samurai
 ! Murderer's Axe
+! Nagao, Bound by Honor
+! Naya Battlemage
+! Necrogen Spellbomb
 ! Nightmare
+! Opal-Eye, Konda's Yojimbo
 ! Orzhov Basilica
 ! Overkill
 ! Paladin Class
 ! Photon Blast Barrage
+! Phyrexian Juggernaut
 ! Phyrexian Snowcrusher
 ! Piston Sledge
+! Primordial Ooze
 ! Public Thoroughfare
+! Purphoros, God of the Forge
 ! Quantum Riddler
 ! Rakdos Carnarium
 ! Revenant
 ! Rimebound Dead
 ! Robe of Stars
+! Ronin Cliffrider
 ! Samite Archer
+! Samurai of the Pale Curtain
+! Savage Knuckleblade
+! Searing Barrage
 ! Seeds of Strength
 ! Selesnya Sanctuary
 ! Shredder's Armor
 ! Simic Growth Chamber
 ! Skyshroud War Beast
+! Slaying Fire
 ! Sokka's Haiku
+! Solitary Study
 ! Soramaro, First to Dream
 ! Splinterfright
 ! Sturmgeist
 ! Talisman of Unity
 ! Taste for Mayhem
 ! Tatsumasa, the Dragon's Fang
+! Tectonic Fiend
 ! Teferi's Response
 ! Terravore
+! The Last Ride
 ! The Mindskinner
+! Thornscape Apprentice
+! Thran War Machine
 ! Toe-Breaking Helmet
 ! Tragic Fall
 ! Ulvenwald Hydra
+! Vodalian Knights
 ! Vorpal Sword
+! Warrior's Stand
 ! Wurmweaver Coil
 ! Yidaro, Wandering Monster
 ! Zombie Musher
-! Champion of the Clachan
-! Darksteel Hydra
-! Solitary Study
-! Warrior's Stand
-! Searing Barrage
-! Slaying Fire

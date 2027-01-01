@@ -100,8 +100,8 @@ func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
 	} else if v := a.P["Produced"]; strings.Contains(v, "Chosen") {
 		c := g.hue(rc)
 		for _, w := range strings.Fields(v) {
-			if w != "Combo" && w != "Chosen" {
-				c |= colorNames[strings.ToLower(w)]
+			if u, ok := parseProduced(w); ok {
+				c |= u[0]
 			}
 		}
 		if c != 0 {

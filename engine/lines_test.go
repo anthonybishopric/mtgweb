@@ -127,7 +127,7 @@ func (x lineTest) fill(d *CardDef, line string) string {
 		return strconv.Itoa(n)
 	})
 	// "~" by itself is the card, and between spaces it is still what divides words.
-	s = regexp.MustCompile(`(^|do |push |me field |me hand |foe hand |to |; |can |cannot |grave |exile |\+ )~`).ReplaceAllString(s, "${1}"+strings.ReplaceAll(d.Name, "$", "$$"))
+	s = regexp.MustCompile(`(^|do |push |me field |foe field |me hand |foe hand |to |; |can |cannot |grave |exile |\+ )~`).ReplaceAllString(s, "${1}"+strings.ReplaceAll(d.Name, "$", "$$"))
 	return strings.ReplaceAll(strings.ReplaceAll(s, d.Name+"~", "~"), " ~~ ", " ~ ")
 }
 
@@ -137,7 +137,7 @@ func TestLines(t *testing.T) {
 	tests, odd := lineTests(t)
 	only := os.Getenv("LINES") // a part of a card's name, or of a test
 	full, some, runs := 0, 0, 0
-	var names []string
+	var names, left []string
 	for n := range db.Cards {
 		names = append(names, n)
 	}
@@ -174,11 +174,17 @@ func TestLines(t *testing.T) {
 				hits++
 			}
 		}
+		if hits < len(lines) {
+			left = append(left, n)
+		}
 		if hits == len(lines) {
 			full++
 		} else if hits > 0 {
 			some++
 		}
+	}
+	if f := os.Getenv("LEFT"); f != "" { // where to list the cards that need a test of their own
+		os.WriteFile(f, []byte(strings.Join(left, "\n")), 0o644)
 	}
 	t.Logf("%d tests: all of the text of %d cards, and some of that of %d", runs, full, some)
 }
