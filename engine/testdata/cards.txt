@@ -9715,3 +9715,115 @@ Wine of Blood and Iron; me field Wine of Blood and Iron + Hill Giant; do {4} > H
 Hearts on Fire; me field Hill Giant + Grizzly Bears; do > Hill Giant & Grizzly; Hill Giant is 5/4; Grizzly Bears is 4/3
 Herald of the Sun; me field Herald of the Sun + Serra Angel; do {3}{W} > Serra; Serra Angel is 5/5
 Temporal Adept; me field Temporal Adept; foe field Forest; do {U}{U}{U} > Forest; foe hand Forest
+Tempered Veteran; me field Tempered Veteran + Hill Giant; cannot with > Hill Giant; do {4}{W}{W} > Hill Giant; Hill Giant is 4/4
+Blessing; me field Hill Giant; do > Hill Giant; do {W}; do {W}; Hill Giant is 5/5
+Dire Wolf Prowler; me field Dire Wolf Prowler; do {1}{G}; Dire Wolf Prowler is 4/4; Dire Wolf Prowler has Haste; cannot {1}{G}
+Push; foe field Hill Giant; me hand Push + Repel the Darkness; do Repel > Hill Giant; do Push > Hill Giant; foe grave Hill Giant
+Push; foe field Hill Giant; cannot Push > Hill Giant
+Flame Wave; foe field Hill Giant + Craw Wurm; do > Bob; foe life 16; foe grave Hill Giant; foe grave Craw Wurm
+Wave of Indifference; me field Hill Giant; foe field Siege Mastodon*2; do > 2 > Siege & Siege; attack; foe life 17
+Kaijin of the Vanishing Touch; me field Craw Wurm; foe field Kaijin of the Vanishing Touch; clash; to main2; me hand Craw Wurm
+Darkblade Agent; me field Darkblade Agent; me hand Thawbringer; me lib Forest; do Thawbringer ~ Forest; Darkblade Agent has Deathtouch; attack; foe life 18; me hand 1
+Font of Fortunes; me field Font of Fortunes; do {1}{U}; me hand 2; me grave Font of Fortunes
+Cutthroat Centurion; me field Cutthroat Centurion + Sol Ring*2; do acrifice ~ Sol Ring; Cutthroat Centurion is 4/4; cannot acrifice
+Brazen Upstart; me field Brazen Upstart; me lib Hill Giant; me hand Murder; do Murder > Brazen ~ Hill Giant; me hand Hill Giant
+Gavony Silversmith; me field Hill Giant + Grizzly Bears; do ~ Hill Giant ~ Grizzly; Hill Giant is 4/4; Grizzly Bears is 3/3
+Hidden Path; me field Hidden Path; foe field Grizzly Bears + Hill Giant; Grizzly Bears has Landwalk:Forest; Hill Giant lacks Landwalk:Forest
+Screaming Shield; me field Screaming Shield + Hill Giant; do Equip > Hill Giant; Hill Giant is 3/6; do Hill Giant: > Bob; foe lib 12
+Junkyo Bell; me field Junkyo Bell + Hill Giant*2; to foe main; to main ~ Hill Giant ~ Yes; attack; foe life 12; to end; to foe upkeep; me grave Hill Giant
+Moopsy; me field Moopsy; do {2}; Moopsy has Reach; Moopsy has Deathtouch
+Clarion Cathars; do; me tokens 1
+Mindscour Dragon; me field Mindscour Dragon; attack ~ Bob; foe life 16; foe lib 11
+Aerial Guide; me field Aerial Guide + Hill Giant; attack ~ Hill Giant; Hill Giant has Flying
+Addle; foe hand Shock + Divination; do > Bob ~ red ~ Shock; foe grave Shock; foe hand 1
+Tributary Vaulter; me field Tributary Vaulter + Jace's Sentinel; attack ~ Jace's; foe life 16
+Skinbrand Goblin; me field Hill Giant; cannot Bloodrush > Hill Giant
+Hubris; foe field Hill Giant; me hand Hubris + Nimbus Wings; do Nimbus > Hill Giant; do Hubris > Hill Giant; foe hand Hill Giant; me hand Nimbus Wings
+Ashen-Skin Zubera; me field Ashen-Skin Zubera*2; foe hand Forest*4; me hand Magma Giant; do Magma ~ Bob; foe grave Forest 4
+Stadium Tidalmage; me hand Stadium Tidalmage + Shock; do Stadium ~ Yes ~ Shock; me grave Shock; me hand 1
+Dwarfhold Champion; me field Dwarfhold Champion + Honed Khopesh; Dwarfhold Champion is 3/1; do Equip > Dwarfhold; Dwarfhold Champion is 4/4
+Minotaur Skullcleaver; do; Minotaur Skullcleaver is 4/2; attack; foe life 16
+The Promise of Kahless; me field Viashino Lashclaw; me grave Burning-Fist Minotaur + Jaded Sell-Sword + Hill Giant; do ~ Viashino; me field Jaded Sell-Sword; me grave Viashino Lashclaw; me grave Hill Giant
+Urza's Blueprints; me field Urza's Blueprints; do {T}; me hand 1
+Urza's Blueprints; poor; me field Forest*6; do; to foe main; to main ~ No; me grave Urza's Blueprints
+Vinelasher Adept; me field Hill Giant; do ~ Hill Giant; Hill Giant is 6/6
+Death Match; me field Death Match; foe field Hill Giant; me hand Grizzly Bears; do Grizzly ~ Yes ~ Hill Giant; foe grave Hill Giant
+Specter of Mortality; me grave Hill Giant*3; foe field Hill Giant + Craw Wurm; do ~ Yes ~ Hill Giant ~ Hill Giant ~ Hill Giant; foe grave Hill Giant; Craw Wurm is 3/1; Specter of Mortality is 3/3
+Dreamspoiler Witches; me field Dreamspoiler Witches; foe field Llanowar Elves; me hand Shock; to foe main; rich; wait; do Shock > Bob ~ Llanowar ~ Yes; foe grave Llanowar Elves
+Drift of the Dead; me field Drift of the Dead + Snow-Covered Forest*3 + Forest; Drift of the Dead is 3/3
+Hero's Resolve; me field Hill Giant; do > Hill Giant; Hill Giant is 4/8
+Cease; foe grave Shock + Forest; do Cease > Shock > Forest > Ann; foe exile Shock; foe exile Forest; me life 22; me hand 1
+Necromancer's Assistant; do; me lib 12
+Akki Underminer; me field Akki Underminer; foe field Forest; attack; foe life 19; foe grave Forest
+High-Rise Sawjack; me field Serra Angel; foe field High-Rise Sawjack; clash; me grave Serra Angel; foe grave High-Rise Sawjack
+Primal Frenzy; me field Hill Giant; do > Hill Giant; Hill Giant has Trample
+Brass Gnat; me field Brass Gnat + Forest; attack; to foe main; to main ~ Yes; Brass Gnat untapped
+Brass Gnat; me field Brass Gnat + Forest; attack; to foe main; to main ~ No; Brass Gnat tapped
+Fantastic Bounce; foe field Hill Giant; do > Hill Giant; foe hand Hill Giant; me hand 1
+Fantastic Bounce; poor; me field Island*2; foe field Hill Giant; cannot Fantastic
+Cogworker's Puzzleknot; do; me tokens 1; do {1}{W}; me tokens 2; me grave Cogworker's Puzzleknot
+Wayward Guide-Beast; me field Forest; do; attack; foe life 18; me hand Forest
+Krovikan Sorcerer; me field Krovikan Sorcerer; me hand Shock; do nonblack ~ Shock; me hand 1; me grave Shock
+Krovikan Sorcerer; me field Krovikan Sorcerer; me hand Murder; me lib Shock + Forest; do a black ~ Murder ~ Shock; me hand Forest; me grave Shock; me grave Murder
+Daring Mechanic; me field Daring Mechanic + Turtle Blimp; do {3}{W} > Turtle; Turtle Blimp counters P1P1 1
+Watchful Blisterzoa; me hand Watchful Blisterzoa + Murder; do Watchful; Watchful Blisterzoa counters OIL 1; do Murder > Watchful; me hand 1
+Umbral Juke; foe field Hill Giant; do > sacrifices > Bob; foe grave Hill Giant
+Umbral Juke; do > Inkling; me tokens 1; Inkling Token is 2/1
+Carnival; foe field Llanowar Elves; do Carnival > Llanowar; foe grave Llanowar Elves; foe life 19
+Chosen of Markov; me field Chosen of Markov + Havengul Vampire; do {T} ~ Havengul; Chosen of Markov is 4/4; Havengul Vampire tapped
+Assault Drone; me field Assault Drone + Juggernaut; Assault Drone is 3/4; Juggernaut is 6/3
+Marauding Dreadship; do; me tokens 1; Incubator Token counters P1P1 2; Marauding Dreadship has Haste
+Anarchy; foe field Serra Angel + Hill Giant; do; foe grave Serra Angel; foe field Hill Giant
+Choking Restraints; foe field Hill Giant; do > Hill Giant; do {3}{W}{W}; foe exile Hill Giant; me grave Choking Restraints
+Caustic Tar; me field Forest; do > Forest; do loses > Bob; foe life 17
+Haunted Angel; me field Haunted Angel; me hand Murder; do Murder > Haunted; me exile Haunted Angel; foe tokens 1
+Seller of Songbirds; do; me tokens 1; Bird Token has Flying
+Dragon Scales; me field Hill Giant; do > Hill Giant; Hill Giant is 4/5; Hill Giant has Vigilance
+Dragon Scales; me grave Dragon Scales; me hand Craw Wurm; do Craw ~ Yes; Craw Wurm is 7/6; me field Dragon Scales
+Maniacal Rage; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5
+Molecular Modifier; me field Molecular Modifier + Hill Giant; to combat ~ Hill Giant; Hill Giant is 4/3; Hill Giant has First Strike
+Molten Blast; foe field Grizzly Bears; do > damage > Grizzly; foe grave Grizzly Bears
+Molten Blast; foe field Juggernaut; do > estroy > Juggernaut; foe grave Juggernaut
+Two-Headed Dragon; me field Two-Headed Dragon; do {1}{R}; Two-Headed Dragon is 6/4; Two-Headed Dragon has Menace; attack; foe life 14
+Sterling Supplier; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4
+Squallmonger; me field Squallmonger; foe field Serra Angel + Llanowar Elves; do {2}; Serra Angel damage 1; foe field Llanowar Elves; me life 19; foe life 19
+Cephalid Pathmage; me field Cephalid Pathmage + Hill Giant; do {T} > Hill Giant; me grave Cephalid Pathmage
+Stray from History; me grave Hill Giant + Craw Wurm; do > Rewrite > Hill Giant & Craw; me hand 2
+Stray from History; foe hand Shock + Forest; do > Repair > Bob ~ Shock; foe exile Shock
+Irrigation Ditch; poor; me field Irrigation Ditch; do sacrifice; me pool UG; me grave Irrigation Ditch
+Irrigation Ditch; do; Irrigation Ditch tapped
+Festergloom; foe field Llanowar Elves + Deepwood Ghoul; do; foe grave Llanowar Elves; Deepwood Ghoul is 2/1
+Fissure; foe field Forest; do > Forest; foe grave Forest
+Sinister Cryologist; foe field Hill Giant; do ~ Hill Giant; Hill Giant is 0/3
+Sinister Cryologist; do (warp); to end; to foe upkeep; me exile Sinister Cryologist
+Gnoll Hunter; me field Gnoll Hunter + Craw Wurm; attack; foe life 11; Gnoll Hunter is 3/3
+Gnoll Hunter; me field Gnoll Hunter + Hill Giant; attack; foe life 15; Gnoll Hunter is 2/2
+Djeru's Renunciation; foe field Hill Giant*2; do > Hill Giant & Hill Giant; Hill Giant tapped
+Oran-Rief Invoker; me field Oran-Rief Invoker; do {8}; Oran-Rief Invoker is 7/7; Oran-Rief Invoker has Trample
+Zephyr Charge; me field Zephyr Charge + Hill Giant; do {1}{U} > Hill Giant; Hill Giant has Flying
+Shaper Apprentice; me field Shaper Apprentice; Shaper Apprentice lacks Flying
+Shaper Apprentice; me field Shaper Apprentice + Jade Bearer; Shaper Apprentice has Flying
+Whisk Away; me field Hill Giant; foe field Siege Mastodon; cannot Whisk > Hill Giant
+Tranquil Grove; me field Tranquil Grove + Bad Moon; foe field Ivory Mask; do {1}{G}{G}; me grave Bad Moon; foe grave Ivory Mask; me field Tranquil Grove
+Vanguard of the Rose; me field Vanguard of the Rose + Sol Ring; do {1} ~ Sol Ring; Vanguard of the Rose has Indestructible; Vanguard of the Rose tapped
+Skymark Roc; me field Skymark Roc; foe field Grizzly Bears + Hill Giant; attack ~ Grizzly ~ Yes; foe hand Grizzly Bears
+Inspiring Bard; me field Hill Giant; do ~ +2/+2 ~ Hill Giant; Hill Giant is 5/5
+Inspiring Bard; do ~ Rest; me life 23
+Grakk the Pacifist; me field Grakk the Pacifist; foe field Hill Giant; me hand Nimbus Wings; do Nimbus > Hill Giant; me hand 1; attack; foe life 20
+Glare of Heresy; foe field Serra Angel; do > Serra; foe exile Serra Angel
+Mishra's Domination; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5
+Mishra's Domination; foe field Hill Giant; do > Hill Giant; Hill Giant is 3/3
+Summoned Dromedary; me grave Summoned Dromedary; do {1}{W}; me hand Summoned Dromedary
+Dredging Claw; me field Dredging Claw; me grave Tunnel Rats; do {4}{B} ~ Yes; Tunnel Rats is 3/2; Tunnel Rats has Menace
+Moonglove Extract; me field Moonglove Extract; do acrifice > Bob; foe life 18
+Harbinger of Spring; me field Harbinger of Spring; me grave Blinking Spirit; me hand Murder; do Murder > Harbinger ~ Blinking ~ Yes; me hand Blinking Spirit
+Lightning Prowess; me field Hill Giant; do > Hill Giant; Hill Giant has Haste; do Hill Giant: > Bob; foe life 19
+Rebuke; me field Hill Giant; cannot Rebuke > Hill Giant
+Jodah's Avenger; me field Jodah's Avenger; do {0} ~ ouble strike; Jodah's Avenger is 3/3; Jodah's Avenger has Double Strike
+Tetsuko Umezawa, Pursuer; me field Tetsuko Umezawa, Pursuer; foe field Tangle Asp; clash; foe life 19
+Ghost-Lit Stalker; me field Ghost-Lit Stalker; foe hand Shock*2; do {4}{B} > Bob; foe grave Shock 2
+Ghost-Lit Stalker; foe hand Shock*4; do {5}{B}{B} > Bob; foe grave Shock 4; me grave Ghost-Lit Stalker
+Flourishing Grapple; me field Craw Wurm; foe field Serra Angel; do > Serra > Craw; foe grave Serra Angel
+Puppet Crafting; me field Sol Ring; do > Sol Ring; Sol Ring is 5/5; Sol Ring is Construct
+Puppet Crafting; me grave Puppet Crafting; do {4}{G}; me hand Puppet Crafting
+Runed Crown; me field Hill Giant; me lib Rune of Might; do ~ Yes ~ Rune; me field Rune of Might; do Equip > Hill Giant; Hill Giant is 5/5

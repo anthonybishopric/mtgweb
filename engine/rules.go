@@ -1701,6 +1701,24 @@ var costVerbs = map[string]string{
 
 var cardTypeWord = regexp.MustCompile(`\b(Artifact|Battle|Card|Creature|Enchantment|Instant|Land|Permanent|Planeswalker|Sorcery)\b`)
 
+// costAdjectives words the properties that a cost has a card have, as far as an
+// adjective does: "other blue " for Other+Blue. The rest goes without saying.
+func costAdjectives(props string) (out string) {
+	if strings.ContainsAny(props, ";,") { // of several alternatives
+		return ""
+	}
+	for p := range strings.SplitSeq(props, "+") {
+		q := strings.ToLower(p)
+		switch strings.TrimPrefix(q, "non") {
+		case "other":
+			out = "other " + out
+		case "white", "blue", "black", "red", "green", "colorless", "creature", "land", "artifact", "basic", "legendary", "snow":
+			out += q + " "
+		}
+	}
+	return
+}
+
 // plural is for the short phrases in costs: a word or two, or already a plural.
 func plural(s string) string {
 	for _, w := range []string{" and", " or ", " with", " you", " that", " of ", " named "} {
@@ -1773,7 +1791,11 @@ func costText(s string) string {
 				verb += " from " + ternary(strings.HasPrefix(who, "a "), who, "a "+who)
 			}
 			if len(f) > 1 {
-				x, _, _ = strings.Cut(f[1], ".")
+				var props string
+				x, props, _ = strings.Cut(f[1], ".")
+				if x = costAdjectives(props) + x; strings.HasSuffix(name, "FromHand") || name == "Discard" {
+					x = strings.TrimPrefix(x, "other ") // than the spell, which has left the hand
+				}
 				x = strings.ReplaceAll(strings.ReplaceAll(x, ";", " or "), "P1P1", "+1/+1")
 				if x = strings.ReplaceAll(x, "M1M1", "-1/-1"); name == "SubCounter" || name == "AddCounter" {
 					x = strings.ToLower(x)
@@ -1812,7 +1834,7 @@ func costText(s string) string {
 					t = strings.TrimSuffix(t, "it") + who
 				}
 			}
-			out = append(out, strings.Replace(strings.Join(strings.Fields(t), " "), " an another ", " another ", 1))
+			out = append(out, strings.Replace(strings.Replace(strings.Join(strings.Fields(t), " "), " an another ", " another ", 1), " an other ", " another ", 1))
 		}
 	}
 	if mana != "" {
