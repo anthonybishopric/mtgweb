@@ -6375,3 +6375,116 @@ Give; me field Hill Giant; me hand Burst of Strength*2 + Give; do Burst > Hill G
 Mouth; me grave Mouth; me field Hill Giant*2; do Feed; me hand 2; me exile Mouth
 Struggle; me grave Struggle + Shock*3; foe grave Shock; do Survive; me grave 0; foe grave 0; me exile Struggle; me lib 18
 Reason; me grave Reason; me lib Hill Giant; do Believe ~ Hill Giant; me field Hill Giant
+Early Winter; foe field Hill Giant; do > creature > Hill Giant; foe exile Hill Giant
+Early Winter; foe field Hill Giant + Bad Moon; do > enchantment > Bob; foe exile Bad Moon
+Retrieve; me grave Hill Giant + Forest; do Retrieve > Hill Giant > Forest; me hand 2; me exile Retrieve
+Master's Call; do; me tokens 2; Myr Token is 1/1
+Inspiring Unicorn; me field Inspiring Unicorn + Hill Giant; attack; foe life 13
+Unfulfilled Desires; me field Unfulfilled Desires; me hand Shock; do {1} ~ Shock; me hand 1; me life 19; me grave Shock
+Helmut Zemo, Mastermind; me field Helmut Zemo, Mastermind; me grave Shock; attack ~ Shock ~ Yes ~ Bob; me exile Shock; foe life 15
+Hill Gigas; me lib Mountain; do Mountaincycling ~ Mountain; me hand Mountain
+Call to Glory; me field Hill Giant + Kosei, Penitent Warlord; attack; rich; do; Hill Giant untapped; Hill Giant is 3/3; Kosei, Penitent Warlord is 1/6
+Tiller of Flesh; me field Tiller of Flesh; me hand Shock*2; do Shock > Bob; me tokens 0; do Shock > Tiller; Incubator Token counters P1P1 2
+Wing Storm; me field Serra Angel; foe field Serra Angel*2 + Hill Giant; do; me life 18; foe life 16
+Scarring Memories; foe field Hill Giant; foe hand Shock; do > Bob; foe grave Hill Giant; foe grave Shock; foe life 17
+Collision; foe field Serra Angel; do Collision > Serra; foe grave Serra Angel
+Myconid Spore Tender; foe field Sol Ring; do ~ Sol Ring; foe grave Sol Ring
+Carnage Altar; me field Carnage Altar + Hill Giant; do {3} ~ Hill Giant; me hand 1; me grave Hill Giant
+Jandor's Saddlebags; me field Jandor's Saddlebags + Hill Giant; attack; rich; do {3} > Hill Giant; Hill Giant untapped
+Static Snare; foe field Hill Giant; do ~ Hill Giant; foe exile Hill Giant
+Static Snare; poor; me field Plains*3; foe field Hill Giant*2; to foe main; attack; cannot Static
+Plasma Bolt; do > Bob; foe life 18
+Plasma Bolt; me field Llanowar Elves; me hand Plasma Bolt + Shock; do Shock > Llanowar; do Plasma > Bob; foe life 17
+Fire Nation Archers; me field Fire Nation Archers; do {5}; foe life 18; Soldier Token is 2/2
+Restore; foe grave Forest; do Restore > Forest; me field Forest
+Pestbrood Sloth; me field Pestbrood Sloth; me hand Murder; do Murder > Pestbrood; me tokens 2
+Vulshok Factory; me field Vulshok Factory; do Add; Vulshok Factory counters CHARGE 1; to foe main; to main; rich; do {2}{R}; Golem Token is 1/1; Golem Token has Haste
+Decimator Web; me field Decimator Web; do {4} > Bob; foe life 18; foe poison 1; foe lib 9
+Chance-Met Elves; me field Chance-Met Elves; me hand Reason*2; do Reason; Chance-Met Elves is 4/3; do Reason; Chance-Met Elves is 4/3
+Symbiotic Wurm; me field Symbiotic Wurm; me hand Murder; do Murder > Symbiotic; me tokens 7
+Fire Ants; me field Fire Ants + Serra Angel; foe field Llanowar Elves; do {T}; foe grave Llanowar Elves; Serra Angel damage 0; Fire Ants damage 0
+Mind Drill Assailant; me field Mind Drill Assailant; me grave Shock*7; Mind Drill Assailant is 5/5
+Mind Drill Assailant; me field Mind Drill Assailant; me grave Shock*6; me lib Shock; Mind Drill Assailant is 2/5; do {2} ~ Shock; Mind Drill Assailant is 5/5
+Steel Wrecking Ball; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant
+Steel Wrecking Ball; foe field Sol Ring; do {1}{R} > Sol Ring; foe grave Sol Ring; me grave Steel Wrecking Ball
+Black Panther, Most Dangerous; me field Black Panther, Most Dangerous + Hill Giant; me hand Shock; do Shock > Black Panther ~ Bob; foe life 18; do {5}; Black Panther, Most Dangerous is 5/5; Hill Giant is 5/5
+Phyrexian Gargantua; do; me hand 2; me life 18
+Eyeblight Cullers; me field Eyeblight Cullers; me hand Murder; do Murder > Eyeblight; me tokens 3; me lib 12
+Sizzle; do; foe life 17
+Regeneration; me field Hill Giant; me hand Regeneration + Murder; do Regeneration > Hill Giant; do {G}; do Murder > Hill Giant; me field Hill Giant; Hill Giant tapped
+Cleanup Crew; foe field Sol Ring; do ~ artifact ~ Sol Ring; foe grave Sol Ring
+Cleanup Crew; do ~ gain; me life 24
+Thallid Devourer; me field Thallid Devourer; me hand Sprout; do Sprout; do acrifice ~ Saproling; Thallid Devourer is 3/4
+Mistmeadow Vanisher; me field Mistmeadow Vanisher; foe field Hill Giant; attack ~ Hill Giant; foe exile Hill Giant; to end; to foe upkeep; foe field Hill Giant
+Stingscourger; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant; to foe main; to main; me grave Stingscourger
+Spreading Plague; me field Spreading Plague + Hill Giant + Grizzly Bears; me hand Goblin Piker; do Goblin Piker; me grave Hill Giant; me field Grizzly Bears; me field Goblin Piker
+Silver Deputy; me lib Shock*2 + Forest; do ~ Forest ~ Yes; me lib 18
+Silver Deputy; me field Silver Deputy + Hill Giant; do {T} > Hill Giant; Hill Giant is 4/3
+Commander Eesha; me field Commander Eesha; foe field Serra Angel; attack; foe life 18
+Flame On!; me field Hill Giant; me grave Shock*2 + Forest; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Flying; me exile Flame On!
+Grim Reaper's Scythe; me field Grim Reaper's Scythe; me grave Hill Giant; me hand Recover; do Recover > Hill Giant; Zombie Token is 2/2
+Grim Reaper's Scythe; me field Grim Reaper's Scythe + Llanowar Elves*2; me grave Hill Giant; do {3} > Hill Giant ~ Llanowar ~ Llanowar; me field Hill Giant; Hill Giant counters FINALITY 1; me tokens 1
+Momo's Heist; foe field Sol Ring; do > Sol Ring; me field Sol Ring; to end; to foe upkeep; foe grave Sol Ring
+Necrosquito; do; Necrosquito is 2/2
+Necrosquito; me field Hill Giant; me hand Necrosquito + Murder; do Necrosquito; do Murder > Hill Giant; Necrosquito is 3/3
+Midnight Angel Armor; do; Soldier Token is 4/4; Soldier Token has Flying; Soldier Token has Vigilance
+Moonfolk Puzzlemaker; me field Moonfolk Puzzlemaker; me lib Shock; attack; foe life 19; me lib 16
+Cave-In; poor; me hand Cave-In + Shock; foe field Grizzly Bears; do (for ~ Shock; foe grave Grizzly Bears; me life 18; foe life 18; me exile Shock
+Nothic; me field Nothic; me hand Murder; do Murder > Nothic; me grave Nothic
+Rabaroo Troop; me field Rabaroo Troop; me hand Forest; do Forest; Rabaroo Troop has Flying; me life 21
+Wakanda Forever!; me lib Hill Giant + Sol Ring + Shock; do ~ Hill Giant ~ Sol Ring; me field Hill Giant; Hill Giant has Indestructible; me hand Sol Ring; me grave Shock
+Paragon of Fierce Defiance; me field Paragon of Fierce Defiance + Hill Giant; Hill Giant is 4/4; do {R} > Hill Giant; Hill Giant has Haste
+Fangren Firstborn; me field Fangren Firstborn + Hill Giant; attack; foe life 11; Hill Giant is 4/4
+Pride of the Clouds; me field Pride of the Clouds; foe field Serra Angel*2; Pride of the Clouds is 3/3
+Pride of the Clouds; me hand Pride of the Clouds; to foe main; to upkeep; rich; do {2}; Bird Token is 1/1; me hand Pride of the Clouds
+Something Worth Saving; me lib Hill Giant; do ~ Hill Giant; me hand Hill Giant; me lib 12; me life 21
+Storm of Forms; me field Loch Mare; foe field Hill Giant + Sol Ring; do > Hill Giant; foe hand Hill Giant
+Into the Fae Court; do; me hand 3; Faerie Token has Flying
+Talons of Wildwood; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Trample
+Talons of Wildwood; me grave Talons of Wildwood; do {2}; me hand Talons of Wildwood
+Feed the Serpent; foe field Hill Giant; do > Hill Giant; foe exile Hill Giant
+Spin Out; foe field Goliath Truck; do > Goliath; foe grave Goliath Truck
+Namor, Atlantean King; me field Namor, Atlantean King + Hill Giant; me hand Shock; do Shock > Ann; me tokens 1; attack; foe life 13
+Well-Worn Spatula; me hand Well-Worn Spatula; me field Hill Giant; do Well-Worn; me life 22; do Equip > Hill Giant; Hill Giant is 4/4
+Profane Procession; me field Profane Procession; foe field Hill Giant; do {3} > Hill Giant; foe exile Hill Giant
+Without Weakness; me field Hill Giant; do Without Weakness > Hill Giant; Hill Giant has Indestructible
+Without Weakness; do Cycling; me hand 1
+The Fantasticar; me field The Fantasticar; me hand Shock*4; do Shock > Bob ~ Yes; The Fantasticar is Creature; do Shock > Bob; do Shock > Bob; do Shock > Bob; me tokens 4; me grave The Fantasticar; attack; foe life -4
+Hermetic Study; me field Hill Giant; do > Hill Giant; do Hill Giant: > Bob; foe life 19; Hill Giant tapped
+Threaten; foe field Hill Giant; do > Hill Giant; attack; foe life 17
+Fault Line; me field Serra Angel; foe field Hill Giant; do > 3; foe grave Hill Giant; me life 17; foe life 17; Serra Angel damage 0
+Flamewave Invoker; me field Flamewave Invoker; do {7} > Bob; foe life 15
+Scepter of Dominance; me field Scepter of Dominance; foe field Sol Ring; do {W} > Sol Ring; Sol Ring tapped
+Sontaran General; me field Sontaran General + Hill Giant*2; foe field Siege Mastodon; attack ~ Siege; foe life 9
+Twisted Embrace; me field Hill Giant; foe field Craw Wurm; do > Hill Giant ~ Craw Wurm; foe grave Craw Wurm; Hill Giant is 4/4
+Mind Slash; me field Mind Slash + Hill Giant; foe hand Shock + Forest; do {B} > Bob ~ Hill Giant ~ Shock; foe grave Shock
+Demonfire; foe field Hill Giant; do > 3 > Hill Giant; foe exile Hill Giant
+Steadfast Unicorn; me field Steadfast Unicorn + Hill Giant; do {3}; Hill Giant is 4/4; Hill Giant has Vigilance
+Moonlight Bargain; me lib Shock*5; do ~ No; me hand 0; me grave Shock 5; me life 20
+Moonlight Bargain; me lib Shock*5; do ~ Yes; me hand 5; me life 10
+Moonveil Dragon; me field Moonveil Dragon + Hill Giant; do {R}; Moonveil Dragon is 6/5; Hill Giant is 4/3
+Appa, Aang's Companion; me field Appa, Aang's Companion + Hill Giant; foe field Siege Mastodon; attack ~ Hill Giant; foe life 15
+Hulk, Always Angry; me field Sol Ring; foe field Sol Ring; do; me grave Sol Ring; foe grave Sol Ring
+Delver of Secrets; me field Delver of Secrets; me lib Shock*2; to foe main; to main ~ Yes; Delver of Secrets is 3/2
+Delver of Secrets; me field Delver of Secrets; me lib Hill Giant*2; to foe main; to main ~ Yes; Delver of Secrets is 1/1
+Broadcast Takeover; foe field Juggernaut + Sol Ring; do; me field Sol Ring; attack; foe life 15
+Great Hall of Starnheim; me field Great Hall of Starnheim + Llanowar Elves; do {W} ~ Llanowar; Angel Warrior Token is 4/4; me grave Great Hall of Starnheim
+Giltspire Avenger; me field Giltspire Avenger; attack; foe life 17
+Elemental Masterpiece; do; me tokens 2; Elemental Token is 4/4
+Elemental Masterpiece; do {UR}; me field Treasure Token; me grave Elemental Masterpiece
+Will Riker, First in the Field; me field Will Riker, First in the Field; me lib Forest*2 + Shock; to combat; me field Forest 2; to end; to foe upkeep; me grave Forest 2
+Márton Stromgald; me field Márton Stromgald + Hill Giant*2; attack; foe life 9
+Prosperous Pirates; do; me tokens 2
+Spring; me lib Forest; do Spring ~ Forest; me field Forest; Forest tapped
+The Fifteenth Doctor; me lib Glimmerlight; do ~ Glimmerlight; me hand Glimmerlight; me lib 13
+Hobblefiend; me field Hobblefiend + Hill Giant; do {1} ~ Hill Giant; Hobblefiend is 3/2
+Abyssal Specter; me field Abyssal Specter; foe hand Shock; attack; foe grave Shock
+Despise; foe hand Shock + Hill Giant; do > Bob ~ Hill Giant; foe grave Hill Giant
+Rig for War; me field Hill Giant; do > Hill Giant; Hill Giant is 6/3; Hill Giant has First Strike; Hill Giant has Reach
+Journey to the Lost City; me field Journey to the Lost City; to foe main; to main; me lib 10
+Manhole Cover; me field Hill Giant; do ~ Hill Giant; Hill Giant has Indestructible; do {2} > Ann; me hand 1; me grave Manhole Cover
+Unbender Tine; me field Unbender Tine + Hill Giant; attack; do {T} > Hill Giant; Hill Giant untapped
+Devils' Playground; do; me tokens 4
+Collision; me field Hill Giant; do Colossus > Hill Giant; Hill Giant is 7/5; Hill Giant has Trample
+Spring; me grave Spring; do Mind; me hand 2; me exile Spring
+Profane Procession; me field Profane Procession; foe field Hill Giant*3; do {3} > Hill Giant; do {3} > Hill Giant; do {3} > Hill Giant; Profane Procession is Land; do {2} ~ Hill Giant; me field Hill Giant
