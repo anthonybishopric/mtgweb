@@ -11852,3 +11852,118 @@ Mimeofacture; foe field Hill Giant; foe lib Hill Giant; do > No > Hill Giant ~ H
 Task Mage Assembly; me field Task Mage Assembly + Siege Mastodon; do {2} > Siege; Siege Mastodon damage 1
 Task Mage Assembly; do; me grave Task Mage Assembly
 Counterintelligence; foe field Hill Giant*2; do > Hill Giant & Hill Giant; foe hand Hill Giant 2
+Haunted Cadaver; me field Haunted Cadaver; foe hand Shock*4; attack ~ Yes ~ Shock ~ Shock ~ Shock; foe hand 1; me grave Haunted Cadaver
+Chlorophant; me field Chlorophant; to foe main; to main ~ Yes; Chlorophant is 2/2
+Chlorophant; me field Chlorophant; me grave Shock*7; to foe main; to main ~ Yes; Chlorophant is 3/3
+Trade Caravan; me field Trade Caravan + Forest; to foe main; to main; Trade Caravan counters CURRENCY 1; cannot emove
+Downdraft; me field Downdraft; foe field Serra Angel + Hill Giant; do acrifice; Serra Angel damage 2; Hill Giant damage 0
+Downdraft; me field Downdraft; foe field Serra Angel; do {G} > Serra; Serra Angel lacks Flying
+Berserk Murlodont; me field Berserk Murlodont; foe field Hill Giant; clash; foe grave Hill Giant; me field Berserk Murlodont
+Emberwilde Augur; me field Emberwilde Augur; cannot acrifice; to foe main; to upkeep; do acrifice > Bob; foe life 17
+Crowd of Cinders; me field Crowd of Cinders + Deepwood Ghoul + Bad Moon; Crowd of Cinders is 4/4; Crowd of Cinders has Fear
+Tether Technician; me hand Tether Technician + Shock; do Tether ~ Yes ~ Shock ~ Bob; foe life 18; me grave Shock
+Thraben Heretic; me field Thraben Heretic; foe grave Hill Giant; do {T} > Hill Giant; foe exile Hill Giant
+Haunting Hymn; foe hand Shock*5; do > Bob ~ Shock ~ Shock ~ Shock ~ Shock; foe hand 1
+Haunting Hymn; foe hand Shock*5; me hand Haunting Hymn; to end; rich; do > Bob ~ Shock ~ Shock; foe hand 3
+Tourach's Chant; me field Tourach's Chant; foe hand Forest; to foe main; foe do Forest; foe life 17
+Tourach's Chant; me field Tourach's Chant; to foe main; to main; me grave Tourach's Chant
+Gideon's Defeat; foe field Serra Angel; cannot Gideon > Serra
+Tornado; me field Tornado; foe field Forest*2; do {2}{G} > Forest; foe grave Forest; me life 20; Tornado counters VELOCITY 1; cannot {2}{G}
+Refreshing Rain; poor; me field Forest; foe field Swamp; do ( > Ann; me life 26
+Blood Oath; foe hand Shock*2 + Forest; do > Bob ~ Instant; foe life 14
+Caregiver; me field Caregiver + Hill Giant; me hand Shock; do {W} > Ann ~ Hill Giant; do Shock > Ann; me life 19
+Frostling; me field Frostling; foe field Hill Giant; do acrifice > Hill Giant; Hill Giant damage 1; me grave Frostling
+Sandskin; me field Hill Giant; do > Hill Giant; attack; foe life 20
+Weatherseed Faeries; me field Weatherseed Faeries; me hand Shock; cannot Shock > Weatherseed; Weatherseed Faeries has Flying
+Starfleet Security; me field Starfleet Security; me hand Murder; do Murder > Starfleet; me field Clue Token
+Starfleet Security; me field Starfleet Security; foe hand Murder; to foe main; rich; foe do Murder > Starfleet; me grave Starfleet Security; me tokens 0
+Sailmonger; foe field Sailmonger; me field Hill Giant; do {2} > Hill Giant; Hill Giant has Flying
+Rats' Feast; foe grave Shock*2; do > 2 > Shock > Shock; foe exile Shock 2
+Putrefaction; me field Putrefaction + Hill Giant; me hand Battlegrowth + Forest; do Battlegrowth > Hill Giant ~ Forest; me grave Forest
+Midnight Covenant; me field Hill Giant; do > Hill Giant; do {B}; do {B}; Hill Giant is 5/5
+Flowstone Slide; me field Craw Wurm; foe field Hill Giant; do > 3; foe grave Hill Giant; Craw Wurm is 9/1
+Phyrexian Broodlings; me field Phyrexian Broodlings + Hill Giant; do {1} ~ Hill Giant; Phyrexian Broodlings is 3/3; me grave Hill Giant
+Riot Ringleader; me field Riot Ringleader + Hill Giant; attack; foe life 14
+Niambi, Faithful Healer; me lib Teferi, Timebender; do ~ Yes ~ Teferi; me hand Teferi, Timebender
+Aurora Eidolon; me field Aurora Eidolon; me hand Shock; do {W} > Ann; do Shock > Ann; me life 20
+Aurora Eidolon; me grave Aurora Eidolon; me hand Trygon Predator; do Trygon ~ Yes; me hand Aurora Eidolon
+Garrison Sergeant; me field Garrison Sergeant; Garrison Sergeant lacks Double Strike
+Garrison Sergeant; me field Garrison Sergeant + Boros Guildgate; Garrison Sergeant has Double Strike
+Kaervek's Purge; foe field Hill Giant; do > 4 > Hill Giant; foe grave Hill Giant; foe life 17
+Ebon Dragon; foe hand Shock; do ~ Bob ~ Yes ~ Shock; foe grave Shock
+Bloodfire Enforcers; me field Bloodfire Enforcers; me grave Shock + Divination; Bloodfire Enforcers has First Strike; Bloodfire Enforcers has Trample
+Bloodfire Enforcers; me field Bloodfire Enforcers; me grave Shock*2; Bloodfire Enforcers lacks First Strike
+Hawkeye's Shot; foe field Hill Giant; do > Hill Giant; foe exile Hill Giant
+Hawkeye's Shot; poor; me field Plains*3 + Errant Doomsayers; foe field Grizzly Bears; cannot Hawkeye > Grizzly; do {T} > Grizzly; do Hawkeye > Grizzly; foe exile Grizzly Bears
+Ring of Gix; me field Ring of Gix; foe field Forest; do {1} > Forest; Forest tapped
+Ring of Gix; do; to foe main; to main ~ No; me grave Ring of Gix
+Symbol of Unsummoning; foe field Hill Giant; do > Hill Giant; foe hand Hill Giant; me hand 1
+Secure Detention; foe field Hill Giant; do > Hill Giant; me tokens 1; to foe main; attack; me life 20
+Secure Detention; me field Anaba Shaman; do > Anaba; cannot {R}
+Faerie Noble; me field Faerie Noble + Argothian Sprite; Argothian Sprite is 2/3; do {T}; Argothian Sprite is 3/3; Faerie Noble is 1/2
+Blademane Baku; me field Blademane Baku; me hand Unchecked Growth*2; do Unchecked > Blademane ~ Yes; do Unchecked > Blademane ~ Yes; Blademane Baku counters KI 2; do {1} > 2; Blademane Baku is 13/9
+Unhinge; foe hand Shock; do > Bob; foe hand 0; me hand 1
+Atlas, Sizable Stooge; me field Atlas, Sizable Stooge + Craw Wurm + Hill Giant; attack; me life 22
+Skyshroud Archer; me field Skyshroud Archer; foe field Serra Angel + Hill Giant; cannot {T} > Hill Giant; do {T} > Serra; Serra Angel is 3/3
+Reaping the Rewards; me field Forest; do > Yes ~ Forest; me life 22; me hand Reaping the Rewards; me grave Forest
+Calamitous Cave-In; me field Captivating Cave*2; me grave Volatile Fault; foe field Hill Giant; do; foe grave Hill Giant
+Bat'leth; foe field Grizzly Bears; me field Hill Giant; do ~ Grizzly; foe grave Grizzly Bears; do Equip > Hill Giant; Hill Giant is 5/3
+Kitsune Bonesetter; me field Kitsune Bonesetter + Hill Giant; me hand Shock*2; do {T} > Hill Giant; do Shock > Hill Giant; Hill Giant damage 0
+Kitsune Bonesetter; me field Kitsune Bonesetter; cannot {T}
+Army of Allah; me field Hill Giant; do; Hill Giant is 3/3
+Gustcloak Cavalier; me field Gustcloak Cavalier; foe field Hill Giant; attack ~ Hill Giant ~ Yes; Hill Giant tapped
+Cognivore; me field Cognivore; me grave Shock*2 + Divination; foe grave Shock; Cognivore is 3/3; Cognivore has Flying
+Scarwood Bandits; me field Scarwood Bandits; foe field Sol Ring; do {2}{G} > Sol Ring ~ No; me field Sol Ring
+Scarwood Bandits; me field Scarwood Bandits; foe field Sol Ring; do {2}{G} > Sol Ring ~ Yes; foe field Sol Ring
+Tidal Surge; foe field Hill Giant*3 + Serra Angel; cannot Tidal > Serra; do > Hill Giant & Hill Giant & Hill Giant; Hill Giant tapped; Serra Angel untapped
+Soldevi Sage; me field Soldevi Sage + Forest*2; me hand Shock; do {T} ~ Forest ~ Forest ~ Relic; me hand 3; me grave Forest 2
+Sapphire Leech; poor; me field Sapphire Leech + Island*3; me hand Divination; cannot Divination
+Mausoleum Turnkey; me grave Hill Giant + Craw Wurm; do ~ Hill Giant; me hand Hill Giant; me grave Craw Wurm
+Mindeye Drake; me field Mindeye Drake; me hand Murder; do Murder > Mindeye ~ Bob; foe lib 10
+Argothian Sprite; me field Argothian Sprite; foe field Juggernaut; do {7}; Argothian Sprite is 4/4; clash; foe life 16
+Cho-Arrim Bruiser; me field Cho-Arrim Bruiser; foe field Hill Giant*2; attack ~ Hill Giant ~ Hill Giant ~ Yes; Hill Giant tapped; foe life 17
+Snow Hound; me field Snow Hound + Trygon Predator; do {1} > Trygon; me hand Snow Hound; me hand Trygon Predator
+Rushwood Elemental; me field Rushwood Elemental; to foe main; to main ~ Yes; Rushwood Elemental is 5/5
+Gristleback; me hand Gristleback + Shock; do Shock > Bob; do Gristleback; Gristleback is 3/3; do acrifice; me life 23
+Endoskeleton; me field Endoskeleton + Hill Giant; do {2} > Hill Giant; Hill Giant is 3/6; to foe main; Hill Giant is 3/6; to main ~ No; Hill Giant is 3/3
+Sultai Skullkeeper; do; me lib 13
+Windwright Mage; me field Windwright Mage; Windwright Mage lacks Flying; Windwright Mage has Lifelink
+Windwright Mage; me field Windwright Mage; me grave Sol Ring; Windwright Mage has Flying
+Filthy Cur; me field Filthy Cur; me hand Shock; do Shock > Filthy; me life 18
+Ragnar; me field Ragnar + Hill Giant; me hand Murder; do {G} > Hill Giant; do Murder > Hill Giant; me field Hill Giant
+Dispersing Orb; me field Dispersing Orb + Forest; foe field Hill Giant; do {3}{U} > Hill Giant ~ Forest; foe hand Hill Giant; me grave Forest
+Caustic Hound; me field Caustic Hound; me hand Murder; do Murder > Caustic; me life 16; foe life 16
+Aysen Highway; me field Aysen Highway + Serra Angel + Hill Giant; Serra Angel has Landwalk:Plains; Hill Giant lacks Landwalk:Plains
+Ursine Champion; me field Ursine Champion; do {5}{G}; Ursine Champion is 5/5; Ursine Champion is Bear; cannot {5}{G}
+Sage Aven; me lib Shock + Forest + Hill Giant + Murder; do ~ Forest ~ Shock ~ Murder ~ Hill Giant; me lib 19; to foe main; to main; me hand Forest
+Abbey Matron; me field Abbey Matron; do {W}; Abbey Matron is 1/6
+Lightning Dart; foe field Serra Angel; do > Serra; foe grave Serra Angel
+Lightning Dart; foe field Hill Giant; do > Hill Giant; Hill Giant damage 1
+Horta; me lib Mountain; do landcycling ~ Mountain; me hand Mountain
+Lair Delve; me lib Shock + Hill Giant; do; me hand Hill Giant; me hand 1; me lib 16
+Demonic Torment; me field Hill Giant; do > Hill Giant; attack; foe life 20
+Stalker Hag; me field Stalker Hag; Stalker Hag has Landwalk:Swamp; Stalker Hag has Landwalk:Forest
+Shinka Gatekeeper; me field Shinka Gatekeeper; me hand Shock; do Shock > Shinka; me life 18
+Kyren Legate; poor; me field Mountain; foe field Plains; do (; me field Kyren Legate; Mountain untapped; Kyren Legate has Haste
+Fatigue; do > Bob; to foe main; foe hand 0
+Thraben Sentry; me field Thraben Sentry + Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; Thraben Sentry is 5/4
+Blizzard; cannot Blizzard
+Blizzard; me field Snow-Covered Forest + Serra Angel + Hill Giant; do; attack; to foe main; to main ~ Yes; Hill Giant untapped
+Sylvan Yeti; me field Sylvan Yeti; me hand Shock*3; Sylvan Yeti is 3/4
+Slith Strider; me field Slith Strider; foe field Wall of Stone; clash; me hand 1
+Slith Strider; me field Slith Strider; attack; Slith Strider is 2/2
+Bloodfire Kavu; me field Bloodfire Kavu; foe field Grizzly Bears + Hill Giant; do {R}; foe grave Grizzly Bears; Hill Giant damage 2
+Voice of Grace; me field Voice of Grace; me hand Murder; cannot Murder > Voice; Voice of Grace has Flying
+Mirran Mettle; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5
+Mirran Mettle; me field Hill Giant + Sol Ring*3; do > Hill Giant; Hill Giant is 7/7
+Silent Dart; me field Silent Dart; foe field Hill Giant; do {4} > Hill Giant; foe grave Hill Giant
+Spike Soldier; do; Spike Soldier is 3/3; do Remove a +1/+1; Spike Soldier is 4/4
+Planetary Bombardment; foe field Siege Mastodon; do > Siege; Siege Mastodon damage 2
+Planetary Bombardment; foe field Siege Mastodon + Hill Giant; me hand Planetary Bombardment + Murder; do Murder > Hill Giant; do Planetary > Siege; Siege Mastodon damage 4
+Sink into Takenuma; me field Swamp*3; foe hand Shock*3; do > Bob ~ Swamp ~ Swamp ~ Shock ~ Shock; me hand Swamp 2; foe hand 1
+Spike Colony; me field Hill Giant; do; Spike Colony is 4/4; do {2} > Hill Giant; Hill Giant is 4/4; Spike Colony is 3/3
+Goblin Dynamo; me field Goblin Dynamo; do {T} > Bob; foe life 19
+Goblin Dynamo; me field Goblin Dynamo; do {X}{R} > 5 > Bob; foe life 15; me grave Goblin Dynamo
+Ant-Man's Air Force; me field Ant-Man's Air Force; foe field Hill Giant; attack ~ Hill Giant; Hill Giant is 2/3
+Charm Peddler; me field Charm Peddler + Hill Giant; me hand Shock + Forest; push Shock > Hill Giant; do {W} > Hill Giant ~ Forest ~ Shock; wait; Hill Giant damage 0
+Fortress Cyclops; me field Fortress Cyclops; attack; foe life 14; Fortress Cyclops is 6/3
