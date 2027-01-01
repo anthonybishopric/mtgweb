@@ -7427,3 +7427,118 @@ White Ward; me field Hill Giant; do > Hill; me field White Ward; cannot White
 Black Ward; me field Hill Giant; do > Hill; me field Black Ward
 Benevolent Blessing; me field Hill Giant; me hand Benevolent Blessing + Griffin Guide; do Griffin > Hill; do Benevolent > Hill ~ white; me field Benevolent Blessing; me field Griffin Guide
 Flickering Ward; me field Hill Giant; do > Hill ~ white; me field Flickering Ward
+Mindleech Mass; me field Mindleech Mass; foe hand Serra Angel; attack ~ Yes ~ Serra; me field Serra Angel; foe life 14; foe hand 0
+Mindleech Mass; me field Mindleech Mass; foe hand Lava Axe; attack ~ Yes ~ Lava ~ Bob; foe life 9; foe grave Lava Axe
+Kethis, the Hidden Hand; me field Kethis, the Hidden Hand; me grave Trelasarra, Moon Dancer + Rienne, Angel of Rebirth + Barbara Wright + Hill Giant; cannot Barbara; do Kethis ~ Trelasarra ~ Rienne; do Barbara; me field Barbara Wright; cannot Hill Giant
+Kethis, the Hidden Hand; poor; me field Kethis, the Hidden Hand + Plains; me hand Barbara Wright; do Barbara
+Mausoleum Secrets; me grave Hill Giant*2; me lib Murder + Cremate + Swamp; do ~ Cremate; me hand Cremate
+Kefnet the Mindful; me field Kefnet the Mindful; attack; foe life 20
+Kefnet the Mindful; me field Kefnet the Mindful + Island; me hand Shock*7; attack; foe life 15; do {3}{U} ~ Island; me hand 9; me hand Island
+Meltstrider Eulogist; me field Meltstrider Eulogist + Hill Giant; me hand Travel Preparations + Murder; do Travel > Hill; do Murder > Hill; me hand 1
+Meltstrider Eulogist; me field Meltstrider Eulogist + Hill Giant; me hand Murder; do Murder > Hill; me hand 0
+Flatline; foe field Serra Angel + Hill Giant; me field Grizzly Bears; do; Serra Angel is 0/1; Hill Giant is 0/1; Grizzly Bears is 2/2; to foe main; Serra Angel is 4/4
+Jon Irenicus, Shattered One; me field Jon Irenicus, Shattered One + Hill Giant; to foe upkeep ~ Bob ~ Hill; foe field Hill Giant; Hill Giant is 5/5; to foe main; attack; me hand 1
+Gau, Feral Youth; me field Gau, Feral Youth; me grave Hill Giant + Late to Dinner; me hand Late to Dinner; attack; foe life 17; do Late > Hill; to foe upkeep; foe life 14
+Gau, Feral Youth; me field Gau, Feral Youth; attack; to foe upkeep; foe life 17
+Ricochet Trap; me hand Ricochet Trap; foe hand Lava Axe; to foe main; rich; foe push Lava Axe > Ann; wait; do Ricochet > Lava ~ Bob; wait; foe life 15; me life 20
+Era of Innovation; me field Era of Innovation; me hand Ornithopter*3; do Ornithopter ~ Yes; do Ornithopter ~ Yes; do Ornithopter ~ Yes; do Era; me hand 3; me grave Era of Innovation
+Era of Innovation; me field Era of Innovation; me hand Ornithopter*3; do Ornithopter ~ Yes; do Ornithopter ~ Yes; do Ornithopter ~ No; cannot Era
+Sin Prodder; me field Sin Prodder; me lib Shock + Lava Axe; to foe upkeep; to main ~ Yes; me grave Lava Axe; foe life 15
+Sin Prodder; me field Sin Prodder; me lib Shock + Lava Axe; to foe upkeep; to main ~ No; me hand Lava Axe; foe life 20
+Wistfulness; poor; me field Forest*2; foe field Bonesplitter; do (evoke ~ Bonesplitter; foe exile Bonesplitter; me grave Wistfulness; me hand 0
+Wistfulness; poor; me field Island*2; foe field Bonesplitter; do (evoke ~ Relic; foe field Bonesplitter; me grave Wistfulness; me hand 1; me grave Darksteel Relic
+Wistfulness; poor; me field Island*2 + Forest*3; foe field Bonesplitter; do ~ Bonesplitter ~ Relic; foe exile Bonesplitter; me hand 1; me field Wistfulness
+Velomachus Lorehold; me field Velomachus Lorehold; me lib Lava Axe + Hill Giant; attack ~ Lava ~ Bob; foe life 10; me lib 16
+Traumatic Critique; do > 4 > Bob ~ Relic; foe life 16; me hand 1; me grave Darksteel Relic
+Anje, Maid of Dishonor; me hand Anje, Maid of Dishonor + Vampire Nighthawk; do Anje; me tokens 1; do Vampire; me tokens 1; do {2} ~ Vampire; foe life 18; me life 22
+Bruse Tarl, Boorish Herder; me field Hill Giant; do ~ Hill; Hill Giant has Double Strike; attack; foe life 14; me life 26
+Ancient Cornucopia; me field Ancient Cornucopia; me hand Trelasarra, Moon Dancer + Shock; do Trelasarra ~ Yes; me life 22; do Shock > Bob ~ Yes; me life 22
+Broodhatch Nantuko; me field Broodhatch Nantuko; me hand Lava Axe + Shock; do Shock > Broodhatch ~ Yes; me tokens 2
+Broodhatch Nantuko; do (face; do Turn; Broodhatch Nantuko is 1/1
+Littjara Mirrorlake; me hand Littjara Mirrorlake; do; Littjara Mirrorlake tapped
+Littjara Mirrorlake; me field Littjara Mirrorlake + Serra Angel; do {2}{G}{G}{U} > Serra; me tokens 1; me grave Littjara Mirrorlake; attack; foe life 16
+Éowyn, Lady of Rohan; me field Éowyn, Lady of Rohan + Hill Giant; to combat ~ Hill ~ First; Hill Giant has First Strike; Hill Giant lacks Vigilance
+Éowyn, Lady of Rohan; poor; me field Éowyn, Lady of Rohan + Hill Giant + Bonesplitter; do Equip > Hill; to combat ~ Hill; Hill Giant has First Strike; Hill Giant has Vigilance
+Excise the Imperfect; foe field Hill Giant; do > Hill; foe exile Hill Giant; foe tokens 1; Incubator Token counters P1P1 4; to foe main; rich; foe do Incubator; Incubator Token is 4/4
+Hex; foe field Hill Giant*3 + Grizzly Bears*2; cannot Hex
+Hex; foe field Hill Giant*3 + Grizzly Bears*3; do > Hill & Hill & Hill & Grizzly & Grizzly & Grizzly; foe grave Hill Giant 3; foe grave Grizzly Bears 3
+Hithlain Knots; foe field Hill Giant; do > Hill; Hill Giant tapped; me hand 1
+Ethersworn Sphinx; poor; me field Darksteel Relic*7 + Plains + Island; me lib Hill Giant + Forest; do ~ Hill; me field Ethersworn Sphinx; me field Hill Giant
+Chain Assassination; foe field Hill Giant; do > Hill; foe grave Hill Giant; me hand 0
+Chain Assassination; foe field Hill Giant + Elvish Mystic; me hand Chain Assassination + Shock; do Shock > Elvish; do Chain > Hill; me hand 1
+Chain Assassination; me field Roshan, Hidden Magister + Hill Giant; foe field Serra Angel; attack; do Chain Assassination (free > Serra; foe grave Serra Angel
+Hellkite Igniter; me field Hellkite Igniter + Darksteel Relic*3; do {1}{R}; Hellkite Igniter is 8/5; do {1}{R}; Hellkite Igniter is 11/5
+Twiddle; foe field Hill Giant; do > Hill ~ Tap; Hill Giant tapped
+Twiddle; me field Hill Giant; me hand Twiddle; attack; do Twiddle > Hill ~ Untap; Hill Giant untapped
+Nylea's Colossus; me field Hill Giant; do ~ Hill; Hill Giant is 6/6
+Treeshaker Chimera; me field Treeshaker Chimera; foe field Hill Giant + Serra Angel; attack; foe life 20; me grave Treeshaker Chimera; me hand 3; foe grave Hill Giant
+Gravepurge; me grave Hill Giant + Grizzly Bears; do > Hill; me hand Hill Giant; me lib 15
+Gravepurge; do; me hand 1
+Feast of the Victorious Dead; me field Feast of the Victorious Dead + Hill Giant; foe field Elvish Mystic; me hand Shock; do Shock > Elvish; to foe upkeep ~ Hill; me life 21; Hill Giant is 4/4
+Feast of the Victorious Dead; me field Feast of the Victorious Dead + Hill Giant; to foe upkeep; me life 20
+Riveteers Charm; foe field Hill Giant + Grizzly Bears; do > acrifices > Bob; foe grave Hill Giant; foe field Grizzly Bears
+Riveteers Charm; foe grave Shock*2; do > graveyard > Bob; foe exile Shock 2
+Riveteers Charm; me lib Shock*3; do > top three; me exile Shock 3; do Shock > Bob; foe life 18; to foe main; rich; wait; cannot Shock
+Moonsnare Prototype; poor; me field Moonsnare Prototype + Hill Giant; me hand Sol Ring; do Moonsnare Prototype: ~ Hill; do Sol Ring; Hill Giant tapped; Moonsnare Prototype tapped
+Moonsnare Prototype; foe field Hill Giant; do {4}{U} > Hill ~ Bottom; foe lib 16; me grave Moonsnare Prototype
+Playful Shove; do > Bob; foe life 19; me hand 1
+Arwen Undómiel; me field Arwen Undómiel + Hill Giant; do {4}{G}{U} ~ Hill; Hill Giant is 4/4
+Fatehold Charm; do > Empower; me hand 1; me tokens 1
+Fatehold Charm; me field Hill Giant; do > +1/+2; Hill Giant is 4/5
+Fatehold Charm; foe field Hill Giant; do > Return > Hill; foe hand Hill Giant
+Spearbreaker Behemoth; me field Spearbreaker Behemoth + Colossal Dreadmaw + Hill Giant; me hand Day of Judgment; do {1} > Colossal; do Day; me field Colossal Dreadmaw; me grave Hill Giant; me field Spearbreaker Behemoth
+Mistbreath Elder; me field Mistbreath Elder + Hill Giant; to foe upkeep; to main ~ Hill; me hand Hill Giant; Mistbreath Elder is 3/3
+Mistbreath Elder; me field Mistbreath Elder; to foe upkeep; to main ~ Yes; me hand Mistbreath Elder
+Danse Macabre; me field Hill Giant; foe field Serra Angel; do ~ Serra; me field Serra Angel; me grave Hill Giant
+Watcher for Tomorrow; me lib Serra Angel + Shock; me hand Watcher for Tomorrow + Murder; do Watcher ~ Serra; Watcher for Tomorrow tapped; do Murder > Watcher; me hand Serra Angel
+Rootweaver Druid; foe lib Forest*3; do ~ Yes ~ Forest ~ Forest ~ Forest; me field Forest; foe field Forest 2; Forest tapped
+Bismuth Mindrender; me field Bismuth Mindrender; foe lib Hill Giant + Forest; attack ~ Hill; me field Hill Giant; me life 16; foe exile Forest
+Novijen, Heart of Progress; me field Novijen, Heart of Progress + Grizzly Bears; me hand Hill Giant; do Hill Giant; do {G}{U}; Hill Giant is 4/4; Grizzly Bears is 2/2
+At Knifepoint; me field At Knifepoint + Merfolk Looter; me hand Shock*2; Merfolk Looter has First Strike; do Shock > Bob; me tokens 1; do Shock > Bob; me tokens 1; to foe main; Merfolk Looter lacks First Strike
+Lesser Masticore; me hand Lesser Masticore + Ponder + Murder; do Lesser ~ Ponder; me grave Ponder; do Murder > Lesser; Lesser Masticore is 1/1
+Dark-Dweller Oracle; me field Dark-Dweller Oracle; me lib Shock; do {1} ~ Dark-Dweller; do Shock > Bob; foe life 18
+Circular Logic; me hand Circular Logic; me grave Shock*3; foe hand Lava Axe; to foe main; rich; foe push Lava Axe > Ann; wait; do Circular > Lava ~ No; me life 20; foe grave Lava Axe
+Circular Logic; me hand Circular Logic + Faithless Looting; foe hand Lava Axe; push Faithless; do Circular > Faithless ~ No; me grave Faithless Looting
+Felidar Umbra; me field Hill Giant + Grizzly Bears; do > Hill; Hill Giant has Lifelink; do {1}{W} > Grizzly; Grizzly Bears has Lifelink; Hill Giant lacks Lifelink
+Felidar Umbra; me field Hill Giant; me hand Felidar Umbra + Murder; do Felidar > Hill; do Murder > Hill; me field Hill Giant; me grave Felidar Umbra
+Benefactor's Draught; me field Hill Giant; foe field Serra Angel; do; me hand 1; clash; me hand 2
+Palinchron; me field Forest*3; do ~ Forest ~ Forest ~ Forest; me field Palinchron; do {2}{U}{U}; me hand Palinchron
+Icebreaker Kraken; foe field Hill Giant; me field Snow-Covered Island*3; do ~ Bob; do Icebreaker ~ Snow ~ Snow ~ Snow; me hand Icebreaker Kraken; me hand 4
+Kaya's Guile; foe field Hill Giant; foe grave Shock; do > No > acrifices & Exile; foe exile Hill Giant; foe exile Shock; me tokens 0
+Kaya's Guile; foe field Hill Giant; foe grave Shock; do > No > Create & gain; me life 24; me tokens 1; foe field Hill Giant
+Kaya's Guile; foe field Hill Giant; foe grave Shock; do > Yes; me life 24; me tokens 1; foe exile Hill Giant; foe exile Shock
+Serra Avatar; me field Serra Avatar; me hand Murder + Shock; Serra Avatar is 20/20; do Shock > Ann; Serra Avatar is 18/18; do Murder > Serra; me lib 16; me grave Serra Avatar 0
+Abzan Beastmaster; me field Abzan Beastmaster + Hill Giant; foe field Grizzly Bears; to foe upkeep; to main; me hand 2
+Abzan Beastmaster; me field Abzan Beastmaster + Hill Giant; foe field Serra Angel; to foe upkeep; to main; me hand 1
+Temur Charm; me field Hill Giant; foe field Serra Angel; do > fights > Hill > Serra; foe grave Serra Angel; me grave Hill Giant
+Temur Charm; me field Grizzly Bears; foe field Hill Giant; do > Creatures; clash; foe life 18
+Coram, the Undertaker; me field Coram, the Undertaker; foe grave Serra Angel; me lib Shock; foe lib Hill Giant; Coram, the Undertaker is 4/5; attack; foe life 16; do Shock > Bob; foe life 14; cannot Hill
+Coram, the Undertaker; me field Coram, the Undertaker; me lib Forest; foe lib Hill Giant; attack; foe life 17; do Hill; me field Hill Giant; do Forest; me field Forest
+Soulbright Flamekin; me field Soulbright Flamekin; do {2} > Soul; Soulbright Flamekin has Trample; do {2} > Soul; do {2} > Soul ~ Yes
+Ugin's Nexus; foe field Ugin's Nexus; me hand Shatter; do Shatter > Ugin; foe exile Ugin's Nexus
+Ugin's Nexus; me field Ugin's Nexus; me hand Shatter; do Shatter > Ugin; me exile Ugin's Nexus; to upkeep; foe lib 15
+Kaito, Dancing Shadow; me field Kaito, Dancing Shadow + Hill Giant; attack ~ Yes ~ Hill; me hand Hill Giant; do Draw; do Create; me hand 2; me tokens 1; cannot Draw
+Captive Audience; do ~ Bob; foe field Captive Audience; to foe main ~ becomes; foe life 4; to main; to foe main ~ creates; me tokens 5
+Grid Monitor; me field Grid Monitor; me hand Hill Giant; cannot Hill
+Vibrance; poor; me field Mountain*2; me lib Forest; do (evoke ~ Bob; foe life 17; me life 20; me grave Vibrance
+Vibrance; poor; me field Forest*2; me lib Forest; do (evoke ~ Forest; foe life 20; me life 22; me grave Vibrance; me hand Forest
+Gerrard's Hourglass Pendant; me field Gerrard's Hourglass Pendant + Hill Giant; me grave Serra Angel; me hand Murder; do Murder > Hill; do {4}; me field Hill Giant; Hill Giant tapped; me grave Serra Angel; me exile Gerrard's Hourglass Pendant
+Hatred; me field Hill Giant; do > 7 > Hill; me life 13; Hill Giant is 10/3; attack; foe life 10
+Vindictive Lich; me field Vindictive Lich; me hand Murder; do Murder > Vindictive ~ loses ~ Bob; foe life 15
+Shilgengar, Sire of Famine; me field Shilgengar, Sire of Famine + Serra Angel + Hill Giant; do Shilgengar ~ Serra; me tokens 4; do Shilgengar ~ Hill; me tokens 5
+Midnight Pathlighter; me field Midnight Pathlighter + Hill Giant; foe field Serra Angel; clash; foe life 15
+Radagast the Brown; me hand Radagast the Brown + Grizzly Bears; me lib Serra Angel + Shock; do Radagast ~ Serra; me hand Serra Angel; me lib 16
+Body Launderer; me field Body Launderer + Hill Giant; me hand Murder*2 + Shock; do Murder > Hill ~ Shock; Body Launderer is 4/4; do Murder > Body ~ Hill; me field Hill Giant
+Evereth, Viceroy of Plunder; me field Evereth, Viceroy of Plunder + Hill Giant; me hand Murder; do Evereth ~ Hill; Evereth, Viceroy of Plunder is 3/3; do Murder > Evereth ~ Yes; foe life 17
+Charmbreaker Devils; me field Charmbreaker Devils; me grave Shock; to foe upkeep; to main; me hand Shock; rich; do Shock > Bob; Charmbreaker Devils is 8/4
+Hate Mirage; foe field Hill Giant + Serra Angel; do > Hill & Serra; me tokens 2; attack; foe life 13; to foe upkeep; me tokens 0
+Death Begets Life; me field Hill Giant + Ancient Cornucopia; foe field Darksteel Myr + Era of Innovation; do; me hand 2; foe field Darksteel Myr
+Culling Dais; me field Culling Dais + Hill Giant; do {T} ~ Hill; Culling Dais counters CHARGE 1; do {1}; me hand 1; me grave Culling Dais
+Brimaz, Blight of Oreskos; me field Brimaz, Blight of Oreskos; me hand Lesser Masticore + Shock; do Lesser ~ Shock; me tokens 1; Incubator Token counters P1P1 2; do Incubator; Incubator Token is 2/2
+Mask of Riddles; me field Mask of Riddles + Hill Giant; do Equip > Hill; Hill Giant has Fear; attack ~ Yes; me hand 1
+Shark Shredder, Killer Clone; me field Shark Shredder, Killer Clone; foe grave Serra Angel; attack ~ Serra; me field Serra Angel; foe life 12; Serra Angel tapped
+Ashiok's Reaper; me field Ashiok's Reaper + Era of Innovation; me hand Disenchant; do Disenchant > Era; me hand 1
+Case of the Uneaten Feast; me grave Hill Giant; me field Case of the Uneaten Feast; me hand Revitalize*2; do Revitalize; do Revitalize; to foe upkeep; to main; rich; cannot Hill; do Case of; do Hill Giant; me field Hill Giant
+Lukka, Coppercoat Outcast; me field Lukka, Coppercoat Outcast; me lib Hill Giant + Shock; do Exile the top three; me exile Hill Giant; me exile Shock; do Hill Giant; me field Hill Giant; cannot Shock
+Monk Class; foe field Hill Giant; me field Monk Class; me hand Shock; me lib Ponder + Grizzly Bears; do Monk Class: Level 2 ~ Hill; foe hand Hill Giant; do Monk Class: Level 3; to foe upkeep; to main; rich; me exile Grizzly Bears; cannot Grizzly; do Shock > Bob; do Grizzly; me field Grizzly Bears
+Nightclub Bouncer; foe field Hill Giant; do ~ Hill; foe hand Hill Giant

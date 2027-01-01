@@ -639,6 +639,9 @@ func init() {
 			if z := g.S.Cards[r.I].Zone; z != Battlefield && a.P["Duration"] == "Perpetual" || z == StackZone || z == Exile && slices.ContainsFunc(names(a.P["Triggers"]), func(k string) bool {
 				t := a.Def.trigger("V:" + k)
 				return t != nil && zoneIn(t.P["TriggerZones"], Exile)
+			}) || slices.ContainsFunc(names(a.P.or("staticAbilities", a.P["StaticAbilities"])), func(k string) bool {
+				x := a.Def.static("V:" + k)
+				return x != nil && offField(x, z)
 			}) {
 				ids = append(ids, r.I)
 			}

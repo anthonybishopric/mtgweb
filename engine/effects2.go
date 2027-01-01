@@ -478,8 +478,12 @@ func init() {
 		g.addCounters(g.chooseCards(rc.you, ids, 1, 1, "counter", "Empower", false)[0], "LOYALTY", n)
 	})
 	api("Incubate", "Amount,Times:num", func(g *Game, rc *rctx, a *Ability) {
+		who := rc.you
+		for _, p := range g.players(rc, a, "You") {
+			who = p
+		}
 		for range g.amount(rc, a.P.or("Times", "1")) {
-			g.makeTokens(TokenKey("incubator_c_0_0_a_phyrexian"), 1, rc.you, enterOpts{counters: map[string]int{"P1P1": g.amount(rc, a.P.or("Amount", "1"))}})
+			g.makeTokens(TokenKey("incubator_c_0_0_a_phyrexian"), 1, who, enterOpts{counters: map[string]int{"P1P1": g.amount(rc, a.P.or("Amount", "1"))}})
 		}
 	})
 	api("ProtectionAll", "Gains:gains Choices:gains ValidCards,ValidPlayers:valid Duration:dur", func(g *Game, rc *rctx, a *Ability) {

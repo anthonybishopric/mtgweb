@@ -322,6 +322,21 @@ func (g *Game) recompute() {
 	}
 	// Static abilities that were just granted or lost.
 	var fresh []change
+	for i := range s.Effects { // such as that a card can be played from the graveyard it is in
+		e := &s.Effects[i]
+		if e.Ref.K != "c" || len(e.Grants) == 0 || s.Cards[e.Ref.I].Z != e.Ref.Z || s.Cards[e.Ref.I].Zone == Battlefield {
+			continue
+		}
+		for _, x := range g.statics(&Chars{Extra: e.Grants, NoAbil: true}) {
+			if c := &s.Cards[e.Ref.I]; offField(x, c.Zone) {
+				l := live{x, rctx{src: e.Ref, you: c.Owner, def: x.Def}, e.TS, e.Ref.I}
+				g.live = append(g.live, l)
+				if x.Mode == "Continuous" {
+					fresh = append(fresh, change{ts: l.ts, l: &l})
+				}
+			}
+		}
+	}
 	for _, id := range s.Field {
 		c := &g.ch[id]
 		if c.NoAbil {
@@ -431,6 +446,12 @@ func (g *Game) recompute() {
 			c.P, c.T = c.T, c.P
 		}
 	}
+}
+
+// offField reports whether a static ability says that it works in a zone other than the battlefield.
+func offField(x *Static, z Zone) bool {
+	in := x.P["EffectZone"]
+	return z != Battlefield && in != "" && in != "All" && zoneIn(in, z)
 }
 
 // perCard reports whether an amount is worked out anew for each card that an
