@@ -12411,3 +12411,114 @@ Nightscape Apprentice; me field Nightscape Apprentice + Hill Giant; do {R} > Hil
 Bring Low; foe field Craw Wurm; me hand Bring Low + Battlegrowth; do Battlegrowth > Craw; do Bring > Craw; foe grave Craw Wurm
 Bring Low; foe field Craw Wurm; do > Craw; Craw Wurm damage 3
 Storm Front; me field Storm Front; foe field Serra Angel + Hill Giant; cannot {G}{G} > Hill Giant; do {G}{G} > Serra; Serra Angel tapped
+Sentry of the Underworld; me field Sentry of the Underworld; me hand Murder; do {W}{B}; me life 17; do Murder > Sentry; me field Sentry of the Underworld
+Liquify; foe hand Divination; to foe main; rich; foe push Divination; wait; do Liquify > Divination; foe exile Divination
+Farmstead; me field Forest + Plains*2; do > Forest; to foe main; to main ~ Yes; me life 21
+Kamahl's Desire; me field Hill Giant; do > Hill Giant; Hill Giant is 3/3; Hill Giant has First Strike
+Kamahl's Desire; me field Hill Giant; me grave Shock*7; do > Hill Giant; Hill Giant is 6/3
+Coral Net; foe field Serra Angel + Hill Giant; cannot Coral > Hill Giant; do > Serra; to foe main ~ No; foe grave Serra Angel
+Coral Net; foe field Serra Angel; foe hand Shock; do > Serra; to foe main ~ Yes ~ Shock; foe field Serra Angel; foe grave Shock
+Shinen of Fury's Fire; me field Hill Giant; do {R} > Hill Giant; Hill Giant has Haste; me grave Shinen of Fury's Fire
+Quicksilver Geyser; foe field Hill Giant + Sol Ring + Forest; cannot Quicksilver > Forest; do > Hill Giant & Sol Ring; foe hand Hill Giant; foe hand Sol Ring
+Trench Wurm; me field Trench Wurm; foe field Darksteel Citadel + Thriving Grove + Forest; cannot {2}{R} > Forest; do {2}{R} > Thriving; foe grave Thriving Grove
+Shi'ar Soldier; me field Shi'ar Soldier + Hill Giant; do {U} > Hill Giant; me hand Hill Giant; to foe main; rich; wait; cannot {U}
+Shredding Winds; foe field Serra Angel + Hill Giant; cannot Shredding > Hill Giant; do > Serra; foe grave Serra Angel
+Scab-Clan Charger; me field Hill Giant; me hand Scab-Clan Charger; cannot {1}{G} > Hill Giant
+Locust Swarm; me field Locust Swarm; attack; rich; do ntap; Locust Swarm untapped; cannot ntap; can egenerate
+Rabid Elephant; me field Rabid Elephant; foe field Siege Mastodon; clash; foe grave Siege Mastodon
+Horrible Hordes; me field Horrible Hordes; foe field Jackal Pup; clash; foe grave Jackal Pup
+Triceraton Regenta; me field Triceraton Regenta + Hill Giant; me hand Repel the Darkness; do Repel > Hill Giant; attack ~ Hill Giant; Hill Giant untapped; foe life 18
+Luminesce; me hand Luminesce + Shock + Zap; do Luminesce; do Shock > Bob; foe life 20
+Stensia Innkeeper; foe field Forest; do ~ Forest; Forest tapped; to foe main; Forest tapped
+Returned Phalanx; me field Returned Phalanx; attack; foe life 20
+Returned Phalanx; me field Returned Phalanx; do {1}{U}; attack; foe life 17
+Tithebearer Giant; do; me hand 1; me life 19
+Mad Dog; me field Mad Dog; to end; to foe upkeep; me grave Mad Dog
+Mad Dog; me field Mad Dog; attack; to foe upkeep; me field Mad Dog
+Mad Dog; do; to end; to foe upkeep; me field Mad Dog
+Spiritual Focus; me field Spiritual Focus; me hand Shock*2; foe hand Unhinge; to foe main; rich; foe do Unhinge > Ann ~ Shock ~ Yes; me life 22; me hand 2
+Emberwilde Djinn; me field Emberwilde Djinn; to foe main ~ Yes; foe field Emberwilde Djinn
+Mesmeric Trance; me field Mesmeric Trance; me hand Shock; do {U} ~ Shock; me hand 1; me grave Shock
+Kavu Howler; me lib Bloodfire Kavu + Shock + Forest + Penumbra Kavu; do; me hand Bloodfire Kavu; me hand Penumbra Kavu; me lib 17
+Eternity Snare; foe field Hill Giant; me hand Eternity Snare + Repel the Darkness; do Repel > Hill Giant; do Eternity > Hill Giant; me hand 2; to foe main; Hill Giant tapped
+Champion's Victory; foe field Hill Giant; cannot Champion > Hill Giant
+Poison the Well; foe field Forest; do > Forest; foe grave Forest; foe life 18
+Gearsmith Guardian; me field Gearsmith Guardian; Gearsmith Guardian is 3/5
+Gearsmith Guardian; me field Gearsmith Guardian + Trygon Predator; Gearsmith Guardian is 5/5
+Defensive Maneuvers; me field Hill Giant + Grizzly Bears; do ~ Giant; Hill Giant is 3/7; Grizzly Bears is 2/2
+Meng Huo, Barbarian King; me field Meng Huo, Barbarian King + Grizzly Bears + Hill Giant; Grizzly Bears is 3/3; Hill Giant is 3/3
+Putrid Leech; me field Putrid Leech; do Pay 2; Putrid Leech is 4/4; me life 18; cannot Pay 2
+Headstone; foe grave Shock; do > Shock; foe exile Shock; to foe main; me hand 1
+Razorjaw Oni; me field Razorjaw Oni + Hill Giant; foe field Deepwood Ghoul; clash; foe life 13
+Harvest Mage; poor; me field Harvest Mage + Forest*2; me hand Shock; do {G} ~ Shock; me grave Shock; Harvest Mage tapped
+Dedicated Martyr; me field Dedicated Martyr; do {W}; me life 23; me grave Dedicated Martyr
+Silent-Chant Zubera; me field Silent-Chant Zubera + Dripping-Tongue Zubera; me hand Pyroclasm; do Pyroclasm; me life 24
+Soul Feast; do > Bob; foe life 16; me life 24
+Mind Peel; foe hand Shock; do > Yes > Bob; foe grave Shock; me hand Mind Peel
+Boris Devilboon; me field Boris Devilboon; do {2}; me tokens 1; Minor Demon is 1/1
+Daunting Defender; me field Daunting Defender; me hand Shock; do Shock > Daunting; Daunting Defender damage 1
+Ruthless Cullblade; me field Ruthless Cullblade; me hand Searing Flesh*2; Ruthless Cullblade is 2/1; do Searing > Bob; do Searing > Bob; Ruthless Cullblade is 4/2
+Revelsong Horn; me field Revelsong Horn + Hill Giant; do {1} > Hill Giant ~ Hill Giant; Hill Giant is 4/4; Hill Giant tapped
+Banishment Decree; foe field Hill Giant + Forest; cannot Banishment > Forest; do > Hill Giant; foe lib 16
+Keldon Arsonist; me field Keldon Arsonist + Forest*2; foe field Island; do {1} > Island ~ Forest ~ Forest; foe grave Island; me grave Forest 2
+Splintering Wind; me field Splintering Wind; foe field Hill Giant; do {2}{G} > Hill Giant; Hill Giant damage 1; me tokens 1; to foe main; to main ~ No; me tokens 0; me life 19
+Haunter of Nightveil; me field Haunter of Nightveil + Grizzly Bears; foe field Hill Giant; Hill Giant is 2/3; Grizzly Bears is 2/2
+Midnight Ritual; me grave Hill Giant*2; do > 2 > Hill Giant & Hill Giant; me tokens 2; Zombie Token is 2/2; me exile Hill Giant 2
+Warrior Angel; me field Warrior Angel; attack; foe life 17; me life 23
+Kitsune Diviner; me field Kitsune Diviner; foe field Blinking Spirit + Hill Giant; cannot {T} > Hill Giant; do {T} > Blinking; Blinking Spirit tapped
+Nephalia Moondrakes; me field Hill Giant; do ~ Hill Giant; Hill Giant has Flying
+Nephalia Moondrakes; me grave Nephalia Moondrakes; me field Hill Giant; do {4}{U}{U}; Hill Giant has Flying; me exile Nephalia Moondrakes
+Ritual of Steel; me field Hill Giant; do > Hill Giant; Hill Giant is 3/5; to foe main; me hand 1
+Zephyr Net; foe field Hill Giant; do > Hill Giant; Hill Giant has Defender; Hill Giant has Flying
+Pack Mastiff; me field Pack Mastiff*2 + Hill Giant; do {1}{R}; Pack Mastiff is 3/2; Hill Giant is 3/3
+Swell of Courage; me field Hill Giant + Grizzly Bears; do; Hill Giant is 5/5; Grizzly Bears is 4/4
+Swell of Courage; me field Hill Giant; me hand Swell of Courage; do {X} > 3 > Hill Giant; Hill Giant is 6/6
+Rubblebelt Runner; me field Rubblebelt Runner; foe field Hill Giant; clash; foe life 20
+Eternal Flame; me field Mountain*5; do > Bob; foe life 15; me life 17
+Insatiable Souleater; me field Insatiable Souleater; do Souleater; Insatiable Souleater has Trample
+Viashino Bladescout; me field Hill Giant; do ~ Hill Giant; Hill Giant has First Strike
+Steelclad Spirit; me field Steelclad Spirit; attack; foe life 20
+Steelclad Spirit; me field Steelclad Spirit; me hand Bad Moon; do Bad Moon; attack; foe life 17
+Nebelgast Intruder; foe field Hill Giant; do ~ Hill Giant; Hill Giant is 1/3
+Pegasus Refuge; me field Pegasus Refuge; me hand Shock; do {2} ~ Shock; me tokens 1; Pegasus Token is 1/1; Pegasus Token has Flying
+Wings of Hope; me field Hill Giant; do > Hill Giant; Hill Giant is 4/6; Hill Giant has Flying
+Song of Serenity; me field Song of Serenity + Hill Giant + Grizzly Bears; me hand Web; do Web > Hill Giant; attack; foe life 18
+Sacred Prey; me field Sacred Prey; foe field Wall of Stone; clash; me life 21
+Ingenious Thief; do ~ Bob; Ingenious Thief has Flying
+Intrepid Provisioner; me field Shield Mate; do ~ Shield; Shield Mate is 3/3; Intrepid Provisioner has Trample
+Watchful Giant; do; me tokens 1; Human Token is 1/1
+Airdrop Condor; me field Airdrop Condor + Goblin Commando; do {1}{R} > Bob ~ Goblin; foe life 18; me grave Goblin Commando
+Leyline Phantom; me field Leyline Phantom; attack; foe life 15; me hand Leyline Phantom
+Mtenda Herder; me field Mtenda Herder; foe field Jackal Pup; clash; foe grave Jackal Pup
+Stench of Decay; me field Hill Giant + Juggernaut; do; Hill Giant is 2/2; Juggernaut is 5/3
+Tanglewalker; me field Tanglewalker; foe field Darksteel Citadel + Wall of Stone; clash; foe life 18
+Orcish Bloodpainter; me field Orcish Bloodpainter + Hill Giant; do {T} > Bob ~ Hill Giant; foe life 19; me grave Hill Giant
+Hallowed Healer; me field Hallowed Healer; me hand Shock; do {T} > Ann; do Shock > Ann; me life 20
+Hallowed Healer; me field Hallowed Healer; me grave Forest*7; me hand Hammer of Bogardan; do 4 damage > Ann; do Hammer > Ann; me life 20
+Searing Flesh; do > Bob; foe life 13
+Ragamuffyn; me field Ragamuffyn + Forest; do {T}, ~ Forest; me hand 1; me grave Forest
+Ragamuffyn; me field Ragamuffyn + Forest; me hand Shock; cannot {T},
+Feral Instinct; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; to foe main; me hand 1
+Morgue Toad; poor; me field Morgue Toad; do Morgue; me pool UR; me grave Morgue Toad
+Floodchaser; foe field Forest; do; Floodchaser is 6/6; do {U} > Forest; Forest is Island; Floodchaser is 5/5
+Tropical Storm; foe field Serra Angel + Hill Giant; me field Trygon Predator; do > 3; Serra Angel damage 3; Hill Giant damage 0; me grave Trygon Predator
+Fog Elemental; me field Fog Elemental; attack; foe life 16; me grave Fog Elemental
+Horror of the Dim; me field Horror of the Dim; do {U}; Horror of the Dim has Hexproof
+TVA Bureaucrat; me field TVA Bureaucrat; foe field Wall of Stone; me hand Sol Ring; do Sol Ring; TVA Bureaucrat is 2/3; clash; foe life 18
+Mirror Wall; me field Mirror Wall; do {W}; attack; foe life 17
+Mirror Wall; me field Mirror Wall; attack; foe life 20
+Trigon of Thought; do; Trigon of Thought counters CHARGE 3; do {2}; me hand 1; Trigon of Thought counters CHARGE 2
+Trigon of Thought; me field Trigon of Thought; do {U}{U}; Trigon of Thought counters CHARGE 1
+Simplify; me field Bad Moon; foe field Ivory Mask; do; me grave Bad Moon; foe grave Ivory Mask
+Strafe; foe field Hill Giant + Centaur Courser; cannot Strafe > Hill Giant; do > Centaur; foe grave Centaur Courser
+Viscerid Drone; me field Viscerid Drone + Hill Giant + Swamp; foe field Craw Wurm + Juggernaut; cannot {T} > Juggernaut; do {T} > Craw ~ Hill Giant ~ Swamp; foe grave Craw Wurm; me grave Swamp
+Viscerid Drone; me field Viscerid Drone + Hill Giant + Snow-Covered Swamp; foe field Juggernaut; do Snow > Juggernaut ~ Hill Giant ~ Snow; foe grave Juggernaut
+Cantankerous Captain; me field Cantankerous Captain + Craw Wurm; to combat ~ Craw; Craw Wurm is 7/4; Craw Wurm has Menace
+Cantankerous Captain; me field Cantankerous Captain + Hill Giant; to combat ~ Hill Giant; Hill Giant is 4/3; Hill Giant lacks Menace
+Bloodthirsty Ogre; me field Bloodthirsty Ogre; do devotion; Bloodthirsty Ogre counters DEVOTION 1; to foe main; to main; cannot target
+Barbarian Bully; me field Barbarian Bully; me hand Forest; do iscard ~ No; Barbarian Bully is 4/4; me grave Forest; cannot iscard
+Barbarian Bully; me field Barbarian Bully; me hand Forest; do iscard ~ Yes; Barbarian Bully is 2/2
+Prickleboar; me field Prickleboar; Prickleboar is 5/3; Prickleboar has First Strike; to foe main; Prickleboar is 3/3
+Ohran Yeti; me field Ohran Yeti + Snow-Covered Forest*3 + Hill Giant; cannot {2} > Hill Giant; do {2} > Ohran; Ohran Yeti has First Strike
+Amugaba; me field Amugaba; me hand Shock; do {2}{U} ~ Shock; me hand Amugaba; me grave Shock
+Icatian Scout; me field Icatian Scout + Hill Giant; do {1} > Hill Giant; Hill Giant has First Strike
