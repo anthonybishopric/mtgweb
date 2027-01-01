@@ -228,6 +228,8 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		return flat(func(g *Game, rc *rctx) int {
 			return g.devotion(rc.you, colorNames[strings.ToLower(arg[7:])], Battlefield)
 		})
+	case arg == "Bloodthirst X": // whatever else the card calls X
+		return flat(func(g *Game, rc *rctx) int { return g.sumFoes(rc.you, g.hurt) })
 	case strings.HasPrefix(arg, "Bloodthirst "):
 		n.need(arg[12:])
 		return flat(func(g *Game, rc *rctx) int { return ternary(g.sumFoes(rc.you, g.hurt) > 0, g.amount(rc, arg[12:]), 0) })

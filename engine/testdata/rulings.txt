@@ -8204,3 +8204,100 @@ Ancient Stirrings; me lib Shock + Forest + Hill Giant; do ~ Forest; me hand Fore
 Battle of Hoover Dam; me hand Battle of Hoover Dam; me grave Grizzly Bears; do ~ NCR; to foe main ~ Grizzly; me field Grizzly Bears; Grizzly Bears counters FINALITY 1
 Battle of Hoover Dam; me field Hill Giant + Grizzly Bears; me hand Battle of Hoover Dam + Murder; do Battle ~ Legion; do Murder > Grizzly ~ Hill; Hill Giant is 5/5
 Redcap Gutter-Dweller; me lib Shock*3; do; me tokens 2; to foe main; to main ~ Yes ~ Rat; Redcap Gutter-Dweller is 4/4; me tokens 1; rich; do Shock > Bob; foe life 18
+Marit Lage's Slumber; me field Marit Lage's Slumber + Snow-Covered Forest*9; to foe main; to main; me tokens 1; me grave Marit Lage's Slumber
+Marit Lage's Slumber; me field Marit Lage's Slumber + Snow-Covered Forest*8; to foe main; to main; me tokens 0
+Kaza, Roil Chaser; poor; me field Kaza, Roil Chaser + Island; me hand Divination; cannot Divination; do {T}
+Kaza, Roil Chaser; poor; me field Kaza, Roil Chaser + Island*2; me hand Divination; do {T}; do Divination; me hand 2
+Biovisionary; me field Biovisionary*4; to end; me won
+Reality Scramble; me field Hill Giant; me lib Serra Angel + Shock*2; do > Hill; me field Serra Angel; me lib 18
+Reality Scramble; me grave Reality Scramble; me field Hill Giant; me hand Forest; me lib Serra Angel; do > Hill ~ Forest; me field Serra Angel; me grave Forest; me grave Reality Scramble
+Geist-Honored Monk; do; me tokens 2; Geist-Honored Monk is 3/3
+Drowned Secrets; me field Drowned Secrets; me hand Divination; do Divination ~ Bob; foe grave Darksteel Relic 2
+Wild Beastmaster; me field Wild Beastmaster + Hill Giant; me hand Giant Growth; do Giant Growth > Wild; attack; foe life 9
+Teneb, the Harvester; me field Teneb, the Harvester; foe grave Hill Giant; attack ~ Hill ~ Yes; foe life 14; me field Hill Giant
+Kiora, Sovereign of the Deep; me field Kiora, Sovereign of the Deep; me lib Divination + Forest; me hand Giant Octopus; do Giant ~ Divination; me field Giant Octopus; me hand 2
+Anje Falkenrath; me field Anje Falkenrath; me hand Fiery Temper + Shock; do {T} > Fiery ~ No; Anje Falkenrath untapped; me hand 2; do {T} > Shock; Anje Falkenrath tapped
+Worldslayer; me field Worldslayer + Hill Giant; foe field Forest; do Worldslayer > Hill; attack; me field Worldslayer; me grave Hill Giant; foe grave Forest
+Yahenni's Expertise; foe field Hill Giant; me hand Yahenni's Expertise + Divination; do Yahenni ~ Divination; foe grave Hill Giant; me hand 2
+Anchor to Reality; me field Hill Giant; me lib Bonesplitter; do ~ Bonesplitter; me field Bonesplitter; me grave Hill Giant
+Orcus, Prince of Undeath; foe field Hill Giant; do > 3 ~ gets; foe grave Hill Giant; me life 17
+Orcus, Prince of Undeath; me grave Elvish Mystic + Grizzly Bears; do > 3 ~ Return ~ Elvish ~ Grizzly; me field Elvish Mystic; me field Grizzly Bears; Grizzly Bears has Haste; me life 20
+The Creation of Avacyn; me field Forest; me lib Serra Angel; do ~ Serra; me exile Serra Angel; to foe main; to main; me life 15; to foe main; to main ~ Yes; me field Serra Angel
+Family's Favor; me field Family's Favor + Hill Giant; attack; Hill Giant counters SHIELD 0; me hand 1
+Vivien on the Hunt; me field Vivien on the Hunt + Hill Giant; me lib Serra Angel; do [+2] ~ Yes ~ Hill ~ Serra; me field Serra Angel; me grave Hill Giant
+Vivien on the Hunt; me field Vivien on the Hunt; me lib Serra Angel + Hill Giant + Shock*3; do [+1] ~ Serra ~ Hill; me hand 2; me grave Shock 3
+Slice from the Shadows; foe field Serra Angel; do > 4 > Serra; foe grave Serra Angel
+Indoraptor, the Perfect Hybrid; me hand Indoraptor, the Perfect Hybrid + Shock*2; do Shock > Bob; do Indoraptor; Indoraptor, the Perfect Hybrid is 5/3; do Shock > Indoraptor; foe life 13
+Plate Armor; poor; me field Plate Armor + Bonesplitter + Hill Giant + Plains*2; do Plate > Hill; Hill Giant is 6/6
+Book of Mazarbul; me field Forest; do; me tokens 1; to foe main; to main; Orc Army Token is 3/3; to foe main; to main; Orc Army Token is 4/3; Orc Army Token has Menace
+Insidious Will; me hand Insidious Will; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; push Insidious > new > Shock; pass ~ Yes ~ Bob; foe life 18
+Insidious Will; me hand Insidious Will; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; push Insidious > Copy > Shock; pass ~ Yes ~ Bob; foe life 18; me life 18
+Sigil of Valor; me field Sigil of Valor + Hill Giant + Kami of False Hope*2; do Sigil > Hill; Hill Giant is 3/3
+T-45 Power Armor; me field Hill Giant; do; do T-45 > Hill; Hill Giant is 6/6; attack; to foe main; to main ~ Yes ~ rample; Hill Giant untapped; Hill Giant has Trample
+Blink of an Eye; foe field Hill Giant; do > Yes > Hill; foe hand Hill Giant; me hand 1
+Narset, Enlightened Master; me field Narset, Enlightened Master; me lib Divination + Hill Giant + Forest + Shock; attack; to main2; me exile Forest
+Firja's Retribution; foe field Hill Giant; do; me tokens 1; to foe main; to main; do {T}: > Hill; foe grave Hill Giant; to foe main; to main; Angel Warrior Token has Double Strike
+Furious Rise; me field Furious Rise + Serra Angel; me lib Shock*3; to foe main; me exile Shock 1; to main; rich; do Shock > Bob; foe life 18
+Keruga, the Macrosage; me field Hill Giant + Serra Angel + Forest; do; me hand 2
+Here Comes a New Hero!; me field Hill Giant; do > 4 > Ann > Hill; me hand 4; me field Hill Giant 2
+Here Comes a New Hero!; me field Hill Giant; do > 3 > Ann; me hand 3; me field Hill Giant 1
+Their Number Is Legion; me grave Their Number Is Legion; do > 3; me tokens 3; me life 23; me exile Their Number Is Legion
+Gorbag of Minas Morgul; me field Gorbag of Minas Morgul; attack ~ Yes ~ raw; me hand 1; me grave Gorbag of Minas Morgul
+Waves of Aggression; me field Hill Giant; me hand Waves of Aggression; attack; foe life 17; to main2; rich; do Waves; Hill Giant untapped; to combat; attack; foe life 14
+Sigiled Sword of Valeron; me field Sigiled Sword of Valeron + Hill Giant; do Sigiled > Hill; Hill Giant is 5/3; Hill Giant is Knight; attack; me tokens 1; foe life 13
+Shadow of the Grave; me grave Divination; me hand Shadow of the Grave + Faithless Looting + Shock*2; do Faithless ~ Shock ~ Shock; do Shadow; me hand 4; me grave Divination
+Bill the Pony; do; me tokens 2; do acrifice > Bill; attack; me tokens 1
+Bill the Pony; me field Bill the Pony + Gingerbrute; do acrifice > Bill ~ Food; attack; foe life 16
+Finest Hour; me field Finest Hour + Hill Giant; attack; foe life 11
+Hunting Wilds; me lib Forest*2; do > No ~ Forest ~ Forest; me field Forest 2; Forest tapped
+Hunting Wilds; me lib Forest*2; do > Yes ~ Forest ~ Forest; Forest untapped; Forest is 3/3; attack; foe life 14
+Zilortha, Strength Incarnate; me field Zilortha, Strength Incarnate; me hand Lightning Bolt*2; do Lightning > Zilortha; do Lightning > Zilortha; me field Zilortha, Strength Incarnate; Zilortha, Strength Incarnate damage 6
+Titans' Vanguard; me field Ornithopter + Hill Giant; do; Ornithopter is 1/3; Titans' Vanguard is 5/5; Hill Giant is 3/3
+Quintorius, Field Historian; me field Quintorius, Field Historian; me grave Shock + Divination; me hand Regrowth; do Regrowth > Shock; me tokens 1; Spirit Token is 4/2
+Emissary Green; me field Emissary Green; attack ~ rofit; me tokens 4
+Emissary Green; me field Emissary Green; attack ~ ecurity; Emissary Green is 5/5; foe life 15
+Omega, Heartless Evolution; me field Wasteland*3; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 3; me life 23
+Dragonspark Reactor; me hand Dragonspark Reactor + Bonesplitter; foe field Grizzly Bears; do Dragonspark; do Bonesplitter; Dragonspark Reactor counters CHARGE 2; do {4} > Bob > Grizzly; foe life 18; foe grave Grizzly Bears
+Gideon, Ally of Zendikar; me field Gideon, Ally of Zendikar; do [+1]; Gideon, Ally of Zendikar is 5/5; attack; foe life 15
+Gideon, Ally of Zendikar; me field Gideon, Ally of Zendikar; do [0]; me tokens 1; Knight Ally Token is 2/2; to foe main; to main; do [−4]; Knight Ally Token is 3/3
+Sorcerous Squall; poor; me field Island*3; me grave Shock*6; foe lib Divination; do > Bob ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Divination; me hand 2; foe exile Divination; foe grave Darksteel Relic 8
+Hama Pashar, Ruin Seeker; me field Hama Pashar, Ruin Seeker; me hand Shortcut Seeker + Veteran Dungeoneer; do Veteran ~ Lost ~ Yes; me life 20
+Gretchen Titchwillow; me field Gretchen Titchwillow; me hand Forest; do {2}{G}{U} ~ Forest; me field Forest; me hand 1
+Eladamri, Lord of Leaves; me field Eladamri, Lord of Leaves + Elvish Mystic; me hand Shock; foe field Forest + Hill Giant; Elvish Mystic has Landwalk:Forest; do Shock > Eladamri; me grave Eladamri, Lord of Leaves; Elvish Mystic lacks Landwalk:Forest
+Strata Scythe; me field Forest*2 + Hill Giant; foe field Forest; me lib Forest; do ~ Forest; do Strata > Hill; Hill Giant is 6/6; me exile Forest
+Omarthis, Ghostfire Initiate; me field Ornithopter; me hand Omarthis, Ghostfire Initiate + Battlegrowth + Murder; do Omarthis > 2; do Battlegrowth > Ornithopter ~ Yes; Omarthis, Ghostfire Initiate is 3/3; do Murder > Omarthis; me lib 12
+Etherium-Horn Sorcerer; me field Etherium-Horn Sorcerer; me lib Divination; do {1}{U}{R}; do Etherium ~ Divination; me field Etherium-Horn Sorcerer; me hand 2
+God-Pharaoh's Gift; me field God-Pharaoh's Gift; me grave Serra Angel; to combat ~ Serra; me exile Serra Angel; me field Serra Angel; Serra Angel is Zombie; Serra Angel is black; Serra Angel has Haste; Serra Angel has Flying
+Ever-Watching Threshold; me field Ever-Watching Threshold; foe field Hill Giant*2; to foe main; attack; me hand 1; me life 14
+Bearded Axe; me field Bearded Axe + Bonesplitter + Hill Giant; do Bearded > Hill; Hill Giant is 5/5
+Fathom Fleet Swordjack; me field Fathom Fleet Swordjack + Bonesplitter*2; attack; foe life 14
+Fathom Fleet Swordjack; me grave Fathom Fleet Swordjack; do; me tokens 1; me exile Fathom Fleet Swordjack; attack; foe life 16; to foe main; me tokens 0
+Activated Sleeper; foe field Serra Angel; me hand Murder + Activated Sleeper; do Murder > Serra; do Activated ~ Yes ~ Serra; me field Activated Sleeper; Activated Sleeper is 4/4; Activated Sleeper is Phyrexian; Activated Sleeper has Flying
+Reaper King; me field Reaper King; foe field Hill Giant; me hand Scarecrone; do Scarecrone ~ Hill; foe grave Hill Giant; Scarecrone is 2/3
+Kaya, Intangible Slayer; me field Kaya, Intangible Slayer; do [+2]; foe life 17; me life 23
+Kaya, Intangible Slayer; me field Kaya, Intangible Slayer; foe field Serra Angel; do [0]; me hand 2; to foe main; to main; do [−3] > Serra; foe exile Serra Angel; me field Serra Angel; Serra Angel is 1/1; Serra Angel is Spirit; Serra Angel is Angel
+Essenceknit Scholar; me hand Essenceknit Scholar + Murder; do Essenceknit; me tokens 1; do Murder > Essenceknit; to foe main; me hand 0
+Essenceknit Scholar; me field Hill Giant; me hand Essenceknit Scholar + Murder; do Essenceknit; do Murder > Hill; to foe main; me hand 1
+Madame Null, Power Broker; me field Madame Null, Power Broker; me hand Hill Giant; do Hill ~ Yes; Hill Giant is 6/6; me life 17
+Havoc Festival; me field Havoc Festival; me hand Revitalize; do Revitalize; me life 20; to foe main; foe life 10; to main; me life 10
+Lattice Library; do > 3; me tokens 1; Fractal Token is 3/3; Lattice Library counters STUDY 3
+Slumbering Trudge; do > 1; Slumbering Trudge tapped; Slumbering Trudge counters STUN 2
+Slumbering Trudge; do > 3; Slumbering Trudge untapped; Slumbering Trudge counters STUN 0
+Slithermuse; me hand Slithermuse; foe hand Shock*3; do (evoke; me hand 3; me grave Slithermuse
+Sakashima's Will; foe field Hill Giant; do > control > Bob ~ Hill; me field Hill Giant
+Sakashima's Will; me field Serra Angel + Grizzly Bears; do > copy ~ Serra; me field Serra Angel 1; me field Grizzly Bears 1; Grizzly Bears is 4/4; Grizzly Bears has Flying
+Ranger of Eos; me lib Elvish Mystic*2; do ~ Elvish ~ Elvish; me hand Elvish Mystic 2
+Rushed Rebirth; me field Serra Angel; me lib Hill Giant; me hand Rushed Rebirth + Murder; do Rushed > Serra; do Murder > Serra ~ Hill; me field Hill Giant; Hill Giant tapped
+Geyser Drake; poor; me field Geyser Drake + Island*2; me hand Repulse; cannot Repulse; to foe main; wait; can Repulse
+Gilanra, Caller of Wirewood; poor; me field Gilanra, Caller of Wirewood + Forest*5; me hand Craw Wurm; do Craw; me field Craw Wurm; me hand 1
+Plagon, Lord of the Beach; me field Wall of Omens; do; me hand 2; do {WU} > Wall; Wall of Omens is 0/4
+Pawpatch Recruit; do > Yes; me tokens 1; me field Pawpatch Recruit 2
+Pawpatch Recruit; me field Pawpatch Recruit + Hill Giant; foe hand Shock; to foe main; rich; foe do Shock > Hill ~ Pawpatch; Pawpatch Recruit is 3/2
+Unite the Coalition; foe grave Divination; do > player draws > Ann > player draws > Ann > player draws > Ann > graveyard > Bob > damage > Bob; me hand 3; foe grave Divination 0; foe life 18
+Extinction Event; me field Serra Angel; foe field Hill Giant + Grizzly Bears; do ~ Even; me field Serra Angel; foe exile Hill Giant; foe exile Grizzly Bears
+Ballyrush Banneret; poor; me field Ballyrush Banneret + Plains; me hand Ballyrush Banneret; do Ballyrush; me field Ballyrush Banneret 2
+Siege Behemoth; me field Siege Behemoth + Hill Giant; foe field Wall of Omens; attack ~ Yes; foe life 10
+Haliya, Ascendant Cadet; me field Haliya, Ascendant Cadet; attack ~ Haliya; foe life 16; me hand 1
+Heroes' Hangout; me lib Shock + Divination; do > top ~ Divination; can Divination; me exile Shock
+Heroes' Hangout; me field Hill Giant + Grizzly Bears; do > first > Hill & Grizzly; Hill Giant is 4/3; Grizzly Bears has First Strike
+Fateful Showdown; me hand Fateful Showdown + Forest*3; do > Bob; foe life 17; me hand 3; me grave Forest 3
