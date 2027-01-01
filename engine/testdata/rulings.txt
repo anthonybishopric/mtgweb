@@ -12837,3 +12837,87 @@ Rubblebelt Rioters; me field Rubblebelt Rioters + Craw Wurm; attack; foe life 8
 Stay Hidden, Stay Silent; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped; to main; rich; do {4}{U}{U}; foe lib Hill Giant; me field Face-down creature 0
 King Harald's Revenge; me field Hill Giant*2; do > Hill; Hill Giant is 5/5; Hill Giant has Trample
 Dryad Sophisticate; me field Dryad Sophisticate; foe field Hill Giant + Wasteland; attack; foe life 18
+Exploratory Mission; me field Exploratory Mission; me hand Forest; me lib Shock + Swamp; do Forest; Exploratory Mission counters QUEST 1; me exile Shock; me exile Swamp; do Shock > Bob; foe life 18; cannot Swamp
+Gnottvold Slumbermound; me field Gnottvold Slumbermound; foe field Forest; do {3} > Forest; foe grave Forest; me tokens 1; Troll Warrior Token is 4/4
+Molten Note; me field Hill Giant; foe field Craw Wurm; do > 2 > Craw; foe grave Craw Wurm
+Etched Slith; me field Etched Slith; foe field Gilded Lotus; attack; Etched Slith is 2/2; foe life 19
+Conjured Currency; me field Conjured Currency; foe field Hill Giant; to foe main; to main ~ Hill ~ Yes; me field Hill Giant; foe field Conjured Currency
+Kav Landseeker; do; me tokens 1; to end; me tokens 1; to foe main; to main; me tokens 1; to end; me tokens 0
+Renegade Wheelsmith; me field Renegade Wheelsmith; foe field Hill Giant; attack ~ Hill; foe life 17
+Live Long and Prosper; me hand Live Long and Prosper + Shock*3; do; me life 40; me hand 6; to end
+Conflagrate; foe field Grizzly Bears; do > 3 > Grizzly & Bob > 2; foe grave Grizzly Bears; foe life 19
+Conflagrate; me grave Conflagrate; me hand Forest*4; do > 4 > Bob; foe life 16; me exile Conflagrate
+Planar Birth; me grave Forest + Wasteland; foe grave Swamp; do; me field Forest; foe field Swamp; Forest tapped; me grave Wasteland
+Yasova Dragonclaw; me field Yasova Dragonclaw + Island*3; foe field Hill Giant; to combat ~ Hill ~ Yes; me field Hill Giant
+Driver of the Dead; me field Driver of the Dead; me grave Soul Warden; me hand Murder; do Murder > Driver ~ Soul; me field Soul Warden
+Ink-Treader Nephilim; me field Ink-Treader Nephilim + Hill Giant; foe field Craw Wurm; me hand Burst of Strength; do Burst > Ink; Ink-Treader Nephilim is 4/4; Hill Giant is 4/4; Craw Wurm is 7/5
+Ink-Treader Nephilim; me field Ink-Treader Nephilim + Hill Giant; me hand Burst of Strength; do Burst > Hill; Ink-Treader Nephilim is 3/3
+Stronghold Arena; do > Yes > Yes; me life 26
+Stronghold Arena; me field Stronghold Arena + Hill Giant; me lib Shock; attack ~ Yes; me hand Shock; me life 19
+Council Guardian; me hand Council Guardian + Shock; do ~ red; cannot Shock > Council
+Aphemia, the Cacophony; me field Aphemia, the Cacophony; me grave Glorious Anthem; to end ~ Yes ~ Glorious; me tokens 1; me exile Glorious Anthem
+Deep Freeze; foe field Serra Angel; do > Serra; Serra Angel is 0/4; Serra Angel has Defender; Serra Angel lacks Flying; Serra Angel is Wall; Serra Angel is white; Serra Angel is blue
+Blitz of the Thunder-Raptor; me grave Shock*3; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Serpentine Curve; me grave Shock*2; do; Fractal Token is 3/3
+Coerced to Kill; foe field Craw Wurm; do > Craw; me field Craw Wurm; Craw Wurm is 1/1; Craw Wurm has Deathtouch; Craw Wurm is Assassin; Craw Wurm is Wurm
+Zoetic Glyph; me field Bonesplitter; me hand Zoetic Glyph + Naturalize; do Zoetic > Bonesplitter; Bonesplitter is 5/4
+Zoetic Glyph; me field Bonesplitter; me hand Zoetic Glyph + Naturalize; me lib Grizzly Bears; do Zoetic > Bonesplitter; Bonesplitter is Golem; do Naturalize > Zoetic ~ Grizzly; me field Grizzly Bears
+Sengir Vampire; me field Sengir Vampire; foe field Hill Giant; me hand Shock; to foe main; clash; foe grave Hill Giant; Sengir Vampire is 5/5
+Gravewaker; me field Gravewaker; me grave Hill Giant; do {5}{B}{B} > Hill; me field Hill Giant; Hill Giant tapped
+Bonds of Faith; me field Elite Vanguard; do > Elite; Elite Vanguard is 4/3; attack; foe life 16
+Bonds of Faith; foe field Hill Giant; do > Hill; Hill Giant is 3/3; to foe main; attack; me life 20
+Devoted Caretaker; me field Devoted Caretaker + Hill Giant; me hand Shock; do {W} > Hill; cannot Shock > Hill
+Meanders Guide; me field Meanders Guide; me hand Merfolk Looter; me grave Soul Warden; do Merfolk; attack ~ Merfolk ~ Soul; me field Soul Warden; foe life 17
+Goblin Caves; me field Mountain + Goblin Piker; do > Mountain; Goblin Piker is 2/3
+Haktos the Unscarred; me field Haktos the Unscarred; Haktos the Unscarred is 6/1
+Bilbo, Unexpected Adventurer; me field Bilbo, Unexpected Adventurer; foe field Hill Giant; me grave Soul Warden; attack ~ Soul; foe life 18; me field Soul Warden
+Joyful Stormsculptor; me hand Joyful Stormsculptor + Vote Out; foe field Hill Giant; do Joyful; me tokens 2; do Vote > Hill; foe life 19
+Kinsbaile Borderguard; me field Kinsbaile Balloonist*2; me hand Kinsbaile Borderguard + Murder; do Kinsbaile; Kinsbaile Borderguard is 3/3; do Murder > Borderguard; me tokens 2
+Aura Finesse; me field Hill Giant + Soul Warden; me hand Divine Favor + Aura Finesse; do Divine > Hill; do Aura > Divine > Soul; Soul Warden is 2/4; Hill Giant is 3/3; me hand 1
+Kaho, Minamo Historian; me lib Shock*2; do ~ Shock ~ Shock; me exile Shock 2; to foe main; to main; rich; do {X} ~ 1 ~ Shock ~ Bob; foe life 18
+Ohabi Caleria; me field Ohabi Caleria; attack; Ohabi Caleria tapped; to foe main; Ohabi Caleria untapped
+Agrus Kos, Wojek Veteran; me field Agrus Kos, Wojek Veteran + Hill Giant + Soul Warden; attack; Agrus Kos, Wojek Veteran is 5/5; Hill Giant is 5/3; Soul Warden is 1/3; foe life 9
+Dream Tides; me field Dream Tides + Hill Giant; attack; to foe main; to main; Hill Giant tapped
+Dream Tides; me field Dream Tides + Hill Giant + Forest*2; attack; to foe main; to main ~ Hill ~ Yes; Hill Giant untapped
+Crush Dissent; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill ~ No; foe grave Hill Giant; me tokens 1
+Jefferies Tube; me field Jefferies Tube + Gilded Lotus; do {2} > Gilded; Gilded Lotus counters CHARGE 2
+Jefferies Tube; me field Jefferies Tube; me hand Forest; do {4} ~ Forest ~ Yes; me field Forest; Forest tapped; me hand 1
+Endrider Spikespitter; do; me field Endrider Spikespitter
+Outlaws' Fury; me field Hill Giant; me lib Shock; do; Hill Giant is 5/3; me exile Shock 0
+Outlaws' Fury; me field Nimrodel Watcher + Changeling Outcast; me lib Shock; do; Changeling Outcast is 3/1; me exile Shock; do Shock > Bob; foe life 18
+Murder of Crows; me field Murder of Crows + Hill Giant; me hand Murder + Forest; do Murder > Hill ~ Yes ~ Forest; me grave Forest; me hand 1
+Conch Horn; me field Conch Horn; me lib Shock + Forest; me hand Ponder; do {1} ~ Ponder; me hand 2; me lib Ponder; me lib 16
+Captain Rex Nebula; me field Captain Rex Nebula + Gilded Lotus; to combat ~ Gilded; Gilded Lotus is Vehicle
+Tokka & Rahzar, Terrible Twos; me field Ornithopter
+Sanguine Statuette; me hand Sanguine Statuette + Forest; do; me tokens 1; do Blood ~ Forest ~ Yes; Sanguine Statuette is 3/3; attack; foe life 17
+Dan Lewis; me field Dan Lewis + Gilded Lotus + Hill Giant; do Gilded Lotus: Equip > Hill; Hill Giant is 4/3; Gilded Lotus is Equipment
+Rhizome Lurcher; me grave Hill Giant*2 + Shock; do; Rhizome Lurcher is 4/4
+Goblin Cannon; me field Goblin Cannon; do {2} > Bob; foe life 19; me grave Goblin Cannon
+Zombie Ogre; me field Zombie Ogre + Hill Giant; me hand Murder; do Murder > Hill; to end; me field Zombie Ogre
+Squelching Leeches; me field Swamp*3; do; Squelching Leeches is 3/3
+Leering Emblem; me field Leering Emblem + Hill Giant; me hand Shock; do Leering Emblem: Equip > Hill; do Shock > Bob; Hill Giant is 5/5
+Flight-Deck Coordinator; me field Flight-Deck Coordinator + Hill Giant; attack; to end; me life 22
+Flight-Deck Coordinator; me field Flight-Deck Coordinator; attack; to end; me life 20
+Cmdr. Troi, Outgoing Empath; me field Cmdr. Troi, Outgoing Empath; to foe upkeep; to foe main; wait; do {T} > Bob; me hand 1
+Skyship Weatherlight; me lib Hill Giant + Bonesplitter; do ~ Hill ~ Bonesplitter; me exile Hill Giant; do {4}; me hand 1
+Grave Birthing; foe grave Shock; do > Bob; foe exile Shock; me tokens 1; me hand 1
+Fairgrounds Warden; foe field Craw Wurm; me hand Fairgrounds Warden + Murder; do Fairgrounds ~ Craw; foe exile Craw Wurm; do Murder > Fairgrounds; foe field Craw Wurm
+Mind Drain; foe hand Shock*3; do > Bob; foe hand 1; foe grave Shock 2; foe grave Darksteel Relic; foe life 19; me life 21
+Dungeon Geists; foe field Hill Giant; me hand Dungeon Geists + Murder; do Dungeon ~ Hill; to foe main; Hill Giant tapped; to main; to foe main; Hill Giant tapped; to main; rich; do Murder > Dungeon; to foe main; Hill Giant untapped
+Kindled Fury; me field Hill Giant; do > Hill; Hill Giant is 4/3; Hill Giant has First Strike
+Glassdust Hulk; me field Glassdust Hulk; me hand Ornithopter; foe field Craw Wurm; do Ornithopter; Glassdust Hulk is 4/5; attack; foe life 16
+Cherished Hatchling; me field Cherished Hatchling; me hand Murder + Ravenous Daggertooth; foe field Grizzly Bears; do Murder > Cherished; do Ravenous ~ Grizzly ~ Yes; foe grave Grizzly Bears; me life 22
+Oracle of Bones; me hand Oracle of Bones + Shock; do ~ No ~ Shock ~ Bob; foe life 18; Oracle of Bones is 3/1
+Oracle of Bones; me hand Oracle of Bones + Shock; do ~ Yes; Oracle of Bones is 5/3; me hand Shock
+Riddle of Lightning; me lib Craw Wurm; do > Bob; foe life 14
+Temporary Lockdown; foe field Grizzly Bears + Hill Giant; me field Bonesplitter + Forest; me hand Temporary Lockdown + Naturalize; do Temporary; foe exile Grizzly Bears; me exile Bonesplitter; foe field Hill Giant; me field Forest; do Naturalize > Temporary; foe field Grizzly Bears
+Sporogenesis; me field Sporogenesis + Hill Giant; me hand Murder; to foe main; to main ~ Hill ~ Yes; Hill Giant counters FUNGUS 1; rich; do Murder > Hill; me tokens 1
+Magus of the Library; me field Magus of the Library; me hand Shock*7; do Draw; me hand 8
+Magus of the Library; me field Magus of the Library; me hand Shock*6; cannot Draw
+Agadeem Occultist; me field Agadeem Occultist; foe grave Soul Warden; do {T} > Soul; me field Soul Warden
+Dr. McCoy, Surly Surgeon; me field Hill Giant; me hand Dr. McCoy, Surly Surgeon + Murder; do Dr ~ Hill; Hill Giant is 4/4; do Murder > Hill; me field Hill Giant; Hill Giant is 3/3
+Gideon's Phalanx; me grave Shock*2; do; me tokens 4; Knight Token has Indestructible; Knight Token has Vigilance
+Gideon's Phalanx; me grave Shock; do; me tokens 4; Knight Token lacks Indestructible
+Liberated Livestock; me field Liberated Livestock; me hand Murder + Divine Favor; do Murder > Liberated ~ Divine; me tokens 3; me field Divine Favor; me life 23
+Klothys's Design; me field Grizzly Bears + Llanowar Elves; do; Grizzly Bears is 4/4; Llanowar Elves is 3/3
+Meandering Towershell; me field Meandering Towershell; attack; foe life 20; me exile Meandering Towershell; to foe main; to main; attack; me field Meandering Towershell; foe life 15

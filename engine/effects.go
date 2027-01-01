@@ -369,7 +369,9 @@ func init() {
 		if a.P.is("RememberNumber") {
 			l.Item.X = g.notes(rc.src).Vars["RememberedNumber"]
 		}
-		if a.P.is("NextTurn") {
+		if a.P.has("DelayedTriggerDefinedPlayer") { // "on that player's next turn", whatever else it says
+			l.Turn, l.Until = l.Turn+1, "perm"
+		} else if a.P.is("NextTurn") {
 			l.Turn++
 		}
 		if a.P["Mode"] == "ChangesZone" && a.P["RememberObjects"] == "Targeted" && a.P["Destination"] == "Battlefield" {
