@@ -13172,3 +13172,80 @@ Blood Operative; me lib Blood Operative + Shock; me hand Consuming Ashes; foe fi
 Social Snub; me field Soul Warden*2; foe field Hill Giant*3; do ~ Yes; foe grave Hill Giant 2; foe life 18; me life 22; me grave Soul Warden 2
 Social Snub; foe field Hill Giant*3; do; foe grave Hill Giant 1; foe life 19
 Izzet Guildmage; me field Izzet Guildmage; me hand Shock; push Shock > Bob; do {2}{U} > Shock ~ Bob; to end; foe life 16
+Ebony Charm; do > loses > Bob; foe life 19; me life 21
+Ebony Charm; foe grave Shock + Murder + Forest; do > Exile > Shock > Murder; foe exile Shock; foe exile Murder; foe grave Forest
+Ebony Charm; me field Hill Giant; do > fear > Hill; Hill Giant has Fear
+Karma; me field Karma + Swamp; foe field Swamp*3; to foe main; foe life 17; to main; me life 19
+Goldnight Redeemer; me field Hill Giant*2; do; me life 24
+Celestial Judgment; me field Craw Wurm; foe field Siege Mastodon*2 + Hill Giant; do ~ Siege; me field Craw Wurm; foe field Siege Mastodon 1; foe grave Hill Giant
+Ghost Council of Orzhova; me field Ghost Council of Orzhova + Soul Warden; do {1} ~ Soul; me exile Ghost Council of Orzhova; to end ~ Bob; me field Ghost Council of Orzhova; foe life 19; me life 21
+Trostani's Judgment; foe field Hill Giant; me hand Trostani's Judgment + Raise the Alarm; do Raise; do Trostani's > Hill ~ Soldier; foe exile Hill Giant; me tokens 3
+Tendril of the Mycotyrant; me field Tendril of the Mycotyrant + Forest; do {5}{G}{G} > Forest; Forest is 7/7; Forest is Fungus; Forest has Haste; Forest is Land
+Dryad Militant; me field Dryad Militant; me hand Shock; foe hand Shock; do Shock > Bob; me exile Shock; foe do Shock > Ann; foe exile Shock
+Invocation of Saint Traft; me field Hill Giant; do > Hill; attack; foe life 13; me tokens 0
+Mindlock Orb; me field Mindlock Orb; me lib Forest; me hand Lay of the Land; do Lay; me hand 0
+Steel Sabotage; foe field Bonesplitter; do > Return > Bonesplitter; foe hand Bonesplitter
+Steel Sabotage; foe hand Bonesplitter; to foe upkeep; to foe main; rich; foe push Bonesplitter; wait; do > Counter > Bonesplitter; foe grave Bonesplitter
+Riptide Chimera; me field Riptide Chimera + Absolute Grace; to foe main; to main ~ Absolute; me hand Absolute Grace; me field Riptide Chimera
+Riptide Chimera; me field Riptide Chimera; to foe main; to main; me hand Riptide Chimera
+Inscribed Tablet; me field Inscribed Tablet; me lib Forest; do {1} ~ Forest; me hand 1; me hand Forest
+Inscribed Tablet; me field Inscribed Tablet; do {1}; me hand 1; me lib 14
+Nita, Forum Conciliator; me field Nita, Forum Conciliator + Soul Warden; foe grave Shock; do {2} > Shock ~ Soul; me grave Soul Warden; do Shock > Bob; foe life 18; foe exile Shock; Nita, Forum Conciliator is 3/4
+Sumala Rumblers; me field Sumala Rumblers + Soul Warden; Sumala Rumblers is 2/4
+Sentinel's Mark; me field Hill Giant; do > Hill; Hill Giant is 4/5; Hill Giant has Vigilance; Hill Giant has Lifelink
+Sentinel's Mark; me field Hill Giant; to foe main; wait; rich; do > Hill; Hill Giant is 4/5; Hill Giant lacks Lifelink
+Warchanter Skald; me field Warchanter Skald + Bonesplitter; do Equip > Warchanter; attack; me tokens 1
+Warchanter Skald; me field Warchanter Skald; attack; me tokens 0
+Brightflame; foe field Hill Giant*2 + Grizzly Bears; do > 3 > Hill; foe grave Hill Giant 2; foe field Grizzly Bears; me life 26
+Quiet Contemplation; me field Quiet Contemplation; me hand Shock; foe field Hill Giant; do Shock > Bob ~ Yes ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Morkrut Necropod; me field Morkrut Necropod + Forest; attack; me grave Forest; foe life 13
+Morkrut Necropod; me field Morkrut Necropod; attack; foe life 13
+Shard Convergence; me lib Plains + Island + Mountain; do ~ Plains ~ Island ~ Mountain; me hand 3; me lib 15
+Dust Corona; me field Hill Giant; foe field Wind Drake; do > Hill; clash; foe life 15
+Orcish Artillery; me field Orcish Artillery; do {T} > Bob; foe life 18; me life 17
+Merciless Resolve; me field Forest; do ~ Forest; me grave Forest; me hand 2
+Merciless Resolve; cannot Merciless Resolve
+Servant of Tymaret; me field Servant of Tymaret; attack; to foe main; to main; foe life 18; me life 21
+Zalto, Fire Giant Duke; me field Zalto, Fire Giant Duke; me hand Shock; do Shock > Zalto ~ Lost ~ Cave; Zalto, Fire Giant Duke damage 2
+Jiang Yanggu, Alone; me field Jiang Yanggu, Alone; me hand Forest; attack ~ Forest; Jiang Yanggu, Alone is 5/5; foe life 15; me hand 1; me grave Forest
+Claustrophobia; foe field Hill Giant; do > Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Golden Urn; me field Golden Urn; to foe main; to main ~ Yes; Golden Urn counters CHARGE 1; do {T}; me life 21
+Boggart Brute; me field Boggart Brute; foe field Craw Wurm; attack; foe life 17
+Yathan Roadwatcher; me lib Soul Warden; do ~ Soul; me field Soul Warden; me grave Darksteel Relic 3
+Foul Renewal; me grave Siege Mastodon; foe field Siege Mastodon + Hill Giant; do > Siege > Hill; me hand Siege Mastodon; foe grave Hill Giant
+Lyzolda, the Blood Witch; me field Lyzolda, the Blood Witch + Hill Giant + Walking Corpse; do {2} > Bob ~ Hill; foe life 18; me hand 0; do {2} > Bob ~ Walking; foe life 18; me hand 1
+Strength in Numbers; me field Hill Giant; do > Hill; Hill Giant is 3/3; Hill Giant has Trample
+Imperial Hellkite; me lib Shivan Dragon; do (face; do Turn ~ Yes ~ Shivan; me hand Shivan Dragon; Imperial Hellkite is 6/6
+Trapped in the Tower; foe field Hill Giant; do > Hill; to foe main; attack; me life 20
+In the Web of War; me field In the Web of War; me hand Hill Giant; do Hill; Hill Giant is 5/3; attack; foe life 15
+Gyrus, Waker of Corpses; me grave Hill Giant; do > 2; Gyrus, Waker of Corpses is 5/5; to foe main; to main; attack ~ Yes ~ Hill; foe life 12; me exile Hill Giant; me tokens 0
+Ajani's Influence; me field Hill Giant; me lib Soul Warden; do > Hill ~ Soul; Hill Giant is 5/5; me hand Soul Warden; me lib 15
+Primalcrux; me field Grizzly Bears; do; Primalcrux is 7/7
+Stormwild Capridor; me field Stormwild Capridor; me hand Shock; do Shock > Stormwild; Stormwild Capridor is 3/5; Stormwild Capridor damage 0
+Path to the World Tree; me lib Forest; foe field Grizzly Bears; do ~ Forest; me hand Forest; do {2} > Bob > Grizzly; me life 22; foe life 18; foe grave Grizzly Bears; me tokens 1; me hand 3
+Your Fate Ends Here; foe field Hill Giant; me lib Shock; do > Hill ~ Shock; foe grave Hill Giant; me grave Shock
+Your Fate Ends Here; foe field Grizzly Bears; cannot Your
+Crush the Weak; foe field Grizzly Bears + Hill Giant; do; foe exile Grizzly Bears; Hill Giant damage 2
+Crush the Weak; me hand Crush the Weak + Shock; foe field Hill Giant; do Crush the Weak; do Shock > Hill; foe exile Hill Giant
+Kotose, the Silent Spider; foe grave Shock; foe hand Shock; foe lib Shock; do ~ Shock ~ Shock ~ Shock; foe exile Shock 3; do Shock > Bob; foe life 18; cannot Shock
+Withercrown; foe field Hill Giant; do > Hill; Hill Giant is 0/3; to foe main ~ No; foe life 19; foe field Hill Giant
+Circle of Protection: White; me field Circle of Protection: White; foe field Elite Vanguard; to foe upkeep; to foe main; rich; wait; do {1} ~ Elite; attack; me life 20
+Arcane Artisan; me field Arcane Artisan; me hand Hill Giant + Murder; do {2}{U} > Ann ~ Hill; me exile Hill Giant; me tokens 1; Hill Giant is 3/3; do Murder > Arcane; to end; me tokens 0
+Magus of the Balance; me field Magus of the Balance + Forest*3; foe field Forest + Hill Giant; foe hand Shock*2; do {4}{W}; me field Forest 1; foe grave Hill Giant; foe hand 0
+Grim Draugr; poor; me field Grim Draugr + Snow-Covered Swamp*2; do {1}{S}; Grim Draugr is 4/2; Grim Draugr has Menace
+Grim Draugr; poor; me field Grim Draugr + Swamp*2; cannot {1}{S}
+Gideon's Company; me field Gideon's Company; me hand Chaplain's Blessing; do Chaplain's; Gideon's Company is 5/5
+Gideon's Company; me field Gideon's Company + Gideon Jura; do {3}{W} > Gideon Jura; Gideon Jura counters LOYALTY 7
+Wary Farmer; me field Wary Farmer; me hand Soul Warden; me lib Shock; do Soul; to end ~ Shock; me grave Shock
+Liliana's Indignation; me lib Hill Giant*2; do > 2 > Bob; foe life 16; me grave Hill Giant 2
+Fear of Abduction; me field Soul Warden; foe field Hill Giant; me hand Fear of Abduction + Murder; do Fear ~ Soul ~ Hill; foe exile Hill Giant; me exile Soul Warden; do Murder > Fear; foe hand Hill Giant; me hand Soul Warden
+Avacyn's Collar; me field Avacyn's Collar + Elite Vanguard + Hill Giant; me hand Murder; do Equip > Elite; Elite Vanguard is 3/1; do Murder > Elite; me tokens 1
+Avacyn's Collar; me field Avacyn's Collar + Hill Giant; me hand Murder; do Equip > Hill; do Murder > Hill; me tokens 0
+Rain of Thorns; foe field Bonesplitter + Absolute Grace + Forest; do > artifact & enchantment & land > Bonesplitter > Absolute > Forest; foe field 0
+Nightmare's Thirst; foe field Hill Giant; me hand Nightmare's Thirst + Chaplain's Blessing; do Chaplain's; do Nightmare's > Hill; foe grave Hill Giant; me life 26
+Nightmare's Thirst; foe field Hill Giant; do > Hill; Hill Giant is 2/2
+Boon of Erebos; me field Hill Giant; me hand Boon of Erebos + Murder; do Boon > Hill; Hill Giant is 5/3; me life 18; do Murder > Hill; me field Hill Giant
+Neurok Commando; me field Neurok Commando; me hand Murder; cannot Murder > Neurok; attack ~ Yes; me hand 2
+Futurist Operative; me field Futurist Operative; foe field Hill Giant; clash; Futurist Operative is 1/1; Futurist Operative is Human; do {2}{U}; Futurist Operative is 3/4; foe life 19
+Glacial Grasp; foe field Hill Giant; do > Hill; Hill Giant tapped; foe grave Darksteel Relic 2; me hand 1; to foe main; Hill Giant tapped
+Archery Training; me field Hill Giant; do > Hill; to foe main; to main ~ Yes; Archery Training counters ARROW 1
