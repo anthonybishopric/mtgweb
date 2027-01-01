@@ -15138,3 +15138,94 @@ Nightcreep; me field Hill Giant + Forest; do; Hill Giant is black; Forest is Swa
 Phantom Nishoba; me hand Phantom Nishoba + Unstable Footing + Shock*2; do Phantom; do Shock > Phantom; Phantom Nishoba is 6/6; Phantom Nishoba damage 0; do Unstable > No; do Shock > Phantom; Phantom Nishoba is 5/5; Phantom Nishoba damage 2
 Phantom Centaur; me hand Phantom Centaur + Unstable Footing + Shock; do Phantom; Phantom Centaur is 5/3; do Unstable > No; do Shock > Phantom; me grave Phantom Centaur
 Probe; do > No; me hand 1
+Crumbling Colossus; me field Crumbling Colossus; attack; foe life 13; me grave Crumbling Colossus
+Outwit; me hand Outwit + Shock*2; foe field Hill Giant; push Shock > Bob; do Outwit > Shock; foe life 20; me grave Shock
+Outwit; me hand Outwit + Shock*2; foe field Hill Giant; push Shock > Hill; cannot Outwit > Shock
+Blaze of Glory; cannot Blaze
+Booby Trap; do ~ Darksteel; to foe main; foe life 10; me grave Booby Trap
+Memory Crystal; poor; me field Memory Crystal + Island*5; me hand Whispers of the Muse; do Whispers > Yes; me hand 2; me hand Whispers of the Muse
+Deadly Visit; foe field Darksteel Myr; me lib Shock + Forest; do > Darksteel ~ Shock ~ Forest; foe field Darksteel Myr
+Deadly Visit; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Unrooted Ancestor; me field Unrooted Ancestor + Hill Giant; me hand Murder; do {1} ~ Hill; Unrooted Ancestor tapped; do Murder > Unrooted; me field Unrooted Ancestor; me grave Hill Giant
+Great Sable Stag; me field Great Sable Stag; me hand Murder + Unsummon + Shock; cannot Murder > Great; cannot Unsummon > Great; can Shock > Great
+Arashin Sovereign; me field Arashin Sovereign; me hand Murder; do Murder > Arashin ~ op; me grave Arashin Sovereign 0; me lib 16
+Urza's Chalice; me field Urza's Chalice; me hand Ornithopter + Shock; do Ornithopter ~ Yes; me life 21; do Shock > Bob; me life 21
+Devout Decree; foe field Hill Giant + Grizzly Bears; cannot Devout > Grizzly; do > Hill; foe exile Hill Giant
+Proft, Sinister Mastermind; me grave Shock*6; cannot Proft
+Proft, Sinister Mastermind; me grave Shock*7; do Proft; me field Proft, Sinister Mastermind
+Proft, Sinister Mastermind; foe field Grizzly Bears; do {B} > Grizzly; foe life 20; foe field Grizzly Bears; Grizzly Bears is -1/1
+Living Lectern; me field Living Lectern + Hill Giant; do {1} > Hill; me hand 1; Hill Giant is 4/4; me tokens 1
+Living Lectern; me field Living Lectern; do {1}; me hand 1; me tokens 0
+Hixus, Prison Warden; me hand Hixus, Prison Warden + Murder; foe field Hill Giant; to foe main; wait; rich; do Hixus; attack; me life 17; foe exile Hill Giant; wait; rich; do Murder > Hixus; foe field Hill Giant
+Moonring Mirror; me field Moonring Mirror; me hand Divination; me lib Forest + Shock + Swamp + Island; do Divination; me hand 2; me lib 15
+Sparkmage's Gambit; foe field Hill Giant + Grizzly Bears; do > Hill & Grizzly; Hill Giant damage 1; Grizzly Bears damage 1
+Worldly Counsel; me field Forest + Island; me lib Shock + Murder; do ~ Murder; me hand Murder; me lib 16
+Survey the Wreckage; foe field Forest; do > Forest; foe grave Forest; me tokens 1
+Tawnos's Tinkering; me field Gilded Lotus; do > Gilded; Gilded Lotus is 2/2; Gilded Lotus is Artifact
+Tawnos's Tinkering; me field Hill Giant; do > Hill; Hill Giant is 5/5
+Innocent Bystander; me field Innocent Bystander; me hand Lightning Bolt; do Lightning > Innocent; me tokens 1
+Innocent Bystander; me field Innocent Bystander + Glorious Anthem; me hand Shock; do Shock > Innocent; me tokens 0
+Crypt Lurker; me field Soul Warden; do ~ Yes ~ acrifice ~ Soul; me grave Soul Warden; me hand 1
+Lich's Caress; foe field Hill Giant; do > Hill; foe grave Hill Giant; me life 23
+Davriel's Shadowfugue; foe hand Shock; do > Bob; foe hand 0; foe life 18
+Emergency Medical Hologram; me field Hill Giant; do ~ Hill; Hill Giant is 4/4; me life 21
+Black Oak of Odunos; me field Black Oak of Odunos + Hill Giant; do {B} ~ Hill; Black Oak of Odunos is 1/6; Hill Giant tapped
+Sultai Flayer; me field Sultai Flayer + Siege Mastodon + Hill Giant; me hand Murder*3; do Murder > Siege; me life 24; do Murder > Hill; me life 24; do Murder > Sultai; me life 28
+Rootwise Survivor; me field Rootwise Survivor + Forest; attack ~ Forest; Forest is 3/3; Forest has Haste; foe life 17
+The Bloodsky Massacre; do; me tokens 1; to foe main; to main; attack; foe life 18; me hand 2; me life 19
+Mask of the Mimic; me field Hill Giant + Soul Warden; me lib Hill Giant; do > Hill ~ Soul ~ Hill; me field Hill Giant 2; me grave Soul Warden
+Carefree Swinemaster; me field Carefree Swinemaster; attack ~ Yes; me tokens 1; foe life 17
+Thopter Arrest; foe field Hill Giant; me hand Thopter Arrest + Disenchant; do Thopter ~ Hill; foe exile Hill Giant; do Disenchant > Thopter; foe field Hill Giant
+Dragon Grip; me field Hill Giant; do > Hill; Hill Giant is 5/3; Hill Giant has First Strike
+Dragon Grip; me field Siege Mastodon; to end; rich; cannot Dragon
+Dragon Grip; me field Craw Wurm; to end; rich; do > Craw; Craw Wurm is 8/4
+Invasive Surgery; me grave Forest + Shock + Hill Giant + Glorious Anthem; foe hand Divination*2; foe lib Divination; to foe upkeep; to foe main; rich; foe push Divination; wait; do > Divination ~ Divination ~ Divination ~ Divination; to foe main2; foe exile Divination 3
+Geist Snatch; me hand Geist Snatch + Hill Giant; push Hill; do Geist > Hill; me grave Hill Giant; me tokens 1
+Cloudchaser Eagle; me field Glorious Anthem; do ~ Glorious; me grave Glorious Anthem
+Rakdos Guildmage; me field Rakdos Guildmage; me hand Shock; foe field Grizzly Bears; do {3}{B} > Grizzly ~ Shock; foe grave Grizzly Bears; do {3}{R}; me tokens 1; to end; me tokens 0
+Eagle's Rescue; me field Soul Warden + Hill Giant; me grave Eagle's Rescue; cannot Eagle > Hill; do {2} > Soul; Soul Warden is 3/3; Soul Warden has Flying
+Spinal Centipede; me field Spinal Centipede + Hill Giant; me hand Murder; do Murder > Spinal ~ Hill; Hill Giant is 4/4
+Weakstone's Subjugation; foe field Hill Giant; do > Hill ~ Yes; Hill Giant tapped; to foe main; Hill Giant tapped
+Weakstone's Subjugation; foe field Hill Giant; do > Hill ~ No; Hill Giant untapped
+Erebos's Emissary; me field Hill Giant; me hand Erebos's Emissary + Grizzly Bears; do (bestow > Hill; Hill Giant is 6/6; do Discard ~ Grizzly; Hill Giant is 8/8
+Erebos's Emissary; me field Erebos's Emissary; me hand Grizzly Bears; do Discard ~ Grizzly; Erebos's Emissary is 5/5
+Wrangler of the Damned; me field Wrangler of the Damned; to end; me tokens 1
+Wrangler of the Damned; me field Wrangler of the Damned; me hand Shock; do Shock > Bob; to end; me tokens 0
+Karsus Depthguard; me field Karsus Depthguard; attack; foe life 20
+Karsus Depthguard; me field Karsus Depthguard + Glorious Anthem; attack; foe life 15
+Nullhide Ferox; me field Nullhide Ferox; me hand Shock + Hill Giant; cannot Shock; can Hill; do {2}; do Shock > Bob; foe life 18; Nullhide Ferox lacks Hexproof
+Nullhide Ferox; foe hand Nullhide Ferox; me hand Mind Rot; do Mind > Bob; foe field Nullhide Ferox
+Monstrous Step; me field Hill Giant; foe field Soul Warden; do > Hill > Soul; Hill Giant is 10/10; attack; foe grave Soul Warden; foe life 20
+Matterbending Mage; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Matterbending Mage; me field Matterbending Mage; foe field Hill Giant; me hand Blaze; do Blaze > 1 > Bob; foe life 19; attack; foe life 17
+Common Bond; me field Hill Giant; do > Hill > Hill; Hill Giant is 5/5
+Scion of Ugin; do; Scion of Ugin is 4/4
+Merfolk Skyscout; me field Merfolk Skyscout; attack ~ Merfolk; Merfolk Skyscout untapped; foe life 18
+Promised Kannushi; me field Promised Kannushi; me grave Kami of Old Stone; me hand Shock; do Shock > Promised ~ Yes ~ Kami; me hand Kami of Old Stone
+Mirror Universe Intrusion; foe field Hill Giant; do > No > Hill; me tokens 1; me field Hill Giant
+Mirror Universe Intrusion; foe field Hill Giant + Grizzly Bears; do > Yes > Bob; me tokens 2
+Rally to Battle; me field Hill Giant; attack; do; Hill Giant is 4/6; Hill Giant untapped
+Combust; foe field Serra Angel + Hill Giant; cannot Combust > Hill; do > Serra; foe grave Serra Angel
+The Traveler; me field Forest*2 + Island + The Traveler; The Traveler is 2/3
+Tetravus; do; Tetravus is 4/4; to foe main; to main ~ 2; me tokens 2; Tetravus is 2/2
+Fatal Blow; foe field Hill Giant; me hand Fatal Blow + Shock; cannot Fatal; do Shock > Hill; do Fatal > Hill; foe grave Hill Giant
+Canopy Stalker; me field Canopy Stalker + Soul Warden; me hand Murder + Shock; do Shock > Soul; do Murder > Canopy; me life 22
+Scholar of Combustion; me grave Shock; do ~ Shock; me exile Shock; do Shock > Bob; foe life 18
+Etherwrought Page; me field Etherwrought Page; to foe main; to main ~ loses; foe life 19
+Etherwrought Page; me field Etherwrought Page; to foe main; to main ~ gain; me life 22
+Pious Wayfarer; me field Pious Wayfarer; me hand Glorious Anthem; do Glorious ~ Pious; Pious Wayfarer is 3/4
+Punish Ignorance; me hand Punish Ignorance + Gaea's Revenge; push Gaea; do Punish > Gaea; me field Gaea's Revenge; me life 20
+Wandermare; me field Wandermare; me hand Ardenvale Tactician; do Ardenvale; Wandermare is 4/4
+Case File Auditor; me lib Glorious Anthem; do ~ Glorious; me hand Glorious Anthem
+Gruesome Scourger; me field Soul Warden; do ~ Bob; foe life 18
+Phyrexian Totem; me field Phyrexian Totem + Forest*3; me hand Shock; do {2}{B}; Phyrexian Totem is 5/5; do Shock > Phyrexian ~ Forest ~ Forest; me grave Forest 2; me field Phyrexian Totem
+Redcap Raiders; me field Redcap Raiders + Icy Manipulator; me hand Grizzly Bears; do Grizzly; attack ~ Yes ~ Grizzly; foe life 16; Grizzly Bears tapped
+Mistform Ultimus; do; Mistform Ultimus is Goblin; Mistform Ultimus is Illusion
+Into the Core; foe field Gilded Lotus; cannot Into
+Into the Core; foe field Gilded Lotus + Icy Manipulator; do > Gilded & Icy; foe exile Gilded Lotus; foe exile Icy Manipulator
+Relentless Raptor; me field Relentless Raptor; attack; foe life 17; Relentless Raptor untapped
+Militant Inquisitor; me field Militant Inquisitor + Bonesplitter*2; Militant Inquisitor is 4/3; do Equip > Militant; Militant Inquisitor is 6/3
+Springsage Ritual; foe field Gilded Lotus; do > Gilded; foe grave Gilded Lotus; me life 24
+Dream Thief; do; me hand 0
+Dream Thief; me hand Dream Thief + Opt; do Opt; do Dream; me hand 2
+Lurking Chupacabra; me field Lurking Chupacabra; foe field Grizzly Bears; me hand Ixalli's Diviner; do Ixalli ~ Grizzly; foe grave Grizzly Bears
