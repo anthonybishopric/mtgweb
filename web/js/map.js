@@ -434,6 +434,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
     const zoom = Math.max(2, Math.round(Math.min(r.width, r.height) / 280));
     goal = { x: hero.x + (e.clientX - r.left - r.width / 2) / zoom, y: hero.y + (e.clientY - r.top - r.height / 2) / zoom };
   };
+  canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // or a held finger starts to select text on an iPhone
   canvas.addEventListener('pointerdown', e => { if (!speech.hidden) return; canvas.setPointerCapture(e.pointerId); point(e); });
   canvas.addEventListener('pointermove', e => { if (e.buttons && speech.hidden) point(e); });
   addEventListener('keydown', down); addEventListener('keyup', up); addEventListener('blur', blur);

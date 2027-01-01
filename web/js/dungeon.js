@@ -368,6 +368,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     find(hero.x + (e.clientX - r.left - r.width / 2) / z, hero.y + (e.clientY - r.top - r.height / 2) / z);
     looked = performance.now();
   };
+  canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // or a held finger starts to select text on an iPhone
   canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); point(e); });
   canvas.addEventListener('pointermove', e => { if (e.buttons && performance.now() - looked > 120) point(e); });
   addEventListener('keydown', down); addEventListener('keyup', up); addEventListener('blur', blur);
