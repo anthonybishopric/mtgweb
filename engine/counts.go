@@ -595,7 +595,18 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 	case "CardsDiscardedThisTurn":
 		return mine("Discarded", f)
 	case "LandsPlayed":
-		return mine("LandPlayed", "")
+		fl := getFilter(ternary(f == "", "Card", f))
+		if fl.err != nil {
+			return nil
+		}
+		return player(func(g *Game, rc *rctx, p int) int {
+			return g.past("LandPlayed", func(e *Event) bool {
+				c := &g.S.Cards[e.Card.I]
+				defer func(z Zone) { c.Zone = z }(c.Zone)
+				c.Zone = e.From // where it was when it was played
+				return e.Player == p && fl.card(g, e.Card.I, rc)
+			})
+		})
 	case "SpellsCastThisTurn":
 		return player(func(g *Game, _ *rctx, p int) int { return g.S.Players[p].Spells })
 	case "CardNumAttacksThisTurn":

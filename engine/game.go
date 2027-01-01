@@ -628,7 +628,7 @@ func (g *Game) beginPhase() {
 		for i := range s.Players {
 			p := &s.Players[i]
 			p.SpellsWas, p.LostWas = p.Spells, p.Lost
-			p.Drawn, p.DrawnWas, p.Gained, p.Lost, p.Spells, p.Cast, p.Sides, p.Spent = 0, 0, 0, 0, 0, nil, nil, 0
+			p.Drawn, p.DrawnWas, p.Gained, p.Lost, p.Spells, p.Cast, p.Sides, p.Froms, p.Spent = 0, 0, 0, 0, 0, nil, nil, nil, 0
 		}
 		for i := range s.Cards {
 			c := &s.Cards[i]

@@ -1057,6 +1057,9 @@ func init() {
 			from = g.ref(got[0])
 		} else {
 			rs := g.subjects(rc, a, "Self")
+			if d, ok := a.P["Defined"]; ok { // the targets may be what is to change
+				rs = g.defined(rc, d)
+			}
 			if len(rs) == 0 || rs[0].K != "c" {
 				return
 			}

@@ -189,6 +189,7 @@ type Player struct {
 	Counters  map[string]int `json:"cnt,omitempty"`    // energy and the like; replaced, never written in place
 	Cast      []Ref          `json:"cast,omitempty"`   // spells cast this turn
 	Sides     []int          `json:"sides,omitempty"`  // which face of each
+	Froms     []Zone         `json:"froms,omitempty"`  // and where it was cast from
 	Library   []int          `json:"lib"`              // the last element is the top
 	Hand      []int          `json:"hand"`
 	Grave     []int          `json:"grave"`

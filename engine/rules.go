@@ -646,8 +646,11 @@ func (g *Game) castBy(p int, fl *Filter, rc *rctx) (k int) {
 	pl := &g.S.Players[p]
 	for i, r := range pl.Cast {
 		c := &g.S.Cards[r.I]
-		was, side, zone := c.Ctrl, c.Side, c.Zone
+		was, side, zone, cast := c.Ctrl, c.Side, c.Zone, c.Cast
 		c.Ctrl = p
+		if i < len(pl.Froms) && c.Z != r.Z && (c.Z != r.Z+1 || zone != Battlefield) { // all that is still known of it
+			c.Cast = &Cast{By: p, From: pl.Froms[i]}
+		}
 		if i < len(pl.Sides) {
 			c.Side = pl.Sides[i]
 			c.Zone = StackZone
@@ -655,7 +658,7 @@ func (g *Game) castBy(p int, fl *Filter, rc *rctx) (k int) {
 		if fl.card(g, r.I, rc) {
 			k++
 		}
-		c.Ctrl, c.Side, c.Zone = was, side, zone
+		c.Ctrl, c.Side, c.Zone, c.Cast = was, side, zone, cast
 	}
 	return
 }
