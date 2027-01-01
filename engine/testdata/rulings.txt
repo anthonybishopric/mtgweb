@@ -11402,3 +11402,81 @@ Quark, Humble Proprietor; me field Quark, Humble Proprietor; to foe main; me tok
 Hellspur Brute; poor; me field Mountain + Wily Goblin*4; do; me field Hellspur Brute
 Sojourner's Enforcermite; poor; me field Frogmite*6; do; me field Sojourner's Enforcermite
 Sojourner's Enforcermite; me lib Frogmite; do Sojourner's Enforcermite: ~ Frogmite; me hand Frogmite
+Troubling Tribbles; me field Troubling Tribbles; to foe main; to main; me tokens 1; to foe main; to main; me tokens 3
+Eternal Taskmaster; do; Eternal Taskmaster tapped
+Eternal Taskmaster; me field Eternal Taskmaster; me grave Hill Giant; attack ~ Yes ~ Hill; me hand Hill Giant; foe life 18
+Rory Williams; do; me exile Rory Williams; me tokens 1; me field Rory Williams 0; to foe main; to main; to foe main; to main; to foe main; to main ~ Rory; me field Rory Williams
+Nullstone Gargoyle; me field Nullstone Gargoyle; me hand Shock*2; do Shock > Bob; foe life 20; do Shock > Bob; foe life 18
+Kroxa and Kunoros; me grave Hill Giant + Forest*5; do ~ Yes ~ Forest ~ Forest ~ Forest ~ Forest ~ Forest ~ Hill; me field Hill Giant; me exile Forest 5
+Fractal Anomaly; me hand Fractal Anomaly + Divination; do Divination; do Fractal; me tokens 1; Fractal Token is 2/2
+Rayblade Trooper; me hand Rayblade Trooper + Murder; me field Hill Giant; do Rayblade ~ Hill; Hill Giant is 4/4; do Murder > Hill; me tokens 1
+Minor Misstep; me hand Minor Misstep; foe hand Shock; to foe upkeep; to foe main; rich; foe push Shock > Ann; wait; do Minor > Shock; me life 20; foe grave Shock
+Faith's Shield; me field Hill Giant; me hand Faith's Shield + Shock; do Faith > Hill ~ red; cannot Shock > Hill
+Dregs of Sorrow; foe field Hill Giant*2; do > 2 > Hill & Hill; foe grave Hill Giant 2; me hand 2
+Cosmogoyf; me field Cosmogoyf + Tormod's Crypt; me grave Shock*3; do {T} > Ann; Cosmogoyf is 4/5
+Peer Through Depths; me lib Shock; do ~ Shock; me hand Shock; me lib 15
+MJ, Rising Star; me field MJ, Rising Star; me hand Chaplain's Blessing; do Chaplain; MJ, Rising Star is 3/4
+Burning-Tree Emissary; poor; me field Mountain + Forest; me hand Burning-Tree Emissary + Grizzly Bears; do Burning; do Grizzly; me field Grizzly Bears
+Manifold Insights; me lib Shock; do ~ Shock; me hand Shock; me lib 15
+Incinerating Blast; foe field Craw Wurm; me hand Incinerating Blast + Forest; do > Craw ~ Yes ~ Forest; foe grave Craw Wurm; me hand 1; me grave Forest
+The Bears of Littjara; foe field Hill Giant; do; me tokens 1; to foe main; to main ~ Shapeshifter; Shapeshifter Token is 4/4; to foe main; to main ~ Hill; foe grave Hill Giant
+Skyblade's Boon; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Flying; do {2}{W}; me hand Skyblade's Boon; Hill Giant is 3/3
+Domri's Ambush; me field Hill Giant; foe field Hill Giant; do > Hill > Hill; foe grave Hill Giant; me field Hill Giant; Hill Giant is 4/4
+Flying Crane Technique; me field Hill Giant*2; do; attack; foe life 8
+Diamond Knight; me hand Diamond Knight + Shock; do Diamond ~ red; do Shock > Bob; Diamond Knight is 2/2
+Anafenza, the Foremost; me field Anafenza, the Foremost + Hill Giant; foe field Serra Angel; me hand Murder; attack ~ Hill; Hill Giant is 4/4; foe life 12; do Murder > Serra; foe exile Serra Angel
+Goblin Smuggler; me field Goblin Smuggler + Grizzly Bears; foe field Serra Angel; do {T} > Grizzly; attack; foe life 18
+Haunted Screen; me field Haunted Screen; do {7}; Haunted Screen is 7/7; Haunted Screen is Artifact; Haunted Screen is Spirit; cannot {7}
+Miming Slime; me field Craw Wurm; do; me tokens 1; Ooze Token is 6/6
+Licia, Sanguine Tribune; me field Licia, Sanguine Tribune; do Pay; me life 15; Licia, Sanguine Tribune is 7/7; cannot Pay
+Licia, Sanguine Tribune; poor; me field Plains*2 + Mountain*2 + Swamp*2; me hand Licia, Sanguine Tribune + Chaplain's Blessing; do Chaplain; do Licia; me field Licia, Sanguine Tribune
+Traveler's Cloak; me field Hill Giant; foe field Forest; do > Hill ~ Forest; me hand 1; Hill Giant has Landwalk:Forest
+Gimli, Mournful Avenger; me field Gimli, Mournful Avenger + Soul Warden*3; foe field Craw Wurm; me hand Murder*3; do Murder > Soul; Gimli, Mournful Avenger lacks Indestructible; do Murder > Soul; Gimli, Mournful Avenger has Indestructible; do Murder > Soul ~ Craw; Gimli, Mournful Avenger is 6/5; foe grave Craw Wurm
+Thundercloud Shaman; me field Hill Giant; foe field Grizzly Bears + Craw Wurm; do; foe grave Grizzly Bears; Craw Wurm damage 2; Hill Giant damage 0
+Filigree Angel; me field Ornithopter; do; me life 26
+Nyxathid; me hand Nyxathid; foe hand Shock*3; do; Nyxathid is 4/4
+Speedway Fanatic; me field Speedway Fanatic; me hand Heart of Kiran + Burst of Strength; do Burst > Speedway; do Heart; do Crew ~ Speedway; Heart of Kiran has Haste
+Basilica Skullbomb; me field Basilica Skullbomb + Hill Giant; do {2}{W} > Hill; Hill Giant is 5/5; Hill Giant has Flying; me hand 1
+Sanctuary Lockdown; me field Sanctuary Lockdown + Elite Vanguard*2; foe field Hill Giant; Elite Vanguard is 3/2; do {2} > Hill ~ Vanguard ~ Vanguard; Hill Giant tapped
+Lochmere Serpent; me field Lochmere Serpent + Island + Swamp; do {U}; do {B}; me life 21; me hand 1; me grave Island
+Lochmere Serpent; me grave Lochmere Serpent; foe grave Shock*5; do {U}{B} > Shock & Shock & Shock & Shock & Shock; me hand Lochmere Serpent; foe exile Shock 5
+Venerated Loxodon; poor; me field Soul Warden*5; do ~ Soul ~ Soul ~ Soul ~ Soul ~ Soul; Soul Warden is 2/2
+Warbriar Blessing; me field Hill Giant; foe field Hill Giant; do > Hill ~ Hill; foe grave Hill Giant; Hill Giant is 3/5
+Bladed Battle-Fan; me field Hill Giant; do ~ Hill; Hill Giant is 4/3; Hill Giant has Indestructible
+Sands of Delirium; me field Sands of Delirium; do {X} > 5 > Bob; foe grave Darksteel Relic 5
+Otherworldly Outburst; me field Hill Giant; me hand Otherworldly Outburst + Murder; do Other > Hill; Hill Giant is 4/3; do Murder > Hill; me tokens 1
+Skyclave Shadowcat; me field Skyclave Shadowcat + Soul Warden; me hand Murder; do {1}{B} ~ Soul; Skyclave Shadowcat is 4/4; do Murder > Skyclave; me hand 1
+Precognition Field; me field Precognition Field; me lib Shock + Forest; cannot Shock; do {3}; do Shock > Bob; foe life 18
+Reach of Branches; me hand Reach of Branches + Forest; do Reach; me tokens 1; do Forest ~ Yes; me hand Reach of Branches
+Midnight Arsonist; foe field Bonesplitter + Gilded Lotus; do ~ Bonesplitter; foe grave Bonesplitter; foe field Gilded Lotus
+Garrison Excavator; me field Garrison Excavator; me grave Faithless Looting; do Faithless; me tokens 1
+Gruul War Plow; me field Gruul War Plow + Hill Giant; Hill Giant has Trample; do {1}{R}{G}; Gruul War Plow is 4/4; Gruul War Plow has Trample
+Extract the Truth; foe hand Hill Giant + Shock; do > reveals > Bob ~ Hill; foe grave Hill Giant
+Prince of Thralls; me field Prince of Thralls; foe field Hill Giant; me hand Murder; do Murder > Hill ~ No; me field Hill Giant
+Prince of Thralls; me field Prince of Thralls; foe field Hill Giant; me hand Murder; do Murder > Hill ~ Yes; foe grave Hill Giant; foe life 17
+Sanguine Indulgence; me grave Hill Giant*2; do > Hill & Hill; me hand Hill Giant 2
+Starforged Sword; me field Serra Angel; do > Yes ~ Serra; foe tokens 1; Serra Angel is 7/7; Serra Angel lacks Flying
+Cracked Skull; foe field Craw Wurm; foe hand Shock; me hand Cracked Skull + Shock; do Cracked > Craw ~ Bob ~ Shock; foe grave Shock; do Shock > Craw; foe grave Craw Wurm
+Meteor Swarm; foe field Hill Giant + Craw Wurm; do > 2 > Hill & Craw > 3; foe grave Hill Giant; foe grave Craw Wurm
+Go Blank; foe hand Shock*3; foe grave Forest; do > Bob; foe hand 1; foe exile Shock 2; foe exile Forest
+Sloppity Bilepiper; me field Sloppity Bilepiper + Soul Warden; me hand Hill Giant; me lib Grizzly Bears; do {2} ~ Soul; do Hill ~ Yes ~ Grizzly; me field Hill Giant; me field Grizzly Bears
+Pressure Point; foe field Hill Giant; do > Hill; Hill Giant tapped; me hand 1
+Goblin Guide; me field Goblin Guide; foe lib Forest; attack; foe hand Forest; foe life 18
+Rust Harvester; me field Rust Harvester; me grave Ornithopter; do {2} > Bob ~ Ornithopter; Rust Harvester is 2/2; foe life 18; me exile Ornithopter
+Tuktuk the Explorer; me field Tuktuk the Explorer; me hand Murder; do Murder > Tuktuk; Tuktuk the Returned is 5/5
+Harvester of Misery; me field Hill Giant; foe field Grizzly Bears; do; Hill Giant is 1/1; foe grave Grizzly Bears; Harvester of Misery is 5/4
+Harvester of Misery; foe field Grizzly Bears; do {1}{B} > Grizzly; foe grave Grizzly Bears
+Dangerous Wager; me hand Dangerous Wager + Forest; do; me hand 2; me grave Forest
+Great Gilded Boat; me field Great Gilded Boat + Hill Giant; me hand Shock; attack ~ Hill ~ Shock; me tokens 1; me grave Shock
+Kjeldoran Outpost; me field Plains; do ~ Yes ~ Plains; me field Kjeldoran Outpost; me grave Plains
+Kjeldoran Outpost; do; me grave Kjeldoran Outpost
+Dormant Sliver; me hand Dormant Sliver + Metallic Sliver; do Dormant; me hand 2; do Metallic; me hand 2; Metallic Sliver has Defender
+Jalum Tome; me field Jalum Tome; me hand Shock; do {2} ~ Shock; me hand 1; me grave Shock
+Dreamshaper Shaman; me field Dreamshaper Shaman + Soul Warden + Mountain*3; me lib Serra Angel; to end ~ Yes ~ Soul; me field Serra Angel; me grave Soul Warden
+Duggan, Private Detective; me field Duggan, Private Detective; me hand Forest*3; foe field Craw Wurm; do {1}{G} > Craw; foe grave Craw Wurm; cannot {1}{G}
+Fleetfoot Panther; me field Soul Warden + Hill Giant; do ~ Soul; me hand Soul Warden
+Glint Weaver; me field Hill Giant; do ~ Hill & Glint ~ 2; me life 26
+Honor Troll; me field Honor Troll; me hand Chaplain's Blessing; do Chaplain; me life 26; Honor Troll is 4/4
+Phelddagrif; me field Phelddagrif; do {G} > Bob; Phelddagrif has Trample; foe tokens 1; do {W} > Bob; foe life 22; do {U} > Bob; me hand Phelddagrif
+U.S.S. Defiant, Mirror Migrant; me field Hill Giant; do ~ Hill; me field Hill Giant 0; to foe main; to main; me field Hill Giant; me field U.S.S. Defiant, Mirror Migrant
+Blood Tyrant; me field Blood Tyrant; to foe main; to main; me life 19; foe life 19; Blood Tyrant is 7/7
