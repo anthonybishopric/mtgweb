@@ -10277,3 +10277,126 @@ Lightning-Core Excavator; me field Lightning-Core Excavator; do {5} > Bob; foe l
 Centaur Glade; me field Centaur Glade; do {2}{G}{G}; me tokens 1; Centaur Token is 3/3
 D'Vana Tendi, Optimistic Ensign; me field D'Vana Tendi, Optimistic Ensign + Hill Giant; me hand Repel the Darkness; do Repel > Hill Giant; do {T} > Hill Giant; Hill Giant untapped
 D'Vana Tendi, Optimistic Ensign; me field D'Vana Tendi, Optimistic Ensign; me lib Shock; do {3} ~ Shock; me grave Shock
+Knight of Dusk; me field Knight of Dusk; foe field Hill Giant; cannot {B}{B} > Hill Giant
+Thran Golem; me field Thran Golem; me hand Vigilance; do Vigilance > Thran; Thran Golem is 5/5; Thran Golem has Flying; Thran Golem has First Strike; Thran Golem has Trample
+Suspicious Shambler; me grave Suspicious Shambler; do {4}{B}{B}; me tokens 2; Zombie Token is 2/2; me exile Suspicious Shambler
+Ebony Horse; me field Ebony Horse + Hill Giant; cannot {2} > Hill Giant
+Glissa's Scorn; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring; foe life 19
+Angler Drake; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant
+Angler Drake; foe field Hill Giant; do ~ Hill Giant ~ No; Angler Drake is 4/4
+Suffocating Blast; foe hand Grizzly Bears; foe field Hill Giant; to foe main; rich; foe push Grizzly; wait; do > Grizzly > Hill Giant; foe grave Grizzly Bears; foe grave Hill Giant
+Autumn Willow, Harmony; do; me tokens 1; Forest Dryad Token is 1/1; Autumn Willow, Harmony has Hexproof
+Autumn Willow, Harmony; poor; me field Autumn Willow, Harmony + Dryad Arbor; do Dryad; me pool GG
+Molly Hayes, Runaway; me field Molly Hayes, Runaway; me lib Forest; do {5}{R}; Molly Hayes, Runaway is 5/5; me exile Forest; do Forest; me field Forest
+Collector's Case; foe field Craw Wurm; do ~ Craw; Craw Wurm tapped; Craw Wurm counters STUN 2
+Collector's Case; me field Collector's Case; foe field Craw Wurm; do {3}{U} > Craw; Craw Wurm tapped
+Indentured Djinn; do ~ 3; foe hand 3; me hand 0
+Lifebane Zombie; foe hand Craw Wurm + Hill Giant; do ~ Bob ~ Craw; foe exile Craw Wurm; foe hand Hill Giant; Lifebane Zombie has Intimidate
+Tower of Calamities; me field Tower of Calamities; foe field Autochthon Wurm; do {8} > Autochthon; Autochthon Wurm damage 12
+General Chang, Cold Warrior; me field General Chang, Cold Warrior + Hill Giant; do {1} ~ Hill Giant; General Chang, Cold Warrior is 2/3; me grave Hill Giant
+Hand That Feeds; me field Hand That Feeds; me grave Shock + Forest + Divination + Hill Giant; attack; foe life 16; Hand That Feeds has Menace
+Hand That Feeds; me field Hand That Feeds; attack; foe life 18
+Join Forces; me field Hill Giant*2; attack; rich; do > Hill Giant & Hill Giant; Hill Giant is 5/5; Hill Giant untapped
+Greel's Caress; foe field Craw Wurm; to foe main; rich; wait; do > Craw; Craw Wurm is 3/4
+Manriki-Gusari; me field Manriki-Gusari + Hill Giant; foe field Cultist's Staff; do Manriki-Gusari: Equip > Hill Giant; Hill Giant is 4/5; do Hill Giant: > Cultist; foe grave Cultist's Staff
+Crew Captain; me hand Crew Captain + Murder; do Crew; do Murder > Crew; me field Crew Captain; Crew Captain has Haste
+Crew Captain; me field Crew Captain; Crew Captain lacks Indestructible
+Evanescent Intellect; me field Hill Giant; do > Hill Giant; do Hill Giant: > Bob; foe lib 12
+Festercreep; foe field Jackal Pup; me field Hill Giant; do; Festercreep is 1/1; do {1}{B}; foe grave Jackal Pup; Hill Giant is 2/2; me grave Festercreep
+Choking Sands; foe field Dryad Arbor; do > Dryad; foe grave Dryad Arbor; foe life 18
+Choking Sands; foe field Forest + Swamp; cannot Choking > Swamp; do > Forest; foe grave Forest; foe life 20
+Slaughterhorn; me field Slaughterhorn; attack; foe life 17
+Bant Sureblade; me field Bant Sureblade; Bant Sureblade is 2/1; Bant Sureblade lacks First Strike
+Bant Sureblade; me field Bant Sureblade + Trygon Predator; Bant Sureblade is 3/2; Bant Sureblade has First Strike
+Aladdin's Ring; me field Aladdin's Ring; do {8} > Bob; foe life 16
+Wakedancer; do; me tokens 0
+Wakedancer; foe field Hill Giant; me hand Wakedancer + Murder; do Murder > Hill Giant; do Wakedancer; me tokens 1; Zombie Token is 2/2
+Arisen Gorgon; me field Arisen Gorgon; Arisen Gorgon lacks Deathtouch
+Arisen Gorgon; me field Arisen Gorgon + Liliana of the Veil; Arisen Gorgon has Deathtouch
+Leonin Squire; me grave Sol Ring; do ~ Sol Ring; me hand Sol Ring
+Mourning Thrull; me field Mourning Thrull; attack; foe life 19; me life 21
+Venser, Visionary Traveler; me field Venser, Visionary Traveler; me grave Hill Giant; me hand Reanimate; do Reanimate > Hill Giant; Hill Giant is 5/5
+Venser, Visionary Traveler; me field Venser, Visionary Traveler; me hand Hill Giant; do Hill Giant; Hill Giant is 3/3; do +1 > Hill Giant; me exile Hill Giant; to end; to foe upkeep; Hill Giant is 5/5
+Venser, Visionary Traveler; me field Venser, Visionary Traveler; foe field Hill Giant; do −2 > Hill Giant; foe hand Hill Giant
+Fixer, Techno Terror; me field Fixer, Techno Terror; me hand Sol Ring; cannot {T}, pay; do Sol Ring; do {T}, pay; me life 18; me hand 1
+Mutant Town Musicians; me field Mutant Town Musicians; me hand Hill Giant; do Hill Giant; Mutant Town Musicians is 3/4
+Spirit Away; foe field Hill Giant; do > Hill Giant; me field Hill Giant; Hill Giant is 5/5; Hill Giant has Flying
+Stunning Strike; foe field Hill Giant; do > Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped
+Year of Hell; do; me hand 1; foe hand 1; me life 18; foe life 18; to foe main; to main; me life 16; foe life 16
+Wrecking Gecko; me field Wrecking Gecko; do {6}{G}{G}; Wrecking Gecko is 9/9; Wrecking Gecko has Trample
+Vex; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant ~ Yes; foe grave Hill Giant; foe hand 2
+Rhox Veteran; me field Rhox Veteran + Hill Giant; foe field Craw Wurm; attack ~ Craw; foe life 14; Craw Wurm tapped
+Unstoppable Ogre; foe field Siege Mastodon; me field Hill Giant; do ~ Siege; clash; foe life 17
+Dream Thrush; me field Dream Thrush + Forest; do {T} > Forest ~ Island; Forest is Island
+Dwarven Lieutenant; me field Dwarven Lieutenant; do {1}{R} > Dwarven; Dwarven Lieutenant is 2/2
+Black Scarab; me field Hill Giant; foe field Deepwood Ghoul; do > Hill Giant; Hill Giant is 5/5; clash; foe life 15
+Black Scarab; me field Hill Giant; do > Hill Giant; Hill Giant is 3/3
+Vectis Gloves; me field Vectis Gloves + Hill Giant; foe field Siege Mastodon + Darksteel Citadel; do Equip > Hill Giant; Hill Giant is 5/3; clash; foe life 15
+MACH-1, Swooping Scoundrel; me lib Shock; me hand MACH-1, Swooping Scoundrel; do MACH ~ Shock; me grave Shock
+MACH-1, Swooping Scoundrel; me field MACH-1, Swooping Scoundrel; me lib Shock; me hand Chaplain's Blessing*2; do Chaplain ~ Shock; me grave Shock; do Chaplain; me lib 15
+Maze Behemoth; me field Maze Behemoth + Trygon Predator + Hill Giant; Trygon Predator has Trample; Hill Giant lacks Trample
+Turtle Tracks; me lib Forest; foe lib Island; do > Ann & Bob ~ Forest ~ Island; me field Forest; foe field Island
+Cinder Elemental; me field Cinder Elemental; do {X}{R} > 4 > Bob; foe life 16; me grave Cinder Elemental
+Synod Artificer; me field Synod Artificer; foe field Sol Ring*2; do Tap X > 2 > Sol Ring & Sol Ring; Sol Ring tapped
+Retaliation; me field Retaliation + Hill Giant; foe field Siege Mastodon; clash; Hill Giant is 4/4
+Wistful Thinking; foe hand Shock*3; do > Bob ~ Shock ~ Shock ~ Shock; foe hand 1; foe grave Shock 3
+Living History; do; me tokens 1; Spirit Token is 2/2
+Living History; me field Living History + Hill Giant; me grave Shock; attack ~ Hill Giant; foe life 17
+Living History; me field Living History + Hill Giant; me grave Grizzly Bears; me hand Recover; do Recover > Grizzly; attack ~ Hill Giant; foe life 15
+Imposing Visage; me field Hill Giant; do > Hill Giant; Hill Giant has Menace
+Gloryscale Viashino; me field Gloryscale Viashino; me hand Trygon Predator; do Trygon; Gloryscale Viashino is 6/6
+The Brute; me field Hill Giant; me hand The Brute + Murder; do The Brute > Hill Giant; Hill Giant is 4/3; do {R}{R}{R}; do Murder > Hill Giant; me field Hill Giant
+Doctor Spectrum; do ~ Create; me tokens 1; Wall Token is 0/4
+Doctor Spectrum; me field Molly Hayes, Runaway; do ~ other Hero; Molly Hayes, Runaway is 4/4; Doctor Spectrum is 3/3
+Doctor Spectrum; foe field Ivory Mask; do ~ Destroy ~ Ivory; foe grave Ivory Mask
+Galvanic Juggernaut; me field Galvanic Juggernaut; foe field Hill Giant; me hand Murder; attack; foe life 15; rich; do Murder > Hill Giant; Galvanic Juggernaut untapped
+Graven Abomination; me field Graven Abomination; foe grave Shock; attack ~ Shock; foe life 17; foe exile Shock
+Armory Veteran; me field Armory Veteran + Cultist's Staff; Armory Veteran lacks Menace; do Equip > Armory; Armory Veteran has Menace
+Lightning Wolf; me field Lightning Wolf; do {1}{R}; Lightning Wolf has First Strike
+Sultai Runemark; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant lacks Deathtouch
+Sultai Runemark; me field Hill Giant + Grizzly Bears; do > Hill Giant; Hill Giant has Deathtouch
+Leonin Snarecaster; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped
+Animal Magnetism; me lib Craw Wurm + Shock*4; do ~ Craw; me field Craw Wurm; me grave Shock 4
+Precognition; me field Precognition; foe lib Shock + Forest; to foe main; to main ~ Yes; foe lib 16
+Paupers' Cage; me field Paupers' Cage; foe hand Shock*2; to foe main; foe life 18
+Paupers' Cage; me field Paupers' Cage; foe hand Shock*3; to foe main; foe life 20
+Dwarven Weaponsmith; me field Dwarven Weaponsmith + Sol Ring; cannot acrifice
+Dwarven Weaponsmith; me field Dwarven Weaponsmith + Sol Ring; to foe main; to upkeep; do acrifice > Dwarven ~ Sol Ring; Dwarven Weaponsmith is 2/2
+Sol Grail; poor; me hand Sol Grail; me field Forest*3; do Sol ~ blue; do Sol; me pool U
+Blood Hound; me field Blood Hound; me hand Shock; do Shock > Ann ~ Yes; Blood Hound is 3/3; to end; to foe upkeep; Blood Hound is 1/1
+Lawbringer; me field Lawbringer; foe field Hill Giant; do {T} > Hill Giant; foe exile Hill Giant
+I'm a Doctor, Not a . . .; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant is Doctor
+East-Mark Cavalier; me field East-Mark Cavalier; foe field Goblin Taskmaster; clash; foe grave Goblin Taskmaster
+Greensleeves; me field Greensleeves; do +2; me tokens 1
+Greensleeves; me field Greensleeves; me lib Shock + Forest + Hill Giant; do −3; me hand 2; me grave Shock
+Pedantic Learning; me field Pedantic Learning; me lib Forest; me hand Homarid Explorer; do Homarid ~ Ann ~ Yes; me hand 1; me grave Forest
+Daggersail Aeronaut; me field Daggersail Aeronaut; Daggersail Aeronaut has Flying; to foe main; Daggersail Aeronaut lacks Flying
+Operations Officer; do; me hand 1
+Operations Officer; me field Operations Officer; attack; foe life 17; me life 23; Operations Officer is 3/3
+Baleful Stare; foe hand Mountain + Shock + Forest; do > Bob; me hand 2
+Greel, Mind Raker; me field Greel, Mind Raker; me hand Shock*2; foe hand Forest*3; do {X}{B} > 2 > Bob ~ Shock ~ Shock; me grave Shock 2; foe hand 1
+Ark of Blight; me field Ark of Blight; foe field Forest; do {3} > Forest; foe grave Forest; me grave Ark of Blight
+Unyaro Griffin; me field Unyaro Griffin; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do acrifice > Shock; foe grave Shock; me life 20
+Murderer's Axe; me field Murderer's Axe + Hill Giant; me hand Shock; do Axe: Equip > Hill Giant ~ Shock; Hill Giant is 5/5; me grave Shock
+Elf Replica; me field Elf Replica; foe field Ivory Mask; do {1}{G} > Ivory; foe grave Ivory Mask
+Flowstone Infusion; me field Siege Mastodon; do > Siege; Siege Mastodon is 5/3
+Deathknell Berserker; me field Deathknell Berserker; me hand Murder; do Murder > Deathknell; me tokens 0
+Deathknell Berserker; me field Deathknell Berserker; me hand Murder + Battlegrowth; do Battlegrowth > Deathknell; do Murder > Deathknell; me tokens 1; Zombie Berserker Token is 2/2
+Ghoul's Feast; me field Hill Giant; me grave Grizzly Bears*2 + Shock; do > Hill Giant; Hill Giant is 5/3
+Rampart Hunter; me field Hill Giant; do ~ Hill Giant; Hill Giant is 5/5; Hill Giant has Deathtouch
+Uncomfortable Chill; me field Grizzly Bears; foe field Hill Giant; do; Hill Giant is 1/3; Grizzly Bears is 2/2; me hand 1
+Boreal Centaur; poor; me field Boreal Centaur + Snow-Covered Forest*2; do Boreal; Boreal Centaur is 3/3; cannot Boreal
+Defend the Campus; me field Hill Giant; do > Creatures you control; Hill Giant is 4/4
+Defend the Campus; foe field Craw Wurm + Hill Giant; do > Destroy > Craw; foe grave Craw Wurm
+Gnarling Targ; me field Gnarling Targ + General Chang, Cold Warrior; attack; foe life 13; General Chang, Cold Warrior is 3/2; General Chang, Cold Warrior has Trample
+Ulna Alley Shopkeep; me field Ulna Alley Shopkeep; me hand Chaplain's Blessing; do Chaplain; Ulna Alley Shopkeep is 4/3
+Voracious Null; me field Voracious Null + Hill Giant; do {1}{B} ~ Hill Giant; Voracious Null is 4/4
+Fledgling Mawcor; do (face down); do Turn; Fledgling Mawcor is 2/2; Fledgling Mawcor has Flying
+Fledgling Mawcor; me field Fledgling Mawcor; do {T} > Bob; foe life 19
+High Seas; poor; me field High Seas + Mountain*4; me hand Hill Giant; cannot Hill Giant
+High Seas; poor; me field High Seas + Mountain*5; me hand Hill Giant; do Hill Giant; me field Hill Giant
+Whiteout; foe field Serra Angel; do; Serra Angel lacks Flying
+Whiteout; me field Snow-Covered Forest; me grave Whiteout; do acrifice; me hand Whiteout; me grave Snow-Covered Forest
+Trigon of Corruption; foe field Hill Giant; do; do {2} > Hill Giant; Hill Giant is 2/2; Trigon of Corruption counters CHARGE 2
+Trigon of Corruption; me field Trigon of Corruption; do {B}{B}; Trigon of Corruption counters CHARGE 1
+Fleshless Gladiator; me grave Fleshless Gladiator; cannot {2}{B}
