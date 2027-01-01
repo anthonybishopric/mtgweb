@@ -6661,3 +6661,95 @@ Brokers Charm; do > Draw; me hand 2
 Vodalian Wave-Knight; me field Vodalian Wave-Knight + Merfolk Trickster; me hand Divination; do Divination; Merfolk Trickster is 4/4; Vodalian Wave-Knight is 3/3
 Echoing Return; me grave Hill Giant*3 + Serra Angel; do > Hill; me hand 3; me grave Serra Angel
 Mizzix of the Izmagnus; poor; me field Mizzix of the Izmagnus + Mountain + Island*2; me hand Shock + Divination; do Shock > Bob; do Divination; me hand 2
+Herigast, Erupting Nullkite; me hand Herigast, Erupting Nullkite + Shock; do Herigast ~ Yes; me hand 3; me exile Shock
+Herigast, Erupting Nullkite; poor; me field Herigast, Erupting Nullkite + Grizzly Bears + Plains*3; me hand Serra Angel; do Serra Angel ~ Grizzly; me field Serra Angel; me grave Grizzly Bears
+The Celestus; me field The Celestus; do The Celestus; to foe main; to main; me life 20
+Inferno of the Star Mounts; me field Inferno of the Star Mounts; do Inferno of the Star Mounts:; Inferno of the Star Mounts is 7/6
+Erebos's Intervention; foe field Hill Giant; do > 3 > gets > Hill; foe grave Hill Giant; me life 23
+Erebos's Intervention; foe grave Shock*2; do > 1 > Exile > Shock & Shock; foe exile Shock 2
+Copy Land; me field Forest; do ~ Yes ~ Forest; Copy Land is Forest; Copy Land is Enchantment
+Sméagol, Helpful Guide; me field Sméagol, Helpful Guide + Elvish Mystic; foe lib Plains + Shock; me hand Shock; do Shock > Elvish; to end ~ Bob; pass; me field Plains; foe grave Shock; Plains tapped
+Corrupted Crossroads; poor; me field Corrupted Crossroads; me hand Elvish Mystic; cannot Elvish
+The Stasis Coffin; me field The Stasis Coffin; foe hand Pestilence; do The Stasis Coffin:; to foe main; rich; foe do Pestilence; foe do Pestilence:; me life 20; foe life 19
+Reyhan, Last of the Abzan; me hand Reyhan, Last of the Abzan + Murder; me field Hill Giant; do Reyhan; Reyhan, Last of the Abzan is 3/3; do Murder > Reyhan ~ Yes ~ Hill; Hill Giant is 6/6
+Alesha, Who Smiles at Death; me field Alesha, Who Smiles at Death; me grave Grizzly Bears; attack ~ Yes ~ Grizzly; foe life 15; me field Grizzly Bears; Grizzly Bears tapped
+Doctor Octopus, Master Planner; me field Doctor Octopus, Master Planner; me hand Shock*3; to end; pass; me hand 8
+Hunted Bonebrute; me hand Hunted Bonebrute + Murder; do Hunted Bonebrute ~ Bob; foe tokens 2; do Murder > Hunted; foe life 17
+Tori D'Avenant, Fury Rider; me field Tori D'Avenant, Fury Rider + Serra Angel + Goblin Piker; attack; Goblin Piker is 3/2; Goblin Piker has Trample; Serra Angel is 5/5; foe life 9
+Beorn the Fierce; me field Beorn the Fierce + Grizzly Bears + Hill Giant; Grizzly Bears is 4/4; to combat ~ Hill; Hill Giant is 5/5; Hill Giant is Bear; Hill Giant has Trample; me hand 2
+Viridian Corrupter; me field Sol Ring; do ~ Sol; me grave Sol Ring
+Shifting Grift; me field Hill Giant; foe field Serra Angel; do > creatures > Hill & Serra; me field Serra Angel; foe field Hill Giant
+Dragon Mantle; me field Hill Giant; do > Hill; me hand 1; do Hill Giant:; Hill Giant is 4/3
+Donatello, the Brains; me field Donatello, the Brains; me hand Raise the Alarm; do Raise the Alarm; me tokens 3; me field Mutagen Token
+Dire Tactics; foe field Serra Angel; do > Serra; foe exile Serra Angel; me life 16
+Dire Tactics; foe field Serra Angel; me field Elite Vanguard; do > Serra; foe exile Serra Angel; me life 20
+Superior Spider-Man; foe grave Serra Angel; do ~ Yes ~ Serra; Superior Spider-Man is 4/4; Superior Spider-Man has Flying; Superior Spider-Man is Spider; foe exile Serra Angel
+Stony Silence; poor; me field Stony Silence + Sol Ring; cannot Sol Ring
+Detective of the Month; me field Detective of the Month; me hand Divination; do Divination; me tokens 1; Detective Token is 2/2
+Steal Enchantment; me field Hill Giant; foe field Glorious Anthem; do > Glorious; me field Glorious Anthem; Hill Giant is 4/4
+Scalelord Reckoner; me field Scalelord Reckoner; foe field Hill Giant; foe hand Shock; to foe main; rich; foe do Shock > Scalelord ~ Hill; foe grave Hill Giant
+Hecteyes; foe hand Shock; do; foe hand 0
+Hunter's Bow; me field Hill Giant; foe field Grizzly Bears; do ~ Hill ~ Grizzly; foe grave Grizzly Bears; Hill Giant has Reach
+Nimble Obstructionist; me hand Nimble Obstructionist; foe field Mazemind Tome; to foe main; rich; foe push Mazemind Tome: {2}; wait; do Cycling ~ Mazemind; foe hand 1; me hand 1
+Sarkhan, Dragon Ascendant; me hand Sarkhan, Dragon Ascendant + Shivan Dragon; do Sarkhan ~ Yes ~ Shivan; me tokens 1; do Shivan Dragon; Sarkhan, Dragon Ascendant is 3/3; Sarkhan, Dragon Ascendant has Flying
+Abyssal Persecutor; me field Abyssal Persecutor; me hand Lava Axe*4 + Murder; do Lava Axe > Bob; do Lava Axe > Bob; do Lava Axe > Bob; do Lava Axe > Bob; foe life 0; me field Abyssal Persecutor; do Murder > Abyssal; me won
+Arcade Cabinet; me field Hill Giant + Grizzly Bears; do ~ Hill ~ Grizzly; Hill Giant is 4/4; Grizzly Bears is 3/3
+Olivia Voldaren; me field Olivia Voldaren; foe field Hill Giant; do Olivia Voldaren: {1} > Hill; Hill Giant is Vampire; Olivia Voldaren is 4/4; do Olivia Voldaren: {3} > Hill; me field Hill Giant
+Ajani Resolute; me field Ajani Resolute; do You gain 1; me life 21
+Defabricate; me hand Defabricate; foe hand Sol Ring; to foe main; rich; foe push Sol Ring; wait; do Defabricate > Counter > Sol; foe exile Sol Ring
+Radha, Heir to Keld; poor; me field Radha, Heir to Keld; me hand Lightning Bolt; attack ~ Yes; foe life 18
+Undead Alchemist; me field Undead Alchemist; foe lib Hill Giant*4; attack; foe life 20; foe exile Hill Giant 4; me tokens 4
+Consumed by Greed; foe field Hill Giant + Serra Angel; me grave Grizzly Bears; do > Yes ~ Bob ~ Grizzly; foe grave Serra Angel; foe hand 1; me hand Grizzly Bears
+Dissipate; me hand Dissipate; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do Dissipate > Hill; foe exile Hill Giant
+Piper Wright, Publick Reporter; me field Piper Wright, Publick Reporter; attack; me tokens 1; rich; do Clue Token: ~ Piper; Piper Wright, Publick Reporter is 2/3
+Knowledge Pool; me lib Hill Giant*3; foe lib Serra Angel*3; me hand Knowledge Pool + Shock; do Knowledge Pool; do Shock > Bob ~ Yes ~ Serra; me field Serra Angel; foe life 20; me exile Shock
+Skyfisher Spider; me field Elvish Mystic; foe field Serra Angel; me hand Skyfisher Spider + Murder; do Skyfisher Spider ~ Yes ~ Elvish ~ Serra; foe grave Serra Angel; do Murder > Skyfisher ~ Yes; me life 22; me exile Skyfisher Spider
+Get Out; me field Hill Giant + Grizzly Bears; do > Return > Hill & Grizzly; me hand 2
+Gev, Scaled Scorch; me field Gev, Scaled Scorch; me hand Shock + Hill Giant; do Shock > Bob; do Hill Giant; Hill Giant is 4/4
+Gev, Scaled Scorch; me field Gev, Scaled Scorch; me hand Hill Giant; do Hill Giant; Hill Giant is 3/3
+Magnus the Red; me field Magnus the Red; attack; me tokens 1; Spawn Token is 3/3; foe life 16
+Hurl Through Hell; foe field Hill Giant; do > Hill; foe exile Hill Giant; do Hill Giant; me field Hill Giant
+Great Oak Guardian; me field Hill Giant; do ~ Ann; Hill Giant is 5/5; Great Oak Guardian is 6/7
+Trelasarra, Moon Dancer; me field Trelasarra, Moon Dancer; me hand Revitalize; do Revitalize; Trelasarra, Moon Dancer is 3/3
+Glaring Spotlight; me field Glaring Spotlight; foe field Slippery Bogle; me hand Shock; do Shock > Slippery; foe grave Slippery Bogle
+Glaring Spotlight; me field Glaring Spotlight + Hill Giant; foe field Hill Giant; do Glaring Spotlight:; Hill Giant has Hexproof
+Rodeo Pyromancers; poor; me field Rodeo Pyromancers + Mountain; me hand Shock*2; do Shock > Bob; me pool RR; do Shock > Bob; me pool R
+Kaito Shizuki; me field Kaito Shizuki + Hill Giant; attack; do Draw a card; me hand 1
+Kaito Shizuki; me field Kaito Shizuki; do Create; me tokens 1; Ninja Token is 1/1
+Edge of Autumn; me field Forest*4; me lib Plains; do ~ Plains; me field Plains
+Edge of Autumn; me field Forest*5; me lib Plains; do; me field Plains 0
+Edge of Autumn; me field Forest; do Cycling ~ Forest; me hand 1; me grave Forest
+Fatestitcher; me grave Fatestitcher; me field Sol Ring; do Unearth; me field Fatestitcher; do Fatestitcher: > Sol ~ Tap; to end; pass; me exile Fatestitcher
+Loyal Unicorn; me field Loyal Unicorn + Hill Giant; me commander Isamaru, Hound of Konda; foe field Serra Angel; do Isamaru; clash; Hill Giant has Vigilance; Hill Giant damage 0; Loyal Unicorn damage 0
+Akroma, Angel of Fury; do face down; Akroma, Angel of Fury is 2/2; do Turn Akroma; Akroma, Angel of Fury is 6/6; do Akroma, Angel of Fury:; Akroma, Angel of Fury is 7/6
+Vedalken Aethermage; foe field Muscle Sliver; do ~ Muscle; foe hand 1
+Vedalken Aethermage; me lib Merfolk Trickster + Hill Giant; do cycling ~ Merfolk; me hand Merfolk Trickster
+Scrapyard Recombiner; me field Chrome Dome; me hand Scrapyard Recombiner + Murder; do Scrapyard Recombiner; Scrapyard Recombiner is 3/2; do Murder > Scrapyard ~ Yes ~ Chrome; Chrome Dome is 3/5
+Ray Fillet, Wave Warrior; me field Ray Fillet, Wave Warrior; me hand Hill Giant; do Hill Giant; Ray Fillet, Wave Warrior is 1/3; attack; me hand 1; foe life 19
+Perforating Artist; me field Perforating Artist; attack; to end; pass; foe life 14
+Perforating Artist; me field Perforating Artist; to end; pass; foe life 20
+Long River Lurker; me field Hill Giant; foe field Hill Giant; do ~ Hill; clash ~ Yes; foe life 17; Hill Giant untapped
+Herald of Kozilek; poor; me field Herald of Kozilek + Forest*2; me hand Endurance Bobblehead; do Endurance; me field Endurance Bobblehead
+Demon's Horn; me field Demon's Horn; me hand Murder; foe field Hill Giant; do Murder > Hill ~ Yes; me life 21
+Celestial Mantle; me field Hill Giant; do > Hill; Hill Giant is 6/6; attack; me life 40; foe life 14
+Military Intelligence; me field Military Intelligence + Hill Giant*2; attack; me hand 1
+Military Intelligence; me field Military Intelligence + Hill Giant; attack; me hand 0
+Glorious Protector; me field Hill Giant*2 + Serra Angel; me hand Glorious Protector + Murder; do Glorious Protector ~ Hill ~ Hill; me exile Hill Giant 2; do Murder > Glorious; me field Hill Giant 2
+Epic Experiment; me lib Hill Giant + Lava Spike + Divination; do > 3 ~ Lava ~ Bob ~ Divination; foe life 17; me hand 2; me grave Hill Giant
+Calamity, Galloping Inferno; me field Calamity, Galloping Inferno + Hill Giant; do Saddle ~ Hill; attack ~ Hill ~ Hill; foe life 10; me tokens 2; to end; pass; me tokens 0
+Disorienting Choice; foe field Sol Ring; me lib Forest; do > Sol ~ Keep ~ Forest; me field Forest; Forest tapped
+Turn Aside; me field Hill Giant; me hand Turn Aside; foe hand Shock*2; to foe main; rich; foe push Shock > Hill; wait; do Turn Aside > Shock; Hill Giant damage 0
+Battle at the Helvault; foe field Hill Giant; me field Grizzly Bears; do ~ Grizzly ~ Hill; foe exile Hill Giant; me exile Grizzly Bears; to foe main; to main; to foe main; to main; Avacyn is 8/8; me grave Battle at the Helvault; foe field Hill Giant; me field Grizzly Bears
+Lavaleaper; poor; me field Lavaleaper + Mountain; me hand Goblin Piker; do Goblin Piker; Goblin Piker has Haste
+Goblin Grenade; me field Goblin Piker; do > Bob ~ Goblin; foe life 15; me grave Goblin Piker
+Goblin Grenade; me field Hill Giant; cannot Goblin Grenade
+Mire in Misery; foe field Hill Giant; do; foe grave Hill Giant
+Shabraz, the Skyshark; me field Shabraz, the Skyshark; me hand Divination; do Divination; Shabraz, the Skyshark is 5/5; me life 22
+Quandrix Charm; me field Grizzly Bears; do > 5/5 > Grizzly; Grizzly Bears is 5/5; to foe main; Grizzly Bears is 2/2
+Quandrix Charm; foe field Glorious Anthem; do > Destroy > Glorious; foe grave Glorious Anthem
+Chandra, Dressed to Kill; poor; me field Chandra, Dressed to Kill; do Add {R} > Bob; foe life 19; me pool R
+Chandra, Dressed to Kill; me field Chandra, Dressed to Kill; me lib Goblin Piker; do Exile the top card; do Goblin Piker; me field Goblin Piker
+Chandra, Dressed to Kill; me field Chandra, Dressed to Kill; me lib Grizzly Bears; do Exile the top card; cannot Grizzly
+Herigast, Erupting Nullkite; do Herigast ~ Yes; me hand 3
+Grip of Amnesia; me hand Grip of Amnesia; foe hand Hill Giant; foe grave Shock*3; to foe main; rich; foe push Hill Giant; wait; do Grip of Amnesia > Hill ~ Yes; foe exile Shock 3; foe field Hill Giant; me hand 1
+Grip of Amnesia; me hand Grip of Amnesia; foe hand Hill Giant; foe grave Shock*3; to foe main; rich; foe push Hill Giant; wait; do Grip of Amnesia > Hill ~ No; foe grave Hill Giant; foe grave Shock 3; me hand 1

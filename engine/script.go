@@ -124,6 +124,9 @@ func parseCost(s string) (Cost, error) {
 			if len(f) > 1 {
 				part.Filter = f[1]
 			}
+			if part.Filter == "All" && strings.HasPrefix(k, "Exile") { // the whole of that zone
+				part.Filter = "Hand"
+			}
 			if (k == "RemoveAnyCounter" || strings.HasPrefix(k, "PutCardToLib")) && len(f) > 2 {
 				part.Filter += "/" + f[2] // the last field is what it is removed from
 			}

@@ -1609,6 +1609,8 @@ func costText(s string) string {
 			}
 			if name == "Discard" && len(f) > 1 && f[1] == "Hand" {
 				verb = "discard your hand"
+			} else if len(f) > 1 && f[1] == "All" && strings.HasPrefix(name, "Exile") {
+				verb = "exile your " + ternary(name == "ExileFromHand", "hand", "graveyard")
 			} else if name == "Discard" && len(f) > 1 && f[1] == "Random" {
 				f[1], verb = "card", verb+" at random"
 			}
