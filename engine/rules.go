@@ -1860,7 +1860,7 @@ func (g *Game) abilityText(id int, a *Ability) string {
 				cost = "[" + ternary(n == "0", "", "+") + n + "] "
 			} else if n, ok := strings.CutPrefix(p, "SubCounter<"); ok {
 				n, _, _ = strings.Cut(n, "/")
-				cost = "[−" + n + "] "
+				cost = "[" + ternary(n == "0", "", "−") + n + "] "
 			}
 		}
 	} else if cost = costText(a.P["Cost"]); strings.Count(l, " ") < 2 && !strings.HasSuffix(l, ".") { // a keyword, such as Equip

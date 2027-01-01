@@ -5697,3 +5697,117 @@ Mysterious Limousine; foe field Hill Giant; do ~ Hill Giant; foe exile Hill Gian
 Tenured Inkcaster; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; attack; foe life 15; me life 21
 Sunbird Standard; me field Sunbird Standard; me hand Shock; cannot Craft
 Kuldotha Rebirth; me hand Kuldotha Rebirth; cannot Kuldotha
+Full Bore; me field Hill Giant; do > Hill Giant; Hill Giant is 6/5; Hill Giant lacks Trample
+Yavimaya Enchantress; me field Yavimaya Enchantress; foe field Bad Moon*2; Yavimaya Enchantress is 4/4
+Brutalizer Exarch; foe field Sol Ring; do ~ ottom ~ Sol Ring; foe lib 16
+Brutalizer Exarch; me lib Hill Giant + Forest; do ~ earch ~ Hill Giant; me lib 17
+Seht's Tiger; foe hand Shock; do ~ red; cannot Shock > Ann
+Keep Out; foe field Bad Moon; do > enchantment > Bad Moon; foe grave Bad Moon
+Escarpment Fortress; me field Escarpment Fortress + Hill Giant*2; Hill Giant is 4/3; attack; foe life 12; me hand 1
+Prophet of Distortion; me field Prophet of Distortion; do {3}; me hand 1
+Beastrider Vanguard; me field Beastrider Vanguard; me lib Forest + Shock; do {4} ~ Forest; me hand Forest; me lib 16
+Lethal Protection; foe field Hill Giant; me grave Grizzly Bears; do > Hill Giant > Grizzly; foe grave Hill Giant; me hand Grizzly Bears
+Vision, Spectral Synthezoid; poor; me field Vision, Spectral Synthezoid; me hand Divination + Shock; do Divination; me hand 3; cannot Shock
+Kazuul's Toll Collector; me field Kazuul's Toll Collector + Bonesplitter; do {0} > Bonesplitter; Kazuul's Toll Collector is 5/2
+Inverted Iceberg; do; me lib 13; me hand 1
+It's Clobberin' Time!; foe field Sol Ring; do > artifact > Sol Ring; foe grave Sol Ring; me exile It's Clobberin' Time!
+Brainspoil; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Brainspoil; me lib Serra Angel; do Transmute ~ Serra; me hand Serra Angel
+Goblin Lore; do; me hand 1; me lib 11
+Gift of Orzhova; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; Hill Giant has Flying; Hill Giant has Lifelink
+Invisible Woman; me field Invisible Woman; me hand Shock; do Shock > Bob; to combat; Wall Token is 0/3; Wall Token has Reach
+Invisible Woman; me field Invisible Woman + Forest*4; attack ~ No; foe life 17
+Avengers: Under Siege; foe field Grizzly Bears; do; me tokens 2; to foe main; to main; foe life 18; foe grave Grizzly Bears; me tokens 2
+Madblind Mountain; me field Madblind Mountain + Goblin Piker*2; do {R}; Madblind Mountain tapped
+Madblind Mountain; me field Madblind Mountain + Goblin Piker; cannot {R},
+Elderfang Ritualist; me field Elderfang Ritualist; me grave Llanowar Elves; me hand Murder; do Murder > Elderfang ~ Llanowar; me hand Llanowar Elves
+Sunbeam Spellbomb; me field Sunbeam Spellbomb; do {W}; me life 25
+Sunbeam Spellbomb; me field Sunbeam Spellbomb; do {1}; me hand 1
+Fleeting Effigy; me field Fleeting Effigy; do {2}{R}; Fleeting Effigy is 4/2; to end; to foe upkeep; me hand Fleeting Effigy
+Clutch of the Undercity; foe field Hill Giant; do > Hill Giant; foe hand Hill Giant; foe life 17
+Subterranean Tremors; foe field Hill Giant + Sol Ring + Ornithopter; do > 4; foe grave Hill Giant; foe grave Sol Ring; foe grave Ornithopter; me tokens 0
+Subterranean Tremors; do > 8; me tokens 1; Lizard Token is 8/8
+Machinesmith Automaton; me field Machinesmith Automaton; me hand Sol Ring; do Sol Ring; Machinesmith Automaton is 3/3
+Ulvenwald Captive; me field Ulvenwald Captive; do {5}; Ulvenwald Captive is 4/6
+Mister Hyde, Monster Within; me field Mister Hyde, Monster Within; to foe main; to main ~ Put; Mister Hyde, Monster Within is 3/3; to foe main; to main ~ Remove ~ Mister; Mister Hyde, Monster Within is 2/2; me hand 3
+Rites of Refusal; poor; me field Island*2; foe field Mountain*4; me hand Rites of Refusal + Forest*2; foe hand Hill Giant; to foe main; foe push Hill Giant; wait; do Rites > Hill Giant ~ Forest ~ Forest; foe grave Hill Giant; me grave Forest 2
+Gurgling Anointer; me field Gurgling Anointer; me hand Divination; do Divination; Gurgling Anointer is 2/4
+Gurgling Anointer; me field Gurgling Anointer; me grave Llanowar Elves + Grizzly Bears; me hand Murder; do Murder > Gurgling ~ Llanowar; me field Llanowar Elves
+Crop Sigil; me field Crop Sigil; me grave Forest + Hill Giant + Shock + Sol Ring; do {2} > Hill Giant > Forest; me hand 2; me grave Crop Sigil
+Crop Sigil; me field Crop Sigil; me grave Forest + Hill Giant + Shock; cannot {2}
+Elfhame Druid; poor; me field Elfhame Druid; do {G} ; me pool G
+Syphon Soul; do; foe life 18; me life 22
+Urza's Filter; poor; me field Urza's Filter + Forest + Island; me hand Trygon Predator; do Trygon; me field Trygon Predator
+Fanatic of the Harrowing; me hand Fanatic of the Harrowing + Shock; foe hand Forest; do Fanatic ~ Shock ~ Forest; me grave Shock; foe grave Forest; me hand 1
+Soul's Might; me field Hill Giant; do > Hill Giant; Hill Giant is 6/6
+Entrust the Spark; me field Jace Beleren; me lib Chandra Nalaar; do ~ Jace ~ Chandra; me field Chandra Nalaar; me grave Jace Beleren
+Umara Wizard; me field Umara Wizard; me hand Shock; Umara Wizard lacks Flying; do Shock > Bob; Umara Wizard has Flying
+Sickening Dreams; me hand Sickening Dreams + Shock*3; foe field Hill Giant; do > 3 ~ Shock ~ Shock ~ Shock; foe grave Hill Giant; foe life 17; me life 17; me grave Shock 3
+Harnessed Snubhorn; me field Harnessed Snubhorn; me grave Sol Ring; attack ~ Sol Ring; me field Sol Ring
+Amorphous Axe; me field Amorphous Axe + Hill Giant; do Equip > Hill Giant; Hill Giant is 6/3; Hill Giant is Goblin
+Thwart the Enemy; foe field Hill Giant; to foe main; rich; wait; do Thwart; attack; me life 20
+Dead Weight; foe field Hill Giant + Grizzly Bears; do > Hill Giant; Hill Giant is 1/1
+Lodestone Needle; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped; Hill Giant counters STUN 2
+Lys Alana Informant; me lib Shock; do ~ Shock; me grave Shock
+Seeker's Folly; foe hand Shock*2; do > discards > Bob; foe grave Shock 2
+Seeker's Folly; foe field Hill Giant + Llanowar Elves; do > -1/-1; foe grave Llanowar Elves; Hill Giant is 2/2
+Breaching Hippocamp; me field Hill Giant; attack; rich; do ~ Hill Giant; Hill Giant untapped
+Khenra Charioteer; me field Khenra Charioteer + Hill Giant; Hill Giant has Trample
+Spring-Loaded Sawblades; foe field Hill Giant; to foe main; attack; rich; wait; do ~ Hill Giant; foe grave Hill Giant
+Ice Flan; foe field Sol Ring; do ~ Sol Ring; Sol Ring tapped; Sol Ring counters STUN 1
+Chief of the Edge; me field Chief of the Edge + Ironclad Slayer; Ironclad Slayer is 4/2; Chief of the Edge is 3/2
+Captain Mar-Vell, Space-Born; me field Captain Mar-Vell, Space-Born; me hand Hill Giant; foe hand Shock; to foe main; rich; wait; cannot Hill Giant; foe do Shock > Ann; wait; do Hill Giant; me field Hill Giant
+Pirate Hat; me field Pirate Hat + Hill Giant; me hand Shock; do Equip {2} > Hill Giant; attack ~ Shock; foe life 16; me hand 1; me grave Shock
+Pirate Hat; poor; me field Pirate Hat + Pirate Peddlers + Forest; do Equip > Pirate Peddlers; Pirate Peddlers is 3/3
+Enchanted River's Grasp; foe field Serra Angel; do > Serra; Serra Angel tapped; Serra Angel lacks Flying
+Cloakwood Swarmkeeper; me field Cloakwood Swarmkeeper; me hand Servo Exhibition; do Servo; Cloakwood Swarmkeeper is 2/2
+Mechanozoa; foe field Hill Giant; do Mechanozoa ~ Hill Giant; Hill Giant tapped; Hill Giant counters STUN 1
+Uphill Battle; me field Uphill Battle; foe hand Hill Giant; to foe main; rich; foe do Hill Giant; Hill Giant tapped
+Archivist; me field Archivist; do {T}; me hand 1
+Fogwell's Gym; poor; me field Fogwell's Gym; do {T}; me pool R; me life 19
+Fogwell's Gym; me field Fogwell's Gym; me hand Shock; do {2} ~ Shock; me hand 1; me grave Shock
+Captain Marvel, Shooting Star; foe field Hill Giant; do ~ Hill Giant; foe exile Hill Giant; foe life 23; me life 23
+Soundwave, Sonic Spy; me field Soundwave, Sonic Spy; attack; foe life 15
+Ground Assault; me field Forest*3; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Salvager of Secrets; me grave Shock; do ~ Shock; me hand Shock
+Drove of Elves; me field Drove of Elves + Llanowar Elves; Drove of Elves is 2/2; Drove of Elves has Hexproof
+Gift of Compleation; do; Incubator Token counters P1P1 3
+Boggart Mob; me field Goblin Piker; do ~ Goblin Piker; me exile Goblin Piker
+Boggart Mob; me field Boggart Mob; attack ~ Yes; me tokens 1; Goblin Rogue Token is 1/1
+Beluna Grandsquall; me hand Beluna Grandsquall; do Beluna; Beluna Grandsquall is 4/4
+Taniwha; me field Taniwha + Forest*2; to foe main; to main; me field Forest 2; to foe main; to main; me field Forest 0
+Cartographer's Survey; me lib Forest*2; do ~ Forest ~ Forest; me field Forest 2; Forest tapped
+Sword of the Chosen; me field Sword of the Chosen + Okoye, Mighty and Adored; do {T} > Okoye; Okoye, Mighty and Adored is 5/5
+Custodi Soulbinders; me field Hill Giant*2; do; Custodi Soulbinders is 2/2; do {2}; Spirit Token is 1/1; Custodi Soulbinders is 1/1
+Earthrumbler; me field Earthrumbler; me grave Hill Giant; do xile ~ Hill Giant; Earthrumbler is Creature; me exile Hill Giant; attack; foe life 13
+Muad'Dib, Prophet Foretold; me field Muad'Dib, Prophet Foretold; me hand Forest; do Forest ~ Yes; me lib 14
+Muad'Dib, Prophet Foretold; me field Muad'Dib, Prophet Foretold; me grave Forest + Hill Giant + Shock + Sol Ring; me lib Divination; do Divination; me hand 2
+Species Gorger; me field Species Gorger + Hill Giant; to foe main; to main ~ Hill Giant; me hand Hill Giant
+Bloodwater Entity; me grave Shock; do ~ Shock ~ Yes; me grave 0; me lib 16
+Druid of the Spade; me field Druid of the Spade; me hand Servo Exhibition; Druid of the Spade is 2/3; do Servo; Druid of the Spade is 4/3; Druid of the Spade has Trample
+Guardian Naga; me field Guardian Naga; me hand Lightning Bolt*2; do Lightning > Guardian; Guardian Naga damage 0
+Postmortem Professor; me field Postmortem Professor; attack; foe life 17; me life 21
+Postmortem Professor; me grave Postmortem Professor + Shock; do {1} ~ Shock; me field Postmortem Professor; me exile Shock
+Oathsworn Giant; me field Oathsworn Giant + Hill Giant; Hill Giant is 3/5; Hill Giant has Vigilance
+Ageless Entity; me field Ageless Entity; me hand Chaplain's Blessing; do Chaplain; Ageless Entity is 9/9
+Frodo, Determined Hero; me field Amorphous Axe; do ~ Amorphous ~ Yes; Frodo, Determined Hero is 5/2
+Topiary Panther; me lib Forest; do landcycling ~ Forest; me hand Forest
+Auntie's Sentence; foe hand Shock + Hill Giant; do > reveals > Bob ~ Hill Giant; foe grave Hill Giant
+Auntie's Sentence; foe field Grizzly Bears; do > -2/-2 > Grizzly; foe grave Grizzly Bears
+Defend the Hearth; me field Hill Giant; do; attack; foe life 20
+Divest; foe hand Shock + Hill Giant; do > Bob ~ Hill Giant; foe grave Hill Giant; foe hand 1
+Zombie Trailblazer; me field Zombie Trailblazer*2 + Forest; do becomes > Forest ~ Zombie; Forest is Swamp
+Zombie Trailblazer; me field Zombie Trailblazer + Hill Giant; do swampwalk > Hill Giant ~ Zombie; Hill Giant has Landwalk:Swamp
+Hulk, Strongest There Is; do; Hulk, Strongest There Is is 4/4; to foe main; to main; Hulk, Strongest There Is is 5/5
+Aang's Defense; me field Hill Giant; cannot Aang
+Akki Scrapchomper; me field Akki Scrapchomper + Forest; do {1} ~ Forest; me hand 1; me grave Forest
+Commencement of Festivities; me field Hill Giant; do; attack; foe life 20
+Ferocity of the Hunt; me field Hill Giant; me hand Ferocity of the Hunt + Murder; do Ferocity > Hill Giant; Hill Giant is 4/3; Hill Giant has Deathtouch; do Murder > Hill Giant; me field Hill Giant; Hill Giant tapped; Hill Giant is 3/3
+Wolverine, Claws Out; me field Wolverine, Claws Out; foe field Siege Mastodon; clash ~ Yes; foe life 16
+Flotsam; do; me lib 12; me field Clue Token
+Okoye, Mighty and Adored; me field Hill Giant; do; to end; to foe upkeep; me hand 1
+Okoye, Mighty and Adored; me field Okoye, Mighty and Adored + Hill Giant; to combat ~ Hill Giant; Hill Giant is 4/4
+Worzel, the Protector; do; do [0]; me tokens 1
+Worzel, the Protector; me lib Plains; do; do −1 ~ Plains; me hand Plains
+Deadly Plot; foe field Hill Giant; do > Destroy > Hill Giant; foe grave Hill Giant
+Deadly Plot; me grave Withered Wretch; do > eturn > Withered; me field Withered Wretch; Withered Wretch tapped
