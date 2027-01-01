@@ -672,6 +672,10 @@ func (db *DB) Add(key string, d *CardDef) {
 		f.name(key + cleft)
 		db.Cards[f.Key] = f
 	}
+	if f := d.prototype(); f != nil {
+		f.name(key + small)
+		db.Cards[f.Key] = f
+	}
 }
 
 // name records the key that a definition is stored under.

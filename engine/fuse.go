@@ -14,7 +14,10 @@ const fused = "//f"
 // scriptKey is the card whose script holds a definition: one script has both
 // faces and what they are when fused.
 func scriptKey(k string) string {
-	return strings.TrimSuffix(strings.TrimSuffix(strings.TrimSuffix(k, "//2"), fused), cleft)
+	for _, s := range []string{"//2", fused, cleft, small} {
+		k = strings.TrimSuffix(k, s)
+	}
+	return k
 }
 
 // rename gives a line of a script another name everywhere it is meant, which is
@@ -97,6 +100,32 @@ func (d *CardDef) cleave() *CardDef {
 			continue
 		}
 		out = append(out, l)
+	}
+	f, err := parseFace(strings.Join(out, "\n"))
+	if err != nil {
+		return nil
+	}
+	return f
+}
+
+// What is cast for its prototype cost is smaller and has a color, as a spell and
+// as a permanent, and copies of it are the same (rule 718).
+
+const small = "//p"
+
+func (d *CardDef) prototype() *CardDef {
+	arg, ok := d.kwArg("Prototype")
+	a := strings.Split(arg, ":")
+	if !ok || len(a) != 3 {
+		return nil
+	}
+	out := strings.Split(d.Raw, "\n")
+	for i, l := range out {
+		if strings.HasPrefix(l, "ManaCost:") {
+			out[i] = "ManaCost:" + a[0]
+		} else if strings.HasPrefix(l, "PT:") {
+			out[i] = "PT:" + a[1] + "/" + a[2]
+		}
 	}
 	f, err := parseFace(strings.Join(out, "\n"))
 	if err != nil {

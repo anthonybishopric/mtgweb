@@ -166,7 +166,7 @@ func (db *DB) names() []string {
 	defer db.mu.RUnlock()
 	return slices.DeleteFunc(sortedKeys(db.Cards), func(k string) bool {
 		return strings.HasPrefix(k, "token:") || strings.HasPrefix(k, "kw:") || strings.HasPrefix(k, "facedown") || strings.HasPrefix(k, ExtraKey("")) ||
-			strings.HasSuffix(k, "//2") || strings.HasSuffix(k, fused) || strings.HasSuffix(k, cleft) || strings.HasSuffix(k, mergedEnd) || strings.Contains(k, splicedOn) || db.Cards[k].Raw == ""
+			strings.HasSuffix(k, "//2") || strings.HasSuffix(k, fused) || strings.HasSuffix(k, cleft) || strings.HasSuffix(k, small) || strings.HasSuffix(k, mergedEnd) || strings.Contains(k, splicedOn) || db.Cards[k].Raw == ""
 	})
 }
 

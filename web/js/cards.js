@@ -32,12 +32,18 @@ export function learn(defs) {
           case 'Oracle': f.text = v.replaceAll('\\n', '\n'); break;
           case 'Colors': f.named = v; break;
           case 'AlternateMode': f.mode = v; break;
+          case 'K': if (v.startsWith('Prototype:')) f.small = v.split(':').slice(1); break;
         }
       }
       f.colors = colorsOf(f);
       return f;
     });
     faces.set(key, sides[0]);
+    const s = sides[0].small; // what it is like when cast for its prototype cost
+    if (s) {
+      const f = { ...sides[0], cost: s[0], pt: s[1] + '/' + s[2] };
+      faces.set(key + '//p', { ...f, colors: colorsOf(f) });
+    }
     if (sides[1]?.name) {
       join(sides[0], sides[1]);
       faces.set(key + '//2', sides[1]);
@@ -66,7 +72,7 @@ function merged(key) {
   return f;
 }
 
-export const face = key => faces.get(key) || (key?.endsWith('//&') ? merged(key) : undefined);
+export const face = key => faces.get(key) || (key?.endsWith('//&') ? merged(key) : faces.get(key?.replace(/\/\/[fc]$/, '')));
 
 /** A face as it is on a certain printing: art is one of Scryfall's pictures. */
 const printings = new WeakMap(); // by face, then by picture
@@ -79,7 +85,7 @@ export function printed(f, art) {
 }
 
 /** The face of a card in a game. What is a copy of another card has no printing. */
-export const faceOf = c => printed(face(defOf(c)), c?.as ? '' : c?.art);
+export const faceOf = c => printed(face(defOf(c)), c?.as && !c.as.startsWith(c.def + '//') ? '' : c?.art);
 
 /** Fetches faces by name for the shop and deck screens. */
 export async function fetchFaces(names) {

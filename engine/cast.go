@@ -375,6 +375,9 @@ func (g *Game) face(id int, w way) *CardDef {
 	if w.How == "Cleave" {
 		return g.DB.Get(g.defKey(id) + cleft)
 	}
+	if w.How == "Prototype" {
+		return g.DB.Get(g.defKey(id) + small)
+	}
 	return g.side(id, w.Side)
 }
 
@@ -910,7 +913,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	g.put(id, StackZone, false)
 	c := &s.Cards[id]
 	c.Ctrl, c.Side, c.As, c.Cast, c.Did = p, w.Side, as, info, drawn
-	if w.How == "Fuse" {
+	if w.How == "Fuse" || w.How == "Prototype" {
 		c.As = d.Key
 	}
 	g.touch()
