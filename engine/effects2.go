@@ -1101,6 +1101,8 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 	}
 	if a.P.is("RememberRemoved") { // each of them is something remembered
 		g.setVar(rc.src, "RememberedCounters", g.notes(rc.src).Vars["RememberedCounters"]+total)
+	} else if a.P.is("RememberAmount") && total > 0 { // only their number is, as one thing
+		g.setVar(rc.src, "RememberedCounters", g.notes(rc.src).Vars["RememberedCounters"]+1)
 	}
 }
 

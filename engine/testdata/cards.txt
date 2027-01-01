@@ -1423,3 +1423,123 @@ Seraph Sanctuary; do; me life 21
 Seraph Sanctuary; me field Seraph Sanctuary; me hand Inspiring Overseer; do Inspiring Overseer; me life 22
 Timeless Lotus; do; Timeless Lotus tapped
 Timeless Lotus; poor; me field Timeless Lotus; do Timeless Lotus; me pool WUBRG
+Virtue of Persistence; me field Virtue of Persistence; foe grave Craw Wurm; to foe main; to main ~ Craw Wurm; me field Craw Wurm
+Virtue of Persistence; foe field Hill Giant; do Locthwain Scorn > Hill Giant; foe grave Hill Giant; me life 22; me exile Virtue of Persistence
+Elvish Reclaimer; me field Elvish Reclaimer + Forest; me grave Forest*2; me lib Taiga; Elvish Reclaimer is 1/2; do Elvish Reclaimer ~ Forest ~ Taiga; me field Taiga; Taiga tapped; Elvish Reclaimer is 3/4
+Geist of Saint Thalia; poor; me field Geist of Saint Thalia + Island*2; me hand Negate + Opt; push Opt; do Negate > Opt; me grave Opt; me grave Negate
+Duty Beyond Death; me field Hill Giant + Ornithopter; do ~ Ornithopter; Hill Giant is 4/4; Hill Giant has Indestructible; me grave Ornithopter
+Bootleggers' Stash; me field Bootleggers' Stash + Forest; do Create a Treasure; me tokens 1; Forest tapped
+Strength of the Harvest; me field Hill Giant + Grizzly Bears; do > Hill Giant; Hill Giant is 6/6
+Super State; me field Hill Giant; do > Hill Giant; Hill Giant is 9/9; Hill Giant has Flying; Hill Giant has First Strike; Hill Giant has Trample; Hill Giant has Haste; attack; foe life 11
+Paradise Druid; me field Paradise Druid; foe field Hill Giant; me hand Shock; Paradise Druid has Hexproof; do Paradise Druid > red; Paradise Druid lacks Hexproof
+Sheoldred; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant
+Sheoldred; me field Sheoldred; foe grave Shock*7; cannot {4}{B}
+Sheoldred; me field Sheoldred; foe grave Shock*8; foe field Hill Giant; do {4}{B} ~ Hill Giant; me field Sheoldred; Sheoldred lacks Menace
+Dazzling Theater; poor; me field Dazzling Theater + Hill Giant*4; me hand Dazzling Theater + Grizzly Bears; cannot Grizzly Bears
+Kwain, Itinerant Meddler; me field Kwain, Itinerant Meddler; do Kwain ~ Yes; me hand 1; me life 21; foe hand 1; foe life 21
+Coldsteel Heart; poor; me field Wastes*2; do ~ blue; Coldsteel Heart tapped; to foe main; to main; do Add {U}; me pool U
+Grinding Station; me field Grinding Station + Ornithopter; me hand Sol Ring; do Grinding Station > Bob ~ Ornithopter; foe grave Darksteel Relic 3; Grinding Station tapped; do Sol Ring ~ Yes; Grinding Station untapped
+Currency Converter; me field Currency Converter; me hand Big Score + Forest; do Big Score ~ Yes; me exile Forest; do Currency Converter: {T}: ~ Forest; me grave Forest; me tokens 3
+Currency Converter; me field Currency Converter; me hand Big Score + Shock; do Big Score ~ Yes; do Currency Converter: {T}: ~ Shock; me grave Shock; Rogue Token is 2/2
+Currency Converter; me field Currency Converter; me lib Shock; do {2} ~ Shock ~ No; me hand 0; me grave Shock
+Vengeful Ancestor; foe field Hill Giant + Grizzly Bears; do ~ Hill Giant; to foe combat; to foe main2; foe life 19; Hill Giant tapped; me life 17
+Temur Battlecrier; poor; me field Temur Battlecrier + Craw Wurm + Forest*2; me hand Hill Giant; cannot Hill Giant
+Temur Battlecrier; poor; me field Temur Battlecrier + Craw Wurm + Mountain*2; me hand Hill Giant; do Hill Giant; me field Hill Giant
+Ruthless Technomancer; me field Hill Giant; do ~ Yes ~ Hill Giant; me tokens 3; me grave Hill Giant
+Ruthless Technomancer; me field Ruthless Technomancer + Ornithopter*3; me grave Hill Giant + Craw Wurm; cannot Ruthless > 3 > Craw Wurm; do Ruthless > 3 > Hill Giant; me field Hill Giant; me grave Ornithopter 3
+Mind's Eye; poor; me field Mind's Eye + Forest; to foe main ~ Yes; me hand 1
+Liesa, Forgotten Archangel; me field Liesa, Forgotten Archangel + Hill Giant; foe field Grizzly Bears; me hand Murder + Shock; do Murder > Hill Giant; me grave Hill Giant; do Shock > Grizzly Bears; foe exile Grizzly Bears; to foe main; me hand Hill Giant
+Thousand Moons Smithy; do; Gnome Soldier Token is 2/2
+Thousand Moons Smithy; me field Thousand Moons Smithy + Sol Ring*4; to foe main; to upkeep; to main ~ Yes ~ Sol Ring ~ Sol Ring ~ Sol Ring ~ Sol Ring ~ Thousand; Thousand Moons Smithy is Land; Sol Ring tapped
+Starwinder; me field Starwinder; attack ~ Yes ~ 7; foe life 13; me hand 7
+Starwinder; poor; me field Island*4; do (warp; me field Starwinder; to foe main; me exile Starwinder
+Tarnished Citadel; poor; me field Tarnished Citadel; do any color > green; me pool G; me life 17
+Tarnished Citadel; poor; me field Tarnished Citadel; do Add {C}; me pool C; me life 20
+Rise of the Eldrazi; foe field Forest; foe hand Counterspell; push Rise > Forest > Ann; foe do Counterspell > Rise; pass; foe grave Forest; me hand 4; me exile Rise of the Eldrazi; to end; to main; me life 20; me hand 5
+Grim Backwoods; me field Grim Backwoods + Hill Giant; do {2}{B}{G} ~ Hill Giant; me hand 1; me grave Hill Giant
+Trading Post; me field Trading Post; me hand Shock; do iscard ~ Shock; me life 24; me grave Shock
+Trading Post; me field Trading Post; do ay 1 life; me life 19; Goat Token is 0/1
+Trading Post; me field Trading Post + Hill Giant; me grave Sol Ring; do acrifice a creature > Sol Ring ~ Hill Giant; me hand Sol Ring; me grave Hill Giant
+Trading Post; me field Trading Post + Sol Ring; do acrifice an artifact ~ Sol Ring; me hand 1; me grave Sol Ring
+Darksteel Ingot; poor; me field Darksteel Ingot; do Ingot > red; me pool R; Darksteel Ingot has Indestructible
+Hagra Mauling; poor; me field Swamp*3; foe field Hill Giant + Taiga; do > Hill Giant; foe grave Hill Giant
+Hagra Mauling; poor; me field Swamp*3; foe field Hill Giant + Forest; cannot Hagra Mauling
+Llanowar Tribe; poor; me field Llanowar Tribe; do Llanowar Tribe; me pool GGG
+Triplicate Titan; me field Triplicate Titan; me hand Murder; do Murder > Triplicate Titan; me tokens 3; Golem Token is 3/3
+Ancient Gold Dragon; me field Ancient Gold Dragon; attack; foe life 13; Faerie Dragon Token has Flying
+Desolate Lighthouse; me field Desolate Lighthouse; me lib Shock; do {1}{U}{R} ~ Shock; me hand 0; me grave Shock
+Scour for Scrap; me lib Sol Ring; me grave Mind Stone; do > Search & Return > Mind Stone ~ Sol Ring; me hand Sol Ring; me hand Mind Stone
+Scour for Scrap; me lib Sol Ring; do > Search ~ Sol Ring; me hand Sol Ring
+Cold-Eyed Selkie; me field Cold-Eyed Selkie; foe field Island + Giant Spider; clash ~ Yes ~ 1; foe life 19; me hand 1
+Kokusho, the Evening Star; me field Kokusho, the Evening Star; me hand Murder; do Murder > Kokusho; foe life 15; me life 25
+Niv-Mizzet, Visionary; me field Niv-Mizzet, Visionary; me hand Lightning Bolt; do Lightning Bolt > Bob; foe life 17; me hand 3
+Urza's Workshop; poor; me field Urza's Workshop + Urza's Mine + Sol Ring*3; do Add {C}{C}; me pool CC
+Urza's Workshop; poor; me field Urza's Workshop*1 + Urza's Mine + Sol Ring*2; cannot Urza's Workshop: Add {C}{C}
+Primal Amulet; poor; me field Primal Amulet + Island; me hand Divination; cannot Divination
+Primal Amulet; me field Primal Amulet; me hand Opt*4; do Opt; Primal Amulet counters CHARGE 1; do Opt; do Opt; do Opt ~ Yes; Primal Amulet is Land
+Planar Incision; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; me field Hill Giant
+Funeral Room; me hand Funeral Room + Murder; me field Hill Giant; do Funeral Room; do Murder > Hill Giant; foe life 19; me life 21
+Dawnsire, Sunstar Dreadnought; me field Dawnsire, Sunstar Dreadnought + Autochthon Wurm*2 + Hill Giant; foe field Craw Wurm; do Station ~ Autochthon Wurm; do Station ~ Autochthon Wurm; attack ~ Craw Wurm; foe grave Craw Wurm; foe life 17
+Doom Blade; foe field Carrion Feeder + Hill Giant; cannot Doom Blade > Carrion Feeder; do > Hill Giant; foe grave Hill Giant
+The Regalia; me field The Regalia + Hill Giant; me lib Forest + Shock; do Crew ~ Hill Giant; The Regalia has Haste; attack; foe life 16; me field Forest; Forest tapped; me lib 16
+Slip Through Space; me field Hill Giant; foe field Giant Spider; do > Hill Giant; me hand 1; clash; foe life 17
+Ghoulcaller Gisa; me field Ghoulcaller Gisa + Hill Giant; do Gisa ~ Hill Giant; me tokens 3; Zombie Token is 2/2
+Explorer's Scope; me field Explorer's Scope + Hill Giant; me lib Forest; do Equip > Hill Giant; attack ~ Yes ~ Forest; me field Forest; Forest tapped
+Ondu Inversion; me field Hill Giant + Forest; foe field Sol Ring; do; me grave Hill Giant; me field Forest; foe grave Sol Ring
+Accursed Duneyard; me field Accursed Duneyard + Carrion Feeder + Hill Giant; me hand Murder; cannot {2} > Hill Giant; do {2} > Carrion Feeder; do Murder > Carrion Feeder; me field Carrion Feeder
+Zendikar's Roil; me field Zendikar's Roil; me hand Forest; do Forest; me tokens 1; Elemental Token is 2/2
+Flare of Cultivation; poor; me field Llanowar Elves; me lib Forest + Island; do ~ Llanowar ~ Forest ~ Island; me grave Llanowar Elves; me field Forest; me hand Island; Forest tapped
+Greed; me field Greed; do Greed; me hand 1; me life 18
+Brainstealer Dragon; me field Brainstealer Dragon; foe lib Hill Giant; to end; pass; foe exile Hill Giant; to foe main; to main; rich; do Hill Giant; me field Hill Giant; foe life 16
+Wrathful Red Dragon; me field Wrathful Red Dragon; me hand Shock; do Shock > Wrathful ~ Bob; foe life 18
+Gonti, Night Minister; me field Gonti, Night Minister; foe lib Hill Giant; attack; rich; do Hill Giant; me field Hill Giant; me tokens 1
+Shorikai, Genesis Engine; me field Shorikai, Genesis Engine; me lib Shock; do {1} ~ Shock; me hand 1; me tokens 1; Pilot Token is 1/1; cannot Crew
+Nine-Lives Familiar; me hand Nine-Lives Familiar + Murder; do Nine-Lives; Nine-Lives Familiar counters REVIVAL 8; do Murder > Nine-Lives; to foe upkeep; me field Nine-Lives Familiar; Nine-Lives Familiar counters REVIVAL 7
+Spiteful Banditry; foe field Grizzly Bears*2 + Hill Giant; do > 2; foe grave Grizzly Bears 2; foe field Hill Giant; me tokens 1
+Geth's Grimoire; me field Geth's Grimoire; me hand Mind Rot; foe hand Shock*2; do Mind Rot > Bob ~ Yes; me hand 2
+Constant Mists; me field Forest; do > Yes ~ Forest; me hand Constant Mists; me grave Forest
+Constant Mists; foe field Hill Giant; to foe main; wait; rich; do Constant Mists; attack; me life 20; me grave Constant Mists
+Encroaching Dragonstorm; me hand Encroaching Dragonstorm + Atarka, World Render; me lib Forest + Island; do Encroaching ~ Forest ~ Island; Forest tapped; do Atarka; me hand Encroaching Dragonstorm
+Ioreth of the Healing House; me field Ioreth of the Healing House + Hill Giant; attack; rich; to foe main; to main; Hill Giant untapped
+Ioreth of the Healing House; me field Ioreth of the Healing House + Sol Ring; do Sol Ring; do Untap another > Sol Ring; Sol Ring untapped
+Ancestral Mask; me field Hill Giant + Glorious Anthem; foe field Glorious Anthem; do > Hill Giant; Hill Giant is 8/8
+Poison Dart Frog; me field Poison Dart Frog; do {2}; Poison Dart Frog has Deathtouch; Poison Dart Frog has Reach
+Ureni of the Unwritten; me lib Atarka, World Render + Hill Giant; do ~ Atarka; me field Atarka, World Render; me lib 16
+Diregraf Captain; me field Diregraf Captain + Carrion Feeder; me hand Murder; Carrion Feeder is 2/2; Diregraf Captain is 2/2; do Murder > Carrion Feeder ~ Bob; foe life 19
+Steelbane Hydra; foe field Sol Ring; do > 3; Steelbane Hydra is 3/3; do {2}{G} > Sol Ring; Steelbane Hydra is 2/2; foe grave Sol Ring
+Circuit Mender; do; me life 22
+Circuit Mender; me field Circuit Mender; me hand Murder; do Murder > Circuit Mender; me hand 1
+End the Festivities; me field Llanowar Elves; foe field Llanowar Elves + Hill Giant; do; foe life 19; foe grave Llanowar Elves; Hill Giant damage 1; me field Llanowar Elves; me life 20
+Shire Terrace; me field Shire Terrace; me lib Forest; do acrifice ~ Forest; Forest tapped
+Studious First-Year; do; cannot Studious First-Year
+Greedy Freebooter; me field Greedy Freebooter; me hand Shock; do Shock > Greedy; me tokens 1
+Turntimber Symbiosis; me lib Grizzly Bears; do ~ Grizzly Bears; Grizzly Bears is 5/5
+Turntimber Symbiosis; me lib Craw Wurm; do ~ Craw Wurm; Craw Wurm is 6/4
+Prized Statue; me hand Prized Statue + Shatter; do Prized Statue; me tokens 1; do Shatter > Prized; me tokens 2
+Virtue of Knowledge; me field Virtue of Knowledge; me hand Elvish Visionary; do Elvish Visionary; me hand 2
+Virtue of Knowledge; me field Well of Lost Dreams + Llanowar Elves + Mother of Runes; me hand Virtue of Knowledge; push Mother of Runes > Llanowar ~ red; do Vantress > Mother; me exile Virtue of Knowledge
+Mox Jasper; poor; me field Mox Jasper; cannot Mox Jasper
+Mox Jasper; poor; me field Mox Jasper + Atarka, World Render; do Mox Jasper > blue; me pool U
+The Seriema; me lib Isamaru, Hound of Konda; do ~ Isamaru; me hand Isamaru, Hound of Konda
+The Seriema; me field The Seriema + Autochthon Wurm + Isamaru, Hound of Konda; do Station ~ Autochthon; The Seriema is Creature; The Seriema has Flying; Isamaru, Hound of Konda lacks Indestructible; attack; Isamaru, Hound of Konda has Indestructible
+Glittering Stockpile; poor; me field Glittering Stockpile; do Add {R}; me pool R; Glittering Stockpile counters STASH 1; to foe main; to main; do acrifice > blue; me pool U
+Ajani's Welcome; me field Ajani's Welcome; me hand Hill Giant; do Hill Giant; me life 21
+Emeritus of Woe; me field Emeritus of Woe + Hill Giant + Grizzly Bears; me hand Murder*2; do Murder > Hill Giant; do Murder > Grizzly Bears; to end; pass
+Earthshaker Dreadmaw; me field Ghalta, Stampede Tyrant; do; me hand 1
+Berserkers' Onslaught; me field Berserkers' Onslaught + Hill Giant; Hill Giant lacks Double Strike; attack; foe life 14
+Hull Breach; foe field Sol Ring + Glorious Anthem; do > and target enchantment > Sol Ring > Glorious Anthem; foe grave Sol Ring; foe grave Glorious Anthem
+Tinder Wall; poor; me field Tinder Wall; do Add; me pool RR; me grave Tinder Wall
+Tinder Wall; me field Tinder Wall; foe field Hill Giant; cannot {R}, acrifice
+Sceptre of Eternal Glory; poor; me field Sceptre of Eternal Glory + Forest*3; do three mana > red; me pool RRR
+Sceptre of Eternal Glory; poor; me field Sceptre of Eternal Glory + Forest*2 + Island; cannot three mana; do Eternal Glory > red; me pool R
+Lord Skitter, Sewer King; me field Lord Skitter, Sewer King; foe grave Shock; attack ~ Shock; me tokens 1; Rat Token is 1/1; foe exile Shock
+Halvar, God of Battle; me field Halvar, God of Battle + Loxodon Warhammer + Hill Giant; do Equip > Hill Giant; Hill Giant has Double Strike; Halvar, God of Battle lacks Double Strike; attack ~ Yes ~ Loxodon ~ Halvar; Halvar, God of Battle is 7/4; foe life 3
+Wirewood Lodge; me field Wirewood Lodge + Llanowar Elves + Hill Giant; attack; rich; cannot {G}, {T} > Hill Giant; do {G}, {T} > Llanowar; Llanowar Elves untapped
+Whelming Wave; me field Hill Giant + Starwinder; foe field Junk Winder; do; me hand Hill Giant; me field Starwinder; foe field Junk Winder
+Your Temple Is Under Attack; me field Hill Giant; do > Pray; Hill Giant has Indestructible
+Your Temple Is Under Attack; do > Strike > Bob; me hand 2; foe hand 2
+Endless Atlas; me field Endless Atlas + Forest*2; cannot {2}
+Endless Atlas; me field Endless Atlas + Forest*3; do {2}; me hand 1
+Staff of the Storyteller; do; me tokens 1; Spirit Token has Flying; Staff of the Storyteller counters STORY 1; do {W}; me hand 1; Staff of the Storyteller counters STORY 0
+Brilliant Restoration; me grave Sol Ring + Glorious Anthem + Hill Giant; do; me field Sol Ring; me field Glorious Anthem; me grave Hill Giant
+Verduran Enchantress; me field Verduran Enchantress; me hand Glorious Anthem; do Glorious Anthem ~ Yes; me hand 1

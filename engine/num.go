@@ -613,7 +613,7 @@ func compileBase(e string) *number {
 	}
 	// What has left the battlefield counts as it last was there, with its
 	// counters and all, not as the card that it is now.
-	asItWas := strings.HasPrefix(kind, "TriggeredCard") && regexp.MustCompile(`^(Greatest|Highest|Lowest|Least)?Card(Power|Toughness|SumPT|NumColors|Counters\.)`).MatchString(arg)
+	asItWas := strings.HasPrefix(strings.TrimPrefix(kind, "Spawner>"), "TriggeredCard") && regexp.MustCompile(`^(Greatest|Highest|Lowest|Least)?Card(Power|Toughness|SumPT|NumColors|Counters\.)`).MatchString(arg)
 	n.f = func(g *Game, rc *rctx) int {
 		rs := who(g, rc)
 		if asItWas {

@@ -148,6 +148,8 @@ Land/ \{(.)/(.)\}, \{T\}: Add \{.\}\{.\}, \{.\}\{.\}, or \{.\}\{.\}\. => poor; m
 Land/ \{T\}, Sacrifice ~: Search your library for a basic (\w+), (\w+), or (\w+) card, put it onto the battlefield tapped, then shuffle\. => me field ~; me lib $3; do acrifice ~~ $3; me field $3; $3 tapped; me grave ~
 Land/ When ~ enters, sacrifice it\. When you do, search your library for a basic (\w+), (\w+), or (\w+) card, put it onto the battlefield tapped, then shuffle and you gain 1 life\. => me lib $2; do ~~ $2; me field $2; $2 tapped; me life 21; me grave ~
 Land/ As ~ enters, choose a color other than (\w+)\. => poor; do ~~ [not $1]; to foe main; to main; do ~: > $1; me pool [letter $1]
+Artifact,Land/ Indestructible => me field ~; ~ has Indestructible
+Artifact,Creature,Enchantment/ Artifact spells you cast cost \{1\} less to cast\. => poor; me field ~ + Wastes; me hand Mind Stone; do Mind Stone; me field Mind Stone
 
 # These have more on them that gets in the way: a condition, a cost, another effect.
 ! Agony Warp
