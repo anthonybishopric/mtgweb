@@ -10512,3 +10512,119 @@ Flame-Chain Mauler; me field Flame-Chain Mauler; do {1}{R}; Flame-Chain Mauler i
 White Scarab; me field Hill Giant; foe field Wall of Swords; do > Hill Giant; Hill Giant is 5/5; clash; foe life 15
 Temur Runemark; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Trample
 Rakdos Riteknife; me field Rakdos Riteknife + Hill Giant + Grizzly Bears; foe field Craw Wurm; do Equip > Hill Giant; do Hill Giant: ~ Grizzly; Hill Giant is 4/3; do {B}{R} > Bob ~ Craw; foe grave Craw Wurm
+Burrowing Razormaw; me field Burrowing Razormaw; me hand Murder; do Murder > Burrowing; me lib 11
+Wall of Corpses; me field Wall of Corpses; foe field Hill Giant; cannot {B} > Hill Giant
+Skyshroud Cutter; poor; me field Forest; do (; foe life 25; me field Skyshroud Cutter
+Cradle to Grave; foe hand Grizzly Bears; foe field Hill Giant; to foe main; rich; foe do Grizzly; wait; cannot Cradle > Hill Giant; do Cradle > Grizzly; foe grave Grizzly Bears
+Blue Scarab; me field Hill Giant; foe field Trygon Predator; do > Hill Giant; Hill Giant is 5/5; clash; foe life 15
+Crosstown Courier; me field Crosstown Courier; attack; foe life 18; foe lib 13
+Anointed Deacon; me field Anointed Deacon; to combat ~ Anointed; Anointed Deacon is 5/3
+War-Trained Slasher; me field War-Trained Slasher; attack; foe life 16; War-Trained Slasher has Menace
+Militant Angel; me hand Militant Angel; do; me tokens 0
+Militant Angel; me field Hill Giant; me hand Militant Angel; attack; rich; do Militant; me tokens 1; Knight Token is 2/2; Knight Token has Vigilance
+Waxmane Baku; me field Waxmane Baku; me hand Unchecked Growth; foe field Hill Giant; do Unchecked > Waxmane ~ Yes; Waxmane Baku counters KI 1; do {1} > 1 > Hill Giant; Hill Giant tapped
+Feral Thallid; me field Feral Thallid; to foe main; to main; Feral Thallid counters SPORE 1; cannot emove
+Feral Thallid; me field Feral Thallid; me hand Murder; to foe main; to main; to foe main; to main; to foe main; to main; rich; do emove; do Murder > Feral; me field Feral Thallid
+Abuna Acolyte; me field Abuna Acolyte + Hill Giant; me hand Shock; do next 1 > Hill Giant; do Shock > Hill Giant; Hill Giant damage 1
+Abuna Acolyte; me field Abuna Acolyte + Juggernaut + Hill Giant; me hand Shock; cannot next 2 > Hill Giant; do next 2 > Juggernaut; do Shock > Juggernaut; Juggernaut damage 0
+Horn of Plenty; me field Horn of Plenty; me hand Shock; do Shock > Bob ~ Yes; me hand 0; to end; to foe upkeep; me hand 1
+Emergency Holographic Crew; me grave Dawnsire, Sunstar Dreadnought; do ~ Return ~ Dawnsire; me hand 1
+Emergency Holographic Crew; me lib Shock*2; do ~ Surveil ~ Shock ~ Shock; me grave Shock 2
+Southern Paladin; me field Southern Paladin; foe field Hill Giant; do {W}{W} > Hill Giant; foe grave Hill Giant
+Redtooth Vanguard; me grave Redtooth Vanguard; me hand Bad Moon; do Bad ~ Yes; me hand Redtooth Vanguard
+Unleash Shell; foe field Craw Wurm; do > Craw; foe grave Craw Wurm; foe life 18
+Murderous Betrayal; me field Murderous Betrayal; foe field Hill Giant; do {B}{B} > Hill Giant; foe grave Hill Giant; me life 10
+Windrider Patrol; me field Windrider Patrol; me lib Shock*2; attack ~ Shock; foe life 16
+Dreamcatcher; me field Dreamcatcher; me hand Unchecked Growth; do Unchecked > Dreamcatcher ~ Yes; me grave Dreamcatcher; me hand 1
+Marvel Boy, Noh-Varr; me field Marvel Boy, Noh-Varr + Molly Hayes, Runaway; me hand Hill Giant; do Hill Giant; Marvel Boy, Noh-Varr is 2/2; do {5}{R}; Marvel Boy, Noh-Varr is 3/3
+Juniper Order Druid; poor; me field Juniper Order Druid + Forest; do Forest; do Juniper > Forest; Forest untapped
+Predator's Gambit; me field Hill Giant; do > Hill Giant; Hill Giant is 5/4; Hill Giant has Intimidate
+Predator's Gambit; me field Hill Giant + Grizzly Bears; do > Hill Giant; Hill Giant lacks Intimidate
+Dark Inquiry; foe hand Shock + Forest; do > Bob ~ Shock; foe grave Shock; foe hand Forest
+Stern Judge; me field Stern Judge + Swamp; foe field Swamp*3; do {T}; me life 19; foe life 17
+Sunweb; foe field Sunweb; me field Grizzly Bears; clash; foe life 18
+Sunweb; foe field Sunweb; me field Hill Giant; clash; foe life 20
+Inner Struggle; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Harrowing Journey; do > Ann; me hand 3; me life 17
+Devoted Paladin; me field Hill Giant; do; Hill Giant is 4/4; Hill Giant has Vigilance; Devoted Paladin is 5/5
+Survivor of Korlis; me grave Survivor of Korlis; me lib Shock*2; do {1}{W} ~ No; me exile Survivor of Korlis
+Aven Fogbringer; foe field Forest; do ~ Forest; foe hand Forest
+Duergar Assailant; me field Duergar Assailant; foe field Hill Giant; cannot acrifice > Hill Giant
+Talas Explorer; foe hand Shock; do ~ Bob; me field Talas Explorer; foe hand 1
+Rogue Artificial Intelligence; do ~ gain; me life 23
+Rogue Artificial Intelligence; me lib Swamp; do landcycling ~ Swamp; me hand Swamp; me grave Rogue Artificial Intelligence
+Leonin of the Lost Pride; me field Leonin of the Lost Pride; foe grave Shock; me hand Murder; do Murder > Leonin ~ Shock; foe exile Shock
+Kiss of the Amesha; do > Ann; me life 27; me hand 2
+Lay Bare the Heart; foe hand Shock + Darwin, Adaptive Mutant; do > Bob ~ Shock; foe grave Shock; foe hand Darwin, Adaptive Mutant
+Eternal Isolation; foe field Craw Wurm + Hill Giant; cannot Eternal > Hill Giant; do > Craw; foe lib 16; foe field Craw Wurm 0
+Naya Hushblade; me field Naya Hushblade + Trygon Predator; Naya Hushblade is 3/2; Naya Hushblade has Shroud
+Naya Hushblade; me field Naya Hushblade + Hill Giant; Naya Hushblade is 2/1; Naya Hushblade lacks Shroud
+Ant-Man, Reformed Rogue; me field Ant-Man, Reformed Rogue; me hand Battlegrowth; do Battlegrowth > Ant-Man; Ant-Man, Reformed Rogue is 4/4; Ant-Man, Reformed Rogue has Trample; attack; me hand 1
+Ant-Man, Reformed Rogue; me field Ant-Man, Reformed Rogue; me hand Divination; foe field Hill Giant; do Divination; Ant-Man, Reformed Rogue is 1/3; clash; foe life 19; me hand 3
+Jackhammer; me field Jackhammer + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/3
+Tymora's Invoker; me field Tymora's Invoker; do {8}; me hand 2
+Village Elder; me field Village Elder + Hill Giant + Forest; me hand Murder; do {G} > Hill Giant; me grave Forest; do Murder > Hill Giant; me field Hill Giant
+Foe-liage; me field Foe-liage; me hand Forest; do Forest; Foe-liage is 4/4
+Screeching Bat; me field Screeching Bat + Swamp*4; to foe main; to main ~ Yes; Screeching Bat is 5/5
+Order of the Stars; me hand Order of the Stars + Shock; do Order ~ red; cannot Shock > Order
+Flayed Nim; me field Flayed Nim; foe field Hill Giant; clash; foe life 18
+Flayed Nim; me field Flayed Nim; me hand Murder; do {2}{B}; do Murder > Flayed; me field Flayed Nim
+Skyward Eye Prophets; me field Skyward Eye Prophets; me lib Forest; do {T}; me field Forest
+Skyward Eye Prophets; me field Skyward Eye Prophets; me lib Shock; do {T}; me hand Shock
+Howling Banshee; do; me life 17; foe life 17
+Humpback Whales; me lib Island; do landcycling ~ Island; me hand Island
+Dukhara Scavenger; me grave Hill Giant; do ~ Hill Giant ~ Yes; me lib 16; me grave Hill Giant 0
+Esper Stormblade; me field Esper Stormblade + Trygon Predator; Esper Stormblade is 3/2; Esper Stormblade has Flying
+Beacon Behemoth; me field Beacon Behemoth + Hill Giant; cannot {1} > Hill Giant; do {1} > Beacon; Beacon Behemoth has Vigilance
+Scavenger Folk; me field Scavenger Folk; foe field Sol Ring; do {G} > Sol Ring; foe grave Sol Ring; me grave Scavenger Folk
+Dawn Elemental; me field Dawn Elemental; me hand Shock; do Shock > Dawn; Dawn Elemental damage 0
+Sylvan Basilisk; me field Sylvan Basilisk; foe field Wall of Stone; clash; foe grave Wall of Stone
+Vulshok Gauntlets; me field Vulshok Gauntlets + Hill Giant; do Equip > Hill Giant; Hill Giant is 7/5; attack; to foe main; to main; Hill Giant tapped
+Ravenous Giant; me field Ravenous Giant; to foe main; to main; me life 19
+Samite Blessing; me field Hill Giant; me hand Samite Blessing + Shock; do Samite > Hill Giant; push Shock > Hill Giant; do Hill Giant: > Hill Giant ~ Shock; wait; Hill Giant damage 0
+Projektor Inspector; me hand Projektor Inspector + Shock; do Projektor ~ Yes ~ Shock; me grave Shock; me hand 1
+Goblin Cohort; me field Goblin Cohort; attack; foe life 20
+Goblin Cohort; me field Goblin Cohort; me hand Hill Giant; do Hill Giant; attack; foe life 18
+Restless Bones; me field Restless Bones + Hill Giant; do {3}{B} > Hill Giant; Hill Giant has Landwalk:Swamp
+Restless Bones; me field Restless Bones; me hand Murder; do {1}{B}; do Murder > Restless; me field Restless Bones
+Armor of Faith; me field Hill Giant; do > Hill Giant; do {W}; Hill Giant is 4/5
+Sarkhan's Whelp; me field Sarkhan's Whelp + Sarkhan, Fireblood; do +1 ~ Bob; foe life 19
+Perimeter Enforcer; me field Perimeter Enforcer; me hand Projektor Inspector; do Projektor ~ No; Perimeter Enforcer is 2/2
+Benalish Cavalry; me field Benalish Cavalry; foe field Hill Giant; clash; foe grave Hill Giant
+Donatello's Science Lesson; foe field Hill Giant*2; do > Hill Giant & Hill Giant > Ann & Bob; Hill Giant tapped; me hand 1; foe hand 1
+Foundry Screecher; me field Foundry Screecher; Foundry Screecher is 2/1
+Foundry Screecher; me field Foundry Screecher + Sol Ring; Foundry Screecher is 3/1
+Unifying Theory; me field Unifying Theory; me hand Shock; do Shock > Bob ~ Yes; me hand 1
+Gitaxian Raptor; do; do emove; Gitaxian Raptor is 2/3; Gitaxian Raptor counters OIL 2
+Serendib Efreet; me field Serendib Efreet; to foe main; to main; me life 19
+Rage-Scarred Berserker; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/3; Hill Giant has Indestructible
+Take Up Arms; do; me tokens 3; Warrior Token is 1/1
+Yoke of the Damned; foe field Hill Giant + Grizzly Bears; me hand Yoke of the Damned + Murder; do Yoke > Hill Giant; do Murder > Grizzly; foe grave Hill Giant
+Automated Warfare System; me field Automated Warfare System + Sol Ring; attack ~ Yes ~ Sol Ring; me hand 1; me grave Sol Ring; foe life 18
+Accelerated Mutation; me field Hill Giant + Craw Wurm; do > Hill Giant; Hill Giant is 9/9
+Lurking Roper; me field Lurking Roper; me hand Chaplain's Blessing; attack; rich; to foe main; to main; Lurking Roper tapped; rich; do Chaplain; Lurking Roper untapped
+Waking Nightmare; foe hand Shock*3; do > Bob; foe hand 1
+Moonlit Strider; me field Moonlit Strider + Hill Giant; me hand Shock; do acrifice > Hill Giant ~ red; cannot Shock > Hill Giant
+Mortipede; me field Mortipede; do {2}{G}; Mortipede is 4/1
+Headstrong Brute; me field Headstrong Brute; Headstrong Brute lacks Menace
+Headstrong Brute; me field Headstrong Brute + Talas Explorer; Headstrong Brute has Menace
+Headstrong Brute; foe field Headstrong Brute; me field Hill Giant; clash; foe life 17
+Pulverize; me field Sol Ring; foe field Sol Ring + Hill Giant; do; me grave Sol Ring; foe grave Sol Ring; foe field Hill Giant
+Pulverize; poor; me field Mountain*2; foe field Sol Ring; do (; me grave Mountain 2; foe grave Sol Ring
+Torment; foe field Craw Wurm; do > Craw; Craw Wurm is 3/4
+Carrion Howler; me field Carrion Howler; do Pay 1 life; me life 19; Carrion Howler is 4/1
+Truefire Paladin; me field Truefire Paladin; do +2/+0; Truefire Paladin is 4/2; do strike; Truefire Paladin has First Strike
+Ballynock Cohort; me field Ballynock Cohort; Ballynock Cohort is 2/2
+Ballynock Cohort; me field Ballynock Cohort + Serra Angel; Ballynock Cohort is 3/3
+Masticore; me field Masticore; me hand Shock; to foe main; to main ~ Yes ~ Shock; me field Masticore; me grave Shock
+Masticore; me field Masticore; to foe main; to main; me grave Masticore
+Masticore; me field Masticore; foe field Jackal Pup; do damage > Jackal; foe grave Jackal Pup
+Avatar of Discord; me hand Avatar of Discord + Shock*2; do Avatar ~ Yes ~ Shock ~ Shock; me field Avatar of Discord; me hand 0
+Avatar of Discord; do; me grave Avatar of Discord
+Piercing Light; foe field Hill Giant; cannot Piercing > Hill Giant
+Timbermare; me field Grizzly Bears; foe field Hill Giant; do; Hill Giant tapped; Grizzly Bears tapped; Timbermare untapped; Timbermare has Haste; to foe main; to main; me grave Timbermare
+Mobile Fort; me field Mobile Fort; do {3}; Mobile Fort is 3/5; cannot {3}; attack; foe life 17
+Eidolon of Philosophy; me field Eidolon of Philosophy; do {6}{U}; me hand 3
+Sparring Collar; me field Sparring Collar + Hill Giant; do {R}{R} > Hill Giant; Hill Giant has First Strike
+Sparring Collar; me field Sparring Collar + Hill Giant; do Equip > Hill Giant; Hill Giant has First Strike
+Clockwork Vorrac; do; Clockwork Vorrac is 4/4; to foe main; to main; attack; foe life 16; Clockwork Vorrac is 3/3; to foe main; to main; do {T}; Clockwork Vorrac is 4/4
