@@ -2,6 +2,7 @@ package engine
 
 import (
 	"maps"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -273,6 +274,9 @@ func (g *Game) lastingCtx(l *Lasting) rctx {
 	return rctx{src: l.Item.Src, you: l.Item.Ctrl, it: &l.Item, def: g.DB.Get(l.Item.Def), own: l.Item.Own}
 }
 
+// byAbility finds the conditions that look at what abilities something has.
+var byAbility = regexp.MustCompile(`[.+]with(out)?[A-Z]`)
+
 // recompute applies continuous effects in layer order: copies, types, colours,
 // abilities, then power and toughness (characteristic-defining, set, modify and
 // counters). Dependencies between effects are only worked out for types; in the
@@ -366,8 +370,13 @@ func (g *Game) recompute() {
 	order()
 	g.allTypes(cs)
 	cs = slices.DeleteFunc(cs, func(x change) bool { return !x.ready && g.silenced(&x) })
-	for i := range cs {
-		g.changeAbilities(&cs[i])
+	// What goes by the abilities that something has depends on those that change them (rule 613.8a).
+	for _, late := range []bool{false, true} {
+		for i := range cs {
+			if l := cs[i].l; late == (l != nil && byAbility.MatchString(l.P["Affected"]+" "+l.P["IsPresent"])) {
+				g.changeAbilities(&cs[i])
+			}
+		}
 	}
 	for _, id := range s.Field { // counters that stand for keywords
 		for k, n := range s.Cards[id].Counters {

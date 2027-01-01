@@ -3395,6 +3395,10 @@ func (g *Game) digUntil(rc *rctx, a *Ability) {
 		if !a.P.has("FoundDestination") { // what was found goes where the others do
 			all = slices.Concat(rest, found)
 		}
+		shown := all
+		if a.P.has("MinTotalCMC") { // then no card is what was looked for
+			shown = slices.Concat(rest, found)
+		}
 		if a.P.is("RevealRandomOrder") {
 			all = g.random(all, len(all))
 		}
@@ -3425,10 +3429,10 @@ func (g *Game) digUntil(rc *rctx, a *Ability) {
 			g.imprint(rc, g.refs(found)...)
 		}
 		if a.P.is("RememberRevealed") {
-			g.remember(rc, g.refs(slices.Concat(rest, found))...)
+			g.remember(rc, g.refs(shown)...)
 		}
 		if a.P.is("ImprintRevealed") {
-			g.imprint(rc, g.refs(slices.Concat(rest, found))...)
+			g.imprint(rc, g.refs(shown)...)
 		}
 	}
 }

@@ -14432,3 +14432,84 @@ Join the Ranks; do; me tokens 2
 Guardian of the Ages; me field Guardian of the Ages; foe field Hill Giant; to foe main; attack; Guardian of the Ages lacks Defender; Guardian of the Ages has Trample
 Ezri Dax, Newly Joined; me field Craw Wurm; me hand Ezri Dax, Newly Joined + Murder; do Murder > Craw; do Ezri ~ Yes ~ Craw; Ezri Dax, Newly Joined is 6/4; Ezri Dax, Newly Joined is Trill; Ezri Dax, Newly Joined is Wurm
 Aladdin; me field Aladdin; foe field Bonesplitter; me hand Shock; do {1}{R}{R} > Bonesplitter; me field Bonesplitter; do Shock > Aladdin; foe field Bonesplitter
+Mordenkainen's Polymorph; foe field Llanowar Elves; do > Llanowar; Llanowar Elves is 4/4; Llanowar Elves is Dragon; Llanowar Elves has Flying
+Frenzied Tilling; foe field Forest; me lib Mountain; do > Forest ~ Mountain; foe grave Forest; me field Mountain; Mountain tapped
+Cursed Rack; foe hand Shock*7; do ~ Bob; to foe end; to main; foe hand 4
+Joust; me field Hill Giant; foe field Ogre Resister; do > Hill > Ogre; me grave Hill Giant; foe grave Ogre Resister
+Joust; me field Knight Exemplar; foe field Grizzly Bears; do > Knight > Grizzly; foe grave Grizzly Bears; Knight Exemplar is 4/3
+Witch's Vengeance; me field Soul Warden; foe field Hill Giant + Llanowar Elves; do ~ Giant; foe grave Hill Giant; foe field Llanowar Elves
+Neurok Transmuter; me field Neurok Transmuter + Hill Giant; do Target creature becomes > Hill; Hill Giant is Artifact; Hill Giant is Creature
+Neurok Transmuter; me field Neurok Transmuter; foe field Solemn Simulacrum; me hand Disenchant; can Disenchant > Solemn; do isn't an artifact > Solemn; Solemn Simulacrum is blue; cannot Disenchant > Solemn
+Sacred Excavation; me grave Eternal Dragon + Krosan Tusker + Shock; cannot Sacred > Shock; do > Eternal & Krosan; me hand Eternal Dragon; me hand Krosan Tusker
+Carom; me field Hill Giant + Soul Warden; me hand Carom + Shock; do Carom > Hill > Soul; me hand 2; do Shock > Hill; Hill Giant damage 1; me grave Soul Warden
+Vault Skyward; me field Hill Giant; do > Hill; Hill Giant has Flying
+Phalanx Tactics; me field Hill Giant + Soul Warden; do > Hill; Hill Giant is 5/4; Soul Warden is 2/2
+Vengeful Devil; me field Vengeful Devil + Soul Warden; me hand Shock; cannot {T}; do Shock > Soul; do {T} > Bob; foe life 19
+Advocate of the Beast; me field Advocate of the Beast + Ravenous Baloth; to end; Ravenous Baloth is 5/5
+Casey & Raph, Hotheads; me lib Lava Axe; do Hotheads ~ Target player exiles ~ Target player creates ~ Ann ~ Bob; me exile Lava Axe
+Plated Pegasus; me field Plated Pegasus; me hand Lava Axe + Pyroclasm; do Lava Axe > Bob; foe life 16; do Pyroclasm; Plated Pegasus damage 1
+Dispense Justice; me field Hill Giant; cannot Dispense Justice > Hill; do > Bob; me field Hill Giant
+Kazarov, Sengir Pureblood; me field Kazarov, Sengir Pureblood; foe field Hill Giant; do {3}{R} > Hill; Hill Giant damage 2; Kazarov, Sengir Pureblood is 5/5
+Enigmatic Incarnation; me field Enigmatic Incarnation + Glorious Anthem; me lib Serra Angel + Hill Giant; to end ~ Glorious ~ Hill; me field Hill Giant; me grave Glorious Anthem
+Spark Rupture; me field Jace Beleren; do; me hand 1; Jace Beleren is 3/3; Jace Beleren is Creature; cannot Jace Beleren:
+Baffling End; foe field Hill Giant; me hand Baffling End + Disenchant; cannot Baffling End > Hill; me field 0; me hand 2
+Baffling End; foe field Grizzly Bears; me hand Baffling End + Disenchant; do Baffling ~ Grizzly; foe exile Grizzly Bears; do Disenchant > Baffling; foe tokens 1; Dinosaur Token is 3/3; Dinosaur Token has Trample
+Predator Dragon; me field Hill Giant + Soul Warden; do ~ Hill ~ Soul; Predator Dragon is 8/8
+Spatial Anomaly; me field Spatial Anomaly; foe field Grizzly Bears; do {4}{R} > Grizzly; foe grave Grizzly Bears; me tokens 1; New Planet tapped; New Planet is Planet
+Joraga Invocation; me field Hill Giant; foe field Soul Warden; do; Hill Giant is 6/6; attack; foe grave Soul Warden; foe life 20
+Liberating Combustion; foe field Craw Wurm; me lib Chandra, Pyrogenius; do > Craw ~ Yes ~ Chandra; foe grave Craw Wurm; me hand Chandra, Pyrogenius
+Glister Bairn; me field Glister Bairn + Hill Giant + Soul Warden; attack ~ Hill; foe life 11
+Sulu, Space Swashbuckler; me field Sulu, Space Swashbuckler; me hand Bonesplitter; do Bonesplitter; attack; me hand 1
+Sulu, Space Swashbuckler; me field Sulu, Space Swashbuckler + Bonesplitter; attack; me hand 0
+Meglonoth; foe field Meglonoth; me field Hill Giant; clash; me life 14; me grave Hill Giant
+Dismantle; foe field Su-Chi; me field Bonesplitter; me hand Dismantle + Burst of Strength; do Burst > Su-Chi; do Dismantle > Su-Chi ~ Bonesplitter; foe grave Su-Chi; Bonesplitter counters P1P1 1
+Serene Remembrance; foe grave Shock + Forest; do > Shock > Forest; foe grave 0; me grave 0; me lib 16; foe lib 17
+Solarion; me field Glorious Anthem; do; Solarion is 6/6
+Quicksmith Spy; me field Bonesplitter; me hand Quicksmith Spy + Murder; do Quicksmith ~ Bonesplitter; do Bonesplitter: {T}; me hand 2; do Murder > Quicksmith; cannot Bonesplitter: {T}
+Vigorspore Wurm; me field Hill Giant; me grave Hill Giant + Grizzly Bears; do ~ Hill; Hill Giant is 5/5; Hill Giant has Vigilance
+Nettlevine Blight; foe field Hill Giant + Forest; do > Hill; to foe end ~ Forest; to main; foe grave Hill Giant; foe field Forest; me field Nettlevine Blight
+Guardian of the Great Door; me field Hill Giant*3 + Plains; do ~ Hill ~ Hill ~ Hill ~ Plains; me field Guardian of the Great Door; Hill Giant tapped
+Sphinx of the Guildpact; foe field Sphinx of the Guildpact; me hand Murder + Lightning Helix + Meteorite; cannot Murder > Sphinx; do Lightning Helix > Sphinx; Sphinx of the Guildpact damage 3
+Aberrant Manawurm; me field Aberrant Manawurm; me hand Lava Axe; do Lava Axe > Bob; Aberrant Manawurm is 7/5
+Dawn Evangel; me field Dawn Evangel + Grizzly Bears; me hand Holy Strength + Murder; do Holy Strength > Grizzly; do Murder > Grizzly ~ Grizzly; me hand Grizzly Bears
+Manor Gargoyle; me field Manor Gargoyle; Manor Gargoyle has Indestructible; do {1}; Manor Gargoyle lacks Defender; Manor Gargoyle lacks Indestructible; Manor Gargoyle has Flying
+Maelstrom Muse; poor; me field Maelstrom Muse + Mountain*3; me hand Lava Axe; attack; do Lava Axe > Bob; foe life 13
+Squelch; me field Prodigal Sorcerer; me hand Squelch; push Prodigal Sorcerer: > Bob; do Squelch > Prodigal; foe life 20; me hand 1
+Frontline Strategist; me field Hill Giant; do (face down; do Turn; attack; foe life 20
+Hungry Flames; foe field Hill Giant; do > Hill > Bob; foe grave Hill Giant; foe life 18
+Lightning Shrieker; do; attack; to end; me field Lightning Shrieker 0; me lib 16
+Amrou Kithkin; me field Amrou Kithkin; foe field Hill Giant; attack; foe life 19
+Marshmist Titan; poor; me field Swamp*5 + Vampire Nighthawk; do; me field Marshmist Titan
+Marshmist Titan; poor; me field Swamp*5; cannot Marshmist
+Flame Javelin; poor; me field Mountain*2 + Forest*2; do > Bob; foe life 16
+Flame Javelin; poor; me field Mountain + Forest*3; cannot Flame
+Vortex Elemental; me field Vortex Elemental; do {U}; me field 0; me lib 16
+Vedalken Infuser; me field Vedalken Infuser; foe field Bonesplitter; to foe main; to main ~ Yes ~ Bonesplitter; Bonesplitter counters CHARGE 1
+Storm Strike; me field Hill Giant; me lib Forest; do > Hill; Hill Giant is 4/3; Hill Giant has First Strike; me lib 16
+Deflection; me hand Deflection; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava Axe > Ann; wait; do > Lava ~ Yes ~ Bob; to foe main2; foe life 15; me life 20
+Reluctant Dounguard; me hand Reluctant Dounguard + Soul Warden; do Reluctant; Reluctant Dounguard is 2/2; do Soul; Reluctant Dounguard is 3/3
+Skilled Animator; me field Bonesplitter; me hand Skilled Animator + Murder; do Skilled ~ Bonesplitter; Bonesplitter is 5/5; do Murder > Skilled; Bonesplitter is Artifact; cannot Murder
+Goblin Gardener; me field Goblin Gardener; foe field Forest; me hand Shock; do Shock > Goblin ~ Forest; foe grave Forest
+Burden of Guilt; foe field Hill Giant; do > Hill; do {1}; Hill Giant tapped
+Avenging Arrow; foe field Hill Giant; cannot Avenging; to foe main; attack; wait; rich; do > Hill; foe grave Hill Giant; me life 17
+Ojutai's Breath; foe field Hill Giant + Craw Wurm; do > Hill; Hill Giant tapped; me exile Ojutai's Breath; to foe main; Hill Giant tapped; to main ~ Ojutai ~ Craw; Craw Wurm tapped; me grave Ojutai's Breath
+Rot Farm Mortipede; me field Rot Farm Mortipede; me grave Hill Giant; me hand Raise Dead; do Raise Dead > Hill; Rot Farm Mortipede is 4/4; Rot Farm Mortipede has Lifelink; Rot Farm Mortipede has Menace
+Su-Chi; poor; me field Su-Chi + Swamp*3; me hand Murder; do Murder > Su-Chi; me pool CCCC
+Forgehammer Centurion; me field Forgehammer Centurion + Soul Warden + Bonesplitter; foe field Hill Giant; me hand Shock + Disenchant; do Shock > Soul; do Disenchant > Bonesplitter; Forgehammer Centurion counters OIL 2; attack ~ Yes ~ Hill; foe life 17; Forgehammer Centurion counters OIL 0
+Shell of the Last Kappa; me field Shell of the Last Kappa; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava Axe > Ann; wait; rich; do Exile target > Lava; foe exile Lava Axe; to foe main2; me life 20; to main; rich; do acrifice ~ Lava ~ Bob; foe life 15
+Scotty, Miracle Worker; me field Scotty, Miracle Worker + Soul Warden; me grave Shock; do Shock > Bob ~ Soul; foe life 18; me hand Soul Warden; me exile Shock
+Scotty, Miracle Worker; me field Scotty, Miracle Worker; me grave Shock; cannot Shock
+Irascible Wolverine; me lib Shock; do Irascible; do Shock > Bob; foe life 18
+Irascible Wolverine; do Plot; me exile Irascible Wolverine; to foe main; to main; do Irascible; me field Irascible Wolverine
+Kheru Bloodsucker; me field Kheru Bloodsucker + Siege Mastodon + Soul Warden; do {2}{B} ~ Siege; foe life 18; me life 22; Kheru Bloodsucker is 3/3; do {2}{B} ~ Soul; foe life 18
+Luminous Wake; me field Hill Giant; do > Hill; attack; me life 24
+Split the Spoils; me grave Shock + Hill Giant + Forest; cannot Split > Shock; do > Hill & Forest ~ Hill; me hand 1
+Prescient Chimera; me field Prescient Chimera; me hand Shock; me lib Forest; do Shock > Bob ~ Forest; me lib 16; foe life 18
+Goblin Blast-Runner; me field Goblin Blast-Runner + Cabal Archon; Goblin Blast-Runner is 1/2; do {B} > Bob ~ Archon; Goblin Blast-Runner is 3/2; Goblin Blast-Runner has Menace
+Spoils of the Vault; me hand Spoils of the Vault + Shock; me lib Shock + Forest*2; do Spoils ~ Shock; me hand Shock 2; me exile Forest 2; me life 18
+Sky Tether; foe field Serra Angel; do > Serra; Serra Angel has Defender; Serra Angel lacks Flying
+Tidehollow Sculler; foe hand Hill Giant + Forest; me hand Tidehollow Sculler + Shock; do Tidehollow ~ Hill; foe exile Hill Giant; do Shock > Tidehollow; foe hand Hill Giant
+Jodah, the Unifier; me field Jodah, the Unifier; me hand Thalia, Guardian of Thraben; me lib Isamaru, Hound of Konda + Hill Giant; do Thalia ~ No; me exile Isamaru, Hound of Konda; me lib 16
+Madcap Experiment; me lib Bonesplitter + Shock*2; do; me field Bonesplitter; me life 17
+Codie, Vociferous Codex; me field Codie, Vociferous Codex; me hand Divination; me lib Shock + Forest*3; do {4}; do Divination; me exile Shock; do Shock > Bob; foe life 18
+Searing Barrage; poor; me field Mountain*5; foe field Autochthon Wurm; do > Autochthon; foe life 17; Autochthon Wurm damage 5

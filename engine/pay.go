@@ -782,34 +782,52 @@ func spentUnits(before [6]int, plan manaPlan, srcs []manaSource) (units []uint8)
 	return
 }
 
-// asksColors is how well a spell that looks at the colors of the mana spent on
-// it is served: by many colors (converge, sunburst) or by three of one (adamant).
-func asksColors(sp *spend) func(units []uint8, n int) int {
-	if sp == nil || sp.d == nil || sp.a != nil {
-		return nil
+// askColors turns generic mana in the cost of a spell that looks at the colors
+// of the mana spent on it into the colors that serve it, as far as they are to be
+// had without giving up more: many different ones (converge, sunburst), or three
+// of one (adamant).
+func askColors(m ManaCost, pool [6]int, srcs []manaSource, sp *spend) ManaCost {
+	if sp == nil || sp.d == nil || sp.a != nil || m.Generic == 0 {
+		return m
 	}
+	var ask []uint8
 	if strings.Contains(sp.d.Raw, "Count$Converge") || strings.Contains(sp.d.Raw, "Sunburst") {
-		return func(units []uint8, n int) int {
-			var got uint8
-			for i, u := range units {
-				if x := u & AnyColor &^ got; i < n {
-					got |= x & -x
-				}
-			}
-			return bits.OnesCount8(got)
-		}
-	}
-	for i, c := range []string{"white", "blue", "black", "red", "green"} {
-		if strings.Contains(sp.d.Raw, "at least three "+c+" mana") {
-			return func(units []uint8, n int) (k int) {
-				for _, u := range units {
-					k += int(u >> i & 1)
-				}
-				return min(k, 3)
+		for c := uint8(White); c <= Green; c <<= 1 {
+			if !slices.Contains(m.Pips, c) {
+				ask = append(ask, c)
 			}
 		}
 	}
-	return nil
+	for n, c := range colorNames {
+		if strings.Contains(sp.d.Raw, "at least three "+n+" mana") {
+			for i := len(slices.DeleteFunc(slices.Clone(m.Pips), func(x uint8) bool { return x != c })); i < 3; i++ {
+				ask = append(ask, c)
+			}
+		}
+	}
+	price := func(pl manaPlan) (n int) {
+		for _, k := range pl.use {
+			n += max(0, srcs[k].rank)
+		}
+		return
+	}
+	if len(ask) == 0 {
+		return m
+	}
+	pl, _ := planMana(m, pool, srcs)
+	most := price(pl)
+	for _, c := range ask {
+		if m.Generic == 0 {
+			break
+		}
+		x := m
+		x.Generic--
+		x.Pips = append(slices.Clone(m.Pips), c)
+		if pl, ok := planMana(x, pool, srcs); ok && price(pl) <= most {
+			m = x
+		}
+	}
+	return m
 }
 
 // bestPlan pays for m, which must be possible, with what leaves the player best
@@ -819,6 +837,7 @@ func asksColors(sp *spend) func(units []uint8, n int) int {
 // than the usual plan does, such as life or a creature that could attack.
 func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPlan {
 	pool := g.S.Players[p].Pool
+	m = askColors(m, pool, srcs, sp)
 	best, _ := planMana(m, pool, srcs)
 	kind := func(s manaSource) string {
 		if s.of != 0 {
@@ -834,8 +853,7 @@ func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPla
 		return best
 	}
 	wants := g.wants(p, sp)
-	type score struct{ price, asks, worth, mana, colors int }
-	asks := asksColors(sp)
+	type score struct{ price, worth, mana, colors int }
 	rate := func(pl manaPlan) (v score) {
 		used := map[int]bool{}
 		for _, k := range pl.use {
@@ -856,9 +874,6 @@ func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPla
 				}
 			}
 		}
-		if asks != nil {
-			v.asks = asks(spentUnits(pool, pl, srcs), m.CMC())
-		}
 		for _, w := range wants {
 			if _, ok := planMana(w.mana, pl.left, rest); ok {
 				v.worth += w.worth
@@ -867,7 +882,7 @@ func (g *Game) bestPlan(p int, m ManaCost, srcs []manaSource, sp *spend) manaPla
 		return
 	}
 	better := func(a, b score) bool {
-		return a.price <= b.price && cmp.Or(a.asks-b.asks, a.worth-b.worth, a.mana-b.mana, a.colors-b.colors) > 0
+		return a.price <= b.price && cmp.Or(a.worth-b.worth, a.mana-b.mana, a.colors-b.colors) > 0
 	}
 	top, tried := rate(best), slices.Clone(srcs)
 	for range 4 {

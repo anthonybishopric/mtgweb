@@ -1,3 +1,6 @@
 # Mistakes in Forge's scripts, each corrected by replacing a text that occurs once: card | old | new.
 # The importer says when a text is not there any more, as Forge may have corrected it.
+Audacious Reshapers | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
+Madcap Experiment | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
+Invasion of Alara | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
 Rulik Mons, Warren Chief | DestinationZone$ Battlefield | DestinationZone$ Battlefield | Tapped$ True

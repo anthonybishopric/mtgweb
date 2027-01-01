@@ -207,3 +207,5 @@ Instant/ Counter target spell unless its controller pays \{(\d)\}\. => poor; me 
 ! Darksteel Hydra
 ! Solitary Study
 ! Warrior's Stand
+! Searing Barrage
+! Slaying Fire
