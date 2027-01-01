@@ -11194,3 +11194,112 @@ Essence Vortex; foe field Hill Giant; do > Hill Giant ~ No; foe grave Hill Giant
 Essence Vortex; foe field Hill Giant; do > Hill Giant ~ Yes; foe field Hill Giant; foe life 17
 Castle Sengir; poor; me field Castle Sengir + Forest; do {B}; me pool B
 Intruding Soulrager; me field Intruding Soulrager; cannot {T}
+Wild Wurm; do; me grave Wild Wurm 0; me lib 15
+Odds; me hand Odds + Shock; push Shock > Bob; do Odds > Shock ~ No; wait; me grave Shock; me grave Odds
+Copper-Leaf Angel; me field Copper-Leaf Angel + Forest*3; do {T} > 2 ~ Forest ~ Forest; Copper-Leaf Angel is 4/4; me grave Forest 2
+Magnetic Flux; me field Juggernaut + Hill Giant; do; Juggernaut has Flying; Hill Giant lacks Flying
+Gift of the Woods; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant; clash; me life 21; Hill Giant is 3/6
+Struggle for Sanity; foe hand Shock + Hill Giant; do > Bob ~ Shock ~ Hill Giant; foe hand Shock; foe grave Hill Giant
+Scandalmonger; me field Scandalmonger; foe hand Shock; do {2} > Bob; foe grave Shock
+Scandalmonger; foe field Scandalmonger; foe hand Shock; do {2} > Bob; foe grave Shock
+Soothsayer Adept; me field Soothsayer Adept; me hand Shock; do {1}{U} ~ Shock; me hand 1; me grave Shock
+Game Preserve; me field Game Preserve; me lib Hill Giant; foe lib Craw Wurm + Shock; to foe main; to main; me field Hill Giant; foe field Craw Wurm
+Game Preserve; me field Game Preserve; me lib Hill Giant; to foe main; to main; me hand Hill Giant
+Razorgrass Screen; foe field Razorgrass Screen; me field Hill Giant; clash; foe life 20; foe grave Razorgrass Screen
+Clockwork Condor; do; Clockwork Condor is 3/3; to foe main; to main; attack; foe life 17; Clockwork Condor is 2/2
+Conscripted Infantry; me field Conscripted Infantry; me hand Murder; do Murder > Conscripted; me tokens 1; Soldier Token is 1/1
+Sanguine Glorifier; me field Crossway Vampire; do ~ Crossway; Crossway Vampire is 4/3
+Last Rites; me hand Last Rites + Shock*2; foe hand Hill Giant*2 + Forest; do > Bob ~ Shock ~ Shock ~ Hill Giant ~ Hill Giant; foe grave Hill Giant 2; foe hand Forest; me grave Shock 2
+Dampening Pulse; me field Dampening Pulse + Grizzly Bears; foe field Hill Giant; Hill Giant is 2/3; Grizzly Bears is 2/2
+Vildin-Pack Outcast; me field Vildin-Pack Outcast; do {R}; Vildin-Pack Outcast is 5/3
+Vildin-Pack Outcast; me field Vildin-Pack Outcast; do {5}{R}{R}; Vildin-Pack Outcast is 5/7
+Snowblind; foe field Hill Giant + Snow-Covered Forest*2; do > Hill Giant; Hill Giant is 1/1
+Snowblind; foe field Hill Giant + Snow-Covered Forest*5; do > Hill Giant; Hill Giant is -2/1
+Catacomb Dragon; me field Catacomb Dragon; foe field Serra Angel; clash; Catacomb Dragon damage 2; foe grave Serra Angel
+Debilitating Injury; foe field Craw Wurm; do > Craw; Craw Wurm is 4/2
+Prismatic Ward; me field Hill Giant; me hand Prismatic Ward + Shock; do Prismatic > Hill Giant ~ red; do Shock > Hill Giant; Hill Giant damage 0
+Herbology Instructor; do; me life 23; do {6}; Herbology Instructor is 3/3
+Fangren Pathcutter; me field Fangren Pathcutter + Hill Giant; attack; Hill Giant has Trample; Fangren Pathcutter has Trample
+Hanweir Lancer; me field Hill Giant; do ~ Yes ~ Hill Giant; Hill Giant has First Strike; Hanweir Lancer has First Strike
+Armament Master; me field Armament Master + Expedition Healer + Cultist's Staff; do Equip > Armament; Expedition Healer is 4/4; Armament Master is 4/4
+Bloodrite Invoker; me field Bloodrite Invoker; do {8} > Bob; foe life 17; me life 23
+Soothing Balm; do > Ann; me life 25
+Dragon Mask; me field Dragon Mask + Hill Giant; do {3} > Hill Giant; Hill Giant is 5/5; to end; to foe upkeep; me hand Hill Giant
+Borrowing the East Wind; me field Hill Giant; do > 3; me life 17; foe life 17; Hill Giant damage 0
+Shriekdiver; do; do {1}; Shriekdiver has Haste; Shriekdiver has Flying
+Siren Song Lyre; me field Siren Song Lyre + Hill Giant; foe field Craw Wurm; do Equip > Hill Giant; do Hill Giant: > Craw; Craw Wurm tapped
+Cinder Wall; foe field Cinder Wall; me field Grizzly Bears; clash; foe grave Cinder Wall; me grave Grizzly Bears
+Dread of Night; me field Dread of Night; foe field Serra Angel + Hill Giant; Serra Angel is 3/3; Hill Giant is 3/3
+Spike Rogue; me field Hill Giant; do; Spike Rogue is 2/2; do {2} > Hill Giant; Hill Giant is 4/4; Spike Rogue is 1/1
+Spike Rogue; me field Spike Drone + Hill Giant; me hand Spike Rogue + Battlegrowth; do Battlegrowth > Hill Giant; do Spike Rogue; do from a creature you control ~ Hill Giant; Spike Rogue is 3/3; Hill Giant is 3/3
+Split-Tail Miko; me field Split-Tail Miko + Hill Giant; me hand Shock; do {W} > Hill Giant; do Shock > Hill Giant; Hill Giant damage 0
+Forsaken Drifters; me field Forsaken Drifters; me hand Murder; do Murder > Forsaken; me lib 11
+Tezzeret's Simulacrum; me field Tezzeret's Simulacrum; do {T} > Bob; foe life 19
+Tezzeret's Simulacrum; me field Tezzeret's Simulacrum + Tezzeret the Seeker; do {T}: > Bob; foe life 17
+Knight of Stromgald; me field Knight of Stromgald; me hand Swords to Plowshares; do strike; do {B}{B}; Knight of Stromgald is 3/1; Knight of Stromgald has First Strike; cannot Swords > Knight
+Syndicate Guildmage; me field Syndicate Guildmage; foe field Craw Wurm + Hill Giant; cannot {1}{W} > Hill Giant; do {1}{W} > Craw; Craw Wurm tapped
+Syndicate Guildmage; me field Syndicate Guildmage; do {4}{B} > Bob; foe life 18
+Stillmoon Cavalier; me field Stillmoon Cavalier; me hand Murder + Swords to Plowshares; do flying; do strike; do +1/+0; Stillmoon Cavalier is 3/1; Stillmoon Cavalier has Flying; Stillmoon Cavalier has First Strike; cannot Murder > Stillmoon; cannot Swords > Stillmoon
+Lurking Informant; me field Lurking Informant; foe lib Shock; do {2} > Bob ~ Shock ~ Yes; foe grave Shock
+Take to the Streets; me field Hill Giant + Crosstown Courier + Trygon Predator; do; Hill Giant is 5/5; Hill Giant lacks Vigilance
+Yamabushi's Storm; foe field Jackal Pup + Hill Giant; do; foe exile Jackal Pup; Hill Giant damage 1
+Relentless Drednok; me grave Relentless Drednok; do {2}{B}; me exile Relentless Drednok; me hand 1; me life 19
+Commander Greven il-Vec; me field Hill Giant; do ~ Hill Giant; me grave Hill Giant; Commander Greven il-Vec has Fear
+Blazing Hellhound; me field Blazing Hellhound + Hill Giant; do {1} > Bob ~ Hill Giant; foe life 19; me grave Hill Giant
+Wooden Sphere; me field Wooden Sphere + Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill Giant ~ Yes; me life 21
+Skywarp Skaab; me grave Hill Giant*2; do ~ Yes ~ Hill Giant ~ Hill Giant; me exile Hill Giant 2; me hand 1
+Hungry Megasloth; me field Hungry Megasloth; do {2}; Hungry Megasloth is 4/4
+Covert Cutpurse; foe field Craw Wurm; me hand Covert Cutpurse + Shock; do Shock > Craw; do Covert ~ Craw; foe grave Craw Wurm
+Covert Cutpurse; me grave Covert Cutpurse; do (disturb; me field Covert Cutpurse
+Chandler; me field Chandler; foe field Sol Ring + Juggernaut; cannot {R}{R}{R} > Sol Ring; do {R}{R}{R} > Juggernaut; foe grave Juggernaut
+Pure Reflection; me field Pure Reflection; me hand Craw Wurm + Hill Giant; do Craw; me tokens 1; Reflection Token is 6/6; do Hill Giant; me tokens 1; Reflection Token is 4/4
+Beckett Mariner, Impetuous Ensign; me field Beckett Mariner, Impetuous Ensign; attack; Beckett Mariner, Impetuous Ensign counters PROMOTION 1; foe life 18
+Malfunction; foe field Hill Giant; do > Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped
+Nihilistic Glee; me field Nihilistic Glee; me hand Shock; cannot {1}; do {2}{B} > Bob ~ Shock; foe life 19; me life 21; do {1}; me life 19; me hand 1
+War Barge; me field War Barge; foe field Hill Giant; me hand Demolish; do {3} > Hill Giant; Hill Giant has Landwalk:Island; do Demolish > War Barge; foe grave Hill Giant
+Sootstoke Kindler; me field Sootstoke Kindler; me hand Hill Giant; do Hill Giant; do {T} > Hill Giant; Hill Giant has Haste
+Garrison Griffin; me field Garrison Griffin + Ballynock Cohort + Capashen Knight; attack ~ Capashen; Capashen Knight has Flying
+Patron of the Akki; me field Patron of the Akki + Hill Giant; attack; foe life 8
+Patron of the Akki; poor; me field Goblin Taskmaster + Mountain*5; do (; me field Patron of the Akki; me grave Goblin Taskmaster
+Air Bladder; foe field Siege Mastodon; me field Hill Giant; do > Siege; Siege Mastodon has Flying; clash; foe life 17
+Matsu-Tribe Decoy; me field Matsu-Tribe Decoy; foe field Wall of Stone; clash; Wall of Stone tapped; to foe main; Wall of Stone tapped
+Geothermal Kami; me field Bad Moon; do ~ Yes ~ Bad; me hand Bad Moon; me life 23
+Revoke Privileges; foe field Hill Giant; do > Hill Giant; to foe main; attack; me life 20
+Revoke Privileges; foe field Siege Mastodon; me field Hill Giant; do > Siege; clash; foe life 17
+Nightwind Glider; me field Nightwind Glider; me hand Murder; cannot Murder > Nightwind; Nightwind Glider has Flying
+HYDRA Disintegrator; do; me tokens 1; Villain Token is 5/4; Villain Token has Menace
+Temporal Distortion; me field Temporal Distortion + Hill Giant; attack; Hill Giant counters HOURGLASS 1; to foe main; to main; Hill Giant tapped; Hill Giant counters HOURGLASS 0; to foe main; to main; Hill Giant untapped
+Feast of Worms; foe field Forest*2; do > Forest; foe grave Forest 1
+Feast of Worms; foe field Forest + Eiganjo Castle; do > Eiganjo; foe grave Forest; foe grave Eiganjo Castle
+Resupply; do; me life 26; me hand 1
+Cunning Bandit; me field Cunning Bandit; me hand Unchecked Growth*2; do Unchecked > Cunning ~ Yes; do Unchecked > Cunning ~ Yes; Cunning Bandit counters KI 2
+Profit; me field Hill Giant; me hand Profit; do Profit; Hill Giant is 4/4
+Ghost-Lit Drifter; me field Ghost-Lit Drifter + Hill Giant; do {2}{U} > Hill Giant; Hill Giant has Flying
+Ghost-Lit Drifter; me field Hill Giant*2; me hand Ghost-Lit Drifter; do {X}{U} > 2 > Hill Giant & Hill Giant; Hill Giant has Flying
+Divergent Growth; poor; me field Forest*2; do; do {W}/{U} ~ blue; me pool U
+Goblin Boom Keg; me field Goblin Boom Keg; to foe main; to main ~ Bob; me grave Goblin Boom Keg; foe life 17
+Divine Transformation; me field Hill Giant; do > Hill Giant; Hill Giant is 6/6
+Sureshot Sower; me hand Sureshot Sower; foe field Serra Angel + Hill Giant; cannot {3}{G} > Hill Giant; do {3}{G} > Serra; foe grave Serra Angel
+Adder-Staff Boggart; me lib Craw Wurm; foe lib Forest; do; Adder-Staff Boggart is 3/2
+Tivadar of Thorn; foe field Goblin Taskmaster; do ~ Taskmaster; foe grave Goblin Taskmaster; Tivadar of Thorn has First Strike
+Scalding Devil; me field Scalding Devil; do {2}{R} > Bob; foe life 19
+Ferocious Charge; me field Hill Giant; me lib Shock*2; do > Hill Giant ~ Shock ~ Shock; Hill Giant is 7/7
+Chilling Apparition; me field Chilling Apparition; foe hand Shock; attack; foe grave Shock; foe life 19
+Landbind Ritual; me field Plains*3; do; me life 26
+Fodder Cannon; me field Fodder Cannon + Hill Giant; foe field Serra Angel; do {4} > Serra ~ Hill Giant; foe grave Serra Angel; me grave Hill Giant
+Whirlwind, Killer Cyclone; foe field Siege Mastodon; do; clash ~ Siege; foe life 18
+Turn to Dust; poor; me field Forest; foe field Cultist's Staff; do Turn > Cultist; foe grave Cultist's Staff; me pool G
+Patrol Hound; me field Patrol Hound; me hand Shock; do iscard ~ Shock; Patrol Hound has First Strike
+Goblin Digging Team; me field Goblin Digging Team; foe field Wall of Stone; do {T} > Wall; foe grave Wall of Stone
+Sivvi's Ruse; poor; me field Plains + Hill Giant; foe field Mountain; do (; me grave Sivvi's Ruse
+Sivvi's Ruse; me field Hill Giant; me hand Sivvi's Ruse + Shock; do Sivvi; do Shock > Hill Giant; Hill Giant damage 0
+Serpent's Gift; me field Hill Giant; do > Hill Giant; Hill Giant has Deathtouch
+Paladin of Prahv; me field Paladin of Prahv; attack; me life 23; foe life 17
+Paladin of Prahv; me field Hill Giant; me hand Paladin of Prahv; to foe main; to upkeep; rich; do {1}{W} > Hill Giant; to main; attack; me life 23
+Nucklavee; me grave Hammer of Bogardan + Foresight + Zap + Regress; do ~ Hammer ~ Regress; me hand Hammer of Bogardan; me hand Regress
+Vampirism; me field Hill Giant + Siege Mastodon*2; do > Hill Giant; Hill Giant is 5/5; Siege Mastodon is 2/4; me hand 0; to foe upkeep; wait; me hand 1
+Sidar Jabari; me field Sidar Jabari; foe field Hill Giant; attack ~ Hill Giant; Hill Giant tapped; foe life 18
+Loxodon Partisan; me field Loxodon Partisan + Hill Giant; attack; foe life 13
+Aeolipile; me field Aeolipile; do {1} > Bob; foe life 18; me grave Aeolipile
+Roc Charger; me field Roc Charger + Hill Giant; attack ~ Hill Giant; Hill Giant has Flying
+Debtor's Pulpit; me field Forest; foe field Hill Giant; do > Forest; do target creature > Hill Giant; Hill Giant tapped
