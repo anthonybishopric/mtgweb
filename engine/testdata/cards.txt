@@ -3130,3 +3130,108 @@ Botanical Plaza; do; Botanical Plaza tapped
 Botanical Plaza; me field Botanical Plaza; do {2}{G}{W}; me hand 1; me grave Botanical Plaza
 Chariot of Victory; me field Chariot of Victory + Hill Giant; do Equip > Hill Giant; Hill Giant has First Strike; Hill Giant has Trample; Hill Giant has Haste
 Mind Over Matter; me field Mind Over Matter; me hand Shock; foe field Hill Giant; do iscard > Hill Giant ~ Shock ~ tap; Hill Giant tapped; me grave Shock
+Eclipsed Elf; me lib Forest; do ~ Forest; me hand Forest
+Brilliant Wings; me field Hill Giant; me hand Brilliant Wings + Grizzly Bears; do Brilliant > Hill Giant; Hill Giant has Flying; Hill Giant has Hexproof; do Grizzly ~ Yes; Grizzly Bears has Flying; Hill Giant lacks Flying
+Seedguide Ash; me field Seedguide Ash; me hand Murder; me lib Forest*3; do Murder > Seedguide ~ Yes ~ Forest ~ Forest ~ Forest; me field Forest 3; Forest tapped
+Aegis of the Gods; foe field Aegis of the Gods; me hand Shock; cannot Shock > Bob; can Shock > Aegis
+Door to Nothingness; do; Door to Nothingness tapped
+Door to Nothingness; me field Door to Nothingness; can {W}{W} > Bob
+Bloodcrusher of Khorne; me field Bloodcrusher of Khorne + Hill Giant; Hill Giant has Trample
+Tramway Station; do; Tramway Station tapped
+Tramway Station; me field Tramway Station; do {2}{B}{R}; me hand 1; me grave Tramway Station
+Thalia's Lancers; me lib Sliver Queen; do ~ Yes ~ Sliver Queen; me hand Sliver Queen
+Song of Eärendil; me field Hill Giant; do; me hand 2; to foe main; to main; Bird Token is 2/2; me field Treasure Token; to foe main; to main; Hill Giant has Flying; Hill Giant counters Flying 1
+Thopter Engineer; do; Thopter Token has Flying; Thopter Token has Haste
+Mindwrack Harpy; me field Mindwrack Harpy; attack; me lib 12; foe lib 12
+Suppression Ray; foe field Hill Giant*2; do > Bob; Hill Giant tapped
+Forum of Amity; me field Forum of Amity; me lib Shock; do {2} ~ Shock; me grave Shock
+Roaring Furnace; foe field Hill Giant; me hand Roaring Furnace + Forest*3; do Roaring ~ Hill Giant; foe grave Hill Giant
+White Mage's Staff; do; Hero Token is 2/2; Hero Token is Cleric; to foe main; to main; attack; me life 21
+Meteor Sword; foe field Craw Wurm; do ~ Craw Wurm; foe grave Craw Wurm
+Meteor Sword; me field Meteor Sword + Hill Giant; do Equip > Hill Giant; Hill Giant is 6/6
+Kain, Traitorous Dragoon; me field Kain, Traitorous Dragoon; Kain, Traitorous Dragoon has Flying; attack; foe life 18; foe field Kain, Traitorous Dragoon; me hand 2; me field Treasure Token 2; me life 18; Kain, Traitorous Dragoon lacks Flying
+Spectral Denial; me hand Divination; foe hand Spectral Denial; push Divination; foe do Spectral > 2 > Divination ~ No; me grave Divination; me hand 0
+Spectral Denial; poor; foe field Craw Wurm*2 + Island*2; me field Island*3; me hand Divination; foe hand Spectral Denial; push Divination; foe do Spectral > 3 > Divination; me grave Divination; me hand 0
+Moonshadow; me hand Moonshadow + Mental Note; do Moonshadow; Moonshadow is 1/1; do Mental Note; Moonshadow is 2/2
+Spatial Contortion; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Magus of the Moat; foe field Magus of the Moat; me field Hill Giant + Trygon Predator; attack; foe life 18
+Liliana, Death Wielder; me field Liliana, Death Wielder; foe field Hill Giant*2; do [+2] > Hill Giant; Hill Giant is 2/2; to foe main; to main; rich; do [−3] > Hill Giant; foe grave Hill Giant
+Lumen-Class Frigate; me field Lumen-Class Frigate + Hill Giant; do tation ~ Hill Giant; Hill Giant is 4/4
+Tomik, Izzet Sparkmage; me field Tomik, Izzet Sparkmage; me hand Shock; do Shock > Bob; foe life 17; Tomik, Izzet Sparkmage is 2/3; attack; foe life 15
+Court Street Denizen; me field Court Street Denizen; foe field Hill Giant; me hand Resolute Reinforcements; do Resolute ~ Hill Giant; Hill Giant tapped
+Final Judgment; me field Hill Giant; foe field Craw Wurm; do; me exile Hill Giant; foe exile Craw Wurm
+Raging Swordtooth; me field Llanowar Elves; foe field Hill Giant; do; me grave Llanowar Elves; Hill Giant damage 1; Raging Swordtooth damage 0
+Golden Guardian; me field Golden Guardian + Craw Wurm; do {2} > Craw Wurm; Golden Guardian is Land
+Altar of Bhaal; me field Altar of Bhaal + Hill Giant; me grave Craw Wurm; do Altar > Craw Wurm ~ Hill Giant; me field Craw Wurm; me exile Hill Giant
+Steel-Plume Marshal; me field Steel-Plume Marshal + Trygon Predator + Hill Giant; attack; foe life 10
+Quest for the Goblin Lord; me field Quest for the Goblin Lord + Hill Giant; me hand Raise the Alarm + Goblin Motivator; do Goblin ~ Yes; Quest for the Goblin Lord counters QUEST 1; Hill Giant is 3/3
+Lord Xander, the Collector; foe hand Shock*5; foe field Hill Giant*3; me hand Lord Xander, the Collector + Murder; do Lord Xander; foe hand 3; do Murder > Lord Xander; foe field Hill Giant 2
+Lord Xander, the Collector; me field Lord Xander, the Collector; attack; foe lib 8
+Risky Research; me lib Shock + Opt; do ~ Shock; me hand 2; me life 18; me grave Shock; me hand Opt
+Invasion of Theros; me lib Spirit Loop; do ~ Spirit Loop; me hand Spirit Loop; Invasion of Theros counters DEFENSE 4
+Aron, Benalia's Ruin; me field Aron, Benalia's Ruin + Hill Giant + Grizzly Bears; do {W}{B} ~ Grizzly; Hill Giant is 4/4; Aron, Benalia's Ruin is 4/4
+Release to Memory; foe grave Hill Giant*2 + Shock; do > Bob; me tokens 2; foe grave 0
+Nyxborn Behemoth; poor; me field Forest*3 + Bad Moon + Search the Premises + Dictate of Heliod; do; Nyxborn Behemoth is 12/12
+Nyxborn Behemoth; me field Nyxborn Behemoth + Bad Moon; do {1}{G} ~ Bad Moon; Nyxborn Behemoth has Indestructible; me grave Bad Moon
+Henrika Domnathi; me field Henrika Domnathi; attack ~ card; me hand 1; me life 19; foe life 19
+Tempest Angler; me field Tempest Angler; me hand Shock; do Shock > Bob; Tempest Angler is 3/3
+Invasion Reinforcements; do; me tokens 1; Ally Token is 1/1
+Teething Wurmlet; me field Teething Wurmlet + Sol Ring; me hand Sol Ring*2; do Sol Ring; me life 21; Teething Wurmlet is 2/2; Teething Wurmlet lacks Deathtouch; do Sol Ring; me life 22; Teething Wurmlet is 2/2; Teething Wurmlet has Deathtouch
+Tony Stark; me field Tony Stark; me lib Sol Ring; do {1} ~ Sol Ring; me hand Sol Ring
+Tony Stark; me field Tony Stark; do {4}; Tony Stark is Artifact
+Ratcatcher; me field Ratcatcher; me lib Rotting Rats; to foe main; to upkeep ~ Yes ~ Rotting Rats; to main; me hand Rotting Rats
+Wylie Duke, Atiin Hero; me field Wylie Duke, Atiin Hero + Laser Screwdriver; attack; me life 20; me hand 0
+Rooftop Bypass; me field Rooftop Bypass + Hill Giant*2; attack; me tokens 1; Assassin Token has Menace
+Ant Queen; me field Ant Queen; do {1}{G}; Insect Token is 1/1
+Vigorbloom Charm; me field Hill Giant; do > hexproof > Hill Giant; Hill Giant has Hexproof; Hill Giant has Indestructible
+Vigorbloom Charm; do > draw; me hand 1; me life 23
+Vigorbloom Charm; me field Hill Giant; foe field Grizzly Bears; do > fights > Hill Giant > Grizzly Bears; Hill Giant is 4/4; foe grave Grizzly Bears
+Super Intelligence; me field Hill Giant; do > Hill Giant; to foe main; to main; me hand 2
+Leonin Elder; me field Leonin Elder; foe hand Sol Ring; to foe main; rich; foe do Sol Ring ~ Yes; me life 21
+Promise of Aclazotz; me field Promise of Aclazotz + Hill Giant; me hand Raise the Alarm; do Raise; to end ~ Yes ~ Hill Giant ~ Soldier; to foe upkeep ~ Yes ~ Hill Giant ~ Soldier; me tokens 3; me grave Hill Giant
+Guardian of Ghirapur; me field Hill Giant; do ~ Hill Giant; me exile Hill Giant; to end; to foe upkeep; me field Hill Giant
+Midnight Tilling; me lib Hill Giant; do ~ Hill Giant; me hand Hill Giant; me lib 12
+Iron Monger, Sadistic Tycoon; me field Iron Monger, Sadistic Tycoon + Ultron, Unlimited; me hand Forest; attack ~ Forest ~ No; Iron Monger, Sadistic Tycoon is 3/3
+The Red Terror; me field The Red Terror; me hand Shock; do Shock > Bob; The Red Terror is 5/4
+Seedship Broodtender; do; me lib 12
+Seedship Broodtender; me field Seedship Broodtender; me grave Craw Wurm; do {3} > Craw Wurm; me field Craw Wurm; me grave Seedship Broodtender
+Gloomshrieker; me grave Hill Giant; me hand Gloomshrieker + Murder; do Gloomshrieker ~ Hill Giant; me hand Hill Giant; do Murder > Gloomshrieker; me exile Gloomshrieker
+Tendo Ice Bridge; poor; do; Tendo Ice Bridge counters CHARGE 1; do emove > red; me pool R; Tendo Ice Bridge counters CHARGE 0
+Howlpack Piper; me field Howlpack Piper; me hand Hill Giant; do {1}{G} ~ Hill Giant; me field Hill Giant; Howlpack Piper tapped
+Howlpack Piper; me field Howlpack Piper; me hand Outland Liberator; do {1}{G} ~ Outland; me field Outland Liberator; Howlpack Piper untapped
+Paradox Gardens; me field Paradox Gardens; me lib Shock; do {2} ~ Shock; me grave Shock
+Ingris Stingerquill; me field Ingris Stingerquill + Hill Giant; do {4}; Cadet is 2/2; Cadet has Haste; attack; foe life 11
+Raph & Leo, Sibling Rivals; me field Raph & Leo, Sibling Rivals + Hill Giant; attack ~ Raph ~ Hill; foe life 10
+Vampire Gourmand; me field Vampire Gourmand + Llanowar Elves; foe field Wall of Stone; attack ~ Llanowar; me hand 1; me grave Llanowar Elves
+Pyroclasm; foe field Grizzly Bears + Hill Giant; do; foe grave Grizzly Bears; foe field Hill Giant
+Avacyn's Memorial; me field Avacyn's Memorial + Sliver Queen + Hill Giant; Sliver Queen has Indestructible; Hill Giant lacks Indestructible; Avacyn's Memorial has Indestructible
+Doom's Time Platform; me field Doom's Time Platform + Hill Giant; me grave Shock; attack ~ Shock; me exile Shock
+Sidequest: Catch a Fish; me field Sidequest: Catch a Fish; me lib Hill Giant + Shock; to foe main; to upkeep ~ Yes; to main; me hand Shock
+Sidequest: Catch a Fish; me field Sidequest: Catch a Fish; me lib Hill Giant; to foe main; to upkeep ~ Yes ~ Hill Giant; to main; me hand Hill Giant; me field Food Token; Sidequest: Catch a Fish is Land
+Fields of Strife; me field Fields of Strife; me lib Shock; do {2} ~ Shock; me grave Shock
+Diabolic Vision; me lib Shock + Opt; do ~ Shock; me hand Shock; me lib 16
+Wasteland Viper; me field Hill Giant; cannot Wasteland Viper: > Hill Giant
+Return to Action; me field Hill Giant; me hand Return to Action + Murder; do Return to > Hill Giant; Hill Giant is 4/3; Hill Giant has Lifelink; do Murder > Hill Giant; me field Hill Giant; Hill Giant tapped
+Flitterwing Nuisance; do; Flitterwing Nuisance is 1/1; do {2}{U}; Flitterwing Nuisance is 2/2
+Flitterwing Nuisance; me field Hill Giant; do; do {2}{U}; attack; me hand 1
+Tovolar's Huntmaster; do; me tokens 2; Wolf Token is 2/2
+Cosmic Spider-Man; me field Cosmic Spider-Man + Spider-Man 2099; attack; Spider-Man 2099 has Trample; Spider-Man 2099 has Lifelink; me life 29; foe life 11
+Draconic Muralists; me field Draconic Muralists; me hand Murder; me lib Red Dragon; do Murder > Draconic ~ Yes ~ Red Dragon; me hand Red Dragon
+Ratchet, Field Medic; me field Ratchet, Field Medic; me grave Sol Ring; me hand Chaplain's Blessing; do Chaplain's ~ Yes ~ Sol Ring; me field Sol Ring; Sol Ring tapped; Ratchet, Field Medic is Vehicle
+The Dross Pits; do; The Dross Pits tapped
+The Dross Pits; me field The Dross Pits; do {1}{B}; me hand 1; me grave The Dross Pits
+Dalek Drone; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant; foe life 17
+Chiss-Goria, Forge Tyrant; me field Chiss-Goria, Forge Tyrant; me lib Sol Ring; attack; me exile Sol Ring; do Sol Ring; me field Sol Ring
+Kwia Vigorbloom; me field Kwia Vigorbloom; me hand Chaplain's Blessing*2; do Chaplain's; me field Lotus; do Chaplain's; me tokens 1
+Emrakul's Hatcher; do; me tokens 3; Eldrazi Spawn Token is 0/1
+Wingcrafter; me field Hill Giant; do ~ Hill Giant; Wingcrafter has Flying; Hill Giant has Flying
+Bloodmark Mentor; me field Bloodmark Mentor + Hill Giant + Craw Wurm; Hill Giant has First Strike; Craw Wurm lacks First Strike
+Open into Wonder; me field Hill Giant*2; do > 2 > Hill Giant & Hill Giant; attack; me hand 2
+Guilty Conscience; foe field Hill Giant; do > Hill Giant; to foe main; attack; foe grave Hill Giant; me life 17
+Huskburster Swarm; poor; me field Swamp*6; me grave Hill Giant*2; do; me field Huskburster Swarm
+Biotech Specialist; do; me field Lander Token
+Biotech Specialist; me field Biotech Specialist + Claws of Gix + Sol Ring; do Claws ~ Sol Ring ~ Bob; foe life 18
+Sewer-veillance Cam; foe field Hill Giant; do ~ Yes ~ Hill Giant ~ tap; Hill Giant tapped; do {3}{U} ~ Yes ~ Hill Giant ~ untap; me hand 2
+Soothsaying; me field Soothsaying; me lib Shock + Opt; do {X} > 2 ~ Shock ~ Opt; to foe main; to main; me hand Shock
+Mitotic Slime; me field Mitotic Slime; me hand Murder + Shock; do Murder > Mitotic; me tokens 2; do Shock > Ooze; me tokens 3
+Honor of the Pure; me field Honor of the Pure + Leonin Elder + Hill Giant; Leonin Elder is 2/2; Hill Giant is 3/3
