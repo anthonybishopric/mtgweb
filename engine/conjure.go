@@ -150,6 +150,8 @@ func (g *Game) anyCard(rc *rctx, f string) string {
 	fl := getFilter(f)
 	keys = slices.DeleteFunc(keys, func(k string) bool {
 		g.S.Cards[id].Def = k
+		delete(g.sized, id) // what it was before, such as a creature with */*, says nothing
+		delete(g.off, id)
 		return !fl.card(g, id, rc)
 	})
 	g.S.Cards = g.S.Cards[:id]

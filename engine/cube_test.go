@@ -75,17 +75,19 @@ func TestConjure(t *testing.T) {
 }
 
 func TestCosmicSovereign(t *testing.T) {
-	g := table(t, side{field: []string{"Cosmic Sovereign"}}, side{})
-	n := len(g.S.Cards)
-	to(t, g, 3, BeginCombat)
-	settle(t, g)
-	if len(g.S.Cards) <= n {
-		t.Fatal("nothing was conjured")
-	}
-	c := g.S.Cards[n]
-	d := g.DB.Get(c.Def)
-	if !d.Is("Creature") || d.Cost.CMC() != 3 { // the Sovereign itself may be gone, as it is any creature
-		t.Errorf("conjured %s", d.Name)
+	for seed := range uint64(20) { // any creature may come, and never anything else
+		g := change(table(t, side{field: []string{"Cosmic Sovereign"}}, side{}), func(s *State) { s.Rng = seed })
+		n := len(g.S.Cards)
+		to(t, g, 3, BeginCombat)
+		settle(t, g)
+		if len(g.S.Cards) <= n {
+			t.Fatal("nothing was conjured")
+		}
+		c := g.S.Cards[n]
+		d := g.DB.Get(c.Def)
+		if !d.Is("Creature") || d.Cost.CMC() != 3 { // the Sovereign itself may be gone
+			t.Errorf("seed %d conjured %s", seed, d.Name)
+		}
 	}
 }
 

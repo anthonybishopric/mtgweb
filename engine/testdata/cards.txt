@@ -8677,3 +8677,23 @@ Char; do > Bob; foe life 16; me life 18
 Spire Golem; poor; me field Island*3; do; me field Spire Golem
 Immolating Glare; foe field Hill Giant; cannot Immolating
 Ranger's Longbow; me field Ranger's Longbow + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/4; Hill Giant has Reach
+Soul of Emancipation; do; me field Soul of Emancipation
+Soul of Emancipation; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant; foe tokens 1
+Word of Blasting; foe field Wall of Stone; do > Wall of Stone; foe grave Wall of Stone; foe life 17
+Dwarven Landslide; foe field Forest + Island; me field Mountain; do > Yes > Forest > Island ~ Mountain; foe grave Forest; foe grave Island; me grave Mountain
+Endemic Plague; me field Hill Giant; foe field Skeletal Changeling + Wall of Stone; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant; foe field Wall of Stone
+Torch Courier; me field Torch Courier; cannot acrifice
+Torch Courier; me field Torch Courier + Hill Giant; do acrifice > Hill Giant; Hill Giant has Haste
+Swirling Spriggan; me field Swirling Spriggan; foe field Hill Giant; cannot {GU}{GU} > Hill Giant
+Mindwhip Sliver; me field Mindwhip Sliver; foe hand Shock; do {2} > Bob; foe grave Shock
+Mindwhip Sliver; me field Mindwhip Sliver; foe hand Shock; to foe main; rich; cannot {2}
+Immovable Rod; me field Immovable Rod; foe field Hill Giant; do {3}{W} > Hill Giant; to foe main; attack; me life 20
+Feral Contest; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant > Siege; Hill Giant is 4/4
+Charred Graverobber; poor; me field Swamp*5; me grave Charred Graverobber + Shock*4; do (escape ~ Shock ~ Shock ~ Shock ~ Shock; Charred Graverobber counters P1P1 1
+Charred Graverobber; poor; me field Swamp*4; me grave Charred Graverobber + Shock*4; cannot Charred
+Psychic Whorl; foe hand Shock*2; do > Bob; foe grave Shock 2
+Kodama of the West Tree; me field Kodama of the West Tree + Hill Giant; me hand Burst of Strength; me lib Forest; do Burst > Hill Giant; attack ~ Forest; me field Forest; Forest tapped; foe life 13
+Doctor Strange, Master of Magic; poor; me field Island*3 + Plains; do; me field Doctor Strange, Master of Magic
+Compleat Devotion; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; me hand 0
+Compleat Devotion; foe field Hill Giant; cannot Compleat
+Padishah Emperor Shaddam IV; me field Padishah Emperor Shaddam IV; Padishah Emperor Shaddam IV lacks Trample

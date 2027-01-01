@@ -44,7 +44,10 @@ func correct(cards map[string]string) {
 		if len(f) != 3 || l[0] == '#' {
 			continue
 		}
-		if k := at[f[0]]; strings.Count(cards[k], f[1]) != 1 || strings.Contains(cards[k], f[2]) {
+		if f[2] == "-" { // the line goes
+			f[1], f[2] = f[1]+"\n", ""
+		}
+		if k := at[f[0]]; strings.Count(cards[k], f[1]) != 1 || f[2] != "" && strings.Contains(cards[k], f[2]) {
 			log.Printf("look at fixes.txt again: %s is not as it was", f[0])
 		} else {
 			cards[k] = strings.Replace(cards[k], f[1], f[2], 1)

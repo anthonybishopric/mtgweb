@@ -1,4 +1,4 @@
-# Mistakes in Forge's scripts, each corrected by replacing a text that occurs once: card | old | new.
+# Mistakes in Forge's scripts, each corrected by replacing a text that occurs once: card | old | new. A new text of - removes the line.
 # The importer says when a text is not there any more, as Forge may have corrected it.
 Audacious Reshapers | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
 Madcap Experiment | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
@@ -6,3 +6,33 @@ Invasion of Alara | RememberRevealed$ True | RememberRevealed$ True | RememberFo
 Bogardan Phoenix | SubAbility$ DBPutCounter | WithCountersType$ DEATH
 Rulik Mons, Warren Chief | DestinationZone$ Battlefield | DestinationZone$ Battlefield | Tapped$ True
 Mukotai Soulripper | Mukotail Soulripper and it | Mukotai Soulripper and it
+Charred Graverobber | K:Escape:3 B ExileFromGrave | K:Escape:3 B B ExileFromGrave
+Charred Graverobber | Escape—{3}{B}, | Escape—{3}{B}{B},
+Psychic Whorl | ValidTgts$ Player | ValidTgts$ Opponent
+Psychic Whorl | SpellDescription$ Target player | SpellDescription$ Target opponent
+Psychic Whorl | Oracle:Target player | Oracle:Target opponent
+Kodama of the West Tree | ValidTarget$ Opponent | ValidTarget$ Player
+Kodama of the West Tree | TriggerDescription$ Whenever a modified creature you control deals combat damage to an opponent | TriggerDescription$ Whenever a modified creature you control deals combat damage to a player
+Kodama of the West Tree | modifications.)\nWhenever a modified creature you control deals combat damage to an opponent | modifications.)\nWhenever a modified creature you control deals combat damage to a player
+Burn the Accursed | Burn the Accused deals | Burn the Accursed deals
+Hidetsugu and Kairi | Hidetsugu and Kari enters | Hidetsugu and Kairi enters
+Tawnos, Solemn Survivor | \n1{W}{U}{B}, | \n{1}{W}{U}{B},
+Doctor Strange, Master of Magic | ManaCost:2 U U | ManaCost:2 W U
+Nettling Host | Creature Phyrexian Rat | Creature Phyrexian Horror
+Outfitted Jouster | Types:Creature Knight | Types:Creature Human Knight
+Luxior and Shadowspear | ManaCost:2 | ManaCost:3
+Compleat Devotion | ValidTgts$ Creature | ValidTgts$ Creature.YouCtrl
+Compleat Devotion | SpellDescription$ Target creature gets | SpellDescription$ Target creature you control gets
+Compleat Devotion | Oracle:Target creature gets | Oracle:Target creature you control gets
+Endemic Plague | SP$ DestroyAll | SP$ DestroyAll | NoRegen$ True
+Word of Blasting | SP$ Destroy | SP$ Destroy | NoRegen$ True
+Mindwhip Sliver | AB$ Discard | AB$ Discard | SorcerySpeed$ True
+Swirling Spriggan | ValidTgts$ Creature | ValidTgts$ Creature.YouCtrl
+Swirling Spriggan | SpellDescription$ Target creature becomes | SpellDescription$ Target creature you control becomes
+Torch Courier | ValidTgts$ Creature | ValidTgts$ Creature.Other
+Martha Jones | ValidTgts$ Creature | ValidTgts$ Creature.Other
+Immovable Rod | ValidTgts$ Permanent | ValidTgts$ Permanent.Other
+Soul of Emancipation | ValidTgts$ Permanent.nonLand | ValidTgts$ Permanent.nonLand+Other
+Dwarven Landslide | SVar:DBDestroy:DB$ Destroy | SVar:DBDestroy:DB$ Destroy | TargetUnique$ True
+Feral Contest | DefinedAttacker$ ParentTarget | DefinedAttacker$ ParentTarget | TargetUnique$ True
+Padishah Emperor Shaddam IV | K:Trample | -
