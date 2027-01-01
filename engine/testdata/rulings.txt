@@ -16277,3 +16277,73 @@ Axgard Braggart; me field Axgard Braggart; cannot {1}{W}; attack; do {1}{W}; Axg
 Sewer Crocodile; poor; me field Sewer Crocodile + Island; cannot {3}{U}
 Sewer Crocodile; poor; me field Sewer Crocodile + Island; foe field Craw Wurm; me grave Forest + Shock + Grizzly Bears + Gilded Lotus + Craw Wurm; do {3}{U}; attack ~ Craw; foe life 16
 Dream Coat; me field Hill Giant; do > Hill; do {0} ~ green; Hill Giant is green; cannot {0}; to foe main; Hill Giant is green
+Flowstone Flood; me hand Flowstone Flood + Shock; foe field Forest; do > Yes > Forest; foe grave Forest; me life 17; me grave Shock; me hand Flowstone Flood
+Seismic Elemental; me field Hill Giant; foe field Craw Wurm; do; clash; foe life 17
+Khabál Ghoul; me field Khabál Ghoul; foe field Soul Warden + Grizzly Bears; me hand Shock*2; do Shock > Soul; do Shock > Grizzly; to end; Khabál Ghoul is 3/3
+Razor Hippogriff; me grave Gilded Lotus; do ~ Gilded; me hand Gilded Lotus; me life 25
+Shieldmage Elder; me field Shieldmage Elder + Soul Warden; me hand Shock; push Shock > Ann; cannot Wizards
+Shieldmage Elder; me field Shieldmage Elder + Soul Warden; foe field Hill Giant; to foe main; to foe combat; wait; do Clerics > Hill; to foe main2; me life 20
+Parasitic Strix; me field Vampire Nighthawk; do ~ Bob; foe life 18; me life 22
+Parasitic Strix; do; foe life 20
+Dunerider Outlaw; me field Dunerider Outlaw; attack; to end; Dunerider Outlaw is 2/2; to foe main; to foe end; Dunerider Outlaw is 2/2
+Deadshot Minotaur; foe field Serra Angel + Hill Giant; do ~ Serra; Serra Angel damage 3
+Deadshot Minotaur; do Cycling; me hand 1
+Master of Diversion; me field Master of Diversion; foe field Hill Giant; attack ~ Hill; Hill Giant tapped; foe life 18
+Frost Walker; me field Frost Walker; me hand Burst of Strength; do Burst > Frost; me grave Frost Walker
+Elephant Resurgence; me grave Hill Giant*2; foe grave Hill Giant; do; me tokens 1; foe tokens 1; me field Elephant Token; Elephant Token is 2/2
+Pure Energy; me field Hill Giant + Soul Warden; do > Hill & Soul; Hill Giant is 4/4; Soul Warden is 2/2
+Pure Energy; me field Hill Giant + Soul Warden; me grave Pure Energy; do Pure > Hill ~ Soul; Hill Giant is 5/5; me exile Pure Energy; me hand Soul Warden
+Ethereal Ambush; me lib Hill Giant + Forest; do; me lib 15; Hill Giant is 2/2; Forest is 2/2; do Turn; Hill Giant is 3/3
+Evershrike; me grave Evershrike; me hand Holy Strength; do {X} > 1 ~ Holy; Evershrike is 5/6; me field Holy Strength
+Evershrike; me grave Evershrike; do {X} > 0; me exile Evershrike
+Dwindle; foe field Craw Wurm; me field Hill Giant; do > Craw; Craw Wurm is 0/4; clash; foe grave Craw Wurm; foe life 20; me field Hill Giant
+Spreading Flames; foe field Hill Giant*2; do > Hill & Hill > 3; foe grave Hill Giant 2
+Nightmarish End; me hand Nightmarish End + Shock*3; foe field Hill Giant; do > Hill; foe grave Hill Giant
+Excise; cannot Excise
+Brainbite; foe hand Shock + Forest; do > Bob ~ Shock; foe grave Shock; foe hand Forest; me hand 1
+Stomp and Howl; foe field Gilded Lotus + Glorious Anthem; do > Gilded > Glorious; foe grave Gilded Lotus; foe grave Glorious Anthem
+Stomp and Howl; foe field Gilded Lotus; cannot Stomp
+Three Wishes; me lib Shock + Forest + Hill Giant; do; me lib 15; do Shock > Bob; foe life 18; do Forest; me field Forest; to foe main; to main; me grave Hill Giant; me exile 0
+Mental Agony; foe hand Shock; do > Bob; foe hand 0; foe life 18
+Thran Tome; me field Thran Tome; me lib Shock + Forest + Hill Giant; do {5} > Bob ~ Hill; me grave Hill Giant; me hand 2; me lib 15
+Belligerent of the Ball; me field Belligerent of the Ball + Hill Giant; me hand Ornithopter*2; do Ornithopter; do Ornithopter; attack ~ Hill; Hill Giant is 4/3; Hill Giant has Menace
+Belligerent of the Ball; me field Belligerent of the Ball + Hill Giant; me hand Ornithopter; do Ornithopter; attack ~ Hill; Hill Giant is 3/3
+Auriok Sunchaser; me field Auriok Sunchaser + Ornithopter*3; Auriok Sunchaser is 3/3; Auriok Sunchaser has Flying
+Auriok Sunchaser; me field Auriok Sunchaser + Ornithopter*2; Auriok Sunchaser is 1/1; Auriok Sunchaser lacks Flying
+Dread Rider; me field Dread Rider; me grave Hill Giant; do {1}{B} > Bob; foe life 17; me exile Hill Giant
+Serra's Hymn; me field Serra's Hymn; me hand Shock; to foe main; to main ~ Yes; Serra's Hymn counters VERSE 1; rich; do acrifice > Ann; do Shock > Ann; me life 19
+Azorius First-Wing; me field Azorius First-Wing; me hand Pacifism; cannot Pacifism
+Searing Rays; me field Grizzly Bears; foe field Hill Giant*3; do ~ red; foe life 17; me life 20
+Providence; do; me life 26
+Break of Day; me field Hill Giant; do; Hill Giant is 4/4; Hill Giant lacks Indestructible
+Diviner's Lockbox; me field Diviner's Lockbox; me hand Shock; me lib Shock; do {1} ~ Shock; me grave Diviner's Lockbox; me hand 4
+Diviner's Lockbox; me field Diviner's Lockbox; me hand Shock; me lib Forest; do {1} ~ Shock; me field Diviner's Lockbox; me hand 1
+Nightsquad Commando; me field Hill Giant; attack; do; me tokens 1
+Nightsquad Commando; me field Hill Giant; do; me tokens 0
+Kessig Dire Swine; me field Kessig Dire Swine; me grave Forest + Shock + Hill Giant + Divination; Kessig Dire Swine has Trample
+Kessig Dire Swine; me field Kessig Dire Swine; me grave Forest + Shock + Hill Giant; Kessig Dire Swine lacks Trample
+Sparkcaster; me field Hill Giant; do ~ Bob ~ Hill; me hand Hill Giant; foe life 19
+Silkwrap; foe field Grizzly Bears + Hill Giant; me hand Silkwrap + Disenchant; do Silkwrap ~ Grizzly; foe exile Grizzly Bears; do Disenchant > Silkwrap; foe field Grizzly Bears
+Crypt Champion; me grave Grizzly Bears + Craw Wurm; foe grave Soul Warden; do ~ Grizzly ~ Soul; me field Grizzly Bears; foe field Soul Warden; me field Crypt Champion
+Crypt Champion; poor; me field Swamp*4; do; me grave Crypt Champion
+Bonds of Quicksilver; foe field Hill Giant; to foe main; attack; wait; rich; do > Hill; to main; to foe main; Hill Giant tapped
+Punish the Enemy; foe field Hill Giant; do > Bob > Hill; foe life 17; foe grave Hill Giant
+Punish the Enemy; cannot Punish
+Jabari's Banner; me field Jabari's Banner + Hill Giant; foe field Siege Mastodon; do {1} > Hill; clash; Siege Mastodon is 2/4
+Honorable Scout; foe field Hill Giant + Grizzly Bears + Vampire Nighthawk; do ~ Bob; me life 24
+Trap Runner; me field Trap Runner; foe field Hill Giant; to foe main; cannot {T}
+Eldrazi Aggressor; me field Ornithopter; do; Eldrazi Aggressor has Haste
+Eldrazi Aggressor; do; Eldrazi Aggressor lacks Haste
+Civic Stalwart; me field Hill Giant; do; Hill Giant is 4/4; Civic Stalwart is 4/4
+Bonded Horncrest; me field Bonded Horncrest; attack; foe life 20
+Bonded Horncrest; me field Bonded Horncrest*2; attack; foe life 10
+Akki Avalanchers; me field Akki Avalanchers + Forest*2; do acrifice; Akki Avalanchers is 3/1; cannot acrifice; me grave Forest
+Lightning Blow; me field Hill Giant; do > Hill; Hill Giant has First Strike; me hand 0; to foe main; me hand 1
+Hollowsage; me field Hollowsage; foe hand Shock*2; attack; to foe main; foe hand 3; to main ~ Yes ~ Bob; foe hand 2
+Hunting Moa; me hand Hunting Moa + Murder; me field Hill Giant; do Hunting ~ Hill; Hill Giant is 4/4; do Murder > Hunting ~ Hill; Hill Giant is 5/5
+Hunting Moa; me field Forest; do ~ Hunting; to foe main; to main ~ No; me grave Hunting Moa
+Ravenous Bloodseeker; me field Ravenous Bloodseeker; me hand Shock*2; do iscard ~ Shock; Ravenous Bloodseeker is 3/1; do iscard ~ Shock; me grave Ravenous Bloodseeker
+Bogardan Phoenix; me field Bogardan Phoenix; me hand Murder*2; do Murder > Bogardan; me field Bogardan Phoenix; Bogardan Phoenix counters DEATH 1; do Murder > Bogardan; me exile Bogardan Phoenix
+Acolyte of the Inferno; me field Acolyte of the Inferno; attack; Acolyte of the Inferno is 4/2; foe life 17
+Acolyte of the Inferno; me field Acolyte of the Inferno; foe field Craw Wurm; clash; foe grave Craw Wurm
+Planeswalker's Fury; me field Planeswalker's Fury; foe hand Hill Giant; do {3}{R} > Bob; foe life 16

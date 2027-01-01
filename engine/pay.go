@@ -805,7 +805,7 @@ func askColors(m ManaCost, pool [6]int, srcs []manaSource, sp *spend) ManaCost {
 			}
 		}
 	}
-	for s := sp.d.Raw; ; {
+	for s := strings.ReplaceAll(sp.d.Raw, "ManaNotSpent$ ", "ManaSpent$ "); ; {
 		var ok bool
 		if _, s, ok = strings.Cut(s, "ManaSpent$ "); !ok {
 			break

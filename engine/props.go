@@ -396,7 +396,11 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "CanEnchantSource":
 		return func(g *Game, id int, rc *rctx) bool {
 			f := g.def(id).enchants()
-			return f != "" && rc.src.K == "c" && g.onField(rc.src) && getFilter(f).card(g, rc.src.I, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner}) && !g.protected(rc.src.I, g.ref(id), false)
+			on := rc.src
+			if on.K == "c" && g.S.Cards[on.I].Z == on.Z+1 { // its own ability has just put it there
+				on.Z++
+			}
+			return f != "" && on.K == "c" && g.onField(on) && getFilter(f).card(g, on.I, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner}) && !g.protected(on.I, g.ref(id), false)
 		}
 	case "CanEnchantEquippedBy": // what the source is attached to; for equipment, whether it could be on it
 		return func(g *Game, id int, rc *rctx) bool {

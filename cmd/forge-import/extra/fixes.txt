@@ -3,4 +3,5 @@
 Audacious Reshapers | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
 Madcap Experiment | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
 Invasion of Alara | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
+Bogardan Phoenix | SubAbility$ DBPutCounter | WithCountersType$ DEATH
 Rulik Mons, Warren Chief | DestinationZone$ Battlefield | DestinationZone$ Battlefield | Tapped$ True
