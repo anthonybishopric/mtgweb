@@ -12862,3 +12862,114 @@ Plague Dogs; me field Plague Dogs; foe field Grizzly Bears; do {2}; me hand 1; G
 Warlord's Elite; me field Forest*2; do ~ Forest ~ Forest; me field Warlord's Elite; Forest tapped
 Dreamwinder; me field Dreamwinder + Island; foe field Forest; do {U} > Forest ~ Island; Forest is Island; attack; foe life 16
 Dreamwinder; me field Dreamwinder; attack; foe life 20
+Rustmouth Ogre; me field Rustmouth Ogre; foe field Sol Ring; attack ~ Sol Ring ~ Yes; foe life 15; foe grave Sol Ring
+Browse; me field Browse; me lib Shock + Forest + Murder + Hill Giant + Divination; do {2}{U}{U} ~ Murder; me hand Murder; me exile Shock; me exile Divination; me lib 15
+Deathlace; me field Hill Giant; do > Hill Giant; Hill Giant is black
+Etherium Abomination; me grave Etherium Abomination; do nearth; attack; foe life 16
+Stoic Champion; me field Stoic Champion; me hand Forgotten Cave; do Cycling; Stoic Champion is 4/4
+Pyroclastic Elemental; me field Pyroclastic Elemental; do {1}{R}{R} > Bob; foe life 19
+Phyrexian Boon; me field Deepwood Ghoul; do > Deepwood; Deepwood Ghoul is 4/2
+Phyrexian Boon; foe field Hill Giant; do > Hill Giant; Hill Giant is 2/1
+Stonehands; me field Hill Giant; do > Hill Giant; do {R}; Hill Giant is 4/5
+Ishi-Ishi, Akki Crackshot; me field Ishi-Ishi, Akki Crackshot; foe hand Hearth Kami; to foe main; rich; foe do Hearth; foe life 18
+Runesword; me field Runesword + Hill Giant; cannot {3} > Hill Giant
+Cabal Inquisitor; me field Cabal Inquisitor; me grave Shock*7; foe hand Shock; do {1}{B} > Bob ~ Shock ~ Shock; foe grave Shock; me exile Shock 2
+Cabal Inquisitor; me field Cabal Inquisitor; me grave Shock*6; foe hand Shock; cannot {1}{B}
+Drooling Groodion; me field Drooling Groodion + Hill Giant + Grizzly Bears; foe field Jackal Pup; do {2}{B}{G} > Hill Giant > Jackal ~ Grizzly; Hill Giant is 5/5; foe grave Jackal Pup; me grave Grizzly Bears
+Extortion; foe hand Shock*2 + Forest; do > Bob ~ Shock ~ Shock; foe hand Forest; foe grave Shock 2
+Yavimaya Scion; me field Yavimaya Scion; foe field Juggernaut; clash; foe life 16
+Flowstone Sculpture; me field Flowstone Sculpture; me hand Shock*2; do {2} ~ flying ~ Shock; Flowstone Sculpture has Flying; do {2} ~ counter ~ Shock; Flowstone Sculpture is 5/5
+Kookus; me field Kookus; to foe main; to main; me life 17; rich; do {R}; Kookus is 4/5; attack; foe life 16
+Kookus; me field Kookus + Keeper of Kookus; to foe main; to main; me life 20
+Neck Snap; foe field Hill Giant; cannot Neck > Hill Giant
+Chimney Imp; me field Chimney Imp; foe hand Shock; me hand Murder; do Murder > Chimney ~ Bob ~ Shock; foe lib 16
+Thunder of Hooves; me field Berserk Murlodont + Yavimaya Scion; foe field Trained Condor + Jackal Pup; do; me life 19; foe life 18; foe grave Jackal Pup; Trained Condor damage 0
+Akki Raider; me field Akki Raider; foe field Forest; me hand Demolish; do Demolish > Forest; Akki Raider is 3/1
+Rolling Spoil; poor; me field Forest*4; foe field Island + Jackal Pup; do > Island; foe grave Island; foe field Jackal Pup
+Rolling Spoil; poor; me field Forest*3 + Swamp; foe field Island + Jackal Pup; do > Island; foe grave Island; foe grave Jackal Pup
+Crosis's Attendant; poor; me field Crosis's Attendant + Forest; do {1}; me pool UBR
+Carrion Wurm; me field Carrion Wurm; attack; foe life 14
+Carrion Wurm; me field Carrion Wurm; foe grave Shock*3; attack ~ Yes ~ Shock ~ Shock ~ Shock; foe life 20; foe exile Shock 3
+Treetop Sentinel; me field Treetop Sentinel; me hand Battlegrowth; cannot Battlegrowth > Treetop; Treetop Sentinel has Flying
+Decompose; foe grave Shock*3; do > Shock > Shock > Shock; foe exile Shock 3
+Agent of Shauku; me field Agent of Shauku + Forest + Hill Giant; do {1}{B} > Hill Giant ~ Forest; Hill Giant is 5/3; me grave Forest
+Lava Hounds; do; me life 16; Lava Hounds has Haste
+Mana Leech; me field Mana Leech; foe field Forest; do {T} > Forest; to foe main; Forest tapped; to main ~ No; to foe main; Forest untapped
+Loxodon Mender; me field Loxodon Mender + Juggernaut; me hand Murder; do {W} > Juggernaut; do Murder > Juggernaut; me field Juggernaut
+Fallen Askari; foe field Fallen Askari; me field Hill Giant; clash; foe life 17
+Dispersal Technician; foe field Sol Ring; do ~ Sol Ring ~ Yes; foe hand Sol Ring
+Reckless Assault; me field Reckless Assault; do {1} > Bob; foe life 19; me life 18
+Chaoslace; me field Grizzly Bears; do > Grizzly; Grizzly Bears is red; to foe main; Grizzly Bears is red
+Organ Grinder; me field Organ Grinder; me grave Shock*3; do {T} > Bob ~ Shock ~ Shock ~ Shock; foe life 17; me exile Shock 3
+Burrenton Shield-Bearers; me field Burrenton Shield-Bearers + Hill Giant; attack ~ Hill Giant; Hill Giant is 3/6
+Arc-Slogger; me field Arc-Slogger; do {R} > Bob; foe life 18; me lib 5
+Fungal Shambler; me field Fungal Shambler; foe hand Shock; attack; foe life 14; me hand 1; foe grave Shock
+Crosswinds; me field Crosswinds; foe field Serra Angel + Hill Giant; Serra Angel is 2/4; Hill Giant is 3/3
+Kavu Recluse; me field Kavu Recluse; foe field Island; do {T} > Island; Island is Forest
+Jeweled Torque; me hand Jeweled Torque + Shock; do Jeweled ~ red; do Shock > Bob ~ Yes; me life 22
+Stream Hopper; me field Stream Hopper; do Hopper; Stream Hopper has Flying
+Marshdrinker Giant; foe field Island + Forest; do ~ Island; foe grave Island
+Petradon; foe field Forest*2; me hand Petradon + Murder; do Petradon ~ Forest ~ Forest; foe exile Forest 2; do {R}:; Petradon is 6/6; do Murder > Petradon; foe field Forest 2
+Tomakul Honor Guard; foe field Tomakul Honor Guard; me hand Murder; do Murder > Tomakul ~ No; foe field Tomakul Honor Guard
+Steamcore Weird; poor; me field Island*3 + Mountain; do ~ Bob; foe life 18
+Steamcore Weird; poor; me field Island*4; do; foe life 20
+Minotaur Explorer; do; me grave Minotaur Explorer
+Minotaur Explorer; me hand Minotaur Explorer + Shock; do Minotaur ~ Yes; me field Minotaur Explorer; me grave Shock
+Ghostly Visit; foe field Hill Giant + Deepwood Ghoul; cannot Ghostly > Deepwood; do > Hill Giant; foe grave Hill Giant
+Flailing Ogre; foe field Flailing Ogre; do -1/-1; do -1/-1; Flailing Ogre is 1/1
+Flailing Ogre; me field Flailing Ogre; do +1/+1; Flailing Ogre is 4/4
+Fevered Strength; me field Hill Giant; do > Hill Giant; Hill Giant is 5/3; to foe main; me hand 1
+Earthblighter; me field Earthblighter + Goblin Commando; foe field Forest; do {2}{B} > Forest ~ Goblin; foe grave Forest; me grave Goblin Commando
+Vassal's Duty; me field Vassal's Duty + Spock, Logical Choice; me hand Shock; do {1} > Spock; do Shock > Spock; Spock, Logical Choice damage 1; me life 19
+Cephalid Shrine; me field Cephalid Shrine; me hand Shock; me grave Shock*2; poor; me field Mountain; do Shock > Bob; foe life 20; me grave Shock 3
+Cephalid Shrine; me field Cephalid Shrine; me hand Shock; do Shock > Bob; foe life 18
+Blockbuster; me field Blockbuster + Hill Giant; foe field Grizzly Bears; me hand Repel the Darkness; do Repel > Hill Giant; do {1}{R}; me grave Hill Giant; Grizzly Bears damage 0; me life 17; foe life 17
+Saprazzan Bailiff; foe grave Sol Ring + Shock; me grave Bad Moon; me hand Saprazzan Bailiff; do Saprazzan; foe exile Sol Ring; me exile Bad Moon; foe grave Shock
+Saprazzan Bailiff; me field Saprazzan Bailiff; foe grave Sol Ring + Shock; me hand Murder; do Murder > Saprazzan; foe hand Sol Ring; foe grave Shock
+Lunge; foe field Grizzly Bears; do > Grizzly > Bob; foe grave Grizzly Bears; foe life 18
+Razor Pendulum; me field Razor Pendulum; to end; to foe upkeep; me life 20
+Razor Pendulum; me field Razor Pendulum; me hand Searing Flesh*3; foe hand Chaplain's Blessing; do Searing > Bob; do Searing > Bob; to end; to foe upkeep; foe life 6
+Symbiosis; me field Hill Giant*2; do > Hill Giant & Hill Giant; Hill Giant is 5/5
+Lead Astray; foe field Hill Giant*2; do > Hill Giant & Hill Giant; Hill Giant tapped
+Mistform Wakecaster; me field Mistform Wakecaster + Hill Giant; do {1} ~ Goblin; Mistform Wakecaster is Goblin; do {2}{U}{U} ~ Elf; Hill Giant is Elf
+Krosan Constrictor; me field Krosan Constrictor; foe field Deepwood Ghoul + Hill Giant; cannot {T} > Hill Giant; do {T} > Deepwood; Deepwood Ghoul is 0/1; Krosan Constrictor has Landwalk:Swamp
+Screams of the Damned; me field Screams of the Damned; me grave Shock*2; foe field Jackal Pup; do {1}{B} ~ Shock; me life 19; foe life 18; foe grave Jackal Pup
+Goblin Elite Infantry; me field Goblin Elite Infantry; foe field Hill Giant; clash; Hill Giant damage 1
+Metathran Transport; me field Metathran Transport; foe field Serra Angel; do {U} > Serra; Serra Angel is blue; clash; foe life 19
+Daniels, Temporal Agent; me grave Hill Giant; do ~ Hill Giant; me hand Hill Giant
+Daniels, Temporal Agent; me grave Daniels, Temporal Agent; do {2}; me life 22; me lib 16
+Sanctum Custodian; me field Sanctum Custodian; me hand Shock; do {T} > Ann; do Shock > Ann; me life 20
+Pestilent Kathari; me field Pestilent Kathari; do {2}{R}; Pestilent Kathari has First Strike; Pestilent Kathari has Deathtouch
+Dogged Hunter; me field Dogged Hunter + Hill Giant; me hand Icatian Town; cannot {T} > Hill Giant; do Icatian; do {T} > Citizen; me tokens 3
+Rampart Smasher; me field Rampart Smasher; foe field Wall of Stone + Zhalfirin Knight; clash; foe life 15
+Warrior's Stand; cannot Warrior
+Midnight Duelist; me field Midnight Duelist; foe field Shadowcloak Vampire; clash; foe life 19
+Viscerid Armor; me field Hill Giant; do > Hill Giant; Hill Giant is 4/4; do {1}{U}; me hand Viscerid Armor
+Sabertooth Alley Cat; me field Sabertooth Alley Cat; foe field Siege Mastodon; do {1}{R}; clash; foe life 18
+Sabertooth Alley Cat; me field Sabertooth Alley Cat; to combat; to main2; foe life 18
+Loyal Cathar; me field Loyal Cathar; me hand Murder; do Murder > Loyal; to end; to foe upkeep; me field Loyal Cathar; Loyal Cathar is 2/1
+Ghost-Lit Nourisher; me field Ghost-Lit Nourisher + Hill Giant; do {2}{G} > Hill Giant; Hill Giant is 5/5
+Ghost-Lit Nourisher; me field Hill Giant; me hand Ghost-Lit Nourisher; do {3}{G} > Hill Giant; Hill Giant is 7/7
+Interstellar Effigy; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant
+Echoing Calm; foe field Ivory Mask*2 + Bad Moon; do > Ivory; foe grave Ivory Mask 2; foe field Bad Moon
+Jolting Merfolk; foe field Hill Giant; do; Jolting Merfolk counters FADE 4; do emove > Hill Giant; Hill Giant tapped; Jolting Merfolk counters FADE 3
+Necrogen Scudder; do; me life 17; Necrogen Scudder has Flying
+Grapeshot Catapult; me field Grapeshot Catapult; foe field Serra Angel + Hill Giant; cannot {T} > Hill Giant; do {T} > Serra; Serra Angel damage 1
+Stream of Acid; foe field Hill Giant + Deepwood Ghoul; cannot Stream > Deepwood; do > Hill Giant; foe grave Hill Giant
+Stream of Acid; foe field Forest; do > Forest; foe grave Forest
+Vanquish; foe field Hill Giant; cannot Vanquish > Hill Giant
+Dream Prowler; me field Dream Prowler; foe field Siege Mastodon; clash; foe life 19
+Stand Together; me field Hill Giant + Grizzly Bears; do > Hill Giant > Grizzly; Hill Giant is 5/5; Grizzly Bears is 4/4
+Wormfang Behemoth; me hand Wormfang Behemoth + Shock*2; do Wormfang; me exile Shock 2; me hand 0
+Wormfang Behemoth; me hand Wormfang Behemoth + Shock*2; foe hand Murder; do Wormfang; to foe main; rich; foe do Murder > Wormfang; me hand Shock 2
+Fiddlehead Kami; me field Fiddlehead Kami; me hand Unchecked Growth + Murder; do Unchecked > Fiddlehead; do Murder > Fiddlehead; me field Fiddlehead Kami
+Argothian Treefolk; me field Argothian Treefolk; foe field Juggernaut; clash; Argothian Treefolk damage 0; foe grave Juggernaut
+Fyndhorn Bow; me field Fyndhorn Bow + Hill Giant; do {3} > Hill Giant; Hill Giant has First Strike
+Energizer; me field Energizer; do {2}; Energizer is 3/3
+Telepathic Spies; do ~ Bob; me field Telepathic Spies
+Floodwater Dam; me field Floodwater Dam; foe field Forest*2; do {X}{X} > 2 > Forest & Forest; Forest tapped
+Rites of Reaping; me field Hill Giant; foe field Centaur Courser; do > Hill Giant > Centaur; Hill Giant is 6/6; foe grave Centaur Courser
+Argothian Pixies; me field Argothian Pixies; foe field Juggernaut; clash; foe life 18
+Pyromania; me field Pyromania; me hand Shock; do iscard > Bob; do acrifice > Bob; foe life 18; me grave Shock; me grave Pyromania
+Chasm Drake; me field Chasm Drake + Hill Giant; attack ~ Hill Giant; Hill Giant has Flying
+Lifesmith; me field Lifesmith; me hand Sol Ring; do Sol Ring ~ Yes; me life 23
