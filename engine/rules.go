@@ -218,12 +218,20 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		ok := true
 		switch sp[k] {
 		case "card":
+			if v == "LessPowerThanBlocker" {
+				ok = g.Chars(e.Card.I).P < g.Chars(e.Target.I).P
+				break
+			}
 			ok = ref(v, e.Card, false)
 		case "lki":
 			ok = ref(v, e.Card, left)
 		case "user": // it may have been given up to pay for its ability
 			ok = ref(v, e.Card, e.Card != nil && g.lastOf(*e.Card) != nil)
 		case "target":
+			if v == "LessPowerThanAttacker" {
+				ok = g.Chars(e.Target.I).P < g.Chars(e.Card.I).P
+				break
+			}
 			ok = ref(v, e.Target, false)
 		case "source":
 			ok = e.Source != nil && ref(v, e.Source, g.lastOf(*e.Source) != nil)
