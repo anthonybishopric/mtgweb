@@ -17371,3 +17371,88 @@ Krovikan Plague; me field Hill Giant; do > Hill; do ap > Bob; foe life 19; Hill 
 Paragon of the Amesha; me field Paragon of the Amesha; do {W}{U}; Paragon of the Amesha is 5/5; Paragon of the Amesha is Angel; Paragon of the Amesha has Lifelink
 Wandering Mage; me field Wandering Mage + Hill Giant; me hand Shock*3; do {W} > Hill; do Shock > Hill; Hill Giant damage 0; me life 19; cannot {U} > Hill; do {U} > Wandering; do Shock > Wandering; Wandering Mage damage 1; do {B} > Ann ~ Hill; do Shock > Ann; me life 19; Hill Giant is 2/2
 Evaporate; foe field Soul Warden + Hill Giant + Fugitive Wizard; do; foe grave Soul Warden; foe grave Fugitive Wizard; Hill Giant damage 0
+Lowland Basilisk; me field Lowland Basilisk; foe field Siege Mastodon; clash; foe grave Siege Mastodon
+Dromosaur; me field Dromosaur; foe field Siege Mastodon; clash; me grave Dromosaur; Siege Mastodon damage 4
+Break Open; foe hand Crude Rampart; to foe main; rich; foe do Crude Rampart (face down; to main; rich; do > Face-down; Crude Rampart is 4/5
+Exalted Dragon; me field Exalted Dragon; attack; foe life 20
+Exalted Dragon; me field Exalted Dragon + Forest; attack ~ Yes ~ Forest; foe life 15; me grave Forest
+Mindreaver; me field Mindreaver; me hand Burst of Strength + Shock; foe lib Shock*3; do Burst > Mindreaver ~ Bob; foe exile Shock 3; push Shock > Bob; do {U}{U} > Shock; foe life 20
+Balduvian Dead; me field Balduvian Dead; me grave Hill Giant; do {2}{R}; Graveborn Token is 3/1; attack; foe life 15; to end; me tokens 0
+Terraformer; me field Terraformer + Forest + Blood Crypt; do {1} ~ Island; Forest is Island; Blood Crypt is Island; to foe main; Forest is Forest
+Moorland Drifter; me field Moorland Drifter; me grave Forest + Shock + Ornithopter; Moorland Drifter has Flying
+Stabilizer; me field Stabilizer; me hand Rapid Decay; cannot Cycling
+Serra Bestiary; foe field Prodigal Sorcerer; do > Prodigal; to foe main; attack; me life 20; to main; me grave Serra Bestiary
+Serra Bestiary; me field Prodigal Sorcerer; do > Prodigal; cannot {T}; attack; foe life 20
+Marauding Maulhorn; foe field Marauding Maulhorn; to foe main2; me life 15
+Marauding Maulhorn; foe field Marauding Maulhorn + Advocate of the Beast; to foe main2; me life 20
+Glacial Crasher; me field Glacial Crasher; attack; foe life 20
+Glacial Crasher; me field Glacial Crasher; foe field Mountain; attack; foe life 15
+Embraal Bruiser; do; Embraal Bruiser tapped; Embraal Bruiser lacks Menace
+Embraal Bruiser; me field Embraal Bruiser + Ornithopter; Embraal Bruiser has Menace
+Reborn Hero; me field Reborn Hero; me grave Forest*7; me hand Murder; do Murder > Reborn ~ Yes; me field Reborn Hero
+Reborn Hero; me field Reborn Hero; me grave Forest*6; me hand Murder; do Murder > Reborn ~ Yes; me grave Reborn Hero
+Skittering Skirge; me field Skittering Skirge; me hand Shock + Hill Giant; do Shock > Bob; me field Skittering Skirge; do Hill; me grave Skittering Skirge
+Blind Creeper; me field Blind Creeper; me hand Shock; do Shock > Bob; Blind Creeper is 2/2
+Flowstone Embrace; foe field Grizzly Bears; do > Grizzly; do {T}; foe grave Grizzly Bears
+Roil's Retribution; foe field Hill Giant; cannot Roil > Hill
+Metathran Elite; me field Metathran Elite; foe field Hill Giant; me hand Essence Flare; do Essence > Metathran; clash; foe life 16
+Hardy Veteran; me field Hardy Veteran; Hardy Veteran is 2/4; to foe main; Hardy Veteran is 2/2
+Illusionary Presence; me field Illusionary Presence + Island; foe field Forest + Hill Giant; to foe main; to main ~ Yes ~ Forest; clash; foe life 18
+Unlikely Alliance; me field Unlikely Alliance + Hill Giant; do {1}{W} > Hill; Hill Giant is 3/5
+Topan Ascetic; me field Topan Ascetic + Hill Giant; do ap ~ Hill; Topan Ascetic is 3/3; Hill Giant tapped
+Ertai's Trickery; me hand Ertai's Trickery*2 + Pouncing Kavu*2; push Pouncing > Yes; do Ertai > Pouncing; me grave Pouncing Kavu; push Pouncing > No; do Ertai > Pouncing; me field Pouncing Kavu
+Trusty Companion; me field Trusty Companion; attack; foe life 20
+Trusty Companion; me field Trusty Companion + Hill Giant; attack; foe life 14; Trusty Companion untapped
+Lunk Errant; me field Lunk Errant; attack; foe life 15
+Lunk Errant; me field Lunk Errant + Hill Giant; attack; foe life 13
+Cloud Spirit; foe field Cloud Spirit; me field Hill Giant; attack; foe life 17
+Goblin Masons; me field Goblin Masons; foe field Wall of Stone; me hand Shock; do Shock > Goblin ~ Wall; foe grave Wall of Stone
+Caldera Kavu; me field Caldera Kavu; do {1}{B}; Caldera Kavu is 3/3; do {G} ~ blue; Caldera Kavu is blue
+Illusory Demon; me field Illusory Demon; me hand Shock; do Shock > Bob; me grave Illusory Demon
+Forbidden Lore; me field Forest + Hill Giant; do > Forest; do {T}: Target > Hill; Hill Giant is 5/4; Forest tapped
+Ignite Disorder; foe field Soul Warden + Fugitive Wizard + Hill Giant; cannot Ignite > Hill; do > Soul & Fugitive > 1; foe grave Soul Warden; foe grave Fugitive Wizard
+Rock Jockey; me hand Rock Jockey + Forest; do Forest; cannot Rock Jockey
+Rock Jockey; me hand Rock Jockey + Forest; do Rock Jockey; cannot Forest; me field Rock Jockey
+Fleshformer; me field Fleshformer; foe field Grizzly Bears; do {W}{U} > Grizzly; foe grave Grizzly Bears; Fleshformer is 4/4; Fleshformer has Fear
+Grave Robbers; me field Grave Robbers; foe grave Ornithopter + Shock; cannot {B} > Shock; do {B} > Ornithopter; foe exile Ornithopter; me life 22
+Sickle Dancer; me field Sickle Dancer; attack; foe life 17
+Sickle Dancer; me field Sickle Dancer + Mardu Hordechief; attack; Sickle Dancer is 4/3
+Corrupt Eunuchs; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears
+Corrupt Eunuchs; do; me grave Corrupt Eunuchs
+Entangling Trap; me field Entangling Trap; foe field Hill Giant + Craw Wurm; me hand Lash Out; me lib Craw Wurm; foe lib Forest; do Lash > Hill ~ Craw; Craw Wurm tapped; to foe main; Craw Wurm tapped
+Street Sweeper; me field Street Sweeper; foe field Forest; me hand Flowering Field; do Flowering > Forest; attack ~ Forest; me grave Flowering Field; foe life 16
+Water Wurm; me field Water Wurm; foe field Island*2; Water Wurm is 1/2
+Disorder; foe field Serra Angel + Soul Warden; me field Hill Giant; do; foe life 18; me life 20; foe grave Soul Warden; Serra Angel damage 2
+Cyclops Tyrant; foe field Cyclops Tyrant; me field Grizzly Bears; attack; foe life 18
+Stormbind; me field Stormbind; me hand Forest; do {2} > Bob; foe life 18; me grave Forest; cannot {2}
+Hollow Dogs; me field Hollow Dogs; attack; foe life 15
+Descendant of Kiyomaro; me field Descendant of Kiyomaro; me hand Shock; Descendant of Kiyomaro is 3/5; attack; me life 23; foe life 17
+Descendant of Kiyomaro; me field Descendant of Kiyomaro; Descendant of Kiyomaro is 2/3
+Stonehorn Chanter; me field Stonehorn Chanter; do {5}{W}; attack; Stonehorn Chanter untapped; me life 24
+Unnerving Assault; me field Hill Giant; foe field Craw Wurm; do; Hill Giant is 4/3; Craw Wurm is 5/4
+Unnerving Assault; poor; me field Hill Giant + Mountain*3; foe field Craw Wurm; do; Hill Giant is 4/3; Craw Wurm is 6/4
+Treacherous Werewolf; me field Treacherous Werewolf; me grave Forest*7; me hand Murder; Treacherous Werewolf is 4/4; do Murder > Treacherous; me life 16
+Nosy Goblin; me field Nosy Goblin; foe hand Crude Rampart; to foe main; rich; foe do Crude Rampart (face down; to main; do {T} > Face-down; foe grave Crude Rampart
+Sibilant Spirit; me field Sibilant Spirit; attack ~ Yes; foe hand 1; foe life 15
+Thought Hemorrhage; foe hand Shock*2; foe lib Shock; foe grave Shock; do > Bob ~ Shock ~ Shock ~ Shock ~ Shock; foe life 14; foe exile Shock 4
+Hungering Yeti; me field Grizzly Bears; to foe main; wait; rich; do; me field Hungering Yeti
+Hungering Yeti; to foe main; wait; rich; cannot Hungering
+Groundling Pouncer; me field Groundling Pouncer; cannot {GU}
+Groundling Pouncer; me field Groundling Pouncer; foe field Serra Angel; do {GU}; Groundling Pouncer is 3/4; Groundling Pouncer has Flying; cannot {GU}
+Nightshade Seer; me field Nightshade Seer; me hand Murder*2 + Shock; foe field Grizzly Bears; do {2}{B} > Grizzly ~ Murder ~ Murder; foe grave Grizzly Bears
+Ancient Kavu; me field Ancient Kavu; me hand Ignite Disorder; do {2}; Ancient Kavu is 3/3
+Radjan Spirit; me field Radjan Spirit; foe field Serra Angel; do {T} > Serra; Serra Angel lacks Flying
+Rime Dryad; me field Rime Dryad; foe field Forest + Hill Giant; clash; me grave Rime Dryad
+Rime Dryad; me field Rime Dryad; foe field Snow-Covered Forest + Hill Giant; clash; foe life 19
+Waterspout Djinn; me field Waterspout Djinn + Island; to foe main; to main ~ Yes ~ Island; me hand Island; me field Waterspout Djinn
+Waterspout Djinn; me field Waterspout Djinn; to foe main; to main; me grave Waterspout Djinn
+Staff of the Ages; me field Shanodin Dryads; foe field Staff of the Ages + Forest + Hill Giant; clash; me grave Shanodin Dryads
+Transluminant; me field Transluminant; do {W}; me tokens 0; to end; me tokens 1
+Duplicity; me hand Duplicity + Shock*2; do Duplicity; me lib 10; to end ~ Shock; me grave Shock; to foe main; to main ~ Yes; me hand 6; me exile Shock
+Holy Justiciar; me field Holy Justiciar; foe field Walking Corpse; do {2}{W} > Walking; foe exile Walking Corpse
+Holy Justiciar; me field Holy Justiciar; foe field Hill Giant; do {2}{W} > Hill; Hill Giant tapped
+Magma Burst; me field Forest*2; foe field Hill Giant; do > Yes > Bob & Hill ~ Forest ~ Forest; foe life 17; foe grave Hill Giant
+Tracker; me field Tracker; foe field Grizzly Bears; do {G}{G} > Grizzly; me grave Tracker; foe grave Grizzly Bears
+Psychic Transfer; me hand Psychic Transfer + Lightning Bolt; do Lightning > Ann; do Psychic > Bob; me life 20; foe life 17
+Psychic Transfer; me hand Psychic Transfer + Lightning Bolt*2; do Lightning > Ann; do Lightning > Ann; do Psychic > Bob; me life 14; foe life 20
+Flummoxed Cyclops; foe field Flummoxed Cyclops; me field Hill Giant*2; attack; foe life 14
