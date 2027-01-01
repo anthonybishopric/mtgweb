@@ -36,3 +36,4 @@ Soul of Emancipation | ValidTgts$ Permanent.nonLand | ValidTgts$ Permanent.nonLa
 Dwarven Landslide | SVar:DBDestroy:DB$ Destroy | SVar:DBDestroy:DB$ Destroy | TargetUnique$ True
 Feral Contest | DefinedAttacker$ ParentTarget | DefinedAttacker$ ParentTarget | TargetUnique$ True
 Padishah Emperor Shaddam IV | K:Trample | -
+Guiding Spirit | Card.TopGraveyardCreature | Creature.TopGraveyard
