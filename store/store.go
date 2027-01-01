@@ -289,9 +289,17 @@ func (s *Store) SaveShelved(player, id string, b []byte) error {
 	return s.exec(`UPDATE shelf SET adventure = ? WHERE id = ? AND player = ?`, b, id, player)
 }
 
-// DropShelved deletes one.
-func (s *Store) DropShelved(player, id string) error {
-	return s.exec(`DELETE FROM shelf WHERE id = ? AND player = ?`, id, player)
+// DropShelved deletes one. realm is the shared world that it is in, if any.
+func (s *Store) DropShelved(player, id, realm string) error {
+	return s.tx(func(exec func(string, ...any) error, _ func(string, ...any) *sql.Row) error {
+		err := exec(`DELETE FROM shelf WHERE id = ? AND player = ?`, id, player)
+		if err == nil && realm != "" {
+			if err = exec(`DELETE FROM dwellers WHERE realm = ? AND player = ?`, realm, player); err == nil {
+				err = exec(`DELETE FROM realms WHERE code = ? AND NOT EXISTS (SELECT 1 FROM dwellers WHERE realm = ?)`, realm, realm)
+			}
+		}
+		return err
+	})
 }
 
 // ShelvedLand is Land for an adventure on the shelf.

@@ -95,8 +95,8 @@ func TestStore(t *testing.T) {
 		if l, err := s.Shelf("a"); err != nil || len(l) != 2 || string(l[0].Adventure) != "x" || string(l[1].Adventure) != "z" {
 			t.Errorf("the shelf has %v, %v", l, err)
 		}
-		ok(t, s.DropShelved("b", "s2"))
-		ok(t, s.DropShelved("a", "s4"))
+		ok(t, s.DropShelved("b", "s2", ""))
+		ok(t, s.DropShelved("a", "s4", ""))
 		if l, err := s.Shelf("a"); err != nil || len(l) != 1 || l[0].ID != "s2" {
 			t.Errorf("the shelf has %v, %v", l, err)
 		}
@@ -357,6 +357,64 @@ func TestLists(t *testing.T) {
 					t.Errorf("game %+v", x)
 				}
 			}
+		}
+	})
+}
+
+func TestRealms(t *testing.T) {
+	each(t, func(t *testing.T, where string) {
+		s := open(t, where)
+		for i := range MaxDwellers + 1 {
+			ok(t, s.AddPlayer(string(rune('a'+i)), "P"+string(rune('A'+i)), ""))
+		}
+		const seed = 1<<52 - 3
+		if err := s.Dwell("b", "sb", []byte("B"), nil, []byte("land"), "W", seed, false, "elf_f"); err != ErrNotFound {
+			t.Errorf("a world that is not there: %v", err)
+		}
+		ok(t, s.Dwell("a", "sa", []byte("A"), []byte{}, []byte("land"), "W", seed, true, "elf_f"))
+		if b, n, err := s.RealmLand("W"); err != nil || n != seed || string(b) != "land" {
+			t.Errorf("land %q, %d, %v", b, n, err)
+		}
+		if b, err := s.Land("a"); err != nil || string(b) != "land" {
+			t.Errorf("the player's land %q, %v", b, err)
+		}
+		if err := s.Dwell("a", "s2", []byte("A2"), []byte{}, []byte("land"), "W", seed, false, "elf_f"); err != ErrTwice {
+			t.Errorf("the same player again: %v", err)
+		}
+		for i := range MaxDwellers {
+			p := string(rune('b' + i))
+			if err := s.Dwell(p, "s"+p, []byte("B"), []byte{}, []byte("land"), "W", seed, false, "dwarf_m"); err != map[bool]error{true: ErrFull}[i == MaxDwellers-1] {
+				t.Errorf("player %d: %v", i+2, err)
+			}
+		}
+		now := time.Unix(1800000000, 0)
+		ok(t, s.Stand("W", "b", 30, 40, 5, now))
+		l, err := s.Dwellers("W")
+		if err != nil || len(l) != MaxDwellers || l[0].Name != "PA" || l[0].Place != -1 || !l[0].Seen.IsZero() {
+			t.Fatalf("%+v, %v", l, err)
+		}
+		if x := l[1]; x.Player != "b" || x.N != 2 || x.X != 30 || x.Y != 40 || x.Place != 5 || !x.Seen.Equal(now) || x.Hero != "dwarf_m" {
+			t.Errorf("%+v", x)
+		}
+		b, rev, err := s.Common("W")
+		if err != nil || string(b) != "{}" || rev != 0 {
+			t.Errorf("%q, %d, %v", b, rev, err)
+		}
+		ok(t, s.SaveCommon("W", 0, []byte("one")))
+		if err := s.SaveCommon("W", 0, []byte("late")); err != ErrStale {
+			t.Errorf("a stale save gave %v", err)
+		}
+		// The world goes with the last who is in it.
+		for i := range MaxDwellers {
+			if _, _, err := s.Common("W"); err != nil {
+				t.Errorf("with %d left: %v", MaxDwellers-i, err)
+			}
+			p := string(rune('a' + i))
+			ok(t, s.Begin(p, "x"+p, []byte("new")))
+			ok(t, s.DropShelved(p, "x"+p, "W"))
+		}
+		if _, _, err := s.Common("W"); err != ErrNotFound {
+			t.Errorf("with nobody left: %v", err)
 		}
 	})
 }

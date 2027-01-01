@@ -156,6 +156,8 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /api/adventure/new", s.user(s.handleNew))
 	m.HandleFunc("POST /api/adventure/bring", s.user(s.handleBring))
 	m.HandleFunc("GET /api/adventure", s.user(s.handleAdventure))
+	m.HandleFunc("GET /api/realm/{code}", s.user(s.handleRealm))
+	m.HandleFunc("POST /api/adventure/realm", s.adventure(s.doRealm))
 	m.HandleFunc("GET /api/adventures", s.user(s.handleShelf))
 	m.HandleFunc("POST /api/adventures", s.user(s.handleTake))
 	m.HandleFunc("POST /api/adventure/move", s.adventure(s.doMove))
@@ -247,6 +249,8 @@ func (s *Server) handlePage(w http.ResponseWriter, r *http.Request) {
 	}
 	if code, ok := strings.CutPrefix(path.Clean(r.URL.Path), "/friend/"); ok && name == "index.html" {
 		b = s.invitation(b, code)
+	} else if code, ok := strings.CutPrefix(path.Clean(r.URL.Path), "/world/"); ok && name == "index.html" {
+		b = s.welcome(b, code)
 	}
 	sum := sha256.Sum256(b)
 	tag := `"` + hex.EncodeToString(sum[:8]) + `"`

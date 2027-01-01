@@ -1658,6 +1658,8 @@ func main() {
 	switch flag.Arg(0) {
 	case "adventure":
 		adventure(where)
+	case "world":
+		world(addr, where)
 	case "floors":
 		floors()
 	case "admin":

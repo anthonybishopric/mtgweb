@@ -208,6 +208,9 @@ func (s *Save) last() int {
 // accept takes on a quest. Dungeons that it leads to are as they were at first.
 func (s *Save) accept(k *Kit, q *Quest) {
 	q.State = ""
+	if s.Inside != nil && s.commonly(s.Inside.Place) && slices.ContainsFunc(q.Stages, func(g Step) bool { return g.Place == s.Inside.Place }) {
+		s.own(s.Inside.Place)
+	}
 	if s.quest(q.N) == nil {
 		s.Quests = append(s.Quests, q)
 	}

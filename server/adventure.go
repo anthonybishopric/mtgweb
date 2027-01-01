@@ -26,7 +26,11 @@ import (
 )
 
 func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Player) {
-	var in adventure.Choice
+	var in struct {
+		adventure.Choice
+		Share bool   // others can join the world
+		Realm string // the code of a shared world to join
+	}
 	if err := read(w, r, &in); err != nil {
 		reply(w, nil, err)
 		return
@@ -35,21 +39,27 @@ func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Play
 	s.bringing.Lock()
 	defer s.bringing.Unlock()
 	seed := newSeed() >> 12
-	wd, err := s.newWorld(seed)
+	var wd *adventure.World
+	var land []byte
+	var err error
+	if in.Realm = strings.ToUpper(in.Realm); in.Realm != "" {
+		wd, land, seed, err = s.realmLand(in.Realm)
+	} else if wd, err = s.newWorld(seed); err == nil {
+		land, err = json.Marshal(wd)
+		land = pack(land)
+	}
 	if err != nil {
 		reply(w, nil, err)
 		return
 	}
-	sv, err := adventure.New(s.world, s.kit, wd, seed, in)
+	sv, err := adventure.New(s.world, s.kit, wd, seed, in.Choice)
 	if err != nil {
 		reply(w, nil, userError{err})
 		return
 	}
 	sv.On(wd).Begin(s.kit)
-	land, err := json.Marshal(wd)
-	if err != nil {
-		reply(w, nil, err)
-		return
+	if sv.Realm = in.Realm; in.Share && in.Realm == "" {
+		sv.Realm = newRealm()
 	}
 	b, err := json.Marshal(sv)
 	if err == nil {
@@ -57,7 +67,19 @@ func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Play
 	}
 	if err == nil {
 		// The world is kept as it is now, since Forge's files change.
-		err = s.store.Bring(p.ID, newID(12), b, pack(nil), pack(land), nil)
+		if sv.Realm == "" {
+			err = s.store.Bring(p.ID, newID(12), b, pack(nil), land, nil)
+		} else {
+			err = s.store.Dwell(p.ID, newID(12), b, pack(nil), land, sv.Realm, seed, in.Realm == "", sv.Hero)
+		}
+	}
+	switch err {
+	case store.ErrNotFound:
+		err = errNoRealm
+	case store.ErrTwice:
+		err = fail("you have a character in this world already")
+	case store.ErrFull:
+		err = fail("this world is full")
 	}
 	reply(w, nil, err)
 }
@@ -221,6 +243,7 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 		reply(w, nil, err)
 		return
 	}
+	s.inCommon(&acting{p: p, save: &sv, world: wd})
 	type biome struct {
 		Name    string   `json:"name"`
 		Color   string   `json:"color"`
@@ -238,6 +261,14 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 	}
 	out := map[string]any{"save": sv, "quests": sv.On(wd).Log(s.kit), "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "places": places, "biomes": bs, "inn": adventure.InnPrice,
 		"pace": sv.Pace(s.kit), "sight": sv.Sight(s.kit), "knacks": sv.Knacks(s.kit)}
+	if sv.Realm != "" {
+		with, err := s.company(p.ID, sv.Realm)
+		if err != nil {
+			reply(w, nil, err)
+			return
+		}
+		out["with"], out["cleared"] = with, sv.Cleared()
+	}
 	// The land never changes, so a page that has it does not get it again.
 	if r.URL.Query().Get("have") != strconv.FormatUint(sv.Seed, 10) {
 		out["map"] = wd.Map()
@@ -268,6 +299,11 @@ type acting struct {
 	save  *adventure.Save
 	world *adventure.World
 	shelf string // where it is, if it is not the one that the player is in
+
+	// Of a shared world: what it had in common when it was read, and what that is now.
+	was, common *adventure.Common
+	rev         int
+	err         error // of reading it
 }
 
 // adventure wraps a handler that changes the adventure. The reply always holds
@@ -330,18 +366,27 @@ func (s *Server) resume(p *store.Player, shelf string, b []byte) (a *acting, err
 	a.save.Settle(s.forgeCard) // it is saved with whatever is done next
 	a.save.Tidy()
 	a.save.On(a.world)
+	s.inCommon(a)
 	return a, nil
 }
 
 func (s *Server) keep(a *acting) error {
+	if a.err != nil {
+		return a.err
+	}
 	b, err := json.Marshal(a.save)
 	if err != nil {
 		return err
 	}
 	if a.shelf != "" {
-		return s.store.SaveShelved(a.p.ID, a.shelf, b)
+		err = s.store.SaveShelved(a.p.ID, a.shelf, b)
+	} else {
+		err = s.store.SaveAdventure(a.p.ID, b)
 	}
-	return s.store.SaveAdventure(a.p.ID, b)
+	if err == nil && a.save.Realm != "" {
+		err = s.keepRealm(a)
+	}
+	return err
 }
 
 // steps is what walking has changed: who came and who went. It is sent in place of the
@@ -349,6 +394,7 @@ func (s *Server) keep(a *acting) error {
 type steps struct {
 	Came []adventure.Roamer `json:"came,omitempty"`
 	Gone []int              `json:"gone,omitempty"`
+	With []fellow           `json:"with,omitempty"` // others in a shared world
 }
 
 func (s *Server) doMove(a *acting, in json.RawMessage) (any, error) {
@@ -378,6 +424,12 @@ func (s *Server) doMove(a *acting, in json.RawMessage) (any, error) {
 		delete(old, r.ID)
 	}
 	out.Gone = slices.Sorted(maps.Keys(old))
+	if a.save.Realm != "" {
+		var err error
+		if out.With, err = s.company(a.p.ID, a.save.Realm); err != nil {
+			return nil, err
+		}
+	}
 	return out, nil
 }
 

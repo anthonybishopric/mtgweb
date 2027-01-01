@@ -77,7 +77,7 @@ export async function unfold() {
   return w;
 }
 
-export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItems, onQuests, onMenu }) {
+export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItems, onQuests, onWorldPage, onMenu }) {
   const [art] = await Promise.all([loadTiles(), loadArt()]);
   const T = world.tile, N = world.size;
   const tiles = Uint8Array.from(atob(world.map), c => c.charCodeAt(0));
@@ -97,7 +97,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
   const enter = h('button.main.enter', { type: 'button', hidden: true, onclick: () => visit() });
   root.replaceChildren(h('div.over', null, canvas,
     h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards), h('span.stat', null, 'Wins ', wins),
-      deckButton(save, () => leave(onDeck)), h('button', { type: 'button', onclick: () => leave(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => leave(onQuests) }, 'Quests'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu'), task),
+      deckButton(save, () => leave(onDeck)), h('button', { type: 'button', onclick: () => leave(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => leave(onQuests) }, 'Quests'), save.realm && h('button', { type: 'button', onclick: () => leave(onWorldPage) }, 'Players'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu'), task),
     mini, knacks, enter, speech));
   const c = canvas.getContext('2d');
   // A tile is the number of its land, with marks if the world is from Forge; see adventure/forge/world.go.
@@ -183,6 +183,28 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
 
   const sprite = (...a) => figure(c, ...a);
 
+  // Others in a shared world. The server says every few seconds where they are, and they walk there.
+  let fellows = new Map();
+  function meet(l) {
+    const old = fellows;
+    fellows = new Map((l || []).map(f => [f.n, Object.assign(old.get(f.n) || { x: f.x, y: f.y, dir: 'Down' }, { n: f.n, name: f.name, hero: f.hero, to: [f.x, f.y] })]));
+  }
+  function wander(f, dt) {
+    const dx = f.to[0] - f.x, dy = f.to[1] - f.y, d = Math.hypot(dx, dy), v = world.speed * 1.2 * dt;
+    f.moving = d > 1;
+    if (!f.moving) return;
+    if (d > 20 * T) { [f.x, f.y] = f.to; return; }
+    f.x += dx / d * Math.min(v, d); f.y += dy / d * Math.min(v, d);
+    f.dir = DIRS[(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8];
+  }
+  function fellow(f, time) {
+    sprite(guise(f.hero), (f.moving ? 'Walk' : 'Idle') + f.dir, f.x, f.y, time + f.n * 77, { color: '#7fd1ff' });
+    c.font = '6px system-ui, sans-serif'; c.textAlign = 'center';
+    const w = c.measureText(f.name).width + 6;
+    c.fillStyle = '#16242bd0'; c.fillRect(f.x - w / 2, f.y + 4, w, 9);
+    c.fillStyle = '#7fd1ff'; c.fillText(f.name, f.x, f.y + 11);
+  }
+
   const spot = p => [(p.x + 0.5) * T, (p.y + 0.5) * T];
 
   function draw(time) {
@@ -207,6 +229,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
     const things = shown.map(p => [p, ...spot(p)]).filter(([, x, y]) => x > cam.x - 60 && x < cam.x + vw + 60 && y > cam.y - 40 && y < cam.y + vh + 90)
       .map(([p, x, y]) => ({ y, f: () => place(p, x, y) }));
     for (const r of roam.values()) things.push({ y: r.y, f: () => sprite(r.sheet, r.moving ? 'Walk' : 'Idle', r.x, r.y, time + r.id * 77, { flip: r.left, color: '#e4572e' }) });
+    for (const f of fellows.values()) things.push({ y: f.y, f: () => fellow(f, time) });
     things.push({ y: under('fly') ? Infinity : hero.y, f: () => { c.globalAlpha = under('hide') ? 0.45 : 1; sprite(guise(save.hero), (hero.moving ? 'Walk' : 'Idle') + hero.dir, hero.x, hero.y - (under('fly') ? 8 : 0), time); c.globalAlpha = 1; } });
     things.sort((a, b) => a.y - b.y).forEach(t => t.f());
     // A mark over enemies that have seen the hero.
@@ -239,7 +262,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
 
   function place(p, x, y) {
     const [img, fr] = building(p);
-    const cleared = p.boss && save.beaten?.includes(p.boss);
+    const cleared = p.boss && (save.beaten?.includes(p.boss) || world.cleared?.includes(p.boss));
     if (img && fr) { const [sx, sy, w, ht] = fr[p.id % fr.length]; c.globalAlpha = cleared ? 0.45 : 1; c.drawImage(img, sx, sy, w, ht, x - w / 2, y - ht + 12, w, ht); c.globalAlpha = 1; }
     else { c.fillStyle = { castle: '#7a1f3d', dungeon: '#3a3a44' }[p.kind] || '#f3e3bd'; c.fillRect(x - 12, y - 16, 24, 20); }
     c.font = '6px system-ui, sans-serif'; c.textAlign = 'center';
@@ -262,6 +285,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
     m.drawImage(land, 0, 0);
     const k = N / 160;
     if (target) { m.fillStyle = '#ff5dd2'; m.fillRect(target.x - 4 * k, target.y - 4 * k, 8 * k, 8 * k); }
+    for (const f of fellows.values()) { m.fillStyle = '#7fd1ff'; m.fillRect(f.x / T - 2 * k, f.y / T - 2 * k, 4 * k, 4 * k); }
     if (Math.floor(time / 300) % 3) { m.fillStyle = '#ffd75e'; m.fillRect(hero.x / T - 3 * k, hero.y / T - 3 * k, 6 * k, 6 * k); }
   }
 
@@ -275,6 +299,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
   }
 
   function update(dt, time) {
+    for (const f of fellows.values()) wander(f, dt);
     let dx = 0, dy = 0;
     if (held.has('left')) dx--; if (held.has('right')) dx++; if (held.has('up')) dy--; if (held.has('down')) dy++;
     if (dx || dy) goal = null;
@@ -359,6 +384,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
     const r = await api('adventure/move', { x: +hero.x.toFixed(1), y: +hero.y.toFixed(1), ...(all && { all }) });
     lost = false;
     if (r.save) return r;
+    meet(r.with);
     if (!r.came && !r.gone) return { save };
     return { save: { ...save, roam: (save.roam || []).filter(x => !r.gone?.includes(x.id)).concat(r.came || []) } };
   }
@@ -446,7 +472,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
     last = time;
     if (!busy && speech.hidden && !document.querySelector('dialog[open]')) {
       update(dt, time);
-      if (time - sent > 1000 && told !== hero.x + ' ' + hero.y) { sent = time; report(); }
+      if (time - sent > (told !== hero.x + ' ' + hero.y ? 1000 : save.realm ? 5000 : Infinity)) { sent = time; report(); }
     }
     draw(time);
     requestAnimationFrame(frame);
@@ -457,7 +483,7 @@ export async function overworld(root, { world, onDuel, onDungeon, onDeck, onItem
   }
   function leave(then) { if (stopped) return; stop(); then(); }
 
-  take(save);
+  take(save); meet(world.with);
   requestAnimationFrame(frame);
   learn(world.quests); aim();
   const begin = () => { if (save.says?.length) ask({ do: 'look' }); };

@@ -58,13 +58,15 @@ func floorKey(place int, name string) string { return strconv.Itoa(place) + "|" 
 
 func (s *Save) done() *Done {
 	k := floorKey(s.Inside.Place, s.Inside.Map)
-	if s.Done == nil {
-		s.Done = map[string]*Done{}
+	if !s.commonly(s.Inside.Place) {
+		return at(&s.Done, k)
 	}
-	if s.Done[k] == nil {
-		s.Done[k] = &Done{}
+	c := s.common()
+	if mine := s.Done[k]; mine != nil { // from while they had a quest there
+		at(&c.Done, k).add(mine)
+		delete(s.Done, k)
 	}
-	return s.Done[k]
+	return at(&c.Done, k)
 }
 
 func (w *World) place(id int) *Place {
@@ -291,7 +293,7 @@ func (s *Save) Touch(k *Kit, cards Cards, id int) (*Turn, error) {
 	case "quest":
 		s.ask(k, t, time.Now())
 	case "reward":
-		s.done().Gone = append(s.done().Gone, id)
+		s.done().lose(id)
 		out.Reward = &Reward{Won: true}
 		s.grant(k, cards, t.Reward, out.Reward)
 	case "dialog":
@@ -528,7 +530,7 @@ func (s *Save) act(k *Kit, cards Cards, f *forge.Floor, t *forge.Thing, a *forge
 		gain(l[:1])
 	}
 	if id := own(a.DeleteMapObject); s.Inside != nil && a.DeleteMapObject != 0 && !slices.Contains(s.done().Gone, id) {
-		s.done().Gone = append(s.done().Gone, id)
+		s.done().lose(id)
 	}
 	if id := own(a.ActivateMapObject); s.Inside != nil && a.ActivateMapObject != 0 {
 		if i := slices.Index(s.Inside.Awake, id); i < 0 {
@@ -737,7 +739,7 @@ func (s *Save) beat(d *Data, k *Kit, cards Cards, foe *Foe, r *Reward) {
 	if f.Respawn && !d.rules(t.Enemy) {
 		in.Slain = append(in.Slain, t.ID)
 	} else {
-		s.done().Gone = append(s.done().Gone, t.ID)
+		s.done().lose(t.ID)
 	}
 }
 

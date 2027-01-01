@@ -70,7 +70,11 @@ type Save struct {
 	Asked     map[int]int `json:"asked,omitempty"`     // the day on which each town had its last quest
 	Fame      map[int]int `json:"fame,omitempty"`      // the reputation at each place
 
-	world *World
+	Realm string `json:"realm,omitempty"` // the code of the world, if it is shared
+
+	world  *World
+	kit    *Kit
+	common func() *Common // of a shared world
 }
 
 // Roamer is an enemy walking the map.
@@ -357,6 +361,10 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 	n := 2
 	if r.Boss {
 		s.Beaten = append(s.Beaten, du.Enemy)
+		if s.Inside != nil && s.commonly(s.Inside.Place) && !slices.Contains(s.common().Beaten, du.Enemy) {
+			c := s.common()
+			c.Beaten = append(c.Beaten, du.Enemy)
+		}
 		if n = 5; s.Level == nil {
 			s.Max += 5
 			s.Life = s.Max

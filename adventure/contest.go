@@ -17,10 +17,11 @@ import (
 
 // Contest is one that the player has paid for, until they have taken their prizes.
 type Contest struct {
-	Kind string `json:"kind"` // draft or sealed
-	Set  string `json:"set"`
-	Inn  string `json:"inn"` // the town
-	Pod  string `json:"pod"` // the id of its draft, which there may not be yet
+	Kind   string `json:"kind"` // draft or sealed
+	Set    string `json:"set"`
+	Inn    string `json:"inn"`              // the town
+	Pod    string `json:"pod"`              // the id of its draft, which there may not be yet
+	Joined string `json:"joined,omitempty"` // what they paid with, if somebody else in the same world had entered it
 }
 
 // Tonight is the contest that an inn offers.
@@ -73,6 +74,22 @@ func (s *Save) Compete(w *World, k *Kit, with, pod string, now time.Time) error 
 	if x == nil {
 		return errors.New("there is no event here today")
 	}
+	if err := s.charge(x, with); err != nil {
+		return err
+	}
+	s.Contest = &Contest{Kind: x.Kind, Set: x.Set, Pod: pod}
+	if p := w.place(s.Inside.Place); p != nil {
+		s.Contest.Inn = p.Name
+	}
+	if s.Held == nil {
+		s.Held = map[int]int{}
+	}
+	s.Held[s.Inside.Place] = today(now) + rand.IntN(2)
+	return nil
+}
+
+// charge takes the fee for an event.
+func (s *Save) charge(x *Tonight, with string) error {
 	switch with {
 	case "gold":
 		if s.Gold < x.Gold {
@@ -93,14 +110,6 @@ func (s *Save) Compete(w *World, k *Kit, with, pod string, now time.Time) error 
 	default:
 		return errors.New("pay with gold, shards or a coin")
 	}
-	s.Contest = &Contest{Kind: x.Kind, Set: x.Set, Pod: pod}
-	if p := w.place(s.Inside.Place); p != nil {
-		s.Contest.Inn = p.Name
-	}
-	if s.Held == nil {
-		s.Held = map[int]int{}
-	}
-	s.Held[s.Inside.Place] = today(now) + rand.IntN(2)
 	return nil
 }
 

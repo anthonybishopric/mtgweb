@@ -58,6 +58,8 @@ type shelfLine struct {
 	Forge  bool      `json:"forge,omitempty"` // it was brought from there, with its world
 	Duel   string    `json:"duel,omitempty"`
 	Played time.Time `json:"played"`
+	Realm  string    `json:"realm,omitempty"` // the code of a shared world
+	With   []string  `json:"with,omitempty"`  // and who else is in it
 }
 
 // handleShelf lists a player's adventures: the one that they are in, and then the
@@ -80,6 +82,15 @@ func (s *Server) handleShelf(w http.ResponseWriter, r *http.Request, p *store.Pl
 		}
 		if v.Duel != nil {
 			y.Duel = v.Duel.Game
+		}
+		if y.Realm = v.Realm; y.Realm != "" {
+			d, e := s.store.Dwellers(y.Realm)
+			err = errors.Join(err, e)
+			for _, z := range d {
+				if z.Player != p.ID {
+					y.With = append(y.With, z.Name)
+				}
+			}
 		}
 		out = append(out, y)
 	}
@@ -105,7 +116,17 @@ func (s *Server) handleTake(w http.ResponseWriter, r *http.Request, p *store.Pla
 	case in.Take != "":
 		err = s.store.Take(p.ID, in.Take, newID(12))
 	case in.Drop != "":
-		err = s.store.DropShelved(p.ID, in.Drop)
+		var l []store.Shelved
+		if l, err = s.store.Shelf(p.ID); err != nil {
+			break
+		}
+		if i := slices.IndexFunc(l, func(x store.Shelved) bool { return x.ID == in.Drop }); i >= 0 {
+			var v struct{ Realm string }
+			if err = json.Unmarshal(l[i].Adventure, &v); err != nil {
+				break
+			}
+			err = s.store.DropShelved(p.ID, in.Drop, v.Realm)
+		}
 	default:
 		err = fail("bad request")
 	}

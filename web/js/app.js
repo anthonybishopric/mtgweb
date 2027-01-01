@@ -89,7 +89,7 @@ async function home({ screen }) {
       item('60-card constructed', 'Your own and tournament decks, against the computer.', () => go('/sixty'))),
     h('h2', null, 'Adventure'),
     h('div.menu', null,
-      adv && item('Continue your adventure', about(adv), () => go('/adventure')),
+      adv && item('Continue your adventure', [shared(adv), about(adv)].filter(Boolean).join(' · '), () => go('/adventure')),
       all.length > 1 && item('Your adventures', `You have ${all.length}. Go on with another one.`, () => go('/adventures')),
       item('New adventure', 'Choose a hero and a starting deck, and set out into a new world.', () => go('/adventure/new')),
       item('Import from Forge', 'Bring a character over from a saved game (.sav).', () => go('/adventure/import'))),
@@ -157,15 +157,19 @@ const MODES = { Constructed: 'Decks of 40 cards or more, with up to four of each
 const heroName = x => { const [race, sex] = x.split('_'); return `${race[0].toUpperCase()}${race.slice(1)} (${sex === 'f' ? 'female' : 'male'})`; };
 const about = a => [a.mode, a.level, `${a.life}/${a.max} life`, `${a.gold.toLocaleString('en')} gold`, `${a.wins} won`].filter(Boolean).join(' · ');
 
+const shared = a => a.realm && (a.with ? `Shared with ${new Intl.ListFormat('en').format(a.with)}` : 'Shared world, nobody else yet');
+
+const gold = n => `${n.toLocaleString('en')} gold`, shards = n => `${n} shard${n > 1 ? 's' : ''}`;
+
 /** All adventures of the player, to go on with any of them. */
 async function adventures({ screen }) {
   const all = await api('adventures');
   screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, 'Your adventures'), btn('Back', () => leave('/'), '.quiet')),
-    h('p.muted', null, 'Each has its own character and world, and waits for you where you left it.'),
+    h('p.muted', null, 'Each has its own character, and waits for you where you left it.'),
     h('div.menu', null, ...all.map(a => {
       const name = a.name || heroName(a.hero);
       const b = btn(name, async () => { if (a.id) await api('adventures', { take: a.id }); await go('/adventure'); }, a.id ? '' : '.main');
-      b.append(h('small', null, [!a.id && 'You are here', a.forge && 'From Forge', about(a), a.duel && 'In a duel', ago(a.played)].filter(Boolean).join(' · ')));
+      b.append(h('small', null, [!a.id && 'You are here', a.forge && 'From Forge', shared(a), about(a), a.duel && 'In a duel', ago(a.played)].filter(Boolean).join(' · ')));
       if (!a.id) return b;
       const end = btn('×', async () => { if (!confirm(`Delete the adventure of ${name} with ${a.gold.toLocaleString('en')} gold and ${a.wins} won duels? This cannot be undone.`)) return; await api('adventures', { drop: a.id }); await render(); }, '.quiet.end');
       end.title = end.ariaLabel = `Delete the adventure of ${name}`;
@@ -174,14 +178,47 @@ async function adventures({ screen }) {
     h('div.buttons', null, btn('New adventure', () => go('/adventure/new')), btn('Import from Forge', () => go('/adventure/import')))));
 }
 
-async function newAdventure({ screen }) {
-  const { starts, heroes } = await api('starters');
+const SHARING = 'Everybody has their own character, cards, gold and quests. What one of you beats or takes in a dungeon or castle is gone for all, unless somebody has a quest there: they find the place untouched.';
+
+/** Goes on with the adventure in a shared world. */
+async function resume(code) {
+  const a = (await api('adventures')).find(a => a.realm === code);
+  if (a?.id) await api('adventures', { take: a.id });
+  await go('/adventure', { replace: true });
+}
+
+/** The shared world that the player is in: who else is, and the events that they can join. */
+async function world({ screen, title }) {
+  const { save, out: w } = await api('adventure/realm', { do: 'look' });
+  title(w.title);
+  const url = `${location.origin}/world/${w.code}`, link = h('input', { id: 'link', readOnly: true, value: url, onfocus: () => link.select() });
+  const enter = (e, what, name, can) => unless(btn(what, async () => { await api('adventure/realm', { do: 'join', lobby: e.lobby, with: name }); await go('/friend/' + e.lobby); }, name === 'gold' ? '.main' : ''), !can);
+  screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, w.title), btn('To the map', () => leave('/adventure'), '.quiet')),
+    h('p.muted', null, SHARING),
+    w.full ? h('p', null, 'This world is full.') : h('section.invite', null, h('label', { htmlFor: 'link' }, 'Whoever has this link can join'), h('div.buttons', null, link,
+      btn('Copy link', async () => { try { await navigator.clipboard.writeText(url); toast('Copied the link'); } catch { link.focus(); throw new Error('copy the selected link yourself'); } }, '.main'),
+      navigator.share && matchMedia('(pointer: coarse)').matches && btn('Share', () => navigator.share({ title: w.title, url }).catch(() => {})))),
+    h('h2', null, 'Who is here'),
+    h('ul.dwellers', null, ...w.people.map(p => h('li', null, avatar(p.avatar, p.name), h('b', null, p.mine ? `${p.name} (you)` : p.name),
+      h('span', null, [heroName(p.hero), p.seen && (p.where ? `in ${p.where}` : 'on the map'), !p.mine && (p.here ? 'playing now' : p.seen ? ago(p.seen) : 'not seen yet')].filter(Boolean).join(' · '))))),
+    h('h2', null, 'Events to join'),
+    ...(w.events || []).map(e => h('article.thing', null, h('header', null, h('h3', null, contestName(e)), h('small', null, [e.inn, `with ${e.host}`].filter(Boolean).join(' · '))),
+      save.contest ? h('p', null, 'You have entered an event already. Finish it first.') : [h('p', null, 'You pay your own fee and win your own prizes. If it begins without you, you get the fee back.'), prizeList(e),
+        h('div.buttons', null, enter(e, `Enter for ${gold(e.gold)}`, 'gold', save.gold >= e.gold), enter(e, `Enter for ${shards(e.shards)}`, 'shards', (save.shards || 0) >= e.shards), e.have && enter(e, `Enter with a ${e.coin}`, 'coin', true))])),
+    !w.events && h('p.muted', null, 'When somebody here enters a draft or sealed tournament at an inn and invites friends, you can join it from here.')));
+}
+
+async function newAdventure({ screen, title }, code) {
+  const [{ starts, heroes }, world] = await Promise.all([api('starters'), code && api('realm/' + code)]);
+  if (world) title(world.title);
+  if (world?.mine) { await resume(world.code); return; }
   const pick = { level: (starts.find(s => s.usual) || starts[0]).level, mode: 'Constructed', color: 'W', hero: heroes.find(x => x === 'human_f') || heroes[0] };
   const choice = (key, options) => h('select', { id: key, onchange: e => { pick[key] = e.target.value; draw(); } }, ...options.map(([value, text]) => h('option', { value, selected: value === pick[key] }, text)));
   const radios = (key, options) => options.map(([value, name, text, cls]) => h('label.starter' + (cls ? '.' + cls : ''), null,
     h('input', { type: 'radio', name: key, value, checked: value === pick[key], onchange: () => { pick[key] = value; draw(); } }), h('b', null, name), h('span', null, text)));
   const decks = h('div.starters'), says = h('p.muted', { role: 'status' });
   const modes = h('div.starters', null, ...radios('mode', Object.entries(MODES).map(([m, text]) => [m, m, text])));
+  const note = h('p.muted', { hidden: true }, SHARING);
   const people = choice('hero', heroes.map(x => [x, heroName(x)]));
   const levels = choice('level', starts.map(s => [s.level, s.level]));
   function draw() {
@@ -193,12 +230,16 @@ async function newAdventure({ screen }) {
     })));
   }
   draw();
-  screen(h('div.sheet', null, h('h1', null, 'New adventure'), h('h2', null, 'How to play'), modes,
+  const names = world && new Intl.ListFormat('en').format(world.people.map(p => p.name));
+  const where = world ? [h('p', null, `${names} ${world.people.length > 1 ? 'are' : 'is'} there already. ${SHARING}`), world.full && h('p.dear', null, 'This world is full.')]
+    : [h('h2', null, 'World'), h('div.starters', null, ...[['', 'On your own', 'A world that only you are in'], ['1', 'Shared with friends', 'You get a link, and whoever has it can set out in the same world']].map(([v, name, text]) =>
+      h('label.starter', null, h('input', { type: 'radio', name: 'share', value: v, checked: !v, onchange: () => { pick.share = !!v; note.hidden = !v; } }), h('b', null, name), h('span', null, text)))), note];
+  screen(h('div.sheet', null, h('h1', null, world ? world.title : 'New adventure'), ...where, h('h2', null, 'How to play'), modes,
     h('label', { htmlFor: 'level' }, 'Difficulty'), levels, says, h('h2', null, 'Starting deck'), decks, h('label', { htmlFor: 'hero' }, 'Your hero'), people,
     h('div.buttons', null, btn('Set out', async () => {
-      await api('adventure/new', pick);
-      await go('/adventure', { replace: true });
-    }, '.main'), btn('Import from Forge instead', () => go('/adventure/import'), '.quiet'), btn('Back', () => leave('/'), '.quiet'))));
+      await api('adventure/new', { ...pick, realm: world?.code });
+      await go(pick.share ? '/adventure/world' : '/adventure', { replace: true });
+    }, '.main'), !world && btn('Import from Forge instead', () => go('/adventure/import'), '.quiet'), btn('Back', () => leave('/'), '.quiet'))));
 }
 
 /** Sends a saved game of Forge. With keep, it becomes the player's adventure; without, this only tells what would come of it. */
@@ -249,7 +290,7 @@ async function map({ screen, onLeave }) {
   if (save.duel) { await go('/game/' + save.duel.game, { replace: true, back: '/adventure' }); return; } // it has to be finished first
   if (save.inside?.bout) { await go('/adventure/place/' + save.inside.bout.thing, { replace: true }); return; } // so has a visit to an arena
   const again = () => go('/adventure', { replace: true });
-  const to = { onDuel: id => go('/game/' + id, { back: '/adventure' }), onDeck: () => go('/adventure/deck'), onItems: () => go('/adventure/items'), onQuests: () => go('/adventure/quests'), onMenu: () => leave('/') };
+  const to = { onDuel: id => go('/game/' + id, { back: '/adventure' }), onDeck: () => go('/adventure/deck'), onWorldPage: () => go('/adventure/world'), onItems: () => go('/adventure/items'), onQuests: () => go('/adventure/quests'), onMenu: () => leave('/') };
   onLeave(save.inside ? await dungeon(box, { ...to, onWorld: again, onDeck: town => go(town ? '/adventure/town/deck' : '/adventure/deck'), onPlace: id => go('/adventure/place/' + id) }) : await overworld(box, { ...to, world, onDungeon: again }));
 }
 
@@ -303,7 +344,6 @@ async function pastGames({ screen }, of = '') {
 /** A shop, an inn, a spell smith, a shard trader or an arena, inside a town or a dungeon. */
 async function stall({ screen, title }, id) {
   const wish = { set: '', rarity: '', colors: '', cost: '' };
-  const gold = n => `${n.toLocaleString('en')} gold`, shards = n => `${n} shard${n > 1 ? 's' : ''}`;
   const send = body => api('adventure/stall', { id: +id, wish, ...body });
   const act = async (body, said) => {
     const r = await send(body), got = r.out.got;
@@ -389,20 +429,22 @@ const prizeList = e => h('ul.prizes', null, h('li', null, 'No match won: a boost
 
 async function contest({ screen, title }) {
   const send = what => api('adventure/event', { do: what });
-  const { out: v } = await send('look');
+  const { save, out: v } = await send('look');
   title(contestName(v));
   const prizes = async () => {
     const { out } = await send('prizes');
     if (out?.got) await spoils(out.got, 'Your prizes');
     await leave('/adventure');
   };
+  const refund = async () => { await send('refund'); await leave('/adventure'); };
   const wins = `${v.won} match${v.won === 1 ? '' : 'es'}`;
   const body = {
     new: () => [h('p', null, 'Your place is paid for. Whom do you want to play with?'), prizeList(v), h('div.buttons', null,
       btn('Play with the computer', async () => { const { out } = await send('alone'); await go(out.stage === 'draft' ? '/pod/' + out.pod : '/event/' + out.event); }, '.main'),
       btn('Invite friends', async () => { const { out } = await send('friends'); await go('/friend/' + out.lobby); })),
-      h('p.muted', null, 'Friends need no adventure of their own and pay nothing. The prizes are yours. The computer takes the seats that stay empty.')],
-    lobby: () => [h('p', null, 'Your friends can join in the lobby. The event starts there.'), h('div.buttons', null, btn('Go to the lobby', () => go('/friend/' + v.lobby), '.main'))],
+      h('p.muted', null, save.realm ? 'Those who share this world with you find the event on its page and can enter it for their own fee and prizes. Other friends' : 'Friends', ' need no adventure of their own and pay nothing. The prizes are yours. The computer takes the seats that stay empty.')],
+    lobby: () => [h('p', null, v.joined ? 'You have entered it. It starts in the lobby.' : 'Your friends can join in the lobby. The event starts there.'), h('div.buttons', null, btn('Go to the lobby', () => go('/friend/' + v.lobby), '.main'), v.joined && btn('Withdraw', refund))],
+    gone: () => [h('p', null, 'This event was called off or began without you, so you get back what you paid.'), h('div.buttons', null, btn('Take it back', refund, '.main'))],
     on: () => [h('p', null, `It is going on. You have won ${wins} so far.`), prizeList(v), h('div.buttons', null, btn('Go on playing', () => go('/pod/' + v.pod), '.main'))],
     over: () => [h('p', null, `It is over. You won ${wins}.`), h('div.buttons', null, btn('Take your prizes', prizes, '.main'))],
     left: () => [h('p', null, 'You gave up your seat, so there are no prizes.'), h('div.buttons', null, btn('All right', prizes, '.main'))],
@@ -520,6 +562,8 @@ guard(async () => {
     { path: /^\/adventure$/, show: map, title: 'Adventure' },
     { path: /^\/adventures$/, show: adventures, title: 'Your adventures' },
     { path: /^\/adventure\/new$/, show: newAdventure, title: 'New adventure' },
+    { path: /^\/world\/(\w+)$/, show: newAdventure, title: 'A shared world' },
+    { path: /^\/adventure\/world$/, show: world, title: 'Shared world', up: '/adventure' },
     { path: /^\/adventure\/import$/, show: importAdventure, title: 'Import from Forge', up: '/' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
     { path: /^\/adventure\/place\/(\d+)$/, show: stall, title: 'Shop', up: '/adventure' },

@@ -103,6 +103,26 @@ CREATE TABLE shelf ( -- the adventures of a player besides the one in players
 	extra     BLOB
 );
 CREATE INDEX shelf_player ON shelf(player);
+`, `
+CREATE TABLE realms ( -- worlds that several players share
+	code    TEXT PRIMARY KEY, -- of the link with which others join
+	seed    BIGINT NOT NULL,
+	world   BLOB NOT NULL, -- as in brought
+	common  BLOB NOT NULL, -- adventure.Common
+	rev     INTEGER NOT NULL DEFAULT 0,
+	created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE dwellers ( -- who is in them
+	realm  TEXT NOT NULL REFERENCES realms(code),
+	player TEXT NOT NULL REFERENCES players(id),
+	n      INTEGER NOT NULL, -- counts them, so that pages need not know who they are
+	hero   TEXT NOT NULL,
+	x      INTEGER NOT NULL DEFAULT 0,
+	y      INTEGER NOT NULL DEFAULT 0,
+	place  INTEGER NOT NULL DEFAULT -1, -- the number of the place they are inside
+	seen   BIGINT NOT NULL DEFAULT 0, -- in seconds since 1970
+	PRIMARY KEY (realm, player)
+);
 `}
 
 // legacy moves the cookies that the first version kept with the players, which

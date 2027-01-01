@@ -132,6 +132,8 @@ type lobby struct {
 	of       string       // the set or cube to draft
 	event    string       // the id that the draft gets, if it is an event at an inn
 	host     string       // and who has paid for that
+	realm    string       // the shared world whose players can join it for a fee and prizes of their own
+	inn      string       // where it is held
 	sealed   bool
 	pod      string   // the draft that they went to last
 	game     string   // that they play now
@@ -290,6 +292,8 @@ type savedLobby struct {
 	Of       string      `json:"of,omitempty"`
 	Event    string      `json:"event,omitempty"`
 	Host     string      `json:"host,omitempty"`
+	Realm    string      `json:"realm,omitempty"`
+	Inn      string      `json:"inn,omitempty"`
 	Sealed   bool        `json:"sealed,omitempty"`
 	Pod      string      `json:"pod,omitempty"`
 	Game     string      `json:"game,omitempty"`
@@ -313,7 +317,7 @@ type savedSeat struct {
 }
 
 func (l *lobby) save() ([]byte, error) {
-	v := savedLobby{Kind: l.kind, Long: l.long, Friendly: l.friendly, Of: l.of, Event: l.event, Host: l.host, Sealed: l.sealed, Pod: l.pod, Game: l.game, In: l.in, Used: l.used}
+	v := savedLobby{Kind: l.kind, Long: l.long, Friendly: l.friendly, Of: l.of, Event: l.event, Host: l.host, Realm: l.realm, Inn: l.inn, Sealed: l.sealed, Pod: l.pod, Game: l.game, In: l.in, Used: l.used}
 	for _, x := range l.seats {
 		v.Seats = append(v.Seats, savedSeat{x.player, x.name, x.avatar, x.deck, x.left, x.player != "" && l.here(x.player)})
 	}
@@ -328,7 +332,7 @@ func (l *lobby) load(b []byte, started time.Time) error {
 		return err
 	}
 	l.kind, l.long, l.friendly, l.of, l.pod, l.game, l.in, l.used = v.Kind, v.Long, v.Friendly, v.Of, v.Pod, v.Game, v.In, v.Used
-	l.event, l.host, l.sealed = v.Event, v.Host, v.Sealed
+	l.event, l.host, l.realm, l.inn, l.sealed = v.Event, v.Host, v.Realm, v.Inn, v.Sealed
 	l.seats = [8]lobbySeat{}
 	for i, x := range v.Seats[:min(len(v.Seats), len(l.seats))] {
 		if x.Here && x.Left.Before(started) {
@@ -1021,6 +1025,11 @@ func (s *Server) invitation(page []byte, code string) []byte {
 	} else if l.Long {
 		what = "Join, say you are ready, and play whenever you have time."
 	}
+	return s.described(page, title, what)
+}
+
+// described gives a page a title and a description, which are HTML.
+func (s *Server) described(page []byte, title, what string) []byte {
 	head := fmt.Sprintf(`<title>%s · Darksteel Forge</title>
 <meta property="og:title" content="%s">
 <meta property="og:site_name" content="Darksteel Forge">

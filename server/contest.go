@@ -57,7 +57,7 @@ func contestOf(p *store.Player) (c adventure.Contest) {
 type contestView struct {
 	adventure.Contest
 	Name  string `json:"name"`            // of the set
-	Stage string `json:"stage"`           // new, lobby, on, over, or left if they gave up their seat
+	Stage string `json:"stage"`           // new, lobby, on, over, left if they gave up their seat, or gone if somebody else's was called off or began without them
 	Lobby string `json:"lobby,omitempty"` // the code of an open one
 	Won   int    `json:"won"`             // matches
 	own   string // the player's part of it
@@ -68,6 +68,13 @@ func (s *Server) lookContest(player string, c *adventure.Contest) (*contestView,
 	v := &contestView{Contest: *c, Name: s.setName(c.Set), Stage: "new"}
 	b, _, err := s.store.Pod(c.Pod)
 	if err == store.ErrNotFound {
+		if c.Joined != "" {
+			l, err := s.gatherings(func(x *savedLobby) bool { return x.Event == c.Pod })
+			if v.Stage = "gone"; len(l) > 0 {
+				v.Stage, v.Lobby = "lobby", l[0].code
+			}
+			return v, err
+		}
 		l, err := s.lobbiesOf(player)
 		for _, x := range l {
 			if x.Event == c.Pod && !x.sent() {
@@ -85,6 +92,15 @@ func (s *Server) lookContest(player string, c *adventure.Contest) (*contestView,
 	me := p.Seat(player)
 	if me < 0 {
 		v.Stage = "left"
+		if c.Joined != "" && !slices.ContainsFunc(p.Events, func(id string) bool {
+			if id == "" {
+				return false
+			}
+			_, err := s.loadEvent(id, player)
+			return err == nil
+		}) {
+			v.Stage = "gone"
+		}
 		return v, nil
 	}
 	v.own = p.Events[me]
@@ -99,7 +115,9 @@ func (s *Server) lookContest(player string, c *adventure.Contest) (*contestView,
 		v.Stage = "over"
 	case "canceled":
 		if v.Stage = "over"; !p.Solo && v.Won+lost == 0 {
-			v.Stage, v.again = "new", true
+			if v.Stage, v.again = "new", true; c.Joined != "" {
+				v.Stage = "gone"
+			}
 		}
 	default:
 		v.Stage = "on"
@@ -136,7 +154,7 @@ func (s *Server) handleContest(w http.ResponseWriter, r *http.Request) {
 				return nil, fail("the packs of this set are gone")
 			}
 			if m.Do == "friends" {
-				l := &lobby{kind: kindDraft, of: c.Set, sealed: c.Kind == "sealed", event: c.Pod, host: a.p.ID}
+				l := &lobby{kind: kindDraft, of: c.Set, sealed: c.Kind == "sealed", event: c.Pod, host: a.p.ID, realm: a.save.Realm, inn: c.Inn}
 				if err := s.openLobby(l, a.p); err != nil {
 					return nil, err
 				}
@@ -159,6 +177,12 @@ func (s *Server) handleContest(w http.ResponseWriter, r *http.Request) {
 		switch m.Do {
 		case "look":
 			return v, nil
+		case "refund":
+			if c.Joined == "" || v.Stage != "gone" && v.Stage != "lobby" {
+				return nil, fail("this event goes on with you")
+			}
+			a.save.Refund()
+			return nil, nil
 		case "prizes":
 			if v.Stage == "left" {
 				a.save.Contest = nil
