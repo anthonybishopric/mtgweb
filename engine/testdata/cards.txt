@@ -7594,3 +7594,107 @@ Thrash; do Threat; Beast Token is 4/4; Beast Token has Trample
 Emergency Phytomedic; do; do Seed > Emergency; Emergency Phytomedic is 2/2; me life 21
 Heirloom Mirror; me field Heirloom Mirror; me hand Shock*3; do {1} ~ Shock; to foe main; to main; rich; do {1} ~ Shock; to foe main; to main; rich; do {1} ~ Shock; Heirloom Mirror is 4/4; Heirloom Mirror has Flying
 Sidequest: Card Collection; me field Sidequest: Card Collection; me grave Shock*8; to end; to foe upkeep; Sidequest: Card Collection is Vehicle
+Tireless Hauler; do; to foe main; to main; Tireless Hauler is 6/6
+Harvesttide Infiltrator; do; to foe main; to main; Harvesttide Infiltrator is 4/4
+Ruric Thar, Biomagus; me field Ruric Thar, Biomagus; foe hand Shock; to foe main; rich; foe do Shock > Ruric; me hand 1; Ruric Thar, Biomagus damage 2
+Hapatra, the Desert Fang; me grave Divination + Shock; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant
+Serpentine Ambush; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant is Serpent; Hill Giant is blue
+Arena of the Ancients; me field Xira Arien; do; Xira Arien tapped; to foe main; to main; Xira Arien tapped
+Consecrate; foe grave Shock; do > Shock; foe exile Shock; me hand 1
+The Curse of Fenric; me field Hill Giant; foe field Siege Mastodon; do ~ Siege; foe grave Siege Mastodon; foe field Mutant Token
+Protector of Gondor; do; me tokens 1
+March from the Tomb; me grave Appa, Aang's Companion + Inspired Insurgent; do > Appa > Inspired; me field Appa, Aang's Companion; me field Inspired Insurgent
+Rubblebelt Maverick; me lib Shock*2; do ~ Shock ~ Shock; me grave Shock 2
+Rubblebelt Maverick; me grave Rubblebelt Maverick; me field Hill Giant; do {G} > Hill Giant; Hill Giant is 4/4; me exile Rubblebelt Maverick
+Inspiring Roar; me field Hill Giant*2; do; Hill Giant is 4/4
+Crossover Collaboration; me field Hill Giant; me lib Shock*2; do > Yes ~ Hill Giant; me exile Shock 2; me field Treasure Token; do Shock > Bob; foe life 18
+Dreadlight Monstrosity; me field Dreadlight Monstrosity; cannot {3}
+Psionic Gift; me field Hill Giant; do > Hill Giant; do Hill Giant: > Bob; foe life 19
+Glistener Seer; do; Glistener Seer counters OIL 3; to foe main; to main; do {T}; Glistener Seer counters OIL 2
+Pharika's Mender; me grave Bad Moon; do ~ Bad Moon ~ Yes; me hand Bad Moon
+Belbe's Armor; me field Belbe's Armor + Hill Giant; do {X} > 2 > Hill Giant; Hill Giant is 1/5
+Nefarious Imp; me field Nefarious Imp + Hill Giant; me hand Murder; me lib Shock; do Murder > Hill Giant ~ Shock; me lib 16
+Angus Mackenzie; me field Angus Mackenzie + Hill Giant; do {G}{W}; attack; foe life 20
+Roxxon Brutes; me field Roxxon Brutes; me hand Divination; do Divination ~ Roxxon; Roxxon Brutes is 5/5
+Roxxon Brutes; me lib Forest; do landcycling ~ Forest; me hand Forest
+Invasion of Muraganda; me field Hill Giant; foe field Grizzly Bears; do ~ Hill Giant ~ Grizzly; Hill Giant is 4/4; foe grave Grizzly Bears
+Unblinking Observer; poor; me field Unblinking Observer; me hand Reason; do Reason; me grave Reason
+Annex; foe field Forest; do > Forest; me field Forest
+Dread Wanderer; do; Dread Wanderer tapped
+Dread Wanderer; me grave Dread Wanderer; me hand Shock; do {2}; me field Dread Wanderer; Dread Wanderer tapped
+Dread Wanderer; me grave Dread Wanderer; me hand Shock*2; cannot {2}
+Fear of Exposure; me field Hill Giant*2; do ~ Hill Giant ~ Hill Giant; Hill Giant tapped; me field Fear of Exposure
+Wall of Kelp; me field Wall of Kelp; do {U}{U}; me tokens 1; me field Kelp
+Pilgrim of the Ages; me lib Plains; do ~ Plains; me hand Plains
+Pilgrim of the Ages; me grave Pilgrim of the Ages; do {6}; me hand Pilgrim of the Ages
+Skullcap Snail; foe hand Shock; do ~ Bob; foe exile Shock
+Aviary Mechanic; me field Forest; do ~ Forest; me hand Forest
+Leshrac's Sigil; me field Leshrac's Sigil; foe hand Sprout + Shock; to foe main; rich; foe do Sprout ~ Yes ~ Shock; foe grave Shock
+Leshrac's Sigil; me field Leshrac's Sigil; do {B}{B}; me hand Leshrac's Sigil
+Universal Solvent; me field Universal Solvent; foe field Forest; do {7} > Forest; foe grave Forest
+Feroz, Ulgrotha's Warden; do; do +2; me tokens 2
+Feroz, Ulgrotha's Warden; me hand Feroz, Ulgrotha's Warden + Hill Giant; do; do 0 ~ Hill Giant; me field Hill Giant; me hand 1
+Capture Sphere; foe field Hill Giant; do > Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped
+Pia, Determined Rebuilder; do; me tokens 1; do {5} > Pia; Pia, Determined Rebuilder is 3/2
+Waning Wurm; do; Waning Wurm counters TIME 2; to foe main; to main; Waning Wurm counters TIME 1; to foe main; to main; me grave Waning Wurm
+Tooth and Claw; me field Tooth and Claw + Hill Giant*2; do acrifice ~ Hill Giant ~ Hill Giant; me field Carnivore; Carnivore is 3/1
+Information Dealer; me field Information Dealer; me lib Shock + Forest; do {T}; me lib 17
+Ghastbark Twins; me field Ghastbark Twins; attack; foe life 13
+Batroc the Leaper; foe field Hill Giant; do > Yes > No ~ Hill Giant; foe grave Hill Giant; Batroc the Leaper is 3/3
+Criminal Enterprise; me hand Criminal Enterprise + Shock; do Criminal; me tokens 1; do Shock > Villain; foe life 19; me life 21
+Ego Drain; me hand Ego Drain + Forest; foe hand Shock; do Ego > Bob ~ Shock ~ Forest; foe grave Shock; me exile Forest
+Crack the Earth; me field Hill Giant; foe field Hill Giant; do ~ Hill Giant; me grave Hill Giant; foe grave Hill Giant
+Loam Larva; me lib Shock*2 + Forest; do ~ Forest ~ Yes; me lib 18
+Ghor-Clan Rampager; me hand Ghor-Clan Rampager; me field Hill Giant; cannot Ghor-Clan Rampager: 
+Colleen Wing, Street Samurai; me field Colleen Wing, Street Samurai; me hand Coming In Hot; do Coming > Colleen; Colleen Wing, Street Samurai is 4/3
+Donnie & April, Adorkable Duo; me grave Shock; do Donnie ~ draws ~ returns ~ Bob ~ Ann ~ Shock; foe hand 2; me hand Shock
+Agent 13, Sharon Carter; me field Agent 13, Sharon Carter; attack; me field Clue Token
+Origin of Iron Man; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped; to main; me hand 3
+Infected Defector; me field Infected Defector; me hand Murder; do Murder > Infected; Incubator Token counters P1P1 3
+Weftblade Enhancer; me field Hill Giant; do ~ Hill Giant ~ Weftblade; Hill Giant is 4/4; Weftblade Enhancer is 4/5
+Veil of Assimilation; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4; Hill Giant has Vigilance
+Gallant Cavalry; do; me tokens 1; Knight Token is 2/2
+Ashaya's Enduring Bond; me field Xira Arien; me lib Shock + Forest; do ~ Yes ~ Bob; foe life 18
+Ashaya's Enduring Bond; me lib Shock; cannot Ashaya
+Scourge of the Undercity; me field Hill Giant; do ~ Hill Giant; Hill Giant has Lifelink
+Desperate Farmer; me field Desperate Farmer + Hill Giant; me hand Murder; do Murder > Hill Giant; Desperate Farmer is 4/3; Desperate Farmer has Lifelink
+Volcanic Strength; me field Hill Giant; foe field Mountain + Siege Mastodon; do > Hill Giant; clash; foe life 15
+Celebrity Fencer; me field Celebrity Fencer; me hand Hill Giant; do Hill Giant; Celebrity Fencer is 4/3
+Barrin, Master Wizard; me field Barrin, Master Wizard + Forest; foe field Hill Giant; do {2} > Hill Giant ~ Forest; foe hand Hill Giant; me grave Forest
+Heaven's Gate; me field Hill Giant; do > Hill Giant; Hill Giant is white
+Bloodsworn Squire; me field Bloodsworn Squire; me hand Hill Giant; me grave Hill Giant*3; do {1} ~ Hill Giant; Bloodsworn Squire has Indestructible; Bloodsworn Squire tapped; Bloodsworn Squire is 4/4
+Swordsman, Sharp Scoundrel; me field Swordsman, Sharp Scoundrel + Short Sword; me hand Symbiote Spawn + Shock; do Symbiote ~ Short ~ Swordsman; Swordsman, Sharp Scoundrel is 3/3; attack ~ Shock; foe life 16
+Lotusguard Disciple; do ~ Lotusguard; Lotusguard Disciple has Lifelink; Lotusguard Disciple has Indestructible
+Love on the Battlefield; me field Love on the Battlefield + Hill Giant*2; attack; foe life 14; me hand 1; Hill Giant is 4/4; Hill Giant has First Strike
+Magma Phoenix; me field Magma Phoenix; foe field Hill Giant; me hand Murder; do Murder > Magma; foe grave Hill Giant; me life 17; foe life 17; do {3}; me hand Magma Phoenix
+Last Stand; me field Swamp*2 + Mountain*3 + Forest + Plains*2 + Island; me hand Last Stand + Shock; foe field Hill Giant; do > Bob > Hill Giant ~ Shock; foe life 16; foe grave Hill Giant; me tokens 1; me life 24; me grave Shock
+Pothole Mole; me lib Forest + Shock*2; do ~ Forest; me hand Forest; me grave Shock 2
+Treva's Charm; foe field Bad Moon; do > enchantment > Bad Moon; foe grave Bad Moon
+Treva's Charm; me hand Treva's Charm + Shock; do > Draw ~ Shock; me hand 1; me grave Shock
+Fulminator Mage; me field Fulminator Mage; foe field Ebon Stronghold; do acrifice > Ebon; foe grave Ebon Stronghold
+Thundermare; me field Hill Giant; foe field Hill Giant; do; Hill Giant tapped; Thundermare untapped
+Robotics Mastery; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; me tokens 2
+Project Deathlok Soldier; me grave Project Deathlok Soldier; do {2}; me hand Project Deathlok Soldier
+Free from Flesh; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant counters OIL 2
+Swift Justice; me field Hill Giant; do > Hill Giant; Hill Giant is 4/3; Hill Giant has First Strike; Hill Giant has Lifelink
+T'Chaka, Venerable King; me lib Sol Ring; do ~ Sol Ring; me hand Sol Ring
+T'Chaka, Venerable King; me grave T'Chaka, Venerable King; cannot {3}
+Archers' Parapet; me field Archers' Parapet; do {1}; foe life 19
+Veteran Survivor; me field Veteran Survivor; foe grave Shock; attack ~ Shock; foe exile Shock; foe life 18
+Prudent Fateseer; me field Prudent Fateseer; me hand Reason; do Reason; Prudent Fateseer is 2/4
+Don't Blink; do Cycling; me hand 1
+Merchant of Many Hats; me grave Merchant of Many Hats; do {2}; me hand Merchant of Many Hats
+Grizzlegom, Hurloon Hero; me field Grizzlegom, Hurloon Hero + Plains*2 + Swamp + Mountain + Forest; attack; me tokens 2; foe life 14; me life 21; Grizzlegom, Hurloon Hero is 5/5
+Dark Hatchling; foe field Hill Giant; do ~ Hill Giant; foe grave Hill Giant
+Vito's Inquisitor; me field Vito's Inquisitor + Sol Ring; do {B} ~ Sol Ring; Vito's Inquisitor is 4/4; Vito's Inquisitor has Menace
+Pileated Provisioner; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4
+Burning Sands; me field Burning Sands; foe field Hill Giant + Forest; me hand Murder; do Murder > Hill Giant; foe grave Forest
+Essence Infusion; me field Hill Giant; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Lifelink
+Strength of the Pack; me field Hill Giant*2; do; Hill Giant is 5/5
+Bestial Menace; do; me tokens 3
+Luminous Bonds; me field Hill Giant; do > Hill Giant; attack; foe life 20
+Shared Trauma; do ~ 3 ~ 3; me grave Shared Trauma
+Jenara, Asura of War; me field Jenara, Asura of War; do {1}; Jenara, Asura of War is 4/4
+Shattering Pulse; foe field Sol Ring; do > Yes > Sol Ring; foe grave Sol Ring; me hand Shattering Pulse
+Cruel Grimnarch; do; me life 24
+Cruel Grimnarch; foe hand Shock; do; me life 20; foe grave Shock
