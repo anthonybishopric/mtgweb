@@ -13898,3 +13898,83 @@ Affectionate Indrik; foe field Hill Giant; do ~ Hill ~ Yes; foe grave Hill Giant
 Scalestorm Summoner; me field Scalestorm Summoner + Craw Wurm; attack; me tokens 1; Dinosaur Token is 3/1
 Scalestorm Summoner; me field Scalestorm Summoner; attack; me tokens 0
 Calibrated Blast; me hand Calibrated Blast + Twincast; me lib Hill Giant + Craw Wurm; push Calibrated; do Twincast > Calibrated ~ Bob; to foe main ~ Bob; foe life 10
+Sunhome Guildmage; me field Sunhome Guildmage; do {2}{R}{W}; me tokens 1; Soldier Token has Haste; do {1}{R}{W}; Soldier Token is 2/1; Sunhome Guildmage is 3/2
+Godhead of Awe; me field Godhead of Awe; foe field Craw Wurm; Craw Wurm is 1/1; Godhead of Awe is 4/4
+Iname, Life Aspect; me field Iname, Life Aspect; me grave Kami of Ancient Law*2; me hand Murder; do Murder > Iname ~ Kami ~ Kami ~ Yes; me exile Iname, Life Aspect; me hand Kami of Ancient Law 2
+Greenhilt Trainee; me field Greenhilt Trainee + Hill Giant; cannot {T}
+Greenhilt Trainee; me field Greenhilt Trainee + Hill Giant; me hand Giant Growth; do Giant > Greenhilt; do {T} > Hill; Hill Giant is 7/7
+Aang, A Lot to Learn; me field Aang, A Lot to Learn + Soul Warden; me hand Murder; Aang, A Lot to Learn lacks Vigilance; do Murder > Soul; Aang, A Lot to Learn is 4/3
+Aang, A Lot to Learn; me field Aang, A Lot to Learn; me grave Lava Coil + Airbending Lesson; Aang, A Lot to Learn has Vigilance
+Christine Chapel, Combat Medic; me field Forest*2 + Island; do; me life 22; Christine Chapel, Combat Medic is 4/4
+Myr Servitor; me field Myr Servitor; me grave Myr Servitor; foe grave Myr Servitor; to foe main; to main; me field Myr Servitor 2; foe field Myr Servitor
+Combadge; do; me field Combadge 2
+Crypt Feaster; me field Crypt Feaster; me grave Shock*7; attack; foe life 15
+Crypt Feaster; me field Crypt Feaster; me grave Shock*6; attack; foe life 17
+Sage of the Unknowable; poor; me field Sage of the Unknowable; me hand Darksteel Relic + Soul Warden; cannot Soul
+Defibrillating Current; foe field Hill Giant; do > Hill; foe grave Hill Giant; me life 22
+Renegade's Getaway; me field Hill Giant; do > Hill; Hill Giant has Indestructible; me tokens 1; Servo Token is 1/1
+Skinshifter; me field Skinshifter; do {G} > Rhino; Skinshifter is 4/4; Skinshifter has Trample; Skinshifter is Rhino; cannot {G}
+Skinshifter; me field Skinshifter; do {G} > Plant; Skinshifter is 0/8
+Wesley Crusher, Starfleet Cadet; foe field Grizzly Bears; do ~ Return ~ draws ~ Grizzly ~ Ann ~ Darksteel; foe hand Grizzly Bears; me grave Darksteel Relic 2; me hand 0
+Hog-Monkey; me field Hog-Monkey; do {5}; Hog-Monkey is 5/4; cannot {5}; attack ~ Hog; Hog-Monkey has Menace; foe life 15
+Flutterfox; me field Flutterfox; me hand Bonesplitter; Flutterfox lacks Flying; do Bonesplitter; Flutterfox has Flying
+Overlaid Terrain; poor; me field Forest*4; me hand Overlaid Terrain; do; me grave Forest 4
+Overlaid Terrain; poor; me field Overlaid Terrain + Forest; me hand Lightning Strike; do two mana ~ red; do Lightning > Bob; foe life 17
+Citizen's Arrest; me hand Citizen's Arrest + Naturalize; foe field Hill Giant; do Citizen's ~ Hill; foe exile Hill Giant; do Naturalize > Citizen; foe field Hill Giant
+Call to Serve; me field Hill Giant; do > Hill; Hill Giant is 4/5; Hill Giant has Flying; Hill Giant is Angel; Hill Giant is Giant
+Piston Sledge; me field Hill Giant + Soul Warden + Bonesplitter; do ~ Hill; Hill Giant is 6/4; do Piston Sledge: Equip > Soul ~ Bonesplitter; Soul Warden is 4/2; me grave Bonesplitter
+Wurmweaver Coil; me field Llanowar Elves; do > Llanowar; Llanowar Elves is 7/7; do {G}{G}{G}; me tokens 1; Wurm Token is 6/6; Llanowar Elves is 1/1
+Organic Avulsion Unit; me field Organic Avulsion Unit + Ornithopter + Hill Giant; do {2}; Ornithopter has Menace; Hill Giant lacks Menace
+Cryptex; me field Cryptex; me grave Hill Giant*2; do {T} ~ Hill ~ red; Cryptex counters UNLOCK 1; me exile Hill Giant; cannot Cryptex: Sac
+Dwarven Priest; me field Hill Giant*2; do; me life 23
+Acquisitions Expert; foe hand Shock + Forest; do ~ Bob ~ Shock ~ Forest; foe hand 1; foe grave Shock
+Fleeting Spirit; me field Fleeting Spirit; me grave Shock*3; me hand Forest; do {W} ~ Shock; Fleeting Spirit has First Strike; me exile Shock 3; do Discard ~ Forest; me exile Fleeting Spirit; to end; me field Fleeting Spirit
+Academy Raider; me field Academy Raider; me hand Shock; attack ~ Yes ~ Shock; foe life 19; me grave Shock; me hand 1
+Harsh Scrutiny; foe hand Hill Giant + Shock; do > Bob ~ Hill; foe grave Hill Giant; foe hand Shock
+Glint Raker; me field Glint Raker + Gilded Lotus; me lib Forest + Bonesplitter + Shock; attack ~ Yes ~ Bonesplitter; foe life 14; me hand Bonesplitter; me grave Shock
+Adaptive Gemguard; me field Adaptive Gemguard + Bonesplitter; do Adaptive ~ Bonesplitter ~ Adaptive; Adaptive Gemguard is 4/4; Adaptive Gemguard tapped; Bonesplitter tapped
+Parting Thoughts; foe field Hill Giant; me hand Parting Thoughts + Burst of Strength; do Burst > Hill; do Parting > Hill; foe grave Hill Giant; me hand 1; me life 19
+Sandsteppe War Riders; me field Sandsteppe War Riders; me hand Renegade's Getaway + Gild; foe field Hill Giant*2; do Renegade > Sandsteppe; do Gild > Hill; attack; Servo Token is 3/3
+First-Sphere Gargantua; do; me hand 1; me life 19
+First-Sphere Gargantua; me grave First-Sphere Gargantua; do {2}{B}; me field First-Sphere Gargantua; me life 19; attack; foe life 15; to end; me exile First-Sphere Gargantua
+Liliana's Spoils; foe hand Shock; me lib Murder; do > Bob ~ Murder; foe grave Shock; me hand Murder
+Phyrexian Purge; foe field Hill Giant + Craw Wurm; do > Hill & Craw; foe grave Hill Giant; foe grave Craw Wurm; me life 14
+Ninja's Kunai; me field Ninja's Kunai + Hill Giant; do Equip > Hill; do Hill Giant: > Bob; foe life 17; me grave Ninja's Kunai
+Lorehold Apprentice; me field Lorehold Apprentice + Kami of Ancient Law; me hand Shock; do Shock > Bob; do Kami of Ancient Law: {T}; foe life 17
+Charge; me field Hill Giant; do; Hill Giant is 4/4
+Idris, Soul of the TARDIS; me field Gilded Lotus; do ~ Gilded; me exile Gilded Lotus; Idris, Soul of the TARDIS is 8/8; to foe main; to main; can Idris
+Loyal Sentry; foe field Loyal Sentry; me field Craw Wurm; clash; me grave Craw Wurm; foe grave Loyal Sentry; foe life 20
+Nagging Thoughts; me lib Shock + Forest; do ~ Shock; me hand Shock; me grave Forest
+Soul Ransom; foe field Craw Wurm; do > Craw; me field Craw Wurm; cannot Discard
+Saddle of the Cavalier; me field Saddle of the Cavalier + Hill Giant; foe field Siege Mastodon; do Equip > Hill; Hill Giant is 6/6; clash; foe life 14
+Explosive Prodigy; me field Llanowar Elves + Merfolk Looter; foe field Hill Giant; do ~ Hill; foe grave Hill Giant
+Weaver of Lightning; me field Weaver of Lightning; foe field Hill Giant; me hand Shock; do Shock > Bob ~ Hill; Hill Giant damage 1
+Nog, Ambitious Cadet; me field Nog, Ambitious Cadet; do {3}; Nog, Ambitious Cadet is 2/2; do {1}; Nog, Ambitious Cadet is 3/4; Nog, Ambitious Cadet is Scout; do {3}; Nog, Ambitious Cadet is Officer; Nog, Ambitious Cadet is 3/4; me hand 0
+Nog, Ambitious Cadet; me field Nog, Ambitious Cadet; me grave Forest*2; do {1}; do {3}; do Forest; do Forest; me field Forest 2
+Shameless Charlatan; me field Shameless Charlatan + Hill Giant; cannot Hill
+Topple the Statue; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter; me hand 1
+Topple the Statue; foe field Hill Giant; do > Hill; Hill Giant tapped; me hand 1
+Scout the Wilderness; me lib Forest; do > Yes ~ Forest; me field Forest; Forest tapped; me tokens 2
+Scout the Wilderness; me lib Forest; do > No ~ Forest; me field Forest; me tokens 0
+Wildcall; me lib Hill Giant; do > 2; Hill Giant is 4/4; do Turn; Hill Giant is 5/5
+Boulderbranch Golem; do Boulderbranch Golem; me life 26
+Boulderbranch Golem; do (prototype; me life 23
+Basilica Bell-Haunt; foe hand Shock; do; foe grave Shock; me life 23
+Phase Dolphin; me field Phase Dolphin + Hill Giant; foe field Siege Mastodon; attack ~ Hill; foe life 16
+Karlov Watchdog; me field Karlov Watchdog + Hill Giant*2; attack; foe life 8
+Gild; foe field Hill Giant; do > Hill; foe exile Hill Giant; me field Gold Token
+Rukh Egg; me field Rukh Egg; me hand Murder; do Murder > Rukh; me tokens 0; to end; me tokens 1; Bird Token is 4/4; Bird Token has Flying
+Shrapnel Slinger; me field Soul Warden; foe field Bonesplitter; do ~ Yes ~ Soul ~ Bonesplitter; me grave Soul Warden; foe grave Bonesplitter
+Struggle for Skemfar; me field Hill Giant; foe field Siege Mastodon; do > Hill > Siege; Hill Giant is 4/4; Siege Mastodon damage 4; Hill Giant damage 3
+Rime Chill; poor; me field Island*5 + Llanowar Elves + Merfolk Looter; foe field Hill Giant; do > Hill; Hill Giant tapped; Hill Giant counters STUN 1; me hand 1
+Orcish Cannonade; do > Bob; foe life 18; me life 17; me hand 1
+Parish-Blade Trainee; me field Parish-Blade Trainee + Hill Giant; me hand Burst of Strength + Murder; do Burst > Parish; do Murder > Parish ~ Hill; Hill Giant is 4/4
+Parish-Blade Trainee; me field Parish-Blade Trainee + Hill Giant; attack; Parish-Blade Trainee is 2/3
+Frostveil Ambush; foe field Hill Giant + Craw Wurm; do > Hill & Craw; Hill Giant tapped; to foe main; Craw Wurm tapped
+Death by Dragons; do > Bob; me tokens 1; foe tokens 0; Dragon Token is 5/5
+Valkyrie's Sword; do ~ Yes; me tokens 1; Angel Warrior Token is 6/5; Angel Warrior Token has Vigilance
+Encircling Fissure; foe field Hill Giant; to foe upkeep; to foe main; wait; rich; do > Bob; attack; me life 20
+Encircling Fissure; me field Forest; do (awaken > Bob > Forest; Forest is 2/2; Forest has Haste
+Ensign Harry Kim, Operations; me field Ensign Harry Kim, Operations; me hand Hill Giant + Craw Wurm + Soul Warden; do Hill; do Soul; do Craw; Ensign Harry Kim, Operations is 3/4; do {2} ~ Ensign; Ensign Harry Kim, Operations is 1/2; me hand 1
+Firestorm; me hand Firestorm + Forest*3; foe field Hill Giant; do > Hill & Bob; me hand 1; foe life 18
+Martyr of Bones; me field Martyr of Bones; me hand Murder*2 + Forest; foe grave Shock + Divination; do {1} > Shock > Divination; foe exile Shock; foe exile Divination; me grave Martyr of Bones

@@ -407,7 +407,19 @@ var gathers = map[string]bool{"Token": true, "CopyPermanent": true, "ChangeZone"
 
 // optionText describes an effect for a question about whether to use it.
 func optionText(g *Game, rc *rctx, a *Ability) string {
-	if s := a.P["SpellDescription"]; s != "" {
+	s := a.P["SpellDescription"]
+	if s == "" && rc.it != nil { // what it is a part of says it
+		if d := g.DB.Get(rc.it.Def); rc.it.TKey != "" {
+			if t := d.trigger(rc.it.TKey); t != nil {
+				s = t.P["TriggerDescription"]
+			}
+		} else if len(rc.it.Parts) > 0 {
+			if x := d.Ability(rc.it.Parts[0].Key); x != nil {
+				s = x.P["SpellDescription"]
+			}
+		}
+	}
+	if s != "" && s != "None" {
 		return strings.TrimSuffix(g.called(s, rc.src.I), ".")
 	}
 	return strings.ToLower(a.API)

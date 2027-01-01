@@ -594,6 +594,17 @@ func (d *CardDef) payX() bool {
 	return !ok || x == "Count$xPaid"
 }
 
+// xByTargets reports whether X goes by what has been targeted, so that a cost
+// with X in it is known only then: "costs 3 life more for each target".
+func (d *CardDef) xByTargets() bool {
+	x := d.SVars["X"]
+	if y, ok := strings.CutPrefix(x, "SVar$"); ok {
+		y, _, _ = strings.Cut(y, "/")
+		x = d.SVars[y]
+	}
+	return strings.HasPrefix(x, "Targeted$Amount") || strings.HasPrefix(x, "TargetedObjects$Amount") || strings.HasPrefix(x, "AllTargeted$")
+}
+
 func (c Cost) withX(x int) Cost {
 	if c.Mana.Hue != 0 {
 		c.Mana.Pips = append(slices.Clone(c.Mana.Pips), slices.Repeat([]uint8{c.Mana.Hue}, x*c.Mana.X)...)

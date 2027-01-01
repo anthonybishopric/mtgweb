@@ -1101,7 +1101,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	for _, x := range g.extraByChoice(&it, d) {
 		cost = cost.plus(x)
 	}
-	if strings.HasPrefix(d.SVars["X"], "AllTargeted$") {
+	if d.xByTargets() {
 		cost = cost.withX(g.amount(&rctx{src: it.Src, you: p, it: &it, def: d}, "X"))
 	}
 	cost = g.adjust(p, id, d, nil, cost, &it)

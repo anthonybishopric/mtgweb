@@ -1594,6 +1594,9 @@ func (g *Game) activate(p, id int, key string) {
 	if a.byTarget() && len(it.Parts) > 0 && len(it.Parts[0].Targets) > 0 {
 		cost = g.costFor(p, id, a, it.Parts[0].Targets[0])
 	}
+	if a.Def.xByTargets() {
+		cost = cost.withX(g.amount(&rctx{src: it.Src, you: p, it: &it, def: a.Def}, "X"))
+	}
 	c := &s.Cards[id]
 	c.Used = bump(c.Used, key)
 	if a.P.is("Planeswalker") {
