@@ -15229,3 +15229,87 @@ Springsage Ritual; foe field Gilded Lotus; do > Gilded; foe grave Gilded Lotus; 
 Dream Thief; do; me hand 0
 Dream Thief; me hand Dream Thief + Opt; do Opt; do Dream; me hand 2
 Lurking Chupacabra; me field Lurking Chupacabra; foe field Grizzly Bears; me hand Ixalli's Diviner; do Ixalli ~ Grizzly; foe grave Grizzly Bears
+Juxtapose; me field Hill Giant + Icy Manipulator; foe field Craw Wurm + Soul Warden + Gilded Lotus; do > Bob; me field Craw Wurm; foe field Hill Giant; me field Gilded Lotus; foe field Icy Manipulator; foe field Soul Warden
+Juxtapose; me field Icy Manipulator; foe field Craw Wurm + Gilded Lotus; do > Bob; foe field Craw Wurm; me field Gilded Lotus
+Severance Priest; me hand Severance Priest + Murder; foe hand Craw Wurm; do Severance ~ Craw; foe exile Craw Wurm; do Murder > Severance; foe tokens 1; Spirit Token is 6/6
+Arcades Sabboth; me field Arcades Sabboth + Hill Giant; Arcades Sabboth is 7/9; Hill Giant is 3/5; do {W}; Arcades Sabboth is 7/10; attack; Hill Giant is 3/3
+Zealot il-Vec; me field Zealot il-Vec; foe field Soul Warden; attack ~ Yes ~ Soul; foe grave Soul Warden; foe life 20
+Zealot il-Vec; me field Zealot il-Vec; foe field Soul Warden; attack ~ No ~ Soul; foe field Soul Warden; foe life 19
+Onyx Mage; me field Onyx Mage + Hill Giant; do {1}{B} > Hill; Hill Giant has Deathtouch
+Planeswalker's Mischief; me field Planeswalker's Mischief; foe hand Lava Axe; do {3}{U}; foe exile Lava Axe; do Lava > Bob; foe life 15; foe grave Lava Axe
+Planeswalker's Mischief; me field Planeswalker's Mischief; foe hand Lava Axe; do {3}{U}; foe exile Lava Axe; to end; foe hand Lava Axe
+Sigil Blessing; me field Hill Giant + Soul Warden; do > Hill; Hill Giant is 6/6; Soul Warden is 2/2
+Steelclaw Lance; poor; me field Steelclaw Lance + Swamp + Knight of Meadowgrain; do Equip > Knight; Knight of Meadowgrain is 4/4
+Steelclaw Lance; poor; me field Steelclaw Lance + Swamp + Hill Giant; cannot Equip > Hill
+Dreg Mangler; me field Hill Giant; me grave Dreg Mangler; do Dreg Mangler: > Hill; Hill Giant is 6/6; me exile Dreg Mangler
+Pine Walker; me field Icy Manipulator; do (face down); do Icy Manipulator: > Face-down; Pine Walker tapped; do Turn; Pine Walker is 5/5; Pine Walker untapped
+Clan Guildmage; me field Clan Guildmage + Forest; do {2}{G} > Forest; Forest is 4/4; Forest has Haste; Forest is Land
+Clan Guildmage; me field Clan Guildmage + Hill Giant; foe field Ogre Resister; do {1}{R} > Ogre; attack ~ Ogre; foe life 17
+Heavy Fog; foe field Hill Giant; me hand Heavy Fog; cannot Heavy
+Jeskai Runemark; me field Grizzly Bears; do > Grizzly; Grizzly Bears is 4/4; Grizzly Bears lacks Flying
+Jeskai Runemark; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant has Flying
+Statute of Denial; me field Merfolk Looter; me hand Statute of Denial + Hill Giant + Shock; push Hill; do Statute > Hill ~ Shock; me grave Hill Giant; me grave Shock; me hand 1
+Statute of Denial; me hand Statute of Denial + Hill Giant; push Hill; do Statute > Hill; me hand 0
+Emergent Growth; me field Hill Giant; foe field Soul Warden; do > Hill; Hill Giant is 8/8; attack; foe grave Soul Warden
+Worf, Honor-Bound Warrior; me field Worf, Honor-Bound Warrior + Craw Wurm + Siege Mastodon; attack; foe life 9
+Worf, Honor-Bound Warrior; me field Worf, Honor-Bound Warrior + Gilded Lotus; do Tap ~ Worf ~ Gilded; Worf, Honor-Bound Warrior is 2/2; Worf, Honor-Bound Warrior tapped
+Taunting Arbormage; me field Craw Wurm; foe field Soul Warden + Grizzly Bears; do > Yes ~ Craw; attack; foe grave Soul Warden; foe grave Grizzly Bears; foe life 21
+Flameshot; poor; me hand Flameshot + Mountain; foe field Hill Giant; do (for discard a Mountain) > Hill ~ Mountain; foe grave Hill Giant; me grave Mountain
+Flameshot; foe field Soul Warden + Grizzly Bears; do > Soul & Grizzly > 1; foe grave Soul Warden; foe grave Grizzly Bears
+Elemental Appeal; do > Yes; me tokens 1; attack; foe life 6; to end; me tokens 0
+Elemental Appeal; do > No; attack; foe life 13
+Dust Stalker; me field Dust Stalker; to end; me hand Dust Stalker
+Dust Stalker; me field Dust Stalker + Ornithopter; to end; me field Dust Stalker
+Goldfury Strider; me field Goldfury Strider + Gilded Lotus + Icy Manipulator; do Tap > Goldfury ~ Gilded ~ Icy; Goldfury Strider is 5/5; Gilded Lotus tapped; attack; foe life 15
+Academic Probation; me hand Academic Probation; foe field Hill Giant; do > target nonland > Hill; to foe main; attack; me life 20
+Academic Probation; foe field Shock; foe hand Shock; do > Choose a nonland ~ Shock
+Storm Sculptor; me field Hill Giant; do ~ Hill; me hand Hill Giant; me field Storm Sculptor
+Hardened Berserker; poor; me field Hardened Berserker + Mountain; me hand Gray Ogre + Goblin Piker; attack; do Goblin; me field Goblin Piker
+Djinn of the Fountain; me field Djinn of the Fountain; me hand Shock*2; do Shock > Bob ~ +1/+1 ~ Bob; Djinn of the Fountain is 5/5; do Shock > Bob ~ Exile; me exile Djinn of the Fountain; to end; me field Djinn of the Fountain
+Ahn-Crop Champion; me field Ahn-Crop Champion + Hill Giant; attack ~ Yes ~ Ahn; foe life 13; Hill Giant untapped; Ahn-Crop Champion tapped
+Clip Wings; foe field Serra Angel + Hill Giant; do; foe grave Serra Angel; foe field Hill Giant
+Bannerhide Krushok; me field Hill Giant; do {1}{G} > Hill; Hill Giant is 5/5; do {5}{G}{G} > Hill; Hill Giant is 9/9; me exile Bannerhide Krushok
+Willow Satyr; me field Willow Satyr; foe field Isamaru, Hound of Konda + Hill Giant; me hand Shock; cannot {T} > Hill; do {T} > Isamaru; me field Isamaru, Hound of Konda; do Shock > Willow; foe field Isamaru, Hound of Konda
+Alpine Moon; foe field Urza's Tower; me field Glorious Anthem; do ~ Urza; Urza's Tower is Land
+Wicker Warcrawler; me field Wicker Warcrawler; attack; foe life 14; Wicker Warcrawler is 5/5
+Goldmeadow Dodger; me field Goldmeadow Dodger; foe field Craw Wurm; attack ~ Craw; foe life 19
+Lost in the Mist; me hand Lost in the Mist + Hill Giant; foe field Craw Wurm; push Hill; do Lost > Hill > Craw; me grave Hill Giant; foe hand Craw Wurm
+Minion of the Wastes; do ~ 5; Minion of the Wastes is 5/5; me life 15
+Stoneshock Giant; me field Stoneshock Giant; foe field Ogre Resister; do {6}; Stoneshock Giant is 8/7; attack ~ Ogre; foe life 12
+Council of the Absolute; poor; me field Island*4 + Plains; me hand Council of the Absolute + Divination; do Council ~ Divination; do Divination; me hand 2
+Mizzium Transreliquat; me field Mizzium Transreliquat + Ornithopter; do {1}{U}{R} > Ornithopter; Mizzium Transreliquat is 0/2; to foe main; Mizzium Transreliquat is 0/2; wait; rich; do {1}{U}{R} > Ornithopter
+Mizzium Transreliquat; me field Mizzium Transreliquat + Ornithopter; do {3} > Ornithopter; Mizzium Transreliquat has Flying; to foe main; Mizzium Transreliquat lacks Flying
+Daghatar the Adamant; me field Hill Giant; do; Daghatar the Adamant is 4/4; do {1} > Daghatar & Hill; Daghatar the Adamant is 3/3; Hill Giant is 4/4
+Glyph of Life; me field Wall of Stone; foe field Hill Giant; to foe main; wait; rich; do > Wall; clash; me life 23
+Vampire's Zeal; me field Hill Giant + Vampire Nighthawk; me hand Vampire's Zeal*2; do Vampire's > Hill; Hill Giant is 5/5; Hill Giant lacks First Strike; do Vampire's > Vampire; Vampire Nighthawk has First Strike
+Stampeding Wildebeests; me field Stampeding Wildebeests + Grizzly Bears; to foe main; to main ~ Grizzly; me hand Grizzly Bears
+Drop of Honey; me field Drop of Honey; foe field Hill Giant + Soul Warden; to foe main; to main; foe grave Soul Warden; foe field Hill Giant; to foe main; to main; foe grave Hill Giant; me grave Drop of Honey
+Gaseous Form; me field Hill Giant; do > Hill; attack; foe life 20
+Volcanic Rush; me field Hill Giant; do; Hill Giant is 3/3
+Rona, Disciple of Gix; me grave Gilded Lotus; do ~ Yes ~ Gilded; me exile Gilded Lotus; do Gilded; me field Gilded Lotus
+Rona, Disciple of Gix; me field Rona, Disciple of Gix; me lib Hill Giant; do {4}; me exile Hill Giant; do Hill; me field Hill Giant
+Blessed Wind; me hand Blessed Wind + Shock; do Shock > Bob; do Blessed > Bob; foe life 20
+Turret Ogre; me field Craw Wurm; do; foe life 18
+Turret Ogre; me field Hill Giant; do; foe life 20
+Agility; me field Hill Giant; foe field Ogre Resister; do > Hill; Hill Giant is 4/4; clash; foe grave Ogre Resister; me grave Hill Giant 0
+Rain of Salt; foe field Forest; cannot Rain
+Rain of Salt; foe field Forest + Island; do > Forest & Island; foe grave Forest; foe grave Island
+Keymaster Rogue; do; me hand Keymaster Rogue
+Teferi's Protege; me field Teferi's Protege; me hand Shock; do {1}{U} ~ Shock; me grave Shock; me hand 1
+Arashin War Beast; me field Arashin War Beast; foe field Hill Giant; clash; foe grave Hill Giant; Darksteel Relic is 2/2
+Awakener Druid; me field Forest; me hand Awakener Druid + Shock; do Awakener ~ Forest; Forest is 4/5; do Shock > Awakener; Forest is Land; attack; foe life 20
+Ice Cage; foe field Hill Giant; me hand Ice Cage + Shock; do Ice > Hill; to foe main; attack; me life 20; to main; rich; do Shock > Hill; me grave Ice Cage
+Powder Keg; me field Powder Keg; foe field Ornithopter + Soul Warden; to foe main; to main ~ Yes; Powder Keg counters FUSE 1; do {T}; foe grave Soul Warden; foe field Ornithopter
+Kindle the Carnage; me hand Kindle the Carnage + Hill Giant; foe field Ogre Resister; do Kindle; me grave Hill Giant; foe grave Ogre Resister
+Warped Devotion; me field Warped Devotion; foe field Hill Giant; me hand Unsummon; do Unsummon > Hill; foe grave Hill Giant
+Psychic Venom; foe field Forest; me field Icy Manipulator; do > Forest; do Icy Manipulator: > Forest; foe life 18
+Concussive Bolt; me field Hill Giant + Ornithopter*3; foe field Ogre Resister; do > Bob; foe life 16; attack ~ Ogre; foe life 13
+Grip of the Roil; foe field Hill Giant; do > Hill; Hill Giant tapped; me hand 1; to foe main; Hill Giant tapped
+Soul Parry; me field Hill Giant + Craw Wurm; do > Hill & Craw; attack; foe life 20
+Somberwald Stag; foe field Hill Giant; do ~ Yes ~ Hill; foe grave Hill Giant; me grave Somberwald Stag
+Somberwald Stag; foe field Hill Giant; do ~ No ~ Hill; foe field Hill Giant
+Strength from the Fallen; me field Hill Giant; me grave Grizzly Bears*2; do ~ Hill; Hill Giant is 5/5
+Aspect of Manticore; me field Hill Giant; do > Hill; Hill Giant is 5/3; Hill Giant has First Strike; to foe main; Hill Giant lacks First Strike
+Ondu Rising; me field Hill Giant + Forest; do (awaken > Forest; Forest is 4/4; attack; foe life 13; me life 27
+Khaaaaaaaaaaaannn!; foe field Craw Wurm; do > 2 > Craw; foe exile Craw Wurm
+Highly Illogical; me hand Highly Illogical + Hill Giant; push Hill; cannot Highly > No > Hill; do Highly > Yes > Hill; me grave Hill Giant
