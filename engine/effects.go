@@ -1007,9 +1007,7 @@ func init() {
 			p := g.amount(rc, x)
 			o.fx = append(o.fx, Effect{Copy: true, Set: true, Until: "perm", P: p, T: ternary(x == y, p, g.amount(rc, y))}) // X may be random
 		}
-		if k, ok := a.P["WithCountersType"]; ok {
-			o.counters = map[string]int{k: g.amount(rc, a.P.or("WithCountersAmount", "1"))}
-		}
+		o.counters = g.withCounters(rc, a)
 		if v, ok := a.P["AttachedTo"]; ok {
 			if rs := g.defined(rc, v); len(rs) > 0 && (rs[0].K == "p" || g.onField(rs[0])) {
 				o.att = &rs[0]
@@ -1074,9 +1072,7 @@ func init() {
 			if rs := g.defined(rc, a.P["TokenBlocking"]); len(rs) > 0 {
 				o.blocks = &rs[0]
 			}
-			if k, ok := a.P["WithCountersType"]; ok {
-				o.counters = map[string]int{k: g.amount(rc, a.P.or("WithCountersAmount", "1"))}
-			}
+			o.counters = g.withCounters(rc, a)
 			if e := g.copyChanges(rc, a.cloneWith("PumpKeywords", "")); e.changes() {
 				o.fx = append(o.fx, e) // copies of copies would pile up empty ones
 			}
@@ -2941,9 +2937,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 	if a.P.has("LeaveBattlefield") {
 		o.fx = append(o.fx, Effect{Until: "perm", By: rc.you, Grants: []Grant{{K: "R", Def: "rules", Key: "V:ExileLeaving"}}})
 	}
-	if k, ok := a.P["WithCountersType"]; ok {
-		o.counters = map[string]int{k: g.amount(rc, a.P.or("WithCountersAmount", "1"))}
-	}
+	o.counters = g.withCounters(rc, a)
 	if v := a.P.or("AttachedTo", a.P["AttachedToPlayer"]); v != "" {
 		if rs := slices.Clone(g.defined(rc, v)); len(rs) > 0 {
 			if r := rs[0]; r.K == "c" && s.Cards[r.I].Zone == Battlefield && s.Cards[r.I].Z == r.Z+1 { // it has just been put there
@@ -3213,9 +3207,7 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 	}
 	if to == Battlefield {
 		o := enterOpts{tapped: a.P.is("Tapped")}
-		if k, ok := a.P["WithCountersType"]; ok {
-			o.counters = map[string]int{k: g.amount(rc, a.P.or("WithCountersAmount", "1"))}
-		}
+		o.counters = g.withCounters(rc, a)
 		for _, id := range ids {
 			g.enter(id, ternary(a.P.is("GainControl"), rc.you, g.S.Cards[id].Owner), o)
 		}
@@ -3749,4 +3741,16 @@ func (g *Game) attempt(f func()) (ok bool) {
 	}()
 	f()
 	return true
+}
+
+// withCounters are the counters that an effect has cards enter with.
+func (g *Game) withCounters(rc *rctx, a *Ability) map[string]int {
+	if !a.P.has("WithCountersType") {
+		return nil
+	}
+	out, n := map[string]int{}, g.amount(rc, a.P.or("WithCountersAmount", "1"))
+	for _, k := range strings.Split(a.P["WithCountersType"], ",") {
+		out[k] += n
+	}
+	return out
 }

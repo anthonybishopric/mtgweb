@@ -623,7 +623,7 @@ func (g *Game) trigger(e Event) {
 	}
 }
 
-// narrow leaves of all the damage dealt at once only what a trigger is about.
+// narrow leaves of everything that happened at once only what a trigger is about.
 func (g *Game) narrow(t *Trigger, rc *rctx, e Event) Event {
 	if t.Mode == "DamageAll" {
 		var hit []Ref
@@ -637,7 +637,25 @@ func (g *Game) narrow(t *Trigger, rc *rctx, e Event) Event {
 		e.Cards = hit
 		return e
 	}
-	f := t.P[map[string]string{"DamageDoneOnce": "ValidSource", "DamageDealtOnce": "ValidTarget"}[t.Mode]]
+	f := ""
+	switch t.Mode {
+	case "AttackersDeclared", "AttackersDeclaredOneTarget":
+		f = t.P["ValidAttackers"]
+	case "DiscardedAll", "MilledAll", "MilledOnce":
+		f = t.P.or("ValidCards", t.P["ValidCard"])
+	}
+	if f != "" && len(e.Cards) > 1 {
+		var cards []Ref
+		for _, r := range e.Cards {
+			one := Event{Mode: t.Mode, Cards: []Ref{r}, From: e.From}
+			if g.eventOK(spec{"by": "cards"}, Params{"by": f}, rc, &one) {
+				cards = append(cards, r)
+			}
+		}
+		e.Cards, e.N = cards, len(cards)
+		return e
+	}
+	f = t.P[map[string]string{"DamageDoneOnce": "ValidSource", "DamageDealtOnce": "ValidTarget"}[t.Mode]]
 	if f == "" || len(e.each) < 2 {
 		return e
 	}

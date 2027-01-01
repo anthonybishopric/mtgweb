@@ -4265,3 +4265,117 @@ Red Ghost, Intangible Genius; me field Red Ghost, Intangible Genius; me hand Div
 Transdimensional Bovine; poor; me field Transdimensional Bovine; do Transdimensional ~ red; me pool RR
 Obsidian Obelisk; poor; me field Obsidian Obelisk + Plains; me hand Grizzly Bears; cannot Grizzly
 Woodwork Prodigy; me field Woodwork Prodigy; to foe main; to main; rich; do Soul Tether; me tokens 1
+Bumi Bash; me field Forest*3; foe field Hill Giant; do > damage > Hill Giant; foe grave Hill Giant
+Bumi Bash; foe field Ebon Stronghold; do > Destroy > Ebon; foe grave Ebon Stronghold
+Invasion of Arcavios; me lib Shock; do ~ Bob ~ Shock; me hand Shock
+Iron Hills; do Iron Hills; Iron Hills tapped
+Iron Hills; me field Iron Hills + Dwarven Scorcher; do {2}{R}{W} > Dwarven; Dwarven Scorcher is 3/3; me grave Iron Hills
+Sanguine Evangelist; me hand Sanguine Evangelist + Murder; do Sanguine; Bat Token has Flying; do Murder > Sanguine; me tokens 2
+Sanguine Evangelist; me field Sanguine Evangelist + Hill Giant; attack; foe life 14
+Grow Extra Arms; poor; me field Penumbra Spider + Forest; do > Penumbra; Penumbra Spider is 6/8
+Phantom Blade; me field Hill Giant; foe field Craw Wurm; do ~ Hill Giant ~ Craw Wurm; Hill Giant is 4/4; Hill Giant has Menace; foe grave Craw Wurm
+Quarrel's End; me hand Quarrel's End + Shock; do ~ Shock; me grave Shock; me hand 2; Human Soldier Token is 1/1
+Vapor Snag; foe field Hill Giant; do > Hill Giant; foe hand Hill Giant; foe life 19
+Crushing Disappointment; do; me life 18; foe life 18; me hand 2
+Sauron, the Lidless Eye; foe field Hill Giant; do ~ Hill Giant; me field Hill Giant; Hill Giant has Haste; do {1}{B}{R}; foe life 18; Hill Giant is 5/3; attack; foe life 13
+Serum Visionary; me lib Shock + Opt + Forest; do ~ Shock; me hand Forest
+Accursed Witch; me field Accursed Witch; me hand Murder; do Murder > Accursed ~ Bob; me field Accursed Witch; to foe main; foe life 19
+Bonesplitter; me field Bonesplitter + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/3
+Ultimecia, Time Sorceress; me lib Shock; do ~ Shock; me grave Shock
+Ultimecia, Time Sorceress; me field Ultimecia, Time Sorceress + Island*4 + Swamp*4; me grave Shock*8; to end ~ Yes ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock; to foe upkeep ~ Yes ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock; me exile Shock 8
+Eclipsed Boggart; me lib Goblin Piker; do ~ Goblin Piker; me hand Goblin Piker
+Rakdos Cluestone; me field Rakdos Cluestone; do {B}{R}; me hand 1; me grave Rakdos Cluestone
+Network Disruptor; foe field Forest; do ~ Forest; Forest tapped
+Perennation; me grave Hill Giant; do > Hill Giant; Hill Giant has Hexproof; Hill Giant has Indestructible
+Tomb Trawler; me field Tomb Trawler; me grave Shock; do {2} > Shock; me grave 0; me lib 16
+Jadzi, Oracle of Arcavios; me field Jadzi, Oracle of Arcavios; me hand Shock; do iscard ~ Shock; me hand Jadzi, Oracle of Arcavios; me grave Shock
+Jadzi, Oracle of Arcavios; me field Jadzi, Oracle of Arcavios; me hand Shock; me lib Forest; do Shock > Bob; me field Forest
+Funeral Rites; do; me hand 2; me life 18; me lib 11
+Sygg, Wanderwine Wisdom; me field Hill Giant; do ~ Hill Giant; attack; me hand 1
+Herbal Poultice; me field Herbal Poultice + Hill Giant; me hand Murder; do {3} > Hill Giant; do Murder > Hill Giant; me field Hill Giant
+Tokka & Rahzar, Unsupervised; me field Tokka & Rahzar, Unsupervised + Hill Giant + Craw Wurm; me hand Murder*2; do Murder > Hill Giant; me field Treasure Token; Tokka & Rahzar, Unsupervised is 4/4; do Murder > Craw Wurm; me tokens 1
+Cleaving Sliver; me field Cleaving Sliver + Sliver Queen; Cleaving Sliver is 4/2; Sliver Queen is 9/7
+Pestermite; foe field Forest; do ~ Yes ~ Forest ~ Tap; Forest tapped
+Phabine, Boss's Confidant; me field Phabine, Boss's Confidant; me lib Forest; attack; me hand Forest; foe hand 1; Citizen Token has Haste; Citizen Token is 2/2; foe life 14
+Orochi Hatchery; do > 2; Orochi Hatchery counters CHARGE 2; do {5}; me tokens 2
+Body of Research; do; Fractal Token is 15/15
+Feed the Infection; do; me hand 3; me life 17; foe life 20
+Identity Echo; me field Identity Echo + Hill Giant; me lib Craw Wurm + Shock; do {3}{R} > Hill Giant; me exile Hill Giant; me field Craw Wurm; me lib 16
+Fang, Roku's Companion; me field Fang, Roku's Companion + Devil Dinosaur; attack ~ Devil; Devil Dinosaur is 9/5; foe life 7
+Fang, Roku's Companion; me field Fang, Roku's Companion; me hand Murder*2; do Murder > Fang; Fang, Roku's Companion is Spirit; do Murder > Fang; me grave Fang, Roku's Companion
+Tune Up; me grave Conqueror's Galleon; do > Conqueror's; Conqueror's Galleon is Creature
+Gigadrowse; foe field Hill Giant + Craw Wurm; do > Yes > No > Hill Giant ~ Yes ~ Craw Wurm; Hill Giant tapped; Craw Wurm tapped
+Root Maze; me field Root Maze; me hand Forest + Sol Ring; do Forest; Forest tapped; do Sol Ring; Sol Ring tapped
+Call the Gatewatch; me lib Arlinn Kord; do ~ Arlinn Kord; me hand Arlinn Kord
+Smoldering Egg; me field Smoldering Egg; me hand Shock; do Shock > Bob; Smoldering Egg counters EMBER 1
+Smoldering Egg; me field Smoldering Egg; me hand Searing Touch + Shock*2; do Searing > Yes > Bob; do Shock > Bob; Smoldering Egg counters EMBER 6; do Shock > Bob; Smoldering Egg is 4/4
+Izzet Cluestone; me field Izzet Cluestone; do {U}{R}; me hand 1; me grave Izzet Cluestone
+Commune with the Gods; me lib Shock + Hill Giant; do ~ Hill Giant; me hand Hill Giant; me grave Shock; me lib 12
+Horseshoe Crab; me field Horseshoe Crab; attack; rich; do {U}; Horseshoe Crab untapped
+Vessel of Volatility; poor; me field Vessel of Volatility + Mountain*2; do {1}{R}; me pool RRRR
+Lifegift; me field Lifegift; me hand Forest; do Forest ~ Yes; me life 21
+Fangkeeper's Familiar; foe field Bad Moon; do ~ Destroy ~ Bad Moon; foe grave Bad Moon
+Fangkeeper's Familiar; do ~ gain; me life 23
+Common Crook; me field Common Crook; me hand Murder; do Murder > Common; me field Treasure Token
+Kozilek's Predator; do; me tokens 2; Eldrazi Spawn Token is 0/1
+Broodspinner; me field Broodspinner; me grave Shock; do {4}; me tokens 2; Insect Token has Flying
+Flesh-Eater Imp; me field Flesh-Eater Imp + Hill Giant; do acrifice ~ Hill Giant; Flesh-Eater Imp is 3/3
+Mage's Attendant; do; Wizard Token is 1/1
+Mage's Attendant; me hand Mage's Attendant + Divination; do Mage's; push Divination; do {1} > Divination; me hand 2
+Dual-Sun Technique; me field Hill Giant; do > Hill Giant; Hill Giant has Double Strike; me hand 0
+Dual-Sun Technique; me field Hill Giant; me hand Dual-Sun Technique + Burst of Strength; do Burst > Hill Giant; do Dual-Sun > Hill Giant; me hand 1
+Command Subadjunct; me field Command Subadjunct + Ornithopter; Ornithopter has Vigilance; Command Subadjunct has Vigilance
+Zhentarim Bandit; me field Zhentarim Bandit; attack ~ Yes; me life 19; me field Treasure Token; foe life 18
+Solar Blaze; me field Siege Mastodon; foe field Hill Giant; do; foe grave Hill Giant; me field Siege Mastodon; Siege Mastodon damage 3
+Unforgiving Aim; foe field Trygon Predator; do > flying > Trygon; foe grave Trygon Predator
+Unforgiving Aim; do > Elf; Elf Token is 2/2
+Valiant Changeling; poor; me field Dwarven Scorcher + Apprentice Wizard + Plains*4; do; Valiant Changeling has Double Strike; Valiant Changeling is Elf
+Rhoda, Geist Avenger; me field Rhoda, Geist Avenger; foe field Hill Giant; me hand Network Disruptor; do Network ~ Hill Giant; Rhoda, Geist Avenger is 4/4
+Masked Meower; me field Masked Meower; me hand Shock; do iscard ~ Shock; me hand 1; me grave Masked Meower; me grave Shock
+Lunar Frenzy; me field Hill Giant; do > 3 > Hill Giant; Hill Giant is 6/3; Hill Giant has First Strike; Hill Giant has Trample
+Kird Ape; me field Kird Ape; me hand Forest; Kird Ape is 1/1; do Forest; Kird Ape is 2/3
+Shopkeeper's Bane; me field Shopkeeper's Bane; attack; me life 22; foe life 16
+Pink Horror; me field Pink Horror; me hand Shock + Murder; do Shock > Bob ~ Bob; foe life 16; do Murder > Pink ~ Bob; me tokens 2; Blue Horror is 2/2
+Spider-Man 2099, Miguel O'Hara; foe field Hill Giant; do ~ Hill Giant; foe hand Hill Giant
+Spider-Man 2099, Miguel O'Hara; me field Spider-Man 2099, Miguel O'Hara + Hill Giant; attack; me hand 1
+Yip Yip!; me field Hill Giant + Avatar Enthusiasts; me hand Yip Yip!*2; do Yip > Hill Giant; Hill Giant is 5/5; Hill Giant lacks Flying; do Yip > Avatar; Avatar Enthusiasts has Flying
+Shrine Steward; me lib Aspect of Mongoose; do ~ Aspect; me hand Aspect of Mongoose
+Transmogrant Altar; me field Transmogrant Altar + Hill Giant; do {2} ~ Hill Giant; Zombie Token is 3/3; me grave Hill Giant
+Transmogrant Altar; poor; me field Transmogrant Altar + Hill Giant + Swamp; do {B} ~ Hill Giant; me pool CCC
+Dimir Cluestone; me field Dimir Cluestone; do {U}{B}; me hand 1; me grave Dimir Cluestone
+Call to Mind; me grave Shock; do > Shock; me hand Shock
+Sawblade Scamp; me field Sawblade Scamp; me hand Shock; do Shock > Bob; Sawblade Scamp counters OIL 1; do {T}; foe life 17; Sawblade Scamp counters OIL 0
+Alrund, God of the Cosmos; me field Alrund, God of the Cosmos; me hand Shock*2; Alrund, God of the Cosmos is 3/3
+Alrund, God of the Cosmos; me field Alrund, God of the Cosmos; me lib Shock + Opt; to end ~ Instant; to foe upkeep ~ Instant; me hand 2
+Wing Splicer; do; Phyrexian Golem Token is 3/3; Phyrexian Golem Token has Flying
+Consign; foe field Sol Ring; do Consign > Sol Ring; foe hand Sol Ring
+Blood Tithe; do; foe life 17; me life 23
+Liberated Dwarf; me field Liberated Dwarf + Craw Wurm; do {R} > Craw Wurm; Craw Wurm is 7/4; Craw Wurm has First Strike; me grave Liberated Dwarf
+Rime Tender; me field Rime Tender + Snow-Covered Forest; do Snow-Covered Forest; do Rime > Snow; Snow-Covered Forest untapped
+Nightmare Lash; me field Nightmare Lash + Hill Giant + Swamp*2; do Equip > Hill Giant; Hill Giant is 5/5; me life 17
+Avatar Destiny; me field Hill Giant; me grave Grizzly Bears; me lib Craw Wurm; me hand Avatar Destiny + Murder; do Avatar > Hill Giant; Hill Giant is 4/4; Hill Giant is Avatar; do Murder > Hill Giant ~ Craw Wurm; me hand Avatar Destiny; me field Craw Wurm; me lib 12
+Seer's Lantern; me field Seer's Lantern; me lib Shock; do {2} ~ Shock; me lib 16
+Spectral Interference; me hand Hill Giant; foe hand Spectral Interference; push Hill Giant; foe do Spectral > Hill Giant ~ No; me grave Hill Giant
+Searing Touch; do > Yes > Bob; foe life 19; me hand Searing Touch
+Wild-Field Scarecrow; me field Wild-Field Scarecrow; me lib Forest + Plains; do {2} ~ Forest ~ Plains; me hand 2
+Omen of the Hunt; me lib Forest; do ~ Forest; Forest tapped
+Omen of the Hunt; me field Omen of the Hunt; do {2}{G}; me grave Omen of the Hunt
+Garrison Cat; me field Garrison Cat; me hand Murder; do Murder > Garrison; Human Soldier Token is 1/1
+Web-Shooters; me field Web-Shooters + Hill Giant; foe field Craw Wurm; do Equip > Hill Giant; Hill Giant is 4/4; Hill Giant has Reach; attack ~ Craw Wurm; Craw Wurm tapped
+Winter Soldier, Reborn Avenger; me field Winter Soldier, Reborn Avenger; me grave Agent Phil Coulson; attack ~ Agent Phil Coulson; Agent Phil Coulson is 3/3
+Arcane Encyclopedia; me field Arcane Encyclopedia; do {3}; me hand 1
+Lay Down Arms; me field Plains*2; foe field Grizzly Bears + Hill Giant; cannot Lay > Hill Giant; do > Grizzly; foe exile Grizzly Bears; foe life 23
+Foul-Tongue Shriek; do > Bob; foe life 20; me life 20
+Public Enemy; me field Hill Giant; me hand Public Enemy + Murder; do Public > Hill Giant; do Murder > Hill Giant; me hand 1
+Druid's Call; me field Siege Mastodon; me hand Druid's Call + Shock; do Druid's > Siege; do Shock > Siege; me tokens 2
+Co-Option Adjutant; me field Co-Option Adjutant + Ornithopter + Command Subadjunct; attack; me hand 2
+Borborygmos Enraged; me field Borborygmos Enraged; me lib Shock + Forest*2; attack; me hand 2; me grave Shock; foe life 13; rich; do iscard > Bob ~ Forest; foe life 10
+Amazing Alliance; me field Amazing Alliance + Devil Dinosaur + Hill Giant; Hill Giant is 4/4; attack; me life 21; foe life 10
+Hunted Troll; me hand Hunted Troll + Murder; do Hunted ~ Bob; foe tokens 4; do {G}; do Murder > Hunted; me field Hunted Troll
+Treasured Find; me grave Shock; do > Shock; me hand Shock; me exile Treasured Find
+Lorehold Archivist; me field Lorehold Archivist; me grave Hill Giant*3; to foe main; to main; rich; do Restore Relic > Hill Giant; me tokens 1
+Lorehold Archivist; me field Lorehold Archivist; me grave Hill Giant*2; to foe main; to main; rich; cannot Restore
+Painter's Studio; me lib Forest + Shock; do Painter's; me exile Forest; do Shock > Bob; do Forest; foe life 18
+The Ur-Dragon; me field The Ur-Dragon + Red Dragon + Hill Giant; attack; me lib 13
+Varina, Lich Queen; me field Varina, Lich Queen + Withered Wretch + Hill Giant; attack ~ Darksteel ~ Darksteel; me hand 0; me life 22
+The Wise Mothman; me field The Wise Mothman + Hill Giant + Craw Wurm; me lib Forest*3 + Shock; me hand Funeral Rites; do Funeral ~ Hill Giant ~ Craw Wurm; Hill Giant is 3/3
