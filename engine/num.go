@@ -961,7 +961,7 @@ func init() {
 				g.past("SpellCast", func(e *Event) bool { return e.Text == "Warp" }) > 0
 		},
 		"Blessing":      func(g *Game, rc *rctx) bool { return g.blessed(rc.you) },
-		"EnduringStory": func(g *Game, rc *rctx) bool { return g.S.Players[rc.you].Marks["story"] > 0 },
+		"EnduringStory": func(g *Game, rc *rctx) bool { g.distinctions(); return g.S.Players[rc.you].Marks["story"] > 0 },
 		"Monarch":       func(g *Game, rc *rctx) bool { return g.S.Monarch == rc.you+1 },
 		"MaxSpeed":      func(g *Game, rc *rctx) bool { return g.S.Players[rc.you].Marks["speed"] >= 4 },
 		"FatefulHour":   func(g *Game, rc *rctx) bool { return g.S.Players[rc.you].Life <= 5 },

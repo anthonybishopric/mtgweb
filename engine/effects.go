@@ -3403,6 +3403,16 @@ func (g *Game) play(rc *rctx, a *Ability) {
 		}
 		if a.P.is("RememberPlayed") {
 			g.remember(rc, g.ref(id))
+		} else if now := g.ref(id); now.I == r.I { // what is said of the card next is about the spell
+			g.memo(rc, func(m []Ref) []Ref {
+				m = slices.Clone(m)
+				for i, x := range m {
+					if x == r {
+						m[i] = now
+					}
+				}
+				return m
+			})
 		}
 		if a.P.is("ImprintPlayed") {
 			g.imprint(rc, g.ref(id))

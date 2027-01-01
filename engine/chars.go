@@ -1050,7 +1050,7 @@ func (g *Game) presentOK(rc *rctx, p Params) bool {
 			}
 		} else {
 			who := g.defined(rc, p["PresentPlayer"])
-			for _, z := range strings.Split(p.or("PresentZone", "Battlefield"), ",") {
+			for _, z := range strings.Split(p.or("PresentZone"+n, "Battlefield"), ",") {
 				if who == nil {
 					k += g.countValid(rc, f, zoneNames[z])
 					continue
