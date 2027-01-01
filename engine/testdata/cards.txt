@@ -6602,3 +6602,121 @@ Neglected Heirloom; me field Neglected Heirloom + Deathbonnet Sprout; me grave H
 Tales of Master Seshiro; me field Hill Giant; do ~ Hill Giant; to foe main; to main ~ Hill Giant; to foe main; to main; Tales of Master Seshiro is 5/5; Hill Giant is 5/5
 Invasion of Belenon; me field Hill Giant*2; do; attack ~ Invasion; Hill Giant is 4/4
 Invasion of Eldraine; me field Craw Wurm; do ~ Bob; attack ~ Invasion; Invasion of Eldraine is 2/2
+Dogpile; me field Hill Giant*2; attack; do > Bob; foe life 14
+Psychic Whorl; foe hand Shock*2 + Forest; me field Goblin Piker; do > Bob ~ Shock ~ Shock; foe hand 1; me lib 15
+Psychic Whorl; foe hand Shock*2; me field Nezumi Shortfang; me lib Shock; do > Bob ~ Shock; foe hand 0; me grave Shock; me lib 15
+Pinecone Strike; foe field Hill Giant; do > damage > Hill Giant; foe exile Hill Giant
+Germinating Wurm; do Germinating Wurm (warp; me life 22; to end; to foe upkeep; me exile Germinating Wurm
+Tragic Poet; me field Tragic Poet; me grave Bad Moon; do {T} > Bad Moon; me hand Bad Moon; me grave Tragic Poet
+Cloudchaser Kestrel; foe field Bad Moon; do ~ Bad Moon; foe grave Bad Moon; do {W} > Cloudchaser; Cloudchaser Kestrel is white
+Maular, the Next Evolution; me field Maular, the Next Evolution; attack; foe life 0
+Channel the Suns; poor; me field Forest*4; do; me pool WUBRG
+Epitaph Golem; me field Epitaph Golem; me grave Shock; do {2} > Shock; me lib 16
+Stoic Grove-Guide; me grave Stoic Grove-Guide; do {1}; me exile Stoic Grove-Guide; Elf Token is 2/2
+Queen Mother Ramonda; foe field Hill Giant + Grizzly Bears; do; to end; me hand 1; to foe main; attack; me life 17
+Angelic Page; me field Angelic Page + Hill Giant; cannot {T}
+Rageblood Shaman; me field Rageblood Shaman + Anaba Bodyguard; Anaba Bodyguard is 3/4; Anaba Bodyguard has Trample; Rageblood Shaman is 2/3
+Pull from the Deep; me grave Shock + Divination; do > Shock > Divination; me hand 2; me exile Pull from the Deep
+Crowned Ceratok; me field Crowned Ceratok + Hill Giant; me hand Burst of Strength; Hill Giant lacks Trample; do Burst > Hill Giant; Hill Giant has Trample
+Oak Street Innkeeper; me field Oak Street Innkeeper + Hill Giant; attack; Hill Giant lacks Hexproof; to foe main; Hill Giant has Hexproof
+Cabal Initiate; me field Cabal Initiate; me grave Shock*6; me hand Shock; Cabal Initiate is 2/1; do iscard ~ Shock; Cabal Initiate has Lifelink; Cabal Initiate is 3/3
+Sautekh Immortal; me field Hill Giant; me hand Murder + Sautekh Immortal; do Murder > Hill Giant; do Sautekh; Sautekh Immortal is 3/3
+Doombot Harbinger; do ~ Yes; me lib 11
+Doombot Harbinger; me field Doombot Harbinger; me grave Hill Giant; me hand Murder; do Murder > Doombot ~ Yes ~ Hill Giant; me hand Hill Giant; me exile Doombot Harbinger
+Credit Voucher; me field Credit Voucher; me hand Shock*2; do {2} ~ Shock ~ Shock; me hand 2; me lib 15
+Heedless One; me field Heedless One + Llanowar Elves; foe field Llanowar Elves; Heedless One is 3/3
+Concealing Curtains; me field Concealing Curtains; foe hand Shock; do {2} ~ Bob ~ Shock; Concealing Curtains is 3/4
+Void Grafter; me field Hill Giant; do ~ Hill Giant; Hill Giant has Hexproof
+Nezumi Shortfang; me field Nezumi Shortfang; foe hand Shock*2; do {1} > Bob ~ Shock; foe hand 1; Nezumi Shortfang is 1/1
+Nezumi Shortfang; me field Nezumi Shortfang; foe hand Shock; do {1} > Bob ~ Shock; foe hand 0; to foe main; to main; foe life 17
+Assassin Den; me field Assassin Den + Hill Giant; foe field Siege Mastodon; do {3} > Hill Giant; attack; foe life 16
+Sek'Kuar, Deathkeeper; me field Sek'Kuar, Deathkeeper + Hill Giant; me hand Murder; do Murder > Hill Giant; Graveborn Token is 3/1; Graveborn Token has Haste
+Grim Bauble; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears
+Grim Bauble; me field Grim Bauble; me lib Shock*2; do {2} ~ Shock ~ Shock; me grave Shock 2; me grave Grim Bauble
+Shattergang Brothers; me field Shattergang Brothers + Hill Giant + Sol Ring + Bad Moon; foe field Hill Giant + Sol Ring + Bad Moon; do {2}{B} ~ Hill Giant; foe grave Hill Giant; do {2}{R} ~ Sol Ring; foe grave Sol Ring; do {2}{G} ~ Bad Moon; foe grave Bad Moon; me field Shattergang Brothers
+Galvanizing Sawship; me field Galvanizing Sawship + Hill Giant; do tation ~ Hill Giant; Galvanizing Sawship is 6/5; attack; foe life 14
+Improvised Weaponry; do > Bob; foe life 18; me field Treasure Token
+Viridian Shaman; foe field Sol Ring; do ~ Sol Ring; foe grave Sol Ring
+Artistic Process; foe field Craw Wurm; do > 6 damage > Craw Wurm; foe field Craw Wurm 0
+Artistic Process; foe field Grizzly Bears; me field Grizzly Bears; do > each creature; foe grave Grizzly Bears; me field Grizzly Bears
+Artistic Process; do > Create; attack; foe life 17
+Dust of Moments; me field Deep-Sea Kraken; me hand Dust of Moments + Rift Bolt; do Suspend; do Dust > Put; me exile Rift Bolt
+Papercraft Decoy; me field Papercraft Decoy; me hand Murder; do Murder > Papercraft ~ Yes; me hand 1
+Baboon Spirit; me field Baboon Spirit; me hand Spectral Shepherd; do Spectral Shepherd; me tokens 1; do {3}{U} > Shepherd; me exile Spectral Shepherd; to end; to foe upkeep; me field Spectral Shepherd; me tokens 2
+Perfected Theory; foe field Craw Wurm; do > 1/1 > Craw Wurm; Craw Wurm is 1/1
+Perfected Theory; me field Llanowar Elves; do > 4/5 > Llanowar; Llanowar Elves is 4/5
+Viashino Pyromancer; do ~ Bob; foe life 18
+Tectonic Break; me field Forest*3; foe field Forest*3; do > 2; me field Forest 1; foe field Forest 1
+Shattering Blow; foe field Sol Ring; do > Sol Ring; foe exile Sol Ring
+Scatter Ray; poor; me field Island*2; foe field Mountain*4; foe hand Hill Giant; to foe main; foe push Hill Giant; wait; do > Hill Giant; foe grave Hill Giant
+Said; me grave Shock; do Said > Shock; me hand Shock
+Scrappy Bruiser; me field Scrappy Bruiser + Hill Giant; attack ~ Hill Giant; foe life 12; me hand Hill Giant
+Witch's Web; me field Hill Giant; attack; rich; do > Hill Giant; Hill Giant is 6/6; Hill Giant untapped; Hill Giant has Reach
+False Cure; me hand False Cure + Chaplain's Blessing; do False Cure; do Chaplain; me life 15
+Unexplored Territory; me field Unexplored Territory; me lib Forest; do {1} ~ Forest; me field Forest; Forest tapped
+Soratami Cloudskater; me field Soratami Cloudskater + Forest; me hand Shock; do {2} ~ Shock ~ Forest; me hand 2; me grave Shock
+The Shattered States Era; foe field Hill Giant; do ~ Hill Giant; attack; foe life 17; to end; to foe upkeep; foe field Hill Giant
+Death Cultist; me field Death Cultist; do acrifice > Bob; foe life 19; me life 21
+Hyperion, Supreme Hero; me field Hyperion, Supreme Hero; me hand Shock*2; do Shock > Ann; me life 19; do Shock > Hyperion; Hyperion, Supreme Hero damage 1
+Journeyer's Kite; me field Journeyer's Kite; me lib Forest; do {3} ~ Forest; me hand Forest
+Thought Shucker; me field Thought Shucker; me grave Shock*7; do {1}; Thought Shucker is 2/4; me hand 1; cannot {1}
+Thought Shucker; me field Thought Shucker; me grave Shock*6; cannot {1}
+Kill Shot; foe field Hill Giant; cannot Kill Shot
+Heidar, Rimewind Master; me field Heidar, Rimewind Master + Snow-Covered Forest*4; foe field Hill Giant; do {2} > Hill Giant; foe hand Hill Giant
+Heidar, Rimewind Master; me field Heidar, Rimewind Master + Snow-Covered Forest*3; foe field Hill Giant; cannot {2}
+Teferi, Timebender; me field Sol Ring; do; do Sol Ring: Add; do +2 > Sol Ring; Sol Ring untapped; Teferi, Timebender counters LOYALTY 7
+Teferi, Timebender; do; do −3; me life 22; me hand 2; Teferi, Timebender counters LOYALTY 2
+Double Cleave; me field Hill Giant; do > Hill Giant; attack; foe life 14
+Awaken the Sleeper; foe field Hill Giant; do > Hill Giant; attack; foe life 17
+Embodiment of Spring; me field Embodiment of Spring; me lib Forest; do {1}{G} ~ Forest; me field Forest; Forest tapped
+Traproot Kami; me field Traproot Kami + Forest*2; foe field Forest; Traproot Kami is 0/3
+Dúnedain Blade; poor; me field Dúnedain Blade + Veteran Dungeoneer + Forest; do quip > Veteran; Veteran Dungeoneer is 5/5
+Dúnedain Blade; poor; me field Dúnedain Blade + Hill Giant + Forest; cannot quip
+Thopter Mechanic; me field Thopter Mechanic; me hand Divination + Murder; do Divination; Thopter Mechanic is 3/2; do Murder > Thopter Mechanic; me tokens 1
+Chrome Courier; me lib Sol Ring + Shock; do ~ Sol Ring; me hand Sol Ring; me grave Shock; me life 23
+Chrome Courier; me lib Sol Ring + Shock; do ~ Shock; me hand Shock; me grave Sol Ring; me life 20
+Pilfering Imp; me field Pilfering Imp; foe hand Shock + Forest; do {1} > Bob ~ Shock; foe grave Shock
+Waterlogged Hulk; me field Waterlogged Hulk; do {T}; me lib 14
+Nostalgic Dreams; me hand Nostalgic Dreams + Forest*2; me grave Hill Giant + Shock; do > 2 > Hill Giant & Shock ~ Forest ~ Forest; me hand 2; me grave Forest 2; me exile Nostalgic Dreams
+Glint-Eye Nephilim; me field Glint-Eye Nephilim; me hand Shock; do {1} ~ Shock; Glint-Eye Nephilim is 3/3; attack; foe life 17; me hand 3
+Shared Triumph; me field Hill Giant; do ~ Giant; Hill Giant is 4/4
+Compass Gnome; me lib Shock*2 + Forest; do ~ Forest ~ Yes; me lib 18
+Venom Blast; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant > Siege; Hill Giant is 5/5; foe grave Siege Mastodon
+One-Eyed Scarecrow; me field One-Eyed Scarecrow; foe field Serra Angel + Hill Giant; Serra Angel is 3/4; Hill Giant is 3/3
+Migloz, Maze Crusher; foe field Sol Ring; do; do {3} > Sol Ring; foe grave Sol Ring; Migloz, Maze Crusher counters OIL 2; do {2}; Migloz, Maze Crusher is 6/6; cannot {1}
+Migloz, Maze Crusher; do; do {1}; Migloz, Maze Crusher has Menace; Migloz, Maze Crusher has Vigilance; Migloz, Maze Crusher counters OIL 4
+W'Kabi, Shield of the Nation; me commander Hill Giant; me field W'Kabi, Shield of the Nation + Juggernaut; do Hill Giant; to foe main; to main; attack; me field Rhino Token
+Infernal Tutor; me hand Infernal Tutor + Shock; me lib Hill Giant + Shock; do ~ Shock; me hand Shock 2
+Infernal Tutor; me lib Hill Giant; do ~ Hill Giant; me hand Hill Giant
+Elda, Conjurer of Spectacle; me field Elda, Conjurer of Spectacle; me hand Hill Giant; do Hill Giant ~ Yes; me tokens 1; foe tokens 1
+Satyr Firedancer; me field Satyr Firedancer; foe field Grizzly Bears; me hand Shock; do Shock > Bob ~ Grizzly; foe life 18; foe grave Grizzly Bears
+Phyrexian Marauder; do > 3; Phyrexian Marauder is 3/3
+Starfighter Pilot; me field Starfighter Pilot; me lib Shock; attack ~ Shock; me grave Shock
+Deconstruct; poor; me field Forest*3; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring; me pool GGG
+Memory Drain; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant; foe grave Hill Giant; me lib 15
+Oracle of Tragedy; me hand Oracle of Tragedy + Shock; do ~ Draw ~ Shock; me hand 1; me grave Shock
+Oracle of Tragedy; me grave Hill Giant*2 + Shock; do ~ Shuffle ~ Hill Giant ~ Hill Giant; me lib 17; me grave Shock
+Decoy Ploy; me grave White Widow, Free Agent + Symbiote Spawn; do > Villain & Hero > Symbiote > White Widow; me hand 2
+The Everforger; me field The Everforger; me hand Juggernaut + Short Sword; do Juggernaut ~ Yes; me tokens 1; do Short Sword; me tokens 1
+Paperfin Rascal; me lib Craw Wurm; foe lib Forest; do; Paperfin Rascal is 3/3
+Paperfin Rascal; me lib Forest; foe lib Craw Wurm; do; Paperfin Rascal is 2/2
+Dawnstrider; me field Dawnstrider + Hill Giant; me hand Shock; do {G} ~ Shock; attack; foe life 20
+Spectral Shepherd; me field Spectral Shepherd; do {1}{U} > Spectral; me hand Spectral Shepherd
+Epicenter; foe field Forest*2; me field Forest; do > Bob; foe field Forest 1; me field Forest
+Epicenter; foe field Forest*2; me field Forest; me grave Shock*7; do > Bob; foe field Forest 0; me field Forest 0
+White Widow, Free Agent; me field Hill Giant; do ~ +1/+1 ~ Hill Giant ~ White Widow; Hill Giant is 4/4; White Widow, Free Agent is 3/4
+White Widow, Free Agent; me grave Sol Ring; do ~ Return ~ Sol Ring; me hand Sol Ring
+Gluttonous Slime; me field Hill Giant*2; do ~ Hill Giant ~ Hill Giant; Gluttonous Slime is 4/4; me grave Hill Giant 2
+Seed the Land; me field Seed the Land; me hand Forest; foe hand Forest; do Forest; me tokens 1; to foe main; foe do Forest; foe tokens 1
+Reito Sentinel; do ~ Bob; foe lib 12; do {3} > Darksteel; foe lib 13
+Sparring Dummy; me field Sparring Dummy; me lib Forest; do {T} ~ Forest; me hand Forest; me life 20
+Sparring Dummy; me field Sparring Dummy; me lib Fancy Footwork; do {T}; me life 22
+Cephalid Illusionist; me field Cephalid Illusionist + Hill Giant; do {2} > Hill Giant; attack; foe life 20
+Cephalid Illusionist; me field Cephalid Illusionist; me hand Shock; do Shock > Cephalid; me lib 12
+Echoing Ruin; foe field Sol Ring*2 + Juggernaut; do > Sol Ring; foe grave Sol Ring 2; foe field Juggernaut
+Inner Calm, Outer Strength; me field Hill Giant; me hand Inner Calm, Outer Strength + Shock*2; do Inner > Hill Giant; Hill Giant is 5/5
+Arni, Humble Scribe; me field Arni, Humble Scribe; me hand Shock + Hill Giant; do {T} ~ Shock; Arni, Humble Scribe tapped; do Hill Giant; Arni, Humble Scribe untapped; me hand 1
+Veteran Dungeoneer; do ~ Lost Mine; me life 20
+Said; foe field Hill Giant*2; me hand Said; do Done > Hill Giant & Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped
+Waterlogged Hulk; me field Waterlogged Hulk + Island; do Craft ~ Island; Waterlogged Hulk is 4/4; me exile Island
+The Shattered States Era; me field Hill Giant; foe field Hill Giant; do ~ Hill Giant; to foe main; to main; Hill Giant is 4/3; to foe main; to main; The Shattered States Era is 3/3
