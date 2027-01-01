@@ -1209,10 +1209,41 @@ func (g *Game) cmcOf(ids []int) (n int) {
 	return
 }
 
+// payableTypes is for a cost that has a creature type chosen and then needs cards
+// of it: which types there are enough of, and the cost with any creature in
+// place of those. Without such a cost it returns nil.
+func (g *Game) payableTypes(p, src int, c Cost) (func(string) bool, []CostPart) {
+	if !slices.ContainsFunc(c.Parts, func(x CostPart) bool { return x.Kind == "ChooseCreatureType" }) {
+		return nil, nil
+	}
+	k := slices.IndexFunc(c.Parts, func(x CostPart) bool { return strings.HasSuffix(x.Filter, ".ChosenType") })
+	if k < 0 {
+		return nil, nil
+	}
+	parts := slices.Clone(c.Parts)
+	parts[k].Filter = strings.TrimSuffix(parts[k].Filter, ".ChosenType")
+	n, ids := g.amount(g.payer(p, src), parts[k].N), g.costCandidates(p, src, parts[k], c.Tap)
+	return func(t string) bool {
+		k := 0
+		for _, id := range ids {
+			if g.Chars(id).Is(t) {
+				k++
+			}
+		}
+		return k >= n
+	}, parts
+}
+
 // canPayParts tests everything in a cost but the mana.
 func (g *Game) canPayParts(p, src int, c Cost) bool {
 	rc := g.payer(p, src)
 	pl := &g.S.Players[p]
+	if types, any := g.payableTypes(p, src, c); types != nil { // the type has not been chosen yet
+		if !slices.ContainsFunc(g.creatureTypes(p), types) {
+			return false
+		}
+		c.Parts = any
+	}
 	for _, part := range c.Parts {
 		if need := part.power(); need > 0 {
 			sum := 0
@@ -1449,6 +1480,9 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			}
 		case "ChooseCreatureType":
 			opts := g.creatureTypes(p)
+			if can, _ := g.payableTypes(p, src, c); can != nil {
+				opts = slices.DeleteFunc(slices.Clone(opts), func(t string) bool { return !can(t) })
+			}
 			g.note(rc.src).Type = opts[g.chooseN(p, "type", name+": choose a creature type", rc.src, opts)]
 		case "Forage":
 			food := g.sacrificeable(g.matching(rc, "Food.YouCtrl", Battlefield), p)

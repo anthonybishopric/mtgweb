@@ -110,7 +110,7 @@ T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | CheckSVar$ Coun
 SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ Count$OptCost Replicate | MayChooseTarget$ True
 # Casualty
 T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | CheckSVar$ Count$OptCost Casualty | Execute$ @Copy | TriggerDescription$ Casualty
-SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True | $2
 # Conspire
 T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | CheckSVar$ Count$OptCost Conspire | Execute$ @Copy | TriggerDescription$ Conspire
 SVar:@Copy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True

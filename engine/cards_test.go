@@ -436,8 +436,8 @@ func look(t *testing.T, g *Game, name, p string) {
 				t.Errorf("it is %v", c.Types)
 			}
 		case "has", "lacks":
-			if got := slices.Contains(c.KW.Names(), x); got != (w[i] == "has") {
-				t.Errorf("it has %q", c.KW.Names())
+			if got := slices.Contains(c.KW.Names(), x) || slices.Contains(c.Text, x); got != (w[i] == "has") {
+				t.Errorf("it has %q", append(c.KW.Names(), c.Text...))
 			}
 		case "damage":
 			want(t, p, g.S.Cards[id].Dmg, num(x))

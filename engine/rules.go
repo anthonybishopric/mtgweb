@@ -1451,6 +1451,9 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 		if _, ok := g.def(id).kwArg("Compleated"); ok && c.Cast != nil {
 			n -= 2 * c.Cast.Life
 		}
+		if c.Cast != nil && c.Cast.Loyal != nil {
+			n = *c.Cast.Loyal
+		}
 		g.addCounters(id, "LOYALTY", max(0, n))
 	}
 	if d := g.def(id).Defense; d != "" {

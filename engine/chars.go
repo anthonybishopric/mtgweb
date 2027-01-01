@@ -419,6 +419,9 @@ func (g *Game) recompute() {
 				g.ch[id].P += p * n
 				g.ch[id].T += t * n
 			}
+			if a := s.Cards[id].Att; k == "HONE" && a != nil && a.K == "c" && g.onField(*a) && g.ch[id].Is("Equipment") {
+				g.alter(a.I).P += n
+			}
 		}
 	}
 	for i := range cs {

@@ -7946,3 +7946,84 @@ Dargo, the Shipwrecker; poor; me field Ornithopter*2 + Mountain; cannot Dargo
 Gorex, the Tombshell; poor; me field Swamp*2; me grave Hill Giant*4; do > 3 ~ Hill ~ Hill ~ Hill; me field Gorex, the Tombshell; me exile Hill Giant 3
 Rottenmouth Viper; poor; me field Swamp*4 + Ornithopter*2; do ~ Ornithopter ~ Ornithopter; me field Rottenmouth Viper; me grave Ornithopter 2
 Hamlet Glutton; poor; me field Forest*5 + Bonesplitter; do > Yes ~ Bonesplitter; me field Hamlet Glutton; me life 23
+Unbreathing Horde; me field Walking Corpse; me grave Walking Corpse*2; me hand Unbreathing Horde + Lightning Bolt; do Unbreathing; Unbreathing Horde is 3/3; do Lightning > Unbreathing; Unbreathing Horde is 2/2; Unbreathing Horde damage 0
+Ashes of the Abhorrent; me field Ashes of the Abhorrent + Hill Giant; me grave Spider Spawning + Sacred Cat; me hand Murder; cannot Spider; cannot Sacred; do Murder > Hill; me life 21
+Titanic Brawl; poor; me field Hill Giant + Forest*3; me hand Titanic Brawl + Travel Preparations; foe field Grizzly Bears; do Titanic > Hill > Grizzly; foe grave Grizzly Bears; Hill Giant damage 2; Forest tapped
+Deafening Clarion; me field Hill Giant + Serra Angel; do > 3 damage & lifelink; me grave Hill Giant; Serra Angel has Lifelink; Serra Angel damage 3
+Krenko, Baron of Tin Street; me field Krenko, Baron of Tin Street + Bonesplitter; do {T} ~ Bonesplitter ~ Yes; Krenko, Baron of Tin Street is 4/4; me tokens 1; Goblin Token has Haste
+Celestial Reunion; me field Elvish Mystic*2; me lib Llanowar Elves; do > Yes ~ 1 ~ Elf ~ Elvish ~ Elvish ~ Llanowar; me field Llanowar Elves
+Celestial Reunion; me lib Llanowar Elves; do ~ 1 ~ Llanowar; me hand Llanowar Elves
+Sting, Bilbo's Sword; me field Hill Giant; foe field Grizzly Bears*2; do ~ Hill; Hill Giant is 5/3
+Astelli Reclaimer; me grave Bonesplitter + Mirror Gallery; do ~ Mirror; me field Mirror Gallery
+Adarkar Valkyrie; me field Adarkar Valkyrie; foe field Hill Giant; me hand Murder; do Adarkar > Hill; do Murder > Hill; me field Hill Giant
+Ob Nixilis, the Adversary; me field Hill Giant; do > Yes ~ Hill ~ 7 loyalty; me field Ob Nixilis, the Adversary 2; me tokens 1; me grave Hill Giant
+Ob Nixilis, the Adversary; foe hand Shock; do; do [+1] ~ Shock; foe life 20; foe hand 0
+Ob Nixilis, the Adversary; me field Ob Nixilis, the Adversary; do [+1]; foe life 18
+Phyrexian Tyranny; poor; me field Phyrexian Tyranny; to foe main; foe life 18; to main; me life 18
+Otherworldly Journey; foe field Hill Giant; do > Hill; foe exile Hill Giant; to foe upkeep; foe field Hill Giant; Hill Giant is 4/4
+Hulking Metamorph; me field Serra Angel; do (prototype) ~ Yes ~ Serra; me field Serra Angel; me field Hulking Metamorph; attack; foe life 16
+Wayta, Trainer Prodigy; poor; me field Wayta, Trainer Prodigy + Bellowing Aegisaur + Forest; do {2}{G} > Bellowing > Wayta; Wayta, Trainer Prodigy is 3/7; Bellowing Aegisaur damage 1
+Kabira Evangel; do ~ Yes ~ red; Kabira Evangel has Protection from red
+Hallowed Spiritkeeper; me field Hallowed Spiritkeeper; me grave Hill Giant; me hand Murder; do Murder > Hallowed; me tokens 2; Spirit Token has Flying
+Sporeweb Weaver; me field Sporeweb Weaver; me hand Shock; do Shock > Sporeweb; me life 21; me tokens 1
+Domineering Will; foe field Hill Giant*2; do > Ann > Hill & Hill; me field Hill Giant 2; to foe main; foe field Hill Giant 2
+Eidolon of the Great Revel; me field Eidolon of the Great Revel; me hand Shock + Hill Giant; do Hill; me life 20; do Shock > Bob; me life 18
+Sefris of the Hidden Ways; me field Sefris of the Hidden Ways + Hill Giant; me hand Murder; do Murder > Hill ~ Lost; me grave Hill Giant
+Morbid Curiosity; me field Serra Angel; do ~ Serra; me hand 5
+Urianger Augurelt; me field Urianger Augurelt; me lib Shock; do Look ~ Yes ~ Shock; me exile Shock
+Corrupted Shapeshifter; do ~ 2/5; Corrupted Shapeshifter is 2/5; Corrupted Shapeshifter has Vigilance
+Corrupted Shapeshifter; do ~ 0/12; Corrupted Shapeshifter is 0/12; Corrupted Shapeshifter has Defender
+Hierophant Bio-Titan; me field Verdurous Gearhulk; me hand Hierophant Bio-Titan + Verdurous Gearhulk; do Verdurous ~ Verdurous ~ 4; do Hierophant ~ 4 ~ Verdurous; me field Hierophant Bio-Titan
+Terra Eternal; me field Terra Eternal; foe field Forest; me hand Stone Rain; do Stone > Forest; foe field Forest
+Polliwallop; poor; me field Hill Giant + Forest*4; foe field Serra Angel; do > Hill > Serra; foe grave Serra Angel
+Colonel Autumn; me field Barbara Wright + Ornithopter; do ~ Yes ~ Ornithopter; Colonel Autumn is 3/4; Barbara Wright counters P1P1 1; me grave Ornithopter
+Fated Infatuation; me field Hill Giant; do > Hill; me field Hill Giant 2; me tokens 1
+Opportunistic Dragon; foe field Bonesplitter; me hand Opportunistic Dragon + Murder; do Opportunistic ~ Bonesplitter; me field Bonesplitter; cannot Equip; do Murder > Opportunistic; foe field Bonesplitter
+Barbflare Gremlin; poor; me field Barbflare Gremlin + Forest; attack; me life 20; do Forest; me pool GG; me life 19
+Sun Quan, Lord of Wu; me field Sun Quan, Lord of Wu; foe field Hill Giant; clash; foe life 16
+Aggressive Mining; me field Aggressive Mining + Forest*2; me hand Savannah; cannot Savannah; do Sacrifice ~ Forest; me hand 3; cannot Sacrifice
+Geth, Lord of the Vault; me field Geth, Lord of the Vault; foe grave Hill Giant + Shock; do {X}{B} > 4 > Hill; me field Hill Giant; Hill Giant tapped; foe lib 11
+The Motherlode, Excavator; foe field Mutavault*4 + Hill Giant; do ~ Bob; to foe main; to main; attack ~ Yes ~ Mutavault; foe grave Mutavault 1; foe life 15
+Angelic Renewal; me field Angelic Renewal + Hill Giant; me hand Murder; do Murder > Hill ~ Yes; me field Hill Giant; me grave Angelic Renewal
+Sage of Fables; me field Sage of Fables; me hand Azami, Lady of Scrolls; do Azami; Azami, Lady of Scrolls counters P1P1 1; do {2} ~ Azami; me hand 1
+Wake the Dead; me grave Hill Giant + Serra Angel; to foe combat; rich; wait; do > 2 > Hill & Serra; me field Hill Giant; me field Serra Angel; to main; me grave Hill Giant; me grave Serra Angel
+Wake the Dead; me grave Hill Giant; cannot Wake
+Unbounded Potential; me field Hill Giant; do > Yes > target & Proliferate > Hill ~ Hill; Hill Giant is 5/5
+Unbounded Potential; me field Hill Giant; do > No > target > Hill; Hill Giant is 4/4
+Niblis of Frost; me field Niblis of Frost; foe field Hill Giant; me hand Shock; do Shock > Bob ~ Hill; Hill Giant tapped; Niblis of Frost is 4/4; to foe main; Hill Giant tapped
+Demon of Loathing; me field Demon of Loathing; foe field Hill Giant; attack; foe grave Hill Giant; foe life 13
+Volley Veteran; me field Goblin Piker; foe field Hill Giant; do ~ Hill; Hill Giant damage 2
+Anthropological Mission; me field Anthropological Mission; me hand Shock*4; do Shock > Bob ~ Relic; me hand 3; do Shock > Bob ~ Relic; me hand 2; do Shock > Bob; me hand 2
+Immerwolf; me field Immerwolf + Wolfir Avenger; Wolfir Avenger is 4/4; Immerwolf is 2/2
+Chevill, Bane of Monsters; me field Chevill, Bane of Monsters; foe field Hill Giant; me hand Murder; to foe main; to main ~ Hill; rich; Hill Giant counters BOUNTY 1; do Murder > Hill; me life 23; me hand 2
+Weathered Runestone; me field Weathered Runestone; me hand Raise Dead + Reanimate; me grave Spider Spawning + Hill Giant; cannot Spider; do Reanimate > Hill; me grave Hill Giant
+Steward of the Harvest; me grave Mutavault; me field Hill Giant; do ~ Mutavault; me exile Mutavault; do Hill Giant: Add; Hill Giant tapped
+Bloody Betrayal; foe field Hill Giant; do > Hill; attack; foe life 17; me tokens 1
+Soul Manipulation; me grave Hill Giant; do > hand > Hill; me hand Hill Giant
+Neera, Wild Mage; me field Neera, Wild Mage; me lib Lava Axe + Forest; me hand Shock; do Shock > Bob ~ Yes ~ Lava ~ Bob; foe life 15; me lib 17
+Fervent Champion; poor; me field Fervent Champion + Forebear's Blade; do Forebear's Blade: Equip > Fervent; Fervent Champion is 4/1
+Witherbloom Command; me lib Forest*3; foe field Bonesplitter; do > mills & Destroy > Ann > Bonesplitter ~ Forest; foe grave Bonesplitter; me hand Forest; me grave Forest 2
+Witherbloom Command; foe field Hill Giant; do > gets & loses > Hill; Hill Giant is 0/2; foe life 18; me life 22
+Burning Curiosity; me field Hill Giant; me lib Shock*3; do > Yes ~ Hill; me exile Shock 3; do Shock > Bob; foe life 18
+Burning Curiosity; me lib Shock*3; do; me exile Shock 2
+Nine-Fingers Keene; me field Nine-Fingers Keene + Azorius Guildgate*8; me lib Boros Guildgate + Shock*3; attack ~ Boros; me field Boros Guildgate; me hand 8; foe life 16
+Duneblast; me field Hill Giant + Grizzly Bears; foe field Serra Angel; do ~ Hill; me field Hill Giant; me grave Grizzly Bears; foe grave Serra Angel
+Commence the Endgame; me hand Commence the Endgame + Shock; do; me hand 3; Zombie Army Token is 3/3
+Dovin, Hand of Control; me field Dovin, Hand of Control; foe field Hill Giant; do [−1] > Hill; to foe main; attack; me life 20
+Azor's Elocutors; me field Azor's Elocutors; foe field Hill Giant; to foe main; to main; Azor's Elocutors counters FILIBUSTER 1; to foe main; attack; Azor's Elocutors counters FILIBUSTER 0
+Profane Memento; me field Profane Memento; foe field Hill Giant; me hand Murder; do Murder > Hill; me life 21
+Animist's Might; poor; me field Barbara Wright + Forest; foe field Hill Giant; do > Barbara > Hill; Hill Giant damage 2
+Master of Waves; do; me tokens 1; Elemental Token is 2/1; attack; foe life 20
+The Falcon, Airship Restored; me field The Falcon, Airship Restored + Hill Giant; me grave Serra Angel; do Crew ~ Hill; attack ~ Yes ~ Serra; foe life 16; me field Serra Angel; do {4}{B}; The Falcon, Airship Restored tapped
+Resolute Watchdog; me field Resolute Watchdog + Hill Giant; me hand Murder; do {1} > Hill; do Murder > Hill; me field Hill Giant; me grave Resolute Watchdog
+Quintorius, History Chaser; me hand Quintorius, History Chaser + Shock; me lib Forest*3; me grave Hill Giant; do; do [+1] ~ Yes ~ Shock; me hand 2; me grave Forest 1
+The Ruinous Powers; me field The Ruinous Powers; foe lib Lava Axe; to foe main; to upkeep; foe exile Darksteel Relic
+Staff of the Death Magus; me field Staff of the Death Magus; me hand Swamp + Murder; foe field Hill Giant; do Swamp; me life 21; do Murder > Hill; me life 22
+Abiding Grace; me field Abiding Grace; me grave Savannah Lions; to foe main ~ Return ~ Savannah; me field Savannah Lions
+Abiding Grace; me field Abiding Grace; to foe main ~ gain; me life 21
+Tellah, Great Sage; me field Tellah, Great Sage; me hand Shock + Lava Axe; do Shock > Bob; me tokens 1; me hand 1; do Lava > Bob; me tokens 2; me hand 2
+Scuttlemutt; me field Scuttlemutt + Hill Giant; do Target > Hill ~ blue; Hill Giant is blue
+Nalia de'Arnise; me field Nalia de'Arnise + Elite Vanguard; me lib Goblin Piker; do Goblin; me field Goblin Piker; to combat; Elite Vanguard lacks Deathtouch
+Eight-and-a-Half-Tails; me field Eight-and-a-Half-Tails; foe field Hill Giant; do {1}: > Hill; Hill Giant is white; do {1}{W} > Eight; Eight-and-a-Half-Tails has Protection from white
+Bloodflow Connoisseur; me field Bloodflow Connoisseur + Hill Giant; do Sacrifice ~ Hill; Bloodflow Connoisseur is 2/2
+Gonti, Canny Acquisitor; poor; me field Gonti, Canny Acquisitor + Forest*3; foe lib Hill Giant; attack; foe exile Hill Giant; do Hill; me field Hill Giant

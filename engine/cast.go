@@ -28,8 +28,9 @@ type Cast struct {
 	Storm  int      `json:"storm,omitempty"`  // spells cast this turn by everyone, this one included
 	Srcs   []string `json:"srcs,omitempty"`   // the types of what made each mana spent
 	Snow   int      `json:"snow,omitempty"`
-	Fed    *Ref     `json:"fed,omitempty"` // the creature sacrificed for emerge
-	Each   [6]int   `json:"each"`          // how much of each colour was spent
+	Fed    *Ref     `json:"fed,omitempty"`   // the creature sacrificed for emerge
+	Each   [6]int   `json:"each"`            // how much of each colour was spent
+	Loyal  *int     `json:"loyal,omitempty"` // the loyalty it starts with instead of its own
 }
 
 func (c *Cast) times(opt string) (n int) {
@@ -633,6 +634,18 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 						n = max(n, g.amount(rc, a.P["ReduceCost"]))
 					}
 				}
+				if it == nil && a.Sub != nil && strings.Contains(a.Def.SVars["Y"], "AllTargeted$") { // or any two of them
+					at := &rctx{src: g.ref(id), you: p}
+					first, second := g.legalTargets(at, a), g.legalTargets(at, a.Sub)
+					for _, r := range first[:min(8, len(first))] {
+						for _, t := range second[:min(8, len(second))] {
+							if r != t {
+								rc.it = &Item{Src: g.ref(id), Ctrl: p, Parts: []Part{{Key: a.Key, Targets: []Ref{r}}, {Key: a.Sub.Key, Targets: []Ref{t}}}}
+								n = max(n, g.amount(rc, a.P["ReduceCost"]))
+							}
+						}
+					}
+				}
 				down += n
 			}
 		}
@@ -887,7 +900,7 @@ func (g *Game) optCosts(p, id int, d *CardDef) (out []optCost) {
 		case "Bargain":
 			out = append(out, optCost{n, "Sac<1/Artifact;Enchantment;Permanent.token>", false})
 		case "Casualty":
-			out = append(out, optCost{n, "Sac<1/Creature.powerGE" + arg + ">", false})
+			out = append(out, optCost{n, ternary(strings.HasPrefix(arg, "X"), "Sac<1/Creature>", "Sac<1/Creature.powerGE"+arg+">"), false})
 		case "Conspire":
 			out = append(out, optCost{n, "tapXType<2/Creature.sharesColorWith>", false})
 		case "Gift":

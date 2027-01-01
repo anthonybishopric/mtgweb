@@ -1107,7 +1107,7 @@ func init() {
 			}
 		}
 	})
-	api("CopySpellAbility", "CopyForEachCanTarget:valid NonLegendary RememberNewCard TargetType:sa MayChooseTarget Amount:num Controller:who Optional:optional", func(g *Game, rc *rctx, a *Ability) {
+	api("CopySpellAbility", "CopyForEachCanTarget:valid NonLegendary SetLoyalty:Casualty RememberNewCard TargetType:sa MayChooseTarget Amount:num Controller:who Optional:optional", func(g *Game, rc *rctx, a *Ability) {
 		n := g.amount(rc, a.P.or("Amount", "1"))
 		for _, r := range g.subjects(rc, a, "TriggeredSpellAbility") {
 			it := g.item(r)
@@ -1129,6 +1129,17 @@ func init() {
 				for range min(n, 40) {
 					had := len(g.S.Stack)
 					g.copyItem(*it, p.I, a.P.is("MayChooseTarget"))
+					if a.P.has("SetLoyalty") && len(g.S.Stack) > had { // the power of what was sacrificed for it
+						for _, r := range it.Paid {
+							if l := g.lastOf(r); l != nil && l.Chars.Is("Creature") {
+								x := *it.Cast
+								x.Loyal = new(int)
+								*x.Loyal = max(0, l.Chars.P)
+								top := &g.S.Stack[len(g.S.Stack)-1]
+								top.Cast, g.S.Cards[top.Src.I].Cast = &x, &x
+							}
+						}
+					}
 					if a.P.is("NonLegendary") && len(g.S.Stack) > had {
 						r := g.S.Stack[len(g.S.Stack)-1].Src
 						g.addEffect(Effect{Ref: r, NonLeg: true, Copy: true, Until: "perm"}, rc, a.cloneWith("Duration", "Permanent"))
