@@ -384,8 +384,18 @@ func init() {
 
 		"Targeted":       chosen(""),
 		"TargetedPlayer": tgt("p"),
-		"TargetedCard":   chosen("c"),
-		"ParentTarget":   func(_ *Game, rc *rctx) []Ref { return targets(rc, rc.part-1, "") },
+		"TargetedCard": func(g *Game, rc *rctx) []Ref {
+			out := chosen("c")(g, rc)
+			if len(out) == 0 { // the card that is being cast
+				for _, r := range chosen("s")(g, rc) {
+					if r = g.asCard(r); r.K == "c" {
+						out = append(out, r)
+					}
+				}
+			}
+			return out
+		},
+		"ParentTarget": func(_ *Game, rc *rctx) []Ref { return targets(rc, rc.part-1, "") },
 		"TargetedController": func(g *Game, rc *rctx) []Ref { // nobody, if the target is a player
 			return g.playersOf(rc, slices.DeleteFunc(slices.Clone(targets(rc, rc.part, "")), func(r Ref) bool { return r.K == "p" }), false)
 		},

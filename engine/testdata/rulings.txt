@@ -12921,3 +12921,88 @@ Gideon's Phalanx; me grave Shock; do; me tokens 4; Knight Token lacks Indestruct
 Liberated Livestock; me field Liberated Livestock; me hand Murder + Divine Favor; do Murder > Liberated ~ Divine; me tokens 3; me field Divine Favor; me life 23
 Klothys's Design; me field Grizzly Bears + Llanowar Elves; do; Grizzly Bears is 4/4; Llanowar Elves is 3/3
 Meandering Towershell; me field Meandering Towershell; attack; foe life 20; me exile Meandering Towershell; to foe main; to main; attack; me field Meandering Towershell; foe life 15
+Golden Demise; me field Grizzly Bears; foe field Grizzly Bears; do; me grave Grizzly Bears; foe grave Grizzly Bears
+Golden Demise; me field Grizzly Bears + Forest*9; foe field Grizzly Bears; do; me field Grizzly Bears; foe grave Grizzly Bears
+Abduction; foe field Hill Giant; me hand Abduction + Murder; do Abduction > Hill; me field Hill Giant; do Murder > Hill; foe field Hill Giant
+Quicksilver Gargantuan; foe field Wind Drake; do ~ Yes ~ Wind; Quicksilver Gargantuan is 7/7; Quicksilver Gargantuan has Flying
+Thunder Salvo; foe field Craw Wurm; me hand Thunder Salvo + Shock*2; do Shock > Bob; do Shock > Bob; do Thunder > Craw; foe grave Craw Wurm
+Patron of the Nezumi; me field Patron of the Nezumi; foe field Hill Giant; me hand Murder; do Murder > Hill; foe life 19
+Patron of the Nezumi; poor; me field Swamp*6 + Typhoid Rats; do (offering ~ Typhoid; me field Patron of the Nezumi
+Runic Repetition; me grave Think Twice; me hand Runic Repetition; do Think; me exile Think Twice; do Runic > Think; me hand Think Twice
+Spirit Mascot; me field Spirit Mascot; me grave Hill Giant; me hand Raise Dead; do Raise > Hill; Spirit Mascot is 3/3
+Jolrael, Empress of Beasts; me field Jolrael, Empress of Beasts + Forest; me hand Shock*2; do {2}{G} > Ann ~ Shock ~ Shock; Forest is 3/3; Forest is Land
+Ornery Dilophosaur; me field Ornery Dilophosaur + Craw Wurm; attack; Ornery Dilophosaur is 4/4; foe life 10
+Living Lightning; me field Living Lightning; me grave Shock; me hand Murder; do Murder > Living ~ Shock; me hand Shock
+Living Lightning; me field Living Lightning; me hand Murder; do Murder > Living ~ Murder; me hand Murder
+Test of Conviction; me field Hill Giant + Soul Warden; do > Battle; Hill Giant is 4/4; Soul Warden is 2/2
+Test of Conviction; do > Begin > Bob; me hand 2; foe hand 1
+Pirate's Cutlass; me field Goblin Piker + Kitesail Freebooter; do ~ Kitesail; Kitesail Freebooter is 3/3
+Mystic Genesis; foe hand Craw Wurm; to foe upkeep; to foe main; rich; foe push Craw; wait; do > Craw; foe grave Craw Wurm; me tokens 1; Ooze Token is 6/6
+Ensoul Artifact; me field Ornithopter + Bonesplitter; do > Bonesplitter; Bonesplitter is 5/5; Bonesplitter is Equipment
+Scampering Scorcher; do; me tokens 2; attack; foe life 17
+Magnetic Mine; me field Magnetic Mine; foe field Bonesplitter; me hand Naturalize; do Naturalize > Bonesplitter; foe life 18
+Deadly Allure; me field Craw Wurm; foe field Hill Giant; do > Craw; Craw Wurm has Deathtouch
+Ruthless Deathfang; me field Ruthless Deathfang + Dross Hopper + Soul Warden; foe field Hill Giant; do Sacrifice ~ Soul ~ Bob; foe grave Hill Giant
+Dead Drop; poor; me field Swamp; me grave Shock*9; foe field Hill Giant*3; do ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Bob; foe field Hill Giant; me exile Shock 9
+Sidisi's Faithful; me field Soul Warden; foe field Hill Giant; do ~ Soul ~ Hill; foe hand Hill Giant; me grave Soul Warden
+Consuming Ashes; foe field Grizzly Bears; me lib Shock*2; do > Grizzly ~ Shock ~ Shock; foe exile Grizzly Bears; me grave Shock 2
+Consuming Ashes; foe field Craw Wurm; me lib Shock*2; do > Craw; foe exile Craw Wurm; me grave Shock 0
+Zirilan of the Claw; me field Zirilan of the Claw; me lib Shivan Dragon; do {1}{R}{R} ~ Shivan; attack; foe life 15; to end; me exile Shivan Dragon
+Destructive Force; me field Forest*6 + Craw Wurm; foe field Forest*3 + Siege Mastodon; do; me field Forest 1; foe field Forest 0; foe grave Siege Mastodon; me grave Craw Wurm
+Ana Sanctuary; me field Ana Sanctuary + Wind Drake; to foe main; to main ~ Wind; Wind Drake is 3/3
+Ana Sanctuary; me field Ana Sanctuary + Wind Drake + Walking Corpse; to foe main; to main ~ Wind; Wind Drake is 7/7
+Dreamdrinker Vampire; me field Dreamdrinker Vampire; do {1}{B}; Dreamdrinker Vampire is 3/2; Dreamdrinker Vampire has Menace
+Glint-Sleeve Siphoner; do; to foe main; to main; attack; foe life 18; to foe main; to main ~ Yes; me hand 3; me life 19
+Inga Rune-Eyes; me lib Shock; me hand Inga Rune-Eyes + Damnation; me field Soul Warden*2; do Inga ~ Shock; me lib 16; do Damnation; me hand 3
+Inga Rune-Eyes; me field Inga Rune-Eyes; me hand Murder; do Murder > Inga; me hand 0
+Inspired Charge; me field Hill Giant*2; do; attack; foe life 10
+Loxodon Lifechanter; me field Craw Wurm; do ~ Yes; me life 10; do {5}{W}; Loxodon Lifechanter is 14/16
+Golgari Brownscale; me grave Golgari Brownscale; me hand Raise Dead; do Raise > Golgari; me life 22
+Golgari Brownscale; me grave Golgari Brownscale; to foe main; to main ~ Yes ~ Golgari; me hand Golgari Brownscale; me life 22; me grave Darksteel Relic 2
+Rocksteady, Crash Courser; me lib Forest; do Rocksteady, Crash Courser: ~ Forest; me hand Forest; me grave Rocksteady, Crash Courser
+Rocksteady, Crash Courser; me field Rocksteady, Crash Courser; foe field Hill Giant*2; clash; foe grave Hill Giant; me field Rocksteady, Crash Courser
+Safe Haven; me field Safe Haven + Hill Giant; do {2} > Hill; me exile Hill Giant; to foe main; to main ~ Yes; me field Hill Giant; me grave Safe Haven
+Enduring Bondwarden; me field Hill Giant*2; me hand Enduring Bondwarden + Murder; do Enduring ~ Hill; Hill Giant is 4/4; do Murder > Hill ~ Hill; Hill Giant is 4/4
+Enduring Bondwarden; do ~ Enduring; Enduring Bondwarden is 1/2
+Gird for Battle; me field Hill Giant + Soul Warden; do > Hill & Soul; Hill Giant is 4/4; Soul Warden is 2/2
+Goblin Artillery; me field Goblin Artillery; do {T} > Bob; foe life 18; me life 17
+Munda's Vanguard; me field Munda's Vanguard + Hada Freeblade + Hill Giant; do {T} ~ Hada; Hill Giant is 4/4; Hada Freeblade tapped; Munda's Vanguard is 4/4
+Barbed Shocker; me field Barbed Shocker; foe hand Shock*3; attack; foe grave Shock 3; foe hand 3
+Anointed Peacekeeper; foe hand Shock; do ~ Shock; to foe upkeep; to foe main; foe hand Shock 1
+Ghitu Firebreathing; me field Hill Giant; do > Hill; do gets +1/+0; Hill Giant is 4/3; do Return; me hand Ghitu Firebreathing
+Sekki, Seasons' Guide; me hand Sekki, Seasons' Guide + Shock; do Sekki; Sekki, Seasons' Guide is 8/8; do Shock > Sekki; Sekki, Seasons' Guide is 6/6; me tokens 2; Sekki, Seasons' Guide damage 0
+Sekki, Seasons' Guide; me hand Sekki, Seasons' Guide + Meteor Blast*2; do Sekki; do Meteor > 1 > Sekki; do Meteor > 1 > Sekki; me tokens 8; me grave Sekki, Seasons' Guide; do acrifice; me field Sekki, Seasons' Guide; me tokens 0
+Involuntary Cooldown; foe field Hill Giant + Bonesplitter; do > Hill & Bonesplitter; Hill Giant tapped; Hill Giant counters STUN 2; to foe main; Hill Giant counters STUN 1; Hill Giant tapped; to main; to foe main; to main; to foe main; Hill Giant untapped
+Akoum Firebird; me grave Akoum Firebird; me field Mountain*6; me hand Forest; do Forest ~ Yes; me field Akoum Firebird
+Group Project; do; me tokens 1; Spirit Token is 2/2
+Group Project; poor; me grave Group Project; me field Soul Warden*3; do; me tokens 1; me exile Group Project; Soul Warden tapped
+Territory Forge; foe field Wasteland; do ~ Wasteland; foe exile Wasteland; do Territory Forge: Add
+Discover the Impossible; me lib Shock; do ~ Shock ~ Yes ~ Bob; foe life 18
+Discover the Impossible; me lib Craw Wurm; do ~ Craw; me hand Craw Wurm
+Kayla's Reconstruction; me lib Ornithopter + Soul Warden + Craw Wurm; do > 2 ~ Ornithopter ~ Soul; me field Ornithopter; me field Soul Warden; me lib 16
+Borborygmos and Fblthp; foe field Craw Wurm; me hand Borborygmos and Fblthp + Forest*2; do ~ Forest ~ Forest ~ Craw; foe grave Craw Wurm; me grave Forest 2; me hand 1
+Borborygmos and Fblthp; me field Borborygmos and Fblthp; do {1}{U}; me lib Borborygmos and Fblthp; me lib 16
+Test of Talents; foe hand Shock*2; foe lib Shock; foe grave Shock; to foe upkeep; to foe main; rich; foe push Shock > Ann; wait; do > Shock ~ Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 4; me life 20; foe hand 2
+Soul Tithe; foe field Hill Giant; do > Hill; to foe main; foe grave Hill Giant
+Rakshasa's Disdain; me grave Forest*3; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill ~ No; foe grave Hill Giant
+Satyr Hedonist; poor; me field Satyr Hedonist + Mountain; do Satyr Hedonist: {R}; me pool RRR; me grave Satyr Hedonist
+First Response; me field First Response; foe hand Shock; to foe main; rich; foe do Shock > Ann; to main; me tokens 1
+Unified Will; me field Soul Warden*2; foe field Hill Giant; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; foe grave Hill Giant
+Unified Will; me field Soul Warden; foe field Hill Giant; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; to foe main2; foe field Hill Giant 2
+Realmwright; me field Forest; do ~ Island; Forest is Island; Forest is Forest
+Flame Sweep; me field Wind Drake + Soul Warden; foe field Wind Drake + Siege Mastodon; do; me field Wind Drake; me grave Soul Warden; foe grave Wind Drake; Siege Mastodon damage 2
+Celestial Flare; foe field Hill Giant; to foe combat; foe field Hill Giant
+Sylvok Replica; me field Sylvok Replica; foe field Bonesplitter; do {G} > Bonesplitter; foe grave Bonesplitter; me grave Sylvok Replica
+Necrotic Wound; me grave Soul Warden*3; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Spot, Felis catus; foe field Bonesplitter; do; me tokens 1; do {4} > Bonesplitter; foe grave Bonesplitter; me tokens 0
+Crush; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter
+Crush; foe field Ornithopter; cannot Crush
+Unlucky Witness; me field Unlucky Witness; me hand Murder; me lib Shock*2; do Murder > Unlucky; me exile Shock 2; do Shock > Bob; cannot Shock; foe life 18
+Dune Drifter; me grave Hill Giant; do > 4 ~ Hill; me field Hill Giant; do Crew ~ Hill; Dune Drifter is 3/3
+Zar Ojanen, Scion of Efrava; me field Zar Ojanen, Scion of Efrava + Soul Warden + Forest + Island; attack; Soul Warden is 2/2; Zar Ojanen, Scion of Efrava is 4/4
+Tornado Elemental; foe field Wind Drake; do; foe grave Wind Drake
+Tornado Elemental; me field Tornado Elemental; foe field Craw Wurm; clash ~ Yes; foe life 14
+Mondo Gecko; me field Mondo Gecko; me hand Forest; do {1} ~ Forest ~ red; Mondo Gecko is red; attack; me hand 1; foe life 18
+Floodgate; me field Floodgate + Island*4; foe field Hill Giant + Wind Drake; me hand Murder; do Murder > Floodgate; Hill Giant damage 2; Wind Drake damage 0
+Nettle Sentinel; me field Nettle Sentinel; me hand Burst of Strength; attack; to foe main; to main; Nettle Sentinel tapped; rich; do Burst > Nettle ~ Yes; Nettle Sentinel untapped
+Bloodfeather Phoenix; me grave Bloodfeather Phoenix; me field Mountain; me hand Shock; do Shock > Bob ~ Yes; me field Bloodfeather Phoenix; attack; foe life 16
