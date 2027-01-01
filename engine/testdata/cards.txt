@@ -7906,3 +7906,114 @@ Atogatog; me field Atogatog + Megatog; do acrifice ~ Megatog; Atogatog is 8/8
 Rootwater Thief; me field Rootwater Thief; foe lib Shock; do {U}; Rootwater Thief has Flying; attack ~ Yes ~ Shock; foe exile Shock
 Hellspark Elemental; me grave Hellspark Elemental; do {1}{R}; attack; foe life 17; to end; to foe upkeep; me exile Hellspark Elemental
 Order; me field Hill Giant; foe field Siege Mastodon; do Chaos; attack; foe life 17
+Pentarch Paladin; foe field Hill Giant; do ~ red; to foe main; to main; rich; do {W}{W} > Hill Giant; foe grave Hill Giant
+Cruel Alliance; foe field Grizzly Bears; do > Grizzly; foe exile Grizzly Bears; me life 20
+Cruel Alliance; me field Hill Giant; foe field Craw Wurm; do > Yes > Craw ~ Hill Giant; foe exile Craw Wurm; me life 23
+Mana Cache; me field Mana Cache + Forest*3; to end; to foe upkeep; Mana Cache counters CHARGE 3
+Mana Cache; poor; me field Mana Cache; foe field Forest*2; to foe end; to main; Mana Cache counters CHARGE 2; do emove; me pool C; Mana Cache counters CHARGE 1
+Jushi Apprentice; me field Jushi Apprentice; do {2}; me hand 1
+Jushi Apprentice; me field Jushi Apprentice; me hand Shock*8; do {2}; me hand 9; Jushi Apprentice is 2/3
+Skystinger; me field Skystinger; foe field Serra Angel; to foe main; clash; foe grave Serra Angel
+Crater Hellion; foe field Hill Giant; do; foe grave Hill Giant; Crater Hellion damage 0
+Crippling Blight; foe field Hill Giant; do > Hill Giant; Hill Giant is 2/2
+Dwarven Nomad; me field Dwarven Nomad + Grizzly Bears; do {T} > Grizzly; attack; foe life 18
+Gravelgill Scoundrel; me field Gravelgill Scoundrel + Wall of Stone; attack ~ Wall of Stone; foe life 19; Wall of Stone tapped
+Illusion Spinners; me field Illusion Spinners; Illusion Spinners has Hexproof; attack; Illusion Spinners lacks Hexproof
+Healing Hands; do > Ann; me life 24; me hand 1
+Kobold Taskmaster; me field Kobold Taskmaster + Crimson Kobolds; Crimson Kobolds is 1/1; Kobold Taskmaster is 1/2
+Turn; foe field Serra Angel; do Turn > Serra; Serra Angel is 0/1; Serra Angel lacks Flying; Serra Angel is red
+Turn; foe field Hill Giant; do Burn > Hill Giant; Hill Giant damage 2
+Rok-Tahk, Budding Scientist; poor; me field Rok-Tahk, Budding Scientist; do Rok; me pool GG
+Rok-Tahk, Budding Scientist; do; me field Murf
+Sizzling Soloist; me field Sizzling Soloist; foe field Siege Mastodon; me hand Hill Giant; do Hill Giant ~ Siege; attack; foe life 17
+Flame Blitz; me field Flame Blitz; foe field Jace Beleren; to end; to foe upkeep; foe grave Jace Beleren
+Visage of Dread; foe hand Hill Giant + Shock; do ~ Bob ~ Hill Giant; foe grave Hill Giant; foe hand 1
+Visage of Dread; me field Visage of Dread + Hill Giant*2; do Craft ~ Hill Giant ~ Hill Giant; me exile Hill Giant 2; me field Visage of Dread
+Spellbinding Soprano; poor; me field Spellbinding Soprano + Island*2; me hand Divination; attack; do Divination; me hand 2
+Spellbinding Soprano; me grave Spellbinding Soprano; do Encore; me tokens 1; me exile Spellbinding Soprano
+Magitek Armor; do; me tokens 1; Hero Token is 1/1
+Dream Salvage; foe hand Shock*3; me hand Dream Salvage + Mind Shatter; do Mind Shatter > 2 > Bob; do Dream > Bob; me hand 2
+Bog Rats; me field Bog Rats; foe field Wall of Stone; attack; foe life 19
+Phantasmal Dragon; me field Phantasmal Dragon; me hand Burst of Strength; do Burst > Phantasmal; me grave Phantasmal Dragon
+Powerstone Minefield; me field Powerstone Minefield + Grizzly Bears + Hill Giant; attack; me grave Grizzly Bears; foe life 17; Hill Giant damage 2
+Asphyxiate; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Goblin Shortcutter; me field Hill Giant; foe field Siege Mastodon; do ~ Siege; attack; foe life 17
+Starport Security; me field Starport Security; foe field Hill Giant; do {3}{W} > Hill Giant; Hill Giant tapped
+Starport Security; poor; me field Starport Security + Plains*3 + Hill Giant; me hand Burst of Strength; cannot {3}{W}
+Ember Hauler; me field Ember Hauler; do {1} > Bob; foe life 18; me grave Ember Hauler
+Yellowjacket, Heartless Marauder; me field Yellowjacket, Heartless Marauder; me hand Roxxon Brutes; do Roxxon; Yellowjacket, Heartless Marauder is 2/2; Yellowjacket, Heartless Marauder has Lifelink
+Narset's Rebuke; poor; me field Mountain*5; foe field Hill Giant; do > Hill Giant; foe exile Hill Giant; me pool WUR
+Cosmic Larva; me field Cosmic Larva + Forest*2; to foe main; to main ~ Forest ~ Forest; me field Cosmic Larva; me grave Forest 2
+Cosmic Larva; me field Cosmic Larva + Forest; to foe main; to main; me grave Cosmic Larva
+Mycologist; me field Mycologist; me hand Sprout; to foe main; to main; Mycologist counters SPORE 1; rich; do Sprout; do acrifice ~ Saproling; me life 22
+Sneering Shadewriter; do; foe life 18; me life 22
+Ghostly Touch; me field Hill Giant; do > Hill Giant; attack ~ Hill Giant; Hill Giant untapped; foe life 17
+Expel; me field Hill Giant; attack; rich; do > Hill Giant; me exile Hill Giant
+Snow Devil; me field Hill Giant; do > Hill Giant; Hill Giant has Flying; Hill Giant lacks First Strike
+Falcon, Joaquin Torres; me field Falcon, Joaquin Torres + Hill Giant*2; attack; Falcon, Joaquin Torres is 3/3; foe life 11; me life 23
+Scar; foe field Hill Giant; do > Hill Giant; Hill Giant is 2/2
+Lithatog; me field Lithatog + Sol Ring + Forest; do an artifact ~ Sol Ring; Lithatog is 2/3; do a land ~ Forest; Lithatog is 3/4
+Morselhoarder; do; Morselhoarder is 4/2; do Morselhoarder ~ red; Morselhoarder is 5/3
+Guul Draz Specter; me field Guul Draz Specter; Guul Draz Specter is 5/5
+Guul Draz Specter; me field Guul Draz Specter; foe hand Shock; Guul Draz Specter is 2/2; attack; foe grave Shock; foe life 18
+Spire Owl; me lib Shock*3 + Forest; do; me lib 19
+Plagued Rusalka; me field Plagued Rusalka + Hill Giant; foe field Llanowar Elves; do {B} > Llanowar ~ Hill Giant; foe grave Llanowar Elves; me grave Hill Giant
+Unholy Strength; me field Hill Giant; do > Hill Giant; Hill Giant is 5/4
+Gerrard Capashen; me field Gerrard Capashen; foe hand Shock*3; to foe main; to main ~ Bob; me life 24; cannot {3}{W}
+Keening Apparition; me field Keening Apparition; foe field Bad Moon; do acrifice > Bad Moon; foe grave Bad Moon
+Allied Reinforcements; do; me tokens 2; Knight Ally Token is 2/2
+Galvanic Key; me field Galvanic Key + Juggernaut; attack; rich; do {3} > Juggernaut; Juggernaut untapped
+Animal Boneyard; me field Forest + Siege Mastodon; do > Forest; do acrifice ~ Siege; me life 25
+Call of the Conclave; do; Centaur Token is 3/3
+Tremble; me field Forest; foe field Island; do; me grave Forest; foe grave Island
+False Demise; foe field Hill Giant; me hand False Demise + Murder; do False > Hill Giant; do Murder > Hill Giant; me field Hill Giant
+Watchwing Scarecrow; me field Watchwing Scarecrow + Serra Angel; Watchwing Scarecrow has Vigilance; Watchwing Scarecrow lacks Flying
+Watchwing Scarecrow; me field Watchwing Scarecrow + Mist Raven; Watchwing Scarecrow has Flying; Watchwing Scarecrow lacks Vigilance
+Jester's Mask; do; Jester's Mask tapped
+Jester's Mask; me field Jester's Mask; foe hand Craw Wurm; foe lib Shock; do {1} > Bob ~ Shock; foe hand Shock; foe lib 16
+Shore Keeper; me field Shore Keeper; do {7}; me hand 3
+Faerie Duelist; foe field Hill Giant; do ~ Hill Giant; Hill Giant is 1/3
+Afflict; foe field Llanowar Elves; do > Llanowar; foe grave Llanowar Elves; me hand 1
+Arashi, the Sky Asunder; me field Arashi, the Sky Asunder; foe field Serra Angel; do {X} > 4 > Serra; foe grave Serra Angel
+Arashi, the Sky Asunder; foe field Serra Angel*2; do Arashi, the Sky Asunder: > 4; foe grave Serra Angel 2
+Cowardice; me field Cowardice; foe field Hill Giant; me hand Shock; do Shock > Hill Giant; foe hand Hill Giant
+Swallowing Plague; foe field Hill Giant; do > 3 > Hill Giant; foe grave Hill Giant; me life 23
+Nephilim Epochal; me lib Dune-Brood Nephilim; do ~ Dune-Brood; me hand Dune-Brood Nephilim; Nephilim Epochal is 4/4
+Nephilim Epochal; me field Nephilim Epochal + Dune-Brood Nephilim; foe field Siege Mastodon; Nephilim Epochal is 5/5; Dune-Brood Nephilim is 4/4; attack; foe life 11
+Earth Rumble Wrestlers; me field Earth Rumble Wrestlers; me hand Forest; Earth Rumble Wrestlers is 3/4; do Forest; Earth Rumble Wrestlers is 4/4; Earth Rumble Wrestlers has Trample
+Triskelavus; do; Triskelavus is 4/4; do {1}; Triskelavus is 3/3; do Triskelavite Token: > Bob; foe life 19
+Earth Kingdom Soldier; me field Hill Giant; do ~ Hill Giant ~ Earth Kingdom; Hill Giant is 4/4; Earth Kingdom Soldier is 4/5
+Wrench; me field Wrench + Hill Giant; foe field Siege Mastodon; do quip > Hill Giant; Hill Giant is 4/4; Hill Giant has Vigilance; do {3} > Siege; Siege Mastodon tapped
+Wrench; me field Wrench; do {2}, sacrifice; me hand 1
+Olivia's Bloodsworn; me field Olivia's Bloodsworn; do {R} > Olivia; Olivia's Bloodsworn has Haste
+Survivors' Bond; me grave Hill Giant + Prodigal Sorcerer; do > target Human & non-Human > Prodigal > Hill Giant; me hand Hill Giant; me hand Prodigal Sorcerer
+Gift of Granite; me field Hill Giant; do > Hill Giant; Hill Giant is 3/5
+Infinite Coursework; foe field Serra Angel; do > Serra; Serra Angel tapped; Serra Angel lacks Flying; to foe main; Serra Angel tapped
+Buccaneer's Bravado; me field Hill Giant; do > irst strike > Hill Giant; Hill Giant is 4/4; Hill Giant has First Strike
+Buccaneer's Bravado; me field Rishadan Cutpurse; do > ouble strike > Rishadan; Rishadan Cutpurse is 2/2; Rishadan Cutpurse has Double Strike
+Leapfrog; me field Leapfrog; me hand Shock; Leapfrog lacks Flying; do Shock > Bob; Leapfrog has Flying
+Sequence Engine; me field Sequence Engine; foe grave Hill Giant; do {X} > 4 > Hill Giant; foe exile Hill Giant; Fractal Token is 4/4
+Radiant Purge; foe field Xira Arien; do > Xira; foe exile Xira Arien
+Kingpin's Enforcers; me field Kingpin's Enforcers + Sol Ring; do {2}{B} ~ Sol Ring; me hand 1; me grave Sol Ring
+Dream Spoilers; me field Dream Spoilers; me hand Shock; foe field Llanowar Elves; to foe main; rich; wait; do Shock > Bob ~ Llanowar; foe grave Llanowar Elves
+Skyscythe Engulfer; me field Skyscythe Engulfer; foe field Serra Angel; attack; foe life 14
+Bend or Break; me field Forest*2; foe field Island*2; do ~ Forest ~ Island; me field Forest; foe field Island; Forest tapped; Island tapped
+Make Your Mark; me field Hill Giant; me hand Make Your Mark + Murder; do Make > Hill Giant; Hill Giant is 4/3; do Murder > Hill Giant; me tokens 1; Spirit Token is 3/2
+Lightning Coils; me field Lightning Coils + Hill Giant; me hand Murder; do Murder > Hill Giant; Lightning Coils counters CHARGE 1
+Trickster's Stratagem; foe field Hill Giant; me field Grizzly Bears; me hand Trickster's Stratagem + Shock; do Trickster > Hill Giant > Grizzly ~ Shock; foe lib 16; Grizzly Bears is 3/3
+Hero in Training; do; me hand 1; me life 20
+Hero in Training; me field Colleen Wing, Street Samurai; do; me hand 1; me life 22
+Traumatic Revelation; foe hand Hill Giant; do > Bob ~ Hill Giant; foe grave Hill Giant; me tokens 0
+Traumatic Revelation; foe hand Shock; do > Bob; foe hand 1; Incubator Token counters P1P1 3
+No-Dachi; me field No-Dachi + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/3; Hill Giant has First Strike
+Valorous Steed; do; me tokens 1
+Soramaro, First to Dream; me field Soramaro, First to Dream + Forest; me hand Shock*3; Soramaro, First to Dream is 3/3; do {4} ~ Forest; me hand 5; Soramaro, First to Dream is 5/5
+Bestial Fury; me field Hill Giant; foe field Wall of Stone; do > Hill Giant; clash; Wall of Stone damage 7; to foe main; me hand 1
+Burrog Barrage; me field Hill Giant; foe field Siege Mastodon; do > Hill Giant > Siege; Siege Mastodon damage 3; Hill Giant is 3/3
+Burrog Barrage; me field Hill Giant; me hand Burrog Barrage + Shock; foe field Siege Mastodon; do Shock > Bob; do Burrog > Hill Giant > Siege; Siege Mastodon damage 4; Hill Giant is 4/3
+Deny Existence; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant; foe exile Hill Giant
+Shivan Hellkite; me field Shivan Hellkite; do {1}{R} > Bob; foe life 19
+Auriok Windwalker; me field Auriok Windwalker + Short Sword + Hill Giant; do {T} > Short Sword > Hill Giant; Hill Giant is 4/4
+Oros, the Avenger; me field Oros, the Avenger; foe field Hill Giant + Serra Angel; attack ~ Yes; foe life 14
+X-23, Deadly Weapon; me field X-23, Deadly Weapon; me hand Black Tom Cassidy; do Black Tom; X-23, Deadly Weapon is 4/4; Black Tom Cassidy is 2/4
+Argivian Avenger; me field Argivian Avenger; do {1} ~ lying; Argivian Avenger is 4/4; Argivian Avenger has Flying
