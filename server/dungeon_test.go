@@ -178,7 +178,8 @@ func enter(t *testing.T, h *host, s *adventure.Save, w *adventure.World, p *adve
 }
 
 func walker(h *host) *adventure.Save {
-	s := &adventure.Save{Life: 20, Max: 20, Cards: map[string]int{}, Seed: 5, Moved: time.Now()}
+	// The places of the story are on the map late in it.
+	s := &adventure.Save{Life: 20, Max: 20, Cards: map[string]int{}, Seed: 5, Moved: time.Now(), Flags: map[string]int{"exploreShand1": 9, "mainQuest": 2, "ArzakonRevealed": 1}}
 	s.Deck = h.s.world.Starters["Green"]
 	return s
 }

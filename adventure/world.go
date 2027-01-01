@@ -8,6 +8,7 @@ import (
 	"encoding/base64"
 	"math"
 	"math/rand/v2"
+	"slices"
 
 	"github.com/anthonybishopric/mtgweb/adventure/forge"
 )
@@ -20,6 +21,7 @@ type Data struct {
 	Heroes   []string
 	Decks    map[string][]string // of enemies in dungeons that have another one there, by Forge's file
 	Sites    [][]Site            `json:"-"` // the dungeons that each biome can have
+	Story    [][]Site            `json:"-"` // what the story needs of each
 }
 
 // Site is a kind of dungeon.
@@ -228,6 +230,23 @@ func Generate(d *Data, seed uint64) *World {
 			if place("dungeon", i, 6, false); len(w.Places) > had {
 				p := &w.Places[had]
 				p.Type, p.Name = sites[k].Type, sites[k].Name
+			}
+		}
+	}
+	r = rand.New(rand.NewPCG(seed, 10))
+	for i, sites := range d.Story {
+		for _, x := range sites {
+			if slices.ContainsFunc(w.Places, func(p Place) bool { return p.Type == x.Type }) {
+				continue
+			}
+			had := len(w.Places)
+			if x.Type == "Spawn" { // where one sets out
+				w.Places = append(w.Places, Place{ID: had, Kind: "dungeon", Biome: i, X: c, Y: c})
+			} else {
+				place("dungeon", i, 4, false)
+			}
+			if len(w.Places) > had {
+				w.Places[had].Type, w.Places[had].Name = x.Type, x.Name
 			}
 		}
 	}

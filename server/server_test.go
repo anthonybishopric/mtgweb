@@ -182,6 +182,7 @@ func TestDuelSurvivesRestart(t *testing.T) {
 	h := newHost(t)
 	b := h.adventurer("Ann")
 	b.must("POST", "/api/adventure/new", map[string]string{"starter": "Green", "hero": "human_m"}, nil)
+	b.must("POST", "/api/adventure/dungeon", map[string]string{"do": "leave"}, nil)
 	var adv struct{ Save adventure.Save }
 	b.must("GET", "/api/adventure", nil, &adv)
 	if len(adv.Save.Roam) == 0 {
@@ -353,6 +354,26 @@ func TestClaim(t *testing.T) {
 	}
 }
 
+// hush answers whatever quests have to say.
+func (b *browser) hush() {
+	for range 30 {
+		var r struct {
+			Out struct{ Talk *adventure.Speech }
+		}
+		b.must("POST", "/api/adventure/dungeon", map[string]any{"do": "look"}, &r)
+		if r.Out.Talk == nil {
+			return
+		}
+		for _, o := range r.Out.Talk.Options {
+			if !o.Off {
+				b.must("POST", "/api/adventure/dungeon", map[string]any{"do": "answer", "answer": o.N}, nil)
+				break
+			}
+		}
+	}
+	b.t.Fatal("the talk does not end")
+}
+
 func TestCheating(t *testing.T) {
 	h := newHost(t)
 	b := h.adventurer("Mal")
@@ -360,10 +381,19 @@ func TestCheating(t *testing.T) {
 		t.Errorf("no session: %d", c)
 	}
 	b.must("POST", "/api/adventure/new", map[string]string{"starter": "Red", "hero": "human_f"}, nil)
+	b.must("POST", "/api/adventure/dungeon", map[string]string{"do": "leave"}, nil)
+	b.hush()
 	var before, after struct{ Save adventure.Save }
 	b.must("GET", "/api/adventure", nil, &before)
 	b.must("POST", "/api/adventure/move", map[string]float64{"x": 5000, "y": 5000}, &after)
-	if dx := after.Save.X - before.Save.X; dx > 300 {
+	if len(after.Save.Cards) > 0 {
+		t.Error("walking sends the whole save")
+	}
+	b.must("POST", "/api/adventure/move", map[string]any{"x": 5000, "y": 5000, "all": true}, &after)
+	if len(after.Save.Cards) == 0 {
+		t.Error("the whole save was asked for")
+	}
+	if dx := after.Save.X - before.Save.X; dx > 600 {
 		t.Errorf("teleported %f units", dx)
 	}
 	deck := append([]string{"Serra Angel"}, before.Save.Deck...)

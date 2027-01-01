@@ -1206,10 +1206,10 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
   }
 
   const keys = e => {
-    if (e.target.closest('dialog, input, textarea') || document.querySelector('dialog[open]')) return;
+    if (e.target.closest?.('dialog, input, textarea') || document.querySelector('dialog[open]')) return;
     if (e.key === ' ' && !e.repeat) {
       e.preventDefault(); // or the focused card would be clicked as well
-      if (!reel || !e.target.closest('button')) $.buttons.querySelector('.main:not(:disabled)')?.click();
+      if (!reel || !e.target.closest?.('button')) $.buttons.querySelector('.main:not(:disabled)')?.click();
     } else if (reel && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
       step(e.key === 'ArrowLeft' ? (e.shiftKey ? lastTurn : lastStep) : e.shiftKey ? nextTurn : nextStep);
     } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && many()) {

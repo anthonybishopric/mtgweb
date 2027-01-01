@@ -25,7 +25,8 @@ type Save struct {
 	Decks  []Deck
 	Deck   int // the one in use
 	Items  []Item
-	Quests int
+	Tasks  []Task         // quests underway
+	Flags  map[string]int // of quests and of the character
 	World  *World
 	Raw    []byte // all of the player's part, as in the file
 }
@@ -190,7 +191,7 @@ func (s *Save) readPlayer(raw []byte) error {
 	s.Race, s.Female = v.int("heroRace"), v.bool("isFemale")
 	s.Gold, s.Shards, s.Life, s.Max = v.int("gold"), v.int("shards"), v.int("life"), v.int("maxLife")
 	s.Cards = v.lines("cards")
-	s.Quests = len(v.list("quests"))
+	s.Tasks, s.Flags = v.tasks(), v.flags()
 	for _, x := range v.list("inventory") {
 		switch x := x.(type) {
 		case string: // as it was at first

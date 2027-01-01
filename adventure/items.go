@@ -22,7 +22,11 @@ type Kit struct {
 	Spoils map[string][]forge.Reward // of each enemy
 	Sites  map[string]forge.Site
 	Floor  func(string) (*forge.Floor, error) // a map of a dungeon
-	Card   func(string) string                // the key of a card or token in Forge's data, or "" if it is not here
+	Quests map[int]*forge.Quest
+	Tags   map[string][]string // of enemies, for quests
+	Folk   []string            // the enemies that have a deck
+	Names  map[string]string   // what they are called
+	Card   func(string) string // the key of a card or token in Forge's data, or "" if it is not here
 }
 
 // Magic is something that wears off.
@@ -200,7 +204,7 @@ func (s *Save) discount(k *Kit) float64 {
 			f *= e.GoldModifier
 		}
 	}
-	return max(f, .25)
+	return max(f, .25) * s.standing()
 }
 
 func (s *Save) under(kind string, now time.Time) bool {
@@ -233,12 +237,19 @@ type Used struct {
 	Text    string  `json:"text"`
 	Kind    string  `json:"kind,omitempty"`    // magic that lasts
 	Seconds float64 `json:"seconds,omitempty"` // and how long
+	Talk    bool    `json:"talk,omitempty"`    // it has something to say
 }
 
 // Use does what a worn item can do on the map, which Forge writes as a command.
 func (s *Save) Use(d *Data, w *World, k *Kit, id string, now time.Time) (*Used, error) {
 	if s.Duel != nil {
 		return nil, errors.New("you are in a duel")
+	}
+	if x := s.item(id); x != nil && k.Items[x.Name] != nil && k.Items[x.Name].DialogOnUse != nil {
+		if len(s.Says) == 0 {
+			s.Says = append(s.Says, &Talk{Item: x.Name, At: []int{0}})
+		}
+		return &Used{Talk: true}, nil
 	}
 	if !slices.ContainsFunc(s.Knacks(k), func(x Knack) bool { return x.ID == id }) {
 		return nil, errors.New("you cannot use that now")
@@ -270,8 +281,11 @@ func (s *Save) Use(d *Data, w *World, k *Kit, id string, now time.Time) (*Used, 
 		if !ok {
 			return nil, fmt.Errorf("there is no %s in this world", to)
 		}
-		s.Inside, s.X, s.Y, s.Moved, s.Roam, s.Magic = nil, x, y, now, nil, nil
-		s.populate(d, w, rand.New(rand.NewPCG(rand.Uint64(), 6)))
+		if s.Inside != nil {
+			s.Leave(k)
+		}
+		s.X, s.Y, s.Moved, s.Roam, s.Magic = x, y, now, nil, nil
+		s.populate(d, w, k, rand.New(rand.NewPCG(rand.Uint64(), 6)))
 		out.Text = "You are in " + name
 	case it.CommandOnUse == "remove enemy nearest":
 		best, at := math.Inf(1), -1
@@ -418,6 +432,7 @@ type About struct {
 	Repair int      `json:"repair,omitempty"`
 	Quest  bool     `json:"quest,omitempty"`
 	Lacks  bool     `json:"lacks,omitempty"` // it does not work yet, or not all of it
+	Talks  bool     `json:"talks,omitempty"` // it can be used from the bag
 }
 
 // Inventory describes everything the player has, what is worn first.
@@ -454,7 +469,7 @@ func (k *Kit) About(name string) About {
 		a.Lacks = true
 		return a
 	}
-	a.Text, a.Quest = d.Description, d.QuestItem && d.EquipmentSlot == ""
+	a.Text, a.Quest, a.Talks = d.Description, d.QuestItem && d.EquipmentSlot == "", d.DialogOnUse != nil
 	if slices.Contains(Slots, d.EquipmentSlot) {
 		a.Slot = d.EquipmentSlot
 	}

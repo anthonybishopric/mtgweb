@@ -77,6 +77,8 @@ type Thing struct {
 	Shops     [4][]string
 	NoRestock bool
 	Arena     *Arena
+	Board     string // the kind of quests that are given out here
+	Optional  bool   // a floor is clear without beating this enemy
 	// Of anything.
 	Reward []Reward
 	Talk   []Dialog
@@ -116,6 +118,8 @@ type Action struct {
 	AdvanceMapFlag, AdvanceQuestFlag, AdvanceCharacterFlag string
 	IssueQuest                                             any
 	GrantRewards, GrantRewardsChoice                       []Reward
+	AddMapReputation                                       int
+	POIReference                                           string // whose reputation that is, if not that of this place
 }
 
 type Condition struct {
@@ -123,6 +127,7 @@ type Condition struct {
 	HasGold, HasShards, HasLife, ActorID             int
 	GetMapFlag, GetQuestFlag, GetCharacterFlag       *Flag
 	CheckMapFlag, CheckQuestFlag, CheckCharacterFlag string
+	HasMapReputation                                 *int
 	Not                                              bool
 }
 
@@ -482,6 +487,10 @@ func (p *Plane) thing(f *Floor, dir string, o *tmxObject) (*Thing, string) {
 			return nil, ""
 		}
 	case "entry", "portal", "dialog", "inn", "exit", "shop", "spellsmith", "shardtrader":
+	case "quest":
+		if t.Board = v["questtype"]; t.Board == "" {
+			return nil, ""
+		}
 	case "arena":
 		if a := new(Arena); reads("arena", a) {
 			t.Arena = a
@@ -525,13 +534,14 @@ func (p *Plane) thing(f *Floor, dir string, o *tmxObject) (*Thing, string) {
 		t.Name, t.Deck = strings.TrimSpace(v["displayNameOverride"]), v["deckOverride"]
 		t.Threat, t.Pursue, t.Speed = num("threatRange"), num("pursueRange"), num("speedModifier")
 		t.Hidden = t.Hidden || v["hidden"] == "true"
+		t.Optional = v["optional"] == "true"
 		t.Inactive, t.NoFloorEffect = v["inactive"] == "true", v["ignoreDungeonEffect"] == "true"
 		if e := new(Effect); reads("effect", e) {
 			t.Effect = e
 		}
 	}
 	switch kind {
-	case "shop", "Rotating", "inn", "spellsmith", "shardtrader", "arena":
+	case "shop", "Rotating", "inn", "spellsmith", "shardtrader", "arena", "quest":
 		// Some doors end a hair behind the wall they are in.
 		t.Rect = Rect{t.X - 2, t.Y - 2, t.W + 4, t.H + 4}
 	}
@@ -539,7 +549,11 @@ func (p *Plane) thing(f *Floor, dir string, o *tmxObject) (*Thing, string) {
 }
 
 // Site is a point of interest as Forge describes it.
-type Site struct{ Name, DisplayName, Type, Map, Sprite string }
+type Site struct {
+	Name, DisplayName, Type, Map, Sprite string
+	QuestTags                            []string
+	QuestFlagsToActivate                 []Flag // it is not on the map before these hold
+}
 
 // Sites are all points of interest, by name.
 func (p *Plane) Sites() (map[string]Site, error) {
@@ -562,6 +576,13 @@ func (p *Plane) SitesOf(biome string) ([]string, error) {
 type Done struct {
 	Gone  []int
 	Flags map[string]int
+	Fame  int // the player's reputation there
+}
+
+// key is what the changes of a place are kept under, but for the map.
+func (w *World) key(p Place) string {
+	seed := int64(p.X)*715567 + int64(float64(w.H*Unit)-p.Y) + int64(javaHash(p.Name+"/"))
+	return strconv.FormatInt(seed, 10) + p.Name + "/"
 }
 
 func javaHash(s string) (h int32) {
@@ -584,8 +605,7 @@ func (w *World) Done(p *Plane, sites map[string]Site) map[int]map[string]Done {
 	at := map[string]int{}
 	for i, x := range w.Places {
 		if s, ok := sites[x.Name]; ok {
-			seed := int64(x.X)*715567 + int64(float64(w.H*Unit)-x.Y) + int64(javaHash(x.Name+"/"))
-			at[strconv.FormatInt(seed, 10)+x.Name+"/"+s.Map] = i
+			at[w.key(x)+s.Map] = i
 		}
 	}
 	for n, k := range keys {
@@ -617,7 +637,13 @@ func (w *World) Done(p *Plane, sites map[string]Site) map[int]map[string]Done {
 				d.Flags[k], _ = plain(fl[i+1]).(int)
 			}
 		}
-		if len(d.Gone)+len(d.Flags) == 0 {
+		fame := o.set("reputation")
+		for i := 0; i+1 < len(fame); i += 2 {
+			if id, ok := plain(fame[i]).(int); ok && id == 0 {
+				d.Fame, _ = plain(fame[i+1]).(int)
+			}
+		}
+		if len(d.Gone)+len(d.Flags) == 0 && d.Fame == 0 {
 			continue
 		}
 		if out[x] == nil {

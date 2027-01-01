@@ -581,9 +581,25 @@ func adventure(where string) {
 	wait(`document.querySelector('input[value=Green]')`)
 	js(`document.querySelector('input[value=Green]').click()`)
 	click("Set out")
-	wait(`document.querySelector('.world')`)
+	// The story begins in a cave, with somebody who has something to say.
+	wait(`document.querySelector('.under .speech:not([hidden]) button')`)
+	time.Sleep(time.Second)
+	shot("story")
+	hear()
+	wait(`document.querySelector('.tracker:not([hidden])')`)
+	shot("story-cave")
+	click("Leave")
+	wait(`document.querySelector('.over:not(.under) .world')`)
+	time.Sleep(1500 * time.Millisecond)
+	hear()
 	time.Sleep(1500 * time.Millisecond)
 	shot("map")
+	click("Quests")
+	at("/adventure/quests", `document.querySelector('.thing.worn')`)
+	shot("quests")
+	click("Back")
+	at("/adventure", `document.querySelector('.world')`)
+	time.Sleep(500 * time.Millisecond)
 	// The pictures are there: the heroes' and the scenery's. A build that could not fetch them has none.
 	if got := js(`(async()=>{const a=await(await fetch('/forge-art/atlas.json')).json(),i=new Image();i.src='/forge-art/'+a.dwarf_f.img;await i.decode();const t=await(await fetch('/forge-art/tiles.json')).json();return i.naturalWidth>0&&!!a.decor.f.WoodTree&&t.cells['main.png'].length>1000})().catch(e=>String(e))`); got != "true" {
 		fail("the sprites are missing: %s", got)
@@ -630,6 +646,19 @@ func adventure(where string) {
 	at("/", `document.querySelector('.home .menu')`)
 }
 
+// hear answers whoever speaks, as far as possible with yes.
+func hear() {
+	for range 30 {
+		time.Sleep(300 * time.Millisecond)
+		if js(`!!document.querySelector('.speech:not([hidden]) button')`) != "true" {
+			return
+		}
+		fmt.Println("  TALK", js(`document.querySelector('.speech').innerText.replace(/\s+/g,' ').slice(0,200)`))
+		js(`(()=>{const all=[...document.querySelectorAll('.speech button:not(:disabled)')],may=all.filter(b=>!/declin|reputation/i.test(b.textContent)),l=may.length?may:all;(l.find(b=>/accept|sure|yes|ok|will|deal/i.test(b.textContent)&&!/not/i.test(b.textContent))||l[0]).click()})()`)
+	}
+	fail("the talk does not end")
+}
+
 // tap touches the closest shop or the like on the map of a town, however far it is.
 func tap(kind string) {
 	js(`fetch('/api/adventure/dungeon',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"do":"look"}'}).then(r=>r.json()).then(a=>{
@@ -671,6 +700,18 @@ func capital() {
 	shot("capital-speech")
 	js(`document.querySelector('.speech button').click()`)
 	wait(`document.querySelector('.speech').hidden`)
+	// The quest board: whatever it offers is accepted.
+	tap("quest")
+	for i := 0; i < 15 && js(`!document.querySelector('.speech:not([hidden])')`) == "true"; i++ {
+		time.Sleep(time.Second)
+	}
+	wait(`document.querySelector('.speech:not([hidden]) button')`)
+	shot("board")
+	hear()
+	if js(`document.querySelector('.tracker').hidden`) == "true" {
+		fail("the board gave no quest")
+	}
+	shot("board-accepted")
 	tap("shardtrader")
 	at("/adventure/place/", `/Shard trader/.test(document.querySelector('.bar h1')?.textContent)`)
 	click("Buy 5 shards for 100 gold")

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"github.com/anthonybishopric/mtgweb/limited"
 	"io"
+	"maps"
 	"math/bits"
 	"net/http"
 	"regexp"
@@ -33,6 +34,7 @@ func (s *Server) handleNew(w http.ResponseWriter, r *http.Request, p *store.Play
 		reply(w, nil, userError{err})
 		return
 	}
+	sv.On(adventure.Generate(s.world, sv.Seed)).Begin(s.kit)
 	b, err := json.Marshal(sv)
 	if err == nil {
 		err = s.store.SaveAdventure(p.ID, b)
@@ -76,6 +78,7 @@ func (s *Server) handleBring(w http.ResponseWriter, r *http.Request, p *store.Pl
 	sv, land, out := adventure.Bring(s.world, newSeed()>>12, f, heroes, kinds, s.forgeCard)
 	if f.World != nil {
 		sv.CatchUp(s.world, s.kit, f.World.Done(s.plane, s.kit.Sites))
+		sv.On(land).Tasks(s.kit, f)
 	}
 	if r.URL.Query().Get("keep") == "" {
 		reply(w, out, nil)
@@ -155,8 +158,9 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 	places := slices.Clone(wd.Places)
 	for i := range places {
 		places[i].Look = s.kit.Look(&places[i])
+		places[i].Hidden = sv.Hidden(s.kit, &places[i])
 	}
-	out := map[string]any{"save": sv, "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "map": wd.Map(), "places": places, "biomes": bs, "inn": adventure.InnPrice,
+	out := map[string]any{"save": sv, "quests": sv.On(wd).Log(s.kit), "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "map": wd.Map(), "places": places, "biomes": bs, "inn": adventure.InnPrice,
 		"pace": sv.Pace(s.kit), "sight": sv.Sight(s.kit), "knacks": sv.Knacks(s.kit)}
 	if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 		reply(w, out, nil)
@@ -181,7 +185,7 @@ type acting struct {
 }
 
 // adventure wraps a handler that changes the adventure. The reply always holds
-// the new save next to whatever the handler returns.
+// the new save next to whatever the handler returns, but for steps.
 func (s *Server) adventure(f func(*acting, json.RawMessage) (any, error)) http.HandlerFunc {
 	return s.adventurer(func(w http.ResponseWriter, r *http.Request, p *store.Player) {
 		var in json.RawMessage
@@ -202,6 +206,10 @@ func (s *Server) adventure(f func(*acting, json.RawMessage) (any, error)) http.H
 		}
 		if err := s.keep(a); err != nil {
 			reply(w, nil, err)
+			return
+		}
+		if b, ok := out.(steps); ok {
+			reply(w, b, nil)
 			return
 		}
 		reply(w, map[string]any{"save": a.save, "out": out}, nil)
@@ -226,6 +234,7 @@ func (s *Server) load(id string) (*acting, error) {
 	}
 	a.save.Settle(s.forgeCard) // it is saved with whatever is done next
 	a.save.Tidy()
+	a.save.On(a.world)
 	return a, nil
 }
 
@@ -237,13 +246,78 @@ func (s *Server) keep(a *acting) error {
 	return s.store.SaveAdventure(a.p.ID, b)
 }
 
+// steps is what walking has changed: who came and who went. It is sent in place of the
+// whole save, as people walk every second.
+type steps struct {
+	Came []adventure.Roamer `json:"came,omitempty"`
+	Gone []int              `json:"gone,omitempty"`
+}
+
 func (s *Server) doMove(a *acting, in json.RawMessage) (any, error) {
-	var m struct{ X, Y float64 }
+	var m struct {
+		X, Y float64
+		All  bool // the page may have missed something
+	}
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad position")
 	}
+	old := map[int]bool{}
+	for _, r := range a.save.Roam {
+		old[r.ID] = true
+	}
 	a.save.Move(s.world, a.world, s.kit, m.X, m.Y, time.Now())
-	return nil, nil
+	if len(a.save.Says) > 0 {
+		return s.told(a, &adventure.Turn{}), nil
+	}
+	if m.All {
+		return nil, nil
+	}
+	var out steps
+	for _, r := range a.save.Roam {
+		if !old[r.ID] {
+			out.Came = append(out.Came, r)
+		}
+		delete(old, r.ID)
+	}
+	out.Gone = slices.Sorted(maps.Keys(old))
+	return out, nil
+}
+
+// told is what quests have to say, for somebody on the world map.
+func (s *Server) told(a *acting, turn *adventure.Turn) map[string]any {
+	a.save.Present(s.kit, cardInfo{s}, turn)
+	hidden := []int{}
+	for i := range a.world.Places {
+		if a.save.Hidden(s.kit, &a.world.Places[i]) {
+			hidden = append(hidden, a.world.Places[i].ID)
+		}
+	}
+	return map[string]any{"turn": turn, "talk": a.save.Speech(s.world, a.world, s.kit), "quests": a.save.Log(s.kit), "hidden": hidden}
+}
+
+// doQuests is the log of quests.
+func (s *Server) doQuests(a *acting, in json.RawMessage) (any, error) {
+	var m struct {
+		Do string
+		N  int
+	}
+	if json.Unmarshal(in, &m) != nil {
+		return nil, fail("bad request")
+	}
+	var err error
+	switch m.Do {
+	case "look":
+	case "track":
+		err = a.save.Follow(m.N)
+	case "abandon":
+		err = a.save.Abandon(s.kit, m.N)
+	default:
+		err = fail("bad request")
+	}
+	if err != nil {
+		return nil, userError{err}
+	}
+	return a.save.Log(s.kit), nil
 }
 
 func (s *Server) doDuel(a *acting, in json.RawMessage) (any, error) {
@@ -402,18 +476,36 @@ func (s *Server) outfit() (err error) {
 	if err = s.plane.JSON("config.json", &cfg); err != nil {
 		return
 	}
+	if k.Quests, err = s.plane.Quests(); err != nil {
+		return
+	}
+	if k.Tags, err = s.plane.Tags(); err != nil {
+		return
+	}
+	k.Names = map[string]string{}
+	for n, e := range s.world.Enemies {
+		if k.Names[n] = e.Name; len(e.Deck) > 0 {
+			k.Folk = append(k.Folk, n)
+		}
+	}
+	slices.Sort(k.Folk)
 	s.barred = map[string]bool{}
 	for _, n := range cfg.RestrictedCards {
 		s.barred[n] = true
 	}
-	s.world.Sites = nil
+	s.world.Sites, s.world.Story = nil, nil
 	for _, b := range s.world.Biomes {
 		names, err := s.plane.SitesOf(b.Name)
 		if err != nil {
 			return err
 		}
-		var l []adventure.Site
+		var l, story []adventure.Site
 		for _, n := range names {
+			if x := k.Sites[n]; slices.ContainsFunc(x.QuestTags, func(t string) bool {
+				return strings.HasPrefix(t, "Quest_") || t == "Spawn" || t == "Arzakon" || t == "Emrakul"
+			}) {
+				story = append(story, adventure.Site{Type: n, Name: cmp.Or(x.DisplayName, n)})
+			}
 			switch x := k.Sites[n]; x.Type {
 			case "", "town", "capital", "castle":
 			default:
@@ -422,7 +514,7 @@ func (s *Server) outfit() (err error) {
 				}
 			}
 		}
-		s.world.Sites = append(s.world.Sites, l)
+		s.world.Sites, s.world.Story = append(s.world.Sites, l), append(s.world.Story, story)
 	}
 	if k.Items, err = s.plane.Items(); err != nil {
 		return
@@ -495,7 +587,7 @@ func (s *Server) doDungeon(a *acting, in json.RawMessage) (any, error) {
 			return nil, fail("you are in the arena")
 		}
 		if a.save.Inside != nil {
-			a.save.Leave()
+			a.save.Leave(k)
 		}
 		turn.Left = true
 	default:
@@ -504,14 +596,19 @@ func (s *Server) doDungeon(a *acting, in json.RawMessage) (any, error) {
 	if err != nil {
 		return nil, userError{err}
 	}
-	out := map[string]any{"turn": turn, "pace": a.save.Pace(k), "sight": a.save.Sight(k), "knacks": a.save.Knacks(k), "speed": adventure.Speed}
-	if a.save.Inside != nil {
-		c, err := a.save.Scene(s.world, a.world, k, all || turn.Floor)
-		if err != nil {
-			return nil, err
-		}
-		out["scene"] = c
+	a.save.Present(k, cardInfo{s}, turn)
+	if a.save.Inside == nil {
+		return s.told(a, turn), nil
 	}
+	if turn.Fight == 0 {
+		turn.Fight = a.save.Inside.Fight
+	}
+	out := map[string]any{"turn": turn, "quests": a.save.Log(k), "pace": a.save.Pace(k), "sight": a.save.Sight(k), "knacks": a.save.Knacks(k), "speed": adventure.Speed}
+	c, err := a.save.Scene(s.world, a.world, k, all || turn.Floor)
+	if err != nil {
+		return nil, err
+	}
+	out["scene"] = c
 	return out, nil
 }
 

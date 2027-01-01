@@ -118,7 +118,7 @@ func TestRealSaves(t *testing.T) {
 			have[l.Name] += l.N
 			n += l.N
 		}
-		t.Logf("%s: %q, %s (%s, race %d), %d gold, %d shards, %d of %d life, %d cards, %d quests, deck %d", filepath.Base(f), s.Title, s.Name, s.Mode, s.Race, s.Gold, s.Shards, s.Life, s.Max, n, s.Quests, s.Deck)
+		t.Logf("%s: %q, %s (%s, race %d), %d gold, %d shards, %d of %d life, %d cards, %d quests, deck %d", filepath.Base(f), s.Title, s.Name, s.Mode, s.Race, s.Gold, s.Shards, s.Life, s.Max, n, len(s.Tasks), s.Deck)
 		if n < 40 || s.Name == "" || s.Max == 0 {
 			t.Errorf("%s says too little: %+v", f, s.Cards)
 		}

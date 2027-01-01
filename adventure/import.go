@@ -65,7 +65,7 @@ func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[s
 	if f.Race >= 0 && f.Race < len(heroes) {
 		s.Hero = heroes[f.Race].Sheet(f.Female) // dragons and Phyrexians too, which a new adventure does not offer
 	}
-	r := &Brought{Name: f.Name, Hero: s.Hero, Gold: s.Gold, Shards: s.Shards, Life: s.Max, Decks: []BroughtDeck{}, Items: len(f.Items), Quests: f.Quests}
+	r := &Brought{Name: f.Name, Hero: s.Hero, Gold: s.Gold, Shards: s.Shards, Life: s.Max, Decks: []BroughtDeck{}, Items: len(f.Items), Quests: len(f.Tasks)}
 	for _, p := range w.Places {
 		if s.Own && !p.Hidden {
 			r.Places++
@@ -115,7 +115,8 @@ func Bring(d *Data, seed uint64, f *forge.Save, heroes []forge.Hero, kinds map[s
 		s.Decks = []Deck{{Name: "First deck", Deck: []string{}}}
 	}
 	s.Deck = slices.Clone(s.Decks[s.Pick].Deck)
-	s.populate(d, w, rand.New(rand.NewPCG(seed, 2)))
+	s.Flags = f.Flags
+	s.populate(d, w, nil, rand.New(rand.NewPCG(seed, 2)))
 	return s, w, r
 }
 

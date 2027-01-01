@@ -71,6 +71,7 @@ type ItemData struct {
 	CommandOnUse                string // for Forge's console, such as "heal percent 0.5"
 	ShardsNeeded                int
 	Effect                      *Effect
+	DialogOnUse                 *Dialog
 }
 
 // Effect is what an item, a blessing or a place does to a duel and on the way there.

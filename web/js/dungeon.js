@@ -2,12 +2,13 @@
 // and the server decides what comes of walking into something.
 import { h, api, guard, toast, calm } from './util.js';
 import { deckButton, guise, loadArt, loadTiles, image, figure, mix, spoils, DYE } from './map.js';
+import { talk, tracker } from './quests.js';
 import { T, ground, over, route } from './way.js';
 
-const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔' };
+const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔', quest: '!' };
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
-export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems, onMenu }) {
+export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems, onQuests, onMenu }) {
   const [art] = await Promise.all([loadTiles(), loadArt()]);
   const first = await api('adventure/dungeon', { do: 'look' });
   let save = first.save, info = first.out, floor, solid, picture, small, things = new Map();
@@ -21,11 +22,11 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   const life = h('b'), gold = h('b'), shards = h('b'), knacks = h('div.knacks');
   const inn = h('button', { type: 'button', hidden: true, onclick: () => { const t = [...things.values()].find(t => t.kind === 'inn'); if (t) away(() => onPlace(t.id)); } }, 'Inn');
   const speech = h('div.speech', { hidden: true, role: 'dialog', 'aria-label': 'Conversation' });
-  const name = h('div.floorname', { role: 'status' });
+  const name = h('div.floorname', { role: 'status' }), now = tracker(() => away(onQuests));
   root.replaceChildren(h('div.over.under', null, canvas,
     h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards),
-      deckButton(save, () => away(() => onDeck(floor.town))), h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'), inn,
-      h('button', { type: 'button', title: 'Go back to the world map', onclick: () => leave() }, 'Leave'), h('button', { type: 'button', onclick: () => away(onMenu) }, 'Menu')),
+      deckButton(save, () => away(() => onDeck(floor.town))), h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => away(onQuests) }, 'Quests'), inn,
+      h('button', { type: 'button', title: 'Go back to the world map', onclick: () => leave() }, 'Leave'), h('button', { type: 'button', onclick: () => away(onMenu) }, 'Menu'), now),
     mini, name, knacks, speech));
   const c = canvas.getContext('2d'), m = mini.getContext('2d');
 
@@ -102,6 +103,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     save = s; info = { ...info, ...out };
     life.textContent = `${s.life}/${s.max}`; gold.textContent = s.gold; shards.textContent = s.shards || 0;
     knacks.replaceChildren(...(info.knacks || []).map((k, i) => h('button', { type: 'button', title: k.text, disabled: k.shards > (s.shards || 0), onclick: () => use(k) }, `${k.name} · ${k.shards} (${i + 1})`)));
+    if (out.quests) now.show(out.quests);
     if (!out.scene) return;
     if (out.scene.layers || !floor) { build(out.scene); place = true; }
     people(out.scene);
@@ -121,8 +123,6 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   async function came({ save: s, out }) {
     take(out, s);
     const t = out.turn || {};
-    if (t.left) { away(onWorld); return; }
-    if (t.open) { away(() => onPlace(t.open)); return; }
     if (out.scene?.talk && back) { // nobody walks through what stops them, not even by loading the page again
       [hero.x, hero.y] = back; way = [];
       call({ do: 'walk' }).catch(() => {});
@@ -130,9 +130,11 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     if (t.text) toast(t.text);
     if (t.reward) {
       const r = t.reward;
-      if (r.cards || r.items) await spoils(r, 'You find something');
-      else if (r.gold || r.shards || r.life) toast('You find ' + new Intl.ListFormat('en').format([r.gold && `${r.gold} gold`, r.shards && `${r.shards} mana shard${r.shards > 1 ? 's' : ''}`, r.life && `${r.life} more life for good`].filter(Boolean)));
+      if (r.cards || r.items) await spoils(r, 'You get something');
+      else if (r.gold || r.shards || r.life) toast('You get ' + new Intl.ListFormat('en').format([r.gold && `${r.gold} gold`, r.shards && `${r.shards} mana shard${r.shards > 1 ? 's' : ''}`, r.life && `${r.life} more life for good`].filter(Boolean)));
     }
+    if (t.left || !s.inside) { away(onWorld); return; }
+    if (t.open) { away(() => onPlace(t.open)); return; }
     if (t.fight) await fight(t.fight);
   }
 
@@ -157,12 +159,8 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   const leave = () => act({ do: 'leave' });
 
   function say(t) {
-    speech.hidden = !t;
-    if (!t) return;
-    held.clear(); way = [];
-    speech.replaceChildren(...(t.who ? [h('h2', null, t.who)] : []), h('p', null, t.text),
-      h('div.buttons', null, ...t.options.map((o, i) => h('button' + (i ? '' : '.main'), { type: 'button', disabled: !!o.off, onclick: () => act({ do: 'answer', answer: o.n }) }, o.text || 'Continue'))));
-    speech.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
+    if (t) { held.clear(); way = []; }
+    talk(speech, t, answer => act({ do: 'answer', answer }));
   }
 
   const use = guard(async k => {

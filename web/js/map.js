@@ -1,6 +1,7 @@
 // The overworld: a canvas that scrolls over the generated map. The browser moves
 // the hero and the enemies; the server is told where the hero got to and decides
 // which enemies exist, what a duel is against, and what it pays.
+import { talk, tracker } from './quests.js';
 import { h, api, guard, toast, dialog, calm } from './util.js';
 
 let sheets = null; // the pictures that cmd/sprites has put there, if any
@@ -67,7 +68,7 @@ export function deckButton(save, onclick) {
   return h('button.deckname' + (short ? '.short' : ''), { type: 'button', title: `Your decks. You play with ${deckName(save)}`, 'aria-label': `Decks. In use: ${deckName(save)}, ${n} cards`, onclick }, 'Deck', h('small', null, short ? `${deckName(save)} (${n} of 40)` : deckName(save)));
 }
 
-export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMenu }) {
+export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onQuests, onMenu }) {
   const [art] = await Promise.all([loadTiles(), loadArt()]);
   const world = await api('adventure');
   const T = world.tile, N = world.size;
@@ -84,18 +85,19 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
   const knacks = h('div.knacks', null, ...(world.knacks || []).map((k, i) => h('button', { type: 'button', title: k.text, onclick: () => use(k) }, `${k.name} · ${k.shards} (${i + 1})`)));
   const magic = {}; // when what was used wears off
   const under = kind => (magic[kind] || 0) > performance.now();
+  const speech = h('div.speech', { hidden: true, role: 'dialog', 'aria-label': 'Conversation' }), task = tracker(() => leave(onQuests));
   const enter = h('button.main.enter', { type: 'button', hidden: true, onclick: () => visit() });
   root.replaceChildren(h('div.over', null, canvas,
     h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards), h('span.stat', null, 'Wins ', wins),
-      deckButton(save, () => leave(onDeck)), h('button', { type: 'button', onclick: () => leave(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu')),
-    mini, knacks, enter));
+      deckButton(save, () => leave(onDeck)), h('button', { type: 'button', onclick: () => leave(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => leave(onQuests) }, 'Quests'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu'), task),
+    mini, knacks, enter, speech));
   const c = canvas.getContext('2d');
   // A tile is the number of its land, with marks if the world is from Forge; see adventure/forge/world.go.
   const LAND = 7, ROAD = 8, SOLID = 16;
   const raw = (x, y) => x < 0 || y < 0 || x >= N || y >= N ? 0 : tiles[y * N + x];
   const at = (x, y) => raw(x, y) & LAND;
   const walk = (x, y) => { const t = raw(Math.floor(x / T), Math.floor(y / T)); return (t & LAND) !== 0 && !(t & SOLID); };
-  const shown = world.places.filter(p => !p.hidden);
+  let shown = world.places.filter(p => !p.hidden), quests = [], wanted = new Set(), target = null;
 
   // The land never changes, so it is painted once in blocks as they come into view.
   const BLOCK = 16, blocks = new Map();
@@ -202,12 +204,29 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     // A mark over enemies that have seen the hero.
     c.font = 'bold 9px ui-monospace, monospace'; c.textAlign = 'center';
     for (const r of roam.values()) if (r.chase) { c.fillStyle = '#16242b'; c.fillRect(r.x - 3, r.y - 27, 6, 10); c.fillStyle = '#ffd75e'; c.fillText('!', r.x, r.y - 19); }
+    // A star over those that a quest is after, and an arrow to where the followed one leads.
+    for (const r of roam.values()) if ((r.quest || wanted.has(r.enemy)) && !r.chase) star(r.x, r.y - 23, 4.5);
+    if (target) {
+      const [x, y] = spot(target), dx = x - hero.x, dy = y - hero.y, far = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+      if (Math.abs(dx) < vw / 2 - 12 && Math.abs(dy) < vh / 2 - 30) star(x, y - 42 + (calm() ? 0 : Math.sin(time / 250) * 2), 6);
+      else {
+        const k = Math.min((vw / 2 - 12) / Math.abs(dx || 1), (vh / 2 - 12) / Math.abs(dy || 1), 46 / far);
+        c.save(); c.translate(hero.x + dx * k, hero.y - 6 + dy * k); c.rotate(a);
+        c.fillStyle = '#ffd75e'; c.strokeStyle = '#16242b'; c.lineWidth = 1; c.beginPath(); c.moveTo(8, 0); c.lineTo(-5, 6); c.lineTo(-2, 0); c.lineTo(-5, -6); c.closePath(); c.fill(); c.stroke(); c.restore();
+      }
+    }
     // With the right amulet, what each enemy plays.
     if (world.sight) for (const r of roam.values()) [...(r.color || 'C')].forEach((l, i, a) => {
       c.fillStyle = DYE[l] || '#b9b4ad'; c.strokeStyle = '#16242b'; c.lineWidth = 0.6;
       c.beginPath(); c.arc(r.x + (i - (a.length - 1) / 2) * 5, r.y + 7, 2, 0, 7); c.fill(); c.stroke();
     });
     map(time);
+  }
+
+  function star(x, y, size) {
+    c.beginPath();
+    for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? size * 0.45 : size; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+    c.closePath(); c.fillStyle = '#ffd75e'; c.strokeStyle = '#16242b'; c.lineWidth = 1; c.fill(); c.stroke();
   }
 
   function place(p, x, y) {
@@ -234,6 +253,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     }
     m.drawImage(land, 0, 0);
     const k = N / 160;
+    if (target) { m.fillStyle = '#ff5dd2'; m.fillRect(target.x - 4 * k, target.y - 4 * k, 8 * k, 8 * k); }
     if (Math.floor(time / 300) % 3) { m.fillStyle = '#ffd75e'; m.fillRect(hero.x / T - 3 * k, hero.y / T - 3 * k, 6 * k, 6 * k); }
   }
 
@@ -260,7 +280,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     }
     for (const r of roam.values()) {
       const ex = hero.x - r.x, ey = hero.y - r.y, e = Math.hypot(ex, ey);
-      r.chase = e < 6.5 * T && time > r.awake && !under('hide');
+      r.chase = (r.quest || e < 6.5 * T) && time > r.awake && !under('hide');
       if (time > r.turn) { const a = Math.random() * 7; r.turn = time + 900 + Math.random() * 2200; r.vx = Math.random() < 0.4 ? 0 : Math.cos(a); r.vy = r.vx ? Math.sin(a) : 0; }
       const [vx, vy, v] = r.chase ? [ex / e, ey / e, r.speed * 1.25] : [r.vx, r.vy, r.speed * 0.5];
       r.moving = !!(vx || vy) && step(r, vx * v * dt, vy * v * dt, r.fly);
@@ -275,6 +295,45 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     }
   }
 
+  /** The quests underway: whom they are after, and where the one that is followed leads. */
+  function learn(q) {
+    quests = q || [];
+    wanted = new Set(quests.flatMap(q => q.foes || []));
+    task.show(quests);
+  }
+  /** The closest place that the followed quest leads to. */
+  function aim() {
+    const go = new Set(quests.find(q => q.track)?.places || []);
+    target = null;
+    let best = Infinity;
+    if (go.size) for (const p of world.places) if (go.has(p.id) && !p.hidden) { const [x, y] = spot(p), e = Math.hypot(x - hero.x, y - hero.y); if (e < best) { best = e; target = p; } }
+  }
+
+  /** What quests have to say about what just happened. */
+  async function heard(s, out) {
+    if (out?.hidden) {
+      const off = new Set(out.hidden);
+      for (const p of world.places) p.hidden = off.has(p.id);
+      shown = world.places.filter(p => !p.hidden); land = null;
+    }
+    if (out?.quests) learn(out.quests);
+    if (s.inside) { leave(onDungeon); return; }
+    if (Math.hypot(s.x - hero.x, s.y - hero.y) > 3 * T) { hero.x = s.x; hero.y = s.y; goal = null; }
+    take(s);
+    const t = out?.turn || {}, r = t.reward;
+    if (out?.talk) { held.clear(); goal = null; }
+    talk(speech, out?.talk, answer);
+    if (t.text) toast(t.text);
+    if (r?.cards || r?.items) await spoils(r, 'You get something');
+    else if (r && (r.gold || r.shards || r.life)) toast('You get ' + new Intl.ListFormat('en').format([r.gold && `${r.gold} gold`, r.shards && `${r.shards} mana shard${r.shards > 1 ? 's' : ''}`, r.life && `${r.life} more life for good`].filter(Boolean)));
+  }
+  const ask = guard(async body => {
+    if (busy || stopped) return;
+    busy = true;
+    try { const { save: s, out } = await api('adventure/dungeon', { x: hero.x, y: hero.y, ...body }); await heard(s, out); } finally { busy = false; }
+  });
+  const answer = n => ask({ do: 'answer', answer: n });
+
   function take(s) {
     save = s;
     life.textContent = `${s.life}/${s.max}`; gold.textContent = s.gold; shards.textContent = s.shards || 0;
@@ -284,7 +343,24 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     for (const r of s.roam || []) roam.set(r.id, old.get(r.id) || { ...r, turn: 0, awake: now + 1500, vx: 0, vy: 0 });
   }
 
-  const report = guard(async () => { if (!busy && !stopped) take((await api('adventure/move', { x: hero.x, y: hero.y })).save); });
+  /** Tells the server where the hero is. The reply is only who came and who went, unless a quest has something to say. */
+  let told = '', lost = true;
+  async function walked() {
+    const all = lost;
+    told = hero.x + ' ' + hero.y; lost = true;
+    const r = await api('adventure/move', { x: +hero.x.toFixed(1), y: +hero.y.toFixed(1), ...(all && { all }) });
+    lost = false;
+    if (r.save) return r;
+    if (!r.came && !r.gone) return { save };
+    return { save: { ...save, roam: (save.roam || []).filter(x => !r.gone?.includes(x.id)).concat(r.came || []) } };
+  }
+  const report = guard(async () => {
+    if (busy || stopped || !speech.hidden) return;
+    const { save: s, out } = await walked();
+    if (stopped) return;
+    if (out) await heard(s, out); else take(s);
+    aim();
+  });
 
   const fight = guard(async (id, foe) => {
     busy = true;
@@ -326,11 +402,11 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
   }
 
   const visit = guard(async () => {
-    if (!near || busy || enter.hidden) return;
+    if (!near || busy || enter.hidden || !speech.hidden) return;
     busy = true;
     try {
-      const s = (await api('adventure/move', { x: hero.x, y: hero.y })).save;
-      take(s);
+      const { save: s, out } = await walked();
+      if (out) { await heard(s, out); if (out.talk) return; } // first hear them out
       await api('adventure/dungeon', { do: 'enter' });
       leave(onDungeon);
     } finally { busy = false; }
@@ -338,7 +414,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
 
   const KEY = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down' };
   const down = e => {
-    if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey) return;
+    if (!speech.hidden || document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey) return;
     const k = KEY[e.key] || KEY[e.key.toLowerCase()];
     if (k) { held.add(k); e.preventDefault(); } else if (e.key.toLowerCase() === 'e') visit();
     else if (world.knacks?.[+e.key - 1]) use(world.knacks[+e.key - 1]);
@@ -350,8 +426,8 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     const zoom = Math.max(2, Math.round(Math.min(r.width, r.height) / 280));
     goal = { x: hero.x + (e.clientX - r.left - r.width / 2) / zoom, y: hero.y + (e.clientY - r.top - r.height / 2) / zoom };
   };
-  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); point(e); });
-  canvas.addEventListener('pointermove', e => { if (e.buttons) point(e); });
+  canvas.addEventListener('pointerdown', e => { if (!speech.hidden) return; canvas.setPointerCapture(e.pointerId); point(e); });
+  canvas.addEventListener('pointermove', e => { if (e.buttons && speech.hidden) point(e); });
   addEventListener('keydown', down); addEventListener('keyup', up); addEventListener('blur', blur);
 
   let last = performance.now(), sent = last;
@@ -359,9 +435,9 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
     if (stopped) return;
     const dt = Math.min((time - last) / 1000, 0.1);
     last = time;
-    if (!busy && !document.querySelector('dialog[open]')) {
+    if (!busy && speech.hidden && !document.querySelector('dialog[open]')) {
       update(dt, time);
-      if (time - sent > 1000) { sent = time; report(); }
+      if (time - sent > 1000 && told !== hero.x + ' ' + hero.y) { sent = time; report(); }
     }
     draw(time);
     requestAnimationFrame(frame);
@@ -374,7 +450,9 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
 
   take(save);
   requestAnimationFrame(frame);
-  if (save.reward) spoils(save.reward).then(() => api('adventure/seen', {})).catch(() => {});
+  learn(world.quests); aim();
+  const begin = () => { if (save.says?.length) ask({ do: 'look' }); };
+  if (save.reward) spoils(save.reward).then(() => api('adventure/seen', {})).then(begin).catch(() => {}); else begin();
 
   return stop;
 }

@@ -286,14 +286,18 @@ func (s *Save) Restock(t *forge.Thing, x Trade) error {
 
 const InnPrice = 15
 
+// room is what a night here costs.
+func (s *Save) room() int { return int(math.Round(InnPrice * s.standing())) }
+
 func (s *Save) Rest() error {
 	if s.Life >= s.Max {
 		return errors.New("you are already well rested")
 	}
-	if s.Gold < InnPrice {
+	price := s.room()
+	if s.Gold < price {
 		return errors.New("you cannot afford a room")
 	}
-	s.Gold -= InnPrice
+	s.Gold -= price
 	s.Life = s.Max
 	return nil
 }
@@ -471,6 +475,7 @@ func (s *Save) round(d *Data, k *Kit, cards Cards, won bool, r *Reward) {
 			return
 		}
 		r.Arena = "won"
+		defer s.happen(k, event{kind: "arena", won: true})
 	} else {
 		r.Arena = "lost"
 	}
@@ -524,7 +529,7 @@ func (s *Save) Stall(d *Data, w *World, k *Kit, cards Cards, f *forge.Floor, t *
 			}
 		}
 	case "inn":
-		out.Price = InnPrice
+		out.Price = s.room()
 	case "shardtrader":
 		out.Trade = []int{TradeShards, TradeCost, TradePays}
 	case "spellsmith":

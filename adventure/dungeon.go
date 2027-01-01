@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"encoding/binary"
 	"errors"
+	"fmt"
 	"math"
 	"math/rand/v2"
 	"slices"
@@ -29,9 +30,15 @@ type Inside struct {
 
 // Talk is a place in a dialog.
 type Talk struct {
-	Thing  int   `json:"thing"`
+	Thing  int   `json:"thing,omitempty"`
 	Defeat bool  `json:"defeat,omitempty"` // it is what comes after a duel
 	At     []int `json:"at"`               // the dialog, and then the answers given
+	// Of what waits in Save.Says: a part of a quest, or of one of its stages, or an item.
+	Quest int    `json:"quest,omitempty"`
+	Part  string `json:"part,omitempty"`
+	Stage int    `json:"stage,omitempty"` // -1 is the quest itself
+	Item  string `json:"item,omitempty"`
+	Open  bool   `json:"open,omitempty"` // it was begun
 }
 
 // Done is what a player has done on a floor for good.
@@ -96,7 +103,7 @@ func (s *Save) Enter(w *World, k *Kit) error {
 	if s.Inside != nil {
 		return nil
 	}
-	p := s.here(w)
+	p := s.here(w, k)
 	if p == nil {
 		return errors.New("there is no way in here")
 	}
@@ -104,12 +111,13 @@ func (s *Save) Enter(w *World, k *Kit) error {
 	if !ok {
 		return errors.New("nobody knows the way in")
 	}
-	s.Inside = &Inside{Place: p.ID}
+	s.Inside, s.Last = &Inside{Place: p.ID}, p.ID+1
 	if err := s.arrive(k, x.Map, "", 0); err != nil {
 		s.Inside = nil
 		return err
 	}
 	s.Magic = nil
+	s.happen(k, event{kind: "enter"})
 	return nil
 }
 
@@ -246,7 +254,7 @@ func (s *Save) Touch(k *Kit, cards Cards, id int) (*Turn, error) {
 	if s.Inside.Bout != nil {
 		return nil, errBout
 	}
-	if s.Inside.Talk != nil {
+	if s.Inside.Talk != nil || len(s.Says) > 0 {
 		return out, nil
 	}
 	s.Inside.Fight = 0 // one that never came about
@@ -267,7 +275,7 @@ func (s *Save) Touch(k *Kit, cards Cards, id int) (*Turn, error) {
 		switch {
 		case t.NoExit || t.Kind == "portal" && s.asleep(t):
 		case t.To == "":
-			s.Leave()
+			s.Leave(k)
 			out.Left = true
 		default:
 			if err := s.arrive(k, t.To, s.Inside.Map, t.Target); err != nil {
@@ -276,10 +284,12 @@ func (s *Save) Touch(k *Kit, cards Cards, id int) (*Turn, error) {
 			out.Floor = true
 		}
 	case "exit":
-		s.Leave()
+		s.Leave(k)
 		out.Left = true
 	case "shop", "Rotating", "inn", "spellsmith", "shardtrader", "arena":
 		out.Open = id
+	case "quest":
+		s.ask(k, t, time.Now())
 	case "reward":
 		s.done().Gone = append(s.done().Gone, id)
 		out.Reward = &Reward{Won: true}
@@ -299,11 +309,15 @@ func (s *Save) Touch(k *Kit, cards Cards, id int) (*Turn, error) {
 	if s.Inside != nil {
 		out.Fight = s.Inside.Fight
 	}
+	s.settle(k)
 	return out, nil
 }
 
 // Leave goes back to the world.
-func (s *Save) Leave() { s.Inside, s.Moved = nil, time.Now() }
+func (s *Save) Leave(k *Kit) {
+	s.happen(k, event{kind: "leave"})
+	s.Inside, s.Moved = nil, time.Now()
+}
 
 func (t *Talk) of(x *forge.Thing) []forge.Dialog {
 	if t.Defeat {
@@ -339,12 +353,29 @@ func (s *Save) show(k *Kit, cards Cards, f *forge.Floor, t *forge.Thing, d *forg
 
 // line finds where a talk is.
 func (s *Save) line(k *Kit) (f *forge.Floor, t *forge.Thing, d *forge.Dialog) {
-	if s.Inside == nil || s.Inside.Talk == nil {
-		return
+	if s.Inside != nil {
+		var err error
+		if f, err = k.Floor(s.Inside.Map); err != nil {
+			return nil, nil, nil
+		}
 	}
-	f, err := k.Floor(s.Inside.Map)
-	if err != nil {
-		return nil, nil, nil
+	at := func(l []forge.Dialog, way []int) *forge.Dialog {
+		var d *forge.Dialog
+		for _, n := range way {
+			if n < 0 || n >= len(l) {
+				return nil
+			}
+			d, l = &l[n], l[n].Options
+		}
+		return d
+	}
+	if s.Inside == nil || s.Inside.Talk == nil {
+		if len(s.Says) > 0 && s.Says[0].Open {
+			if r := s.root(k, s.Says[0]); r != nil {
+				d = at([]forge.Dialog{*r}, s.Says[0].At)
+			}
+		}
+		return f, nil, d
 	}
 	// What has just gone may still be saying something.
 	i := slices.IndexFunc(f.Things, func(t *forge.Thing) bool { return t.ID == s.Inside.Talk.Thing })
@@ -352,14 +383,7 @@ func (s *Save) line(k *Kit) (f *forge.Floor, t *forge.Thing, d *forge.Dialog) {
 		return nil, nil, nil
 	}
 	t = f.Things[i]
-	l := s.Inside.Talk.of(t)
-	for _, n := range s.Inside.Talk.At {
-		if n < 0 || n >= len(l) {
-			return nil, nil, nil
-		}
-		d, l = &l[n], l[n].Options
-	}
-	return f, t, d
+	return f, t, at(s.Inside.Talk.of(t), s.Inside.Talk.At)
 }
 
 // Answer gives one of the answers of the dialog that is shown, or with -1 ends one that has none.
@@ -367,24 +391,46 @@ func (s *Save) Answer(k *Kit, cards Cards, n int) (*Turn, error) {
 	out := &Turn{}
 	f, t, d := s.line(k)
 	if d == nil {
-		if s.Inside != nil {
-			s.Inside.Talk = nil
-		}
+		s.end()
 		return out, nil
 	}
 	if n == -1 && len(s.answers(f, d)) == 0 {
-		s.Inside.Talk = nil
+		s.end()
 		return out, nil
 	}
 	if n < 0 || n >= len(d.Options) || d.Options[n].IsDisabled || !s.holds(f, d.Options[n].Condition) {
 		return nil, errors.New("that is no answer")
 	}
-	s.Inside.Fight = 0
-	at := *s.Inside.Talk
-	at.At = append(slices.Clone(at.At), n)
-	s.show(k, cards, f, t, &d.Options[n], at, out)
-	out.Fight = s.Inside.Fight
+	if s.Inside != nil {
+		s.Inside.Fight = 0
+	}
+	if t != nil {
+		at := *s.Inside.Talk
+		at.At = append(slices.Clone(at.At), n)
+		s.show(k, cards, f, t, &d.Options[n], at, out)
+	} else {
+		say := s.Says[0]
+		for i := range d.Options[n].Action {
+			s.act(k, cards, f, nil, &d.Options[n].Action[i], out)
+		}
+		if say.At = append(say.At, n); d.Options[n].Text == "" {
+			s.hush()
+		}
+	}
+	if s.Inside != nil {
+		out.Fight = s.Inside.Fight
+	}
+	s.settle(k)
 	return out, nil
+}
+
+// end stops the talk that is on.
+func (s *Save) end() {
+	if s.Inside != nil && s.Inside.Talk != nil {
+		s.Inside.Talk = nil
+	} else {
+		s.hush()
+	}
 }
 
 func (s *Save) answers(f *forge.Floor, d *forge.Dialog) (out []Option) {
@@ -398,7 +444,7 @@ func (s *Save) answers(f *forge.Floor, d *forge.Dialog) (out []Option) {
 
 // say fills in what Forge leaves open in its texts.
 func (s *Save) say(t string) string {
-	return strings.TrimSpace(strings.NewReplacer("{var=player_name}", cmp.Or(s.Name, "traveler"), "{var=player_race}", "stranger").Replace(t))
+	return strings.TrimSpace(strings.NewReplacer("{var=player_name}", cmp.Or(s.Name, "traveler"), "{var=player_race}", s.people()).Replace(t))
 }
 
 func compare(a int, op string, b int) bool {
@@ -431,22 +477,28 @@ func (s *Save) holds(f *forge.Floor, l []forge.Condition) bool {
 			n, ok := in[q.Key]
 			return ok && compare(n, q.Op, q.Val) != c.Not
 		}
-		_, map_ := s.done().Flags[c.CheckMapFlag]
+		var here map[string]int
+		if s.Inside != nil {
+			here = s.done().Flags
+		}
+		_, map_ := here[c.CheckMapFlag]
 		_, quest := s.Flags[c.CheckQuestFlag]
 		if !(test(c.Item != "", s.has(c.Item)) && test(c.HasGold != 0, s.Gold >= c.HasGold) && test(c.HasShards != 0, s.Shards >= c.HasShards) &&
 			test(c.HasLife != 0, s.Life > c.HasLife) && test(c.HasBlessing != "", s.Blessing != nil && s.Blessing.Name == c.HasBlessing) &&
-			test(c.ActorID != 0, s.thing(f, c.ActorID) != nil) && test(c.CheckMapFlag != "", map_) &&
+			test(c.ActorID != 0, f != nil && s.thing(f, c.ActorID) != nil) && test(c.CheckMapFlag != "", map_) &&
 			test(c.CheckQuestFlag+c.CheckCharacterFlag != "", quest) && test(c.ColorIdentity != "", true) &&
-			flag(c.GetMapFlag, s.done().Flags) && flag(c.GetQuestFlag, s.Flags) && flag(c.GetCharacterFlag, s.Flags)) {
+			(c.HasMapReputation == nil || s.Fame[s.last()] > *c.HasMapReputation != c.Not) &&
+			flag(c.GetMapFlag, here) && flag(c.GetQuestFlag, s.Flags) && flag(c.GetCharacterFlag, s.Flags)) {
 			return false
 		}
 	}
 	return true
 }
 
+// act does what a dialog says. t is whose it is, or nil if it is about a quest or an item.
 func (s *Save) act(k *Kit, cards Cards, f *forge.Floor, t *forge.Thing, a *forge.Action, out *Turn) {
 	own := func(id int) int {
-		if id < 0 {
+		if id < 0 && t != nil {
 			return t.ID
 		}
 		return id
@@ -475,17 +527,17 @@ func (s *Save) act(k *Kit, cards Cards, f *forge.Floor, t *forge.Thing, a *forge
 	if l := a.GrantRewardsChoice; len(l) > 0 {
 		gain(l[:1])
 	}
-	if id := own(a.DeleteMapObject); a.DeleteMapObject != 0 && !slices.Contains(s.done().Gone, id) {
+	if id := own(a.DeleteMapObject); s.Inside != nil && a.DeleteMapObject != 0 && !slices.Contains(s.done().Gone, id) {
 		s.done().Gone = append(s.done().Gone, id)
 	}
-	if id := own(a.ActivateMapObject); a.ActivateMapObject != 0 {
+	if id := own(a.ActivateMapObject); s.Inside != nil && a.ActivateMapObject != 0 {
 		if i := slices.Index(s.Inside.Awake, id); i < 0 {
 			s.Inside.Awake = append(s.Inside.Awake, id)
 		} else if x := s.thing(f, id); x != nil && x.Kind == "portal" { // the same again closes it
 			s.Inside.Awake = slices.Delete(s.Inside.Awake, i, i+1)
 		}
 	}
-	if a.BattleWithActorID != 0 {
+	if s.Inside != nil && a.BattleWithActorID != 0 {
 		if x := s.thing(f, own(a.BattleWithActorID)); x != nil && x.Kind == "enemy" {
 			s.Inside.Fight = x.ID
 		}
@@ -493,20 +545,38 @@ func (s *Save) act(k *Kit, cards Cards, f *forge.Floor, t *forge.Thing, a *forge
 	if a.GiveBlessing != nil {
 		s.Blessing = a.GiveBlessing
 	}
-	set := func(in *map[string]int, q *forge.Flag, more string) {
+	set := func(in *map[string]int, q *forge.Flag, more string, zero bool) {
 		if *in == nil {
 			*in = map[string]int{}
 		}
 		if q != nil && q.Key != "" {
-			(*in)[q.Key] = q.Val
+			if (*in)[q.Key] = q.Val; q.Val == 0 && !zero {
+				delete(*in, q.Key)
+			}
 		}
 		if more != "" {
 			(*in)[more]++
 		}
 	}
-	set(&s.done().Flags, a.SetMapFlag, a.AdvanceMapFlag)
-	set(&s.Flags, a.SetQuestFlag, a.AdvanceQuestFlag)
-	set(&s.Flags, a.SetCharacterFlag, a.AdvanceCharacterFlag)
+	if s.Inside != nil {
+		set(&s.done().Flags, a.SetMapFlag, a.AdvanceMapFlag, true)
+	}
+	set(&s.Flags, a.SetQuestFlag, a.AdvanceQuestFlag, false)
+	set(&s.Flags, a.SetCharacterFlag, a.AdvanceCharacterFlag, false)
+	var q *Quest // whose words these are
+	if t == nil && len(s.Says) > 0 {
+		q = s.quest(s.Says[0].Quest)
+	}
+	if a.AddMapReputation != 0 {
+		s.gainFame(k, q, a.POIReference, a.AddMapReputation)
+	}
+	if id, _ := strconv.Atoi(strings.Trim(fmt.Sprint(a.IssueQuest), " ")); id > 0 {
+		if q != nil && q.State == offered && q.ID == id {
+			s.accept(k, q)
+		} else {
+			s.Give(k, id)
+		}
+	}
 }
 
 // pool is every card that a reward can be.
@@ -654,6 +724,11 @@ func (s *Save) beat(d *Data, k *Kit, cards Cards, foe *Foe, r *Reward) {
 		return
 	}
 	s.grant(k, cards, t.Reward, r)
+	defer func() {
+		s.happen(k, event{kind: "duel", won: true, enemy: t.Enemy, clear: !slices.ContainsFunc(f.Things, func(x *forge.Thing) bool {
+			return x.Kind == "enemy" && x.ID != t.ID && x.Defeat == nil && !x.Optional && s.there(x)
+		})})
+	}()
 	if t.Defeat != nil { // that decides what becomes of them
 		out := &Turn{Reward: r}
 		s.talk(k, cards, t, true, out)
@@ -752,6 +827,7 @@ func (s *Save) Scene(d *Data, w *World, k *Kit, all bool) (*Scene, error) {
 		}
 	}
 	trades := s.Trades(k, f)
+	c.Talk = s.Speech(d, w, k)
 	for _, t := range f.Things {
 		if !s.there(t) {
 			continue
@@ -785,6 +861,8 @@ func (s *Save) Scene(d *Data, w *World, k *Kit, all bool) (*Scene, error) {
 				continue
 			}
 			a.Kind, a.Name = "shop", x.Shop.Title()
+		case "quest":
+			a.Name = "Quests"
 		case "arena", "inn", "spellsmith", "shardtrader":
 			a.Name, a.Still = services[t.Kind], t.Kind == "arena" && t.Arena == nil
 		case "dialog":
@@ -792,17 +870,35 @@ func (s *Save) Scene(d *Data, w *World, k *Kit, all bool) (*Scene, error) {
 		}
 		c.Things = append(c.Things, a)
 	}
-	if f, t, l := s.line(k); l != nil {
-		c.Talk = &Speech{Text: s.say(l.Text), Options: s.answers(f, l)}
-		if t.Kind == "enemy" && !t.Hidden {
-			_, e := s.folk(d, w, t)
-			c.Talk.Who = e.Name
+	return c, nil
+}
+
+// Speech is what somebody says to the player now, or nil.
+func (s *Save) Speech(d *Data, w *World, k *Kit) *Speech {
+	f, t, l := s.line(k)
+	if l == nil {
+		return nil
+	}
+	out := &Speech{Text: s.say(l.Text), Options: s.answers(f, l)}
+	if t != nil && t.Kind == "enemy" && !t.Hidden {
+		_, e := s.folk(d, w, t)
+		out.Who = e.Name
+	}
+	if t == nil {
+		q := s.quest(s.Says[0].Quest)
+		out.Text = s.fill(k, q, out.Text)
+		for i := range out.Options {
+			out.Options[i].Text = s.fill(k, q, out.Options[i].Text)
 		}
-		if len(c.Talk.Options) == 0 {
-			c.Talk.Options = []Option{{N: -1, Text: "Continue"}}
+		out.Who = s.Says[0].Item
+		if q != nil && k.Quests[q.ID] != nil && s.Says[0].Part != "busy" {
+			out.Who = s.fill(k, q, k.Quests[q.ID].Name)
 		}
 	}
-	return c, nil
+	if len(out.Options) == 0 {
+		out.Options = []Option{{N: -1, Text: "Continue"}}
+	}
+	return out
 }
 
 // CatchUp takes over what was done in the dungeons of a saved game of Forge, by the number
@@ -813,6 +909,12 @@ func (s *Save) CatchUp(d *Data, k *Kit, done map[int]map[string]forge.Done) {
 			f, err := k.Floor(name)
 			if err != nil {
 				continue // a map that this Forge no longer has
+			}
+			if x.Fame != 0 {
+				if s.Fame == nil {
+					s.Fame = map[int]int{}
+				}
+				s.Fame[place] = x.Fame
 			}
 			if s.Done == nil {
 				s.Done = map[string]*Done{}

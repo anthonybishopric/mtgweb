@@ -56,6 +56,15 @@ type Save struct {
 	Moved    time.Time        `json:"moved"`
 	Duel     *Duel            `json:"duel,omitempty"`
 	Reward   *Reward          `json:"reward,omitempty"` // of the last duel, until it is seen
+	Last     int              `json:"last,omitempty"`   // one more than the ID of the place they were in last
+
+	Quests    []*Quest    `json:"quests,omitempty"`
+	LastQuest int         `json:"lastQuest,omitempty"` // its number
+	Says      []*Talk     `json:"says,omitempty"`      // what quests have to say, one after the other
+	Asked     map[int]int `json:"asked,omitempty"`     // the day on which each town had its last quest
+	Fame      map[int]int `json:"fame,omitempty"`      // the reputation at each place
+
+	world *World
 }
 
 // Roamer is an enemy walking the map.
@@ -70,6 +79,8 @@ type Roamer struct {
 	Life  int     `json:"life"`
 	Fly   bool    `json:"fly,omitempty"`
 	Color string  `json:"color,omitempty"` // what it plays
+	Quest int     `json:"quest,omitempty"` // the one it is hunted for
+	Left  float64 `json:"left,omitempty"`  // for how many seconds of walking it stays then
 }
 
 type Duel struct {
@@ -116,7 +127,7 @@ func New(d *Data, seed uint64, starter, hero string) (*Save, error) {
 	for _, c := range deck {
 		s.Cards[c]++
 	}
-	s.populate(d, w, rand.New(rand.NewPCG(seed, 2)))
+	s.populate(d, w, nil, rand.New(rand.NewPCG(seed, 2)))
 	return s, nil
 }
 
@@ -129,6 +140,9 @@ func (s *Save) Move(d *Data, w *World, k *Kit, x, y float64, now time.Time) {
 	dt := min(max(now.Sub(s.Moved).Seconds(), 0)+.35, 6)
 	s.Moved = now
 	dist := math.Hypot(x-s.X, y-s.Y)
+	if dist > 1 {
+		s.flee(k, dt-.35)
+	}
 	pace := s.Pace(k)
 	if s.under("sprint", now) {
 		pace *= 2
@@ -143,13 +157,82 @@ func (s *Save) Move(d *Data, w *World, k *Kit, x, y float64, now time.Time) {
 		s.X, s.Y = w.near(s.X, s.Y) // whoever could fly until now comes down on land
 	}
 	s.Magic = slices.DeleteFunc(s.Magic, func(m Magic) bool { return now.After(m.Until.Add(grace)) })
-	s.populate(d, w, rand.New(rand.NewPCG(rand.Uint64(), 3)))
+	s.populate(d, w, k, rand.New(rand.NewPCG(rand.Uint64(), 3)))
+}
+
+// flee is how hunted enemies get away, after the player has walked about for long enough.
+func (s *Save) flee(k *Kit, dt float64) {
+	gone := 0
+	s.Roam = slices.DeleteFunc(s.Roam, func(r Roamer) bool { return r.Quest != 0 && s.quest(r.Quest) == nil })
+	for i := range s.Roam {
+		if r := &s.Roam[i]; r.Quest != 0 {
+			if r.Left -= max(dt, 0); r.Left <= 0 {
+				gone = r.Quest
+			}
+		}
+	}
+	if gone != 0 {
+		s.Roam = slices.DeleteFunc(s.Roam, func(r Roamer) bool { return r.Quest == gone })
+		s.happen(k, event{kind: "flight", quest: gone})
+	}
 }
 
 // populate keeps enemies around the player. They get harder away from the start.
-func (s *Save) populate(d *Data, w *World, r *rand.Rand) {
+func (s *Save) populate(d *Data, w *World, k *Kit, r *rand.Rand) {
 	const near, far = 9 * Tile, 26 * Tile
-	s.Roam = slices.DeleteFunc(s.Roam, func(e Roamer) bool { return math.Hypot(e.X-s.X, e.Y-s.Y) > far*1.4 })
+	s.Roam = slices.DeleteFunc(s.Roam, func(e Roamer) bool { return e.Quest == 0 && math.Hypot(e.X-s.X, e.Y-s.Y) > far*1.4 })
+	add := func(n string, x, y float64) *Roamer {
+		e := d.Enemies[n]
+		s.NextID++
+		s.Roam = append(s.Roam, Roamer{ID: s.NextID, Enemy: n, Name: e.Name, Sheet: e.Sprite, X: x, Y: y, Speed: min(max(e.Speed, 18), 45), Life: e.Life, Fly: e.Flying, Color: e.Colors})
+		return &s.Roam[len(s.Roam)-1]
+	}
+	// Quests bring enemies of their own. Those to look for are around wherever the player is.
+	look, come := s.hunted(k)
+	for q, n := range come {
+		for try := 0; try < 200 && !slices.ContainsFunc(s.Roam, func(r Roamer) bool { return r.Quest == q }); try++ {
+			a, dist := r.Float64()*2*math.Pi, (6+r.Float64()*5)*Tile
+			if x, y := s.X+math.Cos(a)*dist, s.Y+math.Sin(a)*dist; w.Walkable(x, y) {
+				x := add(n, x, y)
+				x.Quest = q
+				x.Left = 30
+				if q := s.quest(q); q != nil {
+					for i, g := range q.Stages {
+						if g.State == active && k.Quests[q.ID].Stages[i].Objective == "Hunt" {
+							x.Left = float64(max(k.Quests[q.ID].Stages[i].Count3, 10))
+						}
+					}
+				}
+			}
+		}
+	}
+	if n := func() (n int) {
+		for _, r := range s.Roam {
+			if slices.Contains(look, r.Enemy) {
+				n++
+			}
+		}
+		return
+	}(); len(look) > 0 && n < 3 {
+		if len(s.Roam) >= roamers { // the farthest makes room
+			at, most := -1, 0.0
+			for i, r := range s.Roam {
+				if h := math.Hypot(r.X-s.X, r.Y-s.Y); r.Quest == 0 && h > most {
+					at, most = i, h
+				}
+			}
+			if at >= 0 {
+				s.Roam = slices.Delete(s.Roam, at, at+1)
+			}
+		}
+		for try := 0; try < 200; try++ {
+			a, dist := r.Float64()*2*math.Pi, near+r.Float64()*(far-near)/2
+			if x, y := s.X+math.Cos(a)*dist, s.Y+math.Sin(a)*dist; w.Walkable(x, y) {
+				add(look[r.IntN(len(look))], x, y)
+				break
+			}
+		}
+	}
 	for try := 0; len(s.Roam) < roamers && try < 200; try++ {
 		a, dist := r.Float64()*2*math.Pi, near+r.Float64()*(far-near)
 		x, y := s.X+math.Cos(a)*dist, s.Y+math.Sin(a)*dist
@@ -165,8 +248,7 @@ func (s *Save) populate(d *Data, w *World, r *rand.Rand) {
 		if r.Float64() > e.Rate || float64(e.Life) > 12+from*30+float64(s.Wins)/2 {
 			continue
 		}
-		s.NextID++
-		s.Roam = append(s.Roam, Roamer{ID: s.NextID, Enemy: n, Name: e.Name, Sheet: e.Sprite, X: x, Y: y, Speed: min(max(e.Speed, 18), 45), Life: e.Life, Fly: e.Flying, Color: e.Colors})
+		add(n, x, y)
 	}
 }
 
@@ -188,11 +270,11 @@ func (s *Save) Challenge(d *Data, roam int) (name string, e Enemy, err error) {
 }
 
 // here is the closest place within reach.
-func (s *Save) here(w *World) (best *Place) {
+func (s *Save) here(w *World, k *Kit) (best *Place) {
 	reach := sight * 1.5
 	for i := range w.Places {
 		p := &w.Places[i]
-		if p.Hidden {
+		if s.Hidden(k, p) {
 			continue
 		}
 		if h := math.Hypot((float64(p.X)+.5)*Tile-s.X, (float64(p.Y)+.5)*Tile-s.Y); h < reach {
@@ -212,7 +294,13 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 	du := *s.Duel
 	e := d.Enemies[du.Enemy]
 	s.Duel, s.Blessing = nil, nil
-	s.Roam = slices.DeleteFunc(s.Roam, func(r Roamer) bool { return r.ID == du.Roam })
+	hunted := 0
+	s.Roam = slices.DeleteFunc(s.Roam, func(r Roamer) bool {
+		if r.ID == du.Roam {
+			hunted = r.Quest
+		}
+		return r.ID == du.Roam
+	})
 	r := &Reward{Won: won, Enemy: e.Name, Boss: d.rules(du.Enemy) && !slices.Contains(s.Beaten, du.Enemy)}
 	if du.Foe != nil {
 		r.Enemy = cmp.Or(du.Foe.Name, r.Enemy)
@@ -234,7 +322,10 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 	}
 	if !won {
 		s.Losses++
-		s.Leave()
+		s.happen(k, event{kind: "duel", enemy: du.Enemy, quest: hunted})
+		if s.Inside != nil {
+			s.Leave(k)
+		}
 		r.Broke = s.crack(k, rand.IntN)
 		r.Gold = -s.Gold / 5
 		s.Gold += r.Gold
@@ -249,7 +340,7 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 			}
 		}
 		s.X, s.Y, s.Roam = x, y, nil
-		s.populate(d, w, rand.New(rand.NewPCG(rand.Uint64(), 4)))
+		s.populate(d, w, k, rand.New(rand.NewPCG(rand.Uint64(), 4)))
 		return
 	}
 	s.Wins++
@@ -290,6 +381,8 @@ func (s *Save) Finish(d *Data, w *World, k *Kit, cards Cards, won bool, life, sh
 	}
 	if r.kept = len(r.Cards); du.Foe != nil {
 		s.beat(d, k, cards, du.Foe, r)
+	} else {
+		s.happen(k, event{kind: "duel", won: true, enemy: du.Enemy, quest: hunted})
 	}
 }
 

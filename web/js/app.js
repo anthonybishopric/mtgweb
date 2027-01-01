@@ -12,6 +12,7 @@ import { avatar } from './avatar.js';
 import { admin, adminDraft, adminBrew } from './admin.js';
 import { quitGame, quitLobby, quitPod, withQuit } from './quit.js';
 import { duel } from './duel.js';
+import { questLog } from './quests.js';
 import { deckName, overworld, spoils } from './map.js';
 import { dungeon } from './dungeon.js';
 import { start, render, go, leave, here } from './router.js';
@@ -187,13 +188,12 @@ async function importAdventure({ screen }) {
   const cards = n => `${n.toLocaleString('en')} card${n === 1 ? '' : 's'}`, some = (n, what) => n > 0 && `${n} ${what}${n > 1 ? 's' : ''}`;
   const show = (file, r) => {
     const lacks = Object.entries(r.lacks).sort(([a], [b]) => a.localeCompare(b)), n = lacks.reduce((s, [, k]) => s + k, 0);
-    const idle = [some(r.items, 'item'), some(r.quests, 'quest')].filter(Boolean).join(' and ');
     result.replaceChildren(h('h2', null, r.name || 'Your character'),
       h('p', null, `${r.life} life, ${r.gold.toLocaleString('en')} gold, ${r.shards} shards and ${cards(r.cards)}.`),
       h('ul', null, ...r.decks.map(d => h('li', null, `${d.name}: ${cards(d.cards)}`, d.lacks ? h('span.dear', null, `, ${d.lacks} missing`) : '', d.cards < 40 ? h('span.dear', null, ' (add some: a deck needs 40)') : ''))),
       h('p', null, r.places ? `Their world comes too, with ${r.places.toLocaleString('en')} places on the map.` : 'Their world could not be read, so they set out in a new one.'),
       ...(n ? [h('details', null, h('summary', null, `${cards(n)} not here yet`), h('p.muted', null, 'They are kept for you, and join your collection when they arrive.'), h('p', null, lacks.map(([c, k]) => k > 1 ? `${k} ${c}` : c).join(', ')))] : []),
-      ...(idle ? [h('p.muted', null, `Kept as well, but without effect yet: ${idle}.`)] : []),
+      ...(r.items || r.quests ? [h('p', null, `They bring ${[some(r.items, 'item'), some(r.quests, 'quest')].filter(Boolean).join(' and ')}.`)] : []),
       h('div.buttons', null, btn('Play on with this character', async () => {
         if (me.adventure && !confirm('This replaces your current adventure. Continue?')) return;
         await sendSave(file, true);
@@ -208,7 +208,7 @@ async function importAdventure({ screen }) {
   } });
   const path = (os, p) => [h('dt', null, os), h('dd', null, h('code', null, p))];
   screen(h('div.sheet', null, h('h1', null, 'Bring your adventure from Forge'),
-    h('p', null, 'Your character comes along with their life, gold, shards, cards and decks, and goes on where they stood, in the same world. Dungeons and quests are still to come. Your game in Forge stays as it is.'),
+    h('p', null, 'Your character comes along with their life, gold, shards, cards and decks, and goes on where they stood, in the same world. What they did in dungeons counts, and quests go on. Your game in Forge stays as it is.'),
     h('label', { htmlFor: 'save' }, 'A saved game (.sav)'), input,
     h('details', null, h('summary', null, 'Where Forge keeps them'), h('dl', null, ...path('Mac', '~/Library/Application Support/Forge/adventure'), ...path('Windows', '%APPDATA%\\Forge\\adventure'), ...path('Linux', '~/.forge/adventure')),
       h('p.muted', null, 'There is a folder for each world, such as Shandalar. On a Mac, press Shift-Command-G in the file dialog to go there.')),
@@ -222,7 +222,7 @@ async function map({ screen, onLeave }) {
   if (save.duel) { await go('/game/' + save.duel.game, { replace: true, back: '/adventure' }); return; } // it has to be finished first
   if (save.inside?.bout) { await go('/adventure/place/' + save.inside.bout.thing, { replace: true }); return; } // so has a visit to an arena
   const again = () => go('/adventure', { replace: true });
-  const to = { onDuel: id => go('/game/' + id, { back: '/adventure' }), onDeck: () => go('/adventure/deck'), onItems: () => go('/adventure/items'), onMenu: () => leave('/') };
+  const to = { onDuel: id => go('/game/' + id, { back: '/adventure' }), onDeck: () => go('/adventure/deck'), onItems: () => go('/adventure/items'), onQuests: () => go('/adventure/quests'), onMenu: () => leave('/') };
   onLeave(save.inside ? await dungeon(box, { ...to, onWorld: again, onDeck: town => go(town ? '/adventure/town/deck' : '/adventure/deck'), onPlace: id => go('/adventure/place/' + id) }) : await overworld(box, { ...to, onDungeon: again }));
 }
 
@@ -360,6 +360,7 @@ async function items({ screen }, up) {
     const deck = save.decks?.length > 1 ? ` with ${deckName(save)}` : '';
     const show = a => thing(a,
       a.slot && (a.worn || !a.broken) && btn(a.worn ? 'Take off' : 'Put on', () => act({ do: 'wear', id: a.id }), a.worn ? '.quiet' : '.main'),
+      a.talks && btn('Use', async () => { await api('adventure/items', { do: 'use', id: a.id }); await leave(up); }, '.main'),
       a.broken && unless(btn(`Repair for ${a.repair} gold`, () => act({ do: 'repair', id: a.id }), '.main'), a.repair > save.gold));
     screen(h('div.sheet.wide', null,
       h('header.bar', null, h('h1', null, 'Items'), h('span', null, `${save.gold} gold · ${save.shards || 0} shards`), btn('Back', () => leave(up), '.quiet')),
@@ -447,6 +448,7 @@ guard(async () => {
     { path: /^\/adventure\/import$/, show: importAdventure, title: 'Import from Forge', up: '/' },
     { path: /^\/adventure\/deck$/, show: page => deckScreen(page, '/adventure'), title: 'Deck' },
     { path: /^\/adventure\/place\/(\d+)$/, show: stall, title: 'Shop', up: '/adventure' },
+    { path: /^\/adventure\/quests$/, show: page => questLog(page, () => leave('/adventure')), title: 'Quests', up: '/adventure' },
     { path: /^\/adventure\/items$/, show: page => items(page, '/adventure'), title: 'Items', up: '/adventure' },
     { path: /^\/adventure\/town\/deck$/, show: page => deckScreen(page, '/adventure', true), title: 'Deck', up: '/adventure' },
   ], signIn);
