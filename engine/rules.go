@@ -531,6 +531,10 @@ func (g *Game) trigger(e Event) {
 			} else if zone != "" || c.Zone != Battlefield && !last && !strings.Contains(t.P["ValidCard"], "Self") {
 				continue
 			}
+			if e.From == Graveyard && !last && c.Zone == Battlefield && strings.HasPrefix(t.Mode, "ChangesZone") && t.P["Destination"] != "Battlefield" &&
+				!strings.Contains(t.P["ValidCard"], "Self") && (e.Card != nil && *e.Card == r || slices.Contains(e.Cards, r)) {
+				continue // it was not there yet to see cards leave the graveyard
+			}
 			g.pull(t, rctx{src: r, you: ctrl, def: t.Def}, e, nil)
 		}
 	}

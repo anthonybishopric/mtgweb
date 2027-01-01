@@ -692,9 +692,12 @@ func compileCount(arg string) *number {
 			}
 			if rc.it != nil && rc.it.Trig != nil && rc.it.Trig.Mode == "SpellCast" {
 				for i := range g.S.Gone { // countered since
-					if x := &g.S.Gone[i]; x.ID == rc.it.Trig.Item && x.Src.I == rc.src.I {
+					if x := &g.S.Gone[i]; x.ID == rc.it.Trig.Item && (x.Src.I == rc.src.I || rc.it.Exec == "") {
 						return x.X
 					}
+				}
+				if t := rc.it.Trig; rc.it.Exec == "" && t.Card != nil && t.Card.I != rc.src.I { // of somebody's spell
+					return g.S.Cards[t.Card.I].X
 				}
 			}
 			return g.S.Cards[rc.src.I].X
