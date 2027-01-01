@@ -14122,3 +14122,89 @@ Inspire Awe; me field Hill Giant; me hand Inspire Awe; do; attack; foe life 20
 Ironroot Warlord; me field Ironroot Warlord; Ironroot Warlord is 1/5; do {3}{G}{W}; Ironroot Warlord is 2/5
 Ghitu Lavarunner; me grave Shock*2; do; Ghitu Lavarunner is 2/2; attack; foe life 18
 Waylaying Pirates; me field Bonesplitter; foe field Hill Giant; do ~ Hill; Hill Giant tapped; Hill Giant counters STUN 1
+Weapon Rack; me field Hill Giant; do Weapon Rack; Weapon Rack counters P1P1 3; do {T} > Hill; Hill Giant is 4/4; Weapon Rack counters P1P1 2
+Sol'Kanar the Tainted; me field Sol'Kanar the Tainted; to end ~ Draw; me hand 1; to foe main; to end ~ loses; foe life 18; me life 22; to foe main; to end ~ Exile; foe field Sol'Kanar the Tainted
+World Queller; me field World Queller + Soul Warden; foe field Hill Giant; to foe main; to main ~ Yes ~ Creature ~ Soul ~ Hill; me grave Soul Warden; foe grave Hill Giant
+Swathcutter Giant; me field Swathcutter Giant; foe field Soul Warden; attack; foe grave Soul Warden; foe life 15
+Forum Familiar; me field Hill Giant; do (face down; do Turn ~ Hill; me hand Hill Giant; Forum Familiar is 2/2
+Rune of Protection: White; me lib Shock; do {2}; me hand Shock; me grave Rune of Protection: White
+Lunar Force; me field Lunar Force; foe hand Shock; foe do Shock > Ann; me life 20; me grave Lunar Force; foe grave Shock
+Jem Lightfoote, Sky Explorer; me field Jem Lightfoote, Sky Explorer; to end; me hand 1
+Jem Lightfoote, Sky Explorer; me field Jem Lightfoote, Sky Explorer; me hand Shock; do Shock > Bob; to end; me hand 0
+Dancing Sword; me field Dancing Sword + Hill Giant; me hand Murder; do Equip > Hill; Hill Giant is 5/4; do Murder > Hill ~ Yes; Dancing Sword is 2/1; Dancing Sword is Construct; Dancing Sword has Flying
+Frontline War-Rager; me field Frontline War-Rager + Hill Giant; attack; to end; Frontline War-Rager is 3/4
+Frontline War-Rager; me field Frontline War-Rager; attack; to end; Frontline War-Rager is 2/3
+Advanced Stitchwing; me grave Advanced Stitchwing; me hand Shock*2; do {2}{U} ~ Shock; me field Advanced Stitchwing; Advanced Stitchwing tapped; me grave Shock 2
+Devastating Summons; me field Forest*3; do > 3; me grave Forest 3; me tokens 2; Elemental Token is 3/3
+Violent Echoes; foe field Hill Giant; do > Hill; foe grave Hill Giant; me tokens 1; Jace Token counters LOYALTY 3
+Ace, Fearless Rebel; me field Ace, Fearless Rebel + Bonesplitter; foe field Soul Warden; attack ~ Yes ~ Bonesplitter ~ Soul; Ace, Fearless Rebel is 3/3; foe grave Soul Warden; foe life 17
+Ensign Pavel Chekov; me field Forest + Island; foe lib Swamp + Shock; do ~ Swamp; foe exile Swamp; foe exile Shock; do Swamp; me field Swamp
+Kira Nerys, Firebrand; me field Kira Nerys, Firebrand; me hand Hill Giant; do Hill; Hill Giant is 4/4; Hill Giant untapped
+Casey Jones, Asphalt Hooligan; me field Casey Jones, Asphalt Hooligan; do {4}; Casey Jones, Asphalt Hooligan is 4/2; do {4}; Casey Jones, Asphalt Hooligan is 8/2; attack; foe life 4
+Shatter the Oath; me field Soul Warden; foe field Hill Giant; do > Hill > Soul; foe grave Hill Giant; Soul Warden is 2/2
+Merciless Javelineer; me field Merciless Javelineer; me hand Shock; foe field Hill Giant; do {2} > Hill ~ Shock; Hill Giant is 2/2; clash; foe life 16
+Galestrike; me field Puppeteer; foe field Hill Giant; cannot Galestrike; do {U} > Hill ~ Tap; do Galestrike > Hill; foe hand Hill Giant; me hand 1
+Disciple of Caelus Nin; foe field Forest*6 + Hill Giant; do ~ Hill ~ Forest ~ Forest ~ Forest ~ Forest; foe field Forest 4; foe field Hill Giant; me field Disciple of Caelus Nin
+Blood-Chin Fanatic; me field Blood-Chin Fanatic + Benalish Marshal + Merciless Javelineer; do {1}{B} > Bob ~ Merciless; foe life 15; me life 25
+Elkin Lair; me field Elkin Lair; me hand Shock; to foe main; to main; me exile Shock; rich; do Shock > Bob; foe life 18
+Elkin Lair; me field Elkin Lair; me hand Shock; to foe main; to end; me grave Shock
+Scrapdiver Serpent; me field Scrapdiver Serpent; foe field Hill Giant + Bonesplitter; clash; foe life 15
+Traveling Minister; me field Traveling Minister + Hill Giant; do {T} > Hill; Hill Giant is 4/3; me life 21
+Elvish Eulogist; me field Elvish Eulogist; me grave Llanowar Elves*2; do acrifice; me life 23
+Powerleech; me field Powerleech; foe field Gilded Lotus; to foe main; foe do Gilded ~ red; me life 21
+Tectonic Hellion; me field Forest; foe field Forest*3; do; attack; foe grave Forest 2; me field Forest; foe life 12
+Death's Approach; foe field Hill Giant; foe grave Soul Warden*2; do > Hill; Hill Giant is 1/1
+Lambholt Harrier; me field Lambholt Harrier; foe field Hill Giant; do {3}{R} > Hill; clash; foe life 18
+Jaded Response; me field Llanowar Elves; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; foe field Hill Giant; me grave Jaded Response
+Jaded Response; me field Prodigal Pyromancer; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; foe grave Hill Giant
+Gruesome Menagerie; me grave Soul Warden + Grizzly Bears + Prodigal Pyromancer + Hill Giant; do ~ Soul ~ Grizzly ~ Prodigal; me field Soul Warden; me field Grizzly Bears; me field Prodigal Pyromancer; me grave Hill Giant; me life 22
+Shifting Loyalties; me field Soul Warden; foe field Hill Giant; do > Soul > Hill; me field Hill Giant; foe field Soul Warden
+The Triumph of Anax; me field Hill Giant; do ~ Hill; Hill Giant is 4/3; Hill Giant has Trample; to foe main; Hill Giant is 3/3; to main ~ Hill; Hill Giant is 5/3
+Thunderstaff; me field Thunderstaff; foe field Hill Giant; to foe main; attack; me life 18
+Incendiary Flow; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Necromantic Thirst; me field Hill Giant; me grave Soul Warden; do > Hill; attack ~ Soul ~ Yes; me hand Soul Warden
+Shrouded Lore; me grave Shock + Divination; do > Bob ~ Shock ~ Divination ~ No; me hand Shock
+Dragonshift; me field Serra Angel + Hill Giant; do > Serra; Serra Angel is 4/4; Serra Angel is Dragon; Serra Angel lacks Vigilance; Serra Angel is blue; Hill Giant is 3/3
+Dragonshift; me field Serra Angel + Hill Giant; do (overload; Serra Angel is Dragon; Hill Giant is 4/4; Hill Giant has Flying
+Triad of Fates; me field Triad of Fates; foe field Hill Giant; do {1} > Hill; Hill Giant counters FATE 1; to foe main; to main; rich; do {B} > Hill; foe exile Hill Giant; foe hand 3
+Academy Journeymage; poor; me field Ghitu Journeymage + Island*4; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Demonlord of Ashmouth; me field Soul Warden; do ~ Yes ~ Soul; me field Demonlord of Ashmouth; me grave Soul Warden
+Demonlord of Ashmouth; do; me exile Demonlord of Ashmouth
+Dark Favor; me field Hill Giant; do > Hill; me life 19; Hill Giant is 6/4
+Wolfhunter's Quiver; me field Wolfhunter's Quiver + Hill Giant; do Equip > Hill; do any target > Bob; foe life 19
+Manifestation Sage; me hand Manifestation Sage + Shock*3; do Manifestation; me tokens 1; Fractal Token is 3/3
+Saddled Rimestag; me field Saddled Rimestag; me hand Soul Warden; Saddled Rimestag is 2/2; do Soul; Saddled Rimestag is 4/4; to foe main; Saddled Rimestag is 2/2
+Razia's Purification; me field Hill Giant + Soul Warden + Forest*3; foe field Forest*2; do ~ Hill ~ Soul ~ Forest; me field Hill Giant; me field Soul Warden; me field Forest; me grave Forest 2; foe field Forest 2
+Scrapbasket; me field Scrapbasket; do {1}; Scrapbasket is red; Scrapbasket is white; Scrapbasket is Artifact
+Lord of Tresserhorn; me field Elite Vanguard*2; do ~ Elite ~ Elite ~ Bob; me life 18; me grave Elite Vanguard 2; foe hand 2; me field Lord of Tresserhorn
+Kobayashi Maru Scenario; me field Kobayashi Maru Scenario; to foe main; to main ~ Draw; me hand 3; to foe main; to main ~ Create; me tokens 2
+Celestial Purge; foe field Hill Giant + Serra Angel; do > Hill; foe exile Hill Giant
+Nocturnal Feeder; me field Nocturnal Feeder; me hand Murder; do Murder > Nocturnal; foe life 18; me life 22
+Blessed Reincarnation; foe field Hill Giant; foe lib Craw Wurm; do > Hill; foe exile Hill Giant; foe field Craw Wurm; me exile Blessed Reincarnation
+Cackling Fiend; foe hand Shock; do; foe grave Shock
+Wall of Resistance; me field Wall of Resistance; me hand Shock; do Shock > Wall; to end; Wall of Resistance is 0/4
+Vivien's Invocation; me lib Craw Wurm; foe field Hill Giant; do ~ Craw ~ Hill; me field Craw Wurm; foe grave Hill Giant
+The Balrog, Flame of Udûn; me field The Balrog, Flame of Udûn; foe field Rubinia Soulsinger; me hand Murder; do Murder > Rubinia; me field The Balrog, Flame of Udûn 0; me lib The Balrog, Flame of Udûn
+Mul Daya Channelers; me field Mul Daya Channelers; me lib Hill Giant; Mul Daya Channelers is 5/5
+Mul Daya Channelers; me field Mul Daya Channelers; me lib Forest; Mul Daya Channelers is 2/2; can Mul Daya
+Stern Proctor; foe field Bonesplitter; do ~ Bonesplitter; foe hand Bonesplitter
+Test of Courage; foe grave Shock; do > Exile > Shock; foe exile Shock; me life 22
+Test of Courage; foe field Bonesplitter + Gilded Lotus; do > Destroy > Bonesplitter; foe grave Bonesplitter
+Gurmag Rakshasa; me field Soul Warden; foe field Hill Giant; do ~ Hill ~ Soul; Hill Giant is 1/1; Soul Warden is 3/3
+Morbid Bloom; foe grave Craw Wurm; do > Craw; foe exile Craw Wurm; me tokens 4
+Dinrova Horror; foe field Hill Giant; do ~ Hill; foe grave Hill Giant
+Glorifier of Suffering; me field Bonesplitter + Hill Giant; do ~ Yes ~ Bonesplitter ~ Hill ~ Glorifier; Hill Giant is 4/4; Glorifier of Suffering is 4/3
+The Abyss; me field The Abyss; foe field Hill Giant + Ornithopter; to foe main; foe grave Hill Giant; foe field Ornithopter
+Drowsing Tyrannodon; me field Drowsing Tyrannodon + Craw Wurm; attack; foe life 11
+Drowsing Tyrannodon; me field Drowsing Tyrannodon; attack; foe life 20
+Elvish Hydromancer; me field Craw Wurm; do > Yes ~ Craw; me tokens 1; me field Craw Wurm 2
+Polymorphous Rush; me field Soul Warden + Llanowar Elves; foe field Craw Wurm; do > Soul & Llanowar ~ Craw; Soul Warden is 6/4; Llanowar Elves is 6/4; to foe main; Soul Warden is 1/1
+Furnace Celebration; me field Furnace Celebration + Vampire Aristocrat + Soul Warden; do acrifice ~ Soul ~ Bob ~ Yes; foe life 18
+Failed Fording; foe field Hill Giant; me field Desert; me lib Shock; do > Hill ~ Shock; foe hand Hill Giant; me grave Shock
+Soul Collector; me field Soul Collector; foe field Serra Angel; clash; Serra Angel damage 3
+Hydroblast; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > spell > Hill; foe grave Hill Giant
+Hydroblast; foe hand Wind Drake; to foe upkeep; to foe main; rich; foe push Wind; wait; do > spell > Wind; foe field Wind Drake
+Pyroblast; foe hand Wind Drake; to foe upkeep; to foe main; rich; foe push Wind; wait; do > spell > Wind; foe grave Wind Drake
+Burnout; me hand Burnout; foe hand Opt; foe lib Shock; to foe upkeep; to foe main; rich; foe push Opt; wait; do Burnout > Opt; foe hand 1
+Ertai's Trickery; foe hand Gift of Growth; foe field Hill Giant; to foe upkeep; to foe main; rich; foe push Gift > Yes > Hill; wait; do > Gift; foe grave Gift of Growth; Hill Giant is 3/3
+Ertai's Trickery; foe hand Gift of Growth; foe field Hill Giant; to foe upkeep; to foe main; rich; foe push Gift > No > Hill; wait; do > Gift; Hill Giant is 5/5

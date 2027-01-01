@@ -62,7 +62,7 @@ func (g *Game) conditionOK(rc *rctx, p Params) bool {
 		n := 0
 		if d, ok := p["ConditionDefined"]; ok {
 			for _, r := range g.defined(rc, d) {
-				if r.K == "c" && g.refMatches(getFilter(f), r, rc) || r.K == "p" && getFilter(f).player(g, r.I, rc) {
+				if r = g.asCard(r); r.K == "c" && g.refMatches(getFilter(f), r, rc) || r.K == "p" && getFilter(f).player(g, r.I, rc) {
 					n++
 				}
 			}
