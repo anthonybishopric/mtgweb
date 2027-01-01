@@ -3106,6 +3106,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			only = v
 		}
 	}
+	hostless := false // what it should go on is gone, so an Aura stays where it is
 	if v := a.P.or("AttachedTo", a.P["AttachedToPlayer"]); v != "" && only == "" {
 		if rs := slices.Clone(g.defined(rc, v)); len(rs) > 0 {
 			if r := rs[0]; r.K == "c" && s.Cards[r.I].Zone == Battlefield && s.Cards[r.I].Z == r.Z+1 { // it has just been put there
@@ -3115,6 +3116,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 				o.att = &rs[0]
 			}
 		}
+		hostless = o.att == nil
 	}
 	var got []Ref
 	move := func(ids []int) {
@@ -3139,6 +3141,9 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 					continue
 				}
 				if o.side == 1 && (g.def(id).Alt == nil || !g.def(id).turns()) {
+					continue
+				}
+				if d := g.def(id); hostless && (o.side == 0 && d.Is("Aura") || o.side == 1 && d.Alt.Is("Aura")) {
 					continue
 				}
 				ctrl := s.Cards[id].Owner

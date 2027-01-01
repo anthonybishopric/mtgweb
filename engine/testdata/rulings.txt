@@ -17765,3 +17765,45 @@ Disrupt Decorum; foe field Hill Giant; do; to foe end; me life 17
 # It has two basic land types, but is not basic.
 Scorched Geyser; me lib Scorched Geyser; me hand Rampant Growth; do Rampant Growth; me field Scorched Geyser 0
 Festering Thicket; me lib Festering Thicket; me hand Rampant Growth + Farseek; do Rampant Growth; me field Festering Thicket 0; do Farseek ~ Festering Thicket; me field Festering Thicket
+# An opponent's ring of that name counts, whatever it came from.
+Wedding Ring; me field Wedding Ring; foe field Wedding Ring; foe hand Opt; to foe main; rich; foe do Opt; me hand 2
+# A card with {X} in its cost costs no life, and the life is lost for the card in the graveyard.
+Reanimate; me grave Walking Ballista; do Reanimate > Walking Ballista; me life 20; me grave Walking Ballista
+# The token does not return, and neither does the Aura.
+Gift of Immortality; me hand Gift of Immortality + Raise the Alarm + Murder; do Raise the Alarm; do Gift of Immortality > Soldier; do Murder > Soldier; me tokens 1; to end; pass; me grave Gift of Immortality
+# If the creature is gone by the end step, the Aura stays in the graveyard.
+Gift of Immortality; me field Hill Giant + Serra Angel; me hand Gift of Immortality + Murder + Swords to Plowshares; do Gift of Immortality > Hill Giant; do Murder > Hill Giant; me field Hill Giant; do Swords > Hill Giant; to end; pass; me grave Gift of Immortality
+Gift of Immortality; me field Hill Giant; me hand Gift of Immortality + Murder; do Gift of Immortality > Hill Giant; do Murder > Hill Giant; me field Hill Giant; to end; pass; me field Gift of Immortality
+# It triggers once for life gained, however much.
+Elenda's Hierophant; me field Elenda's Hierophant; me hand Revitalize; do Revitalize; Elenda's Hierophant counters P1P1 1
+# Two of them make four times the mana.
+Mana Reflection; poor; me field Mana Reflection*2 + Forest; do Forest: Add; me pool GGGG
+# The Blade stays where it is if the legendary creature is gone.
+Hero's Blade; me field Hero's Blade + Hill Giant + Isamaru, Hound of Konda; do Hero's Blade: > Hill Giant; Hill Giant is 6/5
+# A land put onto the battlefield is not played.
+Horn of Greed; me field Horn of Greed; me lib Forest*2; me hand Rampant Growth; do Rampant Growth ~ Forest; me hand 0
+Horn of Greed; me field Horn of Greed; me hand Forest; do Forest; me hand 1
+# It triggers for itself and for the other one.
+Falkenrath Noble; me field Falkenrath Noble + Hill Giant; me hand Wrath of God; do Wrath of God ~ Bob; foe life 18; me life 22
+# A land creature on top can't be cast.
+Eladamri, Korvecdal; me field Eladamri, Korvecdal; me lib Dryad Arbor; cannot Cast Dryad Arbor
+Eladamri, Korvecdal; me field Eladamri, Korvecdal; me lib Llanowar Elves; do Llanowar Elves; me field Llanowar Elves
+# The token counts itself, and an artifact creature once.
+Thousand Moons Smithy; me field Ornithopter + Hill Giant; do; me tokens 1; Gnome Soldier Token is 4/4
+# It doesn't matter whether the strong creature is still there.
+Ruby, Daring Tracker; me field Ruby, Daring Tracker + Serra Angel; attack; foe life 13
+# It doesn't copy when something enters, and its counters stay.
+Likeness Looter; me field Likeness Looter; me grave Elvish Visionary; me hand Travel Preparations; do Travel Preparations > Likeness Looter; Likeness Looter counters P1P1 1
+# An opponent's noncreature spell before it came was the first one.
+The Queen of Dale; foe hand Opt*2; foe do Opt; do The Queen of Dale; foe do Opt; me tokens 0
+# A land that is put onto the battlefield is not the one for the turn.
+PuPu UFO; me field PuPu UFO; me hand Forest*2; do Forest; do PuPu UFO: {T} ~ Forest; me field Forest 2
+# The player may decline to pay.
+Mana Tithe; me hand Shock; foe hand Mana Tithe; push Shock > Bob; foe do Mana Tithe > Shock ~ No; foe life 20; me grave Shock
+Mana Tithe; me hand Shock; foe hand Mana Tithe; push Shock > Bob; foe do Mana Tithe > Shock ~ Yes; foe life 18
+# An ability that untaps in another untap step is not stopped by what stops it in one's own.
+Dazzling Theater; me field Hill Giant; do Prop Room; attack; Hill Giant tapped; to foe upkeep; Hill Giant untapped
+# Each creature that attacks triggers it once.
+Kazuul, Tyrant of the Cliffs; me field Kazuul, Tyrant of the Cliffs; foe field Hill Giant*2; to foe combat; me tokens 0
+# Shadow comes with the counter.
+Minas Morgul, Dark Fortress; me field Minas Morgul, Dark Fortress + Hill Giant; foe field Serra Angel; do Minas Morgul, Dark Fortress: {3}{B} > Hill Giant; Hill Giant has Shadow; clash; foe life 17
