@@ -5245,3 +5245,106 @@ Fraying Line; me field Hill Giant; do ~ Hill Giant; Hill Giant counters ROPE 1
 Diviner of Victory; foe field Grizzly Bears; me lib Shock; do Diviner; do Unwind > Grizzly ~ Shock; foe hand Grizzly Bears; me grave Shock; Diviner of Victory is 2/2
 Kirol, History Buff; me field Kirol, History Buff; me grave Think Twice; do Think Twice; do Pack a Punch > Kirol; Kirol, History Buff is 4/5
 Flamewar, Brash Veteran; me field Flamewar, Brash Veteran + Sol Ring; do acrifice ~ Sol Ring; Flamewar, Brash Veteran counters P1P1 1; Flamewar, Brash Veteran is 3/2; attack; me lib 12
+Wolfkin Outcast; poor; me field Weaver of Blossoms + Forest*4; do; me field Wolfkin Outcast
+Clamorous Ironclad; me field Clamorous Ironclad + Hill Giant; do Crew ~ Hill Giant; attack; foe life 14
+Clamorous Ironclad; do Cycling; me hand 1
+Tablet of Compleation; me field Tablet of Compleation; cannot {1}; do Put; Tablet of Compleation counters OIL 1
+Stone by Sunlight; foe field Craw Wurm + Hill Giant; do > Destroy > Craw Wurm; foe grave Craw Wurm
+Stone by Sunlight; me field Hill Giant; do > Until > Hill Giant; Hill Giant is Artifact; Hill Giant has Indestructible
+Jeskai Shrinekeeper; me field Jeskai Shrinekeeper; attack; me life 21; me hand 1; foe life 17
+Invasion of Ixalan; me lib Hill Giant; do ~ Bob ~ Hill Giant; me hand Hill Giant
+West Coast Expansion; do > 2; me hand 2
+West Coast Expansion; me hand West Coast Expansion + Agent Phil Coulson; do > 5 ~ Agent Phil Coulson; me field Agent Phil Coulson; me hand 5
+Hivespine Wolverine; foe field Sol Ring; do ~ Destroy ~ Sol Ring; foe grave Sol Ring
+Hivespine Wolverine; me field Hill Giant; do ~ Put ~ Hill Giant; Hill Giant is 4/4
+Draconic Disciple; me field Draconic Disciple; do {7}; Dragon Token is 5/5; Dragon Token has Flying
+Knights of Dol Amroth; me field Knights of Dol Amroth; me hand Divination; do Divination; Knights of Dol Amroth is 4/4
+Demolish; foe field Forest; do > Forest; foe grave Forest
+Wall of Hope; me field Wall of Hope; me hand Shock; do Shock > Wall of Hope; me life 22
+Lethal Vapors; me field Lethal Vapors; me hand Hill Giant; do Hill Giant; me grave Hill Giant; do {0}; me grave Lethal Vapors
+Thunderbolts Conspiracy; me field Thunderbolts Conspiracy + Madame Hydra; me hand Murder; do Murder > Madame; me field Madame Hydra; Madame Hydra is Hero; Madame Hydra counters FINALITY 1
+Uthros Scanship; me hand Uthros Scanship + Shock; do ~ Shock; me hand 2; me grave Shock
+Vile Consumption; me field Vile Consumption + Hill Giant; to foe main; to main ~ Yes; me life 19; me field Hill Giant
+Breathless Knight; me field Breathless Knight; me grave Hill Giant; me hand Live or Die; do Live > Return > Hill Giant; Breathless Knight is 3/3
+Vogar, Necropolis Tyrant; me field Vogar, Necropolis Tyrant + Hill Giant; me hand Murder*2; do Murder > Hill Giant; Vogar, Necropolis Tyrant is 5/5; do Murder > Vogar; me hand 1
+Callous Sell-Sword; me field Hill Giant; me hand Callous Sell-Sword + Murder; do Murder > Hill Giant; do Callous; Callous Sell-Sword is 3/3
+Outcaster Greenblade; me lib Forest; do ~ Forest; me hand Forest
+Long Feng, Grand Secretariat; me field Long Feng, Grand Secretariat + Hill Giant; me hand Murder; do Murder > Hill Giant ~ Long Feng; Long Feng, Grand Secretariat is 3/4
+Aetherjacket; me field Aetherjacket; foe field Sol Ring; do {2} > Sol Ring; foe grave Sol Ring
+Lancer Sliver; me field Lancer Sliver + Sliver Queen; Sliver Queen has First Strike
+Titania, Proud Pummeler; me field Titania, Proud Pummeler + Hill Giant; attack; foe life 12
+Flaxen Intruder; me field Flaxen Intruder; foe field Sol Ring; attack ~ Yes ~ Sol Ring; foe grave Sol Ring; me grave Flaxen Intruder
+Marut; do; me tokens 0; Marut is 7/7
+Rhystic Tutor; poor; me field Swamp*3; me lib Sol Ring; do ~ Sol Ring; me hand Sol Ring
+Dwarven Blastminer; me field Dwarven Blastminer; foe field Ebon Stronghold; do {2}{R} > Ebon; foe grave Ebon Stronghold
+Messenger's Speed; me field Hill Giant; do > Hill Giant; Hill Giant has Trample; Hill Giant has Haste
+Rowdy Snowballers; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped; Hill Giant counters STUN 1
+Ironclad Slayer; me grave Bonesplitter; do ~ Bonesplitter; me hand Bonesplitter
+Phyrexian Ghoul; me field Phyrexian Ghoul + Llanowar Elves; do acrifice ~ Llanowar; Phyrexian Ghoul is 4/4
+Enlightened Ascetic; foe field Bad Moon; do ~ Yes ~ Bad Moon; foe grave Bad Moon
+Spitting Earth; me field Mountain*3; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Spiteful Repossession; foe field Forest*3; do; foe life 17; me tokens 3
+Shimmering Wings; me field Hill Giant; do > Hill Giant; Hill Giant has Flying; do {U}; me hand Shimmering Wings
+Nezumi Bladeblesser; me field Nezumi Bladeblesser; me hand Sol Ring + Bad Moon; Nezumi Bladeblesser lacks Deathtouch; do Sol Ring; Nezumi Bladeblesser has Deathtouch; Nezumi Bladeblesser lacks Menace; do Bad Moon; Nezumi Bladeblesser has Menace
+Footsteps of the Goryo; me grave Hill Giant; do > Hill Giant; me field Hill Giant; to end; to foe upkeep; me grave Hill Giant
+Jinxed Ring; me field Jinxed Ring + Hill Giant; do acrifice > Bob ~ Hill Giant; me life 19; foe field Jinxed Ring
+Timberland Ancient; me lib Forest; do Forestcycling ~ Forest; me hand Forest
+Maul Splicer; do; me tokens 2; Phyrexian Golem Token has Trample
+Gemstone Array; poor; me field Gemstone Array + Forest*2; do {2}; do emove ~ blue; me pool U
+Lucky Offering; foe field Sol Ring; do > Sol Ring; foe grave Sol Ring; me life 23
+Borg Incursion; do ~ red; me tokens 2; cannot Shock > Borg
+Asha's Favor; me field Hill Giant; do > Hill Giant; Hill Giant has Flying; Hill Giant has First Strike; Hill Giant has Vigilance
+Ghoulcaller's Chant; me grave Withered Wretch + Gray Merchant of Asphodel + Hill Giant; do > two > Withered & Gray; me hand 2
+Ghoulcaller's Chant; me grave Hill Giant; do > creature > Hill Giant; me hand Hill Giant
+Stall Out; foe field Hill Giant; do Stall Out > Hill Giant; Hill Giant tapped; Hill Giant counters STUN 3
+Frantic Confrontation; me field Hill Giant; do > 3 > Hill Giant; Hill Giant is 6/3; Hill Giant has First Strike; Hill Giant has Trample
+Somberwald Beastmaster; do; me tokens 3; Wolf Token is 2/2; Wolf Token has Deathtouch
+Compulsion; me field Compulsion; me hand Shock; do iscard ~ Shock; me hand 1; do acrifice; me hand 2; me grave Compulsion
+Bolt Hound; me field Bolt Hound + Hill Giant; attack; foe life 14
+Yuriko, Blade of the Mighty; me field Yuriko, Blade of the Mighty; attack; foe life 16
+War Elemental; do; me grave War Elemental
+War Elemental; me hand War Elemental + Shock*2; do Shock > Bob; do War; War Elemental is 1/1; do Shock > Bob; War Elemental is 3/3
+Kuldotha Rebirth; me field Sol Ring; do ~ Sol Ring; me tokens 3; me grave Sol Ring
+Roads Go Ever, Ever On; me lib Plains*2; do ~ Plains ~ Plains; me life 22; me exile Plains 2; to foe main; to main ~ Plains; me hand 2; me hand Plains
+Bushmaster, Coiled Henchman; me field Bushmaster, Coiled Henchman + Hill Giant; me hand Burst of Strength; Hill Giant lacks Deathtouch; do Burst > Hill Giant; Hill Giant has Deathtouch
+Giant's Boulder; me field Giant's Boulder; foe field Forest; do {7} > Forest; foe grave Forest; me grave Giant's Boulder
+Baleful Force; me field Baleful Force; to foe main; me hand 1; me life 19; to main; me hand 3; me life 18
+Triceraton Commander; do > 2; me tokens 2; Dinosaur Soldier Token is 2/2
+Triceraton Commander; me field Triceraton Commander + Raging Swordtooth; attack; foe life 12; Raging Swordtooth has Flying
+Aeronaut's Wings; me field Aeronaut's Wings + Hill Giant; do Equip > Hill Giant; Hill Giant is 4/3; Hill Giant has Flying
+Overwhelming Surge; foe field Hill Giant + Sol Ring; do > 3 damage & Destroy > Hill Giant > Sol Ring; foe grave Hill Giant; foe grave Sol Ring
+Torsten, Founder of Benalia; me lib Forest + Hill Giant + Shock; do ~ Forest ~ Hill Giant; me hand 2
+Torsten, Founder of Benalia; me field Torsten, Founder of Benalia; me hand Murder; do Murder > Torsten; me tokens 7
+Over the Top; me field Sol Ring*2; me lib Hill Giant + Shock; do; me field Hill Giant; me grave Shock
+Greater Harvester; me field Greater Harvester + Forest; foe field Forest*2; attack; foe grave Forest 2; to foe main; to main ~ Forest; me grave Forest
+Valor; me grave Valor; me field Plains + Hill Giant; Hill Giant has First Strike
+Valor; me grave Valor; me field Hill Giant; Hill Giant lacks First Strike
+Master of Barbs; me field Master of Barbs + Hill Giant; me hand Shock; do Shock > Bob; Hill Giant is 4/3
+Raised by Wolves; me field Hill Giant; do > Hill Giant; me tokens 2; Hill Giant is 5/5
+Midnight Haunting; do; me tokens 2; Spirit Token has Flying
+Phyrexian Vatmother; me field Phyrexian Vatmother; to foe main; to main; me poison 1
+Invasion of Karsus; foe field Hill Giant; do ~ Bob; foe grave Hill Giant
+The Monumental Facade; do; The Monumental Facade counters OIL 2
+Wolfir Silverheart; me field Hill Giant; do ~ Hill Giant; Hill Giant is 7/7; Wolfir Silverheart is 8/8
+Lothlórien Lookout; me field Lothlórien Lookout; me lib Shock; attack ~ Shock; me lib 16
+Rabbit Response; me field Hill Giant; do; Hill Giant is 5/4
+Magitek Scythe; me field Hill Giant; do ~ Yes ~ Hill Giant; Hill Giant is 5/4; Hill Giant has First Strike
+Insufferable Balladeer; me field Craw Wurm; foe field Hill Giant; do ~ Hill Giant; Hill Giant has Goaded; attack; foe life 14
+Ronom Unicorn; me field Ronom Unicorn; foe field Bad Moon; do Ronom > Bad Moon; foe grave Bad Moon
+Toxic Scorpion; me field Hill Giant; do ~ Hill Giant; Hill Giant has Deathtouch
+Dreadfeast Demon; me field Dreadfeast Demon + Hill Giant; to end; to foe upkeep; me grave Hill Giant; me field Dreadfeast Demon 2
+Dependable Quinjet; poor; me field Dependable Quinjet; do Dependable ~ red; me pool R
+Axgard Artisan; me field Axgard Artisan; me hand Burst of Strength*2; do Burst > Axgard; do Burst > Axgard; me tokens 1; Axgard Artisan is 4/3
+Magic Pot; me field Magic Pot; foe grave Shock; do {2} > Shock; foe exile Shock
+Avenge; me field Hill Giant; foe field Craw Wurm*2; do; me life 23
+Wurmcalling; do > Yes > 3; Wurm Token is 3/3; me hand Wurmcalling
+Wurmcalling; do > No > 3; Wurm Token is 3/3; me hand 0
+Reach Through Mists; do; me hand 1
+Black Cat; me field Black Cat; foe hand Shock; me hand Murder; do Murder > Black Cat ~ Bob; foe grave Shock
+Queen of Ice; me field Queen of Ice; foe field Siege Mastodon; clash; Siege Mastodon tapped
+Spaceshift; me field Elvish Visionary; do > Elvish; me hand 1; Elvish Visionary is 2/2
+Argivian Restoration; me grave Sol Ring; do > Sol Ring; me field Sol Ring
+Kang Prime; me lib Hill Giant + Forest; do; me exile Hill Giant; me exile Forest; me lib 15
+Gods' Eye, Gate to the Reikai; me field Gods' Eye, Gate to the Reikai; me hand Demolish; do Demolish > Gods'; Spirit Token is 1/1
+Replication Specialist; me field Replication Specialist; me hand Sol Ring; do Sol Ring ~ Yes; me field Sol Ring 2
+Night Scythe; do; Necron Warrior Token is 2/2
