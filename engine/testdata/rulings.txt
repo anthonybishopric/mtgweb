@@ -5907,3 +5907,86 @@ Vastwood Surge; me field Hill Giant; me lib Forest*2; do > Yes ~ Forest ~ Forest
 Ayula, Queen Among Bears; me field Ayula, Queen Among Bears; foe field Hill Giant; me hand Grizzly Bears*2; do Grizzly Bears ~ Put ~ Ayula; Ayula, Queen Among Bears is 4/4; do Grizzly Bears ~ fights ~ Ayula ~ Hill; foe grave Hill Giant
 Curse of the Restless Dead; foe hand Forest; do > Bob; to foe main; foe do Forest; me tokens 1
 Oft-Nabbed Goat; foe field Oft-Nabbed Goat; do Oft-Nabbed Goat:; me field Oft-Nabbed Goat; me hand 1; Oft-Nabbed Goat is -1/4; cannot Oft-Nabbed
+Pack Leader; me field Pack Leader + Savannah Lions + Isamaru, Hound of Konda; foe field Craw Wurm; Isamaru, Hound of Konda is 3/3; clash; me field Pack Leader; me field Isamaru, Hound of Konda
+Macabre Waltz; me grave Hill Giant + Serra Angel; do > Hill & Serra ~ Hill; me hand 1; me grave Hill Giant
+Gudul Lurker; me field Gudul Lurker; foe field Hill Giant; clash; foe life 19
+Gudul Lurker; do face down; rich; do Turn; Gudul Lurker is 2/2
+The Thirteenth Doctor; me field The Thirteenth Doctor; me grave Think Twice; do Think Twice ~ Thirteenth; The Thirteenth Doctor is 3/3; attack; The Thirteenth Doctor tapped; to end; pass; The Thirteenth Doctor untapped
+Maralen, Fae Ascendant; me hand Maralen, Fae Ascendant + Llanowar Elves; foe lib Shock*2 + Plains*2; do Maralen; foe exile Plains 2; do Llanowar Elves; foe exile Shock 2; do Shock > Bob; foe life 18; cannot Shock
+Fleet Swallower; me field Fleet Swallower; attack ~ Bob; foe lib 7
+Idol of False Gods; me field Idol of False Gods + Blisterpod; me hand Murder; do Idol of False Gods:; me tokens 1; do Murder > Blisterpod; Idol of False Gods counters P1P1 1
+Snarling Gorehound; me field Snarling Gorehound; me lib Forest; me hand Grizzly Bears; do Grizzly Bears ~ Graveyard ~ Forest; me grave Forest
+Doors of Durin; me field Doors of Durin + Hill Giant; me lib Serra Angel; attack ~ Yes; me field Serra Angel; foe life 13
+Aerial Surveyor; me field Aerial Surveyor + Hill Giant; foe field Forest; me lib Plains; do Crew > Hill; attack ~ Plains; me field Plains; foe life 17
+Gift of Estates; foe field Forest; me lib Plains*3; do ~ Plains ~ Plains ~ Plains; me hand 3
+Gift of Estates; me lib Plains*3; do; me hand 0
+Stolen by the Fae; foe field Hill Giant; do > 4 > Hill; foe hand 1; me tokens 4
+Old Rutstein; me lib Forest; do; me tokens 1; me grave Forest
+Teferi's Tutelage; do; me hand 0; foe lib 13
+Battle Cry Goblin; me field Battle Cry Goblin + Craw Wurm; attack; foe life 11; me tokens 1
+Battle Cry Goblin; me field Battle Cry Goblin; do Battle Cry Goblin:; Battle Cry Goblin is 3/2; Battle Cry Goblin has Haste
+Ingot Chewer; poor; me field Mountain; foe field Sol Ring; do ~ Sol; foe grave Sol Ring; me grave Ingot Chewer
+Klothys, God of Destiny; me field Klothys, God of Destiny; foe grave Shock; to foe upkeep; to upkeep; to main ~ Shock; foe exile Shock; me life 22; foe life 18; Klothys, God of Destiny is Enchantment
+Xolatoyac, the Smiling Flood; foe field Forest; do ~ Forest; Forest is Island; Forest is Forest
+Scrollshift; me field Wall of Omens; do > Wall; me hand 2
+Squandered Resources; poor; me field Squandered Resources + Forest; me hand Grizzly Bears; do Forest: Add; do Squandered Resources:; do Grizzly Bears; me grave Forest; me field Grizzly Bears
+Glen Elendra Guardian; me field Forest; me hand Glen Elendra Guardian; foe hand Shock; do Glen Elendra Guardian; Glen Elendra Guardian is 2/3; to foe main; rich; foe push Shock > Ann; wait; do Glen Elendra Guardian: > Shock; me life 20; foe hand 2; Glen Elendra Guardian is 3/4
+Boompile; me field Boompile + Hill Giant; do Boompile:
+Suspicious Bookcase; me field Suspicious Bookcase + Hill Giant; foe field Serra Angel; do Suspicious Bookcase: > Hill; clash; foe life 17
+Sidar Kondo of Jamuraa; me field Sidar Kondo of Jamuraa; foe field Hill Giant; clash; foe life 18
+Sidar Kondo of Jamuraa; me field Sidar Kondo of Jamuraa; foe field Serra Angel; clash; foe life 20; Serra Angel is 3/3
+King Darien XLVIII; me field King Darien XLVIII + Hill Giant; Hill Giant is 4/4; do King Darien XLVIII: {3}; King Darien XLVIII is 3/4; Soldier Token is 2/2; do Sacrifice; Hill Giant is 3/3; Soldier Token is 1/1; Soldier Token has Hexproof
+Into the Roil; foe field Hill Giant; do > Yes > Hill; foe hand 1; me hand 1
+Toothy, Imaginary Friend; me field Toothy, Imaginary Friend; me hand Harmonize + Murder; do Harmonize; Toothy, Imaginary Friend is 4/4; do Murder > Toothy; me hand 6
+Champions of Minas Tirith; foe field Hill Giant; do; to foe main; me life 20
+Saheeli, the Sun's Brilliance; me field Saheeli, the Sun's Brilliance + Wall of Omens; do Saheeli, the Sun's Brilliance: > Wall; me tokens 1; me hand 1; to end; pass; me tokens 0
+Pain Distributor; me field Pain Distributor; foe field Sol Ring; me hand Disenchant + Shock; do Disenchant > Sol; me tokens 1; foe life 19; do Shock > Bob; me tokens 1
+Ugin's Binding; foe field Hill Giant; do > Hill; foe hand 1
+Ugin's Binding; me grave Ugin's Binding; foe field Hill Giant + Serra Angel; me hand Emrakul, the Aeons Torn; do Emrakul ~ Yes; foe hand 2; me exile Ugin's Binding
+Bounty Board; me field Bounty Board; foe field Hill Giant; me hand Murder; do Bounty Board: {1} > Hill; do Murder > Hill; me life 22; me hand 1
+Striking Sliver; me field Striking Sliver + Muscle Sliver; Muscle Sliver has First Strike
+Brood Sliver; me field Brood Sliver; attack ~ Yes; me tokens 1
+Krang, the All-Powerful; me field Krang, the All-Powerful; me hand Divination; do Divination; Krang, the All-Powerful is 5/5
+Grishnákh, Brash Instigator; foe field Grizzly Bears + Serra Angel; do ~ Grizzly; me field Grizzly Bears; me tokens 1; to foe main; foe field Grizzly Bears
+Omo, Queen of Vesuva; me field Wastes + Muscle Sliver; foe field Hill Giant; do ~ Wastes ~ Hill; Wastes is Forest; Wastes is Island; Hill Giant is 4/4
+March of Progress; me field Ornithopter*2; do March of Progress (overload); me tokens 2
+March of Progress; me field Ornithopter*2; do > Ornithopter; me tokens 1
+Terror of Mount Velus; me field Hill Giant; do; attack; foe life 14
+Ancient Animus; me field Isamaru, Hound of Konda; foe field Hill Giant; do > Isamaru > Hill; foe grave Hill Giant; me grave Isamaru, Hound of Konda
+Calix, Destiny's Hand; me field Calix, Destiny's Hand; me lib Glorious Anthem; do Look ~ Glorious; me hand 1
+Calix, Destiny's Hand; me field Calix, Destiny's Hand + Glorious Anthem; foe field Hill Giant; me hand Disenchant; do Exile target > Hill > Glorious; foe exile Hill Giant; do Disenchant > Glorious; foe field Hill Giant
+Danitha, New Benalia's Light; me field Danitha, New Benalia's Light; me grave Bonesplitter*2; do Bonesplitter; me field Bonesplitter; cannot Bonesplitter > X
+Magmaquake; me field Hill Giant + Liliana Vess; foe field Serra Angel; do > 3; me grave Hill Giant; Serra Angel damage 0; Liliana Vess counters LOYALTY 2
+Aetherflux Conduit; me field Aetherflux Conduit; me hand Hill Giant; do Hill Giant
+Benthic Biomancer; me field Benthic Biomancer; do Benthic Biomancer:; Benthic Biomancer is 2/2; me grave Darksteel Relic; do Benthic Biomancer:; Benthic Biomancer is 2/2
+Academy Rector; me field Academy Rector; me lib Glorious Anthem; me hand Murder; do Murder > Academy ~ Yes ~ Glorious; me field Glorious Anthem; me exile Academy Rector
+Entreat the Angels; do > 2; me tokens 2
+Goblin Negotiation; foe field Grizzly Bears; do > 5 > Grizzly; me tokens 3
+Al Bhed Salvagers; me field Al Bhed Salvagers + Sol Ring; me hand Disenchant; do Disenchant > Sol; foe life 19; me life 21
+Sinew Sliver; me field Sinew Sliver; foe field Muscle Sliver; Sinew Sliver is 3/3; Muscle Sliver is 3/3
+Vampiric Link; me field Hill Giant; foe field Grizzly Bears; do > Hill; clash; me life 23
+Silverwing Squadron; me field Silverwing Squadron + Hill Giant; Silverwing Squadron is 2/2; attack; me tokens 1; foe life 14
+Cait Sith, Fortune Teller; me field Cait Sith, Fortune Teller; me lib Hill Giant; attack ~ Top ~ Cait; foe life 13; rich; do Hill Giant; me field Hill Giant
+Izoni, Thousand-Eyed; me grave Hill Giant*3; do; me tokens 3; do Izoni, Thousand-Eyed: ~ Insect; me life 21; me hand 1
+Sanctum of Calm Waters; me field Sanctum of Calm Waters; to foe upkeep; to upkeep; to main ~ Yes; me hand 1
+Tomb Fortress; me field Tomb Fortress; me grave Serra Angel; do Tomb Fortress: {2} ~ Serra; me field Serra Angel; me exile Tomb Fortress; me lib 11
+Doomsday Excruciator; do; me lib 6; foe lib 6
+Ruthless Lawbringer; me field Hill Giant; foe field Serra Angel; do ~ Yes ~ Hill ~ Serra; foe grave Serra Angel; me grave Hill Giant
+March of the Canonized; do > 2; me tokens 2
+The Master, Transcendent; me field The Master, Transcendent; foe lib Serra Angel; me hand Tome Scour; do Tome Scour > Bob; do The Master, Transcendent: > Serra; me field Serra Angel; Serra Angel is 3/3; Serra Angel is green; Serra Angel is Mutant; Serra Angel has Flying
+The Master, Transcendent; me field The Master, Transcendent; foe grave Serra Angel; cannot The Master
+Shadow, Mysterious Assassin; me field Shadow, Mysterious Assassin + Sol Ring; attack ~ Yes ~ Sol; foe life 16; me hand 2; me grave Sol Ring
+Zurzoth, Chaos Rider; me field Zurzoth, Chaos Rider; foe hand Opt; rich; foe push Opt; pass; me tokens 1
+Scaretiller; me field Scaretiller; me grave Forest; attack ~ Return ~ Forest; me field Forest; Forest tapped
+Scaretiller; me field Scaretiller; me hand Forest; attack ~ hand ~ Forest; me field Forest; Forest tapped
+Breaker of Armies; me field Breaker of Armies; foe field Hill Giant*2; clash; foe grave Hill Giant 2; foe life 20
+Don Andres, the Renegade; me field Don Andres, the Renegade; foe field Hill Giant; me hand Act of Treason; do Act of Treason > Hill; Hill Giant is 5/5; Hill Giant has Menace; Hill Giant is Pirate
+Braids, Conjurer Adept; me field Braids, Conjurer Adept; foe hand Craw Wurm; to foe upkeep; to foe draw ~ Craw; foe field Craw Wurm
+Gene Pollinator; poor; me field Gene Pollinator + Ornithopter; me hand Savannah Lions; do Gene Pollinator: ~ Ornithopter ~ {W}; do Savannah Lions; me field Savannah Lions; Ornithopter tapped
+Valley Questcaller; me field Valley Questcaller + Storm Crow; Storm Crow is 2/3; Valley Questcaller is 2/3
+Illuminor Szeras; poor; me field Illuminor Szeras + Craw Wurm; do Illuminor Szeras: ~ Craw; me grave Craw Wurm; me pool BBBBBB
+Terminus; me field Hill Giant; foe field Serra Angel; do; me lib 16; foe lib 16
+Terminus; poor; me field Plains + Hill Giant; me lib Terminus + Forest; to foe upkeep; to upkeep; to main
+Mirror Shield; me field Mirror Shield + Hill Giant; foe field Typhoid Rats; do Equip > Hill; Hill Giant is 3/5; clash; foe grave Typhoid Rats; me field Hill Giant; foe life 20
+Impulsivity; foe grave Lava Axe; do ~ Lava ~ Lava ~ Bob; foe life 15; foe exile Lava Axe
+Servo Schematic; me hand Servo Schematic + Disenchant; do Servo Schematic; me tokens 1; do Disenchant > Servo Schematic; me tokens 2
