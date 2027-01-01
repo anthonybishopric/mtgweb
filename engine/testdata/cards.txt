@@ -13204,3 +13204,117 @@ Dread Specter; me field Dread Specter; foe field Siege Mastodon; clash; foe grav
 Starlight Invoker; me field Starlight Invoker; do {7}{W}; me life 25
 Soul Scourge; me hand Soul Scourge + Murder; do Soul ~ Bob; foe life 17; do Murder > Soul; foe life 20
 Sophic Centaur; me field Sophic Centaur; me hand Shock*3; do {2}{G}{G} ~ Shock; me life 24
+Haazda Exonerator; me field Haazda Exonerator + Hill Giant; me hand Web; do Web > Hill Giant; do {T} > Web; me grave Web; me grave Haazda Exonerator
+Illuminated Wings; me field Hill Giant; do > Hill Giant; Hill Giant has Flying; do {2}; me hand 1; me grave Illuminated Wings
+Withering Hex; foe field Hill Giant; me hand Withering Hex + Forgotten Cave; do Withering > Hill Giant; do Cycling; Hill Giant is 2/2; Withering Hex counters PLAGUE 1
+Shinen of Fear's Chill; me field Hill Giant; foe field Siege Mastodon; do {1}{B} > Siege; clash; foe life 17
+Sangrite Backlash; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant
+Divine Retribution; foe field Hill Giant; cannot Divine > Hill Giant
+Emberwilde Caliph; me field Emberwilde Caliph; to combat; to main2; foe life 16; me life 16
+Mercurial Kite; me field Mercurial Kite; foe field Serra Angel; clash; Serra Angel tapped; to foe main; Serra Angel tapped
+Royal Trooper; foe field Royal Trooper; me field Hill Giant; clash; me grave Hill Giant; foe field Royal Trooper
+Auspicious Ancestor; me field Auspicious Ancestor; me hand Murder + Shield Mate; do Shield ~ Yes; me life 21; do Murder > Auspicious; me life 24
+Thundercloud Elemental; me field Thundercloud Elemental; foe field Serra Angel + Grizzly Bears; do toughness; Grizzly Bears tapped; do ther creatures; Serra Angel lacks Flying; Thundercloud Elemental has Flying
+Kiss of Death; do > Bob; foe life 16; me life 24
+Darigaaz's Attendant; poor; me field Darigaaz's Attendant + Forest; do {1}; me pool BRG
+Fungus Elemental; me field Forest; do; do {G}, ~ Forest; Fungus Elemental is 5/5; me grave Forest
+Fungus Elemental; me field Forest + Fungus Elemental; cannot {G},
+Mystic Penitent; me field Mystic Penitent; Mystic Penitent is 1/1; Mystic Penitent has Vigilance
+Mystic Penitent; me field Mystic Penitent; me grave Shock*7; Mystic Penitent is 2/2; Mystic Penitent has Flying
+Mardu Blazebringer; me field Mardu Blazebringer; attack; foe life 16; me grave Mardu Blazebringer
+Rogue Kavu; me field Rogue Kavu; attack; foe life 17
+Rogue Kavu; me field Rogue Kavu + Grizzly Bears; attack; foe life 17
+Ascending Aven; foe field Ascending Aven; me field Hill Giant; clash; foe life 17
+Ascending Aven; do (face down); do Turn; Ascending Aven is 3/2
+Plague Spores; foe field Hill Giant + Forest; do > Hill Giant > Forest; foe grave Hill Giant; foe grave Forest
+Sedge Troll; me field Sedge Troll; Sedge Troll is 2/2
+Sedge Troll; me field Sedge Troll + Swamp; me hand Murder; Sedge Troll is 3/3; do {B}:; do Murder > Sedge; me field Sedge Troll
+Enslaved Scout; me field Enslaved Scout; do {2}; Enslaved Scout has Landwalk:Mountain
+Karplusan Strider; me field Karplusan Strider; me hand Murder + Unsummon + Shock; cannot Murder > Karplusan; cannot Unsummon > Karplusan; can Shock > Karplusan
+Balm of Restoration; me field Balm of Restoration; do {1} > gain; me life 22
+Balm of Restoration; me field Balm of Restoration; me hand Shock; do {1} > Prevent > Ann; do Shock > Ann; me life 20
+Mindwarper; foe hand Shock; do; Mindwarper is 3/3; do {2}{B} > Bob; foe grave Shock; Mindwarper is 2/2
+Sea Snidd; me field Sea Snidd; foe field Forest; do {T} > Forest ~ Mountain; Forest is Mountain
+Embalmed Brawler; me hand Embalmed Brawler + Diver Skaab*2; do Embalmed ~ Diver ~ Diver; Embalmed Brawler is 4/4; to foe main; to main; attack; me life 18
+Breezekeeper; me field Breezekeeper; to foe main; to main; me field Breezekeeper 0; to foe main; to main; me field Breezekeeper
+Treva's Attendant; poor; me field Treva's Attendant + Forest; do {1}; me pool WUG
+Spitting Gourna; do (face down); do Turn; Spitting Gourna is 3/4; Spitting Gourna has Reach
+Waterkin Shaman; me field Waterkin Shaman; me hand Squadron Hawk; do Squadron; Waterkin Shaman is 3/2
+Rusting Golem; do; Rusting Golem is 5/5; to foe main; to main; Rusting Golem is 4/4
+Hooded Kavu; me field Hooded Kavu; do {B}; Hooded Kavu has Fear
+Baki's Curse; me field Hill Giant; foe field Grizzly Bears; me hand Baki's Curse + Web; do Web > Hill Giant; do Baki; Hill Giant damage 2; Grizzly Bears damage 0
+Derelor; poor; me field Derelor + Swamp*3; me hand Murder; cannot Murder > Derelor
+Derelor; poor; me field Derelor + Swamp*4; me hand Murder; do Murder > Derelor; me grave Derelor
+Krark-Clan Ogre; me field Krark-Clan Ogre + Sol Ring; foe field Siege Mastodon; do {R} > Siege ~ Sol Ring; clash; foe life 17
+Fallow Earth; foe field Forest; do > Forest; foe lib 16
+Pilgrim of Virtue; me field Pilgrim of Virtue + Hill Giant; me hand Murder; cannot Murder > Pilgrim; do {W} ~ Pilgrim; me grave Pilgrim of Virtue
+Soldevi Steam Beast; me field Soldevi Steam Beast; me hand Murder; attack ~ Bob; foe life 18; rich; do {2}; do Murder > Soldevi; me field Soldevi Steam Beast
+Castle Raptors; me field Castle Raptors; Castle Raptors is 3/5; attack; Castle Raptors is 3/3
+Patriarch's Desire; foe field Craw Wurm; do > Craw; Craw Wurm is 8/2
+Patriarch's Desire; foe field Autochthon Wurm; me grave Shock*7; do > Autochthon; Autochthon Wurm is 13/10
+Orbweaver Kumo; me field Orbweaver Kumo; me hand Unchecked Growth; do Unchecked > Orbweaver; Orbweaver Kumo has Landwalk:Forest; Orbweaver Kumo has Reach
+Disruptor Pistol; me field Disruptor Pistol; foe field Siege Mastodon; do {4} > Siege; foe grave Siege Mastodon
+Neurok Familiar; me lib Sol Ring; do; me hand Sol Ring
+Neurok Familiar; me lib Shock; do; me grave Shock; me hand 0
+Boa Constrictor; me field Boa Constrictor; do {T}; Boa Constrictor is 6/6
+Port Inspector; me field Port Inspector; foe field Wall of Stone; clash ~ Yes; Wall of Stone damage 1
+Miracle Worker; me field Miracle Worker + Hill Giant; foe field Grizzly Bears; me hand Web*2; do Web > Hill Giant; do {T} > Web; me grave Web
+Hopping Automaton; me field Hopping Automaton; do {0}; Hopping Automaton is 1/1; Hopping Automaton has Flying
+Life Burst; me grave Life Burst*2; me hand Life Burst; do > Ann; me life 32
+Aven Trooper; me field Aven Trooper; me hand Shock; do {2}{W} ~ Shock; Aven Trooper is 2/3
+Living Destiny; me hand Living Destiny + Craw Wurm; do Living ~ Craw; me life 26; me hand Craw Wurm
+Living Destiny; cannot Living
+Legion Conquistador; me lib Legion Conquistador*3; me hand Legion Conquistador; do ~ Yes ~ Legion ~ Legion ~ Legion; me hand Legion Conquistador 3
+Wild Aesthir; me field Wild Aesthir; do {W}{W}; Wild Aesthir is 3/1; cannot {W}{W}
+Stormscape Master; me field Stormscape Master; do {B}{B} > Bob; foe life 18; me life 22
+Stormscape Master; me field Stormscape Master + Hill Giant; me hand Shock; do {W}{W} > Hill Giant ~ red; cannot Shock > Hill Giant
+Daughter of Autumn; me field Daughter of Autumn + Serra Angel; me hand Shock; do {W} > Serra; do Shock > Serra; Serra Angel damage 1; Daughter of Autumn damage 1
+Maggot Therapy; foe field Craw Wurm; do > Craw; Craw Wurm is 8/2
+Herald of the Fair; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/4
+Elven Fortress; me field Elven Fortress + Hill Giant; cannot {1}{G} > Hill Giant
+Shrieking Specter; me field Shrieking Specter; foe hand Shock; attack; foe grave Shock; foe life 18
+Shinen of Stars' Light; me field Hill Giant; do {1}{W} > Hill Giant; Hill Giant has First Strike
+Shieldmate's Blessing; me hand Shieldmate's Blessing + Shock; do Shieldmate > Ann; do Shock > Ann; me life 20
+Servant of Volrath; me field Servant of Volrath + Hill Giant; me hand Murder; do Murder > Servant; me grave Hill Giant
+Pardic Swordsmith; me field Pardic Swordsmith; me hand Shock; do {R}; Pardic Swordsmith is 3/1; me grave Shock
+Takenuma Bleeder; me field Takenuma Bleeder; attack; me life 19; foe life 17
+Takenuma Bleeder; me field Takenuma Bleeder + Scourge of Numai; attack; me life 20
+Stunted Growth; foe hand Shock*3 + Forest; do > Bob ~ Shock ~ Shock ~ Shock; foe hand Forest; foe lib 18
+Lowland Tracker; me field Lowland Tracker; foe field Jackal Pup; clash ~ Yes ~ Jackal; foe grave Jackal Pup; Lowland Tracker has First Strike
+Historian of Zhalfir; me field Historian of Zhalfir; attack; me hand 0
+Historian of Zhalfir; me field Historian of Zhalfir; me hand Teferi, Timebender; do Teferi; attack; me hand 1
+Soul Shepherd; me field Soul Shepherd; me grave Hill Giant; do {W} ~ Hill Giant; me life 21; me exile Hill Giant
+Weldfast Wingsmith; me field Weldfast Wingsmith; me hand Sol Ring; do Sol Ring; Weldfast Wingsmith has Flying
+Gloomlance; foe field Serra Angel; foe hand Shock; do > Serra; foe grave Serra Angel; foe grave Shock
+Gloomlance; foe field Hill Giant; foe hand Shock; do > Hill Giant; foe grave Hill Giant; foe hand Shock
+Spitting Hydra; foe field Hill Giant; do; Spitting Hydra is 4/4; do {1}{R} > Hill Giant; Hill Giant damage 1; Spitting Hydra is 3/3
+Savage Firecat; poor; me field Mountain*5; do; Savage Firecat is 7/7; Savage Firecat has Trample
+Savage Firecat; me field Forest; do; do Forest; Savage Firecat is 6/6
+Tormentor Exarch; me field Hill Giant; do ~ +2/+0 ~ Hill Giant; Hill Giant is 5/3
+Tormentor Exarch; foe field Grizzly Bears; do ~ -0/-2 ~ Grizzly; foe grave Grizzly Bears
+Mistform Dreamer; me field Mistform Dreamer; do {1} ~ Goblin; Mistform Dreamer is Goblin
+Burning Cloak; me field Hill Giant; do > Hill Giant; Hill Giant is 5/3; Hill Giant damage 2
+Fugitive Druid; me field Fugitive Druid; me hand Web; do Web > Fugitive; me hand 1
+Pillaging Horde; do; me grave Pillaging Horde
+Pillaging Horde; me hand Pillaging Horde + Shock; do Pillaging ~ Yes; me field Pillaging Horde; me grave Shock
+Anurid Brushhopper; me field Anurid Brushhopper; me hand Shock*2; do iscard ~ Shock ~ Shock; me exile Anurid Brushhopper; to end; to foe upkeep; me field Anurid Brushhopper
+Pixie Queen; me field Pixie Queen + Hill Giant; do {G}{G}{G} > Hill Giant; Hill Giant has Flying
+Shock Troops; me field Shock Troops; do acrifice > Bob; foe life 18
+Spitfire Handler; foe field Spitfire Handler; me field Grizzly Bears; clash; foe life 18
+Spitfire Handler; me field Spitfire Handler; do {R}; do {R}; Spitfire Handler is 3/1
+Melancholy; foe field Hill Giant; do > Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped; to main; me grave Melancholy
+Angrath's Ambusher; me field Angrath's Ambusher; Angrath's Ambusher is 2/3
+Angrath's Ambusher; me field Angrath's Ambusher; me hand Angrath, the Flame-Chained; do Angrath, the; Angrath's Ambusher is 4/3
+Dive Bomber; me field Dive Bomber; foe field Hill Giant; cannot {T} > Hill Giant
+Defensive Stance; foe field Hill Giant; do > Hill Giant; Hill Giant is 2/4
+Snarling Undorak; me field Snarling Undorak + Hill Giant; cannot {2}{G} > Hill Giant; do {2}{G} > Snarling; Snarling Undorak is 4/4
+Smokespew Invoker; me field Smokespew Invoker; foe field Hill Giant; do {7}{B} > Hill Giant; foe grave Hill Giant
+Smoldering Efreet; me field Smoldering Efreet; me hand Murder; do Murder > Smoldering; me life 18
+Ceti Eel; me lib Hill Giant + Sol Ring; me grave Shock; do; Ceti Eel is 4/4; me grave Hill Giant
+Kami of Tattered Shoji; me field Kami of Tattered Shoji; me hand Unchecked Growth; do Unchecked > Kami; Kami of Tattered Shoji has Flying
+Battle Frenzy; me field Hill Giant + Grizzly Bears; do; Hill Giant is 4/3; Grizzly Bears is 3/3
+Dakmor Ghoul; do ~ Bob; foe life 18; me life 22
+Predatory Nightstalker; foe field Hill Giant; do ~ Bob ~ Yes; foe grave Hill Giant
+Lowland Oaf; me field Lowland Oaf + Goblin Taskmaster; do {T} > Goblin; Goblin Taskmaster is 2/1; Goblin Taskmaster has Flying; to end; to foe upkeep; me grave Goblin Taskmaster
+Squall; foe field Trained Condor + Jackal Pup; do; foe grave Trained Condor; Jackal Pup damage 0
+Warpath; me field Jackal Pup; do; Jackal Pup damage 0
