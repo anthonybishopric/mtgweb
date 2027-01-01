@@ -13440,3 +13440,115 @@ Cloistered Youth; me field Cloistered Youth; to foe main; to main ~ Yes; Cloiste
 Malicious Advice; foe field Hill Giant + Forest; do > 2 > Hill Giant & Forest; Hill Giant tapped; Forest tapped; me life 18
 Twigwalker; me field Twigwalker + Hill Giant + Grizzly Bears; do {1}{G} > Hill Giant & Grizzly; Hill Giant is 5/5; Grizzly Bears is 4/4
 Flaring Flame-Kin; me field Flaring Flame-Kin; me hand Lance; Flaring Flame-Kin is 2/2; do Lance > Flaring; Flaring Flame-Kin is 4/4; Flaring Flame-Kin has Trample; do {R}:; Flaring Flame-Kin is 5/4
+Tangle Kelp; foe field Hill Giant; do > Hill Giant; Hill Giant tapped; to foe main; Hill Giant untapped
+Brine Hag; me field Brine Hag; foe field Craw Wurm; clash; me grave Brine Hag; foe grave Craw Wurm
+Orcish Mechanics; me field Orcish Mechanics + Sol Ring; do {T} > Bob ~ Sol Ring; foe life 18; me grave Sol Ring
+Daru Healer; me field Daru Healer; me hand Shock; do {T} > Ann; do Shock > Ann; me life 19
+Rampant Elephant; me field Rampant Elephant; foe field Siege Mastodon; do {G} > Siege; clash; Siege Mastodon damage 2
+Phyrexian Prowler; do; Phyrexian Prowler counters FADE 3; do emove; Phyrexian Prowler is 4/4; Phyrexian Prowler counters FADE 2
+Subdue; me field Hill Giant; do > Hill Giant; Hill Giant is 3/7; attack; foe life 20
+Mistform Skyreaver; me field Mistform Skyreaver; do {1} ~ Goblin; Mistform Skyreaver is Goblin
+Yare; me field Hill Giant; cannot Yare > Hill Giant
+Yare; me field Hill Giant; to foe combat; wait; rich; do Yare > Hill Giant; Hill Giant is 6/3
+Fyndhorn Pollen; me field Fyndhorn Pollen + Hill Giant; Hill Giant is 2/3; do {1}{G}; Hill Giant is 1/3
+Kjeldoran Elite Guard; me field Kjeldoran Elite Guard + Hill Giant; cannot {T}; to combat; do {T} > Hill Giant; Hill Giant is 5/5
+Callous Giant; me field Callous Giant; me hand Shock; do Shock > Callous; Callous Giant damage 0
+Callous Giant; me field Callous Giant; foe field Serra Angel; clash; me grave Callous Giant
+Phantasmal Forces; me field Phantasmal Forces; to foe main; to main; me grave Phantasmal Forces
+Phantasmal Forces; me field Phantasmal Forces + Island; to foe main; to main ~ Yes; me field Phantasmal Forces
+Cabal Shrine; me field Cabal Shrine; me grave Shock*2; me hand Shock + Forest*3; do Shock > Bob ~ Forest ~ Forest; me hand 1; foe life 18
+Goblin Dirigible; me field Goblin Dirigible + Mountain*4; attack; foe life 16; to foe main; to main ~ Yes; Goblin Dirigible untapped
+Saberclaw Golem; me field Saberclaw Golem; do {R}; Saberclaw Golem has First Strike
+Vectis Agents; me field Vectis Agents; foe field Wall of Stone; do {U}{B}; Vectis Agents is 2/3; clash; foe life 18
+Sorcerer of the Fang; me field Sorcerer of the Fang; do {5}{B} > Bob; foe life 18
+Sunscape Apprentice; me field Sunscape Apprentice + Hill Giant; do {G} > Hill Giant; Hill Giant is 4/4
+Sunscape Apprentice; me field Sunscape Apprentice + Hill Giant; do {U} > Hill Giant; me lib 16
+Feral Deceiver; me field Feral Deceiver; me lib Forest; do {2}; Feral Deceiver is 5/4; Feral Deceiver has Trample; cannot {2}
+Dread Reaper; do; me life 15; Dread Reaper has Flying
+Kry Shield; me field Kry Shield + Hill Giant; do {2} > Hill Giant; Hill Giant is 3/7; attack; foe life 20
+Iron Lance; me field Iron Lance + Hill Giant; do {3} > Hill Giant; Hill Giant has First Strike
+Ana Disciple; me field Ana Disciple + Hill Giant; do {U} > Hill Giant; Hill Giant has Flying
+Ana Disciple; me field Ana Disciple; foe field Hill Giant; do {B} > Hill Giant; Hill Giant is 1/3
+Mogg Squad; me field Mogg Squad; foe field Hill Giant*2; Mogg Squad is 1/1
+Unerring Sling; me field Unerring Sling + Hill Giant; foe field Serra Angel; cannot {3} > Serra
+Niall Silvain; me field Niall Silvain + Hill Giant; me hand Murder; do {G}{G}{G}{G} > Hill Giant; do Murder > Hill Giant; me field Hill Giant
+Two-Headed Giant of Foriys; me field Two-Headed Giant of Foriys; attack; foe life 16; Two-Headed Giant of Foriys has Trample
+Seasoned Tactician; me field Seasoned Tactician; me hand Shock; push Shock > Ann; do {3} ~ Shock; wait; me life 20; me lib 11
+Ferrovore; me field Ferrovore + Sol Ring; do {R} ~ Sol Ring; Ferrovore is 5/2; me grave Sol Ring
+Security Detail; me field Security Detail; do {W}{W}; me tokens 1; Soldier Token is 1/1; cannot {W}{W}
+Security Detail; me field Security Detail + Hill Giant; cannot {W}{W}
+Mudbrawler Raiders; me field Mudbrawler Raiders; foe field Trygon Predator; clash; foe life 17
+Tolarian Drake; me field Tolarian Drake; to foe main; to main; me field Tolarian Drake 0
+Blizzard Elemental; me field Blizzard Elemental; attack; rich; do {3}{U}; Blizzard Elemental untapped
+Moon-Eating Dog; me field Moon-Eating Dog; Moon-Eating Dog lacks Flying
+Moon-Eating Dog; me field Moon-Eating Dog; me hand Mu Yanling; do Mu; Moon-Eating Dog has Flying
+Cloudskate; do; Cloudskate counters FADE 3; Cloudskate has Flying
+Rabid Wolverines; me field Rabid Wolverines; foe field Craw Wurm; clash; foe grave Craw Wurm
+Rabid Wolverines; me field Rabid Wolverines; foe field Wall of Stone; clash; Wall of Stone damage 5
+Jade Leech; poor; me field Jade Leech + Forest; me hand Battlegrowth; cannot Battlegrowth > Jade
+Jade Leech; poor; me field Jade Leech + Forest*2; me hand Battlegrowth; do Battlegrowth > Jade; Jade Leech is 6/6
+Greater Forgeling; me field Greater Forgeling; do {1}{R}; Greater Forgeling is 6/1
+Drekavac; me hand Drekavac + Shock; do Drekavac ~ Yes ~ Shock; me field Drekavac; me grave Shock
+Drekavac; me hand Drekavac + Hill Giant; do Drekavac; me grave Drekavac
+Unyielding Krumar; me field Unyielding Krumar; do {1}{W}; Unyielding Krumar has First Strike
+Zombie Mob; me grave Hill Giant*3; do; Zombie Mob is 5/3; me exile Hill Giant 3
+Lithophage; me field Lithophage + Mountain; to foe main; to main ~ Yes ~ Mountain; me field Lithophage; me grave Mountain
+Lithophage; me field Lithophage; to foe main; to main; me grave Lithophage
+Cold Snap; me field Cold Snap; foe field Snow-Covered Forest*3; to foe main; foe life 17
+Setessan Starbreaker; me field Hill Giant; me hand Setessan Starbreaker + Web; do Web > Hill Giant; do Setessan ~ Web ~ Yes; me grave Web
+Zerapa Minotaur; foe field Zerapa Minotaur; do {2}; Zerapa Minotaur lacks First Strike
+Stormwatch Eagle; me field Stormwatch Eagle + Forest; do acrifice ~ Forest; me hand Stormwatch Eagle; me grave Forest
+Spirit Shield; me field Spirit Shield + Hill Giant; do {2} > Hill Giant; Hill Giant is 3/5; to foe main; to main ~ Spirit; Hill Giant is 3/5; to foe main; to main ~ No; Hill Giant is 3/3
+Wind Sail; me field Hill Giant*2; do > Hill Giant & Hill Giant; Hill Giant has Flying
+Treespring Lorian; do (face down); do Turn; Treespring Lorian is 5/4
+Sand Golem; me hand Sand Golem; foe hand Unhinge; to foe main; rich; foe do Unhinge > Ann; me grave Sand Golem; to main; me field Sand Golem; Sand Golem is 4/4
+Thirst; foe field Hill Giant; do > Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped; to main; me grave Thirst
+Rock Basilisk; me field Rock Basilisk; foe field Autochthon Wurm; clash; foe grave Autochthon Wurm
+Rock Basilisk; me field Rock Basilisk; foe field Wall of Stone; clash; foe field Wall of Stone
+Dauntless River Marshal; me field Dauntless River Marshal + Island; foe field Hill Giant; Dauntless River Marshal is 3/2; do {3}{U} > Hill Giant; Hill Giant tapped
+Shrieking Grotesque; poor; me field Plains*2 + Swamp; foe hand Shock; do ~ Bob; foe grave Shock
+Shrieking Grotesque; poor; me field Plains*3; foe hand Shock; do; foe hand Shock
+Loyal Gyrfalcon; me field Loyal Gyrfalcon; me hand Shield Mate; Loyal Gyrfalcon has Defender; do Shield; Loyal Gyrfalcon lacks Defender
+Battalion Foot Soldier; me lib Battalion Foot Soldier*2; me hand Battalion Foot Soldier; do ~ Yes ~ Battalion ~ Battalion; me hand Battalion Foot Soldier 2
+Tawnos's Weaponry; me field Tawnos's Weaponry + Hill Giant; do {2} > Hill Giant; Hill Giant is 4/4; to foe main; Hill Giant is 4/4; to main ~ No; Hill Giant is 3/3
+Icatian Priest; me field Icatian Priest; do {1}{W}{W} > Icatian; Icatian Priest is 2/2
+Folk of An-Havva; foe field Folk of An-Havva; me field Hill Giant; clash; me grave Hill Giant
+Viashino Skeleton; me field Viashino Skeleton; me hand Shock + Murder; do {1}{B} ~ Shock; do Murder > Viashino; me field Viashino Skeleton
+Sideswipe; foe hand Glacial Ray; me field Hill Giant; to foe main; rich; foe push Glacial > Ann; wait; do Sideswipe > Glacial ~ Yes ~ Bob; wait; me life 20; foe life 18
+Pilgrim of Justice; me field Pilgrim of Justice; me hand Shock; push Shock > Ann; do {W} ~ Shock; wait; me life 20
+Spindrift Drake; me field Spindrift Drake; to foe main; to main; me grave Spindrift Drake
+Spindrift Drake; me field Spindrift Drake + Island; to foe main; to main ~ Yes; me field Spindrift Drake
+Phantom Whelp; me field Phantom Whelp; attack; foe life 18; me hand Phantom Whelp
+Thornscape Master; me field Thornscape Master; foe field Hill Giant; do {R}{R} > Hill Giant; Hill Giant damage 2
+Thornscape Master; me field Thornscape Master + Hill Giant; me hand Shock; do {W}{W} > Hill Giant ~ red; cannot Shock > Hill Giant
+Mistform Shrieker; me field Mistform Shrieker; do {1} ~ Goblin; Mistform Shrieker is Goblin
+Mistform Shrieker; do (face down); do Turn; Mistform Shrieker is 3/3
+Mournful Zombie; me field Mournful Zombie; do {W} > Ann; me life 21
+Viashino Weaponsmith; me field Viashino Weaponsmith; foe field Hill Giant; clash; foe grave Hill Giant; me field Viashino Weaponsmith
+Waste Away; foe field Siege Mastodon; me hand Waste Away + Shock; do Waste > Siege; foe grave Siege Mastodon; me grave Shock
+Benalish Heralds; me field Benalish Heralds; do {3}{U}; me hand 1
+Brassclaw Orcs; foe field Brassclaw Orcs; me field Grizzly Bears; clash; foe life 18
+Electryte; me field Electryte; attack; foe life 17
+Skyline Scout; me field Skyline Scout + Plains*2; poor; attack ~ Yes; Skyline Scout has Flying
+Krovikan Rot; foe field Grizzly Bears + Hill Giant; cannot Krovikan > Hill Giant; do > Grizzly; foe grave Grizzly Bears
+Krovikan Rot; me grave Krovikan Rot; me field Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; me hand Krovikan Rot
+Yuan Shao's Infantry; me field Yuan Shao's Infantry; foe field Wall of Stone; clash; foe life 18
+Frenetic Raptor; me field Frenetic Raptor; foe field Berserk Murlodont; clash; foe life 14
+Spin Engine; me field Spin Engine; foe field Siege Mastodon; do {R} > Siege; clash; foe life 17
+Vertigo; foe field Serra Angel; do > Serra; Serra Angel damage 2; Serra Angel lacks Flying
+Tel-Jilad Outrider; me field Tel-Jilad Outrider; foe field Juggernaut; clash; foe life 17
+Ogre Leadfoot; me field Ogre Leadfoot; foe field Juggernaut; clash; foe grave Juggernaut
+Johtull Wurm; me field Johtull Wurm; foe field Siege Mastodon; clash; foe grave Siege Mastodon
+Defender en-Vec; me hand Defender en-Vec + Shock; do Defender; Defender en-Vec counters FADE 4; do emove > Ann; do Shock > Ann; me life 20; Defender en-Vec counters FADE 3
+Thoughtbound Primoc; me field Thoughtbound Primoc; foe field Exorcist + Icatian Scout + Crystal Seer; to foe main; to main; foe field Thoughtbound Primoc
+Herd Gnarr; me field Herd Gnarr; me hand Hill Giant; do Hill Giant; Herd Gnarr is 4/4
+Nightstalker Engine; me field Nightstalker Engine; me grave Hill Giant*3; Nightstalker Engine is 3/3
+Trelane, Squire of Gothos; me field Trelane, Squire of Gothos; foe field Wall of Stone; clash; foe life 16; Trelane, Squire of Gothos has Vigilance
+Verdant Field; me field Forest + Hill Giant; do > Forest; do Target creature > Hill Giant; Hill Giant is 4/4; Forest tapped
+Ephemeron; me field Ephemeron; me hand Shock; do iscard ~ Shock; me hand Ephemeron; me grave Shock
+Cobalt Golem; me field Cobalt Golem; do {1}{U}; Cobalt Golem has Flying
+Coral Helm; me field Coral Helm + Hill Giant; me hand Shock; do {3} > Hill Giant; Hill Giant is 5/5; me grave Shock
+Prowling Nightstalker; me field Prowling Nightstalker; foe field Hill Giant; clash; foe life 18
+Jungle Wurm; me field Jungle Wurm; foe field Siege Mastodon; clash; foe grave Siege Mastodon; me field Jungle Wurm
+Glowering Rogon; me hand Glowering Rogon + Berserk Murlodont*2; do Glowering ~ Berserk ~ Berserk; Glowering Rogon is 6/6
+Soldier Replica; me field Soldier Replica; foe field Hill Giant; cannot {1}{W} > Hill Giant
