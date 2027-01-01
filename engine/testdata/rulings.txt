@@ -13666,3 +13666,79 @@ Hope Against Hope; me field Elite Vanguard + Soul Warden; do > Elite; Elite Vang
 Cheering Fanatic; me field Cheering Fanatic; me hand Divination; attack ~ Divination; foe life 18
 Torrent of Lava; me field Hill Giant; foe field Hill Giant; push Torrent > 3; do Hill Giant:; to end; foe grave Hill Giant; me field Hill Giant
 Kaervek's Torch; poor; me field Forest*2 + Island*2; me hand Counterspell; foe field Mountain*4; foe hand Kaervek's Torch; to foe upkeep; to foe main; foe push Kaervek > 3 > Ann; wait; do Counterspell > Kaervek; Forest tapped; me life 20
+Dreams of Steel and Oil; foe hand Hill Giant + Shock; foe grave Bonesplitter + Forest; do > Bob ~ Hill ~ Bonesplitter; foe exile Hill Giant; foe exile Bonesplitter; foe hand Shock; foe grave Forest
+Guild Feud; me field Guild Feud; me lib Craw Wurm; foe lib Hill Giant + Shock; to foe main; to main ~ Bob ~ Hill ~ Craw; me field Craw Wurm; foe grave Hill Giant; me grave Darksteel Relic 2
+Miasma Demon; foe field Grizzly Bears + Hill Giant; me hand Miasma Demon + Shock*2; do Miasma ~ Shock ~ Shock ~ Grizzly ~ Hill; foe grave Grizzly Bears; Hill Giant is 1/1
+Akroan Conscriptor; me field Akroan Conscriptor; foe field Craw Wurm; me hand Burst of Strength; do Burst > Akroan ~ Craw; me field Craw Wurm; attack; foe life 10
+Kaboom!; me lib Craw Wurm + Forest; do > Bob; foe life 14; me lib 17
+Toll of the Invasion; foe hand Shock + Forest; do > Bob ~ Shock; foe grave Shock; me tokens 1; Zombie Army Token is 1/1
+Boros Strike-Captain; me field Boros Strike-Captain + Soul Warden*2; me lib Shock; attack; me exile Shock; foe life 15; do Shock > Bob; foe life 13
+Pillar of Flame; foe field Grizzly Bears; do > Grizzly; foe exile Grizzly Bears
+Aerial Modification; me field Apocalypse Runner; do > Apocalypse; Apocalypse Runner is 8/7; Apocalypse Runner has Flying; attack; foe life 12
+Dual Nature; me field Dual Nature; me hand Hill Giant + Murder; do Hill; me tokens 1; do Murder > Hill
+Dual Nature; me field Dual Nature; me hand Hill Giant + Naturalize; do Hill; do Naturalize > Dual; me tokens 0; me field Hill Giant
+Lullmage's Domination; foe field Hill Giant; do > 4 > Hill; me field Hill Giant
+Helbrute; me grave Helbrute + Hill Giant; do Helbrute ~ Hill; me field Helbrute; me exile Hill Giant; attack; foe life 15
+Helbrute; me grave Helbrute; cannot Helbrute
+Abattoir Ghoul; me field Abattoir Ghoul; foe field Hill Giant; clash; foe grave Hill Giant; me life 23; me field Abattoir Ghoul
+Nectar Faerie; me field Nectar Faerie + Llanowar Elves; do {B} > Llanowar; Llanowar Elves has Lifelink; attack; me life 21
+Voq, Torchbearer; foe grave Craw Wurm; do ~ Yes ~ Craw; Voq, Torchbearer is 6/4; Voq, Torchbearer has Menace; Voq, Torchbearer is Klingon; Voq, Torchbearer is Wurm
+Soul of Emancipation; foe field Hill Giant + Bonesplitter; me field Glorious Anthem; do ~ Hill ~ Bonesplitter ~ Glorious; foe grave Hill Giant; foe grave Bonesplitter; me tokens 1; Angel Token is 3/3
+Grasping Giant; me field Grasping Giant; me hand Murder; foe field Hill Giant; clash; foe exile Hill Giant; foe life 20; do Murder > Grasping; foe field Hill Giant
+Hunter's Edge; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; Hill Giant is 4/4; foe grave Craw Wurm
+Mindsparker; me field Mindsparker; foe hand Chaplain's Blessing + Shock; foe do Shock > Bob; foe life 18; to foe main; rich; foe do Chaplain's; foe life 21
+Earwig Squad; do Earwig; me field Earwig Squad; foe lib 15
+Chainer's Torment; do; foe life 18; me life 22; to foe main; to main; foe life 16; me life 24; to foe main; to main; me tokens 1; Nightmare Horror Token is 12/12; me life 12
+Serrated Biskelion; me field Serrated Biskelion; foe field Soul Warden; do {T} > Soul; foe grave Soul Warden; Serrated Biskelion is 1/1
+Revival Experiment; me grave Hill Giant + Forest + Bonesplitter + Shock; do ~ Hill ~ Forest ~ Bonesplitter; me field Hill Giant; me field Forest; me field Bonesplitter; me life 11; me exile Revival Experiment
+Artisan's Sorrow; foe field Bonesplitter; me lib Shock*2; do > Bonesplitter ~ Shock ~ Shock; foe grave Bonesplitter; me lib 17
+Shard Phoenix; me field Shard Phoenix + Wind Drake; foe field Grizzly Bears; do acrifice; foe grave Grizzly Bears; me field Wind Drake; to foe main; to upkeep; rich; do {R}{R}{R}; me hand Shard Phoenix
+Shard Phoenix; me grave Shard Phoenix; cannot {R}{R}{R}
+Divine Verdict; foe field Hill Giant; cannot Divine
+Deadeye Brawler; me field Deadeye Brawler + Forest*9; attack; me hand 1; foe life 18
+Deadeye Brawler; me field Deadeye Brawler + Forest*8; attack; me hand 0
+Chong and Lily, Nomads; me hand Chong and Lily, Nomads + Chainer's Torment; do Chainer's; do Chong; to foe main; to main; attack ~ Creatures; Chong and Lily, Nomads is 5/3; foe life 11
+Chong and Lily, Nomads; me field Chong and Lily, Nomads; me hand Chainer's Torment; do Chainer's; foe life 18; attack ~ Put ~ Chainer; foe life 13; Chainer's Torment counters LORE 2
+Ith, High Arcanist; me hand Ith, High Arcanist; do Suspend; me exile Ith, High Arcanist
+Sneaking Guide; me field Sneaking Guide + Grizzly Bears; foe field Hill Giant; do {2} > Grizzly; attack; foe life 18
+Calibrated Blast; me lib Craw Wurm + Forest; do ~ Bob; foe life 14
+Gibbering Barricade; me field Gibbering Barricade + Soul Warden; do {2}{B} ~ Soul; me life 21; me hand 1
+Treetop Bracers; me field Hill Giant; foe field Craw Wurm; do > Hill; Hill Giant is 4/4; attack; foe life 16
+Test of Loyalty; foe grave Shock; do > Exile > Shock; foe exile Shock; me hand 1
+Test of Loyalty; me grave Hill Giant; do > Return > Hill; me hand Hill Giant
+Smelt-Ward Minotaur; me field Smelt-Ward Minotaur; foe field Craw Wurm; me hand Shock; do Shock > Bob ~ Craw; clash; foe life 16
+Merchant's Dockhand; me field Merchant's Dockhand + Bonesplitter + Ornithopter; me lib Shock + Forest; do {3}{U} > 2 ~ Bonesplitter ~ Ornithopter ~ Shock; me hand Shock; Ornithopter tapped
+Snakeform; foe field Serra Angel; do > Serra; Serra Angel is 1/1; Serra Angel lacks Flying; Serra Angel is green; Serra Angel is Snake; me hand 1
+Woodcaller Automaton; me field Forest; do Woodcaller Automaton ~ Forest; Forest is 8/8; Forest is Treefolk; attack; foe life 12
+Wake to Slaughter; me grave Hill Giant + Craw Wurm; do > Hill & Craw ~ Hill; me hand Hill Giant; me field Craw Wurm; attack; foe life 14; to end; me exile Craw Wurm
+The Flame of Keld; me hand The Flame of Keld + Shock*2; do The Flame; me hand 0; me grave Shock 2; to foe main; to main; me hand 3; to foe main; to main
+Noxious Hatchling; me hand Noxious Hatchling + Murder; foe field Hill Giant; do Noxious; Noxious Hatchling is 2/2; do Murder > Hill; Noxious Hatchling is 3/3
+Warden of the Woods; me field Warden of the Woods; foe hand Shock; foe do Shock > Warden ~ Yes; me hand 2
+Hunter's Ambush; foe field Hill Giant + Craw Wurm; to foe upkeep; to foe main; wait; rich; do; attack; me life 14
+Dreamcaller Siren; me field Kitesail Freebooter; foe field Hill Giant + Bonesplitter; do ~ Hill ~ Bonesplitter; Hill Giant tapped; Bonesplitter tapped
+Dreamcaller Siren; foe field Hill Giant; do; Hill Giant untapped
+Prowler, Misguided Mentor; me field Prowler, Misguided Mentor + Soul Warden; foe field Grizzly Bears; attack ~ Soul; foe life 16; Soul Warden is 2/2
+Deeproot Champion; me field Deeproot Champion; me hand Shock; do Shock > Bob; Deeproot Champion is 2/2
+Spare from Evil; me field Hill Giant; foe field Craw Wurm; do; attack; foe life 17; me field Hill Giant
+Chillerpillar; poor; me field Chillerpillar + Snow-Covered Island*6; do {4}; Chillerpillar is 5/5; Chillerpillar has Flying
+Ambuscade; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; foe grave Craw Wurm; Hill Giant is 4/3
+Razia, Boros Archangel; me field Razia, Boros Archangel + Hill Giant; foe field Siege Mastodon; me hand Shock; do {T} > Hill > Siege; do Shock > Hill; Hill Giant damage 0; Siege Mastodon damage 2
+Cruel Sadist; me field Cruel Sadist; foe field Soul Warden; do {B}; Cruel Sadist is 2/2; me life 19; to foe main; to main; rich; do {2}{B} > 1 > Soul; foe grave Soul Warden; Cruel Sadist is 1/1
+Wolfrider's Saddle; do; me tokens 1; Wolf Token is 3/3
+Rowan, Fearless Sparkmage; me field Rowan, Fearless Sparkmage + Hill Giant; do [+1] > Hill; Hill Giant is 6/3; Hill Giant has First Strike
+Rowan, Fearless Sparkmage; me field Rowan, Fearless Sparkmage; foe field Hill Giant + Soul Warden; do [−2] > Hill & Soul; Hill Giant damage 1; foe grave Soul Warden
+Ashiok's Erasure; foe hand Hill Giant*2; to foe upkeep; to foe main; rich; foe push Hill; wait; do ~ Hill; foe exile Hill Giant; foe field Hill Giant 0
+Support Mission; me field Support Mission; me hand Hill Giant; do Hill; Hill Giant is 4/4; Support Mission counters QUEST 1
+Gladewalker Ritualist; me field Gladewalker Ritualist; me hand Gladewalker Ritualist; do Gladewalker; me hand 1
+Fire Whip; me field Hill Giant; do > Hill; do Hill Giant: > Bob; foe life 19; do acrifice > Bob; foe life 18
+Dreadful Apathy; foe field Hill Giant; do > Hill; do {2}{W}; foe exile Hill Giant; me grave Dreadful Apathy
+Write into Being; me lib Hill Giant + Shock; do ~ Hill; me field Hill Giant; Hill Giant is 2/2
+Manic Vandal; foe field Bonesplitter; do ~ Bonesplitter; foe grave Bonesplitter
+Xenic Poltergeist; me field Xenic Poltergeist + Gilded Lotus; do {T} > Gilded; Gilded Lotus is 5/5; to foe main; Gilded Lotus is 5/5; to main; Gilded Lotus is Artifact
+Traumatic Visions; me lib Island; do Traumatic Visions: ~ Island; me hand Island
+Traumatic Visions; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; foe grave Hill Giant
+Declare Dominance; me field Craw Wurm; foe field Soul Warden*2; do > Craw; Craw Wurm is 9/7; attack; foe life 20; foe grave Soul Warden 2
+Master of Winds; me hand Master of Winds + Shock; do Master ~ Shock; me hand 2; me grave Shock
+Master of Winds; me field Master of Winds; me hand Shock; do Shock > Bob ~ Yes ~ 4/1; Master of Winds is 4/1
+Stone Calendar; poor; me field Stone Calendar + Forest*5; me hand Craw Wurm; do Craw; me field Craw Wurm
+Flitting Guerrilla; me field Flitting Guerrilla; me hand Murder; me grave Hill Giant; do Murder > Flitting ~ Yes ~ Hill; me lib Hill Giant; me exile Flitting Guerrilla; foe grave Darksteel Relic 2

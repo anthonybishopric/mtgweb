@@ -1193,7 +1193,7 @@ func (g *Game) setState(rc *rctx, a *Ability) {
 	ids := g.permanents(rc, a, "Self")
 	if f, ok := a.P["Choices"]; ok {
 		can := g.matching(rc, f, Battlefield)
-		ids = g.chooseCards(rc.you, can, min(1, len(can)), 1, "card", a.P.or("ChoiceTitle", g.name(rc.src.I)+": choose a permanent"), false)
+		ids = g.chooseCards(rc.you, can, min(1, len(can)), 1, "card", g.called(a.P.or("ChoiceTitle", g.name(rc.src.I)+": choose a permanent"), rc.src.I), false)
 	}
 	for _, id := range ids {
 		if !g.optional(rc, a, rc.you) {

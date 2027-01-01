@@ -1851,7 +1851,7 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		if len(cand) < lo {
 			panic(undo{ErrIllegal})
 		}
-		prompt := a.P.or("TgtPrompt", "Choose a target")
+		prompt := g.called(a.P.or("TgtPrompt", "Choose a target"), it.Src.I)
 		if a.API == "MoveCounter" && lo == 2 {
 			prompt += " (first the one they leave, then the one they go to)"
 		}

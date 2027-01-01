@@ -502,7 +502,7 @@ func init() {
 		if f, ok := a.P["CardChoices"]; ok {
 			can := g.matching(rc, f, Battlefield)
 			n := min(len(can), g.amount(rc, a.P.or("ChoiceAmount", "1")))
-			ids = g.chooseCards(rc.you, can, ternary(a.P.is("AnyNumber"), 0, n), n, "tap", g.name(rc.src.I)+": "+a.P.or("ChoicePrompt", "tap a permanent"), true)
+			ids = g.chooseCards(rc.you, can, ternary(a.P.is("AnyNumber"), 0, n), n, "tap", g.name(rc.src.I)+": "+g.called(a.P.or("ChoicePrompt", "tap a permanent"), rc.src.I), true)
 		}
 		for _, id := range ids {
 			if a.P.is("ETB") { // it enters tapped, which is not becoming tapped
@@ -1833,7 +1833,7 @@ func init() {
 				if t := g.notes(rc.src).Type; t != "" && strings.Contains(a.P["Choices"], "ChosenType") {
 					what += " (" + t + ")"
 				}
-				can = g.chooseCards(p, can, lo, n, "card", g.name(rc.src.I)+": "+a.P.or("ChoiceTitle", what), false)
+				can = g.chooseCards(p, can, lo, n, "card", g.name(rc.src.I)+": "+g.called(a.P.or("ChoiceTitle", what), rc.src.I), false)
 			}
 			got = append(got, g.refs(can)...)
 		}
