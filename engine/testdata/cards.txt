@@ -13094,3 +13094,113 @@ Chaos Harlequin; me field Chaos Harlequin; me lib Forest; do {R}; Chaos Harlequi
 Possessed Aven; me field Possessed Aven; Possessed Aven is 3/3; cannot {2}{B}
 Possessed Aven; me field Possessed Aven; me grave Shock*7; foe field Trygon Predator; Possessed Aven is 4/4; Possessed Aven is black; do {2}{B} > Trygon; foe grave Trygon Predator
 Swooping Talon; me field Swooping Talon; foe field Hill Giant; do {1}; Swooping Talon lacks Flying; clash ~ Yes ~ Hill Giant; Hill Giant damage 2
+Flanking Troops; me field Flanking Troops; foe field Hill Giant; attack ~ Hill Giant ~ Yes; Hill Giant tapped; foe life 18
+Zelyon Sword; me field Zelyon Sword + Hill Giant; do {3} > Hill Giant; Hill Giant is 5/3; to foe main; to main ~ Zelyon; Hill Giant is 5/3; to foe main; to main ~ No; Hill Giant is 3/3
+Tezzeret's Strider; me field Tezzeret's Strider; Tezzeret's Strider lacks Menace
+Tezzeret's Strider; me field Tezzeret's Strider; me hand Tezzeret the Seeker; do Tezzeret the; Tezzeret's Strider has Menace
+Skulking Knight; me field Skulking Knight; me hand Battlegrowth; do Battlegrowth > Skulking; me grave Skulking Knight
+Hammerheim Deadeye; foe field Serra Angel + Hill Giant; do ~ Serra; foe grave Serra Angel; to foe main; to main ~ No; me grave Hammerheim Deadeye
+Zombie Cutthroat; do (face down); do Turn; me life 15; Zombie Cutthroat is 3/4
+Bloodfire Mentor; me field Bloodfire Mentor; me hand Shock; do {2}{U} ~ Shock; me hand 1; me grave Shock
+Daru Stinger; me field Daru Stinger; foe field Hill Giant; cannot {T} > Hill Giant
+Daru Stinger; me hand Daru Stinger + Shield Mate*2; do Daru ~ Shield ~ Shield; Daru Stinger is 3/3
+Great Wall; me field Great Wall + Graceful Antelope; foe field Plains + Wall of Stone; clash; foe life 20
+Shade's Breath; me field Hill Giant; do; Hill Giant is Shade; Hill Giant is black; do Hill Giant:; Hill Giant is 4/4
+Eunuchs' Intrigues; foe field Hill Giant + Jackal Pup; me field Craw Wurm; do > Bob ~ Jackal; clash; foe field Hill Giant; foe grave Jackal Pup
+Elder Spawn; me field Elder Spawn + Island; to foe main; to main ~ Yes ~ Island; me field Elder Spawn; me life 20; me grave Island
+Elder Spawn; me field Elder Spawn; to foe main; to main; me grave Elder Spawn; me life 14
+Elder Spawn; me field Elder Spawn; foe field Hill Giant; clash; foe life 14
+Hurr Jackal; me field Hurr Jackal; foe field Cadaverous Knight; foe hand Shock; do {T} > Cadaverous; Hurr Jackal tapped
+Sacred White Deer; me field Sacred White Deer; cannot {3}{G}
+Sacred White Deer; me field Sacred White Deer; me hand Jiang Yanggu, Wildcrafter; do Jiang; do {3}{G}; me life 24
+Surrakar Banisher; foe field Hill Giant; me hand Surrakar Banisher + Repel the Darkness; do Repel > Hill Giant; do Surrakar ~ Hill Giant ~ Yes; foe hand Hill Giant
+Recuperate; do > gain 6; me life 26
+Recuperate; me field Hill Giant; me hand Recuperate + Hammer of Bogardan; do Recuperate > Prevent > Hill Giant; do Hammer > Hill Giant; Hill Giant damage 0
+Obscura Initiate; me field Obscura Initiate; do {1}; Obscura Initiate has Lifelink; Obscura Initiate has Flying
+Hungry Mist; me field Hungry Mist; to foe main; to main; me grave Hungry Mist
+Hungry Mist; me field Hungry Mist + Forest*2; to foe main; to main ~ Yes; me field Hungry Mist
+Quagmire Lamprey; me field Quagmire Lamprey; foe field Hill Giant; clash; Hill Giant is 2/2
+Ghitu Fire-Eater; me field Ghitu Fire-Eater; do {T} > Bob; foe life 18; me grave Ghitu Fire-Eater
+Silt Crawler; me field Forest*2; do; Forest tapped
+Raven Guild Initiate; me field Squadron Hawk; do (face down); do Turn ~ Squadron; Raven Guild Initiate is 1/4; me hand Squadron Hawk
+Remove; foe field Hill Giant; cannot Remove > Hill Giant
+Zephyr Spirit; foe field Zephyr Spirit; me field Hill Giant; clash; foe life 20; foe hand Zephyr Spirit
+Kongming's Contraptions; me field Kongming's Contraptions; foe field Hill Giant; cannot {T}
+Rustspore Ram; foe field Veteran's Sidearm; do ~ Veteran; foe grave Veteran's Sidearm
+Nath's Buffoon; me field Nath's Buffoon; foe field Symbiotic Elf; clash; foe life 19
+Fleeting Image; me field Fleeting Image; do {1}{U}; me hand Fleeting Image
+Goblin Flotilla; me field Goblin Flotilla + Mountain; foe field Hill Giant; Goblin Flotilla has Landwalk:Island; clash ~ Yes; Hill Giant damage 2
+Bellowing Fiend; me field Bellowing Fiend; foe field Serra Angel; clash; foe life 17; me life 17
+Midvast Protector; me field Hill Giant; me hand Midvast Protector + Shock; do Midvast ~ Hill Giant ~ red; cannot Shock > Hill Giant
+Pallimud; foe field Forest*3; me hand Pallimud + Gulf Squid; do Pallimud ~ Bob; Pallimud is 0/3; do Gulf ~ Bob; Pallimud is 3/3
+Tuknir Deathlock; me field Tuknir Deathlock + Hill Giant; do {R}{G} > Hill Giant; Hill Giant is 5/5
+Purelace; me field Hill Giant; do > Hill Giant; Hill Giant is white
+Brushwagg; me field Brushwagg; foe field Hill Giant; clash; me field Brushwagg; Hill Giant damage 1
+Piety; me field Hill Giant; do; Hill Giant is 3/3
+Tel-Jilad Lifebreather; me field Tel-Jilad Lifebreather + Forest + Hill Giant; me hand Murder; do {G} > Hill Giant ~ Forest; do Murder > Hill Giant; me field Hill Giant
+Wall of Distortion; me field Wall of Distortion; foe hand Shock; do {2}{B} > Bob; foe grave Shock
+River Darter; me field River Darter; foe field Pteron Ghost; clash; foe life 18
+Frost Giant; me field Frost Giant; foe field Wall of Stone; clash; Wall of Stone damage 4
+Minion of Tevesh Szat; me field Minion of Tevesh Szat; foe field Jackal Pup; do {T} > Jackal; foe grave Jackal Pup; to foe main; to main; me life 18
+Shield of the Ages; me field Shield of the Ages; me hand Shock; do {2}; do Shock > Ann; me life 19
+Sewerdreg; me field Sewerdreg; foe grave Shock; do acrifice > Shock; foe exile Shock; me grave Sewerdreg
+Battlewise Aven; me field Battlewise Aven; Battlewise Aven is 2/2
+Battlewise Aven; me field Battlewise Aven; me grave Shock*7; Battlewise Aven is 3/3; Battlewise Aven has First Strike
+Gosta Dirk; foe field Gosta Dirk + Island; me field Benthic Djinn; clash; foe life 20
+Shimmering Glasskite; me field Shimmering Glasskite; me hand Shock*2; do Shock > Shimmering; Shimmering Glasskite damage 0; do Shock > Shimmering; Shimmering Glasskite damage 2
+Fire Imp; foe field Hill Giant; do ~ Hill Giant; Hill Giant damage 2
+Steal Strength; me field Hill Giant; foe field Jackal Pup; do > Hill Giant > Jackal; Hill Giant is 4/4; foe grave Jackal Pup
+Trusted Forcemage; me field Hill Giant; do ~ Yes ~ Hill Giant; Hill Giant is 4/4; Trusted Forcemage is 3/3
+Phyrexian Denouncer; me field Phyrexian Denouncer; foe field Jackal Pup; do {T} > Jackal; foe grave Jackal Pup
+Searchlight Geist; me field Searchlight Geist; do {3}{B}; Searchlight Geist has Deathtouch
+Skyshroud Behemoth; do; Skyshroud Behemoth tapped; Skyshroud Behemoth counters FADE 2; Skyshroud Behemoth is 10/10
+Cerulean Wyvern; me field Cerulean Wyvern; me hand Battlegrowth; cannot Battlegrowth > Cerulean; Cerulean Wyvern has Flying
+Complex Automaton; me field Complex Automaton + Forest*6; to foe main; to main; me hand Complex Automaton
+Complex Automaton; me field Complex Automaton + Forest*5; to foe main; to main; me field Complex Automaton
+Perimeter Patrol; me field Perimeter Patrol; me hand Sol Ring; do Sol Ring; Perimeter Patrol is 4/3
+Farrelite Priest; poor; me field Farrelite Priest + Forest; do Farrelite; me pool W
+Ancient Hydra; do; Ancient Hydra counters FADE 5; do {1} > Bob; do {1} > Bob; foe life 18; Ancient Hydra counters FADE 3
+Grim Reminder; me lib Shock; foe hand Shock; to foe main; rich; foe do Shock > Ann; wait; rich; do ~ Shock; foe life 14
+Krovikan Whispers; foe field Hill Giant; me field Island; do > Hill Giant; me field Hill Giant; to foe main; to main ~ Yes; Krovikan Whispers counters AGE 1; to foe main; to main ~ No; foe field Hill Giant; me life 16
+Phyrexian Bloodstock; me field Phyrexian Bloodstock; foe field Serra Angel; me hand Murder; do Murder > Phyrexian ~ Serra; foe grave Serra Angel
+Chainflinger; me field Chainflinger; do {1}{R} > Bob; foe life 19
+Chainflinger; me field Chainflinger; me grave Shock*7; do {2}{R} > Bob; foe life 18
+Somnomancer; foe field Hill Giant; do ~ Hill Giant ~ Yes; Hill Giant tapped
+El-Hajjâj; me field El-Hajjâj; attack; foe life 19; me life 21
+Crystal Seer; me field Crystal Seer; do {4}{U}; me hand Crystal Seer
+Crystal Seer; me lib Shock + Forest + Hill Giant + Murder; do ~ Forest ~ Shock ~ Murder ~ Hill Giant; to foe main; to main; me hand Forest
+Leaf Arrow; foe field Trained Condor + Hill Giant; cannot Leaf > Hill Giant; do > Trained; foe grave Trained Condor
+Brutal Deceiver; me field Brutal Deceiver; me lib Forest; do {2}; Brutal Deceiver is 3/2; Brutal Deceiver has First Strike; cannot {2}
+Fleshmad Steed; me field Fleshmad Steed + Hill Giant; me hand Murder; do Murder > Hill Giant; Fleshmad Steed tapped
+Spectral Guardian; me field Spectral Guardian; foe field Sol Ring + Juggernaut; Sol Ring has Shroud; Juggernaut lacks Shroud
+Combat Medic; me field Combat Medic; me hand Shock; do {1}{W} > Ann; do Shock > Ann; me life 19
+Lammastide Weave; me lib Divination + Hill Giant; me hand Lammastide Weave + Hill Giant; do Lammastide > Ann ~ Hill Giant; me life 24; me grave Hill Giant; me hand 2
+Exiled Boggart; me field Exiled Boggart; me hand Murder + Shock; do Murder > Exiled; me grave Shock
+Ironhoof Ox; me field Ironhoof Ox; attack; foe life 16
+Sparring Golem; me field Sparring Golem; foe field Hill Giant; clash; foe grave Hill Giant
+Slingshot Goblin; me field Slingshot Goblin; foe field Trygon Predator + Hill Giant; cannot {R} > Hill Giant; do {R} > Trygon; Trygon Predator damage 2
+Serum Raker; me field Serum Raker; me hand Murder + Shock; foe hand Forest; do Murder > Serum ~ Shock ~ Forest; me grave Shock; foe grave Forest
+Dripping Dead; me field Dripping Dead; foe field Wall of Stone; clash; foe grave Wall of Stone
+Trigon of Rage; me field Hill Giant; do; do {2} > Hill Giant; Hill Giant is 6/3; Trigon of Rage counters CHARGE 2
+Trigon of Rage; me field Trigon of Rage; do {R}{R}; Trigon of Rage counters CHARGE 1
+Tourach's Gate; me field Forest + Morgue Thrull; do > Forest; do Tourach's Gate: ~ Morgue; Tourach's Gate counters TIME 3; to foe main; to main; Tourach's Gate counters TIME 2
+Chill Haunting; me grave Hill Giant*2; foe field Siege Mastodon; do > 2 > Siege; Siege Mastodon is 1/3; me exile Hill Giant 2
+Hinterland Drake; foe field Hinterland Drake; me field Juggernaut; clash; foe life 15
+Flamecast Wheel; me field Flamecast Wheel; foe field Hill Giant; do {5} > Hill Giant; foe grave Hill Giant; me grave Flamecast Wheel
+Resilient Wanderer; me field Resilient Wanderer; me hand Forest + Shock; do iscard ~ Forest ~ red; cannot Shock > Resilient
+Fugue; foe hand Shock*4; do > Bob ~ Shock ~ Shock ~ Shock; foe hand 1
+Vigean Intuition; me lib Shock + Hill Giant*2 + Forest; do ~ Creature; me hand Hill Giant 2; me grave Shock; me grave Forest
+Tel-Jilad Wolf; me field Tel-Jilad Wolf; foe field Juggernaut; clash; foe grave Juggernaut
+Alpha Kavu; me field Alpha Kavu; do {1}{G} > Alpha; Alpha Kavu is 1/3
+Spellgorger Barbarian; me hand Spellgorger Barbarian + Shock; do Spellgorger; me grave Shock
+Spellgorger Barbarian; me field Spellgorger Barbarian; me hand Murder; do Murder > Spellgorger; me hand 1
+Limestone Golem; me field Limestone Golem; do {2} > Ann; me hand 1; me grave Limestone Golem
+Civic Guildmage; me field Civic Guildmage + Hill Giant; do {U} > Hill Giant; me lib 16
+Civic Guildmage; me field Civic Guildmage + Hill Giant; do {G} > Hill Giant; Hill Giant is 3/4
+Rowan's Battleguard; me field Rowan's Battleguard; Rowan's Battleguard is 3/3; Rowan's Battleguard has First Strike
+Rowan's Battleguard; me field Rowan's Battleguard; me hand Rowan Kenrith; do Rowan Kenrith; Rowan's Battleguard is 6/3
+Storm of Steel; foe field Hill Giant; do > Hill Giant & Bob; Hill Giant damage 2; foe life 18
+Dread Specter; me field Dread Specter; foe field Siege Mastodon; clash; foe grave Siege Mastodon
+Starlight Invoker; me field Starlight Invoker; do {7}{W}; me life 25
+Soul Scourge; me hand Soul Scourge + Murder; do Soul ~ Bob; foe life 17; do Murder > Soul; foe life 20
+Sophic Centaur; me field Sophic Centaur; me hand Shock*3; do {2}{G}{G} ~ Shock; me life 24
