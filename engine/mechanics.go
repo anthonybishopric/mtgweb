@@ -55,15 +55,25 @@ func (g *Game) takeTitle(p int, src Ref, what string) {
 		if s.Monarch == p+1 {
 			return
 		}
+		e := Event{Mode: "BecomeMonarch", Player: p, Aims: holder(s.Monarch)}
 		s.Monarch, s.Title[0] = p+1, src
 		g.touch()
-		g.fire(Event{Mode: "BecomeMonarch", Player: p})
+		g.fire(e)
 		return
 	}
+	e := Event{Mode: "TakesInitiative", Player: p, Aims: holder(s.Holder)}
 	s.Holder, s.Title[1] = p+1, src
 	g.touch()
-	g.fire(Event{Mode: "TakesInitiative", Player: p})
+	g.fire(e)
 	g.venture(p, src, "undercity")
+}
+
+// holder is who had a title until now, for the log.
+func holder(p int) []Ref {
+	if p == 0 {
+		return nil
+	}
+	return []Ref{PlayerRef(p - 1)}
 }
 
 var dungeons = []string{"lost_mine_of_phandelver", "tomb_of_annihilation", "dungeon_of_the_mad_mage"}

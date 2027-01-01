@@ -31,6 +31,23 @@ function trait([name, cls, dots]) {
   return h('i', { title: name }, svg);
 }
 
+/** A crown, to put on somebody's head. */
+function crown() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'crown');
+  svg.setAttribute('viewBox', '0 0 13 9');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Monarch');
+  svg.toggleAttribute('hidden', true);
+  for (const [fill, d] of [['#2a1a05', 'M0 0h3v1h1v1h1V1h1V0h3M0 0v9h13V0h-3v1H9v1H8V1H7V0H6v1H5v1H4V1H3V0z'], ['#ffce3a', 'M1 1h1v2h1v1h1V3h1V2h1V1h1v1h1v1h1v1h1V3h1V1h1v7H1z'], ['#e5484d', 'M6 5h1v2H6z'], ['#fff3b0', 'M2 5h1v1H2zM10 5h1v1h-1z']]) {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('fill', fill);
+    p.setAttribute('d', d);
+    svg.append(p);
+  }
+  return svg;
+}
+
 /** The icon of a picture in a frame. */
 function frame() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -82,7 +99,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     s.counts = h('span.counts');
     s.brief = h('span.brief'); // instead of the piles, where there is no room for them
     s.mana = h('span.floating', { title: 'Mana not spent yet. Most of it is lost when the step ends.' });
-    s.bar = h('button.player.' + who, { type: 'button', onclick: () => clickPlayer(seat()) }, s.face, s.life, h('span', null, s.name, s.counts, s.brief), s.mana);
+    s.bar = h('button.player.' + who, { type: 'button', onclick: () => clickPlayer(seat()) }, h('span.head', null, s.face, s.crown = crown()), s.life, h('span', null, s.name, s.counts, s.brief), s.mana);
     s.lands = h('div.row.lands');
     s.creatures = h('div.row.creatures');
     s.grave = h('button.pile', { type: 'button', title: 'Graveyard', onclick: () => showPile(seat()) });
@@ -138,7 +155,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       const r = side('opp', () => p);
       r.hand = h('div.hand.opp');
       r.board = h('div.foe', null, h('div.edge', null, r.bar, r.hand, h('div.piles', null, r.command, r.library, r.grave)), r.lands, r.creatures);
-      r.chip = h('button.chip', { type: 'button', onclick: () => { looked = view.state.turn; look.look(foes.indexOf(p)); } }, r.small = avatar(), r.chipLife = h('b'), r.chipName = h('span'));
+      r.chip = h('button.chip', { type: 'button', onclick: () => { looked = view.state.turn; look.look(foes.indexOf(p)); } }, h('span.head', null, r.small = avatar(), r.crown2 = crown()), r.chipLife = h('b'), r.chipName = h('span'));
       theirs.set(p, r);
       rowsOf().forEach(scrolls);
     }
@@ -617,7 +634,13 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     $.phases.classList.toggle('mine', s.active === me);
     drawMenu();
     drawSky(s.day);
+    drawCrown(s.monarch);
     drawLines();
+  }
+
+  /** Puts the crown on the monarch's head; n is the player's number plus one. */
+  function drawCrown(n) {
+    for (const [p, r] of [[me, $.me], ...theirs]) for (const c of [r.crown, r.crown2]) if (c) c.toggleAttribute('hidden', n !== p + 1);
   }
 
   /** Shows whether it is day or night, if the game keeps track of it. */
@@ -817,6 +840,11 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
         if (!calm()) $.sky.animate({ scale: [1, 1.5, 1] }, { duration: beat(600), easing: 'ease-out' });
         banner(e.text === 'night' ? '☾ Night falls' : '☀ It is day');
         await pause(700);
+      } else if (e.m === 'BecomeMonarch') {
+        drawCrown(e.p + 1);
+        if (!calm()) whereIs({ k: 'p', i: e.p })?.querySelector('.crown:not([hidden])')?.animate({ translate: ['0 -34px', '0 0'], scale: [2.4, 1], opacity: [0, 1] }, { duration: beat(600), easing: 'cubic-bezier(.3,1.5,.5,1)' });
+        banner(mine(e.p) ? '♛ You are the monarch' : `♛ ${v.state.players[e.p].name} is the monarch`);
+        await pause(800);
       } else if (e.m === 'Left') {
         banner(e.text);
         await pause(700);

@@ -59,6 +59,9 @@ export function lines(events, v) {
   const said = e => e.from === LIBRARY && e.to === HAND && followed(e, 'Drawn') || e.text === 'discard' || e.to === FIELD && followed(e, 'LandPlayed')
     || e.from === FIELD && e.to === GRAVE && followed(e, 'Sacrificed');
 
+  /** Whom a title was taken from, if anybody else had it. */
+  const from = (e, what) => e.aims?.length && e.aims[0].i !== e.p ? `${what && `, taking ${what}`} from ${who(e.aims[0].i)}` : '';
+
   const SAY = {
     Turn: e => `Turn ${e.n}: ${who(e.p)}`,
     SpellCast: e => `${who(e.p)} casts ${name(e.c)}${{ [GRAVE]: ' from the graveyard', [EXILE]: ' from exile', [LIBRARY]: ' from the library' }[e.from] || ''}${on(e.aims)}`,
@@ -68,6 +71,8 @@ export function lines(events, v) {
     Sacrificed: e => `${who(e.p)} sacrifices ${name(e.c)}`, Countered: e => `${e.text} is countered`, Fizzle: e => `${e.text} has no legal target`, GameOver: e => e.text, Left: e => e.text,
     Regenerated: e => `${name(e.c)} regenerates`, Reveal: e => `${who(e.p)} shows ${list((e.defs || []).map(d => face(d)?.name))}`,
     RoomEntered: e => `${who(e.p)} enters ${e.text}`, DungeonCompleted: e => `${who(e.p)} completes a dungeon`,
+    BecomeMonarch: e => `${who(e.p)} becomes the monarch` + from(e, 'the crown'),
+    TakesInitiative: e => `${who(e.p)} takes the initiative` + from(e, ''),
     Shuffled: e => `${who(e.p)} shuffles`,
     Day: e => (e.text === 'night' ? 'It becomes night' : 'It becomes day') + why(e),
   };
