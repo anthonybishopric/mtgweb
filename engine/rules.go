@@ -1509,15 +1509,16 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 	}
 	defer func(was int) { g.actor = was }(g.actor)
 	g.actor = ctrl // who puts the counters on it that it enters with
-	var mem []Ref
-	if c.Zone == StackZone { // what was remembered as it was cast
-		mem = g.notes(g.ref(id)).Mem
+	var kept Notes
+	if c.Zone == StackZone { // what was remembered or chosen as it was cast
+		n := g.notes(g.ref(id))
+		kept = Notes{Mem: n.Mem, Type: n.Type}
 	}
 	from := g.lift(id)
 	c.Side, c.As, c.Down, c.Mark = o.side, o.as, o.down, o.mark
 	c.Parts = o.parts
-	if len(mem) > 0 {
-		c.Notes = &Notes{Mem: mem}
+	if len(kept.Mem) > 0 || kept.Type != "" {
+		c.Notes = &kept
 	}
 	if len(o.with) > 0 {
 		c.Notes = &Notes{With: o.with}

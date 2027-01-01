@@ -1203,7 +1203,7 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 		}
 		return
 	}
-	fl := getFilter(strings.ReplaceAll(totalPower.ReplaceAllString(part.Filter, ""), ";", ","))
+	fl := getFilter(costFilter.Replace(totalPower.ReplaceAllString(part.Filter, "")))
 	rc := g.payer(p, src)
 	for _, z := range k.zone {
 		for _, id := range g.zoneCards(z) {
@@ -1259,7 +1259,7 @@ func (g *Game) anyCounters(p, src int, part CostPart) (ids []int, total int) {
 		from = append(slices.Clip(from), g.S.Players[p].Exile...)
 	}
 	for _, id := range from {
-		if g.S.Cards[id].Ctrl != p || isSelf(f) && id != src || !isSelf(f) && !getFilter(strings.ReplaceAll(f, ";", ",")).card(g, id, g.payer(p, src)) {
+		if g.S.Cards[id].Ctrl != p || isSelf(f) && id != src || !isSelf(f) && !getFilter(costFilter.Replace(f)).card(g, id, g.payer(p, src)) {
 			continue
 		}
 		n := 0
@@ -1326,6 +1326,10 @@ func (g *Game) cmcOf(ids []int) (n int) {
 	}
 	return
 }
+
+// costFilter turns a filter as it is in a cost, where a semicolon stands between
+// alternatives and a comma belongs to a name, into one as it is elsewhere.
+var costFilter = strings.NewReplacer(", ", "; ", ";", ",")
 
 // payableTypes is for a cost that has a creature type chosen and then needs cards
 // of it: which types there are enough of, and the cost with any creature in
