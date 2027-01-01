@@ -1569,7 +1569,7 @@ func (g *Game) chooseHost(id int) {
 	rc := &rctx{src: g.ref(id), you: c.Ctrl}
 	var rs []Ref
 	for _, x := range g.zoneCards(ternary(strings.Contains(kind, inGraveyard), Graveyard, Battlefield)) {
-		if x != id && fl.card(g, x, rc) && (g.S.Cards[x].Zone != Battlefield || !g.protected(x, g.ref(id), false)) {
+		if x != id && fl.card(g, x, rc) && (g.S.Cards[x].Zone != Battlefield || !g.protected(x, g.ref(id), false) && !g.cantAttach(g.ref(id), g.ref(x))) {
 			rs = append(rs, g.ref(x))
 		}
 	}
@@ -2475,7 +2475,7 @@ func (g *Game) stateBased() bool {
 			ok := g.hosted(id)
 			if ok && c.Att.K == "c" {
 				host := g.Chars(c.Att.I)
-				ok = (!g.onField(*c.Att) || !g.sheds(c.Att.I, id)) && (aura || host.Is("Creature"))
+				ok = (!g.onField(*c.Att) || !g.sheds(c.Att.I, id) && !g.cantAttach(g.ref(id), *c.Att)) && (aura || host.Is("Creature"))
 				if aura && ok {
 					ok = getFilter(g.enchanting(id)).card(g, c.Att.I, &rctx{src: g.ref(id), you: c.Ctrl})
 				}

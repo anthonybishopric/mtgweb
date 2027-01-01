@@ -15676,3 +15676,76 @@ Abyssal Hunter; me field Abyssal Hunter; foe field Hill Giant; do {B} > Hill; Hi
 Morkrut Banshee; foe field Hill Giant; me field Soul Warden; me hand Morkrut Banshee + Murder; do Murder > Soul; do Morkrut ~ Hill; foe grave Hill Giant
 Morkrut Banshee; foe field Hill Giant; do; foe field Hill Giant
 Inheritance; me field Inheritance + Hill Giant; me hand Murder; do Murder > Hill ~ Yes; me hand 1
+Aggressive Sabotage; foe hand Shock*3; do > Yes > Bob; foe hand 1; foe life 17
+Aggressive Sabotage; foe hand Shock*3; do > No > Bob; foe hand 1; foe life 20
+Bane Alley Broker; me field Bane Alley Broker; me hand Shock; do {T} ~ Shock; me hand 1; me exile Shock; to foe main; to main; rich; do {U}{B} ~ Shock; me hand Shock
+Tightening Coils; foe field Serra Angel; do > Serra; Serra Angel is -2/4; Serra Angel lacks Flying
+Unstable Mutation; me field Hill Giant; do > Hill; Hill Giant is 6/6; to foe main; Hill Giant is 6/6; to main; Hill Giant is 5/5
+Roar of Jukai; me field Forest + Hill Giant; do; Hill Giant is 3/3
+Genesis Effect; me field Forest; foe field Craw Wurm; do > Craw > Forest; foe grave Craw Wurm; me grave Forest; me tokens 1; New Planet tapped
+Traveling Plague; foe field Craw Wurm + Hill Giant; do > Craw; to foe main; Craw Wurm is 5/3; to main; Craw Wurm is 4/2
+Flames of the Raze-Boar; foe field Hill Giant + Ogre Resister; do > Ogre; foe grave Ogre Resister; Hill Giant damage 0
+Flames of the Raze-Boar; me field Craw Wurm; foe field Hill Giant + Ogre Resister; do > Ogre; foe grave Ogre Resister; Hill Giant damage 2
+Demonic Appetite; me field Hill Giant; foe field Craw Wurm; cannot Demonic > Craw; do > Hill; Hill Giant is 6/6; to foe main; to main; me grave Hill Giant; me grave Demonic Appetite
+Hellfire; me field Hill Giant; foe field Grizzly Bears + Vampire Nighthawk; do; me grave Hill Giant; foe grave Grizzly Bears; foe field Vampire Nighthawk; me life 15
+Squawkroaster; me field Squawkroaster + Grizzly Bears + Serra Angel; Squawkroaster is 3/4
+The Destruction of Praxis; me field Forest + Island + Swamp; foe field Hill Giant + Craw Wurm; do; foe grave Hill Giant; Craw Wurm is 3/1; me tokens 0
+The Destruction of Praxis; me field Forest + Island + Swamp + Plains + Mountain + Blood Crypt; foe field Hill Giant; do; foe grave Hill Giant; me tokens 2
+Veilborn Ghoul; me grave Veilborn Ghoul; me hand Swamp; do Swamp ~ Yes; me hand Veilborn Ghoul
+Brooding Saurian; me field Brooding Saurian; foe field Hill Giant; me hand Act of Treason; do Act > Hill; me field Hill Giant; to end; foe field Hill Giant
+Brooding Saurian; me field Brooding Saurian; foe field Hill Giant; me hand Control Magic; do Control > Hill; to end; foe field Hill Giant; me field Control Magic
+Vagrant Plowbeasts; me field Vagrant Plowbeasts + Hill Giant; me hand Murder; cannot {1} > Hill; do {1} > Vagrant; do Murder > Vagrant; me field Vagrant Plowbeasts; Vagrant Plowbeasts tapped
+Change of Heart; me field Hill Giant; do > Yes > Hill; attack; foe life 20; me hand Change of Heart
+Quarry Colossus; me field Plains*2; foe field Hill Giant; do ~ Hill; foe field 0; foe lib 16
+Quarry Colossus; foe field Hill Giant; do ~ Hill; to foe main; foe hand Hill Giant
+Blood Host; me field Blood Host + Hill Giant; do {1}{B} ~ Hill; Blood Host is 4/4; me life 22
+Executioner's Swing; foe field Hill Giant; cannot Executioner
+Consecrate Land; me field Forest; me hand Consecrate Land + Stone Rain + Wild Growth; do Wild > Forest; do Consecrate > Forest; me grave Wild Growth; do Stone > Forest; me field Forest
+Measure of Wickedness; me field Measure of Wickedness; to end; me life 12; me grave Measure of Wickedness
+Measure of Wickedness; me field Measure of Wickedness; me hand Shock; do Shock > Bob ~ Bob; foe field Measure of Wickedness; to foe end; foe life 10
+Ruthless Disposal; me field Soul Warden; me hand Ruthless Disposal + Shock; foe field Hill Giant + Craw Wurm; do > Hill & Craw ~ Soul ~ Shock; foe grave Hill Giant; foe grave Craw Wurm; me grave Soul Warden; me hand 0
+Ruthless Disposal; me field Soul Warden; foe field Hill Giant + Craw Wurm; cannot Ruthless
+Guardians' Pledge; me field Hill Giant + Soul Warden; do; Hill Giant is 3/3; Soul Warden is 3/3
+Cephalid Sage; me grave Shock*7; do ~ Relic ~ Relic; me hand 1; me grave Darksteel Relic 2
+Cephalid Sage; me grave Shock*6; do; me hand 0
+Kami of Terrible Secrets; me field Ornithopter + Glorious Anthem; do; me hand 1; me life 21
+Kami of Terrible Secrets; me field Ornithopter; do; me hand 0; me life 20
+Erratic Visionary; me field Erratic Visionary; me hand Shock; do {1}{U} ~ Shock; me hand 1; me grave Shock
+Run Ashore; foe field Hill Giant + Craw Wurm; do > top or & owner's > Hill > Craw; foe lib 16; foe hand Craw Wurm
+Bullwhip; me field Bullwhip; foe field Hill Giant; to foe main; wait; rich; do {2} > Hill; Hill Giant damage 1; to foe main2; me life 17
+Spirit of Malevolence; me field Spirit of Malevolence; me hand Murder; do Murder > Spirit; foe life 19; me life 21
+Leviathan; me field Island*4; do; Leviathan tapped; to foe main; to main ~ Yes ~ Island ~ Island; Leviathan untapped; me field Island 2; attack ~ Leviathan ~ Yes ~ Island; foe life 10; me grave Island 4
+Ali from Cairo; me field Ali from Cairo; foe field Craw Wurm*4; to foe main; attack; me life 1; me field Ali from Cairo
+Glorious Charge; me field Hill Giant; do; Hill Giant is 4/4
+Mystic Meditation; me hand Mystic Meditation + Hill Giant; do ~ reature ~ Hill; me hand 3; me grave Hill Giant
+Mystic Meditation; do ~ Relic ~ Relic; me hand 1
+Brindle Boar; me field Brindle Boar; do acrifice; me life 24
+Skulking Killer; foe field Grizzly Bears; do ~ Grizzly; foe grave Grizzly Bears
+Skulking Killer; foe field Grizzly Bears + Hill Giant; do ~ Grizzly; Grizzly Bears is 2/2
+Vastwood Animist; me field Vastwood Animist + Makindi Patrol + Forest; do {T} > Forest; Forest is 2/2; Forest is Elemental
+Foundry Hornet; me field Hill Giant; me hand Foundry Hornet + Burst of Strength; foe field Soul Warden; do Burst > Hill; do Foundry; foe grave Soul Warden
+Foundry Hornet; me field Hill Giant; foe field Soul Warden; do; foe field Soul Warden
+Jade Guardian; do ~ Jade; Jade Guardian is 3/3
+Centaur's Herald; me field Centaur's Herald; do {2}{G}; me tokens 1; Centaur Token is 3/3
+Great Teacher's Decree; me field Hill Giant; do; Hill Giant is 5/4; me exile Great Teacher's Decree; to foe main; to main ~ Great; Hill Giant is 5/4; me grave Great Teacher's Decree
+Magmaw; me field Magmaw; do {1} > Bob; foe life 19; me grave Magmaw
+Mark for Death; me field Hill Giant; foe field Ogre Resister + Soul Warden; do > Ogre; attack ~ Soul; foe life 20; foe field Soul Warden; me grave Hill Giant
+Yixlid Jailer; me field Yixlid Jailer; me grave Stitchwing Skaab; me hand Shock*2; cannot Stitchwing
+Seafloor Stalker; poor; me field Seafloor Stalker + Fugitive Wizard + Island*3; foe field Hill Giant; do Seafloor; Seafloor Stalker is 3/3; attack ~ Seafloor ~ Hill; foe life 16
+Vigean Hydropon; do; Vigean Hydropon is 5/5; to foe main; to main; attack; foe life 20
+Vigean Hydropon; me hand Vigean Hydropon + Hill Giant; do Vigean; do Hill ~ Yes; Hill Giant is 4/4; Vigean Hydropon is 4/4
+Case of the Burning Masks; foe field Hill Giant; me hand Case of the Burning Masks + Shock*2; do Case ~ Hill; foe grave Hill Giant; do Shock > Bob; do Shock > Bob; to end; to foe main; to main; rich; do acrifice ~ Relic; me exile Darksteel Relic 3
+Pendelhaven Elder; me field Pendelhaven Elder + Soul Warden + Hill Giant; do {T}; Soul Warden is 2/3; Pendelhaven Elder is 2/3; Hill Giant is 3/3
+Devoted Crop-Mate; me field Devoted Crop-Mate; me grave Grizzly Bears; attack ~ Yes ~ Grizzly; me field Grizzly Bears; foe life 17; to foe main; to main; Devoted Crop-Mate tapped
+Greener Pastures; me field Greener Pastures + Forest; to foe main; to main; me tokens 1; foe tokens 0
+Greener Pastures; me field Greener Pastures + Forest; foe field Forest; to foe main; to main; me tokens 0; foe tokens 0
+Vulcan Mind-Meld; me lib Shock; foe lib Hill Giant + Lava Axe; do > Bob; foe exile Lava Axe; foe exile Hill Giant; me exile Shock; do Lava > Bob; foe life 15; do Hill; me field Hill Giant
+Avalanche Tusker; me field Avalanche Tusker; foe field Soul Warden; attack ~ Soul; foe grave Soul Warden; foe life 20
+Snooping Newsie; me grave Shock + Grizzly Bears + Hill Giant + Craw Wurm; do; Snooping Newsie is 3/3; Snooping Newsie has Lifelink
+Snooping Newsie; me grave Shock + Grizzly Bears + Hill Giant; do; Snooping Newsie is 2/2
+Sacellum Godspeaker; poor; me field Sacellum Godspeaker; me hand Craw Wurm*2 + Hill Giant; do Sacellum ~ Craw ~ Craw; me pool GG
+Phantasmal Abomination; me field Phantasmal Abomination; me hand Jump; do Jump > Phantasmal; me grave Phantasmal Abomination
+Revered Unicorn; me field Revered Unicorn + Plains*3; to foe main; to main ~ Yes; Revered Unicorn counters AGE 1; to foe main; to main ~ No; me grave Revered Unicorn; me life 22
+O-Naginata; me field O-Naginata + Hill Giant; me hand Weakness; do Equip > Hill; Hill Giant is 6/3; Hill Giant has Trample; do Weakness > Hill; Hill Giant is 4/2
+Gate Smasher; me field Gate Smasher + Siege Mastodon; me hand Weakness*2; do Equip > Siege; do Weakness > Siege; Siege Mastodon is 4/4; do Weakness > Siege; Siege Mastodon is -1/3
+Anti-Magic Aura; me field Hill Giant; me hand Anti-Magic Aura + Holy Strength; do Holy > Hill; do Anti-Magic > Hill; me grave Holy Strength; Hill Giant is 3/3
