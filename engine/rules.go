@@ -902,7 +902,7 @@ func (g *Game) replacements(e *Event, used map[string]bool) (out []foundRepl) {
 			return
 		}
 		for _, r := range g.repls(ch) {
-			if z, ok := r.P["ActiveZones"]; !ok || zoneIn(z, s.Cards[id].Zone) {
+			if z, ok := r.P["ActiveZones"]; zoneIn(z, s.Cards[id].Zone) || !ok && (s.Cards[id].Zone == Battlefield || e.Card != nil && e.Card.I == id) {
 				try(r, rctx{src: g.ref(id), you: s.Cards[id].Ctrl, def: r.Def}, nil)
 			}
 		}
@@ -913,9 +913,11 @@ func (g *Game) replacements(e *Event, used map[string]bool) (out []foundRepl) {
 	if e.Card != nil && s.Cards[e.Card.I].Zone != Battlefield {
 		from(e.Card.I)
 	}
-	if e.Mode == "Draw" {
+	if e.Mode == "Draw" || e.Mode == "Learn" || e.Mode == "Moved" && e.To == Battlefield {
 		for _, id := range s.Players[e.Player].Grave {
-			from(id)
+			if e.Card == nil || id != e.Card.I {
+				from(id)
+			}
 		}
 	}
 	for i := range s.Lasting {

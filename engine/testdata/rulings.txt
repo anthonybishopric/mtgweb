@@ -11814,3 +11814,91 @@ Reach for the Sky; me field Hill Giant; me hand Reach for the Sky + Murder; do R
 Arachnus Spinner; me field Arachnus Spinner; foe field Hill Giant; me lib Arachnus Web; do Tap > Hill ~ Arachnus Web; me field Arachnus Web; Arachnus Spinner tapped
 Raksha Golden Cub; me field Raksha Golden Cub + Bonesplitter; do Equip > Raksha; Raksha Golden Cub is 7/6; Raksha Golden Cub has Double Strike
 Stolen Uniform; me field Hill Giant; foe field Bonesplitter; do > Hill > Bonesplitter; Hill Giant is 5/3; attack; foe life 15; to foe main; foe field Bonesplitter; Hill Giant is 3/3
+Fieldmist Borderpost; poor; me field Plains; do ~ Plains; me field Fieldmist Borderpost; Fieldmist Borderpost tapped; me hand Plains
+Angelic Cub; me field Angelic Cub; me hand Burst of Strength*2; do Burst > Angelic; Angelic Cub is 3/3; do Burst > Angelic; Angelic Cub is 4/4; Angelic Cub has Flying
+Act on Impulse; me lib Shock + Forest + Hill Giant; do; do Forest; do Shock > Bob; foe life 18; do Hill; me field Hill Giant; me field Forest
+End of the Hunt; foe field Craw Wurm + Soul Warden; do > Bob; foe exile Craw Wurm; foe field Soul Warden
+Scroll of the Masters; me field Scroll of the Masters + Hill Giant; me hand Shock*2; do Shock > Bob; do Shock > Bob; do {3} > Hill; Hill Giant is 5/5
+Fanged Flames; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Corrupted Grafstone; poor; me field Corrupted Grafstone; me grave Shock + Ornithopter; do Add; me pool R
+Boldwyr Aggressor; me field Boldwyr Aggressor + Hill Giant; Hill Giant has Double Strike; attack; foe life 10
+Amber Gristle O'Maul; me field Amber Gristle O'Maul; me hand Forest*2; attack ~ Yes; me hand 1; me grave Forest 2
+Vivien, Arkbow Ranger; me field Vivien, Arkbow Ranger + Hill Giant + Soul Warden; do [+1] > Hill & Soul; Hill Giant is 4/4; Soul Warden is 2/2; Soul Warden has Trample
+Vivien, Arkbow Ranger; me field Vivien, Arkbow Ranger + Hill Giant; foe field Grizzly Bears; do [−3] > Hill > Grizzly; foe grave Grizzly Bears
+Mark of Fury; me hand Mark of Fury + Hill Giant; do Hill; do Mark > Hill; attack; foe life 17; to end; me hand Mark of Fury
+Shackle Slinger; me field Shackle Slinger; foe field Hill Giant; me hand Shock*2; do Shock > Bob; do Shock > Bob ~ Hill; Hill Giant tapped; Hill Giant counters STUN 0
+Chaotic Strike; cannot Chaotic
+Mordor on the March; me grave Hill Giant; me hand Mordor on the March; do; me tokens 1; attack; foe life 17; to end; me tokens 0
+Mordor on the March; me grave Hill Giant*2; me hand Mordor on the March + Shock; do Shock > Bob; do Mordor; me tokens 2
+Twinblade Assassins; me field Twinblade Assassins; foe field Soul Warden; me hand Murder; do Murder > Soul; to end; me hand 1
+Twinblade Assassins; me field Twinblade Assassins; to end; me hand 0
+Trumpet Blast; me field Hill Giant; me hand Trumpet Blast; do; Hill Giant is 3/3
+Solid Footing; me field Serra Angel + Charging Badger; do > Serra; Serra Angel is 5/5; attack; foe life 14
+Solid Footing; me field Steadfast Guard; do > Steadfast; Steadfast Guard is 3/3
+Barbed Bloodletter; me field Hill Giant; do ~ Hill; Hill Giant is 4/5; Hill Giant has Wither
+Trade the Helm; me field Soul Warden; foe field Craw Wurm; do > Soul > Craw; me field Craw Wurm; foe field Soul Warden
+Spikeshot Elder; me field Spikeshot Elder; me hand Burst of Strength; do Burst > Spikeshot; do {1}{R}{R} > Bob; foe life 18
+Plague Engineer; foe field Hill Giant + Soul Warden; me field Hill Giant; do ~ Giant; Hill Giant is 3/3; foe field Hill Giant; Soul Warden is 1/1
+Plague Engineer; foe field Goblin Piker; do ~ Goblin; foe grave Goblin Piker
+Standardize; me field Hill Giant + Soul Warden; do ~ Goblin; Hill Giant is Goblin; Soul Warden is Goblin
+Make Obsolete; me field Soul Warden; foe field Soul Warden + Hill Giant; do; foe grave Soul Warden; Soul Warden is 1/1
+Escape Protocol; me field Escape Protocol + Elvish Visionary; me hand Suffocating Fumes; do Suffocating Fumes: Cycling ~ Yes ~ Elvish; me hand 2
+Desperate Ravings; do; me hand 1; me grave Darksteel Relic
+Desperate Ravings; me grave Desperate Ravings; do; me hand 1; me exile Desperate Ravings
+Nurturing Presence; me field Hill Giant; do > Hill; me tokens 1; Hill Giant is 4/4
+Harnessed Lightning; foe field Hill Giant; do > Hill ~ 3; foe grave Hill Giant
+Harnessed Lightning; foe field Hill Giant; do > Hill ~ 2; Hill Giant damage 2
+High Sentinels of Arashin; me field High Sentinels of Arashin + Hill Giant + Soul Warden; do {3}{W} > Hill; do {3}{W} > Hill; do {3}{W} > Soul; High Sentinels of Arashin is 5/6
+Blizzard Strix; me field Snow-Covered Forest; foe field Hill Giant; do ~ Hill; foe exile Hill Giant; to end; foe field Hill Giant
+Blizzard Strix; foe field Hill Giant; do ~ Hill; foe field Hill Giant
+Spirit of Resistance; me field Spirit of Resistance + Sliver Queen; foe field Hill Giant; to foe main; attack; me life 20
+Spirit of Resistance; me field Spirit of Resistance; foe field Hill Giant; to foe main; attack; me life 17
+Whiplash Trap; foe field Hill Giant + Craw Wurm; do > Hill & Craw; foe hand 2
+Whiplash Trap; poor; me field Island; foe hand Ornithopter*2; to foe main; foe do Ornithopter; foe do Ornithopter; wait; do > Ornithopter & Ornithopter; foe hand Ornithopter 2
+Kaito's Pursuit; me field Thieves' Guild Enforcer; foe hand Shock*3; do > Bob; foe hand 1; Thieves' Guild Enforcer has Menace
+Stingerfling Spider; foe field Serra Angel; do ~ Serra ~ Yes; foe grave Serra Angel
+Oppressive Rays; foe field Hill Giant; do > Hill; to foe main; attack; me life 20
+Slumbering Walker; me grave Grizzly Bears + Hill Giant; do; Slumbering Walker is 2/5; to end ~ Yes ~ Grizzly; me field Grizzly Bears; Slumbering Walker is 3/6
+Conduct Electricity; foe field Craw Wurm; do > Craw; foe field 0; foe grave Craw Wurm
+Track Down; me lib Forest; do; me hand Forest
+Track Down; me lib Shock; do; me hand 0; me lib Shock
+Impetuous Devils; me field Impetuous Devils; foe field Soul Warden; attack ~ Soul; foe grave Soul Warden; foe life 15; to end; me grave Impetuous Devils
+Tamiyo Meets the Story Circle; foe field Hill Giant; do; to foe main; attack; me life 19
+Tamiyo Meets the Story Circle; me hand Tamiyo Meets the Story Circle + Forest*2; do; to foe main; to main ~ Forest ~ Forest; me tokens 4; me grave Forest 2; to foe main; to main ~ Forest ~ Forest; me grave Forest 0
+Disintegrate; foe field Hill Giant; do > 3 > Hill; foe exile Hill Giant
+Kitsune, Dragon's Daughter; me field Soul Warden; foe field Craw Wurm; do ~ Soul ~ Craw ~ Yes; me field Craw Wurm; foe field Soul Warden
+Tunnel Tipster; me field Tunnel Tipster; me hand Timebender; do Timebender (face down); to end; Tunnel Tipster is 2/2
+Dark Bargain; me lib Shock + Forest + Hill Giant; do ~ Shock ~ Hill; me hand Shock; me hand Hill Giant; me grave Forest; me life 18
+Cavern Stomper; me field Cavern Stomper; foe field Grizzly Bears; do {3}{G}; attack; foe life 13
+Masked Admirers; me field Masked Admirers; me hand Murder + Hill Giant; do Murder > Masked; do Hill ~ Yes; me hand Masked Admirers
+Transwarp Hub; me lib Ornithopter + Bonesplitter + Shock*3; do ~ Ornithopter ~ Bonesplitter; me hand 2; me grave Shock 3
+Zurgo Bellstriker; do (dash; attack; foe life 18; to end; me hand Zurgo Bellstriker
+Joust Through; me hand Joust Through; foe field Hill Giant; to foe combat; cannot Joust
+Turntimber Basilisk; me field Turntimber Basilisk; foe field Hill Giant; me hand Forest; do Forest ~ Yes ~ Hill; attack; foe life 20; foe grave Hill Giant; me grave Turntimber Basilisk
+Intervene; me field Hill Giant; foe hand Shock; to foe upkeep; to foe main; rich; foe push Shock > Hill; wait; do > Shock; foe grave Shock; Hill Giant damage 0
+Intervene; foe hand Shock; to foe upkeep; to foe main; rich; foe push Shock > Ann; wait; cannot Intervene
+Goblin Gaveleer; me field Goblin Gaveleer + Bonesplitter; do Equip > Goblin; Goblin Gaveleer is 5/1
+Angel of Grace; me hand Angel of Grace + Hatred; foe field Hill Giant; to foe upkeep; to foe main; rich; wait; do Angel; to foe combat; Angel of Grace has Flying
+Angel of Grace; me grave Angel of Grace; do {4}{W}{W}; me life 10; me exile Angel of Grace
+Ordeal of Heliod; me field Hill Giant; me hand Ordeal of Heliod + Burst of Strength*2; do Ordeal > Hill; do Burst > Hill; do Burst > Hill; attack; foe life 14; me life 30; me grave Ordeal of Heliod
+Bridge from Below; me grave Bridge from Below; me field Soul Warden; foe field Hill Giant; me hand Murder*2; do Murder > Soul; me tokens 1; do Murder > Hill; me exile Bridge from Below
+Brimstone Trebuchet; me field Brimstone Trebuchet; me hand White Knight; do {T}; foe life 19; do White; Brimstone Trebuchet untapped
+Forbidden Crypt; me field Forbidden Crypt; me grave Shock; me hand Opt; do Opt ~ Shock; me hand Shock; me exile Opt
+Forbidden Crypt; me field Forbidden Crypt; me hand Opt; do Opt; foe won
+Foreboding Steamboat; me field Hill Giant*2; foe field Craw Wurm; do ~ Hill ~ Hill; me exile Hill Giant 2; foe exile Craw Wurm; to foe main; to main; me field Hill Giant 0
+Sentinel of Lost Lore; foe grave Shock*2; do ~ graveyard ~ Bob; foe exile Shock 2
+Wall of Souls; me field Wall of Souls; foe field Hill Giant; to foe main; clash; foe life 17
+Yasmin Khan; me field Yasmin Khan; me lib Shock; do {T}; do Shock > Bob; foe life 18
+Timebender; me hand Timebender + Lost Auramancers; do Lost; do Timebender (face down); do Turn ~ Put ~ Lost; Lost Auramancers counters TIME 5
+Dearly Departed; me grave Dearly Departed*2; me hand Elite Vanguard; do Elite; Elite Vanguard is 4/3
+Pyromancer's Gauntlet; me field Pyromancer's Gauntlet; me hand Shock; do Shock > Bob; foe life 16
+Flay Essence; foe field Chandra, Pyrogenius; do > Chandra; me life 25; foe exile Chandra, Pyrogenius
+Triumph of Ferocity; me field Triumph of Ferocity + Craw Wurm; foe field Hill Giant; to foe main; to main; me hand 2
+Triumph of Ferocity; me field Triumph of Ferocity + Hill Giant; foe field Craw Wurm; to foe main; to main; me hand 1
+Crovax, Ascendant Hero; me field Crovax, Ascendant Hero + Soul Warden; foe field Hill Giant; Soul Warden is 2/2; Hill Giant is 2/2; do Pay 2; me hand Crovax, Ascendant Hero; me life 18
+Treasure Hunt; me lib Shock + Forest*3; do; me hand 4; me hand Shock
+Join Shields; me field Hill Giant; do; Hill Giant has Hexproof; Hill Giant has Indestructible
+Sorcerer's Wand; me field Sorcerer's Wand + Hill Giant; do Equip > Hill; do Hill Giant: > Bob; foe life 19
+Sorcerer's Wand; me field Sorcerer's Wand + Snapcaster Mage; do Equip > Snap; do Snapcaster Mage: > Bob; foe life 18
+Retriever Phoenix; me grave Retriever Phoenix; me hand Eyetwitch + Murder; do Eyetwitch; do Murder > Eyetwitch ~ Yes; me field Retriever Phoenix
+Stinkweed Imp; me grave Stinkweed Imp; me hand Opt; do Opt ~ Yes; me hand Stinkweed Imp
