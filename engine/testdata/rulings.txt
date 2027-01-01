@@ -13335,3 +13335,81 @@ Cannibalize; foe field Hill Giant + Craw Wurm; do > Hill > Craw ~ Craw; foe exil
 Hellraiser Goblin; do; attack; foe life 18
 Sunfall; me hand Raise the Alarm + Sunfall; foe field Hill Giant; do Raise; do Sunfall; me tokens 1; Incubator Token counters P1P1 3
 Mass Polymorph; me hand Raise the Alarm + Mass Polymorph; me lib Hill Giant + Craw Wurm; do Raise; do Mass; me tokens 0; me field Hill Giant; me field Craw Wurm
+Hemosymbic Mite; me field Hemosymbic Mite + Hill Giant; attack ~ Hill; foe life 15
+Make It So; me field Hill Giant; attack; do > Untap > Hill > Ann; Hill Giant untapped; me hand 2
+Make It So; do > Create; me tokens 1; me hand 2
+Undercity Uprising; me field Soul Warden; foe field Craw Wurm; do > Soul > Craw; foe grave Craw Wurm; me grave Soul Warden
+Null Profusion; me field Null Profusion; me hand Shock + Forest; do Shock > Bob; me hand 2; do Forest; me hand 2; to foe main; to main; me hand 2
+Pako, Arcane Retriever; me field Pako, Arcane Retriever; me lib Shock; foe lib Hill Giant; attack; me exile Shock; foe exile Hill Giant; Pako, Arcane Retriever is 4/4; foe life 16
+Radiating Lightning; foe field Grizzly Bears + Soul Warden; do > Bob; foe life 17; foe grave Soul Warden; Grizzly Bears damage 1
+Benefaction of Rhonas; me lib Hill Giant + Glorious Anthem + Shock; do ~ Hill ~ Glorious; me hand Hill Giant; me hand Glorious Anthem; me grave Shock
+Emissary of Soulfire; me field Hill Giant; do; do Pay > Hill; Hill Giant counters Exalted 1; attack; foe life 16
+Fugitive Codebreaker; me grave Shock*2; me hand Fugitive Codebreaker + Forest; do (face; do Turn; me hand 3; me grave Forest
+Blood Spatter Analysis; foe field Hill Giant; do ~ Hill; foe grave Hill Giant; Blood Spatter Analysis counters BLOODSTAIN 1; me grave Darksteel Relic
+Awakened Amalgam; me field Forest*2 + Island; do; Awakened Amalgam is 2/2
+Cackling Prowler; me field Cackling Prowler + Soul Warden; me hand Murder; do Murder > Soul; to end; Cackling Prowler is 5/4
+Cackling Prowler; me field Cackling Prowler; to end; Cackling Prowler is 4/3
+Coiling Stalker; me field Coiling Stalker + Hill Giant; attack ~ Hill; Hill Giant is 4/4; foe life 15
+Necromaster Dragon; me field Necromaster Dragon; attack ~ Yes; me tokens 1; foe grave Darksteel Relic 2; foe life 16
+Vines of the Recluse; me field Hill Giant; attack; do > Hill; Hill Giant untapped; Hill Giant is 4/5; Hill Giant has Reach
+Gnarled Scarhide; foe field Hill Giant; me field Soul Warden; do (bestow > Hill; Hill Giant is 5/4; attack; foe life 19
+Chill of the Grave; poor; me field Walking Corpse + Island*2; foe field Hill Giant; do > Hill; Hill Giant tapped; me hand 1; to foe main; Hill Giant tapped
+Skull of Orm; me field Skull of Orm; me grave Glorious Anthem; do {5} > Glorious; me hand Glorious Anthem
+Aether Helix; foe field Craw Wurm; me grave Hill Giant; do > Craw > Hill; foe hand Craw Wurm; me hand Hill Giant
+Aether Helix; foe field Craw Wurm; me grave Shock; cannot Aether
+Faerie Miscreant; me field Faerie Miscreant; me hand Faerie Miscreant; do Faerie; me hand 1
+Faerie Miscreant; do; me hand 0
+Master's Councillors; me field Master's Councillors; me grave Shock*7; me hand Divination; Master's Councillors is 3/3; do Divination ~ Bob; foe grave Darksteel Relic 3
+String of Disappearances; foe field Hill Giant; do > Hill ~ No; foe hand Hill Giant
+String of Disappearances; me field Hill Giant; foe field Craw Wurm; do > Hill ~ Yes ~ Craw; me hand Hill Giant; foe hand Craw Wurm
+Loyal Pegasus; me field Loyal Pegasus + Hill Giant; attack; foe life 15
+Dead-Iron Sledge; me field Dead-Iron Sledge + Soul Warden; foe field Craw Wurm; do Equip > Soul; clash; foe grave Craw Wurm; me grave Soul Warden; foe life 20
+Urgoros, the Empty One; me field Urgoros, the Empty One; foe hand Shock; attack; foe grave Shock; me hand 0
+Urgoros, the Empty One; me field Urgoros, the Empty One; attack; me hand 1
+Sphinx of Jwar Isle; me field Sphinx of Jwar Isle; me hand Murder; cannot Murder > Sphinx; attack; foe life 15
+Spring Cleaning; me lib Craw Wurm; foe field Glorious Anthem + Absolute Grace; do > Glorious; foe grave Glorious Anthem; foe grave Absolute Grace
+Spring Cleaning; foe lib Craw Wurm; foe field Glorious Anthem + Absolute Grace; do > Glorious; foe grave Glorious Anthem; foe field Absolute Grace
+Rage Thrower; me field Rage Thrower; foe field Hill Giant; me hand Murder; do Murder > Hill ~ Bob; foe life 18
+Tatterkite; me field Tatterkite; me hand Burst of Strength; do Burst > Tatterkite; Tatterkite is 2/1
+Overgrowth Elemental; me field Overgrowth Elemental + Hill Giant; me hand Murder; do Murder > Hill; me life 21; Overgrowth Elemental is 3/2
+Overgrowth Elemental; me field Overgrowth Elemental + Air Elemental; me hand Murder; do Murder > Air; me life 21; Overgrowth Elemental is 4/3
+Coal Stoker; poor; me field Mountain*4; do; me pool RRR
+Skarrgan Firebird; me hand Skarrgan Firebird + Shock; do Shock > Bob; do Skarrgan; Skarrgan Firebird is 6/6
+Skarrgan Firebird; me grave Skarrgan Firebird; me hand Shock; cannot {R}{R}{R}; do Shock > Bob; do {R}{R}{R}; me hand Skarrgan Firebird
+Mask of Immolation; do; me tokens 1; do Elemental Token: > Bob; foe life 19; me tokens 0; me field Mask of Immolation
+Lunar Mystic; me field Lunar Mystic; me hand Shock; do Shock > Bob ~ Yes; me hand 1
+Furor of the Bitten; me field Hill Giant; do > Hill; Hill Giant is 5/5; attack; foe life 15
+Outflank; me field Soul Warden*3; foe field Hill Giant; to foe combat; foe field Hill Giant
+Surreal Memoir; me grave Shock; do; me hand Shock; me exile Surreal Memoir; to foe main; wait; rich; do Shock > Bob; to main ~ Surreal; me hand 2; me grave Surreal Memoir
+Dragon's Disciple; me hand Dragon's Disciple + Shivan Dragon; do ~ Yes ~ Shivan; Dragon's Disciple is 2/4
+Dragon's Disciple; do; Dragon's Disciple is 1/3
+Dragon Whelp; me field Dragon Whelp; do {R}; do {R}; do {R}; Dragon Whelp is 5/3; to end; me field Dragon Whelp
+Dragon Whelp; me field Dragon Whelp; do {R}; do {R}; do {R}; do {R}; Dragon Whelp is 6/3; to end; me grave Dragon Whelp
+Charging Cinderhorn; me field Charging Cinderhorn; to end; me life 19; Charging Cinderhorn counters FURY 1; to foe end; foe life 18
+Quarantine Field; foe field Hill Giant + Bonesplitter; me hand Quarantine Field + Naturalize; do Quarantine > 2 ~ Hill ~ Bonesplitter; Quarantine Field counters ISOLATION 2; foe exile Hill Giant; foe exile Bonesplitter; do Naturalize > Quarantine; foe field Hill Giant; foe field Bonesplitter
+Disturbing Mirth; me field Soul Warden; do ~ Yes ~ Soul; me hand 2; me grave Soul Warden
+Contradict; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill; foe grave Hill Giant; me hand 1
+Pallid Mycoderm; me field Pallid Mycoderm; to foe main; to main; to foe main; to main; to foe main; to main; Pallid Mycoderm counters SPORE 3; do emove; me tokens 1; do acrifice; Pallid Mycoderm is 3/5; me tokens 0
+Swamp Mosquito; me field Swamp Mosquito; attack; foe life 20
+Sacred Mesa; me field Sacred Mesa; do {1}{W}; me tokens 1; to foe main; to main ~ Yes; me tokens 0; me field Sacred Mesa; to foe main; to main; me grave Sacred Mesa
+Firewing Phoenix; me grave Firewing Phoenix; do {1}{R}{R}{R}; me hand Firewing Phoenix
+Lightning Mauler; me field Hill Giant; do ~ Yes ~ Hill; Hill Giant has Haste; attack; foe life 15
+The Ever-Changing 'Dane; me field The Ever-Changing 'Dane + Craw Wurm; do {1} ~ Craw; The Ever-Changing 'Dane is 6/4
+Obscura Interceptor; me hand Obscura Interceptor + Shock; do ~ Shock; me grave Shock; Obscura Interceptor is 4/2; me hand 1
+Shielded Aether Thief; me field Shielded Aether Thief; foe field Hill Giant; to foe main; clash; foe field Hill Giant; me life 20
+Hidden Gibbons; me field Hidden Gibbons; foe hand Shock; foe do Shock > Bob; Hidden Gibbons is 4/4; Hidden Gibbons is Ape; attack; foe life 14
+Boonweaver Giant; me lib Divine Favor; do ~ Yes ~ Divine; me field Divine Favor; Boonweaver Giant is 5/7; me life 23
+Deadly Riposte; foe field Hill Giant; cannot Deadly
+Deadly Riposte; me field Hill Giant; attack; do > Hill; me grave Hill Giant; me life 22
+Alpharael, Dreaming Acolyte; me hand Alpharael, Dreaming Acolyte + Bonesplitter + Forest; do ~ Bonesplitter; me grave Bonesplitter; me hand 3; Alpharael, Dreaming Acolyte has Deathtouch; to foe main; Alpharael, Dreaming Acolyte lacks Deathtouch
+Waste Management; foe grave Hill Giant + Shock + Forest; do > No > Hill > Shock; foe exile Hill Giant; foe exile Shock; me tokens 1; foe grave Forest
+Waste Management; foe grave Hill Giant*2 + Shock; do > Yes > Bob; foe grave 0; me tokens 2
+Terror Ballista; me field Terror Ballista + Soul Warden; foe field Hill Giant; attack ~ Yes ~ Soul ~ Hill; foe grave Hill Giant; me grave Soul Warden
+Dread Slaver; me field Dread Slaver; foe field Hill Giant; clash; me field Hill Giant; Hill Giant is Zombie; Hill Giant is black; Hill Giant is red
+Deathcult Rogue; me field Deathcult Rogue; foe field Hill Giant; attack; foe life 18
+Chain Stasis; poor; me field Island; foe field Hill Giant; do > Hill ~ Yes; Hill Giant tapped
+Five-Alarm Fire; me field Five-Alarm Fire + Soul Warden*5; attack; Five-Alarm Fire counters BLAZE 5; foe life 15; do emove > Bob; foe life 10
+Crystal Slipper; me field Crystal Slipper; me hand Hill Giant; do Hill; do Equip > Hill; attack; foe life 16
+Tezzeret, Master of Metal; me field Tezzeret, Master of Metal; me lib Bonesplitter + Shock; do [+1]; me hand Bonesplitter; me lib 16
+Tezzeret, Master of Metal; me field Tezzeret, Master of Metal + Bonesplitter*2; do [−3] > Bob; foe life 18
+Kayla's Music Box; me field Kayla's Music Box; me lib Shock; do {W}; me exile Shock; to foe main; to main; rich; do {T}: Until; do Shock > Bob; foe life 18
