@@ -15527,3 +15527,70 @@ Smogsteed Rider; me field Smogsteed Rider + Hill Giant; foe field Ogre Resister;
 Force Bubble; me field Force Bubble; me hand Shock + Lightning Bolt; do Shock > Ann; me life 20; Force Bubble counters DEPLETION 2; do Lightning > Ann; me life 20; me grave Force Bubble
 Force Bubble; me field Force Bubble; me hand Shock; do Shock > Ann; to end; Force Bubble counters DEPLETION 0
 Stuffy Doll; me field Stuffy Doll; do {T}; me life 20; Stuffy Doll damage 1
+Resilient Roadrunner; me field Resilient Roadrunner; foe field Hill Giant; do {3}; attack ~ Hill; foe life 18
+Wolf of Devil's Breach; me field Wolf of Devil's Breach; me hand Craw Wurm; foe field Ogre Resister; attack ~ Yes ~ Ogre ~ Craw; foe grave Ogre Resister; me grave Craw Wurm; foe life 15
+Ruthless Instincts; me field Hill Giant + Icy Manipulator; do Icy Manipulator: > Hill; do > nonattacking > Hill; Hill Giant has Reach; Hill Giant has Deathtouch; Hill Giant untapped
+Erica Ortegas, Plucky Pilot; me field Erica Ortegas, Plucky Pilot + Island; me hand Forest; attack ~ Yes ~ Forest; me field Forest; to end ~ Island; me hand Island
+Blood Feud; foe field Hill Giant + Ogre Resister; do > Hill & Ogre; foe grave Hill Giant; foe grave Ogre Resister
+Dystopia; me field Dystopia + Hill Giant; foe field Grizzly Bears + Hill Giant; to foe main; foe grave Grizzly Bears; foe field Hill Giant; to main ~ Yes; me life 19; me field Dystopia; me field Hill Giant
+Festival of the Guildpact; me hand Festival of the Guildpact + Lightning Bolt*2; do Festival > 4; me hand 3; do Lightning > Ann; me life 20; do Lightning > Ann; me life 18
+Warehouse Thief; me field Warehouse Thief + Ornithopter; me lib Hill Giant; do {2} ~ Ornithopter; me exile Hill Giant; do Hill; me field Hill Giant
+Triumph of Cruelty; me field Triumph of Cruelty + Hill Giant; foe field Hill Giant; foe hand Shock; to foe main; to main ~ Shock; foe grave Shock
+Triumph of Cruelty; me field Triumph of Cruelty + Hill Giant; foe field Craw Wurm; foe hand Shock; to foe main; to main ~ Shock; foe hand 2
+Die Young; foe field Ogre Resister; do > Ogre ~ 2; Ogre Resister is 2/1
+Thought Nibbler; me field Thought Nibbler; me hand Shock*7; to end ~ Shock ~ Shock; to foe main; me hand 5
+Predatory Advantage; me field Predatory Advantage; to foe main; to foe end; me tokens 1
+Predatory Advantage; me field Predatory Advantage; foe hand Hill Giant; to foe main; rich; foe do Hill; to foe end; me tokens 0
+Relive the Past; me grave Gilded Lotus + Forest + Glorious Anthem; do > Gilded > Forest > Glorious; Gilded Lotus is 6/6; Forest is 6/6; Glorious Anthem is 6/6; Forest is Elemental; Forest is Land
+Venomous Fangs; me field Grizzly Bears; foe field Siege Mastodon; do > Grizzly; clash; foe grave Siege Mastodon
+Imminent Doom; me hand Imminent Doom + Shock*2 + Grizzly Bears; do Imminent; do Shock > Bob ~ Bob; foe life 17; Imminent Doom counters DOOM 2; do Shock > Bob; foe life 15; do Grizzly ~ Bob; foe life 13
+Turn Against; foe field Hill Giant; do > Hill; attack; foe life 17
+Elder Mastery; me field Hill Giant; foe hand Shock*2; do > Hill; Hill Giant is 6/6; attack; foe life 14; foe hand 0
+Soul Echo; me hand Soul Echo + Lightning Bolt; do Soul > 4; Soul Echo counters ECHO 4; to foe main; to main ~ Yes; rich; do Lightning > Ann; me life 20; Soul Echo counters ECHO 1
+Stupefying Touch; foe field Prodigal Sorcerer; do > Prodigal; me hand 1
+Everdawn Champion; me field Everdawn Champion; foe field Craw Wurm; clash; me field Everdawn Champion; Everdawn Champion damage 0; Craw Wurm damage 2
+Ghirapur Guide; me field Ghirapur Guide; foe field Grizzly Bears; do {2}{G} > Ghirapur; attack ~ Grizzly; foe life 17
+General Traag, Heart of Stone; me field Ornithopter; foe field Hill Giant; do ~ Yes ~ Hill ~ Ornithopter; me grave Ornithopter; foe grave Hill Giant
+Rix Maadi Guildmage; me field Rix Maadi Guildmage; me hand Shock; cannot {B}{R} > Bob; do Shock > Bob; do {B}{R} > Bob; foe life 17
+Desperate Lunge; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant has Flying; me life 22
+Branching Bolt; foe field Hill Giant + Skyhunter Patrol; do > with flying & without > Skyhunter > Hill; foe grave Hill Giant; foe grave Skyhunter Patrol
+Drana's Silencer; me field Soul Warden + Fugitive Wizard; foe field Hill Giant; do ~ Hill; foe grave Hill Giant
+Meteor Shower; foe field Grizzly Bears; do > 2 > Grizzly & Bob > 2; foe grave Grizzly Bears; foe life 19
+Kavu Titan; do > Yes; Kavu Titan is 5/5; Kavu Titan has Trample; to foe main; Kavu Titan has Trample
+Kavu Titan; do > No; Kavu Titan is 2/2; Kavu Titan lacks Trample
+Chomping Kavu; me field Hill Giant; foe field Grizzly Bears; do ~ Hill; Hill Giant is 4/4; attack ~ Grizzly; foe life 16
+Warden of the Wall; do; Warden of the Wall tapped; Warden of the Wall is Artifact; to foe main; Warden of the Wall is 2/3; Warden of the Wall has Flying
+Nebuchadnezzar; me field Nebuchadnezzar; foe hand Shock*2; foe grave Shock; do {X} > 2 > Bob ~ Shock; foe hand 0; foe grave Shock 3
+Sunbringer's Touch; me field Hill Giant; me hand Sunbringer's Touch + Shock*2; do Sunbringer; Hill Giant is 5/5; Hill Giant has Trample
+Keldon Overseer; foe field Hill Giant; do > Yes ~ Hill; attack; foe life 14
+Keldon Overseer; foe field Hill Giant; do > No; foe field Hill Giant
+Gryffwing Cavalry; me field Gryffwing Cavalry + Hill Giant; attack ~ Yes ~ Hill; Gryffwing Cavalry is 3/3; Hill Giant has Flying; foe life 14
+Harmless Assault; foe field Craw Wurm; me field Hill Giant; do; attack; foe life 20
+Haphazard Bombardment; foe field Hill Giant + Craw Wurm + Forest + Island; do ~ Hill ~ Craw ~ Forest ~ Island; Hill Giant counters AIM 1; Island counters AIM 1; to end; foe lib 15
+Lavabrink Venturer; me hand Lavabrink Venturer + Shock + Divination; do Lavabrink ~ Odd; cannot Shock > Lavabrink
+Hologram Janeway; me field Hologram Janeway + Craw Wurm; attack ~ Craw; Craw Wurm is 7/5; foe life 10
+Dream Strix; me field Dream Strix; me hand Shock + Forest; do Shock > Dream ~ Yes ~ Forest; me grave Dream Strix; me grave Forest; me hand 1
+Kor Firewalker; me field Kor Firewalker; me hand Shock + Opt; do Shock > Bob ~ Yes; me life 21; do Opt; me life 21; me hand 1
+Shipwreck Sentry; me field Shipwreck Sentry; me hand Ornithopter; attack; foe life 20
+Shipwreck Sentry; me field Shipwreck Sentry; me hand Ornithopter; do Ornithopter; attack ~ Shipwreck; foe life 17
+Trial of Ambition; foe field Hill Giant; me field Grizzly Bears; me hand Trial of Ambition + Cartouche of Ambition; do Trial; foe grave Hill Giant; do Cartouche > Grizzly; me hand Trial of Ambition
+Pestilent Haze; foe field Grizzly Bears + Hill Giant; do > creatures; foe grave Grizzly Bears; Hill Giant is 1/1
+Lavakin Brawler; me field Lavakin Brawler + Air Elemental; attack; foe life 12
+Forbidden Ritual; me field Forest*3; do > Bob ~ No ~ Forest; foe life 18; me grave Forest
+Pummeler for Hire; me field Hill Giant; do; me life 24
+Soul-Strike Technique; me field Hill Giant; me hand Soul-Strike Technique + Murder; do Soul > Hill; Hill Giant is 4/4; do Murder > Hill; Darksteel Relic is 2/2
+Sela, Tal Shiar Paradox; me field Sela, Tal Shiar Paradox; me grave Shock; attack ~ Shock; me exile Shock; me tokens 1; foe life 17
+Venom; me field Grizzly Bears; foe field Ogre Resister; do > Grizzly; clash; foe grave Ogre Resister
+Decaying Soil; me field Decaying Soil + Hill Giant; me grave Shock*7; me hand Murder; do Murder > Hill ~ Yes; me hand Hill Giant; to foe main; to main ~ Shock; me exile Shock
+Decaying Soil; me field Decaying Soil + Hill Giant; me grave Shock*5; me hand Murder; do Murder > Hill ~ Yes; me grave Hill Giant
+Mardu Runemark; me field Grizzly Bears; do > Grizzly; Grizzly Bears is 4/4; Grizzly Bears lacks First Strike
+Mardu Runemark; me field Soul Warden; do > Soul; Soul Warden is 3/3; Soul Warden has First Strike
+Zada's Commando; me field Zada's Commando + Makindi Patrol; do {T} ~ Makindi > Bob; foe life 19
+Mishra's Helix; me field Mishra's Helix; foe field Forest + Island; do {X} > 2 > Forest & Island; Forest tapped; Island tapped
+Kargan Dragonrider; me field Kargan Dragonrider + Shivan Dragon; Kargan Dragonrider has Flying
+Kargan Dragonrider; me field Kargan Dragonrider; Kargan Dragonrider lacks Flying
+Song of Stupefaction; foe field Craw Wurm; me grave Forest; do > Craw ~ Yes; Craw Wurm is 3/4
+Awe for the Guilds; me field Hill Giant; foe field Ogre Resister; do; attack ~ Ogre; foe life 17
+Tuskeri Firewalker; me field Tuskeri Firewalker; me lib Forest; cannot {1}; attack; do {1}; me exile Forest; do Forest; me field Forest; cannot {1}
+Quirion Dryad; me field Quirion Dryad; me hand Shock + Giant Growth + Lightning Helix; do Giant > Quirion; Quirion Dryad is 4/4; do Shock > Bob; Quirion Dryad is 5/5; do Lightning > Bob; Quirion Dryad is 6/6
+Yavimaya Sojourner; poor; me field Forest*4 + Island + Swamp; do; me field Yavimaya Sojourner
