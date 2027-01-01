@@ -8835,3 +8835,89 @@ Curse of Echoes; me hand Curse of Echoes; foe hand Divination; do > Bob; to foe 
 Wolfcaller's Howl; me field Wolfcaller's Howl; foe hand Shock*4; to foe main; to main; me tokens 1
 Chromeshell Crab; foe field Serra Angel; do (face; do Turn ~ Chromeshell ~ Serra ~ Yes; me field Serra Angel; foe field Chromeshell Crab
 Dragon Arch; me field Dragon Arch; me hand Jedit Ojanen of Efrava + Kraum, Violent Cacophony; do {2} ~ Kraum; me field Kraum, Violent Cacophony; me hand 1
+The Eleventh Doctor; me field The Eleventh Doctor; me hand Hill Giant; attack ~ Hill; foe life 17; me exile Hill Giant
+Monk Class; poor; me field Monk Class + Mountain*2; me hand Shock + Goblin Piker; do Shock > Bob; do Goblin; me field Goblin Piker
+Monk Class; me field Monk Class; foe field Hill Giant; do Level 2 ~ Hill; foe hand Hill Giant
+Anowon, the Ruin Thief; me field Anowon, the Ruin Thief; foe lib Hill Giant*2; attack; foe life 18; foe grave Hill Giant 2; me hand 1
+Chancellor of the Annex; me field Chancellor of the Annex; foe hand Shock; to foe main; rich; foe do Shock > Bob ~ No; foe life 20; foe grave Shock
+Chancellor of the Annex; me field Chancellor of the Annex; foe hand Shock; to foe main; rich; foe do Shock > Bob ~ Yes; foe life 18
+Locthwain Lancer; me field Locthwain Lancer; me hand Murder; do Murder > Locthwain; foe life 19; me hand 1
+Ox of Agonas; me hand Ox of Agonas + Shock*2; do; me hand 3; me grave Shock 2
+Ox of Agonas; me grave Ox of Agonas + Shock*8; do ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock ~ Shock; Ox of Agonas is 5/3; me hand 3; me exile Shock 8
+Hardened Academic; me field Hardened Academic; me hand Shock; me grave Think Twice; do iscard ~ Shock; Hardened Academic has Lifelink; do Think ~ Hardened; Hardened Academic is 3/2
+Prossh, Skyraider of Kher; do; me tokens 6; do acrifice ~ Kobolds; Prossh, Skyraider of Kher is 6/5; me tokens 5
+Fathom Fleet Captain; me field Fathom Fleet Captain; attack; me tokens 0; foe life 18
+Wick, the Whorled Mind; me hand Wick, the Whorled Mind + Typhoid Rats; do Wick; me tokens 1; do Typhoid; me tokens 1; Snail Token is 2/2; do {U}{B}{R}; foe life 18; me hand 2; me tokens 0
+Mark of Mutiny; foe field Hill Giant; do > Hill; Hill Giant is 4/4; attack; foe life 16; to foe main; foe field Hill Giant; Hill Giant is 4/4
+Enigma Sphinx; me lib Shock + Forest*2; me hand Enigma Sphinx; do ~ Shock ~ Yes ~ Bob; foe life 18; me field Enigma Sphinx
+Enigma Sphinx; me field Enigma Sphinx; me hand Murder + Divination*2; do Murder > Enigma; me grave Enigma Sphinx 0; do Divination; me hand Enigma Sphinx 0; do Divination; me hand Enigma Sphinx
+Bumi, King of Three Trials; do; Bumi, King of Three Trials is 4/4
+Cyan, Vengeful Samurai; poor; me field Plains*5; me grave Hill Giant*2; do; me field Cyan, Vengeful Samurai
+Cyan, Vengeful Samurai; me field Cyan, Vengeful Samurai; me grave Hill Giant; me hand Raise Dead; do Raise > Hill; Cyan, Vengeful Samurai is 4/4
+Runechanter's Pike; me field Runechanter's Pike + Hill Giant; me grave Shock*2; do Runechanter > Hill; Hill Giant is 5/3; Hill Giant has First Strike; me hand 0
+Taigam, Ojutai Master; me field Taigam, Ojutai Master; me hand Shock; attack; rich; do Shock > Bob; foe life 15; me exile Shock; to foe main; to main ~ Shock ~ Bob; foe life 13; me grave Shock
+Taigam, Ojutai Master; me field Taigam, Ojutai Master; me hand Shock; do Shock > Bob; me grave Shock
+Omen Machine; me field Omen Machine; me hand Divination; do Divination; me hand 0
+Omen Machine; me field Omen Machine; foe lib Forest; to foe main; foe hand 0; foe field Forest
+Finale of Eternity; foe field Hill Giant*2 + Serra Angel; do > 3 > Hill & Hill; foe grave Hill Giant 2; foe field Serra Angel
+Finale of Eternity; me grave Hill Giant; foe field Serra Angel; do > 10 > Serra; foe grave Serra Angel; me field Hill Giant
+Sentinel Tower; me field Sentinel Tower; me hand Divination*2; do Divination ~ Bob; foe life 19; do Divination ~ Bob; foe life 17
+Garna, the Bloodflame; me field Hill Giant; me grave Serra Angel; me hand Garna, the Bloodflame + Murder; do Murder > Hill; do Garna; me hand Hill Giant; me grave Serra Angel
+Dauntless Bodyguard; me field Hill Giant; me hand Dauntless Bodyguard + Murder; do Dauntless ~ Hill; do acrifice; Hill Giant has Indestructible; do Murder > Hill; me field Hill Giant
+Glissa's Retriever; me field Glissa's Retriever; foe field Grizzly Bears; attack; foe life 14; foe field Grizzly Bears
+Ukkima, Stalking Shadow; me field Ukkima, Stalking Shadow; foe field Hill Giant; me hand Murder; attack; foe life 18; rich; do Murder > Ukkima ~ Bob; foe life 16; me life 22
+Scrap Welder; me field Scrap Welder + Mirror Gallery; me grave Perilous Myr; do {T} > Perilous ~ Mirror; me field Perilous Myr; Perilous Myr has Haste; me grave Mirror Gallery
+Weatherlight Compleated; me field Weatherlight Compleated + Hill Giant; me hand Murder; do Murder > Hill; Weatherlight Compleated counters PHYRESIS 1; me hand 0
+Bonds of Mortality; me field Bonds of Mortality; foe field Darksteel Myr; me hand Murder; do {G}; do Murder > Darksteel; foe grave Darksteel Myr
+Cavalcade of Calamity; me field Cavalcade of Calamity + Soul Warden*2 + Hill Giant; attack; foe life 13
+Decimator of the Provinces; me field Hill Giant + Soul Warden; me hand Decimator of the Provinces; do (emerge ~ Hill; Soul Warden is 3/3; Decimator of the Provinces is 7/7; attack; foe life 10
+Fury Charm; foe field Mirror Gallery; do > artifact > Mirror; foe grave Mirror Gallery
+Fury Charm; me field Hill Giant; do > +1/+1 > Hill; Hill Giant is 4/4; Hill Giant has Trample
+Gravitic Punch; me field Hill Giant; me hand Gravitic Punch + Forest; do > Hill > Bob; foe life 17; do Gravitic > Hill > Bob ~ Forest; foe life 14; me exile Gravitic Punch
+Cloudfin Raptor; me field Cloudfin Raptor; me hand Hill Giant + Soul Warden; do Soul; Cloudfin Raptor is 1/2; do Hill; Cloudfin Raptor is 2/3
+We Ride at Dawn; poor; me field We Ride at Dawn + Hill Giant + Plains; me hand Isamaru, Hound of Konda + Ajani Goldmane; do Isamaru; me field Isamaru, Hound of Konda
+We Ride at Dawn; me commander Hill Giant; me field We Ride at Dawn; do Hill; to foe main; to main; attack; me tokens 1; foe life 17
+Saheeli, the Gifted; poor; me field Saheeli, the Gifted + Bonesplitter*4 + Plains; me hand Mirror Gallery; cannot Mirror; do [+1] The next; do Mirror; me field Mirror Gallery
+Saheeli, the Gifted; me field Saheeli, the Gifted; do [+1] Create; me tokens 1
+Overabundance; poor; me field Overabundance + Mountain; me hand Goblin Piker; do Mountain: Add; me life 19; do Goblin; me field Goblin Piker
+Arni Slays the Troll; me field Serra Angel; foe field Hill Giant; do ~ Serra ~ Hill; foe grave Hill Giant; to foe main; to main ~ Serra; Serra Angel is 6/6; to foe main; to main; me life 26
+Flicker; foe field Hill Giant; do > Hill; foe field Hill Giant
+Flicker; me field Gatekeeper of Malakir + Knight-Captain of Eos; do > Knight; me tokens 2
+Sudden Edict; foe field Hill Giant; do > Bob; foe grave Hill Giant
+Herald of Amity; me lib Cartouche of Knowledge + Forest*3; me hand Herald of Amity; do ~ Cartouche ~ Yes ~ Herald; me field Cartouche of Knowledge; me hand 1; Herald of Amity is 3/3
+Mind Funeral; foe lib Forest*2 + Shock + Forest*3; do > Bob; foe grave Forest 4; foe grave Shock; foe lib Forest
+Rocky Roads; do; Rocky Roads tapped
+Rocky Roads; me field Skyskipper Duo + Rocky Roads; do {1}{R}; me tokens 1; me grave Rocky Roads
+Portable Hole; foe field Bonesplitter + Mirror Gallery; do ~ Bonesplitter; foe exile Bonesplitter
+Cruel Reality; foe field Hill Giant; do > Bob; to foe main; foe grave Hill Giant; foe life 20; to main; to foe main; foe life 15
+Pain 101; me field Hill Giant; me hand Pain 101 + Murder; do Pain > Hill; Hill Giant has Deathtouch; do Murder > Hill; me field Hill Giant; Hill Giant tapped
+Ebonblade Reaper; me field Ebonblade Reaper; attack; me life 10; foe life 9
+Phyrexian Fleshgorger; do (prototype; Phyrexian Fleshgorger is 3/3; attack; foe life 20; to foe main; to main; attack; foe life 17; me life 23
+Mythos of Nethroi; poor; me field Swamp*3; foe field Mirror Gallery + Hill Giant; do > Mirror; foe field Mirror Gallery
+Mythos of Nethroi; poor; me field Swamp + Forest + Plains; foe field Mirror Gallery; do > Mirror; foe grave Mirror Gallery
+Noggle the Mind; foe field Serra Angel; do > Serra; Serra Angel is 1/1; Serra Angel lacks Flying; Serra Angel is Noggle
+Sail into the West; me grave Shock*2; me hand Sail into the West; do ~ return ~ return ~ Shock ~ Shock; me exile Sail into the West; me hand Shock 2
+Lizard, Connors's Curse; foe field Serra Angel; do ~ Serra; Serra Angel is 4/4; Serra Angel lacks Flying; Serra Angel is Lizard; Serra Angel is green; to foe main; Serra Angel is Lizard
+Lord Jyscal Guado; me field Lord Jyscal Guado + Hill Giant; me hand Mark of Mutiny; do Mark > Hill; to foe main; me tokens 1
+Lord Jyscal Guado; me field Lord Jyscal Guado; to foe main; me tokens 0
+Inspired Ultimatum; do > Ann > Bob; me life 25; foe life 15; me hand 5
+Seasoned Pyromancer; me hand Seasoned Pyromancer + Shock + Forest; do; me tokens 1; me hand 2
+Seasoned Pyromancer; me hand Seasoned Pyromancer; do; me tokens 0; me hand 2
+Seasoned Pyromancer; me grave Seasoned Pyromancer; do {3}{R}{R}; me tokens 2; me exile Seasoned Pyromancer
+Yavimaya Dryad; me lib Forest; do ~ Yes ~ Ann ~ Forest; me field Forest; Forest tapped
+Ghost of Ramirez DePietro; me field Ghost of Ramirez DePietro; foe field Hill Giant; me grave Shock; me hand Faithless Looting + Divination*2; do Faithless ~ Divination ~ Divination; attack ~ Divination; foe life 18; me hand Divination; me grave Shock
+Sivriss, Nightmare Speaker; me field Sivriss, Nightmare Speaker + Bonesplitter; me lib Shock; do {T} ~ No; me hand Shock; me grave Bonesplitter
+Umori, the Collector; poor; me field Swamp*2; me hand Umori, the Collector; cannot Umori
+Umori, the Collector; me hand Umori, the Collector; do ~ Creature; me field Umori, the Collector
+Scourglass; me field Scourglass + Hill Giant + High Noon + Forest; cannot {T}; to foe main; to upkeep; do {T}; me grave Hill Giant; me grave High Noon; me field Forest
+Curator of Destinies; do; me field Curator of Destinies
+Vanguard Seraph; me field Vanguard Seraph + Soul Warden; me lib Forest; me hand Grizzly Bears*2; do Grizzly ~ raveyard; me life 21
+Heiko Yamazaki, the General; me field Heiko Yamazaki, the General; me grave Bonesplitter; attack ~ Bonesplitter; rich; do Bonesplitter; me field Bonesplitter
+Trench Behemoth; me field Trench Behemoth + Forest; attack; foe life 13; rich; do Return ~ Forest; Trench Behemoth untapped; Trench Behemoth has Hexproof; me hand Forest
+Trench Behemoth; me field Trench Behemoth; foe field Hill Giant; me hand Forest; do Forest ~ Hill; to foe main; to main2; Hill Giant tapped
+Disrupt; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; do Disrupt > Shock ~ No; me hand 1; me life 20
+Evolutionary Escalation; me field Evolutionary Escalation + Hill Giant; foe field Serra Angel; to foe main; to main ~ Hill ~ Serra; Hill Giant is 6/6; Serra Angel is 7/7
+Evolutionary Escalation; me field Evolutionary Escalation + Hill Giant; to foe main; to main; Hill Giant is 3/3
+Arcbound Tracker; me hand Arcbound Tracker + Shock*2 + Ornithopter; do Arcbound; Arcbound Tracker is 2/2; do Shock > Bob; Arcbound Tracker is 3/3; do Ornithopter; Arcbound Tracker is 4/4
+Arcbound Tracker; me hand Arcbound Tracker + Murder + Ornithopter; do Ornithopter; do Arcbound; do Murder > Arcbound ~ Ornithopter ~ Yes; Ornithopter is 3/5
+Hoarder's Greed; do; me life 18; me hand 2
