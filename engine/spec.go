@@ -268,6 +268,10 @@ func (c *checker) value(kind, v string) {
 		if err := amountErr(c.d, v); err != nil {
 			c.bad("%v", err)
 		}
+	case "numorT":
+		if v != "Toughness" {
+			c.value("num", v)
+		}
 	case "numall":
 		if v != "All" {
 			c.value("num", v)

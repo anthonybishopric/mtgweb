@@ -54,7 +54,7 @@ A:AB$ Animate | Cost$ Crew<$1/Creature.Other> | Crew$ True | Defined$ Self | Typ
 # Saddle
 A:AB$ Pump | Cost$ Crew<$1/Creature.Other> | Saddle$ True | SorcerySpeed$ True | Defined$ Self | KW$ Saddled | SpellDescription$ Saddle $1
 # Station
-A:AB$ PutCounter | Cost$ tapXType<1/Creature.Other> | Station$ True | SorcerySpeed$ True | Defined$ Self | CounterType$ CHARGE | CounterNum$ Sacrificed$CardPower | SpellDescription$ Station
+A:AB$ PutCounter | Cost$ tapXType<1/Creature.Other> | Station$ True | SorcerySpeed$ True | Defined$ Self | CounterType$ CHARGE | CounterNum$ Sacrificed$StationPower | SpellDescription$ Station
 # Living metal
 S:Mode$ Continuous | Affected$ Card.Self | AddType$ Creature | Condition$ PlayerTurn
 # Suspend

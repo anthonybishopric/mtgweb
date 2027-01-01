@@ -3814,3 +3814,124 @@ Stolen Vitality; me field Hill Giant; do > Hill Giant; Hill Giant lacks First St
 Inspired Skypainter; me field Hill Giant; do; do Maestro's Gift > Hill Giant; me field Hill Giant 2
 Lluwen, Exchange Student; me grave Hill Giant; do; do Pest Friend; me tokens 1; cannot Pest Friend; do xile ~ Hill Giant; do Pest Friend; me tokens 2
 Goblin Glasswright; do; do Craft with Pride; me field Treasure Token
+Wanderwine Prophets; me field Merrow Harbinger; do ~ Merrow; me field Wanderwine Prophets; me exile Merrow Harbinger
+Wanderwine Prophets; do; me grave Wanderwine Prophets
+Hotshot Mechanic; me field Hotshot Mechanic + Conqueror's Galleon; do Crew ~ Hotshot; Conqueror's Galleon is Creature
+The Surgical Bay; do; The Surgical Bay tapped
+The Surgical Bay; me field The Surgical Bay; do {1}{U}; me hand 1; me grave The Surgical Bay
+Gelectrode; me field Gelectrode; me hand Shock; do Gelectrode > Bob; do Shock > Bob ~ Yes; do Gelectrode > Bob; foe life 16
+Sokka, Bold Boomeranger; me hand Sokka, Bold Boomeranger + Shock*2 + Sol Ring; do Sokka ~ Shock ~ Shock; me hand 3; me grave Shock 2; do Sol Ring; Sokka, Bold Boomeranger is 2/2
+Boomerang; foe field Cabal Pit; do > Cabal Pit; foe hand Cabal Pit
+Agate-Blade Assassin; me field Agate-Blade Assassin; attack; foe life 18; me life 21
+Hymn to Tourach; foe hand Shock*3; do > Bob; foe hand 1; foe grave Shock 2
+Crosis's Charm; foe field Cabal Pit; do > eturn > Cabal Pit; foe hand Cabal Pit
+Crosis's Charm; foe field Hill Giant; do > creature > Hill Giant; foe grave Hill Giant
+Crosis's Charm; foe field Sol Ring; do > artifact > Sol Ring; foe grave Sol Ring
+Pull Through the Weft; me grave Hill Giant + Sol Ring + Forest + Island; do > Hill Giant & Sol Ring > Forest & Island; me hand 2; Forest tapped; Island tapped
+Nezumi Linkbreaker; me field Nezumi Linkbreaker + Hill Giant; me hand Shock; do Shock > Nezumi; Mercenary Token is 1/1
+Lord of the Forsaken; me field Lord of the Forsaken + Hill Giant; do {B} > Bob ~ Hill Giant; foe lib 12; me grave Hill Giant
+Vault 75: Middle School; me field Hill Giant; foe field Craw Wurm; do; foe exile Craw Wurm; Hill Giant is 3/3; to foe main; to main; Hill Giant is 4/4
+Puppet Strings; me field Puppet Strings; foe field Hill Giant; do Puppet > Hill Giant ~ Yes ~ tap; Hill Giant tapped
+Experimental Synthesizer; me lib Opt + Shock; do; do Shock > Bob; foe life 18; do {2}{R}; me exile Opt; Samurai Token has Vigilance
+Requiem Angel; me field Requiem Angel + Hill Giant; me hand Murder; do Murder > Hill Giant; Spirit Token is 1/1
+The Squadron Sinister; me field The Squadron Sinister + Iron Monger, Sadistic Tycoon; Iron Monger, Sadistic Tycoon is 4/4; Iron Monger, Sadistic Tycoon has Haste
+The Horus Heresy; foe field Craw Wurm; do ~ Craw Wurm; me field Craw Wurm; to foe main; to main; me hand 2
+Path to Redemption; foe field Hill Giant; do > Hill Giant; to foe main; attack; me life 20; to main; rich; do {5}; foe exile Hill Giant; me tokens 1
+Haunt of the Dead Marshes; me grave Haunt of the Dead Marshes; cannot Haunt
+Haunt of the Dead Marshes; me grave Haunt of the Dead Marshes; me field Sliver Queen; do Haunt; Haunt of the Dead Marshes tapped
+Su-Chi Cave Guard; me field Su-Chi Cave Guard + Mountain*0; me hand Murder; do Murder > Su-Chi; me grave Su-Chi Cave Guard
+Ognis, the Dragon's Lash; me field Ognis, the Dragon's Lash + Hill Giant; attack; me field Treasure Token; Treasure Token tapped
+Eivor, Battle-Ready; me field Eivor, Battle-Ready + Bone Saw*2; attack; foe life 13
+Otterball Antics; do; Otter Token is 1/1
+Otterball Antics; me grave Otterball Antics; do; Otter Token is 2/2; me exile Otterball Antics
+Airship Crash; foe field Trygon Predator + Hill Giant; cannot Airship Crash > Hill Giant; do > Trygon; foe grave Trygon Predator
+Huatli, Poet of Unity; me lib Forest; do ~ Forest; me hand Forest; do {3}; Huatli, Poet of Unity is Saga
+Gruesome Slaughter; me field Su-Chi Cave Guard; foe field Craw Wurm; do; do {T} > Craw Wurm; foe grave Craw Wurm
+Niv-Mizzet, Dracogenius; me field Niv-Mizzet, Dracogenius; do {U}{R} > Bob ~ Yes; foe life 19; me hand 1
+Repudiate; me hand Repudiate; foe field Staff of Nin; to foe main; rich; foe push Staff > Ann; wait; do > Staff; me life 20
+Curious Homunculus; me field Curious Homunculus; me grave Shock*3; to foe main; to main; Curious Homunculus is 3/4
+Skateboard; me field Hill Giant; foe field Craw Wurm; do ~ Craw Wurm; Craw Wurm tapped; do Equip > Hill Giant; Hill Giant is 4/3; Hill Giant has Haste
+Empress Galina; me field Empress Galina; foe field Sliver Queen + Hill Giant; cannot {U}{U} > Hill Giant; do {U}{U} > Sliver Queen; me field Sliver Queen
+Termination Facilitator; me field Termination Facilitator; foe field Craw Wurm; me hand Shock; do Termination > Craw Wurm; Craw Wurm counters BOUNTY 1; do Shock > Craw Wurm; foe grave Craw Wurm
+Atraxa's Fall; foe field Sol Ring + Hill Giant; cannot Atraxa's > Hill Giant; do > Sol Ring; foe grave Sol Ring
+Thunder of Unity; do; me hand 2; me life 18; to foe main; to main; me hand 3
+Thallid; me field Thallid; to foe main; to main; Thallid counters SPORE 1; cannot emove
+Feral Deathgorger; foe grave Shock*2; do ~ Shock ~ Shock; foe exile Shock 2
+Deepchannel Mentor; me field Deepchannel Mentor + Trygon Predator + Hill Giant; foe field Wall of Stone; clash; foe life 16
+Swarming Goblins; do; Goblin Token is 1/1
+Guru Pathik; me field Hill Giant; me lib Tribute to Horobi; do ~ Tribute; me hand Tribute to Horobi; do Tribute ~ Hill Giant; Hill Giant is 4/4
+Network Terminal; me field Network Terminal + Sol Ring; me hand Shock; do {1} ~ Sol Ring ~ Shock; Sol Ring tapped; me hand 1; me grave Shock
+Browbeat; do > Ann ~ No; me hand 3
+Browbeat; do > Ann ~ Yes; me hand 0
+Kutzil's Flanker; do ~ gain; me life 22
+Kutzil's Flanker; foe grave Shock; do ~ Exile ~ Bob; foe exile Shock
+Kutzil's Flanker; me field Hill Giant; me hand Kutzil's Flanker + Murder; do Murder > Hill Giant; do Kutzil's ~ counter; Kutzil's Flanker is 4/2
+The Mighty Thor, Jane Foster; me field The Mighty Thor, Jane Foster; foe field Craw Wurm; me hand Bone Saw; do Bone Saw; me hand 1; attack ~ Craw Wurm; Craw Wurm tapped; foe life 17
+Uktabi Orangutan; foe field Sol Ring; do ~ Sol Ring; foe grave Sol Ring
+Audacious Thief; me field Audacious Thief; attack; me hand 1; me life 19
+Zof Consumption; do Zof Consumption; foe life 16; me life 24
+Mechan Assembler; me field Mechan Assembler; me hand Sol Ring*2; do Sol Ring; me tokens 1; do Sol Ring; me tokens 1
+Myr Matrix; me field Myr Matrix; do {5}; Myr Token is 2/2
+Nico Minoru, Runaway; me field Nico Minoru, Runaway; me hand Forest; me lib Hill Giant + Forest; do {2}{R} ~ Forest ~ Yes ~ Hill Giant; me field Hill Giant; foe life 18
+Skyscribing; do Skyscribing > 2; me hand 2; foe hand 2
+Skyscribing; me hand Skyscribing; to foe main; to upkeep; rich; do Skyscribing: ; me hand 2; foe hand 2
+Greenhouse Propagator; me field Greenhouse Propagator; me hand Hill Giant; do Hill Giant; me life 21
+Eerie Interference; foe field Craw Wurm; to foe main; wait; rich; do; attack; me life 20
+Sylvan Ranger; me lib Forest; do ~ Yes ~ Forest; me hand Forest
+Urza's Rebuff; foe field Hill Giant*2; do > Tap > Hill Giant & Hill Giant; Hill Giant tapped
+Urza's Rebuff; me hand Divination; foe hand Urza's Rebuff; push Divination; foe do Urza's > Counter > Divination; me grave Divination; me hand 0
+Sylvan Reclamation; foe field Sol Ring + Bad Moon; do > Sol Ring & Bad Moon; foe exile Sol Ring; foe exile Bad Moon
+Runo Stromkirk; me grave Craw Wurm; do ~ Craw Wurm; to foe main; to main ~ Yes; Runo Stromkirk is 3/5; me hand Craw Wurm
+The Night of the Doctor; me field Hill Giant; me grave Sliver Queen; do; me grave Hill Giant; to foe main; to main ~ Sliver Queen ~ lifelink; Sliver Queen has Lifelink
+Flesh Burrower; me field Flesh Burrower + Hill Giant; attack ~ Hill Giant; Hill Giant has Deathtouch
+Long-Lost Lances; me field Long-Lost Lances + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/3; Hill Giant has First Strike; Hill Giant has Vigilance
+Goblin Wardriver; me field Goblin Wardriver + Hill Giant; attack; foe life 14
+Oildeep Gearhulk; foe hand Hill Giant; do ~ Bob ~ Hill Giant; foe grave Hill Giant; foe hand 1
+Il Mheg Pixie; me field Il Mheg Pixie; me lib Shock; attack ~ Shock; me grave Shock; foe life 18
+Planar Atlas; me lib Forest; do ~ Yes ~ Forest; Planar Atlas tapped; to foe main; to main; me hand Forest
+Raphael, Tough Turtle; me field Raphael, Tough Turtle; me hand Hill Giant; do Hill Giant ~ Bob; foe life 19
+Fae Flight; me field Hill Giant; do > Hill Giant; Hill Giant is 4/3; Hill Giant has Flying; Hill Giant has Hexproof
+Mana Cannons; me field Mana Cannons; me hand Aron, Benalia's Ruin; do Aron ~ Bob; foe life 18
+Construct a Cosmic Cube; me field Construct a Cosmic Cube; me hand Divination; do Divination; Villain Token is 2/1; Construct a Cosmic Cube counters PLAN 1
+War Machine, Avenging Arsenal; me field War Machine, Avenging Arsenal + Hill Giant; me hand Burst of Strength; do Burst > Hill Giant; attack; foe life 9
+You Happen On a Glade; me lib Forest*2; do > Journey ~ Forest ~ Forest; me hand Forest 2
+You Happen On a Glade; me grave Sol Ring; do > Camp > Sol Ring; me hand Sol Ring
+Exploding Barrel; me field Exploding Barrel; foe field Craw Wurm; do {8} > Craw Wurm; foe grave Craw Wurm
+Exploding Barrel; poor; me field Exploding Barrel; do Exploding > red; me pool R; Exploding Barrel counters PRESSURE 1
+Gearbane Orangutan; foe field Sol Ring; do ~ Destroy ~ Sol Ring; foe grave Sol Ring
+Gearbane Orangutan; me field Sol Ring; do ~ acrifice ~ Sol Ring; me grave Sol Ring; Gearbane Orangutan is 4/4
+Goblin Archaeologist; me field Goblin Archaeologist; foe field Sol Ring; do {R} > Sol Ring
+Foresee; do; me hand 2
+Bast, Panther Goddess; me field Bast, Panther Goddess; attack; foe life 20
+Bast, Panther Goddess; me field Bast, Panther Goddess + Llanowar Elves*2; attack ~ Bast; foe life 11
+Memorial to Genius; do; Memorial to Genius tapped
+Memorial to Genius; me field Memorial to Genius; do {4}{U}; me hand 2; me grave Memorial to Genius
+Thallid Germinator; me field Thallid Germinator + Fungal Plots; me grave Hill Giant; do {1}{G} ~ Hill Giant; do Germinator: Sacrifice > Thallid ~ Saproling; Thallid Germinator is 3/3
+Seal of Doom; me field Seal of Doom; foe field Hill Giant; do Seal > Hill Giant; foe grave Hill Giant; me grave Seal of Doom
+Boros Locket; me field Boros Locket; do acrifice; me hand 2; me grave Boros Locket
+Goblin Burrows; me field Goblin Burrows + Goblin Motivator; do {1}{R} > Goblin Motivator; Goblin Motivator is 3/1
+Jolene, Plundering Pugilist; me field Jolene, Plundering Pugilist + Craw Wurm; attack; me field Treasure Token 1; rich; do {1}{R} > Bob ~ Treasure; foe life 9
+Garruk, Curse Breaker; me field Garruk, Curse Breaker; do [−3]; Beast Token has Trample; me hand 1
+Connive; foe field Grizzly Bears + Hill Giant; cannot Connive > Hill Giant; do > Grizzly; me field Grizzly Bears
+Bounty of Skemfar; me lib Forest + Llanowar Elves; do ~ Forest ~ Llanowar; Forest tapped; me hand Llanowar Elves
+High-Speed Hoverbike; foe field Hill Giant; do ~ Hill Giant; Hill Giant tapped
+Rowdy Research; poor; me field Hill Giant*3 + Island*4; attack; do; me hand 3
+Elbrus, the Binding Blade; me field Elbrus, the Binding Blade + Hill Giant; do Equip > Hill Giant; attack; foe life 16; Elbrus, the Binding Blade is 13/13
+Kataki, War's Wage; poor; me field Kataki, War's Wage + Crystal Ball; to foe main; to main; me grave Crystal Ball
+Let's Play a Game; foe field Llanowar Elves; do > -1/-1; foe grave Llanowar Elves; foe life 20
+Let's Play a Game; foe hand Shock*2; me grave Shock + Divination + Sol Ring + Forest; do > discards & loses; foe hand 0; foe life 17; me life 23
+Enduring Angel; foe field Enduring Angel; me hand Shock; cannot Shock > Bob; to main; attack; foe life 20
+Potioner's Trove; me field Potioner's Trove; me hand Opt; cannot gain; do Opt; do gain; me life 22
+Zurgo's Vanguard; me field Zurgo's Vanguard + Hill Giant; Zurgo's Vanguard is 2/3; attack; foe life 13
+Sigarda, Heron's Grace; me field Sigarda, Heron's Grace; me grave Shock; do {2} ~ Shock; Human Soldier Token has Hexproof; me exile Shock
+Even the Score; do > 2; me hand 2
+Hotshot Mechanic; me field Hotshot Mechanic + Conqueror's Galleon; do Crew ~ Hotshot; Conqueror's Galleon is Creature
+Stoic Star-Captain; me field Stoic Star-Captain + Lumen-Class Frigate + Hill Giant; do tation ~ Hill Giant; Lumen-Class Frigate counters CHARGE 5
+Sulu, Heroic Helmsman; me field Sulu, Heroic Helmsman + Lumen-Class Frigate; do tation ~ Sulu; Lumen-Class Frigate counters CHARGE 6
+Cloudspire Captain; me field Cloudspire Captain + Lumen-Class Frigate; do tation ~ Cloudspire; Lumen-Class Frigate counters CHARGE 2
+Skyscribing; me hand Skyscribing; to foe main; to upkeep; rich; do Skyscribing: ; me hand 2; foe hand 2; cannot Skyscribing:
+Plumes of Peace; me hand Plumes of Peace; foe field Hill Giant; to foe main; to upkeep; rich; do {W}{U} > Hill Giant; Hill Giant tapped
+Steeling Stance; me hand Steeling Stance; me field Hill Giant; cannot {W}; to foe main; to upkeep; rich; do {W} > Hill Giant; Hill Giant is 4/4
+Giant Ox; me field Giant Ox + Conqueror's Galleon; do Crew ~ Giant Ox; Conqueror's Galleon is Creature
+Interface Ace; me field Interface Ace + Prodigy's Prototype; do Crew ~ Interface; Prodigy's Prototype is Creature
+Tapestry Warden; me field Tapestry Warden + Lumen-Class Frigate; do tation ~ Tapestry; Lumen-Class Frigate counters CHARGE 4

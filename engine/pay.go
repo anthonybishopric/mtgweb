@@ -1275,13 +1275,6 @@ func (g *Game) anyCounters(p, src int, part CostPart) (ids []int, total int) {
 	return
 }
 
-func (g *Game) powerOf(ids []int) (n int) {
-	for _, id := range ids {
-		n += max(0, g.crewPower(id))
-	}
-	return
-}
-
 // apart tells whether the cards that pay this must have different names.
 func (c CostPart) apart() bool { return strings.HasSuffix(c.Filter, "WithDifferentNames") }
 
@@ -1301,17 +1294,30 @@ func (g *Game) kin(id int, all []int, hue bool) []int {
 	return slices.DeleteFunc(slices.Clone(all), func(x int) bool { return !fl.card(g, x, &rctx{src: g.ref(id)}) })
 }
 
-// crewPower is a creature's power for crewing, saddling and stationing.
-func (g *Game) crewPower(id int) int {
-	n := g.Chars(id).P
+// crewPower is a creature's power for crewing or saddling something, or with
+// station for stationing it.
+func (g *Game) crewPower(id, src int, station bool) int {
+	what := "Crew"
+	if station {
+		what = "Station"
+	} else if !g.Chars(src).Is("Vehicle") {
+		what = "Saddle"
+	}
+	x := act{id: src, d: g.def(src), a: &Ability{P: Params{what: "True"}}, kind: "Activated", by: g.S.Cards[id].Ctrl}
+	n, more := g.Chars(id).P, 0
 	g.eachStatic("TapPowerValue", func(l *live) {
-		if (l.P.has("ValidCard") || l.src == id) && g.about(l, "ValidCard", g.ref(id)) {
+		if !g.about(l, "ValidCard", g.ref(id)) || !g.actOK(l.P["ValidSA"], x, &l.rc) {
+			return
+		}
+		if v := l.P["Value"]; v == "Toughness" {
+			n = g.Chars(id).T
+		} else {
 			rc := l.rc
 			rc.src = g.ref(id)
-			n = g.amount(&rc, l.P.or("Value", "0"))
+			more += g.amount(&rc, v)
 		}
 	})
-	return n
+	return n + more
 }
 
 func (g *Game) cmcOf(ids []int) (n int) {
@@ -1396,7 +1402,11 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 				return false
 			}
 		case "Crew":
-			if g.powerOf(g.costCandidates(p, src, part, c.Tap)) < n {
+			sum := 0
+			for _, id := range g.costCandidates(p, src, part, c.Tap) {
+				sum += max(0, g.crewPower(id, src, false))
+			}
+			if sum < n {
 				return false
 			}
 		case "CollectEvidence":
@@ -1657,7 +1667,7 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 				paid = append(paid, g.ref(id))
 			}
 		case "Crew":
-			tally(n, "tap creatures with total power "+strconv.Itoa(n), g.costCandidates(p, src, part, c.Tap), g.crewPower, g.tap)
+			tally(n, "tap creatures with total power "+strconv.Itoa(n), g.costCandidates(p, src, part, c.Tap), func(id int) int { return g.crewPower(id, src, false) }, g.tap)
 		case "CollectEvidence":
 			tally(n, "exile cards with total mana value "+strconv.Itoa(n), pl.Grave, g.CMC, func(id int) { g.put(id, Exile, false) })
 			g.trigger(Event{Mode: "CollectEvidence", Player: p})

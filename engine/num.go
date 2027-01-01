@@ -232,6 +232,13 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		return func(*Game, *rctx, Ref) int { return 1 }
 	case "CardPower":
 		return card(func(_ *Game, _ Ref, c *Chars) int { return c.P })
+	case "StationPower":
+		return func(g *Game, rc *rctx, r Ref) int {
+			if g.onField(r) {
+				return g.crewPower(r.I, rc.src.I, true)
+			}
+			return g.charsLast(g.asCard(r)).P
+		}
 	case "CardBasePower":
 		return card(func(_ *Game, _ Ref, c *Chars) int { return c.BP })
 	case "CardNumNotedTypes":

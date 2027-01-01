@@ -118,7 +118,7 @@ func (g *Game) beside(p, id int, opts []Option) (out []Cant) {
 	var seen []string
 	for _, a := range g.Abils(g.Chars(id)) {
 		k := g.abilityKey(id, a)
-		if !zoneIn(a.P.or("ActivationZone", "Battlefield"), z) || a.P.has("Activator") || slices.Contains(seen, k) {
+		if !zoneIn(a.P.or("ActivationZone", ternary(a.P.is("Forecast"), "Hand", "Battlefield")), z) || a.P.has("Activator") || slices.Contains(seen, k) {
 			continue
 		}
 		seen = append(seen, k)

@@ -1129,7 +1129,7 @@ func (g *Game) Actions(p int) (out []Option) {
 		var seen []string
 		for _, a := range g.Abils(g.Chars(id)) {
 			auto := automatic(a)
-			if auto && a.Cost.Mana.CMC() == 0 || !zoneIn(a.P.or("ActivationZone", "Battlefield"), z) || !g.canActivate(p, id, a, slow) {
+			if auto && a.Cost.Mana.CMC() == 0 || !zoneIn(a.P.or("ActivationZone", ternary(a.P.is("Forecast"), "Hand", "Battlefield")), z) || !g.canActivate(p, id, a, slow) {
 				continue
 			}
 			cost, sp := g.adjust(p, id, g.def(id), a, g.ownCost(p, id, a), nil), &spend{id: id, d: g.def(id), a: a}

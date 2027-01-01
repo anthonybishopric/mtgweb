@@ -44,7 +44,7 @@ func init() {
 		"AssignCombatDamageAsUnblocked":        "ValidCard:valid Optional",
 		"UntapOtherPlayer":                     "ValidCard:valid",
 		"ManaConvert":                          "ValidPlayer,ValidCard:valid ValidSA:sa ManaConversion:AnyType->AnyColor|AnyType->AnyType|AnyColor->AnyColor",
-		"TapPowerValue":                        "ValidCard:valid ValidSA:sa Value:num",
+		"TapPowerValue":                        "ValidCard:valid ValidSA:sa Value:numorT",
 		"IgnoreLandWalk":                       "ValidAttacker,ValidBlocker:valid ValidKeyword:text",
 		"CantDraw":                             "ValidPlayer:valid DrawLimit:num",
 		"CantAttach":                           "ValidCard,Target:valid",
