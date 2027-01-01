@@ -14513,3 +14513,95 @@ Jodah, the Unifier; me field Jodah, the Unifier; me hand Thalia, Guardian of Thr
 Madcap Experiment; me lib Bonesplitter + Shock*2; do; me field Bonesplitter; me life 17
 Codie, Vociferous Codex; me field Codie, Vociferous Codex; me hand Divination; me lib Shock + Forest*3; do {4}; do Divination; me exile Shock; do Shock > Bob; foe life 18
 Searing Barrage; poor; me field Mountain*5; foe field Autochthon Wurm; do > Autochthon; foe life 17; Autochthon Wurm damage 5
+Mana Vapors; me field Icy Manipulator; foe field Forest; do > Bob; do Icy Manipulator: > Forest; to foe main; Forest tapped
+Crowd-Control Warden; me field Hill Giant*2; do; Crowd-Control Warden is 6/6
+Crowd-Control Warden; me field Hill Giant; do (face down; do Turn; Crowd-Control Warden is 5/5
+Obstinate Baloth; do; me life 24
+Obstinate Baloth; me hand Obstinate Baloth; foe hand Mind Rot; to foe main; rich; foe do Mind Rot > Ann; me field Obstinate Baloth
+Molten Sentry; do; me field Molten Sentry
+Sundering Stroke; foe field Hill Giant; do > Hill & Bob > 4; foe grave Hill Giant; foe life 17
+Sundering Stroke; poor; me field Mountain*7; foe field Hill Giant; do > Hill & Bob > 4; foe grave Hill Giant; foe life 13
+Void Maw; me field Void Maw; foe field Hill Giant; me hand Murder; do Murder > Hill; foe exile Hill Giant; do Void Maw: ; foe grave Hill Giant; Void Maw is 6/7
+Mire's Toll; me field Swamp; foe hand Shock; do > Bob ~ Shock; foe grave Shock
+Blur of Blades; foe field Hill Giant; do > Hill; Hill Giant is 2/2; foe life 18
+Steady Aim; me field Hill Giant; do > Hill; Hill Giant is 4/7; Hill Giant has Reach
+Watertrap Weaver; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Fortify; me field Hill Giant; do > +2/+0; Hill Giant is 5/3
+Fortify; me field Hill Giant; do > +0/+2; Hill Giant is 3/5
+Ley Druid; me field Ley Druid + Forest; do Forest: Add; do Ley Druid: > Forest; Forest untapped
+Breeding Pit; me field Breeding Pit; to end; me tokens 1; Thrull Token is 0/1
+Breeding Pit; poor; me field Breeding Pit; to foe main; to main; me grave Breeding Pit
+Ornery Goblin; me field Ornery Goblin; foe field Grizzly Bears; clash; foe grave Grizzly Bears; me grave Ornery Goblin
+Ovinomancer; me field Ovinomancer; foe field Hill Giant; do {T} > Hill; foe grave Hill Giant; foe tokens 1; Sheep Token is 0/1; me hand Ovinomancer
+Ovinomancer; me field Forest*3; do ~ Yes ~ Forest ~ Forest ~ Forest; me field Ovinomancer; me hand Forest 3
+Ovinomancer; do; me grave Ovinomancer
+Baloth Cage Trap; do; me tokens 1; Beast Token is 4/4
+Grime Gorger; me field Grime Gorger; foe grave Shock + Hill Giant + Forest; attack ~ Shock ~ Hill ~ Forest; foe exile Shock; foe exile Forest; foe life 14; Grime Gorger is 6/6
+Ichor Synthesizer; me field Ichor Synthesizer; me hand Shock*4; do Shock > Bob; do Shock > Bob; do Shock > Bob; Ichor Synthesizer is 1/3; do Shock > Bob; Ichor Synthesizer is 3/3; Ichor Synthesizer counters OIL 4
+Effortless Master; me hand Effortless Master + Shock; do Shock > Bob; do Effortless; Effortless Master is 6/5
+Effortless Master; do; Effortless Master is 4/3
+Silvergill Douser; me field Silvergill Douser + Merfolk Looter; foe field Hill Giant; do {T} > Hill; Hill Giant is 1/3
+Devourer of Memory; me field Devourer of Memory; foe field Hill Giant; do {1}{U}{B}; Devourer of Memory is 3/2; attack; foe life 17
+Kjeldoran Dead; do; me grave Kjeldoran Dead
+Kjeldoran Dead; me field Soul Warden; do ~ Soul; me grave Soul Warden; do {B}; me field Kjeldoran Dead
+Hunted Nightmare; foe field Hill Giant; do; Hill Giant has Deathtouch
+Brilliance Unleashed; foe field Craw Wurm; me grave Gilded Lotus; do > 5 damage & artifact card > Craw > Gilded; foe grave Craw Wurm; me field Gilded Lotus; Gilded Lotus is 3/3; Gilded Lotus has Flying
+Brilliance Unleashed; me grave Solemn Simulacrum; do > artifact card > Solemn; Solemn Simulacrum is 2/2
+Banish into Fable; me field Bonesplitter + Glorious Anthem; foe field Hill Giant + Craw Wurm + Soul Warden; do > Hill ~ Craw ~ Soul; me tokens 2; foe hand Hill Giant; Knight Token is 3/3
+Elvish Fury; me field Hill Giant; do > Yes > Hill; Hill Giant is 5/5; me hand Elvish Fury
+Glacian, Powerstone Engineer; me field Glacian, Powerstone Engineer + Bonesplitter*2; me lib Forest + Shock + Hill Giant; do {T} ~ 2 ~ Bonesplitter ~ Shock; me hand Shock; me grave Hill Giant; me lib 16
+Lavafume Invoker; me field Lavafume Invoker + Hill Giant; do {8}; Hill Giant is 6/3; Lavafume Invoker is 5/2
+Earthbind; foe field Serra Angel; do > Serra; Serra Angel lacks Flying; Serra Angel damage 2
+Earthbind; foe field Hill Giant; do > Hill; Hill Giant damage 0
+Nivix Cyclops; me field Nivix Cyclops; me hand Shock; do Shock > Bob; Nivix Cyclops is 4/4; Nivix Cyclops has Defender; attack; foe life 14
+Agony Warp; foe field Hill Giant + Craw Wurm; do > Craw > Hill; foe grave Hill Giant; Craw Wurm is 3/4
+Agony Warp; foe field Hill Giant; do > Hill > Hill; foe grave Hill Giant
+Forsaken City; poor; me field Forsaken City; me hand Shock; do Forsaken City: > red; to foe main; to main ~ Yes ~ Shock; Forsaken City untapped; me exile Shock
+Maro; me hand Maro + Shock*3; do Maro; Maro is 3/3
+Sudden Setback; foe field Hill Giant; do > Hill ~ bottom; foe lib 16
+Saving Grasp; me field Hill Giant; do > Hill; me hand Hill Giant; do Hill Giant; do > Hill; me exile Saving Grasp; me hand Hill Giant
+Dauntless Survivor; do ~ Dauntless; Dauntless Survivor is 2/2
+Mogg Flunkies; me field Mogg Flunkies; attack; foe life 20
+Mogg Flunkies; me field Mogg Flunkies + Soul Warden; attack; foe life 16
+Frantic Salvage; me grave Bonesplitter + Sol Ring; do > Bonesplitter & Sol; me lib 16; me hand 1
+Zulaport Duelist; foe field Hill Giant; do ~ Hill; Hill Giant is 1/3; foe grave Darksteel Relic 2
+Foundry Champion; me field Hill Giant; do ~ Bob; foe life 18; do {R}; do {W}; Foundry Champion is 5/5
+Horrifying Revelation; foe hand Shock; do > Bob; foe grave Shock; foe grave Darksteel Relic
+Archon of the Triumvirate; me field Archon of the Triumvirate; foe field Serra Angel + Hill Giant; attack ~ Serra ~ Hill; foe life 16; to foe main; attack; me life 20
+Turn into a Pumpkin; poor; me field Island*4; foe field Hill Giant; do > Hill; foe hand Hill Giant; me hand 1; me tokens 1; Food Token is Food
+Turn into a Pumpkin; poor; me field Island*2 + Forest*2; foe field Hill Giant; do > Hill; me tokens 0
+Hooded Assassin; do ~ +1/+1; Hooded Assassin is 2/3
+Hooded Assassin; foe field Craw Wurm; me hand Hooded Assassin + Shock; do Shock > Craw; do Hooded ~ Destroy ~ Craw; foe grave Craw Wurm
+Festering Wound; foe field Hill Giant; do > Hill; to foe main; foe life 20; to main ~ Yes; Festering Wound counters INFECTION 1; to foe main; foe life 19
+Owlin Historian; me lib Shock; me grave Hill Giant; me hand Owlin Historian + Raise Dead; do Owlin ~ Shock; me grave Shock; do Raise Dead > Hill; Owlin Historian is 3/4
+Ignition Team; me field Forest*3; foe field Mountain; do Forest: Add; do Forest: Add; do; Ignition Team is 2/2; do {2}{R} > Mountain; Mountain is 4/4; Ignition Team is 1/1
+Eriette's Whisper; me field Hill Giant; foe hand Shock*3; do > Bob > Hill ~ Shock; foe hand 1; Hill Giant is 4/4; me tokens 1
+Spiteful Shadows; foe field Craw Wurm; me hand Spiteful Shadows + Shock; do Spiteful > Craw; do Shock > Craw; foe life 18
+Firedrinker Satyr; me field Firedrinker Satyr; me hand Shock; do {1}{R}; Firedrinker Satyr is 3/1; me life 19; do Shock > Firedrinker; me life 17
+Thought Harvester; me field Thought Harvester; me hand Bonesplitter; do Bonesplitter ~ Bob; foe lib 14; foe exile Darksteel Relic
+Rakdos Firewheeler; foe field Grizzly Bears; do ~ Bob ~ Grizzly; foe life 18; foe grave Grizzly Bears
+Shattered Seraph; me field Forest; do Shattered Seraph: > Forest; me exile Shattered Seraph; can Forest: Add {W}; do Shattered; me field Shattered Seraph; me life 23
+Banewasp Affliction; foe field Craw Wurm; me hand Banewasp Affliction + Murder; do Banewasp > Craw; do Murder > Craw; foe life 16
+Rising Populace; me field Rising Populace + Soul Warden; me hand Shock; do Shock > Soul; Rising Populace is 3/3
+Shape Anew; me field Bonesplitter; me lib Gilded Lotus + Shock*2; do > Bonesplitter; me grave Bonesplitter; me field Gilded Lotus; me lib 17
+Sedraxis Alchemist; me field Merfolk Looter; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Sedraxis Alchemist; foe field Hill Giant; do; foe field Hill Giant
+Aladdin's Lamp; me field Aladdin's Lamp; me hand Divination; me lib Shock + Forest + Mountain; do {T} ~ 3 ~ Shock; do Divination ~ Shock; me hand Shock; me hand 2; me lib 16
+Remorseless Punishment; do > Bob; foe life 10
+Remorseless Punishment; foe field Hill Giant*2; do > Bob ~ acrifice; foe life 20; foe grave Hill Giant 2
+Tel-Jilad Fallen; me field Tel-Jilad Fallen + Bonesplitter; foe field Solemn Simulacrum; cannot Equip > Tel; attack; foe life 20
+Nyx Herald; me field Nyx Herald + Hill Giant; me hand Holy Strength; do Holy Strength > Hill; attack ~ Hill; foe life 13
+Urza's Tome; me field Urza's Tome; me lib Shock; do {3} ~ No ~ Shock; me grave Shock
+Urza's Tome; me field Urza's Tome; me grave Bonesplitter; me lib Shock; do {3} ~ Yes ~ Bonesplitter; me hand Shock; me exile Bonesplitter
+Mage Duel; me field Hill Giant; foe field Ogre Resister; do > Hill > Ogre; foe grave Ogre Resister; Hill Giant damage 4; Hill Giant is 4/5
+Mage Duel; poor; me field Hill Giant + Forest + Mountain; foe field Ogre Resister; me hand Mage Duel + Shock; cannot Mage Duel; do Shock > Bob; do Mage Duel > Hill > Ogre; foe grave Ogre Resister
+Pharika's Spawn; me grave Pharika's Spawn + Shock*3; foe field Hill Giant; do (escape ~ Shock; Pharika's Spawn is 5/6; foe grave Hill Giant; me exile Shock 3
+Pharika's Spawn; foe field Hill Giant; do; Pharika's Spawn is 3/4; foe field Hill Giant
+Aether Meltdown; foe field Craw Wurm; do > Craw; Craw Wurm is 2/4
+Heartfire; me field Soul Warden; do > Bob ~ Soul; foe life 16; me grave Soul Warden
+Swift Warkite; me grave Grizzly Bears; do ~ Yes ~ Grizzly; me field Grizzly Bears; Grizzly Bears has Haste; to end; me hand Grizzly Bears
+Savai Thundermane; me field Savai Thundermane; foe field Grizzly Bears; me hand Krosan Tusker; do Krosan Tusker: Cycling ~ Yes ~ Grizzly ~ No; foe grave Grizzly Bears; me life 22
+Raze to the Ground; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter; me hand 1
+Raze to the Ground; foe field Gilded Lotus; do > Gilded; foe grave Gilded Lotus; me hand 0
+Ancestral Vengeance; me field Soul Warden; foe field Hill Giant; do > Hill ~ Soul; Hill Giant is 2/2; Soul Warden is 2/2
+One with the Stars; foe field Hill Giant; do > Hill; Hill Giant is Enchantment; to foe main; attack; me life 20
