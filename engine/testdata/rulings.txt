@@ -10500,3 +10500,90 @@ Severed Strands; me field Hill Giant; foe field Serra Angel; do > Serra ~ Hill; 
 Unscrupulous Contractor; me field Hill Giant; do ~ Yes ~ Hill ~ Ann; me hand 2; me life 18
 Campaign of Vengeance; me field Campaign of Vengeance + Hill Giant*2; attack; foe life 12; me life 22
 Jailbreak; foe grave Hill Giant; me grave Serra Angel; do > Hill; foe field Hill Giant; me field Serra Angel 0; me tokens 0
+Spark of Creativity; foe field Hill Giant; me lib Divination; do > Hill ~ Yes; foe grave Hill Giant
+Spark of Creativity; foe field Hill Giant; me lib Shock; do > Hill ~ may; do Shock > Bob; foe life 18
+Cerebral Download; me field Bonesplitter*2; me lib Shock*2; do ~ Shock ~ Shock; me grave Shock 2; me hand 3
+Queen Kayla bin-Kroog; me field Queen Kayla bin-Kroog; me hand Elite Vanguard + Grizzly Bears + Shock; do {4} ~ Elite ~ Grizzly; me hand 3; me field Elite Vanguard; me field Grizzly Bears; me grave Shock
+Elvish Dreadlord; me field Elvish Dreadlord + Llanowar Elves; foe field Hill Giant; me hand Murder; do Murder > Dreadlord; foe grave Hill Giant; me field Llanowar Elves
+Elvish Dreadlord; me grave Elvish Dreadlord; do {5}{B}{B}; me tokens 1; attack; foe life 17; to end; me tokens 0
+Liliana, Death Mage; me field Liliana, Death Mage; me grave Hill Giant; do [+1] > Hill; me hand Hill Giant
+Liliana, Death Mage; me field Liliana, Death Mage; foe field Hill Giant; do [−3] > Hill; foe grave Hill Giant; foe life 18
+Riders of Gavony; me field Elite Vanguard; foe field Walking Corpse; do ~ Zombie; Elite Vanguard has Protection:Creature.Zombie:Zombie; Riders of Gavony has Protection:Creature.Zombie:Zombie
+Champion of the Weird; me hand Champion of the Weird + Goblin Piker + Murder; do Champion ~ Piker; me exile Goblin Piker; do Murder > Champion; me hand Goblin Piker
+Containment Breach; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter; me tokens 1
+Containment Breach; foe field Gilded Lotus; do > Gilded; foe grave Gilded Lotus; me tokens 0
+Extraction Integrant; me field Extraction Integrant + Ornithopter; Ornithopter has Menace; Extraction Integrant has Menace
+Lord of the Pit; me field Lord of the Pit + Hill Giant; to foe main; to main; me grave Hill Giant; me life 20; to foe main; to main; me life 13; me field Lord of the Pit
+Locutus, the One Who Speaks; me field Ornithopter; me hand Locutus, the One Who Speaks*2; foe field Grizzly Bears; do Locutus, the One Who Speaks: > Grizzly; foe grave Grizzly Bears; me life 22; do Locutus; Ornithopter is 1/3
+Nyxborn Unicorn; me field Hill Giant + Soul Warden; do (bestow > Hill; Hill Giant is 5/5; attack ~ Soul; Soul Warden is 2/2
+Storm the Seedcore; me field Hill Giant + Soul Warden; do > Hill & Soul > 3; Soul Warden has Trample; Hill Giant has Vigilance
+Gollum, Riddle Master; me hand Gollum, Riddle Master; foe hand Shock*2; do Gollum ~ dd; to foe main; rich; foe do Shock > Bob; Gollum, Riddle Master is 4/2; foe life 18; foe do Shock > Bob ~ life; foe life 14; me life 22
+City of Solitude; me field City of Solitude; me hand Shock; foe hand Shock; to foe main; rich; wait; cannot Shock
+Bile Blight; foe field Hill Giant*2; do > Hill; foe grave Hill Giant 2
+Knight-Errant of Eos; poor; me field Soul Warden*5; me lib Soul Warden + Hill Giant; do ~ Soul ~ Hill; me field Knight-Errant of Eos; Soul Warden tapped; me hand 2
+Basandra, Battle Seraph; me field Basandra, Battle Seraph; me hand Shock; to combat; cannot Shock
+Caravan Vigil; me field Hill Giant; me hand Caravan Vigil + Murder; me lib Forest; do Murder > Hill; do Caravan ~ Forest ~ Yes; me field Forest
+Caravan Vigil; me lib Forest; do ~ Forest; me hand Forest
+Call the Bloodline; me field Call the Bloodline; me hand Forest*2; do {1} ~ Forest; me tokens 1; cannot {1}
+Strength of the Tajuru; me field Hill Giant + Soul Warden; do > Yes > No > 2 > Hill & Soul; Hill Giant is 5/5; Soul Warden is 3/3
+Double Trouble; me field Hill Giant + Craw Wurm; do; Hill Giant is 6/3; Craw Wurm is 12/4
+Hydra Trainer; me field Hydra Trainer; do {2}{G}; Hydra Trainer is 3/3; attack ~ Yes ~ Hydra; foe life 15
+Rootha, Mercurial Artist; me field Rootha, Mercurial Artist; me hand Shock; push Shock > Bob; do {2} > Shock ~ Yes ~ Bob; foe life 16; me hand Rootha, Mercurial Artist
+Flip the Switch; me hand Flip the Switch; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Flip > Lava ~ Yes; me tokens 1; me life 15
+Inverter of Truth; me grave Shock*3; do; me lib 3; me grave 0
+Johann, Apprentice Sorcerer; me field Johann, Apprentice Sorcerer; me lib Shock*2; do Shock > Bob; foe life 18; cannot Shock
+Glacial Dragonhunt; me hand Glacial Dragonhunt + Forest + Lava Axe; foe field Hill Giant; do Glacial ~ Lava ~ Hill; foe grave Hill Giant
+Glacial Dragonhunt; me hand Glacial Dragonhunt + Forest; foe field Hill Giant; do Glacial ~ Forest ~ Hill; foe field Hill Giant; Hill Giant damage 0
+Replicator; do; me tokens 1; to foe main; to main; rich; do {2}, {T}: > Food; me tokens 2
+Band Together; me field Hill Giant + Soul Warden; foe field Serra Angel; do > Hill & Soul > Serra; foe grave Serra Angel
+Rainbow Vale; me field Rainbow Vale; do Add ~ red; to foe upkeep; foe field Rainbow Vale
+Rainbow Vale; me field Rainbow Vale; to foe upkeep; me field Rainbow Vale
+Rhovanion Rampager; me field Rhovanion Rampager + Hill Giant; attack ~ Yes ~ Hill ~ No; Rhovanion Rampager is 6/5; me grave Hill Giant; me hand 0
+Rhovanion Rampager; me field Rhovanion Rampager; me hand Murder; do Murder > Rhovanion; me tokens 1; Goblin Army Token is 3/3
+Briar Hydra; me field Briar Hydra + Forest + Island; attack ~ Briar; Briar Hydra is 8/8
+Cragplate Baloth; do > Yes; Cragplate Baloth is 10/10; Cragplate Baloth has Hexproof; attack; foe life 10
+The Mirari Conjecture; me grave Shock + Lava Axe; me hand The Mirari Conjecture; do The ~ Shock; me hand Shock; to foe main; to main ~ Lava; me hand Lava Axe; to foe main; to main; rich; do Shock > Bob ~ Yes ~ Bob; foe life 16
+Chancellor of the Forge; me field Hill Giant; do; me tokens 2
+Lifeline; me field Lifeline + Hill Giant + Soul Warden; me hand Murder; do Murder > Hill; me grave Hill Giant; to end; me field Hill Giant
+Lifeline; me field Lifeline + Hill Giant; me hand Murder; do Murder > Hill; to end; me grave Hill Giant
+Warrior's Resolve; me field Warrior's Resolve + Hill Giant + Soul Warden; attack; Soul Warden is 2/2; Hill Giant is 3/3; to end; me hand 1
+Lazav, Familiar Stranger; me field Lazav, Familiar Stranger; me hand Shock; foe grave Serra Angel; do Shock > Bob ~ Serra ~ Yes; Lazav, Familiar Stranger is 5/5; foe exile Serra Angel
+Bomat Courier; me field Bomat Courier; me lib Shock; attack; do {R}; me hand Shock; me grave Bomat Courier
+Wildgrowth Walker; me field Wildgrowth Walker; me hand Merfolk Branchwalker; me lib Forest; do Merfolk; Wildgrowth Walker is 2/4; me life 23
+Reaper's Talisman; me field Reaper's Talisman + Hill Giant; do Equip > Hill; attack; foe life 15; me life 22; Hill Giant has Deathtouch
+Nessian Wilds Ravager; foe field Hill Giant; do ~ Yes; Nessian Wilds Ravager is 12/12; foe field Hill Giant
+Nessian Wilds Ravager; foe field Hill Giant; do ~ No; Nessian Wilds Ravager is 6/6
+Sedris, the Traitor King; me field Sedris, the Traitor King; me grave Hill Giant; do {2}{B}; me field Hill Giant; Hill Giant has Haste; to end; me exile Hill Giant
+Sunder Shaman; me field Sunder Shaman; foe field Bonesplitter; attack ~ Bonesplitter; foe life 15; foe grave Bonesplitter
+Crash the Party; me field Hill Giant*2 + Soul Warden; me hand Crash the Party; attack; do Crash; me tokens 3
+Chandra's Regulator; me field Chandra's Regulator + Chandra, Torch of Defiance; do [+1] Exile ~ Yes; foe life 16
+Chandra's Regulator; me field Chandra's Regulator; me hand Mountain + Forest; do {1}, {T} ~ Mountain; me hand 2; me grave Mountain
+Experimental Overload; me grave Shock*2 + Hill Giant; do ~ Shock; me tokens 1; Weird Token is 2/2; me hand Shock; me exile Experimental Overload
+Guardian of Tazeem; me field Guardian of Tazeem; me hand Island; foe field Hill Giant; do Island ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Guardian of Tazeem; me field Guardian of Tazeem; me hand Forest; foe field Hill Giant; do Forest ~ Hill; Hill Giant tapped; to foe main; Hill Giant untapped
+Leonardo, Sewer Samurai; me field Leonardo, Sewer Samurai; me grave Soul Warden + Hill Giant; do Soul; Soul Warden counters FINALITY 1; cannot Hill
+Brood Birthing; me hand Brood Birthing*2; do Brood; me tokens 1; do Brood; me tokens 4
+Gnoll War Band; poor; me field Mountain*6; me hand Gnoll War Band + Shock; do Shock > Bob; do Gnoll; me field Gnoll War Band
+Dread; me field Dread; foe field Hill Giant; me hand Murder; to foe main; attack; foe grave Hill Giant; me life 17
+Dread; me field Dread; me hand Murder; do Murder > Dread; me grave Dread 0; me lib 16
+Wrangle; foe field Hill Giant + Craw Wurm; do > Hill; attack; foe life 17
+Tainted Aether; me field Tainted Aether + Forest; me hand Hill Giant; do Hill ~ Forest; me grave Forest; me field Hill Giant
+Hunted Dragon; do; foe tokens 3; Knight Token has First Strike; attack; foe life 14
+Demonic Vigor; me field Hill Giant; me hand Demonic Vigor + Murder; do Demonic > Hill; Hill Giant is 4/4; do Murder > Hill; me hand Hill Giant
+Barrage of Boulders; me field Craw Wurm + Soul Warden; foe field Soul Warden + Hill Giant; do; foe grave Soul Warden; me field Soul Warden; Hill Giant damage 1
+Disinformation Campaign; me hand Disinformation Campaign + Consider; foe hand Shock; do Disinformation; foe hand 0; do Consider; me hand Disinformation Campaign
+Dimir Doppelganger; me field Dimir Doppelganger; foe grave Serra Angel + Craw Wurm; do {1}{U}{B} > Serra; Dimir Doppelganger is 4/4; do {1}{U}{B} > Craw; Dimir Doppelganger is 6/4
+Ulasht, the Hate Seed; me field Llanowar Elves + Hill Giant*2; me hand Ulasht, the Hate Seed; do; Ulasht, the Hate Seed is 3/3; do {1} > reate; me tokens 1; Ulasht, the Hate Seed is 2/2
+Conspiracy Unraveler; poor; me field Conspiracy Unraveler; me grave Craw Wurm*2; me hand Lava Axe; do Lava > Bob ~ Craw ~ Craw; foe life 15; me exile Craw Wurm 2
+Proud Wildbonder; me field Proud Wildbonder; foe field Hill Giant; attack; foe life 16
+Ambitious Dragonborn; me field Hill Giant; me grave Craw Wurm; do; Ambitious Dragonborn is 6/6
+The Eleventh Hour; me lib The First Doctor; foe field Hill Giant; do ~ The First; me hand The First Doctor; to foe main; to main; me tokens 2; to foe main; to main ~ Hill; me tokens 3; me field Hill Giant; Hill Giant is 3/3
+Eccentric Farmer; me lib Forest + Shock*2; do ~ Forest; me hand Forest; me grave Shock 2
+Urborg Scavengers; foe grave Serra Angel; do ~ Serra; Urborg Scavengers is 3/3; Urborg Scavengers has Flying; Urborg Scavengers has Vigilance
+Moment of Truth; me lib Shock + Forest + Hill Giant; do ~ Shock ~ Forest; me hand Shock; me grave Forest; me lib 16
+Renegade Bull; me field Renegade Bull; me grave Lava Axe; attack ~ Lava ~ Yes ~ Bob; foe life 10; me exile Lava Axe
+Donate; me field Hill Giant; do > Bob > Hill; foe field Hill Giant
+Reap the Past; me grave Shock*3; do > 2; me hand 2; me exile Reap the Past
+Drinker of Sorrow; me field Drinker of Sorrow + Forest; attack ~ Forest; me grave Forest; foe life 15
+Blood Hustler; me field Blood Hustler; do {3}{B} > Bob; foe life 19; me life 21; Blood Hustler is 2/2; do {3}{B} > Bob; Blood Hustler is 2/2
+Criminal Past; me field Criminal Past; me grave Hill Giant*2; me commander Isamaru, Hound of Konda; do Isamaru; Isamaru, Hound of Konda is 4/2; Isamaru, Hound of Konda has Menace
