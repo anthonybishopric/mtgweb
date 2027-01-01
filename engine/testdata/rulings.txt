@@ -11730,3 +11730,87 @@ Mistform Ultimus; me lib Mistform Ultimus; me hand Goblin Matron; do Goblin Matr
 Tarmogoyf; me lib Tarmogoyf; me grave Shock + Forest; me hand Imperial Recruiter; do Imperial ~ Tarmogoyf ~ Yes; me hand Tarmogoyf
 Tarmogoyf; me lib Tarmogoyf; me grave Shock + Forest + Hill Giant; me hand Imperial Recruiter; do Imperial ~ Tarmogoyf ~ Yes; me hand 0
 Tarmogoyf; me hand Tarmogoyf; foe hand Essence Capture; me grave Shock + Forest + Hill Giant; do; Tarmogoyf is 3/4
+Scab-Clan Berserker; me field Scab-Clan Berserker; foe hand Shock; attack; foe life 18; Scab-Clan Berserker is 3/3; to foe main; rich; foe do Shock > Ann; foe life 16
+Urborg Lhurgoyf; me lib Hill Giant*3; do > Yes > No; Urborg Lhurgoyf is 3/4; me grave Hill Giant 3
+Urborg Lhurgoyf; me lib Hill Giant*6; do > Yes > Yes; Urborg Lhurgoyf is 6/7
+Taranika, Akroan Veteran; me field Taranika, Akroan Veteran + Soul Warden; attack ~ Soul; Soul Warden is 4/4; Soul Warden has Indestructible; Soul Warden untapped; foe life 13
+Delightful Discovery; poor; me field Island*4; foe hand Shock; to foe main; rich; foe do Shock > Ann; to main; cannot Delightful
+Death's Oasis; me field Death's Oasis + Hill Giant; me lib Grizzly Bears + Craw Wurm; me hand Murder; do Murder > Hill ~ Grizzly; me hand Grizzly Bears; me grave Craw Wurm
+Death's Oasis; me field Death's Oasis + Craw Wurm; do {1}; me life 26
+Witchstalker Frenzy; me field Hill Giant*3 + Mountain; foe field Craw Wurm; me hand Witchstalker Frenzy; attack; do > Craw; foe grave Craw Wurm
+Doom Foretold; me field Doom Foretold; foe field Hill Giant; to foe main; foe grave Hill Giant; to main; me grave Doom Foretold
+Doom Foretold; me field Doom Foretold; foe hand Shock; to foe main; foe life 18; me life 22; me tokens 1; me hand 1; me grave Doom Foretold; foe grave Shock
+Dimensional Exile; me field Plains; foe field Hill Giant; do > Plains ~ Hill; foe exile Hill Giant
+Beastie Beatdown; me field Grizzly Bears; foe field Craw Wurm; me grave Forest + Shock + Divination + Hill Giant; do > Grizzly > Craw; Grizzly Bears is 4/4; foe grave Craw Wurm
+Beastie Beatdown; me field Grizzly Bears; foe field Craw Wurm; do > Grizzly > Craw; Grizzly Bears is 2/2; Craw Wurm damage 2
+Drown in Filth; me lib Forest*4; foe field Hill Giant; do > Hill; me grave Forest 4; foe grave Hill Giant
+Liliana, the Necromancer; me field Liliana, the Necromancer; me grave Hill Giant; do [−1] > Hill; me hand Hill Giant
+Liliana, the Necromancer; me field Liliana, the Necromancer; do [+1] > Bob; foe life 18
+Shivan Sand-Mage; me field Lost Auramancers; me hand Shivan Sand-Mage + Lost Auramancers; do Shivan; me field Shivan Sand-Mage
+Shivan Sand-Mage; me hand Shivan Sand-Mage + Calciform Pools + Lost Auramancers; do Lost; do Shivan ~ Put ~ Lost; Lost Auramancers counters TIME 5
+Shivan Sand-Mage; me hand Shivan Sand-Mage + Lost Auramancers; do Lost; do Shivan ~ Remove ~ Lost; Lost Auramancers counters TIME 1
+Genestealer Patriarch; me field Genestealer Patriarch; foe field Hill Giant; me hand Murder; attack ~ Hill; foe life 16; Hill Giant counters INFECTION 1; do Murder > Hill; me tokens 1; Hill Giant is Tyranid
+Station Monitor; me hand Station Monitor + Shock; do Station; do Shock > Bob; me tokens 1; Drone Token has Flying
+Nevinyrral, Urborg Tyrant; me field Soul Warden; foe field Hill Giant; me hand Nevinyrral, Urborg Tyrant + Murder*3; do Murder > Soul; do Murder > Hill; do Nevinyrral; me tokens 2; do Murder > Nevinyrral ~ Yes; me tokens 0
+Thalakos Deceiver; me field Thalakos Deceiver; foe field Hill Giant; attack ~ Yes ~ Hill; me field Hill Giant; foe life 20; me grave Thalakos Deceiver
+Elite Spellbinder; foe hand Shock; do ~ Bob ~ Shock; foe exile Shock; to foe main; rich; foe do Shock > Ann; me life 18
+Compelled Duel; me field Hill Giant; do > Hill; Hill Giant is 6/6
+Intervention Pact; me field Plains*3; foe field Hill Giant; to foe main; rich; wait; do ~ Hill; attack; me life 23; to main ~ Yes; me life 23
+Nihilith; foe field Soul Warden; me hand Nihilith + Murder; do Suspend; me exile Nihilith; do Murder > Soul ~ Yes
+Wick's Patrol; me lib Hill Giant*3; foe field Grizzly Bears + Craw Wurm; do ~ Craw; foe grave Craw Wurm; foe field Grizzly Bears
+Tergrid's Shadow; me field Soul Warden; foe field Hill Giant*3; do ~ Hill ~ Hill; foe grave Hill Giant 2; me grave Soul Warden
+Collision Course; me field Hill Giant + Smuggler's Copter; foe field Craw Wurm; do > deals > Craw; Craw Wurm damage 2
+Collision Course; foe field Gilded Lotus; do > Destroy > Gilded; foe grave Gilded Lotus
+Sygg's Command; me field Merfolk Looter; foe field Hill Giant; do > copy & Tap > Merfolk > Hill; me tokens 1; Hill Giant tapped; Hill Giant counters STUN 1
+Chandra, Pyrogenius; me field Chandra, Pyrogenius; foe field Hill Giant; do [+2]; foe life 18
+Chandra, Pyrogenius; me field Chandra, Pyrogenius; foe field Hill Giant; do [−3] > Hill; foe grave Hill Giant
+Optimization Annex; me field Optimization Annex; me hand Chalice of the Void; do Chalice > 1; Chalice of the Void counters CHARGE 2
+Squash; poor; me field Mountain*2 + Hill Giant; foe field Craw Wurm; do > Craw; foe grave Craw Wurm
+Peppersmoke; me field Flying Men + Spellstutter Sprite; foe field Soul Warden; do > Soul; foe grave Soul Warden; me hand 1
+Burner Rocket; me field Hill Giant; do ~ Hill; Hill Giant is 5/3; Hill Giant has Trample
+Risen Executioner; me field Gravecrawler; do; Gravecrawler is 3/2
+Risen Executioner; poor; me field Swamp*5; me grave Risen Executioner + Hill Giant*2; cannot Risen
+Risen Executioner; poor; me field Swamp*5; me grave Risen Executioner + Hill Giant; do; me field Risen Executioner
+Mercurial Chemister; me field Mercurial Chemister; do {U}; me hand 2
+Mercurial Chemister; me field Mercurial Chemister; me hand Craw Wurm; foe field Hill Giant + Serra Angel; do {R} > Serra ~ Craw; foe grave Serra Angel
+Angelic Overseer; me field Angelic Overseer + Elite Vanguard; me hand Damnation; Angelic Overseer has Hexproof; do Damnation; me field Angelic Overseer; me grave Elite Vanguard; Angelic Overseer lacks Indestructible
+Anax and Cymede; me field Anax and Cymede + Hill Giant; me hand Burst of Strength; do Burst > Anax; Anax and Cymede is 5/4; Hill Giant is 4/4; Hill Giant has Trample
+Spellheart Chimera; me field Spellheart Chimera; me grave Shock*2 + Forest; Spellheart Chimera is 2/3
+Spellheart Chimera; me lib Spellheart Chimera; me grave Shock*3; me hand Imperial Recruiter; do Imperial ~ Spellheart ~ Yes; me hand 0
+Sai of the Shinobi; me field Sai of the Shinobi; me hand Hill Giant; do Hill ~ Yes; Hill Giant is 4/4
+Marath, Will of the Wild; me field Hill Giant; do; Marath, Will of the Wild is 3/3; do {X} > 1 > damage > Bob; foe life 19; do {X} > 1 > token; me tokens 1; do {X} > 1 > target creature > Hill; Hill Giant is 4/4; me grave Marath, Will of the Wild
+Soldevi Excavations; me field Island; do ~ Yes ~ Island; me field Soldevi Excavations; me grave Island; do Soldevi Excavations: Add
+Abstruse Interference; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill ~ Yes; foe field Hill Giant; me tokens 1
+Abstruse Interference; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill ~ No; foe grave Hill Giant; me tokens 1
+Biting Rain; me field Grizzly Bears; foe field Hill Giant; do; me grave Grizzly Bears; Hill Giant is 1/1
+Biting Rain; me hand Biting Rain + Olivia's Dragoon; do Olivia; do Discard ~ Biting ~ Yes; me grave Olivia's Dragoon; me grave Biting Rain
+Goblin Warrens; me field Goblin Warrens + Goblin Piker*2; do {2}{R} ~ Goblin ~ Goblin; me tokens 3; me grave Goblin Piker 2
+Gimbal, Gremlin Prodigy; me field Gimbal, Gremlin Prodigy; to end; me tokens 1; Gremlin Token is 1/1; Gremlin Token has Trample
+Lava Coil; foe field Hill Giant; do > Hill; foe exile Hill Giant
+Mutiny; foe field Hill Giant + Grizzly Bears; do > Hill > Grizzly; foe grave Grizzly Bears; foe field Hill Giant
+Stave Off; me field Hill Giant; me hand Stave Off + Shock; do Stave > Hill ~ red; cannot Shock > Hill
+Terra Stomper; me hand Terra Stomper; foe hand Cancel; do; me field Terra Stomper; Terra Stomper has Trample
+Mogg Mob; me field Mogg Mob; foe field Soul Warden + Grizzly Bears; do Sacrifice > Soul & Grizzly > 1; foe grave Soul Warden; foe grave Grizzly Bears
+Wheel of Sun and Moon; me hand Wheel of Sun and Moon + Shock; do Wheel > Ann; do Shock > Bob; me grave 0; me lib Shock
+Izzet Keyrune; me field Izzet Keyrune; me hand Forest; do {U}{R}; Izzet Keyrune is 2/1; attack ~ Yes ~ Forest; foe life 18; me grave Forest; me hand 1
+Stratagem Emulator; me field Stratagem Emulator; me hand Burst of Strength + Murder; do Burst > Stratagem; do Murder > Stratagem; me tokens 3
+Splinter, Aging Champion; me field Puppeteer; foe field Hill Giant; me hand Splinter, Aging Champion + Murder; do {U} > Hill ~ Tap; do Splinter ~ Hill; foe grave Hill Giant; do Murder > Splinter ~ Bob; me hand 1; foe hand 1
+Bruse Tarl, Roving Rancher; me lib Forest; do; me tokens 1; Ox Token has Double Strike; me exile Forest
+Bruse Tarl, Roving Rancher; me lib Shock; do; do Shock > Bob; foe life 18
+Precipitous Drop; foe field Craw Wurm; do > Craw ~ Lost; Craw Wurm is 4/2
+Sanctifier en-Vec; me grave Shock + Forest; foe grave Murder + Divination; me hand Sanctifier en-Vec + Lightning Bolt; do Sanctifier; me exile Shock; foe exile Murder; foe grave Divination; do Lightning > Bob; me exile Lightning Bolt
+Warehouse Tabby; me field Warehouse Tabby + Seal of Primordium + Bonesplitter; do Sacrifice > Bonesplitter; me tokens 1; do {1}{B}; Warehouse Tabby has Deathtouch
+Gibbering Descent; me field Gibbering Descent; foe hand Shock; to foe main; foe life 19; foe grave Shock; to main; me life 20
+Gibbering Descent; me field Gibbering Descent; me hand Forest; to foe main; to main; me life 19; me grave Forest
+Ash Zealot; me field Ash Zealot; me grave Faithless Looting; do Faithless; me life 17
+Earth Surge; me field Mutavault + Forest; do Mutavault: {1}; do Earth Surge; Mutavault is 4/4
+Unravel the Aether; foe field Bonesplitter; do > Bonesplitter; foe lib 16
+Delta Bloodflies; me field Delta Bloodflies; attack; foe life 19
+Delta Bloodflies; me field Delta Bloodflies; me hand Burst of Strength; do Burst > Delta; attack; foe life 17
+Skyshroud Poacher; me field Skyshroud Poacher; me lib Llanowar Elves; do {3} ~ Llanowar; me field Llanowar Elves
+Hapatra's Mark; me field Hill Giant; me hand Hapatra's Mark + Splendid Agony; do Splendid > Hill; Hill Giant is 1/1; do Hapatra > Hill; Hill Giant is 3/3; Hill Giant has Hexproof
+Aetherling; me field Aetherling; do gets +1; Aetherling is 5/4; do blocked; do Exile; me exile Aetherling; to end; me field Aetherling
+Reach for the Sky; me field Hill Giant; me hand Reach for the Sky + Murder; do Reach > Hill; Hill Giant is 6/5; Hill Giant has Reach; do Murder > Hill; me hand 1
+Arachnus Spinner; me field Arachnus Spinner; foe field Hill Giant; me lib Arachnus Web; do Tap > Hill ~ Arachnus Web; me field Arachnus Web; Arachnus Spinner tapped
+Raksha Golden Cub; me field Raksha Golden Cub + Bonesplitter; do Equip > Raksha; Raksha Golden Cub is 7/6; Raksha Golden Cub has Double Strike
+Stolen Uniform; me field Hill Giant; foe field Bonesplitter; do > Hill > Bonesplitter; Hill Giant is 5/3; attack; foe life 15; to foe main; foe field Bonesplitter; Hill Giant is 3/3

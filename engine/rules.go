@@ -1752,6 +1752,9 @@ func costParts(s string) (out []string) {
 // abilityText is how an ability is offered: its cost, then what it does.
 func (g *Game) abilityText(id int, a *Ability) string {
 	l := a.P["SpellDescription"]
+	for x := a.Sub; l == "" && x != nil; x = x.Sub {
+		l = x.P["SpellDescription"]
+	}
 	if l == "" {
 		l = a.API
 	}

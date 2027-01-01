@@ -731,6 +731,7 @@ func (g *Game) beginPhase() {
 		}
 		// Effects on what has since moved are of no more use.
 		g.endEffects(func(e *Effect) bool { return e.Until == "eot" || e.Ref.K == "c" && e.Ref.Z != s.Cards[e.Ref.I].Z })
+		g.control() // what waits for control to end this turn sees it
 		s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == "eot" })
 		g.touch()
 	}

@@ -203,9 +203,9 @@ type CardDef struct {
 	Back    bool     // this is the second face
 
 	typeSet map[string]bool
-	base    Chars  // characteristics before anything changes them
+	base    Chars     // characteristics before anything changes them
 	sizes   []*Static // those that define its power and toughness, which it has in every zone
-	away    *Chars // and those it has everywhere but on the battlefield, if they differ
+	away    *Chars    // and those it has everywhere but on the battlefield, if they differ
 	subs    map[string]*Ability
 	trigs   map[string]*Trigger
 	stats   map[string]*Static
