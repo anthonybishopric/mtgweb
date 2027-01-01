@@ -861,6 +861,9 @@ func (g *Game) counter(r Ref, k string) int {
 
 // fillKeyword puts what was chosen into a keyword such as "Protection:Card.ChosenColor".
 func (g *Game) fillKeyword(rc *rctx, s string) string {
+	if strings.Contains(s, "_HostCard") { // the Auras that a protection leaves alone: see sheds
+		s = strings.NewReplacer("CardUID_HostCardUID", "id"+strconv.Itoa(rc.src.I), "ControlledBy Player.PlayerUID_HostCardControllerUID", "by"+strconv.Itoa(rc.you)).Replace(s)
+	}
 	if !strings.Contains(s, "hosen") {
 		return s
 	}

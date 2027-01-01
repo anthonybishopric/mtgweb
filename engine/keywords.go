@@ -181,9 +181,33 @@ func protectionFrom(s string) (p protection, ok bool) {
 
 // protected reports whether protection keeps src off a permanent. targeting adds "hexproof from".
 func (g *Game) protected(id int, src Ref, targeting bool) bool {
+	return g.protectedBy(id, src, targeting, nil)
+}
+
+// sheds reports whether protection takes an Aura or Equipment off a permanent,
+// which some say that they don't do to certain ones.
+func (g *Game) sheds(host, id int) bool {
+	return g.protectedBy(host, g.ref(id), false, func(t string) bool {
+		f := strings.Split(t, ":")
+		if len(f) < 4 {
+			return false
+		}
+		return slices.ContainsFunc(strings.Split(f[3], ","), func(x string) bool {
+			kind, who, _ := strings.Cut(x, ".")
+			by, yours := strings.CutPrefix(who, "by")
+			return (kind == "Card" || g.Chars(id).Is(kind)) &&
+				(who == "" || who == "id"+strconv.Itoa(id) || yours && by == strconv.Itoa(g.S.Cards[id].Ctrl))
+		})
+	})
+}
+
+func (g *Game) protectedBy(id int, src Ref, targeting bool, spares func(text string) bool) bool {
 	c := g.Chars(id)
 	for _, t := range c.Text {
 		p, ok := protectionFrom(t)
+		if ok && spares != nil && spares(t) {
+			continue
+		}
 		if !ok || p.hexproof && (!targeting || g.ctrlLast(src) == g.S.Cards[id].Ctrl) || src.K != "c" {
 			continue
 		}

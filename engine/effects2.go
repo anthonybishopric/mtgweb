@@ -271,20 +271,25 @@ func init() {
 			g.S.Players[p].Skip += g.amount(rc, a.P.or("NumTurns", "1"))
 		}
 	})
-	api("EndTurn", "Optional:optional", func(g *Game, rc *rctx, a *Ability) {
-		s := g.S
-		for _, it := range s.Stack {
+	clear := func(g *Game, rc *rctx) { // all spells are exiled, this one too
+		for _, it := range g.S.Stack {
 			if it.Kind == "spell" {
 				g.put(it.Src.I, Exile, false)
 			}
 		}
-		if s.Cards[rc.src.I].Zone == StackZone {
+		if g.S.Cards[rc.src.I].Zone == StackZone {
 			g.put(rc.src.I, Exile, false)
 		}
+	}
+	api("EndTurn", "Optional:optional", func(g *Game, rc *rctx, a *Ability) {
+		s := g.S
+		clear(g, rc)
 		s.Stack, s.Gone, s.Waiting, s.Attacks, s.Fell, s.More, s.Queue, s.Lead = nil, nil, nil, nil, nil, nil, nil, nil
 		s.Phase, s.Began = Cleanup, false
 	})
 	api("EndCombatPhase", "Optional:optional", func(g *Game, rc *rctx, a *Ability) {
+		clear(g, rc)
+		g.S.Stack, g.S.Waiting = nil, nil
 		g.S.Attacks, g.S.Fell, g.S.Phase = nil, nil, EndCombat
 	})
 	api("Bookkeeping", "RememberObjects,ForgetObjects,ImprintCards,ForgetImprinted:who RememberAll:valid NoteNumber:num", func(g *Game, rc *rctx, a *Ability) {

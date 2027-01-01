@@ -1641,6 +1641,9 @@ func costText(s string) string {
 			if k, err := strconv.Atoi(n); (err == nil && k > 1 || n == "X") && name != "SubCounter" && name != "AddCounter" {
 				x = plural(x)
 			}
+			if k, err := strconv.Atoi(n); err == nil && name == "PayEnergy" {
+				verb = "pay " + strings.Repeat("{E}", k)
+			}
 			t := strings.ReplaceAll(strings.ReplaceAll(verb, "$n", n), "$x", x)
 			if _, err := strconv.Atoi(n); err == nil && n != "1" || strings.HasPrefix(n, "any") {
 				t = strings.ReplaceAll(strings.ReplaceAll(t, " counter", " counters"), " card", " cards")
@@ -2390,7 +2393,7 @@ func (g *Game) stateBased() bool {
 			ok := g.hosted(id)
 			if ok && c.Att.K == "c" {
 				host := g.Chars(c.Att.I)
-				ok = (!g.onField(*c.Att) || !g.protected(c.Att.I, g.ref(id), false)) && (aura || host.Is("Creature"))
+				ok = (!g.onField(*c.Att) || !g.sheds(c.Att.I, id)) && (aura || host.Is("Creature"))
 				if aura && ok {
 					ok = getFilter(g.enchanting(id)).card(g, c.Att.I, &rctx{src: g.ref(id), you: c.Ctrl})
 				}
