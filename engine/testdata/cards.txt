@@ -6829,3 +6829,109 @@ Mukotai Soulripper; me field Mukotai Soulripper + Hill Giant + Sol Ring; do Crew
 Mandible Justiciar; me field Mandible Justiciar; me hand Sol Ring; do Sol Ring; Mandible Justiciar is 3/2
 Witchbane Orb; me hand Witchbane Orb + Curse of Thirst; do Curse > Ann; do Witchbane; me grave Curse of Thirst
 Parnesse, the Subtle Brush; me field Parnesse, the Subtle Brush; foe hand Shock; to foe main; rich; foe do Shock > Parnesse ~ No; foe life 20; Parnesse, the Subtle Brush damage 0
+The Muckslinger Gang; me field The Muckslinger Gang + Hill Giant; Hill Giant is 6/6; The Muckslinger Gang is 3/3; attack; foe life 14
+Samurai of the Pale Curtain; me field Samurai of the Pale Curtain; foe field Hill Giant; me hand Murder; do Murder > Hill Giant; foe exile Hill Giant; me grave Murder
+Volatile Claws; me field Hill Giant; do; Hill Giant is 5/3; Hill Giant is Elf
+Aerial Doombot; me field Aerial Doombot; do {5}; Aerial Doombot is 4/4
+Coeurl; me field Coeurl; foe field Hill Giant; do {1} > Hill Giant; Hill Giant tapped
+Ureni's Rebuff; foe field Hill Giant; do > Hill Giant; foe hand Hill Giant
+Ureni's Rebuff; me grave Ureni's Rebuff; foe field Hill Giant; do > Hill Giant; foe hand Hill Giant; me exile Ureni's Rebuff
+Fork in the Road; me lib Forest + Swamp; do ~ Forest ~ Swamp ~ Forest; me hand Forest; me grave Swamp; me lib 15
+Skirmish Rhino; do; me life 22; foe life 18
+Speed, Young Avenger; me field Speed, Young Avenger + Ambush Wolf; foe field Siege Mastodon; me hand Shock; do Shock > Bob ~ Yes ~ Speed; attack; foe life 12
+Gnashing of Teeth; foe field Siege Mastodon; do > -5/-5 > Siege; foe exile Siege Mastodon
+Gnashing of Teeth; foe field Llanowar Elves + Hill Giant; do > -1/-1 > Bob; foe grave Llanowar Elves; Hill Giant is 2/2
+Jawbone Skulkin; me field Jawbone Skulkin + Hill Giant; do {2} > Hill Giant; Hill Giant has Haste
+Ecstatic Awakener; me field Ecstatic Awakener + Hill Giant; do {2} ~ Hill Giant; me hand 1; Ecstatic Awakener is 4/4; me grave Hill Giant
+Felhide Petrifier; me field Felhide Petrifier + Anaba Bodyguard + Hill Giant; Anaba Bodyguard has Deathtouch; Hill Giant lacks Deathtouch
+Sultai Banner; me field Sultai Banner; do {B}{G}{U}; me hand 1
+Gixian Infiltrator; me field Gixian Infiltrator + Blood Vassal; do acrifice; Gixian Infiltrator is 3/2
+Abomination, Irradiated Brute; me field Abomination, Irradiated Brute; attack; foe life 16; Abomination, Irradiated Brute is 8/8
+Debris Field Crusher; do ~ Bob; foe life 17
+Debris Field Crusher; me field Debris Field Crusher + Autochthon Wurm; do tation ~ Autochthon; do {1}{R}; attack; foe life 17
+Disciple of the Ring; me field Disciple of the Ring; me grave Shock*3; foe field Hill Giant; do {1} > +1/+1 ~ Shock; Disciple of the Ring is 4/5; do {1} > Tap > Hill Giant ~ Shock; Hill Giant tapped; do {1} > Untap > Hill Giant ~ Shock; Hill Giant untapped; me exile Shock 3
+Aggressive Instinct; me field Hill Giant; foe field Grizzly Bears; do > Hill Giant > Grizzly; foe grave Grizzly Bears; Hill Giant damage 0
+Bringer of the Blue Dawn; poor; me field Plains + Island + Swamp + Mountain + Forest; do (for; me field Bringer of the Blue Dawn
+Bringer of the Blue Dawn; me field Bringer of the Blue Dawn; to foe main; to main ~ Yes; me hand 3
+Skorpekh Destroyer; me field Skorpekh Destroyer; me hand Sol Ring; do Sol Ring; Skorpekh Destroyer has First Strike
+Fang Skulkin; me field Fang Skulkin + Rotlung Reanimator; do {2} > Rotlung; Rotlung Reanimator has Wither
+Sosuke, Son of Seshiro; me field Sosuke, Son of Seshiro; foe field Autochthon Wurm; attack; foe life 17
+Diamond Valley; me field Diamond Valley + Siege Mastodon; do {T} ~ Siege; me life 25
+Lim-Dûl's Hex; poor; me field Lim-Dûl's Hex; to foe main; to main; me life 19; foe life 19
+Brute Suit; me field Brute Suit + Llanowar Elves; do Crew ~ Llanowar; attack; foe life 16; Brute Suit untapped
+Hardened Escort; me field Hardened Escort + Hill Giant; attack ~ Hill Giant; foe life 14; Hill Giant has Indestructible
+Voidforged Titan; me field Voidforged Titan + Hill Giant; me hand Murder; do Murder > Hill Giant; to end; to foe upkeep; me hand 1; me life 19
+Voidforged Titan; me field Voidforged Titan; to end; to foe upkeep; me hand 0; me life 20
+Tormod's Cryptkeeper; me field Tormod's Cryptkeeper; foe grave Shock*2; do {T} > Bob; foe exile Shock 2; me grave Tormod's Cryptkeeper
+Jolt; foe field Sol Ring; do > Sol Ring ~ Tap; Sol Ring tapped; me hand 0; to foe upkeep; to foe main; me hand 1
+Prophesied End; foe field Hill Giant; do > Hill Giant; foe grave Hill Giant; foe hand 1
+Redrock Sentinel; me field Redrock Sentinel + Forest; do {2} ~ Forest; me hand 1; me field Treasure Token; me grave Forest
+Hargilde, Kindly Runechanter; poor; me field Hargilde, Kindly Runechanter; me hand Short Sword + Mystic Skull; do Mystic Skull; me field Mystic Skull
+Dominate; foe field Hill Giant + Craw Wurm; do > 4 > Hill Giant; me field Hill Giant
+Dominate; poor; me field Island*6; foe field Hill Giant; cannot Dominate
+Redemptor Dreadnought; me grave Craw Wurm; do > Yes ~ Craw Wurm; me exile Craw Wurm; to foe main; to main; attack; foe life 10
+Halimar Tidecaller; me grave Coastal Discovery; do ~ Yes ~ Coastal; me hand Coastal Discovery
+Halimar Tidecaller; me field Halimar Tidecaller + Dryad Arbor; Dryad Arbor has Flying
+Molten Monstrosity; poor; me field Craw Wurm + Mountain*2; do; me field Molten Monstrosity
+Elvish Herder; me field Elvish Herder + Hill Giant; do {G} > Hill Giant; Hill Giant has Trample
+Daring Apprentice; me field Daring Apprentice; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do {T} > Hill Giant; foe grave Hill Giant; me grave Daring Apprentice
+Gravestorm; me field Gravestorm; foe grave Shock; to foe main; to main ~ Yes ~ Shock; foe exile Shock; me hand 1
+Gravestorm; me field Gravestorm; to foe main; to main ~ Yes; me hand 2
+Seven-Tail Mentor; me field Hill Giant; me hand Seven-Tail Mentor + Murder; do Seven ~ Hill Giant; Hill Giant is 4/4; do Murder > Seven ~ Hill Giant; Hill Giant is 5/5
+Tower of Fortunes; me field Tower of Fortunes; do {8}; me hand 4
+Recruit the Worthy; do > Yes; me tokens 1; me hand Recruit the Worthy
+Chelonian Tackle; me field Hill Giant; foe field Grizzly Bears; do > Hill Giant > Grizzly; foe grave Grizzly Bears; Hill Giant is 3/13; Hill Giant damage 2
+Etched Familiar; me field Etched Familiar; me hand Murder; do Murder > Etched; foe life 18; me life 22
+Pieces of the Puzzle; me lib Shock*2 + Hill Giant*3; do ~ Shock ~ Shock; me hand Shock 2; me grave Hill Giant 3
+Charging Strifeknight; me field Charging Strifeknight; me hand Shock; do {T} ~ Shock; me hand 1; me grave Shock
+Fireslinger; me field Fireslinger; do {T} > Bob; foe life 19; me life 19
+Sauron, Dino Devotee; do ~ Cure; me life 23
+Sauron, Dino Devotee; foe field Craw Wurm; do ~ Turn ~ Craw Wurm; Craw Wurm is 5/5; Craw Wurm is Dinosaur; Craw Wurm is green
+Chitinous Cloak; me field Chitinous Cloak + Hill Giant; do Equip > Hill Giant; Hill Giant is 5/5; Hill Giant has Menace
+Devastation; me field Hill Giant + Forest + Sol Ring; foe field Hill Giant + Forest; do; me field Sol Ring; me field Forest 0; foe field 0
+Soul's Grace; foe field Craw Wurm; do > Craw Wurm; me life 26
+Kragma Warcaller; me field Kragma Warcaller + Anaba Bodyguard; attack; foe life 12
+Secret Invasion; me field Hill Giant; foe field Craw Wurm; do > Hill Giant ~ Craw Wurm; foe exile Craw Wurm; Hill Giant is 6/4; attack; foe life 14
+Fireblast; poor; me field Mountain*2; do (for > Bob; foe life 16; me grave Mountain 2
+One with Nothing; me hand One with Nothing + Shock*2; do One; me hand 0; me grave Shock 2
+Photon Blast Barrage; foe field Hill Giant; do > 2 > Hill Giant ~ No; foe grave Hill Giant
+Savage Land Dinosaur; me lib Forest; do landcycling ~ Forest; me hand Forest
+Mardu Woe-Reaper; foe grave Hill Giant; do ~ Yes ~ Hill Giant; foe exile Hill Giant; me life 21
+Relearn; me grave Shock; do > Shock; me hand Shock
+Deadwood Treefolk; me grave Hill Giant; do ~ Hill Giant; me hand Hill Giant; Deadwood Treefolk counters TIME 3
+Getaway Barrel; me field Getaway Barrel; me lib Hill Giant; me hand Demolish; do Demolish > Getaway; me field Hill Giant; me lib 15
+Reverent Silence; poor; me field Forest + Bad Moon; foe field Bad Moon; do (for; foe life 26; me grave Bad Moon; foe grave Bad Moon
+Bull's Strength; me field Hill Giant; attack; rich; do > Hill Giant; Hill Giant is 5/5; Hill Giant untapped; Hill Giant has Trample
+Dispersal Shield; me field Craw Wurm; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant; foe grave Hill Giant
+Dispersal Shield; me field Llanowar Elves; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do > Hill Giant; foe field Hill Giant
+Sethron, Hurloon General; do; me tokens 1; do {2}; Sethron, Hurloon General is 5/4; Minotaur Token is 3/3; attack; foe life 12
+Starbreach Whale; me lib Shock*2; do ~ Shock ~ Shock; me grave Shock 2
+Aftershock; foe field Forest; do > Forest; foe grave Forest; me life 17
+Hawkeye, Avenging Archer; me field Hawkeye, Avenging Archer; foe field Llanowar Elves; do {T} > Llanowar; foe grave Llanowar Elves; me hand 1
+Subway Train; me lib Forest; do ~ Yes ~ Forest; me hand Forest
+Chronomaton; me field Chronomaton; do {1}; Chronomaton is 2/2
+Revenge of the Hunted; me field Grizzly Bears; do > Grizzly; Grizzly Bears is 8/8; attack; foe life 12
+Magus of the Tabernacle; poor; me field Magus of the Tabernacle; foe field Hill Giant; to foe main; foe grave Hill Giant
+Jaya Ballard, Task Mage; me field Jaya Ballard, Task Mage; me hand Shock; foe field Trygon Predator; do {R}, ~ Shock > Trygon; foe grave Trygon Predator
+Everbark Shaman; me field Everbark Shaman; me grave Deadwood Treefolk; me lib Forest*2; do {T} ~ Deadwood ~ Forest ~ Forest; me field Forest 2; Forest tapped; me exile Deadwood Treefolk
+Angelic Quartermaster; me field Hill Giant*2; do ~ Hill Giant ~ Hill Giant; Hill Giant is 4/4
+Vigilante Justice; me field Vigilante Justice; me hand Archivist; do Archivist ~ Bob; foe life 19
+Gray Slaad; me field Gray Slaad; me grave Hill Giant*4; Gray Slaad has Menace; Gray Slaad has Deathtouch
+Warp Core; me lib Forest; do ~ Forest; me hand Forest
+Warp Core; me field Warp Core + Debris Field Crusher; do {1} > Debris; Debris Field Crusher counters CHARGE 2
+Blighted Gorge; me field Blighted Gorge; do {4} > Bob; foe life 18; me grave Blighted Gorge
+Cromat; me field Cromat; do {U}{R}; Cromat has Flying; do {R}{W}; Cromat is 6/6; do {G}{U}; me lib 16
+Swat Away; foe field Hill Giant; do > Hill Giant ~ Top; foe lib 16
+Placid Rottentail; me grave Placid Rottentail; me field Hill Giant; do {2} > Hill Giant; Hill Giant is 5/5; me exile Placid Rottentail
+Refuse; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; do Refuse > Hill Giant; foe life 16
+Tidal Warrior; me field Tidal Warrior; foe field Forest; do {T} > Forest; Forest is Island
+Wanderbrine Preacher; me field Wanderbrine Preacher; attack; me life 22
+Shatterstorm; me field Sol Ring; foe field Sol Ring; do; me grave Sol Ring; foe grave Sol Ring
+Incriminate; foe field Hill Giant + Grizzly Bears; do > Hill Giant > Grizzly ~ Grizzly; foe grave Grizzly Bears; foe field Hill Giant
+Soratami Mirror-Mage; me field Soratami Mirror-Mage + Forest*3; foe field Hill Giant; do {3} > Hill Giant ~ Forest ~ Forest ~ Forest; foe hand Hill Giant; me hand Forest 3
+Lambholt Raconteur; me field Lambholt Raconteur; me hand Sol Ring; do Sol Ring; foe life 19
+Immersturm Raider; me hand Immersturm Raider + Shock; do ~ Shock; me hand 1; me grave Shock
+Winter Sky; do; me grave Winter Sky
+Spiritcall Enthusiast; me field Spiritcall Enthusiast + Hill Giant; me hand Dragon Trainer; do Dragon Trainer; do Scrollboost > Hill Giant & Spiritcall; Hill Giant is 5/5; Spiritcall Enthusiast is 5/5
+Quill-Blade Laureate; do; do Twofold > Quill; Quill-Blade Laureate is 2/1
+Refuse; me grave Refuse; me hand Shock; push Shock > Bob; do Cooperate > Shock ~ No; foe life 16; me exile Refuse
