@@ -583,9 +583,13 @@ func (g *Game) chooseN(p int, why, prompt string, src Ref, labels []string) int 
 func (g *Game) kindOf(p int, prompt string, src Ref, kinds []string) string {
 	labels := make([]string, len(kinds))
 	for i, k := range kinds {
-		labels[i] = ternary(k == "P1P1", "+1/+1", ternary(k == "M1M1", "-1/-1", strings.ToLower(k)))
+		labels[i] = counterName(k)
 	}
 	return kinds[g.chooseN(p, "which counter", prompt, src, labels)]
+}
+
+func counterName(k string) string {
+	return ternary(k == "P1P1", "+1/+1", ternary(k == "M1M1", "-1/-1", strings.ToLower(k)))
 }
 
 // give hands over the gift that was promised as a spell was cast.

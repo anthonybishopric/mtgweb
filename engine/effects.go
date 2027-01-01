@@ -902,7 +902,7 @@ func init() {
 							continue
 						}
 						if a.P["CounterNum"] != "All" {
-							n = g.chooseN(rc.you, "number", fmt.Sprintf("%s: move how many %s counters from %s?", g.name(rc.src.I), k, g.name(id)), g.ref(id), upTo(n))
+							n = g.chooseN(rc.you, "number", fmt.Sprintf("%s: move how many %s counters from %s?", g.name(rc.src.I), counterName(k), g.name(id)), g.ref(id), upTo(n))
 						}
 						if n > 0 {
 							g.addCounters(id, k, -n)
@@ -921,6 +921,11 @@ func init() {
 					to = append(to, r.I)
 				}
 			}
+			if !a.P.has("Defined") && a.P["TargetMin"] == "2" { // from the first target onto the second
+				if to = nil; len(from) == 2 && g.onField(from[1]) {
+					from, to = from[:1], []int{from[1].I}
+				}
+			}
 		}
 		if len(from) != 1 || len(to) != 1 || from[0].K != "c" {
 			return
@@ -930,7 +935,9 @@ func init() {
 			cnt = l.Counters
 		}
 		kind := a.P["CounterType"]
-		if kind == "Any" {
+		if kind == "Any" && a.P["CounterNum"] == "Any" {
+			kind = "All" // as many of each as one likes
+		} else if kind == "Any" {
 			ks := slices.DeleteFunc(sortedKeys(cnt), func(k string) bool { return cnt[k] <= 0 })
 			if len(ks) == 0 {
 				return
@@ -942,7 +949,9 @@ func init() {
 				continue
 			}
 			n := cnt[k]
-			if v := a.P.or("CounterNum", "1"); v != "All" {
+			if v := a.P.or("CounterNum", "1"); v == "Any" {
+				n = g.chooseN(rc.you, "number", fmt.Sprintf("%s: move how many %s counters?", g.name(rc.src.I), counterName(k)), rc.src, upTo(n))
+			} else if v != "All" {
 				n = min(n, g.amount(rc, v))
 			}
 			g.addCounters(to[0], k, n)

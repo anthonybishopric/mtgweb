@@ -1799,6 +1799,9 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 			panic(undo{ErrIllegal})
 		}
 		prompt := a.P.or("TgtPrompt", "Choose a target")
+		if a.API == "MoveCounter" && lo == 2 {
+			prompt += " (first the one they leave, then the one they go to)"
+		}
 		pick := func(cand []Ref, lo, hi int) []Ref {
 			opts := make([]Option, len(cand))
 			for i := range cand {
