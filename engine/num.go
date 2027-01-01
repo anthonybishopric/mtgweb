@@ -135,6 +135,9 @@ func compileNumber(e string) *number {
 	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Amount"); ok {
 		e = "Count$DungeonsCompleted" + r
 	}
+	if r, ok := strings.CutPrefix(e, "CastSA>Discarded$"); ok {
+		e = "Collected$" + r // what was given up as the permanent was cast
+	}
 	e = strings.TrimPrefix(e, "CastSA>")      // the spell that became this permanent, whose Cast the permanent keeps
 	if e == "Chosen" || e == "ChosenNumber" { // as in "cmcEQChosen"
 		e = "Count$ChosenNumber"

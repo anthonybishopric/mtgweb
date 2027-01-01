@@ -269,6 +269,7 @@ func (g *Game) declareAttackers() {
 		}
 	})
 	extra := map[int][]*live{}
+	g.declared = going
 	for _, id := range going {
 		at := g.attackTargets(id)
 		if len(s.Players) > 2 {
@@ -309,6 +310,7 @@ func (g *Game) declareAttackers() {
 			}
 		})
 	}
+	g.declared = nil
 	g.bands(p)
 	g.touch()
 	for _, a := range slices.Clone(s.Attacks) {
@@ -404,7 +406,11 @@ func (g *Game) blocks(p int) {
 	if len(d.Options) > 0 {
 		d.Max = len(d.Options)
 		busy := map[int]bool{}
-		for _, pr := range g.ask(d).Pairs {
+		pairs := g.ask(d).Pairs
+		for _, pr := range pairs {
+			g.declared = append(g.declared, pr[0])
+		}
+		for _, pr := range pairs {
 			i := g.attackIndex(pr[1])
 			if i < 0 || !busy[pr[0]] && len(busy) >= most || !g.toll("CantBlockUnless", p, pr[0], s.Attacks[i].Card) || !g.onField(g.ref(pr[0])) {
 				continue
@@ -412,6 +418,7 @@ func (g *Game) blocks(p int) {
 			s.Attacks[i].Blockers = append(s.Attacks[i].Blockers, g.ref(pr[0]))
 			busy[pr[0]] = true
 		}
+		g.declared = nil
 		// Creatures that must block. One that blocks something else is moved.
 		for _, o := range d.Options {
 			must := g.mustBlock(o.Ref.I, o.Can)

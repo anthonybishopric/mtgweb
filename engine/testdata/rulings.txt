@@ -17456,3 +17456,95 @@ Tracker; me field Tracker; foe field Grizzly Bears; do {G}{G} > Grizzly; me grav
 Psychic Transfer; me hand Psychic Transfer + Lightning Bolt; do Lightning > Ann; do Psychic > Bob; me life 20; foe life 17
 Psychic Transfer; me hand Psychic Transfer + Lightning Bolt*2; do Lightning > Ann; do Lightning > Ann; do Psychic > Bob; me life 14; foe life 20
 Flummoxed Cyclops; foe field Flummoxed Cyclops; me field Hill Giant*2; attack; foe life 14
+Suffocation; me hand Suffocation; cannot Suffocation
+Suffocation; me hand Suffocation; foe hand Shock; to foe main; rich; foe do Shock > Ann; wait; do Suffocation; foe life 16; to main; me hand 2
+Slashing Tiger; me field Slashing Tiger; foe field Craw Wurm; clash; foe grave Craw Wurm; me grave Slashing Tiger
+Mold Demon; do; me grave Mold Demon
+Mold Demon; me field Swamp*2; do ~ Yes ~ Swamp ~ Swamp; me field Mold Demon; me grave Swamp 2
+Kinscaer Harpoonist; me field Kinscaer Harpoonist; foe field Serra Angel; attack ~ Serra ~ Yes; Serra Angel lacks Flying; foe life 18
+Discordant Spirit; me field Discordant Spirit; foe hand Shock; to foe main; rich; foe do Shock > Ann; to foe end; Discordant Spirit is 4/4; to end; Discordant Spirit is 2/2
+Ivy Seer; me field Ivy Seer + Hill Giant; me hand Burst of Strength*2 + Shock; do {2}{G} > Hill ~ Burst ~ Burst; Hill Giant is 5/5
+Pet Sehlat; me field Pet Sehlat; attack; foe life 20
+Pet Sehlat; me field Pet Sehlat + Hill Giant; attack; foe life 13
+Warden of the Beyond; me field Warden of the Beyond; foe grave Shock*3; me hand Rapid Decay; Warden of the Beyond is 2/2; do Rapid > Shock > Shock; Warden of the Beyond is 4/4
+Mindless Null; foe field Mindless Null; me field Hill Giant; attack; foe life 17
+Erithizon; me field Erithizon; foe field Hill Giant; attack ~ Hill; Hill Giant is 4/4; foe life 16
+Cyclopean Mummy; me field Cyclopean Mummy; me hand Murder; do Murder > Cyclopean; me exile Cyclopean Mummy
+Paranoid Parish-Blade; me field Paranoid Parish-Blade; me grave Forest + Shock + Ornithopter; Paranoid Parish-Blade is 4/2; Paranoid Parish-Blade has First Strike
+Keeper of Tresserhorn; me field Keeper of Tresserhorn; attack; foe life 18
+Gangrenous Goliath; me grave Gangrenous Goliath; me field Soul Warden*2; cannot ap
+Gangrenous Goliath; me grave Gangrenous Goliath; me field Soul Warden*3; do Gangrenous Goliath: ~ Soul ~ Soul ~ Soul; me hand Gangrenous Goliath; Soul Warden tapped
+Rebuking Ceremony; foe field Gilded Lotus + Ornithopter; do > Gilded & Ornithopter; foe lib 17
+Serpent Warrior; do; me life 17
+Hotheaded Giant; do; Hotheaded Giant is 2/2
+Hotheaded Giant; me hand Hotheaded Giant + Shock; do Shock > Bob; do Hotheaded; Hotheaded Giant is 4/4; attack; foe life 14
+Dralnu's Pet; me hand Dralnu's Pet + Hill Giant; do Dralnu > Yes ~ Hill; Dralnu's Pet is 6/6; Dralnu's Pet has Flying; me grave Hill Giant
+Dralnu's Pet; me hand Dralnu's Pet + Hill Giant; do Dralnu > No; Dralnu's Pet is 2/2; Dralnu's Pet lacks Flying
+Veiled Apparition; me field Veiled Apparition; foe hand Shock; to foe main; rich; foe do Shock > Ann; Veiled Apparition is 3/3; Veiled Apparition has Flying; to main; me grave Veiled Apparition
+Ironclaw Buzzardiers; foe field Ironclaw Buzzardiers; me field Grizzly Bears; attack; foe life 18
+Ironclaw Buzzardiers; me field Ironclaw Buzzardiers; do {R}; Ironclaw Buzzardiers has Flying
+Flowering Lumberknot; me field Flowering Lumberknot; attack; foe life 20
+Flowering Lumberknot; me field Flowering Lumberknot; me hand Diregraf Escort; do Diregraf ~ Yes ~ Flowering; attack ~ Flowering; foe life 15
+Elvish Healer; me field Elvish Healer + Grizzly Bears + Hill Giant; me hand Shock*2; do {T} > Grizzly; do Shock > Grizzly; Grizzly Bears damage 0; to foe main; to main; rich; do {T} > Hill; do Shock > Hill; Hill Giant damage 1
+Scour; foe field Glorious Anthem; foe hand Glorious Anthem; foe lib Glorious Anthem; do > Glorious ~ Glorious ~ Glorious; foe exile Glorious Anthem 3
+Storm Elemental; me field Storm Elemental; foe field Serra Angel; me lib Snow-Covered Forest + Shock; do Tap > Serra; Serra Angel tapped; me exile Shock; do snow; Storm Elemental is 4/5
+Village Survivors; me field Village Survivors + Hill Giant; attack; Village Survivors untapped; Hill Giant tapped
+Village Survivors; me field Village Survivors + Hill Giant + Lurking Evil; me hand Death Wish; do ay; do Death; me life 5; attack; Hill Giant untapped
+Grizzled Wolverine; me field Grizzled Wolverine; cannot {R}
+Fettergeist; me field Fettergeist + Hill Giant; to foe main; to main; me grave Fettergeist
+Fettergeist; me field Fettergeist + Hill Giant + Forest; to foe main; to main ~ Yes; me field Fettergeist; Forest tapped
+Gruul Nodorog; me field Gruul Nodorog; do {R}; Gruul Nodorog has Menace
+Screaming Seahawk; me hand Screaming Seahawk; me lib Screaming Seahawk; do Screaming ~ Yes ~ Screaming; me hand Screaming Seahawk
+Skittering Horror; me field Skittering Horror; me hand Shock + Hill Giant; do Shock > Bob; me field Skittering Horror; do Hill; me grave Skittering Horror
+Fallen Cleric; me field Fallen Cleric; foe field Master Healer; clash; foe life 16
+Rank and File; foe field Llanowar Elves + Hill Giant; do; foe grave Llanowar Elves; Hill Giant is 3/3
+Psionic Entity; me field Psionic Entity; do {T} > Bob; foe life 18; me grave Psionic Entity
+Sound the Call; me grave Sound the Call; foe grave Sound the Call; me hand Sound the Call; do Sound; Wolf Token is 4/4
+Hollow Warrior; me field Hollow Warrior; attack; foe life 20
+Hollow Warrior; me field Hollow Warrior + Wall of Stone; attack ~ Yes ~ Wall; foe life 16; Wall of Stone tapped
+Suleiman's Legacy; foe field Erhnam Djinn + Hill Giant; do; foe grave Erhnam Djinn; foe field Hill Giant
+Suleiman's Legacy; me field Suleiman's Legacy; me hand Erhnam Djinn; do Erhnam; me grave Erhnam Djinn
+Master of Arms; me field Master of Arms; foe field Hill Giant; cannot {1}{W} > Hill
+Ronom Hulk; me field Ronom Hulk; foe field Snow-Covered Forest; to foe main; to main; me grave Ronom Hulk
+Metathran Aerostat; me field Metathran Aerostat; me hand Hill Giant + Grizzly Bears; do {X} > 4 ~ Yes ~ Hill; me field Hill Giant; me hand Metathran Aerostat
+Silk Net; me field Hill Giant; do > Hill; Hill Giant is 4/4; Hill Giant has Reach
+Hyperion Blacksmith; me field Hyperion Blacksmith + Ornithopter; foe field Gilded Lotus; cannot {T} > Ornithopter; do {T} > Gilded ~ Yes; Gilded Lotus tapped
+Warped Researcher; me field Warped Researcher; me hand Rapid Decay; do Cycling; Warped Researcher has Flying; Warped Researcher has Shroud
+Llanowar Sentinel; me hand Llanowar Sentinel; me lib Llanowar Sentinel*2; do Llanowar ~ Yes ~ Llanowar; me field Llanowar Sentinel 3
+Haunting Apparition; foe grave Grizzly Bears*2 + Hill Giant; do; Haunting Apparition is 3/2
+Welkin Hawk; me field Welkin Hawk; me lib Welkin Hawk; me hand Murder; do Murder > Welkin ~ Yes ~ Welkin; me hand Welkin Hawk; me grave Welkin Hawk
+Flame-Kin War Scout; me field Flame-Kin War Scout; me hand Hill Giant; do Hill; me grave Flame-Kin War Scout; me grave Hill Giant
+Mage il-Vec; me field Mage il-Vec; cannot {T}
+Mage il-Vec; me field Mage il-Vec; me hand Shock; do {T} > Bob; foe life 19; me grave Shock
+Wormwood Treefolk; me field Wormwood Treefolk; foe field Forest + Hill Giant; do {G}{G}; me life 18; clash; foe life 16
+Rampaging Cyclops; me field Rampaging Cyclops; foe field Hill Giant; clash; foe grave Hill Giant
+Forethought Amulet; me field Forethought Amulet; me hand Lightning Bolt + Shock; do Lightning > Ann; me life 18; do Shock > Ann; me life 16; to foe main; to main; me grave Forethought Amulet
+Sawtooth Ogre; me field Sawtooth Ogre; foe field Ogre Resister; clash; foe grave Ogre Resister; me grave Sawtooth Ogre
+Ivory Guardians; me field Ivory Guardians*2; foe field Hill Giant; Ivory Guardians is 5/5
+Ivory Guardians; me field Ivory Guardians; foe field Grizzly Bears; Ivory Guardians is 3/3
+Lesser Werewolf; me field Lesser Werewolf; cannot {B}
+Bramblefort Fink; me field Bramblefort Fink; cannot {8}
+Bramblefort Fink; me field Bramblefort Fink + Oko, Thief of Crowns; do {8}; Bramblefort Fink is 10/10
+Kjeldoran Pride; me field Hill Giant + Grizzly Bears; do > Hill; Hill Giant is 4/5; cannot {2}{U} > Hill; do {2}{U} > Grizzly; Hill Giant is 3/3; Grizzly Bears is 3/4
+Selfless Exorcist; me field Selfless Exorcist; foe grave Hill Giant; do {T} > Hill; foe exile Hill Giant; Selfless Exorcist damage 3
+Durkwood Tracker; me field Durkwood Tracker; foe field Hill Giant; cannot {1}{G} > Hill
+Melira's Keepers; me field Melira's Keepers; me hand Burst of Strength; do Burst > Melira; Melira's Keepers is 4/4
+Loathsome Catoblepas; me field Loathsome Catoblepas; foe field Hill Giant; do {2}{G}; attack; foe life 20
+Loathsome Catoblepas; me field Loathsome Catoblepas; foe field Hill Giant; me hand Murder; do Murder > Loathsome ~ Hill; foe grave Hill Giant
+Mirozel; me field Mirozel; me hand Shock; do Shock > Mirozel; me hand Mirozel
+Saprazzan Raider; me field Saprazzan Raider; foe field Hill Giant; clash; me hand Saprazzan Raider; foe life 20
+Vectis Silencers; me field Vectis Silencers; foe field Siege Mastodon; do {2}{B}; clash; foe grave Siege Mastodon
+Heroism; me field Heroism + Soul Warden; foe field Hill Giant; to foe combat; me life 20
+Loafing Giant; me field Loafing Giant; me lib Forest; attack; foe life 20; me grave Forest
+Loafing Giant; me field Loafing Giant; me lib Shock; attack; foe life 16; me grave Shock
+Cylian Sunsinger; me field Cylian Sunsinger*2 + Hill Giant; do {R}{G}{W}; Cylian Sunsinger is 5/5; Hill Giant is 3/3
+Setessan Griffin; me field Setessan Griffin; do {2}{G}; Setessan Griffin is 5/4; cannot {2}{G}
+Kumano's Pupils; me field Kumano's Pupils; foe field Grizzly Bears; clash; foe exile Grizzly Bears
+Swelter; foe field Hill Giant + Grizzly Bears; do > Hill & Grizzly; Hill Giant damage 2; foe grave Grizzly Bears
+Swelter; foe field Hill Giant; cannot Swelter
+Flowstone Crusher; me field Flowstone Crusher; do {R}; Flowstone Crusher is 5/3
+Whip-Spine Drake; do (face down; Whip-Spine Drake is 2/2; do Turn; Whip-Spine Drake is 3/3; Whip-Spine Drake has Flying
+Phantasmal Fiend; me field Phantasmal Fiend; do {1}{U}; Phantasmal Fiend is 5/1; do {B}; Phantasmal Fiend is 4/2
+Savage Gorilla; me field Savage Gorilla; foe field Hill Giant; do {U}{B} > Hill; foe grave Hill Giant; me hand 1; me grave Savage Gorilla
+Hollow Warrior; foe field Hollow Warrior; me field Hill Giant; attack; foe life 17
+Herald of Vengeance; me hand Herald of Vengeance; foe field Hill Giant*2 + Grizzly Bears; to foe main; attack ~ Hill; to main; rich; do Herald; foe grave Hill Giant 2

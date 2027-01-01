@@ -550,7 +550,7 @@ func (g *Game) trigger(e Event) {
 				if !zoneIn(zs, ternary(last, Battlefield, c.Zone)) {
 					continue
 				}
-			} else if zone != "" || c.Zone != Battlefield && !last && !strings.Contains(t.P["ValidCard"], "Self") {
+			} else if (zone != "" || c.Zone != Battlefield && !last && !strings.Contains(t.P["ValidCard"], "Self")) && !(zone == "Hand" && t.Def.watches && t.P.is("Static")) {
 				continue
 			}
 			if e.From == Graveyard && !last && c.Zone == Battlefield && strings.HasPrefix(t.Mode, "ChangesZone") && t.P["Destination"] != "Battlefield" &&
@@ -1176,6 +1176,9 @@ func (g *Game) lift(id int) (from Zone) {
 	if (from == StackZone || c.Token) && !g.def(id).IsPermanent() { // what it leaves behind may still ask, also when a copy of a spell ceases to exist
 		notes = c.Notes
 	}
+	if g.def(id).watches && (from == Hand || from == StackZone) { // what it has seen in hand counts as it is cast
+		notes = c.Notes
+	}
 	switch from {
 	case Library:
 		o.Library = remove(o.Library, id)
@@ -1727,6 +1730,7 @@ func costText(s string) string {
 				t = strings.ReplaceAll(strings.ReplaceAll(t, " counter", " counters"), " card", " cards")
 				t = strings.ReplaceAll(strings.ReplaceAll(t, "counterss", "counters"), "cardss", "cards")
 			} else if n == "1" && !strings.Contains(verb, "life") && !strings.Contains(verb, "damage") {
+				t = strings.Replace(t, " top 1 ", " top ", 1)
 				t = strings.Replace(t, " 1 ", ternary(x != "" && strings.ContainsRune("aeiouAEIOU", rune(x[0])), " an ", " a "), 1)
 			}
 			if name == "AddCounter" && len(f) > 2 {

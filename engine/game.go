@@ -106,6 +106,7 @@ type Game struct {
 	asking   *rctx         // the part of a spell or ability that is being chosen for or carried out
 	asked    int           // who made the last choice while it did, plus one
 	bared    map[int]bool  // the cards that it has revealed to both players
+	declared []int         // who attacks or blocks, while what that costs is paid
 	found    bool          // what is moving was found by searching its owner's library
 	exhumed  bool          // whether that one comes from a graveyard
 	origin   Zone          // where it comes from
@@ -465,6 +466,7 @@ func (g *Game) guard() (stopped bool, err error) {
 	g.touch()
 	// A question breaks off whatever was going on, so nothing of it may be left.
 	g.leaving, g.before, g.batch, g.once, g.had, g.excess = nil, nil, nil, nil, nil, nil
+	g.declared = nil
 	g.entering, g.origin, g.exhumed, g.found, g.cycling = 0, NoZone, false, false, false
 	g.step()
 	g.flush()

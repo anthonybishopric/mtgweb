@@ -1218,7 +1218,7 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 			case "Sac":
 				mine = mine && !g.restricted("CantSacrifice", id)
 			case "tapXType", "Crew":
-				mine = mine && !c.Tapped && !(tapping && id == src) && !(part.Kind == "Crew" && (id == src || g.restricted("CantCrew", id)))
+				mine = mine && !c.Tapped && !(tapping && id == src) && !(strings.Contains(part.Filter, "!") && slices.Contains(g.declared, id)) && !(part.Kind == "Crew" && (id == src || g.restricted("CantCrew", id)))
 			case "untapYType":
 				mine = (mine || strings.Contains(part.Filter, "OppCtrl")) && c.Tapped
 			}

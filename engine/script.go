@@ -214,6 +214,7 @@ type CardDef struct {
 	stats   map[string]*Static
 	repls   map[string]*Repl
 	always  bool            // has a state trigger
+	watches bool            // remembers damage that is dealt while it is in hand
 	from    map[Zone]bool   // zones other than the battlefield that its triggers work from
 	vars    map[string]bool // amounts its abilities store as they resolve
 	problem []string
@@ -562,6 +563,10 @@ func (d *CardDef) finish(l lines) {
 		t := d.parseTrigger("T"+strconv.Itoa(i), x, 0)
 		d.Triggers = append(d.Triggers, t)
 		d.always = d.always || t.Mode == "Always"
+		if t.Mode == "DamageDone" && t.P.is("Static") && !t.P.has("TriggerZones") {
+			d.watches = true
+			d.from[Hand] = true
+		}
 		for _, z := range strings.Split(t.P["TriggerZones"], ",") {
 			if z := zoneNames[z]; z != Battlefield && z != NoZone {
 				d.from[z] = true
