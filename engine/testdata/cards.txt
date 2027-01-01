@@ -5034,3 +5034,110 @@ Twice Upon a Time; cannot Twice
 Fighting Chance; do; me grave Fighting Chance
 Embermouth Sentinel; me lib Forest; do ~ Forest; to foe main; to main; me hand Forest
 Embermouth Sentinel; me field Red Dragon; me lib Forest; do ~ Forest; Forest tapped
+Festering Mummy; me field Festering Mummy; foe field Hill Giant; me hand Murder; do Murder > Festering ~ Yes ~ Hill Giant; Hill Giant is 2/2
+Tadeas, Juniper Ascendant; me field Tadeas, Juniper Ascendant + Penumbra Spider; foe field Craw Wurm; Tadeas, Juniper Ascendant has Hexproof; attack; me hand 1; Penumbra Spider untapped; foe life 17
+Gumdrop Poisoner; foe field Hill Giant; me hand Gumdrop Poisoner + Chaplain's Blessing; do Chaplain's; do Gumdrop Poisoner ~ Hill Giant; foe grave Hill Giant
+Shacklegeist; me field Shacklegeist + Rattlechains; foe field Hill Giant; do Shacklegeist > Hill Giant ~ Shacklegeist ~ Rattlechains; Hill Giant tapped; Shacklegeist tapped
+Tempting Wurm; foe hand Hill Giant + Sol Ring + Shock; do ~ Hill Giant ~ Sol Ring; foe field Hill Giant; foe field Sol Ring; foe hand 1
+Artificer's Intuition; me field Artificer's Intuition; me hand Conqueror's Galleon; me lib Sol Ring; do {U} ~ Conqueror's ~ Sol Ring; me hand Sol Ring; me grave Conqueror's Galleon
+Street Riot; me field Street Riot + Hill Giant; Hill Giant is 4/3; Hill Giant has Trample; to foe main; Hill Giant is 3/3
+Cloak of Feathers; me field Hill Giant; do > Hill Giant; Hill Giant has Flying; me hand 1
+Oyobi, Who Split the Heavens; me field Oyobi, Who Split the Heavens; me hand Rattlechains; do Rattlechains ~ Oyobi; Spirit Token is 3/3
+Fantastic Elasticity; foe field Hill Giant; do > nonland > Hill Giant; foe hand Hill Giant; me exile Fantastic Elasticity
+Fantastic Elasticity; me grave Shock; do > instant > Shock; me hand Shock
+Quillspike; me field Quillspike; cannot {BG}
+Gregor, Shrewd Magistrate; me field Gregor, Shrewd Magistrate; attack; me hand 1
+Overeager Apprentice; poor; me field Overeager Apprentice; me hand Shock; do iscard ~ Shock; me pool BBB; me grave Shock; me grave Overeager Apprentice
+Captain's Call; do; me tokens 3; Soldier Token is 1/1
+Mordant Dragon; me field Mordant Dragon; foe field Siege Mastodon; do {1}{R}; attack ~ Yes ~ Siege; foe life 14; foe grave Siege Mastodon
+Thistledown Players; me field Thistledown Players + Sol Ring; do Sol Ring; attack ~ Sol Ring; Sol Ring untapped
+Fear of Failed Tests; me field Fear of Failed Tests; attack; me hand 2
+Omen of the Dead; me grave Hill Giant; do ~ Hill Giant; me hand Hill Giant; do {2}{B}; me grave Omen of the Dead
+You've Been Caught Stealing; me hand You've Been Caught Stealing + Shock; do Shock > Bob; do You've > Bribe; me field Treasure Token
+You've Been Caught Stealing; do > Bribe; me tokens 0
+Fortified Beachhead; me hand Fortified Beachhead + Precinct Captain; do Fortified ~ Precinct; Fortified Beachhead untapped
+Fortified Beachhead; do; Fortified Beachhead tapped
+Fortified Beachhead; me field Precinct Captain; do; Fortified Beachhead untapped; to foe main; to main; rich; do {5}; Precinct Captain is 3/3
+Belisarius Cawl; me field Belisarius Cawl + Bonesplitter*2; do tap 2 artifacts ~ Bonesplitter ~ Bonesplitter; Astartes Warrior Token is 2/2
+Jorn, God of Winter; me field Jorn, God of Winter + Snow-Covered Forest; do Snow-Covered; attack; Snow-Covered Forest untapped; foe life 17
+Desculpting Blast; foe field Sol Ring; do > Sol Ring; foe hand Sol Ring; me tokens 0
+Behold the Beyond; me hand Behold the Beyond + Shock; me lib Sol Ring + Opt + Forest; do Behold ~ Sol Ring ~ Opt ~ Forest; me grave Shock; me hand 3
+Rise of the Deathbringer; me field Craw Wurm; do > Draw; me hand 6; me life 14
+Rise of the Deathbringer; foe field Hill Giant; do > creatures get; foe grave Hill Giant
+Deluge; foe field Hill Giant + Trygon Predator; do; Hill Giant tapped; Trygon Predator untapped
+Shifting Wall; do > 3; Shifting Wall is 3/3
+Wurmcoil Larva; me field Wurmcoil Larva; me hand Murder; do Murder > Wurmcoil; me tokens 2
+Arachnoid Adaptation; me field Hill Giant; attack; rich; do > Hill Giant; Hill Giant is 5/5; Hill Giant has Reach; Hill Giant untapped
+Grabby Giant; me field Grabby Giant + Forest; do {2}{R} ~ Forest; me hand 1; me grave Forest
+Sister of Silence; me hand Divination; foe hand Sister of Silence; push Divination; foe do Sister ~ Divination; me grave Divination; me hand 0
+Reality Ripple; foe field Hill Giant; do > Hill Giant; foe field Hill Giant 0; foe grave 0
+Goblin Fireslinger; me field Goblin Fireslinger; do Goblin > Bob; foe life 19
+Dogged Pursuit; me field Dogged Pursuit; to end; to foe upkeep; foe life 19; me life 21
+Garruk, Veiled Butcher; me field Garruk, Veiled Butcher; foe field Llanowar Elves; do +2 > Llanowar; foe exile Llanowar Elves
+Garruk, Veiled Butcher; me field Garruk, Veiled Butcher + Llanowar Elves; foe field Hill Giant; do −2 ~ Llanowar; foe exile Hill Giant; Beast Token is 4/4
+Garruk, Veiled Butcher; me field Garruk, Veiled Butcher; foe hand Shock + Forest; do −3; foe hand 0; me hand 1
+Iron Lad, Young Avenger; poor; me field Iron Lad, Young Avenger + Island*2; me hand Divination + Hill Giant; do Divination; me hand 3
+Edea, Possessed Sorceress; me field Edea, Possessed Sorceress; foe field Hill Giant; attack ~ Hill Giant; foe life 15; me field Hill Giant
+Edea, Possessed Sorceress; me field Edea, Possessed Sorceress; foe field Hill Giant; me hand Murder; to combat ~ Hill Giant; rich; do Murder > Hill Giant; foe field Hill Giant; me hand 1
+Bloodlust Inciter; me field Bloodlust Inciter; me hand Hill Giant; do Hill Giant; do Bloodlust > Hill Giant; attack; foe life 17
+Nephalia Smuggler; me field Nephalia Smuggler + Elvish Visionary; do {3}{U} > Elvish; me hand 1
+Flare of Faith; me field Hill Giant + Apprentice Wizard; me hand Flare of Faith*2; do Flare > Hill Giant; Hill Giant is 5/5; do Flare > Apprentice; Apprentice Wizard is 3/4; Apprentice Wizard has Indestructible
+Avarice Amulet; me field Avarice Amulet + Hill Giant; me hand Murder; do Equip > Hill Giant; Hill Giant is 5/3; Hill Giant has Vigilance; do Murder > Hill Giant ~ Bob; foe field Avarice Amulet
+Nurturing Bristleback; do Nurturing; Dinosaur Token is 3/3
+Nurturing Bristleback; me lib Forest; do Forestcycling ~ Forest; me hand Forest
+Great Ugly-Looking Goblin; me field Great Ugly-Looking Goblin + Hill Giant; me hand Burst of Strength; Hill Giant lacks Menace; do Burst > Hill Giant; Hill Giant has Menace
+Shardless Outlander; me lib Island; do landcycling ~ Island; me hand Island
+Zimone's Experiment; me lib Forest + Hill Giant; do ~ Forest ~ Hill Giant; me field Forest; Forest tapped; me hand Hill Giant
+Exuberant Fuseling; me hand Exuberant Fuseling + Shatter; me field Sol Ring; do Exuberant; Exuberant Fuseling is 1/1; do Shatter > Sol Ring; Exuberant Fuseling is 2/1
+Lionheart Glimmer; me field Lionheart Glimmer + Hill Giant; attack; foe life 13
+Matt Murdock, Justice Seeker; me field Matt Murdock, Justice Seeker; to combat ~ Yes ~ Matt; Matt Murdock, Justice Seeker is 3/3
+Wildfire; me field Forest*5; foe field Forest*3 + Hill Giant; do ~ Forest ~ Forest ~ Forest ~ Forest; me field Forest 1; foe field 0
+Interceptor Mechan; me grave Sol Ring; do ~ Sol Ring; me hand Sol Ring; to end; to foe upkeep; Interceptor Mechan is 2/2
+The Wasp, Winsome Avenger; do ~ The Wasp; The Wasp, Winsome Avenger has Hexproof
+The Wasp, Winsome Avenger; me field The Wasp, Winsome Avenger; foe field Hill Giant; attack ~ Hill Giant; Hill Giant tapped; foe life 18
+Frenetic Efreet; me field Frenetic Efreet; do {0}; me field Frenetic Efreet 0
+Illvoi Light Jammer; me field Hill Giant; do ~ Hill Giant; Hill Giant is 4/5; Hill Giant has Hexproof
+Felonious Rage; me field Hill Giant; me hand Felonious Rage + Murder; do Felonious > Hill Giant; Hill Giant is 5/3; do Murder > Hill Giant; Detective Token is 2/2
+Veilstone Amulet; foe field Veilstone Amulet + Hill Giant; foe hand Shock; me hand Murder; to foe main; rich; foe do Shock > Ann; wait; rich; cannot Murder > Hill Giant
+Wave of Vitriol; me field Sol Ring + Forest + Ebon Stronghold; foe field Bad Moon; me lib Swamp; do ~ Yes ~ Swamp; me grave Sol Ring; me grave Ebon Stronghold; me field Forest; Swamp tapped; foe grave Bad Moon
+Skeletal Scrying; me grave Shock*3; do > 2 ~ Shock ~ Shock; me hand 2; me life 18; me exile Shock 2
+Crossbones, Malicious Mercenary; me field Crossbones, Malicious Mercenary; me hand Madame Hydra + Venomized Cat; do Madame; foe life 18; Crossbones, Malicious Mercenary is 4/4; do Venomized; foe life 18
+Volatile Arsonist; me field Volatile Arsonist; foe field Llanowar Elves; attack ~ Llanowar ~ Bob; foe grave Llanowar Elves; foe life 15
+Zuko, Avatar Hunter; me field Zuko, Avatar Hunter; me hand Shock; do Shock > Bob; Soldier Token is 2/2
+Butcher's Cleaver; me field Butcher's Cleaver + Apprentice Wizard; do Equip > Apprentice; Apprentice Wizard is 3/1; Apprentice Wizard has Lifelink
+Heap Doll; me field Heap Doll; foe grave Shock; do Heap > Shock; foe exile Shock; me grave Heap Doll
+Priest of the Blessed Graf; me field Priest of the Blessed Graf; foe field Forest; to end; to foe upkeep; me tokens 1
+Invisible Force Field; me field Hill Giant + Sol Ring; do > Hill Giant & Sol Ring; Hill Giant has Indestructible; Sol Ring has Indestructible; me exile Invisible Force Field
+Storm, Windrider; me field Storm, Windrider + Hill Giant; me hand Burst of Strength; do Burst > Hill Giant; Hill Giant has Flying
+Catalyst Stone; poor; me field Catalyst Stone + Island; me grave Think Twice; do Think Twice; me hand 1
+Lockjaw, Slobbering Teleporter; me field Lockjaw, Slobbering Teleporter; foe field Wall of Stone; me hand Shock; do Shock > Bob; attack; foe life 16; Lockjaw, Slobbering Teleporter is 2/2
+Tatsunari, Toad Rider; me field Tatsunari, Toad Rider; me hand Bad Moon + Crackdown; do Bad Moon; Keimi is 4/4; do Crackdown; foe life 19; me tokens 1; me life 21
+Memorial to Unity; do; Memorial to Unity tapped
+Memorial to Unity; me field Memorial to Unity; me lib Hill Giant; do {2}{G} ~ Hill Giant; me hand Hill Giant
+Fortuitous Find; me grave Sol Ring + Hill Giant; do > artifact & creature > Sol Ring > Hill Giant; me hand 2
+Kingpin, Wilson Fisk; me field Kingpin, Wilson Fisk + Hill Giant + Goblin Sledder; do acrifice > Kingpin ~ Goblin Sledder; me tokens 2
+Boom; me field Forest; foe field Plains; do Boom > Forest > Plains; me grave Forest; foe grave Plains
+Treacherous Terrain; foe field Forest*3; do Treacherous Terrain; foe life 17
+Herald of the Forgotten; me grave Balamb T-Rexaur + Hill Giant; do Herald ~ Balamb; me field Balamb T-Rexaur; me grave Hill Giant
+Foreboding Statue; poor; me field Foreboding Statue; do Foreboding ~ red; me pool R; Foreboding Statue counters OMEN 1
+Bonebind Orator; me grave Bonebind Orator + Hill Giant; do {3}{B} > Hill Giant; me hand Hill Giant; me exile Bonebind Orator
+Garruk Relentless; me field Garruk Relentless; foe field Hill Giant; do Garruk Relentless deals > Hill Giant; foe grave Hill Giant
+Garruk Relentless; me field Garruk Relentless; do Create; Wolf Token is 2/2
+Bloodline Culling; foe field Craw Wurm; do > -5/-5 > Craw Wurm; foe grave Craw Wurm
+Nath of the Gilt-Leaf; me field Nath of the Gilt-Leaf; foe hand Shock*3; to foe main; to main ~ Yes ~ Bob; foe hand 3; Elf Warrior Token is 1/1
+Trusty Retriever; me grave Sol Ring; do ~ Return ~ Sol Ring; me hand Sol Ring
+Trusty Retriever; do ~ counter; Trusty Retriever is 3/4
+Moat; me field Moat + Hill Giant + Trygon Predator; attack; foe life 18
+Eiganjo Exemplar; me field Eiganjo Exemplar; attack; foe life 17
+Plummet; foe field Trygon Predator + Hill Giant; cannot Plummet > Hill Giant; do > Trygon; foe grave Trygon Predator
+Cinder Pyromancer; me field Cinder Pyromancer; me hand Shock; do Cinder > Bob; do Shock > Bob ~ Yes; Cinder Pyromancer untapped; foe life 17
+Visions of Brutality; foe field Hill Giant; do > Hill Giant; to foe main; attack; me life 17; foe life 17
+Pumpkin Bombardment; foe field Hill Giant; me hand Pumpkin Bombardment + Shock; do > iscard > Hill Giant ~ Shock; foe grave Hill Giant; me grave Shock
+Endless Cockroaches; me field Endless Cockroaches; me hand Murder; do Murder > Endless; me hand Endless Cockroaches
+Mine Collapse; poor; me field Mountain; foe field Craw Wurm; do (for > Craw Wurm ~ Mountain; foe grave Craw Wurm; me grave Mountain
+Melek, Reforged Researcher; poor; me field Melek, Reforged Researcher + Island; me grave Shock*2; me hand Divination; Melek, Reforged Researcher is 4/4; do Divination; me hand 2; Melek, Reforged Researcher is 6/6
+Proctor of Potential; me lib Shock; do ~ Shock; me grave Shock
+Proctor of Potential; me grave Proctor of Potential; cannot {W}{U}
+Radiant Grace; me field Hill Giant; me hand Radiant Grace + Murder; do Radiant > Hill Giant; Hill Giant is 4/3; Hill Giant has Vigilance; do Murder > Hill Giant ~ Bob; me field Radiant Grace
+Kimoyo Beads; me field Kimoyo Beads; to end ~ Draw; to foe upkeep ~ Draw; me hand 1; to foe main; to end ~ Communication; to foe upkeep ~ Communication; me tokens 2
+Pigment Wrangler; me hand Pigment Wrangler + Shock; do Pigment; do Striking Palette; do Shock > Bob ~ No; foe life 16
