@@ -39,3 +39,5 @@ Padishah Emperor Shaddam IV | K:Trample | -
 Guiding Spirit | Card.TopGraveyardCreature | Creature.TopGraveyard
 Verdant Field | NumAtt$ +1 | NumAtt$ +1 | SpellDescription$ Target creature gets +1/+1 until end of turn.
 Hard Cover | SVar:ABDraw:AB$ Draw | SVar:ABDraw:AB$ Draw | SpellDescription$ Draw a card, then discard a card.
+Moratorium Stone | ValidTgts$ Card.nonLand+inZoneGraveyard | TgtZone$ Graveyard | ValidTgts$ Card.nonLand
+North Star | ForgetOnCast$ Card.IsRemembered | ForgetOnCast$ Card.YouCtrl

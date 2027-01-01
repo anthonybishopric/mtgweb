@@ -13552,3 +13552,125 @@ Prowling Nightstalker; me field Prowling Nightstalker; foe field Hill Giant; cla
 Jungle Wurm; me field Jungle Wurm; foe field Siege Mastodon; clash; foe grave Siege Mastodon; me field Jungle Wurm
 Glowering Rogon; me hand Glowering Rogon + Berserk Murlodont*2; do Glowering ~ Berserk ~ Berserk; Glowering Rogon is 6/6
 Soldier Replica; me field Soldier Replica; foe field Hill Giant; cannot {1}{W} > Hill Giant
+Krosan Avenger; me field Krosan Avenger; cannot {1}{G}
+Krosan Avenger; me field Krosan Avenger; me grave Shock*7; me hand Murder; do {1}{G}; do Murder > Krosan; me field Krosan Avenger
+Expendable Troops; me field Expendable Troops; foe field Hill Giant; cannot {T} > Hill Giant
+Poison Arrow; foe field Hill Giant + Deepwood Ghoul; cannot Poison > Deepwood; do > Hill Giant; foe grave Hill Giant; me life 23
+Starfleet Spanner Jockey; me field Starfleet Spanner Jockey; attack; foe life 20
+Starfleet Spanner Jockey; me field Starfleet Spanner Jockey; me hand Shock; do Shock > Bob; attack; foe life 15
+Thermal Blast; foe field Craw Wurm; do > Craw; Craw Wurm damage 3
+Thermal Blast; foe field Autochthon Wurm; me grave Shock*7; do > Autochthon; Autochthon Wurm damage 5
+Harsh Deceiver; me field Harsh Deceiver; me lib Forest; attack; rich; Harsh Deceiver tapped; do {2}; Harsh Deceiver untapped; Harsh Deceiver is 2/5; cannot {2}
+Conservator; me field Conservator; me hand Shock; do {3}; do Shock > Ann; me life 20
+Hot Springs; me field Forest; foe field Mountain; me hand Hot Springs + Shock; cannot Hot > Mountain; do Hot > Forest; do Prevent > Ann; do Shock > Ann; me life 19
+Crashing Centaur; me field Crashing Centaur; me hand Shock; Crashing Centaur is 3/4; do {G} ~ Shock; Crashing Centaur has Trample; me grave Shock
+Crashing Centaur; me field Crashing Centaur; me grave Shock*7; Crashing Centaur is 5/6; Crashing Centaur has Shroud
+Standing Stones; poor; me field Standing Stones + Forest; do {1} ~ blue; me pool U; me life 19
+Renegade Warlord; me field Renegade Warlord + Hill Giant; attack; foe life 13
+Sliptide Serpent; me field Sliptide Serpent; do {3}{U}; me hand Sliptide Serpent
+Ghost Tactician; me field Ghost Tactician + Hill Giant; me hand Shock; do {W} ~ Shock; Hill Giant is 4/3; Ghost Tactician is 3/5; me grave Shock
+Scaldkin; me field Scaldkin; do {2}{R} > Bob; foe life 18; me grave Scaldkin
+Harbor Guardian; me field Harbor Guardian; attack ~ Yes; foe hand 1; foe life 17
+Serra Inquisitors; me field Serra Inquisitors; foe field Reclusive Wight; clash; foe grave Reclusive Wight
+Centaur Archer; me field Centaur Archer; foe field Serra Angel + Hill Giant; cannot {T} > Hill Giant; do {T} > Serra; Serra Angel damage 1
+Pulsating Illusion; me field Pulsating Illusion; me hand Shock*2; do iscard ~ Shock; Pulsating Illusion is 4/5; cannot iscard; me hand Shock
+Boggart Sprite-Chaser; me field Boggart Sprite-Chaser; Boggart Sprite-Chaser is 1/2; Boggart Sprite-Chaser lacks Flying
+Boggart Sprite-Chaser; me field Boggart Sprite-Chaser + Fire Sprites; Boggart Sprite-Chaser is 2/3; Boggart Sprite-Chaser has Flying
+Branded Brawlers; me field Branded Brawlers; foe field Forest; attack; foe life 20
+Branded Brawlers; me field Branded Brawlers; attack; foe life 18
+Branded Brawlers; foe field Branded Brawlers + Forest; me field Hill Giant; clash; foe life 17
+Sootfeather Flock; do (face down); do Turn; Sootfeather Flock is 3/2; Sootfeather Flock has Flying
+Darba; me field Darba; to foe main; to main; me grave Darba
+Darba; me field Darba + Forest*2; to foe main; to main ~ Yes; me field Darba
+Kelsinko Ranger; me field Kelsinko Ranger + Grizzly Bears + Hill Giant; cannot {1}{W} > Hill Giant; do {1}{W} > Grizzly; Grizzly Bears has First Strike
+Howling Wolf; me lib Howling Wolf*3; me hand Howling Wolf; do ~ Yes ~ Howling ~ Howling ~ Howling; me hand Howling Wolf 3
+Bladed Sentinel; me field Bladed Sentinel; do {W}; Bladed Sentinel has Vigilance
+Rummaging Wizard; me field Rummaging Wizard; me lib Shock; do {2}{U} ~ Shock; me grave Shock
+Wildwood Geist; me field Wildwood Geist; Wildwood Geist is 5/5; to foe main; Wildwood Geist is 3/3
+Disciple of Kangee; me field Disciple of Kangee + Hill Giant; do {U} > Hill Giant; Hill Giant has Flying; Hill Giant is blue
+Reclusive Wight; me field Reclusive Wight + Sol Ring; to foe main; to main; me grave Reclusive Wight
+Reclusive Wight; me field Reclusive Wight + Forest; to foe main; to main; me field Reclusive Wight
+Sky Weaver; me field Sky Weaver + Serra Inquisitors + Hill Giant; cannot {2} > Hill Giant; do {2} > Serra; Serra Inquisitors has Flying
+Saprazzan Outrigger; me field Saprazzan Outrigger; attack; foe life 15; me field Saprazzan Outrigger 0; me lib 16
+Roofstalker Wight; me field Roofstalker Wight; do {1}{U}; Roofstalker Wight has Flying
+North Star; poor; me field North Star + Forest*6; me hand Shock*2; cannot Shock > Bob; do {4}; do Shock > Bob; foe life 18; cannot Shock > Bob
+Savaen Elves; me field Savaen Elves + Forest + Hill Giant; me hand Verdant Field + Web; do Web > Hill Giant; do Verdant > Forest; cannot {G}{G} > Web; do {G}{G} > Verdant; me grave Verdant Field
+Nightfire Giant; me field Nightfire Giant; Nightfire Giant is 4/3; do {4}{R} > Bob; foe life 18
+Nightfire Giant; me field Nightfire Giant + Mountain; Nightfire Giant is 5/4
+Cryptwailing; me field Cryptwailing; me grave Hill Giant + Grizzly Bears; foe hand Shock; do {1} > Bob ~ Hill Giant ~ Grizzly; foe grave Shock; me exile Hill Giant; me exile Grizzly Bears
+Thunderscape Master; me field Thunderscape Master; do {B}{B} > Bob; foe life 18; me life 22
+Thunderscape Master; me field Thunderscape Master + Hill Giant; do {G}{G}; Hill Giant is 5/5; Thunderscape Master is 4/4
+Torpor Dust; foe field Craw Wurm; to foe main; wait; rich; do Torpor > Craw; Craw Wurm is 3/4
+Ashenmoor Cohort; me field Ashenmoor Cohort; Ashenmoor Cohort is 4/3
+Ashenmoor Cohort; me field Ashenmoor Cohort + Deepwood Ghoul; Ashenmoor Cohort is 5/4
+Righteous Indignation; me field Righteous Indignation + Hill Giant; foe field Siege Mastodon; clash; Siege Mastodon is 4/6
+Righteous Indignation; me field Righteous Indignation + Centaur Courser; foe field Siege Mastodon; clash; Siege Mastodon is 3/5
+Gruul Scrapper; poor; me field Forest*3 + Mountain; do; Gruul Scrapper has Haste
+Gruul Scrapper; poor; me field Forest*4; do; Gruul Scrapper lacks Haste
+Gibbering Hyenas; foe field Gibbering Hyenas; me field Deepwood Ghoul; clash; foe life 18
+Avalanche; foe field Snow-Covered Forest*2 + Mountain; cannot Avalanche > 1 > Mountain; do > 2 > Snow-Covered & Snow-Covered; foe grave Snow-Covered Forest 2
+Krosan Archer; me field Krosan Archer; me hand Shock; do {G} ~ Shock; Krosan Archer is 2/5; Krosan Archer has Reach
+Riptide Biologist; me field Riptide Biologist; foe field Berserk Murlodont; clash; foe life 19
+Riptide Biologist; do (face down); do Turn; Riptide Biologist is 1/2
+Opportunist; me field Opportunist; foe field Hill Giant; me hand Shock; cannot {T} > Hill Giant; do Shock > Hill Giant; do {T} > Hill Giant; foe grave Hill Giant
+Coal Golem; poor; me field Coal Golem + Forest*3; do {3}; me pool RRR
+Deadfall; me field Deadfall + Shanodin Dryads; foe field Forest + Wall of Stone; clash; foe life 20
+Quagmire; me field Quagmire + Bog Wraith; foe field Swamp + Wall of Stone; clash; foe life 20
+Taoist Mystic; me field Taoist Mystic; foe field Wu Light Cavalry; clash; foe life 18
+Thran War Machine; me field Thran War Machine; to combat; to main2; foe life 16
+Thran War Machine; do; to foe main; to main ~ No; me grave Thran War Machine
+Windreaper Falcon; me field Windreaper Falcon; me hand Unsummon; cannot Unsummon > Windreaper; Windreaper Falcon has Flying
+Pit Raptor; me field Pit Raptor; to foe main; to main; me grave Pit Raptor
+Pit Raptor; me field Pit Raptor + Swamp*4; to foe main; to main ~ Yes; me field Pit Raptor
+Leaping Lizard; me field Leaping Lizard; do {1}{G}; Leaping Lizard is 2/2; Leaping Lizard has Flying
+Lim-Dûl's Cohort; me field Lim-Dûl's Cohort; foe field Drudge Skeletons; clash; foe grave Drudge Skeletons
+Avarax; me lib Avarax; me hand Avarax; do ~ Yes ~ Avarax; me hand Avarax; do {1}{R}; Avarax is 4/3
+Rune-Cervin Rider; me field Rune-Cervin Rider; do {GW}{GW}; Rune-Cervin Rider is 3/3
+Sell-Sword Brute; me field Sell-Sword Brute; me hand Murder; do Murder > Sell-Sword; me life 18
+Tectonic Fiend; me field Tectonic Fiend; to combat; to main2; foe life 13
+Tectonic Fiend; do; to foe main; to main ~ No; me grave Tectonic Fiend
+Jovial Evil; foe field Serra Angel + Siege Mastodon + Hill Giant; do > Bob; foe life 16
+Scornful Aether-Lich; me field Scornful Aether-Lich; do {W}{B}; Scornful Aether-Lich has Fear; Scornful Aether-Lich has Vigilance
+Whisper Squad; me field Whisper Squad; me lib Whisper Squad; do {1}{B} ~ Whisper; me field Whisper Squad 2
+Vexing Beetle; me field Vexing Beetle; Vexing Beetle is 6/6
+Vexing Beetle; me field Vexing Beetle; foe field Hill Giant; Vexing Beetle is 3/3
+Treefolk Healer; me field Treefolk Healer; me hand Shock; do {2}{W} > Ann; do Shock > Ann; me life 20
+Moratorium Stone; me field Moratorium Stone; foe grave Shock; do {2}, > Shock; foe exile Shock
+Moratorium Stone; me field Moratorium Stone; foe grave Hill Giant*2; foe field Hill Giant + Grizzly Bears; do {2}{W}{B} > Hill Giant; foe exile Hill Giant 3; foe field Grizzly Bears
+Lifelace; foe field Hill Giant; do > Hill Giant; Hill Giant is green; to foe main; Hill Giant is green
+Karplusan Giant; me field Karplusan Giant + Snow-Covered Forest; do Tap a snow ~ Snow; Karplusan Giant is 4/4; Snow-Covered Forest tapped
+Skyshroud Ridgeback; do; Skyshroud Ridgeback counters FADE 2
+Nim Grotesque; me field Nim Grotesque + Sol Ring*2; Nim Grotesque is 5/6
+Barrenton Cragtreads; me field Barrenton Cragtreads; foe field Hill Giant; clash; foe life 17
+Reckless Embermage; me field Reckless Embermage; do {1}{R} > Bob; foe life 19; Reckless Embermage damage 1
+Gathering Throng; me lib Gathering Throng*2; me hand Gathering Throng; do ~ Yes ~ Gathering ~ Gathering; me hand Gathering Throng 2
+Sacred Knight; me field Sacred Knight; foe field Hill Giant; clash; foe life 17
+Sacred Knight; me field Sacred Knight; foe field Deepwood Ghoul; clash; foe life 17
+Vulshok War Boar; do; me grave Vulshok War Boar
+Vulshok War Boar; me field Sol Ring; do ~ Yes ~ Sol Ring; me field Vulshok War Boar; me grave Sol Ring
+Dark Offering; foe field Hill Giant + Deepwood Ghoul; cannot Dark > Deepwood; do > Hill Giant; foe grave Hill Giant; me life 23
+Ignoble Soldier; me field Ignoble Soldier; foe field Siege Mastodon; clash; Siege Mastodon damage 0; me grave Ignoble Soldier
+Dwarven Shrine; me field Dwarven Shrine; me grave Shock*2; me hand Shock; do Shock > Bob; me life 16; foe life 18
+Defiant Stand; me field Hill Giant; cannot Defiant > Hill Giant
+Warping Wurm; me field Warping Wurm + Forest*2 + Island*2; to foe main; to main; me field Warping Wurm 0; to foe main; to main; Warping Wurm counters P1P1 1
+Whiptail Moloch; me field Siege Mastodon; do ~ Siege; Siege Mastodon damage 3
+Azimaet Drake; me field Azimaet Drake; do {U}; Azimaet Drake is 2/3; cannot {U}
+Igneous Golem; me field Igneous Golem; do {2}; Igneous Golem has Trample
+Hisoka's Defiance; foe hand Glacial Ray; to foe main; rich; foe push Glacial > Ann; wait; do Hisoka > Glacial; foe grave Glacial Ray; me life 20
+Hisoka's Defiance; foe hand Shock; to foe main; rich; foe push Shock > Ann; wait; cannot Hisoka > Shock
+Weldfast Engineer; me field Weldfast Engineer + Juggernaut; to combat ~ Juggernaut; Juggernaut is 7/3
+Tunnel; foe field Wall of Stone + Hill Giant; cannot Tunnel > Hill Giant; do > Wall; foe grave Wall of Stone
+Brutal Nightstalker; foe hand Shock; do ~ Bob ~ Yes; foe grave Shock
+Might Weaver; me field Might Weaver + Hill Giant + Grizzly Bears; cannot {2} > Grizzly; do {2} > Hill Giant; Hill Giant has Trample
+Plant Elemental; do; me grave Plant Elemental
+Plant Elemental; me field Forest; do ~ Yes ~ Forest; me field Plant Elemental; me grave Forest
+Renewing Dawn; foe field Mountain*3 + Forest; do > Bob; me life 26
+Necra Disciple; poor; me field Necra Disciple + Forest; do {G} ~ blue; me pool U
+Necra Disciple; me field Necra Disciple; me hand Shock; do {W} > Ann; do Shock > Ann; me life 19
+Possessed Barbarian; me field Possessed Barbarian; Possessed Barbarian is 3/3; Possessed Barbarian is red; cannot {2}{B}
+Possessed Barbarian; me field Possessed Barbarian; me grave Shock*7; foe field Hill Giant; Possessed Barbarian is 4/4; Possessed Barbarian is black; do {2}{B} > Hill Giant; foe grave Hill Giant
+Barbed-Back Wurm; me field Barbed-Back Wurm; foe field Grizzly Bears; cannot {B} > Grizzly
+Face of Fear; me field Face of Fear; me hand Shock; do {2}{B} ~ Shock; Face of Fear has Fear; me grave Shock
+Heartwood Giant; me field Heartwood Giant + Forest; do {T} > Bob ~ Forest; foe life 18; me grave Forest
+Ravenous Vampire; me field Ravenous Vampire + Hill Giant; to foe main; to main ~ Yes ~ Hill Giant; Ravenous Vampire is 4/4; me grave Hill Giant; Ravenous Vampire untapped
+Ravenous Vampire; me field Ravenous Vampire + Hill Giant; to foe main; to main ~ No; Ravenous Vampire is 3/3; Ravenous Vampire tapped
