@@ -425,6 +425,18 @@
     "ruinedcity": [[321,96,45,32]]
    }
   },
+  "buildingsbosses": {
+   "path": "forge-gui/res/adventure/common/maps/tileset/buildingsbosses.png",
+   "sha256": "286636f801ffa193d2ee8434277952ef9f7394b33392eecc4a9e3c370d8bccf4",
+   "packs": ["iknowkingrabbit__heroic-building-pack"],
+   "frames": {
+    "MageTowerBlack": [[63,328,32,32]],
+    "MageTowerBlue": [[2,327,32,32]],
+    "MageTowerGreen": [[92,328,32,32]],
+    "MageTowerRed": [[36,328,32,32]],
+    "SlimeCave": [[108,118,34,36]]
+   }
+  },
   "caribou_elite": {
    "path": "forge-gui/res/adventure/common/sprites/enemy/humanoid/human/warrior/caribou_elite.png",
    "sha256": "eb3b22a073cbc3788c0d00dad79767706e92e65405def63bca585ddaa6282c15",

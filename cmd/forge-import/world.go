@@ -308,6 +308,7 @@ func importWorld(res, out string, names map[string]bool) {
 	art.addNamed("terrain", filepath.Join(adv, "world", "tilesets", "terrain.atlas"))
 	art.addNamed("decor", filepath.Join(adv, "world", "sprites", "map_sprites.atlas"))
 	art.addNamed("buildings", filepath.Join(adv, "maps", "tileset", "buildings.atlas"))
+	art.addNamed("buildingsbosses", filepath.Join(adv, "maps", "tileset", "buildingsbosses.atlas"))
 	art.save()
 	b, err := json.Marshal(w)
 	if err != nil {

@@ -131,7 +131,7 @@ func compact(b []byte) []byte {
 
 // used are the pictures that the page draws: people standing and walking, scenery and buildings.
 func used(sheet, anim string) bool {
-	return sheet == "decor" || sheet == "buildings" || strings.HasPrefix(anim, "Idle") || strings.HasPrefix(anim, "Walk")
+	return sheet == "decor" || strings.HasPrefix(sheet, "buildings") || strings.HasPrefix(anim, "Idle") || strings.HasPrefix(anim, "Walk")
 }
 
 func (l *list) clear(packs, forge string, least float64) error {

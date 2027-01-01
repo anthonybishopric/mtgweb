@@ -43,8 +43,29 @@ const TREES = ['WasteTree', 'PlainsTree', 'IslandTree', 'SwampTree', 'MountainTr
 const GROUND = [[2817], [5058], [3560], [2515], [1605], [2563, 2563, 2247, 2409]], PEBBLES = 1229;
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
+// What stands in for a picture that is not here: something of the same sort. The names are Forge's.
+const LIKE = [[/^(Cave|frostbittencavern|digsite)/, 'Cave'], [/^(Fort|Monastery|BarbarianCamp|SnowAbbey|Nahiri|Zedruu)/, 'Fort'], [/Tower|library/, 'MageTower'], [/Forge|Slobad|Phyrex|Furnace|GitLab|Dross/, 'Factory'],
+  [/castle|hall_|Tibalt|Jace|Basilica/i, 'Castle'], [/Grove|Forest$|Garruk|jungle|Slimefoot/, 'EvilGrove'], [/Kiora|Grolnok/, 'MerfolkPool'], [/Aerie|Skep|Xira/, 'Nest'], [/Town|Capital|farm/, 'WasteTown']];
+
+/** The picture of a place and where its frames are in it, or nothing. */
+function building(p) {
+  const own = p.look || (p.kind === 'castle' ? 'Castle' : (p.kind === 'capital' ? CAPITALS : TOWNS)[p.biome]);
+  const names = [own, ...(LIKE.find(([r]) => r.test(own)) || []).slice(1), { dungeon: 'Cave', castle: 'Castle' }[p.kind] || 'WasteTown'];
+  for (const n of names) for (const sheet of ['buildings', 'buildingsbosses']) { const fr = sheets[sheet]?.f[n]; if (fr) return [image(sheet), fr]; }
+  return [];
+}
+
 /** Mixes tile coordinates into a repeatable number, so scenery needs no storage. */
 export const mix = (x, y, s) => { let n = Math.imul(x * 73856093 ^ y * 19349663 ^ s * 83492791, 0x5bd1e995); n ^= n >>> 15; return (Math.imul(n, 0x27d4eb2d) >>> 0) / 4294967296; };
+
+/** The name of the deck that somebody plays with. */
+export const deckName = save => save.decks ? save.decks[save.pick || 0].name : 'First deck';
+
+/** The button that leads to the decks, with the one in use. */
+export function deckButton(save, onclick) {
+  const n = save.deck?.length || 0, short = n < 40;
+  return h('button.deckname' + (short ? '.short' : ''), { type: 'button', title: `Your decks. You play with ${deckName(save)}`, 'aria-label': `Decks. In use: ${deckName(save)}, ${n} cards`, onclick }, 'Deck', h('small', null, short ? `${deckName(save)} (${n} of 40)` : deckName(save)));
+}
 
 export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMenu }) {
   const [art] = await Promise.all([loadTiles(), loadArt()]);
@@ -66,7 +87,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
   const enter = h('button.main.enter', { type: 'button', hidden: true, onclick: () => visit() });
   root.replaceChildren(h('div.over', null, canvas,
     h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards), h('span.stat', null, 'Wins ', wins),
-      h('button', { type: 'button', onclick: () => leave(onDeck) }, 'Deck'), h('button', { type: 'button', onclick: () => leave(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu')),
+      deckButton(save, () => leave(onDeck)), h('button', { type: 'button', onclick: () => leave(onItems) }, 'Items'), h('button', { type: 'button', onclick: () => leave(onMenu) }, 'Menu')),
     mini, knacks, enter));
   const c = canvas.getContext('2d');
   // A tile is the number of its land, with marks if the world is from Forge; see adventure/forge/world.go.
@@ -190,9 +211,7 @@ export async function overworld(root, { onDuel, onDungeon, onDeck, onItems, onMe
   }
 
   function place(p, x, y) {
-    const img = image('buildings');
-    const name = p.kind === 'castle' ? 'Castle' : (p.kind === 'capital' ? CAPITALS : TOWNS)[p.biome];
-    const f = sheets.buildings?.f || {}, fr = f[name] || f[{ dungeon: 'Cave', town: 'WasteTown', capital: 'WasteTown' }[p.kind]];
+    const [img, fr] = building(p);
     const cleared = p.boss && save.beaten?.includes(p.boss);
     if (img && fr) { const [sx, sy, w, ht] = fr[p.id % fr.length]; c.globalAlpha = cleared ? 0.45 : 1; c.drawImage(img, sx, sy, w, ht, x - w / 2, y - ht + 12, w, ht); c.globalAlpha = 1; }
     else { c.fillStyle = { castle: '#7a1f3d', dungeon: '#3a3a44' }[p.kind] || '#f3e3bd'; c.fillRect(x - 12, y - 16, 24, 20); }

@@ -59,6 +59,7 @@ type Place struct {
 	Type   string `json:"type,omitempty"`
 	Sprite int    `json:"sprite,omitempty"`
 	Hidden bool   `json:"hidden,omitempty"`
+	Look   string `json:"look,omitempty"` // the name of its picture in Forge, for the page
 }
 
 // World is generated from a seed and never stored, or brought from Forge and stored once.

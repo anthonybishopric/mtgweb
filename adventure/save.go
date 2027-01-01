@@ -97,6 +97,7 @@ type Reward struct {
 const (
 	Speed   = 80.0 // units a second
 	minDeck = 40
+	maxDeck = 250
 	roamers = 14
 	sight   = 24.0 // how close a duel or a town must be, in units
 	maxCopy = 4
@@ -175,8 +176,8 @@ func (s *Save) Challenge(d *Data, roam int) (name string, e Enemy, err error) {
 	if s.Duel != nil || s.Inside != nil {
 		return "", e, errors.New("you are already in a duel")
 	}
-	if len(s.Deck) < minDeck {
-		return "", e, fmt.Errorf("your deck needs at least %d cards", minDeck)
+	if err := s.Ready(); err != nil {
+		return "", e, err
 	}
 	i := slices.IndexFunc(s.Roam, func(r Roamer) bool { return r.ID == roam })
 	if i < 0 {
@@ -306,14 +307,15 @@ func pick(cards Cards, from []string, intn func(int) int) string {
 
 // Sell sells a card that is not in the deck.
 func (s *Save) Sell(cards Cards, name string) error {
-	used := 0
-	for _, c := range s.Deck {
-		if c == name {
-			used++
+	// A copy that any of the decks needs is not spare.
+	used := count(s.Deck, name)
+	for i, d := range s.Decks {
+		if i != s.Pick {
+			used = max(used, count(d.Deck, name))
 		}
 	}
 	if s.Cards[name] <= used {
-		return errors.New("you have no spare copy of that")
+		return errors.New("you have no spare copy of that: your decks use them")
 	}
 	if s.Cards[name]--; s.Cards[name] == 0 {
 		delete(s.Cards, name)
@@ -322,10 +324,11 @@ func (s *Save) Sell(cards Cards, name string) error {
 	return nil
 }
 
-// SetDeck checks and stores a deck. Basic lands are free.
+// SetDeck checks and stores a deck. Basic lands are free. One with too few cards is kept
+// too, but cannot be played; see Ready.
 func (s *Save) SetDeck(cards Cards, deck []string) error {
-	if len(deck) < minDeck || len(deck) > 250 {
-		return fmt.Errorf("a deck needs at least %d cards", minDeck)
+	if len(deck) > maxDeck {
+		return fmt.Errorf("a deck can have at most %d cards", maxDeck)
 	}
 	n := map[string]int{}
 	for _, c := range deck {
@@ -361,6 +364,41 @@ func (s *Save) PickDeck(i int) error {
 		s.Decks = append(s.Decks, Deck{Name: fmt.Sprintf("Deck %d", i+1), Deck: slices.Clone(s.Deck), Worn: s.Decks[s.Pick].Worn})
 	}
 	s.Pick, s.Deck = i, slices.Clone(s.Decks[i].Deck)
+	return nil
+}
+
+// EmptyDeck turns to a new deck without cards.
+func (s *Save) EmptyDeck() error {
+	s.deckInUse()
+	if err := s.PickDeck(len(s.Decks)); err != nil {
+		return err
+	}
+	s.Deck, s.Decks[s.Pick].Deck = []string{}, []string{}
+	return nil
+}
+
+// DropDeck throws a deck away. The cards stay.
+func (s *Save) DropDeck(i int) error {
+	if i < 0 || i >= len(s.Decks) {
+		return errors.New("there is no such deck")
+	}
+	if len(s.Decks) == 1 {
+		return errors.New("this is your only deck")
+	}
+	s.Decks[s.Pick].Deck = s.Deck
+	s.Decks = slices.Delete(s.Decks, i, i+1)
+	if s.Pick > i || s.Pick == len(s.Decks) {
+		s.Pick--
+	}
+	s.Deck = slices.Clone(s.Decks[s.Pick].Deck)
+	return nil
+}
+
+// Ready tells what the deck in use lacks to be played.
+func (s *Save) Ready() error {
+	if n := minDeck - len(s.Deck); n > 0 {
+		return fmt.Errorf("your deck needs at least %d cards: %d to add", minDeck, n)
+	}
 	return nil
 }
 

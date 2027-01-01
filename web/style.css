@@ -170,7 +170,7 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 
 /* overworld */
 .over { position: relative; height: 100%; overflow: hidden; background: #0054a2; } .world { width: 100%; height: 100%; display: block; touch-action: none; image-rendering: pixelated; outline-offset: -3px; }
-.hud { position: absolute; top: 10px; left: 10px; right: calc(min(26vw, 160px) + 24px); pointer-events: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }   .hud button { pointer-events: auto; } .stat { background: var(--deep); padding: .5rem .8rem; color: var(--dim); } .stat b { color: var(--text); } .lifestat b { color: var(--good); }
+.hud { position: absolute; top: 10px; left: 10px; right: calc(min(26vw, 160px) + 24px); pointer-events: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }   .hud button { pointer-events: auto; } .hud .deckname small { display: inline-block; max-width: 9rem; margin-left: .5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; color: var(--dim); } .hud .short small { color: #ff8f7a; } .stat { background: var(--deep); padding: .5rem .8rem; color: var(--dim); } .stat b { color: var(--text); } .lifestat b { color: var(--good); }
 .mini { position: absolute; right: 10px; top: 10px; width: min(26vw, 160px); border: 3px solid var(--deep); image-rendering: pixelated; pointer-events: none; }
 .thing .rules { font-size: .9rem; border-left: 2px solid #8886; padding-left: .6rem; }
 @media (max-width: 700px) { .over .knacks { bottom: 6.2rem; } }

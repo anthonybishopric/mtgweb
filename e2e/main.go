@@ -4,6 +4,7 @@
 //
 //	make e2e                    a draft, then two games of its first match
 //	make e2e ARGS=adventure     an adventure's first duel, and a character brought over from Forge
+//	make e2e ARGS=floors        whether a tap leads to every sign, shop and door of the adventure
 //	make e2e ARGS=commander     a draft of the Commander cube, then one game
 //	make e2e ARGS="-phone commander"
 //	make e2e ARGS=constructed   an imported Commander deck: fixing it, and a game against a precon
@@ -585,7 +586,7 @@ func adventure(where string) {
 	shot("map")
 	// The pictures are there: the heroes' and the scenery's. A build that could not fetch them has none.
 	if got := js(`(async()=>{const a=await(await fetch('/forge-art/atlas.json')).json(),i=new Image();i.src='/forge-art/'+a.dwarf_f.img;await i.decode();const t=await(await fetch('/forge-art/tiles.json')).json();return i.naturalWidth>0&&!!a.decor.f.WoodTree&&t.cells['main.png'].length>1000})().catch(e=>String(e))`); got != "true" {
-		fail("the sprites are missing: " + got)
+		fail("the sprites are missing: %s", got)
 	}
 	js(`fetch('/api/adventure').then(r=>r.json()).then(a=>fetch('/api/adventure/duel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({roam:a.save.roam[0].id,x:a.save.x,y:a.save.y})})).then(()=>1)`)
 	reload()
@@ -596,10 +597,30 @@ func adventure(where string) {
 	at("/adventure", `history.length<9`)
 	shot("after")
 	js(`document.querySelector('dialog')?.close()`)
+	wait(`document.querySelector('.deckname small').textContent==='First deck'`)
 	click("Deck")
 	at("/adventure/deck", `document.querySelector('.decks')`)
 	reload()
 	at("/adventure/deck", `document.querySelector('.decks')`)
+	// A second deck, which is begun and not finished, and then thrown away.
+	shot("deck-one")
+	click("New deck")
+	wait(`document.querySelector('dialog[open]')`)
+	shot("deck-new")
+	click("Start empty")
+	wait(`document.querySelector('.decks h1')?.textContent==='Deck 2'&&!document.querySelector('dialog')`)
+	js(`document.querySelectorAll('.cols section')[1].querySelector('.cards button').click()`)
+	wait(`/1 of 40 cards/.test(document.querySelector('.cols').textContent)`)
+	shot("deck-empty")
+	click("Save and close")
+	at("/adventure", `document.querySelector('.deckname.short small')?.textContent==='Deck 2 (1 of 40)'`)
+	time.Sleep(500 * time.Millisecond)
+	shot("deck-short")
+	click("Deck")
+	at("/adventure/deck", `document.querySelector('.decks select')`)
+	js(`window.confirm=()=>true`)
+	click("Delete")
+	wait(`document.querySelector('.decks h1')?.textContent==='First deck'&&!document.querySelector('.decks select')`)
 	click("Close without saving")
 	at("/adventure", `document.querySelector('.world')`)
 	broughtOver()
@@ -641,6 +662,15 @@ func capital() {
 	wait(`document.querySelector('.under .floorname')`)
 	time.Sleep(700 * time.Millisecond)
 	shot("capital")
+	// A tap on the speech bubble in the door of the big building leads there, however far that is.
+	tap("dialog")
+	for i := 0; i < 15 && js(`!document.querySelector('.speech:not([hidden])')`) == "true"; i++ {
+		time.Sleep(time.Second)
+	}
+	wait(`document.querySelector('.speech:not([hidden]) button')`)
+	shot("capital-speech")
+	js(`document.querySelector('.speech button').click()`)
+	wait(`document.querySelector('.speech').hidden`)
 	tap("shardtrader")
 	at("/adventure/place/", `/Shard trader/.test(document.querySelector('.bar h1')?.textContent)`)
 	click("Buy 5 shards for 100 gold")
@@ -691,12 +721,14 @@ func inside() {
 		"name": "Robin", "adventure_mode": "Constructed", "heroRace": 7, "isFemale": false, "gold": 1234, "shards": 56, "life": 20, "maxLife": 20,
 		"cards": []string{"4 Shock|FDN|[12]"}, "deckCount": 1, "selectedDeckIndex": 0, "deckName": "Burn", "deckCards": []string{"4 Shock|FDN|[12]", "40 Mountain|FDN|[280]"},
 		"worldPosX": []float32{160}, "worldPosY": []float32{16 * 180},
-	}, forgetest.World(200, forgetest.Place{Name: "Fort2", Label: "Fort of Wizards", X: 160, Y: 16 * 180}, forgetest.Place{Name: "Plains Town", Label: "Ox", X: 460, Y: 16 * 178}, forgetest.Place{Name: "White Castle", Label: "White Castle", X: 100, Y: 16 * 170})))
+	}, forgetest.World(200, forgetest.Place{Name: "Fort2", Label: "Fort of Wizards", X: 160, Y: 16 * 180}, forgetest.Place{Name: "Castle", Label: "Fort", X: 230, Y: 16 * 182}, forgetest.Place{Name: "VampireCastle", Label: "Vampires", X: 300, Y: 16 * 182}, forgetest.Place{Name: "MageTowerW1", Label: "White Tower", X: 370, Y: 16 * 182}, forgetest.Place{Name: "Monastery", Label: "Monks", X: 230, Y: 16 * 176}, forgetest.Place{Name: "LavaForge1", Label: "Forge", X: 300, Y: 16 * 176}, forgetest.Place{Name: "Graveyard", Label: "Graves", X: 370, Y: 16 * 176}, forgetest.Place{Name: "Aerie", Label: "Aerie", X: 230, Y: 16 * 170}, forgetest.Place{Name: "FortBlue1", Label: "Blue Fort", X: 300, Y: 16 * 170}, forgetest.Place{Name: "SlimeCave", Label: "Slime", X: 370, Y: 16 * 170}, forgetest.Place{Name: "Cave", Label: "Cave", X: 160, Y: 16 * 170}, forgetest.Place{Name: "Plains Town", Label: "Ox", X: 460, Y: 16 * 178}, forgetest.Place{Name: "White Castle", Label: "White Castle", X: 100, Y: 16 * 170})))
 	wait(`/1,234 gold/.test(document.querySelector('[role=status]').textContent)`)
 	js(`window.confirm=()=>true`)
 	click("Play on with this character")
 	at("/adventure", `document.querySelector('.world')`)
 	wait(`/Enter Fort of Wizards/.test(document.querySelector('.enter').textContent)`)
+	time.Sleep(500 * time.Millisecond)
+	shot("places")
 	js(`document.querySelector('.enter').click()`)
 	wait(`document.querySelector('.under .floorname')`)
 	time.Sleep(time.Second)
@@ -1476,6 +1508,8 @@ func main() {
 	switch flag.Arg(0) {
 	case "adventure":
 		adventure(where)
+	case "floors":
+		floors()
 	case "admin":
 		admin(where)
 	case "commander":

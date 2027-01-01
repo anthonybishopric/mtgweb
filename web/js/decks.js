@@ -41,7 +41,7 @@ export function curve(cards) {
  * are not here. Such a deck may be saved unfinished, and save gets the name and what is missing too. Without
  * command it is one with up to four of each card, and size is the least it has.
  */
-export async function deckEditor({ title, owned = {}, find, deck: names, save, back, tools, extra, size: want = 40, exact, command, art = {}, saveText = 'Save and close' }) {
+export async function deckEditor({ title, owned = {}, find, deck: names, save, back, tools, extra, size: want = 40, exact, command, loose, art = {}, saveText = 'Save and close' }) {
   let deck = count(names), query = '', dirty = false;
   let leads = command ? [...command.leads] : [];
   const LANDS = command ? [...BASICS, 'Wastes'] : BASICS;
@@ -174,11 +174,11 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
       } catch (e) { if (turn === asked) say(e.message); }
     }, 250);
   }
-  const more = { set: (l, c) => { deck = count(l); if (command) leads = c || []; changed(); }, store: async () => { if (dirty) await store(); }, own: o => { owned = o; sought = ''; draw(); } };
+  const more = { set: (l, c) => { deck = count(l); if (command) leads = c || []; changed(); }, store: async () => { if (dirty) await store(); }, forget: () => { dirty = false; }, own: o => { owned = o; sought = ''; draw(); } };
   function draw() {
     const total = sum(deck);
     if (find) { drawFaults(); seek(); } else sift();
-    size.textContent = find ? command || total < want ? `${total + leads.length} of ${want} cards` : `${total} cards` : exact ? `${total} of ${want} cards` : total + ' cards';
+    size.textContent = find || loose && total < want ? command || total < want ? `${total + leads.length} of ${want} cards` : `${total} cards` : exact ? `${total} of ${want} cards` : total + ' cards';
     size.className = (find && command ? total + leads.length !== want : total < want || exact && total > want) ? 'dear' : '';
     if (command) drawChief();
     bars.replaceChildren(curve(deck));
@@ -206,9 +206,11 @@ export async function deckEditor({ title, owned = {}, find, deck: names, save, b
   const page = h('div.sheet.wide.decks', null,
     h('header.bar', null, h('h1', null, title), h('div.buttons', null, ...(tools?.(more) || []),
       btn(saveText, async () => {
-        if (!find && sum(deck) < want || !find && exact && sum(deck) > want) { toast(`A deck needs ${exact ? 'exactly' : 'at least'} ${want} cards`); return; }
+        if (!loose && !find && sum(deck) < want || !find && exact && sum(deck) > want) { toast(`A deck needs ${exact ? 'exactly' : 'at least'} ${want} cards`); return; }
         if (command && !leads.length && !find) { toast('Choose a commander'); return; }
-        await store(); await back(true);
+        await store();
+        if (loose && sum(deck) < want) toast(`Saved. This deck needs ${want - sum(deck)} more card${want - sum(deck) > 1 ? 's' : ''} before you can play with it`);
+        await back(true);
       }, '.main'),
       btn('Close without saving', () => { if (!dirty || confirm('Discard your changes?')) { dirty = false; return back(false); } }, '.quiet'))),
     h('div.cols', null, h('section', null, find && h('label', null, 'Name', name), find && faults, command && chief, h('h2', null, 'In your deck, ', size), bars, left), h('section', null, spare, search, wrong, help, right)));

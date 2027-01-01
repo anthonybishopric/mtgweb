@@ -539,7 +539,7 @@ func (p *Plane) thing(f *Floor, dir string, o *tmxObject) (*Thing, string) {
 }
 
 // Site is a point of interest as Forge describes it.
-type Site struct{ Name, DisplayName, Type, Map string }
+type Site struct{ Name, DisplayName, Type, Map, Sprite string }
 
 // Sites are all points of interest, by name.
 func (p *Plane) Sites() (map[string]Site, error) {

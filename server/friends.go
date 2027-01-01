@@ -87,9 +87,14 @@ func (s *Server) seatFor(p *store.Player, name string) (seat engine.Seat, kind s
 			return seat, "", fail("start an adventure first, or choose another deck")
 		}
 		var sv adventure.Save
-		err := json.Unmarshal(p.Adventure, &sv)
+		if err := json.Unmarshal(p.Adventure, &sv); err != nil {
+			return seat, "", err
+		}
+		if err := sv.Ready(); err != nil {
+			return seat, "", userError{err}
+		}
 		seat.Deck = sv.Deck
-		return seat, kindRegular, err
+		return seat, kindRegular, nil
 	}
 	if d, ok := s.world.Starters[name]; ok {
 		seat.Deck = d

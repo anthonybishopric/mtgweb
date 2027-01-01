@@ -82,6 +82,12 @@ func (k *Kit) site(p *Place) (forge.Site, bool) {
 	return x, ok && x.Map != ""
 }
 
+// Look is the name that Forge has for the picture of a place, or "".
+func (k *Kit) Look(p *Place) string {
+	x, _ := k.site(p)
+	return x.Sprite
+}
+
 // Enter goes into the town, dungeon or castle that the player is at.
 func (s *Save) Enter(w *World, k *Kit) error {
 	if s.Duel != nil {
@@ -574,9 +580,9 @@ func (s *Save) Opponent(d *Data, w *World, k *Kit, id int) (name string, e Enemy
 	if s.Duel != nil || s.Inside == nil {
 		return "", e, me, foe, errors.New("there is nobody to fight")
 	}
-	if len(s.Deck) < minDeck {
+	if err := s.Ready(); err != nil {
 		s.Inside.Fight = 0
-		return "", e, me, foe, errors.New("your deck needs at least " + strconv.Itoa(minDeck) + " cards")
+		return "", e, me, foe, err
 	}
 	f, err := k.Floor(s.Inside.Map)
 	if err != nil {

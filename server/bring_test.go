@@ -87,6 +87,21 @@ func TestBring(t *testing.T) {
 	if s := turn(map[string]any{"pick": 1}); len(s.Deck) != 44 || len(s.Decks) != 3 || s.Decks[2].Name != "New" || len(s.Decks[2].Deck) != 41 {
 		t.Errorf("decks are %+v", s.Decks)
 	}
+	// One that is only begun is kept, and not played. Throwing it away turns to another.
+	if s := turn(map[string]any{"new": true}); s.Pick != 3 || len(s.Deck) != 0 {
+		t.Errorf("the empty deck is %v", s.Deck)
+	}
+	if s := turn(map[string]any{"deck": []string{"Shock"}}); len(s.Deck) != 1 || len(s.Roam) == 0 {
+		t.Errorf("one card is %v", s.Deck)
+	} else if c := ann.do("POST", "/api/adventure/duel", map[string]any{"roam": s.Roam[0].ID, "x": s.X, "y": s.Y}, nil); c != 422 {
+		t.Errorf("a duel with one card: %d", c)
+	}
+	if s := turn(map[string]any{"drop": 3}); s.Pick != 2 || len(s.Decks) != 3 || len(s.Deck) != 41 {
+		t.Errorf("after throwing it away: %+v", s.Decks)
+	}
+	if s := turn(map[string]any{"pick": 1}); len(s.Deck) != 44 {
+		t.Errorf("the second deck is %v", s.Deck)
+	}
 	if c := ann.do("POST", "/api/adventure/deck", map[string]any{"pick": 9}, nil); c != 422 {
 		t.Errorf("a deck that is none: %d", c)
 	}

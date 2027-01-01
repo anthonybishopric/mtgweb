@@ -409,8 +409,8 @@ func (s *Save) Join(d *Data, t *forge.Thing) error {
 	if a == nil || a.Rounds < 1 || a.Rounds > 6 {
 		return errors.New("the arena is closed")
 	}
-	if len(s.Deck) < minDeck {
-		return fmt.Errorf("your deck needs at least %d cards", minDeck)
+	if err := s.Ready(); err != nil {
+		return err
 	}
 	if s.Gold < a.EntryFee {
 		return errors.New("you cannot afford the fee")

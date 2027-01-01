@@ -1,9 +1,9 @@
 // The inside of a dungeon or castle. As on the world map, the browser moves everybody,
 // and the server decides what comes of walking into something.
 import { h, api, guard, toast, calm } from './util.js';
-import { guise, loadArt, loadTiles, image, figure, mix, spoils, DYE } from './map.js';
+import { deckButton, guise, loadArt, loadTiles, image, figure, mix, spoils, DYE } from './map.js';
+import { T, ground, over, route } from './way.js';
 
-const T = 16, C = 4; // a tile, and a step of the way that is looked for
 const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔' };
 const DIRS = ['Right', 'RightDown', 'Down', 'LeftDown', 'Left', 'LeftUp', 'Up', 'RightUp'];
 
@@ -24,7 +24,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   const name = h('div.floorname', { role: 'status' });
   root.replaceChildren(h('div.over.under', null, canvas,
     h('header.hud', null, h('span.stat.lifestat', null, 'Life ', life), h('span.stat', null, 'Gold ', gold), h('span.stat', null, 'Shards ', shards),
-      h('button', { type: 'button', onclick: () => away(() => onDeck(floor.town)) }, 'Deck'), h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'), inn,
+      deckButton(save, () => away(() => onDeck(floor.town))), h('button', { type: 'button', onclick: () => away(onItems) }, 'Items'), inn,
       h('button', { type: 'button', title: 'Go back to the world map', onclick: () => leave() }, 'Leave'), h('button', { type: 'button', onclick: () => away(onMenu) }, 'Menu')),
     mini, name, knacks, speech));
   const c = canvas.getContext('2d'), m = mini.getContext('2d');
@@ -34,16 +34,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   function build(s) {
     floor = s;
     floor.pw = s.w * T; floor.ph = s.h * T;
-    // Where the middle of somebody's feet cannot be, in steps of four units.
-    const gw = s.w * T / C, gh = s.h * T / C;
-    solid = { w: gw, h: gh, shut: new Uint8Array(gw * gh), walls: Array.from({ length: s.w * s.h }, () => []) };
-    for (const [x, y, w, ht] of (s.walls || []).map(r => r.map(v => v / 10))) {
-      for (let ty = Math.max(0, Math.floor(y / T)); ty < s.h && ty * T < y + ht; ty++) for (let tx = Math.max(0, Math.floor(x / T)); tx < s.w && tx * T < x + w; tx++) solid.walls[ty * s.w + tx].push([x, y, w, ht]);
-      for (let gy = Math.max(0, Math.floor(y / C)); gy < gh && gy * C + C / 2 - 6.4 < y + ht; gy++) {
-        if (gy * C + C / 2 <= y) continue;
-        for (let gx = Math.max(0, Math.floor((x - 5) / C)); gx < gw && gx * C + C / 2 - 5 < x + w; gx++) if (gx * C + C / 2 + 5 > x) solid.shut[gy * gw + gx] = 1;
-      }
-    }
+    solid = ground(s);
     picture = Object.assign(document.createElement('canvas'), { width: floor.pw, height: floor.ph });
     const g = picture.getContext('2d');
     small = Object.assign(document.createElement('canvas'), { width: s.w, height: s.h });
@@ -98,16 +89,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     name.replaceChildren(h('b', null, s.name || ''), ...(s.effects || []).map(t => h('span', null, t)));
   }
 
-  const over = t => t.x < hero.x + 5 && hero.x - 5 < t.x + t.w && t.y < hero.y && hero.y - 6.4 < t.y + t.h;
-
-  function wall(x, y, w, ht) {
-    if (x < 0 || y < 0 || x + w > floor.pw || y + ht > floor.ph) return true;
-    for (let ty = Math.floor(y / T); ty * T < y + ht; ty++) for (let tx = Math.floor(x / T); tx * T < x + w; tx++) {
-      if ((solid.walls[ty * floor.w + tx] || []).some(r => r[0] < x + w && x < r[0] + r[2] && r[1] < y + ht && y < r[1] + r[3])) return true;
-    }
-    return false;
-  }
-  const open = (x, y) => !wall(x - 5, y - 6.4, 10, 6.4);
+  const wall = (...a) => solid.wall(...a), open = (x, y) => solid.open(x, y);
 
   /** What the server says is on the floor. Whoever was there already keeps walking where they are. */
   function people(s) {
@@ -127,7 +109,7 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
     if (place) {
       hero.x = s.inside.x; hero.y = s.inside.y;
       // Whoever comes out of a shop stands in its door, and is not to go in again at once.
-      for (const t of things.values()) if (SIGNS[t.kind] && over(t)) touching.add(t.id);
+      for (const t of things.values()) if (SIGNS[t.kind] && over(t, hero.x, hero.y)) touching.add(t.id);
     }
     say(out.scene.talk);
   }
@@ -208,33 +190,11 @@ export async function dungeon(root, { onDuel, onWorld, onPlace, onDeck, onItems,
   /** Looks for the shortest way to a spot, or to the closest one that can be reached. */
   function find(x, y) {
     // A tap on a shop or its sign means its door, and on a thing the thing.
-    const door = [...things.values()].filter(t => t.kind !== 'enemy' && (SIGNS[t.kind] || t.kind === 'reward' || t.kind === 'entry') && x > t.x - 6 && x < t.x + t.w + 6 && y > t.y - 12 && y < t.y + t.h + 6)
+    const door = [...things.values()].filter(t => (SIGNS[t.kind] || ['reward', 'entry', 'dialog', 'portal'].includes(t.kind)) && !(t.hidden && t.kind === 'dialog') && x > t.x - 6 && x < t.x + t.w + 6 && y > t.y - 12 && y < t.y + t.h + 6)
       .sort((a, b) => Math.hypot(a.x + a.w / 2 - x, a.y + a.h / 2 - y) - Math.hypot(b.x + b.w / 2 - x, b.y + b.h / 2 - y))[0];
     aim = door?.id || 0;
-    if (door) { x = door.x + door.w / 2; y = door.y + door.h / 2; touching.delete(door.id); }
-    const { w, h: ht, shut } = solid, cell = (x, y) => Math.max(0, Math.min(ht - 1, Math.floor(y / C))) * w + Math.max(0, Math.min(w - 1, Math.floor(x / C)));
-    const to = cell(x, y), tx = to % w, ty = Math.floor(to / w), from = new Int32Array(w * ht).fill(-1);
-    let start = cell(hero.x, hero.y);
-    if (shut[start]) { // between two steps: begin at a free one beside
-      const hx = start % w, hy = Math.floor(start / w);
-      let best = 9;
-      for (let j = hy - 2; j <= hy + 2; j++) for (let i = hx - 2; i <= hx + 2; i++) { const e = Math.hypot(i - hx, j - hy); if (i >= 0 && j >= 0 && i < w && j < ht && !shut[j * w + i] && e < best) { best = e; start = j * w + i; } }
-    }
-    const list = [start];
-    from[start] = start;
-    let near = start, dist = Infinity;
-    for (let i = 0; i < list.length; i++) {
-      const at = list[i], ax = at % w, ay = Math.floor(at / w), e = door && (ax + 0.5) * C + 5 > door.x + 1 && (ax + 0.5) * C - 5 < door.x + door.w - 1 && (ay + 0.5) * C > door.y + 1 && (ay + 0.5) * C - 6.4 < door.y + door.h - 1 ? 0 : Math.hypot(ax - tx, ay - ty) + 0.1;
-      if (e < dist) { dist = e; near = at; if (!e) break; }
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-        const nx = ax + dx, ny = ay + dy, n = ny * w + nx;
-        if (nx < 0 || ny < 0 || nx >= w || ny >= ht || shut[n] || from[n] >= 0 || dx && dy && (shut[ay * w + nx] || shut[ny * w + ax])) continue;
-        from[n] = at; list.push(n);
-      }
-    }
-    const out = [];
-    for (let at = near; at !== start; at = from[at]) out.push([(at % w + 0.5) * C, (Math.floor(at / w) + 0.5) * C]);
-    way = out.reverse();
+    if (door) touching.delete(door.id);
+    way = route(solid, hero, x, y, door);
   }
 
   function update(dt, time) {

@@ -152,7 +152,11 @@ func (s *Server) handleAdventure(w http.ResponseWriter, r *http.Request, p *stor
 	for _, b := range s.world.Biomes {
 		bs = append(bs, biome{b.Name, b.Color, b.Tileset, b.Decor})
 	}
-	out := map[string]any{"save": sv, "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "map": wd.Map(), "places": wd.Places, "biomes": bs, "inn": adventure.InnPrice,
+	places := slices.Clone(wd.Places)
+	for i := range places {
+		places[i].Look = s.kit.Look(&places[i])
+	}
+	out := map[string]any{"save": sv, "size": wd.Size, "tile": adventure.Tile, "speed": adventure.Speed, "map": wd.Map(), "places": places, "biomes": bs, "inn": adventure.InnPrice,
 		"pace": sv.Pace(s.kit), "sight": sv.Sight(s.kit), "knacks": sv.Knacks(s.kit)}
 	if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 		reply(w, out, nil)
@@ -553,6 +557,8 @@ func (s *Server) doDeck(a *acting, in json.RawMessage) (any, error) {
 		Deck []string
 		Pick *int    // another deck to turn to
 		Name *string // for the one in use
+		New  bool    // turn to a new one without cards
+		Drop *int    // throw this one away
 	}
 	if json.Unmarshal(in, &m) != nil {
 		return nil, fail("bad request")
@@ -566,6 +572,12 @@ func (s *Server) doDeck(a *acting, in json.RawMessage) (any, error) {
 	}
 	if m.Pick != nil && err == nil {
 		err = a.save.PickDeck(*m.Pick)
+	}
+	if m.New && err == nil {
+		err = a.save.EmptyDeck()
+	}
+	if m.Drop != nil && err == nil {
+		err = a.save.DropDeck(*m.Drop)
 	}
 	if err != nil {
 		return nil, userError{err}

@@ -12,7 +12,7 @@ import { avatar } from './avatar.js';
 import { admin, adminDraft, adminBrew } from './admin.js';
 import { quitGame, quitLobby, quitPod, withQuit } from './quit.js';
 import { duel } from './duel.js';
-import { overworld, spoils } from './map.js';
+import { deckName, overworld, spoils } from './map.js';
 import { dungeon } from './dungeon.js';
 import { start, render, go, leave, here } from './router.js';
 
@@ -357,7 +357,7 @@ async function items({ screen }, up) {
   async function draw({ save, out }) {
     const worn = out.items.filter(a => a.worn), rest = out.items.filter(a => !a.worn);
     await fetchFaces(out.items.flatMap(a => a.cards || []));
-    const deck = save.decks?.length > 1 ? ` with ${save.decks[save.pick || 0].name}` : '';
+    const deck = save.decks?.length > 1 ? ` with ${deckName(save)}` : '';
     const show = a => thing(a,
       a.slot && (a.worn || !a.broken) && btn(a.worn ? 'Take off' : 'Put on', () => act({ do: 'wear', id: a.id }), a.worn ? '.quiet' : '.main'),
       a.broken && unless(btn(`Repair for ${a.repair} gold`, () => act({ do: 'repair', id: a.id }), '.main'), a.repair > save.gold));
@@ -378,14 +378,24 @@ const PRICE = { L: 0, C: 4, U: 13, R: 46, M: 106 };
 async function deckScreen({ screen }, up, selling) {
   let { save } = await api('adventure');
   screen(await deckEditor({
-    title: save.decks ? save.decks[save.pick || 0].name : 'Deck', owned: save.cards, deck: save.deck, back: () => leave(up),
+    title: deckName(save), owned: save.cards, deck: save.deck, back: () => leave(up),
+    loose: true,
     tools: ed => {
-      const decks = save.decks || [{ name: 'First deck' }], at = save.pick || 0;
+      const decks = save.decks || [{ name: 'First deck' }], at = save.pick || 0, full = decks.length >= 20;
       const turn = async body => { await ed.store(); await api('adventure/deck', body); await render(); };
-      const sel = h('select', { 'aria-label': 'Deck in use', onchange: guard(async () => {
+      const sel = decks.length > 1 && h('select', { 'aria-label': 'Deck in use', title: 'The deck you play with', onchange: guard(async () => {
         try { await turn({ pick: +sel.value }); } catch (e) { sel.value = at; throw e; }
-      }) }, ...decks.map((d, i) => h('option', { value: i, selected: i === at }, d.name)), ...(decks.length < 20 ? [h('option', { value: decks.length }, 'New deck (a copy)')] : []));
-      return [sel, btn('Rename', async () => { const name = prompt('Name of the deck', decks[at].name); if (name?.trim()) await turn({ name }); }, '.quiet')];
+      }) }, ...decks.map((d, i) => h('option', { value: i, selected: i === at }, d.name)));
+      const fresh = () => {
+        if (full) { toast('You have 20 decks. Delete one first.'); return; }
+        const d = dialog(h('h2', null, 'New deck'), h('p', null, 'All decks share your cards. You play with the deck that you picked last.'),
+          h('div.buttons', null, btn('Start empty', () => { d.close(); return turn({ new: true }); }, '.main'), btn(`Copy ${decks[at].name}`, () => { d.close(); return turn({ pick: decks.length }); }), btn('Cancel', () => d.close(), '.quiet')));
+      };
+      return [sel, btn('New deck', fresh), btn('Rename', async () => { const name = prompt('Name of the deck', decks[at].name); if (name?.trim()) await turn({ name }); }, '.quiet'),
+        decks.length > 1 && btn('Delete', async () => {
+          if (!confirm(`Delete the deck ${decks[at].name}? You keep its cards.`)) return;
+          ed.forget(); await api('adventure/deck', { drop: at }); await render();
+        }, '.quiet')].filter(Boolean);
     },
     save: async deck => { save = (await api('adventure/deck', { deck })).save; },
     extra: selling && ((n, ed) => btn(`Sell ${PRICE[face(n).rarity]}`, async () => {
