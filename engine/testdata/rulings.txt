@@ -16986,3 +16986,73 @@ Sonic Burst; me hand Sonic Burst + Forest; do Sonic > Bob; foe life 16; me grave
 Sonic Burst; me hand Sonic Burst; cannot Sonic
 Infectious Bloodlust; me field Hill Giant; me lib Infectious Bloodlust; me hand Infectious Bloodlust + Murder; do Infectious > Hill; Hill Giant is 5/4; do Murder > Hill ~ Yes ~ Infectious; me hand Infectious Bloodlust
 Ruinous Minotaur; me field Ruinous Minotaur + Forest; attack; foe life 15; me grave Forest
+Grounded; foe field Serra Angel; do > Serra; Serra Angel lacks Flying
+Lava Storm; me field Hill Giant; do; Hill Giant damage 0
+Stabbing Pain; foe field Hill Giant; do > Hill; Hill Giant is 2/2; Hill Giant tapped
+Sealed Fate; foe lib Shock + Forest + Hill Giant; do > 3 > Bob ~ Forest; foe exile Forest; foe lib 17
+Goblin Fire Fiend; foe field Grizzly Bears; me field Goblin Fire Fiend; do {R}; Goblin Fire Fiend is 2/1; attack; foe life 20; foe grave Grizzly Bears
+Deadshot; foe field Hill Giant + Craw Wurm; do > Craw > Hill; Craw Wurm tapped; foe grave Hill Giant
+Ainok Tracker; do (face down; Ainok Tracker is 2/2; do Turn; Ainok Tracker is 3/3; Ainok Tracker has First Strike
+Havengul Skaab; me field Havengul Skaab + Hill Giant; attack; me hand Hill Giant; foe life 16
+Thelon's Chant; me field Thelon's Chant; foe hand Swamp; to foe main; foe do Swamp; foe life 17; to main; me grave Thelon's Chant
+Thelon's Chant; me field Thelon's Chant + Hill Giant; me hand Swamp; do Swamp ~ Yes; me life 20; Hill Giant is 2/2
+Sylvan Hierophant; me field Sylvan Hierophant; me grave Hill Giant; me hand Murder; do Murder > Sylvan ~ Hill; me exile Sylvan Hierophant; me hand Hill Giant
+Bazaar Krovod; me field Bazaar Krovod + Hill Giant; attack; Hill Giant is 3/5; Hill Giant untapped; foe life 15
+Red Alert!; me field Hill Giant; do; Hill Giant is 5/3
+Infernal Harvest; me field Swamp*3; foe field Hill Giant + Grizzly Bears; do > 3 > Hill ~ Swamp ~ Swamp ~ Swamp; foe grave Hill Giant; me hand Swamp 3
+Diregraf Escort; me field Hill Giant; do ~ Yes ~ Hill; me hand 0; Hill Giant is 3/3
+Ogre Geargrabber; me field Ogre Geargrabber; foe field Bonesplitter; attack; foe life 14; to foe main; foe field Bonesplitter; Ogre Geargrabber is 4/4
+Nyx Infusion; me field Gnarled Scarhide; foe field Craw Wurm; me hand Nyx Infusion*2; do Nyx > Gnarled; Gnarled Scarhide is 4/3; do Nyx > Craw; Craw Wurm is 4/2
+Stone Giant; me field Stone Giant + Grizzly Bears + Siege Mastodon; cannot {T} > Siege; do {T} > Grizzly; Grizzly Bears has Flying; to end; me grave Grizzly Bears
+Foul Imp; do; me life 18
+Fold into Aether; foe hand Shock + Craw Wurm; to foe upkeep; to foe main; rich; foe push Shock > Ann; wait; do Fold > Shock ~ Craw ~ Yes; me life 20; foe field Craw Wurm
+Preferred Selection; me field Preferred Selection; me lib Forest + Shock; to foe main; to main ~ No ~ Shock; me field Preferred Selection; me hand Forest
+Preferred Selection; me field Preferred Selection + Forest*4; me lib Hill Giant + Forest + Shock; to foe main; to main ~ Yes ~ Shock; me grave Preferred Selection; me hand Shock
+Auriok Siege Sled; me field Auriok Siege Sled; foe field Ornithopter; do blocks > Ornithopter; attack; foe life 20; foe grave Ornithopter
+Auriok Siege Sled; me field Auriok Siege Sled; foe field Ornithopter; do can't > Ornithopter; clash; foe life 17
+Hunting Kavu; me field Hunting Kavu; foe field Hill Giant; cannot {1}{R} > Hill
+Slingbow Trap; foe field Serra Angel; cannot Slingbow > Serra
+Searing Spear Askari; me field Searing Spear Askari; foe field Hill Giant; do {1}{R}; Searing Spear Askari has Menace; attack; foe life 18
+Canopy Crawler; me hand Canopy Crawler + Ravenous Baloth; me field Hill Giant; do Canopy ~ Ravenous; Canopy Crawler is 3/3; to foe main; to main; do {T} > Hill; Hill Giant is 4/4
+Descendant of Masumaro; me field Descendant of Masumaro; me hand Shock*3; foe hand Shock; to foe main; to main; Descendant of Masumaro is 2/2
+Press the Advantage; me field Hill Giant + Grizzly Bears; do > Hill & Grizzly; Hill Giant is 5/5; Grizzly Bears is 4/4; Grizzly Bears has Trample
+Perish the Thought; foe hand Shock + Forest; do > Bob ~ Shock; foe hand 1; foe lib 16
+Wellgabber Apothecary; me field Wellgabber Apothecary + Merfolk Looter; me hand Shock*2; cannot {1}{W} > Merfolk; do Merfolk Looter: ~ Shock; do {1}{W} > Merfolk; do Shock > Merfolk; me field Merfolk Looter
+Battleflight Eagle; me field Hill Giant; do ~ Hill; Hill Giant is 5/5; Hill Giant has Flying
+Guardian of the Great Conduit; me field Guardian of the Great Conduit; Guardian of the Great Conduit is 2/4
+Guardian of the Great Conduit; me field Guardian of the Great Conduit + Nissa, Worldwaker; Guardian of the Great Conduit is 4/4; Guardian of the Great Conduit has Vigilance
+Erratic Mutation; foe field Siege Mastodon; me lib Hill Giant + Forest; do > Siege; Siege Mastodon is 7/1; me lib 17
+Flash Conscription; foe field Hill Giant; do > Hill; attack; foe life 17; me life 23; to foe main; foe field Hill Giant
+Flash Conscription; poor; me field Mountain*6; foe field Hill Giant; do > Hill; attack; foe life 17; me life 20
+Hornet Harasser; me field Hornet Harasser; foe field Grizzly Bears; me hand Murder; do Murder > Hornet ~ Grizzly; foe grave Grizzly Bears
+Prison Barricade; do > Yes; Prison Barricade is 2/4; to foe main; to main; attack; foe life 18
+Prison Barricade; do > No; Prison Barricade is 1/3; to foe main; to main; attack; foe life 20
+Sea Drake; me field Forest + Island; do; me hand 2
+Sea Drake; me field Forest; do; me field Forest; me field Sea Drake
+Marsh Crocodile; me field Merfolk Looter; me hand Marsh Crocodile + Shock; foe hand Shock; do Marsh ~ Merfolk ~ Shock; me grave Shock; foe grave Shock; me hand Merfolk Looter
+Giant Albatross; me field Giant Albatross; foe field Prodigal Sorcerer; to foe main; foe push Prodigal Sorcerer: > Albatross; wait; rich; to foe main2 ~ No ~ Yes; me grave Giant Albatross
+Giant Slug; me field Giant Slug; foe field Forest + Hill Giant; do {5}; to foe main; to main ~ Forest; attack; foe life 19
+Gossamer Phantasm; me field Gossamer Phantasm; me hand Burst of Strength; do Burst > Gossamer; me grave Gossamer Phantasm
+Pinion Feast; me field Hill Giant; foe field Serra Angel; cannot Pinion > Hill; do > Serra; foe grave Serra Angel; Hill Giant is 5/5
+Hired Torturer; me field Hired Torturer; foe hand Shock; do {3}{B} > Bob; foe life 18; foe hand Shock
+Glint Hawk Idol; me field Glint Hawk Idol; me hand Ornithopter; do Ornithopter ~ Yes; Glint Hawk Idol is 2/2; Glint Hawk Idol has Flying; attack; foe life 18
+Glint Hawk Idol; me field Glint Hawk Idol; do {W}; Glint Hawk Idol is Bird; to foe main; Glint Hawk Idol lacks Flying
+Lagonna-Band Elder; do; me life 20
+Lagonna-Band Elder; me field Glorious Anthem; do; me life 23
+La'An Noonien-Singh, Security; me field La'An Noonien-Singh, Security + Craw Wurm; foe field Hill Giant; attack ~ Hill; foe life 10
+Soul Rend; foe field Hill Giant + Serra Angel; me hand Soul Rend*2; do Soul > Hill; foe field Hill Giant; do Soul > Serra; foe grave Serra Angel; to foe main; me hand 2
+Harbor Bandit; me field Harbor Bandit + Island; foe field Hill Giant; Harbor Bandit is 3/3; do {1}{U}; clash; foe life 17
+Sample Collector; me field Sample Collector; me grave Hill Giant; attack ~ Yes ~ Hill ~ Sample; Sample Collector is 3/4; me exile Hill Giant
+Repentant Vampire; me field Repentant Vampire; me grave Forest*7; foe field Walking Corpse + Hill Giant; Repentant Vampire is white; cannot {T} > Hill; do {T} > Walking; foe grave Walking Corpse
+Repentant Vampire; me field Repentant Vampire; foe field Birds of Paradise; clash; Repentant Vampire is 4/4; Repentant Vampire is black
+Dahar Master; me field Ornithopter + Forest; do ~ Yes ~ Ornithopter ~ Bob; foe life 18; me grave Ornithopter
+Shattered Ego; foe field Hill Giant; do > Hill; Hill Giant is 0/3; do {3}{U}; foe lib 16; me grave Shattered Ego; to foe main; foe hand Hill Giant 0; to main; to foe main; to main; to foe main; foe hand Hill Giant
+Chrome Replicator; me field Ornithopter*2; do; me tokens 1
+Chrome Replicator; me field Ornithopter + Forest*2; do; me tokens 0
+Merfolk Assassin; me field Merfolk Assassin; foe field Hill Giant + Segovian Leviathan; cannot {T} > Hill; do {T} > Segovian; foe grave Segovian Leviathan
+Mount Velus Manticore; me field Mount Velus Manticore; me hand Ornithopter; to combat ~ Yes ~ Ornithopter ~ Bob; foe life 18; me grave Ornithopter
+Shrike Harpy; foe field Hill Giant; do ~ No; foe grave Hill Giant; Shrike Harpy is 2/2
+Shrike Harpy; foe field Hill Giant; do ~ Yes; foe field Hill Giant; Shrike Harpy is 4/4
+Harvester Troll; me field Forest; do ~ Yes ~ Forest; Harvester Troll is 4/5; me grave Forest
+Rhystic Shield; me field Hill Giant; do ~ No; Hill Giant is 3/6
+Rhystic Shield; me field Hill Giant; do ~ Yes; Hill Giant is 3/4
