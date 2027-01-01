@@ -2418,10 +2418,10 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		g.link(src, n)
 	}
 	e.N = n
-	g.fire(e)
-	if excess > 0 {
+	if excess > 0 { // first, as what asks for it may look at the damage
 		g.trigger(Event{Mode: "ExcessDamage", Card: &src, Source: &src, Target: &to, N: excess, Combat: combat, Player: e.Player})
 	}
+	g.fire(e)
 	if src.K == "c" && src.I < len(g.S.Cards) {
 		g.S.Cards[src.I].Did |= DidDamage
 	}

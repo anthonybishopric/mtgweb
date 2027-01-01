@@ -14583,3 +14583,91 @@ Teferi, Who Slows the Sunset; me field Teferi, Who Slows the Sunset; foe field H
 Teferi, Who Slows the Sunset; me field Teferi, Who Slows the Sunset; me lib Shock + Murder + Forest; do −2 ~ Murder; me hand Murder; me hand 1
 Tempt with Mayhem; me hand Tempt with Mayhem + Shock; push Shock > Bob; do Tempt > Shock ~ No; foe life 16
 Teyo, Geometric Tactician; do; me tokens 1; Wall Token is 0/4; do +1 > Bob; me hand 1; foe hand 1
+Afflicted Deserter; me field Afflicted Deserter; foe field Sol Ring; to foe main ~ Yes ~ Sol; Afflicted Deserter is 5/4; foe grave Sol Ring; foe life 17
+Breakneck Rider; me field Breakneck Rider; to foe main; to main; attack; foe life 15
+Convicted Killer; me field Convicted Killer; to foe main; Convicted Killer is 4/4
+Daybreak Ranger; me field Daybreak Ranger; foe field Hill Giant; to foe main; to main; rich; do {R} > Hill; foe grave Hill Giant; Daybreak Ranger damage 3
+Duskwatch Recruiter; me field Duskwatch Recruiter; to foe main; Duskwatch Recruiter is 3/3
+Gatstaf Arsonists; me field Gatstaf Arsonists; to foe main; Gatstaf Arsonists is 6/5; Gatstaf Arsonists has Menace
+Gatstaf Shepherd; me field Gatstaf Shepherd; to foe main; Gatstaf Shepherd is 3/3; Gatstaf Shepherd has Intimidate
+Geier Reach Bandit; me field Geier Reach Bandit; me hand Village Messenger; to foe main; to main; rich; do Village ~ Yes; Village Messenger is 2/2
+Grizzled Outcasts; me field Grizzled Outcasts; to foe main; Grizzled Outcasts is 7/7
+Hanweir Watchkeep; me field Hanweir Watchkeep; to foe main; Hanweir Watchkeep is 5/5
+Hermit of the Natterknolls; me field Hermit of the Natterknolls; to foe main; Hermit of the Natterknolls is 3/5
+Hinterland Hermit; me field Hinterland Hermit; to foe main; Hinterland Hermit is 3/2
+Hinterland Logger; me field Hinterland Logger; to foe main; Hinterland Logger is 4/2; Hinterland Logger has Trample
+Huntmaster of the Fells; me field Huntmaster of the Fells; foe field Bear Cub; to foe main ~ Bob ~ Bear; foe life 18; foe grave Bear Cub; Huntmaster of the Fells has Trample
+Instigator Gang; me field Instigator Gang; to foe main; to main; attack; foe life 12
+Kessig Forgemaster; me field Kessig Forgemaster; foe field Serra Angel; to foe main; to main; clash; foe grave Serra Angel
+Kruin Outlaw; me field Kruin Outlaw; to foe main; Kruin Outlaw is 3/3; Kruin Outlaw has Menace; Kruin Outlaw has Double Strike
+Lambholt Elder; me field Lambholt Elder; to foe main; to main; me hand 1; attack; foe life 16; me hand 2
+Lambholt Pacifist; me field Lambholt Pacifist; to foe main; Lambholt Pacifist is 4/4
+Kitsune Mystic; me field Kitsune Mystic
+Break Expectations; foe hand Forest + Hill Giant; do > Bob ~ Hill; foe exile Hill Giant; foe hand 2
+Candela, Aegis of Adagia; me field Bear Cub; do ~ Bear; me hand Bear Cub; do Bear Cub; Bear Cub is 3/3
+Chaos Dragon; me field Chaos Dragon; to combat; me field Chaos Dragon
+Clown Car; do > 4; me field Clown Car
+Cunning Azurescale; me lib Forest*3; do ~ and; me hand 2; Cunning Azurescale is 5/5
+Cunning Azurescale; me lib Forest*3 + Shock*3; do ~ Nonland; me hand 2; cannot Forest
+Forger's Foundry; poor; me field Forger's Foundry + Mountain; me hand Shock; do Forger's; me pool U
+Forger's Foundry; poor; me field Forger's Foundry; me hand Opt; do Opt ~ Yes; me exile Opt
+Frodo, Adventurous Hobbit; me field Frodo, Adventurous Hobbit; me hand Healing Salve; do Healing > gain > Ann; attack; me life 23; foe life 19
+Ian Malcolm, Chaotician; me field Ian Malcolm, Chaotician; me hand Divination; me lib Shock + Forest*2; do Divination; me exile Shock; cannot Shock
+Pixie Guide; me field Pixie Guide + Luck Bobblehead; do Roll; Luck Bobblehead tapped
+Tezzeret, Betrayer of Flesh; me field Tezzeret, Betrayer of Flesh + Sol Ring; do −2 > Sol; Sol Ring is 4/4
+Tezzeret, Betrayer of Flesh; me field Tezzeret, Betrayer of Flesh; me lib Shock + Murder; do +1 ~ Shock ~ Murder; me hand 0; me grave Shock
+Tezzeret, Betrayer of Flesh; me field Tezzeret, Betrayer of Flesh; me lib Shock + Sol Ring; do +1 ~ Sol; me hand 1; me grave Sol Ring
+Thassa's Intervention; me lib Forest + Murder + Shock; do > 3 > Look ~ Murder ~ Shock; me hand 2
+Thassa's Intervention; me hand Shock + Thassa's Intervention; push Shock > Bob; do Thassa > 2 > Counter > Shock ~ No; foe life 20
+The Millennium Calendar; me field The Millennium Calendar + Forest*2; do Forest; to foe main; to main; The Millennium Calendar counters TIME 1; do {2}; The Millennium Calendar counters TIME 2
+Thornscape Battlemage; foe field Sol Ring; do > Yes > Yes ~ Bob ~ Sol; foe life 18; foe grave Sol Ring
+Three Dog, Galaxy News DJ; me field Three Dog, Galaxy News DJ + Hill Giant; me hand Holy Strength; do Holy > Three; attack ~ Yes ~ Holy; me grave Holy Strength; me field Holy Strength; Hill Giant is 4/5
+Thunderscape Battlemage; foe field Pacifism; foe hand Shock*3; do > Yes > Yes ~ Bob ~ Pacifism; foe hand 1
+Timestream Navigator; me field Timestream Navigator + Forest*8; cannot {2}
+Tivit, Seller of Secrets; do ~ evidence; me tokens 3; me field Clue Token 3
+Tivit, Seller of Secrets; do ~ Bribery; me field Treasure Token 3
+Tom Bombadil; me field Tom Bombadil; Tom Bombadil lacks Hexproof
+Tomb of Urami; poor; me field Tomb of Urami; do Tomb; me life 19; me pool B
+Tomb of Urami; me field Tomb of Urami + Forest*2; do {2}; me tokens 1; me grave Forest 2; Urami is 5/5
+Toothy and Zndrsplt; me field Toothy and Zndrsplt; me hand Giant Growth + Murder; to combat; me field Toothy and Zndrsplt
+Tormented Pariah; me field Tormented Pariah; to foe main; Tormented Pariah is 6/4
+Torture Chamber; me field Torture Chamber + Hill Giant; to foe main; to main; Torture Chamber counters PAIN 1; to end; pass; me life 19; to foe main; to main; Torture Chamber counters PAIN 2; rich; do {1} > Hill; Hill Giant damage 2; Torture Chamber counters PAIN 0
+Trinisphere; poor; me field Trinisphere + Mountain*2; me hand Shock; cannot Shock
+Trinisphere; poor; me field Trinisphere + Mountain*3; me hand Shock; do Shock > Bob; foe life 18; Mountain tapped
+True-Name Nemesis; foe field Hill Giant; foe hand Murder; do ~ Bob; True-Name Nemesis is 3/1; attack; foe life 20
+Ulalek, Fused Atrocity; me field Ulalek, Fused Atrocity; me hand Thought-Knot Seer; do Thought-Knot ~ Yes; me field Thought-Knot Seer 2
+Ulrich of the Krallenhorde; me field Hill Giant; do ~ Hill; Hill Giant is 7/7
+Ulrich of the Krallenhorde; me field Ulrich of the Krallenhorde; foe field Hill Giant; to foe main ~ Yes ~ Hill; foe grave Hill Giant; Ulrich of the Krallenhorde is 6/6
+Ulvenwald Mystics; me field Ulvenwald Mystics; to foe main; Ulvenwald Mystics is 5/5
+Undying Flames; me lib Hill Giant + Forest; do ~ Bob; foe life 16; me exile Forest; me exile Hill Giant
+Veiled Crocodile; me field Veiled Crocodile; me hand Shock; foe hand Forest; do Shock > Bob; Veiled Crocodile is 4/4
+Viashino Bey; me field Viashino Bey + Hill Giant; attack; foe life 13
+Village Ironsmith; me field Village Ironsmith; to foe main; Village Ironsmith is 3/1; Village Ironsmith has First Strike
+Village Messenger; me field Village Messenger; to foe main; Village Messenger is 2/2; Village Messenger has Menace
+Villagers of Estwald; me field Villagers of Estwald; to foe main; Villagers of Estwald is 4/6
+Virulent Sliver; me field Virulent Sliver*10; attack; me won
+Vish Kal, Blood Arbiter; me field Vish Kal, Blood Arbiter + Hill Giant; foe field Serra Angel; do Sacrifice > Hill; Vish Kal, Blood Arbiter is 8/8; do Remove > Serra; Serra Angel is 1/1; Vish Kal, Blood Arbiter is 5/5
+Visions of Dominance; me field Hill Giant; do > Hill; Hill Giant is 5/5; Hill Giant counters P1P1 2
+Visions of Dominance; poor; me commander Colossal Dreadmaw; me field Hill Giant + Forest*6; me grave Visions of Dominance; me hand Forest; do Visions > Hill; Hill Giant counters P1P1 2; me exile Visions of Dominance
+Visions of Dread; foe grave Hill Giant; do > Bob; me field Hill Giant
+Visions of Duplicity; foe field Hill Giant + Serra Angel; me field Bear Cub; cannot Visions > Bear; do Visions > Hill & Serra; foe field Hill Giant; foe field Serra Angel
+Visions of Glory; me field Hill Giant + Bear Cub; do; me tokens 2
+Visions of Ruin; foe field Sol Ring; do; foe grave Sol Ring; me field Treasure Token
+Voracious Dragon; me field Goblin Taskmaster + Hill Giant; do ~ Goblin ~ Bob; Voracious Dragon is 5/5; foe life 18
+War Tax; me field War Tax + Hill Giant; do {X} > 2; attack; foe life 17
+War's Toll; poor; me field War's Toll; foe field Mountain*3; foe hand Shock; foe do Shock > Ann; me life 18; Mountain tapped
+Wastescape Battlemage; foe field Sol Ring + Hill Giant; do > Yes > Yes ~ Sol ~ Hill; foe exile Sol Ring; foe hand Hill Giant
+Whipgrass Entangler; me field Whipgrass Entangler + Hill Giant; do {1}{W} > Hill; attack; foe life 16
+Whipkeeper; me field Whipkeeper; foe field Hill Giant; me hand Shock; do Shock > Hill; do {T} > Hill; foe grave Hill Giant
+Wolfbitten Captive; me field Wolfbitten Captive; do {1}{G}; Wolfbitten Captive is 3/3; cannot {1}{G}; to foe main; Wolfbitten Captive is 2/2; to main; rich; do {3}{G}; Wolfbitten Captive is 6/6
+Wyll, Blade of Frontiers; me field Wyll, Blade of Frontiers + Luck Bobblehead; do Roll; Wyll, Blade of Frontiers counters P1P1 1
+Yasharn, Implacable Earth; me lib Forest + Plains; do ~ Forest ~ Plains; me hand Forest; me hand Plains
+Yasharn, Implacable Earth; me field Yasharn, Implacable Earth + Vish Kal, Blood Arbiter + Hill Giant + Evolving Wilds; cannot Sacrifice a; can Evolving
+Zangief, the Red Cyclone; me field Zangief, the Red Cyclone; foe field Bear Cub + Sol Ring; clash ~ Sol; foe grave Bear Cub; foe grave Sol Ring; me field Zangief, the Red Cyclone
+Maarika, Brutal Gladiator; me field Maarika, Brutal Gladiator; foe field Bear Cub + Sol Ring; clash ~ Sol; foe grave Sol Ring; me field Maarika, Brutal Gladiator
+Zndrsplt, Eye of Wisdom; me field Zndrsplt, Eye of Wisdom; to combat; me field Zndrsplt, Eye of Wisdom
+Zndrsplt, Eye of Wisdom; me lib Okaun, Eye of Chaos + Forest; do ~ Ann ~ Yes ~ Okaun; me hand Okaun, Eye of Chaos
+Zuko, Firebending Master; me field Zuko, Firebending Master; me hand Shock; to combat; do Shock > Bob; foe life 18
+Zurgo, Thunder's Decree; me field Zurgo, Thunder's Decree; attack; foe life 16; me tokens 2; to foe main; me tokens 2
+Timestream Navigator; me field Timestream Navigator + Forest*10; do {2}; to foe main; me hand 1; foe hand 0
+War Cadence; me field War Cadence + Hill Giant; foe field Serra Angel; do {X} > 3; clash; foe life 20; me field War Cadence
