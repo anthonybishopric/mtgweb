@@ -2624,7 +2624,7 @@ func (g *Game) addMana(p int, src Ref, a *Ability, n int) {
 
 // transform turns a double-faced or flip permanent over.
 func (g *Game) transform(id int) bool {
-	if g.restricted("CantTransform", id) || !g.replace(&Event{Mode: "Transform", Card: refp(g.ref(id)), Player: g.S.Cards[id].Ctrl}) {
+	if g.restricted("CantTransform", id) {
 		return false
 	}
 	return g.turnOver(id)
@@ -2649,6 +2649,10 @@ func (g *Game) turnOver(id int) bool {
 		c.Side = 1 - c.Side
 	}
 	g.touch()
+	if d.turns() { // "as this transforms into" is on the face that it has now
+		g.replace(&Event{Mode: "Transform", Card: refp(g.ref(id)), Player: c.Ctrl})
+		c = &g.S.Cards[id]
+	}
 	if l := g.def(id).Loyalty; l != "" && c.Counters["LOYALTY"] == 0 {
 		g.addCounters(id, "LOYALTY", g.amount(&rctx{src: g.ref(id), you: c.Ctrl}, l))
 	}
