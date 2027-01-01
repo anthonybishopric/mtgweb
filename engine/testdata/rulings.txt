@@ -10907,3 +10907,98 @@ Orah, Skyclave Hierophant; me field Orah, Skyclave Hierophant; me hand Murder; m
 Dragon's Claw; me field Dragon's Claw; me hand Shock; do Shock > Bob ~ Yes; me life 21
 Naga Vitalist; poor; me field Naga Vitalist + Mountain; me hand Goblin Piker; do Goblin; me field Goblin Piker
 Transmutation Font; me field Transmutation Font; do Create ~ Blood; to foe main; to main; do Create ~ Clue; to foe main; to main; rich; cannot {3}; do Create ~ Food; to foe main; to main; rich; do {3} ~ Blood ~ Clue ~ Food ~ Darksteel; me tokens 0; me field Darksteel Relic
+Jaya, Venerated Firemage; me field Jaya, Venerated Firemage; me hand Shock; do Shock > Bob; foe life 17; do [−2] > Bob; foe life 15
+Stitcher Geralf; me field Stitcher Geralf; me lib Hill Giant + Shock; foe lib Serra Angel; do {2}{U} ~ Hill ~ Serra; me tokens 1; me exile Hill Giant; foe exile Serra Angel; Zombie Token is 7/7
+Gandalf, Party Guest; me field Gandalf, Party Guest; me hand Shock + Lava Axe; to combat ~ Shock ~ Bob; foe life 18; me hand 1
+Gideon, Champion of Justice; me field Gideon, Champion of Justice; foe field Hill Giant*3; do [+1] > Bob; Gideon, Champion of Justice counters LOYALTY 8
+Gideon, Champion of Justice; me field Gideon, Champion of Justice; do [0]; Gideon, Champion of Justice is 4/4; Gideon, Champion of Justice has Indestructible; attack; foe life 16
+Fires of Mount Doom; foe field Hill Giant; do ~ Hill; Hill Giant damage 2
+Fires of Mount Doom; me field Fires of Mount Doom; me lib Shock; do {2}{R}; do Shock > Bob; foe life 16; me life 18
+Emancipation Angel; me field Forest; do ~ Forest; me hand Forest
+Stasis Field; foe field Serra Angel; do > Serra; Serra Angel is 0/2; Serra Angel has Defender; Serra Angel lacks Flying
+Cleansing Meditation; me field High Noon; foe field High Noon; do; me grave High Noon; foe grave High Noon
+Cleansing Meditation; me grave Forest*7; me field High Noon; foe field High Noon; do; me field High Noon; foe grave High Noon
+Mirkwood Trapper; me field Mirkwood Trapper; foe field Craw Wurm; to foe main; attack ~ Craw; me life 16
+Mirkwood Trapper; me field Mirkwood Trapper + Hill Giant; foe field Mirkwood Trapper; attack ~ Hill ~ Hill; foe life 16
+Intrude on the Mind; me lib Shock*5; do ~ Shock ~ Shock; me tokens 1
+Runebound Wolf; me field Runebound Wolf*2; do {3}{R} > Bob; foe life 18
+Nightshade Assassin; me hand Nightshade Assassin + Murder*2; foe field Hill Giant; do Nightshade ~ 2 ~ Hill ~ Murder ~ Murder ~ Yes; Hill Giant is 1/1
+Shatter; foe field Bonesplitter; do > Bonesplitter; foe grave Bonesplitter
+Teleportal; me field Hill Giant*2; foe field Soul Warden*2; do (overload; attack; foe life 12
+Teleportal; me field Hill Giant*2; foe field Soul Warden; do > Hill; attack; foe life 13
+Chandra, Novice Pyromancer; me field Chandra, Novice Pyromancer + Air Elemental; do [+1]; Air Elemental is 6/4
+Chandra, Novice Pyromancer; me field Chandra, Novice Pyromancer; do [−2] > Bob; foe life 18
+Fiendslayer Paladin; foe field Fiendslayer Paladin; me hand Shock + Unsummon; cannot Shock > Fiendslayer; do Unsummon > Fiendslayer; foe hand Fiendslayer Paladin
+Archmage's Newt; me field Archmage's Newt; me grave Shock; attack ~ Shock; foe life 18; do Shock > Bob; foe life 16; me exile Shock
+Aven Gagglemaster; me field Serra Angel; do; me life 24
+Rinoa, Angel Wing; me field Rinoa, Angel Wing + Serra Angel; to combat; Serra Angel is 5/5; Rinoa, Angel Wing is 2/4
+Stensia Bloodhall; me field Stensia Bloodhall; do {3}{B}{R} > Bob; foe life 18
+Toxicrene; poor; me field Toxicrene + Forest; me hand Shock; do Shock > Bob; foe life 18
+Marang River Prowler; me grave Marang River Prowler; cannot Marang
+Marang River Prowler; me grave Marang River Prowler; me field Grizzly Bears; do Marang; me field Marang River Prowler
+Dal R'El, Augment Orphan; poor; me field Dal R'El, Augment Orphan; me hand Forest; do Forest ~ R; me pool R
+Dal R'El, Augment Orphan; me field Dal R'El, Augment Orphan + Forest; do {3} ~ Forest; me hand 1; me grave Forest
+Acorn Catapult; me field Acorn Catapult; do {1} > Bob; foe life 19; foe tokens 1
+Ambitious Augmenter; me field Ambitious Augmenter; me hand Divination + Murder; do Divination; Ambitious Augmenter is 2/2; do Murder > Ambitious; me tokens 1; Fractal Token is 2/2
+Goblin Wizardry; me hand Goblin Wizardry + Shock; do Goblin; me tokens 2; do Shock > Bob; Goblin Wizard Token is 2/2
+Briber's Purse; foe field Hill Giant; do > 2; Briber's Purse counters GEM 2; to foe main; rich; wait; do {1} > Hill; attack; me life 20
+Fireflux Squad; me field Fireflux Squad + Soul Warden; me lib Serra Angel + Shock; attack ~ Yes ~ Soul; me exile Soul Warden; me field Serra Angel; foe life 12
+Protean Raider; me field Hill Giant; foe field Serra Angel; attack; do Protean ~ Yes ~ Serra; Protean Raider is 4/4
+Protean Raider; foe field Serra Angel; do; Protean Raider is 2/2
+Canyon Crab; me field Canyon Crab; do {1}{U}; Canyon Crab is 2/3; to end; me hand 0; me grave Darksteel Relic
+Canyon Crab; me field Canyon Crab; me hand Shock; do Shock > Bob; to end; me grave Shock; me hand 0
+Chandra, the Firebrand; me field Chandra, the Firebrand; me hand Shock; do [−2]; do Shock > Bob ~ Yes ~ Bob; foe life 16
+Chandra, the Firebrand; me field Chandra, the Firebrand; do [+1] > Bob; foe life 19
+Zhalfirin Shapecraft; me field Soul Warden; do > Soul; Soul Warden is 4/3; me hand 1
+Scythe of the Wretched; me field Scythe of the Wretched + Prodigal Sorcerer; foe field Soul Warden; do Equip > Prodigal; Prodigal Sorcerer is 3/3; do Prodigal > Soul; me field Soul Warden; Soul Warden is 3/3
+Arbiter of Knollridge; me hand Arbiter of Knollridge + Shock; do Shock > Ann; do Arbiter; me life 20
+Duel for Dominance; me field Hill Giant + Soul Warden + Grizzly Bears; foe field Craw Wurm; do > Hill > Craw; foe grave Craw Wurm
+Duel for Dominance; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; Craw Wurm damage 3
+Aerial Assault; me field Serra Angel; foe field Hill Giant; me hand Aerial Assault + Downpour; cannot Aerial; do Downpour > Hill; do Aerial > Hill; foe grave Hill Giant; me life 21
+No One Left Behind; poor; me field Swamp*2; me grave Grizzly Bears + Craw Wurm; do > Grizzly; me field Grizzly Bears
+Mind Spiral; foe field Hill Giant; do > Yes > Ann > Hill; me hand 3; foe tokens 1; Hill Giant counters STUN 1
+Gleam of Battle; me field Gleam of Battle + Hill Giant; attack; foe life 16; Hill Giant is 4/4
+Metamorphic Blast; foe field Serra Angel; do > target creature & draws > Serra > Ann; Serra Angel is 0/1; Serra Angel has Flying; Serra Angel is Rabbit; me hand 2
+Go for Blood; me field Hill Giant; foe field Craw Wurm; do > Hill > Craw; Craw Wurm damage 3; me grave Hill Giant
+Lazav, Wearer of Faces; me field Lazav, Wearer of Faces; foe grave Serra Angel; attack ~ Serra; me tokens 1; foe exile Serra Angel; do Clue ~ Yes ~ Serra; Lazav, Wearer of Faces is 4/4
+Dundoolin Weaver; me field Hill Giant*2; me grave Forest; do ~ Forest; me hand Forest
+Dundoolin Weaver; me field Hill Giant; me grave Forest; do; me hand 0
+Virulent Wound; foe field Soul Warden + Hill Giant; do > Hill; Hill Giant is 2/2
+Bone Harvest; me grave Hill Giant*2; do > Hill & Hill; me grave Hill Giant 0; me lib 17; to foe upkeep; me hand Hill Giant
+Darkheart Sliver; me field Darkheart Sliver + Metallic Sliver; do Metallic; me life 23; me grave Metallic Sliver
+Avarice Totem; me field Avarice Totem; foe field Serra Angel; do {5} > Serra; me field Serra Angel; foe field Avarice Totem
+Horizon Chimera; me field Horizon Chimera; me hand Divination; do Divination; me life 22
+Aethersnatch; me hand Aethersnatch; foe hand Hill Giant; to foe upkeep; to foe main; rich; foe push Hill; wait; do Aethersnatch > Hill; me field Hill Giant
+Aethersnatch; me hand Aethersnatch; foe hand Lava Axe; to foe upkeep; to foe main; rich; foe push Lava > Ann; wait; do Aethersnatch > Lava ~ Yes ~ Bob; foe life 15; foe grave Lava Axe
+Thallid Soothsayer; me field Thallid Soothsayer; do {2} ~ Thallid; me hand 1; me grave Thallid Soothsayer
+Mordor Trebuchet; me field Mordor Trebuchet + Goblin Piker; attack; foe life 16; to end; me tokens 0
+Energy Field; me field Energy Field; me hand Ornithopter + Shock; foe field Hill Giant; to foe main; attack; me life 20; to main; rich; do Shock > Bob; me grave Energy Field
+Obstinate Gargoyle; me field Obstinate Gargoyle; me hand Murder; Obstinate Gargoyle lacks Flying; do Murder > Obstinate; Obstinate Gargoyle is 1/1; Obstinate Gargoyle has Flying
+Bedlam Reveler; poor; me field Mountain*2; me grave Shock*6; me hand Bedlam Reveler + Forest; do Bedlam; me hand 3; me grave Forest
+Sunstar Lightsmith; me hand Sunstar Lightsmith + Shock; do Sunstar; do Shock > Bob; Sunstar Lightsmith is 4/4; me hand 1
+Sleeper Dart; me hand Sleeper Dart; foe field Hill Giant; do; me hand 1; do {T} > Hill; me grave Sleeper Dart
+Aggressive Urge; me field Hill Giant; do > Hill; Hill Giant is 4/4; me hand 1
+Slaughter; foe field Hill Giant; do > Yes > Hill; foe grave Hill Giant; me hand Slaughter; me life 16
+Bearer of the Heavens; me field Bearer of the Heavens + Forest; foe field Hill Giant; me hand Murder; do Murder > Bearer; to end; me field Forest 0; foe field 0
+Silvar, Devourer of the Free; me field Silvar, Devourer of the Free + Elite Vanguard; do Human ~ Vanguard; Silvar, Devourer of the Free is 5/3; Silvar, Devourer of the Free has Indestructible
+Leyline of Singularity; me field Leyline of Singularity + Hill Giant + Forest*2; me hand Hill Giant; do Hill ~ Hill; me field Hill Giant; me grave Hill Giant; me field Forest 2
+Asari Captain; me field Asari Captain; attack; foe life 15
+Wax-Wane Witness; me field Wax-Wane Witness; me hand Chaplain's Blessing + Shock; do Chaplain; do Shock > Ann; Wax-Wane Witness is 4/4
+Chief Warg's Company; me field Chief Warg's Company; attack; foe life 20
+Chief Warg's Company; me field Chief Warg's Company; to foe main; to foe main; to main; me tokens 2; attack; foe life 13
+Sphinx of Clear Skies; me field Sphinx of Clear Skies + Forest + Island; attack; foe life 15
+Niko Aris; do > 2; me tokens 2; do Create a Shard; me tokens 3; do {2}; me hand 1
+Release the Gremlins; foe field Bonesplitter + Darksteel Relic; do > 2 > Bonesplitter & Relic; foe grave Bonesplitter; foe field Darksteel Relic; me tokens 2
+Crack in Time; foe field Hill Giant*2; do ~ Hill; foe exile Hill Giant; Crack in Time counters TIME 3; to foe main; to main ~ Hill; foe exile Hill Giant 2; to foe main; to main; to foe main; to main; foe field Hill Giant 2
+Crosis, the Purger; me field Crosis, the Purger; foe hand Shock*2 + Forest; attack ~ Yes ~ red; foe hand 1; foe life 14
+Steam Augury; me lib Shock*5; do ~ Shock ~ Shock; me lib 15
+Bloodhall Priest; me hand Bloodhall Priest; do ~ Bob; foe life 18
+Bloodhall Priest; me hand Bloodhall Priest + Forest; do Bloodhall; foe life 20
+Ainok Wayfarer; me lib Forest + Shock*2; do ~ Forest; me hand Forest; Ainok Wayfarer is 1/1
+Airlift Chaplain; me lib Plains + Shock*2; do ~ Plains; me hand Plains
+Cache Grab; me lib Hill Giant + Shock*3; do ~ Hill; me hand Hill Giant
+Nashi, Searcher in the Dark; me field Nashi, Searcher in the Dark; me lib High Noon + Shock; attack ~ High; me hand High Noon
+Shadow Kin; me field Shadow Kin; me lib Shock + Shock + Hill Giant; to foe main; to main ~ Hill ~ Yes; me exile Hill Giant; Shadow Kin is 3/3
+Taster of Wares; foe hand Shock*2; do ~ Shock ~ Shock; foe exile Shock
+Tomakul Scrapsmith; me lib Bonesplitter + Shock*2; do ~ Bonesplitter; me hand Bonesplitter
+Town Greeter; me lib Forest + Shock*3; do ~ Forest; me hand Forest

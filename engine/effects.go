@@ -2890,8 +2890,13 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 	if !a.P.has("ValidTgts") {
 		what = g.along(what)
 	}
-	if a.P.is("ForgetOtherRemembered") {
-		g.memo(rc, func([]Ref) []Ref { return nil })
+	forget := func() {
+		if a.P.is("ForgetOtherRemembered") {
+			g.memo(rc, func([]Ref) []Ref { return nil })
+		}
+	}
+	if !a.P.has("ChangeType") { // else the choice may be among them
+		forget()
 	}
 	o := enterOpts{tapped: a.P.is("Tapped"), attacked: a.P.or("Attacking", "False") != "False", at: g.aim(rc, a.P["Attacking"]), side: ternary(a.P.is("Transformed"), 1, 0)}
 	if a.P.has("LeaveBattlefield") {
@@ -3034,7 +3039,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		}
 		return
 	}
-	for _, p := range g.players(rc, a, "You") {
+	for i, p := range g.players(rc, a, "You") {
 		aimed := a.P.has("ValidTgts")
 		who := p
 		if aimed && !a.P.has("DefinedPlayer") {
@@ -3102,6 +3107,9 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 				ids = g.chooseCards(who, ids, lo, n, "search", g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), false)
 			}
 			picked = append(picked, ids...)
+		}
+		if i == 0 {
+			forget()
 		}
 		if zoneIn(from, Library) && (to != Battlefield && !a.P.is("NoReveal") && a.P.has("ChangeType") && a.P["ChangeType"] != "Card" || a.P.is("Reveal")) {
 			g.reveal(p, picked, 0)
