@@ -386,6 +386,9 @@ func init() {
 		"TargetedPlayer":       tgt("p"),
 		"TargetedCard":         chosen("c"),
 		"ParentTarget":         func(_ *Game, rc *rctx) []Ref { return targets(rc, rc.part-1, "") },
+		"TargetedController": func(g *Game, rc *rctx) []Ref { // nobody, if the target is a player
+			return g.playersOf(rc, slices.DeleteFunc(slices.Clone(targets(rc, rc.part, "")), func(r Ref) bool { return r.K == "p" }), false)
+		},
 		"TargetedOrController": func(g *Game, rc *rctx) []Ref { return g.playersOf(rc, targets(rc, rc.part, ""), false) },
 		"TargetedAndYou": func(_ *Game, rc *rctx) []Ref {
 			return append(slices.Clone(targets(rc, rc.part, "")), PlayerRef(rc.you))

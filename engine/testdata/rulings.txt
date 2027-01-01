@@ -11976,3 +11976,81 @@ Javelin of Lightning; me field Hill Giant; do ~ Hill; Hill Giant is 5/3; Hill Gi
 Outmuscle; poor; me field Hill Giant + Forest*4; foe field Hill Giant; do > Hill > Hill; Hill Giant is 4/4; Hill Giant has Indestructible; foe grave Hill Giant
 Commander Spock; me lib Forest; do ~ Forest ~ Yes; me field Forest; Forest tapped; me hand 0
 Commander Spock; me lib Craw Wurm; do; me hand Craw Wurm
+Chief of the Wilds; me field Chief of the Wilds; me hand Young Wolf; do Young; Chief of the Wilds is 6/6
+Wild Slash; me field Craw Wurm; foe field Seraph of the Sword; me hand Wild Slash + Shock; do Shock > Seraph; Seraph of the Sword damage 2; do Wild > Seraph; foe grave Seraph of the Sword
+Wild Slash; foe field Seraph of the Sword; do > Seraph; Seraph of the Sword damage 2
+Ulcerate; foe field Hill Giant; do > Hill; foe grave Hill Giant; me life 17
+Dynavolt Tower; me field Dynavolt Tower; me hand Shock*3; do Shock > Bob; do Shock > Bob; cannot {T}; do Shock > Bob; do {T} > Bob; foe life 11
+Dire Fleet Captain; me field Dire Fleet Captain + Goblin Trailblazer + Hill Giant; attack; Dire Fleet Captain is 3/3
+Sunstar Chaplain; me field Sunstar Chaplain + Hill Giant*2; foe field Craw Wurm; attack; to end ~ Sunstar; Sunstar Chaplain is 4/3; rich; do {2} > Craw ~ Sunstar; Craw Wurm tapped; Sunstar Chaplain is 3/2
+Tazri, Beacon of Unity; me field Tazri, Beacon of Unity; me lib Hada Freeblade + Snapcaster Mage + Forest*4; do {2U} ~ Hada ~ Snapcaster; me hand 2; me lib 19
+Whispersteel Dagger; me field Whispersteel Dagger + Hill Giant; foe grave Craw Wurm; do Equip > Hill; attack; foe life 15; rich; do Craw; me field Craw Wurm
+Oust; foe field Hill Giant; do > Hill; foe lib 16; foe life 23; to foe main; foe hand Darksteel Relic
+Archangel's Light; me grave Shock*4; do; me life 28; me lib 19; me grave Archangel's Light
+Wild Research; me field Wild Research; me lib Honor of the Pure + Shock; do {1}{W} ~ Honor; me hand 0; me grave Honor of the Pure
+Brigid's Command; me field Hill Giant; foe field Grizzly Bears; do > player creates & fights > Ann > Hill > Grizzly; me tokens 1; foe grave Grizzly Bears
+Brigid's Command; me field Goldmeadow Stalwart; do > copy & +3/+3 > Goldmeadow > Goldmeadow; me tokens 1
+Mist Raven; foe field Hill Giant; do ~ Hill; foe hand Hill Giant
+Cyclops of Eternal Fury; me hand Cyclops of Eternal Fury; do; attack; foe life 15
+Cenn's Tactician; me field Cenn's Tactician + Elite Vanguard; do {W} > Elite; Elite Vanguard is 3/2
+Lat-Nam's Legacy; me hand Lat-Nam's Legacy + Forest; do ~ Forest; me hand 0; me lib 16; to foe upkeep; to foe main; me hand 2
+Lucius the Eternal; me field Lucius the Eternal; foe field Hill Giant; me hand Murder*2; do Murder > Lucius ~ Hill; me exile Lucius the Eternal; do Murder > Hill; me field Lucius the Eternal
+Clockwork Droid; me field Clockwork Droid; foe field Hill Giant; attack ~ Yes; foe life 17; to foe main; to main; Clockwork Droid tapped
+Fight or Flight; me field Fight or Flight; foe field Hill Giant + Craw Wurm; to foe main; attack ~ Hill; me field Fight or Flight
+Rangers of Ithilien; foe field Grizzly Bears; do ~ Grizzly ~ Rangers; me field Grizzly Bears
+Peace in Our Time; me field Peace in Our Time + Hill Giant; attack ~ Yes; foe life 20; me hand 1; Peace in Our Time counters PEACE 1
+Peace in Our Time; me field Peace in Our Time + Hill Giant; attack ~ No; foe life 17; me hand 0
+Calming Verse; me field Honor of the Pure + Forest; foe field Honor of the Pure; do; me field Forest; me field Honor of the Pure 0; foe field 0
+Calming Verse; me field Honor of the Pure; foe field Honor of the Pure; do; me field Honor of the Pure; foe field 0
+Cactarantula; poor; me field Forest*4 + Desert; foe hand Shock; do; to foe main; rich; foe do Shock > Cactarantula ~ Yes; me hand 1
+Calculated Dismissal; foe hand Hill Giant; me grave Shock*2; me lib Forest; to foe upkeep; to foe main; rich; foe push Hill; wait; do > Hill ~ No ~ Forest; foe grave Hill Giant
+Benalish Commander; me field Benalish Commander + Elite Vanguard; Benalish Commander is 2/2
+Benalish Commander; do Suspend > 2; to foe main; to main; me tokens 1; to foe main; to main ~ Benalish; me tokens 2; Benalish Commander is 3/3
+Catharsis; poor; me field Plains*6; do; me tokens 2
+Catharsis; poor; me field Mountain*6 + Hill Giant; do; me tokens 0; Hill Giant is 4/4
+Demolition Stomper; me field Demolition Stomper + Craw Wurm; do Crew ~ Craw; attack; foe life 10
+Shelldock Isle; me lib Craw Wurm + Forest*3; do ~ Craw; me exile Craw Wurm; Shelldock Isle tapped; me lib 18; to foe main; to main; rich; do {U} ~ Craw; me field Craw Wurm
+Celestial Gatekeeper; me field Celestial Gatekeeper; me grave Soul Warden; me hand Murder; do Murder > Celestial ~ Soul; me field Soul Warden; me exile Celestial Gatekeeper
+Epic Confrontation; me field Hill Giant; foe field Hill Giant; do > Hill > Hill; foe grave Hill Giant; Hill Giant is 4/5
+Aphetto Runecaster; me field Aphetto Runecaster; me hand Timebender; do Timebender (face down); do Turn ~ Yes; me hand 1
+Underhanded Designs; me field Underhanded Designs; me hand Ornithopter*2; foe field Hill Giant; do Ornithopter ~ Yes; foe life 19; me life 21; cannot {1}{B}; do Ornithopter ~ No; do {1}{B} > Hill; foe grave Hill Giant
+Nimble Brigand; me field Nimble Brigand; foe field Hill Giant; me hand Shock; do Shock > Bob; attack; foe life 17; me hand 1
+Needletooth Pack; me field Needletooth Pack; foe field Soul Warden; me hand Murder; do Murder > Soul; to end ~ Needletooth; Needletooth Pack is 6/7
+Earthen Ally; me field Earthen Ally + Hada Freeblade; Earthen Ally is 2/2
+Inventor's Axe; me field Hill Giant*2; do ~ Hill; Hill Giant is 5/3; do Equip > Hill
+Unflinching Hortimancer; me field Unflinching Hortimancer; me hand Chaplain's Blessing; do Chaplain; Unflinching Hortimancer is 3/2
+Pulsemage Advocate; me field Pulsemage Advocate; me grave Hill Giant; foe grave Shock*3; do {T} > Shock & Shock & Shock > Hill; foe hand Shock 3; me field Hill Giant
+Pulsemage Advocate; me field Pulsemage Advocate; me grave Hill Giant; foe grave Shock*2; cannot {T}
+Night Incarnate; foe field Hill Giant; do (evoke; foe grave Hill Giant; me grave Night Incarnate
+Mishra's Research Desk; me field Mishra's Research Desk; me lib Shock + Forest; do {1} ~ Shock; do Shock > Bob; foe life 18; do Unearth; me field Mishra's Research Desk
+Squall, Gunblade Duelist; me field Hill Giant; do ~ 3; attack; foe life 14
+Tura Kennerüd, Skyknight; me field Tura Kennerüd, Skyknight; me hand Shock; do Shock > Bob; me tokens 1
+Geistlight Snare; poor; me field Island + Drogskol Captain + Honor of the Pure; foe hand Ornithopter; to foe upkeep; to foe main; foe push Ornithopter; wait; do > Ornithopter; foe grave Ornithopter
+Remember the Fallen; me grave Hill Giant + Bonesplitter; do > creature & artifact > Hill > Bonesplitter; me hand 2
+Ruhan of the Fomori; me field Ruhan of the Fomori; attack; foe life 13
+Mystic Subdual; foe field Serra Angel; do > Serra; Serra Angel is 2/4; Serra Angel lacks Flying
+The Last Ronin; me field Hill Giant; foe field Craw Wurm; me hand The Last Ronin + Soul Warden; do The Last; me grave Hill Giant; foe grave Craw Wurm; do Soul; to foe main; to main ~ Hill; me hand Hill Giant; to foe main; to main; attack; foe life 16; me life 24; me grave The Last Ronin
+Soulbright Seeker; me field Soulbright Seeker + Hill Giant; do {R} > Hill; do {R} > Hill; Hill Giant has Trample
+Peregrination; me lib Forest + Plains; do ~ Forest ~ Plains; me field Forest; me hand Plains; Forest tapped
+Seal Away; me field Puppeteer; foe field Hill Giant; me hand Seal Away; do {U} > Hill ~ Tap; do Seal ~ Hill; foe exile Hill Giant
+Benthic Infiltrator; me field Benthic Infiltrator; foe field Hill Giant; attack; foe life 19; foe exile Darksteel Relic
+Magus of the Abyss; me field Magus of the Abyss + Ornithopter; foe field Hill Giant; to foe main; foe grave Hill Giant; to main; me grave Magus of the Abyss; me field Ornithopter
+Goma Fada Vanguard; me field Goma Fada Vanguard; foe field Soul Warden + Hill Giant; attack ~ Soul; foe life 18
+Graveblade Marauder; me field Graveblade Marauder; me grave Hill Giant*3; attack; foe life 16
+Shepherd of the Cosmos; me grave Grizzly Bears + Hill Giant; do ~ Grizzly; me field Grizzly Bears
+Blightning; foe hand Shock*3; do > Bob; foe life 17; foe hand 1
+Resistance Is Futile; foe field Hill Giant; do > Destroy > Hill; foe grave Hill Giant
+Resistance Is Futile; me grave Ornithopter; do > Return > Ornithopter; me field Ornithopter
+Pursued Whale; do; foe tokens 1
+City of Shadows; poor; me field City of Shadows + Hill Giant; do {T}, ~ Hill; City of Shadows counters STORAGE 1; me exile Hill Giant; to foe main; to main; do Add; me pool C
+Battletide Alchemist; me field Battletide Alchemist; foe field Hill Giant; to foe main; attack ~ Yes; me life 18
+Hivestone; me field Hivestone + Hill Giant; Hill Giant is Sliver; Hill Giant is Giant
+Gideon, Martial Paragon; me field Gideon, Martial Paragon + Hill Giant; do [+2]; Hill Giant is 4/4; attack; foe life 16
+Gideon, Martial Paragon; me field Gideon, Martial Paragon; do [0]; attack; foe life 15
+Hateflayer; me field Hateflayer; attack; rich; do {2}{R} > Bob; foe life 10
+Sarkhan Vol; me field Sarkhan Vol; me hand Hill Giant; do Hill; do [+1]; attack; foe life 16
+Sarkhan Vol; me field Sarkhan Vol; foe field Hill Giant; do [−2] > Hill; attack; foe life 17
+Smoldering Stagecoach; me field Smoldering Stagecoach + Craw Wurm; me grave Shock*3; me hand Shock + Divination; me lib Shock; do Crew ~ Craw; attack; foe life 17; rich; do Divination ~ Shock ~ Bob; foe life 15; me hand 3
+Sorcerous Spyglass; foe field Tormod's Crypt; me hand Sorcerous Spyglass; do ~ Tormod; me field Sorcerous Spyglass
+Evolved Sleeper; me field Evolved Sleeper; do {1}{B}: If; Evolved Sleeper is 1/1; do {B}; Evolved Sleeper is 2/2; do {1}{B}: If; Evolved Sleeper is 3/3; Evolved Sleeper has Deathtouch; do {1}{B}{B}; Evolved Sleeper is 4/4; me hand 1; me life 19
+Blightning; foe field Chandra, Pyrogenius; foe hand Shock*4; do > Chandra; foe hand 2; foe life 20
