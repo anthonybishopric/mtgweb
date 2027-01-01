@@ -672,12 +672,10 @@ func moreRefNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 			return nil
 		}
 		return player(func(g *Game, rc *rctx, p int) (n int) {
+			x := *rc
+			x.you = p // "you" is that player here
 			for _, z := range zs {
-				for _, id := range g.matching(rc, f, z) {
-					if c := &g.S.Cards[id]; ternary(z == Battlefield, c.Ctrl, c.Owner) == p {
-						n++
-					}
-				}
+				n += len(g.matching(&x, f, z))
 			}
 			return
 		})

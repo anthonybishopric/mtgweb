@@ -25,7 +25,7 @@ var shorthand = map[string]func(d *CardDef, p Params){
 			p["ValidTgts"] = ternary(d.IsPermanent(), "Creature.Other", "Creature")
 			p["TargetMin"], p["TargetMax"], p["CounterType"], p["CounterNum"] = "0", n, "P1P1", "1"
 		}
-		if !p.has("EachExistingCounter") && p["CounterType"] == "" && p["CounterTypes"] == "" && !p.has("SharedKeywords") && !p.has("EachFromSource") && !p.has("Bolster") && !p.has("Monstrosity") {
+		if !p.has("EachExistingCounter") && p["CounterType"] == "" && p["CounterTypes"] == "" && !p.has("SharedKeywords") && !p.has("EachFromSource") && !p.has("Monstrosity") {
 			p["CounterType"] = "P1P1"
 		}
 	},
