@@ -1488,6 +1488,9 @@ func init() {
 			return
 		}
 		for _, o := range objs {
+			if o.K == "c" && !g.onField(o) && g.returned(rc, o) { // it has just come back
+				o = g.ref(o.I)
+			}
 			if !g.onField(o) || o == to[0] {
 				continue
 			}

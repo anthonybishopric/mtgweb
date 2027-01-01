@@ -379,17 +379,18 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 		l.abil = append(l.abil, "AB$ ChangeZone | Cost$ "+args[1]+" Discard<1/CARDNAME> | ActivationZone$ Hand | Origin$ Library | Destination$ Hand | ChangeType$ "+ct+" | ChangeNum$ 1 | Cycling$ True | SpellDescription$ "+ct+"cycling")
 	case "Chapter": // Chapter:3:DBOne,DBTwo,DBThree
 		d.SVars["KwLore"] = "DB$ PutCounter | Defined$ Self | CounterType$ LORE | CounterNum$ 1"
-		l.repl = append(l.repl, enters+"ReplaceWith$ KwLoreEnters | Description$ Saga")
-		d.SVars["KwLoreEnters"] = "DB$ PutCounter | Defined$ Self | CounterType$ LORE | CounterNum$ 1 | ETB$ True"
-		if slices.Contains(d.Keywords, "Read ahead") {
-			d.SVars["KwLoreEnters"] = "DB$ ChooseNumber | Min$ 1 | Max$ " + args[0] + " | ListTitle$ start on which chapter? | SubAbility$ KwLoreAhead"
-			d.SVars["KwLoreAhead"] = "DB$ PutCounter | Defined$ Self | CounterType$ LORE | CounterNum$ Count$ChosenNumber | ETB$ True"
+		saga := func(f, with string) string {
+			return strings.Replace(enters, "Card.Self", "Card.Self+"+f+"Read ahead", 1) + "ReplaceWith$ " + with + " | Description$ Saga"
 		}
+		l.repl = append(l.repl, saga("without", "KwLoreEnters"), saga("with", "KwLoreAsk"))
+		d.SVars["KwLoreEnters"] = "DB$ PutCounter | Defined$ Self | CounterType$ LORE | CounterNum$ 1 | ETB$ True"
+		d.SVars["KwLoreAsk"] = "DB$ ChooseNumber | Min$ 1 | Max$ " + args[0] + " | ListTitle$ start on which chapter? | SubAbility$ KwLoreAhead"
+		d.SVars["KwLoreAhead"] = "DB$ PutCounter | Defined$ Self | CounterType$ LORE | CounterNum$ Count$ChosenNumber | ETB$ True"
 		l.trig = append(l.trig, "Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Battlefield | Static$ True | Execute$ KwLore | TriggerDescription$ Lore counter")
 		for i, body := range strings.Split(at(1), ",") {
 			n := strconv.Itoa(i + 1)
 			l.trig = append(l.trig, "Mode$ CounterAdded | ValidCard$ Card.Self | CounterType$ LORE | TriggerZones$ Battlefield | Reaches$ "+n+
-				ternary(slices.Contains(d.Keywords, "Read ahead"), " | Ahead$ True", "")+" | Chapter$ True | Execute$ "+strings.TrimSpace(body)+" | TriggerDescription$ Chapter "+n)
+				" | Chapter$ True | Execute$ "+strings.TrimSpace(body)+" | TriggerDescription$ Chapter "+n)
 		}
 	case "etbCounter":
 		// etbCounter:kind:amount[:condition params[:description]]

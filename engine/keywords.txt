@@ -355,7 +355,7 @@ R:Event$ DamageDone | Prevent$ True | ValidTarget$ Card.Self | ActiveZones$ Batt
 R:Event$ DamageDone | Prevent$ True | ValidTarget$ Card.Self | ActiveZones$ Battlefield
 R:Event$ DamageDone | Prevent$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield
 # Prevent all damage that would be dealt by CARDNAME.
-R:Event$ DamageDone | Prevent$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield
+R:Event$ DamageDone | Prevent$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield,Stack
 # Prevent all combat damage that would be dealt by CARDNAME.
 R:Event$ DamageDone | Prevent$ True | IsCombat$ True | ValidSource$ Card.Self | ActiveZones$ Battlefield
 # Prevent all combat damage that would be dealt to CARDNAME.

@@ -72,7 +72,7 @@ func init() {
 		"LandPlayed":                 "ValidCard:card Origin:from ValidActivatingPlayer:player",
 		"Taps":                       "ValidCard:card Attacker:combat",
 		"Untaps":                     "ValidCard:card",
-		"CounterAdded":               counters + "ValidCard:card CounterType:ctype CounterAmount:total Reaches:reach Chapter:text Ahead:text",
+		"CounterAdded":               counters + "ValidCard:card CounterType:ctype CounterAmount:total Reaches:reach Chapter:text",
 		"CounterAddedOnce":           counters + "ValidCard:card CounterType:ctype",
 		"Transformed":                "ValidCard:card",
 		"Scry":                       "ValidPlayer:player",
@@ -360,7 +360,9 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "discard":
 			ok = e.Text == "discard"
 		case "reach": // it is counter number v
-			ok = e.Item == g.amount(rc, v)
+			c := &g.S.Cards[e.Card.I]
+			ok = e.Item == g.amount(rc, v) && // with read ahead, what it skips as it enters doesn't trigger
+				(c.Since != g.S.Turn || c.Counters[e.Text] == e.Item || !g.hasKeyword(g.Chars(e.Card.I), "Read ahead"))
 		case "total":
 			ok = compare(g, rc, e.Item, v)
 		case "madecolor":

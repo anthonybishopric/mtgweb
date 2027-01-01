@@ -786,6 +786,7 @@ func (g *Game) changeAbilities(x *change) {
 		}
 		add = g.sharedKeywords(&x.l.rc, add, z, p["SharedRestrictions"])
 	}
+	add = g.withAmounts(x.l, add)
 	kw, text, extra := splitKeywords(add)
 	lose, _, _ := splitKeywords(p["RemoveKeyword"])
 	never, _, _ := splitKeywords(p["CantHaveKeyword"])
@@ -819,8 +820,32 @@ func (g *Game) changeAbilities(x *change) {
 		}
 	}
 	for _, id := range g.affected(x) {
-		apply(g.alter(id), p.is("RemoveAllAbilities"), lose, never, kw, text, extra)
+		more := extra
+		if i := slices.Index(extra, Grant{K: "K", Def: "kw:Encore:X:XAlternative$ Number$ConvertedManaCost"}); i >= 0 { // for its own mana value
+			more = slices.Clone(extra)
+			more[i].Def = "kw:Encore:" + strconv.Itoa(g.CMC(id))
+		}
+		apply(g.alter(id), p.is("RemoveAllAbilities"), lose, never, kw, text, more)
 	}
+}
+
+// withAmounts puts what the X of a keyword such as Annihilator:X stands for in
+// its place: the number for a cost, and otherwise how to count it, since that is
+// done when the ability resolves.
+func (g *Game) withAmounts(l *live, s string) string {
+	ks := splitKW(s)
+	for i, k := range ks {
+		n, x, _ := strings.Cut(k, ":")
+		if v, ok := l.Def.SVars[x]; !ok {
+			continue
+		} else if n == "Ward" {
+			v = strconv.Itoa(g.amount(&l.rc, x))
+			ks[i] = n + ":" + v
+		} else {
+			ks[i] = n + ":" + v
+		}
+	}
+	return strings.Join(ks, " & ")
 }
 
 // counter is how many counters of a kind a permanent has, or last had.

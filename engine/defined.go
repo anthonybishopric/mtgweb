@@ -706,7 +706,7 @@ func (g *Game) carried(rc *rctx, r Ref) bool {
 		return false
 	}
 	for _, x := range rc.it.Parts[:min(rc.part, len(rc.it.Parts))] {
-		if a := g.rcDef(rc).Ability(x.Key); a != nil && a.API == "ChangeZone" && zoneNames[a.P["Destination"]] == c.Zone && slices.Contains(x.Targets, r) {
+		if a := g.rcDef(rc).Ability(x.Key); a != nil && a.API == "ChangeZone" && zoneNames[a.P["Destination"]] == c.Zone && (slices.Contains(x.Targets, r) || a.P["Defined"] == "Self" && r == rc.src) {
 			return true
 		}
 	}

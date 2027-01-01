@@ -7172,3 +7172,145 @@ Titania, Rugged Rumbler; me field Titania, Rugged Rumbler; foe hand Murder + Sho
 Titania, Rugged Rumbler; me field Titania, Rugged Rumbler; foe hand Murder + Shock; to foe main; rich; foe do Murder > Titania ~ Discard ~ Yes; me grave Titania, Rugged Rumbler; foe grave Shock
 Titania, Rugged Rumbler; me field Titania, Rugged Rumbler; foe hand Murder + Shock; to foe main; rich; foe do Murder > Titania ~ Pay ~ No; me field Titania, Rugged Rumbler; foe grave Murder; foe hand Shock
 Razorfield Ripper; me field Razorfield Ripper + Hill Giant; do Razorfield Ripper: Reconfigure: attach {2} > Hill; attack; foe life 16
+Imskir Iron-Eater; me field Darksteel Relic*3; do ~ Relic; me life 19; me hand 1; do {3}{R}, > Bob ~ Relic; foe life 20
+Imskir Iron-Eater; me field Imskir Iron-Eater + Colossus of Akros; do {3}{R}, > Bob ~ Colossus; foe life 12
+Fangorn, Tree Shepherd; poor; me field Fangorn, Tree Shepherd; attack; me pool GG; foe life 16; to foe upkeep; me pool GG
+Breathe Your Last; foe field Trelasarra, Moon Dancer; do > Trelasarra; me life 22; foe grave Trelasarra, Moon Dancer
+Breathe Your Last; foe field Ornithopter; do > Ornithopter; me life 20; foe grave Ornithopter
+Cremate; foe grave Shock; do > Shock; foe exile Shock; me hand 1
+Cremate; cannot Cremate
+Swiftblade Vindicator; me field Swiftblade Vindicator + Bonesplitter; foe field Elvish Mystic; do Equip > Swiftblade; clash; foe life 15
+Blightbeetle; me field Blightbeetle; foe hand Travel Preparations; foe field Hill Giant; to foe main; rich; foe do Travel > Hill; Hill Giant counters P1P1 0
+Blightbeetle; me field Blightbeetle; foe field Grizzly Bears; clash; foe life 19
+Dog Umbra; foe field Hill Giant; do > Hill; to foe main; attack; me life 20
+Dog Umbra; me field Hill Giant; me hand Dog Umbra + Murder; do Dog Umbra > Hill; do Murder > Hill; me field Hill Giant; me grave Dog Umbra; attack; foe life 17
+Analyze the Pollen; me lib Forest + Hill Giant; do ~ Forest; me hand Forest
+Analyze the Pollen; me lib Forest + Hill Giant; me grave Colossus of Akros; do > Yes ~ Colossus ~ Hill; me hand Hill Giant; me exile Colossus of Akros
+Midnight Snack; me field Midnight Snack + Hill Giant; attack; to foe upkeep; me field Food Token
+Midnight Snack; me field Midnight Snack; me hand Revitalize; do Revitalize; do {2}{B}, > Bob; foe life 17
+Midnight Snack; me field Midnight Snack + Hill Giant; to foe upkeep; me tokens 0
+Clear the Mind; me grave Shock*2; do > Ann; me grave Clear the Mind; me grave Shock 0; me lib 16; me hand 1
+Anax, Hardened in the Forge; me field Anax, Hardened in the Forge + Hill Giant; me hand Murder; Anax, Hardened in the Forge is 3/3; do Murder > Hill; me tokens 1; Satyr Token is 1/1
+Anax, Hardened in the Forge; me field Anax, Hardened in the Forge + Serra Angel; me hand Murder; do Murder > Serra; me tokens 2
+White Orchid Phantom; foe field Darksteel Citadel; foe lib Plains; do ~ Darksteel ~ Plains; foe field Darksteel Citadel; foe field Plains; Plains tapped
+White Orchid Phantom; foe field Ally Encampment; foe lib Plains; do ~ Ally ~ Plains; foe grave Ally Encampment; foe field Plains
+Waltz of Rage; me field Hill Giant + Grizzly Bears; foe field Serra Angel + Elvish Mystic; me lib Shock; do > Hill; me grave Grizzly Bears; foe grave Elvish Mystic; foe field Serra Angel; me exile Shock; do Shock > Bob; foe life 18
+Bramblewood Paragon; me field Bramblewood Paragon; me hand Swiftblade Vindicator + Mardu Woe-Reaper + Hill Giant; do Mardu; Mardu Woe-Reaper is 3/2; Mardu Woe-Reaper has Trample; do Hill Giant; Hill Giant is 3/3; Hill Giant lacks Trample
+Assaultron Dominator; me field Assaultron Dominator + Ornithopter; me hand Assaultron Dominator; do Assaultron Dominator; attack ~ Yes ~ first; Ornithopter has First Strike
+Rienne, Angel of Rebirth; me field Rienne, Angel of Rebirth + Trelasarra, Moon Dancer + Hill Giant; me hand Murder; Trelasarra, Moon Dancer is 3/2; Hill Giant is 3/3; do Murder > Trelasarra; me grave Trelasarra, Moon Dancer; to foe upkeep; me hand Trelasarra, Moon Dancer
+Into the Pit; me field Into the Pit + Ornithopter; me lib Shock; do Shock > Bob ~ Ornithopter; foe life 18; me grave Ornithopter; me grave Shock
+Into the Pit; poor; me field Into the Pit + Mountain; me lib Shock; do Shock > Bob; me grave Into the Pit
+New Horizons; poor; me field Forest*3 + Hill Giant; me hand New Horizons + Divination; do New Horizons > Forest ~ Hill; Hill Giant is 4/4; cannot Divination
+New Horizons; me field Forest; do > Forest; me field New Horizons
+Barbara Wright; me field Barbara Wright; me hand Oath of Eorl; do Oath of Eorl ~ 2; me tokens 2; Oath of Eorl counters LORE 2
+Embodiment of Insight; me field Embodiment of Insight + Mountain; me hand Forest; do Forest ~ Yes ~ Mountain; Mountain is 3/3; Mountain has Haste; Mountain has Vigilance; Mountain is Land
+Familiar's Ruse; me field Hill Giant; me hand Familiar's Ruse; foe hand Divination; to foe main; rich; foe push Divination; wait; do Familiar's Ruse > Divination ~ Hill; me hand Hill Giant; foe grave Divination
+Dáin, Lord of the Iron Hills; me field Dáin, Lord of the Iron Hills + Darksteel Relic*2; foe field Hill Giant; to foe main; attack; me life 20
+Dáin, Lord of the Iron Hills; me field Dáin, Lord of the Iron Hills + Darksteel Relic; foe field Hill Giant; to foe main; attack; me life 17
+Wild Cantor; poor; me field Wild Cantor; me hand Ponder; do Ponder ~ Relic; me grave Wild Cantor
+Writhing Chrysalis; me hand Writhing Chrysalis; do; me tokens 2; do Eldrazi Spawn Token: ; Writhing Chrysalis is 3/4
+Thrull Parasite; me field Thrull Parasite; me hand Ponder; do Ponder ~ Yes ~ Relic; foe life 19; me life 21
+Thrull Parasite; me field Thrull Parasite; me hand Travel Preparations; foe field Hill Giant; do Travel > Hill; do {T}, > Hill; Hill Giant counters P1P1 0; me life 19
+Bladegriff Prototype; me field Bladegriff Prototype; foe field Hill Giant*1 + Ornithopter; attack ~ Hill; foe life 17; foe grave Hill Giant
+Linvala, Shield of Sea Gate; me field Linvala, Shield of Sea Gate + Hill Giant; me hand Day of Judgment; do Linvala ~ ndestructible; do Day of Judgment; me field Hill Giant
+Linvala, Shield of Sea Gate; me field Linvala, Shield of Sea Gate + Mardu Woe-Reaper + Merfolk Looter + Ondu Cleric; foe field Hill Giant; to combat ~ Hill; to foe main; attack; me life 20
+Zinnia, Valley's Voice; me field Zinnia, Valley's Voice + Elvish Mystic; me hand Hill Giant; Zinnia, Valley's Voice is 2/3; do Hill Giant > Yes; me tokens 1; Zinnia, Valley's Voice is 3/3
+Zinnia, Valley's Voice; me field Zinnia, Valley's Voice; me hand Hill Giant; do Hill Giant > No; me tokens 0
+Fumiko the Lowblood; me field Fumiko the Lowblood; foe field Grizzly Bears; clash; foe life 20; Fumiko the Lowblood damage 2
+Fumiko the Lowblood; me field Fumiko the Lowblood; foe field Hill Giant; to foe combat; to foe main2; me life 17
+Icy Blast; me field Serra Angel; foe field Hill Giant*2; do > 2 > Hill & Hill; to foe main; Hill Giant tapped
+Icy Blast; foe field Hill Giant*2; do > 2 > Hill & Hill; to foe main; Hill Giant untapped
+Champion of Wits; me lib Shock*2; do ~ Yes ~ Shock ~ Shock; me grave Shock 2; me hand 0
+Champion of Wits; me grave Champion of Wits; do Champion of Wits ~ No; me exile Champion of Wits; me tokens 1; Champion of Wits is 4/4; Champion of Wits is black
+Champion of Wits; me grave Champion of Wits; do Champion of Wits ~ Yes ~ Relic ~ Relic; me hand 2; me grave Darksteel Relic 2
+Galadriel of Lothlórien; me field Galadriel of Lothlórien; me lib Forest + Shock; me hand Opt; do Opt ~ Forest; me field Forest; Forest tapped; me hand 1
+Mass Appeal; me field Champion of the Parish + Thraben Inspector + Hill Giant; do; me hand 2
+Owlin Spiralmancer; me field Owlin Spiralmancer; me hand Blaze*2; do Blaze > 3 > Bob ~ Yes ~ Bob ~ No; foe life 14; do Blaze > 3 > Bob; foe life 11
+Shadow Alley Denizen; me field Shadow Alley Denizen + Hill Giant; me hand Vampire Nighthawk; do Vampire ~ Hill; Hill Giant has Intimidate
+Nuka-Nuke Launcher; me field Nuka-Nuke Launcher + Hill Giant; foe hand Shock; do Equip > Hill; Hill Giant has Intimidate; attack; foe life 14; to foe main; rich; foe do Shock > Ann; to foe upkeep
+Mayael's Aria; me field Mayael's Aria + Serra Angel; to upkeep; Serra Angel is 4/4; me life 20
+Mayael's Aria; me field Mayael's Aria + Colossal Dreadmaw; to upkeep; Colossal Dreadmaw is 7/7; me life 20
+Mayael's Aria; me field Mayael's Aria + Colossus of Akros; to upkeep; Colossus of Akros is 11/11; me life 30
+Utter Insignificance; foe field Serra Angel; do > Serra; Serra Angel is 1/1; Serra Angel lacks Flying; do Utter Insignificance: ; foe exile Serra Angel
+Merchant Raiders; foe field Hill Giant; do ~ Hill; Hill Giant tapped; to foe main; Hill Giant tapped
+Merchant Raiders; foe field Hill Giant; me hand Merchant Raiders + Murder; do Merchant Raiders ~ Hill; do Murder > Merchant; to foe main; Hill Giant untapped
+Immersturm Predator; me field Immersturm Predator + Hill Giant; foe grave Shock; do Immersturm Predator: ~ Shock ~ Hill; Immersturm Predator is 4/4; Immersturm Predator has Indestructible; Immersturm Predator tapped; foe exile Shock; me grave Hill Giant
+Immersturm Predator; me field Immersturm Predator; attack ~ None; foe life 16
+Lodestone Golem; poor; me field Lodestone Golem + Mountain; me hand Shock; cannot Shock
+Lodestone Golem; poor; me field Lodestone Golem + Mountain; me hand Bonesplitter; do Bonesplitter; me field Bonesplitter
+Sigurd, Jarl of Ravensthorpe; me field Sigurd, Jarl of Ravensthorpe + Hill Giant; me hand Oath of Eorl; do Oath of Eorl ~ Hill; Hill Giant is 4/4; attack; do Put a lore > Oath ~ Put ~ Hill; Hill Giant is 5/5; me tokens 4
+Raggadragga, Goreguts Boss; me field Raggadragga, Goreguts Boss + Elvish Mystic; Elvish Mystic is 3/3; Raggadragga, Goreguts Boss is 4/4; attack; Elvish Mystic untapped; foe life 13
+Raggadragga, Goreguts Boss; me field Raggadragga, Goreguts Boss + Hill Giant; me hand Colossus of Akros + Shock; do Shock > Bob; Hill Giant is 3/3; do Colossus of Akros ~ Hill; Hill Giant is 10/10; Hill Giant has Trample
+The Haunt of Hightower; me field The Haunt of Hightower; foe hand Shock; attack ~ Shock; foe grave Shock; The Haunt of Hightower is 4/4; foe life 16; me life 24
+Curious Colossus; foe field Serra Angel; do ~ Bob; Serra Angel is 1/1; Serra Angel lacks Flying; Serra Angel is Coward; Serra Angel is Angel
+Dromoka's Command; me field Hill Giant; foe field Grizzly Bears; do > Put & fight > Hill > Hill > Grizzly; foe grave Grizzly Bears; Hill Giant is 4/4
+Dromoka's Command; foe field Oath of Eorl; me field Hill Giant; do > sacrifices & Put > Bob > Hill; foe grave Oath of Eorl; Hill Giant is 4/4
+Dromoka's Command; me field Hill Giant; me hand Dromoka's Command; foe hand Lava Axe; to foe main; rich; foe push Lava Axe > Ann; wait; do Dromoka's > Prevent & Put > Lava > Hill; wait; me life 20
+Warlock Class; me field Warlock Class; foe field Hill Giant; me hand Murder; do Murder > Hill; to foe upkeep; foe life 19
+Warlock Class; me lib Shock + Hill Giant + Forest; me field Warlock Class; do Warlock Class: Level 2 ~ Shock; me hand Shock; me grave Hill Giant; me grave Forest
+Warlock Class; me field Warlock Class + Hill Giant; do Warlock Class: Level 2 ~ Relic; do Warlock Class: Level 3; attack; to foe upkeep; foe life 14
+Fear of Burning Alive; do; foe life 16
+Fear of Burning Alive; me field Fear of Burning Alive; me grave Hill Giant + Ponder + Forest + Darksteel Relic; me hand Lava Axe; foe field Serra Angel; do Lava Axe > Bob ~ Serra; foe life 15; foe grave Serra Angel
+Fear of Burning Alive; me field Fear of Burning Alive; me hand Lava Axe; foe field Serra Angel; do Lava Axe > Bob; foe life 15; foe field Serra Angel
+Leonin Relic-Warder; foe field Bonesplitter; me hand Leonin Relic-Warder + Murder; do Leonin ~ Yes ~ Bonesplitter; foe exile Bonesplitter; do Murder > Leonin; foe field Bonesplitter
+Endless Detour; foe field Hill Giant; do > Hill ~ op; foe lib 16; foe field Hill Giant 0
+Endless Detour; me hand Endless Detour; foe hand Divination; to foe main; rich; foe push Divination; wait; do Endless > Divination ~ op; foe lib 15; foe hand 1
+Legion's Initiative; me field Legion's Initiative + Hill Giant + Serra Angel + Trelasarra, Moon Dancer; Hill Giant is 4/3; Serra Angel is 4/5; do Legion's Initiative: ; me exile Hill Giant; me exile Serra Angel; me exile Legion's Initiative; to combat; me field Hill Giant; me field Serra Angel; Hill Giant has Haste
+Aeve, Progenitor Ooze; me hand Shock*2 + Aeve, Progenitor Ooze; do Shock > Bob; do Shock > Bob; do Aeve; me tokens 2; me field Aeve, Progenitor Ooze 3
+Curse of Unbinding; foe lib Hill Giant + Shock; do > Bob; to foe main; me field Hill Giant; foe grave Shock
+Split Decision; me hand Split Decision; foe hand Lava Axe; to foe main; rich; foe push Lava Axe > Ann; wait; do Split > Lava ~ uplication ~ Yes ~ Bob; wait; foe life 15
+Broodguard Elite; me field Hill Giant; me hand Broodguard Elite + Murder; do Broodguard Elite > 3; Broodguard Elite is 3/3; do Murder > Broodguard ~ Hill; Hill Giant is 6/6
+Broodguard Elite; me field Hill Giant; do (warp > 2 ~ Hill; Broodguard Elite is 2/2; to foe upkeep; me exile Broodguard Elite; Hill Giant is 5/5
+Ketramose, the New Dawn; me field Ketramose, the New Dawn; foe grave Shock; me hand Cremate; do Cremate > Shock; me hand 2; me life 19; attack; foe life 20
+Ketramose, the New Dawn; me field Ketramose, the New Dawn; me hand Bojuka Bog; foe grave Shock*8; do Bojuka ~ Bob; me life 19; me hand 1; attack; foe life 16; me life 23
+Sword of the Meek; me field Sword of the Meek + Hill Giant; do Equip > Hill; Hill Giant is 4/5
+Sword of the Meek; me grave Sword of the Meek; me hand Elvish Mystic + Hill Giant; do Hill Giant; me grave Sword of the Meek; do Elvish Mystic ~ Yes; Elvish Mystic is 2/3; me field Sword of the Meek
+Thorough Investigation; me field Thorough Investigation + Hill Giant*2; attack; me tokens 1; me field Clue Token
+Winding Canyons; me field Winding Canyons; me hand Hill Giant; to foe main; rich; wait; cannot Hill Giant; do Winding Canyons: {2}; wait; do Hill Giant; me field Hill Giant
+Red Sun's Twilight; foe field Bonesplitter + Ornithopter; do > 2 > Bonesplitter & Ornithopter; foe grave Bonesplitter; foe grave Ornithopter; me tokens 0
+Red Sun's Twilight; foe field Bonesplitter + Ornithopter; do > 5 > Bonesplitter & Ornithopter; me tokens 2; Ornithopter has Haste; to foe upkeep; me tokens 0
+Frontline Rush; do > Goblin; me tokens 2
+Frontline Rush; me field Hill Giant + Grizzly Bears; do > gets > Hill; Hill Giant is 5/5
+Henzie "Toolbox" Torre; me field Henzie "Toolbox" Torre; me hand Hill Giant + Grizzly Bears; cannot Grizzly Bears (blitz; do Hill Giant (blitz; Hill Giant has Haste; to foe upkeep; me grave Hill Giant; me hand 2
+Colossus of Akros; me field Colossus of Akros; attack; foe life 20
+Colossus of Akros; me field Colossus of Akros; do Colossus of Akros: ; Colossus of Akros is 20/20; Colossus of Akros has Trample; Colossus of Akros has Defender; attack; foe life 0; me won
+Pattern of Rebirth; me field Grizzly Bears; me lib Serra Angel; me hand Pattern of Rebirth + Murder; do Pattern > Grizzly; do Murder > Grizzly ~ Yes ~ Serra; me field Serra Angel
+Eventide's Shadow; me field Druids' Repository + Hill Giant*2; me hand Eventide's Shadow; attack; do Eventide ~ 2; me life 18; me hand 2; Druids' Repository counters CHARGE 0
+Visage Bandit; me field Serra Angel; do ~ Yes ~ Serra; Visage Bandit is 4/4; Visage Bandit is Rogue; Visage Bandit is Angel
+Faebloom Trick; foe field Hill Giant; do ~ Hill; me tokens 2; Hill Giant tapped; Faerie Token has Flying
+Demonlord Belzenlok; me lib Shock + Hill Giant + Forest; do; me hand Shock; me hand Hill Giant; me exile Forest; me life 18
+Hero of Iroas; poor; me field Hero of Iroas + Plains; me hand Pacifism + Giant Growth; do Pacifism > Hero; Hero of Iroas is 3/3
+Hero of Iroas; me field Hero of Iroas; me hand Giant Growth; do Giant Growth > Hero; Hero of Iroas is 6/6
+Harrier Strix; foe field Hill Giant; do ~ Hill; Hill Giant tapped; do {2}{U} ~ Relic; me grave Darksteel Relic; me hand 0
+Thundermaw Hellkite; foe field Serra Angel + Ornithopter + Hill Giant; do; Serra Angel tapped; Hill Giant untapped; foe field Ornithopter; attack; foe life 15
+Oath of Eorl; do; me tokens 2; to foe upkeep; to main; me tokens 4; to foe upkeep; to main ~ Human; me grave Oath of Eorl; to foe upkeep; me hand 3
+Ally Encampment; poor; me field Ally Encampment; me hand Ondu Cleric + Shock + Ponder; cannot Ponder
+Ally Encampment; me field Ally Encampment + Ondu Cleric; do {1}, > Ondu; me hand Ondu Cleric; me grave Ally Encampment
+Druids' Repository; me field Druids' Repository + Hill Giant*2; attack; Druids' Repository counters CHARGE 2; do Druids' Repository: ; Druids' Repository counters CHARGE 1
+Kyoshi Island Plaza; me lib Forest*3; me hand Kyoshi Island Plaza + Honden of Infinite Rage; do Kyoshi ~ Forest; me field Forest; do Honden ~ Forest; me field Forest 2
+Doorkeeper Thrull; me field Doorkeeper Thrull; me hand Harrier Strix + Thraben Inspector; foe field Hill Giant; do Harrier; Hill Giant untapped; do Thraben; me tokens 0
+Deepfathom Skulker; me field Deepfathom Skulker + Hill Giant; foe field Serra Angel; do {3}{C} > Hill; attack ~ Yes; me hand 2; foe life 13
+Nature's Chosen; me field Serra Angel + Mountain; do > Serra; do Tap > Mountain; Serra Angel tapped; do {0}; Serra Angel untapped; cannot Tap
+Dimir Keyrune; me field Dimir Keyrune; foe field Hill Giant; do {U}{B}; Dimir Keyrune is 2/2; Dimir Keyrune is Horror; Dimir Keyrune is Artifact; attack; foe life 18
+Grand Architect; poor; me field Grand Architect + Merfolk Looter; me hand Bonesplitter; Merfolk Looter is 2/2; do Grand Architect: Tap ~ Merfolk; me pool +CC; do Bonesplitter; me field Bonesplitter
+Grand Architect; poor; me field Grand Architect + Merfolk Looter; me hand Ponder; cannot Ponder
+Grand Architect; me field Grand Architect + Ornithopter; do {U} > Ornithopter; Ornithopter is blue; Ornithopter is 1/3
+Creeping Renaissance; me grave Hill Giant + Grizzly Bears + Forest; do ~ Creature; me hand Hill Giant; me hand Grizzly Bears; me grave Forest; me grave Creeping Renaissance
+Creeping Renaissance; me grave Hill Giant + Creeping Renaissance + Forest; do Creeping ~ Land; me hand Forest; me exile Creeping Renaissance
+Etrata, the Silencer; me field Etrata, the Silencer; foe field Hill Giant; attack ~ Hill; foe life 17; foe exile Hill Giant; me lib 16
+Etrata, the Silencer; me field Etrata, the Silencer; foe field Ornithopter; attack ~ None; foe life 17; me lib 16
+Pia's Revolution; me field Pia's Revolution + Ornithopter; me hand Murder; do Murder > Ornithopter ~ Bob ~ Yes; foe life 17; me grave Ornithopter
+Pia's Revolution; me field Pia's Revolution + Ornithopter; me hand Murder; do Murder > Ornithopter ~ Bob ~ No; foe life 20; me hand Ornithopter
+Rally of Wings; me field Serra Angel + Hill Giant; attack; do; Serra Angel is 6/6; Serra Angel untapped; Hill Giant is 3/3; Hill Giant untapped
+Electrolyze; foe field Elvish Mystic; do > Elvish & Bob; foe life 19; foe grave Elvish Mystic; me hand 1
+Baral and Kari Zev; me field Baral and Kari Zev; me hand Lava Axe + Ponder; do Lava Axe > Bob ~ Ponder ~ Relic; me grave Ponder; me grave Lava Axe; me tokens 0
+Baral and Kari Zev; me field Baral and Kari Zev; me hand Shock*2; do Shock > Bob; me tokens 1; First Mate Ragavan has Haste; do Shock > Bob; me tokens 1
+Ulamog, the Defiler; me field Ulamog, the Defiler; foe field Hill Giant*3; me hand Travel Preparations; do Travel > Ulamog; attack ~ Hill ~ Hill; foe field Hill Giant 2; foe life 12
+Infantry Shield; me field Infantry Shield + Hill Giant; do Equip > Hill; attack; me tokens 3; foe life 14
+Minthara, Merciless Soul; me field Minthara, Merciless Soul + Evolving Wilds; foe hand Shock*2; do Evolving; to foe main; rich; Minthara, Merciless Soul is 3/2; foe do Shock > Minthara ~ No; me field Minthara, Merciless Soul; foe do Shock > Minthara ~ Yes; me grave Minthara, Merciless Soul
+Sliver Gravemother; me field Sliver Gravemother; me grave Muscle Sliver; do Muscle Sliver; me tokens 1; me exile Muscle Sliver; Muscle Sliver is 2/2; attack; foe life 11; to foe main; me tokens 0
+Barbara Wright; me field Barbara Wright; me hand Oath of Eorl; do Oath of Eorl ~ 3 ~ Barbara; me tokens 0; me grave Oath of Eorl
+Oath of Eorl; me hand Oath of Eorl; do Oath of Eorl; me tokens 2; Oath of Eorl counters LORE 1
+The Elder Dragon War; foe field Elvish Mystic; do ~ 3; me tokens 1; foe life 20; foe field Elvish Mystic
+The Elder Dragon War; foe field Elvish Mystic; do ~ 1; me tokens 0; foe life 18; foe grave Elvish Mystic
+Founding the Third Path; me lib Shock*3; do ~ 2 ~ Bob; me lib 18; me hand 0; foe lib 11
