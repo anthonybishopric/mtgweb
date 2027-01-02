@@ -19263,3 +19263,66 @@ Volatile Stormdrake; foe field Hill Giant; do Volatile Stormdrake ~ Hill Giant ~
 # Skipping a turn untaps it.
 Time Vault; do Time Vault; Time Vault tapped; to foe main; to main ~ No; Time Vault tapped
 Time Vault; do Time Vault; to foe main; to end ~ Yes; Time Vault untapped
+# The counters go instead of the damage, also if that can't be prevented.
+Underdark Beholder; do Underdark Beholder; Underdark Beholder counters EYESTALK 10
+Underdark Beholder; me hand Underdark Beholder + Lightning Strike; do Underdark Beholder; do Lightning Strike > Underdark Beholder; Underdark Beholder counters EYESTALK 7; Underdark Beholder damage 0
+# A creature can't be attached to another.
+Unicycle; me field Unicycle + Hill Giant; do Unicycle: Equip > Hill Giant; Hill Giant has Haste; Hill Giant has First Strike
+# Three turns later, for {4} less.
+Uvilda, Dean of Perfection; me field Uvilda, Dean of Perfection; me hand Divination; do Uvilda, Dean of Perfection: ~ Divination; me exile Divination
+# It can be suspended.
+Veiling Oddity; me hand Veiling Oddity + Hill Giant; do Veiling Oddity: Suspend; me exile Veiling Oddity
+# A friend takes back, a foe sacrifices.
+Virtus's Maneuver; me grave Hill Giant; foe field Grizzly Bears; do Virtus's Maneuver; me hand Hill Giant; foe grave Grizzly Bears
+# All lands of a type become one other type.
+Vision Charm; me field Desert; do Vision Charm > Choose a land type ~ Desert ~ Island; can Desert: Add {U}; cannot Desert: Add {C}
+# The opponent chooses, and nobody is targeted but the opponent.
+Visions of Dread; foe grave Hill Giant; do Visions of Dread > Bob; me field Hill Giant
+# Mana abilities of lands only.
+War's Toll; me field War's Toll; foe field Mountain*3; foe hand Shock; to foe main; foe do Shock > Ann; foe field Mountain 3; Mountain tapped
+# Without its cleave cost only a spell that wasn't cast from the hand.
+Wash Away; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; rich; do Wash Away (cleave) > Hill Giant; foe grave Hill Giant
+Wash Away; poor; me field Island; foe field Mountain*7; foe hand Hill Giant; to foe main; foe push Hill Giant; wait; cannot Wash Away
+# Only combat damage of unblocked creatures.
+Weathered Bodyguards; me field Weathered Bodyguards + Fumiko the Lowblood; foe field Hill Giant; to foe main2; me life 20; Weathered Bodyguards damage 3
+Weathered Bodyguards; me field Weathered Bodyguards; me hand Flame Rift; do Flame Rift; me life 16
+# With the same number all are the highest and the lowest.
+Wheel of Misfortune; me hand Wheel of Misfortune + Forest; do Wheel of Misfortune ~ 3; me life 17; foe life 17; me hand 1
+# The hand is exiled, and can be played with 7 or more.
+Wheel of Potential; me hand Wheel of Potential + Forest; do Wheel of Potential ~ 3 ~ Yes; me energy 0; me hand 3; me exile Forest
+# The Clerics are counted as it attacks.
+Whipgrass Entangler; poor; me field Whipgrass Entangler + Hill Giant + Plains*2; do Whipgrass Entangler: > Hill Giant; attack; foe life 19
+# As much as was dealt to it already.
+Whipkeeper; me field Whipkeeper; foe field Serra Angel; me hand Shock; do Shock > Serra Angel; do Whipkeeper: > Serra Angel; foe field Serra Angel 0
+# As many cards as the most that one of them discarded.
+Whispering Madness; me hand Whispering Madness + Forest; foe hand Shock*3; do Whispering Madness; me hand 3; foe hand 3; me grave Forest
+# One land each untap step, and only while it is untapped.
+Winter Orb; poor; me field Winter Orb + Forest*3; do Forest:; do Forest:; do Forest:; to foe main; to main; do Forest:; me pool G; cannot Forest:
+Winter Moon; poor; me field Winter Moon + Karakas*1 + Forest*2; do Forest:; do Forest:; do Karakas: Add; to foe main; to main; do Forest:; do Forest:; can Karakas: Add
+# It is called something else.
+Witness Protection; foe field Serra Angel; do Witness Protection > Serra Angel; Serra Angel is 1/1; Serra Angel lacks Flying
+# Once each turn.
+Wolfbitten Captive; me field Wolfbitten Captive; do Wolfbitten Captive:; Wolfbitten Captive is 3/3; cannot Wolfbitten Captive:
+# A card encoded on a creature is cast again.
+Writ of Return; me grave Hill Giant; do Writ of Return > Hill Giant; me field Hill Giant; Hill Giant tapped
+# Under the control of an opponent, and everybody can use the ability.
+Xantcha, Sleeper Agent; do Xantcha, Sleeper Agent; foe field Xantcha, Sleeper Agent; do Xantcha, Sleeper Agent:; foe life 18; me hand 1
+# Neither life nor nonland permanents pay; a land still can.
+Yasharn, Implacable Earth; me field Yasharn, Implacable Earth + Arguel's Blood Fast + Ornithopter; me hand Village Rites; cannot Arguel's Blood Fast:; cannot Village Rites
+Yasharn, Implacable Earth; me field Yasharn, Implacable Earth + Evolving Wilds; can Evolving Wilds:
+# Who blocked or was blocked by a legendary creature this turn.
+You Cannot Pass!; foe field Hill Giant; cannot You Cannot Pass! > Hill Giant
+You Cannot Pass!; me field Isamaru, Hound of Konda; foe field Palace Guard; clash; rich; do You Cannot Pass! > Palace Guard; foe field Palace Guard 0
+# The life that was lost, not what is left; each player counts alone.
+Y'shtola, Night's Blessed; me field Y'shtola, Night's Blessed; me hand Flame Rift + Chaplain's Blessing; do Flame Rift; do Chaplain's Blessing; to end; me hand 1
+Y'shtola, Night's Blessed; me field Y'shtola, Night's Blessed; me hand Divination; do Divination; foe life 18; me life 22
+# One more end step, and only one.
+Y'shtola Rhul; me field Y'shtola Rhul + Elvish Visionary; to end ~ Elvish Visionary; to foe upkeep ~ Elvish Visionary; me hand 2
+# One life for each mana that is lost.
+Yurlok of Scorch Thrash; poor; me field Yurlok of Scorch Thrash + Forest*2; do Forest:; do Forest:; pass; pass; me life 18
+# Lands, and Insects only.
+Zask, Skittering Swarmlord; me field Zask, Skittering Swarmlord; me grave Forest + Hill Giant; cannot Hill Giant; do Forest; me field Forest
+# A friend copies, a foe takes back to the hand.
+Zndrsplt's Judgment; me field Hill Giant; foe field Grizzly Bears; do Zndrsplt's Judgment; me field Hill Giant 2; foe hand Grizzly Bears
+# As it attacks, as many as there are counters then.
+Zuko, Firebending Master; me field Zuko, Firebending Master; me hand Shock; to combat; rich; do Shock > Bob; me hand 0; foe life 18
