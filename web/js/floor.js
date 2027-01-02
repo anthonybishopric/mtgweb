@@ -10,6 +10,7 @@ const LOOKS = {
   red: ['#6d2a38', '#8a3a47', '#b09a78', '#7c6850'], stone: ['#4b5566', '#6a7689', '#8a93a3', '#5c6575'], blue: ['#24508c', '#3a74bd', '#c3d3e2', '#7f9ab5'],
   dark: ['#2b3140', '#434c60', '#3b4354', '#242936'], tan: ['#8a6f4a', '#a98b60', '#c4a67a', '#8a7252'], orange: ['#a4552a', '#cc7440', '#9c8468', '#6b5a48'],
   jade: ['#0f6b52', '#1b9a78', '#0f7d60', '#0a5542'], bush: ['#1f5c2c', '#4aa052', '#2f7a3d', '#1f5c2c'], green: ['#2c6b3c', '#438f54', '#8f7a5a', '#5f503c'], snow: ['#c3cede', '#e9f0f8', '#8c6a58', '#5f463c'],
+  gold: ['#b9791a', '#ffd75e', '#e0a52c', '#a4682a'], dusk: ['#3c3350', '#7a5c9a', '#54466e', '#332b46'], ember: ['#6d2a38', '#c14b45', '#2f2a3c', '#1f1b2a'], white: ['#8fa3b8', '#f4f8fc', '#c3d3e2', '#8fa3b8'], yule: ['#b0303a', '#f0f4f8', '#2f7a3d', '#1f5c2c'],
 };
 
 /** How a building is drawn, on w by h units with its middle at the bottom at 0, 0. */
@@ -23,6 +24,7 @@ function gable(g, [roof, edge], top, rows, half) { // a roof seen from the front
   }
   box(g, LINE, -1, top - 1, 2, 1);
 }
+const at = (g, by) => ({ set fillStyle(c) { g.fillStyle = c; }, fillRect: (x, y, w, h) => g.fillRect(x + by, y, w, h) }); // a brush for boxes that is moved sideways
 const DRAW = {
   house(g, l, w, h) {
     const half = w / 2 - 2, wall = Math.round(h * 0.45);
@@ -117,7 +119,67 @@ const DRAW = {
     g.fillStyle = l[2]; g.beginPath(); g.ellipse(0, -3, 6, 6, 0, Math.PI, 0); g.fill();
     g.fillStyle = l[1]; g.beginPath(); g.ellipse(-2, -5, 2.5, 2, 0, 0, 7); g.fill();
   },
-  none() {},
+  plinth(g, l) { // the foot of a pillar that goes on above
+    box(g, SHADE, -7, 0, 15, 1); framed(g, l[2], -5, -16, 10, 12); box(g, l[1], -5, -16, 2, 12); box(g, l[3], 3, -16, 2, 12); framed(g, '#6a7285', -7, -5, 14, 4); box(g, '#959eb0', -7, -5, 14, 1);
+  },
+  heap(g, l, w, h) { // of stones, wood or gold
+    box(g, SHADE, -w / 2 + 1, 0, w - 2, 1);
+    for (const [x, y, r] of [[0, 0.62, 0.2], [-0.2, 0.4, 0.2], [0.2, 0.38, 0.21], [-0.3, 0.18, 0.17], [0.02, 0.18, 0.2], [0.31, 0.17, 0.16]]) for (const [c, q, up] of [[LINE, 1, 0], [l[3], 0, 0], [l[2], -1, 1], [l[1], -r * w * 0.6, r * w * 0.35]]) {
+      if (r * w + q > 0) { g.fillStyle = c; g.beginPath(); g.ellipse(x * w - up / 2, -y * h * 0.9 - up, r * w + q, r * h * 0.85 + q, 0, 0, 7); g.fill(); }
+    }
+  },
+  crystal(g, l, w, h) {
+    box(g, SHADE, -w / 2 + 2, 0, w - 4, 1);
+    for (const [x, t, b] of [[-0.24, 0.55, 0.13], [0.25, 0.62, 0.13], [0, 0.95, 0.17]]) for (const [c, q] of [[LINE, 1], [l[2], 0], [l[1], -b * w * 0.55]]) {
+      const r = b * w + q, m = x * w - (q < 0 ? b * w * 0.35 : 0);
+      g.fillStyle = c; g.beginPath(); g.moveTo(m, -t * h - q); g.lineTo(m + r, -t * h * 0.65); g.lineTo(m + r * 0.7, q > 0 ? 0 : -1); g.lineTo(m - r * 0.7, q > 0 ? 0 : -1); g.lineTo(m - r, -t * h * 0.65); g.fill();
+    }
+  },
+  ruin(g, l, w, h) { // walls that fell down
+    box(g, SHADE, -w / 2 + 1, 0, w - 2, 1);
+    for (const [x, t, b] of [[-0.46, 0.9, 0.2], [-0.24, 0.5, 0.14], [0.08, 0.4, 0.16], [0.26, 0.8, 0.2]]) { const W = Math.round(w * b), H = Math.round(h * t) - 2, X = Math.round(w * x); framed(g, l[2], X, -H, W, H - 1); box(g, l[1], X, -H, W, 1); for (let y = -4; y > -H + 2; y -= 5) box(g, l[3], X, y, W, 1); }
+    framed(g, l[3], Math.round(-w * 0.1), -4, 5, 3);
+  },
+  works(g, l, w, h) { // a scaffold with a hoist, over a furnace
+    box(g, SHADE, -w / 2 + 1, 0, w - 2, 1);
+    const a = Math.round(-w * 0.4), b = Math.round(w * 0.1), W = Math.round(w * 0.32);
+    framed(g, l[2], b, -Math.round(h * 0.8), W, Math.round(h * 0.8) - 1); gable(at(g, b + W / 2), l, -h + 2, Math.round(h * 0.2), Math.round(W / 2) + 1);
+    box(g, LINE, b + 2, -Math.round(h * 0.6), W - 4, 5); for (let y = -4; y > -h * 0.4; y -= 4) box(g, l[3], b, y, W, 1);
+    framed(g, l[0], a, -Math.round(h * 0.72), b - a, 2); box(g, LINE, a + 2, -Math.round(h * 0.7), 1, Math.round(h * 0.25));
+    framed(g, '#4b5566', a, -Math.round(h * 0.36), Math.round(w * 0.38), Math.round(h * 0.36) - 1); box(g, '#e4572e', a + 2, -5, Math.round(w * 0.38) - 4, 4); box(g, '#ffd75e', a + 3, -3, Math.round(w * 0.38) - 6, 2);
+  },
+  cart(g, l) { box(g, SHADE, -6, 0, 13, 1); framed(g, l[3], -6, -8, 12, 5); box(g, l[2], -6, -8, 12, 1); for (const [x, y] of [[-5, -10], [-2, -11], [1, -10]]) framed(g, l[1], x, y, 3, 2); for (const x of [-4, 3]) { framed(g, '#4b5566', x - 1, -4, 3, 3); } },
+  crate(g, l) { box(g, SHADE, -5, 0, 12, 1); framed(g, l[2], -5, -10, 10, 9); box(g, l[1], -5, -10, 10, 2); box(g, l[3], -5, -5, 10, 1); box(g, l[3], -1, -8, 2, 7); },
+  pot(g, l) { box(g, SHADE, -5, 0, 12, 1); for (const [c, q] of [[LINE, 1], [l[2], 0]]) { g.fillStyle = c; g.beginPath(); g.ellipse(0, -5, 5 + q, 4 + q, 0, 0, 7); g.fill(); } framed(g, l[3], -3, -10, 6, 2); box(g, l[1], -3, -7, 2, 2); },
+  lamp(g, l) { box(g, SHADE, -2, 0, 6, 1); framed(g, l[3], -1, -9, 2, 8); framed(g, l[1], -2, -13, 4, 4); box(g, l[0], -2, -10, 4, 1); },
+  litter(g, l) { for (const [x, y, w] of [[-6, -4, 5], [1, -3, 5], [-2, -9, 4]]) { box(g, LINE, x - 1, y - 1, w + 2, 4); box(g, l[2], x, y, w, 2); box(g, l[1], x, y, w - 1, 1); } },
+  bench(g, l) { box(g, SHADE, -7, 0, 15, 1); framed(g, l[2], -7, -9, 14, 3); box(g, l[1], -7, -9, 14, 1); framed(g, l[3], -6, -5, 2, 4); framed(g, l[3], 4, -5, 2, 4); framed(g, l[2], -7, -5, 14, 1); },
+  grate(g, l) { framed(g, l[3], -6, -14, 12, 12); for (let i = -4; i < 6; i += 3) { box(g, LINE, i - 1, -14, 2, 12); box(g, LINE, -6, i - 9, 12, 1); } box(g, l[1], -6, -14, 12, 1); },
+  notice(g, l) { box(g, SHADE, -5, 0, 12, 1); framed(g, l[3], -1, -5, 2, 4); framed(g, l[2], -6, -13, 12, 8); box(g, l[1], -6, -13, 12, 1); box(g, LINE, -4, -10, 8, 1); box(g, LINE, -4, -8, 6, 1); },
+  snowman(g) { box(g, SHADE, -5, 0, 12, 1); for (const [y, r] of [[-5, 4.5], [-11, 3]]) for (const [c, q] of [[LINE, 1], ['#e9f0f8', 0]]) { g.fillStyle = c; g.beginPath(); g.ellipse(0, y, r + q, r + q, 0, 0, 7); g.fill(); } box(g, LINE, -2, -12, 1, 1); box(g, LINE, 1, -12, 1, 1); box(g, '#cc7440', 0, -11, 2, 1); box(g, '#b0303a', -3, -8, 6, 1); },
+  fir(g, l, w, h) { // with lights
+    box(g, SHADE, -w * 0.3, 0, w * 0.6, 1); framed(g, '#6b4a32', -2, -5, 4, 4);
+    for (const [t, r] of [[0.2, 0.42], [0.42, 0.33], [0.62, 0.22]]) gable(g, ['#1f5c2c', '#4aa052'], -Math.round(h * (t + 0.3)), Math.round(h * 0.3), Math.round(w * r));
+    for (const [x, y, c] of [[-8, -9, 0], [2, -8, 1], [9, -9, 0], [-4, -16, 1], [5, -15, 0], [0, -22, 1]]) box(g, c ? '#ffd75e' : '#e4572e', x, y, 2, 2);
+    box(g, '#ffd75e', -1, -h + 1, 3, 3);
+  },
+  gaunt(g) { // a large tree without leaves
+    box(g, SHADE, -8, 0, 17, 1);
+    for (const [c, q] of [[LINE, 2], ['#4a3a34', 0]]) { g.strokeStyle = c; for (const [b, ...l] of [[5, 0, -1, 0, -14], [3, 0, -13, -8, -20], [3, 0, -12, 8, -19], [2, -8, -19, -13, -18], [2, -7, -20, -8, -28], [2, 7, -19, 13, -22], [2, 6, -18, 7, -27], [2, 0, -14, 0, -26]]) { g.lineWidth = b + q; g.lineCap = 'butt'; g.beginPath(); g.moveTo(l[0], l[1]); g.lineTo(l[2], l[3]); g.stroke(); } }
+  },
+  pit(g, l, w, h) { for (const [c, q] of [[LINE, 0], [l[1], -1], [l[3], -2], ['#07080c', -4]]) { g.fillStyle = c; g.beginPath(); g.ellipse(0, -h / 2, w / 2 - 1 + q, h / 2 - 1 + q, 0, 0, 7); g.fill(); } },
+  circle(g, l, w, h) { // drawn on the ground
+    g.strokeStyle = l[1]; g.lineWidth = 1.5; g.beginPath(); g.ellipse(0, -h / 2, w / 2 - 2, h / 2 - 3, 0, 0, 7); g.stroke();
+    g.beginPath(); for (let i = 0; i < 6; i++) { const a = i * 4 * Math.PI / 5 + Math.PI / 2; g.lineTo(Math.cos(a) * (w / 2 - 2), Math.sin(a) * (h / 2 - 3) - h / 2); } g.stroke();
+  },
+  crab(g, l) { for (const x of [-1, 1]) { for (const [a, b] of [[9, -16], [11, -9], [9, -3]]) { g.strokeStyle = LINE; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -9); g.lineTo(x * (a + 3), b); g.stroke(); g.strokeStyle = l[0]; g.lineWidth = 2; g.stroke(); } } for (const [c, q] of [[LINE, 1], [l[1], 0]]) { g.fillStyle = c; g.beginPath(); g.ellipse(0, -9, 9 + q, 6 + q, 0, 0, 7); g.fill(); } box(g, l[0], -4, -12, 3, 2); box(g, l[0], 2, -9, 3, 2); },
+  camp(g) { // a fire among trees
+    for (const [x, y] of [[-10, -11], [10, -11], [0, -17]]) { g.save(); g.translate(x, y); DRAW.tree(g); g.restore(); }
+    DRAW.stone(at(g, -11), LOOKS.red); DRAW.stone(at(g, 11), LOOKS.red); DRAW.fire(g);
+  },
+  slab(g, l, w, h, rgb) { const c = f => `rgb(${rgb.map(v => Math.min(255, v * f)).join(' ')})`; box(g, c(1), -8, -16, 16, 16); for (let y = -13; y < 0; y += 5) box(g, c(0.75), -8, y, 16, 1); box(g, c(1.25), -8, -16, 16, 1); },
+  lava(g) { box(g, '#e4572e', -8, -16, 16, 16); for (const [x, y] of [[-6, -14], [2, -12], [-3, -7], [4, -4], [-7, -2]]) box(g, '#ffd75e', x, y, 4, 2); },
+  post(g, l) { box(g, SHADE, -2, 0, 6, 1); framed(g, l[2], -1, -9, 3, 9); box(g, l[1], -1, -9, 3, 1); },
 };
 
 /** A hedge, a fence or a wall, from the middle of a tile to those of its sides that are in arms. */
@@ -137,15 +199,25 @@ const WING = {
 // Buildings on Forge's buildings.png, by their first tile: what we have instead, and how large it is in tiles.
 const ROW = 28, BUILDINGS = new Map();
 for (const [shape, look, w, h, ...l] of [
-  ['house', 'red', 1, 2, 1109], ['house', 'red', 2, 2, 1112, 1114, 1110], ['hall', 'red', 2, 2, 670, 666], ['hall', 'stone', 2, 2, 598, 658], ['hall', 'blue', 2, 2, 782, 774],
-  ['keep', 'dark', 2, 2, 602, 614, 612, 832, 838], ['dome', 'blue', 2, 2, 776, 20], ['dome', 'orange', 2, 2, 778, 656], ['dome', 'tan', 2, 2, 536], ['tower', 'orange', 1, 2, 327], ['tower', 'blue', 1, 2, 268],
-  ['cave', 'tan', 2, 2, 488], ['grove', '', 2, 2, 884], ['cave', 'stone', 2, 2, 312, 82], ['dock', 'tan', 2, 2, 648, 644, 646, 650],
-  ['hut', 'orange', 1, 1, 997, 998], ['hut', 'tan', 1, 1, 909], ['hut', 'stone', 1, 1, 1168], ['hut', 'snow', 1, 1, 1081], ['house', 'red', 1, 1, 942, 943, 944, 945, 946],
-  ['tent', 'blue', 1, 1, 475], ['tent', 'green', 1, 1, 472], ['tent', 'stone', 1, 1, 468], ['stone', 'stone', 1, 1, 712, 713, 740, 741], ['statue', 'stone', 1, 1, 495], ['statue', 'tan', 1, 1, 455, 1172],
-  ['stone', 'tan', 1, 1, 358], ['stone', 'green', 1, 1, 359], ['stone', 'blue', 1, 1, 360], ['stone', 'red', 1, 1, 361], ['stone', 'stone', 1, 1, 362], ['stone', 'dark', 1, 1, 363],
-  ['wall', 'stone', 1, 1, 210, 212, 115], ['wall', 'jade', 1, 1, 747, 751, 755, 745, 1008, 1011, 725, 753], ['wall', 'dark', 1, 1, 1358, 1331, 621, 125, 461],
-  ['fire', '', 1, 1, 523], ['none', '', 2, 1, 914], ['tree', '', 1, 1, 354, 113], ['pool', '', 1, 1, 453], ['plants', '', 2, 1, 284, 380], ['none', '', 1, 1, 238, 240, 525, 18, 563],
+  ['house', 'red', 1, 2, 1109], ['house', 'red', 2, 2, 1112, 1114, 1110, 22], ['house', 'snow', 1, 2, 1057], ['house', 'snow', 2, 2, 1058, 796, 852],
+  ['hall', 'red', 2, 2, 670, 666, 24], ['hall', 'stone', 2, 2, 598, 658], ['hall', 'blue', 2, 2, 782, 774], ['hall', 'tan', 2, 2, 428],
+  ['keep', 'dark', 2, 2, 602, 604, 614, 612, 832, 838], ['keep', 'stone', 2, 2, 422, 664, 828], ['keep', 'ember', 3, 3, 15], ['dome', 'blue', 2, 2, 776, 20], ['dome', 'orange', 2, 2, 778, 656], ['dome', 'tan', 2, 2, 536],
+  ['dome', 'stone', 2, 2, 486], ['dome', 'dusk', 2, 2, 484], ['dome', 'ember', 2, 2, 558], ['dome', 'jade', 4, 4, 1044], ['tower', 'orange', 1, 2, 327, 329], ['tower', 'blue', 1, 2, 268], ['tower', 'red', 1, 2, 322], ['tower', 'white', 1, 2, 328],
+  ['cave', 'tan', 2, 2, 488], ['cave', 'bush', 2, 2, 1248], ['cave', 'gold', 2, 2, 194], ['grove', '', 2, 2, 884, 890, 892, 1192, 1200], ['camp', '', 2, 2, 886], ['cave', 'stone', 2, 2, 312, 82], ['dock', 'tan', 2, 2, 648, 644, 646, 650],
+  ['ruin', 'stone', 2, 2, 478], ['ruin', 'dark', 3, 2, 191], ['heap', 'stone', 2, 2, 652], ['heap', 'gold', 2, 2, 318], ['heap', 'dark', 2, 2, 826], ['crystal', 'gold', 2, 2, 208], ['crystal', 'white', 2, 2, 88], ['crystal', 'jade', 1, 1, 101],
+  ['works', 'orange', 2, 2, 80, 134, 136, 138, 206, 252, 254, 258, 260, 262, 264], ['works', 'stone', 1, 2, 314], ['fir', '', 2, 2, 1055], ['gaunt', '', 2, 2, 482], ['pit', 'dark', 2, 1, 378], ['circle', 'red', 2, 2, 610], ['crab', 'orange', 2, 2, 720],
+  ['hut', 'orange', 1, 1, 997, 998, 464], ['hut', 'tan', 1, 1, 909], ['hut', 'stone', 1, 1, 1168, 465], ['hut', 'snow', 1, 1, 1078, 1079, 1080, 1081], ['hut', 'yule', 1, 1, 1020, 1021, 1022, 1054], ['mound', 'white', 1, 1, 1082], ['house', 'red', 1, 1, 942, 943, 944, 945, 946],
+  ['tent', 'blue', 1, 1, 475], ['tent', 'green', 1, 1, 472], ['tent', 'stone', 1, 1, 468], ['tent', 'tan', 1, 1, 473, 386, 1169], ['tent', 'red', 1, 1, 174], ['stone', 'stone', 1, 1, 712, 713, 740, 741], ['statue', 'stone', 1, 1, 495, 518], ['statue', 'tan', 1, 1, 520, 1172],
+  ['plinth', 'tan', 1, 1, 358], ['plinth', 'green', 1, 1, 359], ['plinth', 'blue', 1, 1, 360], ['plinth', 'dusk', 1, 1, 361], ['plinth', 'stone', 1, 1, 362], ['plinth', 'dark', 1, 1, 363],
+  ['wall', 'stone', 1, 1, 210, 212], ['wall', 'jade', 1, 1, 745, 1008, 1011, 725, 753], ['wall', 'dark', 1, 1, 1358, 1331],
+  ['fire', '', 1, 1, 523, 1166, 175], ['tree', '', 1, 1, 354, 113], ['pool', '', 1, 1, 453], ['plants', '', 2, 1, 284, 380], ['lava', '', 1, 1, 13, 41], ['grate', 'dark', 1, 1, 551, 606, 607, 634], ['lamp', 'gold', 1, 1, 1048, 1049, 1050], ['lamp', 'red', 1, 1, 461],
+  ['heap', 'orange', 1, 1, 403, 496, 500], ['heap', 'gold', 1, 1, 497], ['heap', 'dark', 1, 1, 498], ['heap', 'blue', 1, 1, 501], ['heap', 'red', 1, 1, 373, 502], ['pot', 'tan', 1, 1, 490, 526], ['pot', 'dark', 1, 1, 499, 1052], ['pot', 'orange', 1, 1, 527, 1171],
+  ['cart', 'tan', 1, 1, 401], ['cart', 'red', 1, 1, 1077], ['crate', 'tan', 1, 1, 145], ['crate', 'stone', 1, 1, 173], ['bench', 'orange', 1, 1, 936, 937], ['snowman', '', 1, 1, 992, 993, 994],
+  ['litter', 'tan', 1, 1, 189, 190, 216, 217, 218, 1053, 1167], ['litter', 'stone', 1, 1, 525, 635, 966], ['notice', 'tan', 1, 1, 1280, 1364, 1394, 1508, 1564, 1586, 1589], ['slab', '', 1, 1, 757, 767, 1160, 1161], ['post', 'stone', 1, 1, 238, 240],
 ]) for (const n of l) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) BUILDINGS.set(n + y * ROW + x, { shape, look: LOOKS[look], w, h, x, y });
+
+// Parts of buildings without a picture that look like another part that has one, seen in a mirror.
+const MIRRORED = { 18: 19, 115: 114, 121: 120, 123: 122, 125: 124, 296: 294, 339: 338, 405: 404, 455: 454, 505: 504, 563: 562, 567: 566, 569: 568, 621: 620, 747: 746, 751: 750, 755: 754 };
 
 // Small things on Forge's main.png, in the same way. Some litter is left out.
 const DECOR = new Map(), thing = (f, ...l) => { for (const n of l) for (let i = [n].flat()[0]; i <= [n].flat().at(-1); i++) DECOR.set(i, f); };
@@ -191,28 +263,38 @@ export function joined(n, at) {
   return out && out.every(Boolean) ? out : undefined;
 }
 
-/** Draws the floor s. solid is where its walls are, art where tiles are on the picture of them. */
+/** Draws the floor s. solid is where its walls are, art where tiles are on the picture of them.
+    plain are the parts of buildings of which there is nothing but a color. */
 export function paint(s, art, solid) {
   const pw = s.w * T, ph = s.h * T, picture = Object.assign(document.createElement('canvas'), { width: pw, height: ph }), g = picture.getContext('2d');
   const small = Object.assign(document.createElement('canvas'), { width: s.w, height: s.h }), l = small.getContext('2d'), d = l.createImageData(s.w, s.h);
   g.fillStyle = '#0b0d12'; g.fillRect(0, 0, pw, ph);
   const kinds = (s.tiles || []).map(([name, n, r, gr, b, a]) => {
     const at = art.at(name, n), mine = !at;
-    return { n, at, rgb: [r, gr, b], a, joined: mine && name === 'main.png' && joined(n, i => art.at(name, i)), sign: BOARDS[name + n], decor: mine && name === 'main.png' && DECOR.has(n), wing: mine && art.image && name === 'buildings.png' && WING[n], part: name === 'buildings.png' && BUILDINGS.get(n) };
+    return { n, at, rgb: [r, gr, b], a, building: name === 'buildings.png', other: mine && name === 'buildings.png' && MIRRORED[n] && art.at(name, MIRRORED[n]), joined: mine && name === 'main.png' && joined(n, i => art.at(name, i)), sign: BOARDS[name + n], decor: mine && name === 'main.png' && DECOR.has(n), wing: mine && art.image && name === 'buildings.png' && WING[n], part: name === 'buildings.png' && BUILDINGS.get(n) };
   });
   const layers = (s.layers || []).map(l => { const b = Uint8Array.from(atob(l), x => x.charCodeAt(0)); return Array.from({ length: s.w * s.h }, (_, i) => b[2 * i] | b[2 * i + 1] << 8); });
-  const where = (k, i) => `${i - k.part.x - k.part.y * s.w} ${k.n - k.part.x - k.part.y * ROW}`;
+  // Where a building stands, and which it is: the place of its first tile, which is on the other side if it is mirrored.
+  const where = (k, i, v) => `${i + (v & 0x8000 ? k.part.x : -k.part.x) - k.part.y * s.w} ${k.n - k.part.x - k.part.y * ROW} ${v & 0x8000}`;
   // Buildings that lack a picture, or a part of one, are drawn whole by us.
-  const ours = new Map(), signs = [], wings = new Set();
-  for (const layer of layers) layer.forEach((v, i) => { const k = kinds[(v & 0x1fff) - 1]; if (k?.part && !k.at) ours.set(where(k, i), { i: i - k.part.x - k.part.y * s.w, ...k.part }); });
+  const ours = new Set(), signs = [], wings = new Set(), plain = [];
+  for (const layer of layers) layer.forEach((v, i) => { const k = kinds[(v & 0x1fff) - 1]; if (k?.part && !k.at && !k.other) ours.add(where(k, i, v)); });
   const bare = new Uint8Array(s.w * s.h).fill(1), built = new Uint8Array(s.w * s.h); // where walls are not to be seen in a picture, and where buildings are
   for (const layer of layers) {
     for (let i = 0; i < s.w * s.h; i++) {
       const v = layer[i], k = kinds[(v & 0x1fff) - 1], x = i % s.w, y = Math.floor(i / s.w);
       if (!k) continue;
       if (k.sign) { built[i] = 1; if (k.sign.length) signs.push({ kind: k.sign[0], x: x * T + k.sign[1], y: y * T + k.sign[2] }); continue; }
-      if (k.part && ours.has(where(k, i))) built[i] = 1;
-      else if (k.at || k.joined || k.wing || k.decor) {
+      if (k.part && ours.has(where(k, i, v))) { // tile by tile, so that what is in front of it stays there
+        g.save();
+        g.beginPath(); g.rect(x * T, y * T, T, T); g.clip();
+        g.translate(x * T + T / 2, (y + k.part.h - k.part.y) * T - 1);
+        if (v & 0x8000) g.scale(-1, 1);
+        g.translate((k.part.w / 2 - k.part.x - 0.5) * T, 0);
+        DRAW[k.part.shape](g, k.part.look, k.part.w * T, k.part.h * T, k.rgb);
+        g.restore();
+        built[i] = 1;
+      } else if (k.at || k.other || k.joined || k.wing || k.decor) {
         const f = k.decor && DECOR.get(k.n);
         if (k.decor && !f) continue;
         g.save();
@@ -221,12 +303,14 @@ export function paint(s, art, solid) {
         if (v & 0x4000) g.scale(1, -1);
         if (v & 0x2000) g.transform(0, 1, 1, 0, 0, 0);
         if (k.at) g.drawImage(art.image, ...k.at, T, T, -T / 2, -T / 2, T, T);
+        else if (k.other) { g.scale(-1, 1); g.drawImage(art.image, ...k.other, T, T, -T / 2, -T / 2, T, T); }
         else if (k.joined) k.joined.forEach(([sx, sy, h, v], q) => { g.save(); g.translate((q % 2 - 0.5) * T / 2, ((q >> 1) - 0.5) * T / 2); g.scale(h ? -1 : 1, v ? -1 : 1); g.drawImage(art.image, sx, sy, T / 2, T / 2, -T / 4, -T / 4, T / 2, T / 2); g.restore(); });
         else if (f) { f(g, k); built[i] = 1; }
         else { g.translate(0, T / 2); k.wing(g); if (k.n === 1203) wings.add(i); }
         g.restore();
         bare[i] = 0;
       } else {
+        if (k.building) plain.push(k.n);
         g.fillStyle = `rgb(${k.rgb.join(' ')} / ${k.a / 255})`; g.fillRect(x * T, y * T, T, T);
         if (k.a > 200 && !art.image) { g.fillStyle = mix(x, y, 1) > 0.5 ? '#ffffff0d' : '#00000014'; g.fillRect(x * T, y * T, T, T); }
         if (k.a > 60) bare[i] = 1;
@@ -248,18 +332,12 @@ export function paint(s, art, solid) {
   g.fillStyle = '#ffffff2e';
   for (const r of s.walls || []) { const [x, y, w] = r.map(v => v / 10); for (let i = 0; i < w; i += 2) if (!solid.wall(x + i, y - 2, 2, 1)) g.fillRect(x + i, y, 2, 1); }
   g.restore();
-  for (const b of [...ours.values()].sort((a, b) => a.i - b.i)) {
-    g.save();
-    g.translate((b.i % s.w + b.w / 2) * T, (Math.floor(b.i / s.w) + b.h) * T - 1);
-    DRAW[b.shape](g, b.look, b.w * T, b.h * T);
-    g.restore();
-  }
   l.putImageData(d, 0, 0);
   l.fillStyle = '#0b0d1299';
   l.beginPath();
   for (const r of s.walls || []) l.rect(...r.map(v => v / 10 / T));
   l.fill('nonzero');
-  return { picture, small, signs, wings };
+  return { picture, small, signs, wings, plain };
 }
 
 export const SIGNS = { shop: '🛒', inn: '🛏', spellsmith: '⚒', shardtrader: '💎', arena: '⚔', quest: '!' };

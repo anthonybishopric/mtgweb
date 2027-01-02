@@ -82,22 +82,32 @@ func floors() {
 }
 
 // towns draws every town as the page does, and checks that signs hang on the shops that have a wall
-// for one, and that no path breaks off where a piece of it has no picture.
+// for one, and that no path breaks off where a piece of it has no picture. Of every other floor it
+// checks that no part of a building is missing.
 func towns(p *forge.Plane) {
 	maps, err := p.Sites()
 	if err != nil {
 		fail("%v", err)
 	}
-	tints, seen, signs, pieces := data.Tints(), map[string]bool{}, 0, 0
+	tints, seen, signs, pieces, count := data.Tints(), map[string]bool{}, 0, 0, 0
+	var todo []string
+	sites := map[string]bool{}
 	for _, s := range maps {
-		if seen[s.Map] || !strings.Contains(s.Map, "town") && !strings.Contains(s.Map, "capital") {
+		sites[p.MapName(s.Map)] = true
+		todo = append(todo, s.Map)
+	}
+	for ; len(todo) > 0; todo = todo[1:] {
+		f, err := p.Floor(todo[0], tints)
+		if err != nil || seen[f.Map] {
 			continue
 		}
-		seen[s.Map] = true
-		f, err := p.Floor(s.Map, tints)
-		if err != nil {
-			continue
+		seen[f.Map] = true
+		for _, t := range f.Things {
+			if t.To != "" {
+				todo = append(todo, t.To)
+			}
 		}
+		town := sites[f.Map] && (strings.Contains(f.Map, "town") || strings.Contains(f.Map, "capital"))
 		type thing struct {
 			ID   int         `json:"id"`
 			Kind string      `json:"kind"`
@@ -115,7 +125,8 @@ func towns(p *forge.Plane) {
 			Tiles  [][6]any `json:"tiles"`
 			Layers [][]byte `json:"layers"`
 			Things []thing  `json:"things"`
-		}{W: f.W, H: f.H}
+			Town   bool     `json:"town"`
+		}{W: f.W, H: f.H, Town: town}
 		for _, t := range f.Tiles {
 			in.Tiles = append(in.Tiles, [6]any{t.Picture, t.N, t.Tint[0], t.Tint[1], t.Tint[2], t.Tint[3]})
 		}
@@ -144,16 +155,19 @@ func towns(p *forge.Plane) {
 			fail("%v", err)
 		}
 		if len(got.Off) > 0 {
-			fail("%s: %q", s.Map, got.Off)
+			fail("%s: %q", f.Map, got.Off)
 		}
-		signs, pieces = signs+got.Signs, pieces+got.Pieces
-		if *picture != "" && strings.Contains(s.Map, *picture) {
-			shot("floor-" + strings.TrimSuffix(path.Base(s.Map), ".tmx"))
+		if town {
+			count++
+			signs, pieces = signs+got.Signs, pieces+got.Pieces
+		}
+		if *picture != "" && strings.Contains(f.Map, *picture) {
+			shot("floor-" + strings.TrimSuffix(path.Base(f.Map), ".tmx"))
 			js(`(()=>{const d=document.querySelector('#floors');d.scrollTo(Math.max(0,2*window.wayOut[0]-innerWidth/2+d.firstChild.offsetLeft),2*window.wayOut[1]-innerHeight/2)})()`)
-			shot("out-" + strings.TrimSuffix(path.Base(s.Map), ".tmx"))
+			shot("out-" + strings.TrimSuffix(path.Base(f.Map), ".tmx"))
 		}
 	}
-	fmt.Printf("%d towns, %d signs on walls, %d pieces of paths put together\n", len(seen), signs, pieces)
+	fmt.Printf("%d towns, %d signs on walls, %d pieces of paths put together; no building lacks a part on %d floors\n", count, signs, pieces, len(seen))
 	if signs < 20 || pieces < 5 {
 		fail("the towns are not drawn as they were")
 	}
@@ -163,13 +177,14 @@ const drawTown = `async s => {
 	const f = await import('/js/floor.js'), m = await import('/js/map.js'), art = await m.loadTiles(), off = [];
 	if (!art.image) return JSON.stringify({ signs: 99, pieces: 99, off });
 	const floor = Object.assign(s, f.paint(s, art, { wall: () => false })), spots = f.posts(floor, s.things), c = floor.picture.getContext('2d');
+	for (const n of new Set(floor.plain)) off.push('part ' + n + ' of a building is not drawn');
 	let signs = 0;
 	for (const t of s.things) {
 		const at = spots.get(t.id);
 		if (!at) continue;
 		f.board(c, t.kind, ...at);
 		signs += at[2];
-		if (at[2] && Math.hypot(at[0] - t.x - t.w / 2, at[1] - t.y - t.h / 2) > 24) off.push('sign of ' + t.id + ' at ' + at);
+		if (s.town && at[2] && Math.hypot(at[0] - t.x - t.w / 2, at[1] - t.y - t.h / 2) > 24) off.push('sign of ' + t.id + ' at ' + at);
 	}
 	// With some of the dark around it, into which the ways out lead.
 	const ways = f.exits(floor, s.things), whole = document.createElement('canvas'), w = whole.getContext('2d');
@@ -181,12 +196,12 @@ const drawTown = `async s => {
 		const way = ways.get(t.id);
 		f.pointer(w, t, way);
 		if (t.out && way.sign) { window.wayOut = [t.x + t.w / 2 + 48, t.y + t.h / 2 + 48]; gates++; }
-		if (way.sign && s.things.some(o => o.id !== t.id && spots.get(o.id) && Math.hypot(spots.get(o.id)[0] - way.sign[0], spots.get(o.id)[1] - way.sign[1]) < 12)) off.push('two signs at ' + way.sign);
+		if (s.town && way.sign && s.things.some(o => o.id !== t.id && spots.get(o.id) && Math.hypot(spots.get(o.id)[0] - way.sign[0], spots.get(o.id)[1] - way.sign[1]) < 12)) off.push('two signs at ' + way.sign);
 	}
-	if (gates !== 1 && s.things.some(t => t.out)) off.push(gates + ' signs to the way out');
+	if (s.town && gates !== 1 && s.things.some(t => t.out)) off.push(gates + ' signs to the way out');
 	const at = i => art.at('main.png', i), lack = s.tiles.filter(([name, n]) => name === 'main.png' && !at(n)).map(t => t[1]);
 	const path = n => [1073, 1077, 1680, 2308].some(p => n > p && (n - p) % 158 < 4 && n - p < 632);
-	for (const n of lack) if (path(n) && !f.joined(n, at)) off.push('piece ' + n);
+	if (s.town) for (const n of lack) if (path(n) && !f.joined(n, at)) off.push('piece ' + n);
 	let d = document.querySelector('#floors'); if (!d) { d = document.createElement('div'); d.id = 'floors'; d.style = 'position:fixed;inset:0;z-index:99;background:#000;overflow:auto'; document.body.append(d); }
 	whole.style = 'width:' + 2 * whole.width + 'px;image-rendering:pixelated'; d.replaceChildren(whole);
 	return JSON.stringify({ signs, pieces: lack.filter(n => f.joined(n, at)).length, off });
