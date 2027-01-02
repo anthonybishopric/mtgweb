@@ -18843,3 +18843,61 @@ Cyclopean Titan; me field Cyclopean Titan; me hand Murder; foe field Urza's Towe
 Cobra Trap; poor; me field Forest + Sol Ring; foe field Plains*2; foe hand Disenchant; me grave Cobra Trap; to foe main; foe do Disenchant > Sol Ring; wait; cannot Cobra Trap
 Cobra Trap; poor; me field Forest + Sol Ring; me lib Cobra Trap + Shock; foe field Plains*2; foe hand Disenchant; to foe main; foe do Disenchant > Sol Ring; to main; cannot Cobra Trap
 Suffocation; me lib Suffocation; me hand Opt; foe hand Shock; to foe main; rich; foe do Shock > Ann; rich; wait; do Opt ~ Top; rich; wait; do Suffocation; foe life 16
+# Nobody can sacrifice a creature or pay life to cast or activate, but a spell can still make them do it.
+Angel of Jubilation; me field Angel of Jubilation + Fallen Angel; me hand Village Rites + Shrapnel Blast; cannot Fallen Angel:; cannot Village Rites
+Angel of Jubilation; me field Angel of Jubilation + Sol Ring; me hand Shrapnel Blast; can Shrapnel Blast
+Angel of Jubilation; me field Angel of Jubilation; foe field Hill Giant; me hand Diabolic Edict; do Diabolic Edict > Bob; foe field Hill Giant 0
+Angel of Jubilation; me field Angel of Jubilation + Hill Giant + Fallen Angel; Hill Giant is 4/4; Fallen Angel is 3/3
+# It needs both targets; if one is gone the other is still affected.
+Angrath's Fury; cannot Angrath's Fury
+Angrath's Fury; foe field Hill Giant; foe hand Murder; push Angrath's Fury > Hill Giant > Bob; wait; foe do Murder > Hill Giant; foe life 17
+# It is cast at once or not at all, and is exiled then.
+Arcane Heist; me field Hill Giant; foe grave Lightning Strike; do Arcane Heist > Lightning Strike ~ Lightning Strike ~ Bob ~ Hill Giant; foe life 17; foe exile Lightning Strike; me exile Arcane Heist
+# It is a 9/6 or a 6/9 as soon as it is there.
+Archangel of Strife; foe field Hill Giant; do Archangel of Strife ~ War ~ Peace; Archangel of Strife is 9/6
+# It can tap a creature that is tapped already, which then stays tapped.
+Archipelagore; me field Grizzly Bears; foe field Hill Giant; do Archipelagore (mutate) > Grizzly Bears ~ Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped; to foe upkeep; Hill Giant untapped
+# It doesn't matter whether a card was found, and looking at cards is no search.
+Archive Trap; poor; foe hand Demonic Tutor; foe field Swamp*2; to foe main; foe do Demonic Tutor; wait; do Archive Trap; foe grave Darksteel Relic 13
+Archive Trap; poor; foe hand Divination; foe field Island*3; to foe main; foe do Divination; wait; cannot Archive Trap
+# The damage still is damage.
+Archon of Coronation; me field Hill Giant; do Archon of Coronation; to foe main; foe life 20; me life 20
+Archon of Coronation; me hand Archon of Coronation + Lightning Strike; do Archon of Coronation; do Lightning Strike > Ann; me life 20
+# The life is checked again as it resolves.
+Arguel's Blood Fast; me field Arguel's Blood Fast; to foe main; to main; me life 20; rich; can Arguel's Blood Fast:
+Arguel's Blood Fast; me field Arguel's Blood Fast + Hill Giant; me hand Flame Rift*4; do Flame Rift; do Flame Rift; do Flame Rift; do Flame Rift; to foe main; to main ~ Yes; do Temple of Aclazotz: {T}, sacrifice; me life 7
+# One more counter for each that is there; each nontoken permanent attached to it is copied.
+Arna Kennerüd, Skycaptain; me field Arna Kennerüd, Skycaptain + Hill Giant + Bonesplitter; me hand Battlegrowth; do Battlegrowth > Hill Giant; do Bonesplitter: > Hill Giant; attack; Hill Giant counters P1P1 2; me tokens 1; foe life 7
+# Without its target nothing is put on Arwen either.
+Arwen, Mortal Queen; me hand Arwen, Mortal Queen + Hill Giant; do Arwen, Mortal Queen; do Hill Giant; rich; do Arwen, Mortal Queen: > Hill Giant; Hill Giant is 4/4; Hill Giant has Lifelink; Hill Giant has Indestructible; Arwen, Mortal Queen is 3/3; Arwen, Mortal Queen lacks Indestructible
+# A chosen creature takes the damage that would be dealt to the others.
+Ascent of the Worthy; me field Hill Giant + Colossal Dreadmaw; me hand Ascent of the Worthy + Shock; do Ascent of the Worthy ~ Colossal Dreadmaw; do Shock > Hill Giant; Hill Giant damage 0; Colossal Dreadmaw damage 2
+# It can't search but still shuffles and looks.
+Ashiok, Dream Render; me field Ashiok, Dream Render; foe hand Demonic Tutor; foe lib Shock*2; to foe main; rich; foe do Demonic Tutor; foe hand 1
+Ashiok, Dream Render; me field Ashiok, Dream Render; me lib Hill Giant; me hand Demonic Tutor; do Demonic Tutor ~ Hill Giant; me hand Hill Giant
+# One may take one's own Aura to move it, and keep it where it can't go anywhere.
+Aura Graft; me field Hill Giant; foe field Serra Angel; me hand Aura Graft + Pacifism; do Pacifism > Hill Giant; do Aura Graft > Pacifism ~ Serra Angel; attack; foe life 17
+Aura Graft; foe field Serra Angel; me field Hill Giant; foe hand Holy Strength; to foe main; rich; foe do Holy Strength > Serra Angel; rich; wait; do Aura Graft > Holy Strength ~ Hill Giant; Hill Giant is 4/5
+# What isn't a permanent stays in exile.
+Auspicious Starrix; me field Grizzly Bears; me lib Hill Giant + Shock; do Auspicious Starrix (mutate) > Grizzly Bears; me field Hill Giant; me exile Shock
+# One can vote twice, also for the same.
+Ballot Broker; me field Ballot Broker; foe field Hill Giant + Serra Angel; me hand Council's Judgment; do Council's Judgment ~ Serra Angel ~ Yes ~ Serra Angel; foe exile Serra Angel
+# Only if it is countered, and only for generic mana.
+Baral, Chief of Compliance; poor; me field Baral, Chief of Compliance + Island; me hand Opt + Divination + Counterspell; can Opt; cannot Divination
+Baral, Chief of Compliance; me field Baral, Chief of Compliance; me hand Counterspell; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; rich; do Counterspell ~ Yes; foe grave Hill Giant; me grave Counterspell; me hand 0; me grave Darksteel Relic
+# Without targets it still searches.
+Basri's Aegis; me lib Basri, Devoted Paladin; do Basri's Aegis ~ Yes ~ Basri; me hand Basri, Devoted Paladin
+# The counters of a planeswalker that enters count, and those that a planeswalker gets later.
+Bioessence Hydra; me field Ashiok, Dream Render; do Bioessence Hydra; Bioessence Hydra is 9/9
+Bioessence Hydra; me field Bioessence Hydra; me hand Ashiok, Dream Render; do Ashiok, Dream Render; Bioessence Hydra is 9/9
+# With flashback it is exiled and not bought back, but the kicker can be paid.
+Blast from the Past; me grave Blast from the Past; do Blast from the Past > Yes > No > Bob; foe life 18; me tokens 1; me exile Blast from the Past
+Blast from the Past; me lib Forest; do Blast from the Past: ~ Blast ~ No ~ No ~ Bob; foe life 18; me hand Forest
+# Only creatures that are there then, and for the turn.
+Bleeding Effect; me field Bleeding Effect + Hill Giant; me grave Serra Angel; attack; Hill Giant has Flying; Hill Giant has Vigilance; Hill Giant untapped
+# It can be the target of its own last ability.
+Blinkmoth Nexus; me field Blinkmoth Nexus; do Blinkmoth Nexus: {1}: ; Blinkmoth Nexus is 1/1; do Blinkmoth Nexus: {1}, {T} > Blinkmoth Nexus; Blinkmoth Nexus is 2/2
+# It counts itself in the graveyard, and a spell that deals it damage comes there first.
+Chimney Goyf; me field Chimney Goyf; me grave Hill Giant; foe grave Forest; me hand Lightning Strike; Chimney Goyf is 2/3; do Lightning Strike > Chimney Goyf; Chimney Goyf is 3/4; me field Chimney Goyf
+# A counter that is there already doesn't stop it.
+Biomancer's Familiar; me field Biomancer's Familiar + Aeromunculus; do Aeromunculus: ; Aeromunculus counters P1P1 1; rich; do Aeromunculus: ; Aeromunculus counters P1P1 1; do Biomancer's Familiar: > Aeromunculus; rich; do Aeromunculus: ; Aeromunculus counters P1P1 2
