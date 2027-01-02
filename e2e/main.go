@@ -1973,7 +1973,7 @@ func main() {
 	serve(addr, where)
 	stops = append(stops, func() { srv.Process.Kill(); srv.Wait() }) // or the next run finds it still listening
 
-	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.WindowSize(1400, 1000)) // touches outside the window do not scroll
+	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.WindowSize(1400, 1000), chromedp.WSURLReadTimeout(90*time.Second)) // a cold start can be slow, and touches outside the window do not scroll
 	if *chrome != "" {
 		opts = append(opts, chromedp.ExecPath(*chrome))
 	}
