@@ -355,6 +355,45 @@ func hold(what, name string) {
 	fmt.Println("held a card:", name)
 }
 
+// steady looks at a card of the hand that was tapped, or is under the mouse: it must not move, nor be
+// put in anew, when the page hears how the game stands. That happens with every new connection.
+func steady() {
+	const card = `document.querySelectorAll('.hand:not(.opp) .card')[1]`
+	wait(card + `&&!document.querySelector('.hand .card:not([data-id])')`)
+	time.Sleep(time.Second) // until they have been dealt
+	var x, y float64
+	fmt.Sscan(js(card+`.getBoundingClientRect().left+12`), &x)
+	fmt.Sscan(js(card+`.getBoundingClientRect().top+40`), &y)
+	up := "0"
+	if *phone {
+		touch(input.TouchStart, &input.TouchPoint{X: x, Y: y})
+		touch(input.TouchEnd)
+	} else {
+		up = "-14"
+		if err := chromedp.Run(ctx, input.DispatchMouseEvent(input.MouseMoved, x, y)); err != nil {
+			fail("%v", err)
+		}
+	}
+	time.Sleep(600 * time.Millisecond)
+	js(`(()=>{const c=` + card + `,at=()=>(parseFloat(getComputedStyle(c).translate.split(' ')[1])||0)+' '+Math.round(c.getBoundingClientRect().left);
+		window.spots=new Set();window.put=0;new MutationObserver(l=>{window.put+=l.length}).observe(c.parentElement,{childList:true});
+		(function look(){spots.add(at());window.looks=(window.looks||0)+1;requestAnimationFrame(look)})()})()`)
+	for range 3 {
+		js(`window.n=sockets.length;sockets.at(-1).close()`)
+		wait(`sockets.length>n&&sockets.at(-1).readyState===1`)
+		time.Sleep(time.Second)
+	}
+	if got := js(`[...spots].map(s=>s.split(' ')[0]).join()+' '+spots.size+' '+window.put`); got != up+" 1 0" {
+		fail("a card of the hand is restless: %s, in %s; it was put in anew %s times", got, js(`[...spots].join(' | ')`), js(`window.put`))
+	}
+	if !*phone {
+		if err := chromedp.Run(ctx, input.DispatchMouseEvent(input.MouseMoved, 5, 5)); err != nil {
+			fail("%v", err)
+		}
+	}
+	fmt.Println("a card stays in its place, looked at", js(`window.looks`), "times")
+}
+
 // drawers opens what a draft keeps out of the way on a phone, one at a time, and
 // taps the pack to close it.
 func drawers() {
@@ -1544,6 +1583,7 @@ func friendly(post func(path, body string) string) {
 	at("/game/", `document.querySelectorAll('.zone .card').length===2&&[...document.querySelectorAll('.life')].every(x=>x.textContent==='40')`)
 	wait(`document.querySelector('.player.me img').dataset.look.startsWith('dragon-ff00aa')&&document.querySelector('.player.me img').naturalWidth===128`)
 	shot("friend-game")
+	steady()
 	if js(`!!document.querySelector('.ask .main')`) == "true" { // this one decides first
 		js(`document.querySelector('.ask .main').click()`)
 	}

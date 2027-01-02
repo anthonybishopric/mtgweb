@@ -503,9 +503,23 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     return [chosen.length ? `Chosen: ${chosen.join(', ')}` : '', now.name ? `Now named ${now.name}` : '', now.inten != null ? `Intensity ${now.inten}` : '', creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, ...led, ...(c.mark || '').split(' ').filter(m => m && !m.startsWith('door')), now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
   }
 
+  /** Puts elements into a row. Those that were in it already stay where they are on the page, or they would lose the focus and :hover. */
+  function lay(row, l) {
+    const all = new Set(l);
+    for (const e of [...row.childNodes]) if (!all.has(e)) e.remove();
+    l.forEach((e, i) => { if (row.childNodes[i] !== e) row.insertBefore(e, row.childNodes[i] || null); });
+  }
+
+  /** How far the style lifts a card of the hand, unless it is sliding. */
+  function lifted(e) {
+    if (e.parentElement !== $.hand || e.getAnimations().some(a => !a.transitionProperty && a.effect?.getKeyframes().some(k => 'translate' in k))) return 0;
+    return parseFloat(getComputedStyle(e).translate.split(' ')[1]) || 0;
+  }
+
+  const groups = new Map(); // what is attached to something, with that
   function layout(v) {
     const before = new Map();
-    for (const [id, e] of els) if (e.isConnected) before.set(id, e.getBoundingClientRect());
+    for (const [id, e] of els) if (e.isConnected) { const r = e.getBoundingClientRect(); before.set(id, { left: r.left, top: r.top, width: r.width, hand: e.parentElement === $.hand, up: lifted(e) }); }
     const s = v.state;
     const old = view?.state;
     view = v;
@@ -525,13 +539,18 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
         if (c.att?.k === 'c' && s.cards[c.att.i]?.zone === Z.FIELD) continue;
         const holder = attached.get(id);
         if (c.ctl !== p) continue;
-        const node = holder ? h('div.group', null, ...holder.map(el), el(id)) : el(id);
+        let node = el(id);
+        if (holder) {
+          if (!groups.has(id)) groups.set(id, h('div.group'));
+          lay(groups.get(id), [...holder.map(el), node]);
+          node = groups.get(id);
+        }
         (v.now[id]?.types?.includes('Creature') ? creatures : lands).push(node);
       }
       lands.sort((a, b) => (rank(a) - rank(b)));
       for (const [row, l] of [[r.creatures, creatures], [r.lands, lands]]) {
         scrolled.push([row, row.scrollLeft]);
-        row.replaceChildren(...l);
+        lay(row, l);
       }
       if (r.life.textContent !== '' && +r.life.textContent !== pl.life && !calm()) r.life.animate({ scale: [1.6, 1] }, { duration: beat(350), easing: 'ease-out' });
       r.life.textContent = pl.life;
@@ -555,19 +574,21 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       if (peek) drawCard(peek, next);
       r.library.replaceChildren(...(peek ? [peek] : []), h('span', null, String(pl.lib.length)));
       r.library.title = peek ? `Library; the top card is ${next.name}` : 'Library';
-      r.command.replaceChildren(...(pl.command || []).map(el));
+      lay(r.command, (pl.command || []).map(el));
       r.command.hidden = !pl.command?.length;
       const top = pl.grave.at(-1);
-      r.grave.replaceChildren(...(top != null ? [el(top)] : []), h('span', null, String(pl.grave.length)));
+      const size = r.grave.querySelector(':scope > span') || h('span');
+      size.textContent = pl.grave.length;
+      lay(r.grave, [...(top != null ? [el(top)] : []), size]);
       r.grave.title = `Graveyard, ${pl.grave.length}, and exile, ${pl.exile.length}`;
     }
     // Beside the hand lies what can be played from the graveyard, exile or a library.
     const away = v.decision?.kind !== 'priority' ? [] : v.decision.options.filter(o => o.ref?.k === 'c' && !byHand(o)).map(o => o.ref.i)
       .filter(id => [Z.LIBRARY, Z.GRAVE, Z.EXILE].includes(s.cards[id].zone) && defOf(s.cards[id]));
-    $.hand.replaceChildren(...s.players[me].hand.map(el), ...[...new Set(away)].map(el));
+    lay($.hand, [...new Set([...s.players[me].hand, ...away])].map(el));
     for (const [p, r] of theirs) {
       const pl = s.players[p];
-      r.hand.replaceChildren(...pl.hand.map(el));
+      lay(r.hand, pl.hand.map(el));
       if (!many()) continue;
       portray(r.small, faces[p], pl.name);
       if (r.chipLife.textContent && r.chipLife.textContent !== String(pl.life) && !pl.out && !calm()) r.chipLife.animate({ scale: [1.6, 1] }, { duration: beat(350), easing: 'ease-out' });
@@ -597,6 +618,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       }));
 
     for (const [id, e] of els) if (!e.isConnected && s.cards[id]?.zone !== Z.LIBRARY) els.delete(id);
+    for (const [id, e] of groups) if (!e.isConnected) groups.delete(id);
     for (const [id, e] of els) {
       const c = s.cards[id];
       if (!c || !e.isConnected) continue;
@@ -624,10 +646,11 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
           if (!src) { e.animate({ scale: [0.3, 1], opacity: [0, 1] }, { duration: beat(260), easing: 'ease-out' }); continue; }
           from = src.getBoundingClientRect();
         }
-        const dx = from.left - to.left, dy = from.top - to.top;
-        if (Math.abs(dx) + Math.abs(dy) < 2 || !to.width) continue;
+        // A card that stays in the hand has not moved because the pointer lifts it.
+        const up = lifted(e), dx = from.left - to.left, dy = from.top - (to.top - up);
+        if (Math.abs(dx) + Math.abs(dy - (from.hand && e.parentElement === $.hand ? from.up : 0)) < 2 || !to.width) continue;
         const far = Math.hypot(dx, dy);
-        e.animate({ translate: [`${dx}px ${dy}px`, '0 0'], scale: [Math.min(from.width / to.width, 3) || 1, 1], zIndex: [5, 5] },
+        e.animate({ translate: [`${dx}px ${dy}px`, `0 ${up}px`], scale: [Math.min(from.width / to.width, 3) || 1, 1], zIndex: [5, 5] },
           { duration: beat(Math.min(220 + far * 0.35, 520)), easing: 'cubic-bezier(.2,.8,.25,1)' });
       }
     }
@@ -1313,7 +1336,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     if (e.target.closest?.('dialog, input, textarea') || document.querySelector('dialog[open]')) return;
     if (e.key === ' ' && !e.repeat) {
       e.preventDefault(); // or the focused card would be clicked as well
-      if (!reel || !e.target.closest?.('button')) $.buttons.querySelector('.main:not(:disabled)')?.click();
+      if (!reel || !e.target.closest?.('button:not(.card)')) $.buttons.querySelector('.main:not(:disabled)')?.click();
     } else if (reel && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
       step(e.key === 'ArrowLeft' ? (e.shiftKey ? lastTurn : lastStep) : e.shiftKey ? nextTurn : nextStep);
     } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && many()) {
