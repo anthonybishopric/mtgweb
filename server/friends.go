@@ -115,10 +115,8 @@ const (
 	holdReady = 5 * time.Minute
 	// A lobby that nobody looks at is closed after this long.
 	holdLobby = 3 * time.Hour
-	// One for a long game stays open for longer, and so does the way to a draft.
+	// One for a long game stays open for longer, and so does the way to a draft. The link of a closed lobby opens it again for as long.
 	holdLong = 14 * 24 * time.Hour
-	// The start page offers a closed lobby to those who sat in it for this long. Its link opens it again until holdLong is over.
-	holdShut = 24 * time.Hour
 )
 
 // lobby is where people meet. Use it in withLobby, and before Server.mu and rooms, never after.
@@ -495,12 +493,15 @@ func (s *Server) gone(code, player string) lobbyView {
 	v := lobbyView{T: "gone"}
 	var l savedLobby
 	x, err := s.store.Lobby(strings.ToUpper(code))
-	if err != nil || json.Unmarshal(x.Data, &l) != nil || l.Shut == nil {
+	if err != nil || json.Unmarshal(x.Data, &l) != nil || l.Shut == nil || l.Shut.over() {
 		return v
 	}
 	v.Again, v.Mine, v.Title, v.By = true, l.Shut.By == player, s.lobbyTitle(l.Kind, l.Of, l.Long, l.Sealed), l.Shut.by(player)
 	return v
 }
+
+// over says that it was closed too long ago to be opened again.
+func (x *shutting) over() bool { return time.Since(x.At) > holdLong }
 
 // by is the name of who closed it, if that is not the player themselves.
 func (x *shutting) by(player string) string {
@@ -517,6 +518,9 @@ func (s *Server) handleReopen(w http.ResponseWriter, r *http.Request, p *store.P
 		return s.withAnyLobby(r.PathValue("code"), func(l *lobby) error {
 			if l.shut == nil {
 				return nil // somebody was quicker
+			}
+			if l.shut.over() {
+				return fail("this lobby was closed too long ago to be reopened")
 			}
 			back := l.shut.sat(p.ID)
 			for i, y := range l.shut.Seats[:min(len(l.shut.Seats), len(l.seats))] {
@@ -591,7 +595,7 @@ func (s *Server) sweepLobbies() {
 			continue
 		}
 		if v.Shut != nil {
-			if time.Since(v.Shut.At) <= holdLong {
+			if !v.Shut.over() {
 				continue
 			}
 			if err := s.withAnyLobby(x.Code, func(l *lobby) error {

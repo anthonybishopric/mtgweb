@@ -27,8 +27,8 @@ export const quitPod = (id, others, stage) => {
 /** Leaves a lobby or closes it. */
 export const quitLobby = (code, others, inn) => {
   const leave = () => api(`lobby/${code}/leave`, {});
-  if (!others.length) return choose('Close this lobby?', `Nobody else is in it. ${inn ? 'Your event stays, so you can invite friends again or play it with the computer.' : 'Its link stops working until you reopen it.'}`, [['Close it', leave]], 'Keep it');
-  return choose('Leave or close?', `If you leave, ${names(others)} can go on without you. If you close it, its link stops working${inn ? ', and guests from other adventures get back what they paid' : ' until somebody reopens it'}.`,
+  if (!others.length) return choose('Close this lobby?', `Nobody else is in it. ${inn ? 'Your event stays, so you can invite friends again or play it with the computer.' : 'Keep its link: opening that is the way to reopen it.'}`, [['Close it', leave]], 'Keep it');
+  return choose('Leave or close?', `If you leave, ${names(others)} can go on without you. If you close it, ${inn ? 'its link stops working, and guests from other adventures get back what they paid' : 'it ends for everybody, until somebody opens its link and reopens it'}.`,
     [['Leave', leave], ['Close it for everybody', () => api('lobby/' + code, { close: true })]], 'Stay');
 };
 

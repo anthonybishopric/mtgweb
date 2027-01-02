@@ -11,15 +11,10 @@ func TestReopenLobby(t *testing.T) {
 	ann, bob, eve := h.browser("Ann"), h.browser("Bob"), h.browser("Eve")
 	none := map[string]any{}
 	var code string
-	shut := func(b *browser) (out []openTable) {
+	listed := func(b *browser) bool {
 		var l []openTable
 		b.must("GET", "/api/waiting", nil, &l)
-		for _, x := range l {
-			if x.T == "shut" && x.ID == code {
-				out = append(out, x)
-			}
-		}
-		return
+		return slices.ContainsFunc(l, func(x openTable) bool { return x.ID == code })
 	}
 
 	// Ann closes a lobby that Bob sits in, and Bob opens it again.
@@ -30,18 +25,15 @@ func TestReopenLobby(t *testing.T) {
 	ann.must("POST", at, map[string]any{"long": true}, nil)
 	bob.must("POST", at+"/enter", none, nil)
 	bob.must("POST", at, ready("Red"), nil)
-	if len(shut(ann)) != 0 {
-		t.Error("an open lobby can be opened again")
+	if !listed(ann) || !listed(bob) {
+		t.Error("an open lobby is not on the start page")
 	}
 	ann.must("POST", at, map[string]any{"close": true}, nil)
 	if c := ann.do("POST", at, map[string]any{"look": true}, nil); c != 422 {
 		t.Errorf("looking at a closed lobby: %d", c)
 	}
-	if l := shut(ann); len(l) != 1 || l[0].ID != code || l[0].By != "" || len(l[0].With) != 1 || l[0].With[0] != "Bob" || l[0].What != "Longplay: Magic with Friends" {
-		t.Errorf("what Ann can open again: %+v", l)
-	}
-	if l := shut(bob); len(l) != 1 || l[0].By != "Ann" {
-		t.Errorf("what Bob can open again: %+v", l)
+	if listed(ann) || listed(bob) {
+		t.Error("a closed lobby is on the start page")
 	}
 	v = lobbyView{}
 	if bob.must("POST", at+"/enter", none, &v); v.T != "gone" || !v.Again || v.By != "Ann" {
@@ -51,9 +43,6 @@ func TestReopenLobby(t *testing.T) {
 	if eve.must("POST", at+"/enter", none, &v); v.T != "gone" || !v.Again || v.Mine || v.By != "Ann" {
 		t.Errorf("Eve at the closed lobby: %+v", v)
 	}
-	if len(shut(eve)) != 0 {
-		t.Error("Eve is offered a lobby that she was not in")
-	}
 	bob.must("POST", at+"/reopen", none, nil)
 	ann.must("POST", at+"/reopen", none, nil) // which it is already
 	v = lobbyView{}
@@ -61,8 +50,8 @@ func TestReopenLobby(t *testing.T) {
 	if v.T != "lobby" || v.Code != code || !v.Long || v.You != 1 || v.Seats[0] == nil || v.Seats[0].Name != "Ann" || v.Seats[1].Ready {
 		t.Errorf("the lobby after that: %+v", v)
 	}
-	if len(shut(ann))+len(shut(bob)) != 0 {
-		t.Error("it still counts as closed")
+	if !listed(ann) || !listed(bob) {
+		t.Error("it is not back on the start page")
 	}
 
 	// Ann joins Eve too, and opens a draft. None of that closes a lobby or takes her out of one, but
@@ -112,7 +101,7 @@ func TestReopenLobby(t *testing.T) {
 	h.s.started = time.Now().Add(-2 * holdLong)
 	h.s.sweepLobbies()
 	v = lobbyView{}
-	if ann.must("POST", at+"/enter", none, &v); v.T != "gone" || !v.Again || v.Mine || v.By != "" || len(shut(eve)) != 0 {
+	if ann.must("POST", at+"/enter", none, &v); v.T != "gone" || !v.Again || v.Mine || v.By != "" {
 		t.Errorf("the lobby that nobody came back to: %+v", v)
 	}
 	ann.must("POST", at+"/reopen", none, nil)
@@ -122,21 +111,23 @@ func TestReopenLobby(t *testing.T) {
 		t.Errorf("it closes again at once: %+v", v)
 	}
 
-	// After a day the start page no longer offers it, and after two weeks it is gone for good.
+	// The link opens it for two weeks, and then it is gone for good, whether or not it has been cleared away.
 	ann.must("POST", at, map[string]any{"close": true}, nil)
-	h.s.sweepLobbies()
-	if len(shut(ann)) != 1 {
-		t.Error("it was dropped too soon")
-	}
-	old(func(l *lobby) { l.shut.At = time.Now().Add(-holdShut - time.Minute) })
+	old(func(l *lobby) { l.shut.At = time.Now().Add(-holdLong + time.Hour) })
 	h.s.sweepLobbies()
 	v = lobbyView{}
-	if ann.must("POST", at+"/enter", none, &v); !v.Again || !v.Mine || len(shut(ann)) != 0 {
-		t.Errorf("the link after a day: %+v", v)
+	if ann.must("POST", at+"/enter", none, &v); v.T != "gone" || !v.Again || !v.Mine {
+		t.Errorf("the link after almost two weeks: %+v", v)
 	}
 	old(func(l *lobby) { l.shut.At = time.Now().Add(-holdLong - time.Minute) })
-	h.s.sweepLobbies()
-	if c := ann.do("POST", at+"/reopen", none, nil); c != 422 {
-		t.Errorf("a lobby closed for more than two weeks opens again: %d", c)
+	for range 2 {
+		v = lobbyView{}
+		if ann.must("POST", at+"/enter", none, &v); v.T != "gone" || v.Again {
+			t.Errorf("the link after two weeks: %+v", v)
+		}
+		if c := ann.do("POST", at+"/reopen", none, nil); c != 422 {
+			t.Errorf("a lobby closed for more than two weeks opens again: %d", c)
+		}
+		h.s.sweepLobbies()
 	}
 }

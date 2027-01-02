@@ -1521,15 +1521,18 @@ func friendly(post func(path, body string) string) {
 	click("Not ready after all")
 	seat(0, "Choose a deck")
 
-	// The friend closes it by mistake, and it is opened again from the start page.
+	// The friend closes it by mistake, and its link opens it again.
 	post(lobby, `{"close":true}`)
 	wait(`/Absent closed “/.test(document.body.innerText)&&[...document.querySelectorAll('button')].some(b=>b.textContent==='Reopen it')`)
 	shot("lobby-closed")
 	click("Back")
-	wait(`location.pathname==='/'&&[...document.querySelectorAll('button')].some(b=>/^Reopen .*with Absent/.test(b.textContent))`)
-	js(`[...document.querySelectorAll('h2')].find(x=>x.textContent==='Closed lobbies').scrollIntoView()`)
-	shot("lobby-reopen")
-	js(`[...document.querySelectorAll('button')].find(b=>/^Reopen .*with Absent/.test(b.textContent)).click()`)
+	wait(`document.querySelector('.home')`)
+	if js(`/Closed lobbies|Reopen/.test(document.body.innerText)`) == "true" {
+		fail("the start page lists a closed lobby")
+	}
+	js(`location.href='/friend/` + code + `'`)
+	wait(`[...document.querySelectorAll('button')].some(b=>b.textContent==='Reopen it')`)
+	click("Reopen it")
 	at("/friend/"+code, `document.querySelector('#link')`)
 	seat(0, "Choose a deck")
 	seat(1, "Absent")
@@ -1597,7 +1600,7 @@ func friendly(post func(path, body string) string) {
 	wait(`document.querySelector('dialog .quit')`)
 	shot("lobby-close")
 	click("Close it")
-	wait(`document.querySelector('.home')&&!/nobody else is here yet/.test(document.body.innerText)&&/Closed lobbies/.test(document.body.innerText)`)
+	wait(`document.querySelector('.home')&&!/nobody else is here yet/.test(document.body.innerText)&&!/Closed lobbies/.test(document.body.innerText)`)
 	// A page that is older than the server loads itself anew once it is back at the start, but not twice in a row.
 	js(`(()=>{window.old=true;const f=window.fetch;window.fetch=async(...a)=>{const r=await f(...a);return new Response(await r.text(),{status:r.status,headers:{'X-Version':'newer'}})}})()`)
 	click("Play a game with friends")

@@ -168,7 +168,7 @@ export async function friend({ screen, current, onLeave, title }, code) {
     title(what);
     stop();
     screen(h('div.sheet.mid', null, h('header.bar', null, h('h1', null, ({ full: 'This lobby is full', started: 'This draft has started' })[why] || 'This lobby has closed')),
-      h('p', null, ({ full: 'Everybody who fits is in it already.', started: `This link was for “${what}”. ${new Intl.ListFormat('en').format(who || [])} ${who?.length > 1 ? 'have' : 'has'} begun, so nobody else can join, but you can open a lobby of your own.` })[why] || (can ? `${by || mine ? `${by || 'You'} closed “${what}”.` : `“${what}” is closed, or nobody came back to it for a long time.`} You can open it again, with the same link.` : 'Somebody closed it, or nobody came back for a long time.')),
+      h('p', null, ({ full: 'Everybody who fits is in it already.', started: `This link was for “${what}”. ${new Intl.ListFormat('en').format(who || [])} ${who?.length > 1 ? 'have' : 'has'} begun, so nobody else can join, but you can open a lobby of your own.` })[why] || (can ? `${by || mine ? `${by || 'You'} closed “${what}”.` : `“${what}” is closed, or nobody came back to it for a long time.`} You can open it again, with the same link.` : 'Somebody closed it, or nobody came back for a long time. It can’t be reopened any more, but you can open a lobby of your own.')),
       h('div.buttons', null, can && btn('Reopen it', () => reopen(code), '.main'), btn('Open your own lobby', () => go('/friend', { replace: true }), can ? '' : '.main'), why === 'full' && btn('Try again', () => go(location.pathname)), btn('Back', () => leave('/'), '.quiet'))));
   }
 
@@ -223,7 +223,7 @@ export async function friend({ screen, current, onLeave, title }, code) {
 }
 
 /** Opens a closed lobby again and goes there. */
-export async function reopen(code) {
+async function reopen(code) {
   await api(`lobby/${code}/reopen`, {});
   await go('/friend/' + code);
 }
