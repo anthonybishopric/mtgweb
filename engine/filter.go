@@ -155,7 +155,12 @@ func compileFilter(s string) *Filter {
 		}
 		var a cardAlt
 		switch {
-		case base == "Card" || base == "Spell":
+		case base == "Card":
+		case base == "Spell": // not a permanent, nor what was one
+			a = append(a, func(g *Game, id int, rc *rctx) bool {
+				c := &g.S.Cards[id]
+				return c.Zone != Battlefield && !(rc != nil && rc.last && c.Last != nil)
+			})
 		case base == "Time Lord": // one creature type, whose words are kept apart
 			a = append(a, typeTest("Lord"))
 		case base == "Permanent":

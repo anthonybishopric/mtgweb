@@ -18464,3 +18464,91 @@ Brutal Cathar; foe field Hill Giant; do Brutal Cathar; foe exile Hill Giant; foe
 # Of all opponents, and only with five cards as it begins and as it resolves.
 Misers' Cage; me field Misers' Cage; foe hand Shock*5; to foe upkeep; pass; foe life 18
 Misers' Cage; me field Misers' Cage; foe hand Shock*4; to foe upkeep; pass; foe life 20
+# From any zone, not only from the battlefield.
+Hostility; me field Hostility; me hand Murder; do Murder > Hostility; me grave Hostility 0; me lib 16
+Hostility; me hand Hostility + Wild Guess; do Wild Guess; me grave Hostility 0
+Hostility; me field Hostility; me hand Lightning Strike; do Lightning Strike > Bob; foe life 20; me tokens 3
+# The creature isn't targeted: hexproof doesn't help.
+Doomfall; foe field Slippery Bogle; do Doomfall > creature; foe exile Slippery Bogle
+# If there are only lands nothing happens, and no creature is exiled.
+Doomfall; foe field Hill Giant; foe hand Forest; do Doomfall > reveals; foe hand 1; foe field Hill Giant
+# Monstrous is something that stays true: it happens once.
+Vitality Hunter; me field Vitality Hunter; do Vitality Hunter: > 2 ~ Vitality Hunter; Vitality Hunter counters P1P1 2; rich; do Vitality Hunter: > 2; Vitality Hunter counters P1P1 2
+# Only the first of several makes it transform.
+Elusive Tormentor; me field Elusive Tormentor; me hand Shock*2; push Elusive Tormentor: > Shock; do Elusive Tormentor: ; Elusive Tormentor is 0/1; me hand 0
+# A creature that is untapped already still gets +2/+2.
+Silverflame Squire; me field Hill Giant; do On Alert > Hill Giant; Hill Giant is 5/5; me exile Silverflame Squire
+# X is its power as it resolves, and stays so.
+Onward; me field Hill Giant; me hand Onward + Giant Growth; do Onward > Hill Giant; Hill Giant is 6/3; do Giant Growth > Hill Giant; Hill Giant is 9/6
+# Devour: two counters for each.
+Feaster of Fools; me field Hill Giant*2; do Feaster of Fools ~ Hill Giant ~ Hill Giant; Feaster of Fools is 7/7
+# The powers are compared as blockers are chosen.
+Shrill Howler; me field Shrill Howler; foe field Grizzly Bears; clash; foe life 17
+Shrill Howler; me field Shrill Howler; foe field Hill Giant; clash; foe life 20
+# A card with {X} counts as 0.
+Appetite for Brains; foe hand Hangarback Walker + Serra Angel + Shock; do Appetite for Brains; foe exile Serra Angel; foe hand 2
+# It has to attack as the Dreadwolf.
+Smoldering Werewolf; me field Smoldering Werewolf; attack; foe life 17
+Smoldering Werewolf; me field Smoldering Werewolf; do Smoldering Werewolf: ; attack ~ Bob; foe life 12
+# Once for each creature that attacks; with no cards in hand the damage to you is doubled too.
+Anthem of Rakdos; me field Anthem of Rakdos + Hill Giant*2; me hand Forest; attack; foe life 10; me life 18
+Anthem of Rakdos; me field Anthem of Rakdos + Hill Giant; attack; foe life 10; me life 18
+# A spell is returned even if it can't be countered.
+Failure; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; rich; do Failure; foe hand Hill Giant
+# Only creatures that are there; a green and white one gets -2/-2 more once.
+Glistening Deluge; me field Watchwolf + Hill Giant + Serra Angel; me hand Glistening Deluge + Savannah Lions; do Glistening Deluge; me field Watchwolf 0; Hill Giant is 2/2; Serra Angel is 1/1; do Savannah Lions; me field Savannah Lions
+# One artifact card, or any two cards.
+Wrench Mind; foe hand Sol Ring + Shock*2; do Wrench Mind > Bob ~ Sol Ring; foe hand 2
+Wrench Mind; foe hand Shock*3; do Wrench Mind > Bob; foe hand 1
+# You get the token.
+Violet Pall; foe field Hill Giant; do Violet Pall > Hill Giant; me tokens 1; foe tokens 0
+# The Egg comes back transformed when it was sacrificed, and not when it was destroyed.
+Biolume Egg; me field Biolume Egg + Sol Ring; me hand Village Rites; do Village Rites ~ Biolume Egg; to end; me field Biolume Egg; Biolume Egg is 4/4
+Biolume Egg; me field Biolume Egg; me hand Murder; do Murder > Biolume Egg; to end; me field Biolume Egg 0
+# {X} of the spell counts with its value.
+Celestial Kirin; me field Celestial Kirin + Serra Angel; foe field Hill Giant + Grizzly Bears; me hand Nourishing Shoal; do Nourishing Shoal > 2; foe field Hill Giant 0; me field Celestial Kirin 0; me field Serra Angel 1; foe field Grizzly Bears; me life 22
+# An opponent with eight cards in the graveyard is enough, and more don't help more.
+Mind Carver; me field Hill Giant; foe grave Shock*8; do Mind Carver; Hill Giant is 6/4
+Mind Carver; me field Hill Giant; foe grave Shock*7; do Mind Carver; Hill Giant is 4/3
+# The creature can be one that was just milled.
+Breaking; foe lib Serra Angel; do Breaking > Bob; foe grave Darksteel Relic 7
+Breaking; foe grave Serra Angel; do Entering; me field Serra Angel; Serra Angel has Haste
+# Its power as it enters, with the counters it enters with.
+Mighty Emergence; me field Mighty Emergence; me hand Serra Angel + Hangarback Walker; do Serra Angel ~ Yes; Serra Angel is 4/4; do Hangarback Walker > 5 ~ Yes; Hangarback Walker is 7/7
+# It doesn't untap in the untap step while there is a Reflection.
+Alirios, Enraptured; do Alirios, Enraptured; me tokens 1; Alirios, Enraptured tapped; to foe main; to main; Alirios, Enraptured tapped
+Alirios, Enraptured; me hand Alirios, Enraptured + Murder; do Alirios, Enraptured; do Murder > Reflection; to foe main; to main; Alirios, Enraptured untapped
+# The spell itself has to deal the damage.
+Flame Channeler; me field Flame Channeler; me hand Shock; do Shock > Bob; Flame Channeler is 3/3
+Flame Channeler; me field Flame Channeler + Hill Giant; foe field Grizzly Bears; me hand Prey Upon; do Prey Upon > Hill Giant; foe field Grizzly Bears 0; Flame Channeler is 2/2
+# It needs both targets; with one of them gone the other is dealt damage and you draw.
+Cunning Strike; cannot Cunning Strike
+Cunning Strike; foe field Hill Giant; foe hand Murder; push Cunning Strike > Hill Giant > Bob; wait; foe do Murder > Hill Giant; foe life 18; me hand 1
+# Whoever controlled the Aura gets it back.
+Skin Invasion; foe field Hill Giant; me hand Skin Invasion + Murder; do Skin Invasion > Hill Giant; do Murder > Hill Giant; me field Skin Invasion; Skin Invasion is 3/4
+# Everything that happened in the turn counts, also before Kuon came.
+Kuon, Ogre Ascendant; me field Hill Giant*3; me hand Kuon, Ogre Ascendant + Wrath of God; do Wrath of God; rich; do Kuon, Ogre Ascendant; to end; to foe upkeep; foe life 20; me field Kuon, Ogre Ascendant
+# It is bigger and untapped before the spell resolves, even if that is countered; a copy isn't cast.
+Blistercoil Weird; me field Blistercoil Weird; me hand Shock; foe hand Counterspell; push Shock > Bob; wait; foe do Counterspell; foe life 20; Blistercoil Weird is 2/2
+# With an empty library nothing happens.
+Sludge Crawler; me field Sludge Crawler; attack; foe life 19; foe exile Darksteel Relic
+# X is what was chosen, also for the card that is exiled instead.
+Nourishing Shoal; poor; me hand Nourishing Shoal + Hill Giant; cannot Nourishing Shoal
+# Cards are counted as the upkeep begins and as it resolves.
+Lavaborn Muse; me field Lavaborn Muse; foe hand Shock*2; to foe upkeep; pass; foe life 17
+Lavaborn Muse; me field Lavaborn Muse; foe hand Shock*3; to foe upkeep; pass; foe life 20
+# One may sacrifice the very creature with flash that allowed it.
+Mutual Destruction; me field Briarpack Alpha; foe field Hill Giant; to foe main; rich; wait; do Mutual Destruction > Hill Giant; me field Briarpack Alpha 0; foe field Hill Giant 0
+Mutual Destruction; me field Grizzly Bears; foe field Hill Giant; to foe main; rich; wait; cannot Mutual Destruction
+# With 0 for X no card is exiled.
+Kianne, Dean of Substance; me field Kianne, Dean of Substance; me lib Shock; do Kianne, Dean of Substance: {T}; me exile Shock; rich; do Kianne, Dean of Substance: {4}{G}; me tokens 1
+# Bolster is for the least toughness, and that one gets the other counter too.
+Scale Blessing; me field Hill Giant + Savannah Lions; do Scale Blessing; Savannah Lions counters P1P1 2; Hill Giant counters P1P1 0
+# It enters as a 1/1, and the counters come later.
+Emeria Captain; me field Prodigal Sorcerer; do Emeria Captain; Emeria Captain is 3/3
+# Damage dealt by a permanent is not dealt by a spell.
+Hostility; me field Hostility; attack; foe life 14; me tokens 0
+Hostility; me field Hostility + Mogg Fanatic; do Mogg Fanatic: > Bob; foe life 19; me tokens 0
+Flame Channeler; me field Flame Channeler + Mogg Fanatic; do Mogg Fanatic: > Bob; Flame Channeler is 2/2
+Flame Channeler; me field Flame Channeler; attack; Flame Channeler is 2/2
+Flame Channeler; me field Flame Channeler; me hand Lightning Strike; do Lightning Strike > Bob; attack; foe life 14
