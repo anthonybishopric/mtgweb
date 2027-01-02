@@ -18163,3 +18163,62 @@ Archangel Avacyn; me field Archangel Avacyn + Hill Giant; me hand Murder; do Mur
 Archangel Avacyn; me field Archangel Avacyn + Hill Giant*2; me hand Murder*2; do Murder > Hill Giant; do Murder > Hill Giant; to foe upkeep; pass; foe life 17
 # Several at once convert it only once.
 Ratchet, Field Medic; me field Ratchet, Field Medic + Vampire Nighthawk + Ajani's Pridemate; attack ~ Yes; Ratchet, Field Medic is 1/4
+# Among creatures with the least toughness one is chosen as it resolves.
+Optimus Prime, Hero; me field Optimus Prime, Hero + Hill Giant + Grizzly Bears; to end; Grizzly Bears counters P1P1 1; Hill Giant counters P1P1 0
+# {X} is 0 on the battlefield.
+Rush of Knowledge; me field Chalice of the Void + Grizzly Bears; do Rush of Knowledge; me hand 2
+Rush of Knowledge; do Rush of Knowledge; me hand 0
+# It transforms only if there are enough cards as the ability triggers and as it resolves.
+Curious Homunculus; me field Curious Homunculus; me grave Shock*3; to foe main; to upkeep; pass; Curious Homunculus is 3/4
+Curious Homunculus; me field Curious Homunculus; me grave Shock*2; to foe main; to main; Curious Homunculus is 1/1
+Curious Homunculus; poor; me field Curious Homunculus; me hand Shock + Ornithopter; cannot Shock; do Curious Homunculus:; cannot Shock
+# The generic part only.
+The Cauldron of Eternity; poor; me field Swamp*2; me grave Hill Giant*5; can The Cauldron of Eternity
+The Cauldron of Eternity; poor; me field Swamp; me grave Hill Giant*8; cannot The Cauldron of Eternity
+The Cauldron of Eternity; me field The Cauldron of Eternity + Hill Giant; me hand Murder; do Murder > Hill Giant; me grave Hill Giant 0; me lib 16
+# Without another card in hand it can't be cast.
+Wild Guess; cannot Wild Guess
+Wild Guess; me hand Wild Guess + Forest; do Wild Guess; me hand 2; me grave Forest
+# X is how many counters it had when it was last there.
+Fell Beast of Mordor; me field Hill Giant*2; me hand Fell Beast of Mordor; foe hand Murder; push Fell Beast of Mordor; pass ~ Hill Giant ~ Hill Giant; foe life 18; me life 22; Fell Beast of Mordor is 5/5
+# Once for every card.
+Hoofprints of the Stag; me field Hoofprints of the Stag; me hand Divination*2; do Divination ~ Yes; do Divination ~ Yes; Hoofprints of the Stag counters HOOFPRINT 4; rich; do Hoofprints of the Stag: {2}{W}; me tokens 1
+# The creature can be one that was just surveilled into the graveyard.
+Connive; me lib Shock + Hill Giant; do Concoct ~ Hill Giant; me field Hill Giant
+# It lasts even if the creature gets more power.
+Connive; foe field Grizzly Bears; me hand Connive + Giant Growth; do Connive > Grizzly Bears; do Giant Growth > Grizzly Bears; me field Grizzly Bears; to foe main; me field Grizzly Bears
+# It transforms though there is nothing to take it off.
+Elbrus, the Binding Blade; me field Elbrus, the Binding Blade + Hill Giant; do Elbrus, the Binding Blade: > Hill Giant; attack; foe life 16; Elbrus, the Binding Blade is 13/13
+# Instead of losing, one has 3 life; nobody can respond.
+Enduring Angel; me field Enduring Angel; me hand Flame Rift*5; do Flame Rift; do Flame Rift; do Flame Rift; do Flame Rift; me life 4; do Flame Rift; me life 3; me won
+# The Construct counts itself.
+Urza's Command; do Urza's Command > onstruct & cry; me tokens 1; me hand 1
+# The card still was discarded, and only what an opponent controls counts.
+Nephalia Academy; me field Nephalia Academy; me hand Forest; foe hand Mind Rot; to foe main; rich; foe do Mind Rot > Ann ~ Yes ~ Forest; me hand 0; me grave Forest 0; me lib 16
+# A shield counter doesn't help against a sacrifice, nor against -X/-X.
+Brotherhood Outcast; me field Hill Giant; me hand Brotherhood Outcast + Murder; do Brotherhood Outcast ~ hield ~ Hill Giant; do Murder > Hill Giant; me field Hill Giant; Hill Giant counters SHIELD 0
+# The first mode can't return the creature that is sacrificed.
+Desperate Plea; me field Hill Giant; cannot Desperate Plea > eturn
+Desperate Plea; me field Hill Giant; me grave Grizzly Bears; do Desperate Plea > eturn; me field Grizzly Bears; me field Hill Giant 0
+# It triggers only if one wasn't the monarch already.
+Custodi Lich; foe field Hill Giant*2; me hand Custodi Lich*2; do Custodi Lich ~ Bob; foe field Hill Giant 1; do Custodi Lich ~ Bob; foe field Hill Giant 1
+# Monstrous is something that stays true: it happens once.
+Protector of the Wastes; me field Protector of the Wastes; do Protector of the Wastes: {4}{W}; Protector of the Wastes counters P1P1 3; rich; do Protector of the Wastes: {4}{W}; Protector of the Wastes counters P1P1 3
+# It has to become tapped: when it is tapped already, nothing happens.
+Fallowsage; me field Fallowsage; attack ~ Yes; me hand 1
+# As it had lifelink, you gain life for the damage it deals when it dies.
+Piru, the Volatile; me field Piru, the Volatile + Hill Giant; foe field Serra Angel; me hand Murder; do Murder > Piru; me life 34; me field Hill Giant 0; foe field Serra Angel 0
+# Fused: the damage first, and then they phase out even with lethal damage.
+Gallifrey Falls; me field Serra Angel + Hill Giant; foe field Grizzly Bears; do Gallifrey Falls; foe exile Grizzly Bears; me exile Serra Angel; me exile Hill Giant
+# It compares as the creature enters: a 2/2 isn't larger than a 2/2.
+Experiment One; me field Experiment One; me hand Hill Giant + Grizzly Bears; do Hill Giant; Experiment One is 2/2; do Grizzly Bears; Experiment One is 2/2
+# Only when the fourth mana is spent, and what was spent before it came counts.
+Bakersbane Duo; me field Bakersbane Duo; me hand Hill Giant + Grizzly Bears; do Hill Giant; Bakersbane Duo is 3/3; do Grizzly Bears; Bakersbane Duo is 3/3
+Bakersbane Duo; me hand Bakersbane Duo + Grizzly Bears; do Bakersbane Duo; Bakersbane Duo is 2/2; do Grizzly Bears; Bakersbane Duo is 3/3
+# A copy is what was printed on the creature, without its counters.
+Repudiate; me field Grizzly Bears; me hand Repudiate + Battlegrowth; do Battlegrowth > Grizzly Bears; do Replicate > Grizzly Bears; me tokens 1; me field Grizzly Bears 2
+# An activated ability, but never one that makes mana.
+Repudiate; me field Llanowar Elves; cannot Repudiate
+Repudiate; foe field Prodigal Sorcerer; wait; foe push Prodigal Sorcerer: > Ann; wait; rich; do Repudiate; me life 20
+# You choose the pile.
+Sphinx of Uthuun; me lib Forest*5; do Sphinx of Uthuun; me lib 15
