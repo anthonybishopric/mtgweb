@@ -299,25 +299,26 @@ func (g *Game) convert(p int, m ManaCost, sp *spend) ManaCost {
 	if len(m.Pips) == 0 || sp == nil {
 		return m
 	}
-	less := false // only colorless mana may be of any color
+	less := uint8(0) // mana of this kind alone may be of any color
+	only := func(l *live) bool {
+		k, ok := map[string]uint8{"C->AnyColor": Colorless, "Blue->AnyColor": 1 << 1}[l.P["ManaConversion"]]
+		less |= k
+		return ok
+	}
 	any := g.anyStatic("ManaConvert", func(l *live) bool {
 		x := act{id: sp.id, d: sp.d, a: sp.a, by: p, kind: ternary(sp.a == nil, "Spell", "Activated")}
 		ok := g.about(l, "ValidPlayer", PlayerRef(p)) && g.about(l, "ValidCard", g.ref(sp.id)) && (!l.P.has("ValidSA") || g.actOK(l.P["ValidSA"], x, &l.rc))
-		if l.P["ManaConversion"] == "C->AnyColor" {
-			less = less || ok
-			return false
-		}
-		return ok
+		return ok && !only(l)
 	})
 	any = any || sp.a == nil && slices.Contains(g.Chars(sp.id).Text, "Prismatic")
 	any = any || sp.a != nil && sp.a.Def != nil && g.anyStatic("Continuous", func(l *live) bool { // for an ability it has from something else
-		return l.P.has("ManaConversion") && l.src == sp.id && l.rc.you == p && sp.a.Def.Key != g.defKey(sp.id)
+		return l.P.has("ManaConversion") && g.about(l, "Affected", g.ref(sp.id)) && (l.src == sp.id || !l.P.has("AffectedDefined")) && l.rc.you == p && sp.a.Def.Key != g.defKey(sp.id) && !only(l)
 	})
 	if !any {
-		if less {
+		if less != 0 {
 			m.Pips = slices.Clone(m.Pips)
 			for i := range m.Pips {
-				m.Pips[i] |= Colorless
+				m.Pips[i] |= less
 			}
 		}
 		return m

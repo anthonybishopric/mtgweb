@@ -233,6 +233,16 @@ func (d *CardDef) IsPermanent() bool {
 
 // These find an ability by the key a saved game stores.
 func (d *CardDef) Ability(key string) *Ability { return d.subs[key] }
+
+// Does says whether any of its abilities has an effect of this kind.
+func (d *CardDef) Does(api string) bool {
+	for _, a := range d.subs {
+		if a.API == api {
+			return true
+		}
+	}
+	return d.Alt != nil && !d.Back && d.Alt.Does(api)
+}
 func (d *CardDef) trigger(key string) *Trigger { return d.trigs[key] }
 func (d *CardDef) static(key string) *Static   { return d.stats[key] }
 func (d *CardDef) repl(key string) *Repl       { return d.repls[key] }
@@ -485,6 +495,23 @@ func parseFace(src string) (*CardDef, error) {
 		case "K":
 			d.Keywords = append(d.Keywords, v)
 		case "A":
+			if c, ok := parseParams(v)["AlternateCost"]; ok { // for the one cost or the other
+				whole := strings.Split(v, " | ")
+				for _, x := range []string{"Cost$ ", "AlternateCost$ "} {
+					var l2 []string
+					for _, w := range whole {
+						switch {
+						case strings.HasPrefix(w, "AlternateCost$ "):
+						case strings.HasPrefix(w, "Cost$ ") && x == "AlternateCost$ ":
+							l2 = append(l2, "Cost$ "+c)
+						default:
+							l2 = append(l2, w)
+						}
+					}
+					l.abil = append(l.abil, strings.Join(l2, " | "))
+				}
+				continue
+			}
 			l.abil = append(l.abil, v)
 		case "T":
 			l.trig = append(l.trig, v)

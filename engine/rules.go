@@ -137,7 +137,7 @@ func init() {
 		"Exiled":                     "ValidCard:lki Origin:from",
 		"Countered":                  "ValidCard:card ValidPlayer:player ValidSA:wasspell ValidCause:by",
 		"Connives":                   "ValidCard:lki ValidPlayer:player",
-		"Vote":                       "",
+		"Vote":                       "List:text",
 		"Discover":                   "ValidPlayer:player",
 		"ManifestDread":              "ValidPlayer:player",
 		"DungeonCompleted":           "ValidPlayer:player",
@@ -2398,7 +2398,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		g.touch()
 	}
 	if to.K == "p" {
-		if sc.Has(Infect) {
+		if sc.Has(Infect) || g.anyStatic("InfectDamage", func(l *live) bool { return g.about(l, "ValidTarget", to) }) {
 			g.playerCounters(to.I, "POISON", n)
 		} else {
 			g.reduceLife(to.I, n, true)

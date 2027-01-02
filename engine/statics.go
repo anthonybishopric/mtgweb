@@ -15,7 +15,7 @@ func init() {
 		"Continuous": `SetName:text Affected:valid AffectedDefined:who AddPower,AddToughness,SetPower,SetToughness:num AddKeyword:kw RemoveKeyword:kwbits
 			AddType:types AddColor,SetColor:colors RemoveCreatureTypes,RemoveCardTypes,RemoveLandTypes,RemoveArtifactTypes,RemoveAllAbilities,CharacteristicDefining
 			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:who AddHiddenKeyword:kw CantHaveKeyword:kwbits RemoveType:types
-			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner|ActivePlayer GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost ValidAfterStack:sa MayPlayDontGrantZonePermissions
+			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner|ActivePlayer GainsAbilitiesOfDefined:who GainsAbilitiesLimitPerTurn:num AdditionalVote:num GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor|Blue->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost ValidAfterStack:sa MayPlayDontGrantZonePermissions
 			SetMaxHandSize:unlimited RaiseMaxHandSize:num AdjustLandPlays:unlimited MayPlay MayPlayWithoutManaCost MayLookAt:Player|You|True
 			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text Phases:phases
 			SharedKeywordsZone:zone SharedRestrictions:valid ValidSA:sa AdditionalOptionalVote:num MayPlayWithFlash LethalDamageByPower LockInText MayPlayText,Duration:text`,
@@ -45,7 +45,7 @@ func init() {
 		"AssignNoCombatDamage":                 "ValidCard:valid",
 		"AssignCombatDamageAsUnblocked":        "ValidCard:valid Optional",
 		"UntapOtherPlayer":                     "ValidCard,ValidPlayer:valid",
-		"ManaConvert":                          "ValidPlayer,ValidCard:valid ValidSA:sa ManaConversion:AnyType->AnyColor|AnyType->AnyType|AnyColor->AnyColor|C->AnyColor",
+		"ManaConvert":                          "ValidPlayer,ValidCard:valid ValidSA:sa ManaConversion:AnyType->AnyColor|AnyType->AnyType|AnyColor->AnyColor|C->AnyColor|Blue->AnyColor",
 		"TapPowerValue":                        "ValidCard:valid ValidSA:sa Value:numorT",
 		"IgnoreLandWalk":                       "ValidAttacker,ValidBlocker:valid ValidKeyword:text",
 		"CantDraw":                             "ValidPlayer:valid DrawLimit:num",
@@ -62,6 +62,7 @@ func init() {
 		"NumLoyaltyAct":                        "ValidCard:valid Twice Additional:num",
 		"CantBeCopied":                         "ValidCard:valid",
 		"CantPayLife":                          "ValidPlayer:valid ValidCause:sa ForCost",
+		"InfectDamage":                         "ValidTarget:valid",
 		"CantLoseLife":                         "ValidPlayer:valid",
 		"CantLose":                             "ValidPlayer:valid",
 		"ActivateAbilityAsIfHaste":             "ValidCard:valid",

@@ -314,6 +314,8 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 			}
 			return len(all)
 		})
+	case arg == "VotedDiff":
+		return flat(func(g *Game, rc *rctx) int { return len(g.votedLike(rc.you, trigText(rc), false)) })
 	case arg == "PlayersAttacked":
 		return flat(func(g *Game, _ *rctx) int {
 			var all []Ref

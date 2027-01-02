@@ -67,7 +67,7 @@ var commonParams = parseSpec(`ManaRestriction:ChosenColor SP,AB,DB,Mode,Event:te
 	If:cond PresentPlayer:who ResolvedLimit:num CheckDefinedPlayer:who UnlessResolveSubs:WhenPaid|WhenNotPaid TgtZone:zone PowerUp
 	ConditionLifeTotal:who ConditionLifeAmount:cmp XMax:num XMin:1 ConditionPlayerTurn,ConditionOpponentTurn,ConditionFirstCombat,ActivationFirstCombat,ActivationAfterBlockers,Forecast ConditionPhases:phases ConditionManaSpent,ConditionManaNotSpent:pips
 	ConditionNotPresent:valid TargetsWithDefinedController:who TargetsForEachPlayer,TargetsWithSameController,TargetsWithDifferentControllers,TargetsWithDifferentNames,TargetsWithDifferentCMC
-	TargetsWithSameCreatureType,TargetsWithSameCardType MaxTotalTargetCMC,MaxTotalTargetPower:num TargetValidTargeting:valid Announce:X TargetsAtRandom TargetingPlayer:who ForgetOtherTargets CheckSecondSVar:num SecondSVarCompare:cmp DayTime:Neither|Day|Night|Not TargetType:sa Craft XColor:hues XAnnounceTitle,AnnounceTitle:text
+	TargetsWithEqualToughness,TargetsWithSameCreatureType,TargetsWithSameCardType MaxTotalTargetCMC,MaxTotalTargetPower:num TargetValidTargeting:valid Announce:X TargetsAtRandom TargetingPlayer:who ForgetOtherTargets CheckSecondSVar:num SecondSVarCompare:cmp DayTime:Neither|Day|Night|Not TargetType:sa Craft XColor:hues XAnnounceTitle,AnnounceTitle:text
 	TargetsWithControllerProperty:cmcLECardsInGraveyard|powerLECardsInGraveyard`)
 
 // Validate lists every reason the engine cannot play a card faithfully. An empty
@@ -160,7 +160,7 @@ func (c *checker) face(d *CardDef) {
 			c.bad("static elsewhere") // see awayChars
 		}
 		c.params(s.Mode+" static", sp, s.P)
-		if s.Mode == "Continuous" && (s.P.has("ManaConversion") && !s.P.has("GainsAbilitiesOf") || s.P.has("ReplaceGraveyard") && !s.P.is("MayPlay")) {
+		if s.Mode == "Continuous" && (s.P.has("ManaConversion") && !s.P.has("GainsAbilitiesOf") && !s.P.has("GainsAbilitiesOfDefined") || s.P.has("ReplaceGraveyard") && !s.P.is("MayPlay")) {
 			c.bad("static to spend or lose otherwise")
 		}
 		if s.Mode == "Continuous" && !s.P.has("Affected") && !s.P.has("AffectedDefined") && !s.P.is("CharacteristicDefining") {

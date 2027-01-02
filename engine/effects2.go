@@ -966,14 +966,15 @@ func (g *Game) vote(rc *rctx, a *Ability) {
 	for _, k := range keys {
 		labels = append(labels, a.Def.Ability("V:"+k).P.or("SpellDescription", k))
 	}
+	var chose []string // who voted for what
 	count, by := make([]int, len(keys)), make([][]Ref, len(keys))
 	order := g.S.Around(rc.you)
 	ps := g.players(rc, a, "Player")
 	for _, p := range order {
 		if slices.Contains(ps, p) {
-			for k := range 1 + g.moreVotes(p) {
+			for k := range 1 + g.mustVote(p) + g.moreVotes(p) {
 				opts := labels
-				if k > 0 {
+				if k > g.mustVote(p) {
 					opts = append(slices.Clone(labels), "Do not vote again")
 				}
 				i := g.chooseN(p, "vote", g.name(rc.src.I)+": vote", rc.src, opts)
@@ -981,12 +982,13 @@ func (g *Game) vote(rc *rctx, a *Ability) {
 					break
 				}
 				count[i]++
+				chose = append(chose, fmt.Sprint(p, ":", i))
 				by[i] = append(by[i], PlayerRef(p))
 				g.event(Event{Mode: "Voted", Player: p, Text: labels[i]})
 			}
 		}
 	}
-	g.trigger(Event{Mode: "Vote", Player: rc.you})
+	g.trigger(Event{Mode: "Vote", Player: rc.you, Text: strings.Join(chose, " ")})
 	if a.P.is("EachVote") { // once for each vote, about who cast it
 		for i, k := range keys {
 			for _, r := range by[i] {
@@ -1022,10 +1024,31 @@ func (g *Game) vote(rc *rctx, a *Ability) {
 	}
 }
 
-// moreVotes is how many times a player may vote after the first.
-func (g *Game) moreVotes(p int) (n int) {
+// votedLike is the opponents of a player who voted for something that the player voted for,
+// or for something else.
+func (g *Game) votedLike(p int, votes string, same bool) (out []Ref) {
+	mine := map[string]bool{}
+	for _, v := range strings.Fields(votes) {
+		if who, what, _ := strings.Cut(v, ":"); who == strconv.Itoa(p) {
+			mine[what] = true
+		}
+	}
+	for _, v := range strings.Fields(votes) {
+		who, what, _ := strings.Cut(v, ":")
+		if q, _ := strconv.Atoi(who); q != p && mine[what] == same && !slices.Contains(out, PlayerRef(q)) {
+			out = append(out, PlayerRef(q))
+		}
+	}
+	return
+}
+
+// mustVote is how many more votes than one a player has, and moreVotes how many they may cast after those.
+func (g *Game) mustVote(p int) int  { return g.votesBy(p, "AdditionalVote") }
+func (g *Game) moreVotes(p int) int { return g.votesBy(p, "AdditionalOptionalVote") }
+
+func (g *Game) votesBy(p int, k string) (n int) {
 	g.eachStatic("Continuous", func(l *live) {
-		if v, ok := l.P["AdditionalOptionalVote"]; ok && g.about(l, "Affected", PlayerRef(p)) {
+		if v, ok := l.P[k]; ok && g.about(l, "Affected", PlayerRef(p)) {
 			n += g.amount(&l.rc, v)
 		}
 	})
@@ -1045,6 +1068,7 @@ func votesFor(r Ref) string { return "VotesFor " + r.K + strconv.Itoa(r.I) }
 func (g *Game) votePlayer(rc *rctx, a *Ability) {
 	ps, votes := g.players(rc, a, "Player"), map[int]int{}
 	var said []Event
+	var chose []string // who voted for what
 	for _, p := range g.S.Around(rc.you) {
 		if !slices.Contains(ps, p) {
 			continue
@@ -1053,9 +1077,10 @@ func (g *Game) votePlayer(rc *rctx, a *Ability) {
 		if a.P["VotePlayer"] == "Other" {
 			can = can[1:]
 		}
-		for k := range 1 + g.moreVotes(p) {
-			for _, r := range g.chooseRef(Decision{Player: p, Why: "vote", Prompt: g.name(rc.src.I) + ": vote for a player", Min: ternary(k > 0, 0, 1), Max: 1, Source: &rc.src}, can) {
+		for k := range 1 + g.mustVote(p) + g.moreVotes(p) {
+			for _, r := range g.chooseRef(Decision{Player: p, Why: "vote", Prompt: g.name(rc.src.I) + ": vote for a player", Min: ternary(k > g.mustVote(p), 0, 1), Max: 1, Source: &rc.src}, can) {
 				votes[r.I]++
+				chose = append(chose, fmt.Sprint(p, ":", r.I))
 				e := Event{Mode: "Voted", Player: p, Text: g.S.Players[r.I].Name}
 				if said = append(said, e); !a.P.is("Secretly") {
 					g.event(e)
@@ -1068,7 +1093,7 @@ func (g *Game) votePlayer(rc *rctx, a *Ability) {
 			g.event(e)
 		}
 	}
-	g.trigger(Event{Mode: "Vote", Player: rc.you})
+	g.trigger(Event{Mode: "Vote", Player: rc.you, Text: strings.Join(chose, " ")})
 	for p := range g.S.Players {
 		g.setVar(rc.src, votesFor(PlayerRef(p)), votes[p])
 	}
@@ -1083,13 +1108,15 @@ func (g *Game) voteCard(rc *rctx, a *Ability) {
 	}
 	ps, votes := g.players(rc, a, "Player"), map[int]int{}
 	var said []Event
+	var chose []string // who voted for what
 	for _, p := range g.S.Around(rc.you) {
 		if !slices.Contains(ps, p) {
 			continue
 		}
-		for k := range 1 + g.moreVotes(p) {
-			for _, id := range g.chooseCards(p, can, ternary(a.P.is("UpTo") || k > 0, 0, 1), 1, "vote", g.name(rc.src.I)+": vote", true) {
+		for k := range 1 + g.mustVote(p) + g.moreVotes(p) {
+			for _, id := range g.chooseCards(p, can, ternary(a.P.is("UpTo") || k > g.mustVote(p), 0, 1), 1, "vote", g.name(rc.src.I)+": vote", true) {
 				votes[id]++
+				chose = append(chose, fmt.Sprint(p, ":", id))
 				e := Event{Mode: "Voted", Player: p, Text: g.name(id)}
 				if said = append(said, e); !a.P.is("Secretly") {
 					g.event(e)
@@ -1102,7 +1129,7 @@ func (g *Game) voteCard(rc *rctx, a *Ability) {
 			g.event(e)
 		}
 	}
-	g.trigger(Event{Mode: "Vote", Player: rc.you})
+	g.trigger(Event{Mode: "Vote", Player: rc.you, Text: strings.Join(chose, " ")})
 	if a.P.is("RememberVotedObjects") { // and what follows is about each of them
 		for _, id := range can {
 			if n := votes[id]; n > 0 {

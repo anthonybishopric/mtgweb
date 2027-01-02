@@ -421,7 +421,7 @@ func init() {
 			g.S.Waiting = append(g.S.Waiting, it)
 		}
 	})
-	api("Effect", `StaticAbilities:stats ReplacementEffects:repls Triggers:trigs RememberObjects:who Duration:dur ExileOnLost ExileOnMoved,ForgetOnMoved:text ForgetOnCast:valid
+	api("Effect", `StaticAbilities:stats ReplacementEffects:repls Triggers:trigs RememberObjects,RememberLKI:who Duration:dur ExileOnLost ExileOnMoved,ForgetOnMoved:text ForgetOnCast:valid
 		Name,Image,Stackable,Boon,sVars:text ImprintOnHost EffectOwner:who ImprintCards:who SetChosenNumber:num ForgetCounter:counter Abilities:subs`, func(g *Game, rc *rctx, a *Ability) {
 		var imp []Ref
 		if v, ok := a.P["ImprintCards"]; ok {
@@ -442,6 +442,9 @@ func init() {
 		it.X, it.Hue = g.amount(rc, "Count$xPaid"), g.hue(rc)
 		if n := g.picked(rc); len(n.Cards) > 0 || n.Player > 0 || len(n.Vars) > 0 || n.Name != "" {
 			it.Kept = &Notes{Cards: slices.Clone(n.Cards), Player: n.Player, Name: n.Name, Vars: n.Vars}
+		}
+		if d, ok := a.P["RememberLKI"]; ok {
+			it.Own = slices.Clone(g.defined(rc, d))
 		}
 		if d, ok := a.P["RememberObjects"]; ok {
 			if it.Own = slices.Clone(g.defined(rc, d)); len(it.Own) == 0 && (a.P.has("ForgetOnMoved") || a.P.has("ExileOnMoved") || a.P.has("ForgetCounter")) {
@@ -475,6 +478,11 @@ func init() {
 			}
 		}
 		l := Lasting{Item: it, Stats: keys("StaticAbilities"), Trigs: keys("Triggers"), Repls: keys("ReplacementEffects"), Abils: keys("Abilities"), Name: a.P["Name"], Need: a.P["ForgetCounter"], Follow: strings.Contains(a.P["ExileOnMoved"], "Stack") || !a.P.has("ExileOnMoved") && a.P.or("ForgetOnMoved", "Exile") == "Exile"}
+		for _, k := range l.Trigs { // "when you cast it this turn"
+			if t := a.Def.trigger(k); t != nil && t.Mode == "SpellCast" && strings.HasPrefix(t.P["ValidCard"], "Card.IsRemembered") {
+				l.Follow = true
+			}
+		}
 		if f := a.P["ForgetOnCast"]; f != "False" {
 			l.Cast = f // it is about the next spell
 		}

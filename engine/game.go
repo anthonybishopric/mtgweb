@@ -1435,6 +1435,12 @@ func (g *Game) canActivate(p, id int, a *Ability, slow bool) bool {
 	if n, ok := a.P["ActivationLimit"]; ok && c.Used[key] >= g.amount(rc, n) {
 		return false
 	}
+	if c.Used[key] > 0 && a.Def.Key != g.defKey(id) && g.anyStatic("Continuous", func(l *live) bool { // those of other cards that it has
+		n, ok := l.P["GainsAbilitiesLimitPerTurn"]
+		return ok && l.src == id && c.Used[key] >= g.amount(&l.rc, n)
+	}) {
+		return false
+	}
 	if n, ok := a.P["GameActivationLimit"]; ok && c.Used["once:"+key] >= g.amount(rc, n) {
 		return false
 	}
@@ -2094,6 +2100,7 @@ func (g *Game) together(rc *rctx, a *Ability) func(have []Ref, r Ref) bool {
 	each("TargetsWithSameController", func(a, b Ref) bool { return side(a) == side(b) })
 	each("TargetsWithDifferentNames", func(a, b Ref) bool { return g.name(a.I) != g.name(b.I) })
 	each("TargetsWithDifferentCMC", func(a, b Ref) bool { return g.CMC(a.I) != g.CMC(b.I) })
+	each("TargetsWithEqualToughness", func(a, b Ref) bool { return g.Chars(a.I).T == g.Chars(b.I).T })
 	each("TargetsWithSameCreatureType", func(a, b Ref) bool {
 		return slices.ContainsFunc(g.Chars(a.I).Types, func(t string) bool { return creatureType(t) && g.Chars(b.I).Is(t) })
 	})

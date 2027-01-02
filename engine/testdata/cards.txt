@@ -14997,3 +14997,27 @@ Mob Verdict; foe field Grizzly Bears; do; foe life 18; foe field Grizzly Bears 0
 Trap the Trespassers; foe field Hill Giant; do; Hill Giant counters STUN 2; Hill Giant tapped
 Illithid Harvester; foe field Hill Giant; do Plant Tadpoles > 1 > Hill Giant; Hill Giant tapped; me exile Illithid Harvester
 Tezzeret, Cruel Machinist; me field Doubling Season; me hand Tezzeret, Cruel Machinist + Shock + Opt; do Tezzeret; do [−7] ~ Shock ~ Opt; Shock is 5/5; me field Opt
+Council's Judgment; me field Brago's Representative; foe field Hill Giant + Serra Angel; do ~ Serra Angel; foe exile Serra Angel; foe field Hill Giant
+Crystal Shard; poor; me field Crystal Shard + Island; foe field Hill Giant; do Crystal Shard: > Hill Giant; foe hand Hill Giant
+Crystal Shard; me field Crystal Shard; foe field Hill Giant; do {3} > Hill Giant ~ No; foe hand Hill Giant
+Granite Shard; poor; me field Granite Shard + Mountain; do Granite Shard: > Bob; foe life 19
+Heartwood Shard; me field Heartwood Shard + Hill Giant; do {3} > Hill Giant; Hill Giant has Trample
+Pearl Shard; me field Pearl Shard + Hill Giant; me hand Shock; do {W} > Hill Giant; do Shock > Hill Giant; Hill Giant damage 0
+Skeleton Shard; me field Skeleton Shard; me grave Ornithopter; do {B} > Ornithopter; me hand Ornithopter
+Bullseye, Death Dealer; me field Bullseye, Death Dealer + Ornithopter; do Bullseye, Death Dealer: > Bob ~ Ornithopter; foe life 18
+Erestor of the Council; me field Erestor of the Council; me hand Mob Verdict; do Mob Verdict; me hand 2
+Grudge Keeper; me field Grudge Keeper; foe field Hill Giant + Serra Angel; me hand Trap the Trespassers; do Trap ~ Hill Giant; foe life 20
+Grudge Keeper; me field Grudge Keeper; me hand Mob Verdict; do Mob Verdict; foe life 16
+Model of Unity; me field Model of Unity; foe field Hill Giant; me hand Trap the Trespassers; do Trap ~ Hill Giant ~ Yes; foe life 20
+Havengul Lich; me field Havengul Lich; foe grave Prodigal Pyromancer; do Havengul Lich: > Prodigal Pyromancer; do Prodigal Pyromancer; me field Prodigal Pyromancer; do Havengul Lich: > Bob; foe life 19
+Kasmina, Enigma Sage; me field Kasmina, Enigma Sage + Jace Beleren; do Jace Beleren: [+2] Scry; Jace Beleren counters LOYALTY 5
+Phyrexian Unlife; me field Phyrexian Unlife; me hand Flame Rift*5; do Flame Rift; do Flame Rift; me life 12
+Phyrexian Unlife; me field Phyrexian Unlife; me hand Lightning Strike*7 + Shock; do Lightning Strike > Ann; do Lightning Strike > Ann; do Lightning Strike > Ann; do Lightning Strike > Ann; do Lightning Strike > Ann; do Lightning Strike > Ann; do Lightning Strike > Ann; me life -1; do Shock > Ann; me life -1; me poison 2
+Scheming Fence; foe field Prodigal Pyromancer; do ~ Prodigal Pyromancer; to foe main; to main; do Scheming Fence: > Bob; foe life 19
+Scheming Fence; foe field Prodigal Pyromancer; do ~ Prodigal Pyromancer; to foe main; rich; cannot Prodigal Pyromancer:
+V.A.T.S.; foe field Hill Giant + Grizzly Bears + Centaur Courser; do > Hill Giant > Centaur Courser; foe field Hill Giant 0; foe field Centaur Courser 0; foe field Grizzly Bears
+V.A.T.S.; foe field Hill Giant + Grizzly Bears; cannot > Hill Giant > Grizzly Bears
+Quicksilver Elemental; poor; me field Quicksilver Elemental + Island*2; foe field Shivan Dragon; do Quicksilver Elemental: > Shivan Dragon; do Quicksilver Elemental: {R}; Quicksilver Elemental is 4/4
+Grell Philosopher; me field Ornithopter; foe field Rod of Ruin; do ~ Rod of Ruin; me field Grell Philosopher; to foe main; to main ~ Rod of Ruin; rich; do Grell Philosopher: > Bob; foe life 19
+The Enigma Jewel; me field The Enigma Jewel + Prodigal Pyromancer + Rod of Ruin + Shivan Dragon + Arcanis the Omnipotent; do Craft ~ Prodigal Pyromancer ~ Rod of Ruin ~ Shivan Dragon ~ Arcanis the Omnipotent; do Locus of Enlightenment: {R}; cannot Locus of Enlightenment: {R}; do Locus of Enlightenment: {T}: Draw; me hand 6
+Mairsil, the Pretender; me hand Mairsil, the Pretender + Prodigal Pyromancer; do Mairsil ~ Yes ~ Prodigal Pyromancer; me exile Prodigal Pyromancer; to foe main; to main; do Mairsil, the Pretender: > Bob; foe life 19

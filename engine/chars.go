@@ -894,7 +894,7 @@ func (g *Game) changeAbilities(x *change) {
 		}
 	}
 	has := false
-	for _, k := range []string{"AddKeyword", "RemoveKeyword", "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect", "RemoveAllAbilities", "AddHiddenKeyword", "CantHaveKeyword", "GainsAbilitiesOf", "GainsTriggerAbsOf", "Goad", "AddAllCreatureTypes"} {
+	for _, k := range []string{"AddKeyword", "RemoveKeyword", "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect", "RemoveAllAbilities", "AddHiddenKeyword", "CantHaveKeyword", "GainsAbilitiesOf", "GainsAbilitiesOfDefined", "GainsTriggerAbsOf", "Goad", "AddAllCreatureTypes"} {
 		has = has || p.has(k)
 	}
 	if !has {
@@ -918,6 +918,19 @@ func (g *Game) changeAbilities(x *change) {
 		kw |= Changeling
 	}
 	extra = append(extra, grants(x.l.Def, p, "AddAbility", "AddTrigger", "AddStaticAbility", "AddReplacementEffect")...)
+	if f, ok := p["GainsAbilitiesOfDefined"]; ok {
+		for _, r := range g.defined(&x.l.rc, f) {
+			if r.K != "c" {
+				continue
+			}
+			d := g.def(r.I)
+			for _, a := range d.Abils {
+				if v, ok := p["GainsValidAbilities"]; !ok || g.actOK(v, act{id: r.I, d: d, a: a, kind: "Activated", by: g.S.Cards[r.I].Ctrl}, &x.l.rc) {
+					extra = append(extra, Grant{K: "A", Def: d.Key, Key: a.Key})
+				}
+			}
+		}
+	}
 	for _, k := range []string{"GainsAbilitiesOf", "GainsTriggerAbsOf"} {
 		if f, ok := p[k]; ok {
 			for _, z := range names(p.or("GainsAbilitiesOfZones", "Battlefield")) {

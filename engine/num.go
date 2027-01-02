@@ -139,6 +139,9 @@ func compileNumber(e string) *number {
 	if r, ok := strings.CutPrefix(e, "TriggeredSpellAbility>TargetedObjects$Amount"); ok {
 		e = "Count$TriggeredTargetCount" + r
 	}
+	if r, ok := strings.CutPrefix(e, "TriggeredPlayersOpponentVotedDiff$Amount"); ok {
+		e = "Count$VotedDiff" + r
+	}
 	if r, ok := strings.CutPrefix(e, "TriggeredPlayersAttackedTarget$Amount"); ok {
 		e = "Count$PlayersAttacked" + r
 	}

@@ -603,7 +603,10 @@ func init() {
 				}
 			}
 			return nil
-		}, "TriggeredTargets": trigAll(func(e *Event) []Ref {
+		},
+		"TriggeredOpponentVotedSame": func(g *Game, rc *rctx) []Ref { return g.votedLike(rc.you, trigText(rc), true) },
+		"TriggeredOpponentVotedDiff": func(g *Game, rc *rctx) []Ref { return g.votedLike(rc.you, trigText(rc), false) },
+		"TriggeredTargets": trigAll(func(e *Event) []Ref {
 			if e.Mode == "Blocks" && len(e.Cards) == 0 {
 				return []Ref{*e.Target}
 			}
@@ -870,4 +873,12 @@ func (g *Game) matching(rc *rctx, f string, z Zone) (out []int) {
 		}
 	}
 	return
+}
+
+// trigText is the text of the event that set off what is resolving.
+func trigText(rc *rctx) string {
+	if rc.it == nil || rc.it.Trig == nil {
+		return ""
+	}
+	return rc.it.Trig.Text
 }
