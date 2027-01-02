@@ -240,7 +240,7 @@ func floating(name string) {
 	if js(`!document.querySelector('dialog')`) == "true" {
 		if *phone {
 			js(`document.querySelector('.more').click()`)
-			click("Known in library 2")
+			click("Known in library") // and how many
 		} else {
 			js(`document.querySelectorAll('.pile.lib')[1].click()`)
 		}
