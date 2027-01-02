@@ -613,7 +613,7 @@ func anywhere(t *Trigger) bool {
 // trigger finds the abilities that trigger on an event.
 func (g *Game) trigger(e Event) {
 	s := g.S
-	if kept[e.Mode] && len(s.Past) < 600 {
+	if kept[e.Mode] && !e.noted && len(s.Past) < 600 {
 		s.Past = append(s.Past, e)
 	}
 	seen, left := map[int]bool{}, map[int]bool{}
@@ -2426,10 +2426,15 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 		g.link(src, n)
 	}
 	e.N = n
-	if excess > 0 { // first, as what asks for it may look at the damage
-		g.trigger(Event{Mode: "ExcessDamage", Card: &src, Source: &src, Target: &to, N: excess, Combat: combat, Player: e.Player})
+	// What triggers on either may ask about the other, so both are known first.
+	over := Event{Mode: "ExcessDamage", Card: &src, Source: &src, Target: &to, N: excess, Combat: combat, Player: e.Player, noted: true}
+	if excess > 0 {
+		g.S.Past = append(g.S.Past, over)
 	}
 	g.fire(e)
+	if excess > 0 {
+		g.trigger(over)
+	}
 	if src.K == "c" && src.I < len(g.S.Cards) {
 		g.S.Cards[src.I].Did |= DidDamage
 	}

@@ -384,6 +384,7 @@ type Event struct {
 
 	tokens []string       // a replacement effect adds these tokens to those made
 	each   []int          // how much damage came from, or went to, each of the Cards
+	noted  bool           // it is in Past already
 	cause  *Item          // the spell or ability whose effect did it
 	full   int            // how much it was before the replacement effect that runs changed it
 	upd    bool           // a replacement effect changed it, and it still happens

@@ -18654,3 +18654,109 @@ Serendib Djinn; do Serendib Djinn; me grave Serendib Djinn
 Pithing Needle; foe field Triskelion; do Pithing Needle ~ Prodigal Sorcerer; me field Pithing Needle
 Meddling Mage; foe hand Shock; do Meddling Mage ~ Shock; to foe main; rich; cannot Shock
 Nevermore; foe hand Shock + Opt; do Nevermore ~ Shock; to foe main; rich; can Opt; cannot Shock
+# It returns only from the battlefield.
+Trial of Strength; me hand Trial of Strength + Cartouche of Strength; do Trial of Strength; me tokens 1; do Cartouche of Strength > Beast ~ No; me hand Trial of Strength
+Trial of Strength; me grave Trial of Strength; me field Hill Giant; me hand Cartouche of Strength; do Cartouche of Strength > Hill Giant ~ No; me grave Trial of Strength
+# It can be exerted without a target for the other ability.
+Vizier of the True; me field Vizier of the True; attack ~ Yes ~ Vizier; foe life 17; to foe main; to main; Vizier of the True tapped
+# Only creatures that are there then.
+Trial of Solidarity; me field Hill Giant; me hand Trial of Solidarity + Grizzly Bears; do Trial of Solidarity; Hill Giant is 5/4; Hill Giant has Vigilance; do Grizzly Bears; Grizzly Bears is 2/2
+# It may be cast after the combat, and still it returns; in the graveyard it stays there.
+Viashino Cutthroat; do Viashino Cutthroat; to end; me hand Viashino Cutthroat
+Viashino Cutthroat; me hand Viashino Cutthroat + Murder; do Viashino Cutthroat; do Murder > Viashino Cutthroat; to end; me grave Viashino Cutthroat
+# A Desert in the graveyard is enough.
+Unquenchable Thirst; foe field Hill Giant; me grave Desert; do Unquenchable Thirst > Hill Giant; Hill Giant tapped; to foe main; Hill Giant tapped
+Unquenchable Thirst; foe field Hill Giant; do Unquenchable Thirst > Hill Giant; Hill Giant untapped
+Wretched Camel; me field Wretched Camel + Desert; me hand Murder; foe hand Shock; do Murder > Wretched Camel ~ Bob; foe hand 0
+Wretched Camel; me field Wretched Camel; me hand Murder; foe hand Shock; do Murder > Wretched Camel; foe hand 1
+# A creature with flying is needed only as the ability is activated.
+Celestial Enforcer; me field Celestial Enforcer; foe field Hill Giant; cannot Celestial Enforcer:
+Celestial Enforcer; me field Celestial Enforcer + Ornithopter; me hand Murder; foe field Hill Giant; push Celestial Enforcer: > Hill Giant; do Murder > Ornithopter; Hill Giant tapped
+# Each ward asks for itself.
+Waterfall Aerialist; foe field Waterfall Aerialist; me hand Shock; do Shock > Waterfall Aerialist ~ Yes; foe grave Waterfall Aerialist
+Waterfall Aerialist; foe field Waterfall Aerialist; me hand Shock; do Shock > Waterfall Aerialist ~ No; foe field Waterfall Aerialist
+# Four types let it attack.
+Geist of the Lonely Vigil; me field Geist of the Lonely Vigil; me grave Shock + Divination + Forest + Sol Ring; attack; foe life 18
+Geist of the Lonely Vigil; me field Geist of the Lonely Vigil; me grave Shock + Divination + Forest; attack; foe life 20
+# Only the second card that was drawn, and only draws.
+Steelgaze Griffin; me field Steelgaze Griffin; me hand Opt*2; do Opt; do Opt; Steelgaze Griffin is 4/4
+Steelgaze Griffin; me field Steelgaze Griffin; me hand Divination*2; do Divination; Steelgaze Griffin is 4/4; do Divination; Steelgaze Griffin is 4/4
+# Counters and bonuses apply after it, whenever they came.
+Gnottvold Hermit; me field Gnottvold Hermit; foe field Grizzly Bears; me hand Battlegrowth; do Battlegrowth > Grizzly Bears; do Gnottvold Hermit:; attack ~ Grizzly Bears; Grizzly Bears is 6/6; foe life 15
+# Creatures that just came can be tapped for it, also itself.
+Sandsower; foe field Hill Giant; me field Grizzly Bears*2; do Sandsower; rich; do Sandsower: > Hill Giant; Hill Giant tapped; Sandsower tapped
+# It doesn't count itself.
+Frantic Inventory; do Frantic Inventory; me hand 1
+Frantic Inventory; me grave Frantic Inventory*2; me hand Frantic Inventory; do Frantic Inventory; me hand 3
+Take Inventory; me grave Take Inventory + Frantic Inventory; me hand Take Inventory; do Take Inventory; me hand 2
+# A spell of both colors removes two counters.
+Voracious Hatchling; me hand Voracious Hatchling + Vindicate + Murder; do Voracious Hatchling; me field Plains 0; Voracious Hatchling is 2/2; do Murder > Voracious Hatchling; me grave Voracious Hatchling
+Hero of the Winds; me field Hero of the Winds + Hill Giant; me hand Giant Growth + Grizzly Bears; do Giant Growth > Hero of the Winds; Hero of the Winds is 5/7; Hill Giant is 4/3; do Grizzly Bears; Grizzly Bears is 2/2
+# The cards count all the time but only once a spell is done.
+Grim Strider; me field Grim Strider; me hand Careful Study + Shock*4; Grim Strider is 1/1; do Careful Study; Grim Strider is 2/2
+# Any permanent that is turned face up, its own one too.
+Aven Farseer; me field Aven Farseer; me hand Canyon Lurkers; do Canyon Lurkers (face down); rich; do Turn; Aven Farseer is 2/2; Canyon Lurkers is 5/2
+Bonethorn Valesk; me field Bonethorn Valesk; me hand Canyon Lurkers; do Canyon Lurkers (face down); rich; do Turn ~ Bob; foe life 19
+# It is destroyed at the end of combat.
+Goblin Sappers; me field Goblin Sappers + Hill Giant; foe field Serra Angel; do Goblin Sappers: {R}{R}, > Hill Giant; clash; foe life 17; me grave Hill Giant; me grave Goblin Sappers
+# X is set as the spell resolves.
+Scent of Cinder; me hand Scent of Cinder + Shock*2 + Opt; do Scent of Cinder > Bob ~ Shock ~ Shock; foe life 18
+# The other spell may have been countered.
+Hewed Stone Retainers; cannot Hewed Stone Retainers
+Hewed Stone Retainers; me hand Hewed Stone Retainers + Shock; foe hand Counterspell; push Shock > Bob; wait; foe do Counterspell; can Hewed Stone Retainers
+# A land that a spell puts onto the battlefield isn't played.
+Hidden Stag; me field Hidden Stag; foe hand Forest; to foe main; foe do Forest; Hidden Stag is 3/2; to main; Hidden Stag is 3/2
+Hidden Stag; me field Hidden Stag; me hand Giant Growth; foe hand Rampant Growth; foe lib Forest*2; to foe main; rich; foe do Rampant Growth ~ Forest; foe field Forest; rich; wait; cannot Giant Growth
+# The color has to be there as it enters.
+Rhox Meditant; me field Grizzly Bears; do Rhox Meditant; me hand 1
+Rhox Meditant; me field Hill Giant; do Rhox Meditant; me hand 0
+# A creature that just came can be tapped for it.
+Town Gossipmonger; me field Town Gossipmonger; me hand Grizzly Bears; do Grizzly Bears; do Town Gossipmonger: ~ Grizzly Bears; Town Gossipmonger is 2/3; Grizzly Bears tapped
+# It can't be discarded for its own cost.
+Sinuous Striker; me grave Sinuous Striker; cannot Sinuous Striker
+Sinuous Striker; me grave Sinuous Striker; me hand Shock; do Sinuous Striker; me tokens 1; me exile Sinuous Striker; me hand 0
+# A permanent with one of the types, not a card in a graveyard.
+Undead Slayer; me field Undead Slayer; foe grave Walking Corpse; cannot Undead Slayer:
+Undead Slayer; me field Undead Slayer; foe field Walking Corpse; do Undead Slayer: > Walking Corpse; foe exile Walking Corpse
+# With no card to reveal X is 0.
+Planeswalker's Scorn; me field Planeswalker's Scorn; foe field Hill Giant; do Planeswalker's Scorn: > Bob > Hill Giant; Hill Giant is 3/3
+Planeswalker's Scorn; me field Planeswalker's Scorn; foe field Hill Giant; foe hand Opt; do Planeswalker's Scorn: > Bob > Hill Giant; Hill Giant is 2/2
+# The power is checked again as it resolves.
+Bala Ged Scorpion; foe field Savannah Lions + Eager Cadet; do Bala Ged Scorpion ~ Yes; foe field Eager Cadet 0; foe field Savannah Lions
+# Seven cards.
+Vigilant Sentry; me field Vigilant Sentry; me grave Shock*7; Vigilant Sentry is 3/3
+Vigilant Sentry; me field Vigilant Sentry; me grave Shock*6; Vigilant Sentry is 2/2
+# It returns with its back face up, also under who controlled it, but not if it is another card that became a copy.
+Loyal Cathar; me field Loyal Cathar; me hand Murder; do Murder > Loyal Cathar; me grave Loyal Cathar; to end; Loyal Cathar is 2/1
+Loyal Cathar; foe field Loyal Cathar; me hand Act of Treason + Murder; do Act of Treason > Loyal Cathar; do Murder > Loyal Cathar; foe grave Loyal Cathar; to end; me field Loyal Cathar
+Loyal Cathar; foe field Loyal Cathar; me hand Clone + Diabolic Edict; do Clone ~ Yes ~ Loyal Cathar; do Diabolic Edict > Ann; to end; me field Clone 0; me grave Clone
+# A black and green creature is dealt only 1.
+Kaervek's Hex; foe field Winding Constrictor + Grizzly Bears + Hill Giant; do Kaervek's Hex; Winding Constrictor damage 1; foe field Grizzly Bears 0; Hill Giant damage 1
+# It can be sacrificed for itself, which does nothing.
+Wake of Vultures; me field Wake of Vultures; do Wake of Vultures:; me grave Wake of Vultures
+# Each deals damage equal to its power, first strike or not.
+Karplusan Yeti; me field Karplusan Yeti; foe field White Knight; do Karplusan Yeti: > White Knight; foe field White Knight 0; Karplusan Yeti damage 2
+Sick and Tired; foe field Hill Giant; cannot Sick and Tired
+# Without its target you gain no life.
+Stolen Grain; do Stolen Grain; foe life 15; me life 25
+# Gone, it still deals no damage to snow creatures.
+Goblin Furrier; me field Goblin Furrier; foe field Boreal Druid; clash; foe life 20; Boreal Druid damage 0
+# Shroud in response makes the spell do nothing.
+Glimmering Angel; me field Glimmering Angel; foe hand Murder; to foe main; rich; foe push Murder > Glimmering Angel; wait; rich; do Glimmering Angel:; me field Glimmering Angel; foe grave Murder
+# You order the two abilities.
+Razing Snidd; me field Mountain; foe field Forest*2; do Razing Snidd; me hand Razing Snidd; me field Mountain 0; foe field Forest 1
+# It copies the ability of the creature, with the same targets or new ones, and not what others do as it enters.
+Aboleth Spawn; me field Aboleth Spawn; foe hand Hill Giant; foe field Soul Warden; to foe main; rich; foe do Hill Giant; foe life 21
+# Three different Pirates; double strike doesn't count twice.
+Admiral Beckett Brass; me field Admiral Beckett Brass + Wanted Scoundrels*2; foe field Sol Ring; attack; to end ~ Sol Ring; me field Sol Ring
+Admiral Beckett Brass; me field Admiral Beckett Brass + Wanted Scoundrels; foe field Sol Ring; attack; to end ~ Sol Ring; me field Sol Ring 0
+# Any excess damage in the turn in which one of yours dealt damage to it.
+Aegar, the Freezing Flame; me field Aegar, the Freezing Flame; me hand Lightning Strike; foe field Grizzly Bears; do Lightning Strike > Grizzly Bears; me hand 1
+Aegar, the Freezing Flame; me field Aegar, the Freezing Flame; me hand Lightning Strike; foe field Hill Giant; do Lightning Strike > Hill Giant; me hand 0
+# Every creature it blocks counts.
+Lairwatch Giant; foe field Lairwatch Giant; me field Hill Giant; clash; me grave Hill Giant
+Null Caller; me field Null Caller; me grave Hill Giant; do Null Caller:; me exile Hill Giant; me tokens 1
+# The life comes even if the creature isn't destroyed.
+Surge of Righteousness; me field Hill Giant; cannot Surge of Righteousness
+# Once for each other Aurochs.
+Bull Aurochs; me field Bull Aurochs + Aurochs; attack; foe life 14
