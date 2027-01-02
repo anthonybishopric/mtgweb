@@ -1859,7 +1859,7 @@ func table(addr string) {
 	at("/game/", `document.querySelectorAll('.chip').length===`+fmt.Sprint(*others)+`&&document.querySelectorAll('.foe').length===`+fmt.Sprint(*others))
 	time.Sleep(time.Second)
 	shot("table")
-	front := func() string { return js(`document.querySelector('.chip[aria-pressed=true] span').textContent`) }
+	front := func() string { return js(`document.querySelector('.chip[aria-pressed=true] > span:last-child').textContent`) }
 	still := `!document.querySelector('.turning')`
 	if js(`(()=>{const b=document.querySelector('.foe:not([style*=hidden])');b.id='b0';return true})()`) != "true" {
 		fail("nobody is in front")
