@@ -1775,7 +1775,7 @@ func init() {
 		UseAllOriginZones RememberLKI LibraryPosition:libpos Duration:dur DefinedPlayer:who WithCountersType:counter WithCountersAmount:num StaticEffect:stats`, (*Game).changeZoneAll)
 	api("Dig", `ExileWithCounters:counter RevealOptional ChangeType:text DigNum:num ChangeNum:numany ChangeValid:valid ChangeValidDesc:text DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
 		RememberChanged ForceRevealToController SkipReorder Optional:optional ExileFaceDown Imprint RememberRevealed Choser:who WithMayLook PromptToSkipOptionalAbility:text
-		OptionalAbilityPrompt:text NoLooking ForgetOtherRemembered Attacking WithCounters:counter WithCountersAmount:num DestZone2Optional:text ForceReveal,DefinedExiler:who WithTotalCMC:num`, (*Game).dig)
+		OptionalAbilityPrompt:text NoLooking ForgetOtherRemembered Attacking:whoflag WithCounters:counter WithCountersAmount:num DestZone2Optional:text ForceReveal,DefinedExiler:who WithTotalCMC:num`, (*Game).dig)
 	api("DigUntil", `Attacking OptionalNoDestination:zone Valid:valid ValidDescription:text Amount:num FoundDestination,RevealedDestination:zone FoundLibraryPosition,RevealedLibraryPosition:libpos RememberFound
 		RememberRevealed RevealRandomOrder Shuffle Tapped GainControl ImprintFound NoMoveRevealed OptionalFoundMove NoPutDesc:text MinTotalCMC:num ImprintRevealed ForgetOtherRemembered`, (*Game).digUntil)
 	api("Play", `CopyFromChosenName Valid:valid ValidZone:zone ValidSA:valid WithoutManaCost Optional:optional Amount:numall CopyCard RememberPlayed ForgetPlayed RememberObjects:Remembered ForgetRemembered ReplaceGraveyard:Exile
@@ -2177,7 +2177,7 @@ func init() {
 		}
 		g.memo(rc, func([]Ref) []Ref { return nil })
 	})
-	api("RepeatEach", `RepeatSubAbility:sub RepeatPlayers:who RepeatCards:valid DefinedCards:who Zone:zone UseImprinted ChangeZoneTable,DamageMap,StartingWith,ChooseOrder:text
+	api("RepeatEach", `RepeatSubAbility:sub RepeatPlayers:who RepeatCards:valid DefinedCards:who Zone:zone UseImprinted ChangeZoneTable,DamageMap,LoseLifeMap,StartingWith,ChooseOrder:text
 		RepeatOptionalForEachPlayer RepeatOptionalMessage:text ClearRememberedBeforeLoop ClearRemembered RepeatTargeted,RepeatTypesFrom:who`, func(g *Game, rc *rctx, a *Ability) {
 		if v, ok := a.P["RepeatTypesFrom"]; ok { // once for each card type among those
 			var in []*Chars
@@ -3514,7 +3514,7 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 		place := func(ids []int, zone, pos string) {
 			for _, id := range ids {
 				if zoneNames[zone] == Battlefield {
-					o := enterOpts{tapped: a.P.is("Tapped"), attacked: a.P.is("Attacking")}
+					o := enterOpts{tapped: a.P.is("Tapped"), attacked: a.P.or("Attacking", "False") != "False", at: g.aim(rc, a.P["Attacking"])}
 					if k, ok := a.P["WithCounters"]; ok {
 						k = ternary(k == "Shield", "SHIELD", k)
 						o.counters = map[string]int{k: g.amount(rc, a.P.or("WithCountersAmount", "1"))}

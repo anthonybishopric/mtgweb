@@ -29,7 +29,7 @@ var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "user": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num", "leftover": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "cycling": "flag", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
-	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag", "via": "sa", "hasx": "flag", "firstup": "flag", "tmode": "text", "tdest": "zone", "ownab": "flag", "invert": "flag", "monarch": "flag", "nospells": "flag", "twospells": "flag", "doer": "valid", "resolved": "sa", "everyeach": "cmp", "castphase": "phases", "spellseach": "cmp", "losers": "valid",
+	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag", "via": "sa", "hasx": "flag", "firstcrew": "flag", "size": "text", "firstup": "flag", "tmode": "text", "tdest": "zone", "ownab": "flag", "invert": "flag", "monarch": "flag", "nospells": "flag", "twospells": "flag", "doer": "valid", "resolved": "sa", "everyeach": "cmp", "castphase": "phases", "spellseach": "cmp", "losers": "valid",
 }
 
 type eventSpec struct{ spec spec }
@@ -119,7 +119,7 @@ func init() {
 		"Proliferate":                "ValidPlayer:player",
 		"ChangesController":          "ValidCard:card ValidOriginalController:player",
 		"TurnBegin":                  "ValidPlayer:player",
-		"BecomesCrewed":              "ValidVehicle,ValidCard:card ValidCrew:cards",
+		"BecomesCrewed":              "ValidVehicle,ValidCard:card ValidCrew:cards FirstTimeCrewed:firstcrew ValidCrewAmount:size",
 		"Clashed":                    "ValidPlayer:player Won:combat",
 		"Shuffled":                   "ValidPlayer:player",
 		"BecomeMonarch":              "ValidPlayer:player",
@@ -334,6 +334,10 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = ref(v, ternary(e.Card != nil, e.Card, refp(PlayerRef(e.Player))), false)
 		case "first": // it has not attacked before this turn
 			ok = v != "True" || g.past("Attacks", func(x *Event) bool { return *x.Card == *e.Card && x.Seq < e.Seq }) == 0
+		case "firstcrew":
+			ok = g.past("Crewed", func(x *Event) bool { return *x.Card == *e.Card }) <= 1
+		case "size":
+			ok = compare(g, rc, len(e.Cards), ternary(strings.Trim(v, "0123456789") == "", "EQ"+v, v))
 		case "from":
 			ok = zoneIn(v, e.From)
 		case "to":

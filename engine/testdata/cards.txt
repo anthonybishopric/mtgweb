@@ -14891,3 +14891,33 @@ Fblthp, Impossibly Lost; me field Fblthp, Impossibly Lost; me hand Leveler; do L
 Uldaros Theorix; me grave Bitterblossom + Way of the Healer + Invasion of Zendikar + Forest; do ~ Zendikar ~ Way ~ Bitter; me exile Invasion of Zendikar; me exile Bitterblossom; me exile Way of the Healer; me grave Forest
 Emrakul, the Exigent Doom; me field Forest*3; do Exigent Doom: {3} > Forest; can {C}{C}; rich; do Emrakul; me field Emrakul, the Exigent Doom; Forest untapped; cannot {C}{C}
 Rakish Revelers; me field Forest; do Rakish Revelers: {2} > Forest; can {W}/{R}/{G}; rich; do Rakish; me field Rakish Revelers; cannot {W}/{R}/{G}
+Fade from History; me field Ornithopter; foe field Hill Giant + Phyrexian Arena; do; me tokens 1; foe tokens 1; me field Ornithopter 0; foe field Phyrexian Arena 0; foe field Hill Giant
+Fade from History; me field Ornithopter; foe field Hill Giant; do; me tokens 1; foe tokens 0
+Angelic Arbiter; me field Angelic Arbiter + Fumiko the Lowblood; foe field Hill Giant; foe hand Shock*2; to foe main; rich; foe do Shock > Ann; to foe main2; me life 18
+Angelic Arbiter; me field Angelic Arbiter + Fumiko the Lowblood; foe field Hill Giant; foe hand Shock; to foe main; rich; can Shock; to foe main2; me life 17; rich; cannot Shock
+Tromokratis; me field Tromokratis; foe field Hill Giant*2; attack; foe life 12; Tromokratis has Hexproof
+Tromokratis; me field Tromokratis; foe field Hill Giant; clash; foe life 20; foe field Hill Giant 0
+Tromokratis; me field Tromokratis; Tromokratis has Hexproof
+Cemetery Prowler; poor; me field Forest*3 + Island; me grave Ornithopter; me hand Cemetery Prowler + Darksteel Juggernaut; do Cemetery Prowler ~ Ornithopter; me exile Ornithopter
+Cemetery Prowler; poor; me field Cemetery Prowler + Island*3; me grave Ornithopter; me hand Darksteel Juggernaut; cannot Darksteel Juggernaut; attack ~ Ornithopter; me exile Ornithopter; can Darksteel Juggernaut
+Cemetery Prowler; poor; me field Cemetery Prowler + Island*3; me grave Shock; me hand Darksteel Juggernaut; attack ~ Shock; me exile Shock; cannot Darksteel Juggernaut
+Acererak the Archlich; do; me hand Acererak the Archlich
+Acererak the Archlich; me field Acererak the Archlich; foe field Hill Giant; attack ~ No; me tokens 1; foe field Hill Giant
+Acererak the Archlich; me field Acererak the Archlich; foe field Hill Giant; attack ~ Yes; me tokens 0; foe field Hill Giant 0
+Owlbear Cub; me field Owlbear Cub; foe field Forest*8; me lib Hill Giant; attack ~ Hill Giant; me field Hill Giant; Hill Giant tapped; foe life 14
+Owlbear Cub; me field Owlbear Cub; foe field Forest*7; me lib Hill Giant; attack ~ Hill Giant; me field Hill Giant 0
+Ramses, Assassin Lord; me field Ramses, Assassin Lord + Royal Assassin; Royal Assassin is 2/2
+Temporal Extortion; do ~ No; to end; attack; rich; me life 20; foe life 20; to end; pass; pass; me grave Temporal Extortion
+Temporal Extortion; do ~ Yes; me life 10; foe life 20; me grave Temporal Extortion
+Killing Wave; me field Hill Giant; foe field Grizzly Bears*2; do > 2 ~ Hill; me life 18; me field Hill Giant; foe life 20
+Killing Wave; foe field Grizzly Bears*2; do > 2 ~ Grizzly ~ Grizzly ~ Yes; foe life 16; foe field Grizzly Bears 2
+Abstruse Appropriation; foe field Serra Angel; do > Serra Angel; can Serra Angel; do Serra Angel; me field Serra Angel
+Abstruse Appropriation; poor; me field Plains*2 + Swamp*2 + Wastes*5; foe field Serra Angel; do > Serra Angel; to foe main; to main; can Serra Angel
+Abstruse Appropriation; poor; me field Plains*2 + Swamp*2 + Mountain*5; foe field Hill Giant; me hand Abstruse Appropriation + Serra Angel; do > Hill Giant; to foe main; to main; can Hill Giant
+Abstruse Appropriation; poor; me field Plains*4 + Swamp; foe field Hill Giant; do > Hill Giant; to foe main; to main; cannot Hill Giant
+Wall of Stolen Identity; foe field Hill Giant; do ~ Yes ~ Hill Giant; me field Wall of Stolen Identity; Hill Giant tapped; to foe main; Hill Giant tapped
+Hans Eriksson; me field Hans Eriksson; me lib Hill Giant; attack; me field Hill Giant; foe life 16; Hans Eriksson damage 3; Hill Giant damage 1
+Hans Eriksson; me field Hans Eriksson; me lib Shock; attack; me hand Shock; foe life 19
+Mighty Servant of Leuk-o; me field Mighty Servant of Leuk-o + Hill Giant*2; do Mighty Servant of Leuk-o: ~ Hill Giant ~ Hill Giant; attack; me hand 2
+Mighty Servant of Leuk-o; me field Mighty Servant of Leuk-o + Serra Angel; do Mighty Servant of Leuk-o: ~ Serra Angel; attack; foe life 14; me hand 0
+Mindlink Mech; me field Mindlink Mech + Serra Angel; do Mindlink Mech: ~ Serra Angel; Mindlink Mech has Vigilance; Mindlink Mech has Flying; Mindlink Mech is 4/3; attack; foe life 16; to foe main; Mindlink Mech lacks Vigilance

@@ -404,6 +404,10 @@ func (g *Game) runParts(it *Item, from int) {
 					if _, isVar := g.rcDef(rc).SVars[u]; isVar || u == "X" {
 						u = fmt.Sprint(g.amount(rc, u))
 					}
+					u := u
+					if u == "LifeTotalHalfUp" {
+						u = fmt.Sprintf("PayLife<%d>", (g.S.Players[r.I].Life+1)/2)
+					}
 					g.owed, g.owedAt = it, i
 					ok, gave := g.offer(r.I, it.Src.I, u, g.name(it.Src.I)+": "+payText(u)+"?")
 					g.owed = nil

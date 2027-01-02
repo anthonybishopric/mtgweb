@@ -119,6 +119,7 @@ func (g *Game) venture(p int, src Ref, into string) {
 	g.later(p, src, pl.Dungeon, a.Key, a.P["RoomName"])
 	if a.P["NextRoom"] == "" { // the last one: the dungeon is complete
 		pl.Dungeon, pl.Room = "", ""
+		g.markPlayer(p, "dungeon:"+d.Name, pl.Marks["dungeon:"+d.Name]+1)
 		g.markPlayer(p, "dungeons", pl.Marks["dungeons"]+1)
 		g.fire(Event{Mode: "DungeonCompleted", Player: p})
 	}
@@ -298,15 +299,27 @@ func (g *Game) convert(p int, m ManaCost, sp *spend) ManaCost {
 	if len(m.Pips) == 0 || sp == nil {
 		return m
 	}
+	less := false // only colorless mana may be of any color
 	any := g.anyStatic("ManaConvert", func(l *live) bool {
 		x := act{id: sp.id, d: sp.d, a: sp.a, by: p, kind: ternary(sp.a == nil, "Spell", "Activated")}
-		return g.about(l, "ValidPlayer", PlayerRef(p)) && g.about(l, "ValidCard", g.ref(sp.id)) && (!l.P.has("ValidSA") || g.actOK(l.P["ValidSA"], x, &l.rc))
+		ok := g.about(l, "ValidPlayer", PlayerRef(p)) && g.about(l, "ValidCard", g.ref(sp.id)) && (!l.P.has("ValidSA") || g.actOK(l.P["ValidSA"], x, &l.rc))
+		if l.P["ManaConversion"] == "C->AnyColor" {
+			less = less || ok
+			return false
+		}
+		return ok
 	})
 	any = any || sp.a == nil && slices.Contains(g.Chars(sp.id).Text, "Prismatic")
 	any = any || sp.a != nil && sp.a.Def != nil && g.anyStatic("Continuous", func(l *live) bool { // for an ability it has from something else
 		return l.P.has("ManaConversion") && l.src == sp.id && l.rc.you == p && sp.a.Def.Key != g.defKey(sp.id)
 	})
 	if !any {
+		if less {
+			m.Pips = slices.Clone(m.Pips)
+			for i := range m.Pips {
+				m.Pips[i] |= Colorless
+			}
+		}
 		return m
 	}
 	n := ManaCost{Generic: m.Generic, X: m.X, None: m.None, Two: m.Two}

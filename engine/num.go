@@ -19,6 +19,7 @@ type rctx struct {
 	last bool     // read the last known characteristics of cards that have left
 	def  *CardDef // where the text being read was written
 	own  []Ref    // what a lasting effect was set up with
+	host *Ref     // what has the ability, when src is a card that it is applied to
 }
 
 // def is the definition whose SVars rc's text refers to.
@@ -134,6 +135,9 @@ func (n *number) need(names ...string) {
 func compileNumber(e string) *number {
 	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Amount"); ok {
 		e = "Count$DungeonsCompleted" + r
+	}
+	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Valid Card.named"); ok {
+		e = "Count$DungeonCompleted " + r
 	}
 	if r, ok := strings.CutPrefix(e, "CastSA>Discarded$"); ok {
 		e = "Collected$" + r // what was given up as the permanent was cast

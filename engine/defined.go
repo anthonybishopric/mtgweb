@@ -69,6 +69,17 @@ func compileDefined(name string) who {
 	if f := definedNames[name]; f != nil {
 		return f
 	}
+	if r, ok := strings.CutPrefix(name, "Player."); ok && strings.Contains(r, ",") { // "Player.controlsEnchantment,controlsArtifact"
+		alts := strings.Split(r, ",")
+		for i, a := range alts {
+			if !strings.Contains(a, ".") {
+				alts[i] = "Player." + a
+			}
+		}
+		if n := strings.Join(alts, ","); n != name {
+			return compileDefined(n)
+		}
+	}
 	if name == ".Chosen,You" {
 		return compileDefined("ChosenPlayer & You")
 	}

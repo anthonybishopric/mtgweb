@@ -294,6 +294,29 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		})
 	case arg == "DungeonsCompleted":
 		return flat(func(g *Game, rc *rctx) int { return g.S.Players[rc.you].Marks["dungeons"] })
+	case strings.HasPrefix(arg, "DungeonCompleted "):
+		return flat(func(g *Game, rc *rctx) int { return g.S.Players[rc.you].Marks["dungeon:"+arg[17:]] })
+	case strings.HasPrefix(arg, "TypesSharedWith Valid"): // how many card types of a card are among those of others
+		z, f, _ := strings.Cut(arg[21:], " ")
+		if n.filter(f); zoneNames[z] == NoZone {
+			return nil
+		}
+		return flat(func(g *Game, rc *rctx) (k int) {
+			x := *rc
+			if rc.host != nil {
+				x.src = *rc.host
+			}
+			var are []string
+			for _, id := range g.matching(&x, f, zoneNames[z]) {
+				are = union(are, g.Chars(id).Types)
+			}
+			for _, t := range cardTypes {
+				if slices.Contains(are, t) && g.Chars(rc.src.I).Is(t) {
+					k++
+				}
+			}
+			return
+		})
 	case arg == "ImprintedSize":
 		return flat(func(g *Game, rc *rctx) int { return len(g.notes(rc.src).Imp) })
 	case arg == "UnlockedDoors":

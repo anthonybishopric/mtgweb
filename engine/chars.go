@@ -544,7 +544,7 @@ func perCard(v string) bool { return strings.HasPrefix(strings.TrimLeft(v, "+-")
 func (g *Game) amountFor(l *live, v string, id int) int {
 	rc := l.rc
 	if perCard(v) {
-		rc.def, rc.src = g.rcDef(&l.rc), g.ref(id)
+		rc.def, rc.src, rc.host = g.rcDef(&l.rc), g.ref(id), refp(l.rc.src)
 	}
 	return g.amount(&rc, v)
 }

@@ -823,6 +823,14 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 	happened := func(mode string, test func(e *Event, p int) bool) playerAlt {
 		return func(g *Game, p int, _ *rctx) bool { return g.past(mode, func(e *Event) bool { return test(e, p) }) > 0 }
 	}
+	if f, ok := strings.CutPrefix(p, "wasAttackedThisTurnBy "); ok {
+		if getFilter(f).err != nil {
+			return nil
+		}
+		return func(g *Game, p int, rc *rctx) bool {
+			return g.past("Attacks", func(e *Event) bool { return *e.Target == PlayerRef(p) && g.refFits(f, e.Card, rc) }) > 0
+		}
+	}
 	if t, ok := strings.CutPrefix(p, "withMostType"); ok { // nobody controls more of them
 		if !creatureType(t) && !slices.Contains(cardTypes, t) {
 			return nil
@@ -867,6 +875,8 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 		return func(g *Game, p int, rc *rctx) bool {
 			return g.past("Attacks", func(e *Event) bool { return e.Player == p }) > 0
 		}
+	case "castSpellThisTurn":
+		return happened("SpellCast", func(e *Event, p int) bool { return e.Player == p })
 	case "attackedBySourceThisTurn":
 		return func(g *Game, p int, rc *rctx) bool {
 			return g.past("Attacks", func(e *Event) bool { return e.Card.I == rc.src.I && *e.Target == PlayerRef(p) }) > 0

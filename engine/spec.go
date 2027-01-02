@@ -59,7 +59,7 @@ var commonParams = parseSpec(`ManaRestriction:ChosenColor SP,AB,DB,Mode,Event:te
 	ConditionPlayerDefined:who ConditionPlayerContains:valid ConditionPresent:valid ConditionDefined:who ConditionCompare,ConditionSVarCompare:cmp ConditionZone:zone ConditionCheckSVar:num Condition:cond
 	Cycling Optional:optional OptionalDecider:optional UnlessCost:cost UnlessPayer:who UnlessSwitched UnlessTimes:num RememberTargets IsCurse
 	Activator:valid ActivationPhases:phases GameActivationLimit:num Activation:cond Special,AsCast,Exhaust,Boast,Crew,Saddle,Station,Ninjutsu,Equip,Outlast,Embalm,Eternalize ReduceCost:num ModeCost:cost
-	RoomName,NextRoom,Pawprint,SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
+	RoomName,NextRoom,Pawprint,SpellDescription,StackDescription,TgtPrompt,ValidTgtsDesc,AILogic,AiChoiceLogic,AITgts,AINoRecursiveCheck,PrecostDesc,CostDesc,ConditionDescription:text
 	ActivationGameTypes:Commander,Brawl,TinyLeaders,Oathbreaker RaiseCost:num
 	SelectPrompt,AIManaPref,AIPhyrexianPayment,AIPreference,AIActivateLast,AIMaxTgtsCount,UnlessAI,SacMessage,AIValid,ValidDescription,ShowCurrentCard:text
 	Description,Secondary,TriggerDescription,AICheckSVar,AISVarCompare,CostDesc,ETB,IfDesc,Notify,AILifeThreshold,AIMinTgts,AIXMax,AITgtsStrict,AITgtOwnCards,ValidCardsDesc:text
@@ -528,6 +528,9 @@ func (c *checker) value(kind, v string) {
 		}
 	case "cost":
 		v = strings.ReplaceAll(v, "ConvertedManaCost", "1")
+		if v == "LifeTotalHalfUp" {
+			return
+		}
 		if _, ok := c.d.SVars[v]; ok || v == "X" || v == "Y" {
 			c.value("num", v)
 			return
