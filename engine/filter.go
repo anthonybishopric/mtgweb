@@ -380,6 +380,8 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 		})
 	case "attackedThisTurn":
 		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.did(rc)&DidAttack != 0 })
+	case "hadToAttackThisCombat":
+		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.did(rc)&HadTo != 0 })
 	case "blockedThisTurn":
 		return card(func(_ *Game, c *Card, rc *rctx) bool { return c.did(rc)&DidBlock != 0 })
 	case "wasDealtDamageThisTurn":
@@ -577,6 +579,9 @@ func (g *Game) CMC(id int) int {
 	d := g.def(id)
 	if c.As == "" && c.Side == 1 && d.AltMode == "DoubleFaced" {
 		d = d.Alt // a transformed permanent has its front's mana value
+	}
+	if c.Zone == Battlefield && g.costless(g.ref(id)) {
+		return 0
 	}
 	n := d.Cost.CMC()
 	if d.AltMode == "Meld" && c.Zone == Battlefield && c.As == "" && c.Side == 1 { // what its two halves have together

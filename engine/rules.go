@@ -29,7 +29,7 @@ var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "user": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num", "leftover": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "cycling": "flag", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
-	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag", "via": "sa", "hasx": "flag", "firstcrew": "flag", "size": "text", "firstup": "flag", "tmode": "text", "tdest": "zone", "ownab": "flag", "invert": "flag", "monarch": "flag", "nospells": "flag", "twospells": "flag", "doer": "valid", "resolved": "sa", "everyeach": "cmp", "castphase": "phases", "spellseach": "cmp", "losers": "valid",
+	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag", "via": "sa", "dealing": "sa", "astough": "flag", "bottom": "flag", "itsaim": "text", "thatsa": "sa", "hasx": "flag", "firstcrew": "flag", "size": "text", "firstup": "flag", "tmode": "text", "tdest": "zone", "ownab": "flag", "invert": "flag", "monarch": "flag", "nospells": "flag", "twospells": "flag", "doer": "valid", "resolved": "sa", "everyeach": "cmp", "castphase": "phases", "spellseach": "cmp", "losers": "valid",
 }
 
 type eventSpec struct{ spec spec }
@@ -46,7 +46,7 @@ func init() {
 	for m, p := range map[string]string{
 		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ExcludedDestinations:notto ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard Why:word",
 		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by InvertValidCause:invert",
-		"AbilityTriggered":           "ValidMode:tmode ValidDestination:tdest ValidSource:user TriggeredOwnAbility:ownab",
+		"AbilityTriggered":           "ValidMode:tmode ValidDestination:tdest ValidSource:user TriggeredOwnAbility:ownab ValidSpellAbility:thatsa",
 		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount FirstCombat:firstcombat FirstUpkeep:firstup DelayedTriggerDefinedPlayer:onebig Revolt:None WerewolfTransformCondition:nospells WerewolfUntransformCondition:twospells",
 		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat ValidSource:text",
 		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked FirstCombat:firstcombat",
@@ -56,7 +56,7 @@ func init() {
 		"AttackerBlockedByCreature":  "ValidCard:card ValidBlocker,ValidBlocked:target",
 		"AttackerUnblocked":          "ValidCard:card ValidDefender:target",
 		"AttackerUnblockedOnce":      "ValidAttackingPlayer:player ValidDefenders:unblocked",
-		"DamageDone":                 "ValidSource:source ValidTarget:target CombatDamage:combat DamageAmount:amt",
+		"DamageDone":                 "ValidSource:source ValidTarget:target CombatDamage:combat DamageAmount:amt AsToughness:astough ValidCause:dealing TargetRelativeToCause:itsaim",
 		"DamageDoneOnce":             "ValidSource:cards ValidTarget:target CombatDamage:combat DamageAmount:amt ActiveZones:text",
 		"DamageDealtOnce":            "ValidSource:source ValidTarget:cards CombatDamage:combat DamageAmount:amt",
 		"SpellCast":                  "ValidCard:card ValidActivatingPlayer:player TargetsValid:hits ActivatorThisTurnCast:spells ValidSA,ValidSAonCard:act IsSingleTarget:single HasXManaCost:hasx OrderDuplicates:text Phase:castphase ActivatorThisTurnCastEach:spellseach",
@@ -80,11 +80,11 @@ func init() {
 		"Cycled":                     "ValidCard:card ValidPlayer:player",
 		"LandPlayed":                 "ValidCard:card Origin:from ValidActivatingPlayer:player ValidSA:via",
 		"Taps":                       "ValidCard:card Attacker:combat ValidPlayer:doer ValidActivatingPlayer:text",
-		"Untaps":                     "ValidCard:card",
+		"Untaps":                     "ValidCard:card Phase:castphase",
 		"CounterAdded":               counters + "ValidCard:card CounterType:ctype CounterAmount:total Reaches:reach Chapter:text",
 		"CounterAddedOnce":           counters + "ValidCard:card CounterType:ctype",
 		"Transformed":                "ValidCard:card",
-		"Scry":                       "ValidPlayer:player",
+		"Scry":                       "ValidPlayer:player ToBottom:bottom",
 		"Surveil":                    "ValidPlayer:player",
 		"Always":                     "",
 		"BecomeMonstrous":            "ValidCard:card",
@@ -185,6 +185,7 @@ func init() {
 		"Scry":           "ValidPlayer:player",
 		"Mill":           "ValidPlayer:player",
 		"Proliferate":    "ValidPlayer:player",
+		"Cascade":        "ValidPlayer:player",
 		"Explore":        "ValidExplorer,ValidCard:card",
 		"RemoveCounter":  "ValidCard:card ValidCounterType:ctype",
 		"Learn":          "ValidPlayer:player",
@@ -304,6 +305,17 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			})
 		case "firstup":
 			ok = e.Phase == Upkeep && g.past("Began", func(x *Event) bool { return x.Phase == Upkeep }) <= 1
+		case "bottom":
+			ok = (e.Item > 0) == (v == "True")
+		case "astough": // as much as its toughness
+			ok = e.Target.K == "c" && e.N == g.charsLast(*e.Target).T
+		case "dealing": // what resolves as it is dealt
+			ok = g.now != nil && g.actOK(v, g.asAct(g.now), rc)
+		case "itsaim":
+			ok = g.now != nil && e.Target != nil && slices.ContainsFunc(g.now.Parts, func(x Part) bool { return slices.Contains(x.Targets, *e.Target) })
+		case "thatsa":
+			it := g.item(Ref{K: "s", I: e.Item})
+			ok = it != nil && g.actOK(v, g.asAct(it), rc)
 		case "tmode", "tdest", "ownab": // what set off the trigger that this one is about
 			it := g.item(Ref{K: "s", I: e.Item})
 			if ok = it != nil && it.Trig != nil; !ok {
@@ -1837,7 +1849,8 @@ var costVerbs = map[string]string{
 	"ExileFromHand": "exile $n $x from your hand", "Exert": "exert it", "Waterbend": "waterbend $n", "Blight": "blight $n", "DamageYou": "take $n damage",
 	"ExileAnyGrave": "exile $n $x from a graveyard", "CollectEvidence": "collect evidence $n", "Unattach": "unattach it", "Mill": "mill $n card",
 	"ExileFromTop": "exile the top $n card of your library", "untapYType": "untap $n $x", "Behold": "behold $n $x", "BeholdExile": "behold $n $x and exile it",
-	"GainLife": "an opponent gains $n life", "Forage": "forage", "ExiledMoveToGrave": "put $n $x from exile into its owner's graveyard",
+	"RevealOrChoose": "reveal $n $x from your hand or choose one you control",
+	"GainLife":       "an opponent gains $n life", "Forage": "forage", "ExiledMoveToGrave": "put $n $x from exile into its owner's graveyard",
 	"PutCardToLibFromBattlefield": "put $n $x into its owner's library", "PutCardToLibFromGrave": "put $n $x from your graveyard on the bottom of your library", "PutCardToLibFromHand": "put $n $x from your hand on top of your library",
 	"ExileCtrlOrGrave": "exile $n $x you control or from your graveyard",
 }
@@ -1900,6 +1913,9 @@ func costText(s string) string {
 		switch {
 		case p == "T" || p == "Q":
 			mana += ternary(mana == "", "{", ", {") + p + "}"
+		case name == "AddMana" && len(f) > 1:
+			k, _ := strconv.Atoi(f[0])
+			out = append(out, "add "+strings.Repeat("{"+f[1]+"}", max(1, k)))
 		case p == "Mandatory", strings.HasPrefix(p, "XMin"):
 		case p == "Untap":
 			mana += ternary(mana == "", "{Q}", ", {Q}")

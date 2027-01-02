@@ -17,7 +17,7 @@ func init() {
 	// The planar die is for games with planes, which these are not.
 	api("RollPlanarDice", "", func(*Game, *rctx, *Ability) {})
 	api("ChooseCard", "Choices:valid ChoiceZone:zone Amount,MinAmount:num Mandatory ChoiceTitle,ChoiceDesc:text RememberChosen ImprintChosen AtRandom DefinedCards:who Optional:optional Reveal ControlledByPlayer:Chooser|Left|Remembered StartingWith:You|Opponent ChoiceTitleAppend:text WithTotalPower:num EachDifferentPower ChooseEach:text Secretly ForgetChosen ForgetOtherRemembered WithDifferentPowers", (*Game).chooseCard)
-	api("ChoosePlayer", "Choices:valid ChoiceTitle:text Random RememberChosen", func(g *Game, rc *rctx, a *Ability) {
+	api("ChoosePlayer", "Choices:valid ChoiceTitle:text Random RememberChosen ChooseSubAbility,CantChooseSubAbility:sub", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			var can []Ref
 			for _, x := range append(g.S.Foes(p), p) {
@@ -26,6 +26,9 @@ func init() {
 				}
 			}
 			if len(can) == 0 {
+				if v, ok := a.P["CantChooseSubAbility"]; ok {
+					g.runSub(rc, "V:"+v)
+				}
 				continue
 			}
 			r := can[0]
@@ -37,6 +40,9 @@ func init() {
 			g.note(rc.src).Player = r.I + 1
 			if a.P.is("RememberChosen") {
 				g.remember(rc, r)
+			}
+			if v, ok := a.P["ChooseSubAbility"]; ok {
+				g.runSub(rc, "V:"+v)
 			}
 		}
 	})
@@ -86,7 +92,7 @@ func init() {
 		g.memo(rc, func([]Ref) []Ref { return nil })
 	})
 	api("FlipACoin", "WinSubAbility,LoseSubAbility:sub HeadsSubAbility,TailsSubAbility:sub NoCall Amount:num RememberNumber:Wins", (*Game).flipCoin)
-	api("FlipCoin", "FlipUntilYouLose WinSubAbility,LoseSubAbility:sub HeadsSubAbility,TailsSubAbility:sub NoCall Amount:num RememberNumber:Wins", (*Game).flipCoin)
+	api("FlipCoin", "Flipper:who RememberResult FlipUntilYouLose WinSubAbility,LoseSubAbility:sub HeadsSubAbility,TailsSubAbility:sub NoCall Amount:num RememberNumber:Wins", (*Game).flipCoin)
 	api("RollDice", "Sides,Amount:num ResultSubAbilities:ranges ResultSVar,ChosenSVar,OtherSVar:text Modifier:num MaxRollsResults,EvenOddResults,RememberHighestPlayer", (*Game).rollDice)
 	api("Vote", "Choices:subs VotePlayer:Player|Other StoreVoteNum VoteTiedAbility,VoteSubAbility:sub RememberVotedObjects EachVote Secretly VoteCard:valid Zone:zone UpTo", (*Game).vote)
 	api("NameCard", "ValidCards:valid ChooseFromList,SelectPrompt:text AtRandom", (*Game).doNameCard)
@@ -167,7 +173,9 @@ func (g *Game) chooseCard(rc *rctx, a *Ability) {
 		} else if a.P.is("Mandatory") {
 			lo = n
 		}
-		if a.P.is("AtRandom") {
+		if n <= 0 {
+			continue
+		} else if a.P.is("AtRandom") {
 			can = g.random(can, n)
 		} else if a.P.is("WithDifferentPowers") {
 			var one []int
@@ -378,6 +386,21 @@ func (g *Game) doNameCard(rc *rctx, a *Ability) {
 }
 
 func (g *Game) flipCoin(rc *rctx, a *Ability) {
+	if v, ok := a.P["Flipper"]; ok { // somebody else does, whose abilities about that count
+		for _, r := range g.defined(rc, v) {
+			if x := *rc; r.K == "p" {
+				x.you = r.I
+				win := g.flip(&x)
+				if a.P.is("RememberResult") {
+					g.setVar(rc.src, "tails:"+strconv.Itoa(r.I), ternary(win, 0, 1))
+				}
+				if k := ternary(win, a.P.or("WinSubAbility", a.P["HeadsSubAbility"]), a.P.or("LoseSubAbility", a.P["TailsSubAbility"])); k != "" {
+					g.runSub(rc, "V:"+k)
+				}
+			}
+		}
+		return
+	}
 	if v, ok := a.P["Amount"]; ok && a.P.has("RememberNumber") { // all of them, and then what follows from how many
 		n, wins := min(100, g.amount(rc, v)), 0
 		for range n {

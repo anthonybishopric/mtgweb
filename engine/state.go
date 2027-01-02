@@ -135,6 +135,7 @@ const (
 	WasTargeted
 	WasDrawn
 	DidExert
+	HadTo // it had to attack
 )
 
 // Notes is what a card's own abilities have recorded on it. Notes are shared
@@ -210,6 +211,7 @@ type Player struct {
 	SpellsWas int            `json:"spellsWas,omitempty"` // spells cast in the turn before this one
 	LostWas   int            `json:"lostWas,omitempty"`   // life lost in the turn before this one
 	Burnt     bool           `json:"burnt,omitempty"`     // was dealt noncombat damage in the turn before this one
+	Struck    int            `json:"struck,omitempty"`    // the last turn before this one in which it was dealt combat damage
 	Pool      [6]int         `json:"pool"`
 	Keep      [6]int         `json:"keep"`           // how much of it lasts until the turn ends
 	Fight     [6]int         `json:"fight,omitzero"` // and of that, only until combat does
@@ -301,6 +303,7 @@ type Effect struct {
 	Gone    []string `json:"gone,omitempty"`    // types it loses
 	NoTrig  string   `json:"notrig,omitempty"`  // a triggered ability it does not have, as its definition and key
 	NonLeg  bool     `json:"nonleg,omitempty"`  // is not legendary
+	NoCost  bool     `json:"nocost,omitempty"`  // has no mana cost
 	Copy    bool     `json:"copy,omitempty"`    // part of a copy effect, so it applies before anything else
 	Over    int      `json:"over,omitempty"`    // copy effects on Ref up to this time are passed over while this one lasts
 	Grants  []Grant  `json:"grants,omitempty"`

@@ -45,6 +45,21 @@ func one(r *Ref) []Ref {
 	return []Ref{*r}
 }
 
+// crew is the creatures that crewed this turn.
+func crew(g *Game, rc *rctx) (out []Ref) {
+	g.past("Crewed", func(e *Event) bool {
+		if *e.Card == rc.src {
+			for _, r := range e.Cards {
+				if !slices.Contains(out, r) {
+					out = append(out, r)
+				}
+			}
+		}
+		return false
+	})
+	return
+}
+
 func compileDefined(name string) who {
 	if strings.Contains(name, " & ") {
 		var all []who
@@ -65,6 +80,9 @@ func compileDefined(name string) who {
 			}
 			return
 		}
+	}
+	if name == "Crewed" {
+		return crew
 	}
 	if f := definedNames[name]; f != nil {
 		return f

@@ -35,7 +35,7 @@ func init() {
 	})
 	api("Reveal", "RememberRevealed RevealValid:valid RevealDefined:who Random AnyNumber NumCards:num Optional:optional RevealAllValid:valid", (*Game).doReveal)
 	api("TwoPiles", "DefinedCards:who Zone:zone ValidCards:valid Separator,Chooser:who ChosenPile,UnchosenPile:sub RememberChosen FaceDown:One", (*Game).twoPiles)
-	api("Dig", `GainControl,FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num ExileWithCounters:counter RevealOptional ChangeType:text DigNum:num ChangeNum:numany ChangeValid:valid ChangeValidDesc:text DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
+	api("Dig", `FromBottom,ImprintRevealed GainControl,FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num ExileWithCounters:counter RevealOptional ChangeType:text DigNum:num ChangeNum:numany ChangeValid:valid ChangeValidDesc:text DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
 		RememberChanged ForceRevealToController SkipReorder Optional:optional ExileFaceDown Imprint RememberRevealed Choser:who WithMayLook PromptToSkipOptionalAbility:text
 		OptionalAbilityPrompt:text NoLooking ForgetOtherRemembered Attacking:whoflag WithCounters:counter WithCountersAmount:num DestZone2Optional:text ForceReveal,DefinedExiler:who WithTotalCMC:num`, (*Game).dig)
 	api("DigUntil", `Attacking OptionalNoDestination:zone Valid:valid ValidDescription:text Amount:num FoundDestination,RevealedDestination:zone FoundLibraryPosition,RevealedLibraryPosition:libpos RememberFound
@@ -69,7 +69,7 @@ func init() {
 			g.runSub(rc, "V:"+k)
 		}
 	})
-	api("DigMultiple", "SourceZone:Library DigNum:num ChangeValid:valid Reveal,RestRandomOrder Optional:optional DestinationZone,DestinationZone2:zone RememberChanged LibraryPosition:libpos ChooseAmount:never", (*Game).digMultiple)
+	api("DigMultiple", "SourceZone:Library DigNum:num ChangeValid:valid Reveal,RestRandomOrder Optional:optional DestinationZone,DestinationZone2:zone RememberChanged,ChangeLater,ImprintRest LibraryPosition:libpos ChooseAmount:never", (*Game).digMultiple)
 	api("Cascade", "", func(g *Game, rc *rctx, a *Ability) { g.discover(rc, a) })
 	delete(effects, "Cascade")
 }
@@ -283,7 +283,12 @@ func (g *Game) digMultiple(rc *rctx, a *Ability) {
 					can = append(can, id)
 				}
 			}
-			got = append(got, g.chooseCards(p, can, ternary(a.P.has("Optional"), 0, min(1, len(can))), 1, "search", g.name(rc.src.I)+": take a card ("+strings.TrimPrefix(kind, "Card.")+")", false)...)
+			got = append(got, g.chooseCards(p, can, ternary(a.P.has("Optional") || a.P.is("ChangeLater"), 0, min(1, len(can))), 1, "search", g.name(rc.src.I)+": take a card ("+strings.TrimPrefix(kind, "Card.")+")", false)...)
+		}
+		if a.P.is("ChangeLater") { // what follows says where they go
+			g.remember(rc, g.refs(got)...)
+			g.imprint(rc, g.refs(slices.DeleteFunc(top, func(id int) bool { return slices.Contains(got, id) }))...)
+			continue
 		}
 		for _, id := range top {
 			if slices.Contains(got, id) {
@@ -369,7 +374,7 @@ func (g *Game) scry(rc *rctx, a *Ability, num, why string) {
 		if a.P.is("RememberKept") {
 			g.remember(rc, g.refs(kept)...)
 		}
-		g.fire(Event{Mode: ternary(why == "scry", "Scry", "Surveil"), Player: p, N: n})
+		g.fire(Event{Mode: ternary(why == "scry", "Scry", "Surveil"), Player: p, N: n, Item: ternary(why == "scry", len(away), 0)})
 	}
 }
 
@@ -394,6 +399,14 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 	}
 	for _, p := range whose {
 		top := g.top(p, g.amount(rc, a.P["DigNum"]))
+		if a.P.is("FromBottom") {
+			l := g.S.Players[p].Library
+			top = slices.Clone(l[:min(len(l), len(top))])
+		}
+		if a.P.is("ImprintRevealed") {
+			shown := slices.Clone(top)
+			defer func() { g.imprint(rc, g.refs(shown)...) }() // as the cards that they have become
+		}
 		if a.P.has("Optional") && a.P["ChangeNum"] == "All" && a.P.is("PromptToSkipOptionalAbility") && !a.P.has("ChangeValid") {
 			if len(top) == 0 || !g.yes(p, "may", fmt.Sprintf("%s: exile the top %d of your library?", g.name(rc.src.I), len(top)), rc.src, false) {
 				continue
@@ -713,6 +726,14 @@ func (g *Game) discover(rc *rctx, a *Ability) {
 				break
 			}
 			out = append(out, id)
+		}
+		if cascade {
+			for range g.replacements(&Event{Mode: "Cascade", Player: p}, map[string]bool{}) { // a land among them
+				lands := slices.DeleteFunc(slices.Clone(out), func(id int) bool { return !g.def(id).Is("Land") })
+				for _, id := range g.chooseCards(p, lands, 0, 1, "card", "Put a land onto the battlefield tapped?", false) {
+					g.enter(id, p, enterOpts{tapped: true})
+				}
+			}
 		}
 		if found >= 0 {
 			g.reveal(p, []int{found}, 0)

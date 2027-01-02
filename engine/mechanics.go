@@ -285,7 +285,11 @@ func (g *Game) radiate(p int) {
 		g.putFor(id, Graveyard, false, "mill")
 	}
 	for range n {
-		g.loseLife(p, 1)
+		if g.anyStatic("GainLifeRadiation", func(l *live) bool { return g.about(l, "ValidPlayer", PlayerRef(p)) }) {
+			g.gainLife(p, 1)
+		} else {
+			g.loseLife(p, 1)
+		}
 		if g.playerCounter(p, "RAD") > 0 {
 			g.playerCounters(p, "RAD", -1)
 		}

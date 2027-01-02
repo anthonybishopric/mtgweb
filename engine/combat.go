@@ -60,7 +60,7 @@ func (g *Game) facing(id int) (out []Ref) {
 // CanAttack reports whether a creature may attack at all.
 func (g *Game) CanAttack(id int) bool {
 	c, ch := &g.S.Cards[id], g.Chars(id)
-	if !ch.Is("Creature") || ch.Is("Battle") || c.Tapped || c.Sick && !ch.Has(Haste) || ch.Has(CantAttack) || ch.Has(Defender) && !g.restricted("CanAttackDefender", id) || g.restricted("CantAttack", id) {
+	if !ch.Is("Creature") || ch.Is("Battle") || c.Tapped || ch.Has(CantAttack) || ch.Has(Defender) && !g.restricted("CanAttackDefender", id) || g.restricted("CantAttack", id) {
 		return false
 	}
 	return len(g.attackTargets(id)) > 0
@@ -75,6 +75,13 @@ func (g *Game) attackTargets(id int) (out []Ref) {
 		if g.S.Cards[x].Ctrl != me && g.Chars(x).Is("Planeswalker") || g.Chars(x).Is("Battle") && g.Chars(x).Is("Siege") && g.protector(x) != me {
 			all = append(all, g.ref(x))
 		}
+	}
+	if g.S.Cards[id].Sick && !g.Chars(id).Has(Haste) { // but for what it can attack as though it had haste
+		all = slices.DeleteFunc(all, func(r Ref) bool {
+			return !g.anyStatic("CanAttackIfHaste", func(l *live) bool {
+				return (l.P.has("ValidCard") || l.P.has("ValidTarget")) && g.about(l, "ValidCard", g.ref(id)) && g.about(l, "ValidTarget", r)
+			})
+		})
 	}
 	for _, r := range all {
 		p := g.attacked(r)
@@ -342,7 +349,7 @@ func (g *Game) declareAttackers() {
 			continue
 		}
 		s.Attacks = append(s.Attacks, Attack{Card: g.ref(id), Target: to})
-		s.Cards[id].Did |= DidAttack
+		s.Cards[id].Did = s.Cards[id].Did&^HadTo | DidAttack | ternary(forced[id], HadTo, 0)
 		if to.K == "p" {
 			m := maps.Clone(s.Players[p].Marks)
 			if m == nil {

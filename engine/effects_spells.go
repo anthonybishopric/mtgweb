@@ -8,14 +8,23 @@ import (
 // Effects about spells and abilities on the stack.
 
 func init() {
-	api("CopySpellAbility", "CantCopy CopyForEachCanTarget:valid RememberCopies NonLegendary SetLoyalty:Casualty RememberNewCard TargetType:sa MayChooseTarget Amount:num Controller:who Optional:optional", (*Game).copySpellAbility)
-	api("ControlSpell", "Mode:Gain NewController:who", func(g *Game, rc *rctx, a *Ability) {
+	api("CopySpellAbility", "CantCopy DefinedTarget:who CopyForEachCanTarget:valid RememberCopies NonLegendary SetColor:colors SetLoyalty:Casualty RememberNewCard TargetType:sa MayChooseTarget Amount:num Controller:who Optional:optional", (*Game).copySpellAbility)
+	api("ControlSpell", "Mode:Gain|Exchange NewController:who Remember", func(g *Game, rc *rctx, a *Ability) {
 		p := rc.you
 		for _, r := range g.defined(rc, a.P["NewController"]) {
 			p = r.I
 		}
 		for _, r := range g.subjects(rc, a, "Targeted") {
 			if it := g.item(r); it != nil {
+				if a.P["Mode"] == "Exchange" { // for the permanent that this is an ability of
+					if !g.onField(rc.src) || g.S.Cards[rc.src.I].Ctrl != p || it.Ctrl == p {
+						continue
+					}
+					g.addEffect(Effect{Ref: rc.src, Ctl: it.Ctrl + 1}, rc, a.cloneWith("Duration", "Permanent"))
+					if a.P.is("Remember") {
+						g.remember(rc, rc.src, it.Src)
+					}
+				}
 				if it.Ctrl = p; it.Kind == "spell" {
 					g.S.Cards[it.Src.I].Ctrl = p
 				}
@@ -23,7 +32,7 @@ func init() {
 			}
 		}
 	})
-	api("ChangeTargets", "Different TargetType:sa Optional:optional DefinedMagnet:who ChangeSingleTarget", func(g *Game, rc *rctx, a *Ability) {
+	api("ChangeTargets", "Different TargetType:sa Optional:optional DefinedMagnet,Chooser:who ChangeSingleTarget RandomTarget RandomTargetRestriction:valid", func(g *Game, rc *rctx, a *Ability) {
 		if v, ok := a.P["DefinedMagnet"]; ok {
 			if to := g.defined(rc, v); len(to) > 0 && (to[0].K != "c" || g.onField(to[0])) && g.optional(rc, a, rc.you) {
 				for _, r := range g.subjects(rc, a, "Targeted") {
@@ -35,8 +44,15 @@ func init() {
 		for _, r := range g.subjects(rc, a, "Targeted") {
 			for i := range g.S.Stack {
 				if g.S.Stack[i].ID == r.I {
-					it := g.S.Stack[i]
-					g.retarget(&it, rc.you)
+					it, who := g.S.Stack[i], rc.you
+					for _, c := range g.defined(rc, a.P["Chooser"]) {
+						who = c.I
+					}
+					if a.P.is("RandomTarget") {
+						g.scatter(rc, &it, a.P["RandomTargetRestriction"])
+					} else {
+						g.retarget(&it, who)
+					}
 					g.S.Stack[i] = it
 				}
 			}
@@ -92,6 +108,14 @@ func (g *Game) copySpellAbility(rc *rctx, a *Ability) {
 				}
 				continue
 			}
+			if v, ok := a.P["DefinedTarget"]; ok {
+				for _, r := range g.defined(rc, v) {
+					for range min(g.copies(it, p.I, n), 40) {
+						g.copyAt(*it, p.I, func(x Ref) bool { return x == r })
+					}
+				}
+				continue
+			}
 			for i := range min(g.copies(it, p.I, n), 40) {
 				had := len(g.S.Stack)
 				g.copyItem(*it, p.I, a.P.is("MayChooseTarget") || i >= n)
@@ -105,6 +129,9 @@ func (g *Game) copySpellAbility(rc *rctx, a *Ability) {
 							top.Cast, g.S.Cards[top.Src.I].Cast = &x, &x
 						}
 					}
+				}
+				if v, ok := a.P["SetColor"]; ok && len(g.S.Stack) > had {
+					g.addEffect(Effect{Ref: g.S.Stack[len(g.S.Stack)-1].Src, Paint: true, Color: parseColors(v), Copy: true, Until: "perm"}, rc, a.cloneWith("Duration", "Permanent"))
 				}
 				if a.P.is("NonLegendary") && len(g.S.Stack) > had {
 					r := g.S.Stack[len(g.S.Stack)-1].Src
@@ -261,15 +288,45 @@ func (g *Game) copyItem(it Item, ctrl int, retarget bool) {
 // copyAround copies a spell or ability with one target for everything else of a
 // kind that it could have targeted.
 func (g *Game) copyAround(rc *rctx, it Item, p int, f string) {
+	fl := getFilter(f)
+	g.copyAt(it, p, func(r Ref) bool {
+		return !slices.ContainsFunc(it.Parts, func(x Part) bool { return slices.Contains(x.Targets, r) }) &&
+			(r.K == "p" && fl.player(g, r.I, rc) || r.K == "c" && fl.card(g, r.I, rc))
+	})
+}
+
+// scatter gives a spell or ability new targets of a kind at random.
+func (g *Game) scatter(rc *rctx, it *Item, f string) {
+	it.Parts = slices.Clone(it.Parts)
+	for i, x := range it.Parts {
+		n := len(x.Targets)
+		rs := slices.DeleteFunc(g.legalTargets(&rctx{src: it.Src, you: it.Ctrl, it: it, part: i}, g.DB.Get(it.Def).Ability(x.Key)), func(r Ref) bool { return f != "" && !g.refFits(f, &r, rc) })
+		if n == 0 || len(rs) < n {
+			continue
+		}
+		var to []Ref
+		for range n {
+			k := g.S.rand(len(rs))
+			to, rs = append(to, rs[k]), slices.Delete(rs, k, k+1)
+		}
+		it.Parts[i].Targets = to
+		for _, r := range to {
+			g.event(Event{Mode: "Retargeted", Card: &it.Src, Target: &r, Player: rc.you, Item: it.ID, Text: it.Text})
+			g.trigger(Event{Mode: "BecomesTarget", Target: &r, Source: &it.Src, Player: it.Ctrl, Item: it.ID, Seq: g.S.Seq})
+		}
+	}
+}
+
+// copyAt copies a spell or ability with one target for each legal target that is wanted.
+func (g *Game) copyAt(it Item, p int, want func(r Ref) bool) {
 	at := slices.IndexFunc(it.Parts, func(x Part) bool { return len(x.Targets) > 0 })
 	if at < 0 {
 		return
 	}
 	x := it
 	x.Ctrl = p
-	fl, was := getFilter(f), it.Parts[at].Targets[0]
 	for _, r := range g.legalTargets(&rctx{src: it.Src, you: p, it: &x, part: at}, g.DB.Get(it.Def).Ability(it.Parts[at].Key)) {
-		if r == was || r.K == "p" && !fl.player(g, r.I, rc) || r.K == "c" && !fl.card(g, r.I, rc) || r.K == "s" {
+		if !want(r) {
 			continue
 		}
 		c := it

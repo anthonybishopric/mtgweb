@@ -252,6 +252,9 @@ func (g *Game) startTurn() {
 	}
 	for i := range s.Players {
 		s.Players[i].Burnt = g.burnt(i)
+		if g.struck(i) {
+			s.Players[i].Struck = s.Turn - 1
+		}
 	}
 	s.Past, s.Combats, s.More, s.Queue, s.Lead = nil, 0, nil, nil, nil
 	for i := range s.Players {
@@ -1772,6 +1775,16 @@ func (g *Game) activate(p, id int, key string) {
 	var r receipt
 	it.Paid, r = g.payAll(p, id, cost, true, sp)
 	it.Mana, it.Srcs, it.Less = r.n, r.srcs, r.less
+	if a.P.is("RememberCostMana") {
+		n := g.note(it.Src)
+		n.Vars = maps.Clone(n.Vars)
+		if n.Vars == nil {
+			n.Vars = map[string]int{}
+		}
+		for i, k := range r.each {
+			n.Vars["spent:"+manaLetters[i:i+1]] = k
+		}
+	}
 	if a.P.is("Special") { // it does not use the stack
 		g.runParts(&it, 0)
 		return
@@ -2205,6 +2218,15 @@ func (g *Game) legalTargets(rc *rctx, a *Ability) (out []Ref) {
 				}
 				c := &g.S.Cards[r.I]
 				return !slices.Contains(who, PlayerRef(ternary(c.Zone == Battlefield, c.Ctrl, c.Owner)))
+			})
+		}()
+	}
+	if w, ok := a.P["TargetsWithSharedCardType"]; ok && rc.it != nil {
+		defer func() {
+			out = slices.DeleteFunc(out, func(r Ref) bool {
+				return r.K != "c" || !slices.ContainsFunc(g.defined(rc, w), func(x Ref) bool {
+					return slices.ContainsFunc(cardTypes, func(t string) bool { return g.charsLast(x).Is(t) && g.Chars(r.I).Is(t) })
+				})
 			})
 		}()
 	}

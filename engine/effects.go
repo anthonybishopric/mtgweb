@@ -121,6 +121,11 @@ func (g *Game) saysMay(rc *rctx, a *Ability) bool {
 // shorthand rewrites the parameters of effects that stand for a longer line, as
 // the script is parsed.
 var shorthand = map[string]func(d *CardDef, p Params){
+	"RepeatEach": func(_ *CardDef, p Params) {
+		if p["RepeatTargeted"] == "True" {
+			p["RepeatTargeted"] = "Targeted"
+		}
+	},
 	"Earthbend": func(_ *CardDef, p Params) {
 		p["ValidTgts"], p["TgtPrompt"] = "Land.YouCtrl", "Choose a land you control"
 	},

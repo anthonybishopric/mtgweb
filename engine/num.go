@@ -278,6 +278,17 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		}
 	case "CardToughness":
 		return card(func(_ *Game, _ Ref, c *Chars) int { return c.T })
+	case "ChromaSource": // the colored symbols in its mana cost
+		return func(g *Game, _ *rctx, r Ref) (n int) {
+			if r = g.asCard(r); r.K != "c" {
+				return
+			}
+			c := g.def(r.I).Cost
+			for _, p := range append(slices.Clone(c.Pips), c.Two...) {
+				n += ternary(p&AnyColor != 0, 1, 0)
+			}
+			return
+		}
 	case "CardSumPT":
 		return card(func(_ *Game, _ Ref, c *Chars) int { return c.P + c.T })
 	case "CardManaCost", "CardManaCostLKI":
@@ -562,6 +573,9 @@ func compileBase(e string) *number {
 			if rc.it == nil || rc.it.Trig == nil {
 				return 0
 			}
+			if arg == "ScryBottom" {
+				return rc.it.Trig.Item
+			}
 			if e := rc.it.Trig; arg == "Amount" && e.N == 0 {
 				return len(e.Cards)
 			}
@@ -606,6 +620,18 @@ func compileBase(e string) *number {
 				}
 				return n
 			}
+		}
+		if arg == "BeenDealtCombatDamageSinceLastTurn" {
+			n.f = func(g *Game, rc *rctx) (k int) {
+				for _, r := range g.defined(rc, who) {
+					pl := &g.S.Players[r.I]
+					if g.struck(r.I) || pl.Struck > ternary(pl.Now == g.S.Turn, pl.Prev, pl.Now) {
+						k++
+					}
+				}
+				return
+			}
+			return n
 		}
 		if p, ok := strings.CutPrefix(arg, "HasProperty"); ok { // how many of them do
 			fl := n.filter("Player." + p)

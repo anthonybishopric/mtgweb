@@ -1,7 +1,9 @@
 package engine
 
 import (
+	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -31,8 +33,20 @@ func init() {
 		}
 		g.last(l)
 	})
-	api("ImmediateTrigger", "Execute:sub RememberObjects:who TriggerAmount:num RememberEach RememberDiscarded RememberSVarAmount:num", func(g *Game, rc *rctx, a *Ability) {
+	api("ImmediateTrigger", "Execute:sub RememberObjects:who TriggerAmount:num RememberEach RememberDiscarded RememberSVarAmount:num PayMany:cost AnnounceMax:num", func(g *Game, rc *rctx, a *Ability) {
 		it := g.laterItem(rc, a)
+		if v, ok := a.P["PayMany"]; ok {
+			n, most := 0, 60
+			if a.P.has("AnnounceMax") {
+				most = g.amount(rc, a.P["AnnounceMax"])
+			}
+			for n < most && g.offerCost(rc.you, rc.src.I, v, g.name(rc.src.I)+": "+payText(v)+ternary(n > 0, fmt.Sprintf(" again? (%d so far)", n), "?")) {
+				n++
+			}
+			if it.X = n; n == 0 {
+				return
+			}
+		}
 		it.Exec = "V:" + a.P["Execute"]
 		if a.P.is("RememberDiscarded") { // to pay for it
 			it.Own = append(it.Own, rc.it.Paid...)
@@ -54,8 +68,8 @@ func init() {
 	})
 	api("Effect", `StaticAbilities:stats ReplacementEffects:repls Triggers:trigs RememberObjects,RememberLKI:who Duration:dur ExileOnLost ExileOnMoved,ForgetOnMoved:text ForgetOnCast:valid
 		Name,Image,Stackable,Boon,sVars:text ImprintOnHost EffectOwner:who ImprintCards:who SetChosenNumber:num ForgetCounter:counter Abilities:subs`, (*Game).doEffect)
-	api("Cleanup", "ClearRemembered,ClearImprinted,ClearChosenCard,ClearChosenPlayer,ClearChosenColor,ClearChosenType,ClearNamedCard ClearTriggered:text ForgetDefined:who", (*Game).cleanup)
-	api("GenericChoice", "Choices:subs Secretly ShowChoice,ChoicePrompt,AILogic:text TempRemember:text FallbackAbility:sub AtRandom SetChosenMode LockInText DamageMap", (*Game).genericChoice)
+	api("Cleanup", "ClearCoinFlips ClearRemembered,ClearImprinted,ClearChosenCard,ClearChosenPlayer,ClearChosenColor,ClearChosenType,ClearNamedCard ClearTriggered:text ForgetDefined:who", (*Game).cleanup)
+	api("GenericChoice", "Choices:subs Secretly ShowChoice,ChoicePrompt,AILogic:text TempRemember:text FallbackAbility:sub AtRandom SetChosenMode LockInText DamageMap Guess", (*Game).genericChoice)
 	api("RepeatEach", `RepeatSubAbility:sub RepeatPlayers:who RepeatSpellAbilities:stackspells RepeatCards:valid DefinedCards:who Zone:zone UseImprinted ChangeZoneTable,DamageMap,LoseLifeMap,StartingWith,ChooseOrder:text
 		RepeatOptionalForEachPlayer RepeatOptionalMessage:text ClearRememberedBeforeLoop ClearRemembered RepeatTargeted,RepeatTypesFrom:who AmountFromVotes`, (*Game).repeatEach)
 	api("Repeat", "RepeatSubAbility:sub MaxRepeat:num RepeatCheckSVar:num RepeatSVarCompare:cmp RepeatOptional RepeatDefined:who RepeatPresent:valid RepeatCompare:cmp", (*Game).doRepeat)
@@ -84,7 +98,7 @@ func init() {
 		}
 	})
 	api("Charm", "Choices:subs CharmNum,MinCharmNum:num ChoiceRestriction:ThisTurn|ThisGame CanRepeatModes AdditionalDescription:text Random", nil)
-	api("TargetOnly", "RememberObjects,ImprintCards:who Choices:text", func(g *Game, rc *rctx, a *Ability) {
+	api("TargetOnly", "Origin:zone RememberObjects,ImprintCards:who Choices:text", func(g *Game, rc *rctx, a *Ability) {
 		if v, ok := a.P["ImprintCards"]; ok {
 			g.imprint(rc, g.defined(rc, v)...)
 		}
@@ -207,6 +221,11 @@ func (g *Game) doEffect(rc *rctx, a *Ability) {
 
 // cleanup is the effect Cleanup.
 func (g *Game) cleanup(rc *rctx, a *Ability) {
+	if a.P.is("ClearCoinFlips") {
+		for p := range g.S.Players {
+			g.setVar(rc.src, "tails:"+strconv.Itoa(p), 0)
+		}
+	}
 	if a.P.is("ClearRemembered") {
 		g.memo(rc, func([]Ref) []Ref { return nil })
 		if g.notes(rc.src).Vars["RememberedCounters"] != 0 {
@@ -254,7 +273,7 @@ func (g *Game) genericChoice(rc *rctx, a *Ability) {
 			x := a.Def.Ability("V:" + n)
 			y := *rc
 			y.you = p
-			if !g.conditionOK(rc, x.P) || !g.targetable(rc.you, rc.src.I, x, true) {
+			if !a.P.is("Guess") && !g.conditionOK(rc, x.P) || !g.targetable(rc.you, rc.src.I, x, true) {
 				continue
 			}
 			if u, ok := x.P["UnlessCost"]; ok && x.P.is("UnlessSwitched") {

@@ -15021,3 +15021,95 @@ Quicksilver Elemental; poor; me field Quicksilver Elemental + Island*2; foe fiel
 Grell Philosopher; me field Ornithopter; foe field Rod of Ruin; do ~ Rod of Ruin; me field Grell Philosopher; to foe main; to main ~ Rod of Ruin; rich; do Grell Philosopher: > Bob; foe life 19
 The Enigma Jewel; me field The Enigma Jewel + Prodigal Pyromancer + Rod of Ruin + Shivan Dragon + Arcanis the Omnipotent; do Craft ~ Prodigal Pyromancer ~ Rod of Ruin ~ Shivan Dragon ~ Arcanis the Omnipotent; do Locus of Enlightenment: {R}; cannot Locus of Enlightenment: {R}; do Locus of Enlightenment: {T}: Draw; me hand 6
 Mairsil, the Pretender; me hand Mairsil, the Pretender + Prodigal Pyromancer; do Mairsil ~ Yes ~ Prodigal Pyromancer; me exile Prodigal Pyromancer; to foe main; to main; do Mairsil, the Pretender: > Bob; foe life 19
+Doubling Cube; poor; me field Doubling Cube + Mountain*5; do Mountain: ; do Mountain: ; do Mountain: ; do Mountain: ; do Mountain: ; do Doubling Cube; me pool RRRR
+Braid of Fire; me field Braid of Fire; to foe main; to upkeep; Braid of Fire counters AGE 1
+Vizier of Many Faces; me field Shivan Dragon; me hand Vizier of Many Faces + Smother; do Vizier ~ Yes; Vizier of Many Faces is 5/5; cannot Smother > Vizier
+Vizier of Many Faces; me grave Vizier of Many Faces; me hand Smother + Deathmark; me field Shivan Dragon; do Embalm ~ Yes; me tokens 1; can Smother > Shivan; can Deathmark > Shivan
+Brigid, Clachan's Heart; me field Grizzly Bears*2; do; me field Kithkin Token
+Dragon's Fire; me hand Dragon's Fire + Shivan Dragon; foe field Craw Wurm*2; do Dragon's Fire > Yes > Craw Wurm ~ Shivan Dragon; foe field Craw Wurm
+Dragon's Fire; foe field Hill Giant + Craw Wurm; do > Hill Giant; foe field Hill Giant 0
+Green Sun's Twilight; me lib Shivan Dragon + Forest + Shock; do > 2 ~ Shivan Dragon ~ Forest; me hand 2; me lib 16
+Green Sun's Twilight; me lib Shivan Dragon + Forest + Shock; do > 5 ~ Shivan Dragon ~ Forest ~ Yes; me field Shivan Dragon; me field Forest
+Ivy, Gleeful Spellthief; me field Ivy, Gleeful Spellthief + Grizzly Bears; me hand Giant Growth; do Giant Growth > Grizzly Bears ~ Yes; Ivy, Gleeful Spellthief is 5/4; Grizzly Bears is 5/5
+Instill Energy; me hand Instill Energy + Grizzly Bears; do Grizzly Bears; do Instill Energy > Grizzly Bears; attack; foe life 18; do Instill Energy; Grizzly Bears untapped; cannot Instill Energy
+Sauron, the Necromancer; me field Sauron, the Necromancer; me grave Shivan Dragon; attack ~ Shivan Dragon; foe life 13; me exile Shivan Dragon; me tokens 1; to foe upkeep; me tokens 0
+Sauron, the Necromancer; me field Sauron, the Necromancer; me hand Birthday Escape; me grave Shivan Dragon; do Birthday Escape; attack ~ Shivan Dragon; to foe upkeep; me tokens 1
+Firkraag, Cunning Instigator; me field Firkraag, Cunning Instigator; foe field Grizzly Bears; attack ~ Grizzly Bears; foe life 17
+Firkraag, Cunning Instigator; me field Firkraag, Cunning Instigator + Juggernaut; attack; foe life 12; Firkraag, Cunning Instigator counters P1P1 1; me hand 1
+Historian's Boon; me hand Historian's Boon + History of Benalia; do Historian's Boon; me tokens 1; do History of Benalia; me tokens 3; to foe main; to main; me tokens 4; to foe main; to main; me field Angel Token
+Strong, the Brutish Thespian; me field Strong, the Brutish Thespian; me hand Shock; me lib Shock*3; do Shock > Strong; Strong, the Brutish Thespian counters P1P1 3; to foe main; to main; me life 23
+Jeweled Amulet; poor; me field Jeweled Amulet + Mountain; do Jeweled Amulet; Jeweled Amulet counters CHARGE 1; to foe main; to main; do Jeweled Amulet; me pool R
+Omnath, Locus of All; me field Omnath, Locus of All; me lib Woolly Thoctar; to foe main; to main ~ Yes; me hand Woolly Thoctar
+Chef's Kiss; foe field Grizzly Bears; foe hand Lightning Strike; foe push Lightning Strike > Ann; wait; do > Lightning Strike; me life 20
+Sudden Substitution; me field Grizzly Bears; foe hand Lightning Strike; foe field Shivan Dragon; foe push Lightning Strike > Ann; wait; do > Lightning Strike > Grizzly Bears ~ Yes ~ Bob; foe field Grizzly Bears; foe life 17; me life 20
+Hauntwoods Shrieker; me field Hauntwoods Shrieker; me lib Shivan Dragon + Shivan Dragon; attack ~ Shivan Dragon; rich; do Hauntwoods Shrieker: > Face-down ~ Yes; me field Shivan Dragon
+Territorial Hellkite; me field Territorial Hellkite; attack; foe life 14; to foe main; to main; attack; foe life 14; Territorial Hellkite tapped
+Tranquil Frillback; foe field Sol Ring; foe grave Shock*2; do ~ Yes ~ Destroy ~ Exile ~ You gain ~ Sol Ring ~ Bob; me life 24; foe field Sol Ring 0; foe grave Shock 0
+Perplexing Chimera; me field Perplexing Chimera; foe hand Shivan Dragon; to foe main; rich; foe do Shivan Dragon ~ Yes; me field Shivan Dragon; foe field Perplexing Chimera
+Invasion of Fiora; foe field Grizzly Bears + Isamaru, Hound of Konda; do ~ nonlegendary; foe field Grizzly Bears 0; foe field Isamaru, Hound of Konda
+Intrepid Adversary; poor; me field Plains*6; do ~ Yes; Intrepid Adversary counters VALOR 2; Intrepid Adversary is 5/3
+Primal Adversary; poor; me field Forest*6; do ~ Yes ~ Forest; Primal Adversary counters P1P1 1; Forest is 3/3
+Tainted Adversary; poor; me field Swamp*5; do ~ Yes; Tainted Adversary counters P1P1 1; me tokens 2
+Bloodthirsty Adversary; poor; me field Mountain*5; me grave Lightning Strike; do ~ Yes ~ Lightning Strike ~ Bob; Bloodthirsty Adversary counters P1P1 1; foe life 17; me exile Lightning Strike
+Spectral Adversary; poor; me field Ornithopter + Island*4; do ~ Yes ~ Ornithopter; Spectral Adversary counters P1P1 1; me field Ornithopter 0
+Hawkeye, Master Marksman; me field Hawkeye, Master Marksman; attack ~ Yes ~ Explosive ~ Bob; foe life 16
+Scalespeaker Shepherd; do; me hand 1
+Monstrous Emergence; me field Shivan Dragon; foe field Craw Wurm; do > Craw Wurm; foe field Craw Wurm 0
+Chaos Lord; me field Chaos Lord + Mountain; to foe main; to main; foe field Chaos Lord
+Open the Omenpaths; poor; me field Mountain*3; do > Add two ~ green ~ blue; me pool +GG+UU; cannot Shock
+Ice Cauldron; poor; me field Ice Cauldron + Mountain*2; me hand Lightning Strike + Shock; do Ice Cauldron > 2 ~ Yes ~ Lightning Strike; Ice Cauldron counters CHARGE 1; me exile Lightning Strike; to foe main; to main; do Ice Cauldron; me pool +RR; do Lightning Strike > Bob; foe life 17
+Psychic Battle; me field Psychic Battle; me lib Shivan Dragon; foe lib Forest; foe hand Lightning Strike; foe push Lightning Strike > Ann; pass ~ Yes ~ Bob; pass ~ Yes ~ Bob; me life 20; foe life 17
+Chaos Lord; me field Chaos Lord; to foe main; to main; me field Chaos Lord
+Brigid, Clachan's Heart; poor; me field Brigid, Clachan's Heart + Grizzly Bears*2 + Forest; to foe main; to main ~ Yes; do Brigid ~ white; me pool WW
+Hauntwoods Shrieker; me field Hauntwoods Shrieker; me lib Forest*2; attack; rich; do Hauntwoods Shrieker: > Face-down ~ Yes; Forest is 2/2
+Invasion of Fiora; foe field Grizzly Bears + Isamaru, Hound of Konda; do ~ nonlegendary ~ legendary; foe field Grizzly Bears 0; foe field Isamaru, Hound of Konda 0
+Instill Energy; me hand Instill Energy + Grizzly Bears; do Grizzly Bears; attack; foe life 20
+Strong, the Brutish Thespian; me field Strong, the Brutish Thespian; me hand Shock; me lib Forest*4; do Shock > Strong; to foe main; to main; me life 20
+Radiant Lotus; poor; me field Radiant Lotus + Ornithopter; me hand Shivan Dragon; do Radiant Lotus > 1 > Ann ~ Ornithopter ~ red; me pool RRR
+Leonin Arbiter; me field Leonin Arbiter; me lib Forest*3; me hand Rampant Growth*2; do Rampant Growth; me field Forest 0; do Leonin Arbiter; do Rampant Growth; me field Forest 1
+Mana Clash; do; foe grave Mana Clash 0
+Fork; me hand Fork + Giant Growth; me field Grizzly Bears; push Giant Growth > Grizzly Bears; do Fork > Giant Growth; Grizzly Bears is 8/8
+Tovolar, Dire Overlord; me field Tovolar, Dire Overlord + Village Messenger + Grizzly Bears; attack; foe life 14; me hand 2
+Tovolar, Dire Overlord; me field Tovolar, Dire Overlord + Reckless Waif + Village Messenger; to foe main; to upkeep ~ Village; Village Messenger is 2/2
+The Ninth Doctor; me field The Ninth Doctor + Honden of Cleansing Fire; attack; to foe main; to main; me life 24
+Battle for Bretagard; do; to foe main; to main; to foe main; to main ~ Human ~ Elf; me tokens 4
+Witch-king, Bringer of Ruin; me field Witch-king, Bringer of Ruin; foe field Grizzly Bears + Craw Wurm; attack; foe life 15; foe field Grizzly Bears 0; foe field Craw Wurm
+Confusion in the Ranks; me field Confusion in the Ranks; me hand Ornithopter; foe field Craw Wurm + Forest; do Ornithopter; foe field Ornithopter; me field Craw Wurm; foe field Forest
+Frenzied Saddlebrute; me field Frenzied Saddlebrute; me hand Grizzly Bears; do Grizzly Bears; attack; foe life 13
+Frenzied Saddlebrute; foe field Frenzied Saddlebrute; me hand Grizzly Bears; do Grizzly Bears; attack; foe life 20
+Imodane, the Pyrohammer; me field Imodane, the Pyrohammer; foe field Craw Wurm; me hand Lightning Strike; do Lightning Strike > Craw Wurm; foe life 17
+Imodane, the Pyrohammer; me field Imodane, the Pyrohammer; foe field Craw Wurm; me hand Lightning Strike + Pyroclasm; do Lightning Strike > Bob; foe life 17; do Pyroclasm; foe life 17
+Agent's Toolkit; do; Agent's Toolkit counters P1P1 1; Agent's Toolkit counters SHIELD 1; Agent's Toolkit has Flying; Agent's Toolkit has Deathtouch
+Agent's Toolkit; me field Agent's Toolkit; me hand Agent's Toolkit + Grizzly Bears; do Agent's Toolkit; do Grizzly Bears ~ Yes
+Tangle Wire; me hand Tangle Wire; foe field Forest*5; do; Tangle Wire counters FADE 4; to foe main; Forest tapped
+Demonic Covenant; me field Demonic Covenant; me lib Forest*2; to end; me tokens 1; me field Demonic Covenant 0
+Demonic Covenant; me field Demonic Covenant; me lib Forest + Shock; to end; me tokens 1; me field Demonic Covenant; to foe main; to main; attack; foe life 15; me hand 2; me life 19
+Tamiyo, Collector of Tales; me field Tamiyo, Collector of Tales + Grizzly Bears; me hand Shock*2; foe hand Mind Rot + Diabolic Edict; to foe main; rich; foe do Mind Rot > Ann; me hand 2; foe do Diabolic Edict > Ann; me field Grizzly Bears
+Tamiyo, Collector of Tales; me field Tamiyo, Collector of Tales; me grave Shock; do Tamiyo, Collector of Tales: [−3]; me hand Shock
+Threats Undetected; me lib Grizzly Bears + Centaur Courser + Hill Giant + Craw Wurm + Shivan Dragon; do ~ Grizzly Bears ~ Centaur Courser ~ Craw Wurm ~ Shivan Dragon; me hand 2
+Seasons Past; me grave Shock + Lightning Strike + Grizzly Bears + Forest; do ~ Shock ~ Forest ~ Grizzly Bears ~ Lightning Strike; me hand 3; me grave Seasons Past 0
+Back for Seconds; me grave Grizzly Bears + Craw Wurm; do > Grizzly Bears & Craw Wurm; me hand 2
+Back for Seconds; me field Ornithopter; me grave Grizzly Bears + Craw Wurm; do > Yes > Grizzly Bears & Craw Wurm ~ Ornithopter ~ Yes ~ Grizzly Bears; me field Grizzly Bears; me hand Craw Wurm
+Soulfire Eruption; foe field Grizzly Bears; me lib Craw Wurm + Hill Giant; do > Grizzly Bears & Bob; foe field Grizzly Bears 0; foe life 14; me exile Craw Wurm; rich; do Hill Giant; me field Hill Giant
+Luxurious Locomotive; me field Luxurious Locomotive + Grizzly Bears*2; do Luxurious Locomotive: ~ Grizzly Bears; attack; me tokens 1
+Adrestia; me field Adrestia + Royal Assassin; do Adrestia: ~ Royal Assassin; attack; me hand 1
+Adrestia; me field Adrestia + Grizzly Bears; do Adrestia: ~ Grizzly; attack; me hand 0
+Blitzwing, Cruel Tormentor; do; to end; Blitzwing, Cruel Tormentor is 3/5; to foe main; to combat; to main
+Blitzwing, Cruel Tormentor; me hand Blitzwing, Cruel Tormentor + Lightning Strike; do Lightning Strike > Bob; do Blitzwing; to end; foe life 14; Blitzwing, Cruel Tormentor is 6/5
+Master of Predicaments; me field Master of Predicaments; me hand Shivan Dragon; attack ~ not greater ~ Shivan; me field Shivan Dragon; foe life 16
+Master of Predicaments; me field Master of Predicaments; me hand Shivan Dragon; attack ~ is greater ~ Yes; me field Shivan Dragon 0
+Taii Wakeen, Perfect Shot; me field Taii Wakeen, Perfect Shot; foe field Centaur Courser + Grizzly Bears; me hand Lightning Strike*2; do Lightning Strike > Centaur; me hand 2; do Lightning Strike > Grizzly Bears; me hand 1
+Taii Wakeen, Perfect Shot; me field Taii Wakeen, Perfect Shot; me hand Shock; do Taii Wakeen > 3; do Shock > Bob; foe life 15
+The Temporal Anchor; me field The Temporal Anchor; me lib Forest*3 + Shock*2; to foe main; to main ~ Shock; me exile Shock; rich; do Shock > Bob; foe life 18
+Cryptic Gateway; me field Cryptic Gateway + Grizzly Bears*2; me hand Runeclaw Bear + Hill Giant; do Cryptic Gateway ~ Runeclaw Bear; me field Runeclaw Bear
+Averna, the Chaos Bloom; me field Averna, the Chaos Bloom; me hand Bloodbraid Elf; me lib Grizzly Bears + Forest*2; do Bloodbraid Elf ~ Forest ~ Yes; me field Forest 1; me field Grizzly Bears
+Planar Chaos; me field Planar Chaos; to foe main; to upkeep
+Soulfire Eruption; me lib Craw Wurm + Hill Giant; do > Bob; foe life 16
+Soulfire Eruption; me lib Craw Wurm; do > Ann; me life 14
+Cellar Door; me field Cellar Door; foe lib Grizzly Bears; do Cellar Door > Bob; foe grave Darksteel Relic
+Daring Thief; me field Daring Thief + Ornithopter; foe field Juggernaut + Forest; attack; to foe main; to main ~ Ornithopter ~ Yes; me field Juggernaut; foe field Ornithopter
+Power Struggle; me field Power Struggle + Ornithopter; foe field Hill Giant; to foe upkeep; me field Hill Giant; foe field Ornithopter
+Raiding Party; me field Raiding Party + Orcish Artillery; foe field Plains*3 + Savannah Lions; do Raiding Party: ~ Savannah Lions ~ Plains; Savannah Lions tapped; foe field Plains 1
+Sinister Reflections; me field Hill Giant; do > Hill Giant; me hand Hill Giant
+Ominous Traveler; do; me hand 1
+Invasion of Fiora; me hand Invasion of Fiora + Lightning Strike + Shock; do Invasion of Fiora ~ nonleg; do Lightning Strike > Invasion; do Shock > Invasion ~ Invasion; Invasion of Fiora is 3/6; to foe main; to main; me life 19; me hand 2

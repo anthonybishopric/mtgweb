@@ -35,6 +35,11 @@ func (g *Game) burnt(p int) bool {
 	return g.past("DamageDone", func(e *Event) bool { return *e.Target == PlayerRef(p) && !e.Combat }) > 0
 }
 
+// struck reports whether a player was dealt combat damage this turn.
+func (g *Game) struck(p int) bool {
+	return g.past("DamageDone", func(e *Event) bool { return *e.Target == PlayerRef(p) && e.Combat }) > 0
+}
+
 // pastSum adds up their amounts instead.
 func (g *Game) pastSum(mode string, test func(e *Event) bool) (n int) {
 	g.past(mode, func(e *Event) bool {
@@ -147,6 +152,8 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		})
 	case "Devoured", "Devoured Card":
 		return flat(func(g *Game, rc *rctx) int { return g.notes(rc.src).Vars["devoured"] })
+	case "CrewSize":
+		return flat(func(g *Game, rc *rctx) int { return len(crew(g, rc)) })
 	case "ClassLevel":
 		return flat(func(g *Game, rc *rctx) int { return 1 + g.notes(rc.src).Vars["class"] })
 	case "LowerPT":

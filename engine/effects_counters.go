@@ -33,7 +33,7 @@ func init() {
 			}
 		}
 	})
-	api("PutCounter", `ChoiceOptional Mandatory,DividedUpTo:text CounterType:counterhere CounterNum:num ETB:text DividedAsYouChoose:num Choices:valid ChoiceTitle:text ChoiceAmount:num Adapt,Bolster,Monstrosity:num EachFromSource:who EachExistingCounter MinChoiceAmount:num RememberAmount ForColor
+	api("PutCounter", `RememberCostMana ChoiceOptional Mandatory,DividedUpTo:text CounterType:counterhere CounterNum:num ETB:text DividedAsYouChoose:num Choices:valid ChoiceTitle:text ChoiceAmount:num Adapt,Bolster,Monstrosity:num EachFromSource:who EachExistingCounter MinChoiceAmount:num RememberAmount ForColor
 		RememberPut RememberCards MarkAs:text Evolve Training Mentor CounterTypes:counter UpTo Placer,Chooser:who CounterNumPerDefined:num SharedKeywords:text SharedKeywordsDefined:who UniqueType RandomType TypeList:counter`, (*Game).putCounter)
 	api("PutCounterAll", "CounterType,CounterType2:counter CounterNum,CounterNum2:num ValidCards,ValidCards2:valid ValidZone:zone Placer:Controller|ThisTargetedPlayer RememberPut RememberAmount", (*Game).putCounterAll)
 	api("RemoveCounter", "CounterType:counterany CounterNum:numany RememberRemoved,RememberAmount Choices:valid ChoiceZone:zone ChoiceNum:num ChoiceOptional UpTo", (*Game).removeCounters)

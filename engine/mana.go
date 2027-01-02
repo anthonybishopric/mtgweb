@@ -119,6 +119,10 @@ const colorIdentity = "Combo ColorIdentity"
 // eachColor is one mana of each colour among some permanents or cards.
 const eachColor = "Special EachColorAmong_"
 
+// doubled is as much again of each type of mana in the pool, and notedMana what
+// paid for an ability of the card that noted it.
+const doubled, notedMana = "Special DoubleManaInPool", "Special LastNotedType"
+
 // anyDifferent is an amount of mana in which no two are of the same color.
 const anyDifferent = "Combo AnyDifferent"
 
@@ -134,6 +138,9 @@ func parseProduced(s string) ([]uint8, bool) {
 	if who, ok := strings.CutPrefix(s, eachColor); ok { // likewise
 		_, err := definedFunc(who)
 		return []uint8{AnyColor}, err == nil
+	}
+	if s == doubled || s == notedMana {
+		return []uint8{AnyColor | Colorless}, true
 	}
 	combo := strings.HasPrefix(s, "Combo ")
 	var out []uint8

@@ -12,9 +12,9 @@ import (
 func init() {
 	api("Token", `RememberOriginalTokens TokenScript:token TokenAmount:num TokenOwner:who TokenTapped RememberTokens TokenPower,TokenToughness:num TokenAttacking:whoflag AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|SacrificeCombat|ExileCombat
 		PumpKeywords:kw PumpDuration:dur AttachedTo,TokenBlocking,TokenRemembered:who ImprintTokens GiftDescription,LockTokenScript:text WithCountersType:counter WithCountersAmount:num`, (*Game).doToken)
-	api("CopyPermanent", copyParams+`TokenBlocking:who WithCountersType:counter WithCountersAmount:num NumCopies:num AttachedTo:who TokenTapped TokenAttacking:whoflag RememberTokens ImprintTokens DefinedName:text AtEOTTrig:Sacrifice|Exile|You_Sacrifice|You_Exile AtEOT:SacrificeUpkeep|Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|SacrificeCombat|ExileCombat Controller:who
+	api("CopyPermanent", copyParams+` WithDifferentNames TokenBlocking:who WithCountersType:counter WithCountersAmount:num NumCopies:num AttachedTo:who TokenTapped TokenAttacking:whoflag RememberTokens ImprintTokens DefinedName:text AtEOTTrig:Sacrifice|Exile|You_Sacrifice|You_Exile AtEOTCondition:num AtEOTDesc:text AtEOT:SacrificeUpkeep|Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|SacrificeCombat|ExileCombat Controller:who
 		Populate Choices:valid Chooser:who PumpDuration:dur DoesntHaveThisAbility RemoveCardTypes RemoveSubTypes TokenRemembered:who SetLoyalty:num`, (*Game).copyPermanent)
-	api("Clone", copyParams+"Choices:valid ChoiceZone:zone CloneTarget:who Duration:dur Optional:optional GainThisAbility IntoPlayTapped RememberCloneOrigin ChoiceOptional ExcludeChosen RemoveCardTypes RemoveSubTypes", (*Game).doClone)
+	api("Clone", copyParams+"Choices:valid ChoiceZone:zone CloneTarget:who Duration:dur Optional:optional GainThisAbility IntoPlayTapped RememberCloneOrigin ChoiceOptional ExcludeChosen RemoveCardTypes RemoveSubTypes RemoveCost", (*Game).doClone)
 	api("Investigate", "Num:num", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			for range g.amount(rc, a.P.or("Num", "1")) {
@@ -147,6 +147,11 @@ func (g *Game) copyPermanent(rc *rctx, a *Ability) {
 			}
 		}
 		from = g.refs(g.chooseCards(rc.you, can, min(1, len(can)), 1, "copy", g.name(rc.src.I)+": copy", false))
+	} else if f, ok := a.P["Choices"]; ok && a.P.is("WithDifferentNames") { // any number of them
+		ids := g.matching(rc, f, Battlefield)
+		from = g.refs(g.chooseSome(rc.you, ids, len(ids), g.name(rc.src.I)+": copy", func(got []int, id int) bool {
+			return !slices.ContainsFunc(got, func(x int) bool { return g.name(x) == g.name(id) })
+		}))
 	} else if f, ok := a.P["Choices"]; ok {
 		choose(f)
 	} else {
@@ -241,6 +246,9 @@ func (g *Game) doClone(rc *rctx, a *Ability) {
 			n, _, _ := strings.Cut(k, ":")
 			a = a.cloneWith("AddKeywords", ternary(g.hasKeyword(g.Chars(from.I), n), "", k))
 		}
+		if a.P.is("Embalm") && !g.costless(r) { // what it would be if it had been embalmed
+			a = a.cloneWith("Embalm", "False", "RemoveCost", "False", "SetColor", "", "AddTypes", "")
+		}
 		e := g.copyChanges(rc, a)
 		e.Ref, e.Copy = r, true
 		if a.P.is("GainThisAbility") && len(rc.it.Parts) > 0 {
@@ -284,7 +292,7 @@ func (g *Game) copyChanges(rc *rctx, a *Ability) (e Effect) {
 		kw = strings.Trim(kw+" & "+k, " &")
 	}
 	k, text, extra := splitKeywords(kw)
-	e = Effect{Copy: true, Until: "perm", By: rc.you, KW: k, Text: text, Types: names(p["AddTypes"]), NonLeg: p.is("NonLegendary")}
+	e = Effect{Copy: true, NoCost: p.is("RemoveCost") || p.is("Embalm") || p.is("Eternalize"), Until: "perm", By: rc.you, KW: k, Text: text, Types: names(p["AddTypes"]), NonLeg: p.is("NonLegendary")}
 	e.Name = p["NewName"]
 	e.Grants = append(extra, grants(a.Def, p, "AddAbilities", "AddTriggers", "AddStaticAbilities", "AddReplacementEffects")...)
 	if t := p["SetCreatureTypes"]; t != "" {
@@ -307,7 +315,12 @@ func (g *Game) copyChanges(rc *rctx, a *Ability) (e Effect) {
 
 // changes reports whether a copy effect makes the copy any different.
 func (e *Effect) changes() bool {
-	return e.KW != 0 || len(e.Text)+len(e.Types)+len(e.Grants) > 0 || e.NonLeg || e.Name != "" || e.Drop || e.Paint || e.Color != 0 || e.Set || e.NoCard || e.NoTrig != ""
+	return e.KW != 0 || len(e.Text)+len(e.Types)+len(e.Grants) > 0 || e.NonLeg || e.NoCost || e.Name != "" || e.Drop || e.Paint || e.Color != 0 || e.Set || e.NoCard || e.NoTrig != ""
+}
+
+// costless reports whether a permanent is a copy without a mana cost, as of a card that was embalmed.
+func (g *Game) costless(r Ref) bool {
+	return slices.ContainsFunc(g.S.Effects, func(e Effect) bool { return e.NoCost && e.Ref == r && !g.copiedOver(&e) })
 }
 
 // copiedOver reports whether what a copy effect changed no longer counts, because
@@ -352,6 +365,11 @@ func (g *Game) madeTokens(rc *rctx, a *Ability, ids []int) {
 		for _, r := range rs {
 			g.addEffect(Effect{Ref: r, KW: kw, Text: text, Grants: extra}, rc, dur)
 		}
+	}
+	if a.P.has("AtEOTCondition") && len(rs) > 0 {
+		g.last(Lasting{Item: Item{Kind: "trigger", Def: a.Def.Key, Src: rc.src, Ctrl: rc.you, Own: rs, Text: g.name(rc.src.I) + " trigger"},
+			Trigs: []string{"V:EndIf"}, Once: true, Turn: g.S.Turn, Until: "perm"})
+		return
 	}
 	g.atEnd(rc, a.P["AtEOT"], rs)
 }

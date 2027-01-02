@@ -27,12 +27,16 @@ func init() {
 			g.addEffect(Effect{Ref: g.ref(id), Regen: true}, rc, a)
 		}
 	})
-	api("Tap", "ETB RememberTapped CardChoices:valid AnyNumber ChoiceAmount:num ChoicePrompt:text", func(g *Game, rc *rctx, a *Ability) {
+	api("Tap", "ETB Tapper:who RememberTapped CardChoices:valid AnyNumber ChoiceAmount:num ChoicePrompt:text", func(g *Game, rc *rctx, a *Ability) {
 		ids := g.permanents(rc, a, "Self")
 		if f, ok := a.P["CardChoices"]; ok {
 			can := g.matching(rc, f, Battlefield)
 			n := min(len(can), g.amount(rc, a.P.or("ChoiceAmount", "1")))
-			ids = g.chooseCards(rc.you, can, ternary(a.P.is("AnyNumber"), 0, n), n, "tap", g.name(rc.src.I)+": "+g.called(a.P.or("ChoicePrompt", "tap a permanent"), rc.src.I), true)
+			who := rc.you
+			for _, r := range g.defined(rc, a.P["Tapper"]) {
+				who = r.I
+			}
+			ids = g.chooseCards(who, can, ternary(a.P.is("AnyNumber"), 0, n), n, "tap", g.name(rc.src.I)+": "+g.called(a.P.or("ChoicePrompt", "tap a permanent"), rc.src.I), true)
 		}
 		for _, id := range ids {
 			if a.P.is("ETB") { // it enters tapped, which is not becoming tapped
@@ -93,7 +97,7 @@ func init() {
 			g.untap(id)
 		}
 	})
-	api("Pump", "NumAtt,NumDef:numtimes KW:kw Duration:dur AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand|SacrificeCombat|ExileCombat RememberPumped KWChoice:kwlist ImprintCards:who CanBlockAmount:num CanBlockAny ReplaceDyingDefined:who DefinedKW:text PumpZone,SharedKeywordsZone:zone SharedRestrictions:valid LeaveBattlefield:Exile CounterNum:text", (*Game).doPump)
+	api("Pump", "RandomKeyword NumAtt,NumDef:numtimes KW:kw Duration:dur AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand|SacrificeCombat|ExileCombat RememberPumped KWChoice:kwlist ImprintCards:who CanBlockAmount:num CanBlockAny ReplaceDyingDefined:who DefinedKW:text PumpZone,SharedKeywordsZone:zone SharedRestrictions:valid LeaveBattlefield:Exile CounterNum:text", (*Game).doPump)
 	api("PumpAll", "NumAtt,NumDef:numtimes KW:kw ValidCards:valid PumpZone,SharedKeywordsZone:zone SharedRestrictions:valid Duration:dur RememberPumped", func(g *Game, rc *rctx, a *Ability) {
 		if z, ok := a.P["SharedKeywordsZone"]; ok {
 			a = a.cloneWith("KW", g.sharedKeywords(rc, a.P["KW"], z, a.P.or("SharedRestrictions", "Card")))
@@ -195,7 +199,7 @@ func init() {
 			g.leaveCombat(id)
 		}
 	})
-	api("SetState", "Mode:Transform|Flip|TurnFaceUp|TurnFaceDown RememberChanged Mandatory Optional:optional Choices:valid ChoiceTitle:text FaceDownSetType:text FaceDownPower,FaceDownToughness:num", (*Game).setState)
+	api("SetState", "Mode:Transform|Flip|TurnFaceUp|TurnFaceDown RememberChanged Mandatory Optional:optional Choices:valid ChoiceTitle:text FaceDownSetType:text FaceDownPower,FaceDownToughness:num RevealFirst ValidNewFace:types Amount,MinAmount:num", (*Game).setState)
 	api("Assimilate", "", (*Game).assimilate)
 	api("Goad", "NoLonger Duration:dur RememberGoaded", func(g *Game, rc *rctx, a *Ability) {
 		for _, id := range g.permanents(rc, a, "Self") {
@@ -331,6 +335,10 @@ func (g *Game) doPump(rc *rctx, a *Ability) {
 	}
 	if v, ok := a.P["ImprintCards"]; ok {
 		g.imprint(rc, g.defined(rc, v)...)
+	}
+	if a.P.is("RandomKeyword") {
+		ks := strings.Split(a.P["KW"], " & ")
+		a = a.cloneWith("KW", ks[g.S.rand(len(ks))])
 	}
 	if v, ok := a.P["KWChoice"]; ok {
 		ks := names(v)
@@ -770,9 +778,16 @@ func (g *Game) setState(rc *rctx, a *Ability) {
 	ids := g.permanents(rc, a, "Self")
 	if f, ok := a.P["Choices"]; ok {
 		can := g.matching(rc, f, Battlefield)
-		ids = g.chooseCards(rc.you, can, min(1, len(can)), 1, "card", g.called(a.P.or("ChoiceTitle", g.name(rc.src.I)+": choose a permanent"), rc.src.I), false)
+		most := min(len(can), g.amount(rc, a.P.or("Amount", "1")))
+		ids = g.chooseCards(rc.you, can, min(most, g.amount(rc, a.P.or("MinAmount", "1"))), most, "card", g.called(a.P.or("ChoiceTitle", g.name(rc.src.I)+": choose a permanent"), rc.src.I), false)
 	}
 	for _, id := range ids {
+		if a.P.is("RevealFirst") && g.S.Cards[id].Down != 0 {
+			g.reveal(g.S.Cards[id].Ctrl, []int{id}, 0)
+		}
+		if v, ok := a.P["ValidNewFace"]; ok && !g.DB.Get(g.S.Cards[id].Def).Is(v) {
+			continue
+		}
 		if !g.optional(rc, a, rc.you) {
 			continue
 		}

@@ -37,7 +37,7 @@ func init() {
 		g.destroyed(rc, a, g.among(rc, a, a.P["ValidCards"], Battlefield))
 	})
 	api("Discard", "NumCards:num Mode:TgtChoose|Random|Hand|RevealYouChoose|LookYouChoose|Defined|RevealDiscardAll DiscardValid:valid RememberDiscarded Optional:optional AnyNumber DefinedCards:who DiscardValidDesc:text UnlessType:valid RevealNumber:num RememberDiscardingPlayers", (*Game).discardEffect)
-	api("Mill", "NumCards:num RememberMilled Destination:zone Imprint", func(g *Game, rc *rctx, a *Ability) {
+	api("Mill", "NumCards:num RememberMilled,ShowMilledCards Destination:zone Imprint", func(g *Game, rc *rctx, a *Ability) {
 		n := g.amount(rc, a.P.or("NumCards", "1"))
 		for _, p := range g.players(rc, a, "You") {
 			e := Event{Mode: "Mill", Player: p, N: n}
@@ -57,7 +57,7 @@ func init() {
 			}
 		}
 	})
-	api("Sacrifice", "ChangeNum:text SacValid:sacvalid ValidCard:Card.Self Devour StrictAmount Amount:num RememberSacrificed Optional:optional Exploit AIPermanentSacPreference:text", (*Game).doSacrifice)
+	api("Sacrifice", "ShowSacrificedCards ChangeNum:text SacValid:sacvalid ValidCard:Card.Self Devour StrictAmount Amount:num RememberSacrificed Optional:optional Exploit AIPermanentSacPreference:text", (*Game).doSacrifice)
 	api("SacrificeAll", "ValidCards:valid RememberSacrificed Controller:who", func(g *Game, rc *rctx, a *Ability) {
 		ids := g.permanents(rc, a, "")
 		if f, ok := a.P["ValidCards"]; ok {
@@ -79,7 +79,7 @@ func init() {
 	api("ChangeZone", `Origin,Destination:zone ChangeType:each ChangeNum:num GainControl:whoflag Hidden,Mandatory,Tapped,Shuffle,ShuffleNonMandatory,Reveal,NoReveal
 		RememberChanged LibraryPosition:libpos DefinedPlayer,Chooser:who ChangeTypeDesc:text NoLooking WithCountersType:counter WithCountersAmount:num TgtZone:zone
 		ForgetOtherRemembered ExileFaceDown,WithMayLook Optional:optional StaticEffect:stats StaticEffectCheckSVar:num StaticEffectSVarCompare:cmp Duration:dur Imprint Transformed AtRandom Attacking:whoflag FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num LeaveBattlefield:Exile AttachedTo:host AttachAfter:valid ChoiceZone:zone NumCards:text
-		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber ShareLandType Unimprint,ImprintLast WithTotalCMC:num ReturnAbility:sub ReturnValid:valid ExiledWithEffectSource Amount:1`, (*Game).changeZone)
+		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text DestAltSVarCompare:cmp RandomOrder,DifferentPower,DifferentCMC OptionalPrompt:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber ShareLandType Unimprint,ImprintLast WithTotalCMC:num ReturnAbility:sub ReturnValid:valid ExiledWithEffectSource Amount:1`, (*Game).changeZone)
 	api("ChangeZoneAll", `ChangeNum:All FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num Origin,Destination:zone ChangeType:valid Tapped,GainControl,Shuffle,RememberChanged,ExileFaceDown,RandomOrder,ForgetOtherRemembered,ForgetChanged Imprint
 		UseAllOriginZones RememberLKI LibraryPosition:libpos Duration:dur DefinedPlayer:who WithCountersType:counter WithCountersAmount:num StaticEffect:stats`, (*Game).changeZoneAll)
 	api("Haunt", "", func(g *Game, rc *rctx, a *Ability) {
@@ -194,6 +194,11 @@ func (g *Game) discardEffect(rc *rctx, a *Ability) {
 	want := g.amount(rc, a.P.or("NumCards", "1"))
 	fl := getFilter(a.P.or("DiscardValid", "Card"))
 	drop := func(ids []int) {
+		if len(ids) > 0 && g.now != nil && g.anyStatic("CantDiscard", func(l *live) bool {
+			return g.about(l, "ValidPlayer", PlayerRef(g.S.Cards[ids[0]].Owner)) && g.actOK(l.P.or("ValidCause", "SpellAbility"), g.asAct(g.now), &l.rc)
+		}) {
+			return
+		}
 		if len(ids) > 0 && a.P.is("RememberDiscardingPlayers") {
 			g.remember(rc, PlayerRef(g.S.Cards[ids[0]].Owner))
 		}
@@ -413,7 +418,7 @@ func (g *Game) insteadTo(rc *rctx, a *Ability, v string) bool {
 	alt := false
 	if x := a.P["DestAltSVar"]; x != "" { // a number says whether, and MANDATORY that there is no choice
 		n, must := strings.CutPrefix(x, "MANDATORY ")
-		alt = g.amount(rc, n) > 0 && (must || g.yes(rc.you, "may", g.name(rc.src.I)+": put it onto the "+strings.ToLower(v)+" instead?", rc.src, false))
+		alt = compare(g, rc, g.amount(rc, n), a.P.or("DestAltSVarCompare", "GE1")) && (must || g.yes(rc.you, "may", g.name(rc.src.I)+": put it onto the "+strings.ToLower(v)+" instead?", rc.src, false))
 	} else {
 		p := rc.you
 		for _, r := range g.defined(rc, a.P["AlternativeDecider"]) {
@@ -609,6 +614,11 @@ func (m *mover) pick(p, who int, known bool) []int {
 			ids = nil
 		} else if a.P.is("AtRandom") {
 			ids = g.random(ids, n)
+		} else if a.P.is("DifferentPower") || a.P.is("DifferentCMC") {
+			val := func(id int) int { return ternary(a.P.is("DifferentCMC"), g.CMC(id), g.Chars(id).P) }
+			ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), func(got []int, id int) bool {
+				return !slices.ContainsFunc(got, func(x int) bool { return val(x) == val(id) })
+			})
 		} else if a.P.is("DifferentNames") {
 			ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), func(got []int, id int) bool {
 				return !slices.ContainsFunc(got, func(x int) bool { return g.name(x) == g.name(id) })
@@ -645,6 +655,9 @@ func (m *mover) move(ids []int) {
 			}
 		}
 	} else if to != Battlefield && len(ids) > 1 {
+		if a.P.is("RandomOrder") {
+			ids = g.random(ids, len(ids))
+		}
 		g.putAll(ids, to, a.P["LibraryPosition"] == "-1")
 	} else {
 		for _, id := range ids {

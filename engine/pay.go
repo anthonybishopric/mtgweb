@@ -103,7 +103,7 @@ func marked(a *Ability) bool {
 // itself. The others cost something a player should decide on, and are offered
 // as actions that add to the mana pool.
 func automatic(a *Ability) bool {
-	if !isMana(a) || a.P.has("ActivationZone") || a.Cost.Mana.X > 0 {
+	if !isMana(a) || a.P["Produced"] == doubled || a.P.has("ActivationZone") || a.Cost.Mana.X > 0 {
 		return false
 	}
 	for _, p := range a.Cost.Parts {
@@ -140,6 +140,20 @@ func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
 		if c != 0 {
 			u = []uint8{c}
 		}
+	} else if v == doubled {
+		pl := &g.S.Players[rc.you]
+		n := pl.Pool
+		for _, h := range pl.Held {
+			n[h.C] += h.N
+		}
+		for c, k := range n {
+			u = append(u, slices.Repeat([]uint8{1 << c}, k)...)
+		}
+		return u
+	} else if v == notedMana {
+		for i := range 6 {
+			u = append(u, slices.Repeat([]uint8{1 << i}, g.notes(rc.src).Vars["spent:"+manaLetters[i:i+1]])...)
+		}
 	} else if v == colorIdentity {
 		if c := g.S.Players[rc.you].Identity; c != 0 {
 			u = []uint8{c}
@@ -159,7 +173,7 @@ func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
 	} else {
 		u, _ = parseProduced(v)
 	}
-	for n := min(g.amount(rc, a.P.or("Amount", "1")), 40); n > 0; n-- {
+	for n := min(g.amount(rc, a.P.or("Amount", a.P.or("Each", "1"))), 40); n > 0; n-- {
 		out = append(out, u...)
 	}
 	return
@@ -170,7 +184,7 @@ func (g *Game) makes(rc *rctx, a *Ability) (out []uint8) {
 // one color" and not "in any combination of colors".
 func oneColor(a *Ability, made, now []uint8) bool {
 	return len(now) > 1 && now[0]&(now[0]-1)&^snowMana != 0 && !slices.ContainsFunc(now, func(u uint8) bool { return u != now[0] }) &&
-		(len(made) == 1 || a.P["Produced"] == "Any" || a.API == "ManaReflected")
+		(len(made) == 1 || a.P["Produced"] == "Any" || a.P.has("Each") || a.API == "ManaReflected" && a.P["Produced"] != "Combo")
 }
 
 // reflected is the colours of "any colour that a land you control could produce" and the like.
@@ -1231,6 +1245,11 @@ func init() {
 				g.reveal(p, []int{r.I}, 0)
 			}
 		}},
+		"RevealOrChoose": {"cards", []Zone{Battlefield, Hand}, "Reveal or choose", func(g *Game, p, _ int, r Ref) {
+			if g.S.Cards[r.I].Zone == Hand {
+				g.reveal(p, []int{r.I}, 0)
+			}
+		}},
 		"BeholdExile":        {"cards", []Zone{Battlefield, Hand}, "Exile", exile},
 		"Exert":              {"cards", []Zone{Battlefield}, "Exert", func(g *Game, p, _ int, r Ref) { g.exert(p, r.I) }},
 		"Unattach":           {"cards", []Zone{Battlefield}, "Unattach", func(g *Game, _, _ int, r Ref) { g.detach(r.I) }},
@@ -1243,6 +1262,7 @@ func init() {
 		"Mill":               {kind: "num"},
 		"GainLife":           {kind: "num"},
 		"DamageYou":          {kind: "num"},
+		"AddMana":            {kind: "num"},
 		"ExileFromTop":       {kind: "num"},
 		"Crew":               {kind: "num"},
 		"Blight":             {kind: "num"},
@@ -1789,6 +1809,10 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			g.gainLife(g.pickFoe(p, "Who gains the life?", g.ref(src)), n)
 		case "DamageYou":
 			g.damage(g.ref(src), PlayerRef(p), n, false)
+		case "AddMana":
+			if u, ok := parseProduced(part.Filter); ok {
+				g.addUnits(p, g.ref(src), slices.Repeat(u, n))
+			}
 		case "Mill", "ExileFromTop":
 			for _, id := range g.top(p, n) {
 				g.putFor(id, ternary(part.Kind == "Mill", Graveyard, Exile), false, ternary(part.Kind == "Mill", "mill", ""))

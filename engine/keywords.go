@@ -450,6 +450,12 @@ func (d *CardDef) expandKeyword(l *lines, k, nth string) {
 		}
 	case "etbCounter":
 		// etbCounter:kind:amount[:condition params[:description]]
+		if ks, ok := strings.CutPrefix(args[0], "EACH "); ok { // one of each
+			for i, k := range names(ks) {
+				d.expandKeyword(l, "etbCounter:"+k+":"+at(1), nth+"e"+strconv.Itoa(i))
+			}
+			return
+		}
 		n := "Kw" + nth + "Etb"
 		d.SVars[n] = "DB$ PutCounter | Defined$ Self | CounterType$ " + args[0] + " | CounterNum$ " + at(1) + " | ETB$ True"
 		cond := at(2)

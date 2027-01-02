@@ -110,6 +110,8 @@ type CostPart struct {
 	Filter string
 }
 
+var manyTimes = regexp.MustCompile(`^Mana<(.+)\\NumTimes>$`)
+
 func parseCost(s string) (Cost, error) {
 	var c Cost
 	// Cost parts look like Sac<1/Creature.Other/another creature>; the text may hold spaces.
@@ -316,6 +318,13 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 		d.bad("unparsed ability")
 		return a
 	}
+	if m := manyTimes.FindStringSubmatch(p["Cost"]); m != nil && a.API == "ImmediateTrigger" { // "you may pay {1} any number of times"
+		delete(p, "Cost")
+		delete(p, "Announce")
+		delete(p, "ConditionCheckSVar")
+		delete(p, "RememberSVarAmount")
+		p["PayMany"] = m[1]
+	}
 	if p.has("Cost") {
 		c, err := parseCost(p["Cost"])
 		if err != nil {
@@ -359,6 +368,10 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 			d.vars[v] = true
 		}
 	}
+	if v, ok := p["AtEOTCondition"]; ok && p["AtEOT"] == "Exile" {
+		d.SVars["DoEndIf"] = "DB$ ChangeZone | Defined$ DelayTriggerRemembered | Origin$ Battlefield | Destination$ Exile | ConditionCheckSVar$ " + v
+		d.parseTrigger("V:EndIf", "Mode$ Phase | Phase$ End of Turn | Execute$ DoEndIf | TriggerDescription$ "+p["AtEOTDesc"], 0)
+	}
 	if n := p["ExtraTurnDelayedTrigger"]; n != "" && !strings.Contains(d.SVars[n], "Execute$") {
 		d.SVars[n] += " | Execute$ " + p["ExtraTurnDelayedTriggerExecute"]
 	}
@@ -395,6 +408,10 @@ func (d *CardDef) parseTrigger(key, line string, depth int) *Trigger {
 	p := parseParams(line)
 	if p["Mode"] == "ManaAdded" && p["ValidSource"] == "Land" && p["ValidSA"] == "SpellAbility.ManaAbility" { // every land's mana comes from tapping it for mana
 		p = Params{"Mode": "TapsForMana", "ValidCard": "Land", "Activator": p.or("Player", "You"), "Produced": p["Produced"], "Execute": p["Execute"], "TriggerZones": p["TriggerZones"], "Static": "True", "TriggerDescription": p["TriggerDescription"]}
+	}
+	if p["DamageAmount"] == "EQTargetToughness" {
+		delete(p, "DamageAmount")
+		p["AsToughness"] = "True"
 	}
 	t := &Trigger{Def: d, Key: key, Mode: p["Mode"], P: p}
 	d.trigs[key] = t
@@ -468,7 +485,7 @@ func parseFace(src string) (*CardDef, error) {
 	var l lines
 	for _, line := range strings.Split(src, "\n") {
 		k, v, ok := strings.Cut(strings.TrimRight(line, "\r "), ":")
-		if !ok {
+		if !ok || strings.HasPrefix(k, "# ") {
 			continue
 		}
 		switch k {
@@ -516,6 +533,13 @@ func parseFace(src string) (*CardDef, error) {
 		case "T":
 			l.trig = append(l.trig, v)
 		case "S":
+			if c, rest, ok := strings.Cut(v, " | IgnoreEffectCost$ "); ok && strings.Contains(v, "Affected$ Player | ") { // a player may pay that not to be affected until the turn ends
+				cost, rest, _ := strings.Cut(rest, " | ")
+				v = strings.Replace(c, "Affected$ Player", "Affected$ Player.!IsRemembered", 1) + " | " + rest
+				l.abil = append(l.abil, "AB$ Bookkeeping | Cost$ "+cost+" | Activator$ Player | Special$ True | RememberObjects$ You | SpellDescription$ Ignore this effect until end of turn.")
+				l.trig = append(l.trig, "Mode$ Phase | Phase$ Cleanup | Static$ True | Execute$ IgnoreNoMore")
+				d.SVars["IgnoreNoMore"] = "DB$ Cleanup | ClearRemembered$ True"
+			}
 			l.stat = append(l.stat, v)
 		case "R":
 			l.repl = append(l.repl, v)

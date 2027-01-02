@@ -74,6 +74,8 @@ func init() {
 		"MustBlock":                            "ValidCreature:valid",
 		"CantBlockBy":                          "ValidAttacker,ValidBlocker,ValidDefender:valid",
 		"MinMaxBlocker":                        "ValidCard:valid Min:numall Max:num",
+		"CanAttackIfHaste":                     "ValidCard,ValidTarget:valid",
+		"GainLifeRadiation":                    "ValidPlayer:valid",
 		"CanAttackDefender":                    "ValidCard,ValidAttacked:valid",
 		"CombatDamageToughness":                "ValidCard:valid",
 		"CantBeActivated":                      "ValidCard,Activator:valid ValidSA:sa Phases:phases",
@@ -90,6 +92,7 @@ func init() {
 		"IgnorePlaneswalkerZeroLoyaltyRule":    "ValidCard:valid",
 		"CombatDamageNegatePower":              "ValidCard:valid",
 		"CantPutCounter":                       "ValidCard,ValidPlayer:valid CounterType:counter",
+		"CantDiscard":                          "ValidPlayer:valid ValidCause:sa ForCost",
 		"CantSacrifice":                        "ActiveZones:zone ValidCard:valid ValidCause:sa ForCost",
 	} {
 		staticModes[m] = parseSpec(p + common)

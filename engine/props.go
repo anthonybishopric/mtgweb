@@ -327,6 +327,12 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 	case "phasedOutPermanent":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Zone == Phased })
+	case "CanTransform":
+		return func(g *Game, id int, _ *rctx) bool {
+			c := &g.S.Cards[id]
+			d := g.DB.Get(c.Def)
+			return c.Down == 0 && d.Alt != nil && d.turns()
+		}
 	case "canBeBeamedUp": // to cast the source
 		return func(g *Game, id int, rc *rctx) bool {
 			return !g.anyStatic("CantBeBeamedUp", func(l *live) bool {
@@ -663,6 +669,33 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			})
 		}
 	}
+	if who, ok := strings.CutPrefix(p, "sharesAllCardTypesWithOther "); ok { // the same ones exactly
+		if _, err := definedFunc(who); err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			a := g.look(id, rc)
+			return slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool {
+				return r.K == "c" && r.I != id && !slices.ContainsFunc(cardTypes, func(t string) bool { return a.Is(t) != g.charsLast(r).Is(t) })
+			})
+		}
+	}
+	if who, ok := strings.CutPrefix(p, "sharesCreatureTypeWithAll "); ok {
+		t, err := f.compileProp("sharesCreatureTypeWith Remembered")
+		if _, bad := definedFunc(who); bad != nil || err != nil {
+			return nil
+		}
+		return func(g *Game, id int, rc *rctx) bool {
+			for _, r := range g.defined(rc, who) {
+				x := *rc
+				x.it = &Item{Own: []Ref{r}}
+				if !t(g, id, &x) {
+					return false
+				}
+			}
+			return true
+		}
+	}
 	for _, w := range []string{"DamagedBy", "sharesCreatureTypeWith", "sharesNameWith", "sharesColorWith", "SharesColorWith", "sharesCardTypeWith", "sharesCMCWith", "SharesCMCWith", "sharesPermanentTypeWith", "AttachedTo", "EnchantedBy", "EquippedBy", "sharesOwnerWith", "sharesControllerWith"} {
 		who, ok := strings.CutPrefix(p, w)
 		if !ok || who != "" && who[0] != ' ' {
@@ -770,7 +803,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return func(g *Game, id int, rc *rctx) bool { c := g.look(id, rc); return compare(g, rc, c.P+c.T, r) }
 	}
 	if k, who, ok := strings.Cut(p, "ControlledBy"); ok && (strings.HasPrefix(k, "greatest") || strings.HasPrefix(k, "least")) {
-		who = map[string]string{"You": "You", "Opponent": "Opponent", "Remembered": "Remembered", "Targeted": "Targeted"}[who]
+		who = map[string]string{"You": "You", "Opponent": "Opponent", "Remembered": "Remembered", "Targeted": "Targeted", "TriggeredDefendingPlayer": "TriggeredDefendingPlayer"}[who]
 		if who == "" {
 			return nil
 		}
@@ -963,6 +996,8 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 		return func(g *Game, p int, rc *rctx) bool {
 			return slices.Contains(g.playersOf(rc, g.defined(rc, "Remembered"), false), PlayerRef(p))
 		}
+	case "FlippedTails":
+		return func(g *Game, p int, rc *rctx) bool { return g.notes(rc.src).Vars["tails:"+strconv.Itoa(p)] > 0 }
 	case "hasInitiative":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Holder == p+1 }
 	case "hasBlessing", "HasBlessing":
