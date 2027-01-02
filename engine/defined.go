@@ -439,7 +439,12 @@ func init() {
 		"TriggeredPlayer":          trig(player),
 		"TriggeredDefendingPlayer": func(g *Game, rc *rctx) []Ref { return g.defender(rc, true) },
 		"TriggeredDefender":        trig(func(e *Event) *Ref { return e.Target }),
-		"TriggeredSpellAbility":    trig(func(e *Event) *Ref { return &Ref{K: "s", I: e.Item} }),
+		"TriggeredSpellAbility": trig(func(e *Event) *Ref {
+			if e.Mode == "AbilityResolves" { // it is no more, but what it was an ability of says as much
+				return e.Card
+			}
+			return &Ref{K: "s", I: e.Item}
+		}),
 		"TargetedObjects": func(_ *Game, rc *rctx) (out []Ref) { // all targets of the whole spell
 			if rc.it != nil {
 				for _, x := range rc.it.Parts {

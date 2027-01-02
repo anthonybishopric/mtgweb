@@ -18987,3 +18987,79 @@ Flash Photography; me field Hill Giant; foe field Serra Angel; to foe main; rich
 Flash Photography; foe field Serra Angel; to foe main; rich; wait; cannot Flash Photography
 # In the main phase only.
 Emergency Powers; me lib Serra Angel*7; do Emergency Powers ~ Serra Angel; me exile Emergency Powers
+# Permanent spells of the color too.
+Iona, Shield of Emeria; foe hand Hill Giant + Grizzly Bears; do Iona, Shield of Emeria ~ red; to foe main; rich; cannot Hill Giant; can Grizzly Bears
+# It triggers for itself as well.
+Karmic Justice; me field Karmic Justice; foe field Hill Giant; foe hand Disenchant; to foe main; rich; foe do Disenchant > Karmic Justice ~ Yes ~ Hill Giant; foe field Hill Giant 0
+Karmic Justice; me field Karmic Justice + Grizzly Bears; foe field Hill Giant; foe hand Murder; to foe main; rich; foe do Murder > Grizzly Bears ~ Yes ~ Hill Giant; foe field Hill Giant
+# Without its target the lands untap.
+Kefnet's Last Word; me field Island + Forest; foe field Hill Giant; do Kefnet's Last Word > Hill Giant; me field Hill Giant
+# The life that was lost counts, not what is left.
+Knight of the Ebon Legion; me field Knight of the Ebon Legion; me hand Flame Rift + Chaplain's Blessing; do Flame Rift; do Chaplain's Blessing; to end; Knight of the Ebon Legion is 2/3
+Knight of the Ebon Legion; me field Knight of the Ebon Legion; me hand Lightning Strike; do Lightning Strike > Bob; to end; Knight of the Ebon Legion is 1/2
+# The lost mana becomes colorless and stays.
+Kruphix, God of Horizons; poor; me field Kruphix, God of Horizons + Forest; do Forest:; pass; pass; me pool C
+Leyline Tyrant; poor; me field Leyline Tyrant + Mountain + Forest; do Mountain:; do Forest:; pass; pass; me pool R
+# Its own power counts.
+Lambholt Pacifist; me field Lambholt Pacifist; attack; foe life 20
+Lambholt Pacifist; me field Lambholt Pacifist; me hand Battlegrowth; do Battlegrowth > Lambholt Pacifist; attack; foe life 16
+# A spell can be cast though it will be countered, and only mana that was spent counts.
+Lavinia, Azorius Renegade; me field Lavinia, Azorius Renegade; foe hand Ornithopter; to foe main; foe do Ornithopter; foe grave Ornithopter
+Lavinia, Azorius Renegade; me field Lavinia, Azorius Renegade; foe hand Divination + Hill Giant; foe field Island*2; to foe main; rich; cannot Divination; can Hill Giant
+# One card for each of them in each turn.
+Leovold, Emissary of Trest; me field Leovold, Emissary of Trest; foe hand Divination; to foe main; rich; foe do Divination; foe hand 1
+Leovold, Emissary of Trest; me field Leovold, Emissary of Trest; foe hand Shock; to foe main; rich; foe do Shock > Ann ~ Yes; me hand 1
+# It deals the damage once, before the spell resolves and even if that is countered.
+Leyline of Combustion; me field Leyline of Combustion; foe hand Lightning Strike; to foe main; rich; foe do Lightning Strike > Ann; foe life 18; me life 17
+# Seven cards, as it is activated.
+Library of Alexandria; poor; me field Library of Alexandria; me hand Shock*7; do Library of Alexandria: {T}: Draw; me hand 8
+Library of Alexandria; poor; me field Library of Alexandria; me hand Shock*6; cannot Library of Alexandria: {T}: Draw
+# An Aura that can't be attached stays in the library.
+Light-Paws, Emperor's Voice; me field Light-Paws, Emperor's Voice; me lib Holy Strength; me hand Pacifism; foe field Hill Giant; do Pacifism > Hill Giant ~ Yes ~ Holy Strength; Light-Paws, Emperor's Voice is 3/4
+# {4}, however many creatures with flying there are.
+Lofty Denial; poor; me field Island*2 + Ornithopter*2; foe field Mountain*7; foe hand Hill Giant; to foe main; foe push Hill Giant; wait; do Lofty Denial ~ No; foe grave Hill Giant
+# Without two untapped lands it goes to the graveyard.
+Lotus Vale; poor; me field Forest*2; do Lotus Vale ~ Forest ~ Forest; me field Lotus Vale; me field Forest 0
+Lotus Vale; poor; me field Forest; do Lotus Vale; me grave Lotus Vale
+# Only for a spell that was countered.
+Lullmage Mentor; me field Lullmage Mentor; me hand Counterspell; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; rich; do Counterspell ~ Yes; me tokens 1
+# It stays a creature.
+Lurking Jackals; me field Lurking Jackals; me hand Flame Rift*3; do Flame Rift; do Flame Rift; do Flame Rift; Lurking Jackals is 3/2
+# {T} in the cost.
+Magewright's Stone; me field Magewright's Stone + Prodigal Sorcerer + Sandsower; do Prodigal Sorcerer: > Bob; do Magewright's Stone: ; do Prodigal Sorcerer: > Bob; foe life 18
+# The copy has the same X.
+Magus Lucea Kane; me field Magus Lucea Kane; me hand Consume Spirit; do Magus Lucea Kane:; do Consume Spirit > 3 > Bob ~ No; foe life 14; me life 26
+# One Treasure, however many Pirates there are.
+Malcolm, Keen-Eyed Navigator; me field Malcolm, Keen-Eyed Navigator + Wanted Scoundrels; attack; me tokens 1
+# It can attack only alone; its life total becomes 1 and no damage comes.
+Master of Cruelties; me field Master of Cruelties; attack; foe life 1
+# The Wolves divide what the creature deals.
+Master of the Wild Hunt; me field Master of the Wild Hunt + Watchwolf; foe field Hill Giant; do Master of the Wild Hunt: > Hill Giant; foe field Hill Giant 0; me field Watchwolf 0
+# The opponents of who controlled it as it died.
+Mathas, Fiend Seeker; me field Mathas, Fiend Seeker; foe field Hill Giant; me hand Murder; to end; rich; do Murder > Hill Giant; me hand 1; foe hand 0; me life 22
+# A Werewolf that is a Wolf too gets +1/+1 once; the token comes each turn.
+Mayor of Avabruck; me field Mayor of Avabruck + Elite Vanguard; Elite Vanguard is 3/2; to foe main; Mayor of Avabruck is 3/3; Elite Vanguard is 2/1; to end; me tokens 1; Wolf Token is 3/3
+# It can't attack in the turn it has given.
+Medomai the Ageless; me field Medomai the Ageless; attack; foe life 16; to end; attack; foe life 16
+# It is no creature, so Equipment comes off, and the Treasure can be sacrificed.
+Minimus Containment; me field Hill Giant + Bonesplitter; do Bonesplitter: > Hill Giant; do Minimus Containment > Hill Giant; Bonesplitter untapped; me hand 0; can Hill Giant: {T}, sacrifice; do Hill Giant: {T}, sacrifice; me grave Hill Giant
+Minimus Containment; poor; me field Plains*3; foe field Serra Angel; do Minimus Containment > Serra Angel; foe field Serra Angel
+# The sum of the attackers, and who attacks is counted as it resolves.
+Mishra, Claimed by Gix; me field Mishra, Claimed by Gix + Hill Giant; attack; foe life 12; me life 22
+# The power is only looked at to pay.
+Mossbridge Troll; me field Mossbridge Troll + Colossal Dreadmaw*2; do Mossbridge Troll: > Colossal Dreadmaw & Colossal Dreadmaw; Mossbridge Troll is 25/25
+Mossbridge Troll; me field Mossbridge Troll + Hill Giant*3; cannot Mossbridge Troll:
+Mossbridge Troll; me field Mossbridge Troll; me hand Murder; do Murder > Mossbridge Troll; me field Mossbridge Troll; Mossbridge Troll tapped
+# It has the ability itself, twice each turn.
+Nadu, Winged Wisdom; me field Nadu, Winged Wisdom; me lib Forest*2 + Shock; me hand Giant Growth*3; do Giant Growth > Nadu; me hand 3; do Giant Growth > Nadu; me field Forest 1; do Giant Growth > Nadu; me hand 1
+# The last chapter.
+Narci, Fable Singer; me field Narci, Fable Singer + Hill Giant; me grave Hill Giant; me hand Ascent of the Worthy; do Ascent of the Worthy ~ Hill Giant; to foe main; to main; to foe main; to main; me hand 3; me grave Ascent of the Worthy; me life 23; foe life 17
+# All attackers untap, and after this combat comes another.
+Karlach, Fury of Avernus; me field Karlach, Fury of Avernus + Hill Giant; attack; foe life 4
+# Any player but its controller.
+Ludevic, Necro-Alchemist; me field Ludevic, Necro-Alchemist; me hand Flame Rift; do Flame Rift; to end ~ Yes; me hand 1
+Ludevic, Necro-Alchemist; me field Ludevic, Necro-Alchemist; me hand Lightning Strike; do Lightning Strike > Ann; to end ~ Yes; me hand 0
+# Nobody can pay life for a spell or an ability that isn't a mana ability.
+Karn's Sylex; me field Karn's Sylex + Arguel's Blood Fast; cannot Arguel's Blood Fast:
+# The whole board and hand is the cost.
+Kaervek's Spite; me field Hill Giant + Sol Ring; me hand Kaervek's Spite + Shock; do Kaervek's Spite > Bob; foe life 15; me field Hill Giant 0; me field Sol Ring 0; me hand 0
