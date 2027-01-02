@@ -244,7 +244,7 @@ func floating(name string) {
 		} else {
 			js(`document.querySelectorAll('.pile.lib')[1].click()`)
 		}
-		wait(`[...document.querySelectorAll('dialog')].at(-1).querySelectorAll('.ware .card').length===2`)
+		wait(`[...document.querySelectorAll('dialog')].at(-1).querySelectorAll('.ware .card').length>=2`) // more if the player has put cards there
 		shot(name + "-known")
 		js(`[...document.querySelectorAll('dialog')].reverse().forEach(d=>d.close())`)
 		fmt.Println("saw known cards")
