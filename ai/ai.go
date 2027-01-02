@@ -220,6 +220,9 @@ func (a *Player) play(g *engine.Game, line []engine.Answer) (value int, more []a
 // picks is what it adds to choose the card that the other player loses from a
 // hand not seen yet, where all cards still look alike.
 func (a *Player) picks(g *engine.Game, d *engine.Decision) int {
+	if d.Player == a.Seat && len(d.Options) > 0 && (d.Why == "surveil" || d.Why == "scry") {
+		return look + 5*(len(d.Options)-1)
+	}
 	if d.Player != a.Seat || d.Max < 1 || d.Why != "take" && d.Why != "search" {
 		return 0
 	}
@@ -380,6 +383,8 @@ func (a *Player) search(g *engine.Game, deadline time.Time) (engine.Answer, []en
 		}
 		// Pass first, as the baseline; then the most expensive spells.
 		slices.SortStableFunc(order[1:], func(x, y int) int { return optionCMC(g, d.Options[y]) - optionCMC(g, d.Options[x]) })
+		pass, drawn := -1<<60, -1<<60 // what it is worth to do nothing, and to draw with a planeswalker
+		var draw []engine.Answer
 		seen := map[string]bool{}
 		for _, i := range order {
 			o := d.Options[i]
@@ -397,7 +402,29 @@ func (a *Player) search(g *engine.Game, deadline time.Time) (engine.Answer, []en
 			if o.Act == "ability" {
 				bonus = -12 // so that an ability that does nothing is not repeated forever
 			}
+			ab := spends(g, o)
+			if ab != nil {
+				bonus = 0 // it can't be, in the same turn
+			}
+			was, had := top, best
+			if ab != nil && ab.API == "Draw" {
+				top = -1 << 60
+			}
 			try([]engine.Answer{{Picks: []int{i}}}, bonus, 3)
+			if o.Act == "pass" {
+				pass = top
+			} else if ab != nil && ab.API == "Draw" {
+				if top > drawn {
+					drawn, draw = top, best
+				}
+				if top < was {
+					top, best = was, had
+				}
+			}
+		}
+		// What is drawn may be played this turn, so that comes before other spells.
+		if drawn > pass && top < 900000 && g.S.Phase <= engine.Main1 && len(best[0].Picks) == 1 && d.Options[best[0].Picks[0]].Act == "cast" {
+			return draw[0], draw[1:]
 		}
 	} else {
 		for _, alt := range alternatives(g, d) {

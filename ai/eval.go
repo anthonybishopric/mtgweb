@@ -98,6 +98,9 @@ func permanentValue(g *engine.Game, id int) int {
 	case ch.Is("Creature"):
 		return creatureValue(g, id)
 	case ch.Is("Planeswalker"):
+		if cost, ok := spender(d); ok {
+			return ternary(d.Token, 0, 60+5*d.Cost.CMC()) + loyaltyValue(g, id, cost)
+		}
 		return 60 + 25*g.S.Cards[id].Counters["LOYALTY"] + 5*d.Cost.CMC()
 	case ch.Is("Land"):
 		return 70 + 10*max(0, len(d.Abils)-1)

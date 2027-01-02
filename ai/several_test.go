@@ -2,6 +2,8 @@ package ai
 
 import (
 	"slices"
+	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -9,13 +11,18 @@ import (
 	"github.com/anthonybishopric/mtgweb/engine"
 )
 
-// table is Ann's main phase on turn 9, with these cards.
+// table is Ann's main phase on turn 9, with these cards. "=3" after the name of one is its loyalty.
 func table(field, theirs, hand, held []string) *engine.Game {
 	s := &engine.State{Turn: 9, Phase: engine.Main1, Began: true, Winner: -1, NextItem: 1, Rng: 1, Players: make([]engine.Player, 2)}
 	add := func(p int, z engine.Zone, names []string) (ids []int) {
 		for _, n := range names {
 			id := len(s.Cards)
-			s.Cards = append(s.Cards, engine.Card{ID: id, Def: n, Owner: p, Ctrl: p, Base: p, Zone: z})
+			n, loyalty, _ := strings.Cut(n, "=")
+			c := engine.Card{ID: id, Def: n, Owner: p, Ctrl: p, Base: p, Zone: z}
+			if l, err := strconv.Atoi(loyalty); err == nil {
+				c.Counters = map[string]int{"LOYALTY": l}
+			}
+			s.Cards = append(s.Cards, c)
 			ids = append(ids, id)
 		}
 		return
