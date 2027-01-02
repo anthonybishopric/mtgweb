@@ -1058,7 +1058,7 @@ func (g *Game) name(id int) string {
 // step, and whenever something of the opponent's is on the stack.
 func (g *Game) wantsStop(p int) bool {
 	s := g.S
-	if s.Players[p].Full {
+	if g.full(p) {
 		return true
 	}
 	if n := len(s.Stack); n > 0 {
@@ -1070,6 +1070,14 @@ func (g *Game) wantsStop(p int) bool {
 	return s.Phase == Attackers || s.Phase == Blockers || s.Phase == End
 }
 
+// full tells whether whoever decides for a player wants to be asked everywhere.
+func (g *Game) full(p int) bool {
+	if g.S.Ruled > 0 && p == g.S.Active {
+		p = g.S.Ruled - 1
+	}
+	return g.S.Players[p].Full
+}
+
 func (g *Game) priority(p int) {
 	s := g.S
 	pass := func() { s.Passes++; s.Priority = s.After(p) }
@@ -1079,7 +1087,7 @@ func (g *Game) priority(p int) {
 	}
 	acts := g.Actions(p)
 	floats := (s.Players[p].Pool != [6]int{} || len(s.Players[p].Held) > 0) && slices.ContainsFunc(s.Taps, func(t Tap) bool { return t.Player == p })
-	if !s.Players[p].Full && !floats && !slices.ContainsFunc(acts, func(o Option) bool { return o.Act != "mana" || o.N == 1 }) {
+	if !g.full(p) && !floats && !slices.ContainsFunc(acts, func(o Option) bool { return o.Act != "mana" || o.N == 1 }) {
 		pass()
 		return
 	}

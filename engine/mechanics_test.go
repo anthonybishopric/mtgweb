@@ -391,3 +391,30 @@ func TestReferredFilter(t *testing.T) {
 		}
 	}
 }
+
+// Whoever plays somebody else's turn is asked as often as they want to be
+// themselves, whatever the other player has set (Forge #13587).
+func TestRuledStops(t *testing.T) {
+	for _, everywhere := range []bool{true, false} {
+		g := board(t, side{field: append(many(4, "Plains"), "Mindslaver")}, side{})
+		g.SetFull(0, everywhere)
+		g.SetFull(1, !everywhere)
+		pick(t, g, "Mindslaver", "Bob")
+		asked := 0
+		for i := 0; i < 60 && g.D != nil && !(g.S.Active == 1 && g.S.Phase > Draw); i++ {
+			if g.S.Active == 1 && g.S.Phase == Upkeep && g.S.Priority == 1 {
+				want(t, "who is asked", g.D.Player, 0)
+				asked++
+			}
+			a := Answer{}
+			for k := range max(1, g.D.Min) {
+				a.Picks = append(a.Picks, k)
+			}
+			if err := g.Submit(g.D.Player, a); err != nil {
+				t.Fatalf("%s: %v", g.D.Prompt, err)
+			}
+		}
+		want(t, "turn", g.S.Active, 1)
+		want(t, "times asked in Bob's upkeep", asked, map[bool]int{true: 1, false: 0}[everywhere])
+	}
+}
