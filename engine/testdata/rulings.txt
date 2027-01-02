@@ -18760,3 +18760,86 @@ Null Caller; me field Null Caller; me grave Hill Giant; do Null Caller:; me exil
 Surge of Righteousness; me field Hill Giant; cannot Surge of Righteousness
 # Once for each other Aurochs.
 Bull Aurochs; me field Bull Aurochs + Aurochs; attack; foe life 14
+# Only as it attacks.
+Bolshack Dragon; me field Bolshack Dragon; me grave Shock*2; Bolshack Dragon is 6/6; attack; foe life 4
+# Only who discarded may search.
+Borderland Explorer; me hand Borderland Explorer + Shock; me lib Forest; foe hand Shock; foe lib Forest; do Borderland Explorer ~ Shock ~ Forest; me hand Forest; me grave Shock
+# It sees the X of the spell as it resolves, before that spell.
+Brass Infiniscope; me field Brass Infiniscope; me hand Consume Spirit; do Brass Infiniscope:; do Consume Spirit > 5 > Bob; foe life 15; me life 27; me hand 1
+# From the graveyard it can only be cast for mutate.
+Brokkos, Apex of Forever; me grave Brokkos, Apex of Forever; cannot Brokkos
+Brokkos, Apex of Forever; me grave Brokkos, Apex of Forever; me field Elite Vanguard; cannot Brokkos
+Brokkos, Apex of Forever; me grave Brokkos, Apex of Forever; me field Grizzly Bears; do Brokkos; me grave Brokkos, Apex of Forever 0
+# All damage of the turn counts.
+Burning-Eye Zubera; me field Burning-Eye Zubera; me hand Lightning Strike + Shock; do Shock > Burning-Eye Zubera; do Lightning Strike > Burning-Eye Zubera ~ Bob; foe life 17
+Burning-Eye Zubera; me field Burning-Eye Zubera; me hand Lightning Strike; do Lightning Strike > Burning-Eye Zubera; foe life 20
+# Spells count that were cast before it resolved, those of its own cascades too.
+Call Forth the Tempest; me hand Call Forth the Tempest + Divination; me lib Hill Giant*2 + Forest*2; foe field Colossal Dreadmaw*2; do Divination; rich; do Call Forth the Tempest ~ Yes; me field Hill Giant 2; foe field Colossal Dreadmaw 0
+Call Forth the Tempest; me hand Call Forth the Tempest + Divination; foe field Colossal Dreadmaw; do Divination; rich; do Call Forth the Tempest ~ No; Colossal Dreadmaw damage 3
+# The whole turn before counts, also before it came; and one player has to have cast both.
+Call of the Full Moon; me field Hill Giant; me hand Call of the Full Moon + Shock; do Shock > Bob; do Call of the Full Moon > Hill Giant; Hill Giant is 6/5; to foe main; Hill Giant is 3/3
+Call of the Full Moon; me field Hill Giant; do Call of the Full Moon > Hill Giant; to foe main; Hill Giant is 6/5
+# It can be encoded on the very token that it made.
+Call of the Nightwing; do Call of the Nightwing ~ Horror; me tokens 1; me exile Call of the Nightwing; to foe main; to main; attack ~ Call ~ nothing; foe life 19; me tokens 2
+# The mana can be spent on anything, but only a Dragon creature spell gives haste.
+Carnelian Orb of Dragonkind; poor; me field Carnelian Orb of Dragonkind + Mountain*5; me hand Shivan Dragon; do Carnelian Orb of Dragonkind:; do Shivan Dragon; Shivan Dragon has Haste
+Carnelian Orb of Dragonkind; poor; me field Carnelian Orb of Dragonkind + Mountain*3; me hand Hill Giant; do Carnelian Orb of Dragonkind:; do Hill Giant; Hill Giant lacks Haste
+# Its creature was blocked and stays so; with no counters it deals nothing.
+Catti-brie of Mithral Hall; me field Catti-brie of Mithral Hall + Bonesplitter; do Bonesplitter: > Catti-brie; attack; foe life 15; Catti-brie of Mithral Hall counters P1P1 1
+# Each opponent discards, each time it mutates.
+Cavern Whisperer; me field Grizzly Bears; foe hand Shock*2; do Cavern Whisperer (mutate) > Grizzly Bears; foe hand 1
+Chittering Harvester; me field Grizzly Bears; foe field Hill Giant; do Chittering Harvester (mutate) > Grizzly Bears; foe field Hill Giant 0
+# The defending player gets the Curse.
+Celestine Cave Witch; do Celestine Cave Witch; me tokens 2; to foe main; to main; attack ~ Insect; to foe main; foe life 16
+# Creatures keep it for good; those that come later don't get it.
+Chance for Glory; me field Hill Giant; me hand Chance for Glory + Murder + Grizzly Bears; do Chance for Glory; do Grizzly Bears; do Murder > Hill Giant; me field Hill Giant; Grizzly Bears lacks Indestructible; to end; attack; me life 20; pass; pass; foe won
+# The player is targeted and not the creatures.
+Chandra's Flame Wave; foe field Slippery Bogle + Hill Giant; do Chandra's Flame Wave > Bob; foe field Slippery Bogle 0; Hill Giant damage 2; foe life 18
+# All of the damage counts, whatever life was gained; {R} stays.
+Chandra's Incinerator; poor; me field Mountain*3; me hand Chandra's Incinerator + Lightning Strike; cannot Chandra's Incinerator
+Chandra's Incinerator; me hand Chandra's Incinerator + Flame Rift*2; do Flame Rift; do Flame Rift; do Chandra's Incinerator; me field Chandra's Incinerator
+Chandra's Incinerator; me field Chandra's Incinerator; foe field Hill Giant; me hand Lightning Strike; do Lightning Strike > Bob; foe field Hill Giant 0
+# The copy is sacrificed in the end.
+Chandra, Flameshaper; me field Chandra, Flameshaper + Hill Giant; do Chandra, Flameshaper: [+1] > Hill Giant; me tokens 1; attack; foe life 14; to end; me tokens 0
+Chandra, Flameshaper; me field Chandra, Flameshaper; me lib Forest + Hill Giant + Shock; do Chandra, Flameshaper: [+2] ~ Shock; me exile Shock; can Shock; cannot Hill Giant
+# It is protected from everything of the opponents, whatever they get later.
+Cliffside Rescuer; me field Cliffside Rescuer + Hill Giant; foe hand Murder; do Cliffside Rescuer: > Hill Giant; to end; rich; wait; cannot Murder
+# One card, however many counters and Humans.
+Cloaked Cadet; me field Cloaked Cadet + Elite Vanguard; me hand Scale Blessing + Battlegrowth; do Scale Blessing; me hand 2; do Battlegrowth > Cloaked Cadet; me hand 1
+# It has to be destroyed by a spell or ability of an opponent, and not exiled.
+Cobra Trap; poor; me field Forest + Sol Ring; foe field Plains*2; foe hand Disenchant; to foe main; foe do Disenchant > Sol Ring; wait; can Cobra Trap
+Cobra Trap; poor; me field Forest + Sol Ring; foe field Plains; foe hand Swords to Plowshares; to foe main; wait; cannot Cobra Trap
+# Creatures keep it for the turn, also when its source is gone.
+Concerted Effort; me field Concerted Effort + Serra Angel + Hill Giant; foe hand Murder; to foe upkeep; pass; Hill Giant has Flying; Hill Giant has Vigilance; to foe main; rich; foe do Murder > Serra Angel; Hill Giant has Flying
+# Any land, not only the new one; the first land of a turn is free.
+Confounding Conundrum; me field Confounding Conundrum; foe hand Forest; foe field Island; to foe main; foe do Forest; foe field Forest; foe field Island
+Confounding Conundrum; me field Confounding Conundrum; foe hand Forest + Explore; foe lib Mountain*2; to foe main; rich; foe do Forest; foe do Explore; foe do Mountain ~ Forest; foe hand Forest; foe field Mountain
+# X life, whatever damage was dealt.
+Consume Spirit; foe field Hill Giant; do Consume Spirit > 5 > Hill Giant; me life 25; foe field Hill Giant 0
+# It is checked as it begins and as it resolves.
+Convalescence; me field Convalescence; me hand Flame Rift*3; do Flame Rift; do Flame Rift; do Flame Rift; to foe main; to main; me life 9
+Convalescence; me field Convalescence; to foe main; to main; me life 20
+# One may sacrifice no creature.
+Corpse Cobble; do Corpse Cobble; me tokens 0
+Corpse Cobble; me field Hill Giant + Grizzly Bears; do Corpse Cobble > 2; me tokens 1; attack; foe life 20; to foe main; to main; attack; foe life 15
+# Only the cards exiled for this one.
+Corpseweft; me field Corpseweft; me grave Hill Giant + Grizzly Bears + Shock; do Corpseweft: > 1 > Hill Giant; me tokens 1; rich; do Corpseweft: > 1; me tokens 2; me exile Grizzly Bears
+# Nothing is targeted, and a tie exiles both.
+Council's Judgment; foe field Slippery Bogle; do Council's Judgment ~ Slippery Bogle ~ Slippery Bogle; foe exile Slippery Bogle
+# It counts only the life you have as it resolves.
+Courageous Resolve; me hand Courageous Resolve + Flame Rift*4 + Lightning Strike; do Flame Rift; do Flame Rift; do Flame Rift; do Flame Rift; rich; do Courageous Resolve; do Lightning Strike > Ann; me life 4
+# Only the Aura is targeted.
+Crown of the Ages; me field Crown of the Ages + Hill Giant; foe field Slippery Bogle; me hand Pacifism; do Pacifism > Hill Giant; do Crown of the Ages: > Pacifism ~ Slippery Bogle; attack; foe life 17
+# One counter of another kind each turn.
+Crystalline Giant; me field Crystalline Giant; attack; to foe main; to main; attack; to foe main; to main
+# Every card with the most votes, also if the Squire is gone.
+Custodi Squire; me grave Hill Giant + Grizzly Bears; do Custodi Squire ~ Hill Giant; me hand Hill Giant
+# Only a creature that was cast this turn.
+Cycle of Life; me field Cycle of Life + Hill Giant; cannot Cycle of Life:
+Cycle of Life; me field Cycle of Life; me hand Hill Giant; do Hill Giant; do Cycle of Life: > Hill Giant; Hill Giant is 0/1; me hand Cycle of Life; to foe main; Hill Giant is 0/1; to main; Hill Giant is 4/4
+# The land loses its other types and abilities.
+Cyclopean Titan; me field Cyclopean Titan; me hand Murder; foe field Urza's Tower + Forest; do Murder > Cyclopean Titan ~ Tower ~ Forest; me exile Cyclopean Titan; foe field Forest
+# It also counts what was destroyed before the Trap was drawn, but only in this turn.
+Cobra Trap; poor; me field Forest + Sol Ring; foe field Plains*2; foe hand Disenchant; me grave Cobra Trap; to foe main; foe do Disenchant > Sol Ring; wait; cannot Cobra Trap
+Cobra Trap; poor; me field Forest + Sol Ring; me lib Cobra Trap + Shock; foe field Plains*2; foe hand Disenchant; to foe main; foe do Disenchant > Sol Ring; to main; cannot Cobra Trap
+Suffocation; me lib Suffocation; me hand Opt; foe hand Shock; to foe main; rich; foe do Shock > Ann; rich; wait; do Opt ~ Top; rich; wait; do Suffocation; foe life 16

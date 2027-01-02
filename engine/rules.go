@@ -721,6 +721,18 @@ func (g *Game) trigger(e Event) {
 	}
 }
 
+// catchUp has a card that watches from the hand see what happened this turn before it came.
+func (g *Game) catchUp(id int) {
+	d := g.def(id)
+	for _, e := range slices.Clone(g.S.Past) {
+		for _, t := range d.Triggers {
+			if t.Mode == e.Mode && t.P.is("Static") && !t.P.has("TriggerZones") {
+				g.pull(t, rctx{src: g.ref(id), you: g.S.Cards[id].Ctrl, def: d}, e, nil)
+			}
+		}
+	}
+}
+
 // narrow leaves of everything that happened at once only what a trigger is about.
 func (g *Game) narrow(t *Trigger, rc *rctx, e Event) Event {
 	if t.Mode == "DamageAll" {
@@ -1475,6 +1487,9 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 		}
 	case Hand:
 		o.Hand = append(o.Hand, id)
+		if g.def(id).watches {
+			g.catchUp(id)
+		}
 	case Graveyard:
 		o.Grave = append(o.Grave, id)
 	case Exile:
