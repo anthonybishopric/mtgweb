@@ -113,7 +113,7 @@ func main() {
 				}
 				b.WriteByte('\n')
 				if t := tokens["T"+code]; t != nil {
-					for _, k := range db.Get(n).Tokens() {
+					for _, k := range slices.Sorted(slices.Values(db.Get(n).Tokens())) {
 						if d := db.Cards[k]; d != nil && !seen[k] {
 							seen[k] = true
 							if ps := t.Of(d, alone); len(ps) > 0 {
