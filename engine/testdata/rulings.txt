@@ -18901,3 +18901,89 @@ Blinkmoth Nexus; me field Blinkmoth Nexus; do Blinkmoth Nexus: {1}: ; Blinkmoth 
 Chimney Goyf; me field Chimney Goyf; me grave Hill Giant; foe grave Forest; me hand Lightning Strike; Chimney Goyf is 2/3; do Lightning Strike > Chimney Goyf; Chimney Goyf is 3/4; me field Chimney Goyf
 # A counter that is there already doesn't stop it.
 Biomancer's Familiar; me field Biomancer's Familiar + Aeromunculus; do Aeromunculus: ; Aeromunculus counters P1P1 1; rich; do Aeromunculus: ; Aeromunculus counters P1P1 1; do Biomancer's Familiar: > Aeromunculus; rich; do Aeromunculus: ; Aeromunculus counters P1P1 2
+# The Squirrels come as the damage is dealt; two Earls help each other.
+Earl of Squirrel; me field Earl of Squirrel; attack; foe life 16; me tokens 4; Squirrel Token is 2/2
+Earl of Squirrel; me field Earl of Squirrel; me hand Raise the Alarm; do Raise the Alarm; Soldier Token is 2/2
+# A creature without a color gains no protection.
+Earnest Fellowship; me field Earnest Fellowship + Ornithopter + Hill Giant; me hand Shock; cannot Shock > Hill Giant; can Shock > Ornithopter
+# All costs are paid, and only for noncreature spells.
+Elsha of the Infinite; me field Elsha of the Infinite; me lib Shock; to foe main; rich; wait; can Shock
+Elsha of the Infinite; me field Elsha of the Infinite; me lib Hill Giant; cannot Hill Giant
+# It is the Aura that is targeted, and not what it goes to.
+Enchantment Alteration; me field Hill Giant; foe field Slippery Bogle; me hand Enchantment Alteration + Pacifism; do Pacifism > Hill Giant; do Enchantment Alteration > Pacifism ~ Slippery Bogle; attack; foe life 17
+# Another creature in the turn before, whether Ephara was there or not.
+Ephara, God of the Polis; me hand Ephara, God of the Polis + Hill Giant; do Hill Giant; do Ephara, God of the Polis; me hand 0; to foe upkeep; pass; me hand 1
+Ephara, God of the Polis; me field Ephara, God of the Polis; to foe upkeep; pass; me hand 0
+# Only the first spell of a turn, and not if it was cast before it flipped.
+Erayo, Soratami Ascendant; me field Erayo, Soratami Ascendant; me hand Shock*4; foe hand Shock*2; do Shock > Bob; do Shock > Bob; do Shock > Bob; do Shock > Bob; foe life 12; to foe main; rich; foe do Shock > Ann; me life 20; rich; foe do Shock > Ann; me life 18
+# It can't attack together with another creature.
+Errantry; me field Hill Giant; do Errantry > Hill Giant; attack; foe life 14
+# The life comes either way, and it triggers for itself too.
+Essence Symbiote; me field Essence Symbiote + Grizzly Bears; me hand Archipelagore; do Archipelagore (mutate) > Grizzly Bears; me life 22
+# The haunted creature can be the one that comes back.
+Exhumer Thrull; me field Exhumer Thrull + Hill Giant; me hand Murder*2; do Murder > Exhumer Thrull ~ Hill Giant; me exile Exhumer Thrull; do Murder > Hill Giant ~ Hill Giant; me hand Hill Giant
+# Every vote is known.
+Expropriate; foe field Hill Giant; do Expropriate ~ Money ~ Hill Giant; me exile Expropriate; me field Hill Giant
+# A land stays in hand.
+Fa'adiyah Seer; me field Fa'adiyah Seer; me lib Forest; do Fa'adiyah Seer:; me hand Forest
+Fa'adiyah Seer; me field Fa'adiyah Seer; me lib Shock; do Fa'adiyah Seer:; me hand 0; me grave Shock
+# What that opponent did in their turn counts.
+Faramir, Prince of Ithilien; me field Faramir, Prince of Ithilien; to end ~ Bob; to foe end; pass; me hand 1; me tokens 0
+Faramir, Prince of Ithilien; me field Faramir, Prince of Ithilien; foe field Hill Giant; to end ~ Bob; to foe combat ~ Hill Giant; me life 20
+# It is checked as the upkeep begins, and again as it resolves.
+Felidar Sovereign; me field Felidar Sovereign; me hand Feudkiller's Verdict*2; do Feudkiller's Verdict; rich; do Feudkiller's Verdict; me life 40; to foe end; pass; pass; me won
+Felidar Sovereign; me field Felidar Sovereign; to foe main; to main; me life 20
+# It doesn't target an opponent.
+Feudkiller's Verdict; do Feudkiller's Verdict; me life 30; me tokens 1
+# The player loses at the end of the extra turn.
+Final Fortune; do Final Fortune; to end; attack; pass; pass; foe won
+# Copies are not cast, and every permanent counts, a token too.
+Follow the Bodies; me field Ornithopter + Hill Giant; me hand Follow the Bodies + Wrath of God; foe field Grizzly Bears; do Wrath of God; do Follow the Bodies; me tokens 4
+# Losing life isn't paying it.
+Font of Agonies; me field Font of Agonies + Arguel's Blood Fast; me hand Flame Rift; do Flame Rift; Font of Agonies counters BLOOD 0; do Arguel's Blood Fast:; Font of Agonies counters BLOOD 2
+# 3 life gained before the attack; the Ring tempts once.
+Frodo, Adventurous Hobbit; me field Frodo, Adventurous Hobbit; me hand Chaplain's Blessing; do Chaplain's Blessing; attack; me hand 0
+# Each ability can be activated, whatever Frodo is, and looks as it resolves.
+Frodo, Sauron's Bane; me field Frodo, Sauron's Bane; do Frodo, Sauron's Bane: {B}; Frodo, Sauron's Bane is 1/2; do Frodo, Sauron's Bane: {W; Frodo, Sauron's Bane is 2/3; Frodo, Sauron's Bane has Lifelink
+# Only the first card that is cycled in the turn, also if that was before Gavi came.
+Gavi, Nest Warden; poor; me field Gavi, Nest Warden; me hand Drannith Stinger*2; do Drannith Stinger:; cannot Drannith Stinger:
+Gavi, Nest Warden; me field Gavi, Nest Warden; me hand Divination*2; do Divination; me tokens 1; do Divination; me tokens 1
+# One more color of both blockers.
+Gaze of the Gorgon; me field Hill Giant; foe field Serra Angel; do Gaze of the Gorgon > Hill Giant; clash; me field Hill Giant; foe field Serra Angel 0
+# No spell cast, so it turns; two by one player turn it back.
+Geier Reach Bandit; me field Geier Reach Bandit; to foe main; Geier Reach Bandit is 4/3
+# The mana gives haste to each of two creatures.
+Generator Servant; poor; me field Generator Servant; me hand Ornithopter + Myr Retriever; do Generator Servant:; do Myr Retriever; Myr Retriever has Haste
+Generator Servant; poor; me field Generator Servant; me hand Divination + Sol Ring; do Generator Servant:; do Sol Ring; me pool C
+# Two Foods or none, decided as it resolves.
+Giant Opportunity; me field Gingerbrute*2; do Giant Opportunity ~ Yes; me tokens 1; me field Gingerbrute 0
+Giant Opportunity; me field Gingerbrute; do Giant Opportunity; me tokens 3; me field Gingerbrute
+# It crews with its toughness.
+Giant Ox; me field Giant Ox + Smuggler's Copter; do Smuggler's Copter:; Giant Ox tapped; Giant Ox is 0/6; Smuggler's Copter is 3/3
+# All damage goes there, more than it can take too.
+Gideon's Sacrifice; me field Hill Giant + Grizzly Bears; me hand Gideon's Sacrifice + Lightning Strike + Flame Rift; do Gideon's Sacrifice ~ Hill Giant; do Flame Rift; me life 20; me grave Hill Giant; foe life 16; do Lightning Strike > Ann; me life 17
+# Without an exchange it is sacrificed, also if the target is gone.
+Gilded Drake; do Gilded Drake; me grave Gilded Drake
+Gilded Drake; foe field Hill Giant; do Gilded Drake ~ Hill Giant; me field Hill Giant; foe field Gilded Drake
+Gilded Drake; foe field Hill Giant; do Gilded Drake ~ nothing; me grave Gilded Drake; foe field Hill Giant
+# The spell has no target any more.
+Giver of Runes; me field Giver of Runes + Hill Giant; foe hand Murder; to foe main; rich; foe push Murder > Hill Giant; wait; do Giver of Runes: > Hill Giant ~ black; me field Hill Giant
+Giver of Runes; me field Giver of Runes; cannot Giver of Runes:
+# The one that gets the Auras isn't targeted.
+Glamer Spinners; foe field Hill Giant + Slippery Bogle; me hand Glamer Spinners + Holy Strength; do Holy Strength > Hill Giant; do Glamer Spinners ~ Hill Giant ~ Slippery Bogle; Slippery Bogle is 2/3; Hill Giant is 3/3
+# Lands and spells of 4 or more.
+Glarb, Calamity's Augur; me field Glarb, Calamity's Augur; me lib Hill Giant; can Hill Giant
+Glarb, Calamity's Augur; me field Glarb, Calamity's Augur; me lib Shock; cannot Shock
+Glarb, Calamity's Augur; me field Glarb, Calamity's Augur; me lib Forest; can Forest
+# Each spell and ability of the opponents.
+Glen Elendra's Answer; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; rich; do Glen Elendra's Answer; foe grave Hill Giant; me tokens 1
+# Exactly as much mana as is there when it resolves.
+Glissa Sunseeker; poor; me field Glissa Sunseeker + Forest; foe field Sol Ring; do Forest:; do Glissa Sunseeker:; foe field Sol Ring 0
+Glissa Sunseeker; poor; me field Glissa Sunseeker; foe field Sol Ring; do Glissa Sunseeker:; foe field Sol Ring
+# The copy costs {2} less, and the card stays in hand.
+God-Eternal Kefnet; me field God-Eternal Kefnet; me lib Lightning Strike; to foe main; to draw; pass; me hand 1
+# It can be cast any time for a permanent of one's own.
+Flash Photography; me field Hill Giant; foe field Serra Angel; to foe main; rich; wait; do Flash Photography > Hill Giant; me tokens 1
+Flash Photography; foe field Serra Angel; to foe main; rich; wait; cannot Flash Photography
+# In the main phase only.
+Emergency Powers; me lib Serra Angel*7; do Emergency Powers ~ Serra Angel; me exile Emergency Powers
