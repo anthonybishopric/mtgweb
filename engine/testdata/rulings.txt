@@ -19063,3 +19063,100 @@ Ludevic, Necro-Alchemist; me field Ludevic, Necro-Alchemist; me hand Lightning S
 Karn's Sylex; me field Karn's Sylex + Arguel's Blood Fast; cannot Arguel's Blood Fast:
 # The whole board and hand is the cost.
 Kaervek's Spite; me field Hill Giant + Sol Ring; me hand Kaervek's Spite + Shock; do Kaervek's Spite > Bob; foe life 15; me field Hill Giant 0; me field Sol Ring 0; me hand 0
+# The life that is gained is the difference.
+Oketra's Last Mercy; me hand Oketra's Last Mercy + Flame Rift; do Flame Rift; me life 16; do Oketra's Last Mercy; me life 20
+# Every permanent, whoever controlled it.
+Ominous Harvest; me field Hill Giant; foe field Grizzly Bears; me hand Ominous Harvest + Wrath of God; do Wrath of God; do Ominous Harvest > Bob ~ No ~ No; foe hand 3; foe life 17
+# The mana stays from phase to phase, and it is smaller as that is spent.
+Omnath, Locus of Mana; poor; me field Omnath, Locus of Mana + Forest*2; do Forest:; do Forest:; Omnath, Locus of Mana is 3/3; pass; pass; Omnath, Locus of Mana is 3/3
+Omnath, Locus of the Void; poor; me field Omnath, Locus of the Void; me hand Forest; do Forest; Omnath, Locus of the Void is 8/8; pass; pass; Omnath, Locus of the Void is 8/8
+# No target.
+One with Death; do One with Death; foe won
+# It copies a permanent that was targeted, and not itself.
+Orvar, the All-Form; me field Orvar, the All-Form + Hill Giant; me hand Giant Growth; do Giant Growth > Hill Giant; me field Hill Giant 2
+Orvar, the All-Form; me field Orvar, the All-Form; me hand Giant Growth; do Giant Growth > Orvar; me tokens 0
+# The two modes can be different.
+Orzhov Pontiff; me field Ornithopter; foe field Elite Vanguard; do Orzhov Pontiff ~ Creatures you don't control; foe field Elite Vanguard 0; me field Ornithopter
+# Six mana make it fly.
+Ozai, the Phoenix King; poor; me field Ozai, the Phoenix King + Swamp*6; do Swamp:; do Swamp:; do Swamp:; do Swamp:; do Swamp:; Ozai, the Phoenix King lacks Flying; do Swamp:; Ozai, the Phoenix King has Flying; Ozai, the Phoenix King has Indestructible
+# It is the card's own controller who loses life, with 0 or less too.
+Pact Weapon; me field Pact Weapon + Hill Giant; me hand Shock; me lib Serra Angel; do Pact Weapon: > Hill Giant ~ Shock; attack; foe life 12; me life 15; me hand Serra Angel
+# Everything goes to the Giant.
+Palisade Giant; me field Palisade Giant + Grizzly Bears; me hand Flame Rift; do Flame Rift; me life 20; foe life 16; Palisade Giant damage 4
+# It untaps before the spell resolves.
+Paradox Engine; me field Paradox Engine + Prodigal Sorcerer; me hand Shock; do Prodigal Sorcerer: > Bob; Prodigal Sorcerer tapped; do Shock > Bob; Prodigal Sorcerer untapped; foe life 17
+# Everything for the upkeep happens in each of them.
+Paradox Haze; me field Phyrexian Arena; do Paradox Haze > Ann; to foe main; to main; me life 18; me hand 3
+# A land can be put into the hand.
+Parcelbeast; me field Parcelbeast; me lib Forest; do Parcelbeast: ~ No; me hand Forest
+Parcelbeast; me field Parcelbeast; me lib Forest; do Parcelbeast: ~ Forest; me field Forest
+Parcelbeast; me field Parcelbeast; me lib Shock; do Parcelbeast: ; me hand Shock
+# Only while it is attached.
+Pariah's Shield; me field Pariah's Shield + Palace Guard; me hand Flame Rift*2; do Flame Rift; me life 16; do Pariah's Shield: > Palace Guard; do Flame Rift; me life 16; me grave Palace Guard
+# One's own type for the other player too.
+Patriarch's Bidding; me grave Hill Giant + Serra Angel; foe grave Hill Giant; do Patriarch's Bidding ~ Giant; me field Hill Giant; foe field Hill Giant; me field Serra Angel 0
+# In its owner's next upkeep.
+Phytotitan; me field Phytotitan; me hand Murder; do Murder > Phytotitan; to foe main; me field Phytotitan 0; to main; me field Phytotitan; Phytotitan tapped
+# A card type: an instant can't target it.
+Pippin, Guard of the Citadel; me field Pippin, Guard of the Citadel + Hill Giant; me hand Giant Growth + Battlegrowth; do Pippin, Guard of the Citadel: > Hill Giant ~ Instant; cannot Giant Growth > Hill Giant
+# It returns under the other player's control.
+Plague Reaver; me field Plague Reaver; me hand Shock*2; do Plague Reaver: ~ Shock & Shock ~ Bob; to foe main; foe field Plague Reaver; me grave Shock 2
+# The draw comes before the spell resolves, also without the mutate cost.
+Pollywog Symbiote; me field Pollywog Symbiote; me hand Parcelbeast + Shock; me lib Forest; do Parcelbeast ~ Shock; me hand Forest; me grave Shock
+# {E}, and as though it had flash.
+Primal Prayers; poor; me field Forest*4; me hand Primal Prayers + Grizzly Bears + Serra Angel; do Primal Prayers; me energy 2; to foe main; wait; cannot Serra Angel; do Grizzly Bears; me field Grizzly Bears; me energy 1
+# Any land cards.
+Primeval Titan; me lib Karakas + Forest; do Primeval Titan ~ Yes ~ Karakas ~ Forest; me field Karakas; me field Forest; Karakas tapped
+# In the untap step of each other player.
+Prophet of Kruphix; me field Prophet of Kruphix + Hill Giant; me hand Grizzly Bears; attack; Hill Giant tapped; to foe main; Hill Giant untapped; rich; wait; can Grizzly Bears
+# The counter comes even for a spell that is countered.
+Quest for the Holy Relic; me field Quest for the Holy Relic + Hill Giant; me hand Ornithopter*5; me lib Bonesplitter; do Ornithopter ~ Yes; do Ornithopter ~ Yes; do Ornithopter ~ Yes; do Ornithopter ~ Yes; cannot Quest for the Holy Relic:; do Ornithopter ~ Yes; do Quest for the Holy Relic: ~ Bonesplitter ~ Hill Giant; Hill Giant is 5/3
+# No Centaur for what isn't destroyed.
+Rampage of the Clans; me field Sol Ring + Darksteel Ingot; foe field Ornithopter; do Rampage of the Clans; me tokens 1; foe tokens 1; me field Darksteel Ingot
+# Other creatures that are there then.
+Regal Leosaur; me field Grizzly Bears + Hill Giant; me hand Regal Leosaur + Ornithopter; do Regal Leosaur (mutate) > Grizzly Bears; Hill Giant is 5/4; do Ornithopter; Ornithopter is 0/2
+# An Aura for lands can't come.
+Retether; me field Hill Giant; me grave Holy Strength + Wild Growth; do Retether ~ Hill Giant; Hill Giant is 4/5; me grave Wild Growth
+# It doesn't untap in the next untap step, only that one.
+Reveka, Wizard Savant; me field Reveka, Wizard Savant; do Reveka, Wizard Savant: > Bob; foe life 18; to foe main; to main; Reveka, Wizard Savant tapped; to foe main; to main; Reveka, Wizard Savant untapped
+# More than lethal damage.
+Rith, Liberated Primeval; me field Rith, Liberated Primeval; foe field Grizzly Bears; me hand Lightning Strike; do Lightning Strike > Grizzly Bears; to end; me tokens 1
+Rith, Liberated Primeval; me field Rith, Liberated Primeval; foe field Hill Giant; me hand Lightning Strike; do Lightning Strike > Hill Giant; to end; me tokens 0
+# The whole hand for its spectacle cost.
+Rix Maadi Reveler; me hand Rix Maadi Reveler + Shock + Forest*2; do Shock > Bob; do Rix Maadi Reveler (spectacle); me grave Forest 2; me hand 3
+Rix Maadi Reveler; me hand Rix Maadi Reveler + Forest*2; do Rix Maadi Reveler ~ Forest; me grave Forest 1; me hand 2
+# All damage of the turn, from all sources.
+Rushing-Tide Zubera; me field Rushing-Tide Zubera; me hand Shock*2; do Shock > Rushing-Tide Zubera; do Shock > Rushing-Tide Zubera; me hand 3
+Rushing-Tide Zubera; me field Rushing-Tide Zubera; me hand Lightning Strike; do Lightning Strike > Rushing-Tide Zubera; me hand 0
+# All counters go, and only five make a turn.
+Sage of Hours; me field Sage of Hours; me hand Giant Growth; do Giant Growth > Sage of Hours; Sage of Hours counters P1P1 1; do Sage of Hours:; Sage of Hours counters P1P1 0; to foe main
+# All damage for the rest of the turn.
+Saving Grace; me field Hill Giant; me hand Saving Grace + Flame Rift; do Saving Grace > Hill Giant; do Flame Rift; me life 20; Hill Giant damage 4; Hill Giant is 3/6
+# Its controller gets the Beast.
+Sawtusk Demolisher; me field Grizzly Bears; foe field Sol Ring; do Sawtusk Demolisher (mutate) > Grizzly Bears; foe field Sol Ring 0; foe tokens 1
+Scorched Ruins; poor; me field Forest; do Scorched Ruins; me grave Scorched Ruins
+# It isn't a draw.
+Scroll Rack; me field Scroll Rack + Underworld Dreams; me hand Shock + Forest; me lib Hill Giant + Grizzly Bears; do Scroll Rack: ~ Shock ~ Forest; me hand 2; me hand Hill Giant; me hand Grizzly Bears
+# 5 or less life, and it isn't optional.
+Second Chance; me field Second Chance; to foe main; to main; me field Second Chance
+Second Chance; me field Second Chance; me hand Flame Rift*4; foe hand Chaplain's Blessing; do Flame Rift; do Flame Rift; do Flame Rift; me life 8; to foe main; rich; foe do Chaplain's Blessing; to main; me field Second Chance; rich; do Flame Rift; me life 4; to foe main; to main; me grave Second Chance
+# The life gained in the turn.
+Shanna, Purifying Blade; me field Shanna, Purifying Blade; me hand Chaplain's Blessing; do Chaplain's Blessing; rich; to end ~ 2; me hand 2
+# Only an untapped creature, once a turn.
+Sharae of Numbing Depths; foe field Hill Giant; do Sharae of Numbing Depths; Hill Giant tapped; me hand 1
+Solitary Sanctuary; me field Grizzly Bears; foe field Hill Giant; do Solitary Sanctuary; Hill Giant tapped; Grizzly Bears counters P1P1 1
+# A Food and no creature.
+Shelob, Child of Ungoliant; me field Shelob, Child of Ungoliant; foe field Hill Giant; clash; me field Hill Giant; Hill Giant lacks Deathtouch; me tokens 1; foe field Hill Giant 0
+# The bonus stays.
+Siege Striker; me field Siege Striker + Wall of Omens*2; attack ~ Wall ~ Wall; foe life 14; Wall of Omens tapped
+# An edict does nothing.
+Sigarda, Host of Herons; me field Sigarda, Host of Herons; foe hand Diabolic Edict; to foe main; rich; foe do Diabolic Edict > Ann; me field Sigarda, Host of Herons
+# Only the Aura is a target.
+Simic Guildmage; me field Simic Guildmage + Hill Giant; me hand Holy Strength; do Holy Strength > Hill Giant; do Simic Guildmage: {1}{U} > Holy Strength ~ Simic Guildmage; Simic Guildmage is 3/4; Hill Giant is 3/3
+Simic Guildmage; me field Simic Guildmage + Hill Giant; me hand Battlegrowth; do Battlegrowth > Hill Giant; do Simic Guildmage: {1}{G} > Hill Giant > Simic Guildmage; Simic Guildmage is 3/3
+Sindbad; me field Sindbad; me lib Shock; do Sindbad:; me grave Shock
+Sindbad; me field Sindbad; me lib Forest; do Sindbad:; me hand Forest
+# One card for each creature.
+Skullmulcher; me field Ornithopter*2; do Skullmulcher ~ Ornithopter ~ Ornithopter; Skullmulcher is 5/5; me hand 2
+# The Aura must be able to enchant it.
+Sovereigns of Lost Alara; me field Sovereigns of Lost Alara; me lib Holy Strength; attack ~ Yes ~ Holy Strength; foe life 14
