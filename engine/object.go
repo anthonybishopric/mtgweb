@@ -78,6 +78,14 @@ func (g *Game) asTheyWere(rc *rctx, rs []Ref) []Ref {
 	return rs
 }
 
+// asPermanent is the permanent that a card was, if r is the card that it became when it left.
+func (g *Game) asPermanent(r Ref) Ref {
+	if c := &g.S.Cards[r.I]; c.Last != nil && g.same(r) && c.Zone != Battlefield {
+		r.Z = c.Last.Z
+	}
+	return r
+}
+
 // returned reports whether a target was put onto the battlefield by an earlier
 // part of what is resolving, which can go on about it.
 func (g *Game) returned(rc *rctx, r Ref) bool {

@@ -419,7 +419,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "countersReceivedThisTurn_GE1_P1P1_You":
 		return func(g *Game, id int, rc *rctx) bool {
 			return g.past("CounterAddedOnce", func(e *Event) bool {
-				return e.Text == "P1P1" && e.Card.I == id && e.Card.Z == g.S.Cards[id].Z && *e.Source == PlayerRef(rc.you)
+				return e.Text == "P1P1" && *e.Card == g.ref(id) && *e.Source == PlayerRef(rc.you)
 			}) > 0
 		}
 	case "CanEnchantEquippedBy": // what the source is attached to; for equipment, whether it could be on it
@@ -642,7 +642,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return func(g *Game, id int, rc *rctx) bool {
 			at := g.ref(id)
 			if rc.last && g.S.Cards[id].Last != nil {
-				at.Z--
+				at = at.before()
 			}
 			return slices.ContainsFunc(g.S.Field, func(x int) bool {
 				c := &g.S.Cards[x]

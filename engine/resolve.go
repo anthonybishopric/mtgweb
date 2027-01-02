@@ -556,10 +556,9 @@ func (g *Game) laterItem(rc *rctx, a *Ability) Item {
 	if d, ok := a.P["RememberObjects"]; ok {
 		if it.Own = slices.Clone(g.defined(rc, d)); d == "TriggeredCardLKICopy" {
 			it.Own = g.asTheyWere(rc, it.Own)
-		}
-		if d == "Targeted" { // "return target card to the battlefield. When you do, it fights …"
-			for i, r := range it.Own {
-				it.Own[i] = g.became(r, Battlefield)
+		} else if !strings.Contains(d, "LKI") {
+			for i, r := range it.Own { // "return target card to the battlefield. When you do, it fights …"
+				it.Own[i] = g.followed(rc, r)
 			}
 		}
 	}

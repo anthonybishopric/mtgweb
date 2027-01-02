@@ -247,12 +247,9 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 			return nil
 		}
 		return func(g *Game, rc *rctx, r Ref) int {
-			z := r.Z
-			if c := &g.S.Cards[r.I]; c.Last != nil && g.same(r) && c.Zone != Battlefield {
-				z = c.Last.Z
-			}
+			r = g.asPermanent(r)
 			return g.pastSum("DamageDone", func(e *Event) bool {
-				return e.Target.K == "c" && e.Target.I == r.I && e.Target.Z == z && e.Source != nil && g.refFits(f, e.Source, rc)
+				return *e.Target == r && e.Source != nil && g.refFits(f, e.Source, rc)
 			})
 		}
 	}
@@ -303,11 +300,8 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		})
 	case "TotalDamageReceivedThisTurn":
 		return func(g *Game, _ *rctx, r Ref) int {
-			z := r.Z
-			if c := &g.S.Cards[r.I]; c.Last != nil && g.same(r) && c.Zone != Battlefield {
-				z = c.Last.Z
-			}
-			return g.pastSum("DamageDone", func(e *Event) bool { return e.Target.K == "c" && e.Target.I == r.I && e.Target.Z == z })
+			r = g.asPermanent(r)
+			return g.pastSum("DamageDone", func(e *Event) bool { return *e.Target == r })
 		}
 	case "CommanderCastFromCommandZone":
 		return func(g *Game, _ *rctx, r Ref) int { return g.led(g.asCard(r)) }
