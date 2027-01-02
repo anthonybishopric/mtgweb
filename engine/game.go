@@ -733,7 +733,9 @@ func (g *Game) beginPhase() {
 		}
 		until := map[Phase]string{Upkeep: "nextup", End: "nextstep"}[s.Phase]
 		if until != "" {
-			g.endEffects(func(e *Effect) bool { return e.Until == until && e.By == s.Active })
+			g.endEffects(func(e *Effect) bool {
+				return e.Until == until && e.By == s.Active || e.Until == "anystep" && until == "nextstep"
+			})
 			s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == until && l.Item.Ctrl == s.Active })
 		}
 		if s.Phase == Upkeep || s.Phase == End { // there may be more than one
@@ -1577,7 +1579,7 @@ func (g *Game) targetableX(p, id int, a *Ability, c Cost, need string) bool {
 		sp.a = a
 	}
 	for x := range 30 {
-		if !g.canPay(p, id, g.adjust(p, id, sp.d, sp.a, c.withX(x), nil), sp) {
+		if y := g.adjust(p, id, sp.d, sp.a, c.withX(x), nil); !g.canPay(p, id, y, sp) && !(sp.a == nil && g.payableGiving(p, id, sp.d, y, sp)) {
 			break
 		}
 		rc := &rctx{src: g.ref(id), you: p, def: a.Def, it: &Item{Src: g.ref(id), Ctrl: p, X: x}}
@@ -2008,6 +2010,9 @@ func (g *Game) buildParts(it *Item, a *Ability, cancel bool) {
 		who := it.Ctrl
 		for _, r := range g.single(rc, g.defined(rc, a.P["TargetingPlayer"]), "Which player chooses the target?") {
 			who = r.I
+		}
+		if a.P.is("TargetingPlayerControls") {
+			cand = slices.DeleteFunc(cand, func(r Ref) bool { return r.K != "c" || g.S.Cards[r.I].Ctrl != who })
 		}
 		if a.P.is("TargetUnique") {
 			for _, q := range it.Parts[:len(it.Parts)-1] {

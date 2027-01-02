@@ -8,7 +8,7 @@ import (
 // Effects about spells and abilities on the stack.
 
 func init() {
-	api("CopySpellAbility", "CantCopy DefinedTarget:who CopyForEachCanTarget:valid RememberCopies NonLegendary SetColor:colors SetLoyalty:Casualty RememberNewCard TargetType:sa MayChooseTarget Amount:num Controller:who Optional:optional", (*Game).copySpellAbility)
+	api("CopySpellAbility", "ChooseOnlyOne AddTypes:text SetPower,SetToughness:num CantCopy DefinedTarget:who CopyForEachCanTarget:valid RememberCopies NonLegendary SetColor:colors SetLoyalty:Casualty RememberNewCard TargetType:sa MayChooseTarget Amount:num Controller:who Optional:optional", (*Game).copySpellAbility)
 	api("ControlSpell", "Mode:Gain|Exchange NewController:who Remember", func(g *Game, rc *rctx, a *Ability) {
 		p := rc.you
 		for _, r := range g.defined(rc, a.P["NewController"]) {
@@ -99,6 +99,12 @@ func (g *Game) copySpellAbility(rc *rctx, a *Ability) {
 		}
 		for _, p := range g.defined(rc, a.P.or("Controller", "You")) {
 			if f, ok := a.P["CopyForEachCanTarget"]; ok {
+				if a.P.is("ChooseOnlyOne") {
+					for _, id := range g.chooseCards(p.I, g.matching(rc, f, Battlefield), 1, 1, "target", g.name(rc.src.I)+": choose what the copy targets", false) {
+						g.copyAt(*it, p.I, func(x Ref) bool { return x == g.ref(id) })
+					}
+					continue
+				}
 				had := len(g.S.Stack)
 				g.copyAround(rc, *it, p.I, f)
 				if k := len(g.S.Stack) - had; k > 0 {
@@ -132,6 +138,16 @@ func (g *Game) copySpellAbility(rc *rctx, a *Ability) {
 				}
 				if v, ok := a.P["SetColor"]; ok && len(g.S.Stack) > had {
 					g.addEffect(Effect{Ref: g.S.Stack[len(g.S.Stack)-1].Src, Paint: true, Color: parseColors(v), Copy: true, Until: "perm"}, rc, a.cloneWith("Duration", "Permanent"))
+				}
+				if (a.P.has("AddTypes") || a.P.has("SetPower")) && len(g.S.Stack) > had {
+					r := g.S.Stack[len(g.S.Stack)-1].Src
+					for _, r := range []Ref{r, r.next()} { // the spell, and the token that it becomes
+						e := Effect{Ref: r, Types: strings.Fields(a.P["AddTypes"]), Copy: true, Until: "perm"}
+						if a.P.has("SetPower") {
+							e.Set, e.P, e.T = true, g.amount(rc, a.P["SetPower"]), g.amount(rc, a.P["SetToughness"])
+						}
+						g.addEffect(e, rc, a.cloneWith("Duration", "Permanent"))
+					}
 				}
 				if a.P.is("NonLegendary") && len(g.S.Stack) > had {
 					r := g.S.Stack[len(g.S.Stack)-1].Src

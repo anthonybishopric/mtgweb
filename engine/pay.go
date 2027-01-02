@@ -45,6 +45,7 @@ var restrictions = map[string]func(g *Game, sp *spend, p int) bool{
 	"Static.MorphUp": func(_ *Game, sp *spend, _ int) bool {
 		return sp.a != nil && strings.HasSuffix(sp.a.P["FaceUp"], "orph")
 	},
+	"nonSpell":        func(_ *Game, sp *spend, _ int) bool { return sp.a != nil },
 	"OnlySecondSpell": func(g *Game, sp *spend, p int) bool { return sp.a == nil && g.S.Players[p].Spells == 1 },
 }
 
@@ -462,6 +463,9 @@ func (g *Game) standIns(p int, sp *spend, have []manaSource) (out []manaSource) 
 		if _, ok := g.kwArg(sp.id, sp.d, "Delve"); ok {
 			add(g.S.Players[p].Grave, "exile", -1, func(int) uint8 { return 0 })
 		}
+	}
+	if sp.a != nil && sp.a.P.is("TapCreaturesForMana") {
+		add(g.matching(rc, "Creature.YouCtrl", Battlefield), "tap", 3, func(int) uint8 { return 0 })
 	}
 	if water {
 		add(g.matching(rc, "Artifact.YouCtrl,Creature.YouCtrl", Battlefield), "tap", 3, func(int) uint8 { return 0 })
@@ -1260,6 +1264,10 @@ func init() {
 		"AddCounter":         {kind: "counter"},
 		"Draw":               {kind: "num"},
 		"Mill":               {kind: "num"},
+		"AddCounterYou":      {kind: "num"},
+		"ExileSameGrave":     {"cards", []Zone{Graveyard}, "Exile", exile},
+		"RevealChosen":       {kind: "none"},
+		"FlipCoin":           {kind: "num"},
 		"GainLife":           {kind: "num"},
 		"DamageYou":          {kind: "num"},
 		"AddMana":            {kind: "num"},
@@ -1319,7 +1327,7 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 		}
 		return
 	}
-	fl := getFilter(costFilter.Replace(totalPower.ReplaceAllString(part.Filter, "")))
+	fl := getFilter(costFilter.Replace(totals.ReplaceAllString(part.Filter, "")))
 	rc := g.payer(p, src)
 	for _, z := range k.zone {
 		for _, id := range g.zoneCards(z) {
@@ -1331,6 +1339,13 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 			switch part.Kind {
 			case "ExileAnyGrave", "ExiledMoveToGrave":
 				mine = true
+			case "ExileSameGrave": // where there are enough of them
+				n, _ := strconv.Atoi(part.N)
+				k := 0
+				for _, x := range g.S.Players[c.Owner].Grave {
+					k += ternary(fl.card(g, x, rc), 1, 0)
+				}
+				mine = k >= n
 			case "Sac":
 				mine = mine && !g.unsac(id, true)
 			case "tapXType", "Crew":
@@ -1346,15 +1361,48 @@ func (g *Game) costCandidates(p, src int, part CostPart, tapping bool) (out []in
 	return
 }
 
-var totalPower = regexp.MustCompile(`\+withTotalPowerGE(\d+)`)
+var totals = regexp.MustCompile(`\+with(TotalPower|TotalCMC|Types|TotalManaSymbols_(White|Blue|Black|Red|Green)_)GE(\d+)`)
 
-// power is how much power the cards that pay for a part need to have together.
-func (p CostPart) power() int {
-	if m := totalPower.FindStringSubmatch(p.Filter); m != nil {
-		n, _ := strconv.Atoi(m[1])
-		return n
+// total is how much the cards that pay for a part need to have together, and how
+// much some cards do have: their power, their mana value, or how many card types or
+// symbols of a color there are among them.
+func (p CostPart) total(g *Game, ids []int) (sum, need int) {
+	m := totals.FindStringSubmatch(p.Filter)
+	if m == nil {
+		return 0, 0
 	}
-	return 0
+	need, _ = strconv.Atoi(m[3])
+	if g == nil {
+		return 0, need
+	}
+	for _, id := range ids {
+		switch {
+		case m[1] == "TotalPower":
+			sum += max(0, g.Chars(id).P)
+		case m[1] == "TotalCMC":
+			sum += g.CMC(id)
+		case m[2] != "":
+			hue := parseColors(strings.ToLower(m[2]))
+			for _, x := range g.def(id).Cost.Pips {
+				if x&hue != 0 {
+					sum++
+				}
+			}
+		}
+	}
+	if m[1] == "Types" {
+		for _, t := range cardTypes {
+			if slices.ContainsFunc(ids, func(id int) bool { return g.Chars(id).Is(t) }) {
+				sum++
+			}
+		}
+	}
+	return
+}
+
+func (p CostPart) totals() bool {
+	_, need := p.total(nil, nil)
+	return need > 0
 }
 
 // payer is who pays a cost and for what: when something that is resolving asks
@@ -1483,12 +1531,8 @@ func (g *Game) canPayParts(p, src int, c Cost) bool {
 		c.Parts = any
 	}
 	for _, part := range c.Parts {
-		if need := part.power(); need > 0 {
-			sum := 0
-			for _, id := range g.costCandidates(p, src, part, c.Tap) {
-				sum += max(0, g.Chars(id).P)
-			}
-			if sum < need {
+		if part.totals() {
+			if sum, need := part.total(g, g.costCandidates(p, src, part, c.Tap)); sum < need {
 				return false
 			}
 		}
@@ -1664,7 +1708,7 @@ func (g *Game) drawers(rc *rctx, who string) []Ref {
 // tapping them for themselves is another part of the cost, if it can be paid so.
 func (g *Game) sparing(p, src int, c Cost, m ManaCost, srcs []manaSource) []manaSource {
 	for _, part := range c.Parts {
-		if part.Kind != "tapXType" || part.N == "Any" || part.power() > 0 || m.CMC() == 0 {
+		if part.Kind != "tapXType" || part.N == "Any" || part.totals() || m.CMC() == 0 {
 			continue
 		}
 		need := g.amount(g.payer(p, src), part.N)
@@ -1807,6 +1851,12 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 			}
 		case "GainLife":
 			g.gainLife(g.pickFoe(p, "Who gains the life?", g.ref(src)), n)
+		case "AddCounterYou":
+			g.playerCounters(p, part.Filter, n)
+		case "FlipCoin":
+			for range n {
+				g.flip(rc)
+			}
 		case "DamageYou":
 			g.damage(g.ref(src), PlayerRef(p), n, false)
 		case "AddMana":
@@ -1823,10 +1873,11 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 		case "CollectEvidence":
 			tally(n, "exile cards with total mana value "+strconv.Itoa(n), pl.Grave, g.CMC, func(id int) { g.put(id, Exile, false) })
 			g.trigger(Event{Mode: "CollectEvidence", Player: p})
-		case "Waterbend":
+		case "Waterbend", "RevealChosen":
 		case "Blight":
 			for _, id := range pick("counter", fmt.Sprintf("put %d -1/-1 counters on a creature you control", n), 1, 1, true, g.matching(rc, "Creature.YouCtrl", Battlefield)) {
 				g.addCounters(id, "M1M1", n)
+				paid = append(paid, g.ref(id))
 			}
 		case "ChooseCreatureType":
 			opts := g.creatureTypes(p)
@@ -1897,16 +1948,18 @@ func (g *Game) payAll(p, src int, c Cost, cancel bool, sp *spend) (paid []Ref, r
 				}
 				id := one(cand)
 				cand = []int{id, one(g.kin(id, cand, part.Filter == "SameColor"))}
+			} else if part.Kind == "ExileSameGrave" {
+				all := cand
+				for cand = nil; len(cand) < n; {
+					id := pick("exile", fmt.Sprintf("exile from one graveyard (%d of %d)", len(cand)+1, n), 1, 1, true, all)[0]
+					cand = append(cand, id)
+					all = slices.DeleteFunc(slices.Clone(all), func(x int) bool { return x == id || g.S.Cards[x].Owner != g.S.Cards[id].Owner })
+				}
 			} else if len(cand) > lo {
 				cand = pick(strings.ToLower(k.verb), fmt.Sprintf("%s %s", strings.ToLower(k.verb), ternary(lo < n, "any number", strconv.Itoa(n))), lo, n, part.Kind != "Reveal" && part.Kind != "Behold", cand)
 			}
-			if need := part.power(); need > 0 {
-				for _, id := range cand {
-					need -= g.Chars(id).P
-				}
-				if need > 0 {
-					panic(undo{ErrIllegal})
-				}
+			if sum, need := part.total(g, cand); sum < need {
+				panic(undo{ErrIllegal})
 			}
 			for _, r := range g.refs(cand) {
 				paid = append(paid, r)

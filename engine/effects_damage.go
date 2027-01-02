@@ -233,6 +233,7 @@ func (g *Game) fight(rc *rctx, a *Ability) {
 	}
 	g.damage(in[1], in[0], q, false)
 	for i := range 2 {
+		g.S.Cards[in[i].I].Did |= Fought
 		g.trigger(Event{Mode: "Fight", Card: &in[i], Target: &in[1-i], Player: g.ctrlLast(in[i])})
 	}
 	g.trigger(Event{Mode: "FightOnce", Cards: slices.Clone(in[:2]), Player: rc.you})

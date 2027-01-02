@@ -878,6 +878,9 @@ func (g *Game) changeAbilities(x *change) {
 	}
 	if e := x.e; e != nil {
 		c := g.alter(e.Ref.I)
+		if e.Forget != "" {
+			c.Text = slices.DeleteFunc(slices.Clone(c.Text), func(t string) bool { return strings.HasPrefix(t, e.Forget) })
+		}
 		apply(c, e.Lose, e.LoseKW, e.NeverKW, e.KW, e.Text, e.Grants)
 		if e.NoTrig != "" {
 			c.Lost = e.NoTrig
@@ -1125,7 +1128,7 @@ func (db *DB) knowsKeyword(k string) bool {
 	return len(d.problem) == 0 && len(db.Validate(d)) == 0
 }
 
-func union(a, b []string) []string {
+func union[T comparable](a, b []T) []T {
 	out := slices.Clone(a)
 	for _, x := range b {
 		if !slices.Contains(out, x) {

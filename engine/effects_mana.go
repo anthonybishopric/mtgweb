@@ -8,6 +8,11 @@ import (
 // Effects about mana.
 
 func init() {
+	api("DrainMana", "", func(g *Game, rc *rctx, a *Ability) {
+		for _, p := range g.players(rc, a, "You") {
+			g.S.Players[p].Pool, g.S.Players[p].Held = [6]int{}, nil
+		}
+	})
 	api("Mana", "Produced:produced Amount,Each:num Chooser:who RestrictValid:restrict AddsNoCounter:text CombatMana PersistentMana TriggersWhenSpent:trigs AddsCounters:plus AddsKeywords:kw AddsKeywordsValid:restrict AddsKeywordsUntil:UntilEOT", func(g *Game, rc *rctx, a *Ability) {
 		// Only spells such as Dark Ritual and triggers come here; permanents' mana
 		// abilities are used by the payer without the stack.

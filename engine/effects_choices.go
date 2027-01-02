@@ -17,7 +17,7 @@ func init() {
 	// The planar die is for games with planes, which these are not.
 	api("RollPlanarDice", "", func(*Game, *rctx, *Ability) {})
 	api("ChooseCard", "Choices:valid ChoiceZone:zone Amount,MinAmount:num Mandatory ChoiceTitle,ChoiceDesc:text RememberChosen ImprintChosen AtRandom DefinedCards:who Optional:optional Reveal ControlledByPlayer:Chooser|Left|Remembered StartingWith:You|Opponent ChoiceTitleAppend:text WithTotalPower:num EachDifferentPower ChooseEach:text Secretly ForgetChosen ForgetOtherRemembered WithDifferentPowers", (*Game).chooseCard)
-	api("ChoosePlayer", "Choices:valid ChoiceTitle:text Random RememberChosen ChooseSubAbility,CantChooseSubAbility:sub", func(g *Game, rc *rctx, a *Ability) {
+	api("ChoosePlayer", "Secretly Choices:valid ChoiceTitle:text Random RememberChosen ChooseSubAbility,CantChooseSubAbility:sub", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			var can []Ref
 			for _, x := range append(g.S.Foes(p), p) {
@@ -46,7 +46,7 @@ func init() {
 			}
 		}
 	})
-	api("ChooseColor", "Exclude:colors OrColors Random", func(g *Game, rc *rctx, a *Ability) {
+	api("ChooseColor", "Exclude:colors TwoColors,OrColors Random", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			left := AnyColor &^ parseColors(a.P["Exclude"])
 			if a.P.is("Random") {
@@ -59,6 +59,9 @@ func init() {
 				continue
 			}
 			c := g.chooseColor(p, rc.src, left)
+			if a.P.is("TwoColors") {
+				c |= g.chooseColor(p, rc.src, AnyColor&^c)
+			}
 			for a.P.is("OrColors") && c != AnyColor && g.yes(p, "may", g.name(rc.src.I)+": choose another color?", rc.src, false) {
 				c |= g.chooseColor(p, rc.src, AnyColor&^c)
 			}
@@ -92,10 +95,10 @@ func init() {
 		g.memo(rc, func([]Ref) []Ref { return nil })
 	})
 	api("FlipACoin", "WinSubAbility,LoseSubAbility:sub HeadsSubAbility,TailsSubAbility:sub NoCall Amount:num RememberNumber:Wins", (*Game).flipCoin)
-	api("FlipCoin", "Flipper:who RememberResult FlipUntilYouLose WinSubAbility,LoseSubAbility:sub HeadsSubAbility,TailsSubAbility:sub NoCall Amount:num RememberNumber:Wins", (*Game).flipCoin)
-	api("RollDice", "Sides,Amount:num ResultSubAbilities:ranges ResultSVar,ChosenSVar,OtherSVar:text Modifier:num MaxRollsResults,EvenOddResults,RememberHighestPlayer", (*Game).rollDice)
+	api("FlipCoin", "ForEachPlayer:who Flipper:who RememberResult FlipUntilYouLose WinSubAbility,LoseSubAbility:sub HeadsSubAbility,TailsSubAbility:sub NoCall Amount:num RememberNumber:Wins", (*Game).flipCoin)
+	api("RollDice", "SubsForEach,NoteDoubles Sides,Amount:num ResultSubAbilities:ranges ResultSVar,ChosenSVar,OtherSVar:text Modifier:num MaxRollsResults,EvenOddResults,RememberHighestPlayer", (*Game).rollDice)
 	api("Vote", "Choices:subs VotePlayer:Player|Other StoreVoteNum VoteTiedAbility,VoteSubAbility:sub RememberVotedObjects EachVote Secretly VoteCard:valid Zone:zone UpTo", (*Game).vote)
-	api("NameCard", "ValidCards:valid ChooseFromList,SelectPrompt:text AtRandom", (*Game).doNameCard)
+	api("NameCard", "ExcludeChosen ValidCards:valid ChooseFromList,SelectPrompt:text AtRandom", (*Game).doNameCard)
 	api("ChooseDirection", "", func(g *Game, rc *rctx, a *Ability) {
 		g.setVar(rc.src, "direction", g.chooseN(rc.you, "direction", g.name(rc.src.I)+": choose a direction", rc.src, []string{"Left", "Right"}))
 	})
@@ -369,6 +372,12 @@ func (g *Game) doNameCard(rc *rctx, a *Ability) {
 	}
 	for _, p := range g.players(rc, a, "You") {
 		opts := names(a.P["ChooseFromList"])
+		if a.P.is("ExcludeChosen") {
+			if opts = slices.DeleteFunc(slices.Clone(opts), func(n string) bool { return g.notes(rc.src).Vars["named:"+n] > 0 }); len(opts) == 0 {
+				g.note(rc.src).Name = ""
+				continue
+			}
+		}
 		name := ""
 		if len(opts) == 0 {
 			name = g.nameCard(p, a.P.or("ValidCards", "Card"), rc)
@@ -381,11 +390,22 @@ func (g *Game) doNameCard(rc *rctx, a *Ability) {
 				name = was + "\n" + name
 			}
 			g.note(rc.src).Name = name
+			if a.P.is("ExcludeChosen") {
+				g.setVar(rc.src, "named:"+name, 1)
+			}
 		}
 	}
 }
 
 func (g *Game) flipCoin(rc *rctx, a *Ability) {
+	if v, ok := a.P["ForEachPlayer"]; ok {
+		for _, r := range g.defined(rc, v) {
+			g.memo(rc, func([]Ref) []Ref { return []Ref{r} })
+			g.flipCoin(rc, a.cloneWith("ForEachPlayer", ""))
+		}
+		g.memo(rc, func([]Ref) []Ref { return nil })
+		return
+	}
 	if v, ok := a.P["Flipper"]; ok { // somebody else does, whose abilities about that count
 		for _, r := range g.defined(rc, v) {
 			if x := *rc; r.K == "p" {
@@ -441,6 +461,14 @@ func (g *Game) flipCoin(rc *rctx, a *Ability) {
 }
 
 // flip flips one coin.
+// itemID is what is resolving, by which several things it does together are known.
+func itemID(rc *rctx) int {
+	if rc.it == nil {
+		return 0
+	}
+	return rc.it.ID
+}
+
 func (g *Game) flip(rc *rctx) bool {
 	win := g.S.rand(2) == 0
 	g.eachStatic("FlipCoinDoubler", func(l *live) { // the better one of two counts
@@ -448,8 +476,13 @@ func (g *Game) flip(rc *rctx) bool {
 			win = g.S.rand(2) == 0 || win
 		}
 	})
+	g.eachStatic("FlipCoinMod", func(l *live) {
+		if g.about(l, "ValidPlayer", PlayerRef(rc.you)) && g.past("FlippedCoin", func(e *Event) bool { return e.Player == rc.you && (rc.it == nil || e.Item != rc.it.ID) }) == 0 {
+			win = l.P.is("Result")
+		}
+	})
 	g.event(Event{Mode: "Coin", Player: rc.you, N: ternary(win, 1, 0), Text: ternary(win, "won", "lost")})
-	g.trigger(Event{Mode: "FlippedCoin", Player: rc.you, Text: ternary(win, "Win", "Lose")})
+	g.trigger(Event{Mode: "FlippedCoin", Player: rc.you, Item: itemID(rc), Text: ternary(win, "Win", "Lose")})
 	return win
 }
 
@@ -537,7 +570,10 @@ func (g *Game) rollDice(rc *rctx, a *Ability) {
 			sum += r
 			even += ternary(r%2 == 0, 1, 0)
 			top += ternary(r == sides, 1, 0)
-			g.fire(Event{Mode: "RolledDie", Player: p, N: r, Item: sides})
+			g.fire(Event{Mode: "RolledDie", Player: p, N: r, Item: sides, Text: strconv.Itoa(r - mod)})
+		}
+		if a.P.is("NoteDoubles") {
+			g.setVar(rc.src, "Doubles", ternary(len(rolls) > 1 && slices.Min(rolls) == slices.Max(rolls), 1, 0))
 		}
 		g.trigger(Event{Mode: "RolledDieOnce", Player: p, N: sum, Item: sides})
 		if v := a.P["ChosenSVar"]; v != "" && len(rolls) == 2 {

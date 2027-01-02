@@ -363,7 +363,7 @@ func (f *Filter) compileProp(p string) (func(*Game, int, *rctx) bool, error) {
 			t := g.notes(rc.src).Type
 			return t != "" && g.look(id, rc).Is(t)
 		}, nil
-	case "ChosenColor":
+	case "ChosenColor", "AnyChosenColor":
 		return func(g *Game, id int, rc *rctx) bool { return g.look(id, rc).Colors&g.hue(rc) != 0 }, nil
 	case "NamedCard":
 		return func(g *Game, id int, rc *rctx) bool {

@@ -548,6 +548,30 @@ func (g *Game) castBefore(p int, l *live) bool {
 	})
 }
 
+// aimsAt is how many different targets a spell or ability has, or before they are chosen the
+// most it could have, or the fewest.
+func (g *Game) aimsAt(p, id int, d *CardDef, a *Ability, it *Item, ts []Ref, most bool) (n int) {
+	if it != nil && len(it.Parts) > 0 {
+		for i, r := range ts {
+			if !slices.Contains(ts[:i], r) {
+				n++
+			}
+		}
+		return
+	}
+	if a == nil {
+		a = d.Spell
+	}
+	for ; a != nil; a = a.Sub {
+		if !a.P.has("ValidTgts") {
+			continue
+		}
+		rc := &rctx{src: g.ref(id), you: p, def: a.Def, it: it}
+		n += min(len(g.legalTargets(rc, a)), g.amount(rc, ternary(most, a.P.or("TargetMax", "1"), a.P.or("TargetMin", "1"))))
+	}
+	return
+}
+
 // guess stands for a spell that is not on the stack yet, with X and what is paid for it.
 func guess(src Ref, p, x int, how string, opts ...string) *Item {
 	return &Item{Kind: "spell", Src: src, Ctrl: p, X: x, Cast: &Cast{By: p, How: how, Opts: opts}}
@@ -682,7 +706,9 @@ func (g *Game) adjust(p, id int, d *CardDef, a *Ability, c Cost, it *Item) Cost 
 			if perCard(v) {
 				rc.def, rc.src, rc.host = g.rcDef(&l.rc), g.ref(id), refp(l.rc.src)
 			}
-			if !lower || v != "Undaunted" {
+			if g.rcDef(&l.rc).SVars[v] == "TargetedObjectsDistinct$Amount" {
+				n = g.aimsAt(p, id, d, a, it, ts, lower)
+			} else if !lower || v != "Undaunted" {
 				n = g.amount(&rc, v)
 			}
 			if m, ok := l.P["MinMana"]; ok {
@@ -817,6 +843,76 @@ func (m ManaCost) less(w ManaCost) ManaCost {
 	return m
 }
 
+// given is an additional cost of any number of cards, each of which makes the spell
+// cost less: "you may exile any number of white cards from your hand".
+type given struct {
+	what  string
+	tap   bool // creatures are tapped for it
+	worth int
+}
+
+var giving = regexp.MustCompile(`Mode\$ RaiseCost \| ValidCard\$ Card\.Self \| Type\$ Spell \| Cost\$ (ExileFromHand|tapXType)<\w+/([^/>]+)`)
+
+func (d *CardDef) parseGiven(l *lines) {
+	for i, a := range l.abil {
+		if !strings.Contains(a, "Announce$ Exiled") && !strings.Contains(a, "Announce$ Tapped") {
+			continue
+		}
+		for j, x := range l.stat {
+			if m := giving.FindStringSubmatch(x); m != nil && j+1 < len(l.stat) && strings.Contains(l.stat[j+1], "Mode$ ReduceCost | ValidCard$ Card.Self") {
+				d.Gives = &given{m[2], m[1] == "tapXType", ternary(m[1] == "tapXType", 1, 2)}
+				l.abil = slices.Clone(l.abil)
+				l.abil[i] = strings.NewReplacer("Announce$ Exiled | ", "", "Announce$ Tapped | ", "").Replace(a)
+				l.stat = slices.Delete(slices.Clone(l.stat), j, j+2)
+				return
+			}
+		}
+	}
+}
+
+// givables are the cards that could be given for a spell, those that make mana last.
+func (g *Game) givables(p, id int, d *CardDef, sp *spend) (out []int) {
+	t := d.Gives
+	if t == nil {
+		return
+	}
+	rc := &rctx{src: g.ref(id), you: p}
+	if !t.tap {
+		return slices.DeleteFunc(g.matching(rc, t.what+ternary(strings.Contains(t.what, "."), "+", ".")+"YouOwn", Hand), func(x int) bool { return x == id })
+	}
+	var late []int
+	srcs := g.manaSources(p, -1, sp)
+	for _, x := range g.matching(rc, t.what+".YouCtrl+untapped", Battlefield) {
+		if slices.ContainsFunc(srcs, func(s manaSource) bool { return s.card == x }) {
+			late = append(late, x)
+		} else {
+			out = append(out, x)
+		}
+	}
+	return append(out, late...)
+}
+
+// payableGiving is canPay for a spell that cards can be given for.
+func (g *Game) payableGiving(p, id int, d *CardDef, c Cost, sp *spend) bool {
+	if g.canPay(p, id, c, sp) {
+		return true
+	}
+	ids := g.givables(p, id, d, sp)
+	for i, x := range ids {
+		if d.Gives.tap {
+			defer func(was bool) { g.S.Cards[x].Tapped = was; g.touch() }(g.S.Cards[x].Tapped)
+			g.S.Cards[x].Tapped = true
+			g.touch()
+		}
+		y := c
+		y.Mana = c.Mana.less(ManaCost{Generic: d.Gives.worth * (i + 1)})
+		if g.canPay(p, id, y, sp) {
+			return true
+		}
+	}
+	return false
+}
+
 // helpers are the permanents that Emerge or Offering can sacrifice, or that
 // Harmonize can tap, to make a spell cheaper, and worth is by how much.
 func (g *Game) helpers(p, id int, how string) (ids []int, worth func(id int) ManaCost) {
@@ -867,7 +963,7 @@ func (g *Game) fast(p, id int, w way) bool {
 		}
 	}
 	return g.anyStaticOn("CastWithFlash", p, id, d, func(l *live) bool {
-		return g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Caster", PlayerRef(p)) &&
+		return g.about(l, "ValidCard", g.ref(id)) && g.about(l, "Caster", PlayerRef(p)) && (!l.P.has("Phases") || g.inPhases(l.P["Phases"])) && !(l.P.is("FoesTurn") && g.S.Active == p) &&
 			(!l.P.has("ValidSA") || g.actOK(l.P["ValidSA"], act{id: id, d: d, kind: "Spell", by: p}, &l.rc))
 	})
 }
@@ -1023,7 +1119,7 @@ func (g *Game) castableWith(p, id int, w way, alt string, extra ...string) bool 
 		}
 		c.Mana = c.Mana.less(best)
 	}
-	if sp := (&spend{id: id, d: d, w: w}); !g.canPay(p, id, c, sp) && !g.cheaper(p, id, d, full, sp) || len(alts) > 0 && !slices.ContainsFunc(alts, func(a string) bool {
+	if sp := (&spend{id: id, d: d, w: w}); !g.payableGiving(p, id, d, c, sp) && !g.cheaper(p, id, d, full, sp) || len(alts) > 0 && !slices.ContainsFunc(alts, func(a string) bool {
 		x, err := d.costOf(a[2:])
 		return err == nil && g.canPay(p, id, c.plus(x), &spend{id: id, d: d, w: w})
 	}) {
@@ -1279,6 +1375,18 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 				g.sacrifice(x)
 			} else {
 				g.tap(x)
+			}
+		}
+	}
+	if ids := g.givables(p, id, d, sp); len(ids) > 0 {
+		verb := ternary(d.Gives.tap, "tap", "exile")
+		for _, x := range g.chooseFrom(Decision{Player: p, Why: "crew", Prompt: d.Name + ": " + verb + " any number of these to pay {" + strconv.Itoa(d.Gives.worth) + "} less for each",
+			Min: 0, Max: len(ids), Cancel: cancel, Harm: true, Source: &it.Src}, ids) {
+			cut.Generic += d.Gives.worth
+			if d.Gives.tap {
+				g.tap(x)
+			} else {
+				g.put(x, Exile, false)
 			}
 		}
 	}

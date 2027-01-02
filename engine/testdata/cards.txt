@@ -15113,3 +15113,116 @@ Raiding Party; me field Raiding Party + Orcish Artillery; foe field Plains*3 + S
 Sinister Reflections; me field Hill Giant; do > Hill Giant; me hand Hill Giant
 Ominous Traveler; do; me hand 1
 Invasion of Fiora; me hand Invasion of Fiora + Lightning Strike + Shock; do Invasion of Fiora ~ nonleg; do Lightning Strike > Invasion; do Shock > Invasion ~ Invasion; Invasion of Fiora is 3/6; to foe main; to main; me life 19; me hand 2
+March of Otherworldly Light; me hand March of Otherworldly Light + Savannah Lions*2 + Shock; me field Plains*2; foe field Craw Wurm + Hill Giant; do > Savannah Lions & Savannah Lions > 4 > Hill Giant; foe field Hill Giant 0; me hand 1; me exile Savannah Lions 2
+March of Otherworldly Light; me hand March of Otherworldly Light + Shock; poor; me field Plains*2; foe field Craw Wurm; cannot March
+March of Otherworldly Light; me hand March of Otherworldly Light; foe field Ornithopter; me field Plains; do > 0 > Ornithopter; foe field Ornithopter 0
+March of Reckless Joy; me lib Forest + Ornithopter + Craw Wurm; rich; do > 3; me exile Craw Wurm; do Forest; do Ornithopter; cannot Craw Wurm
+March of Wretched Sorrow; foe field Craw Wurm; do > 4 > Craw Wurm; foe field Craw Wurm 0; me life 24
+March of Swirling Mist; foe field Craw Wurm + Hill Giant; do > 2 > Craw Wurm & Hill Giant; foe field Craw Wurm 0; foe field Hill Giant 0
+Explosive Singularity; poor; me field Mountain*6 + Ornithopter*4; do > Ornithopter & Ornithopter & Ornithopter & Ornithopter > Bob; foe life 10; Ornithopter tapped
+Explosive Singularity; poor; me field Mountain*6 + Ornithopter*3; cannot Explosive
+Atreus, Impulsive Son; me field Atreus, Impulsive Son; rich; do Atreus; foe life 18
+Grub, Storied Matriarch; me grave Goblin Piker; do ~ Goblin Piker; me hand Goblin Piker; to foe main; to main ~ Yes; Grub, Storied Matriarch is 2/1
+Narset Transcendent; me field Narset Transcendent; me lib Forest + Shock; do Narset Transcendent:  ~ Yes; me hand Shock
+Narset Transcendent; me field Narset Transcendent; me hand Shock; do Narset Transcendent: [−2]; rich; do Shock > Bob; me exile Shock
+Arena; me field Arena + Craw Wurm; foe field Grizzly Bears + Hill Giant; do Arena: > Craw Wurm > Grizzly Bears; foe field Grizzly Bears 0; me field Craw Wurm; foe field Hill Giant
+Black Panther, Wakandan King; me field Black Panther, Wakandan King + Forest; me hand Grizzly Bears; do Grizzly Bears > Forest; Forest counters P1P1 1; do Black Panther > Forest > Grizzly Bears; Grizzly Bears is 3/3; me life 21; me hand 1
+Aven Courier; me field Aven Courier + Triskelion + Grizzly Bears; attack > Grizzly Bears
+Puca's Mischief; me field Puca's Mischief + Hill Giant; foe field Craw Wurm + Grizzly Bears; to foe main; to main ~ Hill Giant ~ Grizzly Bears ~ Yes; me field Grizzly Bears; foe field Hill Giant
+Puca's Mischief; me field Ornithopter + Puca's Mischief; foe field Craw Wurm + Memnite; to foe main; to main ~ Ornithopter ~ Memnite ~ Yes; me field Memnite; foe field Ornithopter
+Curse of Misfortunes; me hand Curse of Misfortunes; me lib Curse of Misfortunes + Curse of Thirst + Forest*2; do Curse of Misfortunes > Bob; to foe main; to main ~ Yes ~ Curse of Thirst; me field Curse of Thirst; to foe upkeep; foe life 18
+Karplusan Minotaur; me field Karplusan Minotaur; to foe main; to main
+Niv-Mizzet Reborn; me lib Lightning Helix + Terminate + Boros Charm + Forest + Shock*6; do ~ Lightning Helix ~ Terminate; me hand 2; me hand Terminate; me hand Lightning Helix
+Niko, Light of Hope; me hand Niko, Light of Hope; do; me tokens 2
+Scholar of the Lost Trove; me grave Divination + Ornithopter; do ~ Divination; me hand 2; me exile Divination
+Scholar of the Lost Trove; me grave Divination + Ornithopter; do ~ Ornithopter; me field Ornithopter; me exile Ornithopter 0
+Lost Isle Calling; me field Lost Isle Calling; me hand Opt; do Opt; Lost Isle Calling counters VERSE 1; rich; do Lost Isle Calling:; me hand 2
+Memories Returning; me lib Shock + Forest + Opt + Island + Divination; do ~ Shock ~ Forest ~ Opt ~ Island; me hand 3
+Power Sink; me hand Power Sink; foe field Forest*3; foe hand Grizzly Bears; to foe main; foe push Grizzly Bears; wait; rich; do Power Sink > 3 > Grizzly Bears; Forest tapped
+Jaya Ballard; me field Jaya Ballard; me hand Shock*2; do Discard up to ~ Shock; me hand 2; me grave Shock 2
+Aluren; me field Aluren; me hand Grizzly Bears + Craw Wurm; poor; do Grizzly Bears; cannot Craw Wurm
+Aluren; foe field Aluren; me hand Grizzly Bears; to foe main; wait; do Grizzly Bears; me field Grizzly Bears
+Boxing Ring; me field Boxing Ring; me hand Hill Giant; foe field Brigid, Hero of Kinsbaile + Craw Wurm; cannot Boxing Ring; do Hill Giant ~ Brigid; foe field Brigid, Hero of Kinsbaile 0; do Boxing Ring; me tokens 1
+Hinata, Dawn-Crowned; me field Hinata, Dawn-Crowned + Mountain; poor; me hand Lightning Strike; do Lightning Strike > Bob; foe life 17
+Hinata, Dawn-Crowned; foe field Hinata, Dawn-Crowned; me field Mountain; poor; me hand Shock; cannot Shock
+Winter, Cynical Opportunist; me field Winter, Cynical Opportunist; me grave Shock + Divination + Ornithopter + Grizzly Bears + Forest; to end ~ Shock ~ Divination ~ Ornithopter ~ Grizzly Bears; me field Ornithopter; me exile Shock
+Septic Rats; me field Septic Rats; attack; foe poison 2; to foe main; to main; attack; foe poison 5
+Thran Turbine; me field Thran Turbine; to foe main; to upkeep ~ Yes
+Nethergoyf; me field Nethergoyf; me grave Shock + Divination + Ornithopter; Nethergoyf is 4/5
+Nethergoyf; me grave Nethergoyf + Shock + Divination + Ornithopter + Grizzly Bears; rich; do Nethergoyf ~ Shock ~ Divination ~ Ornithopter ~ Grizzly Bears; me field Nethergoyf; me exile Shock
+Nethergoyf; me grave Nethergoyf + Shock + Divination + Forest; rich; cannot Nethergoyf
+Garth One-Eye; me field Garth One-Eye; rich; do Garth One-Eye: ~ Black Lotus; me field Black Lotus
+Hammerheim; me field Hammerheim; foe field Bog Wraith; do Target creature loses > Bog Wraith
+Urborg; me field Urborg + Swamp; foe field Bog Wraith; do Target creature loses > Bog Wraith ~ swampwalk
+Final-Word Phantom; me field Final-Word Phantom; me hand Grizzly Bears; to foe main; cannot Grizzly Bears; to foe end; wait; rich; do Grizzly Bears; me field Grizzly Bears
+The Capitoline Triad; me field The Capitoline Triad + Ornithopter; me grave Darksteel Colossus*3; do The Capitoline Triad > Darksteel Colossus & Darksteel Colossus & Darksteel Colossus; Ornithopter is 9/9; me grave 0
+The Capitoline Triad; me field The Capitoline Triad; me grave Darksteel Colossus*2; cannot The Capitoline
+Bilbo, Thief in the Night; me field Bilbo, Thief in the Night; me grave Divination; attack ~ Yes ~ Divination; me exile Divination
+Allure of the Unknown; me lib Shock + Forest*3 + Divination + Ornithopter; do ~ Shock; me hand 5; foe life 20
+Battlefield Thaumaturge; me field Battlefield Thaumaturge + Mountain; poor; me hand Lightning Strike + Giant Growth; cannot Lightning Strike > Bob
+Battlefield Thaumaturge; me field Battlefield Thaumaturge + Mountain*2; poor; me hand Searing Spear; do Searing Spear > Battlefield Thaumaturge; Mountain tapped
+Battlefield Thaumaturge; me field Battlefield Thaumaturge + Island; poor; me hand Unsummon; do Unsummon > Battlefield Thaumaturge; me hand Battlefield Thaumaturge
+Mana Short; foe field Forest*2; do > Bob; Forest tapped
+Mind Spike; foe hand Shock + Forest + Divination; do > Bob ~ Divination; foe hand 2; foe grave Divination; me life 18; me hand 0
+Mind Spike; foe hand Forest; do > Bob; me life 18; me hand 1
+Regna's Sanction; me field Ornithopter; foe field Hill Giant + Craw Wurm; do ~ Friend ~ Craw Wurm; Ornithopter is 1/3; Hill Giant tapped; Craw Wurm untapped
+Worldpurge; me field Ornithopter + Forest; foe field Hill Giant; do; me field Ornithopter 0; foe field Hill Giant 0
+March of Burgeoning Life; me field Grizzly Bears; me lib Grizzly Bears + Forest; do > 3 > Grizzly Bears ~ Grizzly Bears; me field Grizzly Bears 2
+Scarwood Hag; me field Scarwood Hag; foe field Shanodin Dryads; do loses forestwalk > Shanodin Dryads; Shanodin Dryads lacks Landwalk:Forest
+Magus of the Arena; me field Magus of the Arena + Craw Wurm; foe field Hill Giant; do Magus of the Arena: > Craw Wurm > Hill Giant; foe field Hill Giant 0
+Kayla's Kindling; do ~ Bob; foe life 18
+Baron Helmut Zemo; do; me field Baron Helmut Zemo
+Celebr-8000; me field Celebr-8000; to combat; me field Celebr-8000
+Scarlet Spider, Ben Reilly; me field Hill Giant + Ornithopter; to foe main; to main; me hand Scarlet Spider, Ben Reilly
+Scarlet Spider, Ben Reilly; me field Hill Giant; attack; rich; do Scarlet Spider, Ben Reilly (web-slinging) ~ Hill Giant; Scarlet Spider, Ben Reilly is 8/7; me hand 1
+Edgar, King of Figaro; me field Ornithopter*2; me hand Edgar, King of Figaro + Mana Clash; do Edgar; me hand 3; do Mana Clash; me life 20
+Frontline Heroism; me field Grizzly Bears; me hand Frontline Heroism + Giant Growth; do Frontline; me tokens 1; do Giant Growth > Grizzly Bears; me tokens 2; Grizzly Bears is 5/5
+Unstable Glyphbridge; me field Grizzly Bears + Craw Wurm; foe field Hill Giant + Ornithopter; do; me field Grizzly Bears; me field Craw Wurm 0; foe field Hill Giant 0; foe field Ornithopter
+Tablet of the Guilds; me hand Tablet of the Guilds + Lightning Helix + Shock; do Tablet ~ red ~ white; do Lightning Helix > Bob; me life 25; do Shock > Bob; me life 26
+Hazoret, Godseeker; me field Hazoret, Godseeker + Grizzly Bears; attack; foe life 18
+Netherese Puzzle-Ward; me field Netherese Puzzle-Ward; to foe main; to main; me field Netherese Puzzle-Ward
+Tawnos, the Toymaker; me field Tawnos, the Toymaker + Glorious Anthem; me hand Birds of Paradise; do Birds of Paradise ~ Yes; me tokens 1; me field Birds of Paradise 2
+Ethereal Valkyrie; me hand Ethereal Valkyrie + Craw Wurm; do Ethereal ~ Craw Wurm; me exile Craw Wurm; to foe main; to main; rich; do Craw Wurm; me field Craw Wurm
+Mysterious Stranger; me grave Divination; foe grave Shock + Forest; do ~ Divination ~ Shock ~ Divination ~ Bob; me exile Divination; foe exile Shock
+Sensational Spider-Man; me field Sensational Spider-Man; foe field Hill Giant; attack ~ Hill Giant ~ 1; Hill Giant counters STUN 0; me hand 1
+Scrambleverse; me field Hill Giant*3; foe field Grizzly Bears*3; do
+Namor the Sub-Mariner; me field Namor the Sub-Mariner; me hand Cryptic Command; do Cryptic Command > Draw & Tap; me tokens 3; Namor the Sub-Mariner is 4/4
+Raphael, Tag Team Tough; me field Raphael, Tag Team Tough; attack; foe life 10
+Spiders-Man, Heroic Horde; me field Hill Giant; attack; rich; do Spiders-Man, Heroic Horde (web-slinging) ~ Hill Giant; me life 23; me tokens 2
+Rootha, Mastering the Moment; me field Rootha, Mastering the Moment; me hand Divination + Shock; do Divination; do Shock > Bob; attack; foe life 12; me tokens 1
+Panoptic Projektor; me field Panoptic Projektor; me hand Exalted Angel; do Panoptic Projektor; me field Panoptic Projektor
+Critical Hit; me field Hill Giant; do > Hill Giant; Hill Giant has Double Strike
+Avalanche of Sector 7; me field Avalanche of Sector 7; foe field Prodigal Sorcerer + Rod of Ruin + Ornithopter; Avalanche of Sector 7 is 2/3; foe do Rod of Ruin > Ann; foe life 19; foe do Prodigal Sorcerer > Ann; foe life 19
+Contractual Safeguard; me field Hill Giant + Grizzly Bears + Ornithopter; do ~ Hill Giant ~ Hill Giant; Hill Giant counters SHIELD 1; Grizzly Bears counters SHIELD 1; Ornithopter counters SHIELD 1
+Tower of the Magistrate; me field Tower of the Magistrate + Hill Giant; do Target creature gains protection > Hill Giant; Hill Giant has Protection:Artifact:artifacts
+Estinien Varlineau; me field Estinien Varlineau + Shivan Dragon; me hand Shock; do Shock > Bob; Estinien Varlineau has Flying; attack; me hand 1; me life 19
+Mutalith Vortex Beast; do; me field Mutalith Vortex Beast
+Abstract Performance; me lib Shock*4 + Forest*3 + Craw Wurm; do
+Baba Lysaga, Night Witch; me field Baba Lysaga, Night Witch + Ornithopter + Forest + Glorious Anthem; do Baba Lysaga > 3 ~ Ornithopter ~ Forest ~ Glorious; foe life 17; me life 23; me hand 3
+Kenessos, Priest of Thassa; me field Kenessos, Priest of Thassa; me lib Forest + Colossal Whale; me hand Opt; do Kenessos ~ Colossal Whale
+Kenessos, Priest of Thassa; me field Kenessos, Priest of Thassa; me lib Sea Serpent + Forest; do Kenessos ~ Yes; me lib 17
+Stalking Leonin; do; me field Stalking Leonin; me field Stalking Leonin
+Stalking Leonin; me hand Stalking Leonin; foe field Hill Giant; do; can Pass
+Bronze Bombshell; me field Bronze Bombshell; me hand Donate; do Donate > Bob > Bronze Bombshell; foe life 13; me grave Bronze Bombshell
+The Serpent Society; foe field The Serpent Society; me hand Shock; do Shock > The Serpent Society ~ Yes; me poison 5
+Donal, Herald of Wings; me field Donal, Herald of Wings; me hand Serra Angel; do Serra Angel ~ Yes; me field Serra Angel 2; me tokens 1
+Heirloom Epic; me field Heirloom Epic + Hill Giant*4; poor; do Heirloom Epic; me hand 1; Hill Giant tapped
+Night Soil; me field Night Soil; foe grave Grizzly Bears*2; me grave Hill Giant; do Night Soil; me tokens 1; foe grave 0; me grave Hill Giant
+Night Soil; me field Night Soil; foe grave Grizzly Bears; me grave Hill Giant; cannot Night Soil
+Argentum Masticore; me field Argentum Masticore; me hand Craw Wurm; foe field Hill Giant; to foe main; to main ~ Yes ~ Hill Giant; me field Argentum Masticore; foe field Hill Giant 0
+Foe-Razer Regent; foe field Hill Giant; do ~ Hill Giant ~ Yes; foe field Hill Giant 0; to end; Foe-Razer Regent counters P1P1 2
+Become Anonymous; me field Hill Giant; me lib Grizzly Bears + Forest; do > Hill Giant; Hill Giant tapped
+Servant of the Stinger; me field Servant of the Stinger; me hand Shock; me lib Craw Wurm; do Shock > Bob; attack ~ Yes ~ Craw Wurm; me hand Craw Wurm; me grave Servant of the Stinger
+The Foretold Soldier; me field The Foretold Soldier; attack; me exile The Foretold Soldier; to foe main; to main; rich; do The Foretold Soldier; me field The Foretold Soldier
+Phosphorescent Feast; me hand Phosphorescent Feast + Giant Growth + Shock; do ~ Giant Growth; me life 22
+Sanity Grinding; me lib Cryptic Command + Unsummon*9; foe lib Forest*20; do > Bob; foe lib 23
+Seal of the Guildpact; do ~ red ~ white; me field Seal of the Guildpact
+Tel-Jilad Defiance; me field Hill Giant; do > Hill Giant; Hill Giant has Protection:Artifact:artifacts; me hand 1
+Vexing Arcanix; me field Vexing Arcanix; do Vexing Arcanix > Bob
+Welcome to Mini-apolis; foe field Welcome to Mini-apolis; me hand Hill Giant; do Hill Giant; foe tokens 1; foe field Hill Giant
+Salinae, the Ocean Mother; me field Salinae, the Ocean Mother; me hand Hill Giant; do Hill Giant; me field Hill Giant 2; me tokens 1
+Outpace Oblivion; foe field Craw Wurm; do ~ Craw Wurm; foe field Craw Wurm 0; rich; do Outpace Oblivion; foe life 18; me life 18
+Fiery Bombardment; me field Fiery Bombardment + Shivan Dragon; do Fiery Bombardment > Bob ~ Shivan; foe life 18
+Great Desert Hellion; me field Great Desert Hellion; me hand Shock*3; to foe main; to main ~ Yes; me field Great Desert Hellion; me grave Shock
+Guardian Archon; me hand Guardian Archon; me field Hill Giant; do; do Guardian Archon > Hill Giant
+Discerning Taste; me lib Forest + Craw Wurm + Hill Giant + Shock; do ~ Shock; me hand 1; me life 26

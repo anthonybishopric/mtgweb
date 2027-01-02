@@ -231,6 +231,36 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		}
 	case "notExertedThisTurn":
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidExert == 0 })
+	case "OwnerDoesntControl":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Owner != c.Ctrl })
+	case "canBeTurnedFaceUp": // but for an instant that was manifested
+		return cd(func(g *Game, c *Card, _ *rctx) bool {
+			d := g.DB.Get(c.Def)
+			return !d.Is("Instant") && !d.Is("Sorcery")
+		})
+	case "canReceiveCounters P1P1":
+		return cd(func(g *Game, c *Card, _ *rctx) bool {
+			return !g.anyStatic("CantPutCounter", func(l *live) bool {
+				return l.P.has("ValidCard") && g.about(l, "ValidCard", g.ref(c.ID)) && l.P.or("CounterType", "P1P1") == "P1P1"
+			})
+		})
+	case "ManaCostPartialBlue":
+		return cd(func(g *Game, c *Card, _ *rctx) bool {
+			return slices.ContainsFunc(g.def(c.ID).Cost.Pips, func(x uint8) bool { return x&2 != 0 })
+		})
+	case "FoughtThisTurn":
+		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&Fought != 0 })
+	case "NameNotEnchantingEnchantedPlayer":
+		return func(g *Game, id int, rc *rctx) bool {
+			for _, p := range g.defined(rc, "Enchanted") {
+				for _, x := range g.S.Field {
+					if a := g.S.Cards[x].Att; a != nil && *a == p && g.Chars(x).Is("Curse") && g.name(x) == g.name(id) {
+						return false
+					}
+				}
+			}
+			return true
+		}
 	case "ControllerControlsMoreLand": // than you
 		return func(g *Game, id int, rc *rctx) bool {
 			lands := func(p int) int { return g.countValid(&rctx{you: p}, "Land.YouCtrl", Battlefield) }
@@ -310,8 +340,8 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 		return cd(func(_ *Game, c *Card, _ *rctx) bool { return c.Did&DidBlock != 0 })
 	case "hasXCost":
 		return func(g *Game, id int, _ *rctx) bool { return g.def(id).Cost.X > 0 }
-	case "escaped", "prowled", "sneaked", "foretold", "disturbed", "flashbacked", "evoked", "dashed":
-		how := map[string]string{"escaped": "Escape", "prowled": "Prowl", "sneaked": "Sneak", "foretold": "Foretell", "disturbed": "Disturb", "flashbacked": "Flashback", "evoked": "Evoke", "dashed": "Dash"}[p]
+	case "escaped", "prowled", "sneaked", "foretold", "disturbed", "flashbacked", "evoked", "dashed", "webSlinged":
+		how := map[string]string{"escaped": "Escape", "prowled": "Prowl", "sneaked": "Sneak", "foretold": "Foretell", "disturbed": "Disturb", "flashbacked": "Flashback", "evoked": "Evoke", "dashed": "Dash", "webSlinged": "Web-slinging"}[p]
 		return cs(func(c *Cast) bool { return c.How == how })
 	case "bargained", "Teamwork":
 		return cs(func(c *Cast) bool { return c.times(ternary(p == "Teamwork", "Teamwork", "Bargain")) > 0 })
@@ -928,6 +958,20 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 	case "attackedYouTheirCurrentTurn":
 		return func(g *Game, p int, rc *rctx) bool {
 			return g.past("Attacks", func(e *Event) bool { return e.Player == p && *e.Target == PlayerRef(rc.you) }) > 0
+		}
+	case "attackedYouCtrlTheirCurrentTurn_Planeswalker":
+		return func(g *Game, p int, rc *rctx) bool {
+			return g.past("Attacks", func(e *Event) bool {
+				return e.Player == p && e.Target.K == "c" && g.Defends(*e.Target) == rc.you && g.charsLast(*e.Target).Is("Planeswalker")
+			}) > 0
+		}
+	case "MaxSpeed":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Marks["speed"] >= 4 }
+	case "committedCrimeThisTurn":
+		return happened("CommitCrime", func(e *Event, p int) bool { return e.Player == p })
+	case "wasDealtCombatDamageThisTurnBySourceTimes EQ1":
+		return func(g *Game, p int, rc *rctx) bool {
+			return g.past("DamageDone", func(e *Event) bool { return *e.Target == PlayerRef(p) && e.Combat && e.Source.I == rc.src.I }) == 1
 		}
 	case "attackedWithCreaturesThisTurn":
 		return func(g *Game, p int, rc *rctx) bool {

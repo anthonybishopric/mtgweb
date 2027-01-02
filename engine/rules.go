@@ -29,7 +29,7 @@ var eventKinds = map[string]string{
 	"card": "valid", "lki": "valid", "user": "valid", "target": "valid", "source": "valid", "cards": "valid", "hits": "valid", "player": "valid",
 	"from": "zone", "to": "zone", "combat": "flag", "alone": "flag", "nth": "num", "madecolor": "made", "oncard": "numcmp", "aimer": "aimer", "unblocked": "valid", "last": "flag", "amt": "cmp", "total": "cmp", "spells": "cmp", "leaves": "cmp", "ctype": "counter", "reach": "num", "leftover": "num",
 	"act": "sa", "many": "cmp", "attacked": "valid", "expend": "num", "onebig": "who", "rolls": "num", "blame": "text", "effect": "text", "stays": "text", "wasspell": "text", "discard": "text", "cycling": "flag", "notto": "zone", "actor": "valid", "adamant": "colors", "object": "valid", "first": "flag", "phasecount": "2", "firstcombat": "flag", "spent": "pips", "unspent": "pips", "by": "sa", "notfirst": "flag", "firstdraw": "flag", "word": "text", "die": "text", "mydoor": "flag", "cause": "sa", "notfrom": "zone", "aimed": "valid", "single": "flag", "sides": "num", "nowphase": "phase",
-	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag", "via": "sa", "dealing": "sa", "astough": "flag", "bottom": "flag", "itsaim": "text", "thatsa": "sa", "hasx": "flag", "firstcrew": "flag", "size": "text", "firstup": "flag", "tmode": "text", "tdest": "zone", "ownab": "flag", "invert": "flag", "monarch": "flag", "nospells": "flag", "twospells": "flag", "doer": "valid", "resolved": "sa", "everyeach": "cmp", "castphase": "phases", "spellseach": "cmp", "losers": "valid",
+	"getter": "valid", "found": "flag", "notself": "flag", "ownstep": "step", "regen": "flag", "via": "sa", "dealing": "sa", "astough": "flag", "poisoned": "flag", "theirown": "text", "bottom": "flag", "itsaim": "text", "thatsa": "sa", "hasx": "flag", "firstcrew": "flag", "size": "text", "firstup": "flag", "tmode": "text", "tdest": "zone", "ownab": "flag", "invert": "flag", "monarch": "flag", "nospells": "flag", "twospells": "flag", "doer": "valid", "resolved": "sa", "everyeach": "cmp", "castphase": "phases", "spellseach": "cmp", "losers": "valid",
 }
 
 type eventSpec struct{ spec spec }
@@ -48,7 +48,7 @@ func init() {
 		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by InvertValidCause:invert",
 		"AbilityTriggered":           "ValidMode:tmode ValidDestination:tdest ValidSource:user TriggeredOwnAbility:ownab ValidSpellAbility:thatsa",
 		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount FirstCombat:firstcombat FirstUpkeep:firstup DelayedTriggerDefinedPlayer:onebig Revolt:None WerewolfTransformCondition:nospells WerewolfUntransformCondition:twospells",
-		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat ValidSource:text",
+		"Attacks":                    "ValidCard:card Alone:alone Attacked:target DefendingPlayerPoisoned:poisoned FirstAttack:first FirstCombat:firstcombat ValidSource:text",
 		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked FirstCombat:firstcombat",
 		"AttackersDeclaredOneTarget": "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:target",
 		"Blocks":                     "ValidCard:card ValidBlocked:target",
@@ -97,8 +97,8 @@ func init() {
 		"Crewed":                     "ValidVehicle:card ValidCrew:cards",
 		"Saddled":                    "ValidSaddled:card ValidCrew:cards",
 		"CounterRemoved":             "ValidCard:card CounterType:ctype LastOne:last NewCounterAmount:leftover ValidPlayer:object",
-		"AbilityCast":                "ValidCard:user ValidActivatingPlayer:player ValidSA:act TargetsValid:hits",
-		"RolledDie":                  "ValidPlayer:player ValidResult:die Number:rolls ValidSides:sides",
+		"AbilityCast":                "ValidSAonCard:theirown ValidCard:user ValidActivatingPlayer:player ValidSA:act TargetsValid:hits",
+		"RolledDie":                  "ValidPlayer:player ValidResult:die Natural Number:rolls ValidSides:sides",
 		"RolledDieOnce":              "ValidPlayer:player ValidResult:die",
 		"FlippedCoin":                "ValidPlayer:player ValidResult:word",
 		"Exploited":                  "ValidCard:lki ValidSource:source",
@@ -170,7 +170,7 @@ func init() {
 	}
 	const how = " ReplaceWith:sub ReplacementResult:Updated|Replaced Layer:CantHappen|Copy|Control|Other ActiveZones:zone Prevent PreventionEffect AlwaysReplace EffectOnly:effect Skip ExecuteMode:text "
 	for m, p := range map[string]string{
-		"Moved":          "ValidCard:card ValidLKI:card Origin:from Destination:to Cause,Discard:discard Cycling:cycling ExcludeDestination:notto ValidCause:blame Fizzle:stays Adamant:adamant FoundSearchingLibrary:found",
+		"Moved":          "ValidCard:card ValidLKI:card Origin:from Destination:to Cause,Discard:discard Cycling:cycling ExcludeDestination:notto ValidCause:blame Fizzle:stays Adamant:adamant FoundSearchingLibrary:found EffectZone:zone",
 		"DamageDone":     "ValidSource:source ValidTarget:target IsCombat:combat DamageAmount:amt DamageTarget:text",
 		"LifeReduced":    "ValidPlayer:player Result:leaves IsDamage:combat Monarch:monarch",
 		"GainLife":       "ValidPlayer:player",
@@ -356,6 +356,13 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 			ok = zoneIn(v, e.To)
 		case "combat":
 			ok = (v == "True") == e.Combat
+		case "theirown":
+			ok = e.Card == nil || g.ctrlLast(*e.Card) == e.Player
+		case "poisoned":
+			ok = false
+			if e.Target != nil {
+				ok = g.S.Players[g.Defends(*e.Target)].Poison > 0
+			}
 		case "alone":
 			ok = e.Alone || v != "True"
 		case "nth":
@@ -434,6 +441,11 @@ func (g *Game) eventOK(sp spec, p Params, rc *rctx, e *Event) bool {
 		case "sides":
 			ok = g.amount(rc, v) == e.Item
 		case "die":
+			if p.is("Natural") { // as it fell, without what is added
+				x := *e
+				x.N, _ = strconv.Atoi(e.Text)
+				e = &x
+			}
 			ok = slices.ContainsFunc(strings.Split(v, ","), func(w string) bool {
 				if n, err := strconv.Atoi(w); err == nil {
 					return n == e.N
@@ -1847,7 +1859,7 @@ var costVerbs = map[string]string{
 	"PayLife": "pay $n life", "tapXType": "tap $n $x", "ExileFromGrave": "exile $n $x from your graveyard", "ExileFromStack": "exile $n $x", "PayEnergy": "pay $n energy", "PayShards": "pay $n mana shard",
 	"Return": "return $n $x to hand", "Exile": "exile $n $x", "Reveal": "reveal $n $x", "Draw": "draw $n card", "RemoveAnyCounter": "remove $n counter",
 	"ExileFromHand": "exile $n $x from your hand", "Exert": "exert it", "Waterbend": "waterbend $n", "Blight": "blight $n", "DamageYou": "take $n damage",
-	"ExileAnyGrave": "exile $n $x from a graveyard", "CollectEvidence": "collect evidence $n", "Unattach": "unattach it", "Mill": "mill $n card",
+	"ExileAnyGrave": "exile $n $x from a graveyard", "CollectEvidence": "collect evidence $n", "Unattach": "unattach it", "Mill": "mill $n card", "FlipCoin": "flip $n coin", "AddCounterYou": "get $n $x counters", "RevealChosen": "reveal what was chosen",
 	"ExileFromTop": "exile the top $n card of your library", "untapYType": "untap $n $x", "Behold": "behold $n $x", "BeholdExile": "behold $n $x and exile it",
 	"RevealOrChoose": "reveal $n $x from your hand or choose one you control",
 	"GainLife":       "an opponent gains $n life", "Forage": "forage", "ExiledMoveToGrave": "put $n $x from exile into its owner's graveyard",

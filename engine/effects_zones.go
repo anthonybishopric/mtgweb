@@ -9,7 +9,7 @@ import (
 // Effects about moving cards from one zone to another.
 
 func init() {
-	api("Draw", "GiftDescription,NumCardsDesc:text Reveal:True|All Upto NumCards:num RememberDrawn:True|AllReplaced|AllDrawn Optional:optional", func(g *Game, rc *rctx, a *Ability) {
+	api("Draw", "TapCreaturesForMana GiftDescription,NumCardsDesc:text Reveal:True|All Upto NumCards:num RememberDrawn:True|AllReplaced|AllDrawn Optional:optional", func(g *Game, rc *rctx, a *Ability) {
 		n := g.amount(rc, a.P.or("NumCards", "1"))
 		for _, p := range g.players(rc, a, "You") {
 			if !g.optional(rc, a, p) {
@@ -36,7 +36,7 @@ func init() {
 	api("DestroyAll", "ValidCards:valid NoRegen RememberDestroyed Hidden Zone:Battlefield", func(g *Game, rc *rctx, a *Ability) {
 		g.destroyed(rc, a, g.among(rc, a, a.P["ValidCards"], Battlefield))
 	})
-	api("Discard", "NumCards:num Mode:TgtChoose|Random|Hand|RevealYouChoose|LookYouChoose|Defined|RevealDiscardAll DiscardValid:valid RememberDiscarded Optional:optional AnyNumber DefinedCards:who DiscardValidDesc:text UnlessType:valid RevealNumber:num RememberDiscardingPlayers", (*Game).discardEffect)
+	api("Discard", "NumCards:num Mode:TgtChoose|YouChoose|Random|Hand|RevealYouChoose|LookYouChoose|Defined|RevealDiscardAll DiscardValid:valid RememberDiscarded Optional:optional AnyNumber DefinedCards:who DiscardValidDesc:text UnlessType:valid RevealNumber:num RememberDiscardingPlayers", (*Game).discardEffect)
 	api("Mill", "NumCards:num RememberMilled,ShowMilledCards Destination:zone Imprint", func(g *Game, rc *rctx, a *Ability) {
 		n := g.amount(rc, a.P.or("NumCards", "1"))
 		for _, p := range g.players(rc, a, "You") {
@@ -76,10 +76,10 @@ func init() {
 			}
 		}
 	})
-	api("ChangeZone", `Origin,Destination:zone ChangeType:each ChangeNum:num GainControl:whoflag Hidden,Mandatory,Tapped,Shuffle,ShuffleNonMandatory,Reveal,NoReveal
+	api("ChangeZone", `Foretold,ForetoldCost Origin,Destination:zone ChangeType:each ChangeNum:num GainControl:whoflag Hidden,Mandatory,Tapped,Shuffle,ShuffleNonMandatory,Reveal,NoReveal
 		RememberChanged LibraryPosition:libpos DefinedPlayer,Chooser:who ChangeTypeDesc:text NoLooking WithCountersType:counter WithCountersAmount:num TgtZone:zone
 		ForgetOtherRemembered ExileFaceDown,WithMayLook Optional:optional StaticEffect:stats StaticEffectCheckSVar:num StaticEffectSVarCompare:cmp Duration:dur Imprint Transformed AtRandom Attacking:whoflag FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num LeaveBattlefield:Exile AttachedTo:host AttachAfter:valid ChoiceZone:zone NumCards:text
-		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text DestAltSVarCompare:cmp RandomOrder,DifferentPower,DifferentCMC OptionalPrompt:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber ShareLandType Unimprint,ImprintLast WithTotalCMC:num ReturnAbility:sub ReturnValid:valid ExiledWithEffectSource Amount:1`, (*Game).changeZone)
+		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text DestAltSVarCompare:cmp RandomOrder,DifferentPower,DifferentCMC OptionalPrompt:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber ShareLandType Unimprint,ImprintLast WithTotalCMC,WithTotalCardTypes:num ReturnAbility:sub ReturnValid:valid ExiledWithEffectSource Amount:1`, (*Game).changeZone)
 	api("ChangeZoneAll", `ChangeNum:All FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num Origin,Destination:zone ChangeType:valid Tapped,GainControl,Shuffle,RememberChanged,ExileFaceDown,RandomOrder,ForgetOtherRemembered,ForgetChanged Imprint
 		UseAllOriginZones RememberLKI LibraryPosition:libpos Duration:dur DefinedPlayer:who WithCountersType:counter WithCountersAmount:num StaticEffect:stats`, (*Game).changeZoneAll)
 	api("Haunt", "", func(g *Game, rc *rctx, a *Ability) {
@@ -296,7 +296,11 @@ func (g *Game) arrived(rc *rctx, a *Ability, r Ref, from Zone) {
 			return slices.DeleteFunc(m, func(x Ref) bool { return x.K == "c" && x.I == r.I })
 		})
 	}
-	if m := a.P["MarkAs"]; m != "" {
+	m := a.P["MarkAs"]
+	if a.P.is("Foretold") {
+		m = "foretold" // for {2} less, see castCost
+	}
+	if m != "" {
 		c.mark(m, true)
 		switch m {
 		case "plotted":
@@ -629,6 +633,15 @@ func (m *mover) pick(p, who int, known bool) []int {
 					return landType(t) && !slices.ContainsFunc(got, func(x int) bool { return !g.Chars(x).Is(t) })
 				})
 			})
+		} else if v, ok := a.P["WithTotalCardTypes"]; ok {
+			ids = g.chooseCards(who, ids, 0, n, "search", g.name(rc.src.I)+": choose cards with "+strconv.Itoa(g.amount(rc, v))+" or more card types among them, or none", true)
+			have := 0
+			for _, t := range cardTypes {
+				have += ternary(slices.ContainsFunc(ids, func(id int) bool { return g.Chars(id).Is(t) }), 1, 0)
+			}
+			if have < g.amount(rc, v) {
+				ids = nil
+			}
 		} else if v, ok := a.P["WithTotalCMC"]; ok {
 			ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), g.within(g.amount(rc, v)))
 		} else {

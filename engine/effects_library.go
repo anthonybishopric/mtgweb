@@ -34,13 +34,13 @@ func init() {
 		}
 	})
 	api("Reveal", "RememberRevealed RevealValid:valid RevealDefined:who Random AnyNumber NumCards:num Optional:optional RevealAllValid:valid", (*Game).doReveal)
-	api("TwoPiles", "DefinedCards:who Zone:zone ValidCards:valid Separator,Chooser:who ChosenPile,UnchosenPile:sub RememberChosen FaceDown:One", (*Game).twoPiles)
-	api("Dig", `FromBottom,ImprintRevealed GainControl,FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num ExileWithCounters:counter RevealOptional ChangeType:text DigNum:num ChangeNum:numany ChangeValid:valid ChangeValidDesc:text DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
+	api("TwoPiles", "DefinedPiles:text DefinedCards:who Zone:zone ValidCards:valid Separator,Chooser:who ChosenPile,UnchosenPile:sub RememberChosen FaceDown:One", (*Game).twoPiles)
+	api("Dig", `RememberMovedToZone:2 SetChosenPlayer,ForEachColorPair FromBottom,ImprintRevealed GainControl,FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num ExileWithCounters:counter RevealOptional ChangeType:text DigNum:num ChangeNum:numany ChangeValid:valid ChangeValidDesc:text DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
 		RememberChanged ForceRevealToController SkipReorder Optional:optional ExileFaceDown Imprint RememberRevealed Choser:who WithMayLook PromptToSkipOptionalAbility:text
 		OptionalAbilityPrompt:text NoLooking ForgetOtherRemembered Attacking:whoflag WithCounters:counter WithCountersAmount:num DestZone2Optional:text ForceReveal,DefinedExiler:who WithTotalCMC:num`, (*Game).dig)
 	api("DigUntil", `Attacking OptionalNoDestination:zone Valid:valid ValidDescription:text Amount:num FoundDestination,RevealedDestination:zone FoundLibraryPosition,RevealedLibraryPosition:libpos RememberFound
 		RememberRevealed RevealRandomOrder Shuffle Tapped GainControl ImprintFound NoMoveRevealed OptionalFoundMove NoPutDesc:text MinTotalCMC:num ImprintRevealed ForgetOtherRemembered`, (*Game).digUntil)
-	api("Play", `CopyFromChosenName Valid:valid ValidZone:zone ValidSA:valid WithoutManaCost Optional:optional Amount:numall CopyCard RememberPlayed ForgetPlayed RememberObjects:Remembered ForgetRemembered ReplaceGraveyard:Exile
+	api("Play", `ReplaceGraveyardValid:valid CopyFromChosenName Valid:valid ValidZone:zone ValidSA:valid WithoutManaCost Optional:optional Amount:numall CopyCard RememberPlayed ForgetPlayed RememberObjects:Remembered ForgetRemembered ReplaceGraveyard:Exile
 		Controller:who DefinedDesc:text CastHow:Suspend|Madness|Miracle|Transformed PlayCost:cost AllowRepeats ImprintPlayed WithTotalCMC:num PlayReduceCost:num ManaConversion:AnyType->AnyType|AnyType->AnyColor ShowCardToActivator,ShowCards:text`, (*Game).play)
 	api("Shuffle", "", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
@@ -168,8 +168,13 @@ func (g *Game) twoPiles(rc *rctx, a *Ability) {
 				continue
 			}
 		}
-		one := g.chooseRef(Decision{Player: who("Separator", rc.you), Why: "pile", Prompt: "Choose the cards for the " + ternary(a.P.has("FaceDown"), "face-down", "first") + " pile", Max: len(all), Source: &rc.src}, all)
-		two := slices.DeleteFunc(slices.Clone(all), func(r Ref) bool { return slices.Contains(one, r) })
+		var one, two []Ref
+		if x, y, ok := strings.Cut(a.P["DefinedPiles"], ","); ok { // they have been made
+			one, two = slices.Clone(g.defined(rc, x)), slices.Clone(g.defined(rc, y))
+		} else {
+			one = g.chooseRef(Decision{Player: who("Separator", rc.you), Why: "pile", Prompt: "Choose the cards for the " + ternary(a.P.has("FaceDown"), "face-down", "first") + " pile", Max: len(all), Source: &rc.src}, all)
+			two = slices.DeleteFunc(slices.Clone(all), func(r Ref) bool { return slices.Contains(one, r) })
+		}
 		d := Decision{Player: who("Chooser", p), Kind: "choose", Why: "pick pile", Prompt: "Choose a pile", Min: 1, Max: 1, Source: &rc.src}
 		if x := g.rcDef(rc).Ability("V:" + a.P["ChosenPile"]); x != nil && slices.Contains([]string{"Destroy", "DestroyAll", "Sacrifice", "SacrificeAll"}, x.API) {
 			d.Harm = true
@@ -424,7 +429,9 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 		}
 		who := rc.you
 		for _, r := range g.single(rc, g.defined(rc, a.P["Choser"]), "Which player chooses?") {
-			who = r.I
+			if who = r.I; a.P.is("SetChosenPlayer") {
+				g.note(rc.src).Player = who + 1
+			}
 		}
 		if v, ok := a.P["ForceReveal"]; ok {
 			for _, r := range g.defined(rc, v) {
@@ -458,7 +465,15 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 			lo = 0
 		}
 		var picked []int
-		if v, has := a.P["WithTotalCMC"]; has {
+		if a.P.is("ForEachColorPair") {
+			for i := range 4 {
+				for j := i + 1; j < 5; j++ {
+					both := uint8(1<<i | 1<<j)
+					of := slices.DeleteFunc(slices.Clone(ok), func(id int) bool { return g.Chars(id).Colors != both })
+					picked = append(picked, g.chooseCards(who, of, min(1, len(of)), 1, "search", g.name(rc.src.I)+": choose a card that is "+colorList[i]+" and "+colorList[j], false)...)
+				}
+			}
+		} else if v, has := a.P["WithTotalCMC"]; has {
 			picked = g.chooseSome(who, ok, hi, g.name(rc.src.I)+": choose from the top cards", g.within(g.amount(rc, v)))
 		} else if hi > 0 || !a.P.is("Reveal") { // who looks at them alone is shown them so
 			picked = g.chooseCards(who, ok, lo, hi, "search", g.name(rc.src.I)+": choose from the top cards", false)
@@ -488,6 +503,9 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 			}
 		}
 		rest := slices.DeleteFunc(top, func(id int) bool { return slices.Contains(picked, id) })
+		if a.P.has("RememberMovedToZone") {
+			g.remember(rc, g.refs(rest)...)
+		}
 		z2, pos2 := a.P.or("DestinationZone2", "Library"), a.P.or("LibraryPosition2", "-1")
 		if a.P.is("RestRandomOrder") {
 			rest = g.random(rest, len(rest))
@@ -672,6 +690,10 @@ func (g *Game) play(rc *rctx, a *Ability) {
 			return
 		}
 		id := got[0]
+		how := how
+		if v, ok := a.P["ReplaceGraveyardValid"]; ok {
+			how.Exile = getFilter(v).card(g, id, rc)
+		}
 		if !a.P.is("AllowRepeats") {
 			can = slices.DeleteFunc(can, func(x int) bool { return x == id })
 		}

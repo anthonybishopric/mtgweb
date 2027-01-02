@@ -27,7 +27,7 @@ func init() {
 			g.addEffect(Effect{Ref: g.ref(id), Regen: true}, rc, a)
 		}
 	})
-	api("Tap", "ETB Tapper:who RememberTapped CardChoices:valid AnyNumber ChoiceAmount:num ChoicePrompt:text", func(g *Game, rc *rctx, a *Ability) {
+	api("Tap", "ETB TargetingPlayerControls Tapper:who RememberTapped CardChoices:valid AnyNumber ChoiceAmount:num ChoicePrompt:text", func(g *Game, rc *rctx, a *Ability) {
 		ids := g.permanents(rc, a, "Self")
 		if f, ok := a.P["CardChoices"]; ok {
 			can := g.matching(rc, f, Battlefield)
@@ -81,7 +81,7 @@ func init() {
 			}
 		}
 	})
-	api("TapAll", "ValidCards:valid RememberTapped", func(g *Game, rc *rctx, a *Ability) {
+	api("TapAll", "ValidCards:valid RememberTapped TapperController", func(g *Game, rc *rctx, a *Ability) {
 		ps := g.players(rc, a.cloneWith("ValidCards", ""), "Player")
 		for _, id := range g.matching(rc, a.P["ValidCards"], Battlefield) {
 			if slices.Contains(ps, g.S.Cards[id].Ctrl) {
@@ -111,10 +111,11 @@ func init() {
 			g.remember(rc, g.refs(ids)...)
 		}
 	})
-	api("Debuff", "Keywords:kwbits Duration:dur", func(g *Game, rc *rctx, a *Ability) {
+	api("Debuff", "Keywords:kwbits AllSuffixKeywords:walk LoseWalk:text Duration:dur", func(g *Game, rc *rctx, a *Ability) {
 		k, _, _ := splitKeywords(a.P["Keywords"])
+		walk := ternary(a.P.has("AllSuffixKeywords"), "Landwalk:", a.P["LoseWalk"])
 		for _, id := range g.permanents(rc, a, "Self") {
-			g.addEffect(Effect{Ref: g.ref(id), LoseKW: k}, rc, a)
+			g.addEffect(Effect{Ref: g.ref(id), LoseKW: k, Forget: walk}, rc, a)
 		}
 	})
 	api("Protection", "Radiance Gains:gains Choices:gains Duration:dur", func(g *Game, rc *rctx, a *Ability) {
@@ -150,7 +151,16 @@ func init() {
 			g.detach(id)
 		}
 	})
-	api("GainControlVariant", "AllValid:valid ChangeController:CardOwner|NextPlayerInChosenDirection", func(g *Game, rc *rctx, a *Ability) {
+	api("GainControlVariant", "AllValid:valid ChangeController:CardOwner|Random|NextPlayerInChosenDirection", func(g *Game, rc *rctx, a *Ability) {
+		if a.P["ChangeController"] == "Random" {
+			ps := g.S.Around(rc.you)
+			for _, id := range slices.Clone(g.matching(rc, a.P["AllValid"], Battlefield)) {
+				if p := ps[g.S.rand(len(ps))]; g.S.Cards[id].Ctrl != p {
+					g.addEffect(Effect{Ref: g.ref(id), Ctl: p + 1}, rc, a.cloneWith("Duration", "Permanent"))
+				}
+			}
+			return
+		}
 		if a.P["ChangeController"] != "CardOwner" {
 			to := map[int]int{} // who gets what each player has
 			for _, p := range g.S.Around(rc.you) {
@@ -743,6 +753,8 @@ func (g *Game) protections(rc *rctx, a *Ability) (text []string) {
 		}
 		among, bare := strings.CutSuffix(among, ",colorless")
 		add(g.chooseColor(rc.you, rc.src, parseColors(strings.Replace(among, "AnyColor", "All", 1))|ternary(bare, Colorless, 0)))
+	case "Artifact":
+		return []string{"Protection:Artifact:artifacts"}
 	case "ChosenColor":
 		add(g.hue(rc))
 	case "TargetedCardColor":
@@ -853,7 +865,7 @@ func (g *Game) assimilate(rc *rctx, a *Ability) {
 const animateParams = `Name:text RemoveTypes:types Power,Toughness:num Types:types Colors:colors Keywords:kw Duration:dur OverwriteColors RemoveCreatureTypes RemoveCardTypes RemoveAllAbilities RemoveLandTypes AddAllCreatureTypes HiddenKeywords:kw
 	RememberAnimated LeaveBattlefield:Exile RemoveKeywords,CantHaveKeyword:kwbits Abilities:subs Triggers:trigs staticAbilities,StaticAbilities:stats Replacements:repls sVars:text AtEOT:Sacrifice|SacrificeCtrl|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand|SacrificeCombat|ExileCombat `
 
-const manifestParams = "Amount:num RememberManifested,RememberCloaked,Shuffle DefinedPlayer:who Choices:valid ChoiceZone:zone"
+const manifestParams = "Tapped Amount:num RememberManifested,RememberCloaked,Shuffle DefinedPlayer:who Choices:valid ChoiceZone:zone"
 
 func faceDownBy(cloak bool) func(g *Game, rc *rctx, a *Ability) {
 	return func(g *Game, rc *rctx, a *Ability) {
@@ -882,6 +894,12 @@ func faceDownBy(cloak bool) func(g *Game, rc *rctx, a *Ability) {
 				}
 			}
 			rs := g.manifest(p, ids, cloak)
+			for _, r := range rs {
+				if a.P.is("Tapped") && g.onField(r) {
+					g.S.Cards[r.I].Tapped = true
+					g.touch()
+				}
+			}
 			if a.P.is("RememberManifested") || a.P.is("RememberCloaked") {
 				g.remember(rc, rs...)
 			}

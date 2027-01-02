@@ -399,7 +399,7 @@ func (c *checker) value(kind, v string) {
 			break
 		}
 		v = strings.TrimSuffix(strings.TrimSuffix(v, ",colorless"), ",Artifact")
-		if v != "Choice" && v != "ChosenColor" && v != "AnyColor" && v != "TargetedCardColor" {
+		if v != "Choice" && v != "ChosenColor" && v != "AnyColor" && v != "TargetedCardColor" && v != "Artifact" {
 			c.value("colors", v)
 		}
 	case "never":
@@ -567,7 +567,7 @@ func (c *checker) cost(k Cost) {
 			if k.kind == "lib" {
 				_, f, _ = strings.Cut(f, "/")
 			}
-			f = totalPower.ReplaceAllString(f, "")
+			f = totals.ReplaceAllString(f, "")
 			if f != "" && !isSelf(f) && f != "Random" && f != "Hand" {
 				c.value("valid", f)
 			}

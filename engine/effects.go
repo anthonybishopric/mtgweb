@@ -126,6 +126,26 @@ var shorthand = map[string]func(d *CardDef, p Params){
 			p["RepeatTargeted"] = "Targeted"
 		}
 	},
+	"LoseLife":  func(_ *CardDef, p Params) { delete(p, "NumCards") },
+	"Sacrifice": func(_ *CardDef, p Params) { delete(p, "OrString") },
+	"ExchangeControl": func(d *CardDef, p Params) {
+		if p["TargetsWithRelatedProperty"] == "LECMC" { // than that of the other target
+			delete(p, "TargetsWithRelatedProperty")
+			p["ValidTgts"], d.SVars["CMCOfTheOther"] = p["ValidTgts"]+"+cmcLECMCOfTheOther", "ParentTarget$CardManaCost"
+		}
+	},
+	"Tap": func(_ *CardDef, p Params) {
+		if p.has("TargetingPlayerControls") && !strings.Contains(p["ValidTgts"], ".") {
+			p["ValidTgts"] += ".OppCtrl"
+		}
+	},
+	"DelayedTrigger": func(_ *CardDef, p Params) { delete(p, "Stackable") },
+	"Debuff": func(_ *CardDef, p Params) {
+		if strings.HasPrefix(p["Keywords"], "Landwalk:") {
+			p["LoseWalk"] = p["Keywords"]
+			delete(p, "Keywords")
+		}
+	},
 	"Earthbend": func(_ *CardDef, p Params) {
 		p["ValidTgts"], p["TgtPrompt"] = "Land.YouCtrl", "Choose a land you control"
 	},

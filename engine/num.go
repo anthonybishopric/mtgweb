@@ -148,8 +148,10 @@ func compileNumber(e string) *number {
 	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Valid Card.named"); ok {
 		e = "Count$DungeonCompleted " + r
 	}
-	if r, ok := strings.CutPrefix(e, "CastSA>Discarded$"); ok {
-		e = "Collected$" + r // what was given up as the permanent was cast
+	for _, k := range []string{"Discarded$", "Returned$"} {
+		if r, ok := strings.CutPrefix(e, "CastSA>"+k); ok {
+			e = "Collected$" + r // what was given up as the permanent was cast
+		}
 	}
 	e = strings.TrimPrefix(e, "CastSA>")      // the spell that became this permanent, whose Cast the permanent keeps
 	if e == "Chosen" || e == "ChosenNumber" { // as in "cmcEQChosen"
@@ -278,14 +280,18 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		}
 	case "CardToughness":
 		return card(func(_ *Game, _ Ref, c *Chars) int { return c.T })
-	case "ChromaSource": // the colored symbols in its mana cost
+	case "ChromaSource", "ChromaSource.White", "ChromaSource.Blue", "ChromaSource.Black", "ChromaSource.Red", "ChromaSource.Green": // the colored symbols in its mana cost
+		hue := uint8(AnyColor)
+		if _, c, ok := strings.Cut(what, "."); ok {
+			hue = parseColors(c)
+		}
 		return func(g *Game, _ *rctx, r Ref) (n int) {
 			if r = g.asCard(r); r.K != "c" {
 				return
 			}
 			c := g.def(r.I).Cost
 			for _, p := range append(slices.Clone(c.Pips), c.Two...) {
-				n += ternary(p&AnyColor != 0, 1, 0)
+				n += ternary(p&hue != 0, 1, 0)
 			}
 			return
 		}
@@ -634,7 +640,17 @@ func compileBase(e string) *number {
 			return n
 		}
 		if p, ok := strings.CutPrefix(arg, "HasProperty"); ok { // how many of them do
-			fl := n.filter("Player." + p)
+			fl := &Filter{}
+			if strings.Contains(p, ",") { // within the property
+				alt := fl.playerProp(p)
+				if alt == nil {
+					return badNumber(e)
+				}
+				fl.players = []playerAlt{alt}
+				n.uses = append(n.uses, fl.uses...)
+			} else {
+				fl = n.filter("Player." + p)
+			}
 			n.f = func(g *Game, rc *rctx) (k int) {
 				for _, r := range g.defined(rc, who) {
 					if r.K == "p" && fl.player(g, r.I, rc) {
@@ -1082,4 +1098,4 @@ func castHow(how string) func(g *Game, rc *rctx) bool {
 // durations maps Forge's Duration$ words to Until values. "host" lasts while the source stays.
 var durations = map[string]string{"": "eot", "Perpetual": "ever", "UntilUnattached": "unattached", "EOT": "eot", "Permanent": "perm", "UntilYourNextTurn": "next", "UntilEndOfCombat": "eoc", "UntilHostLeavesPlayOrEndOfCombat": "eoc", "UntilHostLeavesPlay": "host",
 	"UntilEndOfTurn": "eot", "EndOfTurn": "eot", "AsLongAsInPlay": "host", "UntilHostLeavesPlayOrEOT": "eothost", "AsLongAsControl": "hostctl", "UntilTheEndOfYourNextTurn": "nextend", "UntilTheEndOfYourNextUntap": "nextuntap",
-	"UntilUntaps": "hosttap", "UntilYourNextEndStep": "nextstep", "UntilYourNextUpkeep": "nextup", "UntilLoseControlOfHost": "hostctl", "UntilTargetedUntaps": "tgttap"}
+	"UntilUntaps": "hosttap", "UntilYourNextEndStep": "nextstep", "UntilNextEndStep": "anystep", "UntilYourNextUpkeep": "nextup", "UntilLoseControlOfHost": "hostctl", "UntilTargetedUntaps": "tgttap"}

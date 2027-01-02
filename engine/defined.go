@@ -98,6 +98,9 @@ func compileDefined(name string) who {
 			return compileDefined(n)
 		}
 	}
+	if r, ok := strings.CutPrefix(name, "You."); ok {
+		return compileDefined("Player.You+" + r)
+	}
 	if name == ".Chosen,You" {
 		return compileDefined("ChosenPlayer & You")
 	}
@@ -474,6 +477,14 @@ func init() {
 			}
 			return &Ref{K: "s", I: e.Item}
 		}),
+		"TargetedObjectsDistinct": func(_ *Game, rc *rctx) (out []Ref) { // each only once
+			if rc.it != nil {
+				for _, x := range rc.it.Parts {
+					out = union(out, x.Targets)
+				}
+			}
+			return
+		},
 		"TargetedObjects": func(_ *Game, rc *rctx) (out []Ref) { // all targets of the whole spell
 			if rc.it != nil {
 				for _, x := range rc.it.Parts {
@@ -695,7 +706,7 @@ func init() {
 		"CardSource": "Self", "EnchantedPlayer": "Enchanted", "TriggeredOriginalController": "TriggeredPlayer", "ExiledWithSource": "ExiledWith", "CorrectedSelf": "Self", "Parent": "Self", "ThisTargetedPlayer": "TargetedPlayer",
 		"TriggeredNewCard": "TriggeredCard", "TriggeredActivator": "TriggeredPlayer", "TriggeredAttackingPlayer": "TriggeredPlayer",
 		"TriggeredSpell": "TriggeredSpellAbility", "Discarded": "Sacrificed", "TopOfLibraryYou": "TopOfLibrary", "TriggeredCardSpellAbility": "TriggeredSpellAbility",
-		"EffectSource": "Self", "DirectRemembered": "Remembered", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Untapped": "Sacrificed", "Returned": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "RevealedCards": "Sacrificed",
+		"EffectSource": "Self", "DirectRemembered": "Remembered", "SacrificedCards": "Sacrificed", "Tapped": "Sacrificed", "Untapped": "Sacrificed", "Returned": "Sacrificed", "Revealed": "Sacrificed", "TappedCards": "Sacrificed", "Beheld": "Sacrificed", "CounterPutCards": "Sacrificed", "TriggeredFighterLKICopy": "TriggeredCard", "RevealedCards": "Sacrificed",
 		"TriggeredAttackers": "TriggeredTargets", "TriggeredBlockers": "TriggeredTargets", "TriggeredCards": "TriggeredTargets", "TriggerObjectsAttackers": "TriggeredTargets", "TriggerObjectsCards": "TriggeredTargets", "TriggeredCrew": "TriggeredTargets",
 		"SourceController": "You", "ThisTargetedController": "TargetedController", "ParentTargetedController": "ParentTargetController", "SpellTargeted": "Targeted", "TriggeredSourceSA": "TriggeredSpellAbility", "TriggeredExploited": "TriggeredCard", "TriggeredVoter": "TriggeredPlayer", "CardOwner": "SelfOwner", "CardController": "SelfController", "ChosenCards": "ChosenCard", "TriggeredScryer": "TriggeredPlayer", "ReplacedCards": "ReplacedCard", "ReplacedNewCard": "ReplacedCard", "DiscardedCards": "Sacrificed"} {
 		if definedNames[n] == nil {

@@ -15,7 +15,7 @@ func init() {
 		"Continuous": `SetName:text Affected:valid AffectedDefined:who AddPower,AddToughness,SetPower,SetToughness:num AddKeyword:kw RemoveKeyword:kwbits
 			AddType:types AddColor,SetColor:colors RemoveCreatureTypes,RemoveCardTypes,RemoveLandTypes,RemoveArtifactTypes,RemoveAllAbilities,CharacteristicDefining
 			AddAbility:subs AddTrigger:trigs AddStaticAbility:stats AddReplacementEffect:repls GainControl:who AddHiddenKeyword:kw CantHaveKeyword:kwbits RemoveType:types
-			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner|ActivePlayer GainsAbilitiesOfDefined:who GainsAbilitiesLimitPerTurn:num AdditionalVote:num GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor|Blue->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost ValidAfterStack:sa MayPlayDontGrantZonePermissions
+			Station:num Goad,AddAllCreatureTypes CanBlockAmount:num CanBlockAny MayPlayLimit:num MayPlayIgnoreType,MayPlayIgnoreColor MayPlayAltManaCost:cost MayPlayPlayer:CardOwner|Player|ActivePlayer GainsAbilitiesOfDefined:who GainsAbilitiesLimitPerTurn:num AdditionalVote:num GainsAbilitiesOf,GainsTriggerAbsOf:valid GainsAbilitiesOfZones:zone GainsValidAbilities:sa ManaConversion:AnyType->AnyColor|Blue->AnyColor ExcludeZone:zone ReplaceGraveyard:Exile ControlOpponentsSearchingLibrary:You RaiseCost:cost ValidAfterStack:sa MayPlayDontGrantZonePermissions
 			SetMaxHandSize:unlimited RaiseMaxHandSize:num AdjustLandPlays:unlimited MayPlay MayPlayWithoutManaCost MayLookAt:Player|You|True
 			DeclaresBlockers:You TopCardOfLibraryIs:valid AddSVar:text Phases:phases
 			SharedKeywordsZone:zone SharedRestrictions:valid ValidSA:sa AdditionalOptionalVote:num MayPlayWithFlash LethalDamageByPower LockInText MayPlayText,Duration:text`,
@@ -37,7 +37,8 @@ func init() {
 		"MustAttack":                           "ValidCreature:valid MustAttack:who",
 		"AlternativeCost":                      "ValidCard:valid ValidPlayer,Activator:valid ValidSA:sa Cost:cost",
 		"OptionalCost":                         "ValidCard:valid ValidPlayer,Activator:valid ValidSA:spellsa Cost:cost ReduceColor:colors",
-		"Panharmonicon":                        "ValidMode:text ValidCard,ValidCause,ValidTarget,ValidSource,ValidPlayer,ValidActivator:valid Origin,Destination,ValidZone:zone CombatDamage",
+		"FlipCoinMod":                          "ValidPlayer:valid Result",
+		"Panharmonicon":                        "ValidMode:text ValidTurned:valid ValidCard,ValidCause,ValidTarget,ValidSource,ValidPlayer,ValidActivator:valid Origin,Destination,ValidZone:zone CombatDamage",
 		"DisableTriggers":                      "ValidMode:text ValidCard,ValidCause,ValidTarget,ValidSource:valid Origin,Destination:zone ValidTrigger:Triggered.Ward",
 		"OptionalAttackCost":                   "ValidCard:valid Cost:cost Trigger:sub",
 		"CantAttackUnless":                     "ValidCard:valid Target:valid Cost:cost RememberingAttacker",
@@ -81,7 +82,7 @@ func init() {
 		"CantBeActivated":                      "ValidCard,Activator:valid ValidSA:sa Phases:phases",
 		"CantTarget":                           "ValidTarget,ValidSource,Activator:valid ValidSA:sa",
 		"CantBeCast":                           "ValidCard,Caster:valid Origin:zone NumLimitEachTurn:num OnlySorcerySpeed Phases:phases cmcGT:numland",
-		"CastWithFlash":                        "ValidCard,Caster:valid ValidSA:sa",
+		"CastWithFlash":                        "ValidCard,Caster:valid ValidSA:sa Phases:phases FoesTurn",
 		"CantPlayLand":                         "ValidCard,Player:valid",
 		"ReduceCost":                           costShift,
 		"RaiseCost":                            costShift + " Cost:cost",

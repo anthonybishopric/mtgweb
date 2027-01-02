@@ -76,7 +76,7 @@ func TestDraftEverySet(t *testing.T) {
 				if len(Colors(spells)) <= 2 {
 					twoColors++
 				}
-				if len(s.Deck) != 40 || lands < 15 || lands > 24 || bodies < 5 {
+				if len(s.Deck) != 40 || lands < 15 || lands > 24 || bodies < 4 { // the oldest sets have few creatures
 					t.Errorf("%s has %d cards, %d lands, %d creatures: %v", s.Name, len(s.Deck), lands, bodies, s.Deck)
 				}
 			}

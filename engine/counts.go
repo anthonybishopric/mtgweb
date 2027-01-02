@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"math/bits"
 	"slices"
 	"strconv"
 	"strings"
@@ -15,7 +16,7 @@ var kept = map[string]bool{}
 func init() {
 	for _, m := range strings.Fields(`ChangesZone DamageDone SpellCast Discarded Sacrificed LandPlayed Attacks AttackersDeclared AttackersDeclaredOneTarget
 		LifeLost LifeGained Scry Surveil BecomesTarget CommitCrime Investigated DiscardedAll Crewed Saddled RolledDie Drawn Cycled Taps DamageDealtOnce DamageDoneOnce ChangesZoneAll
-		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce CounterTypeAddedAll PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast SearchedLibrary ExcessDamage CounterRemovedOnce Countered Blocks TurnFaceUp Equip MilledOnce`) {
+		FacesDilemma TokenCreatedOnce SpellCastOrCopy CounterAddedOnce CounterTypeAddedAll PlayerCounter Destroyed Exploited AbilityCast SpellAbilityCast SearchedLibrary ExcessDamage FlippedCoin CounterRemovedOnce Countered Blocks TurnFaceUp Equip MilledOnce`) {
 		kept[m] = true
 	}
 }
@@ -269,6 +270,19 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		return flat(func(g *Game, rc *rctx) int {
 			return most(g, rc, arg[13:], func(id int) []string { return []string{g.name(id)} })
 		})
+	case strings.HasPrefix(arg, "HasNumChosenColors."): // how many of the chosen colors it is
+		who := compileDefined(arg[len("HasNumChosenColors."):])
+		if who == nil {
+			return nil
+		}
+		return flat(func(g *Game, rc *rctx) (k int) {
+			for _, r := range who(g, rc) {
+				if r = g.asCard(r); r.K == "c" {
+					k += bits.OnesCount8(g.charsLast(r).Colors & g.hue(rc))
+				}
+			}
+			return
+		})
 	case arg == "RememberedNumber":
 		return flat(func(g *Game, rc *rctx) int { return g.notes(rc.src).Vars["RememberedNumber"] })
 	case strings.HasPrefix(arg, "NotedNumber"):
@@ -417,15 +431,16 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 			return g.S.Active == rc.you && (g.S.Phase == Main1 || g.S.Phase == Main2) && g.castOf(rc) != nil
 		}, arg[21:])
 	case strings.HasPrefix(arg, "ThisTurnCast_"), strings.HasPrefix(arg, "LastTurnCast_"):
-		f, worth := strings.CutSuffix(arg[13:], "$CardManaCost") // what they cost together
+		f, top := strings.CutSuffix(arg[13:], "$GreatestCardManaCost")
+		f, worth := strings.CutSuffix(f, "$CardManaCost") // what they cost together
 		fl := n.filter(f)
 		if arg[0] == 'L' {
 			return nil
 		}
-		if worth {
+		if worth || top {
 			return flat(func(g *Game, rc *rctx) (k int) {
 				for p := range g.S.Players {
-					g.eachCast(p, fl, rc, func(id int) { k += g.CMC(id) })
+					g.eachCast(p, fl, rc, func(id int) { k = ternary(top, max(k, g.CMC(id)), k+g.CMC(id)) })
 				}
 				return
 			})

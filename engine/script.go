@@ -112,7 +112,12 @@ type CostPart struct {
 
 var manyTimes = regexp.MustCompile(`^Mana<(.+)\\NumTimes>$`)
 
+var severalFor = regexp.MustCompile(`<(?:1\+|X)/([^>]*\+with(?:Total|Types)[A-Za-z_]*GE\d+)`)
+
 func parseCost(s string) (Cost, error) {
+	if strings.Contains(s, "GE") { // any number of cards that come to so much together
+		s = severalFor.ReplaceAllString(s, "<Any/$1")
+	}
 	var c Cost
 	// Cost parts look like Sac<1/Creature.Other/another creature>; the text may hold spaces.
 	for i := 0; i < len(s); {
@@ -136,6 +141,9 @@ func parseCost(s string) (Cost, error) {
 			part := CostPart{Kind: k, N: f[0]}
 			if len(f) > 1 {
 				part.Filter = strings.Replace(f[1], "Card+With", "Card.With", 1)
+			}
+			if k == "RevealChosen" { // a player, or a type
+				part.N = "1"
 			}
 			if part.Filter == "LastDrawn" {
 				part.Filter = "Card.LastDrawn"
@@ -194,6 +202,7 @@ type CardDef struct {
 	Defense  string
 	Colors   uint8
 	Keywords []string
+	Gives    *given
 	Spell    *Ability // what an instant or sorcery does
 	Abils    []*Ability
 	Triggers []*Trigger
@@ -335,7 +344,7 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 		}
 	}
 	for _, k := range []string{"CounterType", "CounterType2"} {
-		if v := p[k]; v == "Experience" || v == "Stun" || v == "Shield" || v == "Energy" {
+		if v := p[k]; v == "Experience" || v == "Stun" || v == "Shield" || v == "Energy" || v == "Verse" {
 			p[k] = strings.ToUpper(v)
 		}
 	}
@@ -356,6 +365,9 @@ func (d *CardDef) parseAbility(key, line string, depth int) *Ability {
 		if say != "" {
 			p["SpellDescription"] = say
 		}
+	}
+	if p.is("NoteDoubles") {
+		d.SVars["Doubles"], d.vars["Doubles"] = "Number$0", true
 	}
 	if f := shorthand[a.API]; f != nil {
 		f(d, p)
@@ -429,6 +441,14 @@ func (d *CardDef) parseStatic(key, line string, depth int) *Static {
 		return s
 	}
 	p := parseParams(line)
+	if p["Mode"] == "FlipCoinMod" && p["CheckSVar"] == "Count$YouFlipThisTurn" { // see flip
+		delete(p, "CheckSVar")
+		delete(p, "SVarCompare")
+	}
+	if p["Mode"] == "CastWithFlash" && p["PlayerTurn"] == "Opponent" {
+		delete(p, "PlayerTurn")
+		p["FoesTurn"] = "True"
+	}
 	s := &Static{Def: d, Key: key, Mode: p["Mode"], P: p}
 	d.stats[key] = s
 	d.follow(staticModes[s.Mode], p, depth)
@@ -583,6 +603,7 @@ func (d *CardDef) finish(l lines) {
 			break
 		}
 	}
+	d.parseGiven(&l)
 	for i, x := range l.abil {
 		if cleaved(x) { // see cleave
 			if m := regexp.MustCompile(`\| Cost\$ ([^|]*)`).FindStringSubmatch(x); m != nil {

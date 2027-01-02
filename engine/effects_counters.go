@@ -33,10 +33,10 @@ func init() {
 			}
 		}
 	})
-	api("PutCounter", `RememberCostMana ChoiceOptional Mandatory,DividedUpTo:text CounterType:counterhere CounterNum:num ETB:text DividedAsYouChoose:num Choices:valid ChoiceTitle:text ChoiceAmount:num Adapt,Bolster,Monstrosity:num EachFromSource:who EachExistingCounter MinChoiceAmount:num RememberAmount ForColor
+	api("PutCounter", `PutOnDefined:who PutOnEachOther:valid ChoicesDesc:text OnlyNewKind RememberCostMana ChoiceOptional Mandatory,DividedUpTo:text CounterType:counterhere CounterNum:num ETB:text DividedAsYouChoose:num Choices:valid ChoiceTitle:text ChoiceAmount:num Adapt,Bolster,Monstrosity:num EachFromSource:who EachExistingCounter MinChoiceAmount:num RememberAmount ForColor
 		RememberPut RememberCards MarkAs:text Evolve Training Mentor CounterTypes:counter UpTo Placer,Chooser:who CounterNumPerDefined:num SharedKeywords:text SharedKeywordsDefined:who UniqueType RandomType TypeList:counter`, (*Game).putCounter)
 	api("PutCounterAll", "CounterType,CounterType2:counter CounterNum,CounterNum2:num ValidCards,ValidCards2:valid ValidZone:zone Placer:Controller|ThisTargetedPlayer RememberPut RememberAmount", (*Game).putCounterAll)
-	api("RemoveCounter", "CounterType:counterany CounterNum:numany RememberRemoved,RememberAmount Choices:valid ChoiceZone:zone ChoiceNum:num ChoiceOptional UpTo", (*Game).removeCounters)
+	api("RemoveCounter", "CounterNumShared CounterType:counterany CounterNum:numany RememberRemoved,RememberAmount Choices:valid ChoiceZone:zone ChoiceNum:num ChoiceOptional UpTo", (*Game).removeCounters)
 	api("RemoveCounterAll", "AllCounterTypes CounterType:counterany CounterNum:numany ValidCards:valid ValidZone:zone AllCounters RememberAmount", (*Game).removeCounters)
 	api("MultiplyCounter", "CounterType:counter Multiplier:num", func(g *Game, rc *rctx, a *Ability) {
 		m := g.amount(rc, a.P.or("Multiplier", "2")) - 1
@@ -48,7 +48,7 @@ func init() {
 			}
 		}
 	})
-	api("MoveCounter", "CounterType:counterall CounterNum:numany Source:who ValidSource,ValidDefined:valid", (*Game).moveCounter)
+	api("MoveCounter", "CounterType:counterall CounterNum:numany Source:who ValidSource,ValidDefined:valid RememberAmount", (*Game).moveCounter)
 	api("ReplaceCounter", "Amount:num ValidCounterType:counter ValidSource,ChooseCounter:text", func(g *Game, rc *rctx, a *Ability) {
 		if e := rc.it.rep; e != nil {
 			e.upd = true
@@ -140,6 +140,21 @@ func (g *Game) putCounter(rc *rctx, a *Ability) {
 		defer func() { g.setVar(rc.src, "RememberedNumber", total) }()
 	}
 	n := g.amount(rc, a.P.or("CounterNum", "1"))
+	if (a.P.has("PutOnDefined") || a.P.has("PutOnEachOther")) && a.P["CounterType"] == "ExistingCounter" { // one like a counter on another permanent
+		for _, id := range g.chooseCards(rc.you, g.matching(rc, a.P["Choices"], Battlefield), 1, 1, "counter", g.name(rc.src.I)+": choose a permanent with the kind of counter", false) {
+			k := g.kindOf(rc.you, g.name(rc.src.I)+": put a counter of which kind?", rc.src, sortedKeys(g.S.Cards[id].Counters))
+			on := g.defined(rc, a.P["PutOnDefined"])
+			if f, ok := a.P["PutOnEachOther"]; ok {
+				on = g.refs(slices.DeleteFunc(slices.Clone(g.matching(rc, f, Battlefield)), func(x int) bool { return x == id }))
+			}
+			for _, r := range on {
+				if g.onField(r) && !(a.P.is("OnlyNewKind") && g.S.Cards[r.I].Counters[k] > 0) {
+					g.addCounters(r.I, k, n)
+				}
+			}
+		}
+		return
+	}
 	if a.P["CounterType"] == "ExistingCounter" {
 		g.moreCounters(rc, a, n)
 		return
@@ -399,6 +414,10 @@ func (g *Game) moveCounter(rc *rctx, a *Ability) {
 		}
 		kind = g.kindOf(rc.you, g.name(from[0].I)+": move which counter?", rc.src, ks)
 	}
+	total := 0
+	if a.P.is("RememberAmount") {
+		defer func() { g.setVar(rc.src, "RememberedNumber", total) }()
+	}
 	for _, k := range sortedKeys(cnt) {
 		if t := kind; t != "All" && t != k {
 			continue
@@ -410,6 +429,7 @@ func (g *Game) moveCounter(rc *rctx, a *Ability) {
 			n = min(n, g.amount(rc, v))
 		}
 		g.addCounters(to[0], k, n)
+		total += n
 		if g.onField(from[0]) {
 			g.addCounters(from[0].I, k, -n)
 		}

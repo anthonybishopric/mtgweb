@@ -136,6 +136,7 @@ const (
 	WasDrawn
 	DidExert
 	HadTo // it had to attack
+	Fought
 )
 
 // Notes is what a card's own abilities have recorded on it. Notes are shared
@@ -295,6 +296,7 @@ type Effect struct {
 	Shield  int      `json:"shield,omitempty"` // damage still to be prevented; Ref may be a player
 	Lose    bool     `json:"lose,omitempty"`   // loses all abilities
 	LoseKW  KW       `json:"losekw,omitempty"`
+	Forget  string   `json:"forget,omitempty"`  // it loses the landwalks that start like this
 	NeverKW KW       `json:"neverkw,omitempty"` // it can't have or gain them
 	Drop    bool     `json:"drop,omitempty"`    // loses its creature types
 	NoCard  bool     `json:"nocard,omitempty"`  // loses its card types
