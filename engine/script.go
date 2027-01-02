@@ -223,7 +223,7 @@ type CardDef struct {
 
 func newDef(raw string) *CardDef {
 	return &CardDef{SVars: map[string]string{}, subs: map[string]*Ability{}, trigs: map[string]*Trigger{}, stats: map[string]*Static{},
-		repls: map[string]*Repl{}, typeSet: map[string]bool{}, from: map[Zone]bool{}, vars: map[string]bool{"VoteNum": true, "AFLifeLost": true, "Wins": true, "EvenResults": true, "OddResults": true, "MaxRolls": true, "CostCountersRemoved": false}, Raw: raw}
+		repls: map[string]*Repl{}, typeSet: map[string]bool{}, from: map[Zone]bool{}, vars: map[string]bool{"VoteNum": true, "AFLifeLost": true, "Wins": true, "Losses": true, "EvenResults": true, "OddResults": true, "MaxRolls": true, "CostCountersRemoved": false}, Raw: raw}
 }
 
 func (d *CardDef) Is(t string) bool { return d.typeSet[t] }
@@ -494,7 +494,7 @@ func parseFace(src string) (*CardDef, error) {
 			l.repl = append(l.repl, v)
 		case "SVar":
 			n, body, _ := strings.Cut(v, ":")
-			d.SVars[n] = body
+			d.SVars[n] = strings.ReplaceAll(body, "ORIGINALHOST", d.Name) // it may be another card's ability by the time it is read
 		case "Oracle":
 			d.Oracle = strings.ReplaceAll(v, "\\n", "\n")
 		case "Art", "AI", "DeckHints", "DeckHas", "DeckNeeds", "Text", "HandLifeModifier", "SetColorID", "Variant", "MeldPair":

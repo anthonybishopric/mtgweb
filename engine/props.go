@@ -417,6 +417,14 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			}
 			return f != "" && on.K == "c" && g.onField(on) && getFilter(f).card(g, on.I, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner}) && !g.protected(on.I, g.ref(id), false)
 		}
+	case "equalPT":
+		return func(g *Game, id int, rc *rctx) bool { c := g.look(id, rc); return c.P == c.T }
+	case "countersReceivedThisTurn_GE1_P1P1_You":
+		return func(g *Game, id int, rc *rctx) bool {
+			return g.past("CounterAddedOnce", func(e *Event) bool {
+				return e.Text == "P1P1" && e.Card.I == id && e.Card.Z == g.S.Cards[id].Z && *e.Source == PlayerRef(rc.you)
+			}) > 0
+		}
 	case "CanEnchantEquippedBy": // what the source is attached to; for equipment, whether it could be on it
 		return func(g *Game, id int, rc *rctx) bool {
 			a := g.attachedTo(rc.src)
@@ -628,7 +636,24 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 			}) > 0
 		}
 	}
-	if w, ok := strings.CutPrefix(p, "IsTargeting Valid "); ok { // of a spell
+	if w, ok := strings.CutPrefix(p, "EquippedByValid "); ok {
+		fl := getFilter(w)
+		if fl.err != nil {
+			return nil
+		}
+		f.uses = append(f.uses, fl.uses...)
+		return func(g *Game, id int, rc *rctx) bool {
+			at := g.ref(id)
+			if rc.last && g.S.Cards[id].Last != nil {
+				at.Z--
+			}
+			return slices.ContainsFunc(g.S.Field, func(x int) bool {
+				c := &g.S.Cards[x]
+				return c.Att != nil && *c.Att == at && g.Chars(x).Is("Equipment") && fl.card(g, x, rc)
+			})
+		}
+	}
+	if w, ok := strings.CutPrefix(strings.Replace(p, "IsTargeting Player", "IsTargeting Valid Player", 1), "IsTargeting Valid "); ok { // of a spell
 		w = strings.ReplaceAll(w, "~", "+")
 		if getFilter(w).err != nil {
 			return nil
@@ -823,6 +848,9 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 	happened := func(mode string, test func(e *Event, p int) bool) playerAlt {
 		return func(g *Game, p int, _ *rctx) bool { return g.past(mode, func(e *Event) bool { return test(e, p) }) > 0 }
 	}
+	if k, ok := strings.CutPrefix(p, "Condition Counters."); ok { // has any
+		return func(g *Game, p int, _ *rctx) bool { return g.playerCounter(p, k) > 0 }
+	}
 	if f, ok := strings.CutPrefix(p, "wasAttackedThisTurnBy "); ok {
 		if getFilter(f).err != nil {
 			return nil
@@ -950,6 +978,8 @@ func (f *Filter) morePlayerProp(p string) playerAlt {
 		return happened("Attacks", func(e *Event, p int) bool { return *e.Target == PlayerRef(p) })
 	case "attackedYouThisTurn", "attackedThisTurn", "attackedYouOrPlaneswalkerThisTurn":
 		return happened("Attacks", func(e *Event, p int) bool { return e.Player == p })
+	case "LostLifeThisTurn GE3":
+		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Lost >= 3 }
 	case "LostLifeThisTurn", "lostLifeThisTurn":
 		return func(g *Game, p int, _ *rctx) bool { return g.S.Players[p].Lost > 0 }
 	case "wasDealtDamageThisTurn", "wasDealtCombatDamageThisTurn", "wasDealtDamageBySourceThisTurn", "wasDealtCombatDamageThisTurnBySource":

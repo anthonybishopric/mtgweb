@@ -625,7 +625,7 @@ func init() {
 			}
 		}
 	})
-	api("DigMultiple", "SourceZone:Library DigNum:num ChangeValid:valid Reveal,RestRandomOrder Optional:optional DestinationZone,DestinationZone2:zone RememberChanged ChooseAmount:never", func(g *Game, rc *rctx, a *Ability) {
+	api("DigMultiple", "SourceZone:Library DigNum:num ChangeValid:valid Reveal,RestRandomOrder Optional:optional DestinationZone,DestinationZone2:zone RememberChanged LibraryPosition:libpos ChooseAmount:never", func(g *Game, rc *rctx, a *Ability) {
 		for _, p := range g.players(rc, a, "You") {
 			top := g.top(p, g.amount(rc, a.P["DigNum"]))
 			g.reveal(p, top, ternary(a.P.is("Reveal"), 0, p+1))
@@ -1193,7 +1193,11 @@ func (g *Game) protections(rc *rctx, a *Ability) (text []string) {
 			t := cardTypes[g.chooseN(rc.you, "type", g.name(rc.src.I)+": protection from which card type?", rc.src, cardTypes)]
 			return []string{"Protection:" + t + ":" + strings.ToLower(t) + "s"}
 		}
-		among, bare := strings.CutSuffix(a.P["Choices"], ",colorless")
+		among, metal := strings.CutSuffix(a.P["Choices"], ",Artifact")
+		if metal && g.yes(rc.you, "may", g.name(rc.src.I)+": protection from artifacts, rather than from a color?", rc.src, false) {
+			return []string{"Protection:Artifact:artifacts"}
+		}
+		among, bare := strings.CutSuffix(among, ",colorless")
 		add(g.chooseColor(rc.you, rc.src, parseColors(strings.Replace(among, "AnyColor", "All", 1))|ternary(bare, Colorless, 0)))
 	case "ChosenColor":
 		add(g.hue(rc))

@@ -71,7 +71,7 @@ func init() {
 		"CantExile":                            "ValidCard:valid ValidCause:sa ForCost",
 		"CanAdapt":                             "ValidCard:valid",
 		"MustBlock":                            "ValidCreature:valid",
-		"CantBlockBy":                          "ValidAttacker,ValidBlocker:valid",
+		"CantBlockBy":                          "ValidAttacker,ValidBlocker,ValidDefender:valid",
 		"MinMaxBlocker":                        "ValidCard:valid Min:numall Max:num",
 		"CanAttackDefender":                    "ValidCard,ValidAttacked:valid",
 		"CombatDamageToughness":                "ValidCard:valid",

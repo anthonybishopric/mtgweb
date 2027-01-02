@@ -136,6 +136,12 @@ func compileNumber(e string) *number {
 	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Amount"); ok {
 		e = "Count$DungeonsCompleted" + r
 	}
+	if r, ok := strings.CutPrefix(e, "TriggeredSpellAbility>TargetedObjects$Amount"); ok {
+		e = "Count$TriggeredTargetCount" + r
+	}
+	if r, ok := strings.CutPrefix(e, "TriggeredPlayersAttackedTarget$Amount"); ok {
+		e = "Count$PlayersAttacked" + r
+	}
 	if r, ok := strings.CutPrefix(e, "DungeonsCompleted$Valid Card.named"); ok {
 		e = "Count$DungeonCompleted " + r
 	}
@@ -168,6 +174,8 @@ func compileNumber(e string) *number {
 			f = func(n, _ int) int { return n * 2 }
 		case "Thrice":
 			f = func(n, _ int) int { return n * 3 }
+		case "ThirdUp":
+			f = func(n, _ int) int { return (n + 2) / 3 }
 		case "HalfUp":
 			f = func(n, _ int) int { return (n + 1) / 2 }
 		case "HalfDown":
@@ -229,6 +237,20 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 				return 0
 			}
 			return f(&g.S.Players[r.I])
+		}
+	}
+	if f, ok := strings.CutPrefix(what, "TotalDamageThisTurn "); ok { // dealt to it by such sources
+		if getFilter(f).err != nil {
+			return nil
+		}
+		return func(g *Game, rc *rctx, r Ref) int {
+			z := r.Z
+			if c := &g.S.Cards[r.I]; c.Last != nil && c.Z == r.Z && c.Zone != Battlefield {
+				z = c.Last.Z
+			}
+			return g.pastSum("DamageDone", func(e *Event) bool {
+				return e.Target.K == "c" && e.Target.I == r.I && e.Target.Z == z && e.Source != nil && g.refFits(f, e.Source, rc)
+			})
 		}
 	}
 	switch what {

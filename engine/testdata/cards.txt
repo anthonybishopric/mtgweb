@@ -14921,3 +14921,54 @@ Hans Eriksson; me field Hans Eriksson; me lib Shock; attack; me hand Shock; foe 
 Mighty Servant of Leuk-o; me field Mighty Servant of Leuk-o + Hill Giant*2; do Mighty Servant of Leuk-o: ~ Hill Giant ~ Hill Giant; attack; me hand 2
 Mighty Servant of Leuk-o; me field Mighty Servant of Leuk-o + Serra Angel; do Mighty Servant of Leuk-o: ~ Serra Angel; attack; foe life 14; me hand 0
 Mindlink Mech; me field Mindlink Mech + Serra Angel; do Mindlink Mech: ~ Serra Angel; Mindlink Mech has Vigilance; Mindlink Mech has Flying; Mindlink Mech is 4/3; attack; foe life 16; to foe main; Mindlink Mech lacks Vigilance
+Apostle's Blessing; me field Hill Giant; me hand Apostle's Blessing + Lightning Strike; do > Hill Giant ~ No ~ red; cannot Lightning Strike > Hill Giant
+Apostle's Blessing; me field Hill Giant + Bonesplitter; do > Hill Giant ~ Yes; cannot Bonesplitter: > Hill Giant
+Birth of the Imperium; foe field Hill Giant; do; me tokens 1; to foe main; to main; foe field Hill Giant 0; to foe main; to main; me hand 4
+Commander Liara Portyr; me field Commander Liara Portyr; me lib Hill Giant; attack; me exile Hill Giant; rich; do Hill Giant; me field Hill Giant
+Commander Liara Portyr; poor; me field Commander Liara Portyr + Mountain*3; me lib Hill Giant; attack; can Hill Giant
+Davros, Dalek Creator; me field Davros, Dalek Creator; me hand Lightning Strike; do Lightning Strike > Bob; to end ~ draw; me tokens 1; me hand 1
+Davros, Dalek Creator; me field Davros, Dalek Creator; me hand Shock; do Shock > Bob; to end; me tokens 0; me hand 0
+Desertion; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; rich; do Desertion; me field Hill Giant
+Desertion; foe hand Divination; to foe main; rich; foe push Divination; wait; rich; do Desertion; foe grave Divination
+Dire Fleet Ravager; do; me life 13; foe life 13
+Gilt-Leaf Winnower; foe field Serra Angel + Grizzly Bears + Palace Guard; do ~ Palace Guard; foe field Palace Guard 0; foe field Grizzly Bears; foe field Serra Angel
+Goblin Traprunner; me field Goblin Traprunner; attack; me field Goblin Traprunner
+Godsend; me field Godsend + Hill Giant; foe field Serra Angel; foe hand Serra Angel; do Godsend: > Hill Giant; clash ~ Yes ~ Serra Angel; foe exile Serra Angel; me field Hill Giant; to foe main; rich; cannot Serra Angel
+Grothama, All-Devouring; me field Grothama, All-Devouring; me hand Shock + Murder; do Shock > Grothama; do Murder > Grothama; me hand 2
+Grothama, All-Devouring; me field Grothama, All-Devouring + Hill Giant; attack ~ Yes; Grothama, All-Devouring damage 3
+Harper Recruiter; me field Harper Recruiter; me lib Goblin Wizard + Hill Giant; attack ~ Goblin Wizard; me hand Goblin Wizard; me hand 1
+Kaalia, Zenith Seeker; me lib Serra Angel + Hill Giant + Shivan Dragon; do ~ Serra Angel ~ Shivan Dragon; me hand Serra Angel; me hand Shivan Dragon; me hand 2
+Hofri Ghostforge; me field Hofri Ghostforge + Hill Giant; me hand Murder*2; do Murder > Hill Giant; me tokens 1; Hill Giant is 4/4; Hill Giant has Trample; me exile Hill Giant; do Murder > Hill Giant; me exile Hill Giant 0; me grave Hill Giant
+Ib Halfheart, Goblin Tactician; me field Raging Goblin + Ib Halfheart, Goblin Tactician; foe field Hill Giant; clash; me grave Raging Goblin; foe field Hill Giant 0
+Ib Halfheart, Goblin Tactician; me field Ib Halfheart, Goblin Tactician + Mountain*2; do Ib Halfheart, Goblin Tactician:; me tokens 2; me field Mountain 0
+Interpret the Signs; me lib Hill Giant*3; do; me hand 4
+Jace, Mirror Mage; do ~ Yes; me field Jace, Mirror Mage 2; me tokens 1
+Jace, Mirror Mage; do ~ No; me field Jace, Mirror Mage 1; Jace, Mirror Mage counters LOYALTY 4
+Jeweled Spirit; me field Jeweled Spirit + Forest*2; me hand Murder; do Jeweled Spirit: ~ No ~ black; cannot Murder > Jeweled Spirit; me field Forest 0
+Kassandra, Eagle Bearer; me lib The Spear of Leonidas; do; me field The Spear of Leonidas
+Kassandra, Eagle Bearer; me field Kassandra, Eagle Bearer + The Spear of Leonidas; do The Spear of Leonidas: > Kassandra; attack; foe life 16; me hand 2
+Kassandra, Eagle Bearer; me field Kassandra, Eagle Bearer + Bonesplitter; do Bonesplitter: > Kassandra; attack; me hand 0
+Kid Loki; me field Kid Loki; me hand Divination; Kid Loki lacks Hexproof; do Divination; Kid Loki is 2/2; Kid Loki has Hexproof; to foe main; Kid Loki lacks Hexproof
+Master Symmetrist; me field Master Symmetrist + Serra Angel + Hill Giant; attack; foe life 9
+Mister Negative; me hand Mister Negative + Lightning Strike; do Lightning Strike > Bob; do Mister Negative ~ Yes; me life 17; foe life 20; me hand 3
+Mister Negative; me hand Mister Negative + Lightning Strike; do Lightning Strike > Ann; do Mister Negative ~ Yes; me life 20; foe life 17; me hand 0
+Nightkin Ambusher; me field Nightkin Ambusher; foe field Hill Giant; clash; foe life 20
+Osseous Sticktwister; me field Osseous Sticktwister; me grave Shock + Divination + Forest + Hill Giant; to end; foe life 18; me life 22
+Osseous Sticktwister; me field Osseous Sticktwister; me grave Shock + Divination + Forest; to end; foe life 20
+Pox; me field Hill Giant*2 + Forest*4; me hand Pox + Shock*4; do; me life 13; me hand 2; me field Hill Giant 1; me field Forest 2; foe life 13
+Profane Transfusion; me hand Profane Transfusion + Lightning Strike; do Lightning Strike > Bob; do Profane > Ann & Bob; me life 17; foe life 20; me tokens 1; Horror Token is 3/3
+Razor Barrier; me field Hill Giant; me hand Razor Barrier + Murder; do > Hill Giant ~ No ~ black; cannot Murder > Hill Giant
+Sarkhan the Mad; me field Sarkhan the Mad; me lib Hill Giant; do [0]; me hand Hill Giant; Sarkhan the Mad counters LOYALTY 3
+Sarkhan the Mad; me field Sarkhan the Mad + Hill Giant; do [−2] > Hill Giant; me tokens 1; me grave Hill Giant; to foe main; to main; do [−4] > Bob; foe life 15
+Shiko and Narset, Unified; me field Shiko and Narset, Unified; me hand Shock*2; do Shock > Bob; do Shock > Bob ~ No; foe life 14; me hand 0
+Shiko and Narset, Unified; me field Shiko and Narset, Unified; me hand Shock + Hill Giant; do Shock > Bob; do Hill Giant; foe life 18; me hand 1; me field Hill Giant 1
+Signature Slam; me field Hill Giant + Grizzly Bears; foe field Serra Angel; do > Hill Giant > Serra Angel; foe field Serra Angel 0; Hill Giant is 4/4
+Symmetry Matrix; me field Symmetry Matrix; me hand Hill Giant + Serra Angel + Palace Guard; do Hill Giant ~ Yes; me hand 3; do Palace Guard; me hand 2
+Timothar, Baron of Bats; me field Timothar, Baron of Bats + Vampire Nighthawk; me hand Murder; do Murder > Vampire Nighthawk ~ Yes; me tokens 1; me exile Vampire Nighthawk
+Voracious Bibliophile; me field Voracious Bibliophile; me hand Shock; do Shock > Bob; me hand 1
+Voracious Bibliophile; me field Voracious Bibliophile + Hill Giant + Sol Ring; me hand Ghostly Flicker; do Ghostly Flicker > Hill Giant & Sol Ring; me hand 2
+Whirlwind Denial; poor; me field Island*3; foe field Mountain*4; foe hand Hill Giant; to foe main; foe push Hill Giant; wait; do; foe grave Hill Giant
+Yusri, Fortune's Flame; me field Yusri, Fortune's Flame; attack ~ 1; foe life 18
+Zariel, Archduke of Avernus; me field Zariel, Archduke of Avernus + Hill Giant; do [+1]; Hill Giant is 4/3; Hill Giant has Haste
+Zoyowa Lava-Tongue; me field Zoyowa Lava-Tongue + Hill Giant; me hand Murder; do Murder > Hill Giant; to end; foe life 17
+Zoyowa Lava-Tongue; me field Zoyowa Lava-Tongue + Hill Giant; foe field Grizzly Bears; me hand Murder; do Murder > Hill Giant; to end ~ sacrifice ~ Yes; foe life 20; foe field Grizzly Bears 0

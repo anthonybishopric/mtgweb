@@ -293,6 +293,8 @@ func (c *checker) value(kind, v string) {
 		} else {
 			c.value("num", v)
 		}
+	case "stackspells":
+		c.value("who", "ValidStack "+v)
 	case "whoflag":
 		if v != "True" {
 			c.value("who", v)
@@ -396,7 +398,7 @@ func (c *checker) value(kind, v string) {
 		if v == "CardType" {
 			break
 		}
-		v = strings.TrimSuffix(v, ",colorless")
+		v = strings.TrimSuffix(strings.TrimSuffix(v, ",colorless"), ",Artifact")
 		if v != "Choice" && v != "ChosenColor" && v != "AnyColor" && v != "TargetedCardColor" {
 			c.value("colors", v)
 		}

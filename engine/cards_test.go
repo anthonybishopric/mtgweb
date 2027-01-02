@@ -327,7 +327,7 @@ func reply(t *testing.T, g *Game, words ...string) {
 	for _, o := range d.Options {
 		said += " " + o.Label
 	}
-	if strings.Contains(said, "CARDNAME") || strings.Contains(said, "NICKNAME") || strings.Contains(said, "EFFECTSOURCE") || strings.Contains(said, "ABILITY") {
+	if strings.Contains(said, "CARDNAME") || strings.Contains(said, "NICKNAME") || strings.Contains(said, "EFFECTSOURCE") || strings.Contains(said, "ORIGINALHOST") || strings.Contains(said, "ABILITY") {
 		t.Fatalf("asked with a word that stands for something: %s", said)
 	}
 	lo := d.Min

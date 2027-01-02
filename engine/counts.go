@@ -294,6 +294,36 @@ func moreCounts(arg string, n *number, set func(func(g *Game, rc *rctx, me *Play
 		})
 	case arg == "DungeonsCompleted":
 		return flat(func(g *Game, rc *rctx) int { return g.S.Players[rc.you].Marks["dungeons"] })
+	case arg == "TriggeredTargetCount": // how many targets the spell that set this off has
+		return flat(func(g *Game, rc *rctx) int {
+			var all []Ref
+			for _, r := range g.defined(rc, "TriggeredSpellAbility") {
+				it := g.item(r)
+				if it == nil {
+					it = g.left(r)
+				}
+				if it != nil {
+					for _, x := range it.Parts {
+						for _, t := range x.Targets {
+							if !slices.Contains(all, t) {
+								all = append(all, t)
+							}
+						}
+					}
+				}
+			}
+			return len(all)
+		})
+	case arg == "PlayersAttacked":
+		return flat(func(g *Game, _ *rctx) int {
+			var all []Ref
+			for _, a := range g.S.Attacks {
+				if a.Target.K == "p" && !slices.Contains(all, a.Target) {
+					all = append(all, a.Target)
+				}
+			}
+			return len(all)
+		})
 	case strings.HasPrefix(arg, "DungeonCompleted "):
 		return flat(func(g *Game, rc *rctx) int { return g.S.Players[rc.you].Marks["dungeon:"+arg[17:]] })
 	case strings.HasPrefix(arg, "TypesSharedWith Valid"): // how many card types of a card are among those of others

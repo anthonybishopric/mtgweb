@@ -122,7 +122,7 @@ func (g *Game) CanBlock(blk, atk int) bool {
 		if !l.P.has("ValidAttacker") && l.src != atk {
 			return false
 		}
-		return g.about(l, "ValidAttacker", g.ref(atk)) && g.about(l, "ValidBlocker", g.ref(blk))
+		return g.about(l, "ValidAttacker", g.ref(atk)) && g.about(l, "ValidBlocker", g.ref(blk)) && g.about(l, "ValidDefender", PlayerRef(g.S.Cards[blk].Ctrl))
 	})
 }
 

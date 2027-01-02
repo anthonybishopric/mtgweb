@@ -47,7 +47,7 @@ func init() {
 		"ChangesZone":                "Origin:from Destination:to ValidCard:lki ExcludedOrigins:notfrom ExcludedDestinations:notto ManaSpent:spent ManaNotSpent:unspent Phase:nowphase NotThisAbility:notself CheckOnTriggeredCard:oncard Why:word",
 		"ChangesZoneAll":             "Origin:from Destination:to ValidCards:cards ValidCause:by InvertValidCause:invert",
 		"AbilityTriggered":           "ValidMode:tmode ValidDestination:tdest ValidSource:user TriggeredOwnAbility:ownab",
-		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount FirstUpkeep:firstup DelayedTriggerDefinedPlayer:onebig Revolt:None WerewolfTransformCondition:nospells WerewolfUntransformCondition:twospells",
+		"Phase":                      "Phase:phase ValidPlayer:player PhaseCount:phasecount FirstCombat:firstcombat FirstUpkeep:firstup DelayedTriggerDefinedPlayer:onebig Revolt:None WerewolfTransformCondition:nospells WerewolfUntransformCondition:twospells",
 		"Attacks":                    "ValidCard:card Alone:alone Attacked:target FirstAttack:first FirstCombat:firstcombat ValidSource:text",
 		"AttackersDeclared":          "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:attacked FirstCombat:firstcombat",
 		"AttackersDeclaredOneTarget": "AttackingPlayer:player ValidAttackers:cards ValidAttackersAmount:many AttackedTarget:target",
@@ -1605,6 +1605,7 @@ type enterOpts struct {
 	att      *Ref
 	counters map[string]int
 	side     int
+	loyal    *int   // with this as its starting loyalty
 	down     int    // face down, as the player after this one sees
 	as       string // it enters as a copy of this definition
 	fx       []Effect
@@ -1706,6 +1707,9 @@ func (g *Game) enter(id, ctrl int, o enterOpts) {
 		}
 		if c.Cast != nil && c.Cast.Loyal != nil {
 			n = *c.Cast.Loyal
+		}
+		if o.loyal != nil {
+			n = *o.loyal
 		}
 		g.addCounters(id, "LOYALTY", max(0, n))
 	}
