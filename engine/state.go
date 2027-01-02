@@ -105,6 +105,7 @@ type Card struct {
 	Guard   int    `json:"guard,omitempty"`  // the player who protects this battle, plus one, if there are several to choose from
 	Parts   []int  `json:"parts,omitempty"`  // the other cards that this permanent is made of, see merge.go
 	Mutated int    `json:"mut,omitempty"`
+	Turned  int    `json:"trn,omitempty"`   // what Game.NextItem was when it last transformed
 	Grow    int    `json:"grow,omitempty"`  // by how much it has intensified, which lasts wherever it goes
 	Along   []Ref  `json:"along,omitempty"` // those that it was one permanent with, until one of them moves
 	Seen    uint8  `json:"seen,omitempty"`  // in a hand or library: the players who know it, as bits; see known.go
@@ -267,6 +268,7 @@ type Item struct {
 	Own   []Ref    `json:"own,omitempty"`  // what a delayed trigger or lasting effect was set up with
 	Imp   []Ref    `json:"imp,omitempty"`  // and what it was set up with as well, under the other name for that
 	Hue   uint8    `json:"hue,omitempty"`  // the color that had been chosen then
+	Made  int      `json:"made,omitempty"` // for delayed triggers, what Game.NextItem was when it was set up
 	Eff   int      `json:"eff,omitempty"`  // the lasting effect it belongs to, rather than its source card
 	Text  string   `json:"text,omitempty"`
 	Kept  *Notes   `json:"kept,omitempty"` // for a lasting effect, what its source had chosen when it began

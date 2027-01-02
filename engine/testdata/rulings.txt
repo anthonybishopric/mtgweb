@@ -18092,3 +18092,74 @@ Hourglass of the Lost; me field Hourglass of the Lost; me grave Hangarback Walke
 Song-Mad Treachery; me field Hill Giant; do Song-Mad Treachery > Hill Giant; Hill Giant has Haste; me field Hill Giant
 # What is exiled comes back new, without its Aura.
 Morningtide's Light; me field Hill Giant; me hand Morningtide's Light + Pacifism; do Pacifism > Hill Giant; do Morningtide's Light > Hill Giant; me field Hill Giant 0; me grave Pacifism; to end; Hill Giant tapped; me exile Morningtide's Light
+# There is another combat phase only if it attacked alone, and after the first only.
+Raiyuu, Storm's Edge; me field Raiyuu, Storm's Edge; attack; foe life 14
+Raiyuu, Storm's Edge; me field Raiyuu, Storm's Edge + Hill Giant; attack; foe life 14; Raiyuu, Storm's Edge tapped
+# It works even if the damage kills it.
+Ill-Tempered Loner; me field Ill-Tempered Loner; me hand Lightning Strike; do Lightning Strike > Ill-Tempered Loner ~ Bob; me field Ill-Tempered Loner 0; foe life 17
+# One bonus, however many of its types a creature has.
+Blex, Vexing Pest; me field Blex, Vexing Pest + Woodland Changeling; Woodland Changeling is 3/3; Blex, Vexing Pest is 3/2
+Blex, Vexing Pest; me lib Hill Giant*5; do Search for Blex ~ Hill Giant ~ Hill Giant; me hand 2; me life 14
+# It can be one of the three cards that it just milled.
+Corpse Churn; me lib Hill Giant + Shock*2; do Corpse Churn ~ Hill Giant; me hand Hill Giant; me grave Shock 2
+# The mana value of the permanent as it was on the battlefield: a token copy of nothing has 0.
+Ayara, Widow of the Realm; me field Ayara, Widow of the Realm + Serra Angel; do Ayara, Widow of the Realm: {T}; foe life 15; me life 25
+# It changes at the next upkeep, whoever's turn it is, and only once.
+Archangel Avacyn; me field Archangel Avacyn + Hill Giant*2; me hand Murder*2; do Murder > Hill Giant; do Murder > Hill Giant; to foe upkeep; pass; Archangel Avacyn is 6/5; foe life 17
+# Each other player copies it with the same X and mode; "you" is whoever controls the copy.
+Hive Mind; me field Hive Mind; me hand Divination; do Divination; me hand 2; foe hand 2
+Hive Mind; me field Hive Mind; me hand Volcanic Geyser; do Volcanic Geyser > 3 > Bob ~ No; foe life 14
+Hive Mind; me field Hive Mind; me hand Volcanic Geyser; do Volcanic Geyser > 3 > Bob ~ Yes ~ Ann; foe life 17; me life 17
+# Once for each card that is drawn; a card that is put into the hand isn't drawn.
+Jace's Erasure; me field Jace's Erasure; me hand Divination; do Divination ~ Yes ~ Bob; foe grave Darksteel Relic 2
+Jace's Erasure; me field Jace's Erasure; me lib Forest; me hand Lay of the Land; do Lay of the Land ~ Forest; foe lib 15; me lib 15
+# A spell cast with retrace that is countered can be cast that way again.
+Deeproot Historian; me field Deeproot Historian; me grave Llanowar Elves + Hill Giant; me hand Forest*2; foe hand Counterspell; can Llanowar Elves; cannot Hill Giant; push Llanowar Elves > Forest; wait; foe do Counterspell; me grave Llanowar Elves; can Llanowar Elves; me hand 1
+# It comes back if it dies for any reason that turn, but not if it was gone before.
+Golden Guardian; me field Golden Guardian + Hill Giant; me hand Murder; do Golden Guardian:; me field Golden Guardian; do Murder > Golden Guardian; rich; can Gold-Forge Garrison:
+Golden Guardian; me field Golden Guardian + Hill Giant; me hand Murder; push Golden Guardian: > Hill Giant; do Murder > Golden Guardian; me grave Golden Guardian; Hill Giant damage 0
+# Only cards that are drawn.
+Irencrag Pyromancer; me field Irencrag Pyromancer; me hand Divination; do Divination ~ Bob; foe life 17
+Irencrag Pyromancer; me field Irencrag Pyromancer; me hand Opt; do Opt; foe life 20
+# {X} is 0 on the battlefield.
+Doc Ock's Tentacles; me field Doc Ock's Tentacles; me hand Serra Angel; do Serra Angel ~ Yes; Serra Angel is 8/8
+Doc Ock's Tentacles; me field Doc Ock's Tentacles; me hand Hangarback Walker; do Hangarback Walker > 3 ~ Yes; Hangarback Walker is 3/3
+# A discarded card with {X} counts as 0.
+Ninja's Blades; me hand Ninja's Blades + Volcanic Geyser; do Ninja's Blades; me tokens 1; to foe main; to combat; attack ~ Volcanic Geyser; foe life 16
+# The one ability triggers the other, and only one of a kind is put on.
+Ratchet, Field Medic; me field Ratchet, Field Medic; me grave Sol Ring; me hand Chaplain's Blessing; do Chaplain's Blessing ~ Yes ~ Sol Ring; me field Sol Ring; Sol Ring tapped
+# {1} only once for each time.
+Valentin, Dean of the Vein; me field Valentin, Dean of the Vein; foe field Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; foe exile Hill Giant; foe grave Hill Giant 0; me tokens 1
+# Abilities cost more as well, but not mana abilities.
+Tithe Taker; poor; me field Tithe Taker; foe field Mountain; foe hand Shock; wait; cannot Shock
+Tithe Taker; poor; me field Tithe Taker; foe field Mountain*2; foe hand Shock; wait; can Shock
+Tithe Taker; poor; me field Tithe Taker; foe field Prodigal Sorcerer; wait; cannot Prodigal Sorcerer:
+Tithe Taker; poor; me field Tithe Taker; foe field Prodigal Sorcerer + Island; wait; can Prodigal Sorcerer:
+# The type is chosen as it enters.
+An Unexpected Party; me field Hill Giant + Grizzly Bears; do An Unexpected Party ~ Bear; Grizzly Bears is 4/4; Hill Giant is 3/3
+# A creature without creature types is no Merfolk any more.
+Nameless Inversion; me field Lord of Atlantis + Serra Angel; do Nameless Inversion > Serra Angel; Serra Angel is 7/1
+Nameless Inversion; me field Lord of Atlantis + Coral Merfolk; foe field Hill Giant; do Nameless Inversion > Hill Giant; foe field Hill Giant 0
+# Only as the ability resolves.
+Chalice of Life; me field Chalice of Life; me hand Chaplain's Blessing*2; do Chaplain's Blessing; do Chaplain's Blessing; me life 30; do Chalice of Life:; me life 31; to foe main; to main; can Chalice of Death:
+Chalice of Life; me field Chalice of Life; me hand Chaplain's Blessing; do Chaplain's Blessing; do Chalice of Life:; me life 26; cannot Chalice of Death:
+# The counter itself gives the bonus, and only while the Equipment is attached.
+Dwalin, Weaponmaster; me field Bonesplitter + Hill Giant; do Dwalin, Weaponmaster; Bonesplitter counters HONE 1; Hill Giant is 3/3; do Bonesplitter: > Hill Giant; Hill Giant is 6/3
+# {X} is 0 for the mana value.
+Summoner's Sending; me field Summoner's Sending; foe grave Hangarback Walker; to end ~ Yes ~ Hangarback Walker; me tokens 1; foe grave Hangarback Walker 0
+# The ability resolves before the spell, even if that one is countered.
+Dirgur Focusmage; me field Dirgur Focusmage; me hand Volcanic Geyser; do Volcanic Geyser > 4 > Bob; can Braingeyser
+Dirgur Focusmage; me field Dirgur Focusmage; me hand Volcanic Geyser; do Volcanic Geyser > 2 > Bob; cannot Braingeyser
+# Deathtouch aside, excess damage is what goes beyond the toughness.
+Cramped Vents; foe field Hill Giant; do Cramped Vents; foe field Hill Giant 0; me life 23
+# The copy resolves first, with a new target if one wants.
+Adric, Mathematical Genius; me field Adric, Mathematical Genius + Prodigal Sorcerer; push Prodigal Sorcerer: > Bob; do Adric, Mathematical Genius: {2}{U} ~ No; foe life 18
+# X is determined once.
+Pollen-Shield Hare; me field Grizzly Bears + Hill Giant; me hand Pollen-Shield Hare + Ornithopter; do Hare Raising > Grizzly Bears; Grizzly Bears is 4/4; do Ornithopter; Grizzly Bears is 4/4
+# As many Dragons as one wants, also none.
+Invasion of Tarkir; foe field Hill Giant; do Invasion of Tarkir ~ Bob; foe life 18
+Invasion of Tarkir; me hand Invasion of Tarkir + Shivan Dragon*2; do Invasion of Tarkir ~ Shivan Dragon ~ Shivan Dragon ~ Bob; foe life 16; me hand 2
+Archangel Avacyn; me field Archangel Avacyn + Hill Giant; me hand Murder; do Murder > Hill Giant; to foe upkeep; pass; foe life 17; Archangel Avacyn is 6/5
+Archangel Avacyn; me field Archangel Avacyn + Hill Giant*2; me hand Murder*2; do Murder > Hill Giant; do Murder > Hill Giant; to foe upkeep; pass; foe life 17
+# Several at once convert it only once.
+Ratchet, Field Medic; me field Ratchet, Field Medic + Vampire Nighthawk + Ajani's Pridemate; attack ~ Yes; Ratchet, Field Medic is 1/4

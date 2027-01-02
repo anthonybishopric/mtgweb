@@ -373,6 +373,7 @@ func init() {
 	})
 	api("DelayedTrigger", "Mode:text ThisTurn NextTurn Execute:sub RememberObjects:who RememberNumber", func(g *Game, rc *rctx, a *Ability) {
 		l := Lasting{Item: g.laterItem(rc, a), Trigs: []string{a.Key}, Once: true, Turn: g.S.Turn, Until: ternary(a.P.is("ThisTurn"), "eot", "perm")}
+		l.Item.Made = g.S.NextItem
 		if a.P.is("RememberNumber") {
 			l.Item.X = g.notes(rc.src).Vars["RememberedNumber"]
 		}
@@ -2787,6 +2788,8 @@ func (g *Game) turnOver(id int) bool {
 	} else {
 		c.Side = 1 - c.Side
 	}
+	g.S.NextItem++
+	c.Turned = g.S.NextItem
 	g.touch()
 	if d.turns() { // "as this transforms into" is on the face that it has now
 		g.replace(&Event{Mode: "Transform", Card: refp(g.ref(id)), Player: c.Ctrl})

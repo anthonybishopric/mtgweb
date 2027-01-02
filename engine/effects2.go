@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"cmp"
 	"fmt"
 	"math"
 	"slices"
@@ -1427,7 +1428,10 @@ func (g *Game) setState(rc *rctx, a *Ability) {
 				g.touch()
 			}
 		default:
-			done = g.transform(id)
+			// Its own ability does so only if it hasn't since that was put onto the stack or, if it is a delayed one, set up.
+			if it := rc.it; it == nil || rc.src.I != id || c.Turned <= cmp.Or(it.Made, it.ID) {
+				done = g.transform(id)
+			}
 		}
 		if done && a.P.is("RememberChanged") {
 			g.remember(rc, g.ref(id))
