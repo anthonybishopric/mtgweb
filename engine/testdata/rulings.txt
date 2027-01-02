@@ -18929,7 +18929,7 @@ Fa'adiyah Seer; me field Fa'adiyah Seer; me lib Forest; do Fa'adiyah Seer:; me h
 Fa'adiyah Seer; me field Fa'adiyah Seer; me lib Shock; do Fa'adiyah Seer:; me hand 0; me grave Shock
 # What that opponent did in their turn counts.
 Faramir, Prince of Ithilien; me field Faramir, Prince of Ithilien; to end ~ Bob; to foe end; pass; me hand 1; me tokens 0
-Faramir, Prince of Ithilien; me field Faramir, Prince of Ithilien; foe field Hill Giant; to end ~ Bob; to foe combat ~ Hill Giant; me life 20
+Faramir, Prince of Ithilien; me field Faramir, Prince of Ithilien; foe field Hill Giant; me hand Fumiko the Lowblood; do Fumiko the Lowblood; to end ~ Bob; to foe end; pass; me life 17; me tokens 3; me hand 0
 # It is checked as the upkeep begins, and again as it resolves.
 Felidar Sovereign; me field Felidar Sovereign; me hand Feudkiller's Verdict*2; do Feudkiller's Verdict; rich; do Feudkiller's Verdict; me life 40; to foe end; pass; pass; me won
 Felidar Sovereign; me field Felidar Sovereign; to foe main; to main; me life 20
@@ -19160,3 +19160,106 @@ Sindbad; me field Sindbad; me lib Forest; do Sindbad:; me hand Forest
 Skullmulcher; me field Ornithopter*2; do Skullmulcher ~ Ornithopter ~ Ornithopter; Skullmulcher is 5/5; me hand 2
 # The Aura must be able to enchant it.
 Sovereigns of Lost Alara; me field Sovereigns of Lost Alara; me lib Holy Strength; attack ~ Yes ~ Holy Strength; foe life 14
+# Leaving without dying: back to the hand, not to the graveyard.
+Taeko, the Patient Avalanche; me field Taeko, the Patient Avalanche + Hill Giant; me hand Unsummon; do Unsummon > Hill Giant; Taeko, the Patient Avalanche is 5/6
+Taeko, the Patient Avalanche; me field Taeko, the Patient Avalanche + Hill Giant; me hand Murder; do Murder > Hill Giant; Taeko, the Patient Avalanche is 4/5
+Tajuru Preserver; me field Tajuru Preserver; foe hand Diabolic Edict; to foe main; rich; foe do Diabolic Edict > Ann; me field Tajuru Preserver
+# The power itself doesn't change.
+Tapestry Warden; me field Tapestry Warden + Palace Guard; attack; foe life 12; Palace Guard is 1/4
+# Not in the other player's turn, and nothing with flash.
+Teferi, Druid of Argoth; me field Teferi, Druid of Argoth; me hand Hill Giant; foe hand Shock; cannot Hill Giant ~ x; to foe main; rich; can Shock; wait; can Hill Giant
+# One for the offer, and one more for each opponent who takes it.
+Tempt with Reflections; me field Hill Giant; do Tempt with Reflections > Hill Giant ~ Yes; me field Hill Giant 3; foe field Hill Giant 1
+Tempt with Reflections; me field Hill Giant; do Tempt with Reflections > Hill Giant ~ No; me field Hill Giant 2; foe field Hill Giant 0
+# The blessing stays, also with fewer permanents.
+Temur Elevator; poor; me field Temur Elevator; do Temur Elevator: > green; me life 19
+Temur Elevator; poor; me field Temur Elevator + Ornithopter*9; do Temur Elevator: > green; me life 20
+# Looked at as the upkeep begins.
+Test of Endurance; me field Test of Endurance; to foe main; to main; me life 20
+# The copy is a Reflection with haste, and the name of a token can't be chosen again.
+The Apprentice's Folly; me field Hill Giant; do The Apprentice's Folly; me field Hill Giant 2; to foe main; to main; me field Hill Giant 2; to foe main; to main; me field Hill Giant 1; me grave The Apprentice's Folly
+# Once more for each planeswalker, whether it was used before or not.
+The Chain Veil; me field The Chain Veil + Gideon Jura; do Gideon Jura: [+2]; cannot Gideon Jura: [+2]; do The Chain Veil: ; do Gideon Jura: [+2]; cannot Gideon Jura: [+2]; Gideon Jura counters LOYALTY 10; to end; me life 20
+The Chain Veil; me field The Chain Veil; to end; me life 18
+# The card comes back in its owner's end step.
+The Eternal Wanderer; me field The Eternal Wanderer; foe field Hill Giant; do The Eternal Wanderer: [+1] > Hill Giant; to end; foe field Hill Giant 0; to foe end; pass; foe field Hill Giant
+The Eternal Wanderer; me field The Eternal Wanderer + Ornithopter; foe field Hill Giant + Slippery Bogle; do The Eternal Wanderer: [−4] ~ Ornithopter ~ Slippery Bogle; foe field Slippery Bogle; foe field Hill Giant 0; me field Ornithopter
+# Its ability triggers once more, whoever's creature dies.
+The Masamune; me field The Masamune + Blood Artist; foe field Hill Giant; me hand Murder; do The Masamune: > Blood Artist; do Murder > Hill Giant ~ Bob ~ Bob; foe life 18; me life 22
+# Damage to a player isn't enough.
+Thirsting Axe; me field Thirsting Axe + Hill Giant; do Thirsting Axe: > Hill Giant; attack; foe life 13; to end; me grave Hill Giant; me field Thirsting Axe
+Thirsting Axe; me field Thirsting Axe + Hill Giant; foe field Hill Giant*2; do Thirsting Axe: > Hill Giant; clash; me grave Hill Giant; me field Thirsting Axe
+# Each kicker for itself.
+Thornscape Battlemage; foe field Sol Ring; do Thornscape Battlemage ~ No ~ No; foe life 20; foe field Sol Ring
+Thornscape Battlemage; foe field Sol Ring; do Thornscape Battlemage ~ Yes ~ Yes ~ Bob; foe life 18; foe field Sol Ring 0
+# It sees itself leave.
+Three Tree Scribe; me field Three Tree Scribe + Hill Giant; me hand Unsummon; do Unsummon > Three Tree Scribe; Hill Giant counters P1P1 1
+Three Tree Scribe; me field Three Tree Scribe + Hill Giant; me hand Murder; do Murder > Three Tree Scribe; Hill Giant counters P1P1 0
+# Cards of the same name among the top four, and their casting ripples again.
+Thrumming Stone; me field Thrumming Stone; me hand Shock; me lib Shock + Forest*3; do Shock > Bob ~ Yes ~ Shock ~ Bob; foe life 16
+# The power on the card counts, and only on top of the library.
+Thundermane Dragon; me field Thundermane Dragon; me lib Serra Angel; do Serra Angel; Serra Angel has Haste
+Thundermane Dragon; me field Thundermane Dragon; me lib Hill Giant; cannot Hill Giant
+# Each half looks for itself.
+Timely Reinforcements; foe field Hill Giant; do Timely Reinforcements; me life 20; me tokens 3
+Timely Reinforcements; me hand Timely Reinforcements + Lightning Strike; do Lightning Strike > Ann; do Timely Reinforcements; me life 23; me tokens 0
+# A card in that player's graveyard.
+Tinybones, the Pickpocket; me field Tinybones, the Pickpocket; foe grave Hill Giant; attack ~ Hill Giant ~ Yes; me field Hill Giant
+# All lands go, itself as well.
+Tomb of Urami; me field Tomb of Urami + Forest*2; do Tomb of Urami: {2}; me tokens 1; me field Forest 0; me field Tomb of Urami 0
+# It must change the target if it can.
+Torchling; me field Torchling; foe field Hill Giant; foe hand Murder; to foe main; rich; foe push Murder > Torchling; wait; do Torchling: {R}: Change > Murder ~ Hill Giant; me field Torchling; foe field Hill Giant 0
+Torchling; me field Torchling; foe hand Murder; to foe main; rich; foe push Murder > Torchling; wait; do Torchling: {R}: Change > Murder; me field Torchling 0
+# Twice the life that was lost, and 20 is too much.
+Transcendence; me hand Transcendence + Flame Rift*3; do Flame Rift; do Transcendence; do Flame Rift; me life 20; foe won
+# Only while untapped.
+Trinisphere; poor; me field Trinisphere + Mountain*2; me hand Shock; cannot Shock
+Trinisphere; poor; me field Trinisphere + Mountain*3; me hand Shock; can Shock
+Trinisphere; poor; me field Trinisphere + Mountain*3; me hand Hill Giant; cannot Hill Giant
+# Everything that player controls.
+True-Name Nemesis; foe field Hill Giant; foe hand Wrath of God + Murder; do True-Name Nemesis ~ Bob; to foe main; rich; cannot Murder > True-Name Nemesis; foe do Wrath of God; me grave True-Name Nemesis
+# The second land, even if the first came before Tunnel Ignus.
+Tunnel Ignus; me field Tunnel Ignus; foe hand Forest + Explore; to foe main; rich; foe do Forest; foe life 20
+# One more copy.
+Twinning Staff; me field Twinning Staff; me hand Shock + Twincast; push Shock > Bob; do Twincast > Shock ~ No ~ No; foe life 14
+# For itself or another, and it fights once it turns.
+Ulrich of the Krallenhorde; me field Hill Giant; do Ulrich of the Krallenhorde ~ Hill Giant; Hill Giant is 7/7
+Ulrich of the Krallenhorde; me field Ulrich of the Krallenhorde; foe field Hill Giant; to foe main ~ Yes ~ Hill Giant; foe field Hill Giant 0; Ulrich of the Krallenhorde damage 3
+Ulvenwald Mystics; me field Ulvenwald Mystics; me hand Murder; to foe main; Ulvenwald Mystics is 5/5; rich; wait; do Ulvenwald Primordials:; rich; wait; do Murder > Ulvenwald; me field Ulvenwald Mystics; Ulvenwald Mystics tapped
+# The copy has the same X, a permanent twice as much.
+Unbound Flourishing; me field Unbound Flourishing; me hand Blaze; do Blaze > 3 > Bob ~ No; foe life 14
+Unbound Flourishing; me field Unbound Flourishing; me hand Walking Ballista; do Walking Ballista > 2; Walking Ballista counters P1P1 4
+# The card's mana value, lands are passed over; no more spells.
+Undying Flames; me lib Hill Giant + Forest*2; me hand Undying Flames + Shock; do Undying Flames > Bob; foe life 16; me exile Forest 2; cannot Shock
+# The counters come before it is looked at again: 3 toughness less, one more, and it lives.
+Urge to Feed; me field Vampire Nighthawk; foe field Hill Giant; do Urge to Feed > Hill Giant ~ Vampire Nighthawk; foe field Hill Giant 0; Vampire Nighthawk is 3/4
+# Until end of turn.
+Urza's Avenger; me field Urza's Avenger; do Urza's Avenger: ~ Flying; Urza's Avenger is 3/3; Urza's Avenger has Flying; to foe main; Urza's Avenger is 4/4; Urza's Avenger lacks Flying
+# {1} less for artifacts, instants and sorceries.
+Urza, Lord Protector; poor; me field Urza, Lord Protector + Island; me hand Sol Ring + Divination; can Sol Ring; cannot Divination
+# It is cast as the ability resolves.
+Vadrok, Apex of Thunder; me field Grizzly Bears; me grave Lightning Strike; do Vadrok, Apex of Thunder (mutate) > Grizzly Bears ~ Lightning Strike ~ Yes ~ Bob; foe life 17
+# Any player's empty hand.
+Veiled Crocodile; do Veiled Crocodile; Veiled Crocodile is 4/4
+# Who blocked it, as combat ends.
+Venomous Breath; me field Ornithopter; foe field Serra Angel; me hand Venomous Breath; do Venomous Breath > Ornithopter; clash; foe field Serra Angel 0
+# Only from unblocked creatures, while it is untapped.
+Veteran Bodyguard; me field Veteran Bodyguard + Fumiko the Lowblood; foe field Hill Giant; to foe main2; me life 20; Veteran Bodyguard damage 3
+# All or none attack.
+Viashino Bey; me field Viashino Bey + Hill Giant; attack; foe life 13
+# One poison counter, however much damage.
+Virulent Sliver; me field Virulent Sliver + Plated Sliver; attack; foe poison 2
+# The power it had last.
+Vish Kal, Blood Arbiter; me field Vish Kal, Blood Arbiter + Hill Giant; me hand Giant Growth; do Giant Growth > Hill Giant; do Vish Kal, Blood Arbiter: Sacrifice ~ Hill Giant; Vish Kal, Blood Arbiter is 11/11
+# One counter and then twice as many.
+Visions of Dominance; me field Hill Giant; me hand Visions of Dominance + Battlegrowth; do Battlegrowth > Hill Giant; do Visions of Dominance > Hill Giant; Hill Giant counters P1P1 4
+# Only the Goblins.
+Voracious Dragon; me field Raging Goblin + Ornithopter; do Voracious Dragon ~ Raging Goblin ~ Ornithopter ~ Bob; Voracious Dragon is 6/6; foe life 18
+# Its toughness as it last was.
+Vraska's Stoneglare; foe field Hill Giant; me hand Battlegrowth + Vraska's Stoneglare; do Battlegrowth > Hill Giant; do Vraska's Stoneglare > Hill Giant; me life 24
+# It pays with the {E} that it has just given.
+Volatile Stormdrake; foe field Hill Giant; do Volatile Stormdrake ~ Hill Giant ~ Yes; me field Hill Giant; me energy 0; foe field Volatile Stormdrake
+Volatile Stormdrake; foe field Hill Giant; do Volatile Stormdrake ~ Hill Giant ~ No; foe grave Hill Giant; me energy 4
+# Skipping a turn untaps it.
+Time Vault; do Time Vault; Time Vault tapped; to foe main; to main ~ No; Time Vault tapped
+Time Vault; do Time Vault; to foe main; to end ~ Yes; Time Vault untapped

@@ -866,7 +866,7 @@ func (g *Game) pull(t *Trigger, rc rctx, e Event, l *Lasting) bool {
 	}
 	it.Kind, it.Def, it.Ctrl, it.TKey = "trigger", t.Def.Key, rc.you, t.Key
 	it.Text = g.name(rc.src.I) + " trigger"
-	if l == nil || e.Mode != "Phase" || it.Trig == nil {
+	if l == nil || e.Mode != "Phase" || it.Trig == nil || it.Trig.Mode == "Phase" { // at a later time, it is about what set it up, unless that was only a time too
 		it.Trig = &e
 	}
 	if w, ok := t.P["TriggerController"]; ok {
