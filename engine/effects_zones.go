@@ -349,9 +349,20 @@ func (g *Game) arrived(rc *rctx, a *Ability, r Ref, from Zone) {
 	}
 }
 
+// mover is a ChangeZone effect at work.
+type mover struct {
+	g        *Game
+	rc       *rctx
+	a        *Ability
+	from     string // the zones, with commas between them
+	to       Zone
+	o        enterOpts
+	only     string // each goes on something of this kind
+	hostless bool   // what it should go on is gone, so an Aura stays where it is
+	got      []Ref  // what has arrived
+}
+
 func (g *Game) changeZone(rc *rctx, a *Ability) {
-	s := g.S
-	to := zoneNames[a.P["Destination"]]
 	from := a.P["Origin"]
 	if v, ok := a.P["OriginAlternative"]; ok {
 		from += "," + v
@@ -359,33 +370,11 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 	if a.P.is("NoShuffle") {
 		a = a.cloneWith("Shuffle", "False")
 	}
-	if v, ok := a.P["DestinationAlternative"]; ok {
-		alt := false
-		if x := a.P["DestAltSVar"]; x != "" { // a number says whether, and MANDATORY that there is no choice
-			n, must := strings.CutPrefix(x, "MANDATORY ")
-			alt = g.amount(rc, n) > 0 && (must || g.yes(rc.you, "may", g.name(rc.src.I)+": put it onto the "+strings.ToLower(v)+" instead?", rc.src, false))
-		} else {
-			p := rc.you
-			for _, r := range g.defined(rc, a.P["AlternativeDecider"]) {
-				if r.K == "p" {
-					p = r.I
-				}
-			}
-			label := func(z, pos string) string {
-				if z == "Library" {
-					return ternary(pos == "-1", "Bottom", "Top") + " of the library"
-				}
-				return z
-			}
-			alt = g.chooseN(p, "mode", g.name(rc.src.I)+": put it where?", rc.src, []string{label(a.P["Destination"], a.P["LibraryPosition"]), label(v, a.P["LibraryPositionAlternative"])}) == 1
-		}
-		if alt {
-			a = a.cloneWith("Destination", v, "LibraryPosition", a.P.or("LibraryPositionAlternative", "0"))
-			to = zoneNames[v]
-		}
+	if v, ok := a.P["DestinationAlternative"]; ok && g.insteadTo(rc, a, v) {
+		a = a.cloneWith("Destination", v, "LibraryPosition", a.P.or("LibraryPositionAlternative", "0"))
 	}
 	if rc.it.Eff != 0 && from == "Command" { // the effect ends itself
-		s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.ID == rc.it.Eff })
+		g.S.Lasting = slices.DeleteFunc(g.S.Lasting, func(l Lasting) bool { return l.ID == rc.it.Eff })
 		return
 	}
 	// Exiling the source as it was already gone would never end.
@@ -403,183 +392,127 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 	if !a.P.has("ValidTgts") {
 		what = g.along(what)
 	}
-	forget := func() {
-		if a.P.is("ForgetOtherRemembered") {
-			g.memo(rc, func([]Ref) []Ref { return nil })
-		}
-	}
+	m := &mover{g: g, rc: rc, a: a, from: from, to: zoneNames[a.P["Destination"]]}
 	if !a.P.has("ChangeType") { // else the choice may be among them
-		forget()
+		m.forget()
 	}
-	o := enterOpts{tapped: a.P.is("Tapped"), attacked: a.P.or("Attacking", "False") != "False", at: g.aim(rc, a.P["Attacking"]), side: ternary(a.P.is("Transformed"), 1, 0)}
-	if a.P.has("LeaveBattlefield") {
-		o.fx = append(o.fx, Effect{Until: "perm", By: rc.you, Grants: []Grant{{K: "R", Def: "rules", Key: "V:ExileLeaving"}}})
-	}
-	o.counters = g.withCounters(rc, a)
-	only := "" // each goes on something of this kind
-	if v := a.P["AttachedTo"]; v != "" {
-		if _, err := definedFunc(v); err != nil {
-			only = v
-		}
-	}
-	hostless := false // what it should go on is gone, so an Aura stays where it is
-	if v := a.P.or("AttachedTo", a.P["AttachedToPlayer"]); v != "" && only == "" {
-		if rs := slices.Clone(g.defined(rc, v)); len(rs) > 0 {
-			rs[0] = g.became(rs[0], Battlefield) // it may just have been put there
-			if rs[0].K == "p" || g.onField(rs[0]) {
-				o.att = &rs[0]
-			}
-		}
-		hostless = o.att == nil
-	}
-	var got []Ref
-	move := func(ids []int) {
-		var was []Zone
-		for _, id := range ids {
-			was = append(was, s.Cards[id].Zone)
-		}
-		if n, err := strconv.Atoi(a.P["LibraryPosition"]); to == Library && err == nil && n > 0 {
-			for _, id := range ids {
-				g.put(id, Library, false)
-				l := &s.Players[s.Cards[id].Owner].Library
-				if s.Cards[id].Zone == Library {
-					*l = slices.Insert(remove(*l, id), max(0, len(*l)-1-n), id)
-				}
-			}
-		} else if to != Battlefield && len(ids) > 1 {
-			g.putAll(ids, to, a.P["LibraryPosition"] == "-1")
-		} else {
-			for _, id := range ids {
-				if to != Battlefield {
-					g.put(id, to, a.P["LibraryPosition"] == "-1")
-					continue
-				}
-				if o.side == 1 && (g.def(id).Alt == nil || !g.def(id).turns()) {
-					continue
-				}
-				if d := g.def(id); hostless && (o.side == 0 && d.Is("Aura") || o.side == 1 && d.Alt.Is("Aura")) {
-					continue
-				}
-				ctrl := s.Cards[id].Owner
-				if v := a.P["GainControl"]; v == "True" {
-					ctrl = rc.you
-				} else if v != "" {
-					for _, r := range g.defined(rc, v) {
-						if r.K == "p" {
-							ctrl = r.I
-						}
-					}
-				}
-				if a.P.is("FaceDown") {
-					o.down, o.as = ctrl+1, g.downAs(rc, a)
-				}
-				if o.side == 1 {
-					o.with = g.notes(g.ref(id)).With
-				}
-				if only != "" {
-					c := &s.Cards[id]
-					by := c.Ctrl
-					c.Ctrl, c.Att = ctrl, nil
-					g.chooseHostOf(id, only, rc)
-					o.att, c.Att, c.Ctrl = c.Att, nil, by
-					if o.att == nil {
-						continue
-					}
-				}
-				g.enter(id, ctrl, o)
-			}
-		}
-		for i, id := range ids {
-			if g.gotTo(id, to) {
-				if to != Battlefield && s.Cards[id].Zone == to {
-					for _, k := range sortedKeys(o.counters) {
-						g.addCounters(id, k, o.counters[k])
-					}
-				}
-				got = append(got, g.ref(id))
-				g.arrived(rc, a, g.ref(id), was[i])
-				if to == Battlefield && (a.P["Defined"] == "Remembered" && !a.P.is("RememberChanged") || a.P.is("RememberTargets")) { // what follows is about the card as it is now
-					now := func(m []Ref) []Ref {
-						m = slices.Clone(m)
-						for k := range m {
-							if m[k].K == "c" && m[k].I == id {
-								m[k] = g.ref(id)
-							}
-						}
-						return m
-					}
-					if rc.it.Eff != 0 { // the effect itself was about the card as it was
-						rc.it.Own = now(rc.it.Own)
-					} else {
-						g.memo(rc, now)
-					}
-				}
-			}
-		}
-	}
-	defer func() {
-		if to == Battlefield {
-			g.atEnd(rc, a.P["AtEOT"], got)
-		}
-		if f, ok := a.P["AttachAfter"]; ok {
-			for _, r := range got {
-				on := slices.DeleteFunc(slices.Clone(g.matching(rc, f, Battlefield)), func(id int) bool { return id == r.I || g.cantAttach(r, g.ref(id)) })
-				for _, id := range g.chooseCards(rc.you, on, min(1, len(on)), 1, "target", g.name(r.I)+": attach to", false) {
-					g.attach(rc.you, r, g.ref(id))
-				}
-			}
-		}
-	}()
-
+	m.prepare()
 	// Where everyone sees the cards, it is this card unless something else is said.
 	hidden := a.P.is("Hidden") || (zoneIn(from, Library) || zoneIn(from, Hand)) && !a.P.has("Defined")
 	// With a ChangeType, cards are looked for, and a target is the player to whom they belong.
 	if !a.P.has("ChangeType") && (a.P.has("ValidTgts") || a.P.has("Defined") || !hidden) {
-		if !g.optional(rc, a, rc.you) {
-			return
-		}
-		var ids []int
-		for _, r := range what {
-			if r.K == "e" { // a lasting effect is over
-				s.Lasting = slices.DeleteFunc(slices.Clone(s.Lasting), func(l Lasting) bool { return l.ID == r.I })
-				g.touch()
-			}
-			if r.K == "s" { // a spell put somewhere without countering it
-				if i := slices.IndexFunc(s.Stack, func(it Item) bool { return it.ID == r.I && it.Kind == "spell" }); i >= 0 {
-					r = s.Stack[i].Src
-				}
-			}
-			if r.K != "c" || slices.Contains(ids, r.I) {
-				continue
-			}
-			c := &s.Cards[r.I]
-			if e := rc.it.rep; e != nil && e.Mode == "Moved" && e.Card.I == r.I && to != Battlefield {
-				e.To, e.upd, e.with = to, true, o.counters // it goes there instead
-				if to == Exile && rc.src.K == "c" {
-					n := g.note(rc.src)
-					n.With = append(slices.Clone(n.With), g.ref(r.I).next())
-				}
-				continue
-			}
-			// A dies trigger's card is one zone change on from the event's permanent.
-			if to == Exile && c.Zone == Battlefield && g.kept("CantExile", r.I, false) {
-				continue
-			}
-			if c.Zone == NoZone || from != "" && !zoneIn(from, c.Zone) || !g.same(r) && !g.moved(r) {
-				continue
-			}
-			ids = append(ids, r.I)
-		}
-		move(ids)
-		if to == Library && a.P.is("Shuffle") {
-			for p := range s.Players {
-				if slices.ContainsFunc(ids, func(id int) bool { return s.Cards[id].Owner == p }) || a.P.has("Defined") && p == rc.you {
-					g.shuffle(p)
-				}
+		m.take(what)
+	} else {
+		m.search()
+	}
+	m.finish()
+}
+
+// insteadTo reports whether the cards go to the other zone that the effect allows.
+func (g *Game) insteadTo(rc *rctx, a *Ability, v string) bool {
+	alt := false
+	if x := a.P["DestAltSVar"]; x != "" { // a number says whether, and MANDATORY that there is no choice
+		n, must := strings.CutPrefix(x, "MANDATORY ")
+		alt = g.amount(rc, n) > 0 && (must || g.yes(rc.you, "may", g.name(rc.src.I)+": put it onto the "+strings.ToLower(v)+" instead?", rc.src, false))
+	} else {
+		p := rc.you
+		for _, r := range g.defined(rc, a.P["AlternativeDecider"]) {
+			if r.K == "p" {
+				p = r.I
 			}
 		}
+		label := func(z, pos string) string {
+			if z == "Library" {
+				return ternary(pos == "-1", "Bottom", "Top") + " of the library"
+			}
+			return z
+		}
+		alt = g.chooseN(p, "mode", g.name(rc.src.I)+": put it where?", rc.src, []string{label(a.P["Destination"], a.P["LibraryPosition"]), label(v, a.P["LibraryPositionAlternative"])}) == 1
+	}
+	return alt
+}
+
+func (m *mover) forget() {
+	if m.a.P.is("ForgetOtherRemembered") {
+		m.g.memo(m.rc, func([]Ref) []Ref { return nil })
+	}
+}
+
+// prepare finds out how the cards enter the battlefield, if that is where they go.
+func (m *mover) prepare() {
+	g, rc, a := m.g, m.rc, m.a
+	m.o = enterOpts{tapped: a.P.is("Tapped"), attacked: a.P.or("Attacking", "False") != "False", at: g.aim(rc, a.P["Attacking"]), side: ternary(a.P.is("Transformed"), 1, 0)}
+	if a.P.has("LeaveBattlefield") {
+		m.o.fx = append(m.o.fx, Effect{Until: "perm", By: rc.you, Grants: []Grant{{K: "R", Def: "rules", Key: "V:ExileLeaving"}}})
+	}
+	m.o.counters = g.withCounters(rc, a)
+	if v := a.P["AttachedTo"]; v != "" {
+		if _, err := definedFunc(v); err != nil {
+			m.only = v
+		}
+	}
+	if v := a.P.or("AttachedTo", a.P["AttachedToPlayer"]); v != "" && m.only == "" {
+		if rs := slices.Clone(g.defined(rc, v)); len(rs) > 0 {
+			rs[0] = g.became(rs[0], Battlefield) // it may just have been put there
+			if rs[0].K == "p" || g.onField(rs[0]) {
+				m.o.att = &rs[0]
+			}
+		}
+		m.hostless = m.o.att == nil
+	}
+}
+
+// take moves the cards that the effect names, or is aimed at.
+func (m *mover) take(what []Ref) {
+	g, rc, a, s, from, to := m.g, m.rc, m.a, m.g.S, m.from, m.to
+	if !g.optional(rc, a, rc.you) {
 		return
 	}
+	var ids []int
+	for _, r := range what {
+		if r.K == "e" { // a lasting effect is over
+			s.Lasting = slices.DeleteFunc(slices.Clone(s.Lasting), func(l Lasting) bool { return l.ID == r.I })
+			g.touch()
+		}
+		if r.K == "s" { // a spell put somewhere without countering it
+			if i := slices.IndexFunc(s.Stack, func(it Item) bool { return it.ID == r.I && it.Kind == "spell" }); i >= 0 {
+				r = s.Stack[i].Src
+			}
+		}
+		if r.K != "c" || slices.Contains(ids, r.I) {
+			continue
+		}
+		c := &s.Cards[r.I]
+		if e := rc.it.rep; e != nil && e.Mode == "Moved" && e.Card.I == r.I && to != Battlefield {
+			e.To, e.upd, e.with = to, true, m.o.counters // it goes there instead
+			if to == Exile && rc.src.K == "c" {
+				n := g.note(rc.src)
+				n.With = append(slices.Clone(n.With), g.ref(r.I).next())
+			}
+			continue
+		}
+		// A dies trigger's card is one zone change on from the event's permanent.
+		if to == Exile && c.Zone == Battlefield && g.kept("CantExile", r.I, false) {
+			continue
+		}
+		if c.Zone == NoZone || from != "" && !zoneIn(from, c.Zone) || !g.same(r) && !g.moved(r) {
+			continue
+		}
+		ids = append(ids, r.I)
+	}
+	m.move(ids)
+	if to == Library && a.P.is("Shuffle") {
+		for p := range s.Players {
+			if slices.ContainsFunc(ids, func(id int) bool { return s.Cards[id].Owner == p }) || a.P.has("Defined") && p == rc.you {
+				g.shuffle(p)
+			}
+		}
+	}
+}
+
+// search has each player whom the effect is about choose cards, from a library most of all, and moves those.
+func (m *mover) search() {
+	g, rc, a, s, from, to := m.g, m.rc, m.a, m.g.S, m.from, m.to
 	for i, p := range g.players(rc, a, "You") {
 		aimed := a.P.has("ValidTgts")
 		who := p
@@ -605,53 +538,9 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		if aimed && who != p && zoneIn(from, Hand) {
 			g.reveal(p, s.Players[p].Hand, 0)
 		}
-		var picked []int
-		// Out in the open the cards are anyone's, unless their kind says whose.
-		anyones := !aimed && !a.P.has("DefinedPlayer") && !zoneIn(from, Library) && !zoneIn(from, Hand)
-		n := g.amount(rc, a.P.or("ChangeNum", "1"))
-		kinds := eachTypes(a.P.or("ChangeType", "Card"))
-		for _, kind := range kinds {
-			var ids []int
-			for _, z := range strings.Split(from, ",") {
-				for _, id := range g.matching(rc, kind, zoneNames[z]) {
-					if c := &s.Cards[id]; (anyones || ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p) && !slices.Contains(picked, id) && (c.Zone != Library || known || !g.searchless(who) && !(who == rc.you && g.selfSearchless(who)) && g.inReach(who, id)) {
-						ids = append(ids, id)
-					}
-				}
-			}
-			if v, ok := a.P["ChooseFromDefined"]; ok {
-				from := g.defined(rc, v)
-				ids = slices.DeleteFunc(ids, func(id int) bool { return !slices.Contains(from, g.ref(id)) })
-			}
-			n := min(n, len(ids))
-			lo := n
-			must := a.P.is("Mandatory") // nobody has to put something from their hand onto the battlefield
-			if (zoneIn(from, Library) || aimed || a.P.is("Hidden") || from == "Hand" && to == Battlefield) && !must || a.P.has("Optional") || a.P.is("AnyNumber") || !must && from == "Hand" && g.saysMay(rc, a) {
-				lo = 0
-			}
-			if n <= 0 {
-				ids = nil
-			} else if a.P.is("AtRandom") {
-				ids = g.random(ids, n)
-			} else if a.P.is("DifferentNames") {
-				ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), func(got []int, id int) bool {
-					return !slices.ContainsFunc(got, func(x int) bool { return g.name(x) == g.name(id) })
-				})
-			} else if a.P.is("ShareLandType") {
-				ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a land"), func(got []int, id int) bool {
-					return len(got) == 0 || slices.ContainsFunc(g.Chars(id).Types, func(t string) bool {
-						return landType(t) && !slices.ContainsFunc(got, func(x int) bool { return !g.Chars(x).Is(t) })
-					})
-				})
-			} else if v, ok := a.P["WithTotalCMC"]; ok {
-				ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), g.within(g.amount(rc, v)))
-			} else {
-				ids = g.chooseCards(who, ids, lo, n, "search", g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), false)
-			}
-			picked = append(picked, ids...)
-		}
+		picked := m.pick(p, who, known)
 		if i == 0 {
-			forget()
+			m.forget()
 		}
 		if zoneIn(from, Library) && (to != Battlefield && !a.P.is("NoReveal") && a.P.has("ChangeType") && a.P["ChangeType"] != "Card" || a.P.is("Reveal")) {
 			g.reveal(p, picked, 0)
@@ -669,12 +558,12 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			}
 			g.shuffle(p)
 			s.Players[p].Library = append(s.Players[p].Library, picked...)
-			move(picked)
+			m.move(picked)
 			g.found = false
 			g.trigger(Event{Mode: "SearchedLibrary", Player: ternary(searches, p, who), Combat: searches})
 			continue
 		}
-		move(picked)
+		m.move(picked)
 		g.found = false
 		if known && !a.P.is("Shuffle") {
 			continue
@@ -684,6 +573,176 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 		}
 		if from == "Library" && a.P["Shuffle"] != "False" || zoneIn(from, Library) && !a.P.has("Shuffle") || a.P.is("Shuffle") {
 			g.shuffle(p)
+		}
+	}
+}
+
+// pick is what a player, who, chooses among the cards of another or their own.
+func (m *mover) pick(p, who int, known bool) []int {
+	g, rc, a, s, from, to := m.g, m.rc, m.a, m.g.S, m.from, m.to
+	aimed := a.P.has("ValidTgts")
+	var picked []int
+	// Out in the open the cards are anyone's, unless their kind says whose.
+	anyones := !aimed && !a.P.has("DefinedPlayer") && !zoneIn(from, Library) && !zoneIn(from, Hand)
+	n := g.amount(rc, a.P.or("ChangeNum", "1"))
+	kinds := eachTypes(a.P.or("ChangeType", "Card"))
+	for _, kind := range kinds {
+		var ids []int
+		for _, z := range strings.Split(from, ",") {
+			for _, id := range g.matching(rc, kind, zoneNames[z]) {
+				if c := &s.Cards[id]; (anyones || ternary(c.Zone == Battlefield, c.Ctrl, c.Owner) == p) && !slices.Contains(picked, id) && (c.Zone != Library || known || !g.searchless(who) && !(who == rc.you && g.selfSearchless(who)) && g.inReach(who, id)) {
+					ids = append(ids, id)
+				}
+			}
+		}
+		if v, ok := a.P["ChooseFromDefined"]; ok {
+			from := g.defined(rc, v)
+			ids = slices.DeleteFunc(ids, func(id int) bool { return !slices.Contains(from, g.ref(id)) })
+		}
+		n := min(n, len(ids))
+		lo := n
+		must := a.P.is("Mandatory") // nobody has to put something from their hand onto the battlefield
+		if (zoneIn(from, Library) || aimed || a.P.is("Hidden") || from == "Hand" && to == Battlefield) && !must || a.P.has("Optional") || a.P.is("AnyNumber") || !must && from == "Hand" && g.saysMay(rc, a) {
+			lo = 0
+		}
+		if n <= 0 {
+			ids = nil
+		} else if a.P.is("AtRandom") {
+			ids = g.random(ids, n)
+		} else if a.P.is("DifferentNames") {
+			ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), func(got []int, id int) bool {
+				return !slices.ContainsFunc(got, func(x int) bool { return g.name(x) == g.name(id) })
+			})
+		} else if a.P.is("ShareLandType") {
+			ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a land"), func(got []int, id int) bool {
+				return len(got) == 0 || slices.ContainsFunc(g.Chars(id).Types, func(t string) bool {
+					return landType(t) && !slices.ContainsFunc(got, func(x int) bool { return !g.Chars(x).Is(t) })
+				})
+			})
+		} else if v, ok := a.P["WithTotalCMC"]; ok {
+			ids = g.chooseSome(who, ids, n, g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), g.within(g.amount(rc, v)))
+		} else {
+			ids = g.chooseCards(who, ids, lo, n, "search", g.name(rc.src.I)+": choose "+a.P.or("ChangeTypeDesc", "a card"), false)
+		}
+		picked = append(picked, ids...)
+	}
+	return picked
+}
+
+// move puts the cards where they go.
+func (m *mover) move(ids []int) {
+	g, rc, a, s, to := m.g, m.rc, m.a, m.g.S, m.to
+	var was []Zone
+	for _, id := range ids {
+		was = append(was, s.Cards[id].Zone)
+	}
+	if n, err := strconv.Atoi(a.P["LibraryPosition"]); to == Library && err == nil && n > 0 {
+		for _, id := range ids {
+			g.put(id, Library, false)
+			l := &s.Players[s.Cards[id].Owner].Library
+			if s.Cards[id].Zone == Library {
+				*l = slices.Insert(remove(*l, id), max(0, len(*l)-1-n), id)
+			}
+		}
+	} else if to != Battlefield && len(ids) > 1 {
+		g.putAll(ids, to, a.P["LibraryPosition"] == "-1")
+	} else {
+		for _, id := range ids {
+			if to != Battlefield {
+				g.put(id, to, a.P["LibraryPosition"] == "-1")
+				continue
+			}
+			if m.o.side == 1 && (g.def(id).Alt == nil || !g.def(id).turns()) {
+				continue
+			}
+			if d := g.def(id); m.hostless && (m.o.side == 0 && d.Is("Aura") || m.o.side == 1 && d.Alt.Is("Aura")) {
+				continue
+			}
+			ctrl, ok := m.ready(id)
+			if !ok {
+				continue
+			}
+			g.enter(id, ctrl, m.o)
+		}
+	}
+	for i, id := range ids {
+		if g.gotTo(id, to) {
+			if to != Battlefield && s.Cards[id].Zone == to {
+				for _, k := range sortedKeys(m.o.counters) {
+					g.addCounters(id, k, m.o.counters[k])
+				}
+			}
+			m.got = append(m.got, g.ref(id))
+			g.arrived(rc, a, g.ref(id), was[i])
+			if to == Battlefield && (a.P["Defined"] == "Remembered" && !a.P.is("RememberChanged") || a.P.is("RememberTargets")) { // what follows is about the card as it is now
+				m.renew(id)
+			}
+		}
+	}
+}
+
+// ready settles how one card enters: under whose control, and attached to what. It may not enter at all.
+func (m *mover) ready(id int) (ctrl int, ok bool) {
+	g, rc, a, s := m.g, m.rc, m.a, m.g.S
+	ctrl = s.Cards[id].Owner
+	if v := a.P["GainControl"]; v == "True" {
+		ctrl = rc.you
+	} else if v != "" {
+		for _, r := range g.defined(rc, v) {
+			if r.K == "p" {
+				ctrl = r.I
+			}
+		}
+	}
+	if a.P.is("FaceDown") {
+		m.o.down, m.o.as = ctrl+1, g.downAs(rc, a)
+	}
+	if m.o.side == 1 {
+		m.o.with = g.notes(g.ref(id)).With
+	}
+	if m.only != "" {
+		c := &s.Cards[id]
+		by := c.Ctrl
+		c.Ctrl, c.Att = ctrl, nil
+		g.chooseHostOf(id, m.only, rc)
+		m.o.att, c.Att, c.Ctrl = c.Att, nil, by
+		if m.o.att == nil {
+			return 0, false
+		}
+	}
+	return ctrl, true
+}
+
+// renew makes what the effect remembers of a card be about the card as it is now.
+func (m *mover) renew(id int) {
+	now := func(l []Ref) []Ref {
+		l = slices.Clone(l)
+		for k := range l {
+			if l[k].K == "c" && l[k].I == id {
+				l[k] = m.g.ref(id)
+			}
+		}
+		return l
+	}
+	if m.rc.it.Eff != 0 { // the effect itself was about the card as it was
+		m.rc.it.Own = now(m.rc.it.Own)
+	} else {
+		m.g.memo(m.rc, now)
+	}
+}
+
+// finish does what comes after everything has arrived.
+func (m *mover) finish() {
+	g, rc, a := m.g, m.rc, m.a
+	if m.to == Battlefield {
+		g.atEnd(rc, a.P["AtEOT"], m.got)
+	}
+	if f, ok := a.P["AttachAfter"]; ok {
+		for _, r := range m.got {
+			on := slices.DeleteFunc(slices.Clone(g.matching(rc, f, Battlefield)), func(id int) bool { return id == r.I || g.cantAttach(r, g.ref(id)) })
+			for _, id := range g.chooseCards(rc.you, on, min(1, len(on)), 1, "target", g.name(r.I)+": attach to", false) {
+				g.attach(rc.you, r, g.ref(id))
+			}
 		}
 	}
 }
