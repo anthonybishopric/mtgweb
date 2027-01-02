@@ -370,7 +370,9 @@ func steady() {
 		touch(input.TouchStart, &input.TouchPoint{X: x, Y: y})
 		touch(input.TouchEnd)
 	} else {
-		up = "-14"
+		if js(`matchMedia('(hover: hover) and (pointer: fine)').matches`) == "true" { // a machine without a mouse says no
+			up = "-14"
+		}
 		if err := chromedp.Run(ctx, input.DispatchMouseEvent(input.MouseMoved, x, y)); err != nil {
 			fail("%v", err)
 		}
