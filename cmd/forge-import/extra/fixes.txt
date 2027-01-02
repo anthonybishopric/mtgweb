@@ -1,4 +1,4 @@
-# Mistakes in Forge's scripts, each corrected by replacing a text that occurs once: card | old | new. A new text of - removes the line.
+# Mistakes in Forge's scripts, each corrected by replacing a text that occurs once: card | old | new. A new text of - removes the line, and an old one after a * is replaced wherever it stands.
 # The importer says when a text is not there any more, as Forge may have corrected it.
 Audacious Reshapers | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
 Madcap Experiment | RememberRevealed$ True | RememberRevealed$ True | RememberFound$ True
@@ -42,3 +42,4 @@ Hard Cover | SVar:ABDraw:AB$ Draw | SVar:ABDraw:AB$ Draw | SpellDescription$ Dra
 Moratorium Stone | ValidTgts$ Card.nonLand+inZoneGraveyard | TgtZone$ Graveyard | ValidTgts$ Card.nonLand
 North Star | ForgetOnCast$ Card.IsRemembered | ForgetOnCast$ Card.YouCtrl
 Truth or Consequences | SubAbility$ DBChoose | AILogic$ Truth
+Vengeful Strangler | *Player.controlsPermanent.EnchantedBy | EnchantedController

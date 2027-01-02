@@ -18374,3 +18374,93 @@ Give; me field Hill Giant; me hand Give + Battlegrowth; do Battlegrowth > Hill G
 Efreet Flamepainter; me field Efreet Flamepainter; me grave Divination; attack ~ Divination ~ Yes; me hand 2; me exile Divination
 # It transforms when the third card is exiled and only brings back what it exiled itself.
 Profane Procession; me field Profane Procession; foe field Hill Giant + Serra Angel + Grizzly Bears; do Profane Procession: > Hill Giant; rich; do Profane Procession: > Serra Angel; rich; cannot Tomb of the Dusk Rose; do Profane Procession:; rich; do Tomb of the Dusk Rose: {2}{W}{B} ~ Serra Angel; me field Serra Angel
+# A creature that is tapped already still gets the Role.
+Vantress Transmuter; me field Serra Angel; me hand Vantress Transmuter + Niveous Wisps; do Niveous Wisps > Serra Angel; do Croaking Curse > Serra Angel; Serra Angel is 1/1; me tokens 1
+# The mana comes even if it is gone, and only in the next main phase.
+Conduit of Storms; poor; me field Conduit of Storms; attack; me pool R
+# A land card has mana value 0.
+Ruin Raider; me field Ruin Raider; me lib Forest; attack; to end; me hand Forest; me life 20
+Ruin Raider; me field Ruin Raider; me lib Serra Angel; attack; to end; me hand Serra Angel; me life 15
+Ruin Raider; me field Ruin Raider; me lib Forest; to end; me hand 0
+Pain Seer; me field Pain Seer; me lib Serra Angel; me hand Wings of the Cosmos; do Wings of the Cosmos > Pain Seer; me hand 0; Pain Seer is 3/5
+# A creature that is untapped already still gets the bonus.
+Wings of the Cosmos; me field Hill Giant; do Wings of the Cosmos > Hill Giant; Hill Giant is 4/6; Hill Giant has Flying
+# It returns transformed, attached to something of an opponent.
+Vengeful Strangler; me field Vengeful Strangler; foe field Hill Giant; me hand Murder; do Murder > Vengeful Strangler; me field Vengeful Strangler; to foe main; to upkeep; pass; foe field Hill Giant 0; foe life 19
+Vengeful Strangler; me field Vengeful Strangler; me hand Murder; do Murder > Vengeful Strangler; me grave Vengeful Strangler
+# Exactly one artifact has to be sacrificed.
+Shrapnel Blast; cannot Shrapnel Blast
+Shrapnel Blast; me field Sol Ring; do Shrapnel Blast > Bob; me field Sol Ring 0; foe life 15
+# You draw even if the target was tapped already, but not if it is gone.
+Depose; me field Hill Giant; me hand Depose*2; do Depose > Hill Giant; do Depose > Hill Giant; me hand 2
+Depose; foe field Hill Giant; foe hand Murder; push Depose > Hill Giant; wait; foe do Murder > Hill Giant; me hand 0
+Depose; do Deploy; me tokens 2; me life 22
+# It dies only if it has toughness 0 or less when everything is done.
+Stingerback Terror; me field Stingerback Terror; me hand Shock*4 + Careful Consideration; Stingerback Terror is 2/2; do Careful Consideration > Ann; me field Stingerback Terror; Stingerback Terror is 1/1
+# +1/+0 once, however many white permanents there are. It can be the target of one's own white spells.
+Knight of Malice; me field Knight of Malice + Savannah Lions; foe field Serra Angel; Knight of Malice is 3/2
+Knight of Malice; me field Knight of Malice; me hand Wings of the Cosmos; can Wings of the Cosmos > Knight of Malice
+Knight of Malice; me field Knight of Malice; foe hand Condemn + Swords to Plowshares + Murder; wait; cannot Swords to Plowshares; can Murder
+# Lands are creatures and so can't be tapped for mana as soon as they come.
+Living Plane; poor; me field Living Plane + Forest; me hand Forest; do Forest:; do Forest; cannot Forest:; Forest is 1/1
+# Every creature without flying, also one that comes later.
+Magmatic Chasm; me field Hill Giant; foe field Grizzly Bears; do Magmatic Chasm; clash; foe life 17
+Magmatic Chasm; me field Hill Giant; foe field Serra Angel; do Magmatic Chasm; clash; foe life 20
+# X is counted as the ability resolves.
+Kagemaro, First to Suffer; me field Kagemaro, First to Suffer; me hand Shock*3; foe field Hill Giant + Serra Angel; Kagemaro, First to Suffer is 3/3; do Kagemaro, First to Suffer:; foe field Hill Giant 0; Serra Angel is 1/1
+# Once for each time, however much damage it is; only creatures that are there then.
+Wildfire Elemental; me field Wildfire Elemental; me hand Lightning Strike + Hill Giant; do Lightning Strike > Bob; Wildfire Elemental is 4/3; do Hill Giant; Hill Giant is 3/3
+# Overloaded it has no target, but protection still prevents the damage.
+Street Spasm; foe field White Knight + Serra Angel + Grizzly Bears; me field Hill Giant; do Street Spasm (overload) > 2; foe field White Knight 0; foe field Serra Angel; foe field Grizzly Bears 0; me field Hill Giant; Hill Giant damage 0
+# An indestructible creature can still be sacrificed or get a toughness of 0.
+Deathless Angel; me field Deathless Angel + Hill Giant; me hand Murder; do Deathless Angel: > Hill Giant; do Murder > Hill Giant; me field Hill Giant
+# {1} only once.
+Ruthless Sniper; me field Ruthless Sniper; foe field Hill Giant; me hand Drannith Stinger; do Drannith Stinger: ~ Yes ~ Hill Giant; Hill Giant counters M1M1 1
+# It is decided as the spell resolves, and without a target no Food is sacrificed.
+Insatiable Appetite; me field Hill Giant; do Insatiable Appetite > Hill Giant; Hill Giant is 6/6
+Insatiable Appetite; me field Hill Giant + Gingerbrute; do Insatiable Appetite > Hill Giant ~ Gingerbrute; Hill Giant is 8/8; me field Gingerbrute 0
+# It stays indestructible after it transformed.
+Bloodsworn Squire; me field Bloodsworn Squire; me grave Hill Giant*3; me hand Hill Giant + Murder; do Bloodsworn Squire: > Hill Giant; Bloodsworn Squire is 4/4; do Murder > Bloodsworn; me field Bloodsworn Squire
+# Several that die at once transform it only once.
+Bereaved Survivor; me field Bereaved Survivor + Hill Giant*2; me hand Barter in Blood; do Barter in Blood ~ Hill Giant ~ Hill Giant; Bereaved Survivor is 3/2
+Daring Sleuth; me field Daring Sleuth; me hand Confront the Unknown*2; do Confront the Unknown > Daring Sleuth; do Confront the Unknown > Daring Sleuth; me tokens 2; push Clue Token; do Clue Token; Daring Sleuth is 6/5
+# It can be sacrificed to its own ability.
+Soulreaper of Mogis; me field Soulreaper of Mogis; do Soulreaper of Mogis:; me hand 1; me grave Soulreaper of Mogis
+Fallen Angel; me field Fallen Angel; do Fallen Angel:; me grave Fallen Angel
+# Only creatures that are there as it resolves.
+Imodane's Recruiter; me field Hill Giant; me hand Imodane's Recruiter + Grizzly Bears; do Imodane's Recruiter; Hill Giant is 4/3; do Grizzly Bears; Grizzly Bears is 2/2
+# For any reason, also as it attacks.
+Vampire Envoy; me field Vampire Envoy; attack; me life 21
+Vampire Envoy; me field Vampire Envoy; me hand Niveous Wisps; do Niveous Wisps > Vampire Envoy; me life 21
+# It can attack in the combat in which it returns.
+Arclight Phoenix; me grave Arclight Phoenix; me hand Shock*3; do Shock > Bob; do Shock > Bob; do Shock > Bob; attack; foe life 11
+Arclight Phoenix; me grave Arclight Phoenix; me hand Shock*2; do Shock > Bob; do Shock > Bob; attack; foe life 16
+# All creatures, not only one's own.
+Absolute Law; me field Absolute Law + Hill Giant; foe field Grizzly Bears; me hand Shock; cannot Shock > Grizzly Bears; cannot Shock > Hill Giant
+# It lasts for good.
+Animating Faerie; me field Sol Ring; do Bring to Life > Sol Ring; Sol Ring is 4/4; to foe main; Sol Ring is 4/4; me exile Animating Faerie
+# Only if it was the only one that attacked.
+Intrepid Trufflesnout; me field Intrepid Trufflesnout; attack; me tokens 1
+Intrepid Trufflesnout; me field Intrepid Trufflesnout + Hill Giant; attack; me tokens 0
+# The bonus is no counter: undying still returns it.
+Evernight Shade; me field Evernight Shade; me hand Murder*2; do Evernight Shade:; do Murder > Evernight Shade; Evernight Shade is 2/2; do Murder > Evernight Shade; me grave Evernight Shade
+# Nobody can search; the library is still shuffled.
+Shadow of Doubt; me lib Hill Giant; me hand Shadow of Doubt + Demonic Tutor; do Shadow of Doubt; me hand Hill Giant; do Demonic Tutor; me hand 1
+# Its mana value is still 8.
+Avatar of Might; poor; me field Forest*2; foe field Hill Giant*4; can Avatar of Might
+Avatar of Might; poor; me field Forest*2; foe field Hill Giant*3; cannot Avatar of Might
+# Without its creature the Aura doesn't come, and nobody draws.
+Rousing Read; me field Hill Giant; foe hand Murder; push Rousing Read > Hill Giant; wait; foe do Murder > Hill Giant; me hand 0; me grave Rousing Read
+# No life without a target.
+Integrity; me field Hill Giant; foe field Serra Angel; foe hand Murder; push Intervention > Serra Angel; wait; foe do Murder > Serra Angel; me life 20
+# Once for itself and once for the other.
+Pious Evangel; me hand Pious Evangel + Hill Giant; do Pious Evangel; me life 21; do Hill Giant; me life 22
+Pious Evangel; me field Pious Evangel + Hill Giant*2; me hand Wrath of God; do Pious Evangel: > Hill Giant; Pious Evangel is 2/4; do Wrath of God; foe life 18; me life 22
+# The target changes only if the Meddler can be one.
+Mizzium Meddler; me field Hill Giant; foe hand Shock; to foe main; rich; foe push Shock > Hill Giant; wait; rich; do Mizzium Meddler ~ Yes; Hill Giant damage 0; Mizzium Meddler damage 2
+# The creature is exiled only if the Cathar is still there, and comes back right after it.
+Brutal Cathar; foe field Hill Giant; me hand Brutal Cathar + Murder; do Brutal Cathar; foe exile Hill Giant; do Murder > Brutal Cathar; foe field Hill Giant
+Brutal Cathar; foe field Hill Giant; do Brutal Cathar; foe exile Hill Giant; foe hand 0
+# Of all opponents, and only with five cards as it begins and as it resolves.
+Misers' Cage; me field Misers' Cage; foe hand Shock*5; to foe upkeep; pass; foe life 18
+Misers' Cage; me field Misers' Cage; foe hand Shock*4; to foe upkeep; pass; foe life 20

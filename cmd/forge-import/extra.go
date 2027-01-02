@@ -47,10 +47,11 @@ func correct(cards map[string]string) {
 		if f[2] == "-" { // the line goes
 			f[1], f[2] = f[1]+"\n", ""
 		}
-		if k := at[f[0]]; strings.Count(cards[k], f[1]) != 1 || f[2] != "" && strings.Contains(cards[k], f[2]) {
+		old, all := strings.CutPrefix(f[1], "*")
+		if k := at[f[0]]; strings.Count(cards[k], old) != 1 && !(all && strings.Contains(cards[k], old)) || f[2] != "" && strings.Contains(cards[k], f[2]) {
 			log.Printf("look at fixes.txt again: %s is not as it was", f[0])
 		} else {
-			cards[k] = strings.Replace(cards[k], f[1], f[2], 1)
+			cards[k] = strings.ReplaceAll(cards[k], old, f[2])
 		}
 	}
 }
