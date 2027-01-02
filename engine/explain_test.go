@@ -23,6 +23,8 @@ func TestQuestionsExplain(t *testing.T) {
 		{bears, "Demonic Tutor", "choose a card", "Search your library for a card"},
 		{bears, "Clone", "You may have Clone", ""},
 		{bears, "Clone", ": copy", "You may have Clone enter as a copy"},
+		{bears, "Brotherhood Outcast", "Choose a target", "When Brotherhood Outcast enters, put a shield counter on target creature."},
+		{bears, "Brotherhood Outcast", "choose", ""},
 		{bears, "Rancor", "target", "Enchant creature Enchanted creature gets +2/+0"},
 	} {
 		s := side{field: x.field}

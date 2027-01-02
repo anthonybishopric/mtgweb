@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"cmp"
 	"fmt"
 	"regexp"
 	"slices"
@@ -160,7 +161,7 @@ func (g *Game) resolveTop() {
 		}
 		if w, ok := t.P["OptionalDecider"]; ok {
 			for _, r := range g.defined(rc, ternary(w == "True", "You", w)) {
-				if r.K == "p" && !g.yes(r.I, "may", d.called(t.P.or("TriggerDescription", d.Name+": use it?"), d.Name), it.Src, false) {
+				if r.K == "p" && !g.yes(r.I, "may", d.called(cmp.Or(t.says(d.does(&it)), d.Name+": use it?"), d.Name), it.Src, false) {
 					return
 				}
 			}
@@ -469,7 +470,7 @@ func optionText(g *Game, rc *rctx, a *Ability) string {
 	if s == "" && rc.it != nil { // what it is a part of says it
 		if d := g.DB.Get(rc.it.Def); rc.it.TKey != "" {
 			if t := d.trigger(rc.it.TKey); t != nil {
-				s = t.P["TriggerDescription"]
+				s = t.says("")
 			}
 		} else if len(rc.it.Parts) > 0 {
 			if x := d.Ability(rc.it.Parts[0].Key); x != nil {

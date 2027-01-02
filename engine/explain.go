@@ -37,7 +37,7 @@ func (g *Game) saying(rc *rctx) string {
 	out := ""
 	if it.TKey != "" {
 		if t := d.trigger(it.TKey); t != nil {
-			out = name(t.P["TriggerDescription"])
+			out = name(t.says(d.does(it)))
 		}
 	}
 	if it.Kind == "ability" && len(it.Parts) > 0 {
@@ -51,7 +51,7 @@ func (g *Game) saying(rc *rctx) string {
 			if a == nil {
 				return
 			}
-			if s := name(a.P["SpellDescription"]); s != "" && !slices.Contains(l, s) {
+			if s := name(a.P["SpellDescription"]); s != "" && s != "ABILITY" && !slices.Contains(l, s) {
 				l = append(l, s)
 			}
 		}
@@ -73,4 +73,30 @@ func (g *Game) saying(rc *rctx) string {
 		out = strings.TrimSuffix(out, ".") + ". X is " + strconv.Itoa(it.X) + "."
 	}
 	return out
+}
+
+// does is what the modes say that were chosen for something on the stack.
+func (d *CardDef) does(it *Item) string {
+	var l []string
+	for _, p := range it.Parts {
+		if a := d.Ability(p.Key); a != nil && a.P["SpellDescription"] != "" {
+			l = append(l, a.P["SpellDescription"])
+		}
+	}
+	return strings.Join(l, " ")
+}
+
+// says is the description of a trigger. Where that only has the word ABILITY for
+// what happens, such as one of several modes, it gets what is known of that.
+func (t *Trigger) says(does string) string {
+	s := t.P["TriggerDescription"]
+	if !strings.Contains(s, "ABILITY") {
+		return s
+	}
+	if does == "" {
+		does = "…"
+	} else if !strings.HasPrefix(does, "CARDNAME") && !strings.HasPrefix(does, "NICKNAME") {
+		does = strings.ToLower(does[:1]) + does[1:]
+	}
+	return strings.Replace(s, "ABILITY", does, 1)
 }
