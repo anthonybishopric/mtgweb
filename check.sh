@@ -18,7 +18,7 @@ step() { # step NAME COMMAND...
 		echo "ok    $name"
 	else
 		echo "FAIL  $name"
-		grep -E 'FAIL|never happened|panic|ERROR|^[^ ]+\.go:[0-9]+' "$LOGS/$name.log" | head -12 | cut -c1-300 | sed 's/^/      /'
+		grep -E 'FAIL|never happened|canceled|panic|ERROR|^[^ ]+\.go:[0-9]+' "$LOGS/$name.log" | head -12 | cut -c1-300 | sed 's/^/      /'
 		bad=1
 	fi
 }
