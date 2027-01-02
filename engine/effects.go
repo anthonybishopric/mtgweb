@@ -450,30 +450,19 @@ func init() {
 			if it.Own = slices.Clone(g.defined(rc, d)); len(it.Own) == 0 && (a.P.has("ForgetOnMoved") || a.P.has("ExileOnMoved") || a.P.has("ForgetCounter")) {
 				return // it would be about nothing
 			}
-			for i, r := range it.Own { // it was exiled just before, or to pay for this
-				if r.K == "c" && g.carried(rc, r) {
-					it.Own[i].Z++
-					continue
-				}
-				if r == rc.src && slices.Contains(rc.it.Paid, r) && g.S.Cards[r.I].Z == r.Z+1 {
-					it.Own[i].Z++
-					if k := slices.Index(it.Imp, r); k >= 0 {
-						it.Imp[k].Z++
-					}
-				}
+			now := strings.Contains(d, "LKI") || a.P["ForgetOnMoved"] == "Graveyard" // it is about the card where it is
+			leaves := func(r Ref) bool {                                             // or where it is about to go
+				e := rc.it.rep
+				return e != nil && e.Mode == "Moved" && e.upd && e.To != Battlefield && r == *e.Card
 			}
-			if strings.Contains(d, "LKI") || a.P["ForgetOnMoved"] == "Graveyard" { // it is about the card where it is now
-				for i, r := range it.Own {
-					if r.K == "c" && g.S.Cards[r.I].Z == r.Z+1 {
-						it.Own[i].Z++
+			for i, r := range it.Own {
+				if x := g.followed(rc, r); x != r {
+					it.Own[i] = x
+					if k := slices.Index(it.Imp, r); k >= 0 && r == rc.src {
+						it.Imp[k] = x
 					}
-				}
-			}
-			if e := rc.it.rep; e != nil && e.Mode == "Moved" && e.upd && e.To != Battlefield {
-				for i, r := range it.Own { // it is about to go there
-					if r == *e.Card {
-						it.Own[i].Z++
-					}
+				} else if now && g.moved(r) || leaves(r) {
+					it.Own[i] = r.next()
 				}
 			}
 		}
@@ -705,7 +694,7 @@ func init() {
 	api("Animate", animate, func(g *Game, rc *rctx, a *Ability) {
 		ids := g.permanents(rc, a, "Self")
 		for _, r := range g.subjects(rc, a, "Self") { // a spell keeps what it is given when it becomes a permanent
-			if r.K != "c" || g.S.Cards[r.I].Z != r.Z && (a.P["Duration"] != "Perpetual" || g.onField(g.ref(r.I)) || !g.carried(rc, r)) {
+			if r.K != "c" || !g.same(r) && (a.P["Duration"] != "Perpetual" || g.onField(g.ref(r.I)) || !g.carried(rc, r)) {
 				continue
 			}
 			if z := g.S.Cards[r.I].Zone; z != Battlefield && a.P["Duration"] == "Perpetual" || z == StackZone || z == Exile && slices.ContainsFunc(names(a.P["Triggers"]), func(k string) bool {
@@ -1252,8 +1241,8 @@ func init() {
 					if a.P.is("NonLegendary") && len(g.S.Stack) > had {
 						r := g.S.Stack[len(g.S.Stack)-1].Src
 						g.addEffect(Effect{Ref: r, NonLeg: true, Copy: true, Until: "perm"}, rc, a.cloneWith("Duration", "Permanent"))
-						r.Z++ // and as the token that it becomes
-						g.addEffect(Effect{Ref: r, NonLeg: true, Copy: true, Until: "perm"}, rc, a.cloneWith("Duration", "Permanent"))
+						// and as the token that it becomes
+						g.addEffect(Effect{Ref: r.next(), NonLeg: true, Copy: true, Until: "perm"}, rc, a.cloneWith("Duration", "Permanent"))
 					}
 					if a.P.is("RememberCopies") && len(g.S.Stack) > had {
 						g.remember(rc, Ref{K: "s", I: g.S.Stack[len(g.S.Stack)-1].ID})
@@ -3018,8 +3007,8 @@ func (g *Game) gotTo(id int, to Zone) bool {
 	return c.Zone == to
 }
 
-// moved does what follows any effect that moves cards.
-func (g *Game) moved(rc *rctx, a *Ability, r Ref, from Zone) {
+// arrived does what follows any effect that moves cards.
+func (g *Game) arrived(rc *rctx, a *Ability, r Ref, from Zone) {
 	c := &g.S.Cards[r.I]
 	if a.P.is("ForgetChanged") {
 		g.memo(rc, func(m []Ref) []Ref {
@@ -3042,7 +3031,7 @@ func (g *Game) moved(rc *rctx, a *Ability, r Ref, from Zone) {
 		g.remember(rc, r)
 	} else if a.P.is("RememberLKI") {
 		if from == Battlefield { // as it was there
-			g.remember(rc, Ref{K: "c", I: r.I, Z: r.Z - 1})
+			g.remember(rc, r.before())
 		} else {
 			g.remember(rc, r)
 		}
@@ -3160,9 +3149,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 	hostless := false // what it should go on is gone, so an Aura stays where it is
 	if v := a.P.or("AttachedTo", a.P["AttachedToPlayer"]); v != "" && only == "" {
 		if rs := slices.Clone(g.defined(rc, v)); len(rs) > 0 {
-			if r := rs[0]; r.K == "c" && s.Cards[r.I].Zone == Battlefield && s.Cards[r.I].Z == r.Z+1 { // it has just been put there
-				rs[0].Z++
-			}
+			rs[0] = g.became(rs[0], Battlefield) // it may just have been put there
 			if rs[0].K == "p" || g.onField(rs[0]) {
 				o.att = &rs[0]
 			}
@@ -3234,7 +3221,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 					}
 				}
 				got = append(got, g.ref(id))
-				g.moved(rc, a, g.ref(id), was[i])
+				g.arrived(rc, a, g.ref(id), was[i])
 				if to == Battlefield && (a.P["Defined"] == "Remembered" && !a.P.is("RememberChanged") || a.P.is("RememberTargets")) { // what follows is about the card as it is now
 					now := func(m []Ref) []Ref {
 						m = slices.Clone(m)
@@ -3294,7 +3281,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 				e.To, e.upd, e.with = to, true, o.counters // it goes there instead
 				if to == Exile && rc.src.K == "c" {
 					n := g.note(rc.src)
-					n.With = append(slices.Clone(n.With), Ref{K: "c", I: r.I, Z: c.Z + 1})
+					n.With = append(slices.Clone(n.With), g.ref(r.I).next())
 				}
 				continue
 			}
@@ -3302,7 +3289,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 			if to == Exile && c.Zone == Battlefield && g.kept("CantExile", r.I, false) {
 				continue
 			}
-			if c.Zone == NoZone || from != "" && !zoneIn(from, c.Zone) || c.Z != r.Z && c.Z != r.Z+1 {
+			if c.Zone == NoZone || from != "" && !zoneIn(from, c.Zone) || !g.same(r) && !g.moved(r) {
 				continue
 			}
 			ids = append(ids, r.I)
@@ -3468,7 +3455,7 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 	}
 	for i, id := range ids {
 		if g.gotTo(id, to) {
-			g.moved(rc, a, g.ref(id), was[i])
+			g.arrived(rc, a, g.ref(id), was[i])
 		}
 	}
 	if to == Library && !a.P.has("LibraryPosition") || a.P.is("Shuffle") {
@@ -3606,7 +3593,7 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 			g.forget(rest)
 		}
 		for _, r := range g.refs(picked) {
-			g.moved(rc, a, r, Library)
+			g.arrived(rc, a, r, Library)
 		}
 	}
 }
@@ -3710,7 +3697,7 @@ func (g *Game) play(rc *rctx, a *Ability) {
 		}
 	} else {
 		for _, r := range g.subjects(rc, a, "Self") {
-			if r.K == "c" && g.S.Cards[r.I].Zone != NoZone && (g.S.Cards[r.I].Z == r.Z || g.S.Cards[r.I].Z == r.Z+1) {
+			if (g.same(r) || g.moved(r)) && g.S.Cards[r.I].Zone != NoZone {
 				can = append(can, r.I)
 			}
 		}

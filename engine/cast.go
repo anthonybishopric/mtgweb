@@ -1379,8 +1379,7 @@ func (g *Game) cast(p, id int, w way, cancel bool) {
 	g.expend(p, r.n)
 	if needFlash {
 		if _, ok := g.kwArg(id, d, "MayFlashSac"); ok {
-			was := it.Src
-			was.Z++ // the permanent that it becomes
+			was := it.Src.next() // the permanent that it becomes
 			g.last(Lasting{Item: Item{Kind: "trigger", Def: "rules", Src: was, Ctrl: p, Text: d.Name + " trigger"}, Trigs: []string{"V:FlashSac"}, Once: true, Turn: s.Turn, Until: "perm"})
 		}
 	}

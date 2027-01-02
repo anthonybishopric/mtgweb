@@ -350,7 +350,7 @@ func (g *Game) recompute() {
 	var set []int // copies with a power and toughness that the effect gives them, and not the ability that says so on the card
 	for i := range s.Effects {
 		e := &s.Effects[i]
-		if c := &s.Cards[e.Ref.I]; e.Ref.K != "c" || c.Z != e.Ref.Z || c.Zone == NoZone {
+		if c := &s.Cards[e.Ref.I]; !g.same(e.Ref) || c.Zone == NoZone {
 			continue
 		}
 		x := change{ts: e.TS, e: e, hit: []int{e.Ref.I}, ready: true}
@@ -398,7 +398,7 @@ func (g *Game) recompute() {
 	var fresh []change
 	for i := range s.Effects { // such as that a card can be played from the graveyard it is in
 		e := &s.Effects[i]
-		if e.Ref.K != "c" || len(e.Grants) == 0 || s.Cards[e.Ref.I].Z != e.Ref.Z || s.Cards[e.Ref.I].Zone == Battlefield {
+		if !g.same(e.Ref) || len(e.Grants) == 0 || s.Cards[e.Ref.I].Zone == Battlefield {
 			continue
 		}
 		for _, x := range g.statics(&Chars{Extra: e.Grants, NoAbil: true}) {
@@ -623,7 +623,7 @@ func (g *Game) affected(x *change) []int {
 	case "AttachedBy", "AttachedBy Self", "Remembered", "Targeted", "Valid Card.IsRemembered", "PairedWith", "TriggeredCard":
 		in = nil
 		for _, r := range g.defined(rc, p["AffectedDefined"]) {
-			if r.K == "c" && g.S.Cards[r.I].Z == r.Z {
+			if g.same(r) {
 				in = append(in, r.I)
 			}
 		}

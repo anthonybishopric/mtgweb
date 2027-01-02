@@ -248,7 +248,7 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 		}
 		return func(g *Game, rc *rctx, r Ref) int {
 			z := r.Z
-			if c := &g.S.Cards[r.I]; c.Last != nil && c.Z == r.Z && c.Zone != Battlefield {
+			if c := &g.S.Cards[r.I]; c.Last != nil && g.same(r) && c.Zone != Battlefield {
 				z = c.Last.Z
 			}
 			return g.pastSum("DamageDone", func(e *Event) bool {
@@ -304,7 +304,7 @@ func refNumber(what string) func(g *Game, rc *rctx, r Ref) int {
 	case "TotalDamageReceivedThisTurn":
 		return func(g *Game, _ *rctx, r Ref) int {
 			z := r.Z
-			if c := &g.S.Cards[r.I]; c.Last != nil && c.Z == r.Z && c.Zone != Battlefield {
+			if c := &g.S.Cards[r.I]; c.Last != nil && g.same(r) && c.Zone != Battlefield {
 				z = c.Last.Z
 			}
 			return g.pastSum("DamageDone", func(e *Event) bool { return e.Target.K == "c" && e.Target.I == r.I && e.Target.Z == z })
@@ -697,26 +697,11 @@ func compileBase(e string) *number {
 			rs = slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return r.K == "p" })
 		}
 		if kind == "ExiledWith" { // cards that have left exile no longer count
-			rs = slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return g.S.Cards[r.I].Zone != Exile || g.S.Cards[r.I].Z != r.Z })
+			rs = slices.DeleteFunc(slices.Clone(rs), func(r Ref) bool { return g.S.Cards[r.I].Zone != Exile || !g.same(r) })
 		}
 		return f(g, rc, rs)
 	}
 	return n
-}
-
-// asTheyWere makes references to what a trigger is about mean the permanents
-// that left the battlefield, if they did, and not the cards that they are now.
-func (g *Game) asTheyWere(rc *rctx, rs []Ref) []Ref {
-	if rc.it == nil || rc.it.Trig == nil || rc.it.Trig.From != Battlefield {
-		return rs
-	}
-	rs = slices.Clone(rs)
-	for i, r := range rs {
-		if r.Z--; g.lastOf(r) != nil {
-			rs[i] = r
-		}
-	}
-	return rs
 }
 
 func compileCount(arg string) *number {
@@ -902,8 +887,7 @@ func compileCount(arg string) *number {
 					return false
 				}
 				x := *rc
-				c := &g.S.Cards[e.Card.I]
-				x.last = from == Battlefield || to == Battlefield && c.Z != e.Card.Z
+				x.last = from == Battlefield || to == Battlefield && !g.same(*e.Card)
 				return fl.card(g, e.Card.I, &x)
 			})
 		})

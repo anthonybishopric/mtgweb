@@ -158,7 +158,7 @@ func (g *Game) along(rs []Ref) []Ref {
 			continue
 		}
 		for _, x := range g.S.Cards[r.I].Along {
-			if g.S.Cards[x.I].Z == x.Z && !slices.ContainsFunc(rs, func(y Ref) bool { return y.K == "c" && y.I == x.I }) {
+			if g.same(x) && !slices.ContainsFunc(rs, func(y Ref) bool { return y.K == "c" && y.I == x.I }) {
 				rs = append(rs, x)
 			}
 		}

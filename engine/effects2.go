@@ -229,7 +229,7 @@ func init() {
 				continue
 			}
 			as := *rc
-			if as.last = g.lastOf(r) != nil; (as.last || g.S.Cards[r.I].Z == r.Z) && getFilter(f).card(g, r.I, &as) {
+			if as.last = g.lastOf(r) != nil; (as.last || g.same(r)) && getFilter(f).card(g, r.I, &as) {
 				rs = append(rs, r)
 			}
 		}
@@ -475,7 +475,7 @@ func init() {
 	api("AlterAttribute", "Attributes:text Activate Optional:optional RememberTarget:text", func(g *Game, rc *rctx, a *Ability) {
 		on := a.P["Activate"] != "False"
 		for _, r := range g.subjects(rc, a, "Self") {
-			if r.K != "c" || g.S.Cards[r.I].Z != r.Z || !g.optional(rc, a, rc.you) {
+			if !g.same(r) || !g.optional(rc, a, rc.you) {
 				continue
 			}
 			c := &g.S.Cards[r.I]
@@ -505,7 +505,7 @@ func init() {
 	effects["AlterAttribute"].spec["Attributes"] = "Prepared|Suspected|Solved|Plotted|Suspect|Harnessed|Saddled"
 	api("Haunt", "", func(g *Game, rc *rctx, a *Ability) {
 		ts := targets(rc, rc.part, "c")
-		if c := &g.S.Cards[rc.src.I]; len(ts) == 0 || c.Zone != Graveyard || c.Z > rc.src.Z+1 {
+		if c := &g.S.Cards[rc.src.I]; len(ts) == 0 || c.Zone != Graveyard || !g.same(rc.src) && !g.moved(rc.src) {
 			return
 		}
 		if g.put(rc.src.I, Exile, false); g.S.Cards[rc.src.I].Zone == Exile {
@@ -522,12 +522,12 @@ func init() {
 				r = it.Src
 				g.S.Stack = slices.DeleteFunc(slices.Clone(g.S.Stack), func(x Item) bool { return x.ID == n })
 			}
-			if r.K != "c" || g.S.Cards[r.I].Z != r.Z {
+			if !g.same(r) {
 				continue
 			}
 			g.put(r.I, Exile, false)
 			if g.S.Cards[r.I].Zone == Exile {
-				g.moved(rc, a, g.ref(r.I), Battlefield)
+				g.arrived(rc, a, g.ref(r.I), Battlefield)
 				g.last(Lasting{Item: Item{Kind: "effect", Def: "rules", Src: rc.src, Ctrl: g.S.Cards[r.I].Owner, Own: []Ref{g.ref(r.I)}, Eff: 1}, Stats: []string{"V:Airbent"}, Until: "perm"})
 			}
 		}
@@ -605,7 +605,7 @@ func init() {
 		}
 		n := g.amount(rc, a.P.or("CounterNum", "1"))
 		for _, r := range g.subjects(rc, a, "Self") {
-			if r.K != "c" || g.S.Cards[r.I].Z != r.Z || !g.optional(rc, a, p) {
+			if !g.same(r) || !g.optional(rc, a, p) {
 				continue
 			}
 			kinds := names(a.P["CounterType"])
@@ -1374,7 +1374,7 @@ func (g *Game) removeCounters(rc *rctx, a *Ability) {
 		}
 	} else {
 		for _, r := range g.subjects(rc, a, "Self") {
-			if r.K == "c" && g.S.Cards[r.I].Z == r.Z {
+			if g.same(r) {
 				ids = append(ids, r.I)
 			}
 		}
@@ -1626,7 +1626,7 @@ func (g *Game) moreCounters(rc *rctx, a *Ability, n int) {
 func (g *Game) assimilate(rc *rctx, a *Ability) {
 	borg := Effect{Types: []string{"Artifact", "Creature", "Borg"}, Drop: true, Until: "perm", By: rc.you}
 	for _, r := range g.subjects(rc, a, "Self") {
-		if r.K != "c" || g.S.Cards[r.I].Z != r.Z {
+		if !g.same(r) {
 			continue
 		}
 		switch g.S.Cards[r.I].Zone {

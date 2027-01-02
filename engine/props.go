@@ -411,10 +411,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 	case "CanEnchantSource":
 		return func(g *Game, id int, rc *rctx) bool {
 			f := g.def(id).enchants()
-			on := rc.src
-			if on.K == "c" && g.S.Cards[on.I].Z == on.Z+1 { // its own ability has just put it there
-				on.Z++
-			}
+			on := g.became(rc.src, Battlefield) // its own ability may just have put it there
 			return f != "" && on.K == "c" && g.onField(on) && getFilter(f).card(g, on.I, &rctx{src: g.ref(id), you: g.S.Cards[id].Owner}) && !g.protected(on.I, g.ref(id), false)
 		}
 	case "equalPT":
@@ -694,7 +691,7 @@ func (f *Filter) moreProp(p string, card func(func(g *Game, c *Card, rc *rctx) b
 					return nil
 				}
 				return func(g *Game, id int, rc *rctx) bool {
-					a := g.attachedTo(ternary(rc.last && g.S.Cards[id].Last != nil, Ref{K: "c", I: id, Z: g.S.Cards[id].Z - 1}, g.ref(id)))
+					a := g.attachedTo(ternary(rc.last && g.S.Cards[id].Last != nil, g.ref(id).before(), g.ref(id)))
 					return a != nil && slices.ContainsFunc(g.defined(rc, who), func(r Ref) bool { return r.K == a.K && r.I == a.I })
 				}
 			}

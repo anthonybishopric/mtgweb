@@ -515,7 +515,7 @@ func init() {
 				return nil
 			}
 			out := slices.DeleteFunc(slices.Clone(rc.it.Paid), func(r Ref) bool {
-				return r.K != "c" || g.S.Cards[r.I].Zone != Exile || g.S.Cards[r.I].Z > r.Z+1
+				return r.K != "c" || g.S.Cards[r.I].Zone != Exile || !g.same(r) && !g.moved(r)
 			})
 			if len(out) == 0 { // it has gone on from there
 				return rc.it.Paid
@@ -525,7 +525,7 @@ func init() {
 		"ExiledCards": func(g *Game, rc *rctx) (out []Ref) { // what was exiled as a cost, as the cards in exile that they are now
 			if rc.it != nil {
 				for _, r := range rc.it.Paid {
-					if r.K == "c" && g.S.Cards[r.I].Zone == Exile && g.S.Cards[r.I].Z <= r.Z+1 {
+					if g.S.Cards[r.I].Zone == Exile && (g.same(r) || g.moved(r)) {
 						out = append(out, g.ref(r.I))
 					}
 				}
@@ -699,25 +699,6 @@ func (g *Game) asCard(r Ref) Ref {
 	return r
 }
 
-// attachedTo is what a card is attached to, or was when it left.
-func (g *Game) attachedTo(r Ref) *Ref {
-	if l := g.lastOf(r); l != nil {
-		return l.Att
-	}
-	return g.S.Cards[r.I].Att
-}
-
-// lastOf is what a card was like when it left the battlefield, if r refers to it as it was there.
-func (g *Game) lastOf(r Ref) *Last {
-	if r.K != "c" {
-		return nil
-	}
-	if c := &g.S.Cards[r.I]; c.Z != r.Z && c.Last != nil && c.Last.Z == r.Z {
-		return c.Last
-	}
-	return nil
-}
-
 var noNotes = &Notes{}
 
 // notes reads what has been recorded on a card.
@@ -828,26 +809,6 @@ func (g *Game) permanents(rc *rctx, a *Ability, def string) (out []int) {
 		}
 	}
 	return
-}
-
-// returned reports whether a target was put onto the battlefield by an earlier
-// part of what is resolving, which can go on about it.
-func (g *Game) returned(rc *rctx, r Ref) bool {
-	return g.S.Cards[r.I].Zone == Battlefield && g.carried(rc, r)
-}
-
-// carried is the same for any zone.
-func (g *Game) carried(rc *rctx, r Ref) bool {
-	c := &g.S.Cards[r.I]
-	if rc.it == nil || c.Z != r.Z+1 {
-		return false
-	}
-	for _, x := range rc.it.Parts[:min(rc.part, len(rc.it.Parts))] {
-		if a := g.rcDef(rc).Ability(x.Key); a != nil && a.API == "ChangeZone" && zoneNames[a.P["Destination"]] == c.Zone && (slices.Contains(x.Targets, r) || a.P["Defined"] == "Self" && r == rc.src || strings.HasPrefix(a.P["Defined"], "DelayTriggerRemembered") && slices.Contains(rc.it.Own, r)) {
-			return true
-		}
-	}
-	return false
 }
 
 // among is what an effect about all of something is about: when it is aimed at a

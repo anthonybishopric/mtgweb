@@ -265,7 +265,7 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 			}
 		}
 		for _, x := range it.Paid { // what was exiled to cast it is "the exiled card"
-			if x.K == "c" && g.S.Cards[x.I].Zone == Exile && g.S.Cards[x.I].Z == x.Z+1 {
+			if g.became(x, Exile) != x {
 				o.with = append(o.with, g.ref(x.I))
 			}
 		}
@@ -325,7 +325,7 @@ func (g *Game) resolveSpell(it *Item, d *CardDef, fizzled bool) {
 		}
 	}
 	c = &g.S.Cards[id]
-	if c.Zone != StackZone || c.Z != it.Src.Z {
+	if c.Zone != StackZone || !g.same(it.Src) {
 		return
 	}
 	switch {
@@ -559,9 +559,7 @@ func (g *Game) laterItem(rc *rctx, a *Ability) Item {
 		}
 		if d == "Targeted" { // "return target card to the battlefield. When you do, it fights …"
 			for i, r := range it.Own {
-				if r.K == "c" && g.S.Cards[r.I].Zone == Battlefield && g.S.Cards[r.I].Z == r.Z+1 {
-					it.Own[i] = g.ref(r.I)
-				}
+				it.Own[i] = g.became(r, Battlefield)
 			}
 		}
 	}

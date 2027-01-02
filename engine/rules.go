@@ -704,7 +704,7 @@ func (g *Game) trigger(e Event) {
 	}
 	for i := range s.Effects { // an ability that a card elsewhere was given
 		x := &s.Effects[i]
-		if x.Ref.K != "c" || len(x.Grants) == 0 || s.Cards[x.Ref.I].Z != x.Ref.Z {
+		if !g.same(x.Ref) || len(x.Grants) == 0 {
 			continue
 		}
 		switch s.Cards[x.Ref.I].Zone {
@@ -797,7 +797,7 @@ func (g *Game) eachCast(p int, fl *Filter, rc *rctx, f func(id int)) {
 		c := &g.S.Cards[r.I]
 		was, side, zone, cast := c.Ctrl, c.Side, c.Zone, c.Cast
 		c.Ctrl = p
-		if i < len(pl.Froms) && c.Z != r.Z && (c.Z != r.Z+1 || zone != Battlefield) { // all that is still known of it
+		if i < len(pl.Froms) && !g.same(r) && g.became(r, Battlefield) == r { // all that is still known of it
 			c.Cast = &Cast{By: p, From: pl.Froms[i]}
 		}
 		if i < len(pl.Sides) {
@@ -1473,9 +1473,9 @@ func (g *Game) putFor(id int, to Zone, bottom bool, why string) {
 		for i := range s.Lasting {
 			if l := &s.Lasting[i]; l.Follow {
 				for _, of := range []*[]Ref{&l.Item.Own, &l.Item.Imp} {
-					if k := slices.Index(*of, Ref{K: "c", I: id, Z: c.Z - 1}); k >= 0 {
+					if k := slices.Index(*of, g.ref(id).before()); k >= 0 {
 						*of = slices.Clone(*of)
-						(*of)[k].Z++
+						(*of)[k] = g.ref(id)
 					}
 				}
 			}
@@ -2393,7 +2393,7 @@ func (g *Game) damage(src, to Ref, n int, combat bool) (excess int) {
 	if n <= 0 {
 		return 0
 	}
-	if combat && src.K == "c" && g.S.Cards[src.I].Z == src.Z && !g.S.Cards[src.I].Struck {
+	if combat && g.same(src) && !g.S.Cards[src.I].Struck {
 		g.S.Cards[src.I].Struck = true
 		g.touch()
 	}
@@ -2552,7 +2552,7 @@ func (g *Game) destroy(ids []int, noRegen bool) {
 		by = refp(PlayerRef(g.now.Ctrl))
 	}
 	for _, r := range rs {
-		if g.S.Cards[r.I].Z != r.Z {
+		if !g.same(r) {
 			g.trigger(Event{Mode: "Destroyed", Card: refp(r), From: Battlefield, Player: g.ctrlLast(r), Source: by})
 		}
 	}
@@ -2639,7 +2639,7 @@ func (g *Game) endEffects(over func(e *Effect) bool) (any bool) {
 	s.Effects = keep
 	g.touch()
 	for _, e := range gone {
-		if e.Ref.K != "c" || s.Cards[e.Ref.I].Z != e.Ref.Z {
+		if !g.same(e.Ref) {
 			continue
 		}
 		if e.Was != nil {

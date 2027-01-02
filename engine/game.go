@@ -829,7 +829,7 @@ func (g *Game) beginPhase() {
 			}
 		}
 		// Effects on what has since moved are of no more use.
-		g.endEffects(func(e *Effect) bool { return e.Until == "eot" || e.Ref.K == "c" && e.Ref.Z != s.Cards[e.Ref.I].Z })
+		g.endEffects(func(e *Effect) bool { return e.Until == "eot" || e.Ref.K == "c" && !g.same(e.Ref) })
 		g.control() // what waits for control to end this turn sees it
 		s.Lasting = slices.DeleteFunc(s.Lasting, func(l Lasting) bool { return l.Until == "eot" })
 		g.touch()
@@ -992,13 +992,6 @@ func (g *Game) keepsMana(p int, c uint8) bool {
 		return g.about(l, "ValidPlayer", PlayerRef(p)) && (t == "" || parseColors(t)&c != 0 || t == "Colorless" && c == Colorless)
 	})
 }
-
-func (g *Game) onField(r Ref) bool {
-	c := &g.S.Cards[r.I]
-	return r.K == "c" && c.Zone == Battlefield && c.Z == r.Z
-}
-
-func (g *Game) ref(id int) Ref { return Ref{K: "c", I: id, Z: g.S.Cards[id].Z} }
 
 // called is a text of Forge's with the name of the card in it, and where it says
 // so its short one.
