@@ -73,6 +73,7 @@ export function lines(events, v) {
     RoomEntered: e => `${who(e.p)} enters ${e.text}`, DungeonCompleted: e => `${who(e.p)} completes a dungeon`,
     BecomeMonarch: e => `${who(e.p)} becomes the monarch` + from(e, 'the crown'),
     TakesInitiative: e => `${who(e.p)} takes the initiative` + from(e, ''),
+    Named: e => `${who(e.p)} names ${e.text} for ${name(e.c)}`,
     Shuffled: e => `${who(e.p)} shuffles`,
     Day: e => (e.text === 'night' ? 'It becomes night' : 'It becomes day') + why(e),
   };

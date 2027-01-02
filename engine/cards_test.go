@@ -320,6 +320,9 @@ func reply(t *testing.T, g *Game, words ...string) {
 			}
 		}
 	}
+	if d.Any && len(a.Picks) == 0 && len(words) > 0 { // a card that is nowhere to be seen
+		a.Name = words[0]
+	}
 	said := d.Prompt + " " + d.Text
 	for _, o := range d.Options {
 		said += " " + o.Label
@@ -331,7 +334,7 @@ func reply(t *testing.T, g *Game, words ...string) {
 	if d.Why == "search" && len(d.Options) > 0 && len(words) == 0 {
 		lo = max(1, lo)
 	}
-	for k := 0; len(a.Picks) < lo && k < len(d.Options); k++ {
+	for k := 0; a.Name == "" && len(a.Picks) < lo && k < len(d.Options); k++ {
 		if !slices.Contains(a.Picks, k) {
 			a.Picks = append(a.Picks, k)
 		}

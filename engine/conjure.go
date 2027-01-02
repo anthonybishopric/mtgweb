@@ -144,11 +144,22 @@ func ExtraKey(name string) string { return "extra:" + name }
 
 // anyCard is the name of a random card out of all there are, or "" if none matches.
 func (g *Game) anyCard(rc *rctx, f string) string {
-	keys := g.DB.names()
+	keys := g.nameable(g.DB.names(), f, rc)
+	if len(keys) == 0 {
+		return ""
+	}
+	return keys[g.S.rand(len(keys))]
+}
+
+// nameable are those of some cards, by name, that a filter lets through.
+func (g *Game) nameable(keys []string, f string, rc *rctx) []string {
 	// The filter needs a card to look at, so one takes each of them on in turn.
 	id := g.newToken("", rc.you, NoZone)
 	fl := getFilter(f)
 	keys = slices.DeleteFunc(keys, func(k string) bool {
+		if !g.DB.Has(k) {
+			return true
+		}
 		g.S.Cards[id].Def = k
 		delete(g.sized, id) // what it was before, such as a creature with */*, says nothing
 		delete(g.off, id)
@@ -156,10 +167,7 @@ func (g *Game) anyCard(rc *rctx, f string) string {
 	})
 	g.S.Cards = g.S.Cards[:id]
 	g.touch()
-	if len(keys) == 0 {
-		return ""
-	}
-	return keys[g.S.rand(len(keys))]
+	return keys
 }
 
 // names lists the cards that there are, in order.

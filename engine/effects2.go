@@ -138,11 +138,13 @@ func init() {
 		}
 		for _, p := range g.players(rc, a, "You") {
 			opts := names(a.P["ChooseFromList"])
+			name := ""
 			if len(opts) == 0 {
-				opts = g.cardNames(p, a.P.or("ValidCards", "Card"), rc)
+				name = g.nameCard(p, a.P.or("ValidCards", "Card"), rc)
+			} else {
+				name = opts[g.chooseN(p, "name", g.name(rc.src.I)+": name a card", rc.src, opts)]
 			}
-			if len(opts) > 0 {
-				name := opts[g.chooseN(p, "name", g.name(rc.src.I)+": name a card", rc.src, opts)]
+			if name != "" {
 				g.event(Event{Mode: "Named", Card: refp(rc.src), Player: p, Text: name})
 				if was := g.notes(rc.src).Name; a.P["Defined"] == "ChosenPlayer" && was != "" && was != name { // one each
 					name = was + "\n" + name
@@ -1116,7 +1118,46 @@ func (g *Game) discover(rc *rctx, a *Ability) {
 	}
 }
 
-// cardNames are the names a player can choose from: those of their own cards
+// nameCard has a player name a card that matches a filter. The options are only
+// those of cardNames, but it can be any card there is.
+func (g *Game) nameCard(p int, f string, rc *rctx) string {
+	opts := g.cardNames(p, f, rc)
+	d := Decision{Player: p, Kind: "choose", Why: "name", Prompt: g.name(rc.src.I) + ": name a card", Min: 1, Max: 1, Source: &rc.src, Any: true, Among: g.inSearch(f, rc)}
+	for i, l := range opts {
+		d.Options = append(d.Options, Option{Label: l, N: i})
+	}
+	if len(opts) == 0 && (g.Agent != nil || g.S.Players[p].Out) { // who can only pick
+		return ""
+	}
+	a := g.ask(d)
+	if a.Name == "" {
+		return opts[a.Picks[0]]
+	}
+	if !slices.Contains(g.nameable([]string{a.Name}, f, rc), a.Name) {
+		panic(undo{fmt.Errorf("%s is no card that can be named here", a.Name)})
+	}
+	return a.Name
+}
+
+// inSearch puts a filter of NameCard as a search. What it does not know it leaves
+// out, as the answer is checked anyway.
+func (g *Game) inSearch(f string, rc *rctx) string {
+	var out []string
+	for _, p := range strings.FieldsFunc(f, func(r rune) bool { return r == '.' || r == '+' }) {
+		not, n := "", p
+		if x, ok := strings.CutPrefix(p, "non"); ok {
+			not, n = "-", x
+		}
+		if x, ok := strings.CutPrefix(p, "cmcEQ"); ok {
+			out = append(out, fmt.Sprintf("mv=%d", g.amount(rc, x)))
+		} else if n == "Basic" || slices.Contains(cardTypes, n) {
+			out = append(out, not+"t:"+strings.ToLower(n))
+		}
+	}
+	return strings.Join(out, " ")
+}
+
+// cardNames are the names a player is offered: those of their own cards
 // and of every card that everyone can see.
 func (g *Game) cardNames(p int, f string, rc *rctx) []string {
 	seen := map[string]int{}

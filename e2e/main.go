@@ -1319,6 +1319,38 @@ func sky() {
 	fmt.Println("night fell")
 }
 
+// naming plays a card that names one until it asks, and names a card that is in neither deck.
+func naming() {
+	click("60-card constructed")
+	at("/sixty", `document.querySelector('.past button')`)
+	click("Import a deck")
+	wait(`document.querySelector('#list')`)
+	js(`document.querySelector('#list').value="4 Nevermore\n4 Pithing Needle\n4 Phyrexian Revoker\n4 Meddling Mage\n4 Runed Halo\n24 Plains\n16 Island"`)
+	click("Import")
+	wait(`document.querySelector('.brew select')`)
+	click("Play")
+	at("/game/", `document.querySelector('.prompt')`)
+	asked := `document.querySelector('.buttons input[type=search]')`
+	for i := range 1500 {
+		if js(`!!`+asked) == "true" {
+			break
+		}
+		if t := js(move); strings.HasPrefix(t, "OVER") || i == 1499 {
+			fail("no card asked for a name")
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	shot("naming")
+	js(`(()=>{const b=` + asked + `;b.value='serra ang';b.dispatchEvent(new Event('input'))})()`)
+	named := `[...document.querySelectorAll('.long button')].find(b=>b.textContent==='Serra Angel'||b.textContent==='Gilded Lotus')`
+	js(`(()=>{const b=` + asked + `;if(/Needle|Revoker/.test(document.querySelector('.prompt').textContent)){b.value='gilded lot';b.dispatchEvent(new Event('input'))}})()`)
+	wait(named)
+	shot("named")
+	js(named + `.click()`)
+	wait(`[...document.querySelectorAll('.log li')].some(x=>/Tester names (Serra Angel|Gilded Lotus) for/.test(x.textContent))`)
+	fmt.Println("named a card that nobody has")
+}
+
 // crowned plays a deck with many ways to become the monarch until somebody is.
 func crowned() {
 	click("60-card constructed")
@@ -1925,6 +1957,8 @@ func main() {
 		adventure(where)
 	case "crown":
 		crowned()
+	case "name":
+		naming()
 	case "world":
 		world(addr, where)
 	case "floors":

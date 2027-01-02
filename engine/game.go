@@ -41,6 +41,8 @@ type Decision struct {
 	Max     int      `json:"max"`
 	Cancel  bool     `json:"cancel,omitempty"` // the whole action may be taken back
 	Harm    bool     `json:"harm,omitempty"`   // being picked is bad for what is picked
+	Any     bool     `json:"any,omitempty"`    // instead of an option it can be the name of any card
+	Among   string   `json:"among,omitempty"`  // and then a search, as in package find, that finds only those that are allowed
 }
 
 // Answer picks options by index. Blocks answer with [blocker, attacker] card pairs instead.
@@ -48,7 +50,8 @@ type Answer struct {
 	Picks  []int    `json:"picks,omitempty"`
 	Pairs  [][2]int `json:"pairs,omitempty"`
 	Cancel bool     `json:"cancel,omitempty"`
-	By     int      `json:"by,omitempty"` // set by Submit
+	Name   string   `json:"name,omitempty"` // a card that is none of the options
+	By     int      `json:"by,omitempty"`   // set by Submit
 }
 
 var (
@@ -390,7 +393,7 @@ func (g *Game) ask(d Decision) Answer {
 		}
 	}
 	g.asks(&d)
-	if !d.Cancel && len(d.Cant) == 0 && d.Kind == "choose" && d.Why != "order" && (len(d.Options) == 0 || d.Min >= len(d.Options)) {
+	if !d.Cancel && !d.Any && len(d.Cant) == 0 && d.Kind == "choose" && d.Why != "order" && (len(d.Options) == 0 || d.Min >= len(d.Options)) {
 		a := Answer{} // nothing to choose
 		for i := range d.Options {
 			a.Picks = append(a.Picks, i)
@@ -439,6 +442,12 @@ func (d *Decision) Check(a Answer) error {
 				return ErrIllegal
 			}
 			seen[p[0]]++
+		}
+		return nil
+	}
+	if a.Name != "" {
+		if !d.Any || len(a.Picks) > 0 {
+			return ErrIllegal
 		}
 		return nil
 	}

@@ -18552,3 +18552,105 @@ Hostility; me field Hostility + Mogg Fanatic; do Mogg Fanatic: > Bob; foe life 1
 Flame Channeler; me field Flame Channeler + Mogg Fanatic; do Mogg Fanatic: > Bob; Flame Channeler is 2/2
 Flame Channeler; me field Flame Channeler; attack; Flame Channeler is 2/2
 Flame Channeler; me field Flame Channeler; me hand Lightning Strike; do Lightning Strike > Bob; attack; foe life 14
+# It has to change from untapped to tapped.
+Veteran of the Depths; me field Veteran of the Depths; attack ~ Yes; Veteran of the Depths is 3/3
+Veteran of the Depths; me field Veteran of the Depths; me hand Niveous Wisps*2; do Niveous Wisps > Veteran of the Depths ~ Yes; do Niveous Wisps > Veteran of the Depths ~ Yes; Veteran of the Depths is 3/3
+# Its mana value is still 8.
+Avatar of Hope; poor; me field Plains*2; cannot Avatar of Hope
+Avatar of Will; poor; me field Island*2; can Avatar of Will
+Avatar of Will; poor; me field Island*2; foe hand Shock; cannot Avatar of Will
+# It may enchant an untapped creature, and other things can still untap it.
+Paralyzing Grasp; foe field Hill Giant; me hand Paralyzing Grasp + Niveous Wisps + Twiddle; do Paralyzing Grasp > Hill Giant; Hill Giant untapped; do Niveous Wisps > Hill Giant; to foe main; Hill Giant tapped; rich; wait; do Twiddle > Hill Giant ~ Untap; Hill Giant untapped
+# Activated twice it stays the Witch.
+Kindly Stranger; me field Kindly Stranger; me grave Shock + Divination + Forest + Sol Ring; foe field Hill Giant; push Kindly Stranger:; do Kindly Stranger: ~ Yes ~ Hill Giant; Kindly Stranger is 4/3; foe field Hill Giant 0
+Kindly Stranger; me field Kindly Stranger; me grave Shock + Divination + Forest; cannot Kindly Stranger:
+# Its own symbols count.
+Outrage Shaman; foe field Hill Giant; do Outrage Shaman; Hill Giant damage 2
+Outrage Shaman; me field Boggart Ram-Gang; foe field Serra Angel + Ornithopter; do Outrage Shaman ~ Serra Angel; foe field Serra Angel 0
+# The power counts as blockers are chosen.
+Mournwillow; me grave Shock + Divination + Forest + Sol Ring; me hand Mournwillow; foe field Grizzly Bears; do Mournwillow; clash; foe life 17
+Mournwillow; me grave Shock + Divination + Forest + Sol Ring; me hand Mournwillow; foe field Hill Giant; do Mournwillow; clash; foe life 20
+# A land has no color, so protection from red doesn't help.
+Barbed Field; me field Mountain; foe field White Knight + Silver Knight; do Barbed Field > Mountain; do Mountain: {T}: Mountain deals > Silver Knight; Silver Knight damage 1
+# An Aura that can't enchant the Drake stays in the graveyard.
+Iridescent Drake; me grave Pacifism + Wild Growth; do Iridescent Drake ~ Wild Growth; me grave Wild Growth; me field Iridescent Drake
+Iridescent Drake; foe grave Holy Strength; do Iridescent Drake; Iridescent Drake is 3/4; foe grave Holy Strength 0
+# The two abilities are separate.
+Primal Boost; me field Hill Giant; do Primal Boost: ~ Hill Giant; me hand 1; Hill Giant is 4/4
+Primal Boost; do Primal Boost:; me hand 1
+# It doesn't matter how the card came into exile.
+Howling Galefang; me field Howling Galefang; Howling Galefang lacks Haste
+Howling Galefang; me field Howling Galefang; me hand Silverflame Squire; do On Alert > Howling Galefang; Howling Galefang has Haste
+# Its controller may pay as it resolves.
+Spiketail Drake; me field Spiketail Drake; foe hand Hill Giant; to foe main; rich; foe push Hill Giant; wait; rich; do Spiketail Drake: ~ No; me field Spiketail Drake 0; foe field Hill Giant 0; foe grave Hill Giant
+# The manifested card is there even without the Form.
+Rageform; me lib Hill Giant; do Rageform; me field Rageform; to foe main; to main; attack; foe life 16
+# It can be played in the next turn too, as its rules say.
+Captive Weird; me field Captive Weird; me lib Shock; do Captive Weird:; can Shock; to foe main; to main; rich; can Shock; to foe main; rich; wait; cannot Shock
+# A copy of the spell doesn't make it trigger, and only creatures that are there get the bonus.
+Hero of the Games; me field Hero of the Games + Hill Giant; me hand Giant Growth + Grizzly Bears; do Giant Growth > Hero of the Games; Hero of the Games is 7/5; Hill Giant is 4/3; do Grizzly Bears; Grizzly Bears is 2/2
+# The owner chooses between top and bottom.
+Unlucky Drop; foe field Hill Giant; do Unlucky Drop > Hill Giant ~ Top; foe lib 16; foe field Hill Giant 0; to foe main; foe hand Hill Giant
+# X is its power as the ability resolves, or as it was last there.
+Herbology Instructor; me field Herbology Instructor; foe field Hill Giant; do Herbology Instructor:; foe field Hill Giant 0
+# What it blocked stays blocked.
+Hollowhenge Spirit; me field Hill Giant; foe field Grizzly Bears; do Hollowhenge Spirit; me field Hollowhenge Spirit; foe field Grizzly Bears
+# The land makes the other color instead.
+Reality Twist; poor; me field Reality Twist + Plains + Forest; do Plains:; me pool R; do Forest:; me pool BR
+# X counts as it resolves, and stays.
+Yew Spirit; me field Yew Spirit; me hand Giant Growth; do Yew Spirit:; Yew Spirit is 6/6; do Giant Growth > Yew Spirit; Yew Spirit is 9/9; do Yew Spirit:; Yew Spirit is 18/18
+# The two targets may be one creature.
+Azorius Ploy; me field Hill Giant; do Azorius Ploy > Hill Giant > Hill Giant; attack; foe life 20
+# It gets -1/-1 before damage is dealt.
+Baneblade Scoundrel; me field Baneblade Scoundrel; foe field Grizzly Bears; clash; foe grave Grizzly Bears; Baneblade Scoundrel damage 1
+# Only the first spell in the turn of an opponent, also if that came before the card.
+Dreamstalker Manticore; me field Dreamstalker Manticore; me hand Shock*3; do Shock > Bob; foe life 18; to foe main; rich; wait; do Shock > Bob ~ Bob; foe life 15; rich; wait; do Shock > Bob; foe life 13
+Arena Trickster; me field Arena Trickster; me hand Shock*3; do Shock > Bob; Arena Trickster is 3/3; to foe main; rich; wait; do Shock > Bob; Arena Trickster is 4/4; rich; wait; do Shock > Bob; Arena Trickster is 4/4
+# It transforms before the spell resolves.
+Voltaic Visionary; me field Voltaic Visionary; me lib Shock; do Voltaic Visionary:; me life 18; push Shock > Bob; pass; Voltaic Visionary is 4/3; foe life 18
+# One may find fewer than there are.
+Memoricide; foe hand Shock*2; foe lib Shock; do Memoricide > Bob ~ Shock ~ Shock ~ Shock ~ Shock; foe exile Shock 3
+# It isn't removed from combat, and uses its toughness.
+Steadfast Armasaur; me field Steadfast Armasaur; cannot Steadfast Armasaur:
+# The defending player chooses what to discard.
+Mindstab Thrull; me field Mindstab Thrull; foe hand Shock*4; attack ~ Yes; foe hand 1; me grave Mindstab Thrull; foe life 20
+# The spell may have been countered.
+Seeker of Insight; me field Seeker of Insight; me hand Shock; cannot Seeker of Insight:; do Shock > Bob; can Seeker of Insight:
+Silburlind Snapper; me field Silburlind Snapper; attack; foe life 20
+Silburlind Snapper; me field Silburlind Snapper; me hand Shock; do Shock > Bob; attack; foe life 12
+# The Equipment stays attached.
+Avacynian Missionaries; me field Avacynian Missionaries + Bonesplitter; foe field Hill Giant; do Bonesplitter: > Avacynian Missionaries; to end ~ Yes ~ Hill Giant; Avacynian Missionaries is 6/4; foe exile Hill Giant
+# The token gets the counters and doesn't attack as one that was declared.
+Sun-Blessed Guardian; me field Sun-Blessed Guardian; me hand Battlegrowth; do Battlegrowth > Sun-Blessed Guardian; do Sun-Blessed Guardian:; Sun-Blessed Guardian is 4/4; attack; foe life 12; me tokens 1; to end; me tokens 0
+# Two different creatures.
+Hope and Glory; me field Hill Giant; cannot Hope and Glory
+# How many creatures you control matters only as you cast it.
+Even the Odds; cannot Even the Odds
+Even the Odds; foe field Hill Giant; do Even the Odds; me tokens 3
+# The amount stays the same.
+Pale Moon; poor; me field Island*2 + Azorius Chancery; do Island:; do Island:; do Pale Moon; do Azorius Chancery:; me pool CC
+# Each creature counts that died, also the sacrificed one and the target.
+Flesh Allergy; me field Grizzly Bears; foe field Hill Giant; do Flesh Allergy > Hill Giant; foe life 18
+Flesh Allergy; me field Grizzly Bears; foe field Darksteel Gargoyle; do Flesh Allergy > Darksteel Gargoyle; foe life 19
+Beast Hunt; me lib Hill Giant + Shock + Serra Angel; do Beast Hunt; me hand 2; me grave Shock
+# One permanent of the color is enough.
+Ember Weaver; me field Ember Weaver + Hill Giant*2; Ember Weaver is 3/3; Ember Weaver has First Strike
+# A spell of both colors removes two counters.
+Shrewd Hatchling; do Shrewd Hatchling; Shrewd Hatchling is 2/2
+Shrewd Hatchling; me field Shrewd Hatchling; me hand Battlegrowth; do Battlegrowth > Shrewd Hatchling; Shrewd Hatchling is 7/7
+Shrewd Hatchling; me hand Shrewd Hatchling + Izzet Charm + Shock; do Shrewd Hatchling; do Izzet Charm > damage > Shrewd Hatchling; Shrewd Hatchling is 4/4; do Shock > Bob; Shrewd Hatchling is 5/5
+# A Desert in the graveyard is enough.
+Gilded Cerodon; me field Gilded Cerodon; me grave Desert; foe field Hill Giant; clash ~ Hill Giant; foe life 16
+Gilded Cerodon; me field Gilded Cerodon; foe field Hill Giant; clash; foe life 20
+# {X} counts as 0.
+Reviving Vapors; me lib Hangarback Walker + Serra Angel + Shock; do Reviving Vapors ~ Serra Angel; me life 25; me grave Hangarback Walker; me hand Serra Angel
+Reviving Vapors; me lib Hangarback Walker + Serra Angel + Shock; do Reviving Vapors ~ Hangarback; me life 20
+# Several that die at once transform it only once.
+Thraben Sentry; me field Thraben Sentry + Hill Giant*2; me hand Barter in Blood; do Barter in Blood ~ Hill Giant ~ Hill Giant ~ Yes ~ Yes; Thraben Sentry is 5/4
+# Without lands it is sacrificed.
+Serendib Djinn; me field Serendib Djinn + Island + Forest; to foe main; to main ~ Island; me life 17; me field Serendib Djinn
+Serendib Djinn; do Serendib Djinn; me grave Serendib Djinn
+# Any card can be named, also one that nobody has seen; but not one that the card excludes.
+Pithing Needle; foe field Triskelion; do Pithing Needle ~ Prodigal Sorcerer; me field Pithing Needle
+Meddling Mage; foe hand Shock; do Meddling Mage ~ Shock; to foe main; rich; cannot Shock
+Nevermore; foe hand Shock + Opt; do Nevermore ~ Shock; to foe main; rich; can Opt; cannot Shock

@@ -498,8 +498,9 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     const led = !lead ? [] : [lead.casts && c.zone === Z.COMMAND ? `costs ${2 * lead.casts} more to cast from here` : '', ...lead.dmg.map((n, p) => n && `${n} combat damage to ${view.state.players[p].name} as a commander`)].filter(Boolean);
     if (!now) return led.join(', ');
     const cnt = Object.entries(c.cnt || {}).map(([k, n]) => `${n} ${COUNTERS[k] || k.toLowerCase()} counter${n > 1 ? 's' : ''}`);
-    const creature = now.types?.includes('Creature');
-    return [now.name ? `Now named ${now.name}` : '', now.inten != null ? `Intensity ${now.inten}` : '', creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, ...led, ...(c.mark || '').split(' ').filter(m => m && !m.startsWith('door')), now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
+    const creature = now.types?.includes('Creature'), n = c.notes || {};
+    const chosen = [n.type, n.type2, ...['white', 'blue', 'black', 'red', 'green'].filter((_, i) => n.col & 1 << i), ...(n.name || '').split('\n')].filter(Boolean);
+    return [chosen.length ? `Chosen: ${chosen.join(', ')}` : '', now.name ? `Now named ${now.name}` : '', now.inten != null ? `Intensity ${now.inten}` : '', creature ? `Now ${now.p}/${now.t}` : '', c.dmg ? `${c.dmg} damage` : '', ...(now.kw || []).map(k => k.replace('Landwalk:', '') + (k.startsWith('Landwalk:') ? 'walk' : '')), ...cnt, ...led, ...(c.mark || '').split(' ').filter(m => m && !m.startsWith('door')), now.sick ? 'summoning sick' : ''].filter(Boolean).join(' · ');
   }
 
   function layout(v) {
@@ -1073,7 +1074,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     } else if (!same && d.options.every(o => o.ref?.k === 'c')) {
       $.buttons.append(button('Choose cards…', picker, '.main'));
       picker();
-    } else if (d.options.length > 24 && d.max === 1) {
+    } else if (d.any || d.options.length > 24 && d.max === 1) {
       longList(d);
     } else {
       $.buttons.append(...among(d.options.map((o, i) => button(o.label, () => pick(i), picked.includes(i) ? '.main' : '')), d.cant));
@@ -1108,17 +1109,33 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     return all;
   }
 
-  /** A choice among many names or numbers, narrowed down by typing. */
+  /** A choice among many names or numbers, narrowed down by typing. If any card can be named, typing finds the others too. */
   function longList(d) {
-    const box = h('input', { type: 'search', placeholder: 'Type to search', 'aria-label': d.prompt });
+    const box = h('input', { type: 'search', placeholder: d.any ? 'Type the name of any card' : 'Type to search', 'aria-label': d.prompt });
+    let more = [], timer, asked = 0;
+    const look = () => {
+      const q = box.value.replace(/["\\]/g, ' ').trim(), n = ++asked;
+      clearTimeout(timer);
+      more = [];
+      if (d.any && q.length > 1) timer = setTimeout(async () => {
+        const r = await api('cards', { q: `"${q}" ${d.among || ''}`, format: 'sixty' }).catch(e => { toast(e.message); return { cards: [] }; });
+        if (n !== asked) return;
+        const have = new Set(d.options.map(o => o.label));
+        more = r.cards.map(c => c.name).filter(c => !have.has(c));
+        draw();
+      }, 250);
+    };
     const list = h('div.buttons.tall.long');
     const draw = () => {
       const q = box.value.toLowerCase();
       const hits = d.options.map((o, i) => [o.label, i]).filter(([l]) => l.toLowerCase().includes(q));
       hits.sort((a, b) => b[0].toLowerCase().startsWith(q) - a[0].toLowerCase().startsWith(q));
-      list.replaceChildren(...hits.slice(0, 40).map(([l, i]) => button(l, () => answer({ picks: [i] }))));
+      const all = hits.slice(0, 40).map(([l, i]) => button(l, () => answer({ picks: [i] })));
+      const first = l => l.toLowerCase().startsWith(q) ? 0 : 1;
+      all.push(...more.toSorted((a, b) => first(a) - first(b)).slice(0, 40).map(l => button(l, () => answer({ name: l }))));
+      list.replaceChildren(...all);
     };
-    box.oninput = draw;
+    box.oninput = () => { look(); draw(); };
     draw();
     $.buttons.append(box, list);
   }
