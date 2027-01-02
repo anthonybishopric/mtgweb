@@ -1969,11 +1969,14 @@ func main() {
 		where = filepath.Join(tmp, "e2e.db")
 	}
 	serve(addr, where)
-	stops = append(stops, func() { srv.Process.Kill() })
+	stops = append(stops, func() { srv.Process.Kill(); srv.Wait() }) // or the next run finds it still listening
 
 	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.WindowSize(1400, 1000)) // touches outside the window do not scroll
 	if *chrome != "" {
 		opts = append(opts, chromedp.ExecPath(*chrome))
+	}
+	if os.Getenv("CI") != "" { // a machine for this only, which has no sandbox for it, and the page is our own
+		opts = append(opts, chromedp.NoSandbox)
 	}
 	a, stop := chromedp.NewExecAllocator(context.Background(), opts...)
 	stops = append(stops, stop)
