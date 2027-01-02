@@ -1,5 +1,5 @@
 FORGE ?= ../forge
-.PHONY: all run test import e2e soak
+.PHONY: all run test check import missing e2e soak
 
 all:
 	./build.sh
@@ -11,12 +11,18 @@ test:
 	go vet ./...
 	go test ./...
 
-# Rebuild the card and world data from a Forge checkout: make import FORGE=/path/to/forge
-# SCRYFALL=oracle-cards.jsonl.gz also looks up card pictures (scryfall.com/docs/api/bulk-data).
-# It runs twice because the decks are built from the cards that the first run embeds.
+# Everything, also in the browser; takes about half an hour. "make check QUICK=quick" leaves the browser out.
+check:
+	./check.sh $(QUICK)
+
+# Take over the cards and the adventure from a Forge checkout: make import FORGE=/path/to/forge
+# ORACLE=oracle-cards.jsonl.gz and DEFAULT=default-cards.jsonl.gz also look up pictures (scryfall.com/docs/api/bulk-data).
 import:
-	go run ./cmd/forge-import -forge "$(FORGE)" $(if $(SCRYFALL),-scryfall "$(SCRYFALL)") >/dev/null
-	go run ./cmd/forge-import -forge "$(FORGE)"
+	./import.sh "$(FORGE)" "$(ORACLE)" "$(DEFAULT)"
+
+# Say why each card that is left out is; with ORACLE only those that are played, the most played first.
+missing:
+	@go run ./cmd/forge-import -forge "$(FORGE)" $(if $(ORACLE),-scryfall "$(ORACLE)") -world=false -out "$$(mktemp -d)" -why all | grep '^missing '
 
 # Play in a real browser (Chrome): make e2e, or make e2e ARGS=adventure
 e2e: all

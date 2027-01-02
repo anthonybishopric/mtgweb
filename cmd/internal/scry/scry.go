@@ -28,6 +28,7 @@ type Face struct {
 
 // Card is a printing of a card, or in the file of oracle cards the card itself.
 type Card struct {
+	Rank int `json:"edhrec_rank"` // how much it is played in Commander, where 1 is the most
 	Face
 	ID      string
 	Set     string

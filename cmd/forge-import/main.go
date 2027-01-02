@@ -34,7 +34,7 @@ func main() {
 	out := flag.String("out", ".", "path to this repository")
 	top := flag.Int("top", 40, "how many missing features to list")
 	sets := flag.Bool("sets", false, "list how much of each set is playable")
-	flag.StringVar(&whyNot, "why", "", "say why each missing card of this set, or of this file of names, is missing")
+	flag.StringVar(&whyNot, "why", "", "say why each missing card of this set, of this file of names, or of all, is missing; with -out elsewhere nothing here changes")
 	world := flag.Bool("world", true, "import the adventure as well")
 	scryfall := flag.String("scryfall", "", "Scryfall's oracle cards file (.jsonl.gz), to find card pictures; without it the known ones are kept")
 	flag.Parse()
@@ -45,6 +45,9 @@ func main() {
 	list, _ := os.ReadFile(whyNot)
 	art, printed := readPictures(*scryfall)
 	names, why := importCards(res, *out, art, printed, *top)
+	if whyNot == "all" {
+		list = []byte(strings.Join(byUse(slices.DeleteFunc(sortedKeys(why), func(n string) bool { return len(why[n]) == 0 })), "\n"))
+	}
 	for _, l := range strings.Split(string(list), "\n") {
 		if n := cardName(l); n != "" && n[0] != '#' && !names[n] {
 			r := strings.Join(why[n], "; ")
@@ -59,6 +62,19 @@ func main() {
 		importWorld(res, *out, names)
 		packAdventure(res, *out)
 	}
+}
+
+// rank is how much cards are played in Commander, where 1 is the most, if Scryfall's file was read.
+var rank = map[string]int{}
+
+// byUse sorts names by that. Those that nobody plays, such as the cards of other ways to play, are left out.
+func byUse(names []string) []string {
+	if len(rank) == 0 {
+		return names
+	}
+	names = slices.DeleteFunc(names, func(n string) bool { return rank[n] == 0 })
+	slices.SortStableFunc(names, func(a, b string) int { return rank[a] - rank[b] })
+	return names
 }
 
 func scripts(dir string) (out map[string]string) {

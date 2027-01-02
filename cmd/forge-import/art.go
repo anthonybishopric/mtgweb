@@ -48,6 +48,7 @@ func readPictures(file string) (pictures, *scry.Tokens) {
 		}
 		if n := cardName(c.Name); n != "" && out[n] == "" {
 			out[n] = c.ID
+			rank[n] = c.Rank
 		}
 	})
 	if err != nil {

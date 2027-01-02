@@ -212,7 +212,11 @@ Companions are not supported. To add another cube, or bring one up to date:
 ## Test
 
     make test
+    make check                             # everything, also in Chrome, as before a release; QUICK=quick without Chrome
+    CARDS=FILE go test ./engine -run TestTry -v   # lines like those of engine/testdata/cards.txt, with every question
+    go run ./cmd/card -forge ../forge "Shock"       # a card's script, and why it is left out if it is
+    make missing FORGE=../forge            # why each card that is left out is
     make e2e                               # a draft in Chrome; ARGS=commander for a cube, constructed, sixty, adventure, world, people, combat, table, pod or pair
     GAMES=200 go test ./ai -run Self -v    # AI against itself with random decks; SET=TRK for one set, SET=commander, or SET=precon
-    go run ./cmd/replay -play 50 DIR       # before a change to the rules, and without -play after it
+    go run ./cmd/replay -play 30 cmd/replay/testdata   # after a change to the rules that is meant to change recorded games
     TEST_DATABASE_URL=postgres://... go test ./store   # as well as SQLite

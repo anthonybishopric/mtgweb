@@ -51,6 +51,21 @@ import (
 //	me|foe won
 func TestCards(t *testing.T) { playAll(t, "testdata/cards.txt") }
 
+// TestTry plays the lines of a file that is not part of the tests yet, and with
+// -v says everything that is asked, which is how to find out what to answer:
+//
+//	CARDS=/path/to/lines.txt go test ./engine -run TestTry -v
+func TestTry(t *testing.T) {
+	f := os.Getenv("CARDS")
+	if f == "" {
+		t.Skip("CARDS is not set")
+	}
+	tell = testing.Verbose()
+	playAll(t, f)
+}
+
+var tell bool // the questions, as they are answered
+
 // TestRulings does the same for the official rulings on the cards. Above each
 // line stands what the ruling says, shortened.
 func TestRulings(t *testing.T) { playAll(t, "testdata/rulings.txt") }
@@ -307,6 +322,12 @@ func calm(t *testing.T, g *Game, words ...string) {
 func reply(t *testing.T, g *Game, words ...string) {
 	t.Helper()
 	d, a := g.D, Answer{}
+	if tell {
+		t.Logf("player %d is asked to %s: %q", d.Player, d.Kind, d.Prompt)
+		for _, o := range d.Options {
+			t.Log("   ", o.Label)
+		}
+	}
 	if d.Kind != "attack" && d.Kind != "block" {
 		for _, w := range words {
 			if len(a.Picks) >= max(1, d.Max) {
