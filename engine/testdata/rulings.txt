@@ -18222,3 +18222,81 @@ Repudiate; me field Llanowar Elves; cannot Repudiate
 Repudiate; foe field Prodigal Sorcerer; wait; foe push Prodigal Sorcerer: > Ann; wait; rich; do Repudiate; me life 20
 # You choose the pile.
 Sphinx of Uthuun; me lib Forest*5; do Sphinx of Uthuun; me lib 15
+# Only if it is the only creature that attacks.
+Norika Yamazaki, the Poet; me field Norika Yamazaki, the Poet; me grave Glorious Anthem; attack ~ Glorious Anthem; rich; can Glorious Anthem
+Norika Yamazaki, the Poet; me field Norika Yamazaki, the Poet + Hill Giant; me grave Glorious Anthem; attack ~ Glorious Anthem; rich; cannot Glorious Anthem
+# As many cards and counters as it dealt damage; only nonland cards count.
+Mask of the Schemer; me field Mask of the Schemer + Grizzly Bears; do Mask of the Schemer: > Grizzly Bears; attack; me hand 0; me grave Darksteel Relic 2; Grizzly Bears is 4/4
+# With only one card in the graveyard it isn't exiled; the God is sacrificed and you draw.
+Egon, God of Death; me field Egon, God of Death; me grave Shock; to foe main; to upkeep; pass; me grave Egon, God of Death; me grave Shock; me hand 1
+Egon, God of Death; me field Egon, God of Death; me grave Shock*3; to foe main; to upkeep; pass; me field Egon, God of Death; me exile Shock 2; me hand 0
+# The Avatar comes even if nobody has a creature.
+Extus, Oriq Overlord; do Awaken the Blood Avatar; me tokens 1; foe life 20
+# Returning a creature card isn't optional.
+Extus, Oriq Overlord; me field Extus, Oriq Overlord; me grave Hill Giant + Isamaru, Hound of Konda; me hand Shock; do Shock > Bob; me hand Hill Giant; me grave Isamaru, Hound of Konda
+# Any creature can be the target, but only one of mana value 3 or less is exiled.
+Anoint with Affliction; foe field Serra Angel; do Anoint with Affliction > Serra Angel; foe field Serra Angel
+Anoint with Affliction; foe field Grizzly Bears; do Anoint with Affliction > Grizzly Bears; foe exile Grizzly Bears
+# A target with more power by then is none: the spell goes to the graveyard.
+Disruptive Stormbrood; foe field Hill Giant; foe hand Giant Growth; push Petty Revenge > Hill Giant; wait; foe do Giant Growth > Hill Giant; foe field Hill Giant; me grave Disruptive Stormbrood
+Disruptive Stormbrood; foe field Hill Giant; do Petty Revenge; foe field Hill Giant 0; me grave Disruptive Stormbrood 0; me lib 16
+# Cards that are put into the hand aren't drawn.
+Mad Ratter; me field Mad Ratter; me hand Divination; do Divination; me tokens 2
+Mad Ratter; me field Mad Ratter; me hand Opt; do Opt; me tokens 0
+# Counters that it enters with are doubled as well.
+Dr. Joseph M'Benga; me field Dr. Joseph M'Benga; me hand Triskelion; do Triskelion; Triskelion counters P1P1 6; Triskelion has Hexproof
+# Exactly one of the two costs.
+Spark Harvest; poor; me field Swamp + Hill Giant; foe field Serra Angel; can Spark Harvest
+Spark Harvest; poor; me field Swamp*4; foe field Serra Angel; cannot Spark Harvest
+Spark Harvest; poor; me field Swamp*5; foe field Serra Angel; can Spark Harvest
+# X is its power as the spell resolves.
+Dragonclaw Strike; me field Grizzly Bears; foe field Serra Angel; me hand Dragonclaw Strike + Giant Growth; do Giant Growth > Grizzly Bears; do Dragonclaw Strike > Grizzly Bears > Serra Angel; Grizzly Bears is 10/10; foe field Serra Angel 0
+# They enter tapped and don't become tapped.
+Kismet; me field Kismet; foe hand Hill Giant + Forest; to foe main; rich; foe do Hill Giant; Hill Giant tapped; foe do Forest; Forest tapped
+Kismet; me field Kismet; me hand Hill Giant; do Hill Giant; Hill Giant untapped
+# It flips with ten lands even if none was put there.
+Budoka Gardener; me field Budoka Gardener + Forest*10; do Budoka Gardener:; Budoka Gardener is 3/3
+Budoka Gardener; me field Budoka Gardener + Forest*9; me hand Forest; do Budoka Gardener: ~ Yes ~ Forest; Budoka Gardener is 3/3
+Budoka Gardener; me field Budoka Gardener + Forest*9; do Budoka Gardener:; Budoka Gardener is 2/1
+# It doesn't count itself.
+Immolating Gyre; foe field Grizzly Bears + Hill Giant; me field Savannah Lions; me grave Shock*2; do Immolating Gyre; foe field Grizzly Bears 0; foe field Hill Giant; me field Savannah Lions; Hill Giant damage 2
+# Once, however many creatures attack.
+Curse of Vitality; me field Hill Giant*2; do Curse of Vitality > Bob; attack; me life 22
+# Each of the two has three time counters and all abilities.
+Chronozoa; me field Chronozoa; me hand Murder; do Murder > Chronozoa; me tokens 2
+# The life that was gained this turn, whatever was lost.
+Gumdrop Poisoner; foe field Serra Angel; me hand Gumdrop Poisoner + Chaplain's Blessing + Flame Rift; do Chaplain's Blessing; do Flame Rift; do Gumdrop Poisoner ~ Serra Angel; foe field Serra Angel 0
+# No card is searched and none drawn if the land is gone; if it is indestructible, both happen.
+Geomancer's Gambit; foe field Darksteel Citadel; do Geomancer's Gambit; foe field Darksteel Citadel; me hand 1
+# The copy is there before the spell resolves. A creature with an Adventure is no Adventure spell.
+Chancellor of Tales; me field Chancellor of Tales; me hand Lovestruck Beast; do Heart's Desire ~ Yes; me tokens 2
+Chancellor of Tales; me field Chancellor of Tales; me hand Lovestruck Beast; do Lovestruck Beast ~ Yes; me tokens 0; me field Lovestruck Beast 1
+# The tokens get the bonus too.
+Invasion of Mercadia; me hand Invasion of Mercadia + Forest; do Invasion of Mercadia ~ Yes ~ Forest; me hand 2; me grave Forest
+# Before blocks it does nothing.
+Fight to the Death; me field Hill Giant; do Fight to the Death; me field Hill Giant
+# A tapped creature can be the target as well and gets a stun counter.
+Galvanic Giant; me field Galvanic Giant; foe field Hill Giant; me hand Serra Angel*2; do Serra Angel; do Serra Angel; Hill Giant counters STUN 2; Hill Giant tapped
+# A creature token that is exiled is gone for good.
+Angel of Condemnation; me field Angel of Condemnation; me hand Raise the Alarm; do Raise the Alarm; me tokens 2; do Angel of Condemnation: {2}{W}, {T}: > Soldier; me tokens 1; to end; me tokens 1
+# It untaps itself, if it is snow; Jorn is.
+Jorn, God of Winter; me field Jorn, God of Winter + Snow-Covered Forest + Forest; attack; Jorn, God of Winter untapped
+# The color overwrites all others.
+Niveous Wisps; foe field Hill Giant; me hand Niveous Wisps; do Niveous Wisps > Hill Giant; Hill Giant tapped; me hand 1
+# One may choose no target in the graveyard and still shuffles.
+Devious Cover-Up; me grave Shock*2; me hand Devious Cover-Up + Ornithopter; push Ornithopter; do Devious Cover-Up > Ornithopter > Shock & Shock; me exile Ornithopter; me grave Shock 0; me lib 17
+# No loyalty counters are added or removed as he transforms.
+Garruk Relentless; me field Garruk Relentless; foe field Grizzly Bears; do Garruk Relentless: [0] Garruk Relentless deals > Grizzly Bears; foe field Grizzly Bears 0; Garruk Relentless counters LOYALTY 1; cannot Garruk, the Veil-Cursed:
+# It needs a 1/1 creature only to attack, not to go on attacking, and is one itself if it is 1/1.
+Lovestruck Beast; me field Lovestruck Beast; attack; foe life 20
+Lovestruck Beast; me field Lovestruck Beast + Llanowar Elves; attack; foe life 14
+# The power it had last counts.
+Dreadhorde Butcher; me field Dreadhorde Butcher; me hand Giant Growth + Murder; do Giant Growth > Dreadhorde Butcher; do Murder > Dreadhorde Butcher ~ Bob; foe life 16
+# Whoever gets a creature doesn't get its Auras.
+Mind Control; foe field Hill Giant; do Mind Control > Hill Giant; me field Hill Giant; to foe main; me field Hill Giant
+# One may not pay.
+Force Spike; foe hand Ornithopter; to foe main; rich; foe push Ornithopter; wait; rich; do Force Spike ~ No; foe grave Ornithopter
+# The ability comes before the spell and even if that is countered.
+Abigale, Poet Laureate; me field Abigale, Poet Laureate; me hand Hill Giant; cannot Heroic Stanza; do Hill Giant; can Heroic Stanza
+# What was cast before isn't affected.
+Flamescroll Celebrant; foe hand Shock; do Revel in Silence; wait; cannot Shock
