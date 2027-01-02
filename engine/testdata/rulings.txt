@@ -18300,3 +18300,77 @@ Force Spike; foe hand Ornithopter; to foe main; rich; foe push Ornithopter; wait
 Abigale, Poet Laureate; me field Abigale, Poet Laureate; me hand Hill Giant; cannot Heroic Stanza; do Hill Giant; can Heroic Stanza
 # What was cast before isn't affected.
 Flamescroll Celebrant; foe hand Shock; do Revel in Silence; wait; cannot Shock
+# Skulk: no creature with greater power blocks it.
+Startled Awake; me grave Startled Awake; foe field Hill Giant; do Startled Awake: {3}{U}{U}; Startled Awake is 1/1; to foe main; to combat; clash; foe life 19; me hand Startled Awake
+Startled Awake; foe lib Shock*13; do Startled Awake; foe grave Shock 13
+# Only those that fly as it resolves.
+Sprite Noble; me field Sprite Noble + Serra Angel + Hill Giant; do Sprite Noble:; Serra Angel is 5/5; Hill Giant is 3/3
+# The mana stays as long as it is there.
+Upwelling; poor; me field Upwelling + Forest; do Forest:; me pool G; to combat; me pool G; to end; me pool G
+# A Wizard is a creature type; nothing else makes it a Wizard spell.
+Umara Wizard; me field Umara Wizard; me hand Prodigal Sorcerer; do Prodigal Sorcerer; Umara Wizard has Flying
+Umara Wizard; me field Umara Wizard; me hand Hill Giant; do Hill Giant; Umara Wizard lacks Flying
+# What is tapped already still gets the counters.
+Lodestone Needle; me field Hill Giant; me hand Lodestone Needle*2; do Lodestone Needle ~ Hill Giant; Hill Giant tapped; do Lodestone Needle ~ Hill Giant; Hill Giant counters STUN 4
+# It doesn't save a flyer that dies at the same time, and it dies with it.
+Soulcatcher; me field Soulcatcher + Serra Angel; me hand Murder; do Murder > Serra Angel; Soulcatcher counters P1P1 1
+Soulcatcher; me field Soulcatcher + Serra Angel; me hand Wrath of God; do Wrath of God; me grave Soulcatcher
+# Each time it resolves is an ability more; trample twice is no more than once.
+Driven; me field Hill Giant; me hand Driven*2; do Driven; do Driven; attack; me hand 2; foe life 17
+Driven; me hand Driven; me field Hill Giant; do Driven; me grave Driven; to foe main; to main; rich; can Despair; do Despair; me exile Driven
+# One Map more for each opponent with an artifact, not for each artifact.
+Kellan, Daring Traveler; foe field Sol Ring*3; do Journey On; me tokens 2
+Kellan, Daring Traveler; do Journey On; me tokens 1
+# The life that was gained, whatever was lost.
+Pestilent Cauldron; me field Pestilent Cauldron; me hand Chaplain's Blessing + Flame Rift; do Chaplain's Blessing; do Flame Rift; do Pestilent Cauldron: {1}; foe grave Darksteel Relic 5
+Pestilent Cauldron; me field Pestilent Cauldron; me grave Shock*2; foe grave Shock*2; cannot Pestilent Cauldron: {4}
+# It may have no targets; then everybody gains 4 life and it is exiled.
+Pestilent Cauldron; do Restorative Burst; me life 24; foe life 24; me exile Pestilent Cauldron
+# Without its target it doesn't resolve, and no life is gained.
+Warleader's Helix; foe field Hill Giant; foe hand Murder; push Warleader's Helix > Hill Giant; wait; foe do Murder > Hill Giant; me life 20
+# It matters only as the ability is activated.
+Shadows of the Past; me field Shadows of the Past; me grave Hill Giant*4; do Shadows of the Past:; foe life 18; me life 22
+Shadows of the Past; me field Shadows of the Past; me grave Hill Giant*3; cannot Shadows of the Past:
+# If it would leave, it is exiled instead.
+Archfiend of Sorrows; me grave Archfiend of Sorrows; me hand Murder; foe field Grizzly Bears; do Archfiend of Sorrows: ; foe field Grizzly Bears 0; do Murder > Archfiend; me exile Archfiend of Sorrows
+Archfiend of Sorrows; me grave Archfiend of Sorrows; do Archfiend of Sorrows:; me field Archfiend of Sorrows; to foe main; me exile Archfiend of Sorrows
+# A card with an Adventure is a creature card in the graveyard.
+Aquatic Alchemist; me grave Lovestruck Beast; me hand Aquatic Alchemist; cannot Bubble Up
+Aquatic Alchemist; me grave Shock; me hand Aquatic Alchemist; do Bubble Up; me lib 16; me grave Shock 0; me exile Aquatic Alchemist
+# It counts itself if it was cast this turn, but has to be there for the third spell.
+Vance's Blasting Cannons; me hand Vance's Blasting Cannons + Ornithopter*2; do Vance's Blasting Cannons; do Ornithopter; do Ornithopter ~ Yes; rich; can Spitfire Bastion: {2}{R}
+Vance's Blasting Cannons; me hand Vance's Blasting Cannons + Ornithopter*3; do Ornithopter; do Ornithopter; do Vance's Blasting Cannons; do Ornithopter ~ Yes; rich; cannot Spitfire Bastion
+# Only creatures that are there; the other half doesn't target and lasts.
+Rags; me field Serra Angel; me hand Rags + Hill Giant; do Rags; Serra Angel is 2/2; do Hill Giant; Hill Giant is 3/3
+Rags; me grave Rags; foe field Canopy Spider; do Riches; me field Canopy Spider; me exile Rags; to foe main; me field Canopy Spider
+# All Zombies have lifelink, not only its tokens, which are yours.
+Necromancer's Covenant; me field Scathe Zombies; foe grave Hill Giant*2 + Shock; do Necromancer's Covenant ~ Bob; me tokens 2; foe exile Hill Giant 2; foe grave Shock; Scathe Zombies has Lifelink
+# A mode without a target can't be chosen; the others don't matter.
+Jund Charm; me field Hill Giant; do Jund Charm > ounters > Hill Giant; Hill Giant is 5/5
+Jund Charm; foe field Grizzly Bears; do Jund Charm > damage; foe field Grizzly Bears 0
+# The life comes when the ability resolves.
+Exalted Angel; me field Exalted Angel; attack; me life 24; foe life 16
+# It is checked only as it attacks.
+Ravening Warg; me field Ravening Warg + Serra Angel; attack; me life 22
+Ravening Warg; me field Ravening Warg + Hill Giant; attack; me life 20
+# Only what targets cards in graveyards.
+Dennick, Pious Apprentice; me field Dennick, Pious Apprentice; me grave Hill Giant; me hand Raise Dead + Replenish; cannot Raise Dead
+Dennick, Pious Apprentice; me field Dennick, Pious Apprentice; me grave Glorious Anthem; me hand Replenish; do Replenish; me field Glorious Anthem
+# Counters that it enters with are doubled as well.
+Lt. Cmdr. Geordi La Forge; me field Lt. Cmdr. Geordi La Forge; me hand Darksteel Reactor + Chimeric Mass; do Chimeric Mass > 2; Chimeric Mass counters CHARGE 4
+# Two different modes, and no target is needed for the others.
+Ojutai's Command; do Ojutai's Command > ain 4 life & raw a card; me life 24; me hand 1
+# Without targets nothing is distributed, and it still can be cast later.
+Picnic Ruiner; me hand Picnic Ruiner; me field Hill Giant; do Stolen Goodies > Hill Giant; Hill Giant is 6/6; me exile Picnic Ruiner; can Picnic Ruiner
+# It matters only as it attacks.
+Picnic Ruiner; me field Picnic Ruiner + Serra Angel; attack; foe life 12
+Picnic Ruiner; me field Picnic Ruiner + Hill Giant; attack; foe life 15
+# The exiled creature is decided only when something was sacrificed.
+Undercity Eliminator; me field Sol Ring; foe field Hill Giant; do Undercity Eliminator ~ Yes ~ Sol Ring ~ Hill Giant; me field Sol Ring 0; foe exile Hill Giant
+# Fused on one creature: three counters, and then as many cards.
+Give; me field Hill Giant; do Give > Hill Giant; Hill Giant is 6/6
+Give; me field Hill Giant; me hand Give + Battlegrowth; do Battlegrowth > Hill Giant; do Take > Hill Giant; me hand 1; Hill Giant is 3/3
+# The spell is cast at once, whatever its timing, and exiled.
+Efreet Flamepainter; me field Efreet Flamepainter; me grave Divination; attack ~ Divination ~ Yes; me hand 2; me exile Divination
+# It transforms when the third card is exiled and only brings back what it exiled itself.
+Profane Procession; me field Profane Procession; foe field Hill Giant + Serra Angel + Grizzly Bears; do Profane Procession: > Hill Giant; rich; do Profane Procession: > Serra Angel; rich; cannot Tomb of the Dusk Rose; do Profane Procession:; rich; do Tomb of the Dusk Rose: {2}{W}{B} ~ Serra Angel; me field Serra Angel
