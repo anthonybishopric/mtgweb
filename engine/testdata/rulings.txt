@@ -18022,3 +18022,73 @@ Cryptolith Fragment; poor; me field Cryptolith Fragment; do Cryptolith Fragment:
 Arvad the Cursed; me field Arvad the Cursed + Isamaru, Hound of Konda + Hill Giant; Isamaru, Hound of Konda is 4/4; Hill Giant is 3/3; Arvad the Cursed is 3/3
 # Damage of just its loyalty is no more than needed.
 Toralf, God of Fury; me field Toralf, God of Fury; foe field Jace Beleren; me hand Lightning Strike; do Lightning Strike > Jace Beleren; foe field Jace Beleren 0; foe life 20
+# You draw a card if you control the artifact, though it isn't destroyed.
+Kellan, Inquisitive Prodigy; me field Kellan, Inquisitive Prodigy + Darksteel Ingot; to combat; attack ~ Darksteel Ingot; me field Darksteel Ingot; me hand 1
+Kellan, Inquisitive Prodigy; me field Kellan, Inquisitive Prodigy; foe field Sol Ring; attack ~ Sol Ring; foe field Sol Ring 0; me hand 0
+# Once you gained life with it, it doesn't trigger again that turn.
+Earth Kingdom General; me field Earth Kingdom General + Hill Giant + Forest; me hand Battlegrowth*2; do Battlegrowth > Hill Giant ~ Yes; me life 21; do Battlegrowth > Hill Giant ~ Yes; me life 21
+# The card stays in exile whatever happens to the copy.
+Wondrous Crucible; me field Wondrous Crucible; me lib Hill Giant*2; to end ~ Hill Giant; me field Hill Giant; me tokens 1; me grave Hill Giant 1; me exile Hill Giant 1
+# The power of the sacrificed creature as it last was on the battlefield.
+Dina, Essence Brewer; me field Dina, Essence Brewer + Hill Giant; me hand Giant Growth; do Giant Growth > Hill Giant; do Dina, Essence Brewer: > Dina; me life 26; Dina, Essence Brewer is 8/9; me hand 1
+# Each time it is another choice what gets counters.
+Expansion Algorithm; me field Vivien Reid; do Expansion Algorithm > 2 ~ Vivien Reid; Vivien Reid counters LOYALTY 7
+# The Rabbit was never declared as an attacker; the other mode is for all that attack.
+Warren Warleader; me field Warren Warleader; attack ~ Rabbit; me tokens 1; foe life 15
+Warren Warleader; me field Warren Warleader + Hill Giant; attack ~ +1/+1; foe life 11
+# The copies aren't cast; each becomes a token.
+Tempest Technique; me field Hill Giant; me hand Tempest Technique + Ornithopter; do Ornithopter; do Tempest Technique > Hill Giant ~ No; me tokens 1; Hill Giant is 7/7
+# The mana value is that of the front; the one that comes back is new and can use an ability at once.
+Nicol Bolas, the Ravager; me field Nicol Bolas, the Ravager; foe hand Shock; do Nicol Bolas, the Ravager:; rich; do Nicol Bolas, the Arisen: [+2]; me hand 2
+Nicol Bolas, the Ravager; foe hand Shock; do Nicol Bolas, the Ravager; foe hand 0; foe grave Shock
+# If he left before the ability resolves, he stays where he went.
+Nicol Bolas, the Ravager; me field Nicol Bolas, the Ravager; foe hand Murder; push Nicol Bolas, the Ravager:; wait; foe do Murder > Nicol Bolas; me grave Nicol Bolas, the Ravager
+# A permanent that becomes a land is not a land that enters.
+Dragonback Assault; me field Dragonback Assault; me hand Forest; do Forest; me tokens 1
+Dragonback Assault; me field Hill Giant + Serra Angel; foe field Jace Beleren; do Dragonback Assault; me field Hill Giant 0; me field Serra Angel; foe field Jace Beleren 0
+# Creatures help to cast creature spells only.
+Eirdu, Carrier of Dawn; poor; me field Eirdu, Carrier of Dawn + Forest + Hill Giant; me hand Grizzly Bears; can Grizzly Bears
+Eirdu, Carrier of Dawn; poor; me field Eirdu, Carrier of Dawn + Hill Giant*2; me hand Lightning Strike; cannot Lightning Strike
+# A Shrine that comes this way doesn't trigger in that upkeep.
+Sanctum of All; me field Sanctum of All; me lib Sanctum of Stone Fangs; to foe main; to upkeep ~ Yes ~ Sanctum of Stone Fangs; me field Sanctum of Stone Fangs; foe life 20
+# The ability is countered and its source destroyed.
+Green Slime; foe field Icy Manipulator; me field Hill Giant; me hand Green Slime; to foe main; rich; foe push Icy Manipulator: > Hill Giant; wait; rich; do Green Slime ~ Icy Manipulator; foe field Icy Manipulator 0; Hill Giant untapped
+# It may come back without counters, and nobody draws then.
+Cosima, God of the Voyage; me field Cosima, God of the Voyage; me hand Forest; to foe main; to upkeep ~ Yes; me exile Cosima, God of the Voyage; to main; do Forest ~ No; me field Cosima, God of the Voyage; Cosima, God of the Voyage is 2/4
+# Ten more than at the start, when it is activated.
+Ayli, Eternal Pilgrim; me field Ayli, Eternal Pilgrim + Hill Giant; foe field Serra Angel; cannot Ayli, Eternal Pilgrim: {1}{W}{B}
+Ayli, Eternal Pilgrim; me field Ayli, Eternal Pilgrim + Hill Giant*2; me hand Chaplain's Blessing*2; foe field Serra Angel; do Chaplain's Blessing; do Chaplain's Blessing; me life 30; do Ayli, Eternal Pilgrim: {1}{W}{B} > Serra Angel > Hill Giant; foe exile Serra Angel
+# It doesn't matter how many cards are in hand as it resolves.
+Sea Gate Wreckage; me field Sea Gate Wreckage*2; push Sea Gate Wreckage: {2}{C}; do Sea Gate Wreckage: {2}{C}; me hand 2
+Sea Gate Wreckage; me field Sea Gate Wreckage; me hand Shock; cannot Sea Gate Wreckage: {2}{C}
+# It draws up to three cards.
+Iymrith, Desert Doom; me field Iymrith, Desert Doom; attack; me hand 3; Iymrith, Desert Doom lacks ward
+# It never attacked as it enters attacking.
+Persistent Marshstalker; me field Typhoid Rats; me grave Persistent Marshstalker + Shock*6; attack ~ Yes; me field Persistent Marshstalker; foe life 15
+Persistent Marshstalker; me field Typhoid Rats; me grave Persistent Marshstalker + Shock*5; attack ~ Yes; me field Persistent Marshstalker 0
+# Its mana value is still 8.
+Avatar of Woe; poor; me field Swamp*2; me grave Hill Giant*5; foe grave Hill Giant*5; can Avatar of Woe
+Avatar of Woe; poor; me field Swamp*2; me grave Hill Giant*5; foe grave Hill Giant*4; cannot Avatar of Woe
+# Everything on the stack is exiled, also Day's Undoing.
+Day's Undoing; me grave Shock*3; foe hand Hill Giant; do Day's Undoing; me hand 7; foe hand 7; me exile Day's Undoing
+# It counts spells that are still on the stack or were countered, but not itself as a permanent that was there.
+Emeritus of Conflict; me field Emeritus of Conflict; me hand Ornithopter*3; do Ornithopter; do Ornithopter; cannot Lightning Bolt; do Ornithopter; can Lightning Bolt
+Emeritus of Conflict; me hand Emeritus of Conflict + Ornithopter*2; do Emeritus of Conflict; do Ornithopter; cannot Lightning Bolt; do Ornithopter; can Lightning Bolt
+# It is enough that two were declared.
+Eiganjo Dynastorian; me field Eiganjo Dynastorian + Hill Giant; me grave Glorious Anthem; attack; rich; can Replenish
+Eiganjo Dynastorian; me field Eiganjo Dynastorian; me grave Glorious Anthem; attack; rich; cannot Replenish
+# Only the generic part becomes cheaper.
+Herald of Slaanesh; poor; me field Herald of Slaanesh + Swamp*2; me hand Abyssal Persecutor; can Abyssal Persecutor
+Herald of Slaanesh; poor; me field Herald of Slaanesh + Swamp; me hand Abyssal Persecutor; cannot Abyssal Persecutor
+# More than one instance of infect is no more than one.
+Corrupted Conscience; me field Glistener Elf; do Corrupted Conscience > Glistener Elf; attack; foe life 20
+Corrupted Conscience; foe field Hill Giant; do Corrupted Conscience > Hill Giant; me field Hill Giant; Hill Giant has Infect
+# Exactly one creature has to be sacrificed.
+Bone Splinters; me field Hill Giant; foe field Serra Angel; do Bone Splinters > Serra Angel; me field Hill Giant 0; foe field Serra Angel 0
+Bone Splinters; foe field Serra Angel; cannot Bone Splinters
+# A card with {X} has 0 for it.
+Hourglass of the Lost; me field Hourglass of the Lost; me grave Hangarback Walker + Ornithopter + Sol Ring; do Hourglass of the Lost: {T}, remove > 0; me field Ornithopter; me field Hangarback Walker 0; me field Sol Ring 0
+# Any creature, also an untapped one or one's own.
+Song-Mad Treachery; me field Hill Giant; do Song-Mad Treachery > Hill Giant; Hill Giant has Haste; me field Hill Giant
+# What is exiled comes back new, without its Aura.
+Morningtide's Light; me field Hill Giant; me hand Morningtide's Light + Pacifism; do Pacifism > Hill Giant; do Morningtide's Light > Hill Giant; me field Hill Giant 0; me grave Pacifism; to end; Hill Giant tapped; me exile Morningtide's Light
