@@ -72,7 +72,14 @@ function merged(key) {
   return f;
 }
 
-export const face = key => faces.get(key) || (key?.endsWith('//&') ? merged(key) : faces.get(key?.replace(/\/\/[fc]$/, '')));
+/** What an effect turned face down as something else than a 2/2 creature, such as "facedown:Artifact Creature Cyberman:2/2". */
+function facedown(key) {
+  const [, types, pt] = key.split(':');
+  const f = { ...HIDDEN, name: pt ? HIDDEN.name : `Face-down ${types.split(' ')[0].toLowerCase()}`, types, pt };
+  faces.set(key, f);
+  return f;
+}
+export const face = key => faces.get(key) || (key?.startsWith('facedown:') ? facedown(key) : null) || (key?.endsWith('//&') ? merged(key) : faces.get(key?.replace(/\/\/[fc]$/, '')));
 
 /** A face as it is on a certain printing: art is one of Scryfall's pictures. */
 const printings = new WeakMap(); // by face, then by picture

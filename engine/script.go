@@ -223,7 +223,7 @@ type CardDef struct {
 
 func newDef(raw string) *CardDef {
 	return &CardDef{SVars: map[string]string{}, subs: map[string]*Ability{}, trigs: map[string]*Trigger{}, stats: map[string]*Static{},
-		repls: map[string]*Repl{}, typeSet: map[string]bool{}, from: map[Zone]bool{}, vars: map[string]bool{"VoteNum": true, "AFLifeLost": true, "Wins": true, "Losses": true, "EvenResults": true, "OddResults": true, "MaxRolls": true, "CostCountersRemoved": false}, Raw: raw}
+		repls: map[string]*Repl{}, typeSet: map[string]bool{}, from: map[Zone]bool{}, vars: map[string]bool{"VoteNum": true, "AFLifeLost": true, "Wins": true, "Losses": true, "Votes": true, "EvenResults": true, "OddResults": true, "MaxRolls": true, "CostCountersRemoved": false}, Raw: raw}
 }
 
 func (d *CardDef) Is(t string) bool { return d.typeSet[t] }
@@ -628,6 +628,11 @@ func builtin(key string) *CardDef {
 			d.Keywords = []string{k}
 		}
 		d.finish(lines{})
+	} else if look, ok := strings.CutPrefix(key, "facedown:"); ok { // as something else than a 2/2 creature
+		types, pt, _ := strings.Cut(look, ":")
+		first, _, _ := strings.Cut(types, " ")
+		d, _ = parseFace("Name:Face-down " + ternary(pt == "", strings.ToLower(first), "creature") + "\nManaCost:3\nTypes:" + types + ternary(pt == "", "", "\nPT:"+pt))
+		d.Colors, d.base.Colors, d.Cost, d.CostStr = 0, 0, ManaCost{}, "no cost"
 	} else if key == "facedown" || key == "facedown ward" {
 		d, _ = parseFace("Name:Face-down creature\nManaCost:3\nTypes:Creature\nPT:2/2" + strings.Replace(key[8:], " ward", "\nK:Ward:2", 1))
 		d.Colors, d.base.Colors, d.Cost, d.CostStr = 0, 0, ManaCost{}, "no cost"

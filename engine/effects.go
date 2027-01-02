@@ -1783,11 +1783,11 @@ func init() {
 	})
 	api("ChangeZone", `Origin,Destination:zone ChangeType:each ChangeNum:num GainControl:whoflag Hidden,Mandatory,Tapped,Shuffle,ShuffleNonMandatory,Reveal,NoReveal
 		RememberChanged LibraryPosition:libpos DefinedPlayer,Chooser:who ChangeTypeDesc:text NoLooking WithCountersType:counter WithCountersAmount:num TgtZone:zone
-		ForgetOtherRemembered ExileFaceDown,WithMayLook Optional:optional StaticEffect:stats StaticEffectCheckSVar:num StaticEffectSVarCompare:cmp Duration:dur Imprint Transformed AtRandom Attacking:whoflag FaceDown LeaveBattlefield:Exile AttachedTo:host AttachAfter:valid ChoiceZone:zone NumCards:text
+		ForgetOtherRemembered ExileFaceDown,WithMayLook Optional:optional StaticEffect:stats StaticEffectCheckSVar:num StaticEffectSVarCompare:cmp Duration:dur Imprint Transformed AtRandom Attacking:whoflag FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num LeaveBattlefield:Exile AttachedTo:host AttachAfter:valid ChoiceZone:zone NumCards:text
 		AtEOT:Sacrifice|YourSacrifice|YourExile|YourSacrificeUpkeep|Exile|Destroy|Hand RememberLKI:text OriginAlternative:zone MarkAs:foretold|plotted|warped DestinationAlternative:zone LibraryPositionAlternative:libpos AlternativeDecider:who DestAltSVar:text AlternativeDestinationMessage:text ChooseFromDefined:who LockInText:text Exactly ForgetChanged,NoShuffle,DifferentNames,Reorder,Champion RememberSearcher AlreadyRevealed,SelectPrompt:text AttachedToPlayer:who AnyNumber ShareLandType Unimprint,ImprintLast WithTotalCMC:num ReturnAbility:sub ReturnValid:valid ExiledWithEffectSource Amount:1`, (*Game).changeZone)
-	api("ChangeZoneAll", `ChangeNum:All Origin,Destination:zone ChangeType:valid Tapped,GainControl,Shuffle,RememberChanged,ExileFaceDown,RandomOrder,ForgetOtherRemembered,ForgetChanged Imprint
+	api("ChangeZoneAll", `ChangeNum:All FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num Origin,Destination:zone ChangeType:valid Tapped,GainControl,Shuffle,RememberChanged,ExileFaceDown,RandomOrder,ForgetOtherRemembered,ForgetChanged Imprint
 		UseAllOriginZones RememberLKI LibraryPosition:libpos Duration:dur DefinedPlayer:who WithCountersType:counter WithCountersAmount:num StaticEffect:stats`, (*Game).changeZoneAll)
-	api("Dig", `ExileWithCounters:counter RevealOptional ChangeType:text DigNum:num ChangeNum:numany ChangeValid:valid ChangeValidDesc:text DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
+	api("Dig", `GainControl,FaceDown FaceDownSetType:text FaceDownPower,FaceDownToughness:num ExileWithCounters:counter RevealOptional ChangeType:text DigNum:num ChangeNum:numany ChangeValid:valid ChangeValidDesc:text DestinationZone,DestinationZone2:zone LibraryPosition,LibraryPosition2:libpos RestRandomOrder Reveal NoReveal Tapped
 		RememberChanged ForceRevealToController SkipReorder Optional:optional ExileFaceDown Imprint RememberRevealed Choser:who WithMayLook PromptToSkipOptionalAbility:text
 		OptionalAbilityPrompt:text NoLooking ForgetOtherRemembered Attacking:whoflag WithCounters:counter WithCountersAmount:num DestZone2Optional:text ForceReveal,DefinedExiler:who WithTotalCMC:num`, (*Game).dig)
 	api("DigUntil", `Attacking OptionalNoDestination:zone Valid:valid ValidDescription:text Amount:num FoundDestination,RevealedDestination:zone FoundLibraryPosition,RevealedLibraryPosition:libpos RememberFound
@@ -2192,7 +2192,7 @@ func init() {
 		g.memo(rc, func([]Ref) []Ref { return nil })
 	})
 	api("RepeatEach", `RepeatSubAbility:sub RepeatPlayers:who RepeatSpellAbilities:stackspells RepeatCards:valid DefinedCards:who Zone:zone UseImprinted ChangeZoneTable,DamageMap,LoseLifeMap,StartingWith,ChooseOrder:text
-		RepeatOptionalForEachPlayer RepeatOptionalMessage:text ClearRememberedBeforeLoop ClearRemembered RepeatTargeted,RepeatTypesFrom:who`, func(g *Game, rc *rctx, a *Ability) {
+		RepeatOptionalForEachPlayer RepeatOptionalMessage:text ClearRememberedBeforeLoop ClearRemembered RepeatTargeted,RepeatTypesFrom:who AmountFromVotes`, func(g *Game, rc *rctx, a *Ability) {
 		if v, ok := a.P["RepeatTypesFrom"]; ok { // once for each card type among those
 			var in []*Chars
 			for _, r := range g.defined(rc, v) {
@@ -2243,6 +2243,9 @@ func init() {
 		for _, r := range over {
 			if r.K == "p" && a.P.is("RepeatOptionalForEachPlayer") && !g.yes(r.I, "may", g.name(rc.src.I)+": "+a.P.or("RepeatOptionalMessage", "do it?"), rc.src, false) {
 				continue
+			}
+			if a.P.is("AmountFromVotes") {
+				g.setVar(rc.src, "Votes", g.notes(rc.src).Vars[votesFor(r)])
 			}
 			if a.P.is("UseImprinted") {
 				g.imprints(rc, func([]Ref) []Ref { return []Ref{r} })
@@ -2301,7 +2304,7 @@ func init() {
 			g.runSub(rc, "V:"+n)
 		}
 	})
-	api("SetState", "Mode:Transform|Flip|TurnFaceUp|TurnFaceDown RememberChanged Mandatory Optional:optional Choices:valid ChoiceTitle:text", (*Game).setState)
+	api("SetState", "Mode:Transform|Flip|TurnFaceUp|TurnFaceDown RememberChanged Mandatory Optional:optional Choices:valid ChoiceTitle:text FaceDownSetType:text FaceDownPower,FaceDownToughness:num", (*Game).setState)
 	api("Assimilate", "", (*Game).assimilate)
 	const newValue = "VarName:Ignore|Affected|DamageAmount|LifeGained|Amount|Num|Number|TokenNum|CounterNum VarValue:newvalue VarType:Amount|Card|Player|GameEntity"
 	api("ReplaceEffect", newValue, func(g *Game, rc *rctx, a *Ability) {
@@ -3197,7 +3200,7 @@ func (g *Game) changeZone(rc *rctx, a *Ability) {
 					}
 				}
 				if a.P.is("FaceDown") {
-					o.down, o.as = ctrl+1, "facedown"
+					o.down, o.as = ctrl+1, g.downAs(rc, a)
 				}
 				if o.side == 1 {
 					o.with = g.notes(g.ref(id)).With
@@ -3443,7 +3446,11 @@ func (g *Game) changeZoneAll(rc *rctx, a *Ability) {
 		o := enterOpts{tapped: a.P.is("Tapped")}
 		o.counters = g.withCounters(rc, a)
 		for _, id := range ids {
-			g.enter(id, ternary(a.P.is("GainControl"), rc.you, g.S.Cards[id].Owner), o)
+			ctrl := ternary(a.P.is("GainControl"), rc.you, g.S.Cards[id].Owner)
+			if a.P.is("FaceDown") {
+				o.down, o.as = ctrl+1, g.downAs(rc, a)
+			}
+			g.enter(id, ctrl, o)
 		}
 	} else {
 		g.putAll(ids, to, a.P["LibraryPosition"] == "-1")
@@ -3556,7 +3563,11 @@ func (g *Game) dig(rc *rctx, a *Ability) {
 						k = ternary(k == "Shield", "SHIELD", k)
 						o.counters = map[string]int{k: g.amount(rc, a.P.or("WithCountersAmount", "1"))}
 					}
-					g.enter(id, p, o) // whose library it is
+					ctrl := ternary(a.P.is("GainControl"), rc.you, p) // else whose library it is
+					if a.P.is("FaceDown") {
+						o.down, o.as = ctrl+1, g.downAs(rc, a)
+					}
+					g.enter(id, ctrl, o)
 				} else {
 					g.put(id, zoneNames[zone], pos == "-1")
 					if k, ok := a.P["ExileWithCounters"]; ok && g.S.Cards[id].Zone == Exile {

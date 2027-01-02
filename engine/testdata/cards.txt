@@ -14972,3 +14972,28 @@ Yusri, Fortune's Flame; me field Yusri, Fortune's Flame; attack ~ 1; foe life 18
 Zariel, Archduke of Avernus; me field Zariel, Archduke of Avernus + Hill Giant; do [+1]; Hill Giant is 4/3; Hill Giant has Haste
 Zoyowa Lava-Tongue; me field Zoyowa Lava-Tongue + Hill Giant; me hand Murder; do Murder > Hill Giant; to end; foe life 17
 Zoyowa Lava-Tongue; me field Zoyowa Lava-Tongue + Hill Giant; foe field Grizzly Bears; me hand Murder; do Murder > Hill Giant; to end ~ sacrifice ~ Yes; foe life 20; foe field Grizzly Bears 0
+Cyber Conversion; foe field Serra Angel; do > Serra Angel; Serra Angel is 2/2; Serra Angel lacks Flying
+Cyber Conversion; foe field Serra Angel; me hand Cyber Conversion + Disenchant; do Cyber Conversion > Serra Angel; do Disenchant > Face-down; foe grave Serra Angel
+Cyber Conversion; foe field Serra Angel; me hand Cyber Conversion + Doom Blade + Terror; do Cyber Conversion > Serra Angel; cannot Terror > Serra Angel
+Yedora, Grave Gardener; me field Yedora, Grave Gardener + Hill Giant; me hand Murder; do Murder > Hill Giant ~ Yes; me field Hill Giant; do Face-down land:; Hill Giant tapped
+Yedora, Grave Gardener; me field Yedora, Grave Gardener + Hill Giant; me hand Murder; do Murder > Hill Giant ~ No; me field Hill Giant 0
+Cybership; me field Cybership + Hill Giant*2; foe lib Serra Angel + Shock; do Cybership: ~ Hill Giant ~ Hill Giant; clash; me field Serra Angel; me field Shock; Shock is 2/2; Serra Angel is 2/2
+Illithid Harvester; me field Juggernaut; me hand Illithid Harvester; attack; do Illithid Harvester ~ Juggernaut; Juggernaut is 2/2
+The Cyber-Controller; foe lib Serra Angel + Hill Giant + Shock; do > 3; me field Serra Angel; me field Hill Giant; Serra Angel is 3/3; foe grave Shock
+Missy; me field Missy + Hill Giant; me hand Murder; do Murder > Hill Giant; Hill Giant is 2/2; me field Hill Giant
+Missy; me field Missy + Darksteel Relic; to end ~ draw; me hand 1
+Death in Heaven; foe lib Serra Angel + Hill Giant; foe grave Shivan Dragon; do ~ Bob; foe exile Serra Angel; to foe main; to main ~ Bob; to foe main; to main; me field Serra Angel; me field Shivan Dragon; Shivan Dragon is 2/2
+Dream Chisel; poor; me field Dream Chisel + Mountain*2; me hand Battering Craghorn; do Battering Craghorn (face down); Battering Craghorn is 2/2
+Obscuring Aether; poor; me field Obscuring Aether + Mountain*2; me hand Battering Craghorn; do Battering Craghorn (face down); Battering Craghorn is 2/2
+Obscuring Aether; me field Obscuring Aether; do Obscuring Aether:; Obscuring Aether is 2/2
+Overgrown Zealot; poor; me field Overgrown Zealot + Island; me hand Battering Craghorn; cannot Battering Craghorn (face down)
+Qarsi Deceiver; poor; me field Qarsi Deceiver*3; me hand Battering Craghorn + Ornithopter + Hill Giant; do Battering Craghorn (face down); Battering Craghorn is 2/2
+Qarsi Deceiver; poor; me field Qarsi Deceiver*3; me hand Darksteel Relic + Juggernaut + Phyrexian Walker; cannot Juggernaut
+Tin Street Gossip; poor; me field Tin Street Gossip*2; me hand Battering Craghorn + Gruul Signet; cannot Gruul Signet; do Battering Craghorn (face down)
+Tezzeret, Cruel Machinist; me field Tezzeret, Cruel Machinist + Ornithopter; do [0] > Ornithopter; Ornithopter is 5/5
+Círdan the Shipwright; me hand Círdan the Shipwright + Forest; do Círdan ~ Ann; me hand 3
+Círdan the Shipwright; me hand Círdan the Shipwright + Serra Angel; do Círdan ~ Bob ~ Serra Angel; foe hand 2; me field Serra Angel
+Mob Verdict; foe field Grizzly Bears; do; foe life 18; foe field Grizzly Bears 0; me hand 1
+Trap the Trespassers; foe field Hill Giant; do; Hill Giant counters STUN 2; Hill Giant tapped
+Illithid Harvester; foe field Hill Giant; do Plant Tadpoles > 1 > Hill Giant; Hill Giant tapped; me exile Illithid Harvester
+Tezzeret, Cruel Machinist; me field Doubling Season; me hand Tezzeret, Cruel Machinist + Shock + Opt; do Tezzeret; do [−7] ~ Shock ~ Opt; Shock is 5/5; me field Opt

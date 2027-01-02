@@ -506,7 +506,9 @@ func (c *checker) value(kind, v string) {
 		}
 	case "restrict":
 		for _, w := range strings.Split(v, ",") {
-			if k, props, has := strings.Cut(w, "."); k != "Spell" && k != "Activated" {
+			if k, props, has := strings.Cut(w, "."); restrictions[w] != nil {
+				continue
+			} else if k != "Spell" && k != "Activated" {
 				if restrictions[w] == nil {
 					c.bad("restriction %s", w)
 				}

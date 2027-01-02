@@ -1175,6 +1175,10 @@ func actProp(p string) (actTest, []string) {
 		}, nil
 	case "ManaAbility":
 		return func(_ *Game, x *act, _ *rctx) bool { return x.a != nil && isMana(x.a) }, nil
+	case "isCastFaceDown":
+		return func(g *Game, x *act, _ *rctx) bool {
+			return x.a == nil && strings.HasPrefix(g.S.Cards[x.id].As, "facedown")
+		}, nil
 	case "singleTarget":
 		return func(_ *Game, x *act, _ *rctx) bool { return targets(x) == 1 }, nil
 	case "hasTapCost":

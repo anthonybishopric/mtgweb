@@ -32,8 +32,35 @@ var restrictions = map[string]func(g *Game, sp *spend, p int) bool{
 	"CostContainsX": func(g *Game, sp *spend, p int) bool {
 		return sp.a == nil && sp.d.Cost.X > 0 || sp.a != nil && sp.a.Cost.Mana.X > 0
 	},
-	"CantPayGenericCosts": func(*Game, *spend, int) bool { return true }, // see onlyPips
-	"OnlySecondSpell":     func(g *Game, sp *spend, p int) bool { return sp.a == nil && g.S.Players[p].Spells == 1 },
+	"CantPayGenericCosts":           func(*Game, *spend, int) bool { return true }, // see onlyPips
+	"Spell.isCastFaceDown":          castDown,
+	"Spell.isCastFaceDown+Creature": castDown,
+	"Static.isTurnFaceUp":           func(_ *Game, sp *spend, _ int) bool { return sp.a != nil && sp.a.P.has("FaceUp") },
+	"Static.isTurnFaceUp+Creature": func(g *Game, sp *spend, _ int) bool {
+		return sp.a != nil && sp.a.P.has("FaceUp") && g.Chars(sp.id).Is("Creature")
+	},
+	"Static.ManifestUp+Creature": func(g *Game, sp *spend, _ int) bool {
+		return sp.a != nil && sp.a.P["FaceUp"] == "Manifest" && g.Chars(sp.id).Is("Creature")
+	},
+	"Static.MorphUp": func(_ *Game, sp *spend, _ int) bool {
+		return sp.a != nil && strings.HasSuffix(sp.a.P["FaceUp"], "orph")
+	},
+	"OnlySecondSpell": func(g *Game, sp *spend, p int) bool { return sp.a == nil && g.S.Players[p].Spells == 1 },
+}
+
+func castDown(_ *Game, sp *spend, _ int) bool {
+	return sp.a == nil && (altCosts[sp.w.How].down != "" || strings.HasPrefix(sp.d.Key, "facedown"))
+}
+
+// upBy is the ability that turning a face-down permanent up counts as when it is paid for.
+func (g *Game) upBy(id int) *Ability {
+	d, by := g.DB.Get(g.S.Cards[id].Def), "Manifest"
+	for _, k := range []string{"Morph", "Megamorph", "Disguise"} {
+		if _, ok := d.kwArg(k); ok {
+			by = k
+		}
+	}
+	return &Ability{P: Params{"FaceUp": by}}
 }
 
 func (g *Game) maySpend(restrict string, sp *spend, rc *rctx) bool {
@@ -49,9 +76,10 @@ func (g *Game) maySpend(restrict string, sp *spend, rc *rctx) bool {
 	}
 	for _, w := range strings.Split(restrict, ",") {
 		k, props, has := strings.Cut(w, ".")
+		f := restrictions[w]
 		switch {
-		case k != "Spell" && k != "Activated":
-			if f := restrictions[w]; f != nil && f(g, sp, rc.you) {
+		case f != nil || k != "Spell" && k != "Activated":
+			if f != nil && f(g, sp, rc.you) {
 				return true
 			}
 		case (k == "Spell") != (sp.a == nil):

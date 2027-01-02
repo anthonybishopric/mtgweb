@@ -1127,7 +1127,7 @@ func (g *Game) priority(p int) {
 		g.unlock(o.Ref.I, o.N)
 	case "faceup":
 		c, _ := g.faceUpCost(o.Ref.I)
-		sp := &spend{id: o.Ref.I, d: g.def(o.Ref.I), a: &Ability{P: Params{}}}
+		sp := &spend{id: o.Ref.I, d: g.def(o.Ref.I), a: g.upBy(o.Ref.I)}
 		if s.Cards[o.Ref.I].X = 0; c.Mana.X > 0 {
 			s.Cards[o.Ref.I].X = g.chooseX(p, *o.Ref, c, sp, true, func(c Cost, _ int) Cost { return c })
 		}
@@ -1284,7 +1284,7 @@ func (g *Game) Actions(p int) (out []Option) {
 				}
 			}
 			if s.Cards[id].Down != 0 {
-				if c, ok := g.faceUpCost(id); ok && g.canPay(p, id, c.withX(0), &spend{id: id, d: g.def(id), a: &Ability{P: Params{}}}) {
+				if c, ok := g.faceUpCost(id); ok && g.canPay(p, id, c.withX(0), &spend{id: id, d: g.def(id), a: g.upBy(id)}) {
 					out = append(out, Option{Label: "Turn " + g.DB.Get(s.Cards[id].Def).Name + " face up", Act: "faceup", Ref: refp(g.ref(id))})
 				}
 			}

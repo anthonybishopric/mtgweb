@@ -75,7 +75,8 @@ func title(s string) string { return strings.ToUpper(s[:1]) + s[1:] }
 
 func init() {
 	api("RollDice", "Sides,Amount:num ResultSubAbilities:ranges ResultSVar,ChosenSVar,OtherSVar:text Modifier:num MaxRollsResults,EvenOddResults,RememberHighestPlayer", (*Game).rollDice)
-	api("Vote", "Choices:subs StoreVoteNum VoteTiedAbility,VoteSubAbility:sub RememberVotedObjects:never EachVote Secretly VoteCard:valid Zone:zone UpTo", (*Game).vote)
+	api("ChaosEnsues", "", func(*Game, *rctx, *Ability) {}) // which takes planes
+	api("Vote", "Choices:subs VotePlayer:Player|Other StoreVoteNum VoteTiedAbility,VoteSubAbility:sub RememberVotedObjects EachVote Secretly VoteCard:valid Zone:zone UpTo", (*Game).vote)
 	api("ChangeX", "Value:text", func(g *Game, rc *rctx, a *Ability) { // X of a spell or ability becomes something else
 		for _, r := range g.subjects(rc, a, "TriggeredSpellAbility") {
 			it := g.item(r)
@@ -956,6 +957,10 @@ func (g *Game) vote(rc *rctx, a *Ability) {
 		g.voteCard(rc, a)
 		return
 	}
+	if a.P.has("VotePlayer") {
+		g.votePlayer(rc, a)
+		return
+	}
 	keys := names(a.P["Choices"])
 	var labels []string
 	for _, k := range keys {
@@ -1033,6 +1038,42 @@ func (g *Game) nextTo(p, right int) int {
 	return around[ternary(right > 0, len(around)-1, min(1, len(around)-1))]
 }
 
+// votesFor is what the number of votes for a player or card is kept as.
+func votesFor(r Ref) string { return "VotesFor " + r.K + strconv.Itoa(r.I) }
+
+// votePlayer has players vote for players. What follows asks for the number of votes of each.
+func (g *Game) votePlayer(rc *rctx, a *Ability) {
+	ps, votes := g.players(rc, a, "Player"), map[int]int{}
+	var said []Event
+	for _, p := range g.S.Around(rc.you) {
+		if !slices.Contains(ps, p) {
+			continue
+		}
+		can := playerRefs(g.S.Around(p))
+		if a.P["VotePlayer"] == "Other" {
+			can = can[1:]
+		}
+		for k := range 1 + g.moreVotes(p) {
+			for _, r := range g.chooseRef(Decision{Player: p, Why: "vote", Prompt: g.name(rc.src.I) + ": vote for a player", Min: ternary(k > 0, 0, 1), Max: 1, Source: &rc.src}, can) {
+				votes[r.I]++
+				e := Event{Mode: "Voted", Player: p, Text: g.S.Players[r.I].Name}
+				if said = append(said, e); !a.P.is("Secretly") {
+					g.event(e)
+				}
+			}
+		}
+	}
+	if a.P.is("Secretly") {
+		for _, e := range said {
+			g.event(e)
+		}
+	}
+	g.trigger(Event{Mode: "Vote", Player: rc.you})
+	for p := range g.S.Players {
+		g.setVar(rc.src, votesFor(PlayerRef(p)), votes[p])
+	}
+}
+
 // voteCard has players vote for a card, and then something happens to those with
 // the most votes.
 func (g *Game) voteCard(rc *rctx, a *Ability) {
@@ -1062,6 +1103,15 @@ func (g *Game) voteCard(rc *rctx, a *Ability) {
 		}
 	}
 	g.trigger(Event{Mode: "Vote", Player: rc.you})
+	if a.P.is("RememberVotedObjects") { // and what follows is about each of them
+		for _, id := range can {
+			if n := votes[id]; n > 0 {
+				g.setVar(rc.src, votesFor(g.ref(id)), n)
+				g.remember(rc, g.ref(id))
+			}
+		}
+		return
+	}
 	most := 0
 	for _, n := range votes {
 		most = max(most, n)
@@ -1452,6 +1502,22 @@ func (g *Game) replaceToken(rc *rctx, a *Ability) {
 	}
 }
 
+// downAs is the definition of what an effect turns cards into that it turns face down.
+func (g *Game) downAs(rc *rctx, a *Ability) string {
+	l := strings.Split(a.P["FaceDownSetType"], " & ")
+	if l[0] == "" {
+		return "facedown"
+	}
+	slices.SortStableFunc(l, func(x, y string) int { // card types come before the others
+		return ternary(slices.Contains(cardTypes, x), 0, 1) - ternary(slices.Contains(cardTypes, y), 0, 1)
+	})
+	pt := ""
+	if v, ok := a.P["FaceDownPower"]; ok {
+		pt = fmt.Sprintf("%d/%d", g.amount(rc, v), g.amount(rc, a.P["FaceDownToughness"]))
+	}
+	return "facedown:" + strings.Join(l, " ") + ":" + pt
+}
+
 // setState turns permanents over, or face up or down.
 func (g *Game) setState(rc *rctx, a *Ability) {
 	ids := g.permanents(rc, a, "Self")
@@ -1468,8 +1534,9 @@ func (g *Game) setState(rc *rctx, a *Ability) {
 		case "TurnFaceUp":
 			done = g.faceUp(id)
 		case "TurnFaceDown":
-			if done = c.Down == 0 && !c.Token && g.DB.Get(c.Def).Alt == nil; done {
-				c.Down, c.As = c.Ctrl+1, "facedown"
+			d := g.DB.Get(c.Def)
+			if done = c.Down == 0 && (!c.Token || c.As == "") && (d.Alt == nil || !d.turns()); done {
+				c.Down, c.As = c.Ctrl+1, g.downAs(rc, a)
 				g.touch()
 			}
 		default:
