@@ -15,6 +15,7 @@
 //	make e2e ARGS=pair          two browsers meet in a lobby and draft, one of them after its connection died
 //	make e2e ARGS=watch         somebody watches a game through a link
 //	make e2e ARGS=admin         the page of the person who runs the server
+//	make e2e ARGS=combat        attacks and blocks with groups of creatures, at a table of three
 //	make e2e ARGS=table         a game of four; "-others 2 table" for three
 package main
 
@@ -1839,25 +1840,30 @@ func roundOf(s string) (n int64) {
 	return
 }
 
-// table plays Commander with two or three others, who are played by the computer.
-func table(addr string) {
+// company starts a Commander game against n others, whom a program plays.
+func company(addr string, n int) {
 	click("Play a game with friends")
 	at("/friend/", `document.querySelector('#link')`)
 	js(`document.querySelector('input[value=commander]').checked||document.querySelector('input[value=commander]').click()`)
 	wait(`[...document.querySelector('#deck').options].some(o=>o.value==='precon:Draconic Destruction')`)
 	js(`(()=>{const d=document.querySelector('#deck');d.value='precon:Draconic Destruction';d.dispatchEvent(new Event('change'))})()`)
 	code := strings.TrimPrefix(js(`location.pathname`), "/friend/")
-	crowd := exec.Command("bin/soak", "-url", "http://"+addr, "-join", code, "-deck", "precon:Token Triumph", "-think", strings.TrimSuffix(strings.Repeat("300ms,", *others), ","), "-for", "20m")
+	crowd := exec.Command("bin/soak", "-url", "http://"+addr, "-join", code, "-deck", "precon:Token Triumph", "-think", strings.TrimSuffix(strings.Repeat("300ms,", n), ","), "-for", "20m")
 	crowd.Stdout, crowd.Stderr = os.Stderr, os.Stderr
 	if err := crowd.Start(); err != nil {
 		fail("%v", err)
 	}
 	stops = append(stops, func() { crowd.Process.Kill() })
-	wait(fmt.Sprintf(`document.querySelectorAll('.seat.sure').length===%d`, *others))
+	wait(fmt.Sprintf(`document.querySelectorAll('.seat.sure').length===%d`, n))
 	shot("lobby-four")
-	click(fmt.Sprintf("Start with %d players", *others+1))
-	at("/game/", `document.querySelectorAll('.chip').length===`+fmt.Sprint(*others)+`&&document.querySelectorAll('.foe').length===`+fmt.Sprint(*others))
+	click(fmt.Sprintf("Start with %d players", n+1))
+	at("/game/", `document.querySelectorAll('.chip').length===`+fmt.Sprint(n)+`&&document.querySelectorAll('.foe').length===`+fmt.Sprint(n))
 	time.Sleep(time.Second)
+}
+
+// table plays Commander with two or three others, who are played by the computer.
+func table(addr string) {
+	company(addr, *others)
 	shot("table")
 	front := func() string {
 		return js(`document.querySelector('.chip[aria-pressed=true] > span:last-child').textContent`)
@@ -1923,6 +1929,28 @@ func table(addr string) {
 	duel("table")
 }
 
+var srv *exec.Cmd
+
+// serve starts the server, and waits until it answers.
+func serve(addr, where string) {
+	srv = exec.Command("bin/mtgweb", "-addr", addr, "-db", where, "-web", "web")
+	srv.Stdout, srv.Stderr = os.Stderr, os.Stderr
+	srv.Env = append(os.Environ(), "ADMIN_EMAIL=admin@example.com")
+	if err := srv.Start(); err != nil {
+		fail("%v", err)
+	}
+	for i := 0; i < 100; i++ {
+		time.Sleep(100 * time.Millisecond)
+		if r, err := http.Get("http://" + addr + "/healthz"); err == nil {
+			r.Body.Close()
+			if r.StatusCode == 200 {
+				return
+			}
+		}
+	}
+	fail("the server did not start")
+}
+
 func main() {
 	flag.Parse()
 	os.MkdirAll(*out, 0o755)
@@ -1940,24 +1968,8 @@ func main() {
 	if where == "" {
 		where = filepath.Join(tmp, "e2e.db")
 	}
-	srv := exec.Command("bin/mtgweb", "-addr", addr, "-db", where, "-web", "web")
-	srv.Stdout, srv.Stderr = os.Stderr, os.Stderr
-	srv.Env = append(os.Environ(), "ADMIN_EMAIL=admin@example.com")
-	if err := srv.Start(); err != nil {
-		fail("%v", err)
-	}
+	serve(addr, where)
 	stops = append(stops, func() { srv.Process.Kill() })
-	up := false
-	for i := 0; i < 100 && !up; i++ {
-		time.Sleep(100 * time.Millisecond)
-		if r, err := http.Get("http://" + addr + "/healthz"); err == nil {
-			r.Body.Close()
-			up = r.StatusCode == 200
-		}
-	}
-	if !up {
-		fail("the server did not start")
-	}
 
 	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.WindowSize(1400, 1000)) // touches outside the window do not scroll
 	if *chrome != "" {
@@ -2030,6 +2042,8 @@ func main() {
 		longplay(addr)
 	case "table":
 		table(addr)
+	case "combat":
+		combat(addr, where)
 	default:
 		limited()
 	}

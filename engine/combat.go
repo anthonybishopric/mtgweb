@@ -247,6 +247,26 @@ func (g *Game) elsewhere(id int, at []Ref) []Ref {
 	return at
 }
 
+// mayAttack is what a creature can be sent at now, with everything that forces it to somebody.
+func (g *Game) mayAttack(id int) []Ref {
+	at := g.unfilled(g.attackTargets(id))
+	if len(at) > 1 && len(g.S.Players) > 2 {
+		at = g.elsewhere(id, at)
+	}
+	if len(at) > 1 {
+		g.eachStatic("MustAttack", func(l *live) {
+			if !(l.P.has("ValidCreature") || l.src == id) || !g.about(l, "ValidCreature", g.ref(id)) || !l.P.has("MustAttack") {
+				return
+			}
+			who := g.defined(&l.rc, l.P["MustAttack"])
+			if must := slices.DeleteFunc(slices.Clone(at), func(r Ref) bool { return !slices.Contains(who, r) }); len(must) > 0 {
+				at = must
+			}
+		})
+	}
+	return at
+}
+
 func (g *Game) declareAttackers() {
 	s := g.S
 	p := s.Active
@@ -266,11 +286,15 @@ func (g *Game) declareAttackers() {
 	}
 	d := Decision{Player: p, Kind: "attack", Prompt: "Choose attackers", Max: len(ids)}
 	for _, id := range ids {
-		d.Options = append(d.Options, Option{Label: g.name(id), Ref: refp(g.ref(id)), N: ternary(forced[id], 1, 0)})
+		d.Options = append(d.Options, Option{Label: g.name(id), Ref: refp(g.ref(id)), N: ternary(forced[id], 1, 0), At: g.mayAttack(id)})
 	}
-	picked := map[int]bool{}
-	for _, i := range g.ask(d).Picks {
+	picked, aims := map[int]bool{}, map[int]Ref{}
+	ans := g.ask(d)
+	for n, i := range ans.Picks {
 		picked[ids[i]] = true
+		if n < len(ans.At) {
+			aims[ids[i]] = ans.At[n]
+		}
 	}
 	var going []int
 	for _, id := range ids {
@@ -304,24 +328,14 @@ func (g *Game) declareAttackers() {
 	extra := map[int][]*live{}
 	g.declared = going
 	for _, id := range going {
-		at := g.unfilled(g.attackTargets(id))
+		at := g.mayAttack(id)
 		if len(at) == 0 {
 			continue
 		}
-		if len(s.Players) > 2 {
-			at = g.elsewhere(id, at)
-		}
-		g.eachStatic("MustAttack", func(l *live) {
-			if !(l.P.has("ValidCreature") || l.src == id) || !g.about(l, "ValidCreature", g.ref(id)) || !l.P.has("MustAttack") {
-				return
-			}
-			who := g.defined(&l.rc, l.P["MustAttack"])
-			if must := slices.DeleteFunc(slices.Clone(at), func(r Ref) bool { return !slices.Contains(who, r) }); len(must) > 0 {
-				at = must
-			}
-		})
 		to := at[0]
-		if len(at) > 1 {
+		if slices.Contains(at, aims[id]) {
+			to = aims[id]
+		} else if len(at) > 1 {
 			to = g.chooseRef(Decision{Player: p, Why: "defender", Prompt: g.name(id) + " attacks", Min: 1, Max: 1, Harm: true, Source: refp(g.ref(id))}, at)[0]
 		}
 		if !g.toll("CantAttackUnless", p, id, to) || s.Cards[id].Zone != Battlefield {
@@ -439,6 +453,11 @@ func (g *Game) blocks(p int) {
 	})
 	if len(d.Options) > 0 {
 		d.Max = len(d.Options)
+		for _, a := range s.Attacks {
+			if lo, _ := g.blockLimits(a.Card.I); lo > 1 && slices.ContainsFunc(d.Options, func(o Option) bool { return slices.Contains(o.Can, a.Card.I) }) {
+				d.Need = append(d.Need, [2]int{a.Card.I, lo})
+			}
+		}
 		busy := map[int]bool{}
 		pairs := g.ask(d).Pairs
 		for _, pr := range pairs {

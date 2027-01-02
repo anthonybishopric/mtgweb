@@ -24,6 +24,7 @@ type Option struct {
 	How   string `json:"how,omitempty"`  // the alternative cost it is cast for
 	N     int    `json:"n,omitempty"`
 	Can   []int  `json:"can,omitempty"` // for blocks: the attackers this creature can block; for a pile: its cards
+	At    []Ref  `json:"at,omitempty"`  // for attacks: what this creature can attack
 }
 
 // Decision is a choice the game is waiting for.
@@ -42,6 +43,7 @@ type Decision struct {
 	Cancel  bool     `json:"cancel,omitempty"` // the whole action may be taken back
 	Harm    bool     `json:"harm,omitempty"`   // being picked is bad for what is picked
 	Any     bool     `json:"any,omitempty"`    // instead of an option it can be the name of any card
+	Need    [][2]int `json:"need,omitempty"`   // for blocks: attackers that only so many creatures or more can block
 	Among   string   `json:"among,omitempty"`  // and then a search, as in package find, that finds only those that are allowed
 }
 
@@ -49,6 +51,7 @@ type Decision struct {
 type Answer struct {
 	Picks  []int    `json:"picks,omitempty"`
 	Pairs  [][2]int `json:"pairs,omitempty"`
+	At     []Ref    `json:"at,omitempty"` // what each of the attackers picked attacks; it is asked for those without
 	Cancel bool     `json:"cancel,omitempty"`
 	Name   string   `json:"name,omitempty"` // a card that is none of the options
 	By     int      `json:"by,omitempty"`   // set by Submit
@@ -456,6 +459,14 @@ func (d *Decision) Check(a Answer) error {
 	}
 	for i, x := range a.Picks {
 		if x < 0 || x >= len(d.Options) || slices.Contains(a.Picks[:i], x) {
+			return ErrIllegal
+		}
+	}
+	if len(a.At) > 0 && (d.Kind != "attack" || len(a.At) != len(a.Picks)) {
+		return ErrIllegal
+	}
+	for i, r := range a.At {
+		if r != (Ref{}) && !slices.Contains(d.Options[a.Picks[i]].At, r) {
 			return ErrIllegal
 		}
 	}

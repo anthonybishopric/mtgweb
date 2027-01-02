@@ -69,7 +69,8 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
   let view = null, me = 0;        // the last view drawn
   let lit = null;               // the item of the stack whose targets are marked, if not the top one
   let decision = null;            // what this person has to answer now
-  let picked = [], pairs = [], blocker = null;
+  let picked = [], pairs = [];
+  let group = [];                 // creatures that were tapped, and wait for what they attack or block
   let lastSeq = -1;
   let yieldTurn = -1;             // pass everything until this turn is over
   let menu = null;                // the open menu, on a phone
@@ -86,7 +87,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
   const beat = ms => ms * tempo;
   let foes = [];                  // the opponents who still play, in the order they sit
   let looked = -1;                // the turn in which this person chose whom to look at
-  let aims = new Map();           // attacker -> the player it is sent at, among several
+  let aims = new Map();           // attacker -> whom or what it is sent at, if there are several
   let toldOut = false;
   let taped = false;              // whether the game can be watched again when it is over
 
@@ -155,7 +156,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       const r = side('opp', () => p);
       r.hand = h('div.hand.opp');
       r.board = h('div.foe', null, h('div.edge', null, r.bar, r.hand, h('div.piles', null, r.command, r.library, r.grave)), r.lands, r.creatures);
-      r.chip = h('button.chip', { type: 'button', onclick: () => { looked = view.state.turn; look.look(foes.indexOf(p)); } }, h('span.head', null, r.small = avatar(), r.crown2 = crown()), r.chipLife = h('b'), r.chipName = h('span'));
+      r.chip = h('button.chip', { type: 'button', onclick: () => { looked = view.state.turn; sendAt({ k: 'p', i: p }); look.look(foes.indexOf(p)); } }, h('span.head', null, r.small = avatar(), r.crown2 = crown()), r.chipLife = h('b'), r.chipName = h('span'));
       theirs.set(p, r);
       rowsOf().forEach(scrolls);
     }
@@ -326,7 +327,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
   function answer(a) {
     if (!decision) return;
     const d = decision;
-    decision = null; picked = []; pairs = []; blocker = null;
+    decision = null; picked = []; pairs = []; group = [];
     hidePreview();
     ask();
     insist({ t: 'answer', seat: me, seq: d.seq, answer: a });
@@ -446,8 +447,8 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     pending = null;
     decision = v.decision || null;
     if (watch && first) title?.(`Watching ${v.state.players[me].name}`);
-    if (decision?.kind === 'attack') aims = new Map();
-    picked = []; pairs = []; blocker = null;
+    aims = new Map();
+    picked = []; pairs = []; group = [];
     if (decision && autoAnswer(v)) return;
     if (many()) faceThem(v);
     ask();
@@ -464,13 +465,6 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
   }
 
   function autoAnswer(v) {
-    if (decision.why === 'defender' && aims.has(decision.src?.i)) { // it was sent at somebody already
-      const at = aims.get(decision.src.i);
-      const i = decision.options.findIndex(o => o.ref?.k === 'p' && o.ref.i === at);
-      const guards = decision.options.some(o => o.ref?.k === 'c' && [v.state.cards[o.ref.i].ctl, v.state.cards[o.ref.i].guard - 1].includes(at));
-      aims.delete(decision.src.i);
-      if (i >= 0 && !guards) { answer({ picks: [i] }); return true; }
-    }
     if (yieldTurn !== v.state.turn) { yieldTurn = -1; return false; }
     if (decision.kind === 'priority' && !v.state.stack?.length) { answer({ picks: [0] }); return true; }
     if (decision.kind === 'attack') { answer({}); return true; }
@@ -1012,7 +1006,8 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     if (d) els.forEach(e => e.classList.remove('going')); // without a question they wait for what the server says
     els.forEach(e => e.classList.remove('asker'));
     $.table.classList.remove('choosing');
-    els.forEach(e => e.classList.remove('can', 'picked', 'harm', 'tap', 'use'));
+    els.forEach(e => e.classList.remove('can', 'picked', 'harm', 'tap', 'use', 'waits'));
+    if (d) $.table.querySelectorAll('.aim').forEach(e => e.remove());
     [$.me, ...theirs.values()].forEach(r => r.bar.classList.remove('can', 'picked'));
     document.querySelectorAll('.stack .can').forEach(e => e.classList.remove('can', 'picked'));
     if (reel) { controls(); return; }
@@ -1039,12 +1034,38 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       return;
     }
     if (d.kind === 'block') {
-      const drawn = pairs.length;
-      d.options.forEach(o => mark(o.ref, pairs.some(p => p[0] === o.ref.i) || blocker === o.ref.i));
-      $.table.classList.toggle('choosing', blocker != null);
-      if (blocker != null) d.options.find(o => o.ref.i === blocker).can.forEach(i => els.get(i)?.classList.add('can', 'harm'));
-      $.prompt.textContent = blocker != null ? 'Click the attacker to block' : 'Click a creature, then the attacker it should block';
-      $.buttons.append(button(drawn ? `Block with ${drawn}` : 'No blocks', () => answer({ pairs }), '.main'));
+      const n = group.length, foe = new Set(group.flatMap(id => blocks(id)));
+      d.options.forEach(o => mark(o.ref, pairs.some(p => p[0] === o.ref.i) || group.includes(o.ref.i)));
+      group.forEach(id => els.get(id)?.classList.add('waits'));
+      $.table.classList.toggle('choosing', n > 0);
+      foe.forEach(i => els.get(i)?.classList.add('can', 'harm'));
+      const few = (d.need || []).map(([a, lo]) => [a, lo, pairs.filter(p => p[1] === a).length]).filter(([, lo, k]) => k && k < lo);
+      few.forEach(([a, lo]) => els.get(a)?.append(h('span.aim', null, `needs ${lo}`)));
+      $.prompt.textContent = n ? `${creatures(n)}: ${tap()} the attacker ${n > 1 ? 'they block' : 'it blocks'}`
+        : few.length ? `${nameOf(few[0][0])} can only be blocked by ${few[0][1]} or more creatures`
+        : `${tap(true)} creatures, then the attacker they should block`;
+      $.buttons.append(button(pairs.length ? `Block with ${new Set(pairs.map(p => p[0])).size}` : 'No blocks', () => answer({ pairs }), '.main'));
+      return;
+    }
+    if (d.kind === 'attack') {
+      const going = d.options.filter(goes), n = group.length, wide = several();
+      d.options.forEach(o => mark(o.ref, goes(o)));
+      going.forEach(o => {
+        const e = els.get(o.ref.i), waits = group.includes(o.ref.i);
+        e?.classList.add('going');
+        if (!wide) return;
+        e?.classList.toggle('waits', waits);
+        e?.append(h('span.aim' + (waits ? '.open' : ''), null, '→ ' + refNameIn(aimOf(o), view)));
+      });
+      if (wide) {
+        if (n) targets(group).forEach(r => mark(r, false, true));
+        const at = [...new Set(group.map(id => refNameIn(aimOf(optionOf(id)), view)))];
+        $.prompt.textContent = n ? `${creatures(n)}: ${tap()} who ${n > 1 ? 'they attack' : 'it attacks'}, or confirm${at.length === 1 ? ' to attack ' + at[0] : ''}`
+          : going.length ? `${tap(true)} more creatures, or confirm` : `${tap(true)} creatures, then who they attack`;
+      }
+      $.buttons.append(button(going.length ? `Attack with ${going.length}` : 'No attack', () => answer({ picks: going.map(o => d.options.indexOf(o)), ...(wide && going.length ? { at: going.map(aimOf) } : {}) }), '.main'));
+      const rest = d.options.filter(o => !group.includes(o.ref.i) && !aims.has(o.ref.i));
+      if (rest.some(o => !goes(o))) $.buttons.append(button('Select all', () => { group = [...group, ...rest.map(o => o.ref.i)]; ask(); }));
       return;
     }
     if (d.kind === 'priority') {
@@ -1063,7 +1084,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       if (s.active === me && !responding && s.phase < 10) $.buttons.append(button('End turn', () => { yieldTurn = s.turn; answer({ picks: [0] }); }));
       return;
     }
-    // attack, and every kind of "choose"
+    // every kind of "choose"
     const same = new Set(d.options.map(o => o.ref && o.ref.k + o.ref.i)).size < d.options.length; // such as how much of the damage one target gets
     const onTable = !same && d.options.every(o => o.ref && (o.ref.k !== 'c' || shown(o.ref.i)));
     if (d.why === 'order') {
@@ -1072,23 +1093,10 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
       // Those not picked follow as they are listed.
       $.buttons.append(button(picked.length ? 'Done' : 'Keep this order', () => answer({ picks: [...picked, ...d.options.map((_, i) => i).filter(i => !picked.includes(i))] }), '.main'));
     } else if (onTable && d.options.length) {
-      d.options.forEach((o, i) => mark(o.ref, picked.includes(i) || d.kind === 'attack' && o.n === 1, d.harm && d.why === 'target'));
-      if (d.kind !== 'attack') {
-        $.table.classList.add('choosing');
-        if (d.src?.k === 'c') els.get(d.src.i)?.classList.add('asker');
-      }
-      if (d.kind === 'attack') {
-        d.options.forEach((o, i) => { if (picked.includes(i) || o.n === 1) els.get(o.ref.i)?.classList.add('going'); });
-        const n = d.options.filter((o, i) => picked.includes(i) || o.n === 1).length;
-        if (many() && foes.length > 1) $.prompt.textContent = `Choose who attacks ${view.state.players[inFront()].name}. Turn to somebody else to attack them too`;
-        d.options.forEach(o => {
-          const e = els.get(o.ref.i), at = aims.get(o.ref.i);
-          e?.querySelector('.aim')?.remove();
-          if (e?.matches('.going') && at != null && foes.length > 1) e.append(h('span.aim', null, '→ ' + view.state.players[at].name));
-        });
-        $.buttons.append(button(n ? `Attack with ${n}` : 'No attack', () => answer({ picks: picked }), '.main'));
-        if (n < d.options.length) $.buttons.append(button('Select all', () => { d.options.forEach((o, i) => { if (!picked.includes(i) || !aims.has(o.ref.i)) aims.set(o.ref.i, inFront()); }); picked = d.options.map((_, i) => i); ask(); }));
-      } else if (d.min !== 1 || d.max !== 1) {
+      d.options.forEach((o, i) => mark(o.ref, picked.includes(i), d.harm && d.why === 'target'));
+      $.table.classList.add('choosing');
+      if (d.src?.k === 'c') els.get(d.src.i)?.classList.add('asker');
+      if (d.min !== 1 || d.max !== 1) {
         const ok = picked.length >= d.min;
         const b = button(picked.length ? `Confirm ${picked.length}` : d.min ? `Choose ${d.min}` : 'Choose none', () => answer({ picks: picked }), '.main');
         b.disabled = !ok;
@@ -1170,15 +1178,49 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     e?.classList.toggle('harm', !!harm);
   }
 
+  // ---- attacking and blocking: creatures are tapped into a group, which then goes at what is tapped
+
+  const tap = start => { const t = matchMedia('(pointer: coarse)').matches ? 'tap' : 'click'; return start ? t[0].toUpperCase() + t.slice(1) : t; };
+  const creatures = n => n > 1 ? `${n} creatures` : '1 creature';
+  const nameOf = id => view.now[id]?.name || face(defOf(view.state.cards[id]))?.name || 'It';
+  const sameRef = (a, b) => a.k === b.k && a.i === b.i;
+  const optionOf = id => decision.options.find(o => o.ref?.i === id);
+  /** Everything that any of these creatures can attack. */
+  const targets = ids => ids.flatMap(id => optionOf(id).at || []).filter((r, i, l) => l.findIndex(x => sameRef(x, r)) === i);
+  const several = () => targets(decision.options.map(o => o.ref.i)).length > 1;
+  const goes = o => o.n === 1 || group.includes(o.ref.i) || aims.has(o.ref.i);
+  /** What an attacker attacks: what it was sent at, or else the opponent in front. */
+  const aimOf = o => aims.get(o.ref.i) || o.at.find(r => r.k === 'p' && r.i === inFront()) || o.at[0];
+  /** The attackers that a creature can still be told to block. */
+  const blocks = id => optionOf(id).can.filter(a => !pairs.some(p => p[0] === id && p[1] === a));
+
+  /** Takes a creature into the group. What it was told before is forgotten when it is taken out again. */
+  function join(id, had) {
+    if (group.includes(id)) { group = group.filter(x => x !== id); pairs = pairs.filter(p => p[0] !== id); }
+    else if (had) pairs = pairs.filter(p => p[0] !== id);
+    else { group = [...group, id]; aims.delete(id); }
+    ask();
+  }
+
+  /** Has those of the group go who can, and says who cannot. */
+  function sendOff(can, what) {
+    const go = group.filter(can), rest = group.filter(id => !can(id));
+    group = rest;
+    if (rest.length) toast(`${rest.map(nameOf).join(' and ')} can’t ${what}`);
+    return go;
+  }
+
+  /** Sends the group at a player, planeswalker or battle. */
+  function sendAt(ref) {
+    if (decision?.kind !== 'attack' || !group.length || !several()) return;
+    const to = id => optionOf(id).at.find(r => sameRef(r, ref));
+    sendOff(to, 'attack ' + refNameIn(ref, view)).forEach(id => aims.set(id, to(id)));
+    ask();
+  }
+
   function pick(i) {
     const d = decision;
-    if (d.kind !== 'attack' && d.min === 1 && d.max === 1) { answer({ picks: [i] }); return; }
-    if (d.kind === 'attack' && foes.length > 1) { // it goes at whom one looks at
-      const id = d.options[i].ref.i, moved = aims.get(id) !== inFront(), on = picked.includes(i);
-      aims.set(id, inFront());
-      if (on && moved) { ask(); return; }
-      if (on) aims.delete(id);
-    }
+    if (d.min === 1 && d.max === 1) { answer({ picks: [i] }); return; }
     if (picked.includes(i)) picked = picked.filter(x => x !== i);
     else if (picked.length < d.max) picked = [...picked, i];
     if (d.why === 'order' && !d.options[i].ref && picked.length === d.max - 1) { // abilities, and only one is left
@@ -1235,16 +1277,17 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     const c = view?.state.cards[id];
     if (!c) return;
     if (d?.kind === 'block') {
-      if (d.options.some(o => o.ref.i === id)) {
-        const o = d.options.find(o => o.ref.i === id), n = pairs.filter(p => p[0] === id).length;
-        if (n >= Math.min(o.n || 1, o.can.length)) pairs = pairs.filter(p => p[0] !== id);
-        else blocker = blocker === id ? null : id;
-      } else if (blocker != null && d.options.find(o => o.ref.i === blocker).can.includes(id) && !pairs.some(p => p[0] === blocker && p[1] === id)) {
-        pairs = [...pairs, [blocker, id]];
-        blocker = null;
+      const o = optionOf(id);
+      if (o) join(id, pairs.filter(p => p[0] === id).length >= Math.min(o.n || 1, o.can.length));
+      else if (group.length && (view.state.attacks || []).some(a => a.card.i === id)) {
+        pairs = [...pairs, ...sendOff(x => blocks(x).includes(id), 'block ' + nameOf(id)).map(x => [x, id])];
+        ask();
       }
-      ask();
       return;
+    }
+    if (d?.kind === 'attack') {
+      if (optionOf(id)) { join(id); return; }
+      if (group.length && c.zone === Z.FIELD && several() && targets(d.options.map(o => o.ref.i)).some(r => r.k === 'c' && r.i === id)) { sendAt({ k: 'c', i: id }); return; }
     }
     const opts = (d?.options || []).map((o, i) => [o, i]).filter(([o]) => o.ref?.k === 'c' && o.ref.i === id);
     if (!opts.length) {
@@ -1258,6 +1301,7 @@ export function duel(root, gameId, { onLeave, onReplay, watch, replay, title }) 
     const m = dialog(h('h2', null, face(defOf(c)).name), h('div.buttons.tall', null, ...among(opts.map(([o, i]) => button(o.label, () => { m.close(); pick(i); })), cant), button('Never mind', () => m.close(), '.quiet')));
   }
   function clickPlayer(p) {
+    if (decision?.kind === 'attack') { sendAt({ k: 'p', i: p }); return; }
     const i = decision?.options.findIndex(o => o.ref?.k === 'p' && o.ref.i === p) ?? -1;
     if (i >= 0) pick(i);
   }

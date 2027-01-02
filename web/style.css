@@ -118,7 +118,7 @@ dialog[open] { display: grid; gap: .9rem; } dialog h2 { margin: 0; } dialog::bac
 .row .card.tapped { rotate: 12deg; filter: brightness(.72); }
 .lands .card { height: min(100%, calc(var(--card) * 1.2)); }
 .row .card { top: 0; } .card.attacking { top: var(--step); } .row .card.mine:is(.going, .attacking) { top: calc(-1 * var(--step)); } .row .card.attacking:not(.mine) { top: var(--step); } .card.attacking { box-shadow: 0 0 0 3px var(--harm); }
-.row .card:is(.going, .attacking) { z-index: 1; } .row .card.going { box-shadow: 0 0 0 4px var(--harm), 0 0 18px 4px var(--harm); }
+.row .card:is(.going, .attacking) { z-index: 1; } .row .card.going { box-shadow: 0 0 0 4px var(--harm), 0 0 18px 4px var(--harm); } .row .card.waits.picked { box-shadow: 0 0 0 5px var(--act), 0 0 18px 4px var(--act); } .aim.open { background: var(--act); }
 /* while something is to be chosen: what can be is lit, and the rest steps back */
 .choosing .card, .choosing .player { transition: rotate calc(.22s * var(--tempo, 1)), filter .18s; }
 .choosing :is(.row, .hand, .zone) .card:not(.can, .asker) { filter: brightness(.42) saturate(.6); }
